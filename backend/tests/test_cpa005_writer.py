@@ -15,6 +15,7 @@ import pytest
 
 from numo9.purchases import cpa005, originators
 from numo9.purchases.bill_payments import PaymentRefused
+from numo9.purchases.cpa005_validate import validate
 from numo9.purchases.models import BillPaymentStatus, PaymentBatch, PaymentBatchStatus
 from numo9.tenancy.context import org_context
 from tests.cpa005_helpers import FIXTURES, HEADER, credit, seven_payments, two_payments
@@ -107,6 +108,7 @@ def test_generate_batch_file(books: dict[str, Any]) -> None:
     assert done.file_name == "CPA005-20260625-0001.txt"
     content = done.file_content.encode("ascii")
     assert hashlib.sha256(content).hexdigest() == done.file_sha256
+    assert validate(content) == []  # the CPA 005 layout validator (E-06-T05)
     a, c, z = lines(content)
     assert c[24:27] == "450" and c[27:37] == "0000050000"  # one credit for the supplier
     assert z[46:60] == "00000000050000" and done.total == D("500.00")  # file total = batch
