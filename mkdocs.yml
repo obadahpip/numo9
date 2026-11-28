@@ -108,6 +108,7 @@ nav:
       - "Manual journals: editor, approval and recurring": user-guide/journal-approval-and-recurring.md
       - "Quotes": user-guide/quotes.md
       - "Creating and approving invoices": user-guide/invoices.md
+      - "Revising an invoice": user-guide/revising-invoices.md
       - "Emailing invoices": user-guide/emailing-invoices.md
       - "Recurring invoices": user-guide/recurring-invoices.md
       - "Receiving payments": user-guide/receiving-payments.md

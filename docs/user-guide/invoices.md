@@ -1,7 +1,8 @@
 # Creating and approving invoices
 
 An invoice is written as a **draft**, then **approved**: approval gives it its number and posts
-it to the ledger. A posted invoice isn't edited — it is emailed, paid, copied, or voided.
+it to the ledger. A posted invoice is emailed, paid, copied, voided — or edited as a revision
+(101-1), see [Revising an invoice](revising-invoices.md).
 
 Open **Sales → New invoice** (`/o/<organisation>/sales/invoices/new`, or press **N** then **I**
 anywhere). You need *Create and edit draft invoices* (`sales.invoices.write`) to write one and
@@ -50,6 +51,9 @@ Above the form, the ribbon says what the invoice's date falls in:
 | Approved, Sent | Email, PDF, Copy, Copy to quote, Void, Preview posting |
 | Partially paid, Paid | Email, PDF, Copy, Copy to quote, Preview posting |
 | Void | PDF, Copy, Preview posting |
+
+**Edit** appears too on an approved, sent, partially paid or paid invoice: it starts a revision
+([Revising an invoice](revising-invoices.md)).
 
 **Preview posting** opens the journal the invoice posts: Accounts receivable debited, each revenue
 account and **each tax control account** (GST/HST payable, PST payable, QST payable) credited
