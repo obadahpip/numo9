@@ -120,9 +120,10 @@ it("an invoice never revised has no badge and no selector", async () => {
 it("list rows show the number they are known by and the Revised badge", async () => {
   serve();
   renderWithIntl(<InvoiceList org={ORG} />);
-  const table = await screen.findByRole("table");
+  const table = await screen.findByRole("grid", { name: "Invoices" });
+  await within(table).findByText("102");
   const rows = within(table).getAllByRole("row").slice(1);
-  expect(rows.map((r) => within(r).getAllByRole("cell")[0]!.textContent)).toEqual([
+  expect(rows.map((r) => within(r).getAllByRole("gridcell")[0]!.textContent)).toEqual([
     "101-1Revised",
     "102",
     "Draft",

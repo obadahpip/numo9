@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { mockCsrf } from "./auth-helpers";
+import { mockInvoiceList } from "./sales-list-fixtures";
 
 /**
  * D-09-T07 — the sales overview is the shared OverviewPage (gap-22: the purchases overview's
@@ -22,65 +23,6 @@ const aging = [
   { key: "61_90", label: "61–90 days", count: 0, amount: "0.00" },
   { key: "over_90", label: "Over 90 days", count: 1, amount: "226.00" },
 ];
-
-function invoice(n: number, extra: Record<string, unknown> = {}) {
-  return {
-    kind: "invoice",
-    id: `aaaaaaaa-0000-4000-8000-00000000000${n}`,
-    number: `INV-000${n}`,
-    number_display: `INV-000${n}`,
-    revision: 0,
-    revised: false,
-    overdue: true,
-    status: "sent",
-    status_label: "Sent",
-    is_opening: false,
-    customer: { id: "c1", name: "ON Customer Ltd" },
-    reference: "",
-    date: "2026-08-01",
-    due_date: "2026-08-31",
-    total: "452.00",
-    amount_paid: "0.00",
-    amount_due: "452.00",
-    url: `/o/${ORG}/sales/invoices/aaaaaaaa-0000-4000-8000-00000000000${n}`,
-    ...extra,
-  };
-}
-
-async function mockInvoiceList(page: Page) {
-  await page.route(`**/api/v1/o/${ORG}/invoices?*`, (route) => {
-    const tab = new URL(route.request().url()).searchParams.get("tab") ?? "all";
-    const rows = tab === "overdue" ? [invoice(1), invoice(2), invoice(3)] : [invoice(1)];
-    return route.fulfill({
-      json: {
-        count: rows.length,
-        page: 1,
-        pages: 1,
-        page_size: 50,
-        tab,
-        sort: ["-date"],
-        show_voided: false,
-        as_of: "2026-09-30",
-        counts: {},
-        tabs: [
-          { key: "all", label: "All", count: 9, amount: "6780.00", gated: false },
-          ...tiles.map(({ key, label, count, amount }) => ({
-            key,
-            label,
-            count,
-            amount,
-            gated: false,
-          })),
-          { key: "paid", label: "Paid", count: 1, amount: "113.00", gated: false },
-          { key: "credit_notes", label: "Credit notes", count: 2, amount: "169.50", gated: false },
-          { key: "void", label: "Void", count: 1, amount: "226.00", gated: false },
-        ],
-        results: rows,
-      },
-    });
-  });
-  await page.route(`**/api/v1/o/${ORG}/views?*`, (route) => route.fulfill({ json: [] }));
-}
 
 async function mockOverview(page: Page, { agingFailures = 0 } = {}) {
   await mockCsrf(page);

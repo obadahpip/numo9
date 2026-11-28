@@ -183,33 +183,26 @@ test("D-06-T10 the Credit notes tab's count is the number of credit notes it lis
 }) => {
   await mockCsrf(page);
   const rows = [note(), note({ id: "cdcdcdcd-0000-4000-8000-000000000002", number: "CN-0002" })];
-  await page.route(`**/api/v1/o/${ORG}/invoices?*`, (r) =>
-    r.fulfill({
+  // D-09-T05: one endpoint answers every tab — its count and, on Credit notes, the notes.
+  await page.route(`**/api/v1/o/${ORG}/invoices?*`, (r) => {
+    const tab = new URL(r.request().url()).searchParams.get("tab") ?? "all";
+    const results = tab === "credit_notes" ? rows.map((n) => ({ kind: "credit_note", ...n })) : [];
+    return r.fulfill({
       json: {
-        count: 0,
+        count: results.length,
         page: 1,
         pages: 1,
-        counts: {
-          draft: 0,
-          awaiting_approval: 0,
-          approved: 0,
-          sent: 0,
-          partially_paid: 0,
-          paid: 0,
-          void: 0,
-        },
-        results: [],
+        tab,
+        counts: {},
+        tabs: [
+          { key: "all", label: "All", count: 0, amount: "0.00", gated: false },
+          { key: "credit_notes", label: "Credit notes", count: 2, amount: "0.00", gated: false },
+        ],
+        results,
       },
-    }),
-  );
-  await page.route(`**/api/v1/o/${ORG}/invoices`, (r) =>
-    r.fulfill({
-      json: { count: 0, page: 1, pages: 1, counts: {}, results: [] },
-    }),
-  );
-  await page.route(`**/api/v1/o/${ORG}/credit-notes*`, (r) =>
-    r.fulfill({ json: { count: rows.length, page: 1, pages: 1, counts: {}, results: rows } }),
-  );
+    });
+  });
+  await page.route(`**/api/v1/o/${ORG}/views?*`, (r) => r.fulfill({ json: [] }));
   await page.goto(`/o/${ORG}/sales/invoices`);
   const tab = page.getByRole("tab", { name: "Credit notes (2)" });
   await expect(tab).toBeVisible();
