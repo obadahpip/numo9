@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 924   Remaining: 1863   Progress: 33.15%
+TOTAL ATOMIC TASKS: 2787   Completed: 925   Remaining: 1862   Progress: 33.19%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1214,7 +1214,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ❌ F-05-T12 — Two-pane reconcile UI with keyboard (Enter = OK, J/K = next/prev, F = find, S = split), progress bar, undo snackbar
 ❌ F-05-T13 — Find & match modal with multi-select and live difference; split modal
 ❌ F-05-T14 — Reconciliation report screen and PDF/XLSX export
-❌ F-05-T15 — Proof that nothing depends on reconciliation: a regression test in which an account with reconciliation disabled runs every banking, report and payment flow
+✅ F-05-T15 — Proof that nothing depends on reconciliation: a regression test in which an account with reconciliation disabled runs every banking, report and payment flow
 ❌ F-05-T16 — i18n, audit hooks, docs "Reconciliation is optional"
 
 [F-06]
