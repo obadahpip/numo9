@@ -34,6 +34,15 @@ its subtree with it; a move inside itself or deeper than five levels is refused
 - ``image`` — a ``files.Document`` (A-06); ``custom_fields`` — a JSON object of values.
 
 ``numo9.documents.lines.apply_item`` copies the defaults into a line.
+
+``ItemSupplier`` (H-01-T05) — an item's suppliers; one preferred per item.
+
+Price lists (H-01-T06) — ``PriceList`` (name, currency, tax-inclusive, at most one default per
+organisation), ``PriceListItem`` (an item's price in a list from a minimum quantity over validity
+dates), ``ContactPriceList`` (the one list a customer buys from) and ``CustomerItemPrice`` (a
+customer's own price). Prices of the same list (or customer), item and minimum quantity never
+overlap in time (model check + PostgreSQL exclusion constraint). Precedence on a document
+(H-01-T07): customer price → the contact's list → the default list → the item's base price.
 """
 
 from __future__ import annotations
@@ -42,6 +51,8 @@ from collections.abc import Callable
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import RangeOperators
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.db.models.functions import Coalesce, Concat, Lower, Substr
@@ -736,3 +747,404 @@ class ItemSupplier(AuditedModel, OrgOwnedModel):
         if not self.preferred:
             self.preferred = True
             self.save(update_fields=["preferred", "updated_at"])
+
+
+# ---- price lists (H-01-T06) ----------------------------------------------------------------------
+
+
+def _date_label(day: Any, open_label: Any) -> str:
+    return f"{day.day} {day.strftime('%b %Y')}" if day is not None else str(open_label)
+
+
+class PriceList(AuditedModel, OrgOwnedModel):
+    """A named list of item prices (H-01-T06): Base, Wholesale, Retail… in one currency, with
+    prices that include tax or not. At most one list per organisation is the **default** (the
+    precedence step after the contact's own list, H-01-T07). Names are unique, case ignored."""
+
+    name = models.CharField(_("name"), max_length=80)
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    tax_inclusive = models.BooleanField(_("prices include tax"), default=False)
+    is_default = models.BooleanField(_("default price list"), default=False)
+
+    class Meta:
+        ordering = ("-is_default", "name")
+        verbose_name = _("price list")
+        verbose_name_plural = _("price lists")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("name"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_pricelist_name_unique",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(is_default=True, deleted_at__isnull=True),
+                name="items_pricelist_one_default",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(currency__regex=r"^[A-Z]{3}$"),
+                name="items_pricelist_currency_format",
+            ),
+            models.CheckConstraint(condition=~models.Q(name=""), name="items_pricelist_name"),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    def clean(self) -> None:
+        from numo9.contacts.validators import normalise_currency, validate_currency
+
+        self.name = " ".join((self.name or "").split())
+        self.currency = normalise_currency(self.currency)
+        errors: dict[str, list[ValidationError]] = {}
+        if not self.name:
+            errors["name"] = [
+                ValidationError(_("Give the price list a name."), code="inventory.pricelist.name")
+            ]
+        try:
+            validate_currency(self.currency)
+        except ValidationError:
+            errors["currency"] = [
+                ValidationError(
+                    _("Use a three-letter currency code such as CAD or USD."),
+                    code="inventory.pricelist.currency",
+                )
+            ]
+        if self.is_default and self.deleted_at is None:
+            other = (
+                PriceList._base_manager.filter(
+                    organisation_id=self.organisation_id, is_default=True, deleted_at__isnull=True
+                )
+                .exclude(pk=self.pk)
+                .first()
+            )
+            if other is not None:
+                errors["is_default"] = [
+                    ValidationError(
+                        _(
+                            "%(name)s is already the default price list. Make this list the "
+                            "default instead, or leave it as another list."
+                        )
+                        % {"name": other.name},
+                        code="inventory.pricelist.default_taken",
+                    )
+                ]
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.clean()
+        super().save(*args, **kwargs)
+
+    @transaction.atomic
+    def make_default(self) -> None:
+        """Make this list the organisation's default (the previous default stops being it)."""
+        for other in PriceList._base_manager.filter(
+            organisation_id=self.organisation_id, is_default=True, deleted_at__isnull=True
+        ).exclude(pk=self.pk):
+            other.is_default = False
+            other.save(update_fields=["is_default", "updated_at"])
+        if not self.is_default:
+            self.is_default = True
+            self.save(update_fields=["is_default", "updated_at"])
+
+
+class EffectivePrice(AuditedModel, OrgOwnedModel):
+    """A price from a minimum quantity over a period (``valid_from`` … ``valid_to``, both
+    inclusive, null = open): the base of ``PriceListItem`` and ``CustomerItemPrice``. Prices of
+    the same owner, item and minimum quantity never overlap in time — refused by ``clean`` with
+    a message naming the existing price, and by a PostgreSQL exclusion constraint."""
+
+    item = models.ForeignKey(Item, on_delete=models.CASCADE, related_name="+")
+    price = models.DecimalField(_("price"), max_digits=18, decimal_places=4)
+    min_qty = models.DecimalField(
+        _("minimum quantity"), max_digits=18, decimal_places=4, default=Decimal("1")
+    )
+    valid_from = models.DateField(_("valid from"), null=True, blank=True)
+    valid_to = models.DateField(_("valid to"), null=True, blank=True)
+
+    #: The field naming the owner of the price (the price list or the customer).
+    owner_field: ClassVar[str] = ""
+
+    class Meta:
+        abstract = True
+
+    def owner_label(self) -> str:
+        return str(getattr(self, self.owner_field))
+
+    def _overlapping(self) -> Any:
+        others = (
+            type(self)
+            ._base_manager.filter(
+                **{
+                    self.owner_field: getattr(self, f"{self.owner_field}_id"),
+                    "item_id": self.item_id,
+                    "min_qty": self.min_qty,
+                    "deleted_at__isnull": True,
+                }
+            )
+            .exclude(pk=self.pk)
+        )
+        if self.valid_to is not None:
+            others = others.filter(
+                models.Q(valid_from__isnull=True) | models.Q(valid_from__lte=self.valid_to)
+            )
+        if self.valid_from is not None:
+            others = others.filter(
+                models.Q(valid_to__isnull=True) | models.Q(valid_to__gte=self.valid_from)
+            )
+        return others.order_by("valid_from").first()
+
+    def clean_price(self, errors: dict[str, list[ValidationError]]) -> None:
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if self.item_id is not None and self.item.organisation_id != self.organisation_id:
+            refuse("item", _("Choose an item of this organisation."), "inventory.price.item")
+        if self.price is not None and self.price < 0:
+            refuse("price", _("Enter a price of zero or more."), "inventory.price.negative")
+        if self.min_qty is None or self.min_qty <= 0:
+            refuse(
+                "min_qty",
+                _("Enter a minimum quantity above zero (1 for every quantity)."),
+                "inventory.price.min_qty",
+            )
+        if self.valid_from and self.valid_to and self.valid_to < self.valid_from:
+            refuse(
+                "valid_to",
+                _("The price can't end before it starts: choose an end date on or after %(start)s.")
+                % {"start": _date_label(self.valid_from, "")},
+                "inventory.price.range",
+            )
+        if errors or self.item_id is None:
+            return
+        other = self._overlapping()
+        if other is not None:
+            refuse(
+                "valid_from",
+                _(
+                    "%(owner)s already has a price for %(item)s from a quantity of %(qty)s, valid "
+                    "%(start)s to %(end)s. Change the dates so they don't overlap, or edit that "
+                    "price."
+                )
+                % {
+                    "owner": self.owner_label(),
+                    "item": self.item.code,
+                    "qty": f"{other.min_qty.normalize():f}",
+                    "start": _date_label(other.valid_from, _("from the start")),
+                    "end": _date_label(other.valid_to, _("with no end date")),
+                },
+                "inventory.price.overlap",
+            )
+
+
+def _no_overlap(owner: str, name: str) -> ExclusionConstraint:
+    from numo9.tax.models import DateRange
+
+    return ExclusionConstraint(
+        name=name,
+        index_type="GIST",
+        expressions=[
+            (owner, RangeOperators.EQUAL),
+            ("item", RangeOperators.EQUAL),
+            ("min_qty", RangeOperators.EQUAL),
+            (
+                DateRange("valid_from", "valid_to", models.Value("[]")),
+                RangeOperators.OVERLAPS,
+            ),
+        ],
+        condition=models.Q(deleted_at__isnull=True),
+        violation_error_code="inventory.price.overlap",
+        violation_error_message=_("Another price for this item and quantity overlaps these dates."),
+    )
+
+
+def _price_checks(prefix: str) -> list[models.BaseConstraint]:
+    return [
+        models.CheckConstraint(condition=models.Q(price__gte=0), name=f"{prefix}_price_positive"),
+        models.CheckConstraint(
+            condition=models.Q(min_qty__gt=0), name=f"{prefix}_min_qty_positive"
+        ),
+        models.CheckConstraint(
+            condition=models.Q(valid_from__isnull=True)
+            | models.Q(valid_to__isnull=True)
+            | models.Q(valid_to__gte=models.F("valid_from")),
+            name=f"{prefix}_range_valid",
+        ),
+    ]
+
+
+class PriceListItem(EffectivePrice):
+    """An item's price in a price list (H-01-T06), from ``min_qty`` (quantity breaks) and over
+    its validity dates, in the list's currency."""
+
+    price_list = models.ForeignKey(
+        PriceList, on_delete=models.CASCADE, related_name="entries", verbose_name=_("price list")
+    )
+    item = models.ForeignKey(
+        Item, on_delete=models.CASCADE, related_name="price_list_entries", verbose_name=_("item")
+    )
+
+    owner_field = "price_list"
+
+    class Meta:
+        ordering = ("price_list", "item", "min_qty", "valid_from")
+        verbose_name = _("price list item")
+        verbose_name_plural = _("price list items")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            *_price_checks("items_pricelistitem"),
+            # PostgreSQL only (btree_gist): added by PostgresOnlyAddConstraint in the migration.
+            _no_overlap("price_list", "items_pricelistitem_no_overlap"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.price_list} · {self.item.code} ≥ {self.min_qty}"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+        if self.price_list_id is not None and self.price_list.organisation_id != (
+            self.organisation_id
+        ):
+            errors["price_list"] = [
+                ValidationError(
+                    _("Choose a price list of this organisation."), code="inventory.price.list"
+                )
+            ]
+        self.clean_price(errors)
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.clean()
+        super().save(*args, **kwargs)
+
+
+class ContactPriceList(AuditedModel, OrgOwnedModel):
+    """The price list a customer buys from (H-01-T06): at most one per contact. A list in
+    another currency than the contact's is allowed (R-01 converts on the document date)."""
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="price_list_assignments",
+        verbose_name=_("contact"),
+    )
+    price_list = models.ForeignKey(
+        PriceList,
+        on_delete=models.PROTECT,
+        related_name="contact_assignments",
+        verbose_name=_("price list"),
+    )
+
+    class Meta:
+        verbose_name = _("contact price list")
+        verbose_name_plural = _("contact price lists")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("contact",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_contactpricelist_one_per_contact",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.contact} → {self.price_list}"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+        _clean_customer(self, errors)
+        if self.price_list_id is not None and (
+            self.price_list.organisation_id != self.organisation_id
+            or self.price_list.deleted_at is not None
+        ):
+            errors["price_list"] = [
+                ValidationError(
+                    _("Choose a price list of this organisation."), code="inventory.price.list"
+                )
+            ]
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.clean()
+        super().save(*args, **kwargs)
+
+
+def _clean_customer(record: Any, errors: dict[str, list[ValidationError]]) -> None:
+    contact = record.contact if record.contact_id is not None else None
+    if contact is not None and (
+        contact.organisation_id != record.organisation_id or not contact.is_customer
+    ):
+        errors["contact"] = [
+            ValidationError(
+                _("%(name)s isn't a customer of this organisation: add the customer role first.")
+                % {"name": contact.display_name},
+                code="inventory.price.not_customer",
+            )
+        ]
+
+
+class CustomerItemPrice(EffectivePrice):
+    """A customer-specific price of an item (H-01-T06): the first step of the precedence
+    (H-01-T07), in the given currency (the customer's by default), from ``min_qty`` and over
+    its validity dates."""
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="item_prices",
+        verbose_name=_("customer"),
+    )
+    item = models.ForeignKey(
+        Item, on_delete=models.CASCADE, related_name="customer_prices", verbose_name=_("item")
+    )
+    currency = models.CharField(_("currency"), max_length=3, blank=True)
+
+    owner_field = "contact"
+
+    class Meta:
+        ordering = ("contact", "item", "min_qty", "valid_from")
+        verbose_name = _("customer item price")
+        verbose_name_plural = _("customer item prices")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            *_price_checks("items_customerprice"),
+            models.CheckConstraint(
+                condition=models.Q(currency__regex=r"^[A-Z]{3}$"),
+                name="items_customerprice_currency_format",
+            ),
+            # PostgreSQL only (btree_gist): added by PostgresOnlyAddConstraint in the migration.
+            _no_overlap("contact", "items_customerprice_no_overlap"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.contact} · {self.item.code} ≥ {self.min_qty}"
+
+    def owner_label(self) -> str:
+        return str(self.contact.display_name)
+
+    def clean(self) -> None:
+        from numo9.contacts.validators import normalise_currency, validate_currency
+
+        errors: dict[str, list[ValidationError]] = {}
+        currency = normalise_currency(self.currency or "")
+        if not currency and self.contact_id is not None:
+            currency = self.contact.currency
+        self.currency = currency
+        try:
+            validate_currency(self.currency)
+        except ValidationError:
+            errors["currency"] = [
+                ValidationError(
+                    _("Use a three-letter currency code such as CAD or USD."),
+                    code="inventory.price.currency",
+                )
+            ]
+        _clean_customer(self, errors)
+        self.clean_price(errors)
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.clean()
+        super().save(*args, **kwargs)
