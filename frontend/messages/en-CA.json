@@ -4150,6 +4150,21 @@
       "unallocated": "Unallocated {amount}",
       "viewCredits": "See customer credits"
     },
+    "publicInvoice": {
+      "amountDue": "Amount due {amount}",
+      "askAgain": "Ask the sender for a new link to the invoice.",
+      "due": "Due {date}",
+      "forCustomer": "For {customer}, dated {date}",
+      "loadFailed": "The invoice couldn't be loaded.",
+      "missing": "This invoice link isn't valid any more.",
+      "pageTitle": "Invoice · Numo9",
+      "retry": "Try again",
+      "revisedBody": "The link you opened was for invoice {sent}. It was replaced by {number} on {date}: this is the current version. Pay the amount shown here.",
+      "revisedTitle": "This invoice was revised",
+      "title": "Invoice {number}",
+      "total": "Total {amount}",
+      "viewPdf": "View invoice {number} (PDF)"
+    },
     "publicQuote": {
       "accept": "Accept for {total}",
       "acceptHeading": "Accept the quote",

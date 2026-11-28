@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { expectAccessible } from "./auth-helpers";
+import { expectAccessible, mockCsrf } from "./auth-helpers";
 import { INVOICE, ORG, mockRevisions, posted } from "./invoice-revisions-fixtures";
 
 /**
@@ -169,4 +169,40 @@ test("a second editor gets the conflict dialog and keeps their input (T22, two c
     "New PO number",
   );
   expect(state.saves).toHaveLength(1); // the stale save wrote nothing
+});
+
+test("an old invoice link lands on the current revision with the notice (T23)", async ({
+  page,
+}) => {
+  const token = "eyJvIjoiYWNtZSJ9:sig";
+  await mockCsrf(page);
+  await page.route(`**/api/v1/invoice-view/${token}/current`, (r) =>
+    r.fulfill({
+      json: {
+        organisation: "Refined Books Inc.",
+        customer: "Acme",
+        number: "101-1",
+        sent_number: "101",
+        revised: true,
+        revised_on: "2026-11-02",
+        revision: 1,
+        date: "2026-10-26",
+        due_date: "2026-11-25",
+        currency: "CAD",
+        total: "1017.00",
+        amount_due: "1017.00",
+        pdf: `/api/v1/invoice-view/${token}/pdf`,
+      },
+    }),
+  );
+  // The email's link redirects here once the invoice is revised (backend:
+  // test_invoice_revision_public_link.py).
+  await page.goto(`/i/${token}`);
+  await expect(page.getByRole("status")).toContainText("This invoice was revised");
+  await expect(page.getByRole("heading", { level: 1, name: "Invoice 101-1" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View invoice 101-1 (PDF)" })).toHaveAttribute(
+    "href",
+    `/api/v1/invoice-view/${token}/pdf`,
+  );
+  await expectAccessible(page);
 });

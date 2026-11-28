@@ -20,7 +20,7 @@ from __future__ import annotations
 from typing import Any
 
 from django.db import transaction
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseRedirect
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -290,14 +290,19 @@ class InvoiceViewLinkView(APIView):
     @extend_schema(
         operation_id="invoice_view_link",
         summary="The 'View invoice' link of an invoice email (records the first view)",
-        responses={(200, "application/pdf"): OpenApiTypes.BINARY},
+        description="Once the invoice is revised, redirects (302) to the public invoice page.",
+        responses={(200, "application/pdf"): OpenApiTypes.BINARY, 302: None},
     )
     def get(self, request: Request, token: str) -> HttpResponse:
         from numo9.files.storage import open_object
 
+        from .invoice_links import public_page_url, superseded
+
         row = service.mark_viewed(token)
         if row is None:
             raise NotFound(_("This invoice link isn't valid any more."))
+        if superseded(row):  # D-03b-T23: a revised invoice → its current revision, with a notice
+            return HttpResponseRedirect(public_page_url(token))
         handle = open_object(row.file_key)
         try:
             data = handle.read()

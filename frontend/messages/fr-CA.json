@@ -4150,6 +4150,21 @@
       "unallocated": "Non imputé {amount}",
       "viewCredits": "Voir les crédits clients"
     },
+    "publicInvoice": {
+      "amountDue": "Montant dû {amount}",
+      "askAgain": "Demandez un nouveau lien vers la facture à l’expéditeur.",
+      "due": "Échéance le {date}",
+      "forCustomer": "Pour {customer}, datée du {date}",
+      "loadFailed": "La facture n’a pas pu être chargée.",
+      "missing": "Ce lien vers la facture n’est plus valide.",
+      "pageTitle": "Facture · Numo9",
+      "retry": "Réessayer",
+      "revisedBody": "Le lien que vous avez ouvert visait la facture {sent}. Elle a été remplacée par {number} le {date} : voici la version actuelle. Payez le montant indiqué ici.",
+      "revisedTitle": "Cette facture a été révisée",
+      "title": "Facture {number}",
+      "total": "Total {amount}",
+      "viewPdf": "Voir la facture {number} (PDF)"
+    },
     "publicQuote": {
       "accept": "Accepter pour {total}",
       "acceptHeading": "Accepter la soumission",
