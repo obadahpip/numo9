@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 966   Remaining: 1821   Progress: 34.66%
+TOTAL ATOMIC TASKS: 2787   Completed: 967   Remaining: 1820   Progress: 34.70%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1330,7 +1330,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 
 [H-01]
 ✅ H-01-T01 — Figma wireframes: items list, item editor (all sections), account-auto-create preview, empty state, bulk-edit drawer; review with project lead
-❌ H-01-T02 — ItemCategory model (org-owned, parent FK, path/materialised path, name, sort) + migration; max depth 5
+✅ H-01-T02 — ItemCategory model (org-owned, parent FK, path/materialised path, name, sort) + migration; max depth 5
 ❌ H-01-T03 — Item model: code, name, description, type (tracked/untracked/service), sku, barcode, category FK, sales/purchase/inventory/cogs account FKs, sales/purchase tax code FKs, base sale price, base cost, is_sold, is_purchased, status (active/archived), image FK, custom_fields JSON; inherits OrgOwnedModel
 ❌ H-01-T04 — DB constraints: unique (org, lower(sku)), unique (org, lower(code)), partial unique (org, barcode) where barcode not null; check constraint type ∈ set
 ❌ H-01-T05 — ItemSupplier model (item, supplier contact, supplier_sku, last_cost, currency, lead_time_days, min_order_qty, preferred flag; one preferred per item)
