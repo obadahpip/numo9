@@ -14,7 +14,8 @@ customer with an open balance of at least its amount (``sales.allocation.over_in
 plan's total can't be more than the source has left (``sales.allocation.over_source``); each
 allocation adds its amount to the invoice's ``amount_paid`` and refreshes its status (Partially
 paid / Paid, D-05-T07). ``unallocate(allocation, user)``
-removes one (kept, dated) and gives the amount back. Allocating moves nothing in the general
+removes one (kept, dated) and gives the amount back (``payment_changes.unallocate_payment`` is the
+audited service, D-05-T05). Allocating moves nothing in the general
 ledger: the payment already credited accounts receivable (D-05-T03); a credit is a credit
 balance of the customer on the same control account.
 """
@@ -101,12 +102,14 @@ def auto_allocate(contact: Any, amount: Decimal) -> Plan:
 
 
 def available(source: CustomerPayment | CustomerCredit) -> Decimal:
-    """What the payment hasn't allocated / what the credit has left. A payment's part held as a
-    customer credit (an overpayment, a prepayment, an excess released by a revision) is used
-    through that credit, never twice through the payment."""
+    """What the payment hasn't allocated — less the credit it left, which is the credit's to use
+    (an overpayment, a prepayment, an excess released by a revision; D-05-T05: money freed by
+    unallocating is never counted twice) / what the credit has left."""
     if isinstance(source, CustomerPayment):
-        held = source.credits.aggregate(total=Sum("amount"))["total"]
-        return max(ZERO, _money(source.unallocated) - _money(held))
+        kept = CustomerCredit._base_manager.filter(
+            payment_id=source.pk, deleted_at__isnull=True
+        ).aggregate(total=Sum("amount"))["total"]
+        return max(ZERO, _money(source.unallocated) - _money(kept))
     return _money(source.remaining)
 
 
