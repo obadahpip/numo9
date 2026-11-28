@@ -40,6 +40,11 @@ class BankingConfig(AppConfig):
         # Statement imports in the audit log (F-02-T15).
         ACTION_LABELS.setdefault("banking.statementimport.committed", _("Statement imported"))
         ACTION_LABELS.setdefault("banking.statementimport.undone", _("Statement import undone"))
+        # Reconciliation (F-05-T05, T09).
+        ACTION_LABELS.setdefault("banking.reconciliation.matched", _("Statement lines reconciled"))
+        ACTION_LABELS.setdefault(
+            "banking.reconciliation.unreconciled", _("Statement lines unreconciled")
+        )
         from .statements import errors as _statement_errors  # noqa: F401 - catalogue entries
 
         SWEEP_FACTORIES["banking.BankAccount"] = _sweep_bank_account

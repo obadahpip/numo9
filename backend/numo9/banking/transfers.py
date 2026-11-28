@@ -31,6 +31,11 @@ Cr the from-account's ledger account   amount
 so the movement across both accounts nets to zero. The cash rules apply as on any posting (the
 from-account going below zero: C-03, F-07). ``void_transfer`` reverses the journal (both sides,
 ``reverse``) and marks the transfer Voided; voiding twice is refused.
+
+**Auto-match** (F-06-T04) — a transfer's two journal lines sit on the two accounts' ledger
+accounts, so a statement line on either account equal to the amount and within 3 days gets the
+transfer's side **on its own account** as a suggestion with a type bonus that ranks it above a
+payment of the same amount (``numo9.banking.reconciliation.suggestions``).
 """
 
 from __future__ import annotations

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 914   Remaining: 1873   Progress: 32.80%
+TOTAL ATOMIC TASKS: 2787   Completed: 927   Remaining: 1860   Progress: 33.26%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1201,24 +1201,24 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ E-03-T10 — Docs + i18n
 
 [F-05]
-❌ F-05-T02 — ReconciliationMatch (statement_lines M2M, ledger_lines M2M, matched_by, matched_at, reversed_at, reason) and a reconciled flag on statement lines; constraint: one active match per statement line
-❌ F-05-T03 — Per-account reconciliation settings: enabled flag, opening reconciled balance and date
-❌ F-05-T04 — Suggestion engine scoring amount equality, date proximity (±7 days configurable), contact name similarity (rapidfuzz), reference match; returns top 3 with score
-❌ F-05-T05 — Match service for 1:1, 1:n and n:1 with a cent-equality check, atomic, audit
-❌ F-05-T06 — Find & match: search open invoices/bills/unreconciled transactions; matching to an open invoice creates a payment (D-05/E-05 payment service)
-❌ F-05-T07 — Split: one statement line into a match portion plus a new spend/receive line (e.g. a bank fee)
-❌ F-05-T08 — Create-from-line using F-04 rules or manual coding, auto-matched on creation
-❌ F-05-T09 — Unreconcile with reason; blocked in a locked Bank period without bank.unlock permission
-❌ F-05-T10 — Reconciliation report: statement balance, reconciled ledger balance, unreconciled statement lines, unpresented ledger items, difference
-❌ F-05-T11 — API /api/v1/bank-accounts/{id}/reconcile/* (suggestions, match, split, unreconcile, report); permissions
+✅ F-05-T02 — ReconciliationMatch (statement_lines M2M, ledger_lines M2M, matched_by, matched_at, reversed_at, reason) and a reconciled flag on statement lines; constraint: one active match per statement line
+✅ F-05-T03 — Per-account reconciliation settings: enabled flag, opening reconciled balance and date
+✅ F-05-T04 — Suggestion engine scoring amount equality, date proximity (±7 days configurable), contact name similarity (rapidfuzz), reference match; returns top 3 with score
+✅ F-05-T05 — Match service for 1:1, 1:n and n:1 with a cent-equality check, atomic, audit
+✅ F-05-T06 — Find & match: search open invoices/bills/unreconciled transactions; matching to an open invoice creates a payment (D-05/E-05 payment service)
+✅ F-05-T07 — Split: one statement line into a match portion plus a new spend/receive line (e.g. a bank fee)
+✅ F-05-T08 — Create-from-line using F-04 rules or manual coding, auto-matched on creation
+✅ F-05-T09 — Unreconcile with reason; blocked in a locked Bank period without bank.unlock permission
+✅ F-05-T10 — Reconciliation report: statement balance, reconciled ledger balance, unreconciled statement lines, unpresented ledger items, difference
+✅ F-05-T11 — API /api/v1/bank-accounts/{id}/reconcile/* (suggestions, match, split, unreconcile, report); permissions
 ❌ F-05-T12 — Two-pane reconcile UI with keyboard (Enter = OK, J/K = next/prev, F = find, S = split), progress bar, undo snackbar
 ❌ F-05-T13 — Find & match modal with multi-select and live difference; split modal
 ❌ F-05-T14 — Reconciliation report screen and PDF/XLSX export
-❌ F-05-T15 — Proof that nothing depends on reconciliation: a regression test in which an account with reconciliation disabled runs every banking, report and payment flow
+✅ F-05-T15 — Proof that nothing depends on reconciliation: a regression test in which an account with reconciliation disabled runs every banking, report and payment flow
 ❌ F-05-T16 — i18n, audit hooks, docs "Reconciliation is optional"
 
 [F-06]
-❌ F-06-T04 — Auto-match: when a statement line on either account equals the transfer amount ±3 days, suggest the transfer side with top score
+✅ F-06-T04 — Auto-match: when a statement line on either account equals the transfer amount ±3 days, suggest the transfer side with top score
 
 [F-07]
 ✅ F-07-T06 — Remedy suggestion service: proposes a transfer from the funded account or a Shareholder-loan entry with the shortfall amount
@@ -1229,7 +1229,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ F-06-T09 — i18n, audit, functional test (fund petty cash 1,000 → both balances correct)
 
 [D-05]
-❌ D-05-T05 — Unallocate/reallocate with audit; delete refused when reconciled
+✅ D-05-T05 — Unallocate/reallocate with audit; delete refused when reconciled
 ❌ D-05-T08 — API /api/v1/payments-received/ + /allocate, /credits/
 ❌ D-05-T09 — UI: Receive payment screen with allocation table + auto-allocate
 ❌ D-05-T10 — UI: "Record payment" from invoice (prefilled) + credit notice
