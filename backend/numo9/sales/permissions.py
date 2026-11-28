@@ -40,3 +40,30 @@ QUOTES_MANAGE = register(
         Risk.MEDIUM,
     )
 )
+
+# ---- Payments received and customer credits (D-05) --------------------------------------------
+
+PAYMENTS_VIEW = register(
+    Permission(
+        "sales.payments.view",
+        _("See payments received and customer credits"),
+        "sales",
+        Risk.LOW,
+    )
+)
+PAYMENTS_WRITE = register(
+    Permission(
+        "sales.payments.write",
+        _("Record customer payments, allocate them and apply customer credits to invoices"),
+        "sales",
+        Risk.MEDIUM,
+    )
+)
+PAYMENTS_DELETE = register(
+    Permission(
+        "sales.payments.delete",
+        _("Delete payments received and refund customer credits"),
+        "sales",
+        Risk.HIGH,
+    )
+)
