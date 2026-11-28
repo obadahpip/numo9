@@ -177,3 +177,44 @@ test("@gap-14 the credit note page never redirects: the locked panel shows in pl
     expect(navigations.every((p) => p === path)).toBe(true);
   }
 });
+
+test("D-06-T10 the Credit notes tab's count is the number of credit notes it lists", async ({
+  page,
+}) => {
+  await mockCsrf(page);
+  const rows = [note(), note({ id: "cdcdcdcd-0000-4000-8000-000000000002", number: "CN-0002" })];
+  await page.route(`**/api/v1/o/${ORG}/invoices?*`, (r) =>
+    r.fulfill({
+      json: {
+        count: 0,
+        page: 1,
+        pages: 1,
+        counts: {
+          draft: 0,
+          awaiting_approval: 0,
+          approved: 0,
+          sent: 0,
+          partially_paid: 0,
+          paid: 0,
+          void: 0,
+        },
+        results: [],
+      },
+    }),
+  );
+  await page.route(`**/api/v1/o/${ORG}/invoices`, (r) =>
+    r.fulfill({
+      json: { count: 0, page: 1, pages: 1, counts: {}, results: [] },
+    }),
+  );
+  await page.route(`**/api/v1/o/${ORG}/credit-notes*`, (r) =>
+    r.fulfill({ json: { count: rows.length, page: 1, pages: 1, counts: {}, results: rows } }),
+  );
+  await page.goto(`/o/${ORG}/sales/invoices`);
+  const tab = page.getByRole("tab", { name: "Credit notes (2)" });
+  await expect(tab).toBeVisible();
+  await tab.click();
+  const table = page.getByRole("table", { name: "Credit notes" });
+  await expect(table.locator("[data-credit-note-row]")).toHaveCount(2);
+  await expectAccessible(page);
+});

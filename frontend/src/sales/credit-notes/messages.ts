@@ -277,6 +277,11 @@ export const cnm = defineMessages({
       "Give a customer credit for a return or an overcharge: create a credit note, or open an approved invoice and choose Credit this invoice.",
     description: "Empty list body",
   },
+  listCaption: {
+    id: "sales.creditNote.listCaption",
+    defaultMessage: "Credit notes",
+    description: "Caption of the credit notes table (read by screen readers)",
+  },
   number: { id: "sales.creditNote.number", defaultMessage: "Number", description: "Column" },
   invoiceColumn: {
     id: "sales.creditNote.invoiceColumn",
