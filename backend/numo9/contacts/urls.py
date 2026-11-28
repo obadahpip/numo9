@@ -1,8 +1,8 @@
-"""Contacts routes (B-01-T11, T12), under /api/v1/."""
+"""Contacts routes (B-01-T11, T12), under /api/v1/; bulk statement runs (D-07-T09)."""
 
 from django.urls import path
 
-from . import activity_api, api
+from . import activity_api, api, statement_runs_api
 
 ORG = "o/<uuid:org>/"
 C = f"{ORG}contacts/<uuid:public_id>"
@@ -55,5 +55,21 @@ urlpatterns = [
         f"{C}/supplier-statements/<uuid:statement_id>/lines/<uuid:line_id>",
         activity_api.ReconciliationLineView.as_view(),
         name="contact-reconciliation-line",
+    ),
+    # Bulk statement runs (D-07-T09)
+    path(
+        f"{ORG}statement-runs",
+        statement_runs_api.StatementRunListView.as_view(),
+        name="statement-runs",
+    ),
+    path(
+        f"{ORG}statement-runs/<uuid:public_id>",
+        statement_runs_api.StatementRunDetailView.as_view(),
+        name="statement-run",
+    ),
+    path(
+        f"{ORG}statement-runs/<uuid:public_id>/send",
+        statement_runs_api.StatementRunSendView.as_view(),
+        name="statement-run-send",
     ),
 ]

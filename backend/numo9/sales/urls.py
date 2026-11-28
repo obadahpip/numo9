@@ -1,7 +1,8 @@
 """Sales routes, under /api/v1/: invoices CRUD and actions (D-03a-T11), email (D-03a-T12),
 revisions (D-03b-T16) and the public "View invoice" link at the current revision (D-03b-T23);
 quotes CRUD and actions, and the public quote link's endpoints (D-02-T11); recurring invoices
-(D-04-T07); payments received and customer credits (D-05-T08); credit notes (D-06-T08)."""
+(D-04-T07); payments received and customer credits (D-05-T08); credit notes (D-06-T08); invoice
+reminders: schedules, preview, log, an invoice's reminders, pause and dispute (D-07-T09)."""
 
 from django.urls import path
 
@@ -12,6 +13,7 @@ from . import (
     payments_api,
     quotes_api,
     recurring_api,
+    reminders_api,
     revisions_api,
 )
 
@@ -31,6 +33,29 @@ urlpatterns = [
     path(f"{INVOICE}/approve", invoices_api.InvoiceApproveView.as_view(), name="invoice-approve"),
     path(f"{INVOICE}/void", invoices_api.InvoiceVoidView.as_view(), name="invoice-void"),
     path(f"{INVOICE}/copy", invoices_api.InvoiceCopyView.as_view(), name="invoice-copy"),
+    path(
+        f"{INVOICE}/reminders",
+        reminders_api.InvoiceRemindersView.as_view(),
+        name="invoice-reminders",
+    ),
+    path(
+        f"{INVOICE}/reminders/pause",
+        reminders_api.InvoiceReminderPauseView.as_view(),
+        name="invoice-reminders-pause",
+    ),
+    path(f"{INVOICE}/dispute", reminders_api.InvoiceDisputeView.as_view(), name="invoice-dispute"),
+    path(
+        f"{ORG}reminders/schedules",
+        reminders_api.ScheduleListView.as_view(),
+        name="reminder-schedules",
+    ),
+    path(
+        f"{ORG}reminders/schedules/<uuid:public_id>",
+        reminders_api.ScheduleDetailView.as_view(),
+        name="reminder-schedule",
+    ),
+    path(f"{ORG}reminders/preview", reminders_api.PreviewView.as_view(), name="reminders-preview"),
+    path(f"{ORG}reminders/log", reminders_api.LogView.as_view(), name="reminders-log"),
     path(
         f"{INVOICE}/revisions",
         revisions_api.InvoiceRevisionsView.as_view(),
