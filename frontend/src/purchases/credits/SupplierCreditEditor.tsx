@@ -28,9 +28,9 @@ import { useCallback, useEffect, useId, useMemo, useState } from "react";
 
 import { accountsApi, type Account } from "@/accounts/api";
 import { pickerAccount } from "@/accounts/picker";
-import { bankingApi, type BankAccount } from "@/banking/api";
 import { pickerTaxCode } from "@/banking/MoneyForm";
 import { contactsApi, type ContactSummary } from "@/contacts/api";
+import { RefundCreditForm } from "@/documents/credits/RefundCreditForm";
 import { DocumentWarnings } from "@/documents/DocumentWarnings";
 import { useDocumentLinesLabels, useDocumentTotalsLabels } from "@/documents/labels";
 import { firstError } from "@/documents/recurring/RecurringParts";
@@ -76,95 +76,28 @@ function RefundForm({
   onDone,
 }: Readonly<{ org: string; credit: SupplierCredit; onDone: (credit: SupplierCredit) => void }>) {
   const fm = useFormatMessage();
-  const ids = useId();
-  const [banks, setBanks] = useState<BankAccount[]>([]);
-  const [bank, setBank] = useState("");
-  const [date, setDate] = useState(today);
-  const [amount, setAmount] = useState(credit.remaining);
-  const [reference, setReference] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState("");
-  useEffect(() => {
-    void bankingApi
-      .accounts(org)
-      .then((r) => setBanks(r.status === 200 ? r.body.results : []))
-      .catch(() => setBanks([]));
-  }, [org]);
-  useEffect(() => setAmount(credit.remaining), [credit.remaining]);
-  const field = "flex flex-col gap-1 text-sm font-medium text-fg";
-  const submit = async () => {
-    if (!bank || busy) return;
-    setBusy(true);
-    setError(null);
-    setNotice("");
-    const result = await supplierCreditsApi.refund(org, credit.id, {
-      bank_account: bank,
-      date,
-      amount,
-      reference,
-    });
-    setBusy(false);
-    if (result.status === 200) {
-      setNotice(fm(scm.refunded));
-      onDone(result.body);
-    } else setError(firstError(result.body) ?? fm(scm.failed));
-  };
   return (
-    <section
-      aria-labelledby={`${ids}-title`}
-      className="flex flex-col gap-3 rounded-md border border-border p-4"
-      data-refund-form=""
-    >
-      <h2 id={`${ids}-title`} className="text-base font-semibold text-fg">
-        {fm(scm.refundTitle)}
-      </h2>
-      <div className="flex flex-wrap items-end gap-3">
-        <label className={field}>
-          {fm(scm.refundBank)}
-          <select
-            value={bank}
-            onChange={(e) => setBank(e.target.value)}
-            className="min-h-touch-target rounded-md border border-border bg-surface px-2 text-sm text-fg"
-          >
-            <option value="">{fm(scm.chooseBank)}</option>
-            {banks.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.display_name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className={field}>
-          {fm(scm.refundDate)}
-          <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        </label>
-        <label className={field}>
-          {fm(scm.refundAmount)}
-          <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
-        </label>
-        <label className={field}>
-          {fm(scm.refundReference)}
-          <Input value={reference} onChange={(e) => setReference(e.target.value)} />
-        </label>
-        <Button
-          type="button"
-          variant="secondary"
-          disabled={busy || !bank}
-          onClick={() => void submit()}
-        >
-          {busy ? fm(scm.busy) : fm(scm.refundButton)}
-        </Button>
-      </div>
-      {error ? (
-        <p role="alert" className="text-sm text-fg-danger">
-          {error}
-        </p>
-      ) : null}
-      <p role="status" className="text-sm text-fg">
-        {notice}
-      </p>
-    </section>
+    <RefundCreditForm
+      org={org}
+      remaining={credit.remaining}
+      submit={async (body) => {
+        const result = await supplierCreditsApi.refund(org, credit.id, body);
+        if (result.status !== 200) return firstError(result.body) ?? fm(scm.failed);
+        onDone(result.body);
+        return null;
+      }}
+      labels={{
+        title: fm(scm.refundTitle),
+        bank: fm(scm.refundBank),
+        chooseBank: fm(scm.chooseBank),
+        date: fm(scm.refundDate),
+        amount: fm(scm.refundAmount),
+        reference: fm(scm.refundReference),
+        button: fm(scm.refundButton),
+        busy: fm(scm.busy),
+        done: fm(scm.refunded),
+      }}
+    />
   );
 }
 

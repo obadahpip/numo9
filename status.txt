@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 933   Remaining: 1854   Progress: 33.48%
+TOTAL ATOMIC TASKS: 2787   Completed: 934   Remaining: 1853   Progress: 33.51%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1255,7 +1255,7 @@ Phase 1 Core Books  (572 atomic tasks)
 [D-06]
 ✅ D-06-T02 — "Credit this invoice" builder (copy current revision lines)
 ✅ D-06-T08 — API /api/v1/credit-notes/ + apply/refund; explicit 402 gating payload
-❌ D-06-T09 — UI: credit note editor + apply panel
+✅ D-06-T09 — UI: credit note editor + apply panel
 ❌ D-06-T10 — UI: Credit notes tab in invoices list
 ❌ D-06-T11 — Docs + i18n
 
