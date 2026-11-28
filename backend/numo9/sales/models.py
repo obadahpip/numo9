@@ -10,7 +10,8 @@ paid) so payments and aging see it, and **without a journal** — the opening jo
 conversion carries the receivable. ``current_revision`` is the latest ``InvoiceRevision`` once
 posted invoices become editable (D-03b fills it; empty until then). ``disputed`` (D-07-T07) — the
 customer disputes the invoice: reminders and late fees stop until it is resolved
-(``sales.disputes``).
+(``sales.disputes``); ``reminders_paused`` (D-07-T03) — no reminder for this invoice until
+resumed (``sales.reminders``).
 
 Credit notes (D-06-T01): ``CreditNote`` and ``CreditNoteLine`` on the same document base, numbered
 ``CN-0001`` at approval; optionally the invoice it credits ("Credit this invoice", D-06-T02).
@@ -122,6 +123,12 @@ class Invoice(DocumentBase):
     )
     disputed_at = models.DateTimeField(_("disputed since"), null=True, blank=True)
     dispute_reason = models.TextField(_("what is disputed"), blank=True, default="")
+    reminders_paused = models.BooleanField(
+        _("reminders paused"),
+        default=False,
+        db_default=False,
+        help_text=_("No reminder is sent for this invoice until reminders are resumed."),
+    )
     current_revision = models.ForeignKey(
         "sales.InvoiceRevision",
         on_delete=models.PROTECT,
