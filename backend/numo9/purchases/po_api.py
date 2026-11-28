@@ -44,7 +44,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from numo9.catalogue.drf import requires_feature
+from numo9.catalogue.drf import CORE, requires_feature
 from numo9.documents.calculator import AMOUNT, NONE, PERCENT
 from numo9.documents.models import TaxMode
 from numo9.ledger.models import LedgerError
@@ -494,8 +494,9 @@ class PurchaseOrderListView(APIView):
 
 
 class ApprovalLimitView(APIView):
+    # Approval limits are a core control, never gated by the package (gap-06).
     @requires_permission(PO_VIEW.key)
-    @requires_feature(READ)
+    @requires_feature(CORE)
     @extend_schema(
         operation_id="purchase_orders_approval_limit", responses={200: OpenApiTypes.OBJECT}
     )
