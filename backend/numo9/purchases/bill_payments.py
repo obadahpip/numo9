@@ -1,0 +1,397 @@
+"""Bill payment posting and allocation (E-06-T02).
+
+A ``BillPayment`` pays (part of) one bill: cash ``amount`` from a bank account plus the
+early-payment ``discount`` taken (E-07), so it **settles** ``amount + discount`` of the bill.
+Posting it goes through the posting engine (C-02 ``post_journal``: AP lock date, closed periods,
+every journal rule, the F-07 cash guard on the bank line) — never a direct ledger write::
+
+    Dr Accounts payable (supplier)            amount + discount   (what the bill is settled by)
+    Cr the bank account's GL account          amount              (or the EFT clearing account)
+    Cr Purchase discounts received            discount            (E-07; only when > 0)
+
+so AP for the supplier decreases by exactly what the payment settles. The **bank** lock date
+applies as well as the AP lock (the money moves in a bank account), like a payment received
+(D-05-T03).
+
+**Clearing.** An EFT batch may post to a *clearing* bank account (``PaymentBatch
+.clearing_account``, defaulted from the bank account's originator settings, E-06-T03) until the
+bank confirms the file: the payments credit the clearing account; ``confirm_batch`` then posts
+one transfer, Dr clearing / Cr bank, for the batch total. Without a clearing account the
+payments credit the bank account directly and confirming only records it.
+
+**Allocation.** Posting allocates the payment to its bill under a row lock: refused when the
+bill isn't posted and open (Awaiting payment / Partially paid), is another supplier's, or owes
+less than the payment settles (``purchases.payment.over_bill``); ``bill.amount_paid`` grows by
+what is settled and the bill's status follows (Partially paid → Paid, ``bill_status``).
+``auto_allocate(supplier, amount)`` plans a lump sum over the supplier's open bills, oldest due
+first.
+
+- ``record_payment(bill, bank_account, date, amount, user, discount=, method=, reference=,
+  batch=)`` — a pending payment (nothing posted; a batch's rows);
+- ``post_payment(payment, user)`` — post and allocate one pending payment;
+- ``pay_bill(bill, bank_account, date, amount, user, reference)`` — record and post in one go
+  (a payment made on its own, and the bill payer the reconcile screen uses, F-05-T06);
+- ``post_batch(batch, user)`` — post every pending payment of a batch, all or nothing, and set
+  its total;
+- ``confirm_batch(batch, user)`` — the bank confirmed the file: the clearing transfer, if any,
+  and status Confirmed.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from collections.abc import Iterable
+from decimal import Decimal
+from typing import Any
+
+from django.db import transaction
+from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
+
+from numo9.audit import service as audit
+from numo9.ledger.models import Account, JournalEntry, JournalType, LedgerError, SystemRole
+from numo9.ledger.renumber import acting_as
+from numo9.ledger.services import post_journal
+from numo9.ledger.validation import JournalSpec, LineSpec
+from numo9.orgsettings.locks import assert_not_locked
+from numo9.orgsettings.models import LockModule
+from numo9.tenancy.context import org_context
+
+from .models import (
+    Bill,
+    BillPayment,
+    BillPaymentStatus,
+    BillStatus,
+    PaymentBatch,
+    PaymentBatchStatus,
+    PaymentMethod,
+)
+from .supplier_credits import bill_status
+
+SOURCE_TYPE = "purchases.bill_payment"
+CLEARING_SOURCE = "purchases.payment_batch"
+ZERO = Decimal("0.00")
+CENT = Decimal("0.01")
+#: Bills a payment can be allocated to.
+OPEN_BILL = (BillStatus.AWAITING_PAYMENT, BillStatus.PARTIALLY_PAID)
+CLEARING_REASON = gettext_lazy("EFT payment in transit until the bank confirms the file")
+
+
+class PaymentRefused(LedgerError):
+    """A bill payment action the rules refuse (``code`` names the rule)."""
+
+
+def _person(user: Any) -> Any:
+    return user if getattr(user, "is_authenticated", False) else None
+
+
+def _money(value: Any) -> Decimal:
+    return Decimal(value or 0).quantize(CENT)
+
+
+def _refuse(message: str, code: str, **params: Any) -> PaymentRefused:
+    return PaymentRefused(message, code=code, params=params or None)
+
+
+def ap_account() -> Account:
+    found = Account.objects.filter(system_role=SystemRole.AP).first()
+    if found is None:
+        raise _refuse(
+            _("The organisation has no accounts payable account: add it to the chart."),
+            "purchases.payment.no_ap",
+        )
+    return found
+
+
+def open_bills(supplier: Any) -> list[Bill]:
+    """The supplier's bills a payment can be allocated to: posted, owing money, oldest due
+    first."""
+    rows = Bill.objects.filter(
+        contact_id=supplier.pk, status__in=OPEN_BILL, deleted_at__isnull=True
+    ).order_by("due_date", "date", "pk")
+    return [bill for bill in rows if _money(bill.amount_due) > ZERO]
+
+
+def auto_allocate(supplier: Any, amount: Decimal) -> list[tuple[Bill, Decimal]]:
+    """Spread ``amount`` over the supplier's open bills, oldest due first (module docstring)."""
+    left = _money(amount)
+    plan: list[tuple[Bill, Decimal]] = []
+    for bill in open_bills(supplier):
+        if left <= ZERO:
+            break
+        part = min(left, _money(bill.amount_due))
+        plan.append((bill, part))
+        left -= part
+    return plan
+
+
+def record_payment(
+    bill: Bill,
+    bank_account: Any,
+    date: dt.date,
+    amount: Decimal,
+    user: Any = None,
+    *,
+    discount: Decimal = ZERO,
+    method: str = PaymentMethod.BANK,
+    reference: str = "",
+    batch: PaymentBatch | None = None,
+) -> BillPayment:
+    """A pending payment of ``bill`` (nothing posted)."""
+    value, taken = _money(amount), _money(discount)
+    if value <= ZERO or taken < ZERO:
+        raise _refuse(_("A bill payment is more than zero."), "purchases.payment.not_positive")
+    with org_context(bill.organisation):
+        payment = BillPayment(
+            organisation=bill.organisation,
+            bill=bill,
+            batch=batch,
+            contact=bill.contact,
+            bank_account=bank_account,
+            method=method,
+            date=date,
+            amount=value,
+            discount=taken,
+            currency=getattr(bank_account, "currency", "CAD") or "CAD",
+            reference=" ".join((reference or "").split())[:100],
+            created_by=_person(user),
+        )
+        payment.save()
+        return payment
+
+
+def _credit_account(payment: BillPayment) -> Any:
+    """The bank (or clearing) account the payment's cash leaves from."""
+    batch = payment.batch
+    clearing = batch.clearing_account if batch is not None else None
+    if clearing is not None:
+        return clearing.gl_account
+    return payment.bank_account.gl_account
+
+
+def _in_transit(payment: BillPayment) -> bool:
+    return payment.batch is not None and payment.batch.clearing_account_id is not None
+
+
+def payment_lines(payment: BillPayment, bill: Bill) -> list[LineSpec]:
+    """The payment's journal lines (module docstring)."""
+    from numo9.ledger.template import discount_account
+
+    label = _("Bill %(number)s") % {"number": bill.number or bill.supplier_invoice_no}
+    lines = [
+        LineSpec(ap_account(), debit=payment.settled, contact=payment.contact, description=label),
+        LineSpec(_credit_account(payment), credit=Decimal(payment.amount), description=label),
+    ]
+    if Decimal(payment.discount) > ZERO:
+        lines.append(
+            LineSpec(
+                discount_account(bill.organisation, "purchase"),
+                credit=Decimal(payment.discount),
+                contact=payment.contact,
+                description=_("Early-payment discount, %(bill)s") % {"bill": label},
+            )
+        )
+    return lines
+
+
+def _allocate(payment: BillPayment) -> Bill:
+    """Lock the bill and take what the payment settles off it (module docstring)."""
+    bill = Bill._base_manager.select_for_update().get(pk=payment.bill_id)
+    if bill.contact_id != payment.contact_id:
+        raise _refuse(
+            _("%(bill)s is another supplier's bill."),
+            "purchases.payment.wrong_supplier",
+            bill=str(bill),
+        )
+    if bill.status not in OPEN_BILL or bill.deleted_at is not None:
+        raise _refuse(
+            _("%(bill)s isn't an approved bill awaiting payment."),
+            "purchases.payment.bill_not_open",
+            bill=str(bill),
+        )
+    owed, settled = _money(bill.amount_due), _money(payment.settled)
+    if settled > owed:
+        raise _refuse(
+            _("%(bill)s has %(owed)s open: the payment settles %(amount)s."),
+            "purchases.payment.over_bill",
+            bill=str(bill),
+            owed=f"{owed:.2f}",
+            amount=f"{settled:.2f}",
+        )
+    if payment.date < bill.date:
+        raise _refuse(
+            _("A bill can't be paid before its own date (%(date)s)."),
+            "purchases.payment.before_bill",
+            date=bill.date.isoformat(),
+        )
+    bill.amount_paid = _money(bill.amount_paid) + settled
+    bill.status = bill_status(bill)
+    bill.version += 1
+    bill.save(update_fields=["amount_paid", "status", "version", "updated_at"])
+    return bill
+
+
+def post_payment(
+    payment: BillPayment, user: Any = None, *, override_reason: str = ""
+) -> BillPayment:
+    """Post and allocate a pending payment (module docstring); all or nothing."""
+    person = _person(user)
+    organisation = payment.organisation
+    with org_context(organisation), transaction.atomic(), acting_as(person):
+        locked = BillPayment._base_manager.select_for_update().get(pk=payment.pk)
+        if locked.status != BillPaymentStatus.PENDING:
+            raise _refuse(
+                _("This payment is already %(status)s."),
+                "purchases.payment.not_pending",
+                status=str(BillPaymentStatus(locked.status).label).lower(),
+            )
+        assert_not_locked(organisation, LockModule.BANK, locked.date, person)
+        bill = _allocate(locked)
+        if not override_reason and _in_transit(locked):
+            # The clearing account holds EFT money in transit (credited until the bank confirms
+            # the file): its negative balance is expected, recorded as the cash override.
+            override_reason = str(CLEARING_REASON)
+        entry = post_journal(
+            JournalSpec(
+                date=locked.date,
+                type=JournalType.PAYMENT,
+                narration=_("Payment to %(contact)s") % {"contact": locked.contact.display_name},
+                source_type=SOURCE_TYPE,
+                source_id=str(locked.public_id),
+                lines=payment_lines(locked, bill),
+            ),
+            organisation=organisation,
+            user=person,
+            module=LockModule.AP,
+            override_reason=override_reason,
+        )
+        locked.journal_entry = entry
+        locked.status = BillPaymentStatus.POSTED
+        locked.save(update_fields=["journal_entry", "status", "updated_at"])
+        payment.journal_entry, payment.status = entry, locked.status
+        audit.record(
+            "purchases.bill_payment.posted",
+            obj=locked,
+            meta={
+                "bill": str(bill),
+                "amount": f"{locked.amount:.2f}",
+                "discount": f"{locked.discount:.2f}",
+            },
+            actor=person,
+        )
+        return locked
+
+
+def pay_bill(
+    bill: Bill,
+    bank_account: Any,
+    date: dt.date,
+    amount: Decimal,
+    user: Any = None,
+    reference: str = "",
+    *,
+    discount: Decimal = ZERO,
+    method: str = PaymentMethod.BANK,
+) -> BillPayment:
+    """Record and post a payment of one bill in one transaction."""
+    with org_context(bill.organisation), transaction.atomic():
+        payment = record_payment(
+            bill,
+            bank_account,
+            date,
+            amount,
+            user,
+            discount=discount,
+            method=method,
+            reference=reference,
+        )
+        return post_payment(payment, user)
+
+
+def reconcile_payer(
+    bill: Bill, bank_account: Any, date: dt.date, amount: Decimal, user: Any, reference: str
+) -> JournalEntry:
+    """The bill payer of the reconcile screen (``banking.reconciliation.find.BILL_PAYERS``)."""
+    payment = pay_bill(bill, bank_account, date, amount, user, reference)
+    assert payment.journal_entry is not None  # noqa: S101 — posted payments have one
+    return payment.journal_entry
+
+
+def _batch(batch: PaymentBatch, allowed: Iterable[str]) -> PaymentBatch:
+    locked = PaymentBatch._base_manager.select_for_update().get(pk=batch.pk)
+    if locked.status not in allowed:
+        raise _refuse(
+            _("This batch is %(status)s."),
+            "purchases.batch.bad_status",
+            status=str(PaymentBatchStatus(locked.status).label).lower(),
+        )
+    return locked
+
+
+def post_batch(batch: PaymentBatch, user: Any = None) -> PaymentBatch:
+    """Post every pending payment of the batch (all or nothing) and set its total."""
+    person = _person(user)
+    with org_context(batch.organisation), transaction.atomic(), acting_as(person):
+        locked = _batch(batch, (PaymentBatchStatus.DRAFT,))
+        pending = list(locked.payments.filter(status=BillPaymentStatus.PENDING).order_by("pk"))
+        if not pending and not locked.payments.exclude(status=BillPaymentStatus.VOID).exists():
+            raise _refuse(_("Add at least one bill to the batch."), "purchases.batch.empty")
+        for row in pending:
+            if row.bank_account_id != locked.bank_account_id or row.date != locked.payment_date:
+                row.bank_account_id, row.date = locked.bank_account_id, locked.payment_date
+                row.save(update_fields=["bank_account", "date", "updated_at"])
+            post_payment(row, person)
+        locked.recalculate()
+        locked.save(update_fields=["total", "updated_at"])
+        batch.total = locked.total
+        return locked
+
+
+def confirm_batch(batch: PaymentBatch, user: Any = None) -> PaymentBatch:
+    """The bank confirmed the batch: post the clearing transfer (if any) and mark it Confirmed."""
+    person = _person(user)
+    with org_context(batch.organisation), transaction.atomic(), acting_as(person):
+        locked = _batch(
+            batch, (PaymentBatchStatus.DRAFT, PaymentBatchStatus.GENERATED, PaymentBatchStatus.SENT)
+        )
+        if locked.payments.filter(status=BillPaymentStatus.PENDING).exists():
+            raise _refuse(
+                _("Post the batch's payments before confirming it."), "purchases.batch.unposted"
+            )
+        locked.recalculate()
+        clearing = locked.clearing_account
+        if clearing is not None and locked.total > ZERO:
+            when = timezone.localdate()
+            day = max(locked.payment_date, when)
+            assert_not_locked(locked.organisation, LockModule.BANK, day, person)
+            locked.clearing_entry = post_journal(
+                JournalSpec(
+                    date=day,
+                    type=JournalType.TRANSFER,
+                    narration=_("Payment batch %(batch)s confirmed by the bank")
+                    % {"batch": str(locked)},
+                    source_type=CLEARING_SOURCE,
+                    source_id=str(locked.public_id),
+                    lines=[
+                        LineSpec(clearing.gl_account, debit=locked.total),
+                        LineSpec(locked.bank_account.gl_account, credit=locked.total),
+                    ],
+                ),
+                organisation=locked.organisation,
+                user=person,
+                module=LockModule.AP,
+            )
+        previous = locked.status
+        locked.status = PaymentBatchStatus.CONFIRMED
+        locked.confirmed_at = timezone.now()
+        locked.save()
+        audit.record(
+            "purchases.payment_batch.confirmed",
+            obj=locked,
+            changes={"status": [previous, locked.status]},
+            meta={"total": f"{locked.total:.2f}"},
+            actor=person,
+        )
+        batch.status = locked.status
+        return locked

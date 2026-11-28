@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 985   Remaining: 1802   Progress: 35.34%
+TOTAL ATOMIC TASKS: 2787   Completed: 986   Remaining: 1801   Progress: 35.38%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1272,7 +1272,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ K-03-T10 — Gap test gap-54 (control reconciliation), exports, i18n
 
 [E-06]
-❌ E-06-T02 — Bill payment posting (Dr AP / Cr Bank or clearing) + allocation
+✅ E-06-T02 — Bill payment posting (Dr AP / Cr Bank or clearing) + allocation
 ❌ E-06-T03 — BankOriginatorSettings on bank account (encrypted fields)
 ❌ E-06-T04 — CPA 005 writer (header A, detail C records, trailer Z, fixed-width)
 ❌ E-06-T05 — CPA 005 validator CLI (internal tool)

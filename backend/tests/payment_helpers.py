@@ -15,7 +15,7 @@ from numo9.purchases.models import Bill, BillPayment, PaymentBatch
 from numo9.tenancy.context import org_context
 from tests.bill_helpers import DAY, bill, bill_books
 
-__all__ = ["DAY", "add_payment", "batch", "payment_books", "posted_bill"]
+__all__ = ["DAY", "add_payment", "batch", "fund", "payment_books", "posted_bill"]
 
 
 def payment_books(name: str = "Refined Interiors Inc.") -> dict[str, Any]:
@@ -73,3 +73,29 @@ def add_payment(
         )
         row.save()
     return row
+
+
+def fund(books: dict[str, Any], amount: str = "10000.00", bank: Any = None) -> None:
+    """Money in the bank account (an owner's contribution on 1 June), so payments out of it pass
+    the negative-cash guard (F-07)."""
+    from numo9.ledger.models import Account, JournalType
+    from numo9.ledger.services import post_journal
+    from numo9.ledger.validation import JournalSpec, LineSpec
+
+    org = books["org"]
+    with org_context(org):
+        equity = Account.objects.filter(type="equity", system_role="").order_by("code").first()
+        assert equity is not None
+        post_journal(
+            JournalSpec(
+                date=dt.date(2026, 6, 1),
+                type=JournalType.MANUAL,
+                narration="Owner's contribution",
+                lines=[
+                    LineSpec((bank or books["bank"]).gl_account, debit=Decimal(amount)),
+                    LineSpec(equity, credit=Decimal(amount)),
+                ],
+            ),
+            organisation=org,
+            user=books["owner"],
+        )

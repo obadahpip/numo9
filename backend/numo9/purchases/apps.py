@@ -21,6 +21,14 @@ class PurchasesConfig(AppConfig):
         # A cheque keeps the payee it was written to (E-06-T06).
         register_reference("purchases.Cheque", "payee", "keep", _("cheques"))
 
+        from numo9.banking.reconciliation.find import BILL_PAYERS
+
+        from .bill_payments import reconcile_payer
+
+        # Bills paid from the reconcile screen post through the bill payment service (E-06-T02).
+        if reconcile_payer not in BILL_PAYERS:
+            BILL_PAYERS.append(reconcile_payer)
+
         from .recode import register_recode_exclusions
 
         register_recode_exclusions()  # find & recode exclusions (C-07-T03)

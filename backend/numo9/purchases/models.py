@@ -1199,6 +1199,26 @@ class PaymentBatch(AuditedModel, OrgOwnedModel):
     confirmed_at = models.DateTimeField(_("confirmed at"), null=True, blank=True)
     cancelled_at = models.DateTimeField(_("cancelled at"), null=True, blank=True)
     cancel_reason = models.CharField(_("reason for cancelling"), max_length=500, blank=True)
+    clearing_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="clearing_batches",
+        verbose_name=_("clearing account"),
+        help_text=_(
+            "EFT payments credit this clearing account until the bank confirms the file "
+            "(E-06-T02); confirming moves the total to the bank account."
+        ),
+    )
+    clearing_entry = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="cleared_payment_batch",
+        verbose_name=_("clearing journal"),
+    )
 
     class Meta:
         ordering = ("-payment_date", "-pk")
