@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import contextlib
 import datetime as dt
+from collections.abc import Iterable
 from decimal import Decimal
 from typing import Any
 
@@ -35,7 +36,14 @@ from numo9.orgsettings.models import DocType, LockModule
 from numo9.orgsettings.numbering import allocate_number
 from numo9.tenancy.context import org_context
 
-from .models import CreditNote, CreditNoteRefund, CreditNoteStatus, InvoiceStatus
+from .models import (
+    CreditApplication,
+    CreditNote,
+    CreditNoteRefund,
+    CreditNoteStatus,
+    Invoice,
+    InvoiceStatus,
+)
 from .period_checks import assert_postable
 from .posting import InvoiceRefused, preview_lines, store_figures
 
@@ -285,3 +293,109 @@ def refund_credit_note(
         refresh_note_status(locked)
         note.status, note.amount_refunded = locked.status, locked.amount_refunded
         return refund
+
+
+def apply_credit_note(
+    note: CreditNote,
+    plan: Iterable[tuple[Invoice, Decimal]],
+    user: Any = None,
+    *,
+    date: dt.date | None = None,
+) -> list[CreditApplication]:
+    """Use a credit note on one or more invoices (module docstring)."""
+    from .allocations import OPEN_STATUSES, open_balance
+    from .invoice_status import refresh_status
+
+    person = _person(user)
+    wanted = [(invoice, _money(amount)) for invoice, amount in plan]
+    with org_context(note.organisation), transaction.atomic():
+        locked = _usable(note)
+        if not wanted or any(amount <= ZERO for _invoice, amount in wanted):
+            raise _refuse(
+                _("Each amount applied is more than zero."), "sales.credit_note.not_positive"
+            )
+        total = sum((amount for _invoice, amount in wanted), ZERO)
+        left = _money(locked.remaining)
+        if total > left:
+            raise _refuse(
+                _("That applies %(total)s, but %(note)s has only %(left)s left.")
+                % {"total": f"{total:.2f}", "note": str(locked), "left": f"{left:.2f}"},
+                "sales.credit_note.over_credit",
+                total=f"{total:.2f}",
+                left=f"{left:.2f}",
+            )
+        day = date or locked.date
+        if day < locked.date:
+            raise _refuse(
+                _("A credit note can't be applied before its date (%(date)s).")
+                % {"date": locked.date.isoformat()},
+                "sales.credit_note.applied_before_note",
+                date=locked.date.isoformat(),
+            )
+        made: list[CreditApplication] = []
+        for invoice, amount in wanted:
+            row: Invoice = Invoice._base_manager.select_for_update().get(pk=invoice.pk)
+            if (
+                row.organisation_id != locked.organisation_id
+                or row.contact_id != locked.contact_id
+                or row.currency != locked.currency
+                or row.status not in OPEN_STATUSES
+                or row.deleted_at is not None
+            ):
+                raise _refuse(
+                    _(
+                        "%(note)s can be applied only to an open invoice of the same customer, "
+                        "in the same currency: %(invoice)s isn't one."
+                    )
+                    % {"note": str(locked), "invoice": row.number or str(row)},
+                    "sales.credit_note.wrong_invoice",
+                    invoice=row.number or str(row),
+                )
+            owed = open_balance(row)  # the current revision's total − paid − credited
+            if amount > owed:
+                raise _refuse(
+                    _("%(invoice)s has %(owed)s open: %(amount)s is more than it is owed.")
+                    % {"invoice": row.number, "owed": f"{owed:.2f}", "amount": f"{amount:.2f}"},
+                    "sales.credit_note.over_invoice",
+                    invoice=row.number,
+                    owed=f"{owed:.2f}",
+                    amount=f"{amount:.2f}",
+                )
+            application = CreditApplication(
+                organisation=row.organisation,
+                credit_note=locked,
+                invoice=row,
+                amount=amount,
+                date=day,
+                created_by=person,
+            )
+            application.save()
+            refresh_status(row)  # Partially paid / Paid (D-05-T07)
+            made.append(application)
+        locked.amount_applied = _money(locked.amount_applied) + total
+        locked.save(update_fields=["amount_applied", "updated_at"])
+        refresh_note_status(locked)
+        note.status, note.amount_applied = locked.status, locked.amount_applied
+        return made
+
+
+def unapply_credit_note(application: CreditApplication, user: Any = None) -> CreditApplication:
+    """Remove an application: kept with the time it was removed; the invoice owes it again and the
+    credit note has it back."""
+    from .invoice_status import refresh_status
+
+    with org_context(application.organisation), transaction.atomic():
+        row: CreditApplication = CreditApplication._base_manager.select_for_update().get(
+            pk=application.pk
+        )
+        if row.reversed_at is not None:
+            return row
+        locked = CreditNote._base_manager.select_for_update().get(pk=row.credit_note_id)
+        invoice = Invoice._base_manager.select_for_update().get(pk=row.invoice_id)
+        row.reversed_at = timezone.now()
+        row.save(update_fields=["reversed_at"])
+        locked.amount_applied = max(ZERO, _money(locked.amount_applied) - _money(row.amount))
+        locked.save(update_fields=["amount_applied", "updated_at"])
+        refresh_note_status(locked)
+        refresh_status(invoice)
+        return row
