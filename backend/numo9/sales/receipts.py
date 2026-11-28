@@ -1,20 +1,31 @@
-"""Receiving payments, customer credits and refunds (D-05-T04, T06).
+"""Receiving payments, customer credits and refunds (D-05-T03, T04, T06).
 
 ``receive_payment(contact, bank_account, date, amount, user, allocations=None, reference="")``
-— in one transaction: record the ``CustomerPayment``, post it (Dr the bank account / Cr accounts
-receivable for the customer — through the posting engine: the AR and general ledger lock dates
-and closed periods apply), allocate it — the plan given, or **auto-allocate** oldest due first
-when ``allocations`` is ``None`` — and keep what is left as a ``CustomerCredit``: an
-**overpayment** when part of the payment paid invoices, a **prepayment** when none did (D-05-T04).
-The credit is a credit balance of the customer on the AR control account.
+— in one transaction: record the ``CustomerPayment``, allocate it — the plan given, or
+**auto-allocate** oldest due first when ``allocations`` is ``None`` (the D-05-T02 rules: each
+allocation ≤ the open balance of the invoice's current revision, the plan ≤ the payment) — keep
+what is left as a ``CustomerCredit`` (an **overpayment** when part of the payment paid invoices,
+a **prepayment** when none did, D-05-T04) and post it (D-05-T03)::
+
+    Dr the bank account's GL account           amount
+    Cr Accounts receivable (customer)          each allocation, one line per invoice
+    Cr Accounts receivable (customer credit)   what is left, the customer credit leg
+
+so AR for the customer decreases by **exactly the payment** (the invoices' share and the credit
+together). The customer credit is a credit balance of the customer on the AR control account
+(AR control = Σ open current revisions − unapplied credits, D-05-T12), on its own journal line.
+Both lock dates apply (D-05-T03): the **bank** lock date (the money moves in a bank account) and
+the **AR** lock date (the posting engine's module, with the GL lock and closed periods); either
+refuses the payment naming the lock (409 ``lock.violation``) and nothing is written.
 
 ``apply_credit(credit, invoice, amount, user, date=None)`` — use a credit on an invoice later
 (the allocation rules of D-05-T02: ≤ the invoice's open balance and ≤ what the credit has left).
 
 ``refund_credit(credit, bank_account, date, amount, user, reference="")`` — pay a credit back to
-the customer (D-06-T06 has the credit note's refund): posts Dr accounts receivable (the
+the customer (D-06-T05 has the credit note's refund): posts Dr accounts receivable (the
 customer's credit) / Cr the bank account and records the ``CustomerCreditRefund``; the amount
-can't be more than the credit has left (``sales.credit.over_refund``).
+can't be more than the credit has left (``sales.credit.over_refund``); the bank and AR lock
+dates apply as for a payment.
 """
 
 from __future__ import annotations
@@ -30,10 +41,12 @@ from numo9.ledger.models import Account, JournalType, LedgerError, SystemRole
 from numo9.ledger.renumber import acting_as
 from numo9.ledger.services import post_journal
 from numo9.ledger.validation import JournalSpec, LineSpec
+from numo9.orgsettings.locks import assert_not_locked
 from numo9.orgsettings.models import LockModule
 from numo9.tenancy.context import org_context
 
 from .allocations import CENT, ZERO, Plan, allocate, auto_allocate
+from .current import current_number
 from .models import (
     CreditSource,
     CustomerCredit,
@@ -65,6 +78,35 @@ def _ar() -> Account:
     return found
 
 
+def payment_lines(
+    payment: CustomerPayment, made: list[PaymentAllocation], left: Decimal
+) -> list[LineSpec]:
+    """The payment's journal lines (module docstring): Dr bank / Cr AR per allocation / Cr AR
+    for the customer credit."""
+    ar = _ar()
+    lines = [LineSpec(payment.bank_account.gl_account, debit=Decimal(payment.amount))]
+    for allocation in made:
+        number = current_number(allocation.invoice)
+        lines.append(
+            LineSpec(
+                ar,
+                credit=Decimal(allocation.amount),
+                contact=payment.contact,
+                description=_("Invoice %(number)s") % {"number": number},
+            )
+        )
+    if left > ZERO:
+        lines.append(
+            LineSpec(
+                ar,
+                credit=left,
+                contact=payment.contact,
+                description=_("Customer credit"),
+            )
+        )
+    return lines
+
+
 def receive_payment(
     contact: Any,
     bank_account: Any,
@@ -84,6 +126,9 @@ def receive_payment(
         )
     organisation = contact.organisation
     with org_context(organisation), transaction.atomic(), acting_as(person):
+        # D-05-T03: the money moves in a bank account — its lock date applies as well as the AR
+        # lock the posting engine checks (``module=AR`` below, with the GL lock).
+        assert_not_locked(organisation, LockModule.BANK, date, person)
         payment = CustomerPayment(
             organisation=organisation,
             contact=contact,
@@ -95,27 +140,23 @@ def receive_payment(
             created_by=person,
         )
         payment.save()
-        entry = post_journal(
+        plan = auto_allocate(contact, value) if allocations is None else allocations
+        made = allocate(payment, plan, person, date=date) if plan else []
+        left = payment.unallocated
+        payment.journal_entry = post_journal(
             JournalSpec(
                 date=date,
                 type=JournalType.PAYMENT,
                 narration=_("Payment from %(contact)s") % {"contact": contact.display_name},
                 source_type=PAYMENT_SOURCE,
                 source_id=str(payment.public_id),
-                lines=[
-                    LineSpec(bank_account.gl_account, debit=value),
-                    LineSpec(_ar(), credit=value, contact=contact),
-                ],
+                lines=payment_lines(payment, made, left),
             ),
             organisation=organisation,
             user=person,
             module=LockModule.AR,
         )
-        payment.journal_entry = entry
         payment.save(update_fields=["journal_entry"])
-        plan = auto_allocate(contact, value) if allocations is None else allocations
-        made = allocate(payment, plan, person, date=date) if plan else []
-        left = payment.unallocated
         if left > ZERO:
             CustomerCredit(
                 organisation=organisation,
@@ -155,6 +196,7 @@ def refund_credit(
     person = _person(user)
     value = Decimal(amount).quantize(CENT)
     with org_context(credit.organisation), transaction.atomic(), acting_as(person):
+        assert_not_locked(credit.organisation, LockModule.BANK, date, person)
         locked = CustomerCredit._base_manager.select_for_update().get(pk=credit.pk)
         left = locked.remaining
         if value <= ZERO or value > left:

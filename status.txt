@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 898   Remaining: 1889   Progress: 32.22%
+TOTAL ATOMIC TASKS: 2787   Completed: 899   Remaining: 1888   Progress: 32.26%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1187,7 +1187,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ F-07-T12 — i18n, audit, docs "Why Numo9 stops negative cash"
 
 [D-05]
-❌ D-05-T03 — Posting: Dr bank / Cr AR / Cr customer credit; lock checks
+✅ D-05-T03 — Posting: Dr bank / Cr AR / Cr customer credit; lock checks
 ❌ D-05-T12 — Data validation: AR control = Σ open current revisions − credits on fixtures
 
 [D-06]
