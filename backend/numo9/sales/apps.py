@@ -50,6 +50,7 @@ class SalesConfig(AppConfig):
         # The payments received API (D-05-T08).
         SWEEP_FACTORIES["sales.CustomerPayment"] = _sweep_payment
         SWEEP_FACTORIES["sales.CustomerCredit"] = _sweep_credit
+        SWEEP_FACTORIES["sales.CreditNote"] = _sweep_credit_note  # the credit notes API (D-06-T08)
 
 
 def _sweep_customer(organisation: Any) -> Any:
@@ -102,6 +103,23 @@ def _sweep_invoice(organisation: Any) -> Any:
         )
         invoice.save()
         return invoice
+
+
+def _sweep_credit_note(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import CreditNote
+
+    with org_context(organisation):
+        note = CreditNote(
+            organisation=organisation,
+            contact=_sweep_customer(organisation),
+            date=dt.date(2026, 6, 15),
+        )
+        note.save()
+        return note
 
 
 def _sweep_quote(organisation: Any) -> Any:

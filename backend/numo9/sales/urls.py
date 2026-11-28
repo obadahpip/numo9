@@ -1,10 +1,19 @@
 """Sales routes, under /api/v1/: invoices CRUD and actions (D-03a-T11), email (D-03a-T12),
 revisions (D-03b-T16); quotes CRUD and actions, and the public quote link's endpoints (D-02-T11);
-recurring invoices (D-04-T07); payments received and customer credits (D-05-T08)."""
+recurring invoices (D-04-T07); payments received and customer credits (D-05-T08); credit notes
+(D-06-T08)."""
 
 from django.urls import path
 
-from . import api, invoices_api, payments_api, quotes_api, recurring_api, revisions_api
+from . import (
+    api,
+    credit_notes_api,
+    invoices_api,
+    payments_api,
+    quotes_api,
+    recurring_api,
+    revisions_api,
+)
 
 ORG = "o/<uuid:org>/"
 INVOICE = f"{ORG}invoices/<uuid:public_id>"
@@ -13,6 +22,7 @@ PUBLIC_QUOTE = "q/<str:token>"
 RECURRING = f"{ORG}recurring-invoices/<uuid:public_id>"
 PAYMENT = f"{ORG}payments-received/<uuid:public_id>"
 CREDIT = f"{ORG}credits/<uuid:public_id>"
+CREDIT_NOTE = f"{ORG}credit-notes/<uuid:public_id>"
 
 urlpatterns = [
     path(f"{ORG}invoices", invoices_api.InvoiceListView.as_view(), name="invoices"),
@@ -82,6 +92,43 @@ urlpatterns = [
         f"{RECURRING}/history",
         recurring_api.RecurringInvoiceHistoryView.as_view(),
         name="recurring-invoice-history",
+    ),
+    path(f"{ORG}credit-notes", credit_notes_api.CreditNoteListView.as_view(), name="credit-notes"),
+    path(
+        f"{ORG}credit-notes/from-invoice",
+        credit_notes_api.CreditNoteFromInvoiceView.as_view(),
+        name="credit-notes-from-invoice",
+    ),
+    path(CREDIT_NOTE, credit_notes_api.CreditNoteDetailView.as_view(), name="credit-note"),
+    path(
+        f"{CREDIT_NOTE}/preview",
+        credit_notes_api.CreditNotePreviewView.as_view(),
+        name="credit-note-preview",
+    ),
+    path(
+        f"{CREDIT_NOTE}/approve",
+        credit_notes_api.CreditNoteApproveView.as_view(),
+        name="credit-note-approve",
+    ),
+    path(
+        f"{CREDIT_NOTE}/invoices",
+        credit_notes_api.CreditNoteInvoicesView.as_view(),
+        name="credit-note-invoices",
+    ),
+    path(
+        f"{CREDIT_NOTE}/apply",
+        credit_notes_api.CreditNoteApplyView.as_view(),
+        name="credit-note-apply",
+    ),
+    path(
+        f"{CREDIT_NOTE}/refund",
+        credit_notes_api.CreditNoteRefundView.as_view(),
+        name="credit-note-refund",
+    ),
+    path(
+        f"{CREDIT_NOTE}/pdf",
+        credit_notes_api.CreditNotePdfView.as_view(),
+        name="credit-note-pdf",
     ),
     path("invoice-view/<str:token>", api.InvoiceViewLinkView.as_view(), name="invoice-view"),
     path(f"{ORG}quotes", quotes_api.QuoteListView.as_view(), name="quotes"),
