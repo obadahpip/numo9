@@ -4,7 +4,7 @@
  * confirm), cheque batches (issue cheques) — and `/cheques…`, the cheque register (void,
  * reprint, print, mark cleared, positive pay).
  */
-import { apiRequest, type ApiResult } from "@/auth/client";
+import { apiRequest, formCsrfToken, type ApiResult } from "@/auth/client";
 
 import type { Refusal } from "../api";
 
@@ -164,6 +164,26 @@ export const paymentsApi = {
       ...(clearedOn ? { cleared_on: clearedOn } : {}),
     }),
   markStale: (org: string, id: string) => act<ChequeRow>(`${cheque(org, id)}/stale`),
+  /** The print run's PDF (issued cheques become Printed), or the refusal's text. */
+  print: async (org: string, ids: string[]): Promise<Blob | string> => {
+    try {
+      const response = await fetch(`${cheques(org)}/print`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          Accept: "application/pdf, application/json",
+          "Content-Type": "application/json",
+          "X-CSRFToken": await formCsrfToken(),
+        },
+        body: JSON.stringify({ cheques: ids }),
+      });
+      if (response.ok) return await response.blob();
+      const body = (await response.json().catch(() => ({}))) as Refusal;
+      return body.detail ?? "";
+    } catch {
+      return "";
+    }
+  },
   positivePayUrl: (org: string, query: Record<string, string>) =>
     `${cheques(org)}/positive-pay${search(query)}`,
 };

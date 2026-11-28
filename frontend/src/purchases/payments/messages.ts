@@ -295,4 +295,138 @@ export const pbm = defineMessages({
     defaultMessage: "Cheque {number}",
     description: "The cheque that pays a bill",
   },
+  registerTitle: {
+    id: "purchases.payments.registerTitle",
+    defaultMessage: "Cheque register",
+    description: "Heading of the cheque register",
+  },
+  registerFailed: {
+    id: "purchases.payments.registerFailed",
+    defaultMessage: "The cheque register couldn't be loaded.",
+    description: "Error state",
+  },
+  noCheques: {
+    id: "purchases.payments.noCheques",
+    defaultMessage: "No cheques here.",
+    description: "Empty register",
+  },
+  statusFilter: {
+    id: "purchases.payments.statusFilter",
+    defaultMessage: "Cheque status",
+    description: "Name of the register's status chips",
+  },
+  allCheques: {
+    id: "purchases.payments.allCheques",
+    defaultMessage: "All",
+    description: "Status chip: every cheque",
+  },
+  chequeStatus: {
+    id: "purchases.payments.chequeStatus",
+    defaultMessage:
+      "{status, select, issued {Issued} printed {Printed} cleared {Cleared} stale {Stale-dated} other {Void}}",
+    description: "Cheque status chip",
+  },
+  statusChip: {
+    id: "purchases.payments.statusChip",
+    defaultMessage:
+      "{status, select, issued {Issued} printed {Printed} cleared {Cleared} stale {Stale-dated} other {Void}} ({count})",
+    description: "Register status chip with its count",
+  },
+  select: { id: "purchases.payments.select", defaultMessage: "Select", description: "Column" },
+  selectCheque: {
+    id: "purchases.payments.selectCheque",
+    defaultMessage: "Select cheque {number}",
+    description: "Row checkbox",
+  },
+  chequeColumn: {
+    id: "purchases.payments.chequeColumn",
+    defaultMessage: "Cheque",
+    description: "Column: cheque number",
+  },
+  dateColumn: {
+    id: "purchases.payments.dateColumn",
+    defaultMessage: "Date",
+    description: "Column",
+  },
+  payee: { id: "purchases.payments.payee", defaultMessage: "Payee", description: "Column" },
+  amount: { id: "purchases.payments.amount", defaultMessage: "Amount", description: "Column" },
+  actions: { id: "purchases.payments.actions", defaultMessage: "Actions", description: "Column" },
+  preview: {
+    id: "purchases.payments.preview",
+    defaultMessage: "Preview",
+    description: "Button: the cheque's print preview",
+  },
+  previewTitle: {
+    id: "purchases.payments.previewTitle",
+    defaultMessage: "Cheque {number}",
+    description: "Title of the print preview",
+  },
+  previewBody: {
+    id: "purchases.payments.previewBody",
+    defaultMessage:
+      "Letter, cheque on top with two vouchers, at 100 %. Print at actual size on cheque stock.",
+    description: "Print preview hint",
+  },
+  print: { id: "purchases.payments.print", defaultMessage: "Print", description: "Button" },
+  printSelected: {
+    id: "purchases.payments.printSelected",
+    defaultMessage: "Print {count, plural, =0 {cheques} one {# cheque} other {# cheques}}",
+    description: "Button: print the selected cheques",
+  },
+  printedDone: {
+    id: "purchases.payments.printedDone",
+    defaultMessage: "{count, plural, one {# cheque} other {# cheques}} sent to print.",
+    description: "Notice",
+  },
+  markCleared: {
+    id: "purchases.payments.markCleared",
+    defaultMessage: "Mark {count, plural, =0 {cheques} one {# cheque} other {# cheques}} cleared",
+    description: "Button: bulk mark cleared",
+  },
+  clearedDone: {
+    id: "purchases.payments.clearedDone",
+    defaultMessage: "{count, plural, one {# cheque} other {# cheques}} marked cleared.",
+    description: "Notice",
+  },
+  reprint: {
+    id: "purchases.payments.reprint",
+    defaultMessage: "Reprint",
+    description: "Button: reprint a misfed cheque under the next number",
+  },
+  reprinted: {
+    id: "purchases.payments.reprinted",
+    defaultMessage: "Cheque {old} is void; reprinted as {number}.",
+    description: "Notice",
+  },
+  voidButton: {
+    id: "purchases.payments.voidButton",
+    defaultMessage: "Void",
+    description: "Button",
+  },
+  voidTitle: {
+    id: "purchases.payments.voidTitle",
+    defaultMessage: "Void cheque {number}?",
+    description: "Dialog title",
+  },
+  voidBody: {
+    id: "purchases.payments.voidBody",
+    defaultMessage:
+      "The payments on this cheque are reversed and the bills owe again. This can't be undone.",
+    description: "Dialog body",
+  },
+  voidConfirm: {
+    id: "purchases.payments.voidConfirm",
+    defaultMessage: "Void cheque {number}",
+    description: "Dialog button",
+  },
+  reasonRequired: {
+    id: "purchases.payments.reasonRequired",
+    defaultMessage: "Say why the cheque is voided.",
+    description: "Void dialog error",
+  },
+  voided: {
+    id: "purchases.payments.voided",
+    defaultMessage: "Cheque {number} is void.",
+    description: "Notice",
+  },
 });
