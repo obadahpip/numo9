@@ -103,10 +103,8 @@ def test_fixture_ranks_90_percent_of_correct_matches_first(made: dict[str, Any])
         found = suggest(stmt)
         assert 1 <= len(found) <= 3
         top = found[0]
-        if top.ledger is not None:
-            key = top.ledger.ref
-        else:
-            key = f"invoice:{top.invoice.public_id}"
+        invoice_key = f"invoice:{top.invoice.public_id}" if top.invoice else ""
+        key = top.ledger.ref if top.ledger is not None else invoice_key
         first_right += key == wanted
         assert [s.score for s in found] == sorted((s.score for s in found), reverse=True)
         assert all(0 < s.score <= 100 for s in found)

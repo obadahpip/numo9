@@ -4,9 +4,13 @@ customers and helpers to post spend / receive money and to write statement lines
 
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
+from collections.abc import Iterator
 from decimal import Decimal
 from typing import Any
+
+import pytest
 
 from numo9.banking.models import BankAccount, BankTransaction, CashControlPolicy, StatementLine
 from numo9.banking.services import create_bank_account
@@ -18,7 +22,17 @@ from tests.journal_helpers import people
 from tests.ledger_helpers import account
 from tests.sales_helpers import sales_books
 
-__all__ = ["DAY", "bank_line", "books", "invoice", "line", "money", "statement_line"]
+__all__ = [
+    "DAY",
+    "bank_line",
+    "books",
+    "invoice",
+    "ledger_ref",
+    "line",
+    "money",
+    "refused",
+    "statement_line",
+]
 
 DAY = dt.date(2026, 6, 15)
 
@@ -92,3 +106,21 @@ def invoice(made: dict[str, Any], price: str, due: dt.date = DAY, **fields: Any)
         drafted.due_date = due
         drafted.save(update_fields=["due_date"])
     return approve(drafted, made["owner"])
+
+
+def ledger_ref(made: dict[str, Any], txn: Any, bank: BankAccount | None = None) -> str:
+    """``"<journal id>:<line no>"`` of the transaction's (payment's, transfer's) bank line."""
+    found = bank_line(txn.journal_entry, bank or made["bank"])
+    return f"{txn.journal_entry.public_id}:{found.line_no}"
+
+
+@contextlib.contextmanager
+def refused(code: str, status: int | None = None) -> Iterator[None]:
+    """Expect a ``ReconcileError`` with this code (and HTTP status)."""
+    from numo9.banking.reconciliation.errors import ReconcileError
+
+    with pytest.raises(ReconcileError) as info:
+        yield
+    assert info.value.code == code, info.value
+    if status is not None:
+        assert info.value.status == status
