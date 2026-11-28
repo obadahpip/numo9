@@ -395,3 +395,59 @@ def confirm_batch(batch: PaymentBatch, user: Any = None) -> PaymentBatch:
         )
         batch.status = locked.status
         return locked
+
+
+def void_payment(
+    payment: BillPayment, user: Any = None, *, reason: str, date: dt.date | None = None
+) -> BillPayment:
+    """Void a payment (E-06-T08): a posted payment's journal is reversed (C-02 ``reverse``, on
+    ``date`` — the payment's own date by default — through the AP lock date and closed periods)
+    and what it settled goes back on the bill (Paid → Partially paid / Awaiting payment); a
+    pending one is just voided. A reason is required; audited. The batch total follows."""
+    from numo9.ledger.services import reverse
+
+    person = _person(user)
+    why = " ".join((reason or "").split())
+    if not why:
+        raise _refuse(_("Say why the payment is voided."), "purchases.payment.reason_required")
+    with org_context(payment.organisation), transaction.atomic(), acting_as(person):
+        locked = BillPayment._base_manager.select_for_update().get(pk=payment.pk)
+        if locked.status == BillPaymentStatus.VOID:
+            raise _refuse(_("This payment is already void."), "purchases.payment.already_void")
+        previous = locked.status
+        if locked.status == BillPaymentStatus.POSTED:
+            assert locked.journal_entry is not None  # noqa: S101 — posted payments have one
+            day = date or locked.date
+            assert_not_locked(locked.organisation, LockModule.BANK, day, person)
+            locked.void_entry = reverse(
+                locked.journal_entry,
+                date=day,
+                narration=_("Void of payment to %(contact)s — %(reason)s")
+                % {"contact": locked.contact.display_name, "reason": why[:200]},
+                user=person,
+                module=LockModule.AP,
+            )
+            bill = Bill._base_manager.select_for_update().get(pk=locked.bill_id)
+            bill.amount_paid = max(_money(bill.amount_paid) - _money(locked.settled), ZERO)
+            bill.status = bill_status(bill)  # a paid bill reopens
+            bill.version += 1
+            bill.save(update_fields=["amount_paid", "status", "version", "updated_at"])
+        locked.status = BillPaymentStatus.VOID
+        locked.voided_at = timezone.now()
+        locked.void_reason = why[:500]
+        locked.save(
+            update_fields=["status", "void_entry", "voided_at", "void_reason", "updated_at"]
+        )
+        if locked.batch_id is not None:
+            batch = PaymentBatch._base_manager.select_for_update().get(pk=locked.batch_id)
+            batch.recalculate()
+            batch.save(update_fields=["total", "updated_at"])
+        audit.record(
+            "purchases.bill_payment.voided",
+            obj=locked,
+            changes={"status": [previous, BillPaymentStatus.VOID]},
+            meta={"bill": str(locked.bill), "amount": f"{locked.amount:.2f}", "reason": why},
+            actor=person,
+        )
+        payment.status, payment.void_entry = locked.status, locked.void_entry
+        return locked
