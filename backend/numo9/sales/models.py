@@ -1125,6 +1125,8 @@ class CustomerPayment(AuditedModel, OrgOwnedModel):
 class CreditSource(models.TextChoices):
     OVERPAYMENT = "overpayment", _("Overpayment")
     PREPAYMENT = "prepayment", _("Prepayment")
+    #: What a payment had paid on an invoice above its revised total (D-03b-T09).
+    REVISION = "revision", _("Revised invoice")
 
 
 class CustomerCredit(AuditedModel, OrgOwnedModel):
@@ -1142,6 +1144,14 @@ class CustomerCredit(AuditedModel, OrgOwnedModel):
         blank=True,
         related_name="credits",
         verbose_name=_("payment"),
+    )
+    revision = models.ForeignKey(
+        InvoiceRevision,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="credits",
+        verbose_name=_("invoice revision"),
     )
     date = models.DateField(_("date"))
     amount = _money(_("amount"))

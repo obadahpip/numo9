@@ -101,9 +101,12 @@ def auto_allocate(contact: Any, amount: Decimal) -> Plan:
 
 
 def available(source: CustomerPayment | CustomerCredit) -> Decimal:
-    """What the payment hasn't allocated / what the credit has left."""
+    """What the payment hasn't allocated / what the credit has left. A payment's part held as a
+    customer credit (an overpayment, a prepayment, an excess released by a revision) is used
+    through that credit, never twice through the payment."""
     if isinstance(source, CustomerPayment):
-        return _money(source.unallocated)
+        held = source.credits.aggregate(total=Sum("amount"))["total"]
+        return max(ZERO, _money(source.unallocated) - _money(held))
     return _money(source.remaining)
 
 
