@@ -190,4 +190,109 @@ export const pbm = defineMessages({
     defaultMessage: "Add a bank account to pay bills from.",
     description: "Builder: no bank account",
   },
+  batchFailed: {
+    id: "purchases.payments.batchFailed",
+    defaultMessage: "This payment batch couldn't be loaded.",
+    description: "Error state of a batch",
+  },
+  batchTitle: {
+    id: "purchases.payments.batchTitle",
+    defaultMessage:
+      "{method, select, eft {EFT batch} cheque {Cheque batch} other {Bank payment batch}} of {date}",
+    description: "Heading of a payment batch (method and payment date)",
+  },
+  totalsDiscountLabel: {
+    id: "purchases.payments.totalsDiscountLabel",
+    defaultMessage: "Early-payment discounts",
+    description: "Batch summary",
+  },
+  fileTitle: {
+    id: "purchases.payments.fileTitle",
+    defaultMessage: "EFT file (CPA 005)",
+    description: "Heading of the batch's EFT file panel",
+  },
+  fileNumber: {
+    id: "purchases.payments.fileNumber",
+    defaultMessage: "File creation number {number}",
+    description: "EFT file panel",
+  },
+  checksum: {
+    id: "purchases.payments.checksum",
+    defaultMessage: "SHA-256 checksum: {sha256}",
+    description: "EFT file panel: the file's checksum, to compare with the bank's upload page",
+  },
+  download: {
+    id: "purchases.payments.download",
+    defaultMessage: "Download {name}",
+    description: "Link that downloads the EFT file",
+  },
+  uploadHint: {
+    id: "purchases.payments.uploadHint",
+    defaultMessage: "Upload the file in your bank's business banking, then mark the batch as sent.",
+    description: "EFT file panel",
+  },
+  step: {
+    id: "purchases.payments.step",
+    defaultMessage:
+      "{step, select, generate {Generate EFT file} markSent {Mark as sent} confirm {Confirm with the bank} issueCheques {Issue cheques} other {Post payments}}",
+    description: "Button: the batch's next step",
+  },
+  done: {
+    id: "purchases.payments.done",
+    defaultMessage:
+      "{step, select, generate {EFT file ready.} markSent {Marked as sent.} confirm {Confirmed.} issueCheques {Cheques issued.} cancel {Batch cancelled.} other {Payments posted.}}",
+    description: "Notice after a batch step",
+  },
+  printCheques: {
+    id: "purchases.payments.printCheques",
+    defaultMessage: "Preview and print cheques",
+    description: "Link from a cheque batch to its cheques in the register",
+  },
+  cancelBatch: {
+    id: "purchases.payments.cancelBatch",
+    defaultMessage: "Cancel batch",
+    description: "Button",
+  },
+  cancelTitle: {
+    id: "purchases.payments.cancelTitle",
+    defaultMessage: "Cancel this batch?",
+    description: "Dialog title",
+  },
+  cancelBody: {
+    id: "purchases.payments.cancelBody",
+    defaultMessage:
+      "Its payments are voided — posted ones are reversed and the bills owe again — and its cheques are voided.",
+    description: "Dialog body",
+  },
+  close: { id: "purchases.payments.close", defaultMessage: "Close", description: "Button" },
+  reason: {
+    id: "purchases.payments.reason",
+    defaultMessage: "Reason (required)",
+    description: "Field of the cancel and void dialogs",
+  },
+  paymentsCaption: {
+    id: "purchases.payments.paymentsCaption",
+    defaultMessage: "{count, plural, one {# payment} other {# payments}}",
+    description: "Caption of the batch's payments table",
+  },
+  paymentStatus: {
+    id: "purchases.payments.paymentStatus",
+    defaultMessage: "Status",
+    description: "Column: payment status",
+  },
+  paymentState: {
+    id: "purchases.payments.paymentState",
+    defaultMessage: "{status, select, pending {Not posted} posted {Posted} other {Void}}",
+    description: "Status of one bill payment",
+  },
+  discountColumn: {
+    id: "purchases.payments.discountColumn",
+    defaultMessage: "Discount",
+    description: "Column: early-payment discount taken",
+  },
+  chequeNumber: {
+    id: "purchases.payments.chequeNumber",
+    defaultMessage: "Cheque {number}",
+    description: "The cheque that pays a bill",
+  },
 });
