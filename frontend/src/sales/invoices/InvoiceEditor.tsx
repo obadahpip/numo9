@@ -124,6 +124,8 @@ export interface InvoiceActionContext {
   values: () => InvoiceInput;
   /** Revision mode (D-03b-T18): a posted invoice open for editing. */
   revising: boolean;
+  /** Load the invoice as saved now and show it (after a conflict, D-03b-T22). */
+  reload: (notice?: string) => Promise<Invoice | null>;
 }
 
 export interface InvoiceEditorProps {
@@ -349,6 +351,13 @@ export function InvoiceEditor({
     ready: Boolean(customer),
     values: body,
     revising,
+    reload: async (message = "") => {
+      if (!invoice) return null;
+      const result = await invoicesApi.get(org, invoice.id);
+      if (result.status !== 200 || !result.body.id) return null;
+      show(result.body, message);
+      return result.body;
+    },
   };
 
   return (

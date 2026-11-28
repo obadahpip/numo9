@@ -94,7 +94,7 @@ export function InvoiceScreen({
       )}
       actions={(context) =>
         revision.revising ? (
-          <RevisionActions org={org} context={context} mode={revision} />
+          <RevisionActions org={org} context={context} mode={revision} diff={diff} />
         ) : (
           <>
             <InvoiceActionBar

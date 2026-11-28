@@ -332,4 +332,101 @@ export const rm = defineMessages({
     defaultMessage: "The changes couldn't be loaded.",
     description: "Error",
   },
+  conflictTitle: {
+    id: "sales.revision.conflictTitle",
+    defaultMessage: "Someone else saved this invoice",
+    description: "Conflict dialog title (409)",
+  },
+  conflictBody: {
+    id: "sales.revision.conflictBody",
+    defaultMessage: "{name} saved revision {number} {when} — reload to continue.",
+    description: "Conflict dialog: who saved what, when",
+  },
+  conflictUnknown: {
+    id: "sales.revision.conflictUnknown",
+    defaultMessage: "Someone else saved this invoice since you opened it — reload to continue.",
+    description: "Conflict dialog when the newest revision can't be read",
+  },
+  someone: {
+    id: "sales.revision.someone",
+    defaultMessage: "Someone",
+    description: "Unnamed person",
+  },
+  conflictWhen: {
+    id: "sales.revision.conflictWhen",
+    defaultMessage: "{minutes, plural, =0 {just now} one {# minute ago} other {# minutes ago}}",
+    description: "How long ago the other revision was saved",
+  },
+  conflictKeep: {
+    id: "sales.revision.conflictKeep",
+    defaultMessage:
+      "Your changes aren't saved yet and aren't lost: copy them before you reload, then apply them to the new version.",
+    description: "Conflict dialog: own input",
+  },
+  yourChanges: {
+    id: "sales.revision.yourChanges",
+    defaultMessage: "Your changes (not saved)",
+    description: "Label of the read-only text of own input",
+  },
+  copy: {
+    id: "sales.revision.copy",
+    defaultMessage: "Copy my changes",
+    description: "Button: own input to the clipboard",
+  },
+  copied: {
+    id: "sales.revision.copied",
+    defaultMessage: "Your changes are on the clipboard.",
+    description: "Copy done",
+  },
+  copyFailed: {
+    id: "sales.revision.copyFailed",
+    defaultMessage: "The clipboard isn't available: select the text above and copy it.",
+    description: "Copy failed",
+  },
+  viewTheirs: {
+    id: "sales.revision.viewTheirs",
+    defaultMessage: "View their changes",
+    description: "Button: the diff of the other person's revision",
+  },
+  hideTheirs: {
+    id: "sales.revision.hideTheirs",
+    defaultMessage: "Hide their changes",
+    description: "Button",
+  },
+  reload: {
+    id: "sales.revision.reload",
+    defaultMessage: "Reload",
+    description: "Button: load the invoice as saved now",
+  },
+  reloaded: {
+    id: "sales.revision.reloaded",
+    defaultMessage:
+      "Reloaded {number}. You're still revising it: apply your changes again and save.",
+    description: "Notice after reload",
+  },
+  textTitle: {
+    id: "sales.revision.textTitle",
+    defaultMessage: "My revision of invoice {number} (not saved)",
+    description: "First line of the copied text",
+  },
+  textReason: {
+    id: "sales.revision.textReason",
+    defaultMessage: "Reason: {reason}",
+    description: "Copied text line",
+  },
+  textField: {
+    id: "sales.revision.textField",
+    defaultMessage: "{label}: {value}",
+    description: "Copied text line",
+  },
+  textLine: {
+    id: "sales.revision.textLine",
+    defaultMessage: "Line {n}: {description} — {quantity} × {price}{discount}",
+    description: "Copied text line of a line item",
+  },
+  textDiscount: {
+    id: "sales.revision.textDiscount",
+    defaultMessage: ", discount {value}",
+    description: "Copied text: a line discount",
+  },
 });

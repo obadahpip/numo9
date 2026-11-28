@@ -97,9 +97,15 @@ export interface RevisionState {
   refuse?: { status: number; json: Record<string, unknown> };
 }
 
-export async function mockRevisions(page: Page, initial = posted()) {
+/** `shared`: one server for two browser contexts (two editors of the same invoice). */
+export async function mockRevisions(page: Page, initial = posted(), shared?: RevisionState) {
   const editor = await mockInvoiceEditor(page, initial);
-  const state: RevisionState = { invoice: initial, rows: [revisionRow()], saves: [], previews: 0 };
+  const state: RevisionState = shared ?? {
+    invoice: initial,
+    rows: [revisionRow()],
+    saves: [],
+    previews: 0,
+  };
   await page.route(`**/api/v1/o/${ORG}/invoices/${INVOICE}`, (r) =>
     r.fulfill({ json: state.invoice, headers: { ETag: `"v${String(state.invoice.version)}"` } }),
   );
@@ -115,6 +121,18 @@ export async function mockRevisions(page: Page, initial = posted()) {
           version: state.invoice.version,
           current: state.invoice.revision,
           revisions: [...state.rows].reverse(),
+        },
+      });
+    }
+    // The version the editor opened (If-Match) is stale: someone else saved first.
+    const opened = r.request().headers()["if-match"];
+    if (opened && opened !== `"v${String(state.invoice.version)}"`) {
+      return r.fulfill({
+        status: 409,
+        json: {
+          code: "sales.revision.conflict",
+          detail: "Someone else revised 101 since you opened it: reload it to see their changes.",
+          version: state.invoice.version,
         },
       });
     }

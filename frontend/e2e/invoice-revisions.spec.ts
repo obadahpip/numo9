@@ -133,3 +133,40 @@ test("the diff of 101 vs 101-1 highlights the changed line, accessibly (T21)", a
   await expect(dialog.locator("[data-diff-lines]")).toBeVisible();
   await expectAccessible(page);
 });
+
+test("a second editor gets the conflict dialog and keeps their input (T22, two contexts)", async ({
+  browser,
+}) => {
+  const first = await (await browser.newContext()).newPage();
+  const second = await (await browser.newContext()).newPage();
+  const state = await mockRevisions(first);
+  await mockRevisions(second, posted(), state);
+  for (const page of [first, second]) {
+    await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}`);
+    await page.getByRole("button", { name: "Edit" }).click();
+  }
+
+  await first.getByRole("button", { name: "Price correction" }).click();
+  await first.getByRole("button", { name: "Save revision" }).click();
+  await first.getByRole("button", { name: "Save revision 101-1" }).click();
+  await expect(first.getByText(/Revision 101-1 saved/)).toBeVisible();
+
+  await second.getByRole("textbox", { name: "Reference" }).fill("PO-900");
+  await second.getByRole("button", { name: "Other" }).click();
+  await second.getByRole("textbox", { name: "Reason for the revision" }).fill("New PO number");
+  await second.getByRole("button", { name: "Save revision" }).click();
+  const dialog = second.getByRole("dialog", { name: "Someone else saved this invoice" });
+  await expect(dialog).toContainText("saved revision 101-1");
+  const mine = dialog.getByRole("textbox", { name: "Your changes (not saved)" });
+  await expect(mine).toHaveValue(/Reason: New PO number/);
+  await expect(mine).toHaveValue(/Reference: PO-900/);
+  await expect(dialog.getByRole("button", { name: "Copy my changes" })).toBeFocused();
+  await expectAccessible(second);
+
+  await dialog.getByRole("button", { name: "Reload" }).click();
+  await expect(second.getByRole("heading", { name: "Invoice 101-1" })).toBeVisible();
+  await expect(second.getByRole("textbox", { name: "Reason for the revision" })).toHaveValue(
+    "New PO number",
+  );
+  expect(state.saves).toHaveLength(1); // the stale save wrote nothing
+});

@@ -8,10 +8,11 @@
  * puts the invoice back as it was. A revision dated in a filed GST/HST period is refused naming
  * the period; the late-adjustment choice then appears (the tax difference goes on the next open
  * return, D-03b-T11). Save revision first asks the server what saving would post and shows it
- * for confirmation (D-03b-T19, `RevisionConfirmDialog`); only Confirm saves.
+ * for confirmation (D-03b-T19, `RevisionConfirmDialog`); only Confirm saves. Someone else saved
+ * first (409) → the conflict dialog (D-03b-T22, `RevisionConflictDialog`): the input is kept.
  */
 import { Button, Checkbox, cn } from "@numo9/ui";
-import { useCallback, useId, useMemo, useState } from "react";
+import { useCallback, useId, useMemo, useState, type ReactNode } from "react";
 
 import { useFormatMessage } from "@/i18n";
 
@@ -20,6 +21,7 @@ import type { InvoiceActionContext } from "../InvoiceEditor";
 import { nextRevisionNumber, revisionsApi, type RevisionInput, type RevisionPreview } from "./api";
 import { rm } from "./messages";
 import { RevisionConfirmDialog } from "./RevisionConfirmDialog";
+import { RevisionConflictDialog } from "./RevisionConflictDialog";
 
 export type ReasonKind = "price" | "quantity" | "tax" | "other";
 
@@ -210,15 +212,19 @@ export interface RevisionActionsProps {
   org: string;
   context: InvoiceActionContext;
   mode: RevisionModeState;
+  /** The diff of a revision (the conflict dialog's "View their changes"). */
+  diff?: (revision: number, against: number) => ReactNode;
 }
 
 /** Save revision · Cancel revision (the action bar while revising). */
-export function RevisionActions({ org, context, mode }: Readonly<RevisionActionsProps>) {
+export function RevisionActions({ org, context, mode, diff }: Readonly<RevisionActionsProps>) {
   const fm = useFormatMessage();
   const { invoice, busy } = context;
   const [checking, setChecking] = useState(false);
   const [preview, setPreview] = useState<RevisionPreview | null>(null);
   const [body, setBody] = useState<RevisionInput | null>(null);
+  /** The input a 409 refused (never dropped: the conflict dialog shows and copies it). */
+  const [conflict, setConflict] = useState<RevisionInput | null>(null);
   if (!invoice) return null;
 
   /** The reason is there; otherwise the field says so and takes the focus. */
@@ -229,7 +235,12 @@ export function RevisionActions({ org, context, mode }: Readonly<RevisionActions
     return false;
   };
 
-  const refused = (body: { code?: string; errors?: Record<string, string[]> } & object) => {
+  const refused = (
+    body: { code?: string; errors?: Record<string, string[]> } & object,
+    status: number,
+    sent: RevisionInput,
+  ) => {
+    if (status === 409) return setConflict(sent);
     if (body.code === "sales.invoice.filed_period") mode.setOfferLate(true);
     const reason = body.errors?.reason?.[0];
     if (reason) mode.setError(reason);
@@ -250,7 +261,7 @@ export function RevisionActions({ org, context, mode }: Readonly<RevisionActions
       setPreview(result.body);
       return;
     }
-    refused(result.body ?? {});
+    refused(result.body ?? {}, result.status, sent);
   }
 
   /** Confirm: save exactly what was previewed. */
@@ -268,7 +279,18 @@ export function RevisionActions({ org, context, mode }: Readonly<RevisionActions
       );
       return;
     }
-    refused(result.body ?? {});
+    refused(result.body ?? {}, result.status, body);
+  }
+
+  /** Reload after a conflict: their version in the form, still revising, the reason kept. */
+  async function reload() {
+    if (!invoice) return;
+    context.setBusy(true);
+    const fresh = await context.reload();
+    context.setBusy(false);
+    if (!fresh) return;
+    setConflict(null);
+    context.show(fresh, fm(rm.reloaded, { number: fresh.number_display || fresh.number }));
   }
 
   return (
@@ -297,6 +319,18 @@ export function RevisionActions({ org, context, mode }: Readonly<RevisionActions
         onConfirm={() => void save()}
         onCancel={() => setPreview(null)}
       />
+      {conflict ? (
+        <RevisionConflictDialog
+          org={org}
+          invoiceId={invoice.id}
+          number={invoice.number_display || invoice.number}
+          input={conflict}
+          busy={busy}
+          onReload={() => void reload()}
+          onClose={() => setConflict(null)}
+          diff={diff ?? (() => null)}
+        />
+      ) : null}
     </div>
   );
 }
