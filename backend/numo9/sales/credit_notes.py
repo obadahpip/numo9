@@ -399,3 +399,60 @@ def unapply_credit_note(application: CreditApplication, user: Any = None) -> Cre
         refresh_note_status(locked)
         refresh_status(invoice)
         return row
+
+
+# ---- "Credit this invoice" (D-06-T02) -----------------------------------------------------------
+
+#: The header fields a credit note takes from the invoice's current revision.
+CREDIT_HEADER = (
+    "contact_id", "currency", "tax_mode", "discount_type", "discount_value",
+    "ship_to_country", "ship_to_province",
+)  # fmt: skip
+
+
+def credit_invoice(
+    invoice: Invoice, user: Any = None, *, date: dt.date | None = None
+) -> CreditNote:
+    """A draft credit note copying the invoice's current revision (module docstring)."""
+    from numo9.audit import service as audit
+
+    from .models import CreditNoteLine
+    from .quotes import local_today
+    from .revisions import DOCUMENT_LINE_FIELDS, restore
+
+    person = _person(user)
+    with org_context(invoice.organisation), transaction.atomic():
+        row: Invoice = Invoice._base_manager.select_related("current_revision").get(pk=invoice.pk)
+        current = row.current_revision
+        if not row.is_posted or row.status == InvoiceStatus.VOID or current is None:
+            raise _refuse(
+                _("Only an approved invoice that isn't void can be credited."),
+                "sales.credit_note.invoice_not_posted",
+            )
+        document = restore((current.snapshot or {}).get("document") or {})
+        header = document.get("header") or {}
+        note = CreditNote(
+            organisation=row.organisation,
+            invoice=row,
+            date=date or local_today(row.organisation),
+            reference=current.number_display or row.number,
+            created_by=person,
+            **{name: header[name] for name in CREDIT_HEADER if name in header},
+        )
+        note.save()
+        for position, line in enumerate(document.get("lines") or []):
+            values = {name: line[name] for name in DOCUMENT_LINE_FIELDS if name in line}
+            values["position"] = position
+            values["tracking"] = dict(values.get("tracking") or {})
+            CreditNoteLine(organisation=row.organisation, document=note, **values).save()
+        note = recalculate(note)
+        audit.record(
+            "sales.credit_note.copied",
+            obj=note,
+            meta={
+                "from": f"invoice {current.number_display or row.number}",
+                "revision": current.revision,
+            },
+            actor=person,
+        )
+        return note
