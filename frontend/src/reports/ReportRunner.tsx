@@ -44,6 +44,7 @@ import {
 } from "./api";
 import { AGING_SUMMARIES, AgingBars } from "./aging/AgingBars";
 import { AGING_REPORTS, AgingSettingsPanel } from "./aging/AgingSettingsPanel";
+import { CONTROL_REPORTS, ControlCard } from "./aging/ControlCard";
 import { am } from "./aging/messages";
 import { TAX_PERIODS, TaxRowsPanel, TieOutCard, TIE_REPORT } from "./tax/TaxPanel";
 import { tm } from "./tax/messages";
@@ -540,7 +541,9 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             </div>
             {(body.alerts ?? [])
               .filter(
-                (alert) => !(report.id === TIE_REPORT && alert.code.startsWith("tax.tie_out")),
+                (alert) =>
+                  !(report.id === TIE_REPORT && alert.code.startsWith("tax.tie_out")) &&
+                  !(CONTROL_REPORTS.has(report.id) && alert.code === "reports.control.difference"),
               )
               .map((alert) => (
                 <p
@@ -576,6 +579,7 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             ) : null}
           </header>
           {report.id === TIE_REPORT ? <TieOutCard body={body} /> : null}
+          {CONTROL_REPORTS.has(report.id) ? <ControlCard org={org} body={body} /> : null}
           {AGING_REPORTS.has(report.id) ? (
             <AgingSettingsPanel
               org={org}
