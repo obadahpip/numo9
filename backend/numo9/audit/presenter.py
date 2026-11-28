@@ -61,7 +61,7 @@ ACTION_LABELS: dict[str, Promise] = {
     "ledger.journalentry.posted": _("Journal posted"),
     "ledger.journalentry.reversed": _("Journal reversed"),
     "ledger.journalentry.type_changed": _("Journal type changed"),
-    "ledger.journalentry.override": _("Posted below zero by an adviser, with a reason"),
+    "ledger.journalentry.override": _("Posted below zero, with a reason"),
     "ledger.journalentry.auto_reversed": _("Reversed automatically on its reversal date"),
     "files.document.quarantined": _("File quarantined: a virus was found"),
     "files.document.duplicate_received": _("Same file received again"),

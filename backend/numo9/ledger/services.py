@@ -280,6 +280,15 @@ def _record_override(entry: JournalEntry, shortfalls: list[Any], reason: str, pe
             "number": format_journal_number(entry.organisation, entry.number),
             "reason": override.reason,
             "shortfalls": [d["message"] for d in details],
+            # F-07-T12: where it came from (a journal, a spend, a transfer, a payment…) and
+            # what the policy said for each account (``warn``; ``action`` / ``account_type``
+            # are set by the banking policy, absent under the C-03 fallback)
+            "source": entry.source_type or entry.type,
+            "actions": [
+                {"account_type": d["account_type"], "action": d["action"]}
+                for d in details
+                if "action" in d
+            ],
         },
         actor=by,
     )

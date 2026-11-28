@@ -100,6 +100,9 @@ day is the one shown. The bank line gets a chip, for example *Petty Cash would b
 
 Journals posted by Numo9 itself (scheduled jobs) are not subject to this check.
 
+The rule for each type of account, and why, is explained in
+[Why Numo9 stops negative cash](negative-cash.md).
+
 ### Approval
 
 When your organisation sets a journal approval threshold, a journal at or above it must be

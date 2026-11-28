@@ -46,8 +46,8 @@ Each transaction posts a balanced journal at once: a spend of 113.00 including H
 supplies posts Dr Office supplies 100.00 / Dr GST/HST receivable 13.00 / Cr the bank 113.00. The
 usual journal rules apply — lock dates, required contacts or attachments set on the account — and
 a spend that would take a bank or cash account **below zero** is stopped with the amount it is
-short ([Bank or cash below zero](journal-types-and-controls.md#bank-or-cash-below-zero)): record
-the money that came in first.
+short ([Why Numo9 stops negative cash](negative-cash.md)): record the money that came in
+first.
 
 ## 3. See it in the reports
 
