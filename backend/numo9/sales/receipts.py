@@ -68,7 +68,7 @@ def _person(user: Any) -> Any:
     return user if getattr(user, "is_authenticated", False) else None
 
 
-def _ar() -> Account:
+def ar_account() -> Account:
     found = Account.objects.filter(system_role=SystemRole.AR).first()
     if found is None:
         raise ReceiptRefused(
@@ -83,7 +83,7 @@ def payment_lines(
 ) -> list[LineSpec]:
     """The payment's journal lines (module docstring): Dr bank / Cr AR per allocation / Cr AR
     for the customer credit."""
-    ar = _ar()
+    ar = ar_account()
     lines = [LineSpec(payment.bank_account.gl_account, debit=Decimal(payment.amount))]
     for allocation in made:
         number = current_number(allocation.invoice)
@@ -191,6 +191,7 @@ def refund_credit(
     user: Any = None,
     *,
     reference: str = "",
+    override_reason: str = "",
 ) -> CustomerCreditRefund:
     """Pay a customer credit back to the customer (module docstring)."""
     person = _person(user)
@@ -224,13 +225,14 @@ def refund_credit(
                 source_type=REFUND_SOURCE,
                 source_id=str(refund.public_id),
                 lines=[
-                    LineSpec(_ar(), debit=value, contact=locked.contact),
+                    LineSpec(ar_account(), debit=value, contact=locked.contact),
                     LineSpec(bank_account.gl_account, credit=value),
                 ],
             ),
             organisation=locked.organisation,
             user=person,
             module=LockModule.AR,
+            override_reason=override_reason,  # a refund overdrawing the bank (F-07 cash control)
         )
         refund.journal_entry = entry
         refund.save(update_fields=["journal_entry"])

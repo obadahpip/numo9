@@ -1,4 +1,4 @@
-"""Credit note approval and posting (D-06-T03).
+"""Credit notes: approval and posting (D-06-T03), refunds (D-06-T05), applying them (D-06-T04).
 
 ``credit_note_preview(note)`` — the journal the credit note will post: the D-01 posting preview of
 its lines as a ``credit_note`` — the invoice's lines **on the other side**: Dr each line's revenue
@@ -17,6 +17,7 @@ note for an invoice must be the same customer's, and an invoice that is posted a
 from __future__ import annotations
 
 import contextlib
+import datetime as dt
 from decimal import Decimal
 from typing import Any
 
@@ -25,19 +26,26 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from numo9.documents.posting import Preview, preview
+from numo9.ledger.models import JournalType
 from numo9.ledger.renumber import acting_as
 from numo9.ledger.services import post_journal
+from numo9.ledger.validation import JournalSpec, LineSpec
+from numo9.orgsettings.locks import assert_not_locked
 from numo9.orgsettings.models import DocType, LockModule
 from numo9.orgsettings.numbering import allocate_number
 from numo9.tenancy.context import org_context
 
-from .models import CreditNote, CreditNoteStatus, InvoiceStatus
+from .models import CreditNote, CreditNoteRefund, CreditNoteStatus, InvoiceStatus
 from .period_checks import assert_postable
 from .posting import InvoiceRefused, preview_lines, store_figures
 
 SOURCE_TYPE = "sales.credit_note"
+REFUND_SOURCE = "sales.credit_note_refund"
 KIND = "credit_note"
 ZERO = Decimal("0.00")
+CENT = Decimal("0.01")
+#: Posted credit notes with something left to use.
+USABLE = (CreditNoteStatus.APPROVED, CreditNoteStatus.PARTIALLY_APPLIED)
 
 
 class CreditNoteRefused(InvoiceRefused):
@@ -158,3 +166,122 @@ def approve(note: CreditNote, user: Any, *, late_adjustment: bool = False) -> Cr
         locked.version += 1
         locked.save()
         return locked
+
+
+# ---- using a credit note: refunds (D-06-T05) and applications (D-06-T04) ------------------------
+
+
+def _person(user: Any) -> Any:
+    return user if getattr(user, "is_authenticated", False) else None
+
+
+def _money(value: Any) -> Decimal:
+    return Decimal(value or 0).quantize(CENT)
+
+
+def refresh_note_status(note: CreditNote) -> str:
+    """Write the note's use status (module docstring) on the row given (locked by the caller)."""
+    if note.status not in (*USABLE, CreditNoteStatus.APPLIED):
+        return str(note.status)
+    used = _money(note.amount_applied) + _money(note.amount_refunded)
+    if _money(note.remaining) <= ZERO:
+        status = CreditNoteStatus.APPLIED
+    elif used > ZERO:
+        status = CreditNoteStatus.PARTIALLY_APPLIED
+    else:
+        status = CreditNoteStatus.APPROVED
+    if status != note.status:
+        note.status = status
+        note.save(update_fields=["status", "updated_at"])
+    return str(status)
+
+
+def _usable(note: CreditNote) -> CreditNote:
+    """Lock the note; refuse one that can't be used (draft, void, nothing left)."""
+    locked: CreditNote = CreditNote._base_manager.select_for_update().get(pk=note.pk)
+    if locked.status not in USABLE or _money(locked.remaining) <= ZERO:
+        raise _refuse(
+            _(
+                "%(note)s has nothing left to use: only an approved credit note with an amount "
+                "left can be applied or refunded."
+            ),
+            "sales.credit_note.not_open",
+            note=str(locked),
+        )
+    return locked
+
+
+def refund_credit_note(
+    note: CreditNote,
+    bank_account: Any,
+    date: dt.date,
+    amount: Decimal,
+    user: Any = None,
+    *,
+    reference: str = "",
+    override_reason: str = "",
+) -> CreditNoteRefund:
+    """Pay part of a credit note back to the customer (module docstring)."""
+    from .receipts import ar_account
+
+    person = _person(user)
+    value = _money(amount)
+    with org_context(note.organisation), transaction.atomic(), acting_as(person):
+        # The money leaves a bank account: its lock date applies, as well as the AR lock the
+        # posting engine checks (``module=AR``).
+        assert_not_locked(note.organisation, LockModule.BANK, date, person)
+        locked = _usable(note)
+        left = _money(locked.remaining)
+        if value <= ZERO or value > left:
+            raise _refuse(
+                _("Refund between 0.01 and %(left)s: what %(note)s has left.")
+                % {"left": f"{left:.2f}", "note": str(locked)},
+                "sales.credit_note.over_refund",
+                left=f"{left:.2f}",
+            )
+        if date < locked.date:
+            raise _refuse(
+                _("A refund can't be dated before its credit note (%(date)s).")
+                % {"date": locked.date.isoformat()},
+                "sales.credit_note.refund_before_note",
+                date=locked.date.isoformat(),
+            )
+        refund = CreditNoteRefund(
+            organisation=locked.organisation,
+            credit_note=locked,
+            bank_account=bank_account,
+            date=date,
+            amount=value,
+            reference=" ".join((reference or "").split()),
+            created_by=person,
+        )
+        refund.save()
+        refund.journal_entry = post_journal(
+            JournalSpec(
+                date=date,
+                type=JournalType.PAYMENT,
+                narration=_("Refund of credit note %(number)s to %(contact)s")
+                % {"number": locked.number, "contact": locked.contact.display_name},
+                source_type=REFUND_SOURCE,
+                source_id=str(refund.public_id),
+                lines=[
+                    LineSpec(
+                        ar_account(),
+                        debit=value,
+                        contact=locked.contact,
+                        description=_("Credit note %(number)s") % {"number": locked.number},
+                    ),
+                    LineSpec(bank_account.gl_account, credit=value),
+                ],
+            ),
+            organisation=locked.organisation,
+            user=person,
+            module=LockModule.AR,
+            override_reason=override_reason,  # a refund overdrawing the bank (F-07 cash control)
+        )
+        refund.save(update_fields=["journal_entry"])
+        locked.amount_refunded = _money(locked.amount_refunded) + value
+        locked.save(update_fields=["amount_refunded", "updated_at"])
+        refresh_note_status(locked)
+        note.status, note.amount_refunded = locked.status, locked.amount_refunded
+        return refund
