@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 909   Remaining: 1878   Progress: 32.62%
+TOTAL ATOMIC TASKS: 2787   Completed: 910   Remaining: 1877   Progress: 32.65%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1197,7 +1197,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ E-03-T06 — Apply to bills + refund (receive money)
 ✅ E-03-T07 — API /recurring-bills/, /supplier-credits/
 ✅ E-03-T08 — UI: recurring bill template editor (shared with D-04 components)
-❌ E-03-T09 — UI: supplier credit editor + apply panel
+✅ E-03-T09 — UI: supplier credit editor + apply panel
 ❌ E-03-T10 — Docs + i18n
 
 [F-05]
