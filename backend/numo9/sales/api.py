@@ -20,10 +20,10 @@ from __future__ import annotations
 from typing import Any
 
 from django.db import transaction
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseRedirect
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound
 from rest_framework.permissions import AllowAny
@@ -36,7 +36,7 @@ from numo9.ledger.models import LedgerError
 from numo9.rbac.drf import PUBLIC, RequiresPermission, requires_permission
 
 from . import email as service
-from .models import Invoice, InvoiceEmail
+from .models import Invoice, InvoiceEmail, InvoiceRevision
 from .permissions import INVOICES_SEND, INVOICES_VIEW, INVOICES_WRITE
 from .posting import InvoiceRefused
 
@@ -249,18 +249,35 @@ class InvoicePdfView(APIView):
 
     @requires_permission(INVOICES_VIEW.key)
     @requires_feature(READ)
-    @extend_schema(operation_id="invoice_pdf", responses={(200, "application/pdf"): bytes})
+    @extend_schema(
+        operation_id="invoice_pdf",
+        parameters=[OpenApiParameter("revision", int, required=False)],
+        responses={(200, "application/pdf"): bytes},
+    )
     def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse | Response:
-        from .pdf import render_invoice_pdf
+        from .pdf import render_invoice_pdf, render_revision_pdf
 
         invoice = _invoice(public_id)
+        # ``?revision=n`` (D-03b-T20): that revision as issued — stamped, "Superseded" once replaced
+        wanted = request.query_params.get("revision")
+        revision = None
+        if wanted is not None:
+            revision = (
+                InvoiceRevision.objects.filter(invoice=invoice, revision=int(wanted)).first()
+                if wanted.isdigit()
+                else None
+            )
+            if revision is None:
+                raise NotFound(_("There's no such revision of this invoice."))
         try:
-            data = render_invoice_pdf(invoice)
+            data = render_revision_pdf(revision) if revision else render_invoice_pdf(invoice)
         except LedgerError as error:  # the books can't price it yet (no receivable account…)
             return Response(
                 {"code": error.code, "detail": " ".join(str(m) for m in error.messages)},
                 status=status.HTTP_400_BAD_REQUEST,
             )
+        if revision is not None:
+            return _pdf(data, f"invoice-{revision.number_display or invoice.number}.pdf")
         return _pdf(data, service.pdf_file_name(invoice))
 
 
@@ -273,14 +290,19 @@ class InvoiceViewLinkView(APIView):
     @extend_schema(
         operation_id="invoice_view_link",
         summary="The 'View invoice' link of an invoice email (records the first view)",
-        responses={(200, "application/pdf"): OpenApiTypes.BINARY},
+        description="Once the invoice is revised, redirects (302) to the public invoice page.",
+        responses={(200, "application/pdf"): OpenApiTypes.BINARY, 302: None},
     )
     def get(self, request: Request, token: str) -> HttpResponse:
         from numo9.files.storage import open_object
 
+        from .invoice_links import public_page_url, superseded
+
         row = service.mark_viewed(token)
         if row is None:
             raise NotFound(_("This invoice link isn't valid any more."))
+        if superseded(row):  # D-03b-T23: a revised invoice → its current revision, with a notice
+            return HttpResponseRedirect(public_page_url(token))
         handle = open_object(row.file_key)
         try:
             data = handle.read()

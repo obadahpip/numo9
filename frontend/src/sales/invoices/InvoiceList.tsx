@@ -33,6 +33,7 @@ import { creditNotesApi, creditNoteUrl, type CreditNoteList } from "../credit-no
 import { CreditNoteTable } from "../credit-notes/CreditNoteList";
 import { invoicesApi, type InvoiceList as InvoicePage, type InvoiceStatus } from "./api";
 import { ilm } from "./listMessages";
+import { RevisedBadge } from "./revisions/RevisedBadge";
 import { statusLabels } from "./messages";
 
 export type InvoiceTab =
@@ -175,9 +176,13 @@ export function InvoiceList({
           {invoices.results.map((row) => (
             <tr key={row.id} className="border-t border-border" data-invoice-row={row.id}>
               <td className="py-2">
-                <Link href={row.url} className="text-fg-link underline">
-                  {row.number || fm(ilm.draft)}
-                </Link>
+                <span className="inline-flex flex-wrap items-center gap-2">
+                  <Link href={row.url} className="text-fg-link underline">
+                    {row.number_display || row.number || fm(ilm.draft)}
+                  </Link>
+                  {/* D-03b-T20: the number the invoice is known by, and the Revised badge */}
+                  <RevisedBadge revision={row.revision} />
+                </span>
               </td>
               <td className="py-2">{row.customer.name}</td>
               <td className="py-2 tabular-nums">{day(row.date)}</td>

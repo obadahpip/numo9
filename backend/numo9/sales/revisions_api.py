@@ -34,9 +34,14 @@ body). Someone else saved first → **409** ``sales.revision.conflict`` with the
   ``journals.posts.number`` is the number the journal would take now (another posting first
   takes it); ``credit_released`` is what moves off the invoice to customer credit (D-03b-T09).
   Refusals and 409 as for saving.
+- ``GET /api/v1/invoice-view/<token>/current`` and ``…/pdf`` (public, the signed token is the
+  credential, D-03b-T23): the invoice of an email's "View invoice" link at its **current**
+  revision — what the public page shows ("This invoice was revised" when the link's send
+  carried a superseded revision, ``invoice_links``) and the current PDF. 404 for a bad token or a
+  void invoice.
 - ``GET revisions/<n>/diff`` (``?against=m``, default n − 1) → ``{"revision", "number_display",
   "against", "against_number", "header": {field: {before, after}}, "lines": [{line, change:
-  added | removed | changed, before, after}], "taxes": {component: {before, after}},
+  added | removed | changed, before, after}], "taxes": {component: {before, after, name}},
   "totals": {total|tax_total: {before, after, delta}}}`` from the two snapshots; 404 when either
   revision doesn't exist.
 """
@@ -50,11 +55,13 @@ from typing import Any
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Sum
+from django.http import HttpResponse
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound
+from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
 from rest_framework.response import Response
 
@@ -62,7 +69,7 @@ from numo9.catalogue.drf import requires_feature
 from numo9.documents.calculator import AMOUNT, NONE, PERCENT
 from numo9.documents.models import TaxMode
 from numo9.ledger.models import JournalEntry, LedgerError
-from numo9.rbac.drf import requires_permission
+from numo9.rbac.drf import PUBLIC, RequiresPermission, requires_permission
 
 from .invoices_api import (
     APPROVE,
@@ -465,6 +472,11 @@ def _snapshot_totals(revision: InvoiceRevision | None) -> dict[str, Any]:
     }
 
 
+def _tax_names(revision: InvoiceRevision | None) -> dict[str, str]:
+    pdf = ((revision.snapshot or {}).get("pdf") or {}) if revision else {}
+    return {t["key"]: str(t.get("name") or t["key"]) for t in pdf.get("taxes") or []}
+
+
 class InvoiceRevisionDiffView(InvoiceView):
     @requires_permission(INVOICES_VIEW.key)
     @requires_feature(READ)
@@ -500,6 +512,9 @@ class InvoiceRevisionDiffView(InvoiceView):
             else:
                 header[name] = {"before": old, "after": new}
         a, b = _snapshot_totals(against or shown), _snapshot_totals(shown)
+        names = {**_tax_names(against), **_tax_names(shown)}
+        for key, row in taxes.items():  # the component's name, as printed (D-03b-T21)
+            row["name"] = names.get(key, key.upper())
         return Response(
             {
                 "revision": shown.revision,
@@ -512,3 +527,55 @@ class InvoiceRevisionDiffView(InvoiceView):
                 "totals": {name: _delta(a[name], b[name]) for name in ("total", "tax_total")},
             }
         )
+
+
+# ---- the public "View invoice" link (D-03b-T23) ------------------------------------------------
+
+
+class _PublicLinkView(InvoiceView):
+    # AllowAny marks the OpenAPI operation as open to signed-out callers (the email's link).
+    permission_classes = [RequiresPermission, AllowAny]
+    authentication_classes: list[Any] = []
+
+    def send(self, token: str) -> Any:
+        from .invoice_links import find_send
+
+        row = find_send(token)
+        if row is None:
+            raise NotFound(_("This invoice link isn't valid any more."))
+        return row
+
+
+class PublicInvoiceView(_PublicLinkView):
+    @requires_permission(PUBLIC)  # the signed token is the credential
+    @extend_schema(
+        operation_id="invoice_view_current",
+        summary="The invoice of a 'View invoice' link, at its current revision",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, token: str) -> Response:
+        from .invoice_links import public_invoice
+
+        return Response(public_invoice(self.send(token), token))
+
+
+class PublicInvoicePdfView(_PublicLinkView):
+    @requires_permission(PUBLIC)  # the signed token is the credential
+    @extend_schema(
+        operation_id="invoice_view_pdf",
+        summary="The current revision's PDF of a 'View invoice' link",
+        responses={(200, "application/pdf"): OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, token: str) -> HttpResponse:
+        from numo9.tenancy.context import org_context
+
+        from .api import _pdf
+        from .email import pdf_file_name
+        from .pdf import render_invoice_pdf
+
+        row = self.send(token)
+        with org_context(row.organisation):
+            invoice = Invoice.objects.select_related("current_revision").get(pk=row.invoice_id)
+            data = render_invoice_pdf(invoice)
+        number = invoice.current_revision.number_display if invoice.current_revision else ""
+        return _pdf(data, f"invoice-{number}.pdf" if number else pdf_file_name(invoice))

@@ -7,7 +7,8 @@
  * the first line starts on the first revenue account, so a first invoice is a customer, a line and
  * Approve), the live totals with the tax per component, notes, and the attachments. A posted
  * invoice opens read-only. The action bar, the posting preview and the period ribbon come in
- * through `actions` / `ribbon` (D-03a-T14).
+ * through `actions` / `ribbon` (D-03a-T14). With `revising` (D-03b-T18) a posted invoice's form
+ * is editable again: the revision mode's actions read it through `context.values()`.
  */
 import {
   Badge,
@@ -50,6 +51,7 @@ import {
   type TaxMode,
 } from "./api";
 import { im, statusLabels } from "./messages";
+import { RevisedBadge } from "./revisions/RevisedBadge";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -118,6 +120,12 @@ export interface InvoiceActionContext {
   refuse: (refusal: Refusal) => void;
   setBusy: (busy: boolean) => void;
   ready: boolean;
+  /** The form as the server receives it (a revision sends it, D-03b-T18). */
+  values: () => InvoiceInput;
+  /** Revision mode (D-03b-T18): a posted invoice open for editing. */
+  revising: boolean;
+  /** Load the invoice as saved now and show it (after a conflict, D-03b-T22). */
+  reload: (notice?: string) => Promise<Invoice | null>;
 }
 
 export interface InvoiceEditorProps {
@@ -131,6 +139,8 @@ export interface InvoiceEditorProps {
   ribbon?: (invoice: Invoice | null, date: string, refresh: number) => ReactNode;
   /** Banners under the totals (credit limit, D-03a-T16). */
   banners?: (invoice: Invoice | null, refresh: number) => ReactNode;
+  /** Revision mode (D-03b-T18): the posted invoice's form is editable. */
+  revising?: boolean;
 }
 
 export function InvoiceEditor({
@@ -140,6 +150,7 @@ export function InvoiceEditor({
   actions,
   ribbon,
   banners,
+  revising = false,
 }: Readonly<InvoiceEditorProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -241,7 +252,7 @@ export function InvoiceEditor({
     contact: customer || null,
   });
 
-  const editable = !invoice || invoice.status === "draft";
+  const editable = !invoice || invoice.status === "draft" || revising;
   const taxDefaults = useTaxDefaults({
     org,
     side: "sales",
@@ -338,6 +349,15 @@ export function InvoiceEditor({
     },
     setBusy,
     ready: Boolean(customer),
+    values: body,
+    revising,
+    reload: async (message = "") => {
+      if (!invoice) return null;
+      const result = await invoicesApi.get(org, invoice.id);
+      if (result.status !== 200 || !result.body.id) return null;
+      show(result.body, message);
+      return result.body;
+    },
   };
 
   return (
@@ -345,7 +365,7 @@ export function InvoiceEditor({
       aria-labelledby={`${ids}-title`}
       onSubmit={(event) => {
         event.preventDefault();
-        void saveDraft();
+        if (!revising) void saveDraft();
       }}
       className="flex min-w-0 max-w-6xl flex-col gap-5"
       data-invoice-editor=""
@@ -354,12 +374,13 @@ export function InvoiceEditor({
       <div className="flex flex-wrap items-center gap-3">
         <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
           {invoice?.number
-            ? fm(im.title, { number: invoice.number })
+            ? fm(im.title, { number: invoice.number_display || invoice.number })
             : invoice
               ? fm(im.draftTitle)
               : fm(im.newTitle)}
         </h1>
         {invoice ? <Badge tone="neutral">{fm(statusLabels[invoice.status])}</Badge> : null}
+        <RevisedBadge revision={invoice?.revision} />
         {invoice && invoice.status !== "draft" ? (
           <span className="text-sm text-fg-muted">
             {fm(im.amountDue, { amount: formatMoney(invoice.amount_due, { locale }) })}

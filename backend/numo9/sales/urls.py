@@ -1,7 +1,7 @@
 """Sales routes, under /api/v1/: invoices CRUD and actions (D-03a-T11), email (D-03a-T12),
-revisions (D-03b-T16); quotes CRUD and actions, and the public quote link's endpoints (D-02-T11);
-recurring invoices (D-04-T07); payments received and customer credits (D-05-T08); credit notes
-(D-06-T08)."""
+revisions (D-03b-T16) and the public "View invoice" link at the current revision (D-03b-T23);
+quotes CRUD and actions, and the public quote link's endpoints (D-02-T11); recurring invoices
+(D-04-T07); payments received and customer credits (D-05-T08); credit notes (D-06-T08)."""
 
 from django.urls import path
 
@@ -131,6 +131,16 @@ urlpatterns = [
         name="credit-note-pdf",
     ),
     path("invoice-view/<str:token>", api.InvoiceViewLinkView.as_view(), name="invoice-view"),
+    path(
+        "invoice-view/<str:token>/current",
+        revisions_api.PublicInvoiceView.as_view(),
+        name="invoice-view-current",
+    ),
+    path(
+        "invoice-view/<str:token>/pdf",
+        revisions_api.PublicInvoicePdfView.as_view(),
+        name="invoice-view-pdf",
+    ),
     path(f"{ORG}quotes", quotes_api.QuoteListView.as_view(), name="quotes"),
     path(QUOTE, quotes_api.QuoteDetailView.as_view(), name="quote"),
     path(f"{QUOTE}/send", quotes_api.QuoteSendView.as_view(), name="quote-send"),
