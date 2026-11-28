@@ -45,6 +45,11 @@ const labels = defineMessages({
   banking: { id: "routes.banking", defaultMessage: "Banking", description: "Module name" },
   reports: { id: "routes.reports", defaultMessage: "Reports", description: "Module name (K-01)" },
   bills: { id: "routes.bills", defaultMessage: "Bills", description: "Module name (E-02)" },
+  sales: {
+    id: "routes.sales",
+    defaultMessage: "Sales overview",
+    description: "Module name (D-09-T07): the sales overview",
+  },
   purchases: {
     id: "routes.purchases",
     defaultMessage: "Purchases overview",
@@ -296,6 +301,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.banking,
     settings: "settings/lock-dates",
     aliases: ["bank", "bank-accounts", "bankaccounts", "bank/bankaccounts.aspx", "cash"],
+  },
+  {
+    // D-09-T07: the sales overview (the shared OverviewPage, D-09-T06).
+    path: "sales",
+    feature: "accounting.sales_invoices.read",
+    label: labels.sales,
+    settings: "settings/lock-dates",
+    aliases: ["sales-overview", "accountsreceivable/search.aspx"],
   },
   {
     // E-02-T15: the purchases overview (the shared OverviewPage, D-09-T06).

@@ -3980,6 +3980,7 @@
     "purchaseOrders": "Purchase orders",
     "purchases": "Purchases overview",
     "reports": "Reports",
+    "sales": "Sales overview",
     "settingsAuditLog": "Settings: Audit log",
     "settingsCustomFields": "Settings: Custom fields",
     "settingsEmailDomain": "Settings: Email domain",
@@ -4252,6 +4253,41 @@
     "newQuote": {
       "placeholder": "The quote editor arrives with the next release of Sales.",
       "title": "New quote"
+    },
+    "overview": {
+      "aging": {
+        "current": "Current",
+        "days1to30": "1–30 days",
+        "days31to60": "31–60 days",
+        "days61to90": "61–90 days",
+        "over90": "Over 90 days"
+      },
+      "agingCard": "Money coming in",
+      "agingChart": "Money coming in by age: {total} owed",
+      "agingEmpty": "Nothing owed — every approved invoice is paid.",
+      "allInvoices": "View all invoices",
+      "asOf": "Overdue means due before {date}.",
+      "customerInvoices": "{count, plural, one {# open invoice} other {# open invoices}}",
+      "customerOverdue": "{amount} overdue",
+      "customersCard": "Customers owing the most",
+      "customersEmpty": "No customer owes you anything right now.",
+      "emptyBody": "Create your first invoice: add the customer, what you sold and the tax code. Approve it to post it to your books, then email it.",
+      "emptyTitle": "No invoices yet",
+      "intro": "Invoices you've drafted, what's waiting for approval and what customers owe you.",
+      "newInvoice": "New invoice",
+      "quoteRow": "{count, plural, one {# quote} other {# quotes}}",
+      "quotesAll": "View all quotes",
+      "quotesCard": "Quotes",
+      "quotesEmpty": "No quotes yet. Send one before you invoice to agree on the price.",
+      "status": {
+        "awaitingApproval": "Awaiting approval",
+        "awaitingPayment": "Awaiting payment",
+        "draft": "Draft",
+        "overdue": "Overdue"
+      },
+      "tile": "{label}: {count, plural, one {# invoice} other {# invoices}}, {amount}",
+      "tilesCard": "Invoices by status",
+      "title": "Sales overview"
     },
     "payments": {
       "allocateFor": "Payment for {invoice}",

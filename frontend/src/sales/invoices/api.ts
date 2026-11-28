@@ -5,6 +5,23 @@
  */
 import { apiRequest, type ApiResult } from "@/auth/client";
 
+/** The invoices list tabs (D-09-T08): the overview tiles are four of them, counted the same way. */
+export const INVOICE_TABS = [
+  "all",
+  "draft",
+  "awaiting_approval",
+  "awaiting_payment",
+  "overdue",
+  "paid",
+  "credit_notes",
+  "void",
+] as const;
+export type InvoiceTab = (typeof INVOICE_TABS)[number];
+
+export function isInvoiceTab(value: unknown): value is InvoiceTab {
+  return typeof value === "string" && (INVOICE_TABS as readonly string[]).includes(value);
+}
+
 export type InvoiceStatus =
   "draft" | "awaiting_approval" | "approved" | "sent" | "partially_paid" | "paid" | "void";
 export type TaxMode = "exclusive" | "inclusive" | "no_tax";
