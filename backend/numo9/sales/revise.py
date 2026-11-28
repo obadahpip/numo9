@@ -17,6 +17,7 @@ fails rolls its number back with everything else, and the next one takes it.
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import Any
 
 from django.utils.translation import gettext as _
@@ -113,8 +114,10 @@ def revise(invoice: Invoice, draft: Any, user: Any = None, *, late_adjustment: b
        ``current_revision`` and ``journal_entry`` move to it; the audit event has the field
        diffs (T15); the event ``invoice.revised`` goes in the outbox (T17).
 
-    Any failure rolls everything back: never a reversal without its re-post. A revision can't
-    bring the total below what is already paid (until D-03b-T09 moves the excess to credit)."""
+    7. payments stay allocated (D-03b-T09); when what covers the invoice is more than its new
+       total, the excess is released (``release_excess``) — to a customer credit.
+
+    Any failure rolls everything back: never a reversal without its re-post."""
     import contextlib
 
     from django.db import transaction
@@ -167,15 +170,6 @@ def revise(invoice: Invoice, draft: Any, user: Any = None, *, late_adjustment: b
             raise RevisionRefused(
                 _("An invoice's total stays above zero: credit the customer with a credit note."),
                 code="sales.revision.total_not_positive",
-            )
-        if shown.result.total < locked.amount_paid:
-            raise RevisionRefused(
-                _(
-                    "%(paid)s is already paid on this invoice: a revision can't bring its total "
-                    "below that."
-                )
-                % {"paid": f"{locked.amount_paid:.2f}"},
-                code="sales.revision.below_paid",
             )
         assert_postable(locked, shown.lines, shown.date, person, "revise")
         store_figures(locked, shown.result)
@@ -241,10 +235,115 @@ def revise(invoice: Invoice, draft: Any, user: Any = None, *, late_adjustment: b
             late_adjustment=late_adjustment_summary(revision) if late_adjustment else None,
         )
         emit_revised(locked, revision, previous)
+        release_excess(locked, revision, person)  # paid > new total → customer credit (T09)
         from .invoice_status import refresh_status
 
         refresh_status(locked)  # the current revision's total against what is paid (D-05-T07)
         return revision
+
+
+# ---- payment re-allocation (D-03b-T09) ----------------------------------------------------------
+
+
+def release_excess(locked: Invoice, revision: Any, person: Any = None) -> Decimal:
+    """Keep the invoice's allocations; when what covers it (payments, customer credits and credit
+    notes applied) is more than the revision's total, release the excess, newest allocation
+    first — never more than each allocation:
+
+    - from a **payment**: the allocation is reduced (the old row kept, removed; a new one with
+      what stays) and the excess becomes a ``CustomerCredit`` of the customer (source
+      ``revision``, linked to the payment and the revision) — paid 1,130.00, revised to
+      1,017.00 → a credit of 113.00, applicable or refundable like an overpayment;
+    - from a **customer credit** already used on the invoice: the allocation is reduced the same
+      way and the credit simply has the excess back;
+    - from a **credit note** (applied last, released last): the application is reduced and the
+      note has it back (Partially applied again).
+
+    Nothing moves in the general ledger: the revision's journals already brought AR to the new
+    total, and the money stays a credit balance of the customer on AR. Call it in the revision's
+    transaction with the invoice row locked. Returns the amount released."""
+    from django.utils import timezone
+
+    from numo9.orgsettings.locks import local_date
+
+    from .allocations import CENT, ZERO, credited
+    from .credit_notes import refresh_note_status
+    from .models import (
+        CreditApplication,
+        CreditNote,
+        CreditSource,
+        CustomerCredit,
+        PaymentAllocation,
+    )
+
+    covered = Decimal(locked.amount_paid).quantize(CENT) + credited(locked)
+    excess = covered - Decimal(revision.total).quantize(CENT)
+    if excess <= ZERO:
+        return ZERO
+    released = excess
+    now = timezone.now()
+    today = local_date(locked.organisation, now)
+    allocations = (
+        PaymentAllocation._base_manager.select_for_update()
+        .filter(invoice_id=locked.pk, reversed_at__isnull=True)
+        .order_by("-date", "-pk")
+    )
+    for allocation in allocations:
+        if excess <= ZERO:
+            break
+        take = min(excess, Decimal(allocation.amount))
+        allocation.reversed_at = now
+        allocation.save(update_fields=["reversed_at"])
+        if allocation.amount > take:
+            PaymentAllocation(
+                organisation=allocation.organisation,
+                payment=allocation.payment,
+                credit=allocation.credit,
+                invoice=locked,
+                amount=Decimal(allocation.amount) - take,
+                date=allocation.date,
+                created_by=allocation.created_by,
+            ).save()
+        if allocation.payment_id is not None:
+            CustomerCredit(
+                organisation=locked.organisation,
+                contact_id=locked.contact_id,
+                source=CreditSource.REVISION,
+                payment_id=allocation.payment_id,
+                revision=revision,
+                date=max(today, allocation.date),
+                amount=take,
+                currency=locked.currency,
+            ).save()
+        locked.amount_paid = Decimal(locked.amount_paid) - take
+        excess -= take
+    locked.save(update_fields=["amount_paid"])
+    applications = (
+        CreditApplication._base_manager.select_for_update()
+        .filter(invoice_id=locked.pk, reversed_at__isnull=True)
+        .order_by("-date", "-pk")
+    )
+    for application in applications:
+        if excess <= ZERO:
+            break
+        take = min(excess, Decimal(application.amount))
+        application.reversed_at = now
+        application.save(update_fields=["reversed_at"])
+        if application.amount > take:
+            CreditApplication(
+                organisation=application.organisation,
+                credit_note_id=application.credit_note_id,
+                invoice=locked,
+                amount=Decimal(application.amount) - take,
+                date=application.date,
+                created_by=application.created_by,
+            ).save()
+        note = CreditNote._base_manager.select_for_update().get(pk=application.credit_note_id)
+        note.amount_applied = Decimal(note.amount_applied) - take
+        note.save(update_fields=["amount_applied", "updated_at"])
+        refresh_note_status(note)
+        excess -= take
+    return released
 
 
 #: The public event of a saved revision (W-01 webhooks, the mobile app).

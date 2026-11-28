@@ -468,6 +468,56 @@ class CreditApplication(OrgOwnedModel):
         return f"{self.credit_note} → {self.invoice}: {self.amount}"
 
 
+class CreditNoteRefund(AuditedModel, OrgOwnedModel):
+    """Part of a credit note paid back to the customer from a bank account (D-06-T05): posted
+    Dr accounts receivable (the customer's credit) / Cr the bank, dated."""
+
+    credit_note = models.ForeignKey(
+        CreditNote,
+        on_delete=models.PROTECT,
+        related_name="refunds",
+        verbose_name=_("credit note"),
+    )
+    bank_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.PROTECT,
+        related_name="credit_note_refunds",
+        verbose_name=_("bank account"),
+    )
+    date = models.DateField(_("date"))
+    amount = _money(_("amount"))
+    reference = models.CharField(_("reference"), max_length=255, blank=True)
+    journal_entry = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="credit_note_refund",
+        verbose_name=_("journal"),
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("refunded by"),
+    )
+
+    class Meta:
+        ordering = ("date", "pk")
+        verbose_name = _("credit note refund")
+        verbose_name_plural = _("credit note refunds")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="sales_creditnoterefund_positive"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.credit_note} ← {self.amount}"
+
+
 # ---- quotes (D-02) -----------------------------------------------------------------------------
 
 
@@ -1075,6 +1125,8 @@ class CustomerPayment(AuditedModel, OrgOwnedModel):
 class CreditSource(models.TextChoices):
     OVERPAYMENT = "overpayment", _("Overpayment")
     PREPAYMENT = "prepayment", _("Prepayment")
+    #: What a payment had paid on an invoice above its revised total (D-03b-T09).
+    REVISION = "revision", _("Revised invoice")
 
 
 class CustomerCredit(AuditedModel, OrgOwnedModel):
@@ -1092,6 +1144,14 @@ class CustomerCredit(AuditedModel, OrgOwnedModel):
         blank=True,
         related_name="credits",
         verbose_name=_("payment"),
+    )
+    revision = models.ForeignKey(
+        InvoiceRevision,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="credits",
+        verbose_name=_("invoice revision"),
     )
     date = models.DateField(_("date"))
     amount = _money(_("amount"))

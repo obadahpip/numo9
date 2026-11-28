@@ -17,8 +17,8 @@ through this module:
 - **Statements** — ``InvoiceReceivables``, the ``receivables`` sub-ledger source (B-02-T03)
   registered at start-up: open items as at a date (the invoices' balances; unapplied customer
   credits and credit notes as negative items) and activity in a range (each invoice once, at its
-  current revision; payments and credit notes negative; credit refunds positive). Statements
-  and AR aging therefore agree to the cent (B-02-T13).
+  current revision; payments and credit notes negative; credit and credit note refunds positive,
+  on their dates). Statements and AR aging therefore agree to the cent (B-02-T13).
 - **Reminders** — ``reminder_context`` (D-07) shows ``current_number`` and is given
   ``balance`` as the amount due: the current revision's, after partial payments.
 - **Tax reports** — ``current_tax_lines(organisation, start, end, …)``: the posted tax lines with a
@@ -45,6 +45,7 @@ from numo9.contacts.subledger import ActivityItem, OpenItem, Side
 from .models import (
     CreditApplication,
     CreditNote,
+    CreditNoteRefund,
     CreditNoteStatus,
     CustomerCredit,
     CustomerCreditRefund,
@@ -210,7 +211,10 @@ def _note_left(note: CreditNote, as_at: dt.date) -> Decimal:
     applied = CreditApplication._base_manager.filter(_live_on(as_at), credit_note=note).aggregate(
         total=Sum("amount")
     )["total"]
-    return _money(note.total) - _money(applied) - _money(note.amount_refunded)
+    refunded = CreditNoteRefund._base_manager.filter(credit_note=note, date__lte=as_at).aggregate(
+        total=Sum("amount")
+    )["total"]
+    return _money(note.total) - _money(applied) - _money(refunded)
 
 
 def _notes(contact: Any) -> QuerySet[CreditNote]:
@@ -294,8 +298,11 @@ class InvoiceReceivables:
             moves.append(ActivityItem(refund.date, label, _money(refund.amount)))
         for note in _notes(contact).filter(date__gte=start, date__lte=end):
             moves.append(ActivityItem(note.date, note.number, -_money(note.total)))
-            if note.amount_refunded:  # D-06-T05 dates refunds; until then, at the note's date
-                moves.append(ActivityItem(note.date, note.number, _money(note.amount_refunded)))
+        for note_refund in CreditNoteRefund._base_manager.filter(  # D-06-T05: on its own date
+            organisation=org, credit_note__contact=contact, date__gte=start, date__lte=end
+        ).select_related("credit_note"):
+            label = note_refund.reference or note_refund.credit_note.number
+            moves.append(ActivityItem(note_refund.date, label, _money(note_refund.amount)))
         return moves
 
 

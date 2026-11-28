@@ -1,10 +1,10 @@
-"""Sales routes, under /api/v1/: invoices CRUD and actions (D-03a-T11), email (D-03a-T12); quotes
-CRUD and actions, and the public quote link's endpoints (D-02-T11); recurring invoices
-(D-04-T07)."""
+"""Sales routes, under /api/v1/: invoices CRUD and actions (D-03a-T11), email (D-03a-T12),
+revisions (D-03b-T16); quotes CRUD and actions, and the public quote link's endpoints (D-02-T11);
+recurring invoices (D-04-T07)."""
 
 from django.urls import path
 
-from . import api, invoices_api, quotes_api, recurring_api
+from . import api, invoices_api, quotes_api, recurring_api, revisions_api
 
 ORG = "o/<uuid:org>/"
 INVOICE = f"{ORG}invoices/<uuid:public_id>"
@@ -19,6 +19,21 @@ urlpatterns = [
     path(f"{INVOICE}/approve", invoices_api.InvoiceApproveView.as_view(), name="invoice-approve"),
     path(f"{INVOICE}/void", invoices_api.InvoiceVoidView.as_view(), name="invoice-void"),
     path(f"{INVOICE}/copy", invoices_api.InvoiceCopyView.as_view(), name="invoice-copy"),
+    path(
+        f"{INVOICE}/revisions",
+        revisions_api.InvoiceRevisionsView.as_view(),
+        name="invoice-revisions",
+    ),
+    path(
+        f"{INVOICE}/revisions/preview",
+        revisions_api.InvoiceRevisionPreviewView.as_view(),
+        name="invoice-revisions-preview",
+    ),
+    path(
+        f"{INVOICE}/revisions/<int:revision>/diff",
+        revisions_api.InvoiceRevisionDiffView.as_view(),
+        name="invoice-revision-diff",
+    ),
     path(
         f"{ORG}invoices/<uuid:public_id>/email",
         api.InvoiceEmailView.as_view(),

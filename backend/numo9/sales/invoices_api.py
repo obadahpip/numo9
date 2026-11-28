@@ -427,7 +427,9 @@ class InvoiceDetailView(InvoiceView):
     @requires_feature(READ)
     @extend_schema(operation_id="invoices_detail", responses={200: OpenApiTypes.OBJECT})
     def get(self, request: Request, org: Any, public_id: Any) -> Response:
-        return Response(invoice_detail(_invoice(public_id)))
+        invoice = _invoice(public_id)
+        # D-03b-T16: the version a revision is saved against (If-Match, ``revisions_api``)
+        return Response(invoice_detail(invoice), headers={"ETag": f'"v{invoice.version}"'})
 
     @requires_permission(INVOICES_WRITE.key)
     @requires_feature(WRITE)
