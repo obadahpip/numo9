@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 921   Remaining: 1866   Progress: 33.05%
+TOTAL ATOMIC TASKS: 2787   Completed: 922   Remaining: 1865   Progress: 33.08%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1208,7 +1208,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ F-05-T06 — Find & match: search open invoices/bills/unreconciled transactions; matching to an open invoice creates a payment (D-05/E-05 payment service)
 ✅ F-05-T07 — Split: one statement line into a match portion plus a new spend/receive line (e.g. a bank fee)
 ✅ F-05-T08 — Create-from-line using F-04 rules or manual coding, auto-matched on creation
-❌ F-05-T09 — Unreconcile with reason; blocked in a locked Bank period without bank.unlock permission
+✅ F-05-T09 — Unreconcile with reason; blocked in a locked Bank period without bank.unlock permission
 ❌ F-05-T10 — Reconciliation report: statement balance, reconciled ledger balance, unreconciled statement lines, unpresented ledger items, difference
 ❌ F-05-T11 — API /api/v1/bank-accounts/{id}/reconcile/* (suggestions, match, split, unreconcile, report); permissions
 ❌ F-05-T12 — Two-pane reconcile UI with keyboard (Enter = OK, J/K = next/prev, F = find, S = split), progress bar, undo snackbar

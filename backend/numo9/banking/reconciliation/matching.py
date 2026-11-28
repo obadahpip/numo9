@@ -20,7 +20,8 @@ Two people matching the same line at once: the row locks serialise them and the 
 indexes (one active match per statement line / journal line) refuse whatever slips through —
 reported as 409 ``banking.reconcile.line_matched``.
 
-``unreconcile(match, reason, user)`` — see the function.
+``unreconcile(match, reason, user)`` / ``unreconcile_line(line, reason, user)`` — see the
+functions (F-05-T09).
 """
 
 from __future__ import annotations
@@ -254,3 +255,130 @@ def line_status_after_unmatch(line: StatementLine) -> str:
     if txn is not None and txn.status == BankTransactionStatus.POSTED:
         return StatementLineStatus.CODED
     return StatementLineStatus.UNCODED
+
+
+UNLOCK = "accounting.banking.unlock"
+
+
+def _may_unlock(person: Any, organisation: Any) -> bool:
+    from numo9.rbac.resolver import has_perm
+
+    return person is not None and has_perm(person, organisation, UNLOCK)
+
+
+def unreconcile(
+    match: ReconciliationMatch, *, reason: str, user: Any = ACTING
+) -> ReconciliationMatch:
+    """Undo a match (F-05-T09) — in one transaction:
+
+    - a ``reason`` is required (``banking.reconcile.reason_required``); a match is unreconciled
+      once (``banking.reconcile.already_unreconciled``, 409);
+    - when a statement line or a matched journal is dated in a **locked Bank period** (the Bank
+      or general-ledger lock date for this person, A-05 ``check_lock``), only someone holding
+      ``accounting.banking.unlock`` may: anyone else gets 403 ``banking.reconcile.locked`` whose
+      message names the lock (module, date, level; ``params["lock"]``);
+    - the match keeps its rows: ``reversed_at`` / ``reversed_by`` / ``reason`` are set and its
+      items become inactive, so the lines can be matched again; each statement line goes back to
+      Coded (it keeps a posted transaction) or Uncoded, ``reconciled`` cleared;
+    - nothing else changes: payments, transactions and transfers made by find, split or create
+      stay posted (void them on their own if they were wrong). A journal reversed after it was
+      matched is unreconciled like any other;
+    - audit event ``banking.reconciliation.unreconciled`` with the reason and, when a lock was
+      passed with the permission, the lock.
+    """
+    text = " ".join((reason or "").split())
+    if not text:
+        raise ReconcileError(
+            _("Say why the lines are unreconciled."), code="banking.reconcile.reason_required"
+        )
+    from numo9.orgsettings.locks import check_lock
+    from numo9.orgsettings.models import LockModule
+
+    person = _person(user)
+    organisation = match.organisation
+    with org_context(organisation), transaction.atomic():
+        locked = ReconciliationMatch._base_manager.select_for_update().get(pk=match.pk)
+        if locked.reversed_at is not None:
+            raise ReconcileError(
+                _("These lines are already unreconciled."),
+                code="banking.reconcile.already_unreconciled",
+                status=409,
+            )
+        lines = list(
+            StatementLine._base_manager.select_for_update(of=("self",))
+            .select_related("bank_transaction")
+            .filter(reconciliation_items__match=locked, reconciliation_items__active=True)
+            .order_by("date", "pk")
+        )
+        dates = sorted(
+            {line.date for line in lines}
+            | set(locked.ledger_items.values_list("entry__date", flat=True))
+        )
+        passed = None
+        for day in dates:
+            violation = check_lock(organisation, LockModule.BANK, day, person)
+            if violation is None:
+                continue
+            if not _may_unlock(person, organisation):
+                raise ReconcileError(
+                    _(
+                        "%(lock)s Unreconciling lines dated %(day)s needs the permission to "
+                        "unreconcile in a locked Bank period."
+                    ),
+                    code="banking.reconcile.locked",
+                    status=403,
+                    params={
+                        "lock": violation.message(),
+                        "day": day.isoformat(),
+                        "module": violation.module,
+                        "date": violation.date.isoformat(),
+                        "level": violation.level,
+                    },
+                )
+            passed = violation
+            break
+        now = timezone.now()
+        locked.reversed_at, locked.reversed_by, locked.reason = now, person, text
+        locked.save(update_fields=["reversed_at", "reversed_by", "reason", "updated_at"])
+        locked.statement_items.update(active=False)
+        locked.ledger_items.update(active=False)
+        for line in lines:
+            status = line_status_after_unmatch(line)
+            StatementLine._base_manager.filter(pk=line.pk).update(
+                reconciled=False, status=status, updated_at=now
+            )
+        audit(
+            "banking.reconciliation.unreconciled",
+            obj=locked,
+            meta={
+                "reason": text,
+                "statement_lines": [str(line.public_id) for line in lines],
+                "lock_passed": passed.as_dict() if passed else None,
+            },
+            actor=person,
+        )
+        match.refresh_from_db()
+        return locked
+
+
+def active_match_of(line: StatementLine) -> ReconciliationMatch | None:
+    """The line's active match, if it is reconciled."""
+    found: ReconciliationMatch | None = ReconciliationMatch.objects.filter(
+        statement_items__statement_line=line, statement_items__active=True
+    ).first()
+    return found
+
+
+def unreconcile_line(
+    line: StatementLine, *, reason: str, user: Any = ACTING
+) -> ReconciliationMatch:
+    """Unreconcile the match ``line`` is in (all its lines: a match is undone whole)."""
+    with org_context(line.organisation):
+        found = active_match_of(line)
+        if found is None:
+            raise ReconcileError(
+                _("This statement line isn't reconciled."),
+                code="banking.reconcile.line_not_reconciled",
+                status=409,
+            )
+        return unreconcile(found, reason=reason, user=user)

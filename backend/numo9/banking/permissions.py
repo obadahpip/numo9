@@ -82,3 +82,25 @@ BANKING_SETTINGS = register(
         Risk.HIGH,
     )
 )
+
+#: F-05: match statement lines to transactions (suggestions OK, find & match, split, create from
+#: line) and unreconcile them; change nothing else.
+BANKING_RECONCILE = register(
+    Permission(
+        "accounting.banking.reconcile",
+        _("Reconcile bank statement lines: match, split, create from a line and unreconcile"),
+        "accounting",
+        Risk.MEDIUM,
+    )
+)
+
+#: F-05-T09 ("bank.unlock" in the plan): unreconcile a line dated in a locked Bank period.
+#: Critical: owners and admins have it, bookkeepers and practice accountants don't by default.
+BANKING_UNLOCK = register(
+    Permission(
+        "accounting.banking.unlock",
+        _("Unreconcile statement lines dated in a locked Bank period"),
+        "accounting",
+        Risk.CRITICAL,
+    )
+)
