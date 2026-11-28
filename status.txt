@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 991   Remaining: 1796   Progress: 35.56%
+TOTAL ATOMIC TASKS: 2787   Completed: 992   Remaining: 1795   Progress: 35.59%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1278,7 +1278,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ E-06-T05 — CPA 005 validator CLI (internal tool)
 ✅ E-06-T08 — Void cheque (reverse payment) + reprint flow
 ✅ E-06-T11 — API /api/v1/payment-batches/, /cheques/ + actions
-❌ E-06-T12 — UI: batch builder with filter chips, totals bar, discount badges
+✅ E-06-T12 — UI: batch builder with filter chips, totals bar, discount badges
 ❌ E-06-T13 — UI: EFT file download + "Mark as sent"
 ❌ E-06-T14 — UI: cheque print preview + register list (void, cleared, stale)
 ❌ E-06-T16 — Docs + i18n

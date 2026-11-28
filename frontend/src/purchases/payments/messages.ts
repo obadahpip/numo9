@@ -1,0 +1,193 @@
+import { defineMessages } from "@/i18n";
+
+/** Batch payments (E-06-T12…T14): the batch builder, a batch and the cheque register. */
+export const pbm = defineMessages({
+  listTitle: {
+    id: "purchases.payments.listTitle",
+    defaultMessage: "Batch payments",
+    description: "Heading of the payment batches list",
+  },
+  add: {
+    id: "purchases.payments.add",
+    defaultMessage: "New batch",
+    description: "Link to the batch builder",
+  },
+  registerLink: {
+    id: "purchases.payments.registerLink",
+    defaultMessage: "Cheque register",
+    description: "Link from the batches list to the cheque register",
+  },
+  emptyTitle: {
+    id: "purchases.payments.emptyTitle",
+    defaultMessage: "No payment batches yet",
+    description: "Empty batches list",
+  },
+  emptyBody: {
+    id: "purchases.payments.emptyBody",
+    defaultMessage: "Pay many bills at once by EFT file or by printed cheques.",
+    description: "Empty batches list",
+  },
+  listFailed: {
+    id: "purchases.payments.listFailed",
+    defaultMessage: "The payment batches couldn't be loaded.",
+    description: "Error state",
+  },
+  retry: { id: "purchases.payments.retry", defaultMessage: "Try again", description: "Button" },
+  failed: {
+    id: "purchases.payments.failed",
+    defaultMessage: "That didn't work. Try again.",
+    description: "Generic refusal when the server gave no reason",
+  },
+  busy: { id: "purchases.payments.busy", defaultMessage: "Working…", description: "Busy label" },
+  method: {
+    id: "purchases.payments.method",
+    defaultMessage: "{method, select, eft {EFT file} cheque {Cheques} other {Bank payment}}",
+    description: "Payment method of a batch",
+  },
+  methodLabel: {
+    id: "purchases.payments.methodLabel",
+    defaultMessage: "Pay by",
+    description: "Field: payment method",
+  },
+  status: {
+    id: "purchases.payments.status",
+    defaultMessage:
+      "{status, select, draft {Draft} generated {File ready} sent {Sent to the bank} confirmed {Confirmed} other {Cancelled}}",
+    description: "Batch status badge",
+  },
+  paymentDate: {
+    id: "purchases.payments.paymentDate",
+    defaultMessage: "Payment date",
+    description: "Field",
+  },
+  bankAccount: {
+    id: "purchases.payments.bankAccount",
+    defaultMessage: "Pay from",
+    description: "Field: the bank account the bills are paid from",
+  },
+  reference: {
+    id: "purchases.payments.reference",
+    defaultMessage: "Reference",
+    description: "Field",
+  },
+  total: { id: "purchases.payments.total", defaultMessage: "Total", description: "Column" },
+  statusColumn: {
+    id: "purchases.payments.statusColumn",
+    defaultMessage: "Status",
+    description: "Column",
+  },
+  builderTitle: {
+    id: "purchases.payments.builderTitle",
+    defaultMessage: "New payment batch",
+    description: "Heading of the batch builder",
+  },
+  filters: {
+    id: "purchases.payments.filters",
+    defaultMessage: "Filters",
+    description: "Name of the filter chips group",
+  },
+  chip: {
+    id: "purchases.payments.chip",
+    defaultMessage:
+      "{chip, select, due7 {Due ≤ 7 days} overdue {Overdue} other {Discount ends soon}}",
+    description: "Filter chip of the batch builder",
+  },
+  search: {
+    id: "purchases.payments.search",
+    defaultMessage: "Search supplier or bill",
+    description: "Search box of the batch builder",
+  },
+  selectAll: {
+    id: "purchases.payments.selectAll",
+    defaultMessage: "Select all shown",
+    description: "Checkbox that selects every bill the filters show",
+  },
+  selectBill: {
+    id: "purchases.payments.selectBill",
+    defaultMessage: "Pay {bill}",
+    description: "Row checkbox (the bill number)",
+  },
+  bill: { id: "purchases.payments.bill", defaultMessage: "Bill", description: "Column" },
+  supplier: {
+    id: "purchases.payments.supplier",
+    defaultMessage: "Supplier",
+    description: "Column",
+  },
+  dueDate: { id: "purchases.payments.dueDate", defaultMessage: "Due", description: "Column" },
+  amountDue: {
+    id: "purchases.payments.amountDue",
+    defaultMessage: "Owed",
+    description: "Column: what the bill owes",
+  },
+  payAmount: {
+    id: "purchases.payments.payAmount",
+    defaultMessage: "Pay",
+    description: "Column: the amount to pay",
+  },
+  payAmountFor: {
+    id: "purchases.payments.payAmountFor",
+    defaultMessage: "Amount to pay on {bill}",
+    description: "Accessible name of a row's amount field",
+  },
+  discountBadge: {
+    id: "purchases.payments.discountBadge",
+    defaultMessage: "Save {amount}",
+    description: "Badge: the early-payment discount open on the bill",
+  },
+  excluded: {
+    id: "purchases.payments.excluded",
+    defaultMessage: "Not by EFT: {reason}",
+    description: "Why a bill can't be chosen for an EFT batch",
+  },
+  noBills: {
+    id: "purchases.payments.noBills",
+    defaultMessage: "No bills awaiting payment match these filters.",
+    description: "Empty state of the builder's bill list",
+  },
+  overBill: {
+    id: "purchases.payments.overBill",
+    defaultMessage: "More than {bill} owes.",
+    description: "Row error",
+  },
+  notPositive: {
+    id: "purchases.payments.notPositive",
+    defaultMessage: "Pay more than 0.00.",
+    description: "Row error",
+  },
+  totalsBar: {
+    id: "purchases.payments.totalsBar",
+    defaultMessage: "Batch totals",
+    description: "Name of the totals bar",
+  },
+  totalsCount: {
+    id: "purchases.payments.totalsCount",
+    defaultMessage:
+      "{count, plural, one {# bill} other {# bills}} · {suppliers, plural, one {# supplier} other {# suppliers}}",
+    description: "Totals bar: bills and suppliers chosen",
+  },
+  totalsPaid: {
+    id: "purchases.payments.totalsPaid",
+    defaultMessage: "To pay {amount}",
+    description: "Totals bar: cash paid",
+  },
+  totalsDiscount: {
+    id: "purchases.payments.totalsDiscount",
+    defaultMessage: "Discounts {amount}",
+    description: "Totals bar: early-payment discounts taken",
+  },
+  createBatch: {
+    id: "purchases.payments.createBatch",
+    defaultMessage: "Create batch",
+    description: "Button of the builder",
+  },
+  chooseBills: {
+    id: "purchases.payments.chooseBills",
+    defaultMessage: "Choose at least one bill to pay.",
+    description: "Builder error",
+  },
+  noBankAccounts: {
+    id: "purchases.payments.noBankAccounts",
+    defaultMessage: "Add a bank account to pay bills from.",
+    description: "Builder: no bank account",
+  },
+});

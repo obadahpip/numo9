@@ -7,6 +7,7 @@ permission check."""
 
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 from decimal import Decimal
 from io import StringIO
@@ -199,3 +200,29 @@ def test_permissions_schema_and_sweep(books: dict[str, Any]) -> None:
         assert f"/api/v1/o/{{org}}/{path}" in schema.getvalue(), path
     call_command("tenant_sweep", stdout=StringIO())
     call_command("permission_check", stdout=StringIO())
+
+
+def test_candidates_show_the_open_discount(books: dict[str, Any]) -> None:
+    from django.utils import timezone
+
+    from numo9.contacts.models import PaymentTerm
+
+    today = timezone.localdate()
+    with org_context(books["org"]):
+        term = PaymentTerm.objects.get(code="2_10_net_30")
+    posted_bill(books, "500.00", "T-1", date=today, terms=term)
+    rows = (
+        books["client"]
+        .get(
+            f"{books['base']}/payment-batches/candidates",
+            {"bank_account": str(books["bank"].public_id), "method": "cheque"},
+        )
+        .json()["results"]
+    )
+    offer = next(r for r in rows if r["supplier_invoice_no"] == "T-1")["discount"]
+    assert offer == {
+        "amount": "10.00",
+        "pct": "2.00",
+        "until": (today + dt.timedelta(days=10)).isoformat(),
+        "days_left": 10,
+    }

@@ -214,7 +214,26 @@ def batch_detail(batch: PaymentBatch) -> dict[str, Any]:
     }
 
 
-def candidate_row(row: dict[str, Any]) -> dict[str, Any]:
+def discount_offer(document: Any, today: dt.date) -> dict[str, Any] | None:
+    """The early-payment discount still open on a bill (or invoice): the full amount, the last
+    day and the days left — ``None`` without one or once the window has passed."""
+    from numo9.documents.early_discount import document_terms
+
+    terms = document_terms(document)
+    if terms is None or terms.until is None or terms.full_discount <= 0:
+        return None
+    left = terms.days_left(today)
+    if left is None:
+        return None
+    return {
+        "amount": _money(terms.full_discount),
+        "pct": f"{terms.pct:.2f}",
+        "until": terms.until.isoformat(),
+        "days_left": left,
+    }
+
+
+def candidate_row(row: dict[str, Any], today: dt.date | None = None) -> dict[str, Any]:
     bill: Bill = row["bill"]
     return {
         "id": str(bill.public_id),
@@ -226,6 +245,7 @@ def candidate_row(row: dict[str, Any]) -> dict[str, Any]:
         "total": _money(bill.total),
         "amount_due": _money(row["amount_due"]),
         "excluded": row["excluded"],
+        "discount": discount_offer(bill, today or timezone.localdate()),
         "url": bill_url(bill),
     }
 
@@ -385,7 +405,7 @@ class PaymentBatchCandidatesView(BatchView):
             {
                 "method": method,
                 "today": timezone.localdate().isoformat(),
-                "results": [candidate_row(r) for r in rows],
+                "results": [candidate_row(r, timezone.localdate()) for r in rows],
             }
         )
 
