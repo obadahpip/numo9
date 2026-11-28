@@ -1061,7 +1061,8 @@ class ReminderLog(OrgOwnedModel):
     never runs twice for an invoice, however often the job runs. ``scheduled_for`` is the step's
     day (due date + offset), ``number`` and ``amount_due`` the current revision's at the time,
     ``recipients`` / ``message_ids`` what the channel reached (A-07 message log), ``text`` what a
-    text channel would have sent."""
+    text channel would have sent, ``escalations`` the step's escalation actions carried out
+    (D-07-T05)."""
 
     invoice = models.ForeignKey(
         Invoice, on_delete=models.CASCADE, related_name="reminder_logs", verbose_name=_("invoice")
@@ -1088,6 +1089,7 @@ class ReminderLog(OrgOwnedModel):
     recipients = models.JSONField(_("sent to"), default=list, blank=True)
     message_ids = models.JSONField(_("messages"), default=list, blank=True)
     text = models.TextField(_("text"), blank=True)
+    escalations = models.JSONField(_("escalation done"), default=list, blank=True, db_default=[])
 
     class Meta:
         ordering = ("invoice", "created_at", "pk")

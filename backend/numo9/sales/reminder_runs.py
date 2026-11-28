@@ -21,7 +21,9 @@ active, ``run_reminders(organisation, now)``:
    (sent or recorded); over the cap the step waits — no log row — for the next day;
 6. sends through the step's channel (``reminder_channels``) and logs the result — ``sent``,
    ``would_send`` (text channels without a provider), ``skipped`` (``no_email`` / ``no_phone``),
-   or ``failed`` (an error in the channel; the run goes on with the next invoice).
+   or ``failed`` (an error in the channel; the run goes on with the next invoice);
+7. carries out the step's escalation (``reminder_escalation``, D-07-T05): notify the owner or
+   the salesperson, put the customer on credit hold.
 
 The reminder is rendered in the customer's language with the **current revision's** number and
 open balance (``reminder_templates.reminder_context``) and the "View invoice" link of the
@@ -52,6 +54,7 @@ from .models import (
     ReminderStep,
 )
 from .reminder_channels import ReminderMessage, ReminderResult, reminder_channel
+from .reminder_escalation import escalate
 from .reminder_templates import reminder_context
 from .reminders import Eligibility, eligibility
 
@@ -253,6 +256,7 @@ def remind_invoice(
                 log = _log(
                     locked, step, ReminderLogStatus.SKIPPED, reason=found.reason, found=found
                 )
+                escalate(log, step)  # an opted-out customer still owes: the owner hears of it
                 result.add(log)
                 continue
             if sent_today[locked.contact_id] >= cap:
@@ -261,6 +265,7 @@ def remind_invoice(
             log = _deliver(locked, step, found)
             if log.status in DELIVERED:
                 sent_today[locked.contact_id] += 1
+            escalate(log, step)  # D-07-T05: notify, credit hold
             result.add(log)
 
 

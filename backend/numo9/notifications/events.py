@@ -152,6 +152,11 @@ register_event(
     "sales.recurring_invoice.ended", C.JOBS, title_key="notifications.sales.recurring.ended"
 )
 
+# ---- invoice reminders (D-07-T05): a step's escalation ----------------------------------------
+register_event(
+    "sales.reminder.escalated", C.REMINDERS, title_key="notifications.sales.reminder.escalated"
+)
+
 # ---- recurring bills (E-03-T02): the shared generator's events ---------------------------------
 register_event(
     "purchases.recurring_bill.failed", C.JOBS, title_key="notifications.purchases.recurring.failed"
