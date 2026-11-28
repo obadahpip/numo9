@@ -15,7 +15,7 @@ to its ledger account (F-01-T05); there is no feed, import, reconciliation or pl
 - ``statement_balance`` / ``statement_balance_date`` — optional, beside the ledger balance (which is
   never edited: it is the ledger account's posted lines);
 - ``is_reconciled_tracking`` — the organisation chose to reconcile this account (optional, never
-  blocks anything);
+  blocks anything); F-05 matches statement lines to ledger lines (``ReconciliationMatch``);
 - ``archived_at`` — archived accounts are hidden from pickers and kept in reports.
 """
 
@@ -442,6 +442,9 @@ class StatementLine(OrgOwnedModel):
     )
     #: Coded and posted by an auto-apply rule without review — can be reviewed and reverted.
     auto_coded = models.BooleanField(_("auto-coded"), default=False, db_default=False)
+    #: Matched to ledger lines by an active reconciliation match (F-05-T02); the status is then
+    #: Matched. Kept by the match service only.
+    reconciled = models.BooleanField(_("reconciled"), default=False, db_default=False)
 
     class Meta:
         ordering = ("bank_account", "-date", "-pk")
@@ -997,3 +1000,208 @@ class CashControlPolicy(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.account_type}: {self.standard_action}/{self.adviser_action}"
+
+
+# ---- optional reconciliation (F-05-T02) ---------------------------------------------------------
+
+
+class ReconciliationMatchKind(models.TextChoices):
+    """How many statement lines meet how many ledger lines: one statement line to one ledger line,
+    one statement line to several (a deposit paying 3 invoices, a split), or several statement
+    lines to one ledger line. Many-to-many is never allowed."""
+
+    ONE_TO_ONE = "one_to_one", _("One to one")
+    ONE_TO_MANY = "one_to_many", _("One to many")
+    MANY_TO_ONE = "many_to_one", _("Many to one")
+
+
+class ReconciliationSource(models.TextChoices):
+    """Which reconcile action made the match (F-05-T05 to T08)."""
+
+    MATCH = "match", _("Matched")
+    FIND = "find", _("Find & match")
+    SPLIT = "split", _("Split")
+    CREATE = "create", _("Created from the line")
+
+
+class ReconciliationMatch(AuditedModel, OrgOwnedModel):
+    """Statement lines matched to ledger lines of the same bank account (F-05-T02).
+
+    ``statement_lines`` are the bank's side (``ReconciliationStatementItem``); the ledger side is
+    ``ledger_items`` (``ReconciliationLedgerItem``): journal lines posted to the bank account's
+    ledger account. Journal lines have a composite primary key (ADR-0003), so the ledger side is
+    an explicit item table (entry + line id) rather than a Django ``ManyToManyField``;
+    ``ledger_lines`` returns them as ``JournalLine`` rows.
+
+    Both sides total ``total`` to the cent (the match service checks it). ``date`` is the latest
+    statement line's date: the report counts the match as reconciled from that date.
+    ``reversed_at`` / ``reversed_by`` / ``reason`` are set when it is unreconciled (F-05-T09):
+    the row is kept, its items are marked inactive.
+
+    **One active match per statement line, one per ledger line** — database constraints on the
+    items (``active`` repeats "the match is not reversed" so a partial unique index can hold it).
+    """
+
+    bank_account = models.ForeignKey(
+        BankAccount,
+        on_delete=models.PROTECT,
+        related_name="reconciliation_matches",
+        verbose_name=_("bank account"),
+    )
+    kind = models.CharField(_("kind"), max_length=12, choices=ReconciliationMatchKind.choices)
+    source = models.CharField(
+        _("made by"),
+        max_length=8,
+        choices=ReconciliationSource.choices,
+        default=ReconciliationSource.MATCH,
+    )
+    statement_lines = models.ManyToManyField(
+        StatementLine,
+        through="banking.ReconciliationStatementItem",
+        related_name="reconciliation_matches",
+        verbose_name=_("statement lines"),
+    )
+    total = models.DecimalField(_("total"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES)
+    date = models.DateField(_("date"))
+    matched_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("matched by"),
+    )
+    matched_at = models.DateTimeField(_("matched at"), auto_now_add=True)
+    reversed_at = models.DateTimeField(_("unreconciled at"), null=True, blank=True)
+    reversed_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("unreconciled by"),
+    )
+    reason = models.TextField(_("reason for unreconciling"), blank=True)
+
+    class Meta:
+        ordering = ("-date", "-pk")
+        verbose_name = _("reconciliation match")
+        verbose_name_plural = _("reconciliation matches")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(kind__in=ReconciliationMatchKind.values),
+                name="banking_recon_match_kind_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source__in=ReconciliationSource.values),
+                name="banking_recon_match_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(reversed_at__isnull=True) | ~models.Q(reason=""),
+                name="banking_recon_match_reason_required",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=["organisation", "bank_account", "date"], name="banking_recon_match_idx"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.bank_account_id} {self.total} {self.date:%Y-%m-%d}"
+
+    @property
+    def is_active(self) -> bool:
+        return self.reversed_at is None
+
+    @property
+    def ledger_lines(self) -> Any:
+        """The matched journal lines (``JournalLine`` queryset)."""
+        from numo9.ledger.models import JournalLine
+
+        return JournalLine.objects.filter(
+            organisation_id=self.organisation_id,
+            id__in=self.ledger_items.values_list("line_id", flat=True),
+        )
+
+
+class ReconciliationStatementItem(OrgOwnedModel):
+    """One statement line of a match. ``active`` is False once the match is unreconciled; a
+    statement line has at most one active item (``banking_recon_stmt_line_once``)."""
+
+    match = models.ForeignKey(
+        ReconciliationMatch,
+        on_delete=models.CASCADE,
+        related_name="statement_items",
+        verbose_name=_("match"),
+    )
+    statement_line = models.ForeignKey(
+        StatementLine,
+        on_delete=models.PROTECT,
+        related_name="reconciliation_items",
+        verbose_name=_("statement line"),
+    )
+    amount = models.DecimalField(_("amount"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES)
+    active = models.BooleanField(_("active"), default=True, db_default=True)
+
+    class Meta:
+        ordering = ("match", "pk")
+        verbose_name = _("reconciled statement line")
+        verbose_name_plural = _("reconciled statement lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["statement_line"],
+                condition=models.Q(active=True),
+                name="banking_recon_stmt_line_once",
+            ),
+            models.UniqueConstraint(
+                fields=["match", "statement_line"], name="banking_recon_stmt_item_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.match_id} ← line {self.statement_line_id}"
+
+
+class ReconciliationLedgerItem(OrgOwnedModel):
+    """One journal line of a match: ``entry`` + ``line_id`` (the line's id; ``line_no`` for
+    people) and its signed ``amount`` (debit − credit: money in is positive, like a statement
+    line). A journal line has at most one active item (``banking_recon_ledger_line_once``)."""
+
+    match = models.ForeignKey(
+        ReconciliationMatch,
+        on_delete=models.CASCADE,
+        related_name="ledger_items",
+        verbose_name=_("match"),
+    )
+    entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        related_name="reconciliation_items",
+        verbose_name=_("journal"),
+    )
+    line_id = models.BigIntegerField(_("journal line ID"))
+    line_no = models.PositiveSmallIntegerField(_("line"))
+    amount = models.DecimalField(_("amount"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES)
+    active = models.BooleanField(_("active"), default=True, db_default=True)
+
+    class Meta:
+        ordering = ("match", "pk")
+        verbose_name = _("reconciled journal line")
+        verbose_name_plural = _("reconciled journal lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["organisation", "line_id"],
+                condition=models.Q(active=True),
+                name="banking_recon_ledger_line_once",
+            ),
+            models.UniqueConstraint(
+                fields=["match", "line_id"], name="banking_recon_ledger_item_unique"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["organisation", "entry"], name="banking_recon_ledger_entry_idx")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.match_id} → {self.entry_id}/{self.line_no}"
