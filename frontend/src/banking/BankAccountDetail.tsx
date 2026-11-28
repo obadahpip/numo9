@@ -10,7 +10,8 @@
  * **Import a statement** opens the statement import wizard (F-02-T12); below the register, the
  * statement lines (with the "Uncoded" badge) and the import history (F-02-T13). **Transfer money**
  * (Alt+T) opens the transfer dialog with this account as From; the account's transfers, in and
- * out, are listed under the register (F-06-T08).
+ * out, are listed under the register (F-06-T08). **Reconcile** (only when the account has
+ * reconciliation on) and **Reconciliation settings** sit beside them (F-05-T12).
  */
 import {
   Badge,
@@ -42,6 +43,7 @@ import {
 import { spendUrl } from "./BankingHome";
 import { balanceLabel } from "./BankingHomeScreen";
 import { m, reg, typeLabels } from "./messages";
+import { ReconcileSettingsAction } from "./reconcile/ReconcileSettingsAction";
 import { imp } from "./statements/messages";
 import { StatementPanel } from "./statements/StatementPanel";
 import { TransferAction } from "./TransferAction";
@@ -275,6 +277,8 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
             setTransfers((n) => n + 1);
           }}
         />
+        {/* F-05-T12: Reconcile (when on) and the optional reconciliation settings. */}
+        <ReconcileSettingsAction org={org} account={id} />
       </div>
       <form
         aria-label={fm(reg.filters)}
