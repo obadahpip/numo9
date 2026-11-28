@@ -43,3 +43,8 @@ class PurchasesConfig(AppConfig):
         register_source(
             "purchases.bill", lambda org, sid: f"/o/{org.public_id}/purchases/bills/{sid}"
         )
+        # A supplier credit's journal opens the credit (E-03-T06).
+        register_source(
+            "purchases.supplier_credit",
+            lambda org, sid: f"/o/{org.public_id}/purchases/supplier-credits/{sid}",
+        )

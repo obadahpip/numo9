@@ -306,6 +306,13 @@ class Bill(DocumentBase):
     amount_paid = models.DecimalField(
         _("amount paid"), max_digits=18, decimal_places=2, default=Decimal("0")
     )
+    amount_credited = models.DecimalField(
+        _("supplier credits applied"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal("0"),
+        help_text=_("Supplier credits applied to the bill (E-03-T06): they reduce what is owed."),
+    )
     is_opening = models.BooleanField(
         _("opening balance"),
         default=False,
@@ -366,6 +373,9 @@ class Bill(DocumentBase):
             models.CheckConstraint(
                 condition=models.Q(amount_paid__gte=0), name="purchases_bill_paid_positive"
             ),
+            models.CheckConstraint(
+                condition=models.Q(amount_credited__gte=0), name="purchases_bill_credited_positive"
+            ),
             models.UniqueConstraint(
                 fields=["organisation", "number"],
                 condition=~models.Q(number=""),
@@ -410,9 +420,12 @@ class Bill(DocumentBase):
 
     @property
     def amount_due(self) -> Decimal:
-        """What is owed now (AP): the total less the holdback still held and the payments."""
+        """What is owed now (AP): the total less the holdback still held, the payments and the
+        supplier credits applied (E-03-T06)."""
         held = Decimal(self.holdback_amount) - Decimal(self.holdback_released)
-        return Decimal(self.total) - held - Decimal(self.amount_paid)
+        return (
+            Decimal(self.total) - held - Decimal(self.amount_paid) - Decimal(self.amount_credited)
+        )
 
     @property
     def holdback_outstanding(self) -> Decimal:
@@ -626,6 +639,48 @@ class SupplierCreditApplication(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.credit} → {self.bill}: {self.amount}"
+
+
+class SupplierCreditRefund(AuditedModel, OrgOwnedModel):
+    """Part of a supplier credit the supplier pays back, received into a bank account
+    (E-03-T06): posted Dr the bank / Cr accounts payable (the supplier's debit balance)."""
+
+    credit = models.ForeignKey(
+        SupplierCredit,
+        on_delete=models.PROTECT,
+        related_name="refunds",
+        verbose_name=_("supplier credit"),
+    )
+    bank_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.PROTECT,
+        related_name="supplier_refunds",
+        verbose_name=_("bank account"),
+    )
+    date = models.DateField(_("date"))
+    amount = _amount(_("amount"))
+    reference = models.CharField(_("reference"), max_length=255, blank=True)
+    journal_entry = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="supplier_credit_refund",
+        verbose_name=_("journal"),
+    )
+
+    class Meta:
+        ordering = ("date", "pk")
+        verbose_name = _("supplier credit refund")
+        verbose_name_plural = _("supplier credit refunds")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="purchases_supcreditrefund_positive"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.credit} ← {self.amount}"
 
 
 # ---- recurring bills (E-03-T01) ----------------------------------------------------------------

@@ -64,9 +64,12 @@ _MONEY = DecimalField(max_digits=18, decimal_places=2)
 
 
 def amount_due() -> ExpressionWrapper[Any]:
-    """``Bill.amount_due`` in SQL: total − (holdback − released) − paid."""
+    """``Bill.amount_due`` in SQL: total − (holdback − released) − paid − credits applied."""
     return ExpressionWrapper(
-        F("total") - (F("holdback_amount") - F("holdback_released")) - F("amount_paid"),
+        F("total")
+        - (F("holdback_amount") - F("holdback_released"))
+        - F("amount_paid")
+        - F("amount_credited"),
         output_field=_MONEY,
     )
 
