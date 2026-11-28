@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.apps import AppConfig
 
 
@@ -43,3 +45,63 @@ class PurchasesConfig(AppConfig):
         register_source(
             "purchases.bill", lambda org, sid: f"/o/{org.public_id}/purchases/bills/{sid}"
         )
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        # The recurring bills and supplier credits APIs name their models (E-03-T07).
+        SWEEP_FACTORIES["purchases.RecurringBillTemplate"] = _sweep_recurring_bill
+        SWEEP_FACTORIES["purchases.SupplierCredit"] = _sweep_supplier_credit
+        # A supplier credit's journal opens the credit (E-03-T06).
+        register_source(
+            "purchases.supplier_credit",
+            lambda org, sid: f"/o/{org.public_id}/purchases/supplier-credits/{sid}",
+        )
+
+
+def _sweep_supplier(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.contacts.models import Contact
+
+    supplier = Contact(
+        organisation=organisation,
+        display_name=f"Sweep {uuid.uuid4().hex[:8]}",
+        roles=["supplier"],
+    )
+    supplier.save()
+    return supplier
+
+
+def _sweep_recurring_bill(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import RecurringBillTemplate
+
+    with org_context(organisation):
+        template = RecurringBillTemplate(
+            organisation=organisation,
+            name="Sweep",
+            contact=_sweep_supplier(organisation),
+            rrule="FREQ=MONTHLY",
+            start_date=dt.date(2026, 6, 15),
+        )
+        template.save()
+        return template
+
+
+def _sweep_supplier_credit(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import SupplierCredit
+
+    with org_context(organisation):
+        credit = SupplierCredit(
+            organisation=organisation,
+            contact=_sweep_supplier(organisation),
+            date=dt.date(2026, 6, 15),
+        )
+        credit.save()
+        return credit

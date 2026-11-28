@@ -371,10 +371,17 @@ def void(bill: Bill, user: Any, *, date: Any = None, reason: str = "") -> Bill:
                     "opening journal."
                 ),
             )
-        if locked.status not in VOIDABLE or locked.amount_paid or locked.holdback_released:
+        if (
+            locked.status not in VOIDABLE
+            or locked.amount_paid
+            or locked.amount_credited
+            or locked.holdback_released
+        ):
             why = (
                 _("remove its payments first.")
                 if locked.amount_paid
+                else _("supplier credits are applied to it.")
+                if locked.amount_credited
                 else _("reverse the holdback release first.")
                 if locked.holdback_released
                 else _("only bills awaiting payment can be voided; delete a draft instead.")

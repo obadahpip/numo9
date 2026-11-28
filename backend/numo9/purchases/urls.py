@@ -1,9 +1,9 @@
 """Purchases routes (E-01 purchase orders and receipts, E-02 bills and the purchases overview,
-E-04 expense claims), under /api/v1/."""
+E-03 recurring bills and supplier credits, E-04 expense claims), under /api/v1/."""
 
 from django.urls import path
 
-from . import api, expense_api, po_api
+from . import api, expense_api, po_api, recurring_api, supplier_credits_api
 
 ORG = "o/<uuid:org>/"
 PO = f"{ORG}purchase-orders/<uuid:public_id>"
@@ -11,6 +11,8 @@ GRN = f"{ORG}receipts/<uuid:public_id>"
 BILL = f"{ORG}bills/<uuid:public_id>"
 CLAIMS = f"{ORG}expense-claims"
 CLAIM = f"{CLAIMS}/<uuid:public_id>"
+RECURRING = f"{ORG}recurring-bills/<uuid:public_id>"
+CREDIT = f"{ORG}supplier-credits/<uuid:public_id>"
 
 urlpatterns = [
     path(f"{ORG}purchase-orders", po_api.PurchaseOrderListView.as_view(), name="purchase-orders"),
@@ -42,6 +44,68 @@ urlpatterns = [
     path(f"{BILL}/approve", api.BillApproveView.as_view(), name="bill-approve"),
     path(f"{BILL}/void", api.BillVoidView.as_view(), name="bill-void"),
     path(f"{BILL}/release-holdback", api.BillReleaseHoldbackView.as_view(), name="bill-release"),
+    path(
+        f"{ORG}recurring-bills",
+        recurring_api.RecurringBillListView.as_view(),
+        name="recurring-bills",
+    ),
+    path(
+        f"{ORG}recurring-bills/schedule",
+        recurring_api.RecurringBillScheduleView.as_view(),
+        name="recurring-bills-schedule",
+    ),
+    path(RECURRING, recurring_api.RecurringBillDetailView.as_view(), name="recurring-bill"),
+    path(
+        f"{RECURRING}/pause",
+        recurring_api.RecurringBillPauseView.as_view(),
+        name="recurring-bill-pause",
+    ),
+    path(
+        f"{RECURRING}/resume",
+        recurring_api.RecurringBillResumeView.as_view(),
+        name="recurring-bill-resume",
+    ),
+    path(
+        f"{RECURRING}/preview",
+        recurring_api.RecurringBillPreviewView.as_view(),
+        name="recurring-bill-preview",
+    ),
+    path(
+        f"{RECURRING}/history",
+        recurring_api.RecurringBillHistoryView.as_view(),
+        name="recurring-bill-history",
+    ),
+    path(
+        f"{ORG}supplier-credits",
+        supplier_credits_api.SupplierCreditListView.as_view(),
+        name="supplier-credits",
+    ),
+    path(CREDIT, supplier_credits_api.SupplierCreditDetailView.as_view(), name="supplier-credit"),
+    path(
+        f"{CREDIT}/preview",
+        supplier_credits_api.SupplierCreditPreviewView.as_view(),
+        name="supplier-credit-preview",
+    ),
+    path(
+        f"{CREDIT}/approve",
+        supplier_credits_api.SupplierCreditApproveView.as_view(),
+        name="supplier-credit-approve",
+    ),
+    path(
+        f"{CREDIT}/bills",
+        supplier_credits_api.SupplierCreditBillsView.as_view(),
+        name="supplier-credit-bills",
+    ),
+    path(
+        f"{CREDIT}/apply",
+        supplier_credits_api.SupplierCreditApplyView.as_view(),
+        name="supplier-credit-apply",
+    ),
+    path(
+        f"{CREDIT}/refund",
+        supplier_credits_api.SupplierCreditRefundView.as_view(),
+        name="supplier-credit-refund",
+    ),
     path(CLAIMS, expense_api.ExpenseClaimListView.as_view(), name="expense-claims"),
     path(
         f"{CLAIMS}/categories",

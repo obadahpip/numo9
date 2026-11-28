@@ -5,6 +5,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { RecurringTabs } from "@/documents/recurring/RecurringParts";
 import { useFormatMessage } from "@/i18n";
 
 import { RecurringHistory } from "./RecurringInvoiceList";
@@ -29,22 +30,15 @@ export function RecurringInvoiceScreen({ org, id }: { org: string; id?: string }
   if (!id) return editor;
   return (
     <div className="flex flex-col gap-4">
-      <div role="tablist" aria-label={fm(rim.listTitle)} className="flex gap-1">
-        {(["template", "history"] as const).map((name) => (
-          <button
-            key={name}
-            type="button"
-            role="tab"
-            aria-selected={tab === name}
-            onClick={() => setTab(name)}
-            className={`rounded-md px-3 py-1.5 text-sm ${
-              tab === name ? "bg-surface-muted font-semibold text-fg" : "text-fg-muted"
-            }`}
-          >
-            {fm(name === "template" ? rim.templateTab : rim.historyTab)}
-          </button>
-        ))}
-      </div>
+      <RecurringTabs
+        label={fm(rim.listTitle)}
+        tabs={[
+          { key: "template", label: fm(rim.templateTab) },
+          { key: "history", label: fm(rim.historyTab) },
+        ]}
+        value={tab}
+        onChange={setTab}
+      />
       {tab === "template" ? editor : <RecurringHistory org={org} id={id} />}
     </div>
   );
