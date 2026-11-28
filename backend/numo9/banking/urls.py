@@ -113,6 +113,11 @@ urlpatterns = [
         name="bank-transfers",
     ),
     path(
+        f"{ORG}bank-transfers/check",
+        transfers_api.BankTransferCheckView.as_view(),
+        name="bank-transfers-check",
+    ),
+    path(
         f"{ORG}bank-transfers/presets",
         transfers_api.BankTransferPresetsView.as_view(),
         name="bank-transfers-presets",

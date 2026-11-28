@@ -318,3 +318,61 @@ export const cashPolicyApi = {
       body: { policies },
     }),
 };
+
+// ---- transfers (F-06-T06 API, F-06-T07 dialog) -----------------------------------------------
+
+export interface BankTransfer {
+  id: string;
+  from_account: { id: string; name: string; type: BankAccountType } | null;
+  to_account: { id: string; name: string; type: BankAccountType } | null;
+  date: string;
+  amount: string;
+  currency: string;
+  reference: string;
+  status: "posted" | "voided";
+  voided_at: string | null;
+  journal: { id: string; number: number | null } | null;
+  override: { reason: string; by: string } | null;
+}
+
+export interface NewBankTransfer {
+  from_account: string;
+  to_account: string;
+  date: string;
+  amount: string;
+  reference?: string;
+  override_reason?: string;
+}
+
+/** `POST bank-transfers/check`: what saving would meet, nothing written. */
+export interface TransferCheck {
+  ok: boolean;
+  errors: { code: string; message: string }[];
+  shortfalls: NonNullable<Refusal["shortfalls"]>;
+  adviser: boolean;
+  may_override: boolean;
+}
+
+export const transfersApi = {
+  list: (
+    org: string,
+    filters: { bank_account?: string; status?: "posted" | "voided" } = {},
+  ): Promise<ApiResult<{ results: BankTransfer[] }>> => {
+    const query = new URLSearchParams(
+      Object.entries(filters).filter((entry): entry is [string, string] => Boolean(entry[1])),
+    ).toString();
+    return apiRequest(`${base(org)}/bank-transfers${query ? `?${query}` : ""}`);
+  },
+  create: (org: string, body: NewBankTransfer): Promise<ApiResult<BankTransfer & Refusal>> =>
+    apiRequest(`${base(org)}/bank-transfers`, { method: "POST", body }),
+  check: (
+    org: string,
+    body: Partial<NewBankTransfer> & { date: string },
+  ): Promise<ApiResult<TransferCheck & Refusal>> =>
+    apiRequest(`${base(org)}/bank-transfers/check`, { method: "POST", body }),
+  void: (org: string, id: string, date?: string): Promise<ApiResult<BankTransfer & Refusal>> =>
+    apiRequest(`${base(org)}/bank-transfers/${id}/void`, {
+      method: "POST",
+      body: date ? { date } : {},
+    }),
+};
