@@ -960,7 +960,7 @@
       "lineLabel": "{date} · {description} · {amount}",
       "lines": "Lignes de relevé à rapprocher",
       "loadFailed": "Les lignes de relevé n’ont pas pu être chargées.",
-      "loadFailedBody": "Vérifiez votre connexion et réessayez.",
+      "loadFailedBody": "Vérifiez votre connexion et réessayez. Rien d’autre n’est bloqué.",
       "loading": "Chargement des lignes de relevé…",
       "loadingSuggestions": "Recherche de correspondances…",
       "markNotReconciled": "Marquer le compte comme non rapproché",

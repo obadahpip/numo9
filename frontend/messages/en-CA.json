@@ -960,7 +960,7 @@
       "lineLabel": "{date} · {description} · {amount}",
       "lines": "Statement lines to reconcile",
       "loadFailed": "The statement lines couldn't be loaded.",
-      "loadFailedBody": "Check your connection and try again.",
+      "loadFailedBody": "Verify your connection and try again. Nothing else is blocked.",
       "loading": "Loading the statement lines…",
       "loadingSuggestions": "Looking for matches…",
       "markNotReconciled": "Mark account as not reconciled",

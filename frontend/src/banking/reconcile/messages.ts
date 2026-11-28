@@ -76,7 +76,7 @@ export const rc = defineMessages({
   },
   loadFailedBody: {
     id: "banking.reconcile.loadFailedBody",
-    defaultMessage: "Check your connection and try again.",
+    defaultMessage: "Verify your connection and try again. Nothing else is blocked.",
     description: "Error state body",
   },
   retry: { id: "banking.reconcile.retry", defaultMessage: "Try again", description: "Button" },
