@@ -154,3 +154,52 @@ class ReportFavourite(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.report_id} ★ {self.user_id}"
+
+
+class AgingBasis(models.TextChoices):
+    DUE_DATE = "due_date", _("Due date")
+    INVOICE_DATE = "invoice_date", _("Invoice date")
+
+
+def default_aging_buckets() -> list[int]:
+    return [30, 60, 90]
+
+
+class AgingSettings(AuditedModel, OrgOwnedModel):
+    """The organisation's aging buckets and basis (K-03-T06): what the aged receivables and aged
+    payables reports (and the bulk statements from them) use when a run names none.
+
+    ``buckets`` — the last day of each bucket after Current (``[30, 60, 90]``: Current, 1–30,
+    31–60, 61–90, Over 90); whole days, increasing (``numo9.reports.aging.buckets_from``);
+    ``basis`` — age by the due date (days past due) or the invoice date (days since the date).
+    One row per organisation; none means the defaults."""
+
+    buckets = models.JSONField(_("aging buckets"), default=default_aging_buckets)
+    basis = models.CharField(
+        _("age by"), max_length=12, choices=AgingBasis.choices, default=AgingBasis.DUE_DATE
+    )
+
+    class Meta:
+        verbose_name = _("aging settings")
+        verbose_name_plural = _("aging settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=["organisation"], name="reports_aging_one_per_org"),
+            models.CheckConstraint(
+                condition=models.Q(basis__in=AgingBasis.values),
+                name="reports_aging_basis_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.basis} {self.buckets}"
+
+    def clean(self) -> None:
+        from django.core.exceptions import ValidationError
+
+        from .aging import buckets_from
+        from .engine import ReportError
+
+        try:
+            buckets_from(tuple(self.buckets) if isinstance(self.buckets, list) else ())
+        except ReportError as error:
+            raise ValidationError({"buckets": [str(error)]}, code=error.code) from None

@@ -11,10 +11,12 @@ one base, the side (``receivables`` / ``payables``) the only difference.
 
 Parameters: ``as_of`` — the as-at date (default today, in the organisation's time zone);
 ``age_by`` — ``due_date`` / ``invoice_date`` (the aging basis; ``basis`` is the reports' cash /
-accrual parameter); ``buckets`` — the bucket edges in days, ``"30,60,90"``. The figures come from
-the open-item query (K-03-T01) through the aging engine (K-03-T02), so **every total is the sum of
-the open items**: a customer's row is the sum of its documents, the report's total the sum of the
-rows — payments, credits and revisions dated after ``as_at`` don't count.
+accrual parameter); ``buckets`` — the bucket edges in days, ``"30,60,90"``. A run that names no
+``age_by`` or ``buckets`` takes the organisation's aging settings (K-03-T06, ``org_aging``) —
+``30,60,90`` by due date when it has none; the run's parameters answer what was used. The figures
+come from the open-item query (K-03-T01) through the aging engine (K-03-T02), so **every total is
+the sum of the open items**: a customer's row is the sum of its documents, the report's total the
+sum of the rows — payments, credits and revisions dated after ``as_at`` don't count.
 
 Columns: one per bucket, then **Total**. Customers are sorted by name; a customer whose open items
 net to zero (an invoice and a credit of the same amount) still shows, with its items.
@@ -29,7 +31,7 @@ from typing import Any, ClassVar
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy as _lazy
 
-from .aging import BASES, Aging, age_side, buckets_from, parse_edges
+from .aging import BASES, Aging, age_side, buckets_from, org_aging, parse_edges
 from .engine import Column, ParamSpec, ReportDefinition, ReportRow, register
 from .open_items import ZERO, Side
 
@@ -38,13 +40,14 @@ class _AgedReport(ReportDefinition):
     side: ClassVar[Side] = "receivables"
     params = (
         ParamSpec("as_of", "date"),
-        ParamSpec("age_by", "choice", "due_date", BASES),
-        ParamSpec("buckets", "text", "30,60,90"),
+        ParamSpec("age_by", "choice", None, BASES),
+        ParamSpec("buckets", "text", None),
     )
 
     def clean_params(self, raw: Any) -> dict[str, Any]:
         params = super().clean_params(raw)
-        params["buckets"] = ",".join(str(edge) for edge in parse_edges(params["buckets"]))
+        if params["buckets"]:
+            params["buckets"] = ",".join(str(edge) for edge in parse_edges(params["buckets"]))
         return params
 
     def columns(self, params: dict[str, Any]) -> list[Column]:
@@ -56,6 +59,11 @@ class _AgedReport(ReportDefinition):
 
         as_at = params.get("as_of") or organisation_today(organisation)
         params["as_of"] = as_at
+        edges, basis = org_aging(organisation)
+        if not params.get("buckets"):
+            params["buckets"] = ",".join(str(edge) for edge in edges)
+        if not params.get("age_by"):
+            params["age_by"] = basis
         aging = age_side(
             organisation,
             self.side,

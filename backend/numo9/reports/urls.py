@@ -2,12 +2,17 @@
 
 from django.urls import path
 
-from . import api
+from . import aging_api, api
 
 ORG = "o/<uuid:org>/"
 
 urlpatterns = [
     path(f"{ORG}reports", api.ReportCatalogueView.as_view(), name="report-catalogue"),
+    path(
+        f"{ORG}reports/aging/settings",
+        aging_api.AgingSettingsView.as_view(),
+        name="report-aging-settings",
+    ),
     path(
         f"{ORG}reports/layouts/<uuid:public_id>",
         api.ReportLayoutDetailView.as_view(),

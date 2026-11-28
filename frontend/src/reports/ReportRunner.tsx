@@ -10,7 +10,9 @@
  * each figure, compact view, windowed for long reports; a 12-column comparison scrolls inside the
  * table). Export menu: PDF, XLSX (also for Google Sheets), CSV — the same body as the screen.
  * Tax reports (G-05-T10) add the tax period presets (current, last filed), the tie-out card and
- * the flags and document links of their rows (`tax/TaxPanel.tsx`).
+ * the flags and document links of their rows (`tax/TaxPanel.tsx`). The aged receivables and
+ * payables reports (K-03) add the age-by and bucket fields and the organisation's aging settings
+ * (`aging/`).
  */
 import {
   Badge,
@@ -40,6 +42,8 @@ import {
   type ReportRowData,
   type ReportSummary,
 } from "./api";
+import { AGING_REPORTS, AgingSettingsPanel } from "./aging/AgingSettingsPanel";
+import { am } from "./aging/messages";
 import { TAX_PERIODS, TaxRowsPanel, TieOutCard, TIE_REPORT } from "./tax/TaxPanel";
 import { tm } from "./tax/messages";
 import {
@@ -350,6 +354,30 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             />
           </label>
         ) : null}
+        {names.has("age_by") ? (
+          <label className="flex flex-col gap-1 text-xs font-semibold text-fg">
+            {fm(am.ageBy)}
+            <Select
+              aria-label={fm(am.ageBy)}
+              value={params.age_by || "default"}
+              onValueChange={(value) => set("age_by", value === "default" ? "" : value)}
+              options={["default", "due_date", "invoice_date"].map((b) => ({
+                value: b,
+                label: fm(am.ageByOption, { basis: b }),
+              }))}
+            />
+          </label>
+        ) : null}
+        {names.has("buckets") ? (
+          <label className="flex flex-col gap-1 text-xs font-semibold text-fg">
+            {fm(am.buckets)}
+            <Input
+              value={params.buckets ?? ""}
+              placeholder={fm(am.bucketsHint)}
+              onChange={(e) => set("buckets", e.target.value)}
+            />
+          </label>
+        ) : null}
         {names.has("compare") ? (
           <label className="flex flex-col gap-1 text-xs font-semibold text-fg">
             {fm(runner.compare)}
@@ -547,6 +575,18 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             ) : null}
           </header>
           {report.id === TIE_REPORT ? <TieOutCard body={body} /> : null}
+          {AGING_REPORTS.has(report.id) ? (
+            <AgingSettingsPanel
+              org={org}
+              onSaved={() => {
+                const next = { ...params };
+                delete next.buckets;
+                delete next.age_by;
+                setParams(next);
+                void run(report, next);
+              }}
+            />
+          ) : null}
           <ReportTable
             caption={header.title}
             columns={body.columns}
