@@ -42,6 +42,7 @@ import {
   type ReportRowData,
   type ReportSummary,
 } from "./api";
+import { AGING_SUMMARIES, AgingBars } from "./aging/AgingBars";
 import { AGING_REPORTS, AgingSettingsPanel } from "./aging/AgingSettingsPanel";
 import { am } from "./aging/messages";
 import { TAX_PERIODS, TaxRowsPanel, TieOutCard, TIE_REPORT } from "./tax/TaxPanel";
@@ -633,6 +634,9 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             }
           />
           {report.category === "tax" ? <TaxRowsPanel body={body} /> : null}
+          {AGING_SUMMARIES.has(report.id) ? (
+            <AgingBars org={org} reportId={report.id} body={body} />
+          ) : null}
         </section>
       ) : null}
       {drill && body && renderDrill ? renderDrill(drill, body, () => setDrill(null)) : null}

@@ -7,6 +7,14 @@
   names none. Reading needs ``reports.reports.view``; changing ``organisation.settings.manage``;
   both are gated by ``accounting.reports.read`` (402 outside the package). A bad value is a 400
   with ``reports.aging.edges`` / ``reports.aging.basis``; the change is audited.
+- ``POST reports/aging/statements`` — bulk "send statements" from the aged receivables report
+  (K-03-T07): ``{"contacts": [public ids], "as_of": "2026-06-30"}`` keeps a statement run
+  (D-07-T08, outstanding statements as at ``as_of`` — today by default — for exactly those
+  customers) and **queues** it as the ``numo9.contacts.statement_run`` job; 202 with ``{"run",
+  "job", "contacts", "status": "queued"}``. Each contact's preference and recipients still apply
+  when the job sends (the run's results say who was skipped and why). Needs
+  ``contacts.contacts.manage`` and ``accounting.contacts.write``; no contact chosen or an unknown
+  one is a 400 (``contacts.run.contacts``).
 """
 
 from __future__ import annotations
@@ -98,3 +106,75 @@ class AgingSettingsView(APIView):
         found.basis = basis
         found.save()
         return Response(settings_body(organisation))
+
+
+class SendStatementsView(APIView):
+    @requires_permission("contacts.contacts.manage")
+    @requires_feature("accounting.contacts.write")
+    @extend_schema(
+        operation_id="reports_aging_send_statements",
+        summary="Queue outstanding statements for the customers chosen on the aging report",
+        request=dict,
+        responses={202: dict},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        import datetime as dt
+
+        from django.db import transaction
+        from django.utils import timezone
+
+        from numo9.contacts.models import StatementRun, StatementRunStatus, organisation_today
+        from numo9.contacts.statement_runs import (
+            StatementRunRefused,
+            create_run,
+            statement_run_job,
+        )
+        from numo9.jobs.runtime import start_job
+
+        organisation = current_org()
+        data = request.data if isinstance(request.data, dict) else {}
+        contacts = data.get("contacts")
+        if not isinstance(contacts, list) or not contacts:
+            return Response(
+                {"code": "contacts.run.contacts", "detail": _("Choose contacts from the list.")},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        try:
+            as_at = (
+                dt.date.fromisoformat(str(data["as_of"]))
+                if data.get("as_of")
+                else organisation_today(organisation)
+            )
+        except ValueError:
+            return _refused(ReportError(_("Choose a valid date."), code="reports.param.invalid"))
+        user = request.user
+        try:
+            run = create_run(
+                organisation, "outstanding", as_at, user, contacts=[str(c) for c in contacts]
+            )
+        except StatementRunRefused as error:
+            return Response(
+                {"code": error.code, "detail": " ".join(error.messages)},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        with transaction.atomic():
+            job = start_job(
+                statement_run_job,
+                organisation=organisation,
+                key=f"statement-run:{run.public_id}",
+                created_by=user,
+                run_id=str(run.public_id),
+                user_id=user.pk,
+            )
+            StatementRun.objects.filter(pk=run.pk, status=StatementRunStatus.DRAFT).update(
+                status=StatementRunStatus.RUNNING, job_run=job, updated_at=timezone.now()
+            )
+        return Response(
+            {
+                "run": str(run.public_id),
+                "job": str(job.public_id),
+                "contacts": len(run.contacts),
+                "status": "queued",
+            },
+            status=status.HTTP_202_ACCEPTED,
+        )

@@ -14,6 +14,11 @@ urlpatterns = [
         name="report-aging-settings",
     ),
     path(
+        f"{ORG}reports/aging/statements",
+        aging_api.SendStatementsView.as_view(),
+        name="report-aging-statements",
+    ),
+    path(
         f"{ORG}reports/layouts/<uuid:public_id>",
         api.ReportLayoutDetailView.as_view(),
         name="report-layout",
