@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 956   Remaining: 1831   Progress: 34.30%
+TOTAL ATOMIC TASKS: 2787   Completed: 957   Remaining: 1830   Progress: 34.34%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1305,7 +1305,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ❌ E-07-T12 — Docs + i18n
 
 [D-09]
-❌ D-09-T01 — SalesListQuery (filters, tabs, sorting, counts) on current revisions
+✅ D-09-T01 — SalesListQuery (filters, tabs, sorting, counts) on current revisions
 ❌ D-09-T02 — Overview aggregates (tiles, aging buckets, top owing, quotes by status)
 ❌ D-09-T04 — Bulk actions service (approve/send/statements/export) as job with per-row result
 ❌ D-09-T05 — API /api/v1/sales/overview, /invoices?tab=
