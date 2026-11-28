@@ -9,9 +9,12 @@ notes applied keeps the receivables books whole after **every** step:
 - every invoice's status agrees with its current revision (Paid when covered), nothing is ever
   over-allocated, and a refused step changes nothing.
 
-Acceptance: 1,000 sequences. Each sequence posts through the real services (one to eight
-steps, about a second), so a routine run does 40 and ``NUMO9_REVISION_PROPERTY_EXAMPLES=1000``
-runs the acceptance count (the release / nightly setting).
+Each sequence has its own customer in one organisation, so after every step the check is that
+customer's (``check_ar_control(org, contact)``) and the trial balance; the whole organisation's
+``ledger_check`` runs every 25 sequences. Acceptance: 1,000 sequences. Each posts through the
+real services (one to eight steps, about a second), so a routine run does 40 and
+``NUMO9_REVISION_PROPERTY_EXAMPLES=1000`` runs the acceptance count (the release / nightly
+setting).
 """
 
 from __future__ import annotations
@@ -34,7 +37,12 @@ from numo9.sales.credit_notes import apply_credit_note, credit_invoice
 from numo9.sales.credit_notes import approve as approve_note
 from numo9.sales.current import current_invoices
 from numo9.sales.invoice_status import payment_status
-from numo9.sales.ledger_check import ar_control, ledger_check
+from numo9.sales.ledger_check import (
+    ar_control,
+    check_ar_control,
+    check_trial_balance,
+    ledger_check,
+)
 from numo9.sales.models import CustomerCredit, Invoice, InvoiceLine
 from numo9.sales.posting import approve, recalculate
 from numo9.sales.receipts import apply_credit, receive_payment, refund_credit
@@ -137,8 +145,10 @@ def step(books: dict[str, Any], who: Any, invoices: list[Invoice], op: tuple[Any
 
 def assert_whole(books: dict[str, Any], who: Any) -> None:
     org = books["org"]
-    assert ledger_check(org) == []  # AR control = Σ open current revisions − credits; TB = 0
-    row = ar_control(org).get(who.pk)
+    # AR control = Σ open current revisions − credits (the sequence's customer: the steps touch
+    # no one else); TB = 0
+    assert check_ar_control(org, who) == [] and check_trial_balance(org) == []
+    row = ar_control(org, who).get(who.pk)
     with org_context(org):
         items = current_invoices(org, contact=who)
         if row is not None:
@@ -164,10 +174,12 @@ def test_any_sequence_keeps_ar_equal_to_open_current_revisions(
     who = customer(books)
     invoices: list[Invoice] = []
     for op in ops:
-        before = ar_control(books["org"]).get(who.pk)
+        before = ar_control(books["org"], who).get(who.pk)
         try:
             step(books, who, invoices, op)
         except (LedgerError, ValidationError):  # a refused step (over-allocation…) changes nothing
-            after = ar_control(books["org"]).get(who.pk)
+            after = ar_control(books["org"], who).get(who.pk)
             assert after == before, f"a refused {op[0]} changed the books"
         assert_whole(books, who)
+    if books["count"] % 25 == 1:  # and the whole organisation, every 25 sequences
+        assert ledger_check(books["org"]) == []

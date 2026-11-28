@@ -9,10 +9,11 @@ credits) — and what the documents say it should be::
     − payment amounts neither allocated nor held as a credit
     − what posted credit notes have left (not applied, not refunded)
 
-``check_ar_control(organisation)`` — a failure per customer whose two figures differ, and one
-for the organisation's total; ``check_trial_balance(organisation)`` — the accounting and tax
-trial balances net to zero (Σ debit = Σ credit). ``ledger_check(organisation)`` runs both: an
-empty list means the receivables books are consistent. Each failure is ``{"check", "contact",
+``check_ar_control(organisation, contact=None)`` — a failure per customer whose two figures
+differ, and one for the organisation's total (``contact``: that customer alone);
+``check_trial_balance(organisation)`` — the accounting and tax trial balances net to zero
+(Σ debit = Σ credit). ``ledger_check(organisation)`` runs both: an empty list means the
+receivables books are consistent. Each failure is ``{"check", "contact",
 "expected", "actual"}`` (amounts as text with two decimals).
 
 The check reads the books as they stand now (every posted journal, every live allocation): a
@@ -67,9 +68,11 @@ def _posted_lines(organisation: Any) -> Any:
     )
 
 
-def ar_control(organisation: Any) -> dict[int, ArControl]:
-    """Per customer: the ledger and the documents' figures (module docstring)."""
+def ar_control(organisation: Any, contact: Any = None) -> dict[int, ArControl]:
+    """Per customer: the ledger and the documents' figures (module docstring); one customer's
+    only when ``contact`` is given."""
     rows: dict[int, ArControl] = {}
+    mine: dict[str, Any] = {} if contact is None else {"contact": contact}
 
     def row(contact_id: int) -> ArControl:
         return rows.setdefault(contact_id, ArControl(contact_id))
@@ -78,6 +81,7 @@ def ar_control(organisation: Any) -> dict[int, ArControl]:
         ledger = (
             _posted_lines(organisation)
             .filter(account__system_role=SystemRole.AR, book__in=(Book.BOTH, Book.ACCOUNTING))
+            .filter(**mine)
             .values("contact_id")
             .annotate(debit=Sum("debit"), credit=Sum("credit"))
             .order_by()
@@ -87,21 +91,21 @@ def ar_control(organisation: Any) -> dict[int, ArControl]:
                 row(found["contact_id"]).ledger = _money(found["debit"]) - _money(found["credit"])
             else:  # an AR line without a customer can't be matched to any document
                 row(0).ledger += _money(found["debit"]) - _money(found["credit"])
-        for item in current_invoices(organisation):
+        for item in current_invoices(organisation, contact=contact):
             row(item.contact_id).invoices += item.balance
         held: dict[int, Decimal] = defaultdict(lambda: ZERO)
-        for credit in CustomerCredit._base_manager.filter(organisation=organisation):
+        for credit in CustomerCredit._base_manager.filter(organisation=organisation, **mine):
             row(credit.contact_id).credits += _money(credit.remaining)
             if credit.payment_id is not None:
                 held[credit.payment_id] += _money(credit.amount)
         for payment in CustomerPayment._base_manager.filter(
-            organisation=organisation, status=PaymentStatus.POSTED
+            organisation=organisation, status=PaymentStatus.POSTED, **mine
         ):
             loose = _money(payment.unallocated) - held[payment.pk]
             if loose > ZERO:
                 row(payment.contact_id).unallocated += loose
         for note in CreditNote._base_manager.filter(
-            organisation=organisation, status__in=NOTES_LIVE, deleted_at__isnull=True
+            organisation=organisation, status__in=NOTES_LIVE, deleted_at__isnull=True, **mine
         ):
             row(note.contact_id).credit_notes += _money(note.remaining)
     return rows
@@ -116,11 +120,12 @@ def _fail(check: str, contact: str, expected: Decimal, actual: Decimal) -> dict[
     }
 
 
-def check_ar_control(organisation: Any) -> list[dict[str, str]]:
-    """AR control = Σ open current revisions − credits, per customer and in total."""
+def check_ar_control(organisation: Any, contact: Any = None) -> list[dict[str, str]]:
+    """AR control = Σ open current revisions − credits, per customer and in total (one
+    customer's when ``contact`` is given)."""
     from numo9.contacts.models import Contact
 
-    rows = ar_control(organisation)
+    rows = ar_control(organisation, contact)
     names = dict(Contact._base_manager.filter(pk__in=list(rows)).values_list("pk", "display_name"))
     failures = [
         _fail("ar_control", names.get(contact_id, "(no customer)"), found.expected, found.ledger)
