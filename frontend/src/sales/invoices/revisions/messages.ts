@@ -154,4 +154,97 @@ export const rm = defineMessages({
     description: "Busy button while the server previews the revision",
   },
   close: { id: "sales.revision.close", defaultMessage: "Close", description: "Dialog close" },
+  revised: {
+    id: "sales.revision.revised",
+    defaultMessage: "Revised",
+    description: "Badge of an invoice with a revision (101-1…)",
+  },
+  revisedTitle: {
+    id: "sales.revision.revisedTitle",
+    defaultMessage: "Revised: this is revision {revision} of the invoice",
+    description: "Tooltip of the Revised badge",
+  },
+  selector: {
+    id: "sales.revision.selector",
+    defaultMessage: "Revisions",
+    description: "Name of the revision selector (101 · 101-1 · 101-2)",
+  },
+  selectorHint: {
+    id: "sales.revision.selectorHint",
+    defaultMessage: "Use the left and right arrow keys to switch revisions.",
+    description: "Keyboard hint of the selector",
+  },
+  currentMark: {
+    id: "sales.revision.currentMark",
+    defaultMessage: "{number} (current)",
+    description: "Accessible name of the current revision in the selector",
+  },
+  history: {
+    id: "sales.revision.history",
+    defaultMessage: "History",
+    description: "Heading of the revision timeline",
+  },
+  historyIssued: {
+    id: "sales.revision.historyIssued",
+    defaultMessage: "{number} issued {date}",
+    description: "Timeline: the first version",
+  },
+  historyRevised: {
+    id: "sales.revision.historyRevised",
+    defaultMessage: "{number} revised {date}",
+    description: "Timeline: a revision",
+  },
+  historyBy: {
+    id: "sales.revision.historyBy",
+    defaultMessage: "by {name}",
+    description: "Timeline: who saved it",
+  },
+  historyTotal: {
+    id: "sales.revision.historyTotal",
+    defaultMessage: "Total {total} · tax {tax}",
+    description: "Timeline: the revision's figures",
+  },
+  historyJournals: {
+    id: "sales.revision.historyJournals",
+    defaultMessage:
+      "{reverses, select, none {Posted JE {posts}} other {Reversal JE {reverses} · posted JE {posts}}}",
+    description: "Timeline: the journals of the revision",
+  },
+  statusCurrent: {
+    id: "sales.revision.statusCurrent",
+    defaultMessage: "Current",
+    description: "Timeline badge",
+  },
+  statusSuperseded: {
+    id: "sales.revision.statusSuperseded",
+    defaultMessage: "Superseded",
+    description: "Timeline badge",
+  },
+  pdf: {
+    id: "sales.revision.pdf",
+    defaultMessage: "PDF of {number}",
+    description: "Link to the PDF of one revision",
+  },
+  viewingTitle: {
+    id: "sales.revision.viewingTitle",
+    defaultMessage: "Invoice {number}",
+    description: "Heading when viewing a superseded revision",
+  },
+  viewingNotice: {
+    id: "sales.revision.viewingNotice",
+    defaultMessage:
+      "You're viewing {number} as issued on {issued}. It was superseded on {date} by {current}; the ledger and reports use {current}.",
+    description: "Notice when viewing a superseded revision",
+  },
+  viewCurrent: {
+    id: "sales.revision.viewCurrent",
+    defaultMessage: "Open the current version ({number})",
+    description: "Button back to the editor",
+  },
+  loadFailed: {
+    id: "sales.revision.loadFailed",
+    defaultMessage: "The revisions couldn't be loaded.",
+    description: "Error",
+  },
+  retry: { id: "sales.revision.retry", defaultMessage: "Retry", description: "Button" },
 });

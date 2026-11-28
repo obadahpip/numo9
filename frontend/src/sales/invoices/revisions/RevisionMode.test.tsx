@@ -6,7 +6,7 @@ import { renderWithIntl } from "@/test/intl";
 
 import { INVOICE_ID, ORG, invoiceHandler, serveJson } from "../fixtures";
 import { InvoiceScreen } from "../InvoiceScreen";
-import { PREVIEW, posted, revised, ROW_1 } from "./fixtures";
+import { LIST, PREVIEW, posted, revised, row, ROW_1 } from "./fixtures";
 
 /**
  * D-03b-T18 — Edit on a posted invoice opens revision mode: the notice (§3.4 flow 2 text), the
@@ -27,6 +27,8 @@ function serve(extra?: Parameters<typeof invoiceHandler>[1]) {
     if (special) return special;
     if (url.endsWith(`/invoices/${INVOICE_ID}`) && method === "GET") return { body: posted() };
     if (url.endsWith("/revisions/preview")) return { body: PREVIEW };
+    if (url.endsWith("/revisions") && method === "GET")
+      return { body: { ...LIST, current: 0, revisions: [row()] } };
     return undefined;
   });
   const fetcher = vi.fn(serveJson(handler));
@@ -35,7 +37,9 @@ function serve(extra?: Parameters<typeof invoiceHandler>[1]) {
 }
 
 function headersOf(fetcher: ReturnType<typeof vi.fn>, path: string): Headers {
-  const call = fetcher.mock.calls.find(([url]) => String(url).endsWith(path));
+  const call = fetcher.mock.calls.find(
+    ([url, init]) => String(url).endsWith(path) && (init as RequestInit)?.method === "POST",
+  );
   return new Headers((call?.[1] as RequestInit | undefined)?.headers);
 }
 
@@ -73,11 +77,11 @@ it("cannot save without a reason", async () => {
   expect(reason).toHaveAccessibleDescription(/Say why the invoice is revised\./);
   expect(reason).toHaveAttribute("aria-invalid", "true");
   expect(reason).toHaveFocus();
-  expect(calls.some((c) => c.url.includes("/revisions"))).toBe(false);
+  expect(calls.some((c) => c.url.includes("/revisions") && c.method === "POST")).toBe(false);
 
   await userEvent.type(reason, "   ");
   await userEvent.click(screen.getByRole("button", { name: "Save revision" }));
-  expect(calls.some((c) => c.url.includes("/revisions"))).toBe(false);
+  expect(calls.some((c) => c.url.includes("/revisions") && c.method === "POST")).toBe(false);
 });
 
 it("a chip fills the reason; the revision is saved against the version opened", async () => {
@@ -138,7 +142,9 @@ it("'Other' asks for words; a filed period offers the late adjustment", async ()
   await userEvent.click(within(mode).getByRole("checkbox", { name: /late adjustment/ }));
   await userEvent.click(screen.getByRole("button", { name: "Save revision" }));
   await waitFor(() =>
-    expect(calls.filter((c) => c.url.includes("/revisions")).at(-1)?.body).toMatchObject({
+    expect(
+      calls.filter((c) => c.url.includes("/revisions") && c.method === "POST").at(-1)?.body,
+    ).toMatchObject({
       reason: "Customer asked for the PO number",
       late_adjustment: true,
     }),

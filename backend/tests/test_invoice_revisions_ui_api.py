@@ -75,3 +75,28 @@ def test_rows_carry_the_current_revision(ctx: dict[str, Any]) -> None:
     assert (unposted["revision"], unposted["number_display"]) == (None, "")
     revisions = [q["sql"] for q in queries.captured_queries if "sales_invoicerevision" in q["sql"]]
     assert len(revisions) <= 1  # joined, never one query per row
+
+
+def test_pdf_of_one_revision(ctx: dict[str, Any]) -> None:
+    """The selector's "PDF" of a superseded revision: that revision as issued, watermarked."""
+    import io
+
+    import pypdf
+
+    def text(response: Any) -> str:
+        assert response.status_code == 200, response.content
+        assert response["Content-Type"] == "application/pdf"
+        pages = pypdf.PdfReader(io.BytesIO(response.content)).pages
+        return " ".join(page.extract_text() for page in pages)
+
+    client, invoice = ctx["client"], ctx["invoice"]
+    revise_once(ctx)
+    pdf = f"{ctx['base']}/{invoice.public_id}/pdf"
+    old = client.get(pdf, {"revision": "0"})
+    assert "Superseded" in text(old)
+    assert old["Content-Disposition"] == f'inline; filename="invoice-{invoice.number}.pdf"'
+    new = client.get(pdf, {"revision": "1"})
+    assert "Superseded" not in text(new)
+    assert new["Content-Disposition"] == f'inline; filename="invoice-{invoice.number}-1.pdf"'
+    assert client.get(pdf, {"revision": "7"}).status_code == 404
+    assert client.get(pdf, {"revision": "x"}).status_code == 404

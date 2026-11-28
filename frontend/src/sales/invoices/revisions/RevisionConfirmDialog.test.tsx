@@ -6,7 +6,7 @@ import { renderWithIntl, testFormatMessage } from "@/test/intl";
 
 import { INVOICE_ID, ORG, invoiceHandler, serveJson } from "../fixtures";
 import { InvoiceScreen } from "../InvoiceScreen";
-import { PREVIEW, posted, revised, ROW_1 } from "./fixtures";
+import { LIST, PREVIEW, posted, revised, row, ROW_1 } from "./fixtures";
 import { RevisionConfirmDialog, deltaItems } from "./RevisionConfirmDialog";
 
 /**
@@ -23,6 +23,8 @@ function serve() {
   const handler = invoiceHandler(calls, (url, method) => {
     if (url.endsWith(`/invoices/${INVOICE_ID}`) && method === "GET") return { body: posted() };
     if (url.endsWith("/revisions/preview")) return { body: PREVIEW };
+    if (url.endsWith("/revisions") && method === "GET")
+      return { body: { ...LIST, current: 0, revisions: [row()] } };
     if (url.endsWith("/revisions") && method === "POST")
       return { status: 201, body: { revision: ROW_1, invoice: revised() } };
     return undefined;

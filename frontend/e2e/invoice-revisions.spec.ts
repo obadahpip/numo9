@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { expectAccessible } from "./auth-helpers";
-import { INVOICE, ORG, mockRevisions } from "./invoice-revisions-fixtures";
+import { INVOICE, ORG, mockRevisions, posted } from "./invoice-revisions-fixtures";
 
 /**
  * D-03b — revising a posted invoice through the UI (§3.4 flow 2): open 101 → Edit → the notice
@@ -62,4 +62,52 @@ test("the confirmation shows the server's deltas, then saves 101-1 (T19)", async
   expect(state.saves).toHaveLength(1);
   expect(state.saves[0]!.ifMatch).toBe('"v4"');
   expect(state.saves[0]!.body).toMatchObject({ reason: "Price correction" });
+});
+
+test("selector, history and the Revised badge (T20)", async ({ page }) => {
+  const state = await mockRevisions(page);
+  await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}`);
+  await page.getByRole("button", { name: "Edit" }).click();
+  await page.getByRole("button", { name: "Tax" }).click();
+  await page.getByRole("button", { name: "Save revision" }).click();
+  await page.getByRole("button", { name: "Save revision 101-1" }).click();
+
+  await expect(page.getByRole("heading", { name: "Invoice 101-1" })).toBeVisible();
+  await expect(page.locator("[data-revised]")).toHaveText("Revised");
+  const selector = page.getByRole("radiogroup", { name: "Revisions" });
+  await expect(selector).toHaveAttribute("data-revision-selector", "101 · 101-1");
+  const history = page.getByRole("region", { name: "History" });
+  await expect(history.getByRole("listitem")).toHaveCount(2);
+  await expectAccessible(page);
+
+  await selector.getByRole("radio", { name: "101-1 (current)" }).press("ArrowLeft");
+  await expect(page.getByRole("heading", { name: "Invoice 101" })).toBeVisible();
+  await expect(page).toHaveURL(/\?revision=0$/);
+  await expect(page.getByRole("note")).toContainText("superseded on");
+  await page.getByRole("button", { name: "Open the current version (101-1)" }).click();
+  await expect(page.getByRole("heading", { name: "Invoice 101-1" })).toBeVisible();
+  expect(state.saves).toHaveLength(1);
+});
+
+test("list rows carry the Revised badge (T20)", async ({ page }) => {
+  await mockRevisions(page);
+  await page.route(`**/api/v1/o/${ORG}/invoices?*`, (r) =>
+    r.fulfill({
+      json: {
+        count: 2,
+        page: 1,
+        pages: 1,
+        counts: {},
+        results: [
+          { ...posted({ number_display: "101-1", revision: 1 }) },
+          { ...posted({ id: "i2", number: "102", number_display: "102" }) },
+        ],
+      },
+    }),
+  );
+  await page.goto(`/o/${ORG}/sales/invoices`);
+  const rows = page.locator("[data-invoices-table] tbody tr");
+  await expect(rows.nth(0)).toContainText("101-1Revised");
+  await expect(rows.nth(1).locator("[data-revised]")).toHaveCount(0);
+  await expectAccessible(page);
 });

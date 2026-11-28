@@ -51,6 +51,7 @@ import {
   type TaxMode,
 } from "./api";
 import { im, statusLabels } from "./messages";
+import { RevisedBadge } from "./revisions/RevisedBadge";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -364,12 +365,13 @@ export function InvoiceEditor({
       <div className="flex flex-wrap items-center gap-3">
         <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
           {invoice?.number
-            ? fm(im.title, { number: invoice.number })
+            ? fm(im.title, { number: invoice.number_display || invoice.number })
             : invoice
               ? fm(im.draftTitle)
               : fm(im.newTitle)}
         </h1>
         {invoice ? <Badge tone="neutral">{fm(statusLabels[invoice.status])}</Badge> : null}
+        <RevisedBadge revision={invoice?.revision} />
         {invoice && invoice.status !== "draft" ? (
           <span className="text-sm text-fg-muted">
             {fm(im.amountDue, { amount: formatMoney(invoice.amount_due, { locale }) })}

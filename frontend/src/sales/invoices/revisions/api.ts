@@ -147,6 +147,9 @@ export const revisionsApi = {
     apiRequest(
       `${one(org, id)}/revisions/${revision}/diff${against === undefined ? "" : `?against=${against}`}`,
     ),
+  /** The PDF of one revision as it was issued (stamped; "Superseded" once replaced). */
+  pdfUrl: (org: string, id: string, revision: number): string =>
+    `${one(org, id)}/pdf?revision=${revision}`,
 };
 
 /** Posted invoices that can be revised (`revise.REVISABLE`): never a draft or a void one. */
