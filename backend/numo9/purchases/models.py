@@ -1193,6 +1193,7 @@ class PaymentBatch(AuditedModel, OrgOwnedModel):
     )
     file_name = models.CharField(_("file name"), max_length=100, blank=True)
     file_sha256 = models.CharField(_("file checksum (SHA-256)"), max_length=64, blank=True)
+    file_content = EncryptedField(_("file"), blank=True, null=True)
     generated_at = models.DateTimeField(_("file made at"), null=True, blank=True)
     sent_at = models.DateTimeField(_("sent at"), null=True, blank=True)
     sent_by = _user(_("sent by"))

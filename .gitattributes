@@ -7,3 +7,6 @@ sshd_config     text eol=lf
 *.yml           text eol=lf
 *.yaml          text eol=lf
 Makefile        text eol=lf
+
+# CPA 005 fixture files (E-06-T04): exact bytes, CR LF record ends.
+backend/tests/fixtures/cpa005/*.txt -text
