@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 916   Remaining: 1871   Progress: 32.87%
+TOTAL ATOMIC TASKS: 2787   Completed: 917   Remaining: 1870   Progress: 32.90%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1203,7 +1203,7 @@ Phase 1 Core Books  (572 atomic tasks)
 [F-05]
 ✅ F-05-T02 — ReconciliationMatch (statement_lines M2M, ledger_lines M2M, matched_by, matched_at, reversed_at, reason) and a reconciled flag on statement lines; constraint: one active match per statement line
 ✅ F-05-T03 — Per-account reconciliation settings: enabled flag, opening reconciled balance and date
-❌ F-05-T04 — Suggestion engine scoring amount equality, date proximity (±7 days configurable), contact name similarity (rapidfuzz), reference match; returns top 3 with score
+✅ F-05-T04 — Suggestion engine scoring amount equality, date proximity (±7 days configurable), contact name similarity (rapidfuzz), reference match; returns top 3 with score
 ❌ F-05-T05 — Match service for 1:1, 1:n and n:1 with a cent-equality check, atomic, audit
 ❌ F-05-T06 — Find & match: search open invoices/bills/unreconciled transactions; matching to an open invoice creates a payment (D-05/E-05 payment service)
 ❌ F-05-T07 — Split: one statement line into a match portion plus a new spend/receive line (e.g. a bank fee)

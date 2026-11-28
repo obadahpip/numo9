@@ -18,7 +18,7 @@ from tests.journal_helpers import people
 from tests.ledger_helpers import account
 from tests.sales_helpers import sales_books
 
-__all__ = ["DAY", "bank_line", "books", "line", "money", "statement_line"]
+__all__ = ["DAY", "bank_line", "books", "invoice", "line", "money", "statement_line"]
 
 DAY = dt.date(2026, 6, 15)
 
@@ -80,3 +80,15 @@ def line(made: dict[str, Any], amount: str, description: str = "", **fields: Any
     bank = fields.pop("bank", made["bank"])
     with org_context(made["org"]):
         return statement_line(made["org"], bank, amount, description, **fields)
+
+
+def invoice(made: dict[str, Any], price: str, due: dt.date = DAY, **fields: Any) -> Any:
+    """An approved invoice of ``price`` + 13 % HST (100.00 → 113.00) for the ON customer."""
+    from numo9.sales.posting import approve
+    from tests.sales_helpers import draft
+
+    drafted = draft(made, [("1", price, "sales.ON.standard")], **fields)
+    with org_context(made["org"]):
+        drafted.due_date = due
+        drafted.save(update_fields=["due_date"])
+    return approve(drafted, made["owner"])
