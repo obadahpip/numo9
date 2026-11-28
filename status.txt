@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 911   Remaining: 1876   Progress: 32.69%
+TOTAL ATOMIC TASKS: 2787   Completed: 912   Remaining: 1875   Progress: 32.72%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1260,7 +1260,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ❌ D-06-T11 — Docs + i18n
 
 [K-03]
-❌ K-03-T01 — Open-item query: open documents as at date (current revisions, allocations up to as-at date, credits, prepayments)
+✅ K-03-T01 — Open-item query: open documents as at date (current revisions, allocations up to as-at date, credits, prepayments)
 ❌ K-03-T02 — Aging bucket engine (configurable buckets, by due/invoice date)
 ❌ K-03-T03 — AR aging summary and detail report definitions
 ❌ K-03-T04 — AP aging summary and detail report definitions
