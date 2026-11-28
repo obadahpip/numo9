@@ -8,7 +8,7 @@ import datetime as dt
 from decimal import Decimal
 from typing import Any
 
-from numo9.banking.models import BankAccount, BankTransaction, StatementLine
+from numo9.banking.models import BankAccount, BankTransaction, CashControlPolicy, StatementLine
 from numo9.banking.services import create_bank_account
 from numo9.banking.transactions import MoneyLine, MoneySpec, record_bank_transaction
 from numo9.ledger.models import Account, JournalLine
@@ -36,6 +36,10 @@ def books(name: str = "Refined Interiors Inc.") -> dict[str, Any]:
         made["bank"].save()
         made["savings"].is_reconciled_tracking = True
         made["savings"].save()
+        # Overdrafts allowed: the tests post spends before or without deposits.
+        CashControlPolicy.objects.filter(account_type__in=["chequing", "savings"]).update(
+            standard_action="allow", adviser_action="allow"
+        )
     return made
 
 

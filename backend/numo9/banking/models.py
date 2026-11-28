@@ -15,7 +15,8 @@ to its ledger account (F-01-T05); there is no feed, import, reconciliation or pl
 - ``statement_balance`` / ``statement_balance_date`` — optional, beside the ledger balance (which is
   never edited: it is the ledger account's posted lines);
 - ``is_reconciled_tracking`` — the organisation chose to reconcile this account (optional, never
-  blocks anything); F-05 matches statement lines to ledger lines (``ReconciliationMatch``);
+  blocks anything); F-05 matches statement lines to ledger lines (``ReconciliationMatch``), with
+  the ``reconciliation_*`` settings (opening reconciled balance and date, suggestion window);
 - ``archived_at`` — archived accounts are hidden from pickers and kept in reports.
 """
 
@@ -91,6 +92,23 @@ class BankAccount(AuditedModel, OrgOwnedModel):
     is_reconciled_tracking = models.BooleanField(
         _("reconciliation tracked"), default=False, db_default=False
     )
+    #: Reconciliation settings (F-05-T03; used only when ``is_reconciled_tracking``): the
+    #: balance already reconciled when reconciliation started mid-history, as of its date (lines
+    #: dated on or before it count as reconciled by the opening balance), and how many days apart
+    #: a statement line and a ledger line may be for a suggestion.
+    reconciliation_opening_balance = models.DecimalField(
+        _("opening reconciled balance"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        default=0,
+        db_default=0,
+    )
+    reconciliation_opening_date = models.DateField(
+        _("opening reconciled balance date"), null=True, blank=True
+    )
+    reconciliation_date_window = models.PositiveSmallIntegerField(
+        _("suggestion date window (days)"), default=7, db_default=7
+    )
     archived_at = models.DateTimeField(_("archived at"), null=True, blank=True)
     #: The statement mapping last chosen for this account's CSV / XLSX files (F-02-T06).
     statement_mapping = models.ForeignKey(
@@ -121,6 +139,10 @@ class BankAccount(AuditedModel, OrgOwnedModel):
             ),
             models.CheckConstraint(
                 condition=~models.Q(display_name=""), name="banking_account_name_required"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(reconciliation_date_window__lte=60),
+                name="banking_account_recon_window_valid",
             ),
         ]
 
