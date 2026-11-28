@@ -4388,6 +4388,26 @@
       "unit": "Period",
       "unitName": "{frequency, select, weekly {week(s)} monthly {month(s)} quarterly {quarter(s)} other {year(s)}}",
       "unknownPlaceholders": "Not a placeholder, left as typed: {names}"
+    },
+    "revision": {
+      "actions": "Revision actions",
+      "cancel": "Cancel revision",
+      "edit": "Edit",
+      "failed": "The revision can't be saved: correct the fields shown.",
+      "kindOther": "Other",
+      "kindPrice": "Price correction",
+      "kindQuantity": "Quantity",
+      "kindTax": "Tax",
+      "kinds": "What changed",
+      "lateAdjustment": "Report the tax difference on the next open GST/HST return (late adjustment). The filed return stays as filed.",
+      "modeTitle": "Revising invoice {number}",
+      "notice": "Editing a posted invoice creates revision {next}. The original stays in history.",
+      "reason": "Reason for the revision",
+      "reasonHint": "Required. It is kept in the invoice history and the audit log.",
+      "reasonRequired": "Say why the invoice is revised.",
+      "save": "Save revision",
+      "saved": "Revision {number} saved. The previous version stays in history.",
+      "saving": "Saving…"
     }
   },
   "security": {

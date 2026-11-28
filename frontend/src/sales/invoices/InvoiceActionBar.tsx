@@ -5,7 +5,7 @@
  * Save draft / Approve (Submit for approval when the approval rule applies) / Delete on a draft;
  * Approve and post when awaiting approval; Email, PDF, Copy, Copy to quote and Void once posted —
  * and Preview posting, the drawer with the journal (D-03a-T14). Approve saves first, so what was
- * on screen is what posts.
+ * on screen is what posts. `onRevise` adds Edit on a revisable posted invoice (D-03b-T18).
  */
 import { Button, Dialog, Input } from "@numo9/ui";
 import Link from "next/link";
@@ -18,14 +18,18 @@ import { invoiceUrl, invoicesApi, type Invoice } from "./api";
 import type { InvoiceActionContext } from "./InvoiceEditor";
 import { im } from "./messages";
 import { PostingPreviewDrawer } from "./PostingPreviewDrawer";
+import { revisable } from "./revisions/api";
+import { rm } from "./revisions/messages";
 
 export interface InvoiceActionBarProps {
   org: string;
   context: InvoiceActionContext;
   navigate: (href: string) => void;
+  /** Edit a posted invoice: starts revision mode (D-03b-T18). */
+  onRevise?: () => void;
 }
 
-export function InvoiceActionBar({ org, context, navigate }: InvoiceActionBarProps) {
+export function InvoiceActionBar({ org, context, navigate, onRevise }: InvoiceActionBarProps) {
   const fm = useFormatMessage();
   const { invoice, busy, ready } = context;
   const [needsApproval, setNeedsApproval] = useState(false);
@@ -150,6 +154,11 @@ export function InvoiceActionBar({ org, context, navigate }: InvoiceActionBarPro
           }
         >
           {fm(im.approveWaiting)}
+        </Button>
+      ) : null}
+      {onRevise && invoice && revisable(invoice.status) ? (
+        <Button variant="primary" disabled={busy} onClick={onRevise} data-revise="">
+          {fm(rm.edit)}
         </Button>
       ) : null}
       {has("email") && invoice ? (

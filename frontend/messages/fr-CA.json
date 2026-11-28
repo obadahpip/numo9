@@ -4388,6 +4388,26 @@
       "unit": "Période",
       "unitName": "{frequency, select, weekly {semaine(s)} monthly {mois} quarterly {trimestre(s)} other {année(s)}}",
       "unknownPlaceholders": "Pas un espace réservé, laissé tel quel : {names}"
+    },
+    "revision": {
+      "actions": "Actions de révision",
+      "cancel": "Annuler la révision",
+      "edit": "Modifier",
+      "failed": "La révision ne peut pas être enregistrée : corrigez les champs indiqués.",
+      "kindOther": "Autre",
+      "kindPrice": "Correction de prix",
+      "kindQuantity": "Quantité",
+      "kindTax": "Taxe",
+      "kinds": "Ce qui a changé",
+      "lateAdjustment": "Déclarer l’écart de taxe dans la prochaine déclaration de TPS/TVH ouverte (redressement tardif). La déclaration produite reste telle quelle.",
+      "modeTitle": "Révision de la facture {number}",
+      "notice": "Modifier une facture comptabilisée crée la révision {next}. L’original reste dans l’historique.",
+      "reason": "Motif de la révision",
+      "reasonHint": "Obligatoire. Il est conservé dans l’historique de la facture et dans le journal d’audit.",
+      "reasonRequired": "Indiquez pourquoi la facture est révisée.",
+      "save": "Enregistrer la révision",
+      "saved": "Révision {number} enregistrée. La version précédente reste dans l’historique.",
+      "saving": "Enregistrement…"
     }
   },
   "security": {

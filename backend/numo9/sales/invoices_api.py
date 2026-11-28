@@ -127,6 +127,18 @@ def invoice_row(invoice: Invoice) -> dict[str, Any]:
         "amount_paid": _money(invoice.amount_paid),
         "amount_due": _money(invoice.total - invoice.amount_paid),
         "url": invoice_url(invoice),
+        **revision_fields(invoice),
+    }
+
+
+def revision_fields(invoice: Invoice) -> dict[str, Any]:
+    """D-03b-T18/T20: the current revision (0 = as first approved, ``None`` before approval) and
+    the number it is shown with ("101-1") — the "Revised" badge and the revision mode's next
+    number."""
+    revision = invoice.current_revision if invoice.current_revision_id else None
+    return {
+        "revision": revision.revision if revision else None,
+        "number_display": (revision.number_display if revision else "") or invoice.number,
     }
 
 
@@ -184,7 +196,9 @@ def _refused(error: Any) -> Response:
 
 def _invoice(public_id: Any) -> Invoice:
     found: Invoice | None = (
-        Invoice.objects.select_related("contact", "organisation", "journal_entry", "terms")
+        Invoice.objects.select_related(
+            "contact", "organisation", "journal_entry", "terms", "current_revision"
+        )
         .filter(public_id=public_id, deleted_at__isnull=True)
         .first()
     )
@@ -363,7 +377,7 @@ class InvoiceListView(InvoiceView):
     def get(self, request: Request, org: Any) -> Response:
         query = request.query_params
         invoices = Invoice.objects.filter(deleted_at__isnull=True).select_related(
-            "contact", "organisation"
+            "contact", "organisation", "current_revision"
         )
         counts = dict(
             invoices.values_list("status").annotate(n=Count("pk")).values_list("status", "n")

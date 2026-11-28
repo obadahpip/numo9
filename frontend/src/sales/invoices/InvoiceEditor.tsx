@@ -7,7 +7,8 @@
  * the first line starts on the first revenue account, so a first invoice is a customer, a line and
  * Approve), the live totals with the tax per component, notes, and the attachments. A posted
  * invoice opens read-only. The action bar, the posting preview and the period ribbon come in
- * through `actions` / `ribbon` (D-03a-T14).
+ * through `actions` / `ribbon` (D-03a-T14). With `revising` (D-03b-T18) a posted invoice's form
+ * is editable again: the revision mode's actions read it through `context.values()`.
  */
 import {
   Badge,
@@ -118,6 +119,10 @@ export interface InvoiceActionContext {
   refuse: (refusal: Refusal) => void;
   setBusy: (busy: boolean) => void;
   ready: boolean;
+  /** The form as the server receives it (a revision sends it, D-03b-T18). */
+  values: () => InvoiceInput;
+  /** Revision mode (D-03b-T18): a posted invoice open for editing. */
+  revising: boolean;
 }
 
 export interface InvoiceEditorProps {
@@ -131,6 +136,8 @@ export interface InvoiceEditorProps {
   ribbon?: (invoice: Invoice | null, date: string, refresh: number) => ReactNode;
   /** Banners under the totals (credit limit, D-03a-T16). */
   banners?: (invoice: Invoice | null, refresh: number) => ReactNode;
+  /** Revision mode (D-03b-T18): the posted invoice's form is editable. */
+  revising?: boolean;
 }
 
 export function InvoiceEditor({
@@ -140,6 +147,7 @@ export function InvoiceEditor({
   actions,
   ribbon,
   banners,
+  revising = false,
 }: Readonly<InvoiceEditorProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -241,7 +249,7 @@ export function InvoiceEditor({
     contact: customer || null,
   });
 
-  const editable = !invoice || invoice.status === "draft";
+  const editable = !invoice || invoice.status === "draft" || revising;
   const taxDefaults = useTaxDefaults({
     org,
     side: "sales",
@@ -338,6 +346,8 @@ export function InvoiceEditor({
     },
     setBusy,
     ready: Boolean(customer),
+    values: body,
+    revising,
   };
 
   return (
@@ -345,7 +355,7 @@ export function InvoiceEditor({
       aria-labelledby={`${ids}-title`}
       onSubmit={(event) => {
         event.preventDefault();
-        void saveDraft();
+        if (!revising) void saveDraft();
       }}
       className="flex min-w-0 max-w-6xl flex-col gap-5"
       data-invoice-editor=""

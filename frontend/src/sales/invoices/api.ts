@@ -63,6 +63,10 @@ export interface Invoice {
   attachments: { id: string; name: string }[];
   lines: InvoiceLine[];
   credit_warning?: string;
+  /** The current revision (D-03b): 0 as first approved, null before approval. */
+  revision?: number | null;
+  /** The number it is shown with: "101", "101-1". */
+  number_display?: string;
 }
 
 export interface InvoiceLineInput {
