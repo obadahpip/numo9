@@ -18,6 +18,7 @@ class ItemsConfig(AppConfig):
 
         # Rows the tenant-isolation sweep makes for the item endpoints (H-01-T10, T11).
         SWEEP_FACTORIES["items.Item"] = _sweep_item
+        SWEEP_FACTORIES["items.ItemSupplier"] = _sweep_item_supplier
 
 
 def _sweep_item(organisation: Any) -> Any:
@@ -31,3 +32,25 @@ def _sweep_item(organisation: Any) -> Any:
         item = Item(organisation=organisation, code=f"SWEEP-{uuid.uuid4().hex[:8]}", name="Sweep")
         item.save()
         return item
+
+
+def _sweep_item_supplier(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.contacts.models import Contact
+    from numo9.tenancy.context import org_context
+
+    from .models import ItemSupplier
+
+    with org_context(organisation):
+        supplier = Contact(
+            organisation=organisation,
+            display_name=f"Sweep supplier {uuid.uuid4().hex[:8]}",
+            roles=["supplier"],
+        )
+        supplier.save()
+        link = ItemSupplier(
+            organisation=organisation, item=_sweep_item(organisation), supplier=supplier
+        )
+        link.save()
+        return link

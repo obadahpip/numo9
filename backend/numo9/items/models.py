@@ -597,3 +597,142 @@ class Item(AuditedModel, OrgOwnedModel):
             kwargs["update_fields"] = list({*update_fields, *derived})
         self.clean()
         super().save(*args, **kwargs)
+
+
+class ItemSupplier(AuditedModel, OrgOwnedModel):
+    """A supplier of an item (H-01-T05): the supplier's own SKU, the last cost paid and its
+    currency, lead time and minimum order. One supplier once per item; **one preferred supplier
+    per item** (partial unique index): reorder suggestions (H-07, H-11) group by it.
+
+    The currency defaults to the supplier's (R-01); the supplier must be a contact of the
+    organisation with the supplier role. A contact linked to items can't be deleted (PROTECT):
+    archive it instead.
+    """
+
+    item = models.ForeignKey(
+        Item, on_delete=models.CASCADE, related_name="supplier_links", verbose_name=_("item")
+    )
+    supplier = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="item_links",
+        verbose_name=_("supplier"),
+    )
+    supplier_sku = models.CharField(_("supplier SKU"), max_length=64, blank=True)
+    last_cost = models.DecimalField(
+        _("last cost"), max_digits=18, decimal_places=4, null=True, blank=True
+    )
+    currency = models.CharField(_("currency"), max_length=3, blank=True)
+    lead_time_days = models.PositiveIntegerField(_("lead time (days)"), null=True, blank=True)
+    min_order_qty = models.DecimalField(
+        _("minimum order quantity"), max_digits=18, decimal_places=4, null=True, blank=True
+    )
+    preferred = models.BooleanField(_("preferred supplier"), default=False)
+
+    class Meta:
+        ordering = ("-preferred", "pk")
+        verbose_name = _("item supplier")
+        verbose_name_plural = _("item suppliers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("item", "supplier"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_supplier_once_per_item",
+            ),
+            models.UniqueConstraint(
+                fields=("item",),
+                condition=models.Q(preferred=True, deleted_at__isnull=True),
+                name="items_supplier_one_preferred",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(currency__regex=r"^[A-Z]{3}$"),
+                name="items_supplier_currency_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(last_cost__isnull=True) | models.Q(last_cost__gte=0),
+                name="items_supplier_last_cost_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(min_order_qty__isnull=True) | models.Q(min_order_qty__gt=0),
+                name="items_supplier_min_order_positive",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.item} ← {self.supplier}"
+
+    def normalise(self) -> None:
+        from numo9.contacts.validators import normalise_currency
+
+        self.supplier_sku = (self.supplier_sku or "").strip()
+        currency = normalise_currency(self.currency or "")
+        if not currency and self.supplier_id is not None:
+            currency = self.supplier.currency
+        self.currency = currency or ""
+
+    def clean(self) -> None:
+        from numo9.contacts.validators import validate_currency
+
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if self.item_id is not None and self.item.organisation_id != self.organisation_id:
+            refuse("item", _("Choose an item of this organisation."), "inventory.supplier.item")
+        supplier = self.supplier if self.supplier_id is not None else None
+        if supplier is not None and (
+            supplier.organisation_id != self.organisation_id or not supplier.is_supplier
+        ):
+            refuse(
+                "supplier",
+                _("%(name)s isn't a supplier of this organisation: add the supplier role first.")
+                % {"name": supplier.display_name},
+                "inventory.supplier.not_supplier",
+            )
+        try:
+            validate_currency(self.currency)
+        except ValidationError:
+            refuse(
+                "currency",
+                _("Use a three-letter currency code such as CAD or USD."),
+                "inventory.supplier.currency",
+            )
+        if self.preferred and self.item_id is not None:
+            other = (
+                ItemSupplier._base_manager.filter(
+                    item_id=self.item_id, preferred=True, deleted_at__isnull=True
+                )
+                .exclude(pk=self.pk)
+                .select_related("supplier")
+                .first()
+            )
+            if other is not None:
+                refuse(
+                    "preferred",
+                    _(
+                        "%(item)s already has a preferred supplier (%(supplier)s). Make this one "
+                        "preferred instead, or leave it as another supplier."
+                    )
+                    % {"item": self.item.code, "supplier": other.supplier.display_name},
+                    "inventory.supplier.preferred_taken",
+                )
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.normalise()
+        self.clean()
+        super().save(*args, **kwargs)
+
+    @transaction.atomic
+    def make_preferred(self) -> None:
+        """Make this supplier the item's preferred one (the previous one stops being it)."""
+        for other in ItemSupplier._base_manager.filter(
+            item_id=self.item_id, preferred=True, deleted_at__isnull=True
+        ).exclude(pk=self.pk):
+            other.preferred = False
+            other.save(update_fields=["preferred", "updated_at"])
+        if not self.preferred:
+            self.preferred = True
+            self.save(update_fields=["preferred", "updated_at"])
