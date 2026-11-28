@@ -576,3 +576,168 @@ export const sp = defineMessages({
     description: "Snackbar after a split",
   },
 });
+
+/** Reconciliation report screen (F-05-T14, wireframe 64). Labels match the export's rows. */
+export const rp = defineMessages({
+  title: {
+    id: "banking.reconcileReport.title",
+    defaultMessage: "Bank reconciliation — {name}",
+    description: "Page heading of the reconciliation report",
+  },
+  back: {
+    id: "banking.reconcileReport.back",
+    defaultMessage: "Back to reconciling",
+    description: "Link from the report to the reconcile screen",
+  },
+  backToAccount: {
+    id: "banking.reconcileReport.backToAccount",
+    defaultMessage: "Back to the account",
+    description: "Link from the report to the account page (reconciliation off)",
+  },
+  asAt: {
+    id: "banking.reconcileReport.asAt",
+    defaultMessage: "As at {date}",
+    description: "The report's date",
+  },
+  asOf: {
+    id: "banking.reconcileReport.asOf",
+    defaultMessage: "As at",
+    description: "Field: the report's date",
+  },
+  run: { id: "banking.reconcileReport.run", defaultMessage: "Update", description: "Button" },
+  sourceStatement: {
+    id: "banking.reconcileReport.sourceStatement",
+    defaultMessage: "Statement balance entered for {date}",
+    description: "Where the statement balance comes from: the bank's statement",
+  },
+  sourceLines: {
+    id: "banking.reconcileReport.sourceLines",
+    defaultMessage: "Statement balance from the opening balance and the imported lines",
+    description: "Where the statement balance comes from: computed from the statement lines",
+  },
+  summary: {
+    id: "banking.reconcileReport.summary",
+    defaultMessage: "Summary",
+    description: "Section",
+  },
+  statementBalance: {
+    id: "banking.reconcileReport.statementBalance",
+    defaultMessage: "Statement balance",
+    description: "Row",
+  },
+  reconciledBalance: {
+    id: "banking.reconcileReport.reconciledBalance",
+    defaultMessage: "Reconciled ledger balance",
+    description: "Row: opening reconciled balance + matched ledger lines",
+  },
+  difference: {
+    id: "banking.reconcileReport.difference",
+    defaultMessage: "Difference",
+    description: "Row: statement balance − reconciled ledger balance",
+  },
+  differenceChip: {
+    id: "banking.reconcileReport.differenceChip",
+    defaultMessage: "Difference {amount}",
+    description: "Chip, green at $0.00",
+  },
+  explained: {
+    id: "banking.reconcileReport.explained",
+    defaultMessage: "Explained by",
+    description: "Section",
+  },
+  unreconciledCount: {
+    id: "banking.reconcileReport.unreconciledCount",
+    defaultMessage: "Unreconciled statement lines ({count})",
+    description: "Row: count and total of the statement lines not matched",
+  },
+  unpresentedCount: {
+    id: "banking.reconcileReport.unpresentedCount",
+    defaultMessage: "Unpresented ledger items ({count})",
+    description: "Row: count and total of the ledger lines not on a statement",
+  },
+  ledgerBalance: {
+    id: "banking.reconcileReport.ledgerBalance",
+    defaultMessage: "Ledger balance",
+    description: "Row: the account's general-ledger balance on the date",
+  },
+  unreconciled: {
+    id: "banking.reconcileReport.unreconciled",
+    defaultMessage: "Unreconciled statement lines",
+    description: "Section: statement lines not matched",
+  },
+  unreconciledTotal: {
+    id: "banking.reconcileReport.unreconciledTotal",
+    defaultMessage: "Total unreconciled statement lines",
+    description: "Total row",
+  },
+  unpresented: {
+    id: "banking.reconcileReport.unpresented",
+    defaultMessage: "Unpresented ledger items",
+    description:
+      "Section: ledger lines not on a statement (cheques not cashed, deposits in transit)",
+  },
+  unpresentedTotal: {
+    id: "banking.reconcileReport.unpresentedTotal",
+    defaultMessage: "Total unpresented ledger items",
+    description: "Total row",
+  },
+  colDate: { id: "banking.reconcileReport.colDate", defaultMessage: "Date", description: "Column" },
+  colDescription: {
+    id: "banking.reconcileReport.colDescription",
+    defaultMessage: "Description",
+    description: "Column",
+  },
+  colJournal: {
+    id: "banking.reconcileReport.colJournal",
+    defaultMessage: "Journal",
+    description: "Column",
+  },
+  colAmount: {
+    id: "banking.reconcileReport.colAmount",
+    defaultMessage: "Amount",
+    description: "Column",
+  },
+  none: {
+    id: "banking.reconcileReport.none",
+    defaultMessage: "None",
+    description: "An empty list of items",
+  },
+  progress: {
+    id: "banking.reconcileReport.progress",
+    defaultMessage: "{done} of {total} lines reconciled.",
+    description: "Footnote",
+  },
+  opening: {
+    id: "banking.reconcileReport.opening",
+    defaultMessage: "Reconciled since the opening reconciled balance ({amount} on {date}).",
+    description: "Footnote when reconciliation started mid-history",
+  },
+  footnote: {
+    id: "banking.reconcileReport.footnote",
+    defaultMessage:
+      "Reconciliation is optional. Unreconciling asks for a reason and is audited; reconciled lines in a locked bank period need the unlock permission.",
+    description: "Footnote",
+  },
+  export: { id: "banking.reconcileReport.export", defaultMessage: "Export", description: "Group" },
+  exportPdf: {
+    id: "banking.reconcileReport.exportPdf",
+    defaultMessage: "PDF",
+    description: "Export link",
+  },
+  exportXlsx: {
+    id: "banking.reconcileReport.exportXlsx",
+    defaultMessage: "Excel (.xlsx)",
+    description: "Export link",
+  },
+  print: { id: "banking.reconcileReport.print", defaultMessage: "Print", description: "Button" },
+  loading: {
+    id: "banking.reconcileReport.loading",
+    defaultMessage: "Loading the report…",
+    description: "Loading state",
+  },
+  loadFailed: {
+    id: "banking.reconcileReport.loadFailed",
+    defaultMessage: "The reconciliation report couldn't be loaded.",
+    description: "Error state",
+  },
+});

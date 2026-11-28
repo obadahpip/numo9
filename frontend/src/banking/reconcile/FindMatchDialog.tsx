@@ -98,7 +98,11 @@ export function candidatesOf(
     };
     rows.push({
       ...base,
-      document: label({ ...base, number: ledger.journal.number, description: ledger.description }),
+      document: label({
+        ...base,
+        number: String(ledger.journal.number),
+        description: ledger.description,
+      }),
     });
   }
   return rows;

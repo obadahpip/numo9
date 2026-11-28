@@ -44,7 +44,8 @@ export type LineState = "unreconciled" | "reconciled" | "all";
 
 export interface LedgerCandidate {
   ref: string;
-  journal: { id: string; number: string };
+  /** The journal's number (an integer sequence for ledger journals). */
+  journal: { id: string; number: string | number };
   line: number;
   date: string;
   amount: string;
@@ -121,7 +122,7 @@ export interface Match {
   statement_lines: ReconcileLine[];
   ledger_lines: {
     ref: string;
-    journal: { id: string; number: string };
+    journal: { id: string; number: string | number };
     line: number;
     amount: string;
   }[];
