@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 894   Remaining: 1893   Progress: 32.08%
+TOTAL ATOMIC TASKS: 2787   Completed: 895   Remaining: 1892   Progress: 32.11%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1221,7 +1221,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ❌ F-06-T04 — Auto-match: when a statement line on either account equals the transfer amount ±3 days, suggest the transfer side with top score
 
 [F-07]
-❌ F-07-T06 — Remedy suggestion service: proposes a transfer from the funded account or a Shareholder-loan entry with the shortfall amount
+✅ F-07-T06 — Remedy suggestion service: proposes a transfer from the funded account or a Shareholder-loan entry with the shortfall amount
 
 [F-06]
 ❌ F-06-T07 — Transfer dialog UI with balances under pickers and swap; F-07 warning inline

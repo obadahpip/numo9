@@ -11,7 +11,8 @@ through anyway (an adviser's override, an ALLOW policy, a reversal, an import).
 (−lowest) — **Dr the account / Cr a funded bank** (another bank account whose balance today
 covers it: a transfer) or, when none can (or ``shareholder_loan``), **Dr the account / Cr
 Shareholder Loan** (the account coded ``shareholder_loan_account``, else the first liability
-named "Shareholder loan"). Teardown: Dr 1000 Petty Cash 994.17 / Cr 2900 Shareholder Loan.
+named "Shareholder loan" or "Due to shareholder", ``numo9.banking.remedies``). Teardown:
+Dr 1000 Petty Cash 994.17 / Cr 2900 Shareholder Loan.
 """
 
 from __future__ import annotations
@@ -21,13 +22,13 @@ from collections.abc import Iterable
 from decimal import Decimal
 from typing import Any
 
-from django.db.models import Q
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
 from numo9.banking.projector import minimum_running_balance
+from numo9.banking.remedies import shareholder_loan_account
 from numo9.ledger.cash_guard import format_day, format_signed
-from numo9.ledger.models import Account, AccountType
+from numo9.ledger.models import Account
 
 from ..models import ExceptionFinding, Severity
 from .base import Context, FixProposal, Hit, Param, Rule, fix_line, register
@@ -111,19 +112,7 @@ class NegativeCash(Rule):
     # ---- fix ------------------------------------------------------------------------------
 
     def _loan_account(self, ctx: Context) -> Account | None:
-        code = ctx.params["shareholder_loan_account"]
-        found: Account | None = Account.objects.filter(code=code).first() if code else None
-        if found is None:
-            found = (
-                Account.objects.filter(type=AccountType.LIABILITY)
-                .filter(
-                    Q(name_i18n__icontains="shareholder loan")
-                    | Q(name_i18n__icontains="shareholder's loan")
-                )
-                .order_by("code")
-                .first()
-            )
-        return found
+        return shareholder_loan_account(ctx.params["shareholder_loan_account"])
 
     def _funded_bank(self, account: Account, shortfall: Decimal, ctx: Context) -> Any:
         best: tuple[Decimal, Account] | None = None

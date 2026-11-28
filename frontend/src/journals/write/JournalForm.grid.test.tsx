@@ -122,3 +122,30 @@ it("difference() works in cents", () => {
   expect(difference([line("0.10", ""), line("0.20", ""), line("", "0.30")])).toBe(0);
   expect(difference([line("1250", ""), line("", "1237.5")])).toBe(1250);
 });
+
+it("F-07-T06: a prefill (the Shareholder-loan remedy) starts the journal with its lines", async () => {
+  renderWithIntl(
+    <JournalForm
+      org="acme"
+      prefill={{
+        date: "2026-06-15",
+        narration: "Owner funded Chequing",
+        lines: [
+          { account: BANK, debit: "994.17" },
+          { account: RENT, credit: "994.17" },
+        ],
+      }}
+    />,
+  );
+  await screen.findByRole("combobox", { name: "Account, line 1" });
+  expect(screen.getByLabelText("Date", { exact: true })).toHaveValue("2026-06-15");
+  expect(screen.getByLabelText("Narration")).toHaveValue("Owner funded Chequing");
+  expect(screen.getByLabelText("Debit, line 1")).toHaveValue("994.17");
+  expect(screen.getByLabelText("Credit, line 2")).toHaveValue("994.17");
+  await waitFor(() =>
+    expect(screen.getByRole("combobox", { name: "Account, line 1" })).toHaveValue(
+      "1000 · Chequing",
+    ),
+  );
+  expect(document.querySelector("[data-difference]")).toHaveTextContent("Balanced");
+});

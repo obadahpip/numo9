@@ -80,14 +80,21 @@ journal and the transaction it belongs to.
 
 ## Fixing the cause
 
-The panel's **Ways to fix it** buttons start the entry that was missing — usually the money that
-came in before it was spent:
+The panel's **Ways to fix it** buttons start the entry that was missing, for exactly the amount
+that brings the lowest balance back to zero, dated the day of your entry:
 
-- **Record money coming in** — opens Receive money for the account (a deposit, a refund).
-- A **transfer** from another of your accounts, for example *Fund petty cash* from Chequing —
-  see the transfer dialog in Banking.
+| Button | When it is offered | What it opens |
+|---|---|---|
+| **Fund Petty Cash from TD Chequing ($994.17)** | Another of your accounts (chequing, savings or cash, same currency) can send the amount without going below zero itself — today or on any later day. The best funded one is offered. | The transfer dialog with both accounts, the amount and the date filled in. |
+| **Record as owner paid — Shareholder Loan ($994.17)** | Your chart has a Shareholder Loan account (code 2900, or a liability named *Shareholder loan* or *Due to shareholder*). | A new journal: Dr Petty Cash 994.17 / Cr Shareholder Loan 994.17 — the owner paid personally and the company owes it back. |
+| **Record money coming in** | Spend money, after the suggestions (the panel shows two buttons at most). | Receive money for the account (a deposit, a refund). |
 
-Then post the original entry again: it no longer goes below zero.
+Credit cards and lines of credit are never suggested as the source: borrowing to fund the float
+isn't a fix. Post the suggested entry, then post the original entry again: it no longer goes
+below zero.
+
+For the teardown's journal 2, with no other funded account, the suggestion is the one the
+accountant would make: **Dr 1000 Petty Cash 994.17 / Cr 2900 Shareholder Loan 994.17**.
 
 ## Afterwards
 

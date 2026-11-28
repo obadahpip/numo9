@@ -455,6 +455,8 @@ export function MoneyForm({ org, kind, account: initial, navigate }: Readonly<Mo
           }
           reason={reason}
           onReasonChange={negative === "warn" ? setReason : undefined}
+          org={org}
+          navigate={navigate}
         />
       ) : refusal ? (
         <section

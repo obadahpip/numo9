@@ -695,6 +695,8 @@
       "reasonHint": "Au moins {min} caractères.",
       "receiveInto": "Inscrire l'argent qui entre",
       "remedies": "Façons de corriger",
+      "remedyOwnerPaid": "Inscrire comme payé par le propriétaire — {loan} ({amount})",
+      "remedyTransfer": "Alimenter {account} depuis {from} ({amount})",
       "retry": "Réessayer",
       "save": "Enregistrer les modifications",
       "saveFailed": "Les paramètres n'ont pas pu être enregistrés. Réessayez.",

@@ -695,6 +695,8 @@
       "reasonHint": "At least {min} characters.",
       "receiveInto": "Record money coming in",
       "remedies": "Ways to fix it",
+      "remedyOwnerPaid": "Record as owner paid — {loan} ({amount})",
+      "remedyTransfer": "Fund {account} from {from} ({amount})",
       "retry": "Try again",
       "save": "Save changes",
       "saveFailed": "The settings couldn't be saved. Try again.",

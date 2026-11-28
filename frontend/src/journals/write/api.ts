@@ -3,6 +3,7 @@
  * `POST journals/<id>/post` under `/api/v1/o/<org>/`.
  */
 import { apiRequest, type ApiResult } from "@/auth/client";
+import type { CashRemedy } from "@/banking/api";
 
 import { journalsUrl, type Book, type Journal } from "../api";
 
@@ -48,6 +49,8 @@ export interface Shortfall {
   /** F-07: what the organisation's negative-balance policy says for the person. */
   action?: "allow" | "warn" | "block";
   account_type?: string;
+  /** F-07-T06: suggested fixes (a transfer from a funded account, a Shareholder-loan entry). */
+  remedies?: CashRemedy[];
 }
 
 export interface CheckResult {

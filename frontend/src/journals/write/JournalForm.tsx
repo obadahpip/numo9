@@ -88,20 +88,36 @@ export interface JournalFormProps {
   navigate?: (href: string) => void;
   /** Copy journal (C-04-T10): start from this journal's type, narration and lines. */
   copyOf?: string | null;
+  /** Start from these (F-07-T06: the Shareholder-loan remedy of the negative-balance panel). */
+  prefill?: JournalPrefill | null;
 }
 
-export function JournalForm({ org, navigate, copyOf }: Readonly<JournalFormProps>) {
+export interface JournalPrefill {
+  date?: string;
+  narration?: string;
+  lines?: { account: string; debit?: string; credit?: string }[];
+}
+
+export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<JournalFormProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const { accountTypes, noAccounts } = useDocumentLinesLabels();
   const headingId = useId();
   const [accounts, setAccounts] = useState<Account[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
-  const [date, setDate] = useState(today);
+  const [date, setDate] = useState(() => prefill?.date || today());
   const [journalType, setJournalType] = useState<JournalTypeKey>("general");
-  const [narration, setNarration] = useState("");
+  const [narration, setNarration] = useState(prefill?.narration ?? "");
   const [autoReverse, setAutoReverse] = useState("");
-  const [lines, setLines] = useState<LineInput[]>([emptyLine(), emptyLine()]);
+  const [lines, setLines] = useState<LineInput[]>(() => {
+    const given = (prefill?.lines ?? []).map((line) => ({
+      ...emptyLine(),
+      account: line.account,
+      debit: line.debit ?? "",
+      credit: line.credit ?? "",
+    }));
+    return given.length >= 2 ? given : [...given, emptyLine(), emptyLine()].slice(0, 2);
+  });
   const [check, setCheck] = useState<CheckResult | null>(null);
   const [refusal, setRefusal] = useState<Refusal | null>(null);
   const [busy, setBusy] = useState(false);
@@ -583,6 +599,8 @@ export function JournalForm({ org, navigate, copyOf }: Readonly<JournalFormProps
             state={blocked ? "block" : "warn"}
             shortfalls={shortfalls}
             detail={blocked ? fm(wm.blocked) : undefined}
+            org={org}
+            navigate={navigate}
           />
         </div>
       ) : null}

@@ -110,13 +110,43 @@ export interface BankTransaction {
   }[];
 }
 
+/** F-07-T06: what could fix a shortfall, as the API suggests it (`shortfalls[].remedies`). */
+export type CashRemedy =
+  | {
+      kind: "transfer";
+      label: string;
+      amount: string;
+      date: string;
+      from_account: { id: string; name: string; balance: string };
+      to_account: { id: string; name: string };
+    }
+  | {
+      kind: "shareholder_loan";
+      label: string;
+      amount: string;
+      date: string;
+      narration: string;
+      entry: string;
+      lines: {
+        account: { id: string; code: string; name: string };
+        debit: string;
+        credit: string;
+      }[];
+    };
+
 export interface Refusal {
   code?: string;
   detail?: string;
   count?: number;
   errors?: { code: string; message: string }[];
   /** F-07: the accounts a posting would take below zero (negative-balance refusals). */
-  shortfalls?: { account: { id: string; label: string }; message: string; action?: string }[];
+  shortfalls?: {
+    account: { id: string; label: string };
+    message: string;
+    action?: string;
+    /** F-07-T06: suggested fixes (a transfer from a funded account, a Shareholder-loan entry). */
+    remedies?: CashRemedy[];
+  }[];
   adviser?: boolean;
 }
 

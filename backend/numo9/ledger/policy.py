@@ -247,6 +247,23 @@ EXEMPT_CALLERS = frozenset({"recode", "year_end", "conversion"})
 #: aren't advisers, warn for advisers.
 CASH_POLICY: list[Any] = []
 
+#: F-07-T06: what could fix a shortfall, set by the banking app (``numo9.banking.remedies``
+#: ``suggest``): ``suggest(projection) -> list[dict]`` — a transfer from a funded account, a
+#: Shareholder-loan entry… Unset, a shortfall comes without remedies.
+CASH_REMEDIES: list[Any] = []
+
+
+def shortfall_payload(projections: list[Any]) -> list[dict[str, Any]]:
+    """The shortfalls as the APIs return them (``Projection.as_dict``) with their ``remedies``
+    (F-07-T06; ``[]`` when no suggestion service is registered or nothing can fix it)."""
+    rows = []
+    for projection in projections:
+        row = projection.as_dict()
+        row["remedies"] = [r for suggest in CASH_REMEDIES for r in suggest(projection)]
+        rows.append(row)
+    return rows
+
+
 ALLOW, WARN, BLOCK = "allow", "warn", "block"
 
 
