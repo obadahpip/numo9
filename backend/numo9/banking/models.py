@@ -21,6 +21,7 @@ to its ledger account (F-01-T05); there is no feed, import, reconciliation or pl
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import Any, ClassVar
 
 from django.db import models
@@ -913,6 +914,18 @@ class BankTransfer(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.from_account_id} → {self.to_account_id} {self.amount} {self.date:%Y-%m-%d}"
+
+    def audit_label(self) -> str:
+        """How the audit log names it (F-06-T09): "1,000.00 from TD Chequing to Petty Cash on
+        2026-06-15" — the accounts by name, not by id."""
+        from numo9.ledger.validation import format_amount
+
+        return _("%(amount)s from %(from)s to %(to)s on %(date)s") % {
+            "amount": format_amount(Decimal(str(self.amount))),
+            "from": self.from_account.display_name,
+            "to": self.to_account.display_name,
+            "date": str(self.date),
+        }
 
     def clean(self) -> None:
         from .transfers import check_transfer

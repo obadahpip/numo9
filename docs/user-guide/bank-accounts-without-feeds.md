@@ -40,7 +40,7 @@ always shown masked (•••• 4821).
 - **Receive money** (`N` `R`) — money in that isn't an invoice payment: the owner's deposit, a
   refund, interest. Only sales-side tax codes are offered.
 - A credit-card payment from chequing is a **transfer** between two of your accounts, not spend
-  money (the transfer screen comes with the transfers deliverable, F-06).
+  money — see [Transfers between your accounts](#transfers-between-your-accounts).
 
 Each transaction posts a balanced journal at once: a spend of 113.00 including HST on office
 supplies posts Dr Office supplies 100.00 / Dr GST/HST receivable 13.00 / Cr the bank 113.00. The
@@ -48,6 +48,33 @@ usual journal rules apply — lock dates, required contacts or attachments set o
 a spend that would take a bank or cash account **below zero** is stopped with the amount it is
 short ([Why Numo9 stops negative cash](negative-cash.md)): record the money that came in
 first.
+
+## Transfers between your accounts
+
+F-06. Moving money between two of your accounts — funding petty cash from chequing, paying the
+credit card, a draw on a line of credit — is one **transfer**, not a spend and a receipt.
+
+Open it with **Transfer money** on the Banking page or an account's page, or press **Alt+T**
+(also `N` `T` anywhere in the organisation). The dialog asks:
+
+| Field | What to enter |
+|---|---|
+| Presets | *Between my accounts*, *Fund petty cash* (chequing → cash) or *Pay credit card* (chequing → card) fill in the two accounts by type. |
+| From / To | The account the money leaves and the one it goes to. Each picker shows the account's current balance under it; the ⇄ button swaps them. Only accounts in the same currency are offered (transfers between currencies come with multi-currency). |
+| Date, Amount, Reference | The amount is more than 0.00; the reference is optional. |
+
+As you fill it in, Numo9 checks it: the same account on both sides, an amount of 0.00, an
+archived account or a locked period is shown before you save. If the transfer would take the
+From account **below zero**, the negative-balance panel appears in the dialog **before** you save
+([Why Numo9 stops negative cash](negative-cash.md)).
+
+Saving posts **one** journal with two lines — Dr the To account / Cr the From account — so the
+two balances move together and the books net to zero. Funding petty cash with 1,000.00 from a
+chequing account holding 5,000.00 leaves chequing at 4,000.00 and petty cash at 1,000.00, on the
+cards, the registers and the Balance Sheet. The transfer is listed under **Transfers** on both
+accounts' pages (money out on one, money in on the other), and the audit log records it as
+*Transfer recorded — 1,000.00 from TD Chequing to Petty Cash on 2026-06-15*. Voiding it reverses
+both sides.
 
 ## 3. See it in the reports
 
