@@ -17,7 +17,6 @@ import {
   DocumentLines,
   DocumentTotals,
   ErrorState,
-  formatDate,
   Input,
   newDocumentLine,
   Skeleton,
@@ -31,7 +30,14 @@ import { accountsApi, type Account } from "@/accounts/api";
 import { pickerAccount } from "@/accounts/picker";
 import { pickerTaxCode } from "@/banking/MoneyForm";
 import { contactsApi, type ContactSummary } from "@/contacts/api";
-import { useDebounced } from "@/directory/useDebounced";
+import {
+  ModeChoice,
+  NEXT_DATES,
+  PlaceholderHint,
+  SchedulePanel,
+  firstError,
+  useScheduleDates,
+} from "@/documents/recurring/RecurringParts";
 import { DocumentWarnings } from "@/documents/DocumentWarnings";
 import { useDocumentLinesLabels, useDocumentTotalsLabels } from "@/documents/labels";
 import { useDocumentCalculation, type MirrorTaxCode } from "@/documents/useDocumentCalculation";
@@ -50,12 +56,9 @@ import {
 } from "./api";
 import { rim } from "./messages";
 
-export const SCHEDULE_DEBOUNCE_MS = 300;
-const NEXT_DATES = 6;
+export { PLACEHOLDERS, SCHEDULE_DEBOUNCE_MS } from "@/documents/recurring/RecurringParts";
+
 const MODES: readonly RecurringMode[] = ["draft", "approve", "approve_send"];
-const FREQUENCIES: readonly Frequency[] = ["weekly", "monthly", "quarterly", "yearly"];
-/** What the generator resolves (backend `placeholders.NAMES`) — shown, never translated. */
-export const PLACEHOLDERS = ["{{month}}", "{{year}}", "{{period_start}}", "{{period_end}}"];
 const today = () => new Date().toISOString().slice(0, 10);
 
 function mirrorTaxCode(code: TaxCode): MirrorTaxCode {
@@ -63,15 +66,6 @@ function mirrorTaxCode(code: TaxCode): MirrorTaxCode {
     id: code.id,
     components: code.components.map((c) => ({ key: c.key, name: c.name, rate: c.rate })),
   };
-}
-
-function firstError(body: Refusal | undefined): string | null {
-  if (!body) return null;
-  if (typeof body.detail === "string") return body.detail;
-  for (const [key, value] of Object.entries(body)) {
-    if (key !== "code" && Array.isArray(value) && typeof value[0] === "string") return value[0];
-  }
-  return null;
 }
 
 export interface RecurringEditorProps {
@@ -117,8 +111,6 @@ export function RecurringInvoiceEditor({
   const [serviceStart, setServiceStart] = useState("");
   const [serviceEnd, setServiceEnd] = useState("");
 
-  const [dates, setDates] = useState<string[] | null>(null);
-  const [scheduleError, setScheduleError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [refusal, setRefusal] = useState<Refusal | null>(null);
@@ -183,28 +175,14 @@ export function RecurringInvoiceEditor({
   }, [id, revenue]);
 
   const rrule = buildRule(frequency, every);
-  const scheduleKey = useDebounced(JSON.stringify([rrule, start, end]), SCHEDULE_DEBOUNCE_MS);
-  useEffect(() => {
-    const [rule, first, last] = JSON.parse(scheduleKey) as [string, string, string];
-    if (!first) return;
-    let current = true;
-    void recurringInvoicesApi
-      .schedule(org, { rrule: rule, start_date: first, end_date: last || null, count: NEXT_DATES })
-      .then((r) => {
-        if (!current) return;
-        if (r.status === 200) {
-          setDates(r.body.dates);
-          setScheduleError(null);
-        } else {
-          setDates(null);
-          setScheduleError(firstError(r.body) ?? fm(rim.saveFailed));
-        }
-      })
-      .catch(() => undefined);
-    return () => {
-      current = false;
-    };
-  }, [org, scheduleKey, fm]);
+  const { dates, error: scheduleError } = useScheduleDates(
+    recurringInvoicesApi.schedule,
+    org,
+    rrule,
+    start,
+    end,
+    fm(rim.saveFailed),
+  );
 
   const pickerAccounts = useMemo(() => accounts.map(pickerAccount), [accounts]);
   const pickerCodes = useMemo(() => codes.map(pickerTaxCode), [codes]);
@@ -367,19 +345,14 @@ export function RecurringInvoiceEditor({
         </label>
       </fieldset>
 
-      <p className="flex flex-wrap items-center gap-2 text-sm text-fg-muted" data-placeholders="">
-        {fm(rim.placeholders)}
-        {PLACEHOLDERS.map((token) => (
-          <code key={token} className="rounded bg-surface-muted px-1.5 py-0.5 text-fg">
-            {token}
-          </code>
-        ))}
-      </p>
-      {template?.unknown_placeholders.length ? (
-        <p role="alert" className="text-sm text-fg-warning" data-unknown-placeholders="">
-          {fm(rim.unknownPlaceholders, { names: template.unknown_placeholders.join(", ") })}
-        </p>
-      ) : null}
+      <PlaceholderHint
+        intro={fm(rim.placeholders)}
+        unknown={
+          template?.unknown_placeholders.length
+            ? fm(rim.unknownPlaceholders, { names: template.unknown_placeholders.join(", ") })
+            : null
+        }
+      />
 
       <DocumentLines
         lines={lines}
@@ -406,91 +379,37 @@ export function RecurringInvoiceEditor({
             />
           </label>
 
-          <fieldset
-            className="flex flex-col gap-3 rounded-md border border-border p-4"
-            data-schedule-panel=""
+          <SchedulePanel
+            labels={{
+              schedule: fm(rim.schedule),
+              repeatEvery: fm(rim.repeatEvery),
+              unit: fm(rim.unit),
+              unitName: (frequency) => fm(rim.unitName, { frequency }),
+              start: fm(rim.start),
+              end: fm(rim.end),
+              dueRule: fm(rim.dueRule),
+              nextDates: fm(rim.nextDates, { count: NEXT_DATES }),
+              noDates: fm(rim.noDates),
+            }}
+            frequency={frequency}
+            every={every}
+            start={start}
+            end={end}
+            onFrequency={setFrequency}
+            onEvery={setEvery}
+            onStart={setStart}
+            onEnd={setEnd}
+            dates={dates}
+            error={scheduleError}
           >
-            <legend className="px-1 text-sm font-semibold text-fg">{fm(rim.schedule)}</legend>
-            <div className="flex flex-wrap items-end gap-3">
-              <label className={field}>
-                {fm(rim.repeatEvery)}
-                <Input
-                  type="number"
-                  min={1}
-                  max={99}
-                  className="w-20"
-                  value={String(every)}
-                  onChange={(e) => setEvery(Number(e.target.value) || 1)}
-                />
-              </label>
-              <label className={field}>
-                {fm(rim.unit)}
-                <select
-                  value={frequency}
-                  onChange={(e) => setFrequency(e.target.value as Frequency)}
-                  className={select}
-                >
-                  {FREQUENCIES.map((f) => (
-                    <option key={f} value={f}>
-                      {fm(rim.unitName, { frequency: f })}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className={field}>
-                {fm(rim.start)}
-                <Input type="date" value={start} onChange={(e) => setStart(e.target.value)} />
-              </label>
-              <label className={field}>
-                {fm(rim.end)}
-                <Input type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
-              </label>
-            </div>
-            <p className={hint}>{fm(rim.dueRule)}</p>
-            <section aria-labelledby={`${ids}-dates`}>
-              <h2 id={`${ids}-dates`} className="text-sm font-semibold text-fg">
-                {fm(rim.nextDates, { count: NEXT_DATES })}
-              </h2>
-              {scheduleError ? (
-                <p role="alert" className="text-sm text-fg-danger">
-                  {scheduleError}
-                </p>
-              ) : dates && dates.length === 0 ? (
-                <p className="text-sm text-fg-muted">{fm(rim.noDates)}</p>
-              ) : (
-                <ol className="mt-1 flex flex-wrap gap-2 text-sm" aria-live="polite">
-                  {(dates ?? []).map((day) => (
-                    <li
-                      key={day}
-                      data-date={day}
-                      className="rounded-full bg-surface-muted px-3 py-1 tabular-nums"
-                    >
-                      {formatDate(day, { locale })}
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </section>
-
-            <fieldset className="flex flex-col gap-2" data-mode="">
-              <legend className="text-sm font-semibold text-fg">{fm(rim.mode)}</legend>
-              {MODES.map((option) => (
-                <label key={option} className="flex items-start gap-2 text-sm text-fg">
-                  <input
-                    type="radio"
-                    name={`${ids}-mode`}
-                    value={option}
-                    checked={mode === option}
-                    onChange={() => setMode(option)}
-                    className="mt-1"
-                  />
-                  <span className="flex flex-col">
-                    <span className="font-medium">{fm(rim.modeName, { mode: option })}</span>
-                    <span className={hint}>{fm(rim.modeHint, { mode: option })}</span>
-                  </span>
-                </label>
-              ))}
-            </fieldset>
+            <ModeChoice
+              legend={fm(rim.mode)}
+              modes={MODES}
+              value={mode}
+              onChange={setMode}
+              name={(option) => fm(rim.modeName, { mode: option })}
+              hint={(option) => fm(rim.modeHint, { mode: option })}
+            />
 
             <fieldset className="flex flex-col gap-2" data-proration="">
               <label className="flex items-center gap-2 text-sm font-medium text-fg">
@@ -523,7 +442,7 @@ export function RecurringInvoiceEditor({
               ) : null}
               <p className={hint}>{fm(rim.prorateHint)}</p>
             </fieldset>
-          </fieldset>
+          </SchedulePanel>
         </div>
         <div className="flex flex-col gap-2 xl:w-96">
           <DocumentWarnings warnings={calculation.warnings} />

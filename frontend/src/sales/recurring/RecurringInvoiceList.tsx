@@ -8,13 +8,11 @@
  */
 import {
   Badge,
-  Button,
   EmptyState,
   ErrorState,
   Input,
   Skeleton,
   formatDate,
-  formatMoney,
   type AppLocale,
 } from "@numo9/ui";
 import { useLocale } from "next-intl";
@@ -22,6 +20,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useState } from "react";
 
 import { useDebounced } from "@/directory/useDebounced";
+import { RunHistory } from "@/documents/recurring/RunHistory";
 import { useFormatMessage } from "@/i18n";
 import { readRule } from "@/journals/recurring/api";
 
@@ -194,112 +193,32 @@ export function RecurringInvoiceList({ org }: Readonly<{ org: string }>) {
 }
 
 /** The generated history tab (D-04-T10): every run, newest first — the invoice it created
- * (number, status, total) or the reason the date was skipped. */
+ * (number, status, total) or the reason the date was skipped (the shared `RunHistory`). */
 export function RecurringHistory({ org, id }: Readonly<{ org: string; id: string }>) {
   const fm = useFormatMessage();
-  const locale = useLocale() as AppLocale;
-  const ids = useId();
-  const [number, setNumber] = useState(1);
-  const [page, setPage] = useState<Page<RecurringRun, "created" | "skipped"> | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let current = true;
-    void recurringInvoicesApi
-      .history(org, id, number)
-      .then((r) => current && (r.status === 200 ? setPage(r.body) : setFailed(true)))
-      .catch(() => current && setFailed(true));
-    return () => {
-      current = false;
-    };
-  }, [org, id, number]);
-
-  if (failed)
-    return (
-      <ErrorState
-        title={fm(rim.historyFailed)}
-        retryLabel={fm(rim.retry)}
-        onRetry={() => window.location.reload()}
-      />
-    );
-  if (page === null) return <Skeleton className="h-48" />;
+  const load = useCallback(
+    (page: number) => recurringInvoicesApi.history(org, id, page),
+    [org, id],
+  );
   return (
-    <section aria-labelledby={`${ids}-title`} className="flex flex-col gap-3" data-history="">
-      <h2 id={`${ids}-title`} className="text-lg font-semibold text-fg">
-        {fm(rim.historyTitle)}
-      </h2>
-      <p className="text-sm text-fg-muted" data-history-counts="">
-        {fm(rim.generatedCount, { created: page.counts.created, skipped: page.counts.skipped })}
-      </p>
-      {page.results.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(rim.historyEmpty)}</p>
-      ) : (
-        <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
-          <thead>
-            <tr className="text-xs text-fg-muted">
-              <th scope="col" className="py-1 text-start">
-                {fm(rim.historyDate)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rim.historyOutcome)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rim.historyInvoice)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(rim.previewTotal)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.results.map((run) => (
-              <tr key={run.date} className="border-t border-border align-top" data-run={run.status}>
-                <td className="py-2 tabular-nums">{formatDate(run.date, { locale })}</td>
-                <td className="py-2">
-                  <Badge tone={run.status === "created" ? "success" : "warning"}>
-                    {fm(rim.runStatus, { status: run.status })}
-                  </Badge>
-                  {run.message ? (
-                    <p className="mt-1 text-xs text-fg-muted" data-run-reason="">
-                      {run.message}
-                    </p>
-                  ) : null}
-                </td>
-                <td className="py-2">
-                  {run.invoice ? (
-                    <Link href={run.invoice.url} className="text-fg-link underline">
-                      {run.invoice.number || fm(rim.historyDraft)}
-                    </Link>
-                  ) : (
-                    NONE
-                  )}
-                </td>
-                <td className="py-2 text-end tabular-nums">
-                  {run.invoice ? formatMoney(run.invoice.total, { locale }) : ""}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      {page.pages > 1 ? (
-        <div className="flex gap-2">
-          <Button
-            variant="secondary"
-            disabled={number <= 1}
-            onClick={() => setNumber((n) => n - 1)}
-          >
-            {fm(rim.previous)}
-          </Button>
-          <Button
-            variant="secondary"
-            disabled={number >= page.pages}
-            onClick={() => setNumber((n) => n + 1)}
-          >
-            {fm(rim.next)}
-          </Button>
-        </div>
-      ) : null}
-    </section>
+    <RunHistory<RecurringRun>
+      load={load}
+      documentOf={(run) => run.invoice}
+      labels={{
+        title: fm(rim.historyTitle),
+        failed: fm(rim.historyFailed),
+        retry: fm(rim.retry),
+        empty: fm(rim.historyEmpty),
+        counts: (created, skipped) => fm(rim.generatedCount, { created, skipped }),
+        date: fm(rim.historyDate),
+        outcome: fm(rim.historyOutcome),
+        document: fm(rim.historyInvoice),
+        total: fm(rim.previewTotal),
+        draft: fm(rim.historyDraft),
+        runStatus: (status) => fm(rim.runStatus, { status }),
+        previous: fm(rim.previous),
+        next: fm(rim.next),
+      }}
+    />
   );
 }
