@@ -16,7 +16,8 @@
 Errors: 400 ``ledger.journal.invalid`` with every problem in ``errors`` (``code`` + ``message``,
 line and account named); 409 ``ledger.journal.negative_cash`` (the negative-balance policy
 blocks it for the person) or 422 ``ledger.journal.override_reason_required`` (it warns: send
-``override_reason``, F-07-T04) with ``shortfalls``;
+``override_reason``, F-07-T04) with ``shortfalls``; each shortfall carries ``remedies``
+(F-07-T06: a transfer from a funded account, a Shareholder-loan entry — the panel's buttons);
 409 ``lock.violation`` / ``ledger.period.closed`` from the period check.
 
 Permission ``accounting.journals.post``; feature ``accounting.journals.write`` (402 without it).
@@ -63,6 +64,7 @@ from .policy import (
     assess_cash,
     check_policy,
     may_override,
+    shortfall_payload,
 )
 from .services import post_entry, post_journal, save_draft
 from .validation import JournalSpec, LineSpec, validate_journal
@@ -187,7 +189,7 @@ def _refused(error: LedgerError) -> Response:
                 "code": code,
                 "detail": error.messages[0],
                 "adviser": error.adviser,
-                "shortfalls": [p.as_dict() for p in error.projections],
+                "shortfalls": shortfall_payload(error.projections),
             },
             # F-07-T04: a WARN without a reason is an incomplete request (422 — send it again
             # with ``override_reason``); a BLOCK is a conflict with the books (409).
@@ -287,7 +289,7 @@ class JournalCheckView(APIView):
             {
                 "ok": not errors and not found,
                 "errors": errors,
-                "shortfalls": [p.as_dict() for p in found],
+                "shortfalls": shortfall_payload(found),
                 "adviser": is_adviser(person, organisation),
                 # F-07: may post past a WARN with a reason (an adviser or allow_negative)
                 "may_override": may_override(person, organisation),

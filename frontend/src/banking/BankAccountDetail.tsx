@@ -8,7 +8,9 @@
  * range, contact, amount range, status. The grid's column chooser hides columns; Export CSV /
  * Excel downloads the filtered rows. **History** opens the account's audit trail (F-01-T14).
  * **Import a statement** opens the statement import wizard (F-02-T12); below the register, the
- * statement lines (with the "Uncoded" badge) and the import history (F-02-T13).
+ * statement lines (with the "Uncoded" badge) and the import history (F-02-T13). **Transfer money**
+ * (Alt+T) opens the transfer dialog with this account as From; the account's transfers, in and
+ * out, are listed under the register (F-06-T08).
  */
 import {
   Badge,
@@ -42,6 +44,8 @@ import { balanceLabel } from "./BankingHomeScreen";
 import { m, reg, typeLabels } from "./messages";
 import { imp } from "./statements/messages";
 import { StatementPanel } from "./statements/StatementPanel";
+import { TransferAction } from "./TransferAction";
+import { TransfersList } from "./TransfersList";
 
 const TIME_ZONE = "America/Toronto";
 
@@ -55,6 +59,7 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
   const [filters, setFilters] = useState<RegisterFilters>({});
   const [draft, setDraft] = useState<RegisterFilters>({});
   const [attempt, setAttempt] = useState(0);
+  const [transfers, setTransfers] = useState(0);
   const [contacts, setContacts] = useState<{ id: string; name: string }[]>([]);
   const baseLabels = useGridLabels(fm);
 
@@ -262,6 +267,14 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
         >
           {fm(imp.importStatement)}
         </Link>
+        <TransferAction
+          org={org}
+          initial={{ from: id }}
+          onSaved={() => {
+            setAttempt((n) => n + 1);
+            setTransfers((n) => n + 1);
+          }}
+        />
       </div>
       <form
         aria-label={fm(reg.filters)}
@@ -379,6 +392,7 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
         }
         height={560}
       />
+      <TransfersList org={org} account={id} refreshKey={transfers} />
       {/* F-02-T13: statement lines with the "Uncoded" badge, and the import history. */}
       <StatementPanel org={org} account={id} currency={currency} />
     </div>

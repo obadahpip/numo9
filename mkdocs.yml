@@ -120,6 +120,7 @@ nav:
       - "Closing periods and the fiscal year": user-guide/period-close-and-year-end.md
       - "Finding and recoding transactions": user-guide/find-and-recode.md
       - "Bank accounts without feeds": user-guide/bank-accounts-without-feeds.md
+      - "Why Numo9 stops negative cash": user-guide/negative-cash.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
   - Reference:

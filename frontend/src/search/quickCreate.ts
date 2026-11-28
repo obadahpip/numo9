@@ -65,6 +65,8 @@ export interface QuickCreate {
   feature: string;
   /** The phase whose screen this opens; absent = available now. */
   availableIn?: string;
+  /** A direct shortcut as well: Alt + this key (Alt+T → transfer money, F-06-T08). */
+  alt?: string;
 }
 
 export const QUICK_CREATE: readonly QuickCreate[] = [
@@ -145,9 +147,9 @@ export const QUICK_CREATE: readonly QuickCreate[] = [
     key: "T",
     label: m.transfer,
     path: "banking/transfer",
-    permission: "banking.transactions.manage",
+    permission: "accounting.banking.transfer",
     feature: "accounting.banking.write",
-    availableIn: "Phase 1",
+    alt: "T",
   },
   {
     id: "user",
@@ -162,6 +164,19 @@ export const QUICK_CREATE: readonly QuickCreate[] = [
 /** The shortcut of an entry as written in the UI: "N C". */
 export function shortcutOf(entry: QuickCreate): string {
   return `N ${entry.key}`;
+}
+
+/** Every shortcut of an entry as written in the UI: ["N T", "Alt+T"]. */
+export function shortcutsOf(entry: QuickCreate): string[] {
+  return entry.alt ? [shortcutOf(entry), `Alt+${entry.alt}`] : [shortcutOf(entry)];
+}
+
+/** The entry whose direct Alt shortcut this is (`code` is the physical key: ⌥T on a Mac). */
+export function quickCreateForAlt(key: string, code = ""): QuickCreate | undefined {
+  const upper = key.toUpperCase();
+  return QUICK_CREATE.find(
+    (entry) => entry.alt !== undefined && (entry.alt === upper || code === `Key${entry.alt}`),
+  );
 }
 
 /** The entry for the key pressed after `N` (case-insensitive), if any. */

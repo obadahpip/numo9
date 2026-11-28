@@ -1,7 +1,7 @@
 """C-03-T15 — audit hooks: journal type change, adviser override, automatic reversal posted.
 
 Acceptance: the audit viewer (``GET audit/events``) shows each event with its label and diff —
-"Journal type changed" (General → Adjusting) on a draft, "Posted below zero by an adviser, with a
+"Journal type changed" (General → Adjusting) on a draft, "Posted below zero, with a
 reason" with the reason and the shortfall, "Reversed automatically on its reversal date" with
 Posted → Reversed and the reversal's number.
 """
@@ -78,7 +78,7 @@ def test_type_change_override_and_auto_reversal_in_the_viewer(org: Organisation)
     assert change(typed, "journal_type") == ("general", "adjusting")
 
     (override,) = events(org, who["owner"], "ledger.journalentry.override")
-    assert override["action_label"] == "Posted below zero by an adviser, with a reason"
+    assert override["action_label"] == "Posted below zero, with a reason"
     assert override["meta"]["reason"] == "Float topped up by the owner today."
     assert override["meta"]["shortfalls"] == ["Petty Cash would be −417.22 on 15 Jun 2026"]
 

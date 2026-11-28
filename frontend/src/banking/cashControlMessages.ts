@@ -40,6 +40,18 @@ export const cash = defineMessages({
     defaultMessage: "At least {min} characters.",
     description: "Hint under the reason field",
   },
+  remedyTransfer: {
+    id: "banking.cash.remedyTransfer",
+    defaultMessage: "Fund {account} from {from} ({amount})",
+    description:
+      "Remedy button: open a transfer of the shortfall from a funded account, e.g. Fund Petty Cash from TD Chequing (994.17)",
+  },
+  remedyOwnerPaid: {
+    id: "banking.cash.remedyOwnerPaid",
+    defaultMessage: "Record as owner paid — {loan} ({amount})",
+    description:
+      "Remedy button: open a journal crediting the shareholder loan for the shortfall (the owner paid personally)",
+  },
   receiveInto: {
     id: "banking.cash.receiveInto",
     defaultMessage: "Record money coming in",

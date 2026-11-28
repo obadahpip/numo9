@@ -58,6 +58,14 @@ class BankingConfig(AppConfig):
         if assess not in CASH_POLICY:
             CASH_POLICY.append(assess)
 
+        # ... and what could fix a shortfall: a transfer or a Shareholder-loan entry (F-07-T06).
+        from numo9.ledger.policy import CASH_REMEDIES
+
+        from .remedies import suggest
+
+        if suggest not in CASH_REMEDIES:
+            CASH_REMEDIES.append(suggest)
+
         # The balance sheet learns which asset bank/cash accounts are overdrawn (F-07-T09).
         from numo9.reports.statements import OVERDRAFT_HOOKS
 

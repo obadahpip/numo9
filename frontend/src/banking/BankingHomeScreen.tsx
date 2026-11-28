@@ -40,6 +40,8 @@ export interface BankingHomeProps {
   banner?: ReactNode;
   /** Called with how many accounts (archived ones too) the organisation has, once loaded. */
   onLoaded?: (count: number) => void;
+  /** More actions in the header, before Add account (Transfer money, F-06-T08). */
+  actions?: ReactNode;
 }
 
 export function BankingHomeScreen({
@@ -48,6 +50,7 @@ export function BankingHomeScreen({
   refreshKey = 0,
   banner,
   onLoaded,
+  actions,
 }: BankingHomeProps) {
   const fm = useFormatMessage();
   const [accounts, setAccounts] = useState<BankAccount[] | null>(null);
@@ -97,6 +100,7 @@ export function BankingHomeScreen({
         <Link href={`/o/${org}/banking/settings`} className="text-sm text-fg-link underline">
           {fm(cash.settingsLink)}
         </Link>
+        {actions}
         <Button variant="primary" onClick={onAddAccount}>
           {fm(m.addAccount)}
         </Button>
