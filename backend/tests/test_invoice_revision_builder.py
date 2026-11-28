@@ -33,6 +33,7 @@ def test_the_clone_equals_the_current_snapshot(books: dict[str, Any]) -> None:
         invoice.refresh_from_db()
         opened = build_revision(invoice)
         current = invoice.current_revision
+        assert current is not None
         assert opened.document() == current.snapshot["document"]
         assert opened.document() == document_snapshot(invoice)
         assert (opened.revision, opened.base_version) == (0, invoice.version)
@@ -45,7 +46,8 @@ def test_the_clone_equals_the_current_snapshot(books: dict[str, Any]) -> None:
         current.refresh_from_db()
         assert opened.document() != current.snapshot["document"]
         assert build_revision(invoice).document() == current.snapshot["document"]
-        assert invoice.lines.order_by("position").first().quantity == Decimal("2")
+        first_line = invoice.lines.order_by("position").first()
+        assert first_line is not None and first_line.quantity == Decimal("2")
 
 
 def test_a_draft_has_nothing_to_revise(books: dict[str, Any]) -> None:

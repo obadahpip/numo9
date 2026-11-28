@@ -13,7 +13,9 @@ Reads (permission ``accounting.banking.view``, feature ``accounting.banking.read
   description}, invoice?: {id, number, contact, due_date, open_balance}}``;
 - ``GET find?q=&amount=&from=&to=&kinds=invoice,bill,ledger&limit=`` → ``{invoices, bills,
   ledger_lines}``;
-- ``GET report?as_of=`` → the reconciliation report (``report.ReconciliationReport.as_dict``).
+- ``GET report?as_of=`` → the reconciliation report (``report.ReconciliationReport.as_dict``);
+- ``GET report/export?file=pdf|xlsx|csv&as_of=`` → the same report as a file, rendered by the
+  K-01 report exports from the screen's rows (``export.report_body``, F-05-T14).
 
 Writes (permission ``accounting.banking.reconcile``, feature ``accounting.banking.write``;
 settings: ``accounting.banking.manage``):
@@ -48,9 +50,11 @@ from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db.models import Q
+from django.http import HttpResponse
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound
 from rest_framework.request import Request
@@ -63,6 +67,7 @@ from numo9.ledger.models import Account, LedgerError
 from numo9.ledger.policy import JournalRuleError
 from numo9.orgsettings.locks import acting_user
 from numo9.rbac.drf import requires_permission
+from numo9.reports.exports import FORMATS
 
 from ..api import READ, WRITE, _bank
 from ..models import (
@@ -77,6 +82,7 @@ from ..permissions import BANKING_MANAGE, BANKING_RECONCILE, BANKING_VIEW
 from ..transactions import MoneyLine, TaxPortion
 from .create import Coding, create_from_line
 from .errors import ReconcileError
+from .export import export_reconciliation
 from .find import KINDS, find_and_match, find_candidates
 from .matching import match, unreconcile, unreconcile_line
 from .report import reconciliation_report, statement_line_row
@@ -631,3 +637,38 @@ class ReconcileReportView(APIView):
         bank = _bank(public_id)
         as_of = _date(request.query_params.get("as_of"), "as_of")
         return Response(reconciliation_report(bank, as_of).as_dict())
+
+
+class ReconcileReportExportView(APIView):
+    """``GET report/export?file=pdf|xlsx|csv&as_of=`` (F-05-T14): the report as a file — the
+    screen's rows, labels and amounts (``export.report_body``) through the K-01 renderers."""
+
+    queryset = BankAccount._base_manager.none()
+
+    @requires_permission(BANKING_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="bank_reconcile_report_export",
+        summary="The reconciliation report as PDF, XLSX or CSV — the same figures as the screen",
+        parameters=[
+            OpenApiParameter("file", str, required=True, enum=list(FORMATS)),
+            OpenApiParameter("as_of", OpenApiTypes.DATE),
+        ],
+        responses={200: OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response | HttpResponse:
+        bank = _bank(public_id)
+        params = request.query_params
+        fmt = params.get("file") or ""
+        if fmt not in FORMATS:
+            raise serializers.ValidationError(
+                {"file": [_("Choose one of: %s.") % ", ".join(FORMATS)]}
+            )
+        as_of = _date(params.get("as_of"), "as_of")
+        report = reconciliation_report(bank, as_of).as_dict()
+        name, content_type, content = export_reconciliation(
+            report, bank.organisation, fmt, today=timezone.localdate()
+        )
+        response = HttpResponse(content, content_type=content_type)
+        response["Content-Disposition"] = f'attachment; filename="{name}"'
+        return response

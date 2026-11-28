@@ -1,5 +1,5 @@
-"""Banking routes (F-01-T07; statement imports F-02-T11; reconciliation F-05-T11), under
-/api/v1/."""
+"""Banking routes (F-01-T07; statement imports F-02-T11; reconciliation F-05-T11 and its report
+export F-05-T14), under /api/v1/."""
 
 from django.urls import path
 
@@ -80,6 +80,11 @@ urlpatterns = [
             ("report", reconcile_api.ReconcileReportView),
         )
     ],
+    path(
+        f"{ORG}bank-accounts/<uuid:public_id>/reconcile/report/export",
+        reconcile_api.ReconcileReportExportView.as_view(),
+        name="bank-account-reconcile-report-export",
+    ),
     path(
         f"{ORG}bank-transactions",
         api.BankTransactionListView.as_view(),

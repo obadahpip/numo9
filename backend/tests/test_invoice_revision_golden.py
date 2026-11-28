@@ -105,7 +105,8 @@ def test_golden_revision_101_to_101_1(scenario: dict[str, Any]) -> None:
     result = registry.get("tax_detail").run(org, period)
     (row,) = [r for r in result.rows if r.kind == "row"]
     assert row.values[:2] == [D("900.00"), D("117.00")]
-    assert row.values[0] + row.values[1] == D("1017.00")
+    net, tax = row.values[0], row.values[1]
+    assert net is not None and tax is not None and net + tax == D("1017.00")
     assert "101-1" in row.label
 
     # 101 remains viewable and is marked superseded

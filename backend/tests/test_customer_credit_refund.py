@@ -37,6 +37,7 @@ def test_refund_posts_dr_ar_cr_bank(books: dict[str, Any]) -> None:
     refund = refund_credit(
         books["credit"], books["bank"], dt.date(2026, 6, 20), D("40.00"), books["owner"]
     )
+    assert refund.journal_entry is not None
     with org_context(books["org"]):
         lines = [
             (line.account.system_role or line.account.code, line.debit, line.credit, line.contact)

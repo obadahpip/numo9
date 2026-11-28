@@ -91,6 +91,9 @@ balance of your last bank statement and its date on the account: it is shown bes
 balance so a difference stands out, and nothing depends on it. No screen, report, filing or
 action waits for a feed, an import or a reconciliation.
 
+To check the books line by line against the bank, turn reconciliation on for the account — see
+[Reconciliation is optional](reconciliation-is-optional.md).
+
 ## No bank account yet?
 
 An organisation without any bank account sees **Add your first bank account** on Home and on
