@@ -311,6 +311,7 @@ class Bill(DocumentBase):
         max_digits=18,
         decimal_places=2,
         default=Decimal("0"),
+        db_default=Decimal("0"),
         help_text=_("Supplier credits applied to the bill (E-03-T06): they reduce what is owed."),
     )
     is_opening = models.BooleanField(

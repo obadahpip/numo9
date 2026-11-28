@@ -79,6 +79,7 @@ class Migration(migrations.Migration):
             model_name="bill",
             name="amount_credited",
             field=models.DecimalField(
+                db_default=Decimal("0"),
                 decimal_places=2,
                 default=Decimal("0"),
                 help_text="Supplier credits applied to the bill (E-03-T06): they reduce what is owed.",
