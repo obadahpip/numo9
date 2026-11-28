@@ -156,7 +156,7 @@ export const pm = defineMessages({
   dateWarning: {
     id: "sales.payments.dateWarning",
     defaultMessage:
-      "This payment is dated before invoice {invoice} ({date}). Check the date received.",
+      "This payment is dated before invoice {invoice} ({date}). Verify the date received.",
     description: "Warning: the payment date is earlier than an invoice it pays",
   },
   save: {

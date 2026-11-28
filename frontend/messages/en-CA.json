@@ -4022,7 +4022,7 @@
       "creditsLink": "Customer credits",
       "customer": "Customer",
       "date": "Date received",
-      "dateWarning": "This payment is dated before invoice {invoice} ({date}). Check the date received.",
+      "dateWarning": "This payment is dated before invoice {invoice} ({date}). Verify the date received.",
       "deleteButton": "Delete payment",
       "deleteHint": "The payment is voided: its invoices owe the money again and its journal is reversed. A reconciled payment must be unreconciled first.",
       "deleteReason": "Reason",

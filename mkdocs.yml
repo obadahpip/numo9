@@ -110,6 +110,7 @@ nav:
       - "Creating and approving invoices": user-guide/invoices.md
       - "Emailing invoices": user-guide/emailing-invoices.md
       - "Recurring invoices": user-guide/recurring-invoices.md
+      - "Receiving payments": user-guide/receiving-payments.md
       - "Purchase orders and receipts": user-guide/purchase-orders.md
       - "Bills and the purchases overview": user-guide/bills.md
       - "Recurring bills and supplier credits": user-guide/recurring-bills-and-supplier-credits.md
