@@ -55,6 +55,7 @@ def revised() -> dict[str, Any]:
     invoice = approve(draft(books, [("1", "1000.00", "sales.ON.standard")]), owner)
     with org_context(org):
         first = invoice.current_revision  # revision 0, made at approval (D-03b-T03)
+        assert first is not None
         first.snapshot = pdf_snapshot(invoice, dt.date(2026, 10, 26))
         first.save()
         # The revised invoice: the rows hold the current revision (ADR-0006).

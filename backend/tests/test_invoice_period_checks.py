@@ -43,7 +43,7 @@ def _file_june(books: dict[str, Any]) -> FilingPeriod:
         reg.save()
     switch_frequency(reg, "monthly", dt.date(2026, 1, 1), today=dt.date(2026, 6, 1))
     with org_context(org):
-        june = FilingPeriod.objects.get(registration=reg, start=dt.date(2026, 6, 1))
+        june: FilingPeriod = FilingPeriod.objects.get(registration=reg, start=dt.date(2026, 6, 1))
     made = returns.prepare(june, books["owner"])
     returns.file(returns.review(made, books["adviser"]), books["owner"], confirmation_no="GH-77")
     return june

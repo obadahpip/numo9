@@ -12,7 +12,7 @@ from django.test import Client
 
 from numo9.catalogue.models import Product
 from numo9.entitlements.engine import resolve_entitlements
-from numo9.entitlements.models import Package, PackageStatus
+from numo9.packages.models import Package, PackageStatus
 from tests.entitlement_helpers import package, subscribe
 from tests.tax_report_helpers import june_books
 

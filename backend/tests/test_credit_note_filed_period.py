@@ -82,6 +82,7 @@ def test_a_filed_period_is_refused_naming_it(books: dict[str, Any]) -> None:
 
 def test_late_adjustment_posts_and_lowers_the_next_return(books: dict[str, Any]) -> None:
     done = approve(credit_note(books), books["owner"], late_adjustment=True)
+    assert done.journal_entry is not None
     assert done.status == "approved" and done.journal_entry.date == DAY
     with org_context(books["org"]):
         (row,) = LateAdjustment.objects.all()

@@ -138,7 +138,7 @@ def test_stub_period() -> None:
 class HalfPaid:
     """Every document half paid inside the period."""
 
-    source_types = ("sales.invoice", "purchases.bill")
+    source_types: tuple[str, ...] = ("sales.invoice", "purchases.bill")
 
     def __init__(self, totals: dict[str, Decimal]) -> None:
         self.totals = totals

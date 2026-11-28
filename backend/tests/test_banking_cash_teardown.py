@@ -73,7 +73,12 @@ def _journal(books: dict[str, Any], number: int, **extra: Any) -> dict[str, Any]
     petty = str(books["petty"].gl_account.public_id)
     if number == 1:
         date, narration = "2026-06-03", "Ontario Corporation"
-        debits = (("5590", "300.00"), ("5515", "26.99"), ("5515", "89.10"), ("5515", "1.13"))
+        debits: tuple[tuple[str, str], ...] = (
+            ("5590", "300.00"),
+            ("5515", "26.99"),
+            ("5515", "89.10"),
+            ("5515", "1.13"),
+        )
         total = "417.22"
     else:
         date, narration, debits, total = (

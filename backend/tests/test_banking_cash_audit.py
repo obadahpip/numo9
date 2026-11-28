@@ -8,6 +8,7 @@ the policy said.
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import Any
 
 import pytest
@@ -74,7 +75,7 @@ def test_override_of_a_spend_and_a_transfer_is_audited(books: dict[str, Any]) ->
             bank_account=books["chequing"],
             date=DAY,
             tax_mode=TaxMode.NO_TAX,
-            lines=[MoneyLine(books["office"], "50.00")],
+            lines=[MoneyLine(books["office"], Decimal("50.00"))],
         ),
         user=books["owner"],
         override_reason=REASON,

@@ -100,7 +100,8 @@ def test_reconcile_keys_are_in_both_frontend_catalogues(locale: str) -> None:
         data: dict[str, Any] = json.loads(
             (ROOT / "frontend" / "messages" / f"{name}.json").read_text("utf-8")
         )
-        return data["banking"]
+        banking: dict[str, Any] = data["banking"]
+        return banking
 
     en, other = load("en-CA"), load(locale)
     for section in SECTIONS:
