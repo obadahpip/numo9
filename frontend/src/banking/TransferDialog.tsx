@@ -11,7 +11,7 @@
  * sent with the transfer; block: saving stays off. Saving posts `POST bank-transfers` (one
  * journal, both accounts).
  */
-import { Button, Dialog, formatMoney, Input, type AppLocale } from "@numo9/ui";
+import { Button, Dialog, Input, type AppLocale } from "@numo9/ui";
 import { useLocale } from "next-intl";
 import { useEffect, useId, useMemo, useState, type FormEvent } from "react";
 
@@ -405,15 +405,4 @@ function SwapIcon() {
       />
     </svg>
   );
-}
-
-/** "$1,000.00 transferred from TD Chequing to Petty Cash." */
-export function useTransferSaved(): (transfer: BankTransfer, locale: AppLocale) => string {
-  const fm = useFormatMessage();
-  return (transfer, locale) =>
-    fm(tm.saved, {
-      amount: formatMoney(transfer.amount, { locale, currency: transfer.currency }),
-      from: transfer.from_account?.name ?? "",
-      to: transfer.to_account?.name ?? "",
-    });
 }

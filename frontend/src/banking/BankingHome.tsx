@@ -2,7 +2,8 @@
 
 /**
  * The banking page (F-01): the home screen, the add-account side-sheet (T09) and the notice
- * after adding an account — "… is ready." with **Record a transaction** (spend money from it).
+ * after adding an account — "… is ready." with **Record a transaction** (spend money from it) —
+ * and **Transfer money** (Alt+T, F-06-T08).
  */
 import { Button } from "@numo9/ui";
 import Link from "next/link";
@@ -15,6 +16,7 @@ import type { BankAccount } from "./api";
 import { BankingHomeScreen } from "./BankingHomeScreen";
 import { sheet } from "./messages";
 import { NoBankPrompt } from "./NoBankPrompt";
+import { TransferAction } from "./TransferAction";
 
 /** The spend-money form for an account (F-01-T10). */
 export function spendUrl(org: string, account: string): string {
@@ -63,6 +65,7 @@ export function BankingHome({ org }: { org: string }) {
         onAddAccount={() => setAdding(true)}
         refreshKey={refresh}
         onLoaded={setCount}
+        actions={<TransferAction org={org} onSaved={() => setRefresh((n) => n + 1)} />}
         banner={
           <>
             {notice}

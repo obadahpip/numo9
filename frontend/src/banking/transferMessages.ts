@@ -97,4 +97,51 @@ export const tm = defineMessages({
     defaultMessage: "{amount} transferred from {from} to {to}.",
     description: "Status after saving a transfer",
   },
+  listTitle: {
+    id: "banking.transfer.listTitle",
+    defaultMessage: "Transfers",
+    description: "Heading of the transfers list on an account page",
+  },
+  listEmpty: {
+    id: "banking.transfer.listEmpty",
+    defaultMessage: "No transfers in or out of this account yet.",
+    description: "Empty transfers list",
+  },
+  colDate: { id: "banking.transfer.colDate", defaultMessage: "Date", description: "Column" },
+  colDirection: {
+    id: "banking.transfer.colDirection",
+    defaultMessage: "From / to",
+    description: "Column: the other account",
+  },
+  colReference: {
+    id: "banking.transfer.colReference",
+    defaultMessage: "Reference",
+    description: "Column",
+  },
+  colIn: { id: "banking.transfer.colIn", defaultMessage: "In", description: "Column: money in" },
+  colOut: {
+    id: "banking.transfer.colOut",
+    defaultMessage: "Out",
+    description: "Column: money out",
+  },
+  fromAccount: {
+    id: "banking.transfer.fromAccount",
+    defaultMessage: "From {name}",
+    description: "Transfers list: money came from this account",
+  },
+  toAccount: {
+    id: "banking.transfer.toAccount",
+    defaultMessage: "To {name}",
+    description: "Transfers list: money went to this account",
+  },
+  voided: {
+    id: "banking.transfer.voided",
+    defaultMessage: "Voided",
+    description: "Badge on a voided transfer",
+  },
+  newTransfer: {
+    id: "banking.transfer.newTransfer",
+    defaultMessage: "Transfer money",
+    description: "Button opening the transfer dialog (Alt+T)",
+  },
 });

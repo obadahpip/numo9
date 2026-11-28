@@ -1,10 +1,10 @@
 /**
  * Global keyboard shortcuts in an organisation (A-09-T08): `?` opens the shortcut sheet; `N` then
- * a letter opens a quick-create action (`N C` → new contact, T06 registry); Ctrl/⌘+K the palette
- * (T07). Single keys never fire while typing (inputs, text areas, selects, editable content), with
+ * a letter opens a quick-create action (`N C` → new contact, T06 registry); an entry's direct Alt
+ * shortcut does too (Alt+T → transfer money, F-06-T08); Ctrl/⌘+K the palette (T07). Single keys never fire while typing (inputs, text areas, selects, editable content), with
  * a modifier (other than Shift for `?`), or while a dialog is open.
  */
-import { QUICK_CREATE, quickCreateFor, type QuickCreate } from "./quickCreate";
+import { QUICK_CREATE, quickCreateFor, quickCreateForAlt, type QuickCreate } from "./quickCreate";
 
 /** How long after `N` the second key counts. */
 export const SEQUENCE_MS = 1500;
@@ -17,6 +17,8 @@ export type ShortcutAction =
 
 export interface KeyLike {
   key: string;
+  /** The physical key (`KeyT`), for Alt shortcuts whose `key` the layout changes (⌥T → "†"). */
+  code?: string;
   ctrlKey: boolean;
   metaKey: boolean;
   altKey: boolean;
@@ -28,6 +30,10 @@ export function shortcutFor(
   pendingSince: number | null,
   now: number,
 ): ShortcutAction {
+  if (event.altKey && !event.ctrlKey && !event.metaKey) {
+    const entry = quickCreateForAlt(event.key, event.code);
+    return entry && !entry.availableIn ? { kind: "create", entry } : { kind: "none" };
+  }
   if (event.ctrlKey || event.metaKey || event.altKey) return { kind: "none" };
   const pending = pendingSince !== null && now - pendingSince <= SEQUENCE_MS;
   if (pending) {

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { offeredQuickCreates, QUICK_CREATE, quickCreateFor, shortcutOf } from "./quickCreate";
+import {
+  offeredQuickCreates,
+  QUICK_CREATE,
+  quickCreateFor,
+  quickCreateUrl,
+  shortcutOf,
+  shortcutsOf,
+} from "./quickCreate";
+import { shortcutFor } from "./shortcuts";
 
 describe("quick-create registry (A-09-T06)", () => {
   it("documents the eleven shortcuts N I, N B, N C, N Q, N P, N J, N S, N R, N A, N T, N U", () => {
@@ -41,6 +49,7 @@ describe("quick-create registry (A-09-T06)", () => {
       "spend",
       "receive",
       "bank-account",
+      "transfer", // F-06-T08: the transfer dialog is here
       "user",
     ]);
     const none = offeredQuickCreates(new Set(["contacts.contacts.view"]), () => null);
@@ -77,5 +86,29 @@ describe("quick-create registry (A-09-T06)", () => {
     expect(banker.map((o) => o.entry.id)).toEqual(["spend", "receive"]);
     const manager = offeredQuickCreates(new Set(["accounting.banking.manage"]), () => null);
     expect(manager.map((o) => o.entry.id)).toEqual(["bank-account"]);
+  });
+
+  it("transfer money (F-06-T08): N T and Alt+T open the transfer dialog for people who transfer", () => {
+    const entry = quickCreateFor("t");
+    expect(entry && quickCreateUrl("acme", entry)).toBe("/o/acme/banking/transfer");
+    expect(entry && shortcutsOf(entry)).toEqual(["N T", "Alt+T"]);
+    const keys = { ctrlKey: false, metaKey: false };
+    expect(shortcutFor({ key: "t", altKey: true, ...keys }, null, 0)).toEqual({
+      kind: "create",
+      entry,
+    });
+    // ⌥T on a Mac types "†": the physical key counts
+    expect(shortcutFor({ key: "†", code: "KeyT", altKey: true, ...keys }, null, 0)).toEqual({
+      kind: "create",
+      entry,
+    });
+    expect(shortcutFor({ key: "x", code: "KeyX", altKey: true, ...keys }, null, 0)).toEqual({
+      kind: "none",
+    });
+    expect(shortcutFor({ key: "t", altKey: true, ctrlKey: true, metaKey: false }, null, 0)).toEqual(
+      { kind: "none" },
+    );
+    const mover = offeredQuickCreates(new Set(["accounting.banking.transfer"]), () => null);
+    expect(mover.map((o) => o.entry.id)).toEqual(["transfer"]);
   });
 });

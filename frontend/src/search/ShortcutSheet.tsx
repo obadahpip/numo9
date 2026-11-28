@@ -5,7 +5,7 @@ import { Dialog } from "@numo9/ui";
 import { useFormatMessage } from "@/i18n";
 
 import { m } from "./messages";
-import { QUICK_CREATE, shortcutOf } from "./quickCreate";
+import { QUICK_CREATE, shortcutOf, shortcutsOf } from "./quickCreate";
 
 /**
  * Keyboard shortcut sheet (A-09-T08), opened with `?`: every shortcut of the app, the quick-create
@@ -43,6 +43,7 @@ export function ShortcutSheet({
           actionHeading={fm(m.sheetAction)}
           rows={QUICK_CREATE.map((entry) => ({
             keys: shortcutOf(entry),
+            more: shortcutsOf(entry).slice(1),
             label: fm(entry.label),
             note: entry.availableIn ? fm(m.sheetLater) : undefined,
           }))}
@@ -62,7 +63,7 @@ function ShortcutTable({
   caption: string;
   keysHeading: string;
   actionHeading: string;
-  rows: { keys: string; label: string; note?: string }[];
+  rows: { keys: string; label: string; note?: string; more?: string[] }[];
 }) {
   return (
     <table className="w-full text-sm">
@@ -76,10 +77,18 @@ function ShortcutTable({
       <tbody>
         {rows.map((row) => (
           <tr key={row.keys} className="border-t border-border">
-            <td className="w-24 py-1.5">
+            <td className="w-32 py-1.5">
               <kbd className="rounded border border-border px-1.5 font-sans text-xs">
                 {row.keys}
               </kbd>
+              {(row.more ?? []).map((keys) => (
+                <kbd
+                  key={keys}
+                  className="ms-1 rounded border border-border px-1.5 font-sans text-xs"
+                >
+                  {keys}
+                </kbd>
+              ))}
             </td>
             <td className="py-1.5 text-fg">
               {row.label}
