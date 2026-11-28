@@ -105,11 +105,11 @@ it("flags amounts above an invoice or above the payment; Auto-allocate fixes the
   // the amount no longer drives the table once it was edited by hand…
   await userEvent.click(screen.getByRole("button", { name: "Auto-allocate" }));
   expect(within(table()).queryByRole("alert")).toBeNull();
-  expect([field("INV-0101"), field("INV-0102"), field("INV-0103")].map((f) => (f as HTMLInputElement).value)).toEqual([
-    "113.00",
-    "187.00",
-    "",
-  ]);
+  expect(
+    [field("INV-0101"), field("INV-0102"), field("INV-0103")].map(
+      (f) => (f as HTMLInputElement).value,
+    ),
+  ).toEqual(["113.00", "187.00", ""]);
 });
 
 it("warns when the payment is dated before an invoice it pays, and shows a refusal", async () => {

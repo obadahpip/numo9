@@ -60,3 +60,33 @@ test("an overpayment is kept as a credit, said in plain language", async ({ page
     "Maple Dental paid $48.00 more than the invoices it pays",
   );
 });
+
+test("Record payment from an invoice is prefilled, with the credit notice", async ({ page }) => {
+  // D-05-T10 (Vitest: src/sales/payments/RecordPayment.test.tsx).
+  await mockCsrf(page);
+  await mockPaymentReference(page, "150.00");
+  const second = OPEN[1]!;
+  await page.route(`**/api/v1/o/${ORG}/invoices/${second.id}`, (r) =>
+    r.fulfill({
+      json: {
+        id: second.id,
+        number: second.number,
+        status: "partially_paid",
+        customer: { id: CUSTOMER, name: "Maple Dental" },
+        amount_due: second.amount_due,
+      },
+    }),
+  );
+  await page.goto(`/o/${ORG}/sales/payments/new?invoice=${second.id}`);
+  await expect(page.getByText(`Recording a payment for invoice ${second.number}.`)).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Amount received" })).toHaveValue("200.00");
+  await expect(page.getByRole("combobox", { name: "Customer" })).toHaveValue(CUSTOMER);
+  await expect(page.getByRole("textbox", { name: `Payment for ${second.number}` })).toHaveValue(
+    "200.00",
+  );
+  await expect(page.getByRole("textbox", { name: "Payment for INV-0101" })).toHaveValue("");
+  await expect(page.locator("[data-available-credit]")).toContainText(
+    "already has $150.00 of unused credit",
+  );
+  await expectAccessible(page);
+});

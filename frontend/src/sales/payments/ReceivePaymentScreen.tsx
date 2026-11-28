@@ -11,6 +11,11 @@
  * An amount above what an invoice owes, or a total above the payment, is flagged before anything
  * is sent; the server checks the same (D-05-T02). A payment dated before an invoice it pays is
  * warned about (D-05 edge case), not refused.
+ *
+ * **Record payment** from an invoice (D-05-T10) opens this screen with `invoice`: the customer, the
+ * amount (what the invoice still owes) and the allocation to that invoice are prefilled. When the
+ * customer already has unused credit, a notice says so and links to the customer credits, where it
+ * can be applied to the invoice instead of recording new money.
  */
 import { Button, Input, Skeleton, formatDate, formatMoney, type AppLocale } from "@numo9/ui";
 import { useLocale } from "next-intl";
@@ -21,9 +26,10 @@ import { bankingApi, type BankAccount } from "@/banking/api";
 import { contactsApi, type ContactSummary } from "@/contacts/api";
 import { firstError } from "@/documents/recurring/RecurringParts";
 import { useFormatMessage } from "@/i18n";
+import { invoicesApi } from "@/sales/invoices/api";
 
 import { allocationState, autoAllocate, cents, money, planOf } from "./allocation";
-import { paymentsApi, paymentsUrl, type OpenInvoices } from "./api";
+import { customerCreditsUrl, paymentsApi, paymentsUrl, type OpenInvoices } from "./api";
 import { pm } from "./messages";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -33,9 +39,11 @@ const select = "min-h-touch-target rounded-md border border-border bg-surface px
 export interface ReceivePaymentProps {
   org: string;
   navigate: (href: string) => void;
+  /** Record payment from this invoice (D-05-T10): customer, amount and allocation prefilled. */
+  invoice?: string;
 }
 
-export function ReceivePaymentScreen({ org, navigate }: Readonly<ReceivePaymentProps>) {
+export function ReceivePaymentScreen({ org, navigate, invoice }: Readonly<ReceivePaymentProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const ids = useId();
@@ -53,6 +61,7 @@ export function ReceivePaymentScreen({ org, navigate }: Readonly<ReceivePaymentP
   const [manual, setManual] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [from, setFrom] = useState<string | null>(null);
 
   useEffect(() => {
     void contactsApi
@@ -88,6 +97,30 @@ export function ReceivePaymentScreen({ org, navigate }: Readonly<ReceivePaymentP
     [org],
   );
 
+  useEffect(() => {
+    if (!invoice) return;
+    let current = true;
+    void invoicesApi
+      .get(org, invoice)
+      .then(async (r) => {
+        if (!current || r.status !== 200) return;
+        const shown = r.body;
+        setFrom(shown.number);
+        setCustomer(shown.customer.id);
+        setManual(true);
+        const found = await loadOpen(shown.customer.id);
+        if (!current) return;
+        const owed = found?.results.find((row) => row.id === invoice)?.amount_due;
+        const due = owed ?? shown.amount_due;
+        setAmount(due);
+        setAmounts(owed ? { [invoice]: owed } : {});
+      })
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+  }, [org, invoice, loadOpen]);
+
   const rows = useMemo(() => open?.results ?? [], [open]);
 
   useEffect(() => {
@@ -112,6 +145,7 @@ export function ReceivePaymentScreen({ org, navigate }: Readonly<ReceivePaymentP
         ? fm(pm.overpaymentNotice, { customer: name, extra })
         : fm(pm.prepaymentNotice, { customer: name, extra });
   const earlier = rows.find((row) => cents(amounts[row.id] ?? "") > 0 && date && row.date > date);
+  const available = cents(open?.credit_available ?? "");
   const ready = Boolean(customer && bank && date && cents(amount) > 0 && !problem);
 
   const chooseCustomer = (who: string) => {
@@ -155,6 +189,11 @@ export function ReceivePaymentScreen({ org, navigate }: Readonly<ReceivePaymentP
       <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
         {fm(pm.receive)}
       </h1>
+      {from ? (
+        <p className="text-sm text-fg-muted" data-from-invoice="">
+          {fm(pm.fromInvoice, { invoice: from })}
+        </p>
+      ) : null}
       <fieldset className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" aria-label={fm(pm.form)}>
         <label className={field}>
           {fm(pm.customer)}
@@ -207,6 +246,22 @@ export function ReceivePaymentScreen({ org, navigate }: Readonly<ReceivePaymentP
           <Input value={reference} onChange={(e) => setReference(e.target.value)} />
         </label>
       </fieldset>
+      {customer && available > 0 ? (
+        <p
+          className="flex flex-wrap gap-x-2 rounded-md bg-surface-muted p-3 text-sm text-fg"
+          data-available-credit=""
+        >
+          <span>
+            {fm(from ? pm.availableCreditInvoice : pm.availableCredit, {
+              customer: name,
+              amount: formatMoney(money(available), { locale }),
+            })}
+          </span>
+          <Link href={customerCreditsUrl(org, customer)} className="text-fg-link underline">
+            {fm(pm.applyCredit)}
+          </Link>
+        </p>
+      ) : null}
       {banks !== null && banks.length === 0 ? (
         <p className="text-sm text-fg-muted">{fm(pm.noBank)}</p>
       ) : null}

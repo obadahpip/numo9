@@ -265,4 +265,41 @@ export const pm = defineMessages({
     defaultMessage: "This payment couldn't be loaded.",
     description: "Error state of one payment",
   },
+  // ---- Record payment from an invoice and the credit notice (D-05-T10) ----
+  fromInvoice: {
+    id: "sales.payments.fromInvoice",
+    defaultMessage: "Recording a payment for invoice {invoice}.",
+    description: "Receive payment opened from an invoice (prefilled)",
+  },
+  availableCredit: {
+    id: "sales.payments.availableCredit",
+    defaultMessage: "{customer} already has {amount} of unused credit.",
+    description: "Notice: the customer has customer credits left",
+  },
+  availableCreditInvoice: {
+    id: "sales.payments.availableCreditInvoice",
+    defaultMessage:
+      "{customer} already has {amount} of unused credit: you can apply it to this invoice instead of recording a new payment.",
+    description: "Notice on Record payment from an invoice: the customer has credit left",
+  },
+  applyCredit: {
+    id: "sales.payments.applyCredit",
+    defaultMessage: "Apply credit",
+    description: "Link to the customer's credits",
+  },
+  recordPayment: {
+    id: "sales.payments.recordPayment",
+    defaultMessage: "Record payment",
+    description: "Link on an invoice: open Receive payment prefilled for this invoice",
+  },
+  invoicePanel: {
+    id: "sales.payments.invoicePanel",
+    defaultMessage: "Payment",
+    description: "Name of the invoice's payment panel",
+  },
+  invoiceOwes: {
+    id: "sales.payments.invoiceOwes",
+    defaultMessage: "{amount} still owed on this invoice.",
+    description: "The invoice's open balance on its payment panel",
+  },
 });
