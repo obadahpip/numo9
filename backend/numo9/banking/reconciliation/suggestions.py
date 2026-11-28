@@ -22,7 +22,8 @@ reference       15    a reference of the candidate (bank-line description, trans
                       payment reference, invoice number) is in the line's text, or the line's
                       reference is in one of the candidate's
 transfer        20    F-06-T04: the candidate is a side of a transfer and the dates are at most
-                      3 days apart — a transfer outranks a payment of the same amount
+                      3 days apart — a transfer outranks a payment of the same amount. Such a
+                      side is suggested even when the account's window is shorter than 3 days
 coded           30    the candidate is the transaction the line is already coded to (F-04)
 ==============  ====  ==========================================================================
 
@@ -139,21 +140,25 @@ def _coded_source(line: StatementLine) -> str | None:
 def _ledger_suggestions(line: StatementLine, window: int) -> list[Suggestion]:
     amount = Decimal(line.amount)
     coded = _coded_source(line)
+    reach = max(window, TRANSFER_DAYS)
     found = []
     for candidate in open_ledger_lines(
         line.bank_account,
-        date_from=line.date - dt.timedelta(days=window),
-        date_to=line.date + dt.timedelta(days=window),
+        date_from=line.date - dt.timedelta(days=reach),
+        date_to=line.date + dt.timedelta(days=reach),
         amount=amount,
     ):
         days = abs((candidate.date - line.date).days)
+        is_transfer = candidate.journal_type == JournalType.TRANSFER
+        if days > window and not (is_transfer and days <= TRANSFER_DAYS):
+            continue
         reasons = {"amount": AMOUNT_POINTS, "date": date_points(days, window)}
         points = contact_points(line, candidate.contact)
         if points:
             reasons["contact"] = points
         if reference_points(line, candidate.texts):
             reasons["reference"] = REFERENCE_POINTS
-        if candidate.journal_type == JournalType.TRANSFER and days <= TRANSFER_DAYS:
+        if is_transfer and days <= TRANSFER_DAYS:
             reasons["transfer"] = TRANSFER_BONUS
         if coded is not None and candidate.source_id == coded:
             reasons["coded"] = CODED_BONUS
