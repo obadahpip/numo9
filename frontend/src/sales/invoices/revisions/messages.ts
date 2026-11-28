@@ -86,4 +86,72 @@ export const rm = defineMessages({
     defaultMessage: "Revision actions",
     description: "Toolbar name in revision mode",
   },
+  confirmTitle: {
+    id: "sales.revision.confirmTitle",
+    defaultMessage: "Save revision {number}?",
+    description: "Confirmation dialog title",
+  },
+  confirmIntro: {
+    id: "sales.revision.confirmIntro",
+    defaultMessage: "This is what saving posts to the ledger.",
+    description: "Confirmation dialog description",
+  },
+  consequences: {
+    id: "sales.revision.consequences",
+    defaultMessage: "Ledger changes",
+    description: "Name of the list of deltas",
+  },
+  deltaAr: {
+    id: "sales.revision.deltaAr",
+    defaultMessage: "AR for {customer} {amount}",
+    description: "Accounts receivable change for the customer, e.g. AR for Acme −113.00",
+  },
+  deltaTax: {
+    id: "sales.revision.deltaTax",
+    defaultMessage:
+      "{role, select, gst_hst_payable {GST/HST} pst_payable {PST} qst_payable {QST} other {{name}}} {amount}",
+    description: "Tax control account change, e.g. GST/HST −13.00",
+  },
+  deltaReverses: {
+    id: "sales.revision.deltaReverses",
+    defaultMessage: "Reverses JE {number}",
+    description: "The journal entry reversed",
+  },
+  deltaPosts: {
+    id: "sales.revision.deltaPosts",
+    defaultMessage: "Posts JE {number}",
+    description: "The journal entry posted",
+  },
+  confirmTotal: {
+    id: "sales.revision.confirmTotal",
+    defaultMessage: "Invoice total {before} → {after} ({delta}).",
+    description: "Total before and after",
+  },
+  creditReleased: {
+    id: "sales.revision.creditReleased",
+    defaultMessage:
+      "{amount} already paid is more than the new total: it will be held as customer credit for {customer}.",
+    description: "Excess payment moved to customer credit",
+  },
+  confirmLate: {
+    id: "sales.revision.confirmLate",
+    defaultMessage: "The tax difference is reported on the next open GST/HST return.",
+    description: "Late adjustment consequence",
+  },
+  backToEditing: {
+    id: "sales.revision.backToEditing",
+    defaultMessage: "Back to editing",
+    description: "Safe button of the confirmation dialog",
+  },
+  confirmSave: {
+    id: "sales.revision.confirmSave",
+    defaultMessage: "Save revision {number}",
+    description: "Confirm button",
+  },
+  checking: {
+    id: "sales.revision.checking",
+    defaultMessage: "Checking…",
+    description: "Busy button while the server previews the revision",
+  },
+  close: { id: "sales.revision.close", defaultMessage: "Close", description: "Dialog close" },
 });

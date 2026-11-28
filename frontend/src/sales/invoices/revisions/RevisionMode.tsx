@@ -7,7 +7,8 @@
  * Save revision without one names the field and moves focus to it — nothing is sent. Cancel
  * puts the invoice back as it was. A revision dated in a filed GST/HST period is refused naming
  * the period; the late-adjustment choice then appears (the tax difference goes on the next open
- * return, D-03b-T11).
+ * return, D-03b-T11). Save revision first asks the server what saving would post and shows it
+ * for confirmation (D-03b-T19, `RevisionConfirmDialog`); only Confirm saves.
  */
 import { Button, Checkbox, cn } from "@numo9/ui";
 import { useCallback, useId, useMemo, useState } from "react";
@@ -16,8 +17,9 @@ import { useFormatMessage } from "@/i18n";
 
 import type { Invoice } from "../api";
 import type { InvoiceActionContext } from "../InvoiceEditor";
-import { nextRevisionNumber, revisionsApi, type RevisionInput } from "./api";
+import { nextRevisionNumber, revisionsApi, type RevisionInput, type RevisionPreview } from "./api";
 import { rm } from "./messages";
+import { RevisionConfirmDialog } from "./RevisionConfirmDialog";
 
 export type ReasonKind = "price" | "quantity" | "tax" | "other";
 
@@ -214,6 +216,9 @@ export interface RevisionActionsProps {
 export function RevisionActions({ org, context, mode }: Readonly<RevisionActionsProps>) {
   const fm = useFormatMessage();
   const { invoice, busy } = context;
+  const [checking, setChecking] = useState(false);
+  const [preview, setPreview] = useState<RevisionPreview | null>(null);
+  const [body, setBody] = useState<RevisionInput | null>(null);
   if (!invoice) return null;
 
   /** The reason is there; otherwise the field says so and takes the focus. */
@@ -231,16 +236,30 @@ export function RevisionActions({ org, context, mode }: Readonly<RevisionActions
     context.refuse(body);
   };
 
-  async function save() {
-    if (busy || !invoice || !explained()) return;
+  /** Save revision: what saving would post, for confirmation. */
+  async function check() {
+    if (busy || checking || !invoice || !explained()) return;
+    const sent = revisionBody(context, mode);
+    setChecking(true);
     context.setBusy(true);
-    const result = await revisionsApi.save(
-      org,
-      invoice.id,
-      invoice.version,
-      revisionBody(context, mode),
-    );
+    const result = await revisionsApi.preview(org, invoice.id, invoice.version, sent);
     context.setBusy(false);
+    setChecking(false);
+    if (result.status === 200) {
+      setBody(sent);
+      setPreview(result.body);
+      return;
+    }
+    refused(result.body ?? {});
+  }
+
+  /** Confirm: save exactly what was previewed. */
+  async function save() {
+    if (busy || !invoice || !body) return;
+    context.setBusy(true);
+    const result = await revisionsApi.save(org, invoice.id, invoice.version, body);
+    context.setBusy(false);
+    setPreview(null);
     if (result.status === 201) {
       mode.stop();
       context.show(
@@ -259,8 +278,8 @@ export function RevisionActions({ org, context, mode }: Readonly<RevisionActions
       className="flex flex-wrap items-center gap-3"
       data-revision-actions=""
     >
-      <Button variant="primary" disabled={busy} onClick={() => void save()}>
-        {busy ? fm(rm.saving) : fm(rm.save)}
+      <Button variant="primary" disabled={busy} onClick={() => void check()}>
+        {checking ? fm(rm.checking) : busy ? fm(rm.saving) : fm(rm.save)}
       </Button>
       <Button
         variant="ghost"
@@ -272,6 +291,12 @@ export function RevisionActions({ org, context, mode }: Readonly<RevisionActions
       >
         {fm(rm.cancel)}
       </Button>
+      <RevisionConfirmDialog
+        preview={preview}
+        busy={busy}
+        onConfirm={() => void save()}
+        onCancel={() => setPreview(null)}
+      />
     </div>
   );
 }

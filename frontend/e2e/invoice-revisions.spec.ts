@@ -36,3 +36,30 @@ test("Edit opens revision mode; no reason, no save (T18)", async ({ page }) => {
   await mode.getByRole("button", { name: "Quantity" }).click();
   await expect(reason).toHaveValue("Quantity");
 });
+
+test("the confirmation shows the server's deltas, then saves 101-1 (T19)", async ({ page }) => {
+  const state = await mockRevisions(page);
+  await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}`);
+  await page.getByRole("button", { name: "Edit" }).click();
+  const price = page.getByRole("textbox", { name: "Unit price, line 1" });
+  await price.fill("226");
+  await page.getByRole("button", { name: "Price correction" }).click();
+  await page.getByRole("button", { name: "Save revision" }).click();
+
+  const dialog = page.getByRole("dialog", { name: "Save revision 101-1?" });
+  await expect(dialog.getByRole("list", { name: "Ledger changes" })).toHaveAttribute(
+    "data-revision-deltas",
+    "AR for Acme −113.00 · GST/HST −13.00 · Reverses JE 1045 · Posts JE 1046",
+  );
+  await expect(dialog.getByRole("button", { name: "Back to editing" })).toBeFocused();
+  await expectAccessible(page);
+  expect(state.saves).toEqual([]);
+
+  await dialog.getByRole("button", { name: "Save revision 101-1" }).click();
+  await expect(
+    page.getByText("Revision 101-1 saved. The previous version stays in history."),
+  ).toBeVisible();
+  expect(state.saves).toHaveLength(1);
+  expect(state.saves[0]!.ifMatch).toBe('"v4"');
+  expect(state.saves[0]!.body).toMatchObject({ reason: "Price correction" });
+});

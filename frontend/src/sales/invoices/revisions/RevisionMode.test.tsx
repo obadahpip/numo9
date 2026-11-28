@@ -6,7 +6,7 @@ import { renderWithIntl } from "@/test/intl";
 
 import { INVOICE_ID, ORG, invoiceHandler, serveJson } from "../fixtures";
 import { InvoiceScreen } from "../InvoiceScreen";
-import { posted, revised, ROW_1 } from "./fixtures";
+import { PREVIEW, posted, revised, ROW_1 } from "./fixtures";
 
 /**
  * D-03b-T18 — Edit on a posted invoice opens revision mode: the notice (§3.4 flow 2 text), the
@@ -26,6 +26,7 @@ function serve(extra?: Parameters<typeof invoiceHandler>[1]) {
     const special = extra?.(url, method);
     if (special) return special;
     if (url.endsWith(`/invoices/${INVOICE_ID}`) && method === "GET") return { body: posted() };
+    if (url.endsWith("/revisions/preview")) return { body: PREVIEW };
     return undefined;
   });
   const fetcher = vi.fn(serveJson(handler));
@@ -97,6 +98,8 @@ it("a chip fills the reason; the revision is saved against the version opened", 
   await userEvent.clear(price);
   await userEvent.type(price, "225");
   await userEvent.click(screen.getByRole("button", { name: "Save revision" }));
+  const dialog = await screen.findByRole("dialog", { name: "Save revision 101-1?" });
+  await userEvent.click(within(dialog).getByRole("button", { name: "Save revision 101-1" }));
 
   expect(
     await screen.findByText("Revision 101-1 saved. The previous version stays in history."),
@@ -114,7 +117,7 @@ it("a chip fills the reason; the revision is saved against the version opened", 
 
 it("'Other' asks for words; a filed period offers the late adjustment", async () => {
   const { calls } = serve((url, method) =>
-    url.endsWith("/revisions") && method === "POST"
+    url.includes("/revisions") && method === "POST"
       ? {
           status: 400,
           body: {
@@ -135,7 +138,7 @@ it("'Other' asks for words; a filed period offers the late adjustment", async ()
   await userEvent.click(within(mode).getByRole("checkbox", { name: /late adjustment/ }));
   await userEvent.click(screen.getByRole("button", { name: "Save revision" }));
   await waitFor(() =>
-    expect(calls.filter((c) => c.url.endsWith("/revisions")).at(-1)?.body).toMatchObject({
+    expect(calls.filter((c) => c.url.includes("/revisions")).at(-1)?.body).toMatchObject({
       reason: "Customer asked for the PO number",
       late_adjustment: true,
     }),
