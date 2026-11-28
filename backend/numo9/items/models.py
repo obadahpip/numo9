@@ -12,12 +12,12 @@ its subtree with it; a move inside itself or deeper than five levels is refused
 
 ``Item`` (D-01-T02 stub, extended by H-01-T03): one product or service of the catalog.
 
-- ``code`` (unique in the organisation, case ignored) and ``name``; ``description`` — the line's
-  default description (else the name);
+- ``code`` (unique in the organisation, case ignored — archived items keep theirs) and
+  ``name``; ``description`` — the line's default description (else the name);
 - ``type`` — tracked stock (counted, costed, posts COGS), untracked goods or service (never touch
   stock); ``is_tracked`` mirrors ``type == tracked`` (database check) for the stock hooks;
-- ``sku`` (trimmed) and ``barcode`` (text: leading zeros kept, spaces removed) — optional, NULL
-  when absent;
+- ``sku`` (trimmed; unique in the organisation, case ignored) and ``barcode`` (text: leading
+  zeros kept, spaces removed; unique in the organisation) — optional, NULL when absent;
 - ``category`` — an ``ItemCategory`` of the organisation;
 - ``sales_price`` / ``purchase_price`` — the **base sale price** and **base cost** (aliases
   ``base_sale_price`` / ``base_cost``), 4 decimals, never negative;
@@ -358,11 +358,29 @@ class Item(AuditedModel, OrgOwnedModel):
         verbose_name = _("item")
         verbose_name_plural = _("items")
         constraints: ClassVar[list[models.BaseConstraint]] = [
+            # H-01-T04: code and SKU unique in the organisation with case ignored (archived items
+            # keep theirs: they stay on documents); a barcode unique when there is one.
+            models.UniqueConstraint("organisation", Lower("code"), name="items_item_code_unique"),
+            models.UniqueConstraint("organisation", Lower("sku"), name="items_item_sku_unique"),
             models.UniqueConstraint(
-                "organisation",
-                Lower("code"),
-                condition=models.Q(archived_at__isnull=True),
-                name="items_item_code_unique",
+                fields=("organisation", "barcode"),
+                condition=models.Q(barcode__isnull=False),
+                name="items_item_barcode_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(type__in=ItemType.values), name="items_item_type_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=ItemStatus.values), name="items_item_status_valid"
+            ),
+            models.CheckConstraint(condition=~models.Q(code=""), name="items_item_code_not_blank"),
+            models.CheckConstraint(
+                condition=models.Q(sku__isnull=True) | ~models.Q(sku=""),
+                name="items_item_sku_not_blank",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(barcode__isnull=True) | ~models.Q(barcode=""),
+                name="items_item_barcode_not_blank",
             ),
             models.CheckConstraint(
                 condition=models.Q(is_tracked=True, type=ItemType.TRACKED)
