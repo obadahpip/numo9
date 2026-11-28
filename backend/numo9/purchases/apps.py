@@ -47,6 +47,8 @@ class PurchasesConfig(AppConfig):
         )
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
+        from . import open_items  # noqa: F401  (the payables open items, K-03-T04)
+
         # The recurring bills and supplier credits APIs name their models (E-03-T07).
         SWEEP_FACTORIES["purchases.RecurringBillTemplate"] = _sweep_recurring_bill
         SWEEP_FACTORIES["purchases.SupplierCredit"] = _sweep_supplier_credit

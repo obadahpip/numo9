@@ -1,10 +1,13 @@
-"""Aged receivables reports (K-03-T03) on the K-01 report engine — and the base the aged payables
-reports (K-03-T04) reuse with ``side = "payables"``.
+"""Aged receivables (K-03-T03) and aged payables (K-03-T04) reports on the K-01 report engine —
+one base, the side (``receivables`` / ``payables``) the only difference.
 
 - ``aged_receivables_summary`` — one row per customer with an open balance as at the date: the
   amount in each aging bucket and the total;
 - ``aged_receivables_detail`` — per customer, a section with each open document (number, date, due
-  date, days) in its bucket's column, then the customer's total.
+  date, days) in its bucket's column, then the customer's total;
+- ``aged_payables_summary`` / ``aged_payables_detail`` — the same per supplier, from the payables
+  open items (``numo9.purchases.open_items``: bills less the holdback still held, payments and
+  supplier credits applied as at the date; unused supplier credits negative).
 
 Parameters: ``as_of`` — the as-at date (default today, in the organisation's time zone);
 ``age_by`` — ``due_date`` / ``invoice_date`` (the aging basis; ``basis`` is the reports' cash /
@@ -166,3 +169,30 @@ class AgedReceivablesDetail(_Detail):
     category = "sales"
     side = "receivables"
     keywords = (_lazy("aged debtors"), _lazy("AR aging detail"), _lazy("open invoices"))
+
+
+@register
+class AgedPayablesSummary(_Summary):
+    id = "aged_payables_summary"
+    slug = "aged-payables-summary"
+    name = _lazy("Aged payables summary")
+    description = _lazy(
+        "What the organisation owes each supplier on a date, split by how long it has been due: "
+        "current, 1–30, 31–60, 61–90 and over 90 days."
+    )
+    category = "purchases"
+    side = "payables"
+    keywords = (_lazy("aged creditors"), _lazy("AP aging"), "comptes fournisseurs chronologiques")
+
+
+@register
+class AgedPayablesDetail(_Detail):
+    id = "aged_payables_detail"
+    slug = "aged-payables-detail"
+    name = _lazy("Aged payables detail")
+    description = _lazy(
+        "Each supplier's open bills and unused supplier credits on a date, in their aging bucket."
+    )
+    category = "purchases"
+    side = "payables"
+    keywords = (_lazy("aged creditors"), _lazy("AP aging detail"), _lazy("open bills"))
