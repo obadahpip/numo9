@@ -13,6 +13,7 @@ class ReportsConfig(AppConfig):
         from . import (  # noqa: F401 — registers them
             aged,
             cashflow,
+            control,
             ledger_detail,
             open_items,
             standard,
