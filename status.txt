@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 980   Remaining: 1807   Progress: 35.16%
+TOTAL ATOMIC TASKS: 2787   Completed: 981   Remaining: 1806   Progress: 35.20%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1318,7 +1318,7 @@ Phase 1 Core Books  (572 atomic tasks)
 [K-05]
 ✅ K-05-T03 — Widget data services reusing report services: bank & cash, cash in/out, owed, to pay, P&L snapshot, watchlist
 ✅ K-05-T05 — Exceptions widget and approvals widget services
-❌ K-05-T06 — API /api/v1/dashboard (layout CRUD, per-widget data endpoints); entitlement-aware (gated widgets return gate info)
+✅ K-05-T06 — API /api/v1/dashboard (layout CRUD, per-widget data endpoints); entitlement-aware (gated widgets return gate info)
 ❌ K-05-T07 — Dashboard grid UI with drag reorder, add/remove widget drawer, per-widget skeleton and retry
 ❌ K-05-T09 — Bank & cash widget with petty cash and negative highlight linking to exceptions
 ❌ K-05-T10 — Performance budget check < 1.5 s on fixture org
