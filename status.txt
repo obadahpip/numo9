@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 905   Remaining: 1882   Progress: 32.47%
+TOTAL ATOMIC TASKS: 2787   Completed: 906   Remaining: 1881   Progress: 32.51%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1242,7 +1242,7 @@ Phase 1 Core Books  (572 atomic tasks)
 [D-03b]
 ✅ D-03b-T09 — Payment re-allocation: keep allocations; if paid > new total move excess to customer credit (D-05 credit model)
 ✅ D-03b-T13 — Property test harness: 1,000 random edit/payment sequences; assert AR control = Σ open current revisions; TB = 0
-❌ D-03b-T16 — API: POST /invoices/{id}/revisions, GET /invoices/{id}/revisions, GET /invoices/{id}/revisions/{n}/diff, ETag/If-Match for version
+✅ D-03b-T16 — API: POST /invoices/{id}/revisions, GET /invoices/{id}/revisions, GET /invoices/{id}/revisions/{n}/diff, ETag/If-Match for version
 ❌ D-03b-T18 — UI: "Edit" on posted invoice → revision mode banner + reason chips + required reason
 ❌ D-03b-T19 — UI: confirmation dialog with AR/tax/JE deltas
 ❌ D-03b-T20 — UI: revision selector + history panel timeline + "Revised" badge on lists
