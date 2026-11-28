@@ -2,9 +2,16 @@
 ``accounting.sales_invoices.read`` / ``.write`` / ``.approve``; permissions
 ``sales.invoices.view`` / ``.write`` / ``.approve`` (and ``.send`` for email, D-03a-T12).
 
-- ``GET invoices`` — the list: ``status`` (one or comma-separated), ``customer``, ``q`` (number,
-  reference, customer name, total), ``page``; 50 a page, newest first, with counts per status
-  (the list tabs);
+- ``GET invoices`` — the list (D-09-T05, ``lists.SalesListQuery``): ``tab`` (all, draft,
+  awaiting_approval, awaiting_payment, overdue, paid, credit_notes, void), ``show_voided`` (All
+  lists voided invoices too), ``status`` (one or comma-separated, within the tab), ``customer``,
+  ``q`` (number, revision number, reference, customer name, amount), ``date_from`` / ``date_to``,
+  ``due_from`` / ``due_to``, ``amount_min`` / ``amount_max``, ``sort`` (``-amount_due,customer``),
+  ``page`` / ``page_size`` (50, at most 200), newest first by default; ``tabs`` — the count and
+  amount of every tab, the same numbers as the sales overview tiles (credit notes ``gated``
+  when the package has none); rows at the current revision (``total``, ``amount_due`` after
+  payments and credit notes, ``revised``, ``overdue``); the Credit notes tab lists credit notes
+  (``kind: credit_note``), 402 without them in the package;
 - ``POST invoices`` — a draft: ``customer``, ``date``, ``due_date``, ``reference``, ``terms``,
   ``tax_mode``, ``ship_to_country`` / ``ship_to_province``, discount, ``notes``, ``lines`` and
   optional ``attachments`` (files of the documents inbox); the figures are the server's;
@@ -26,13 +33,12 @@ A refusal is a ``400`` ``{code, detail}`` (``sales.invoice.locked``, ``.filed_pe
 
 from __future__ import annotations
 
-import contextlib
 from decimal import Decimal
 from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -49,6 +55,7 @@ from numo9.ledger.models import LedgerError
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
+from . import lists
 from .models import Invoice, InvoiceLine, InvoiceStatus, RecurringInvoiceLine
 from .permissions import INVOICES_APPROVE, INVOICES_VIEW, INVOICES_WRITE
 
@@ -352,9 +359,73 @@ def _attach(invoice: Invoice, documents: list[Any], user: Any) -> None:
         attach(document, "sales.Invoice", invoice.public_id, user=user)
 
 
-def _status_filter(text: str | None) -> list[str]:
-    wanted = [s.strip() for s in (text or "").split(",") if s.strip()]
-    return [s for s in wanted if s in InvoiceStatus.values]
+def list_row(invoice: Invoice, today: Any = None) -> dict[str, Any]:
+    """A row of the list (D-09-T05): ``invoice_row`` at the current revision — its total and
+    what is still owed after payments and credit notes (``SalesListQuery`` annotations)."""
+    row = invoice_row(invoice)
+    total = getattr(invoice, "current_total", invoice.total)
+    due = getattr(invoice, "due", invoice.total - invoice.amount_paid)
+    return {
+        **row,
+        "total": _money(total),
+        "amount_due": _money(due),
+        "revised": bool(row["revision"]),
+        "overdue": bool(
+            today is not None
+            and invoice.status in lists.OPEN_STATUSES
+            and invoice.due_date is not None
+            and invoice.due_date < today
+            and Decimal(due) > 0
+        ),
+    }
+
+
+def _day(query: Any, name: str) -> Any:
+    import datetime as dt
+
+    text = (query.get(name) or "").strip()
+    if not text:
+        return None
+    try:
+        return dt.date.fromisoformat(text)
+    except ValueError:
+        raise lists.ListQueryError(
+            _("%(field)s is a date like 2026-09-30.") % {"field": name}, code="sales.list.bad_date"
+        ) from None
+
+
+def _decimal(query: Any, name: str) -> Decimal | None:
+    from decimal import InvalidOperation
+
+    text = (query.get(name) or "").strip()
+    if not text:
+        return None
+    try:
+        return Decimal(text.replace(",", "").replace("$", ""))
+    except InvalidOperation:
+        raise lists.ListQueryError(
+            _("%(field)s is an amount like 1000.00.") % {"field": name},
+            code="sales.list.bad_amount",
+        ) from None
+
+
+def list_filters(query: Any, *, notes: bool = False) -> lists.SalesListFilters:
+    """The list's filters from its query parameters (bad dates/amounts → ``ListQueryError``)."""
+    from .models import CreditNoteStatus
+
+    allowed = CreditNoteStatus.values if notes else InvoiceStatus.values
+    wanted = [s.strip() for s in (query.get("status") or "").split(",") if s.strip()]
+    return lists.SalesListFilters(
+        q=(query.get("q") or "").strip()[:200],
+        customer=_uuid(query.get("customer")),
+        statuses=tuple(s for s in wanted if s in allowed),
+        date_from=_day(query, "date_from"),
+        date_to=_day(query, "date_to"),
+        due_from=_day(query, "due_from"),
+        due_to=_day(query, "due_to"),
+        amount_min=_decimal(query, "amount_min"),
+        amount_max=_decimal(query, "amount_max"),
+    )
 
 
 class InvoiceView(APIView):
@@ -367,48 +438,87 @@ class InvoiceListView(InvoiceView):
     @extend_schema(
         operation_id="invoices_list",
         parameters=[
+            OpenApiParameter("tab", str, enum=list(lists.TABS)),
             OpenApiParameter("status", str),
             OpenApiParameter("customer", OpenApiTypes.UUID),
             OpenApiParameter("q", str),
+            OpenApiParameter("sort", str, description="e.g. -amount_due,customer"),
+            OpenApiParameter("date_from", OpenApiTypes.DATE),
+            OpenApiParameter("date_to", OpenApiTypes.DATE),
+            OpenApiParameter("due_from", OpenApiTypes.DATE),
+            OpenApiParameter("due_to", OpenApiTypes.DATE),
+            OpenApiParameter("amount_min", str),
+            OpenApiParameter("amount_max", str),
+            OpenApiParameter("show_voided", bool),
             OpenApiParameter("page", int),
+            OpenApiParameter("page_size", int),
         ],
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any) -> Response:
+        """The list (D-09-T05): the rows of ``tab`` (``lists.SalesListQuery``) and the count and
+        amount of every tab — the same numbers as the sales overview tiles."""
         query = request.query_params
-        invoices = Invoice.objects.filter(deleted_at__isnull=True).select_related(
-            "contact", "organisation", "current_revision"
-        )
-        counts = dict(
-            invoices.values_list("status").annotate(n=Count("pk")).values_list("status", "n")
-        )
-        statuses = _status_filter(query.get("status"))
-        if statuses:
-            invoices = invoices.filter(status__in=statuses)
-        customer = _uuid(query.get("customer"))
-        if customer:
-            invoices = invoices.filter(contact__public_id=customer)
-        text = (query.get("q") or "").strip()
-        if text:
-            match = (
-                Q(number__icontains=text)
-                | Q(reference__icontains=text)
-                | Q(contact__display_name__icontains=text)
+        try:
+            tab = query.get("tab") or "all"
+            if tab not in lists.TABS:
+                raise lists.ListQueryError(
+                    _("There's no %(tab)s tab on the invoices list.") % {"tab": tab[:40]},
+                    code="sales.list.bad_tab",
+                )
+            sort = lists.parse_sort(query.get("sort"))
+            filters = list_filters(query, notes=tab == "credit_notes")
+        except lists.ListQueryError as error:
+            return Response(
+                {"code": error.code, "detail": str(error)}, status=status.HTTP_400_BAD_REQUEST
             )
-            with contextlib.suppress(ArithmeticError):
-                match |= Q(total=Decimal(text.replace(",", "").replace("$", "")))
-            invoices = invoices.filter(match)
+        show_voided = str(query.get("show_voided") or "").lower() in ("1", "true", "yes")
+        sales = lists.SalesListQuery(current_org())
         raw = str(query.get("page") or "1")
         page = int(raw) if raw.isdigit() and int(raw) > 0 else 1
-        total = invoices.count()
-        chunk = invoices.order_by("-date", "-pk")[(page - 1) * PAGE_SIZE : page * PAGE_SIZE]
+        raw_size = str(query.get("page_size") or "")
+        size = int(raw_size) if raw_size.isdigit() and int(raw_size) > 0 else PAGE_SIZE
+        size = min(size, lists.MAX_PAGE_SIZE)
+        total, chunk = sales.page(
+            tab, filters, sort, page=page, page_size=size, show_voided=show_voided
+        )
+        tabs = sales.tab_counts(show_voided=show_voided)
+        counts = dict(
+            sales.invoices()
+            .values_list("status")
+            .annotate(n=Count("pk"))
+            .values_list("status", "n")
+        )
+        if tab == "credit_notes":
+            from .credit_notes_api import credit_note_row
+
+            results = [{"kind": "credit_note", **credit_note_row(note)} for note in chunk]
+        else:
+            results = [{"kind": "invoice", **list_row(invoice, sales.today)} for invoice in chunk]
         return Response(
             {
                 "count": total,
                 "page": page,
-                "pages": max(1, -(-total // PAGE_SIZE)),
+                "pages": max(1, -(-total // size)),
+                "page_size": size,
+                "tab": tab,
+                "sort": list(sort),
+                "show_voided": show_voided,
+                "as_of": sales.today.isoformat(),
                 "counts": {key: counts.get(key, 0) for key in InvoiceStatus.values},
-                "results": [invoice_row(invoice) for invoice in chunk],
+                "tabs": [
+                    {
+                        "key": key,
+                        "label": str(lists.TAB_LABELS[key]),
+                        "count": tabs[key]["count"],
+                        "amount": None
+                        if tabs[key]["amount"] is None
+                        else _money(tabs[key]["amount"]),
+                        "gated": tabs[key]["gated"],
+                    }
+                    for key in lists.TABS
+                ],
+                "results": results,
             }
         )
 

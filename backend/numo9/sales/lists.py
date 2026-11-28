@@ -196,9 +196,9 @@ class SalesListQuery:
         and ``due`` (what is still owed) annotated."""
         rows: QuerySet[Invoice] = (
             Invoice._base_manager.filter(organisation=self.organisation, deleted_at__isnull=True)
-            .annotate(
-                current_total=Coalesce(F("current_revision__total"), F("total"), output_field=MONEY)
-            )
+            # The invoice row carries its current revision's figures: saving a revision
+            # writes them (``revise``), so no join is needed to count or sum.
+            .annotate(current_total=F("total"))
             .annotate(credited=_credited())
             .annotate(
                 due=Case(
