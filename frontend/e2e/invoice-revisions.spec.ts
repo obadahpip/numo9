@@ -6,7 +6,7 @@ import { INVOICE, ORG, mockRevisions, posted } from "./invoice-revisions-fixture
 /**
  * D-03b — revising a posted invoice through the UI (§3.4 flow 2): open 101 → Edit → the notice
  * → change a line → reason (required, chips) → Save revision. Server side:
- * backend/tests/test_invoice_revisions_api.py.
+ * backend/tests/test_invoice_revisions_api.py and test_invoice_revision_golden.py.
  */
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -205,4 +205,41 @@ test("an old invoice link lands on the current revision with the notice (T23)", 
     `/api/v1/invoice-view/${token}/pdf`,
   );
   await expectAccessible(page);
+});
+
+test("golden scenario: 101 at 1,130.00 → 101-1 at 1,017.00 through the UI (T24)", async ({
+  page,
+}) => {
+  // The same figures as backend/tests/test_invoice_revision_golden.py (numo9.sales.golden).
+  const state = await mockRevisions(page);
+  await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}`);
+  await expect(page.getByRole("heading", { name: "Invoice 101" })).toBeVisible();
+  await page.getByRole("button", { name: "Edit" }).click();
+  await page.getByRole("button", { name: "Quantity" }).click();
+  await page
+    .getByRole("textbox", { name: "Reason for the revision" })
+    .fill("Price correction: 9 hours, not 10");
+  await page.getByRole("button", { name: "Save revision" }).click();
+  const confirm = page.getByRole("dialog", { name: "Save revision 101-1?" });
+  await expect(confirm.getByRole("list", { name: "Ledger changes" })).toHaveAttribute(
+    "data-revision-deltas",
+    "AR for Acme −113.00 · GST/HST −13.00 · Reverses JE 1045 · Posts JE 1046",
+  );
+  await expect(confirm).toContainText("Invoice total 1,130.00 → 1,017.00 (−113.00).");
+  await confirm.getByRole("button", { name: "Save revision 101-1" }).click();
+
+  await expect(page.getByRole("heading", { name: "Invoice 101-1" })).toBeVisible();
+  await expect(page.locator("[data-revised]")).toHaveText("Revised");
+  await expect(page.getByRole("radiogroup", { name: "Revisions" })).toHaveAttribute(
+    "data-revision-selector",
+    "101 · 101-1",
+  );
+  await page.getByRole("radio", { name: "101", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Invoice 101" })).toBeVisible();
+  await expect(page.getByText("Superseded").first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "What changed from 101 to 101-1" })).toContainText(
+    "Total −113.00 · tax −13.00",
+  );
+  expect(state.saves).toHaveLength(1);
+  expect(state.saves[0]!.body).toMatchObject({ reason: "Price correction: 9 hours, not 10" });
 });
