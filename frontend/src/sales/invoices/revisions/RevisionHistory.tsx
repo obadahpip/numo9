@@ -7,7 +7,7 @@
  * and the posting), Current or Superseded, and the PDF as issued. Both read
  * `GET invoices/<id>/revisions`; `refresh` reloads them after a save.
  */
-import { Badge, Button, ErrorState, cn, formatDate, type AppLocale } from "@numo9/ui";
+import { Badge, Button, Dialog, ErrorState, cn, formatDate, type AppLocale } from "@numo9/ui";
 import { useLocale } from "next-intl";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
@@ -147,13 +147,18 @@ export interface RevisionHistoryProps {
   /** The PDF of a revision (`revisionsApi.pdfUrl`). */
   pdf: (revision: number) => string;
   onRetry?: () => void;
+  /** The diff of a revision against the one before (D-03b-T21): "Compare" opens it. */
+  diff?: (revision: number, against: number) => ReactNode;
 }
 
 /** The history panel: a timeline of the revisions, newest first. */
-export function RevisionHistory({ list, pdf, onRetry }: Readonly<RevisionHistoryProps>) {
+export function RevisionHistory({ list, pdf, onRetry, diff }: Readonly<RevisionHistoryProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const ids = useId();
+  const [comparing, setComparing] = useState<{ row: RevisionRow; previous: RevisionRow } | null>(
+    null,
+  );
   if (list === null) return null;
   if (list === "failed") {
     return (
@@ -167,6 +172,7 @@ export function RevisionHistory({ list, pdf, onRetry }: Readonly<RevisionHistory
   if (list.revisions.length === 0) return null;
   const day = (value: string) => formatDate(value, { locale });
   const instant = (value: string) => formatDate(new Date(value), { locale });
+  const before = (row: RevisionRow) => list.revisions.find((r) => r.revision === row.revision - 1);
   return (
     <section
       aria-labelledby={`${ids}-title`}
@@ -218,9 +224,36 @@ export function RevisionHistory({ list, pdf, onRetry }: Readonly<RevisionHistory
             >
               {fm(rm.pdf, { number: row.number_display })}
             </a>
+            {diff && before(row) ? (
+              <Button
+                size="sm"
+                variant="ghost"
+                className="w-fit"
+                onClick={() => setComparing({ row, previous: before(row)! })}
+              >
+                {fm(rm.diffCompare, {
+                  before: before(row)!.number_display,
+                  after: row.number_display,
+                })}
+              </Button>
+            ) : null}
           </li>
         ))}
       </ol>
+      {diff && comparing ? (
+        <Dialog
+          open
+          size="lg"
+          onOpenChange={(open) => (open ? undefined : setComparing(null))}
+          title={fm(rm.diffCompare, {
+            before: comparing.previous.number_display,
+            after: comparing.row.number_display,
+          })}
+          closeLabel={fm(rm.close)}
+        >
+          {diff(comparing.row.revision, comparing.previous.revision)}
+        </Dialog>
+      ) : null}
     </section>
   );
 }
@@ -231,6 +264,7 @@ export interface RevisionViewProps {
   pdf: (revision: number) => string;
   onSelect: (revision: number) => void;
   focusSelector?: boolean;
+  diff?: (revision: number, against: number) => ReactNode;
   /** Below the summary: the diff against the previous revision (D-03b-T21). */
   children?: ReactNode;
 }
@@ -242,6 +276,7 @@ export function RevisionView({
   pdf,
   onSelect,
   focusSelector = false,
+  diff,
   children,
 }: Readonly<RevisionViewProps>) {
   const fm = useFormatMessage();
@@ -284,7 +319,8 @@ export function RevisionView({
         </Button>
       </div>
       {children}
-      <RevisionHistory list={list} pdf={pdf} />
+      {diff && shown.revision < current.revision ? diff(shown.revision + 1, shown.revision) : null}
+      <RevisionHistory list={list} pdf={pdf} diff={diff} />
     </div>
   );
 }
@@ -317,7 +353,12 @@ export function InvoiceRevisionSelector({
 export function InvoiceRevisionHistory({
   org,
   invoice,
-}: Readonly<{ org: string; invoice: Invoice | null }>) {
+  diff,
+}: Readonly<{
+  org: string;
+  invoice: Invoice | null;
+  diff?: (revision: number, against: number) => ReactNode;
+}>) {
   const [retry, setRetry] = useState(0);
   const list = useRevisionList(
     org,
@@ -330,6 +371,7 @@ export function InvoiceRevisionHistory({
       list={list}
       pdf={(n) => revisionsApi.pdfUrl(org, invoice.id, n)}
       onRetry={() => setRetry((n) => n + 1)}
+      diff={diff}
     />
   );
 }

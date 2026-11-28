@@ -247,4 +247,89 @@ export const rm = defineMessages({
     description: "Error",
   },
   retry: { id: "sales.revision.retry", defaultMessage: "Retry", description: "Button" },
+  diffTitle: {
+    id: "sales.revision.diffTitle",
+    defaultMessage: "What changed from {before} to {after}",
+    description: "Heading of the diff view",
+  },
+  diffCompare: {
+    id: "sales.revision.diffCompare",
+    defaultMessage: "Compare {before} with {after}",
+    description: "Button opening the diff of a revision against the previous one",
+  },
+  diffSummary: {
+    id: "sales.revision.diffSummary",
+    defaultMessage: "Total {total} · tax {tax}",
+    description: "Diff totals line (deltas)",
+  },
+  diffNone: {
+    id: "sales.revision.diffNone",
+    defaultMessage: "Nothing printed on the invoice changed (the journals were still reposted).",
+    description: "Diff with no changes",
+  },
+  diffLines: {
+    id: "sales.revision.diffLines",
+    defaultMessage: "Lines",
+    description: "Caption of the lines table",
+  },
+  diffLine: { id: "sales.revision.diffLine", defaultMessage: "Line", description: "Column" },
+  diffChange: { id: "sales.revision.diffChange", defaultMessage: "Change", description: "Column" },
+  diffDescription: {
+    id: "sales.revision.diffDescription",
+    defaultMessage: "Description",
+    description: "Column",
+  },
+  diffQuantity: {
+    id: "sales.revision.diffQuantity",
+    defaultMessage: "Quantity",
+    description: "Column",
+  },
+  diffUnit: { id: "sales.revision.diffUnit", defaultMessage: "Unit price", description: "Column" },
+  diffTaxCode: { id: "sales.revision.diffTaxCode", defaultMessage: "Tax", description: "Column" },
+  diffAmount: { id: "sales.revision.diffAmount", defaultMessage: "Amount", description: "Column" },
+  diffDelta: {
+    id: "sales.revision.diffDelta",
+    defaultMessage: "Difference",
+    description: "Column",
+  },
+  changeKind: {
+    id: "sales.revision.changeKind",
+    defaultMessage: "{change, select, added {Added} removed {Removed} other {Changed}}",
+    description: "Kind of line change",
+  },
+  diffBefore: {
+    id: "sales.revision.diffBefore",
+    defaultMessage: "was {value}",
+    description: "Screen-reader prefix of an old value",
+  },
+  diffAfter: {
+    id: "sales.revision.diffAfter",
+    defaultMessage: "now {value}",
+    description: "Screen-reader prefix of a new value",
+  },
+  diffDetails: {
+    id: "sales.revision.diffDetails",
+    defaultMessage: "Invoice details",
+    description: "Caption of the header changes table",
+  },
+  diffTaxes: {
+    id: "sales.revision.diffTaxes",
+    defaultMessage: "Tax per component",
+    description: "Caption of the tax changes table",
+  },
+  diffField: { id: "sales.revision.diffField", defaultMessage: "Field", description: "Column" },
+  diffWas: { id: "sales.revision.diffWas", defaultMessage: "Before", description: "Column" },
+  diffNow: { id: "sales.revision.diffNow", defaultMessage: "After", description: "Column" },
+  field: {
+    id: "sales.revision.field",
+    defaultMessage:
+      "{field, select, issue_date {Invoice date} due_date {Due date} terms {Terms} reference {Reference} notes {Notes} currency {Currency} tax_included {Amounts include tax} subtotal {Subtotal} discount_total {Discount} total {Total} customer {Customer} other {{field}}}",
+    description: "Name of a changed invoice field",
+  },
+  empty: { id: "sales.revision.empty", defaultMessage: "(empty)", description: "No value" },
+  diffFailed: {
+    id: "sales.revision.diffFailed",
+    defaultMessage: "The changes couldn't be loaded.",
+    description: "Error",
+  },
 });

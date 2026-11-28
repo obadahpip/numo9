@@ -105,7 +105,8 @@ export interface RevisionDiff {
     before: DiffLine | null;
     after: DiffLine | null;
   }[];
-  taxes: Record<string, { before: string | null; after: string | null }>;
+  /** Per tax component (never one lump), with its printed name. */
+  taxes: Record<string, { before: string | null; after: string | null; name?: string }>;
   totals: { total: Delta; tax_total: Delta };
 }
 

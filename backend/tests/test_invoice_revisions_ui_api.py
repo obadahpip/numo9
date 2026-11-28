@@ -100,3 +100,16 @@ def test_pdf_of_one_revision(ctx: dict[str, Any]) -> None:
     assert new["Content-Disposition"] == f'inline; filename="invoice-{invoice.number}-1.pdf"'
     assert client.get(pdf, {"revision": "7"}).status_code == 404
     assert client.get(pdf, {"revision": "x"}).status_code == 404
+
+
+def test_diff_names_each_tax_component(ctx: dict[str, Any]) -> None:
+    """The diff view (D-03b-T21) labels a tax change with the component's printed name."""
+    revise_once(ctx)
+    diff = ctx["client"].get(f"{ctx['base']}/{ctx['invoice'].public_id}/revisions/1/diff").json()
+    assert diff["taxes"]
+    for row in diff["taxes"].values():
+        assert row["name"] == "HST (ON)"
+        assert (row["before"], row["after"]) == ("130.00", "117.00")
+    (line,) = diff["lines"]
+    assert line["change"] == "changed"
+    assert (line["before"]["amount"], line["after"]["amount"]) == ("1000.00", "900.00")

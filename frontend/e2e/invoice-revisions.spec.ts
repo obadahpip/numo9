@@ -111,3 +111,25 @@ test("list rows carry the Revised badge (T20)", async ({ page }) => {
   await expect(rows.nth(1).locator("[data-revised]")).toHaveCount(0);
   await expectAccessible(page);
 });
+
+test("the diff of 101 vs 101-1 highlights the changed line, accessibly (T21)", async ({ page }) => {
+  const state = await mockRevisions(page);
+  await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}`);
+  await page.getByRole("button", { name: "Edit" }).click();
+  await page.getByRole("button", { name: "Quantity" }).click();
+  await page.getByRole("button", { name: "Save revision" }).click();
+  await page.getByRole("button", { name: "Save revision 101-1" }).click();
+  expect(state.saves).toHaveLength(1);
+
+  await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}?revision=0`);
+  const diff = page.getByRole("region", { name: "What changed from 101 to 101-1" });
+  await expect(diff.locator('[data-line-change="changed"] [data-changed="amount"]')).toBeVisible();
+  await expect(diff).toContainText("Total −113.00 · tax −13.00");
+  await expectAccessible(page);
+
+  await page.getByRole("button", { name: "Open the current version (101-1)" }).click();
+  await page.getByRole("button", { name: "Compare 101 with 101-1" }).click();
+  const dialog = page.getByRole("dialog", { name: "Compare 101 with 101-1" });
+  await expect(dialog.locator("[data-diff-lines]")).toBeVisible();
+  await expectAccessible(page);
+});

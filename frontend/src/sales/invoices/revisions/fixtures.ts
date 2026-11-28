@@ -128,7 +128,7 @@ export const DIFF: RevisionDiff = {
       after: { description: "Design consultation", quantity: "9.00", amount: "900.00" },
     },
   ],
-  taxes: { hst_on: { before: "130.00", after: "117.00" } },
+  taxes: { hst_on: { before: "130.00", after: "117.00", name: "HST (ON)" } },
   totals: {
     total: { before: "1130.00", after: "1017.00", delta: "-113.00" },
     tax_total: { before: "130.00", after: "117.00", delta: "-13.00" },

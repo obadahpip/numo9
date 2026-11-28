@@ -5,7 +5,7 @@
  * a posted invoice that owes money offers Record payment (D-05-T10) and "Credit this invoice"
  * (D-06-T09); a revised
  * invoice has the revision selector and its history, and `?revision=n` shows a superseded
- * revision as issued (D-03b-T20). */
+ * revision as issued, with what changed (D-03b-T20, T21). */
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -17,6 +17,7 @@ import { InvoiceActionBar } from "./InvoiceActionBar";
 import { InvoiceEditor } from "./InvoiceEditor";
 import { PeriodRibbon } from "./PeriodRibbon";
 import { revisionsApi } from "./revisions/api";
+import { RevisionDiff } from "./revisions/RevisionDiff";
 import {
   InvoiceRevisionHistory,
   InvoiceRevisionSelector,
@@ -50,6 +51,8 @@ export function InvoiceScreen({
     window.history.replaceState(null, "", href);
   };
   const pdf = (n: number) => revisionsApi.pdfUrl(org, id ?? "", n);
+  const diff = (n: number, against: number) =>
+    id ? <RevisionDiff org={org} id={id} revision={n} against={against} /> : null;
 
   // A superseded revision, read-only (the current one opens the editor).
   const listed = list && list !== "failed" ? list : null;
@@ -62,6 +65,7 @@ export function InvoiceScreen({
         pdf={pdf}
         onSelect={(n) => select(n, listed?.current === n)}
         focusSelector={switched}
+        diff={diff}
       />
     );
   }
@@ -114,7 +118,7 @@ export function InvoiceScreen({
         ) : (
           <>
             <InvoicePaymentPanel org={org} invoice={invoice} />
-            <InvoiceRevisionHistory org={org} invoice={invoice} />
+            <InvoiceRevisionHistory org={org} invoice={invoice} diff={diff} />
           </>
         )
       }

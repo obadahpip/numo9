@@ -36,7 +36,7 @@ body). Someone else saved first → **409** ``sales.revision.conflict`` with the
   Refusals and 409 as for saving.
 - ``GET revisions/<n>/diff`` (``?against=m``, default n − 1) → ``{"revision", "number_display",
   "against", "against_number", "header": {field: {before, after}}, "lines": [{line, change:
-  added | removed | changed, before, after}], "taxes": {component: {before, after}},
+  added | removed | changed, before, after}], "taxes": {component: {before, after, name}},
   "totals": {total|tax_total: {before, after, delta}}}`` from the two snapshots; 404 when either
   revision doesn't exist.
 """
@@ -465,6 +465,11 @@ def _snapshot_totals(revision: InvoiceRevision | None) -> dict[str, Any]:
     }
 
 
+def _tax_names(revision: InvoiceRevision | None) -> dict[str, str]:
+    pdf = ((revision.snapshot or {}).get("pdf") or {}) if revision else {}
+    return {t["key"]: str(t.get("name") or t["key"]) for t in pdf.get("taxes") or []}
+
+
 class InvoiceRevisionDiffView(InvoiceView):
     @requires_permission(INVOICES_VIEW.key)
     @requires_feature(READ)
@@ -500,6 +505,9 @@ class InvoiceRevisionDiffView(InvoiceView):
             else:
                 header[name] = {"before": old, "after": new}
         a, b = _snapshot_totals(against or shown), _snapshot_totals(shown)
+        names = {**_tax_names(against), **_tax_names(shown)}
+        for key, row in taxes.items():  # the component's name, as printed (D-03b-T21)
+            row["name"] = names.get(key, key.upper())
         return Response(
             {
                 "revision": shown.revision,

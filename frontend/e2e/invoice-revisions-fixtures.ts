@@ -67,6 +67,27 @@ export const PREVIEW = {
   changes: {},
 };
 
+export const DIFF = {
+  revision: 1,
+  number_display: "101-1",
+  against: 0,
+  against_number: "101",
+  header: { total: { before: "1130.00", after: "1017.00" } },
+  lines: [
+    {
+      line: 1,
+      change: "changed",
+      before: { description: "Design consultation", quantity: "10.00", amount: "1000.00" },
+      after: { description: "Design consultation", quantity: "9.00", amount: "900.00" },
+    },
+  ],
+  taxes: { hst_on: { before: "130.00", after: "117.00", name: "HST (ON)" } },
+  totals: {
+    total: { before: "1130.00", after: "1017.00", delta: "-113.00" },
+    tax_total: { before: "130.00", after: "117.00", delta: "-13.00" },
+  },
+};
+
 export interface RevisionState {
   invoice: Record<string, unknown>;
   rows: Record<string, unknown>[];
@@ -85,6 +106,7 @@ export async function mockRevisions(page: Page, initial = posted()) {
   await page.route(`**/api/v1/o/${ORG}/invoices/${INVOICE}/revisions**`, async (r) => {
     const path = new URL(r.request().url()).pathname;
     const method = r.request().method();
+    if (method === "GET" && path.endsWith("/diff")) return r.fulfill({ json: DIFF });
     if (method === "GET") {
       return r.fulfill({
         json: {
