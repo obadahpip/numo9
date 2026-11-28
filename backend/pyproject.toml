@@ -124,9 +124,10 @@ allowed_modules = [
 
 [[tool.importlinter.contracts]]
 # E-03 risk "duplicated logic": recurring bills reuse the shared generator of numo9.documents
-# (D-04-T05) — never the sales app's recurring invoices.
+# (D-04-T05) and the shared API rules (numo9.documents.recurring_api, E-03-T07) — never the sales
+# app's recurring invoices.
 name = "Recurring bills use the shared recurring generator, not the sales app (E-03-T02)"
 type = "forbidden"
-source_modules = ["numo9.purchases.recurring_bills"]
+source_modules = ["numo9.purchases.recurring_bills", "numo9.purchases.recurring_api"]
 forbidden_modules = ["numo9.sales"]
 allow_indirect_imports = true

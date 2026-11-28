@@ -38,7 +38,7 @@ from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
@@ -50,8 +50,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.catalogue.drf import requires_feature
-from numo9.documents.models import RecurringRunStatus, TaxMode
-from numo9.ledger import recurring as engine
+from numo9.documents import recurring_api as shared
+from numo9.documents.models import TaxMode
 from numo9.orgsettings.locks import local_date
 from numo9.rbac.drf import requires_permission
 from numo9.rbac.resolver import has_perm
@@ -79,9 +79,9 @@ from .models import (
 )
 from .permissions import INVOICES_APPROVE, INVOICES_SEND, INVOICES_VIEW, INVOICES_WRITE
 
-STATUSES = ("active", "paused", "ended")
-PREVIEW_DATES = 6
-SCHEDULE_MAX = 24
+STATUSES = shared.STATUSES
+PREVIEW_DATES = shared.PREVIEW_DATES
+SCHEDULE_MAX = shared.SCHEDULE_MAX
 
 
 def _today() -> dt.date:
@@ -94,45 +94,19 @@ def template_url(template: RecurringInvoiceTemplate) -> str:
     return f"/o/{template.organisation.public_id}/sales/recurring-invoices/{template.public_id}"
 
 
-def status_of(template: RecurringInvoiceTemplate) -> str:
-    if template.next_run is None:
-        return "ended"
-    return "paused" if template.paused else "active"
-
-
-def _status_filter(text: str | None) -> list[str]:
-    wanted = [s.strip() for s in (text or "").split(",") if s.strip()]
-    return [s for s in wanted if s in STATUSES]
-
-
-def _by_status(items: Any, wanted: list[str]) -> Any:
-    match = Q()
-    for name in wanted:
-        if name == "ended":
-            match |= Q(next_run__isnull=True)
-        elif name == "paused":
-            match |= Q(next_run__isnull=False, paused=True)
-        else:
-            match |= Q(next_run__isnull=False, paused=False)
-    return items.filter(match)
+status_of = shared.status_of
+_status_filter = shared.status_filter
+_by_status = shared.by_status
+_invalid = shared.invalid
+ScheduleSerializer = shared.ScheduleSerializer
 
 
 def _counts(template: RecurringInvoiceTemplate) -> dict[str, int]:
-    rows = dict(
-        RecurringInvoiceRun.objects.filter(template=template)
-        .values_list("status")
-        .annotate(n=Count("pk"))
-        .values_list("status", "n")
-    )
-    return {key: rows.get(key, 0) for key in RecurringRunStatus.values}
+    return shared.run_counts(RecurringInvoiceRun, template)
 
 
 def template_row(template: RecurringInvoiceTemplate) -> dict[str, Any]:
-    generated = getattr(template, "generated", None)
-    skipped = getattr(template, "skipped", None)
-    if generated is None or skipped is None:
-        counts = _counts(template)
-        generated, skipped = counts["created"], counts["skipped"]
+    generated, skipped = shared.generated_skipped(RecurringInvoiceRun, template)
     return {
         "id": str(template.public_id),
         "name": template.name,
@@ -194,18 +168,6 @@ def _template(public_id: Any) -> RecurringInvoiceTemplate:
     return found
 
 
-def _invalid(error: DjangoValidationError) -> Response:
-    errors: dict[str, Any] = {}
-    items = error.error_dict.items() if hasattr(error, "error_dict") else [("detail", error)]
-    for name, found in items:
-        found = found if isinstance(found, list) else found.error_list
-        errors[name] = [str(m) for item in found for m in item.messages]
-        code = next((item.code for item in found if item.code), None)
-        if code:
-            errors.setdefault("code", code)
-    return Response(errors, status=status.HTTP_400_BAD_REQUEST)
-
-
 class RecurringInvoiceSerializer(serializers.Serializer[Any]):
     name = serializers.CharField(max_length=200)
     customer = serializers.UUIDField()
@@ -243,15 +205,6 @@ class RecurringInvoiceSerializer(serializers.Serializer[Any]):
                 {"service_end": [_("The service ends before it starts.")]}
             )
         return attrs
-
-
-class ScheduleSerializer(serializers.Serializer[Any]):
-    rrule = serializers.CharField(max_length=500)
-    start_date = serializers.DateField()
-    end_date = serializers.DateField(required=False, allow_null=True, default=None)
-    count = serializers.IntegerField(
-        required=False, default=PREVIEW_DATES, min_value=1, max_value=SCHEDULE_MAX
-    )
 
 
 HEADER = (
@@ -298,17 +251,7 @@ def _mode_refused(request: Request, mode: str) -> Response | None:
 
 def next_run_from(template: RecurringInvoiceTemplate, today: dt.date) -> dt.date | None:
     """The first occurrence from ``today`` on, after the latest date that already ran."""
-    after = today - dt.timedelta(days=1)
-    done = (
-        RecurringInvoiceRun.objects.filter(template=template)
-        .order_by("-occurrence_date")
-        .values_list("occurrence_date", flat=True)
-        .first()
-    )
-    if done is not None:
-        after = max(after, done)
-    upcoming = recurring.GENERATOR.schedule(template, after=after, limit=1)
-    return upcoming[0] if upcoming else None
+    return shared.next_run_from(recurring.GENERATOR, RecurringInvoiceRun, template, today)
 
 
 def _save(
@@ -375,7 +318,7 @@ class RecurringInvoiceListView(RecurringView):
         items = RecurringInvoiceTemplate.objects.filter(deleted_at__isnull=True).select_related(
             "contact", "organisation"
         )
-        counts = {name: _by_status(items, [name]).count() for name in STATUSES}
+        counts = shared.status_counts(items)
         wanted = _status_filter(query.get("status"))
         if wanted:
             items = _by_status(items, wanted)
@@ -389,12 +332,8 @@ class RecurringInvoiceListView(RecurringView):
                 | Q(reference__icontains=text)
                 | Q(contact__display_name__icontains=text)
             )
-        items = items.annotate(
-            generated=Count("runs", filter=Q(runs__status=RecurringRunStatus.CREATED)),
-            skipped=Count("runs", filter=Q(runs__status=RecurringRunStatus.SKIPPED)),
-        )
-        raw = str(query.get("page") or "1")
-        page = int(raw) if raw.isdigit() and int(raw) > 0 else 1
+        items = shared.with_run_counts(items)
+        page = shared.page_of(query.get("page"))
         total = items.count()
         chunk = items.order_by("name", "pk")[(page - 1) * PAGE_SIZE : page * PAGE_SIZE]
         return Response(
@@ -487,14 +426,12 @@ class _PauseView(RecurringView):
     pause = True
 
     def act(self, public_id: Any) -> Response:
-        with transaction.atomic():
-            template = RecurringInvoiceTemplate.objects.select_for_update().get(
-                pk=_template(public_id).pk
-            )
-            template.paused = self.pause
-            if not self.pause and template.next_run is not None:
-                template.next_run = next_run_from(template, _today())
-            template.save()
+        shared.set_paused(
+            RecurringInvoiceTemplate,
+            _template(public_id),
+            self.pause,
+            lambda row: next_run_from(row, _today()),
+        )
         return Response(template_detail(_template(public_id)))
 
 
@@ -568,28 +505,12 @@ class RecurringInvoicePreviewView(RecurringView):
     )
     def get(self, request: Request, org: Any, public_id: Any) -> Response:
         template = _template(public_id)
-        raw = request.query_params.get("date")
-        if raw:
-            day = serializers.DateField().to_internal_value(raw)
-            found = recurring.GENERATOR.schedule(
-                template, after=day - dt.timedelta(days=1), limit=1
-            )
-            if found != [day]:
-                return Response(
-                    {
-                        "code": "sales.recurring.not_an_occurrence",
-                        "detail": _("%(date)s isn't one of the schedule's dates.")
-                        % {"date": day.isoformat()},
-                    },
-                    status=status.HTTP_400_BAD_REQUEST,
-                )
-        else:
-            day = template.next_run  # type: ignore[assignment]
-        after = (template.next_run or _today()) - dt.timedelta(days=1)
-        dates = [
-            d.isoformat()
-            for d in recurring.GENERATOR.schedule(template, after=after, limit=PREVIEW_DATES)
-        ]
+        day = shared.check_occurrence(
+            recurring.GENERATOR, template, request.query_params.get("date"), "sales.recurring"
+        )
+        if isinstance(day, Response):
+            return day
+        dates = shared.upcoming(recurring.GENERATOR, template, _today())
         if day is None:
             return Response({"invoice": None, "dates": dates, "status": status_of(template)})
         return Response(
@@ -607,39 +528,24 @@ class RecurringInvoiceHistoryView(RecurringView):
     )
     def get(self, request: Request, org: Any, public_id: Any) -> Response:
         template = _template(public_id)
-        runs = RecurringInvoiceRun.objects.filter(template=template).select_related(
-            "document", "document__organisation"
-        )
-        raw = str(request.query_params.get("page") or "1")
-        page = int(raw) if raw.isdigit() and int(raw) > 0 else 1
-        total = runs.count()
-        chunk = runs.order_by("-occurrence_date", "-pk")[(page - 1) * PAGE_SIZE : page * PAGE_SIZE]
-        return Response(
-            {
-                "count": total,
-                "page": page,
-                "pages": max(1, -(-total // PAGE_SIZE)),
-                "counts": _counts(template),
-                "results": [
-                    {
-                        "date": run.occurrence_date.isoformat(),
-                        "status": run.status,
-                        "code": run.code,
-                        "message": run.message,
-                        "version": run.template_version,
-                        "invoice": None
-                        if run.document is None
-                        else {
-                            "id": str(run.document.public_id),
-                            "number": run.document.number,
-                            "status": run.document.status,
-                            "total": _money(run.document.total),
-                            "url": invoice_url(run.document),
-                        },
-                    }
-                    for run in chunk
-                ],
+
+        def invoice_row(document: Any) -> dict[str, Any]:
+            return {
+                "id": str(document.public_id),
+                "number": document.number,
+                "status": document.status,
+                "total": _money(document.total),
+                "url": invoice_url(document),
             }
+
+        return Response(
+            shared.history_page(
+                RecurringInvoiceRun,
+                template,
+                request.query_params.get("page"),
+                "invoice",
+                invoice_row,
+            )
         )
 
 
@@ -654,24 +560,4 @@ class RecurringScheduleView(RecurringView):
     def post(self, request: Request, org: Any) -> Response:
         incoming = ScheduleSerializer(data=request.data)
         incoming.is_valid(raise_exception=True)
-        data = incoming.validated_data
-        start, end = data["start_date"], data.get("end_date")
-        if end is not None and end < start:
-            return Response(
-                {
-                    "end_date": [_("The end date is before the start date.")],
-                    "code": "sales.recurring.end_before_start",
-                },
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        try:
-            dates = engine.occurrences(
-                data["rrule"],
-                start,
-                end,
-                after=max(_today(), start) - dt.timedelta(days=1),
-                limit=data["count"],
-            )
-        except DjangoValidationError as error:
-            return _invalid(error)
-        return Response({"dates": [d.isoformat() for d in dates]})
+        return shared.schedule_response(incoming.validated_data, _today(), "sales.recurring")

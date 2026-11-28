@@ -133,7 +133,8 @@ def _money(value: Any) -> str:
     return f"{Decimal(value):.2f}"
 
 
-def line_row(line: BillLine) -> dict[str, Any]:
+def line_row(line: Any) -> dict[str, Any]:
+    """A line of the shared grid: a bill's, a supplier credit's or a recurring bill's."""
     return {
         "id": str(line.public_id),
         "position": line.position,
@@ -153,7 +154,9 @@ def line_row(line: BillLine) -> dict[str, Any]:
         if line.tax_code is None
         else {"id": str(line.tax_code.public_id), "code": line.tax_code.code},
         "tracking": dict(line.tracking or {}),
-        "po_line": str(line.po_line.public_id) if line.po_line_id and line.po_line else None,
+        "po_line": str(line.po_line.public_id)
+        if getattr(line, "po_line_id", None) and line.po_line
+        else None,
         "net": _money(line.net),
         "tax_amount": _money(line.tax_amount),
         "amount": _money(line.amount),
