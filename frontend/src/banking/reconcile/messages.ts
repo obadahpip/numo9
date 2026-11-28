@@ -397,3 +397,182 @@ export const rs = defineMessages({
     description: "Close button",
   },
 });
+
+/** Find & match and Split windows (F-05-T13, wireframes 62 and 63). */
+export const fd = defineMessages({
+  title: {
+    id: "banking.reconcileFind.title",
+    defaultMessage: "Find & match — {description} · {amount}",
+    description: "Title of the Find & match window: the statement line",
+  },
+  search: {
+    id: "banking.reconcileFind.search",
+    defaultMessage: "Search contact, number, reference or amount",
+    description: "Search box of the Find & match window",
+  },
+  kinds: {
+    id: "banking.reconcileFind.kinds",
+    defaultMessage: "What to search",
+    description: "Accessible name of the kind filters",
+  },
+  invoices: {
+    id: "banking.reconcileFind.invoices",
+    defaultMessage: "Invoices",
+    description: "Filter",
+  },
+  bills: { id: "banking.reconcileFind.bills", defaultMessage: "Bills", description: "Filter" },
+  transactions: {
+    id: "banking.reconcileFind.transactions",
+    defaultMessage: "Transactions",
+    description: "Filter: existing unreconciled transactions on the account",
+  },
+  window: {
+    id: "banking.reconcileFind.window",
+    defaultMessage: "Date ±{days} days",
+    description: "Filter: only candidates dated within N days of the statement line",
+  },
+  candidates: {
+    id: "banking.reconcileFind.candidates",
+    defaultMessage: "Candidates",
+    description: "Accessible name of the table of candidates",
+  },
+  colDate: { id: "banking.reconcileFind.colDate", defaultMessage: "Date", description: "Column" },
+  colDocument: {
+    id: "banking.reconcileFind.colDocument",
+    defaultMessage: "Document",
+    description: "Column",
+  },
+  colContact: {
+    id: "banking.reconcileFind.colContact",
+    defaultMessage: "Contact",
+    description: "Column",
+  },
+  colAmount: {
+    id: "banking.reconcileFind.colAmount",
+    defaultMessage: "Open amount",
+    description: "Column: open balance of a document, amount of a transaction",
+  },
+  tick: {
+    id: "banking.reconcileFind.tick",
+    defaultMessage: "Select {document}",
+    description: "Accessible name of a candidate's checkbox",
+  },
+  kindInvoice: {
+    id: "banking.reconcileFind.kindInvoice",
+    defaultMessage: "Invoice {number}",
+    description: "A candidate: a customer invoice",
+  },
+  kindBill: {
+    id: "banking.reconcileFind.kindBill",
+    defaultMessage: "Bill {number}",
+    description: "A candidate: a supplier bill",
+  },
+  kindLedger: {
+    id: "banking.reconcileFind.kindLedger",
+    defaultMessage: "{journal} · {description}",
+    description: "A candidate: an existing transaction (journal number and description)",
+  },
+  billUnavailable: {
+    id: "banking.reconcileFind.billUnavailable",
+    defaultMessage: "Bill payments from reconciliation aren't available yet",
+    description: "Note on a bill that can't be paid by matching yet",
+  },
+  loading: {
+    id: "banking.reconcileFind.loading",
+    defaultMessage: "Searching…",
+    description: "While candidates load",
+  },
+  none: {
+    id: "banking.reconcileFind.none",
+    defaultMessage: "Nothing found. Widen the dates or change the search.",
+    description: "No candidate found",
+  },
+  selected: {
+    id: "banking.reconcileFind.selected",
+    defaultMessage: "Selected",
+    description: "Total of the ticked candidates",
+  },
+  line: {
+    id: "banking.reconcileFind.line",
+    defaultMessage: "Statement line",
+    description: "The statement line's amount",
+  },
+  difference: {
+    id: "banking.reconcileFind.difference",
+    defaultMessage: "Difference",
+    description: "Statement line minus the selection",
+  },
+  totals: {
+    id: "banking.reconcileFind.totals",
+    defaultMessage: "Totals",
+    description: "Accessible name of the totals",
+  },
+  centRule: {
+    id: "banking.reconcileFind.centRule",
+    defaultMessage: "Amounts must be equal to the cent",
+    description: "Rule under the totals",
+  },
+  cancel: { id: "banking.reconcileFind.cancel", defaultMessage: "Cancel", description: "Button" },
+  match: { id: "banking.reconcileFind.match", defaultMessage: "Match", description: "Button" },
+  close: { id: "banking.reconcileFind.close", defaultMessage: "Close", description: "Button" },
+  matchedMany: {
+    id: "banking.reconcileFind.matchedMany",
+    defaultMessage: "Matched to {count, plural, one {# item} other {# items}}",
+    description: "Snackbar after Find & match",
+  },
+});
+
+export const sp = defineMessages({
+  title: {
+    id: "banking.reconcileSplit.title",
+    defaultMessage: "Split — {description} · {amount}",
+    description: "Title of the Split window: the statement line",
+  },
+  intro: {
+    id: "banking.reconcileSplit.intro",
+    defaultMessage: "Each part is matched or created on its own; the parts add up to the line.",
+    description: "Text of the Split window",
+  },
+  matchedParts: {
+    id: "banking.reconcileSplit.matchedParts",
+    defaultMessage: "Part matched to a document or transaction",
+    description: "Heading: the parts matched to existing documents",
+  },
+  createdPart: {
+    id: "banking.reconcileSplit.createdPart",
+    defaultMessage: "Part created on an account",
+    description: "Heading: the remainder, created as a spend or receive line (e.g. a bank fee)",
+  },
+  amount: {
+    id: "banking.reconcileSplit.amount",
+    defaultMessage: "Amount",
+    description: "Field: the signed amount of the created part (negative = money out)",
+  },
+  amountHelp: {
+    id: "banking.reconcileSplit.amountHelp",
+    defaultMessage:
+      "Negative for money out (a bank fee kept from a deposit), positive for money in.",
+    description: "Help under the created part's amount",
+  },
+  parts: { id: "banking.reconcileSplit.parts", defaultMessage: "Parts", description: "Total" },
+  left: {
+    id: "banking.reconcileSplit.left",
+    defaultMessage: "Left to split",
+    description: "Statement line minus the parts",
+  },
+  leftRule: {
+    id: "banking.reconcileSplit.leftRule",
+    defaultMessage: "Split is saved only when nothing is left to split",
+    description: "Rule under the totals",
+  },
+  submit: {
+    id: "banking.reconcileSplit.submit",
+    defaultMessage: "Split and match",
+    description: "Button",
+  },
+  done: {
+    id: "banking.reconcileSplit.done",
+    defaultMessage: "Split and matched",
+    description: "Snackbar after a split",
+  },
+});

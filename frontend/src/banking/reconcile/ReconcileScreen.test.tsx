@@ -133,6 +133,10 @@ function serve(state: State) {
             body: path.endsWith("/match") ? made : { match: made, transaction: null },
           };
         }
+        if (path.endsWith("/reconcile/find")) {
+          const suggestion = ledgerSuggestion(1, "1130.00");
+          return { body: { invoices: [], bills: [], ledger_lines: [suggestion.ledger_line] } };
+        }
         if (path.endsWith("/reconcile/unreconcile")) {
           return { body: { ...makeMatch(String(body.match), [line(1, "1130.00")]) } };
         }
@@ -258,12 +262,40 @@ it("number keys switch tabs; F and S open Find & match and Split", async () => {
   await user.keyboard("1");
   expect(screen.getByRole("tab", { name: "Match" })).toHaveAttribute("aria-selected", "true");
   await user.keyboard("f");
-  expect(screen.getByRole("tab", { name: "Find & match" })).toHaveAttribute(
+  // The window hides the screen from assistive tech while it is open.
+  expect(screen.getByRole("tab", { name: "Find & match", hidden: true })).toHaveAttribute(
     "aria-selected",
     "true",
   );
+  expect(await screen.findByRole("dialog", { name: /^Find & match — LINE 1/ })).toBeInTheDocument();
+  await user.keyboard("s"); // the window has the keyboard: no shortcut
+  expect(screen.queryByRole("dialog", { name: /^Split/ })).not.toBeInTheDocument();
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   await user.keyboard("s");
-  expect(screen.getByRole("tab", { name: "Split" })).toHaveAttribute("aria-selected", "true");
+  expect(screen.getByRole("tab", { name: "Split", hidden: true })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  expect(await screen.findByRole("dialog", { name: /^Split — LINE 1/ })).toBeInTheDocument();
+});
+
+it("Find & match from the screen: the match is posted and the line leaves the list", async () => {
+  const state = fresh();
+  serve(state);
+  const user = userEvent.setup();
+  renderWithIntl(<ReconcileScreen org={ORG} account={ID} />);
+  await screen.findByText("98 % match");
+  await user.keyboard("f");
+  await user.click(await screen.findByRole("checkbox", { name: "Select JE-000011 · Payment 1" }));
+  await user.click(screen.getByRole("button", { name: "Match" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(state.posts[0]).toEqual({
+    url: `${BASE}/reconcile/match`,
+    body: { statement_lines: ["l1"], ledger_lines: ["j1:2"], invoices: [], bills: [] },
+  });
+  expect(screen.queryByText("LINE 1")).not.toBeInTheDocument();
+  expect(await screen.findByText("Matched to JE-000011 · Payment 1")).toBeInTheDocument();
 });
 
 it("shows a refused match plainly: the difference, or that bills can't be paid yet", async () => {

@@ -7,7 +7,8 @@
  * F-05-T08) · Find & match · Split. **OK** (Enter) confirms the chosen suggestion; amounts must be
  * equal to the cent (the server refuses otherwise, 422 with the difference).
  *
- * Keyboard only: J / K next / previous line, Enter OK, 1–4 the tabs, F Find & match, S Split,
+ * Find & match and Split open in windows (F-05-T13). Keyboard only: J / K next / previous line,
+ * Enter OK, 1–4 the tabs, F Find & match, S Split,
  * Ctrl+Z undo the last match (within the snackbar's 10 s), Esc closes a window. Each match shows
  * an Undo snackbar; Undo unreconciles the match with the reason "Undone" (audited, F-05-T09).
  *
@@ -46,12 +47,15 @@ import {
   type ReconcileLine,
   type ReconcileRefusal,
   type ReconcileSettings,
+  type Remainder,
   type Suggestion,
   type Targets,
 } from "./api";
 import { CreatePanel } from "./CreatePanel";
-import { rc } from "./messages";
+import { FindMatchDialog } from "./FindMatchDialog";
+import { rc, sp } from "./messages";
 import { refusalMessage } from "./refusal";
+import { SplitDialog } from "./SplitDialog";
 
 const TIME_ZONE = "America/Toronto";
 export const TABS = ["match", "create", "find", "split"] as const;
@@ -119,9 +123,9 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
   const [chosen, setChosen] = useState(0);
   const [busy, setBusy] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
+  const [findOpen, setFindOpen] = useState(false);
+  const [splitOpen, setSplitOpen] = useState(false);
   const last = useRef<{ match: Match; at: number } | null>(null);
-  const findButton = useRef<HTMLButtonElement>(null);
-  const splitButton = useRef<HTMLButtonElement>(null);
 
   const load = useCallback(
     async (focusLine?: string) => {
@@ -302,6 +306,15 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
     }
   }, [line, choice, busy, run, org, account, fm, matchTargets]);
 
+  const split = useCallback(
+    (body: Targets & { remainder: Remainder }) =>
+      run(
+        () => reconcileApi.split(org, account, { statement_line: line?.id ?? "", ...body }),
+        () => fm(sp.done),
+      ),
+    [run, org, account, line?.id, fm],
+  );
+
   const create = useCallback(
     (body: CreateInput) =>
       void run(
@@ -319,11 +332,13 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
 
   const openFind = useCallback(() => {
     setTab("find");
-    requestAnimationFrame(() => findButton.current?.focus());
+    setRefusal(null);
+    setFindOpen(true);
   }, []);
   const openSplit = useCallback(() => {
     setTab("split");
-    requestAnimationFrame(() => splitButton.current?.focus());
+    setRefusal(null);
+    setSplitOpen(true);
   }, []);
 
   // The keyboard map (wireframe 61).
@@ -575,7 +590,7 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
                   content: (
                     <div className="flex flex-col items-start gap-3">
                       <p className="text-sm text-fg-muted">{fm(rc.findIntro)}</p>
-                      <Button ref={findButton} variant="secondary" onClick={openFind}>
+                      <Button variant="secondary" onClick={openFind}>
                         {fm(rc.openFind)}
                       </Button>
                     </div>
@@ -587,7 +602,7 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
                   content: (
                     <div className="flex flex-col items-start gap-3">
                       <p className="text-sm text-fg-muted">{fm(rc.splitIntro)}</p>
-                      <Button ref={splitButton} variant="secondary" onClick={openSplit}>
+                      <Button variant="secondary" onClick={openSplit}>
                         {fm(rc.openSplit)}
                       </Button>
                     </div>
@@ -595,12 +610,42 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
                 },
               ]}
             />
-            {refusal ? (
+            {refusal && !findOpen && !splitOpen ? (
               <p role="alert" className="mt-4 text-sm text-fg-danger" data-reconcile-refusal="">
                 {refusal}
               </p>
             ) : null}
           </section>
+          <FindMatchDialog
+            org={org}
+            account={account}
+            line={line}
+            currency={currency}
+            window={ready.settings.date_window}
+            open={findOpen}
+            onOpenChange={(open) => {
+              setFindOpen(open);
+              if (!open) setRefusal(null);
+            }}
+            onMatch={matchTargets}
+            busy={busy}
+            refusal={findOpen ? refusal : null}
+          />
+          <SplitDialog
+            org={org}
+            account={account}
+            line={line}
+            currency={currency}
+            window={ready.settings.date_window}
+            open={splitOpen}
+            onOpenChange={(open) => {
+              setSplitOpen(open);
+              if (!open) setRefusal(null);
+            }}
+            onSplit={split}
+            busy={busy}
+            refusal={splitOpen ? refusal : null}
+          />
         </div>
       )}
     </div>
