@@ -10,4 +10,11 @@ class ReportsConfig(AppConfig):
     verbose_name = "Reports"
 
     def ready(self) -> None:
-        from . import cashflow, ledger_detail, standard, statements  # noqa: F401 — registers them
+        from . import (  # noqa: F401 — registers them
+            aged,
+            cashflow,
+            ledger_detail,
+            open_items,
+            standard,
+            statements,
+        )
