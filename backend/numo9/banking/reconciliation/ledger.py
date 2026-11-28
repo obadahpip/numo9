@@ -212,7 +212,7 @@ def _candidates(rows: Iterable[JournalLine]) -> list[LedgerCandidate]:
                 narration=entry.narration,
                 description=line.description,
                 contact=contacts.get(entry.pk, ""),
-                texts=tuple(t for t in (line.description, *extra) if t),
+                texts=tuple(dict.fromkeys(t for t in (line.description, *extra) if t)),
             )
         )
     return result
@@ -239,8 +239,11 @@ def open_ledger_lines(
     return _candidates(rows)
 
 
-def candidates_of_entry(bank: BankAccount, entry: JournalEntry) -> list[LedgerCandidate]:
-    """The journal's lines on the bank account (a new payment, spend or transfer)."""
+def candidates_of_entry(bank: BankAccount, entry: JournalEntry | None) -> list[LedgerCandidate]:
+    """The journal's lines on the bank account (a new payment, spend or transfer); [] without
+    a journal."""
+    if entry is None:
+        return []
     return _candidates(_matchable(bank).filter(entry_id=entry.pk))
 
 
