@@ -629,6 +629,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.sales.recurring_invoices",
         "schedule": crontab(minute=44),
     },
+    # Invoice reminders (D-07-T04): hourly — each organisation's sending window in its own time
+    # zone; one reminder per invoice and step (the log row), however many runs.
+    "numo9.sales.invoice_reminders": {
+        "task": "numo9.sales.invoice_reminders",
+        "schedule": crontab(minute=14),
+    },
     # Recurring bills (E-03-T02): hourly, the shared generator of recurring invoices.
     "numo9.purchases.recurring_bills": {
         "task": "numo9.purchases.recurring_bills",
