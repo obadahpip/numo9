@@ -47,6 +47,9 @@ class SalesConfig(AppConfig):
         SWEEP_FACTORIES["sales.Invoice"] = _sweep_invoice
         SWEEP_FACTORIES["sales.Quote"] = _sweep_quote  # the quotes API (D-02-T11)
         SWEEP_FACTORIES["sales.RecurringInvoiceTemplate"] = _sweep_recurring_invoice
+        # The payments received API (D-05-T08).
+        SWEEP_FACTORIES["sales.CustomerPayment"] = _sweep_payment
+        SWEEP_FACTORIES["sales.CustomerCredit"] = _sweep_credit
 
 
 def _sweep_customer(organisation: Any) -> Any:
@@ -116,3 +119,49 @@ def _sweep_quote(organisation: Any) -> Any:
             date=dt.date(2026, 6, 15),
             expiry_date=dt.date(2026, 7, 15),
         )
+
+
+def _sweep_payment(organisation: Any) -> Any:
+    """A recorded payment (a row only: the sweep needs something to look up, not a posting)."""
+    import datetime as dt
+    import uuid
+    from decimal import Decimal
+
+    from numo9.banking.services import create_bank_account
+    from numo9.tenancy.context import org_context
+
+    from .models import CustomerPayment
+
+    with org_context(organisation):
+        bank = create_bank_account(
+            organisation, type="chequing", display_name=f"Sweep {uuid.uuid4().hex[:8]}"
+        )
+        payment = CustomerPayment(
+            organisation=organisation,
+            contact=_sweep_customer(organisation),
+            bank_account=bank,
+            date=dt.date(2026, 6, 15),
+            amount=Decimal("10.00"),
+        )
+        payment.save()
+        return payment
+
+
+def _sweep_credit(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import CreditSource, CustomerCredit
+
+    with org_context(organisation):
+        credit = CustomerCredit(
+            organisation=organisation,
+            contact=_sweep_customer(organisation),
+            source=CreditSource.PREPAYMENT,
+            date=dt.date(2026, 6, 15),
+            amount=Decimal("10.00"),
+        )
+        credit.save()
+        return credit

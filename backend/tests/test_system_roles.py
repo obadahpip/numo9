@@ -110,7 +110,7 @@ def test_functional_roles_start_small() -> None:
     # Documents are read-only for the functional roles (A-06); their own modules arrive later.
     # Sales and purchasing keep contacts (B-01-T11): customers and suppliers are their work; each
     # sees its own side's documents (D-01-T09); sales sees, writes, approves and emails invoices
-    # (D-03a) and manages quotes (D-02);
+    # (D-03a) and manages quotes (D-02), records payments received and their credits (D-05);
     # purchasing writes, approves (within a limit) and receives purchase orders (E-01) and enters
     # and approves bills (E-02) and expense claims (E-04). Every
     # functional role that reads reports runs them (K-01).
@@ -125,6 +125,9 @@ def test_functional_roles_start_small() -> None:
                 "sales.invoices.send",
                 "sales.quotes.view",
                 "sales.quotes.manage",
+                "sales.payments.view",
+                "sales.payments.write",
+                "sales.payments.delete",
                 "reports.reports.view",
                 "purchases.expenses.own",  # self-service (E-04-T08)
             },

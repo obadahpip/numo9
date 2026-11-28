@@ -1,16 +1,18 @@
 """Sales routes, under /api/v1/: invoices CRUD and actions (D-03a-T11), email (D-03a-T12),
 revisions (D-03b-T16); quotes CRUD and actions, and the public quote link's endpoints (D-02-T11);
-recurring invoices (D-04-T07)."""
+recurring invoices (D-04-T07); payments received and customer credits (D-05-T08)."""
 
 from django.urls import path
 
-from . import api, invoices_api, quotes_api, recurring_api, revisions_api
+from . import api, invoices_api, payments_api, quotes_api, recurring_api, revisions_api
 
 ORG = "o/<uuid:org>/"
 INVOICE = f"{ORG}invoices/<uuid:public_id>"
 QUOTE = f"{ORG}quotes/<uuid:public_id>"
 PUBLIC_QUOTE = "q/<str:token>"
 RECURRING = f"{ORG}recurring-invoices/<uuid:public_id>"
+PAYMENT = f"{ORG}payments-received/<uuid:public_id>"
+CREDIT = f"{ORG}credits/<uuid:public_id>"
 
 urlpatterns = [
     path(f"{ORG}invoices", invoices_api.InvoiceListView.as_view(), name="invoices"),
@@ -109,4 +111,40 @@ urlpatterns = [
         name="quote-public-decline",
     ),
     path(f"{PUBLIC_QUOTE}/pdf", quotes_api.PublicQuotePdfView.as_view(), name="quote-public-pdf"),
+    # ---- payments received and customer credits (D-05-T08) ----
+    path(
+        f"{ORG}payments-received", payments_api.PaymentListView.as_view(), name="payments-received"
+    ),
+    path(
+        f"{ORG}payments-received/open-invoices",
+        payments_api.OpenInvoicesView.as_view(),
+        name="payments-received-open-invoices",
+    ),
+    path(PAYMENT, payments_api.PaymentDetailView.as_view(), name="payment-received"),
+    path(
+        f"{PAYMENT}/allocate",
+        payments_api.PaymentAllocateView.as_view(),
+        name="payment-received-allocate",
+    ),
+    path(
+        f"{PAYMENT}/unallocate",
+        payments_api.PaymentUnallocateView.as_view(),
+        name="payment-received-unallocate",
+    ),
+    path(
+        f"{PAYMENT}/reallocate",
+        payments_api.PaymentReallocateView.as_view(),
+        name="payment-received-reallocate",
+    ),
+    path(f"{ORG}credits", payments_api.CreditListView.as_view(), name="customer-credits"),
+    path(CREDIT, payments_api.CreditDetailView.as_view(), name="customer-credit"),
+    path(
+        f"{CREDIT}/invoices",
+        payments_api.CreditInvoicesView.as_view(),
+        name="customer-credit-invoices",
+    ),
+    path(f"{CREDIT}/apply", payments_api.CreditApplyView.as_view(), name="customer-credit-apply"),
+    path(
+        f"{CREDIT}/refund", payments_api.CreditRefundView.as_view(), name="customer-credit-refund"
+    ),
 ]
