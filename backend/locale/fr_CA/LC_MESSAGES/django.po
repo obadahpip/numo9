@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 20:29-0500\n"
+"POT-Creation-Date: 2026-11-28 16:00-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -900,8 +900,17 @@ msgstr "Écriture contrepassée"
 msgid "Journal type changed"
 msgstr "Type d'écriture modifié"
 
-msgid "Posted below zero by an adviser, with a reason"
-msgstr "Passée sous zéro par un conseiller, avec une raison"
+msgid "Posted below zero, with a reason"
+msgstr "Inscrit sous zéro, avec une raison"
+
+msgid "Transfer recorded"
+msgstr "Virement enregistré"
+
+msgid "Statement line reconciled"
+msgstr "Ligne de relevé rapprochée"
+
+msgid "Reconciliation undone"
+msgstr "Rapprochement annulé"
 
 msgid "Reversed automatically on its reversal date"
 msgstr "Contrepassée automatiquement à sa date de contrepassation"
@@ -992,6 +1001,48 @@ msgstr "Cette opération est déjà annulée."
 msgid "bank transactions"
 msgstr "opérations bancaires"
 
+msgid "bank rules"
+msgstr "règles bancaires"
+
+msgid "Statement imported"
+msgstr "Relevé importé"
+
+msgid "Statement import undone"
+msgstr "Importation de relevé annulée"
+
+msgid "Statement lines reconciled"
+msgstr "Lignes de relevé rapprochées"
+
+msgid "Statement lines unreconciled"
+msgstr "Lignes de relevé dérapprochées"
+
+msgid "Cash on hand can't be negative: a negative petty cash means money was spent that was never put in. Blocked by default for everyone but your adviser."
+msgstr "L'encaisse ne peut pas être négative : une petite caisse négative signifie qu'on a dépensé de l'argent qui n'y a jamais été mis. Bloqué par défaut pour tous sauf votre conseiller."
+
+msgid "A chequing account can be overdrawn when you have an overdraft: by default you are warned and give a reason."
+msgstr "Un compte chèques peut être à découvert si vous avez une marge de découvert : par défaut, vous êtes averti et donnez une raison."
+
+msgid "Savings accounts rarely go below zero: by default you are warned and give a reason."
+msgstr "Les comptes d'épargne passent rarement sous zéro : par défaut, vous êtes averti et donnez une raison."
+
+msgid "Money in transit between accounts: by default you are warned and give a reason."
+msgstr "Argent en transit entre des comptes : par défaut, vous êtes averti et donnez une raison."
+
+msgid "Give each account type once."
+msgstr "Indiquez chaque type de compte une seule fois."
+
+msgid "That statement import doesn't exist."
+msgstr "Cette importation de relevé n’existe pas."
+
+msgid "That mapping doesn't exist."
+msgstr "Cette correspondance n’existe pas."
+
+msgid "Review the dates (YYYY-MM-DD) and the page size."
+msgstr "Vérifiez les dates (AAAA-MM-JJ) et la taille de la page."
+
+msgid "Unknown status."
+msgstr "Statut inconnu."
+
 #, python-format
 msgid "%(name)s has %(count)d transaction — archive it instead."
 msgid_plural "%(name)s has %(count)d transactions — archive it instead."
@@ -1049,8 +1100,20 @@ msgstr "date du solde du relevé"
 msgid "reconciliation tracked"
 msgstr "rapprochement suivi"
 
+msgid "opening reconciled balance"
+msgstr "solde rapproché d’ouverture"
+
+msgid "opening reconciled balance date"
+msgstr "date du solde rapproché d’ouverture"
+
+msgid "suggestion date window (days)"
+msgstr "fenêtre de dates des suggestions (jours)"
+
 msgid "archived at"
 msgstr "archivé le"
+
+msgid "statement mapping"
+msgstr "correspondance de relevé"
 
 msgid "bank account"
 msgstr "compte bancaire"
@@ -1072,6 +1135,9 @@ msgstr ""
 
 msgid "No tax"
 msgstr ""
+
+msgid "Draft"
+msgstr "Brouillon"
 
 msgid "Posted"
 msgstr ""
@@ -1142,6 +1208,375 @@ msgstr "ligne d'opération bancaire"
 msgid "bank transaction lines"
 msgstr "lignes d'opération bancaire"
 
+msgid "Pending"
+msgstr ""
+
+msgid "Processing"
+msgstr "En traitement"
+
+msgid "Committed"
+msgstr "Importé"
+
+msgid "Undone"
+msgstr ""
+
+msgid "file"
+msgstr "fichier"
+
+msgid "file name"
+msgstr ""
+
+msgid "source"
+msgstr ""
+
+msgid "format"
+msgstr "format"
+
+msgid "mapping"
+msgstr "correspondance"
+
+msgid "saved mapping"
+msgstr "correspondance enregistrée"
+
+msgid "lines read"
+msgstr "lignes lues"
+
+msgid "new lines"
+msgstr "nouvelles lignes"
+
+msgid "duplicate lines"
+msgstr "lignes en double"
+
+msgid "lines with errors"
+msgstr "lignes avec erreurs"
+
+msgid "committed at"
+msgstr "importé le"
+
+msgid "undone at"
+msgstr ""
+
+msgid "opening balance"
+msgstr "solde d’ouverture"
+
+msgid "opening balance date"
+msgstr "date du solde d’ouverture"
+
+msgid "closing balance"
+msgstr "solde de clôture"
+
+msgid "closing balance date"
+msgstr "date du solde de clôture"
+
+msgid "statement import"
+msgstr "importation de relevé"
+
+msgid "statement imports"
+msgstr "importations de relevés"
+
+msgid "Uncoded"
+msgstr "Non codée"
+
+msgid "Coded"
+msgstr "Codée"
+
+msgid "Matched"
+msgstr "Rapprochée"
+
+msgid "Ignored"
+msgstr "Ignorée"
+
+msgid "import"
+msgstr "importation"
+
+msgid "payee"
+msgstr "bénéficiaire"
+
+msgid "bank transaction ID"
+msgstr "identifiant d’opération bancaire"
+
+msgid "applied rule"
+msgstr "règle appliquée"
+
+msgid "auto-coded"
+msgstr "codée automatiquement"
+
+msgid "reconciled"
+msgstr "rapprochée"
+
+msgid "statement line"
+msgstr "ligne de relevé"
+
+msgid "statement lines"
+msgstr "lignes de relevé"
+
+msgid "built-in layout"
+msgstr "disposition intégrée"
+
+msgid "header row"
+msgstr "ligne d’en-tête"
+
+msgid "column roles"
+msgstr "rôles des colonnes"
+
+msgid "date format"
+msgstr "format de date"
+
+msgid "sign convention"
+msgstr "convention de signe"
+
+msgid "has a header row"
+msgstr "comporte une ligne d’en-tête"
+
+msgid "rows to skip"
+msgstr "lignes à ignorer"
+
+msgid "decimal separator"
+msgstr "séparateur décimal"
+
+msgid "times used"
+msgstr ""
+
+msgid "last used"
+msgstr ""
+
+msgid "statement mappings"
+msgstr "correspondances de relevé"
+
+msgid "Transfer"
+msgstr "Virement"
+
+msgid "All conditions"
+msgstr "Toutes les conditions"
+
+msgid "Any condition"
+msgstr "N’importe quelle condition"
+
+msgid "No contact"
+msgstr "Aucun contact"
+
+msgid "Set this contact"
+msgstr "Attribuer ce contact"
+
+msgid "Contact named like the payee"
+msgstr "Contact portant le nom du bénéficiaire"
+
+msgid "type"
+msgstr "type"
+
+msgid "match"
+msgstr "correspondance"
+
+msgid "priority"
+msgstr "priorité"
+
+msgid "transfer account"
+msgstr "compte de virement"
+
+msgid "auto-apply"
+msgstr "application automatique"
+
+msgid "times applied"
+msgstr "nombre d’applications"
+
+msgid "last applied"
+msgstr "dernière application"
+
+msgid "bank rule"
+msgstr "règle bancaire"
+
+msgid "Payee"
+msgstr "Bénéficiaire"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Reference"
+msgstr "Référence"
+
+msgid "Any text field"
+msgstr "N’importe quel champ texte"
+
+msgid "Amount"
+msgstr "Montant"
+
+msgid "equals"
+msgstr "est égal à"
+
+msgid "contains"
+msgstr "contient"
+
+msgid "does not contain"
+msgstr "ne contient pas"
+
+msgid "starts with"
+msgstr "commence par"
+
+msgid "ends with"
+msgstr "se termine par"
+
+msgid "matches the pattern"
+msgstr "correspond au motif"
+
+msgid "is blank"
+msgstr "est vide"
+
+msgid "is between"
+msgstr "est entre"
+
+msgid "is greater than"
+msgstr "est supérieur à"
+
+msgid "is less than"
+msgstr "est inférieur à"
+
+msgid "order"
+msgstr ""
+
+msgid "field"
+msgstr "champ"
+
+msgid "operator"
+msgstr "opérateur"
+
+msgid "value"
+msgstr "valeur"
+
+msgid "to"
+msgstr "à"
+
+msgid "bank rule condition"
+msgstr "condition de règle bancaire"
+
+msgid "bank rule conditions"
+msgstr "conditions de règle bancaire"
+
+msgid "fixed amount"
+msgstr "montant fixe"
+
+msgid "percentage"
+msgstr "pourcentage"
+
+msgid "bank rule allocation"
+msgstr "ventilation de règle bancaire"
+
+msgid "bank rule allocations"
+msgstr "ventilations de règle bancaire"
+
+msgid "Suggested (draft to review)"
+msgstr "Suggérée (brouillon à réviser)"
+
+msgid "Auto-applied"
+msgstr "Appliquée automatiquement"
+
+#, fuzzy
+#| msgid "live mode"
+msgid "mode"
+msgstr "mode réel"
+
+msgid "reverted at"
+msgstr "annulée le"
+
+msgid "bank rule application"
+msgstr "application de règle bancaire"
+
+msgid "bank rule applications"
+msgstr "applications de règle bancaire"
+
+msgid "from account"
+msgstr "compte de départ"
+
+msgid "to account"
+msgstr "compte d'arrivée"
+
+msgid "bank transfer"
+msgstr "virement bancaire"
+
+msgid "bank transfers"
+msgstr "virements bancaires"
+
+#, python-format
+msgid "%(amount)s from %(from)s to %(to)s on %(date)s"
+msgstr "%(amount)s de %(from)s à %(to)s le %(date)s"
+
+msgid "Allow"
+msgstr "Permettre"
+
+msgid "Warn — a reason is required"
+msgstr "Avertir — une raison est exigée"
+
+msgid "Block"
+msgstr "Bloquer"
+
+msgid "for everyone else"
+msgstr "pour tous les autres"
+
+msgid "for advisers"
+msgstr "pour les conseillers"
+
+msgid "negative-balance policy"
+msgstr "règle de solde négatif"
+
+msgid "negative-balance policies"
+msgstr "règles de solde négatif"
+
+msgid "One to one"
+msgstr "Un à un"
+
+msgid "One to many"
+msgstr "Un à plusieurs"
+
+msgid "Many to one"
+msgstr "Plusieurs à un"
+
+msgid "Find & match"
+msgstr "Trouver et rapprocher"
+
+msgid "Split"
+msgstr "Fractionner"
+
+msgid "Created from the line"
+msgstr "Créée à partir de la ligne"
+
+msgid "made by"
+msgstr "fait par"
+
+msgid "matched by"
+msgstr "rapproché par"
+
+msgid "matched at"
+msgstr "rapproché le"
+
+msgid "unreconciled at"
+msgstr "dérapproché le"
+
+msgid "unreconciled by"
+msgstr "dérapproché par"
+
+msgid "reason for unreconciling"
+msgstr "raison du dérapprochement"
+
+msgid "reconciliation match"
+msgstr "rapprochement"
+
+msgid "reconciliation matches"
+msgstr "rapprochements"
+
+msgid "reconciled statement line"
+msgstr "ligne de relevé rapprochée"
+
+msgid "reconciled statement lines"
+msgstr "lignes de relevé rapprochées"
+
+msgid "journal line ID"
+msgstr "ID de la ligne d’écriture"
+
+msgid "reconciled journal line"
+msgstr "ligne d’écriture rapprochée"
+
+msgid "reconciled journal lines"
+msgstr "lignes d’écriture rapprochées"
+
 msgid "See bank, credit card and cash accounts, their balances and transactions"
 msgstr "Voir les comptes bancaires, de carte de crédit et de caisse, leurs soldes et leurs opérations"
 
@@ -1151,6 +1586,219 @@ msgstr "Ajouter, renommer, archiver, restaurer et supprimer des comptes bancaire
 msgid "Record and void spend money and receive money"
 msgstr "Enregistrer et annuler des dépenses et des encaissements"
 
+msgid "Import bank and credit-card statements, and undo an import"
+msgstr "Importer des relevés bancaires et de carte de crédit, et annuler une importation"
+
+msgid "Create, edit, reorder and delete bank rules"
+msgstr "Créer, modifier, réordonner et supprimer des règles bancaires"
+
+msgid "Record and void transfers between bank, credit card, loan and cash accounts"
+msgstr "Inscrire et annuler des virements entre comptes bancaires, cartes de crédit, prêts et caisses"
+
+msgid "Post a transaction that takes a bank or cash account below zero, with a reason"
+msgstr "Inscrire une opération qui rend un compte bancaire ou une caisse négatif, avec une raison"
+
+msgid "Change banking settings: what happens when a posting would take an account below zero"
+msgstr "Modifier les paramètres Banque : ce qui se passe quand une écriture rendrait un compte négatif"
+
+msgid "Reconcile bank statement lines: match, split, create from a line and unreconcile"
+msgstr "Rapprocher les lignes de relevé bancaire : rapprocher, fractionner, créer à partir d’une ligne et dérapprocher"
+
+msgid "Unreconcile statement lines dated in a locked Bank period"
+msgstr "Dérapprocher des lignes de relevé datées d’une période bancaire verrouillée"
+
+msgid "Use a date as YYYY-MM-DD."
+msgstr "Indiquez une date au format AAAA-MM-JJ."
+
+msgid "Use a whole number."
+msgstr "Utilisez un nombre entier."
+
+#, python-format
+msgid "These statement lines aren't on this account: %s"
+msgstr "Ces lignes de relevé ne sont pas dans ce compte : %s"
+
+msgid "Not a valid ID."
+msgstr "ID non valide."
+
+msgid "Not an amount."
+msgstr "Ce n’est pas un montant."
+
+msgid "That rule doesn't exist."
+msgstr "Cette règle n’existe pas."
+
+msgid "That match doesn't exist."
+msgstr "Ce rapprochement n’existe pas."
+
+msgid "Give the match or the statement line to unreconcile."
+msgstr "Indiquez le rapprochement ou la ligne de relevé à dérapprocher."
+
+#, python-format
+msgid "Choose one of: %s."
+msgstr "Choisissez parmi : %s."
+
+msgid "This line already has a draft coding from another rule: post or revert it."
+msgstr "Cette ligne a déjà une imputation provisoire d’une autre règle : comptabilisez-la ou annulez-la."
+
+msgid "This line is already coded: match it to its transaction or revert the coding."
+msgstr "Cette ligne est déjà imputée : rapprochez-la de son opération ou annulez l’imputation."
+
+msgid "Choose a rule, code the line or choose the account of a transfer."
+msgstr "Choisissez une règle, imputez la ligne ou choisissez le compte d’un virement."
+
+msgid "Create from a rule, a coding or a transfer — one of them."
+msgstr "Créez à partir d’une règle, d’une imputation ou d’un virement — un seul des trois."
+
+msgid "Summary"
+msgstr "Sommaire"
+
+msgid "Statement balance"
+msgstr "Solde du relevé"
+
+msgid "Reconciled ledger balance"
+msgstr "Solde rapproché du grand livre"
+
+#, fuzzy
+#| msgid "reference"
+msgid "Difference"
+msgstr "référence"
+
+msgid "Explained by"
+msgstr "Expliqué par"
+
+#, python-format
+msgid "Unreconciled statement lines (%(count)s)"
+msgstr "Lignes de relevé non rapprochées (%(count)s)"
+
+#, python-format
+msgid "Unpresented ledger items (%(count)s)"
+msgstr "Éléments du grand livre non présentés (%(count)s)"
+
+msgid "Ledger balance"
+msgstr "Solde du grand livre"
+
+msgid "Unreconciled statement lines"
+msgstr "Lignes de relevé non rapprochées"
+
+msgid "Total unreconciled statement lines"
+msgstr "Total des lignes de relevé non rapprochées"
+
+msgid "Unpresented ledger items"
+msgstr "Éléments du grand livre non présentés"
+
+msgid "Total unpresented ledger items"
+msgstr "Total des éléments du grand livre non présentés"
+
+#, python-format
+msgid "%(done)s of %(total)s lines reconciled."
+msgstr "%(done)s lignes sur %(total)s rapprochées."
+
+#, python-format
+msgid "Reconciled since the opening reconciled balance (%(amount)s on %(date)s)."
+msgstr "Rapproché depuis le solde rapproché d’ouverture (%(amount)s le %(date)s)."
+
+msgid "Reconciliation is optional. Unreconciling asks for a reason and is audited; reconciled lines in a locked bank period need the unlock permission."
+msgstr "Le rapprochement est facultatif. Dérapprocher demande une raison et est consigné au journal d’audit; les lignes rapprochées d’une période bancaire verrouillée exigent la permission de déverrouiller."
+
+#, python-format
+msgid "Bank reconciliation — %(account)s"
+msgstr "Rapprochement bancaire — %(account)s"
+
+msgid "Each amount to pay is more than 0.00, with at most 2 decimals."
+msgstr "Chaque montant à payer est supérieur à 0,00, avec au plus 2 décimales."
+
+msgid "That invoice doesn't exist."
+msgstr "Cette facture n’existe pas."
+
+msgid "That bill doesn't exist."
+msgstr "Cette facture fournisseur n’existe pas."
+
+msgid "Paying a bill from the reconcile screen needs bill payments, which aren't available yet. Record the bill payment first, then match its transaction."
+msgstr "Payer une facture fournisseur depuis l’écran de rapprochement exige les paiements de factures fournisseurs, qui ne sont pas encore offerts. Enregistrez d’abord le paiement, puis rapprochez son opération."
+
+msgid "Choose at least one statement line."
+msgstr "Choisissez au moins une ligne de relevé."
+
+msgid "A journal line is named '<journal id>:<line number>'."
+msgstr "Une ligne d’écriture se nomme « <id de l’écriture>:<numéro de ligne> »."
+
+msgid "The same journal line is given twice."
+msgstr "La même ligne d’écriture est indiquée deux fois."
+
+#, python-format
+msgid "Journal line %(ref)s isn't on %(name)s."
+msgstr "La ligne d’écriture %(ref)s n’est pas dans %(name)s."
+
+#, python-format
+msgid "Journal %(number)s isn't posted (or was reversed): it can't be matched."
+msgstr "L’écriture %(number)s n’est pas comptabilisée (ou a été contrepassée) : elle ne peut pas être rapprochée."
+
+#, python-format
+msgid "Journal %(number)s line %(line)d is already matched to a statement line."
+msgstr "La ligne %(line)d de l’écriture %(number)s est déjà rapprochée d’une ligne de relevé."
+
+msgid "The same statement line is given twice."
+msgstr "La même ligne de relevé est indiquée deux fois."
+
+msgid "That statement line doesn't exist."
+msgstr "Cette ligne de relevé n’existe pas."
+
+msgid "Statement lines of one bank account are matched together."
+msgstr "Les lignes de relevé d’un même compte bancaire sont rapprochées ensemble."
+
+#, python-format
+msgid "The statement line of %(date)s (%(amount)s) is ignored: it can't be matched."
+msgstr "La ligne de relevé du %(date)s (%(amount)s) est ignorée : elle ne peut pas être rapprochée."
+
+#, python-format
+msgid "The statement line of %(date)s (%(amount)s) is already reconciled."
+msgstr "La ligne de relevé du %(date)s (%(amount)s) est déjà rapprochée."
+
+msgid "Choose at least one ledger transaction to match."
+msgstr "Choisissez au moins une opération du grand livre à rapprocher."
+
+msgid "Match one statement line to several transactions, or several lines to one transaction — not several to several."
+msgstr "Rapprochez une ligne de relevé de plusieurs opérations, ou plusieurs lignes d’une seule opération — pas plusieurs à plusieurs."
+
+#, python-format
+msgid "The statement lines total %(statement)s and the transactions %(ledger)s: a difference of %(difference)s. Matched amounts must be equal to the cent."
+msgstr "Les lignes de relevé totalisent %(statement)s et les opérations %(ledger)s : un écart de %(difference)s. Les montants rapprochés doivent être égaux au cent près."
+
+msgid "Someone matched one of these lines a moment ago. Refresh and try again."
+msgstr "Quelqu’un vient de rapprocher une de ces lignes. Actualisez et réessayez."
+
+msgid "Say why the lines are unreconciled."
+msgstr "Indiquez pourquoi les lignes sont dérapprochées."
+
+msgid "These lines are already unreconciled."
+msgstr "Ces lignes sont déjà dérapprochées."
+
+#, python-format
+msgid "%(lock)s Unreconciling lines dated %(day)s needs the permission to unreconcile in a locked Bank period."
+msgstr "%(lock)s Dérapprocher des lignes datées du %(day)s exige la permission de dérapprocher dans une période bancaire verrouillée."
+
+msgid "This statement line isn't reconciled."
+msgstr "Cette ligne de relevé n’est pas rapprochée."
+
+#, python-format
+msgid "Reconciliation is turned off for %(name)s. Turn it on in the account's reconciliation settings to match statement lines."
+msgstr "Le rapprochement est désactivé pour %(name)s. Activez-le dans les paramètres de rapprochement du compte pour rapprocher des lignes de relevé."
+
+msgid "The opening reconciled balance is an amount with at most 2 decimals."
+msgstr "Le solde rapproché d’ouverture est un montant d’au plus 2 décimales."
+
+#, python-format
+msgid "The date window is 0 to %(max)d days."
+msgstr "La fenêtre de dates va de 0 à %(max)d jours."
+
+msgid "Give the date of the opening reconciled balance."
+msgstr "Indiquez la date du solde rapproché d’ouverture."
+
+msgid "Choose what the rest of the line matches: a transaction, invoice or bill."
+msgstr "Choisissez ce que le reste de la ligne rapproche : une opération, une facture ou une facture fournisseur."
+
+msgid "Nothing is left to split off: match the line instead."
+msgstr "Il ne reste rien à fractionner : rapprochez plutôt la ligne."
+
 msgid "Date"
 msgstr "Date"
 
@@ -1159,12 +1807,6 @@ msgstr "Écriture"
 
 msgid "Contact"
 msgstr "Contact"
-
-msgid "Description"
-msgstr "Description"
-
-msgid "Reference"
-msgstr "Référence"
 
 msgid "Received"
 msgstr "Reçu"
@@ -1177,6 +1819,128 @@ msgstr "Solde"
 
 msgid "Status"
 msgstr "Statut"
+
+#, python-format
+msgid "Fund %(account)s from %(from)s"
+msgstr "Approvisionner %(account)s depuis %(from)s"
+
+#, python-format
+msgid "Record as owner paid (%(loan)s)"
+msgstr "Inscrire comme payé par le propriétaire (%(loan)s)"
+
+#, python-format
+msgid "Dr %(account)s %(amount)s / Cr %(loan)s %(amount)s"
+msgstr "Dt %(account)s %(amount)s / Ct %(loan)s %(amount)s"
+
+msgid "Add at least one allocation line."
+msgstr "Ajoutez au moins une ligne de ventilation."
+
+#, python-format
+msgid "Line %(line)d: give a fixed amount or a percentage, not both."
+msgstr "Ligne %(line)d : indiquez un montant fixe ou un pourcentage, pas les deux."
+
+#, python-format
+msgid "Line %(line)d: the fixed amount must be more than 0.00."
+msgstr "Ligne %(line)d : le montant fixe doit être supérieur à 0,00."
+
+#, python-format
+msgid "Line %(line)d: the percentage is more than 0 and at most 100."
+msgstr "Ligne %(line)d : le pourcentage doit être supérieur à 0 et d’au plus 100."
+
+#, python-format
+msgid "The percentages total %(total)s %%: they must total 100 %%."
+msgstr "Les pourcentages totalisent %(total)s %% : ils doivent totaliser 100 %%."
+
+#, python-format
+msgid "The fixed amounts (%(fixed)s) are more than the line's amount (%(amount)s)."
+msgstr "Les montants fixes (%(fixed)s) dépassent le montant de la ligne (%(amount)s)."
+
+#, python-format
+msgid "The fixed amounts (%(fixed)s) don't equal the line's amount (%(amount)s)."
+msgstr "Les montants fixes (%(fixed)s) ne correspondent pas au montant de la ligne (%(amount)s)."
+
+msgid "That bank rule doesn't exist."
+msgstr "Cette règle bancaire n’existe pas."
+
+msgid "This rule"
+msgstr "Cette règle"
+
+msgid "A transfer rule needs another bank account than the line's own."
+msgstr "Une règle de virement exige un compte bancaire autre que celui de la ligne."
+
+#, python-format
+msgid "Rules don't change this statement line (%(reason)s)."
+msgstr "Les règles ne modifient pas cette ligne de relevé (%(reason)s)."
+
+msgid "This statement line has no draft coding to post."
+msgstr "Cette ligne de relevé n’a aucune imputation en brouillon à comptabiliser."
+
+msgid "This statement line wasn't coded by a rule."
+msgstr "Cette ligne de relevé n’a pas été imputée par une règle."
+
+msgid "Enter a pattern."
+msgstr "Saisissez un motif."
+
+#, python-format
+msgid "A pattern has at most %(max)d characters."
+msgstr "Un motif compte au plus %(max)d caractères."
+
+#, python-format
+msgid "This pattern isn't valid: %(error)s."
+msgstr "Ce motif n’est pas valide : %(error)s."
+
+msgid "This pattern takes too long to run on some texts (catastrophic backtracking). Simplify it, for example without nested repeats."
+msgstr "Ce motif prend trop de temps à s’exécuter sur certains textes (retour arrière catastrophique). Simplifiez-le, par exemple sans répétitions imbriquées."
+
+msgid "Choose what the condition looks at."
+msgstr "Choisissez le champ que la condition examine."
+
+msgid "Choose how to compare."
+msgstr "Choisissez la façon de comparer."
+
+msgid "This comparison doesn't apply to an amount."
+msgstr "Cette comparaison ne s’applique pas à un montant."
+
+msgid "Enter an amount (0 or more)."
+msgstr "Saisissez un montant (0 ou plus)."
+
+msgid "Enter the upper amount, at least the lower one."
+msgstr "Saisissez le montant supérieur, au moins égal au montant inférieur."
+
+msgid "This comparison applies to amounts only."
+msgstr "Cette comparaison s’applique aux montants seulement."
+
+msgid "Enter the text to look for."
+msgstr "Saisissez le texte à rechercher."
+
+msgid "Add at least one condition."
+msgstr "Ajoutez au moins une condition."
+
+msgid "Give the rule a name."
+msgstr "Donnez un nom à la règle."
+
+msgid "Choose the contact to set."
+msgstr "Choisissez le contact à attribuer."
+
+msgid "Choose the other bank account of the transfer."
+msgstr "Choisissez l’autre compte bancaire du virement."
+
+msgid "A transfer can't go to the account it comes from."
+msgstr "Un virement ne peut pas aller vers le compte dont il provient."
+
+#, python-format
+msgid "%(account)s is archived: choose another account."
+msgstr "%(account)s est archivé : choisissez un autre compte."
+
+#, python-format
+msgid "The tax code %(code)s doesn't apply to this kind of rule."
+msgstr "Le code de taxe %(code)s ne s’applique pas à ce type de règle."
+
+msgid "A rule's type can't change: create a new rule instead."
+msgstr "Le type d’une règle ne peut pas changer : créez plutôt une nouvelle règle."
+
+msgid "The new order must list every rule of this type exactly once."
+msgstr "Le nouvel ordre doit inclure chaque règle de ce type exactement une fois."
 
 msgid "Archived"
 msgstr "Archivée"
@@ -1196,6 +1960,121 @@ msgstr "%(account)s ne peut pas porter un compte de type %(type)s."
 #, python-format
 msgid "%(account)s already has a bank account."
 msgstr "%(account)s a déjà un compte bancaire."
+
+#, python-format
+msgid "Row %(row)s: the date is empty. Fill it in, or remove the row from the file."
+msgstr "Ligne %(row)s : la date est vide. Inscrivez-la ou retirez la ligne du fichier."
+
+#, python-format
+msgid "Row %(row)s: date '%(value)s' doesn't match %(format)s. Choose the date format your bank uses on the Map step, or correct the row."
+msgstr "Ligne %(row)s : la date « %(value)s » ne correspond pas au format %(format)s. Choisissez le format de date de votre banque à l’étape Correspondance, ou corrigez la ligne."
+
+#, python-format
+msgid "Row %(row)s: there's no amount. Map the amount column (or the withdrawal and deposit columns) on the Map step, or remove the row."
+msgstr "Ligne %(row)s : il n’y a aucun montant. Associez la colonne du montant (ou les colonnes des retraits et des dépôts) à l’étape Correspondance, ou retirez la ligne."
+
+#, python-format
+msgid "Row %(row)s: amount '%(value)s' isn't a number. Review the decimal separator on the Map step, or correct the row."
+msgstr "Ligne %(row)s : le montant « %(value)s » n’est pas un nombre. Vérifiez le séparateur décimal à l’étape Correspondance, ou corrigez la ligne."
+
+#, python-format
+msgid "Row %(row)s: amount '%(value)s' is too large. Correct the row."
+msgstr "Ligne %(row)s : le montant « %(value)s » est trop élevé. Corrigez la ligne."
+
+#, python-format
+msgid "Row %(row)s: both the withdrawal (%(debit)s) and the deposit (%(credit)s) columns have an amount. Keep only one of them in the row."
+msgstr "Ligne %(row)s : les colonnes des retraits (%(debit)s) et des dépôts (%(credit)s) ont toutes deux un montant. N’en gardez qu’une dans la ligne."
+
+#, python-format
+msgid "Row %(row)s is already in this account (imported before, or from an overlapping statement). It won't be imported twice."
+msgstr "La ligne %(row)s figure déjà dans ce compte (importée auparavant ou provenant d’un relevé qui chevauche celui-ci). Elle ne sera pas importée deux fois."
+
+msgid "Choose the column that holds the date."
+msgstr "Choisissez la colonne qui contient la date."
+
+msgid "Choose the amount column, or the withdrawal and deposit columns."
+msgstr "Choisissez la colonne du montant, ou les colonnes des retraits et des dépôts."
+
+msgid "With separate withdrawal and deposit columns, choose both columns (or switch to a single amount column)."
+msgstr "Avec des colonnes distinctes pour les retraits et les dépôts, choisissez les deux colonnes (ou passez à une seule colonne de montant)."
+
+#, python-format
+msgid "“%(format)s” isn't a date format Numo9 knows. Choose one from the list."
+msgstr "« %(format)s » n’est pas un format de date connu de Numo9. Choisissez-en un dans la liste."
+
+#, python-format
+msgid "The column mapping can't be used (%(reason)s). Review the columns on the Map step."
+msgstr "La correspondance des colonnes est inutilisable (%(reason)s). Vérifiez les colonnes à l’étape Correspondance."
+
+#, python-format
+msgid "%(name)s has no statement lines. Download the statement again for a period with transactions."
+msgstr "%(name)s ne contient aucune ligne de relevé. Téléchargez de nouveau le relevé pour une période qui comporte des opérations."
+
+#, python-format
+msgid "%(name)s isn't a statement file Numo9 can read. Download the statement from your bank as CSV, Excel (.xlsx), OFX, QFX or QBO and try again."
+msgstr "%(name)s n’est pas un fichier de relevé que Numo9 peut lire. Téléchargez le relevé de votre banque en format CSV, Excel (.xlsx), OFX, QFX ou QBO, puis réessayez."
+
+#, python-format
+msgid "%(name)s is an old Excel (.xls) file. Open it in Excel and save it as .xlsx or .csv, or download the statement as CSV, then try again."
+msgstr "%(name)s est un ancien fichier Excel (.xls). Ouvrez-le dans Excel et enregistrez-le en .xlsx ou en .csv, ou téléchargez le relevé en CSV, puis réessayez."
+
+#, python-format
+msgid "%(name)s can't be opened: it may be damaged or password-protected. Download it again."
+msgstr "Impossible d’ouvrir %(name)s : il est peut-être endommagé ou protégé par un mot de passe. Téléchargez-le de nouveau."
+
+#, python-format
+msgid "%(name)s is malformed near row %(row)s (%(reason)s). Download the statement again."
+msgstr "%(name)s est mal formé près de la ligne %(row)s (%(reason)s). Téléchargez de nouveau le relevé."
+
+#, python-format
+msgid "%(name)s is larger than %(max)s MB. Download a shorter period and try again."
+msgstr "%(name)s dépasse %(max)s Mo. Téléchargez une période plus courte, puis réessayez."
+
+#, python-format
+msgid "%(name)s has more than %(max)s lines. Download a shorter period and try again."
+msgstr "%(name)s compte plus de %(max)s lignes. Téléchargez une période plus courte, puis réessayez."
+
+#, python-format
+msgid "%(name)s has more than %(max)s columns. Verify that it is a bank statement."
+msgstr "%(name)s compte plus de %(max)s colonnes. Vérifiez qu’il s’agit bien d’un relevé bancaire."
+
+#, python-format
+msgid "%(name)s has no bank or credit-card statement in it. Download the account's statement (not an investment or tax file) and try again."
+msgstr "%(name)s ne contient aucun relevé bancaire ni de carte de crédit. Téléchargez le relevé du compte (et non un fichier de placements ou d’impôt), puis réessayez."
+
+#, python-format
+msgid "The file holds %(count)s accounts; only account %(account)s is imported. Download one file per account to import the others."
+msgstr "Le fichier contient %(count)s comptes; seul le compte %(account)s est importé. Téléchargez un fichier par compte pour importer les autres."
+
+#, python-format
+msgid "Some lines can't be read (%(count)s). Fix them in the file or on the Map step, or turn on “Skip errors and import valid lines”."
+msgstr "Certaines lignes sont illisibles (%(count)s). Corrigez-les dans le fichier ou à l’étape Correspondance, ou activez « Ignorer les erreurs et importer les lignes valides »."
+
+#, python-format
+msgid "%(name)s was already imported (or is being imported). Upload the file again to re-import it."
+msgstr "%(name)s a déjà été importé (ou est en cours d’importation). Téléversez de nouveau le fichier pour le réimporter."
+
+#, python-format
+msgid "The file of this import (%(name)s) is no longer available. Upload it again."
+msgstr "Le fichier de cette importation (%(name)s) n’est plus disponible. Téléversez-le de nouveau."
+
+#, python-format
+msgid "This import can't be undone: %(count)s of its lines are already coded or matched. Undo the coding or matching of those lines first, then undo the import."
+msgstr "Impossible d’annuler cette importation : %(count)s de ses lignes sont déjà codées ou rapprochées. Annulez d’abord le codage ou le rapprochement de ces lignes, puis annulez l’importation."
+
+#, python-format
+msgid "%(name)s isn't an import that can be undone: it was never committed or is already undone."
+msgstr "%(name)s n’est pas une importation qu’on peut annuler : elle n’a jamais été confirmée ou elle est déjà annulée."
+
+msgid "Credit union (generic)"
+msgstr "Caisse populaire / coopérative de crédit (générique)"
+
+msgid "Generic (date, description, amount)"
+msgstr "Générique (date, description, montant)"
+
+#, python-format
+msgid "%(account)s (custom)"
+msgstr "%(account)s (personnalisée)"
 
 #, python-format
 msgid "Amounts have at most 2 decimals: %(amount)s."
@@ -1237,9 +2116,44 @@ msgstr "L'organisation n'a pas de compte %(role)s : ajoutez-le au plan comptable
 msgid "The total must be more than 0.00."
 msgstr "Le total doit être supérieur à 0,00."
 
+msgid "Only a draft transaction can be posted."
+msgstr "Seule une opération en brouillon peut être comptabilisée."
+
 #, python-format
 msgid "Void: %(label)s"
 msgstr "Annulation : %(label)s"
+
+msgid "Fund petty cash"
+msgstr "Alimenter la petite caisse"
+
+msgid "Pay credit card"
+msgstr "Payer la carte de crédit"
+
+msgid "The amount to transfer must be more than 0.00."
+msgstr "Le montant à virer doit être supérieur à 0,00."
+
+msgid "Choose the account the money leaves and the account it goes to."
+msgstr "Choisissez le compte d'où part l'argent et le compte où il arrive."
+
+msgid "Choose two different accounts: money can't be transferred to the same account."
+msgstr "Choisissez deux comptes différents : on ne peut pas virer de l'argent vers le même compte."
+
+#, python-format
+msgid "%(from)s is in %(from_currency)s and %(to)s in %(to_currency)s: transfers between currencies arrive with multi-currency (R-02). For now, record them as a spend from one account and a receipt into the other."
+msgstr "%(from)s est en %(from_currency)s et %(to)s en %(to_currency)s : les virements entre devises arriveront avec la multidevise (R-02). Pour l'instant, inscrivez une dépense dans un compte et un encaissement dans l'autre."
+
+#, python-format
+msgid "Transfer from %(from)s to %(to)s"
+msgstr "Virement de %(from)s vers %(to)s"
+
+msgid "Both accounts must belong to the organisation."
+msgstr "Les deux comptes doivent appartenir à l'organisation."
+
+msgid "This transfer is already voided."
+msgstr "Ce virement est déjà annulé."
+
+msgid "That transfer doesn't exist."
+msgstr "Ce virement n'existe pas."
 
 msgid "Stripe event"
 msgstr "Événement Stripe"
@@ -1270,9 +2184,6 @@ msgstr "dernière erreur"
 
 msgid "Stripe events"
 msgstr "Événements Stripe"
-
-msgid "Draft"
-msgstr "Brouillon"
 
 msgid "Due"
 msgstr "À payer"
@@ -1978,9 +2889,6 @@ msgstr ""
 msgid "This row doesn't belong to the contact."
 msgstr ""
 
-msgid "Use a whole number."
-msgstr "Utilisez un nombre entier."
-
 msgid "Unknown role."
 msgstr ""
 
@@ -2468,9 +3376,6 @@ msgstr ""
 msgid "Choose a contact of this organisation."
 msgstr "Choisissez un rôle utilisé dans cette organisation."
 
-msgid "type"
-msgstr "type"
-
 msgid "attention"
 msgstr "à l’attention de"
 
@@ -2782,12 +3687,6 @@ msgstr "montant dû"
 msgid "sent to"
 msgstr "envoyé à"
 
-msgid "file"
-msgstr "fichier"
-
-msgid "file name"
-msgstr ""
-
 msgid "email messages"
 msgstr "courriels"
 
@@ -2811,9 +3710,6 @@ msgstr "date du relevé"
 
 msgid "their balance"
 msgstr "leur solde"
-
-msgid "source"
-msgstr ""
 
 msgid "column mapping"
 msgstr "correspondance des colonnes"
@@ -2948,9 +3844,6 @@ msgstr "Lignes de relevé du fournisseur"
 
 msgid "Invoice number"
 msgstr "Numéro de facture"
-
-msgid "Amount"
-msgstr "Montant"
 
 msgid "Debit"
 msgstr "Débit"
@@ -3479,9 +4372,6 @@ msgstr ""
 msgid "demo templates"
 msgstr ""
 
-msgid "to"
-msgstr "à"
-
 msgid "HTML"
 msgstr "HTML"
 
@@ -3583,6 +4473,10 @@ msgstr "Le contact"
 
 msgid "The schedule has no more dates."
 msgstr "Le calendrier n’a plus de dates."
+
+#, python-format
+msgid "%(date)s isn't one of the schedule's dates."
+msgstr "Le %(date)s n’est pas l’une des dates du calendrier."
 
 msgid "Prepared with Numo9"
 msgstr "Préparé avec Numo9"
@@ -4789,12 +5683,6 @@ msgstr ""
 msgid "headers fingerprint"
 msgstr ""
 
-msgid "times used"
-msgstr ""
-
-msgid "last used"
-msgstr ""
-
 msgid "saved import mapping"
 msgstr ""
 
@@ -4835,9 +5723,6 @@ msgstr "lignes"
 msgid "[[row number, [cell, …]], …]"
 msgstr ""
 
-msgid "mapping"
-msgstr "correspondance"
-
 msgid "options"
 msgstr ""
 
@@ -4846,9 +5731,6 @@ msgstr "totaux"
 
 msgid "imported at"
 msgstr ""
-
-msgid "import"
-msgstr "importation"
 
 msgid "imports"
 msgstr ""
@@ -5054,9 +5936,6 @@ msgstr ""
 
 msgid "Not found."
 msgstr ""
-
-msgid "Unknown status."
-msgstr "Statut inconnu."
 
 msgid "Use accounting or tax."
 msgstr "Utilisez accounting (comptable) ou tax (fiscal)."
@@ -5720,11 +6599,6 @@ msgid "end date"
 msgstr "Date d’échéance"
 
 #, fuzzy
-#| msgid "live mode"
-msgid "mode"
-msgstr "mode réel"
-
-#, fuzzy
 #| msgid "next try at"
 msgid "next run"
 msgstr "prochain essai le"
@@ -5794,9 +6668,6 @@ msgstr ""
 msgid "period closes"
 msgstr ""
 
-msgid "Undone"
-msgstr ""
-
 msgid "search"
 msgstr ""
 
@@ -5813,9 +6684,6 @@ msgid "lines done"
 msgstr ""
 
 msgid "undone by"
-msgstr ""
-
-msgid "undone at"
 msgstr ""
 
 msgid "reason for undoing"
@@ -6030,12 +6898,16 @@ msgid "depreciation"
 msgstr "amortissement"
 
 #, python-format
-msgid "%(shortfalls)s. A journal can't take a bank or cash account below zero — record the money coming in first, or ask your adviser."
-msgstr "%(shortfalls)s. Une écriture ne peut pas rendre un compte bancaire ou de caisse négatif — enregistrez d'abord l'argent reçu, ou demandez à votre conseiller."
+msgid "%(shortfalls)s. This organisation's negative-balance policy blocks it for advisers too — change it in Banking settings, or record the money coming in first."
+msgstr "%(shortfalls)s. La règle de solde négatif de cette organisation le bloque aussi pour les conseillers — modifiez-la dans les paramètres Banque, ou inscrivez d'abord l'argent qui entre."
 
 #, python-format
-msgid "%(shortfalls)s. As an adviser you may post it anyway: give the reason (at least %(min)d characters)."
-msgstr "%(shortfalls)s. En tant que conseiller, vous pouvez la passer quand même : indiquez la raison (au moins %(min)d caractères)."
+msgid "%(shortfalls)s. A posting can't take this bank or cash account below zero — record the money coming in first (for example a transfer), or ask your adviser (or someone allowed to approve negative balances) to post it."
+msgstr "%(shortfalls)s. Une écriture ne peut pas rendre ce compte bancaire ou cette caisse négatif — inscrivez d'abord l'argent qui entre (par exemple un virement), ou demandez à votre conseiller (ou à une personne autorisée à approuver les soldes négatifs) de l'inscrire."
+
+#, python-format
+msgid "%(shortfalls)s. You may post it anyway: give the reason (at least %(min)d characters)."
+msgstr "%(shortfalls)s. Vous pouvez l'inscrire quand même : indiquez la raison (au moins %(min)d caractères)."
 
 #, python-format
 msgid "The automatic reversal (%(reverse)s) must be dated after the journal (%(date)s)."
@@ -6658,9 +7530,6 @@ msgstr "domaines d’envoi"
 msgid "host"
 msgstr "hôte"
 
-msgid "value"
-msgstr "valeur"
-
 msgid "found in DNS"
 msgstr "trouvé dans le DNS"
 
@@ -7004,9 +7873,6 @@ msgstr ""
 
 msgid "receiving more than the tolerance"
 msgstr ""
-
-msgid "Block"
-msgstr "Bloquer"
 
 msgid "Warn: allowed once confirmed. Block: refused (E-01-T04)."
 msgstr ""
@@ -7730,6 +8596,9 @@ msgstr "c’est un solde d’ouverture de la conversion — corrigez-le au moyen
 msgid "remove its payments first."
 msgstr ""
 
+msgid "supplier credits are applied to it."
+msgstr "des crédits fournisseurs y sont appliqués."
+
 msgid "reverse the holdback release first."
 msgstr ""
 
@@ -8070,8 +8939,11 @@ msgstr ""
 msgid "amount paid"
 msgstr "montant dû"
 
-msgid "opening balance"
-msgstr "solde d’ouverture"
+msgid "supplier credits applied"
+msgstr "crédits fournisseurs appliqués"
+
+msgid "Supplier credits applied to the bill (E-03-T06): they reduce what is owed."
+msgstr "Crédits fournisseurs appliqués à la facture fournisseur (E-03-T06) : ils réduisent le montant dû."
 
 msgid "A bill still unpaid at the conversion date, entered with the conversion balances: it posts nothing itself (the opening journal carries Accounts payable)."
 msgstr "Une facture fournisseur encore impayée à la date de conversion, saisie avec les soldes de conversion : elle ne comptabilise rien elle-même (l’écriture d’ouverture porte les comptes fournisseurs)."
@@ -8098,9 +8970,6 @@ msgstr "factures fournisseurs"
 #| msgid "Declined"
 msgid "bill lines"
 msgstr "Refusée"
-
-msgid "order"
-msgstr ""
 
 #, fuzzy
 #| msgid "Before tax"
@@ -8185,6 +9054,12 @@ msgstr "Créer des organisations clientes"
 #| msgid "Create client organisations"
 msgid "supplier credit applications"
 msgstr "Créer des organisations clientes"
+
+msgid "supplier credit refund"
+msgstr "remboursement de crédit fournisseur"
+
+msgid "supplier credit refunds"
+msgstr "remboursements de crédits fournisseurs"
 
 msgid "Approve"
 msgstr ""
@@ -8369,9 +9244,6 @@ msgstr "numérotation des chèques"
 msgid "cheque number"
 msgstr "numéro de chèque"
 
-msgid "payee"
-msgstr "bénéficiaire"
-
 msgid "pay to the order of"
 msgstr "payez à l’ordre de"
 
@@ -8537,6 +9409,15 @@ msgstr "%(journal)s a le statut « %(status)s » : seuls les brouillons peuvent 
 msgid "Say why the receipt is reversed."
 msgstr "Indiquez pourquoi la réception est contrepassée."
 
+msgid "There's no recurring bill with this id in this organisation."
+msgstr "Il n’y a aucune facture fournisseur récurrente avec cet identifiant dans cette organisation."
+
+msgid "You can't approve bills, so a recurring bill you set up can only save drafts."
+msgstr "Vous ne pouvez pas approuver de factures fournisseurs : une facture fournisseur récurrente que vous configurez ne peut enregistrer que des brouillons."
+
+msgid "Someone else saved this recurring bill: reload it to see their changes."
+msgstr "Quelqu’un d’autre a enregistré cette facture fournisseur récurrente : rechargez-la pour voir ses modifications."
+
 #, python-format
 msgid "%(names)s isn't a placeholder: use %(known)s."
 msgstr "%(names)s n’est pas un espace réservé : utilisez %(known)s."
@@ -8595,6 +9476,72 @@ msgstr "Le total doit être supérieur à 0,00."
 #| msgid "Invite users to the organisation"
 msgid "Supplier credit %(reference)s — %(contact)s"
 msgstr "Inviter des utilisateurs dans l’organisation"
+
+msgid "Only an approved supplier credit with an amount left can be used."
+msgstr "Seul un crédit fournisseur approuvé ayant un montant restant peut être utilisé."
+
+msgid "Choose at least one bill to apply the credit to."
+msgstr "Choisissez au moins une facture fournisseur à laquelle appliquer le crédit."
+
+msgid "Each amount applied is more than zero."
+msgstr "Chaque montant appliqué est supérieur à zéro."
+
+msgid "Each bill appears once in the plan."
+msgstr "Chaque facture fournisseur figure une seule fois dans le plan."
+
+#, python-format
+msgid "That applies %(total)s, but the credit has only %(left)s left."
+msgstr "Cela applique %(total)s, mais il ne reste que %(left)s au crédit."
+
+#, python-format
+msgid "%(bill)s is another supplier's bill."
+msgstr "%(bill)s est la facture d’un autre fournisseur."
+
+#, python-format
+msgid "%(bill)s isn't an approved bill awaiting payment."
+msgstr "%(bill)s n’est pas une facture fournisseur approuvée en attente de paiement."
+
+#, python-format
+msgid "%(bill)s has %(owed)s open: %(amount)s is more than it is owed."
+msgstr "%(bill)s a %(owed)s d’ouvert : %(amount)s dépasse le montant dû."
+
+#, python-format
+msgid "A credit can't be applied before its own date (%(date)s)."
+msgstr "Un crédit ne peut pas être appliqué avant sa propre date (%(date)s)."
+
+msgid "The organisation has no accounts payable account: add it to the chart."
+msgstr "L’organisation n’a aucun compte de comptes fournisseurs : ajoutez-le au plan comptable."
+
+#, python-format
+msgid "Refund between 0.01 and %(left)s: what the credit has left."
+msgstr ""
+
+#, python-format
+msgid "A credit can't be refunded before its own date (%(date)s)."
+msgstr "Un crédit ne peut pas être remboursé avant sa propre date (%(date)s)."
+
+#, python-format
+msgid "Refund from %(contact)s"
+msgstr "Remboursement de %(contact)s"
+
+msgid "There's no supplier credit with this id in this organisation."
+msgstr "Il n’y a aucun crédit fournisseur avec cet identifiant dans cette organisation."
+
+msgid "Choose one of this supplier's bills."
+msgstr "Choisissez une des factures de ce fournisseur."
+
+msgid "Only a draft supplier credit can be edited."
+msgstr "Seul un crédit fournisseur en brouillon peut être modifié."
+
+msgid "Someone else saved this supplier credit: reload it to see their changes."
+msgstr "Quelqu’un d’autre a enregistré ce crédit fournisseur : rechargez-le pour voir ses modifications."
+
+msgid "Only a draft supplier credit can be deleted."
+msgstr "Seul un crédit fournisseur en brouillon peut être supprimé."
+
+#, python-format
+msgid "There's no bill with the id %(id)s."
+msgstr "Il n’y a aucune facture fournisseur avec l’identifiant %(id)s."
 
 msgid "Cheques"
 msgstr "Chèques"
@@ -8917,6 +9864,32 @@ msgstr "Employés, congés et dossiers RH."
 msgid "Their own pay stubs, leave and expense claims (self-service)."
 msgstr "Ses propres talons de paie, congés et notes de frais (libre-service)."
 
+#, python-format
+msgid "due %(date)s"
+msgstr "échéance %(date)s"
+
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s jours"
+
+#, python-format
+msgid "Total %(contact)s"
+msgstr "Total %(contact)s"
+
+#, python-format
+msgid "Over %(days)s days"
+msgstr "Plus de %(days)s jours"
+
+#, python-format
+msgid "%(low)s–%(high)s days"
+msgstr "%(low)s à %(high)s jours"
+
+msgid "Aging buckets are whole days, increasing, e.g. 30, 60, 90."
+msgstr "Les tranches d’âge sont des jours entiers croissants, p. ex. 30, 60, 90."
+
+msgid "Age by due date or invoice date."
+msgstr "Classez par date d’échéance ou par date de facture."
+
 msgid "There's no such report."
 msgstr ""
 
@@ -9061,6 +10034,11 @@ msgstr ""
 msgid "favourite reports"
 msgstr "Rapports"
 
+#, fuzzy
+#| msgid "first payment"
+msgid "Overpayment"
+msgstr "premier paiement"
+
 msgid "Run reports and drill down to their lines"
 msgstr ""
 
@@ -9150,6 +10128,13 @@ msgstr "Solde d’ouverture"
 msgid "Income before income taxes"
 msgstr ""
 
+msgid "Overdrawn bank and cash accounts are presented as current liabilities (ASPE 1510)."
+msgstr "Les comptes bancaires et les caisses à découvert sont présentés dans les passifs à court terme (NCECF 1510)."
+
+#, python-format
+msgid "Bank overdraft — %(name)s"
+msgstr "Découvert bancaire — %(name)s"
+
 #, fuzzy, python-format
 #| msgid "Amount due (%(currency)s)"
 msgid "Total %(group)s"
@@ -9235,6 +10220,9 @@ msgstr "Il n’y a pas de facture avec cet identifiant dans cette organisation."
 msgid "This invoice is within the customer's credit limit."
 msgstr "Approuver les ventes au-delà de la limite de crédit d'un client"
 
+msgid "There's no such revision of this invoice."
+msgstr "Cette révision de la facture n’existe pas."
+
 msgid "This invoice link isn't valid any more."
 msgstr ""
 
@@ -9285,6 +10273,60 @@ msgstr "Le total doit être supérieur à 0,00."
 #| msgid "Invite users to the organisation"
 msgid "Credit note %(number)s — %(contact)s"
 msgstr "Inviter des utilisateurs dans l’organisation"
+
+#, python-format
+msgid "%(note)s has nothing left to use: only an approved credit note with an amount left can be applied or refunded."
+msgstr "Il ne reste rien à utiliser sur %(note)s : seule une note de crédit approuvée ayant un montant restant peut être appliquée ou remboursée."
+
+#, python-format
+msgid "Refund between 0.01 and %(left)s: what %(note)s has left."
+msgstr "Remboursez entre 0,01 et %(left)s : ce qui reste sur %(note)s."
+
+#, python-format
+msgid "A refund can't be dated before its credit note (%(date)s)."
+msgstr "Un remboursement ne peut pas être daté avant sa note de crédit (%(date)s)."
+
+#, python-format
+msgid "Refund of credit note %(number)s to %(contact)s"
+msgstr "Remboursement de la note de crédit %(number)s à %(contact)s"
+
+#, python-format
+msgid "Credit note %(number)s"
+msgstr "Note de crédit %(number)s"
+
+#, python-format
+msgid "That applies %(total)s, but %(note)s has only %(left)s left."
+msgstr "Cela applique %(total)s, mais il ne reste que %(left)s sur %(note)s."
+
+#, python-format
+msgid "A credit note can't be applied before its date (%(date)s)."
+msgstr "Une note de crédit ne peut pas être appliquée avant sa date (%(date)s)."
+
+#, python-format
+msgid "%(note)s can be applied only to an open invoice of the same customer, in the same currency: %(invoice)s isn't one."
+msgstr "%(note)s ne peut être appliquée qu’à une facture ouverte du même client, dans la même devise : %(invoice)s n’en est pas une."
+
+msgid "Only an approved invoice that isn't void can be credited."
+msgstr "Seule une facture approuvée qui n’est pas annulée peut être créditée."
+
+msgid "There's no credit note with this id in this organisation."
+msgstr "Il n’y a aucune note de crédit avec cet identifiant dans cette organisation."
+
+msgid "Choose one of this customer's invoices."
+msgstr "Choisissez une des factures de ce client."
+
+msgid "Only a draft credit note can be edited: apply or refund an approved one."
+msgstr "Seule une note de crédit en brouillon peut être modifiée : appliquez ou remboursez une note approuvée."
+
+msgid "Someone else saved this credit note: reload it to see their changes."
+msgstr "Quelqu’un d’autre a enregistré cette note de crédit : rechargez-la pour voir ses modifications."
+
+msgid "Only a draft credit note can be deleted."
+msgstr "Seule une note de crédit en brouillon peut être supprimée."
+
+#, python-format
+msgid "There's no invoice with the id %(id)s."
+msgstr "Il n’y a aucune facture avec l’identifiant %(id)s."
 
 msgid "Payment received"
 msgstr "Paiement reçu"
@@ -9498,6 +10540,17 @@ msgstr "Créer des organisations clientes"
 #| msgid "Create client organisations"
 msgid "credit applications"
 msgstr "Créer des organisations clientes"
+
+#, fuzzy
+#| msgid "ended"
+msgid "refunded by"
+msgstr "terminée"
+
+msgid "credit note refund"
+msgstr "remboursement de note de crédit"
+
+msgid "credit note refunds"
+msgstr "remboursements de notes de crédit"
 
 msgid "Viewed"
 msgstr "Consultée"
@@ -9748,10 +10801,8 @@ msgstr "décision prise par"
 msgid "payment received"
 msgstr "Reçu"
 
-#, fuzzy
-#| msgid "first payment"
-msgid "Overpayment"
-msgstr "premier paiement"
+msgid "Revised invoice"
+msgstr "Facture révisée"
 
 #, fuzzy
 #| msgid "arguments"
@@ -9782,11 +10833,6 @@ msgstr "mode de paiement"
 #| msgid "Create client organisations"
 msgid "payment allocations"
 msgstr "Créer des organisations clientes"
-
-#, fuzzy
-#| msgid "ended"
-msgid "refunded by"
-msgstr "terminée"
 
 #, fuzzy
 #| msgid "supplier"
@@ -9849,6 +10895,44 @@ msgstr "frais de retard facturés"
 msgid "late fee charges"
 msgstr "frais de retard facturés"
 
+msgid "This allocation was already removed."
+msgstr "Cette imputation a déjà été retirée."
+
+#, python-format
+msgid "This payment is reconciled with the %(account)s statement line of %(date)s (%(amount)s, %(description)s) — reconciliation %(reconciliation)s. Unreconcile it first, then delete the payment."
+msgstr "Ce paiement est rapproché de la ligne de relevé de %(account)s du %(date)s (%(amount)s, %(description)s) — rapprochement %(reconciliation)s. Dérapprochez-le d’abord, puis supprimez le paiement."
+
+msgid "Say why the payment is deleted."
+msgstr "Indiquez pourquoi le paiement est supprimé."
+
+msgid "This payment is already void."
+msgstr "Ce paiement est déjà annulé."
+
+msgid "The credit this payment left was used (applied to an invoice or refunded): remove that first."
+msgstr "Le crédit laissé par ce paiement a été utilisé (appliqué à une facture ou remboursé) : retirez d’abord cette utilisation."
+
+#, python-format
+msgid "Deleted payment: %(reason)s"
+msgstr "Paiement supprimé : %(reason)s"
+
+msgid "There's no payment with this id in this organisation."
+msgstr "Il n’y a aucun paiement avec cet identifiant dans cette organisation."
+
+msgid "There's no customer credit with this id in this organisation."
+msgstr "Il n’y a aucun crédit client avec cet identifiant dans cette organisation."
+
+msgid "Choose one of your customers."
+msgstr "Choisissez un de vos clients."
+
+msgid "Choose one of your active bank accounts."
+msgstr "Choisissez un de vos comptes bancaires actifs."
+
+msgid "This payment has no allocation with that id."
+msgstr "Ce paiement n’a aucune imputation avec cet identifiant."
+
+msgid "Choose a customer."
+msgstr "Choisissez un client."
+
 msgid "Net 30"
 msgstr ""
 
@@ -9895,6 +10979,15 @@ msgstr "Voir les soumissions et leur PDF"
 
 msgid "Create, edit and send quotes, and turn accepted quotes into invoices"
 msgstr "Créer, modifier et envoyer des soumissions, et convertir les soumissions acceptées en factures"
+
+msgid "See payments received and customer credits"
+msgstr "Voir les paiements reçus et les crédits clients"
+
+msgid "Record customer payments, allocate them and apply customer credits to invoices"
+msgstr "Enregistrer les paiements des clients, les imputer et appliquer les crédits clients aux factures"
+
+msgid "Delete payments received and refund customer credits"
+msgstr "Supprimer des paiements reçus et rembourser des crédits clients"
 
 #, fuzzy, python-format
 #| msgid "This override request is already %(status)s."
@@ -9999,6 +11092,13 @@ msgstr "Cette soumission ne peut plus être refusée."
 msgid "The organisation has no accounts receivable account: add it to the chart."
 msgstr "L'organisation n'a pas de compte %(role)s : ajoutez-le au plan comptable."
 
+#, python-format
+msgid "Invoice %(number)s"
+msgstr "Facture %(number)s"
+
+msgid "Customer credit"
+msgstr "Crédit client"
+
 #, fuzzy
 #| msgid "The total must be more than 0.00."
 msgid "A payment received is more than zero."
@@ -10008,10 +11108,6 @@ msgstr "Le total doit être supérieur à 0,00."
 #| msgid "Amount due (%(currency)s)"
 msgid "Payment from %(contact)s"
 msgstr "Montant dû (%(currency)s)"
-
-#, python-format
-msgid "Refund between 0.01 and %(left)s: what the credit has left."
-msgstr ""
 
 #, fuzzy, python-format
 #| msgid "Amount due (%(currency)s)"
@@ -10029,10 +11125,6 @@ msgstr "Vous ne pouvez pas approuver ni envoyer de factures : une facture récur
 
 msgid "Someone else saved this recurring invoice: reload it to see their changes."
 msgstr "Une autre personne a enregistré cette facture récurrente : rechargez-la pour voir ses modifications."
-
-#, python-format
-msgid "%(date)s isn't one of the schedule's dates."
-msgstr "Le %(date)s n’est pas l’une des dates du calendrier."
 
 #, python-format
 msgid "The service starts on %(date)s: nothing to bill for this period."
@@ -10059,10 +11151,6 @@ msgid "Every line with an amount needs an account before the revision is saved."
 msgstr ""
 
 msgid "An invoice's total stays above zero: credit the customer with a credit note."
-msgstr ""
-
-#, python-format
-msgid "%(paid)s is already paid on this invoice: a revision can't bring its total below that."
 msgstr ""
 
 msgid "The invoice has no posted journal."
@@ -10110,6 +11198,15 @@ msgstr "Ajoutez au moins une ligne."
 #| msgid "%(name)s isn't a supplier."
 msgid "%(field)s is not a number."
 msgstr "%(name)s n’est pas un fournisseur."
+
+msgid "Send the version as If-Match: \"v<version>\"."
+msgstr "Envoyez la version comme If-Match : « v<version> »."
+
+msgid "Send the version you opened (If-Match header or version): someone may have saved since."
+msgstr "Envoyez la version que vous avez ouverte (en-tête If-Match ou version) : quelqu’un a peut-être enregistré depuis."
+
+msgid "The revision can't be saved: correct the fields shown."
+msgstr "La révision ne peut pas être enregistrée : corrigez les champs indiqués."
 
 #, fuzzy
 #| msgid "Credit note"
@@ -11188,11 +12285,6 @@ msgid "Tax report"
 msgstr "Rapports"
 
 #, fuzzy
-#| msgid "reference"
-msgid "Difference"
-msgstr "référence"
-
-#, fuzzy
 #| msgid "CRA approval reference"
 msgid "Total difference"
 msgstr "Référence d’approbation de l’ARC"
@@ -11481,9 +12573,6 @@ msgid "Organisation invites a user"
 msgstr ""
 
 msgid "Organisation invites its accountant"
-msgstr ""
-
-msgid "Pending"
 msgstr ""
 
 msgid "Revoked"
@@ -11830,686 +12919,121 @@ msgstr "Solde"
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
 
+#, python-format
+#~ msgid "%(shortfalls)s. A journal can't take a bank or cash account below zero — record the money coming in first, or ask your adviser."
+#~ msgstr "%(shortfalls)s. Une écriture ne peut pas rendre un compte bancaire ou de caisse négatif — enregistrez d'abord l'argent reçu, ou demandez à votre conseiller."
+
+#, python-format
+#~ msgid "%(shortfalls)s. As an adviser you may post it anyway: give the reason (at least %(min)d characters)."
+#~ msgstr "%(shortfalls)s. En tant que conseiller, vous pouvez la passer quand même : indiquez la raison (au moins %(min)d caractères)."
+
 #~ msgid "Letters, digits, dots, hyphens and underscores, e.g. billing."
 #~ msgstr "Lettres, chiffres, points, traits d’union et traits de soulignement, p. ex. facturation."
 
-#, python-format
-msgid "Row %(row)s: the date is empty. Fill it in, or remove the row from the file."
-msgstr "Ligne %(row)s : la date est vide. Inscrivez-la ou retirez la ligne du fichier."
+#~ msgid "Cash flow statement"
+#~ msgstr "État des flux de trésorerie"
 
-#, python-format
-msgid "Row %(row)s: date '%(value)s' doesn't match %(format)s. Choose the date format your bank uses on the Map step, or correct the row."
-msgstr "Ligne %(row)s : la date « %(value)s » ne correspond pas au format %(format)s. Choisissez le format de date de votre banque à l’étape Correspondance, ou corrigez la ligne."
+#~ msgid "Where cash came from and went for a period: operating (indirect method), investing and financing activities."
+#~ msgstr "D'où vient la trésorerie et où elle est allée pendant une période : activités d'exploitation (méthode indirecte), d'investissement et de financement."
 
-#, python-format
-msgid "Row %(row)s: there's no amount. Map the amount column (or the withdrawal and deposit columns) on the Map step, or remove the row."
-msgstr "Ligne %(row)s : il n’y a aucun montant. Associez la colonne du montant (ou les colonnes des retraits et des dépôts) à l’étape Correspondance, ou retirez la ligne."
+#~ msgid "Cash flow statement (direct method)"
+#~ msgstr "État des flux de trésorerie (méthode directe)"
 
-#, python-format
-msgid "Row %(row)s: amount '%(value)s' is too large. Correct the row."
-msgstr "Ligne %(row)s : le montant « %(value)s » est trop élevé. Corrigez la ligne."
+#~ msgid "Cash received and paid for a period by what it was for: customers, suppliers, payroll, taxes, investing and financing."
+#~ msgstr "Encaissements et décaissements d'une période selon leur objet : clients, fournisseurs, paie, taxes, investissement et financement."
 
-#, python-format
-msgid "Row %(row)s: both the withdrawal (%(debit)s) and the deposit (%(credit)s) columns have an amount. Keep only one of them in the row."
-msgstr "Ligne %(row)s : les colonnes des retraits (%(debit)s) et des dépôts (%(credit)s) ont toutes deux un montant. N’en gardez qu’une dans la ligne."
+#~ msgid "statement of cash flows"
+#~ msgstr "tableau des flux de trésorerie"
 
-msgid "Choose the column that holds the date."
-msgstr "Choisissez la colonne qui contient la date."
+#~ msgid "indirect method"
+#~ msgstr "méthode indirecte"
 
-msgid "Choose the amount column, or the withdrawal and deposit columns."
-msgstr "Choisissez la colonne du montant, ou les colonnes des retraits et des dépôts."
+#~ msgid "Receipts from customers"
+#~ msgstr "Encaissements des clients"
 
-msgid "With separate withdrawal and deposit columns, choose both columns (or switch to a single amount column)."
-msgstr "Avec des colonnes distinctes pour les retraits et les dépôts, choisissez les deux colonnes (ou passez à une seule colonne de montant)."
+#~ msgid "Payments to suppliers"
+#~ msgstr "Paiements aux fournisseurs"
 
-#, python-format
-msgid "“%(format)s” isn't a date format Numo9 knows. Choose one from the list."
-msgstr "« %(format)s » n’est pas un format de date connu de Numo9. Choisissez-en un dans la liste."
+#~ msgid "Sales taxes"
+#~ msgstr "Taxes de vente"
 
-#, python-format
-msgid "%(name)s has no statement lines. Download the statement again for a period with transactions."
-msgstr "%(name)s ne contient aucune ligne de relevé. Téléchargez de nouveau le relevé pour une période qui comporte des opérations."
+#~ msgid "Income taxes"
+#~ msgstr "Impôts sur le résultat"
 
-#, python-format
-msgid "%(name)s isn't a statement file Numo9 can read. Download the statement from your bank as CSV, Excel (.xlsx), OFX, QFX or QBO and try again."
-msgstr "%(name)s n’est pas un fichier de relevé que Numo9 peut lire. Téléchargez le relevé de votre banque en format CSV, Excel (.xlsx), OFX, QFX ou QBO, puis réessayez."
+#~ msgid "Other operating cash flows"
+#~ msgstr "Autres flux de trésorerie d'exploitation"
 
-#, python-format
-msgid "%(name)s is an old Excel (.xls) file. Open it in Excel and save it as .xlsx or .csv, or download the statement as CSV, then try again."
-msgstr "%(name)s est un ancien fichier Excel (.xls). Ouvrez-le dans Excel et enregistrez-le en .xlsx ou en .csv, ou téléchargez le relevé en CSV, puis réessayez."
+#~ msgid "direct method"
+#~ msgstr "méthode directe"
 
-#, python-format
-msgid "%(name)s can't be opened: it may be damaged or password-protected. Download it again."
-msgstr "Impossible d’ouvrir %(name)s : il est peut-être endommagé ou protégé par un mot de passe. Téléchargez-le de nouveau."
+#~ msgid "receipts and payments"
+#~ msgstr "encaissements et décaissements"
 
-#, python-format
-msgid "%(name)s is malformed near row %(row)s (%(reason)s). Download the statement again."
-msgstr "%(name)s est mal formé près de la ligne %(row)s (%(reason)s). Téléchargez de nouveau le relevé."
+#~ msgid "General ledger detail"
+#~ msgstr "Grand livre détaillé"
 
-#, python-format
-msgid "%(name)s is larger than %(max)s MB. Download a shorter period and try again."
-msgstr "%(name)s dépasse %(max)s Mo. Téléchargez une période plus courte, puis réessayez."
+#~ msgid "Every posted line of each account for a period, with opening, running and closing balances."
+#~ msgstr "Chaque ligne inscrite de chaque compte pour une période, avec les soldes d'ouverture, cumulatifs et de clôture."
 
-#, python-format
-msgid "%(name)s has more than %(max)s lines. Download a shorter period and try again."
-msgstr "%(name)s compte plus de %(max)s lignes. Téléchargez une période plus courte, puis réessayez."
+#~ msgid "Account transactions"
+#~ msgstr "Opérations du compte"
 
-#, python-format
-msgid "%(name)s has no bank or credit-card statement in it. Download the account's statement (not an investment or tax file) and try again."
-msgstr "%(name)s ne contient aucun relevé bancaire ni de carte de crédit. Téléchargez le relevé du compte (et non un fichier de placements ou d’impôt), puis réessayez."
+#~ msgid "One account's posted lines for a period, with a running balance."
+#~ msgstr "Les lignes inscrites d'un compte pour une période, avec un solde cumulatif."
 
-#, python-format
-msgid "The file holds %(count)s accounts; only account %(account)s is imported. Download one file per account to import the others."
-msgstr "Le fichier contient %(count)s comptes; seul le compte %(account)s est importé. Téléchargez un fichier par compte pour importer les autres."
+#~ msgid "Journal report"
+#~ msgstr "Rapport des écritures"
 
-msgid "Credit union (generic)"
-msgstr "Caisse populaire / coopérative de crédit (générique)"
+#~ msgid "The posted journals of a period with their lines."
+#~ msgstr "Les écritures inscrites d'une période avec leurs lignes."
 
-msgid "Generic (date, description, amount)"
-msgstr "Générique (date, description, montant)"
+#~ msgid "GL"
+#~ msgstr "GL"
 
-msgid "Processing"
-msgstr "En traitement"
+#~ msgid "ledger detail"
+#~ msgstr "détail du grand livre"
 
-msgid "Committed"
-msgstr "Importé"
+#~ msgid "account history"
+#~ msgstr "historique du compte"
 
-msgid "format"
-msgstr "format"
+#~ msgid "running balance"
+#~ msgstr "solde cumulatif"
 
-msgid "lines read"
-msgstr "lignes lues"
+#~ msgid "journals"
+#~ msgstr "écritures"
 
-msgid "new lines"
-msgstr "nouvelles lignes"
+#~ msgid "day book"
+#~ msgstr "journal"
 
-msgid "duplicate lines"
-msgstr "lignes en double"
+#~ msgid "Revenue, cost of sales, gross profit, expenses and net income for a period, with comparisons."
+#~ msgstr "Produits, coût des ventes, marge brute, charges et résultat net d'une période, avec comparaisons."
 
-msgid "lines with errors"
-msgstr "lignes avec erreurs"
+#~ msgid "Assets, liabilities and equity on a date, with comparisons."
+#~ msgstr "Actifs, passifs et capitaux propres à une date, avec comparaisons."
 
-msgid "committed at"
-msgstr "importé le"
+#~ msgid "Statement of retained earnings"
+#~ msgstr "État des bénéfices non répartis"
 
-msgid "statement import"
-msgstr "importation de relevé"
+#~ msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
+#~ msgstr "Bénéfices non répartis d'ouverture, résultat net, dividendes, autres variations et bénéfices non répartis de clôture d'une période, avec comparaisons."
 
-msgid "statement imports"
-msgstr "importations de relevés"
+#~ msgid "Other expenses"
+#~ msgstr "Autres charges"
 
-msgid "Uncoded"
-msgstr "Non codée"
+#~ msgid "income statement"
+#~ msgstr "état des résultats"
 
-msgid "Coded"
-msgstr "Codée"
+#~ msgid "P&L"
+#~ msgstr "État des résultats"
 
-msgid "Matched"
-msgstr "Rapprochée"
+#~ msgid "net income"
+#~ msgstr "résultat net"
 
-msgid "Ignored"
-msgstr "Ignorée"
+#~ msgid "BS"
+#~ msgstr "Bilan"
 
-msgid "bank transaction ID"
-msgstr "identifiant d’opération bancaire"
+#~ msgid "movements in equity"
+#~ msgstr "variation des capitaux propres"
 
-msgid "statement line"
-msgstr "ligne de relevé"
-
-msgid "statement lines"
-msgstr "lignes de relevé"
-
-msgid "built-in layout"
-msgstr "disposition intégrée"
-
-msgid "header row"
-msgstr "ligne d’en-tête"
-
-msgid "column roles"
-msgstr "rôles des colonnes"
-
-msgid "date format"
-msgstr "format de date"
-
-msgid "sign convention"
-msgstr "convention de signe"
-
-msgid "has a header row"
-msgstr "comporte une ligne d’en-tête"
-
-msgid "rows to skip"
-msgstr "lignes à ignorer"
-
-msgid "decimal separator"
-msgstr "séparateur décimal"
-
-msgid "statement mapping"
-msgstr "correspondance de relevé"
-
-msgid "statement mappings"
-msgstr "correspondances de relevé"
-
-msgid "saved mapping"
-msgstr "correspondance enregistrée"
-
-#, python-format
-msgid "%(account)s (custom)"
-msgstr "%(account)s (personnalisée)"
-
-#, python-format
-msgid "Row %(row)s is already in this account (imported before, or from an overlapping statement). It won't be imported twice."
-msgstr "La ligne %(row)s figure déjà dans ce compte (importée auparavant ou provenant d’un relevé qui chevauche celui-ci). Elle ne sera pas importée deux fois."
-
-#, python-format
-msgid "Some lines can't be read (%(count)s). Fix them in the file or on the Map step, or turn on “Skip errors and import valid lines”."
-msgstr "Certaines lignes sont illisibles (%(count)s). Corrigez-les dans le fichier ou à l’étape Correspondance, ou activez « Ignorer les erreurs et importer les lignes valides »."
-
-#, python-format
-msgid "%(name)s was already imported (or is being imported). Upload the file again to re-import it."
-msgstr "%(name)s a déjà été importé (ou est en cours d’importation). Téléversez de nouveau le fichier pour le réimporter."
-
-#, python-format
-msgid "The file of this import (%(name)s) is no longer available. Upload it again."
-msgstr "Le fichier de cette importation (%(name)s) n’est plus disponible. Téléversez-le de nouveau."
-
-#, python-format
-msgid "This import can't be undone: %(count)s of its lines are already coded or matched. Undo the coding or matching of those lines first, then undo the import."
-msgstr "Impossible d’annuler cette importation : %(count)s de ses lignes sont déjà codées ou rapprochées. Annulez d’abord le codage ou le rapprochement de ces lignes, puis annulez l’importation."
-
-#, python-format
-msgid "%(name)s isn't an import that can be undone: it was never committed or is already undone."
-msgstr "%(name)s n’est pas une importation qu’on peut annuler : elle n’a jamais été confirmée ou elle est déjà annulée."
-
-msgid "That statement import doesn't exist."
-msgstr "Cette importation de relevé n’existe pas."
-
-msgid "That mapping doesn't exist."
-msgstr "Cette correspondance n’existe pas."
-
-msgid "Import bank and credit-card statements, and undo an import"
-msgstr "Importer des relevés bancaires et de carte de crédit, et annuler une importation"
-
-msgid "opening balance date"
-msgstr "date du solde d’ouverture"
-
-msgid "closing balance"
-msgstr "solde de clôture"
-
-msgid "closing balance date"
-msgstr "date du solde de clôture"
-
-msgid "Statement imported"
-msgstr "Relevé importé"
-
-msgid "Statement import undone"
-msgstr "Importation de relevé annulée"
-
-#, python-format
-msgid "Row %(row)s: amount '%(value)s' isn't a number. Review the decimal separator on the Map step, or correct the row."
-msgstr "Ligne %(row)s : le montant « %(value)s » n’est pas un nombre. Vérifiez le séparateur décimal à l’étape Correspondance, ou corrigez la ligne."
-
-#, python-format
-msgid "%(name)s has more than %(max)s columns. Verify that it is a bank statement."
-msgstr "%(name)s compte plus de %(max)s colonnes. Vérifiez qu’il s’agit bien d’un relevé bancaire."
-
-msgid "Review the dates (YYYY-MM-DD) and the page size."
-msgstr "Vérifiez les dates (AAAA-MM-JJ) et la taille de la page."
-
-#, python-format
-msgid "The column mapping can't be used (%(reason)s). Review the columns on the Map step."
-msgstr "La correspondance des colonnes est inutilisable (%(reason)s). Vérifiez les colonnes à l’étape Correspondance."
-
-msgid "auto-coded"
-msgstr "codée automatiquement"
-
-msgid "Transfer"
-msgstr "Virement"
-
-msgid "All conditions"
-msgstr "Toutes les conditions"
-
-msgid "Any condition"
-msgstr "N’importe quelle condition"
-
-msgid "No contact"
-msgstr "Aucun contact"
-
-msgid "Set this contact"
-msgstr "Attribuer ce contact"
-
-msgid "Contact named like the payee"
-msgstr "Contact portant le nom du bénéficiaire"
-
-msgid "match"
-msgstr "correspondance"
-
-msgid "priority"
-msgstr "priorité"
-
-msgid "auto-apply"
-msgstr "application automatique"
-
-msgid "times applied"
-msgstr "nombre d’applications"
-
-msgid "last applied"
-msgstr "dernière application"
-
-msgid "bank rule"
-msgstr "règle bancaire"
-
-msgid "bank rules"
-msgstr "règles bancaires"
-
-msgid "Payee"
-msgstr "Bénéficiaire"
-
-msgid "Any text field"
-msgstr "N’importe quel champ texte"
-
-msgid "equals"
-msgstr "est égal à"
-
-msgid "contains"
-msgstr "contient"
-
-msgid "does not contain"
-msgstr "ne contient pas"
-
-msgid "starts with"
-msgstr "commence par"
-
-msgid "ends with"
-msgstr "se termine par"
-
-msgid "matches the pattern"
-msgstr "correspond au motif"
-
-msgid "is blank"
-msgstr "est vide"
-
-msgid "is between"
-msgstr "est entre"
-
-msgid "is greater than"
-msgstr "est supérieur à"
-
-msgid "is less than"
-msgstr "est inférieur à"
-
-msgid "field"
-msgstr "champ"
-
-msgid "operator"
-msgstr "opérateur"
-
-msgid "bank rule condition"
-msgstr "condition de règle bancaire"
-
-msgid "bank rule conditions"
-msgstr "conditions de règle bancaire"
-
-msgid "applied rule"
-msgstr "règle appliquée"
-
-msgid "transfer account"
-msgstr "compte de virement"
-
-msgid "fixed amount"
-msgstr "montant fixe"
-
-msgid "percentage"
-msgstr "pourcentage"
-
-msgid "bank rule allocation"
-msgstr "ventilation de règle bancaire"
-
-msgid "bank rule allocations"
-msgstr "ventilations de règle bancaire"
-
-msgid "Add at least one allocation line."
-msgstr "Ajoutez au moins une ligne de ventilation."
-
-#, python-format
-msgid "The percentages total %(total)s %%: they must total 100 %%."
-msgstr "Les pourcentages totalisent %(total)s %% : ils doivent totaliser 100 %%."
-
-#, python-format
-msgid "Line %(line)d: give a fixed amount or a percentage, not both."
-msgstr "Ligne %(line)d : indiquez un montant fixe ou un pourcentage, pas les deux."
-
-#, python-format
-msgid "Line %(line)d: the fixed amount must be more than 0.00."
-msgstr "Ligne %(line)d : le montant fixe doit être supérieur à 0,00."
-
-#, python-format
-msgid "Line %(line)d: the percentage is more than 0 and at most 100."
-msgstr "Ligne %(line)d : le pourcentage doit être supérieur à 0 et d’au plus 100."
-
-msgid "Enter a pattern."
-msgstr "Saisissez un motif."
-
-#, python-format
-msgid "A pattern has at most %(max)d characters."
-msgstr "Un motif compte au plus %(max)d caractères."
-
-msgid "Choose what the condition looks at."
-msgstr "Choisissez le champ que la condition examine."
-
-msgid "Choose how to compare."
-msgstr "Choisissez la façon de comparer."
-
-msgid "This comparison applies to amounts only."
-msgstr "Cette comparaison s’applique aux montants seulement."
-
-msgid "Enter the text to look for."
-msgstr "Saisissez le texte à rechercher."
-
-#, python-format
-msgid "This pattern isn't valid: %(error)s."
-msgstr "Ce motif n’est pas valide : %(error)s."
-
-msgid "This comparison doesn't apply to an amount."
-msgstr "Cette comparaison ne s’applique pas à un montant."
-
-msgid "Enter an amount (0 or more)."
-msgstr "Saisissez un montant (0 ou plus)."
-
-msgid "This pattern takes too long to run on some texts (catastrophic backtracking). Simplify it, for example without nested repeats."
-msgstr "Ce motif prend trop de temps à s’exécuter sur certains textes (retour arrière catastrophique). Simplifiez-le, par exemple sans répétitions imbriquées."
-
-msgid "Enter the upper amount, at least the lower one."
-msgstr "Saisissez le montant supérieur, au moins égal au montant inférieur."
-
-#, python-format
-msgid "The fixed amounts (%(fixed)s) are more than the line's amount (%(amount)s)."
-msgstr "Les montants fixes (%(fixed)s) dépassent le montant de la ligne (%(amount)s)."
-
-#, python-format
-msgid "The fixed amounts (%(fixed)s) don't equal the line's amount (%(amount)s)."
-msgstr "Les montants fixes (%(fixed)s) ne correspondent pas au montant de la ligne (%(amount)s)."
-
-msgid "Suggested (draft to review)"
-msgstr "Suggérée (brouillon à réviser)"
-
-msgid "Auto-applied"
-msgstr "Appliquée automatiquement"
-
-msgid "reverted at"
-msgstr "annulée le"
-
-msgid "bank rule application"
-msgstr "application de règle bancaire"
-
-msgid "bank rule applications"
-msgstr "applications de règle bancaire"
-
-msgid "Only a draft transaction can be posted."
-msgstr "Seule une opération en brouillon peut être comptabilisée."
-
-msgid "A transfer rule needs another bank account than the line's own."
-msgstr "Une règle de virement exige un compte bancaire autre que celui de la ligne."
-
-#, python-format
-msgid "Rules don't change this statement line (%(reason)s)."
-msgstr "Les règles ne modifient pas cette ligne de relevé (%(reason)s)."
-
-msgid "This statement line has no draft coding to post."
-msgstr "Cette ligne de relevé n’a aucune imputation en brouillon à comptabiliser."
-
-msgid "Create, edit, reorder and delete bank rules"
-msgstr "Créer, modifier, réordonner et supprimer des règles bancaires"
-
-msgid "Give the rule a name."
-msgstr "Donnez un nom à la règle."
-
-msgid "Add at least one condition."
-msgstr "Ajoutez au moins une condition."
-
-msgid "Choose the contact to set."
-msgstr "Choisissez le contact à attribuer."
-
-msgid "A rule's type can't change: create a new rule instead."
-msgstr "Le type d’une règle ne peut pas changer : créez plutôt une nouvelle règle."
-
-msgid "Choose the other bank account of the transfer."
-msgstr "Choisissez l’autre compte bancaire du virement."
-
-msgid "A transfer can't go to the account it comes from."
-msgstr "Un virement ne peut pas aller vers le compte dont il provient."
-
-#, python-format
-msgid "%(account)s is archived: choose another account."
-msgstr "%(account)s est archivé : choisissez un autre compte."
-
-#, python-format
-msgid "The tax code %(code)s doesn't apply to this kind of rule."
-msgstr "Le code de taxe %(code)s ne s’applique pas à ce type de règle."
-
-msgid "The new order must list every rule of this type exactly once."
-msgstr "Le nouvel ordre doit inclure chaque règle de ce type exactement une fois."
-
-msgid "That bank rule doesn't exist."
-msgstr "Cette règle bancaire n’existe pas."
-
-msgid "That statement line doesn't exist."
-msgstr "Cette ligne de relevé n’existe pas."
-
-msgid "This rule"
-msgstr "Cette règle"
-
-msgid "This statement line wasn't coded by a rule."
-msgstr "Cette ligne de relevé n’a pas été imputée par une règle."
-
-msgid "bank transfer"
-msgstr "virement bancaire"
-
-msgid "bank transfers"
-msgstr "virements bancaires"
-
-msgid "from account"
-msgstr "compte de départ"
-
-msgid "to account"
-msgstr "compte d'arrivée"
-
-msgid "The amount to transfer must be more than 0.00."
-msgstr "Le montant à virer doit être supérieur à 0,00."
-
-msgid "Choose the account the money leaves and the account it goes to."
-msgstr "Choisissez le compte d'où part l'argent et le compte où il arrive."
-
-msgid "Choose two different accounts: money can't be transferred to the same account."
-msgstr "Choisissez deux comptes différents : on ne peut pas virer de l'argent vers le même compte."
-
-#, python-format
-msgid "%(from)s is in %(from_currency)s and %(to)s in %(to_currency)s: transfers between currencies arrive with multi-currency (R-02). For now, record them as a spend from one account and a receipt into the other."
-msgstr "%(from)s est en %(from_currency)s et %(to)s en %(to_currency)s : les virements entre devises arriveront avec la multidevise (R-02). Pour l'instant, inscrivez une dépense dans un compte et un encaissement dans l'autre."
-
-#, python-format
-msgid "Transfer from %(from)s to %(to)s"
-msgstr "Virement de %(from)s vers %(to)s"
-
-msgid "Both accounts must belong to the organisation."
-msgstr "Les deux comptes doivent appartenir à l'organisation."
-
-msgid "This transfer is already voided."
-msgstr "Ce virement est déjà annulé."
-
-msgid "Fund petty cash"
-msgstr "Alimenter la petite caisse"
-
-msgid "Pay credit card"
-msgstr "Payer la carte de crédit"
-
-msgid "That transfer doesn't exist."
-msgstr "Ce virement n'existe pas."
-
-msgid "Record and void transfers between bank, credit card, loan and cash accounts"
-msgstr "Inscrire et annuler des virements entre comptes bancaires, cartes de crédit, prêts et caisses"
-
-msgid "Allow"
-msgstr "Permettre"
-
-msgid "Warn — a reason is required"
-msgstr "Avertir — une raison est exigée"
-
-msgid "for everyone else"
-msgstr "pour tous les autres"
-
-msgid "for advisers"
-msgstr "pour les conseillers"
-
-msgid "negative-balance policy"
-msgstr "règle de solde négatif"
-
-msgid "negative-balance policies"
-msgstr "règles de solde négatif"
-
-#, python-format
-msgid "%(shortfalls)s. This organisation's negative-balance policy blocks it for advisers too — change it in Banking settings, or record the money coming in first."
-msgstr "%(shortfalls)s. La règle de solde négatif de cette organisation le bloque aussi pour les conseillers — modifiez-la dans les paramètres Banque, ou inscrivez d'abord l'argent qui entre."
-
-#, python-format
-msgid "%(shortfalls)s. A posting can't take this bank or cash account below zero — record the money coming in first (for example a transfer), or ask your adviser (or someone allowed to approve negative balances) to post it."
-msgstr "%(shortfalls)s. Une écriture ne peut pas rendre ce compte bancaire ou cette caisse négatif — inscrivez d'abord l'argent qui entre (par exemple un virement), ou demandez à votre conseiller (ou à une personne autorisée à approuver les soldes négatifs) de l'inscrire."
-
-#, python-format
-msgid "%(shortfalls)s. You may post it anyway: give the reason (at least %(min)d characters)."
-msgstr "%(shortfalls)s. Vous pouvez l'inscrire quand même : indiquez la raison (au moins %(min)d caractères)."
-
-msgid "Post a transaction that takes a bank or cash account below zero, with a reason"
-msgstr "Inscrire une opération qui rend un compte bancaire ou une caisse négatif, avec une raison"
-
-msgid "Cash on hand can't be negative: a negative petty cash means money was spent that was never put in. Blocked by default for everyone but your adviser."
-msgstr "L'encaisse ne peut pas être négative : une petite caisse négative signifie qu'on a dépensé de l'argent qui n'y a jamais été mis. Bloqué par défaut pour tous sauf votre conseiller."
-
-msgid "A chequing account can be overdrawn when you have an overdraft: by default you are warned and give a reason."
-msgstr "Un compte chèques peut être à découvert si vous avez une marge de découvert : par défaut, vous êtes averti et donnez une raison."
-
-msgid "Savings accounts rarely go below zero: by default you are warned and give a reason."
-msgstr "Les comptes d'épargne passent rarement sous zéro : par défaut, vous êtes averti et donnez une raison."
-
-msgid "Money in transit between accounts: by default you are warned and give a reason."
-msgstr "Argent en transit entre des comptes : par défaut, vous êtes averti et donnez une raison."
-
-msgid "Give each account type once."
-msgstr "Indiquez chaque type de compte une seule fois."
-
-msgid "Change banking settings: what happens when a posting would take an account below zero"
-msgstr "Modifier les paramètres Banque : ce qui se passe quand une écriture rendrait un compte négatif"
-
-msgid "Overdrawn bank and cash accounts are presented as current liabilities (ASPE 1510)."
-msgstr "Les comptes bancaires et les caisses à découvert sont présentés dans les passifs à court terme (NCECF 1510)."
-
-#, python-format
-msgid "Bank overdraft — %(name)s"
-msgstr "Découvert bancaire — %(name)s"
-
-msgid "Cash flow statement"
-msgstr "État des flux de trésorerie"
-
-msgid "Where cash came from and went for a period: operating (indirect method), investing and financing activities."
-msgstr "D'où vient la trésorerie et où elle est allée pendant une période : activités d'exploitation (méthode indirecte), d'investissement et de financement."
-
-msgid "Cash flow statement (direct method)"
-msgstr "État des flux de trésorerie (méthode directe)"
-
-msgid "Cash received and paid for a period by what it was for: customers, suppliers, payroll, taxes, investing and financing."
-msgstr "Encaissements et décaissements d'une période selon leur objet : clients, fournisseurs, paie, taxes, investissement et financement."
-
-msgid "statement of cash flows"
-msgstr "tableau des flux de trésorerie"
-
-msgid "indirect method"
-msgstr "méthode indirecte"
-
-msgid "Receipts from customers"
-msgstr "Encaissements des clients"
-
-msgid "Payments to suppliers"
-msgstr "Paiements aux fournisseurs"
-
-msgid "Sales taxes"
-msgstr "Taxes de vente"
-
-msgid "Income taxes"
-msgstr "Impôts sur le résultat"
-
-msgid "Other operating cash flows"
-msgstr "Autres flux de trésorerie d'exploitation"
-
-msgid "direct method"
-msgstr "méthode directe"
-
-msgid "receipts and payments"
-msgstr "encaissements et décaissements"
-
-msgid "General ledger detail"
-msgstr "Grand livre détaillé"
-
-msgid "Every posted line of each account for a period, with opening, running and closing balances."
-msgstr "Chaque ligne inscrite de chaque compte pour une période, avec les soldes d'ouverture, cumulatifs et de clôture."
-
-msgid "Account transactions"
-msgstr "Opérations du compte"
-
-msgid "One account's posted lines for a period, with a running balance."
-msgstr "Les lignes inscrites d'un compte pour une période, avec un solde cumulatif."
-
-msgid "Journal report"
-msgstr "Rapport des écritures"
-
-msgid "The posted journals of a period with their lines."
-msgstr "Les écritures inscrites d'une période avec leurs lignes."
-
-msgid "GL"
-msgstr "GL"
-
-msgid "ledger detail"
-msgstr "détail du grand livre"
-
-msgid "account history"
-msgstr "historique du compte"
-
-msgid "running balance"
-msgstr "solde cumulatif"
-
-msgid "journals"
-msgstr "écritures"
-
-msgid "day book"
-msgstr "journal"
-
-msgid "Revenue, cost of sales, gross profit, expenses and net income for a period, with comparisons."
-msgstr "Produits, coût des ventes, marge brute, charges et résultat net d'une période, avec comparaisons."
-
-msgid "Assets, liabilities and equity on a date, with comparisons."
-msgstr "Actifs, passifs et capitaux propres à une date, avec comparaisons."
-
-msgid "Statement of retained earnings"
-msgstr "État des bénéfices non répartis"
-
-msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
-msgstr "Bénéfices non répartis d'ouverture, résultat net, dividendes, autres variations et bénéfices non répartis de clôture d'une période, avec comparaisons."
-
-msgid "Other expenses"
-msgstr "Autres charges"
-
-msgid "income statement"
-msgstr "état des résultats"
-
-msgid "P&L"
-msgstr "État des résultats"
-
-msgid "net income"
-msgstr "résultat net"
-
-msgid "BS"
-msgstr "Bilan"
-
-msgid "movements in equity"
-msgstr "variation des capitaux propres"
-
-msgid "retained earnings"
-msgstr "bénéfices non répartis"
+#~ msgid "retained earnings"
+#~ msgstr "bénéfices non répartis"
