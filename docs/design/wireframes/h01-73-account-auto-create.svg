@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Account auto-create preview">
+<title>Numo9 wireframe — Account auto-create preview</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Items › New item</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">New item</text>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#111111" stroke="#111111" stroke-width="1" fill-opacity="0.35"/>
+<rect x="320" y="130" width="800" height="620" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="344" y="172" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Accounts for tracked stock</text>
+<text x="344" y="200" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Tracked items post their value to an Inventory account and their cost of sales to a COGS</text>
+<text x="344" y="220" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">account. Numo9 checked your chart of accounts:</text>
+<circle cx="332" cy="260" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="332" y="264" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="344" y="244" width="752" height="120" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="364" y="274" font-size="13" fill="#5B6472" font-weight="600" text-anchor="start">Inventory (asset)</text>
+<text x="364" y="300" font-size="14" fill="#B54708" font-weight="700" text-anchor="start">Not found — will create</text>
+<text x="620" y="262" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Code</text>
+<rect x="620" y="270" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="632" y="291.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1500</text>
+<text x="780" y="262" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Name</text>
+<rect x="780" y="270" width="296" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="792" y="291.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Inventory</text>
+<text x="364" y="350" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">GIFI 1121 · type Inventory</text>
+<circle cx="332" cy="400" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="332" y="404" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="344" y="384" width="752" height="120" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="364" y="414" font-size="13" fill="#5B6472" font-weight="600" text-anchor="start">Cost of goods sold (expense)</text>
+<text x="364" y="440" font-size="14" fill="#0B6E4F" font-weight="700" text-anchor="start">Found — will use 5000 · Cost of goods sold</text>
+<text x="364" y="490" font-size="13" fill="#3538CD" font-weight="600" text-anchor="start">Use another account ▾</text>
+<text x="364" y="466" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">GIFI 8518 · type Cost of sales</text>
+<circle cx="332" cy="540" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="332" y="544" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="344" y="546" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Code 1500 is taken? Numo9 suggests the next free code (1510) and says so.</text>
+<text x="344" y="572" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Nothing is created until you confirm. Later tracked items reuse these accounts.</text>
+<text x="344" y="598" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">The change is recorded in the audit log.</text>
+<circle cx="332" cy="690" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="332" y="694" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="820" y="680" width="120" height="36" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="880.0" y="703.0" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Back</text>
+<rect x="956" y="680" width="140" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1026.0" y="703.0" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Create and save</text>
+</svg>
