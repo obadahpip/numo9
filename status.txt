@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 998   Remaining: 1789   Progress: 35.81%
+TOTAL ATOMIC TASKS: 2787   Completed: 999   Remaining: 1788   Progress: 35.84%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1297,7 +1297,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ E-07-T04 — Bill payment integration: apply discount, post, tax-adjust option
 ✅ E-07-T05 — Customer payment integration (D-05)
 ✅ E-07-T06 — Manual override (apply/skip) with reason + audit
-❌ E-07-T07 — Discounts captured/missed report query
+✅ E-07-T07 — Discounts captured/missed report query
 ❌ E-07-T08 — API exposure on documents (discount_available, discount_until) and report endpoint
 ❌ E-07-T09 — UI: "Pay by … to save …" on invoice/bill + PDF line
 ❌ E-07-T10 — UI: discount badges/countdown in batch builder and payments
