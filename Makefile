@@ -73,6 +73,7 @@ perf-reports: ## k6: report runs p95 < 3 s over a 100,000-line ledger (K-01-T17;
 perf-invoices: ## k6: invoices list and sales overview p95 < 1 s over 10,000 invoices (D-09-T11; needs k6)
 	$(COMPOSE_DEV) exec -T backend python manage.py seed_sales_list --invoices 10000 --password "$${SEED_PASSWORD:?set SEED_PASSWORD}"
 	k6 run -e BASE_URL=$${BASE_URL:-http://127.0.0.1:8000} -e PASSWORD="$$SEED_PASSWORD" tools/perf/k6/invoices-list.js
+
 perf-org-dashboard: ## Organisation home < 1.5 s on the fixture org: pytest budget + k6 p95 (K-05-T10; k6 part needs k6)
 	cd backend && $(PYTHON) -m pytest -q -p no:cacheprovider tests/test_org_dashboard_performance.py
 	$(COMPOSE_DEV) exec -T backend python manage.py seed_report_books --lines 100000 --password "$${SEED_PASSWORD:?set SEED_PASSWORD}"

@@ -20,6 +20,11 @@ class PurchasesConfig(AppConfig):
         register_reference("purchases.BillPayment", "contact", "keep", _("bill payments"))
         # A cheque keeps the payee it was written to (E-06-T06).
         register_reference("purchases.Cheque", "payee", "keep", _("cheques"))
+        # Supplier bank details stay with the contact they were given for (E-06-T03): the
+        # survivor's own details are not replaced by a merge.
+        register_reference(
+            "purchases.SupplierBankDetails", "contact", "keep", _("supplier bank details")
+        )
 
         from numo9.banking.reconciliation.find import BILL_PAYERS
 

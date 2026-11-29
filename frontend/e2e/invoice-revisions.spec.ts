@@ -17,6 +17,7 @@ test("Edit opens revision mode; no reason, no save (T18)", async ({ page }) => {
     .getByRole("toolbar", { name: "Invoice actions" })
     .getByRole("button", {
       name: "Edit",
+      exact: true,
     })
     .click();
   const mode = page.getByRole("region", { name: "Revising invoice 101" });
@@ -40,7 +41,7 @@ test("Edit opens revision mode; no reason, no save (T18)", async ({ page }) => {
 test("the confirmation shows the server's deltas, then saves 101-1 (T19)", async ({ page }) => {
   const state = await mockRevisions(page);
   await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}`);
-  await page.getByRole("button", { name: "Edit" }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
   const price = page.getByRole("textbox", { name: "Unit price, line 1" });
   await price.fill("226");
   await page.getByRole("button", { name: "Price correction" }).click();
@@ -67,7 +68,7 @@ test("the confirmation shows the server's deltas, then saves 101-1 (T19)", async
 test("selector, history and the Revised badge (T20)", async ({ page }) => {
   const state = await mockRevisions(page);
   await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}`);
-  await page.getByRole("button", { name: "Edit" }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
   await page.getByRole("button", { name: "Tax" }).click();
   await page.getByRole("button", { name: "Save revision" }).click();
   await page.getByRole("button", { name: "Save revision 101-1" }).click();
@@ -118,7 +119,7 @@ test("list rows carry the Revised badge (T20)", async ({ page }) => {
 test("the diff of 101 vs 101-1 highlights the changed line, accessibly (T21)", async ({ page }) => {
   const state = await mockRevisions(page);
   await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}`);
-  await page.getByRole("button", { name: "Edit" }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
   await page.getByRole("button", { name: "Quantity" }).click();
   await page.getByRole("button", { name: "Save revision" }).click();
   await page.getByRole("button", { name: "Save revision 101-1" }).click();
@@ -146,7 +147,7 @@ test("a second editor gets the conflict dialog and keeps their input (T22, two c
   await mockRevisions(second, posted(), state);
   for (const page of [first, second]) {
     await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}`);
-    await page.getByRole("button", { name: "Edit" }).click();
+    await page.getByRole("button", { name: "Edit", exact: true }).click();
   }
 
   await first.getByRole("button", { name: "Price correction" }).click();
@@ -167,7 +168,7 @@ test("a second editor gets the conflict dialog and keeps their input (T22, two c
   await expectAccessible(second);
 
   await dialog.getByRole("button", { name: "Reload" }).click();
-  await expect(second.getByRole("heading", { name: "Invoice 101-1" })).toBeVisible();
+  await expect(second.getByRole("heading", { level: 1, name: "Invoice 101-1" })).toBeVisible();
   await expect(second.getByRole("textbox", { name: "Reason for the revision" })).toHaveValue(
     "New PO number",
   );
@@ -217,7 +218,7 @@ test("golden scenario: 101 at 1,130.00 → 101-1 at 1,017.00 through the UI (T24
   const state = await mockRevisions(page);
   await page.goto(`/o/${ORG}/sales/invoices/${INVOICE}`);
   await expect(page.getByRole("heading", { name: "Invoice 101" })).toBeVisible();
-  await page.getByRole("button", { name: "Edit" }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
   await page.getByRole("button", { name: "Quantity" }).click();
   await page
     .getByRole("textbox", { name: "Reason for the revision" })

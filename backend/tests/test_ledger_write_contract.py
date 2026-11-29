@@ -8,6 +8,7 @@ a module of the package contains such a write, kept for the real code base (``li
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -80,4 +81,5 @@ def test_contract_is_kept_for_the_code_base() -> None:
         [str(lint), "--no-cache"], cwd=BACKEND, capture_output=True, text=True, check=False
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "1 kept, 0 broken" in result.stdout
+    # Every contract of the code base is kept (E-03 added the recurring-generator contract).
+    assert re.search(r"Contracts: \d+ kept, 0 broken", result.stdout), result.stdout

@@ -66,6 +66,7 @@ describe("route registry: settings sections and module gears (gap-03)", () => {
       "accounting/journals",
       "accounting/conversion",
       "banking",
+      "sales",
       "purchases",
       "purchases/bills",
     ]);
