@@ -181,10 +181,23 @@ def bill_row(bill: Bill) -> dict[str, Any]:
     }
 
 
+def bill_discount(bill: Bill) -> dict[str, Any]:
+    """The bill's early-payment discount fields (E-07-T08, ``documents.early_discount``)."""
+    from django.utils import timezone
+
+    from numo9.documents.early_discount import discount_fields
+
+    from .bill_payments import OPEN_BILL, already_discounted
+
+    owed = Decimal(bill.amount_due) if bill.status in OPEN_BILL else Decimal("0")
+    return discount_fields(bill, owed, already_discounted(bill), timezone.localdate())
+
+
 def bill_detail(bill: Bill) -> dict[str, Any]:
     lines = bill.lines.select_related("account", "tax_code", "po_line").order_by("position", "pk")
     return {
         **bill_row(bill),
+        **bill_discount(bill),
         "terms": str(bill.terms.public_id) if bill.terms_id and bill.terms else None,
         "currency": bill.currency,
         "tax_mode": bill.tax_mode,

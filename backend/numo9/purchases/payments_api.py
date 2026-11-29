@@ -216,22 +216,22 @@ def batch_detail(batch: PaymentBatch) -> dict[str, Any]:
     }
 
 
-def discount_offer(document: Any, today: dt.date) -> dict[str, Any] | None:
-    """The early-payment discount still open on a bill (or invoice): the full amount, the last
-    day and the days left — ``None`` without one or once the window has passed."""
-    from numo9.documents.early_discount import document_terms
+def discount_offer(bill: Bill, today: dt.date) -> dict[str, Any] | None:
+    """The early-payment discount still open on a bill: the amount, the percent, the last day
+    and the days left — ``None`` without one or once the window has passed (E-07-T08 fields)."""
+    from numo9.documents.early_discount import discount_fields, document_terms
 
-    terms = document_terms(document)
-    if terms is None or terms.until is None or terms.full_discount <= 0:
-        return None
-    left = terms.days_left(today)
-    if left is None:
+    fields = discount_fields(
+        bill, Decimal(bill.amount_due), bill_payments.already_discounted(bill), today
+    )
+    terms = document_terms(bill)
+    if fields["discount_available"] is None or terms is None:
         return None
     return {
-        "amount": _money(terms.full_discount),
+        "amount": fields["discount_available"],
         "pct": f"{terms.pct:.2f}",
-        "until": terms.until.isoformat(),
-        "days_left": left,
+        "until": fields["discount_until"],
+        "days_left": fields["discount_days_left"],
     }
 
 

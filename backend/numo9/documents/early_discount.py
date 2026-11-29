@@ -140,3 +140,32 @@ def document_terms(document: Any) -> EarlyDiscount | None:
         pre_tax=total - Decimal(getattr(document, "tax_total", 0) or 0),
         base=getattr(term, "discount_base", TOTAL) or TOTAL,
     )
+
+
+def discount_fields(
+    document: Any, open_balance: Decimal, already: Decimal, today: dt.date
+) -> dict[str, Any]:
+    """What a document's API shows about its early-payment discount (E-07-T08):
+    ``discount_available`` — the discount still offered if the open balance is paid today (``None``
+    without terms, outside the window or when nothing is owed), ``discount_until`` — the window's
+    last day (``None`` without one), ``discount_days_left`` and ``discount_pay`` — what to pay to
+    take it ("Pay 1,107.40 by 25 Jun to save 22.60")."""
+    terms = document_terms(document)
+    until = terms.until if terms else None
+    fields: dict[str, Any] = {
+        "discount_available": None,
+        "discount_until": until.isoformat() if until else None,
+        "discount_days_left": None,
+        "discount_pay": None,
+    }
+    if terms is None or open_balance <= 0 or not terms.available_on(today, document.date):
+        return fields
+    left = min(max(terms.full_discount - already, ZERO), open_balance)
+    if left <= 0:
+        return fields
+    fields.update(
+        discount_available=f"{left:.2f}",
+        discount_days_left=terms.days_left(today),
+        discount_pay=f"{open_balance - left:.2f}",
+    )
+    return fields

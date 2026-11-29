@@ -114,7 +114,7 @@ def payment_lines(
     return lines
 
 
-def _already_discounted(invoice: Invoice) -> Decimal:
+def already_discounted(invoice: Invoice) -> Decimal:
     from django.db.models import Sum
 
     total = PaymentAllocation._base_manager.filter(
@@ -136,7 +136,7 @@ def early_discount(invoice: Invoice, amount: Decimal, day: dt.date) -> Decimal:
         amount,
         day,
         open_balance=open_balance(invoice),
-        already_discounted=_already_discounted(invoice),
+        already_discounted=already_discounted(invoice),
         document_date=invoice.date,
     )
     return Decimal(earned.discount).quantize(CENT)
@@ -171,7 +171,7 @@ def _full_left(invoice: Invoice) -> Decimal:
     terms = document_terms(invoice)
     if terms is None:
         return ZERO
-    return max(terms.full_discount - _already_discounted(invoice), ZERO)
+    return max(terms.full_discount - already_discounted(invoice), ZERO)
 
 
 def receive_payment(

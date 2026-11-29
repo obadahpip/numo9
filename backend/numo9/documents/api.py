@@ -24,7 +24,8 @@ from decimal import Decimal
 from typing import Any
 
 from django.utils.translation import gettext as _
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -307,3 +308,64 @@ class PurchasePreviewView(_Preview):
     )
     def post(self, request: Request, org: Any) -> Response:
         return self._preview(request)
+
+
+# ---- early-payment discounts captured and missed (E-07-T08) ------------------------------------
+
+
+def _discount_report(request: Request, side: str) -> Response:
+    import datetime as dt
+
+    from django.utils import timezone
+
+    from numo9.tenancy.context import current_org
+
+    from .discount_report import discount_report
+
+    today = timezone.localdate()
+    try:
+        date_from = dt.date.fromisoformat(
+            request.query_params.get("date_from") or today.replace(day=1).isoformat()
+        )
+        date_to = dt.date.fromisoformat(request.query_params.get("date_to") or today.isoformat())
+    except ValueError:
+        raise serializers.ValidationError(
+            {"date_from": [_("Give the dates as YYYY-MM-DD.")]}
+        ) from None
+    if date_to < date_from:
+        raise serializers.ValidationError({"date_to": [_("The end date is before the start.")]})
+    return Response(discount_report(current_org(), side, date_from, date_to).as_dict())
+
+
+REPORT_PARAMETERS = [
+    OpenApiParameter("date_from", OpenApiTypes.DATE),
+    OpenApiParameter("date_to", OpenApiTypes.DATE),
+]
+
+
+class PurchaseDiscountReportView(APIView):
+    """Bills' early-payment discounts captured and missed in a period (default: this month)."""
+
+    @requires_permission(PURCHASE_DOCUMENTS_VIEW.key)
+    @requires_feature("accounting.bills.read")
+    @extend_schema(
+        operation_id="documents_purchase_discounts",
+        parameters=REPORT_PARAMETERS,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        return _discount_report(request, "purchase")
+
+
+class SalesDiscountReportView(APIView):
+    """Invoices' early-payment discounts captured and missed in a period (default: this month)."""
+
+    @requires_permission(SALES_DOCUMENTS_VIEW.key)
+    @requires_feature("accounting.sales_invoices.read")
+    @extend_schema(
+        operation_id="documents_sales_discounts",
+        parameters=REPORT_PARAMETERS,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        return _discount_report(request, "sales")

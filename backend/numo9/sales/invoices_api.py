@@ -149,11 +149,26 @@ def revision_fields(invoice: Invoice) -> dict[str, Any]:
     }
 
 
+def invoice_discount(invoice: Invoice) -> dict[str, Any]:
+    """The invoice's early-payment discount fields (E-07-T08, ``documents.early_discount``)."""
+    from django.utils import timezone
+
+    from numo9.documents.early_discount import discount_fields
+
+    from .allocations import open_balance
+    from .receipts import already_discounted
+
+    return discount_fields(
+        invoice, open_balance(invoice), already_discounted(invoice), timezone.localdate()
+    )
+
+
 def invoice_detail(invoice: Invoice) -> dict[str, Any]:
     lines = invoice.lines.select_related("account", "tax_code", "item").order_by("position", "pk")
     organisation = invoice.organisation
     return {
         **invoice_row(invoice),
+        **invoice_discount(invoice),
         "terms": str(invoice.terms.public_id) if invoice.terms_id and invoice.terms else None,
         "currency": invoice.currency,
         "tax_mode": invoice.tax_mode,
