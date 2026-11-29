@@ -150,3 +150,24 @@ longer served, one whose change raises, and a worker killed after 100 organisati
 redelivered. Result: **0 rows without an outcome** (none pending, every `processed_at` set),
 188 succeeded / 11 skipped / 1 failed = 200, each organisation tagged exactly once, inside the
 60-second budget.
+
+## Inside one organisation: bulk actions on invoices (D-09-T04)
+
+The invoices list reuses the pattern for its own bulk bar — **approve, send, send statements,
+export, print** — inside one organisation (`numo9.sales.bulk`):
+
+| Model | Holds |
+|---|---|
+| `SalesBulkJob` (organisation data) | `action`, `status` (`queued` → `running` → `completed`), `total`, the A-08 `job_run`, who started it, timestamps |
+| `SalesBulkJobRow` | one per selected invoice — per customer for *send statements* — with `position` (the order selected), `invoice` / `contact`, `label` (the current revision's number, or the customer), `outcome` (the V-03 `RowOutcome` values), `reason`, `message`, `result` (what the export/print keeps) and `processed_at` |
+
+`create_job` checks the action's organisation permission (`sales.invoices.approve`, `.send`,
+`contacts.contacts.manage`, `.view`), refuses any id that isn't an invoice of the organisation
+(never a silent skip) and starts the job `numo9.sales.bulk` keyed by the job. The executor is
+V-03's: each row in one transaction with the row locked, finished rows never redone (a
+redelivered or retried job acts on each invoice once), one row's error is that row's `failed`
+outcome. The services write their own audit events, attributed to the person who started the job
+with `sales_bulk_job_id`. API: `POST /api/v1/o/<org>/invoices/bulk`, `GET …/bulk/<id>` (polled
+by the list), `…/file` (the export's CSV built from the rows, the print's PDF joined from the
+stored PDFs) and `…/results` (every row's outcome as CSV). Tests:
+`backend/tests/test_sales_bulk.py` (200 invoices sent, a result per row).
