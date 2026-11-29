@@ -1296,6 +1296,15 @@ class PaymentAllocation(OrgOwnedModel):
         verbose_name=_("invoice"),
     )
     amount = _money(_("amount"))
+    #: The early-payment discount the allocation took (E-07-T05): it settles amount + discount
+    #: of the invoice; posted Dr Sales discounts given in the payment's journal.
+    discount = models.DecimalField(
+        _("early-payment discount"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal("0.00"),
+        db_default=Decimal("0.00"),
+    )
     date = models.DateField(_("date"))
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -1315,6 +1324,10 @@ class PaymentAllocation(OrgOwnedModel):
         constraints: ClassVar[list[models.BaseConstraint]] = [
             models.CheckConstraint(
                 condition=models.Q(amount__gt=0), name="sales_paymentallocation_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(discount__gte=0),
+                name="sales_paymentallocation_discount_positive",
             ),
             models.CheckConstraint(
                 condition=(models.Q(payment__isnull=False) & models.Q(credit__isnull=True))

@@ -38,7 +38,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
 
-from django.db.models import DecimalField, OuterRef, Q, QuerySet, Subquery, Sum, Value
+from django.db.models import DecimalField, F, OuterRef, Q, QuerySet, Subquery, Sum, Value
 from django.db.models.functions import Coalesce
 from django.utils.translation import gettext as _
 
@@ -108,11 +108,13 @@ def _live_on(as_at: dt.date | None) -> Q:
 
 
 def _summed(model: Any, as_at: dt.date | None) -> Coalesce:
+    # A payment allocation settles its amount plus the early-payment discount it took (E-07-T05).
+    settled = F("amount") + F("discount") if model is PaymentAllocation else F("amount")
     rows = (
         model._base_manager.filter(_live_on(as_at), invoice_id=OuterRef("pk"))
         .order_by()
         .values("invoice_id")
-        .annotate(total=Sum("amount"))
+        .annotate(total=Sum(settled))
         .values("total")
     )
     return Coalesce(Subquery(rows, output_field=MONEY), Value(ZERO, output_field=MONEY))
