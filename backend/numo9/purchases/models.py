@@ -1334,6 +1334,9 @@ class BillPayment(AuditedModel, OrgOwnedModel):
         default=DiscountSource.AUTO,
         db_default=DiscountSource.AUTO,
     )
+    discount_reason = models.CharField(
+        _("reason for the discount override"), max_length=500, blank=True, db_default=""
+    )
     currency = models.CharField(_("currency"), max_length=3, default="CAD")
     reference = models.CharField(_("reference"), max_length=100, blank=True)
     status = models.CharField(
@@ -1391,6 +1394,12 @@ class BillPayment(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(discount_source__in=DiscountSource.values),
                 name="purchases_billpayment_discount_source_valid",
+            ),
+            # An override (apply / skip) says why (E-07-T06).
+            models.CheckConstraint(
+                condition=~models.Q(discount_source__in=["applied", "skipped"])
+                | ~models.Q(discount_reason=""),
+                name="purchases_billpayment_override_reason",
             ),
             # Posted (or voided after posting) payments have their journal; pending ones don't.
             models.CheckConstraint(

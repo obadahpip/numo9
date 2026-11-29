@@ -35,6 +35,13 @@ first.
   its total;
 - ``confirm_batch(batch, user)`` — the bank confirmed the file: the clearing transfer, if any,
   and status Confirmed.
+
+**Early-payment discount** (E-07): ``auto`` — worked out when the payment posts (the payment
+term's window by the payment date); ``manual`` — a figure entered with the payment; and the
+**overrides** (E-07-T06) ``override_discount(payment, mode, user, reason=, amount=)`` on a pending
+payment: *apply* — take the discount even outside the window (the amount given, or what the term
+still offers), *skip* — take none even inside it. An override needs a reason and is audited
+(``purchases.bill_payment.discount_overridden``, with the discount before and after).
 """
 
 from __future__ import annotations
@@ -483,4 +490,75 @@ def void_payment(
             actor=person,
         )
         payment.status, payment.void_entry = locked.status, locked.void_entry
+        return locked
+
+
+APPLY = "apply"
+SKIP = "skip"
+
+
+def full_discount_left(bill: Bill) -> Decimal:
+    """What the bill's payment term still offers as a discount, ignoring the window."""
+    from numo9.documents.early_discount import document_terms
+
+    terms = document_terms(bill)
+    if terms is None:
+        return ZERO
+    return max(_money(terms.base_amount * terms.pct / 100) - already_discounted(bill), ZERO)
+
+
+def override_discount(
+    payment: BillPayment,
+    mode: str,
+    user: Any = None,
+    *,
+    reason: str,
+    amount: Decimal | None = None,
+) -> BillPayment:
+    """Apply or skip the early-payment discount of a pending payment (module docstring)."""
+    person = _person(user)
+    why = " ".join((reason or "").split())
+    if mode not in (APPLY, SKIP):
+        raise _refuse(_("Choose to apply or skip the discount."), "purchases.discount.mode")
+    if not why:
+        raise _refuse(
+            _("Say why the discount is applied or skipped."), "purchases.discount.reason_required"
+        )
+    with org_context(payment.organisation), transaction.atomic():
+        locked = BillPayment._base_manager.select_for_update().get(pk=payment.pk)
+        if locked.status != BillPaymentStatus.PENDING:
+            raise _refuse(
+                _("The discount of a posted payment can't be changed: void the payment instead."),
+                "purchases.discount.posted",
+            )
+        before = (locked.discount_source, f"{locked.discount:.2f}")
+        if mode == SKIP:
+            locked.discount, locked.discount_source = ZERO, DiscountSource.SKIPPED
+        else:
+            value = full_discount_left(locked.bill) if amount is None else _money(amount)
+            if value <= ZERO:
+                raise _refuse(
+                    _("Give the discount to apply: the bill's terms offer none."),
+                    "purchases.discount.amount_required",
+                )
+            if value + _money(locked.amount) > _money(locked.bill.amount_due):
+                raise _refuse(
+                    _("With that discount the payment settles more than the bill owes."),
+                    "purchases.payment.over_bill",
+                )
+            locked.discount, locked.discount_source = value, DiscountSource.APPLIED
+        locked.discount_reason = why[:500]
+        locked.save(update_fields=["discount", "discount_source", "discount_reason", "updated_at"])
+        audit.record(
+            "purchases.bill_payment.discount_overridden",
+            obj=locked,
+            changes={
+                "discount_source": [before[0], locked.discount_source],
+                "discount": [before[1], f"{locked.discount:.2f}"],
+            },
+            meta={"bill": str(locked.bill), "mode": mode, "reason": why},
+            actor=person,
+        )
+        payment.discount, payment.discount_source = locked.discount, locked.discount_source
+        payment.discount_reason = locked.discount_reason
         return locked

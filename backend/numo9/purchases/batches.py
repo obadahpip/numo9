@@ -47,6 +47,8 @@ from .originators import eft_exclusion, originator_for
 #: ``[(bill, amount, discount)]`` — a discount of ``None``: worked out when the payment posts
 #: (the payment term's window, E-07-T04).
 Plan = Iterable[tuple[Bill, Decimal, Decimal | None]]
+#: bill pk → (``apply`` / ``skip``, reason, amount or None): the discount overrides (E-07-T06).
+Overrides = dict[int, tuple[str, str, Decimal | None]]
 
 
 def candidates(bank_account: Any, method: str) -> list[dict[str, Any]]:
@@ -83,8 +85,10 @@ def build(
     *,
     reference: str = "",
     batch: PaymentBatch | None = None,
+    overrides: Overrides | None = None,
 ) -> PaymentBatch:
-    """A draft batch with one pending payment per bill (module docstring)."""
+    """A draft batch with one pending payment per bill (module docstring); ``overrides`` apply
+    or skip a bill's early-payment discount with a reason (E-07-T06)."""
     person = _person(user)
     wanted = [
         (bill, _money(amount), None if discount is None else _money(discount))
@@ -147,7 +151,7 @@ def build(
                         supplier=bill.contact.display_name,
                         why=why,
                     )
-            bill_payments.record_payment(
+            row = bill_payments.record_payment(
                 bill,
                 bank_account,
                 payment_date,
@@ -158,6 +162,9 @@ def build(
                 reference=batch.reference,
                 batch=batch,
             )
+            if overrides and bill.pk in overrides:
+                mode, why, value = overrides[bill.pk]
+                bill_payments.override_discount(row, mode, person, reason=why, amount=value)
         batch.recalculate()
         batch.save(update_fields=["total", "updated_at"])
         return batch

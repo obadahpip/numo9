@@ -196,6 +196,8 @@ def batch_detail(batch: PaymentBatch) -> dict[str, Any]:
                 "status": p.status,
                 "amount": _money(p.amount),
                 "discount": _money(p.discount),
+                "discount_source": p.discount_source,
+                "discount_reason": p.discount_reason,
                 "reference": p.reference,
                 "supplier": {"id": str(p.contact.public_id), "name": p.contact.display_name},
                 "bill": {
@@ -262,6 +264,16 @@ class BatchPaymentLineSerializer(serializers.Serializer[Any]):
         allow_null=True,
         default=None,
     )
+    #: Apply or skip the early-payment discount, with the reason (E-07-T06).
+    discount_override = serializers.ChoiceField(
+        choices=[("apply", "apply"), ("skip", "skip")],
+        required=False,
+        allow_blank=True,
+        default="",
+    )
+    discount_reason = serializers.CharField(
+        required=False, allow_blank=True, default="", max_length=500
+    )
 
 
 class PaymentBatchSerializer(serializers.Serializer[Any]):
@@ -313,6 +325,14 @@ def _plan(rows: list[dict[str, Any]]) -> list[tuple[Bill, Decimal, Decimal | Non
             {"payments": [_("There's no bill with the id %(id)s.") % {"id": missing[0]}]}
         )
     return [(found[row["bill"]], row["amount"], row["discount"]) for row in rows]
+
+
+def _overrides(rows: list[dict[str, Any]], plan: list[Any]) -> dict[int, Any]:
+    return {
+        bill.pk: (row["discount_override"], row["discount_reason"], row.get("discount"))
+        for row, (bill, _a, _d) in zip(rows, plan, strict=True)
+        if row.get("discount_override")
+    }
 
 
 def _statuses(text: str | None, choices: Any) -> list[str]:
@@ -376,14 +396,19 @@ class PaymentBatchListView(BatchView):
         incoming = PaymentBatchSerializer(data=request.data)
         incoming.is_valid(raise_exception=True)
         data = incoming.validated_data
+        plan = _plan(data["payments"])
         try:
             made = batches.build(
                 _bank(data["bank_account"]),
                 data["method"],
                 data["payment_date"],
-                _plan(data["payments"]),
+                [
+                    (b, a, None if data["payments"][i].get("discount_override") else d)
+                    for i, (b, a, d) in enumerate(plan)
+                ],
                 request.user,
                 reference=data["reference"],
+                overrides=_overrides(data["payments"], plan),
             )
         except LedgerError as error:
             return _refused(error)
@@ -435,15 +460,20 @@ class PaymentBatchDetailView(BatchView):
         incoming = PaymentBatchSerializer(data=request.data)
         incoming.is_valid(raise_exception=True)
         data = incoming.validated_data
+        plan = _plan(data["payments"])
         try:
             batches.build(
                 _bank(data["bank_account"]),
                 data["method"],
                 data["payment_date"],
-                _plan(data["payments"]),
+                [
+                    (b, a, None if data["payments"][i].get("discount_override") else d)
+                    for i, (b, a, d) in enumerate(plan)
+                ],
                 request.user,
                 reference=data["reference"],
                 batch=current,
+                overrides=_overrides(data["payments"], plan),
             )
         except LedgerError as error:
             return _refused(error)
