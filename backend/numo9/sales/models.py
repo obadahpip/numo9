@@ -1490,3 +1490,136 @@ class LateFeeCharge(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.invoice} {self.start:%Y-%m-%d}–{self.end:%Y-%m-%d}: {self.amount}"
+
+
+# ---- Bulk actions on the invoices list (D-09-T04) -----------------------------------------------
+
+
+class SalesBulkAction(models.TextChoices):
+    APPROVE = "approve", _("Approve")
+    SEND = "send", _("Send")
+    STATEMENTS = "statements", _("Send statements")
+    EXPORT = "export", _("Export")
+    PRINT = "print", _("Print")
+
+
+class SalesBulkStatus(models.TextChoices):
+    QUEUED = "queued", _("Waiting to start")
+    RUNNING = "running", _("Running")
+    COMPLETED = "completed", _("Completed")
+
+
+class SalesBulkJob(OrgOwnedModel):
+    """One bulk action of the invoices list (D-09-T04) over the invoices selected: approve, send,
+    send statements (to their customers), export (CSV) or print (one PDF). Run as a background job
+    (A-08) with **one row per invoice** — per customer for statements — each with its outcome
+    (``succeeded`` / ``skipped`` / ``failed``, ``pending`` until done): a job is never silently
+    partial, and a rerun only takes the rows still pending (each invoice is acted on once).
+    ``result_key`` is the export's CSV or the print's PDF in the organisation's storage."""
+
+    action = models.CharField(_("action"), max_length=16, choices=SalesBulkAction.choices)
+    status = models.CharField(
+        _("status"),
+        max_length=16,
+        choices=SalesBulkStatus.choices,
+        default=SalesBulkStatus.QUEUED,
+    )
+    total = models.PositiveIntegerField(_("rows"), default=0)
+    job_run = models.ForeignKey(
+        "jobs.JobRun",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("background job"),
+    )
+    result_key = models.CharField(_("result file"), max_length=500, blank=True)
+    result_name = models.CharField(_("result file name"), max_length=255, blank=True)
+    started_at = models.DateTimeField(_("started at"), null=True, blank=True)
+    finished_at = models.DateTimeField(_("finished at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-pk")
+        verbose_name = _("invoice bulk action")
+        verbose_name_plural = _("invoice bulk actions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(action__in=SalesBulkAction.values),
+                name="sales_bulkjob_action_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=SalesBulkStatus.values),
+                name="sales_bulkjob_status_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.action} × {self.total} ({self.status})"
+
+    def counts(self) -> dict[str, int]:
+        from numo9.bulk.models import RowOutcome
+
+        found = dict(
+            self.rows.values("outcome").annotate(n=models.Count("id")).values_list("outcome", "n")
+        )
+        return {outcome: int(found.get(outcome, 0)) for outcome in RowOutcome.values}
+
+
+class SalesBulkJobRow(OrgOwnedModel):
+    """One invoice (or, for statements, one customer) of a bulk action, with its outcome."""
+
+    job = models.ForeignKey(
+        SalesBulkJob, on_delete=models.CASCADE, related_name="rows", verbose_name=_("bulk action")
+    )
+    position = models.PositiveIntegerField(_("position"))
+    invoice = models.ForeignKey(
+        Invoice,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("invoice"),
+    )
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("customer"),
+    )
+    label = models.CharField(_("shown as"), max_length=255, blank=True)
+    outcome = models.CharField(_("outcome"), max_length=16, default="pending")
+    reason = models.CharField(_("reason code"), max_length=64, blank=True)
+    message = models.CharField(_("message"), max_length=500, blank=True)
+    result = models.JSONField(_("result"), default=dict, blank=True)
+    processed_at = models.DateTimeField(_("processed at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("job", "position")
+        verbose_name = _("invoice bulk action row")
+        verbose_name_plural = _("invoice bulk action rows")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=("job", "position"), name="sales_bulkrow_position"),
+            models.CheckConstraint(
+                condition=models.Q(
+                    outcome__in=("pending", "succeeded", "skipped", "failed", "cancelled")
+                ),
+                name="sales_bulkrow_outcome_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(outcome="pending", processed_at__isnull=True)
+                | (~models.Q(outcome="pending") & models.Q(processed_at__isnull=False)),
+                name="sales_bulkrow_processed_when_final",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(invoice__isnull=False) | models.Q(contact__isnull=False),
+                name="sales_bulkrow_has_target",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("job", "outcome"), name="sales_bulkrow_outcome_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.label}: {self.outcome}"

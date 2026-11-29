@@ -1,16 +1,20 @@
 """Background jobs of the sales app: quote expiry (D-02-T05), recurring invoices (D-04-T05),
-invoice reminders (D-07-T04)."""
+invoice reminders (D-07-T04), bulk actions of the invoices list (D-09-T04,
+``bulk.run_sales_bulk_job``)."""
 
 from __future__ import annotations
 
 from numo9.jobs.queues import DEFAULT
 from numo9.jobs.runtime import platform_job
 
+from .bulk import run_sales_bulk_job
 from .quotes import expire_due
 from .recurring_invoices import JOB as RECURRING_INVOICES
 from .recurring_invoices import generate_all
 from .reminder_runs import JOB as INVOICE_REMINDERS
 from .reminder_runs import run_all
+
+__all__ = ["expire_quotes", "recurring_invoices", "run_sales_bulk_job"]
 
 EXPIRE_QUOTES = "numo9.sales.expire_quotes"
 

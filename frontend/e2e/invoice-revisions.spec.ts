@@ -97,16 +97,19 @@ test("list rows carry the Revised badge (T20)", async ({ page }) => {
         count: 2,
         page: 1,
         pages: 1,
+        tab: "all",
+        tabs: [],
         counts: {},
         results: [
-          { ...posted({ number_display: "101-1", revision: 1 }) },
-          { ...posted({ id: "i2", number: "102", number_display: "102" }) },
+          { kind: "invoice", ...posted({ number_display: "101-1", revision: 1 }) },
+          { kind: "invoice", ...posted({ id: "i2", number: "102", number_display: "102" }) },
         ],
       },
     }),
   );
+  await page.route(`**/api/v1/o/${ORG}/views?*`, (r) => r.fulfill({ json: [] }));
   await page.goto(`/o/${ORG}/sales/invoices`);
-  const rows = page.locator("[data-invoices-table] tbody tr");
+  const rows = page.locator("[data-invoice-row]");
   await expect(rows.nth(0)).toContainText("101-1Revised");
   await expect(rows.nth(1).locator("[data-revised]")).toHaveCount(0);
   await expectAccessible(page);

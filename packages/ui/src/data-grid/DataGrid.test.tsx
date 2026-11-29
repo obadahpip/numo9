@@ -141,6 +141,32 @@ describe("DataGrid (A-10-T10)", () => {
     // End / PageDown on rows that are not rendered yet: checked in a real browser (e2e/data-grid.spec.ts).
   });
 
+  it("letter keys (D-09-T09): J/K move, X selects, Shift+X selects a range", async () => {
+    const { user, bodyRows } = setup({ selectable: true, letterKeys: true });
+    bodyRows()[0]!.focus();
+    await user.keyboard("x");
+    expect(bodyRows()[0]).toHaveAttribute("aria-selected", "true");
+    await user.keyboard("jj");
+    await vi.waitFor(() => expect(bodyRows()[2]).toHaveFocus());
+    await user.keyboard("k");
+    await vi.waitFor(() => expect(bodyRows()[1]).toHaveFocus());
+    await user.keyboard("jjj");
+    await vi.waitFor(() => expect(bodyRows()[4]).toHaveFocus());
+    await user.keyboard("{Shift>}X{/Shift}");
+    expect(screen.getByText("5 selected")).toBeInTheDocument(); // rows 0–4
+    await user.keyboard("x");
+    expect(bodyRows()[4]).toHaveAttribute("aria-selected", "false");
+    expect(screen.getByText("4 selected")).toBeInTheDocument();
+  });
+
+  it("letter keys are off unless asked for", async () => {
+    const { user, bodyRows } = setup({ selectable: true });
+    bodyRows()[0]!.focus();
+    await user.keyboard("xj");
+    expect(bodyRows()[0]).toHaveAttribute("aria-selected", "false");
+    expect(bodyRows()[0]).toHaveFocus();
+  });
+
   it("states: loading skeleton, empty, no results, error", async () => {
     const { rerender } = render(
       <DataGrid

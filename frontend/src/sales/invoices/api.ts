@@ -5,6 +5,25 @@
  */
 import { apiRequest, type ApiResult } from "@/auth/client";
 
+import type { CreditNoteRow } from "../credit-notes/api";
+
+/** The invoices list tabs (D-09-T08): the overview tiles are four of them, counted the same way. */
+export const INVOICE_TABS = [
+  "all",
+  "draft",
+  "awaiting_approval",
+  "awaiting_payment",
+  "overdue",
+  "paid",
+  "credit_notes",
+  "void",
+] as const;
+export type InvoiceTab = (typeof INVOICE_TABS)[number];
+
+export function isInvoiceTab(value: unknown): value is InvoiceTab {
+  return typeof value === "string" && (INVOICE_TABS as readonly string[]).includes(value);
+}
+
 export type InvoiceStatus =
   "draft" | "awaiting_approval" | "approved" | "sent" | "partially_paid" | "paid" | "void";
 export type TaxMode = "exclusive" | "inclusive" | "no_tax";
@@ -145,6 +164,86 @@ export interface InvoiceList {
   results: Invoice[];
 }
 
+/** A row of the invoices list (D-09-T05): the invoice at its current revision. */
+export interface InvoiceListRow {
+  kind: "invoice";
+  id: string;
+  number: string;
+  number_display: string;
+  revision: number | null;
+  revised: boolean;
+  overdue: boolean;
+  status: InvoiceStatus;
+  status_label: string;
+  is_opening: boolean;
+  customer: { id: string; name: string };
+  reference: string;
+  date: string;
+  due_date: string | null;
+  total: string;
+  amount_paid: string;
+  amount_due: string;
+  url: string;
+}
+
+export interface InvoiceTabCount {
+  key: InvoiceTab;
+  label: string;
+  /** `null` when the package has no credit notes (the tab is shown locked). */
+  count: number | null;
+  amount: string | null;
+  gated: boolean;
+}
+
+/** `GET invoices?tab=…` (D-09-T05): the tab's rows and every tab's count. */
+export interface InvoiceListPage {
+  count: number;
+  page: number;
+  pages: number;
+  page_size: number;
+  tab: InvoiceTab;
+  sort: string[];
+  show_voided: boolean;
+  as_of: string;
+  counts: Record<InvoiceStatus, number>;
+  tabs: InvoiceTabCount[];
+  results: InvoiceListRow[] | (CreditNoteRow & { kind: "credit_note" })[];
+}
+
+export interface InvoiceListQuery {
+  tab?: InvoiceTab;
+  q?: string;
+  sort?: string;
+  page?: number;
+  showVoided?: boolean;
+}
+
+export type BulkAction = "approve" | "send" | "statements" | "export" | "print";
+export type BulkOutcome = "pending" | "succeeded" | "skipped" | "failed" | "cancelled";
+
+/** A bulk action of the list (D-09-T04): one row per invoice (per customer for statements). */
+export interface BulkJob {
+  id: string;
+  action: BulkAction;
+  action_label: string;
+  status: "queued" | "running" | "completed";
+  total: number;
+  counts: Record<BulkOutcome, number>;
+  created_at: string;
+  finished_at: string | null;
+  file: string | null;
+  results: string;
+  rows: {
+    position: number;
+    label: string;
+    invoice: { id: string; url: string } | null;
+    customer: { id: string; name: string } | null;
+    outcome: BulkOutcome;
+    reason: string;
+    message: string;
+  }[];
+}
+
 const base = (org: string) => `/api/v1/o/${encodeURIComponent(org)}/invoices`;
 const one = (org: string, id: string) => `${base(org)}/${encodeURIComponent(id)}`;
 
@@ -155,6 +254,23 @@ export const invoicesApi = {
     const search = new URLSearchParams(query).toString();
     return apiRequest(search ? `${base(org)}?${search}` : base(org));
   },
+  /** The list tab with every tab's count (D-09-T05). */
+  listTab: (
+    org: string,
+    query: InvoiceListQuery & Record<string, unknown> = {},
+  ): Result<InvoiceListPage & Refusal> => {
+    const search = new URLSearchParams();
+    search.set("tab", query.tab ?? "all");
+    if (query.q?.trim()) search.set("q", query.q.trim());
+    if (query.sort) search.set("sort", query.sort);
+    if (query.page && query.page > 1) search.set("page", String(query.page));
+    if (query.showVoided) search.set("show_voided", "1");
+    return apiRequest(`${base(org)}?${search.toString()}`);
+  },
+  bulk: (org: string, action: BulkAction, invoices: string[]): Result<BulkJob & Refusal> =>
+    apiRequest(`${base(org)}/bulk`, { method: "POST", body: { action, invoices } }),
+  bulkJob: (org: string, id: string): Result<BulkJob> =>
+    apiRequest(`${base(org)}/bulk/${encodeURIComponent(id)}`),
   get: (org: string, id: string): Result<Invoice> => apiRequest(one(org, id)),
   create: (org: string, body: InvoiceInput): Result<Invoice & Refusal> =>
     apiRequest(base(org), { method: "POST", body }),

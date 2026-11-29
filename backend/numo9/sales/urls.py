@@ -2,14 +2,17 @@
 revisions (D-03b-T16) and the public "View invoice" link at the current revision (D-03b-T23);
 quotes CRUD and actions, and the public quote link's endpoints (D-02-T11); recurring invoices
 (D-04-T07); payments received and customer credits (D-05-T08); credit notes (D-06-T08); invoice
-reminders: schedules, preview, log, an invoice's reminders, pause and dispute (D-07-T09)."""
+reminders: schedules, preview, log, an invoice's reminders, pause and dispute (D-07-T09); the
+sales overview and the invoices list's bulk actions (D-09-T05)."""
 
 from django.urls import path
 
 from . import (
     api,
+    bulk_api,
     credit_notes_api,
     invoices_api,
+    overview_api,
     payments_api,
     quotes_api,
     recurring_api,
@@ -28,6 +31,23 @@ CREDIT_NOTE = f"{ORG}credit-notes/<uuid:public_id>"
 
 urlpatterns = [
     path(f"{ORG}invoices", invoices_api.InvoiceListView.as_view(), name="invoices"),
+    path(f"{ORG}sales/overview", overview_api.SalesOverviewView.as_view(), name="sales-overview"),
+    path(f"{ORG}invoices/bulk", bulk_api.SalesBulkView.as_view(), name="invoices-bulk"),
+    path(
+        f"{ORG}invoices/bulk/<uuid:job_id>",
+        bulk_api.SalesBulkDetailView.as_view(),
+        name="invoices-bulk-detail",
+    ),
+    path(
+        f"{ORG}invoices/bulk/<uuid:job_id>/file",
+        bulk_api.SalesBulkFileView.as_view(),
+        name="invoices-bulk-file",
+    ),
+    path(
+        f"{ORG}invoices/bulk/<uuid:job_id>/results",
+        bulk_api.SalesBulkResultsView.as_view(),
+        name="invoices-bulk-results",
+    ),
     path(INVOICE, invoices_api.InvoiceDetailView.as_view(), name="invoice"),
     path(f"{INVOICE}/preview", invoices_api.InvoicePreviewView.as_view(), name="invoice-preview"),
     path(f"{INVOICE}/approve", invoices_api.InvoiceApproveView.as_view(), name="invoice-approve"),
