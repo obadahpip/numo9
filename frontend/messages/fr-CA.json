@@ -2252,6 +2252,11 @@
     "yes": "Yes"
   },
   "documents": {
+    "discount": {
+      "daysLeft": "{days, plural, =0 {Dernier jour} one {# jour restant} other {# jours restants}}",
+      "offerPurchase": "Payez {pay} d'ici le {date} pour économiser {amount}.",
+      "offerSales": "Le client paie {pay} d'ici le {date} pour économiser {amount}."
+    },
     "due": {
       "beforeDate": "La date d’échéance est antérieure à la date du document.",
       "dueIn": "{days, plural, =0 {Échéance à la date du document} one {Échéance dans # jour} other {Échéance dans # jours}}",

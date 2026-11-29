@@ -283,3 +283,22 @@ export const due = defineMessages({
     description: "Error",
   },
 });
+
+/** Early-payment discount offer (E-07-T09/T10). */
+export const dm = defineMessages({
+  discountOfferSales: {
+    id: "documents.discount.offerSales",
+    defaultMessage: "The customer pays {pay} by {date} to save {amount}.",
+    description: "Invoice: the early-payment discount the terms still offer",
+  },
+  discountOfferPurchase: {
+    id: "documents.discount.offerPurchase",
+    defaultMessage: "Pay {pay} by {date} to save {amount}.",
+    description: "Bill: the early-payment discount the supplier's terms still offer",
+  },
+  discountDaysLeft: {
+    id: "documents.discount.daysLeft",
+    defaultMessage: "{days, plural, =0 {Last day} one {# day left} other {# days left}}",
+    description: "Countdown chip of an early-payment discount",
+  },
+});

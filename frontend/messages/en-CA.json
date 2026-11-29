@@ -2252,6 +2252,11 @@
     "yes": "Yes"
   },
   "documents": {
+    "discount": {
+      "daysLeft": "{days, plural, =0 {Last day} one {# day left} other {# days left}}",
+      "offerPurchase": "Pay {pay} by {date} to save {amount}.",
+      "offerSales": "The customer pays {pay} by {date} to save {amount}."
+    },
     "due": {
       "beforeDate": "The due date is before the document date.",
       "dueIn": "{days, plural, =0 {Due on the document date} one {Due in # day} other {Due in # days}}",
