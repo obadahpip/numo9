@@ -27,4 +27,15 @@ urlpatterns = [
         api.PurchasePreviewView.as_view(),
         name="documents-purchases-posting-preview",
     ),
+    # Early-payment discounts captured and missed (E-07-T08).
+    path(
+        f"{ORG}documents/purchases/early-payment-discounts",
+        api.PurchaseDiscountReportView.as_view(),
+        name="documents-purchases-discounts",
+    ),
+    path(
+        f"{ORG}documents/sales/early-payment-discounts",
+        api.SalesDiscountReportView.as_view(),
+        name="documents-sales-discounts",
+    ),
 ]

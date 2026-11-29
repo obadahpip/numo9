@@ -119,10 +119,14 @@ def allocate(
     user: Any = None,
     *,
     date: dt.date | None = None,
+    discounts: dict[int, Decimal] | None = None,
 ) -> list[PaymentAllocation]:
-    """Apply ``source`` to invoices (module docstring)."""
+    """Apply ``source`` to invoices (module docstring). ``discounts`` (invoice pk → amount): the
+    early-payment discount each allocation takes (E-07-T05) — it settles amount + discount, both
+    within the invoice's open balance."""
     person = user if getattr(user, "is_authenticated", False) else None
     wanted = [(invoice, _money(amount)) for invoice, amount in plan]
+    discounts = discounts or {}
     with org_context(source.organisation), transaction.atomic():
         model = type(source)
         locked = model._base_manager.select_for_update().get(pk=source.pk)
@@ -150,18 +154,20 @@ def allocate(
                     invoice=row.number or row,
                 )
             owed = open_balance(row)
-            if amount > owed:
+            taken = _money(discounts.get(row.pk, ZERO))
+            if amount + taken > owed:
                 raise _refuse(
                     _("%(invoice)s has %(owed)s open: %(amount)s is more than it is owed."),
                     "sales.allocation.over_invoice",
                     invoice=row.number or row,
                     owed=owed,
-                    amount=amount,
+                    amount=amount + taken,
                 )
             allocation = PaymentAllocation(
                 organisation=row.organisation,
                 invoice=row,
                 amount=amount,
+                discount=taken,
                 date=day,
                 created_by=person,
                 **(
@@ -171,7 +177,7 @@ def allocate(
                 ),
             )
             allocation.save()
-            row.amount_paid = _money(row.amount_paid) + amount
+            row.amount_paid = _money(row.amount_paid) + amount + taken
             row.save(update_fields=["amount_paid"])
             refresh_status(row)  # Partially paid / Paid (D-05-T07)
             made.append(allocation)
@@ -179,13 +185,15 @@ def allocate(
 
 
 def unallocate(allocation: PaymentAllocation, user: Any = None) -> PaymentAllocation:
-    """Remove an allocation: kept with the time it was removed; the invoice owes it again."""
+    """Remove an allocation: kept with the time it was removed; the invoice owes it again (with
+    the early-payment discount it took — the payment's void reverses the discount's posting)."""
     with org_context(allocation.organisation), transaction.atomic():
         row = PaymentAllocation._base_manager.select_for_update().get(pk=allocation.pk)
         if row.reversed_at is not None:
             return row
         invoice = Invoice._base_manager.select_for_update().get(pk=row.invoice_id)
-        invoice.amount_paid = max(ZERO, _money(invoice.amount_paid) - _money(row.amount))
+        settled = _money(row.amount) + _money(row.discount)
+        invoice.amount_paid = max(ZERO, _money(invoice.amount_paid) - settled)
         invoice.save(update_fields=["amount_paid"])
         row.reversed_at = timezone.now()
         row.save(update_fields=["reversed_at"])

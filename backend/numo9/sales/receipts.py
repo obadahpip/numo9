@@ -45,7 +45,7 @@ from numo9.orgsettings.locks import assert_not_locked
 from numo9.orgsettings.models import LockModule
 from numo9.tenancy.context import org_context
 
-from .allocations import CENT, ZERO, Plan, allocate, auto_allocate
+from .allocations import CENT, ZERO, Plan, allocate, auto_allocate, open_balance
 from .current import current_number
 from .models import (
     CreditSource,
@@ -81,16 +81,23 @@ def ar_account() -> Account:
 def payment_lines(
     payment: CustomerPayment, made: list[PaymentAllocation], left: Decimal
 ) -> list[LineSpec]:
-    """The payment's journal lines (module docstring): Dr bank / Cr AR per allocation / Cr AR
-    for the customer credit."""
+    """The payment's journal lines (module docstring): Dr bank / Dr Sales discounts given (the
+    early-payment discounts, E-07-T05) / Cr AR per allocation (amount + discount) / Cr AR for the
+    customer credit."""
+    from numo9.documents.discount_posting import SALES, discount_lines
+
     ar = ar_account()
     lines = [LineSpec(payment.bank_account.gl_account, debit=Decimal(payment.amount))]
+    for allocation in made:
+        lines.extend(
+            discount_lines(allocation.invoice, Decimal(allocation.discount), SALES, payment.contact)
+        )
     for allocation in made:
         number = current_number(allocation.invoice)
         lines.append(
             LineSpec(
                 ar,
-                credit=Decimal(allocation.amount),
+                credit=Decimal(allocation.amount) + Decimal(allocation.discount),
                 contact=payment.contact,
                 description=_("Invoice %(number)s") % {"number": number},
             )
@@ -105,6 +112,66 @@ def payment_lines(
             )
         )
     return lines
+
+
+def already_discounted(invoice: Invoice) -> Decimal:
+    from django.db.models import Sum
+
+    total = PaymentAllocation._base_manager.filter(
+        invoice_id=invoice.pk, reversed_at__isnull=True
+    ).aggregate(total=Sum("discount"))["total"]
+    return Decimal(total or 0).quantize(CENT)
+
+
+def early_discount(invoice: Invoice, amount: Decimal, day: dt.date) -> Decimal:
+    """The early-payment discount a payment of ``amount`` on ``day`` earns on ``invoice``
+    (E-07-T05): its payment term's window and base, pro-rata for a part payment."""
+    from numo9.documents.early_discount import document_terms, for_payment
+
+    terms = document_terms(invoice)
+    if terms is None:
+        return ZERO
+    earned = for_payment(
+        terms,
+        amount,
+        day,
+        open_balance=open_balance(invoice),
+        already_discounted=already_discounted(invoice),
+        document_date=invoice.date,
+    )
+    return Decimal(earned.discount).quantize(CENT)
+
+
+def early_discounts(plan: Plan, day: dt.date) -> dict[int, Decimal]:
+    """invoice pk → the discount its allocation earns (only those that earn one)."""
+    found = {invoice.pk: early_discount(invoice, Decimal(amount), day) for invoice, amount in plan}
+    return {pk: value for pk, value in found.items() if value > ZERO}
+
+
+def discounted_plan(contact: Any, amount: Decimal, day: dt.date) -> Plan:
+    """Auto-allocate (oldest due first) knowing the early-payment discounts: an invoice inside
+    its window is settled by its discounted balance, so the money left goes to the next one."""
+    left = Decimal(amount).quantize(CENT)
+    plan: Plan = []
+    for invoice, owed in auto_allocate(contact, Decimal("999999999999.99")):
+        if left <= ZERO:
+            break
+        full = early_discount(invoice, max(owed - _full_left(invoice), CENT), day)
+        take = min(left, owed - full)
+        if take > ZERO:
+            plan.append((invoice, take))
+            left -= take
+    return plan
+
+
+def _full_left(invoice: Invoice) -> Decimal:
+    """The discount still unclaimed on the invoice (0 outside its window)."""
+    from numo9.documents.early_discount import document_terms
+
+    terms = document_terms(invoice)
+    if terms is None:
+        return ZERO
+    return max(terms.full_discount - already_discounted(invoice), ZERO)
 
 
 def receive_payment(
@@ -140,8 +207,9 @@ def receive_payment(
             created_by=person,
         )
         payment.save()
-        plan = auto_allocate(contact, value) if allocations is None else allocations
-        made = allocate(payment, plan, person, date=date) if plan else []
+        plan = discounted_plan(contact, value, date) if allocations is None else allocations
+        discounts = early_discounts(plan, date)
+        made = allocate(payment, plan, person, date=date, discounts=discounts) if plan else []
         left = payment.unallocated
         payment.journal_entry = post_journal(
             JournalSpec(

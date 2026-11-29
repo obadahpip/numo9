@@ -38,6 +38,7 @@ import { useDocumentCalculation, type MirrorTaxCode } from "@/documents/useDocum
 import { useTaxDefaults } from "@/documents/useTaxDefaults";
 import { filesApi } from "@/files/api";
 import { uploadFile } from "@/files/upload";
+import { EarlyDiscountNotice } from "@/documents/EarlyDiscountNotice";
 import { useFormatMessage } from "@/i18n";
 import { taxApi, type TaxCode } from "@/tax/api";
 
@@ -388,6 +389,7 @@ export function InvoiceEditor({
         ) : null}
       </div>
       {ribbon ? ribbon(invoice, date, refresh) : null}
+      {invoice ? <EarlyDiscountNotice document={invoice} side="sales" /> : null}
       {!editable && invoice ? (
         <p className="rounded-md bg-surface-info-subtle p-3 text-sm text-fg" role="note">
           {fm(im.readOnly, { status: fm(statusLabels[invoice.status]).toLowerCase() })}

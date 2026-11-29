@@ -2252,6 +2252,11 @@
     "yes": "Yes"
   },
   "documents": {
+    "discount": {
+      "daysLeft": "{days, plural, =0 {Last day} one {# day left} other {# days left}}",
+      "offerPurchase": "Pay {pay} by {date} to save {amount}.",
+      "offerSales": "The customer pays {pay} by {date} to save {amount}."
+    },
     "due": {
       "beforeDate": "The due date is before the document date.",
       "dueIn": "{days, plural, =0 {Due on the document date} one {Due in # day} other {Due in # days}}",
@@ -3500,6 +3505,11 @@
       "agingEmpty": "Nothing owed — every approved bill is paid.",
       "allBills": "View all bills",
       "asOf": "Overdue means due before {date}.",
+      "discountsCaptured": "{amount} captured",
+      "discountsCard": "Missed early-payment discounts",
+      "discountsEmpty": "No early-payment discount was missed in the last 90 days.",
+      "discountsEnded": "{contact} · ended {date}",
+      "discountsTotal": "{amount} missed on {count, plural, one {# bill} other {# bills}} in the last 90 days",
       "emptyBody": "Enter your first supplier bill, or forward a supplier's invoice to your documents inbox.",
       "emptyTitle": "No bills yet",
       "intro": "Bills you've entered, what's waiting for approval and what you owe.",
@@ -4563,6 +4573,7 @@
       "deleteReason": "Reason",
       "deleteTitle": "Delete this payment",
       "deleted": "The payment was deleted (voided).",
+      "discountBadge": "Save {amount} if {pay} is paid now",
       "emptyBody": "When a customer pays you, record it here and allocate it to the invoices it pays.",
       "emptyTitle": "No payments received yet",
       "failed": "That didn't work. Try again.",

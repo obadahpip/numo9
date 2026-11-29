@@ -28,6 +28,11 @@ export interface BillLine {
 }
 
 export interface Bill {
+  /** Early-payment discount still offered (E-07-T08); null without one. */
+  discount_available?: string | null;
+  discount_until?: string | null;
+  discount_days_left?: number | null;
+  discount_pay?: string | null;
   id: string;
   number: string;
   status: BillStatus;
@@ -219,14 +224,32 @@ export interface SupplierOwed {
   bills: number;
 }
 
+/** The missed-discount card (E-07-T11): the last 90 days of the captured/missed report. */
+export interface MissedDiscounts {
+  date_from: string;
+  date_to: string;
+  missed: string;
+  missed_count: number;
+  captured: string;
+  largest: {
+    id: string;
+    number: string;
+    contact: string;
+    until: string | null;
+    missed: string;
+    url: string;
+  }[];
+}
+
 export interface PurchasesOverview {
   as_of: string;
   tiles?: (TabCount & { href: string })[];
   aging?: AgingRow[];
   top_suppliers?: SupplierOwed[];
+  discounts?: MissedDiscounts;
 }
 
-export type OverviewSection = "tiles" | "aging" | "suppliers";
+export type OverviewSection = "tiles" | "aging" | "suppliers" | "discounts";
 
 const base = (org: string) => `/api/v1/o/${encodeURIComponent(org)}/bills`;
 type Result<T> = Promise<ApiResult<T & Refusal>>;

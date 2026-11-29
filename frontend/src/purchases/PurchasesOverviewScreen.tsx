@@ -53,6 +53,12 @@ export function PurchasesOverviewScreen({ org }: { org: string }) {
     org,
     (r) => r.status === 200 && Array.isArray(r.body?.top_suppliers),
   );
+  const discounts = useCardData<PurchasesOverview>(
+    (headers) => billsApi.overview(org, "discounts", headers),
+    org,
+    (r) => r.status === 200 && Boolean(r.body?.discounts),
+  );
+  const missed = discounts.data?.discounts;
 
   const tileRows = (tiles.data?.tiles ?? []).map((tile) => ({
     key: tile.key,
@@ -185,6 +191,45 @@ export function PurchasesOverviewScreen({ org }: { org: string }) {
               </li>
             ))}
           </ul>
+        )}
+      </OverviewCard>
+      <OverviewCard cardKey="discounts" {...cardState(fm, fm(om.discountsCard), discounts)}>
+        {!missed || missed.missed_count === 0 ? (
+          <p className="text-sm text-fg-muted">{fm(om.discountsEmpty)}</p>
+        ) : (
+          <div className="flex flex-col gap-2 text-sm" data-missed-discounts="">
+            <p className="font-semibold text-fg tabular-nums" data-missed-total="">
+              {fm(om.discountsTotal, {
+                amount: formatMoney(missed.missed, { locale }),
+                count: missed.missed_count,
+              })}
+            </p>
+            <p className="text-fg-muted tabular-nums">
+              {fm(om.discountsCaptured, { amount: formatMoney(missed.captured, { locale }) })}
+            </p>
+            <ul className="flex flex-col divide-y divide-border">
+              {missed.largest.map((row) => (
+                <li key={row.id} className="flex items-start justify-between gap-3 py-2">
+                  <span className="flex flex-col">
+                    <Link href={row.url} className="font-semibold text-fg underline">
+                      {row.number}
+                    </Link>
+                    <span className="text-fg-muted">
+                      {row.until
+                        ? fm(om.discountsEnded, {
+                            contact: row.contact,
+                            date: formatDate(row.until, { locale }),
+                          })
+                        : row.contact}
+                    </span>
+                  </span>
+                  <span className="text-fg-danger tabular-nums">
+                    {formatMoney(row.missed, { locale })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </OverviewCard>
     </OverviewPage>

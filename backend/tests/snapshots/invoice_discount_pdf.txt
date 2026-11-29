@@ -1,0 +1,29 @@
+NUMO9
+Numbers build a brighter tomorrow
+Refined Interiors Inc.
+200 King Street West, Suite 1200
+Toronto ON  M5V 2T6
+GST/HST registration: 123456782 RT 0001
+Invoice
+Bill to
+ON Customer Ltd
+Somewhere ON
+Invoice number INV-0001
+Invoice date 15 Jun 2026
+Terms 2/10 net 30
+DESCRIPTION QUANTITY UNIT PRICE DISCOUNTTAX AMOUNT
+Line 1 1 $1,000.00 HST 13 % (Ontario) on sales $1,000.00
+Subtotal $1,000.00
+HST (ON) $130.00
+Total (CAD) $1,130.00
+Amount due $1,130.00
+Pay $1,107 .40 by 25 Jun 2026 to save $22.60.
+QST registration: 1234567890 TQ 0001
+Payment advice — detach and return with your payment
+To Refined Interiors Inc.
+Customer ON Customer Ltd
+Invoice number INV-0001
+Amount due $1,130.00
+Paid by 25 Jun 2026 $1,107 .40
+Amount enclosed ______________________
+Prepared with Numo9 Page 1 of 1

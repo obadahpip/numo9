@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 16:00-0500\n"
+"POT-Creation-Date: 2026-11-28 21:40-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2850,6 +2850,9 @@ msgstr ""
 msgid "Enter the contact's name."
 msgstr ""
 
+msgid "ask someone who manages contacts to release it"
+msgstr ""
+
 msgid "Custom fields must be a set of field names and values."
 msgstr ""
 
@@ -3177,6 +3180,18 @@ msgstr ""
 msgid "The customer asked not to receive invoice reminders."
 msgstr ""
 
+msgid "on credit hold"
+msgstr ""
+
+msgid "New invoices need an approved override (block mode) or show a warning (warn mode)."
+msgstr ""
+
+msgid "on credit hold since"
+msgstr ""
+
+msgid "why on credit hold"
+msgstr ""
+
 msgid "statements"
 msgstr ""
 
@@ -3406,6 +3421,12 @@ msgid "discount if paid within (days)"
 msgstr ""
 
 msgid "discount is a percent of"
+msgstr ""
+
+msgid "discount reduces the sales tax"
+msgstr ""
+
+msgid "Post the GST/HST and QST share of an early-payment discount to the tax accounts (the input tax credit or the tax charged falls with the price, E-07-T04)."
 msgstr ""
 
 msgid "late interest (% a year)"
@@ -3684,6 +3705,9 @@ msgid "Choose contacts from the list."
 msgstr ""
 
 msgid "This statement run has been sent already."
+msgstr ""
+
+msgid "There's no statement run with this id in this organisation."
 msgstr ""
 
 msgid "Supplier statement lines"
@@ -4069,6 +4093,21 @@ msgstr ""
 msgid "%(code)s is already on row %(row)d."
 msgstr ""
 
+#, python-format
+msgid "The dashboard layout wasn't saved: %(problem)s."
+msgstr ""
+
+msgid "There's no such widget."
+msgstr ""
+
+#, python-format
+msgid "%(widget)s comes with %(product)s."
+msgstr ""
+
+#, python-format
+msgid "Your role doesn't include what %(widget)s shows."
+msgstr ""
+
 msgid "GST/HST"
 msgstr ""
 
@@ -4214,7 +4253,16 @@ msgstr ""
 msgid "That tax code doesn't exist."
 msgstr ""
 
+msgid "Give the dates as YYYY-MM-DD."
+msgstr ""
+
+msgid "The end date is before the start."
+msgstr ""
+
 msgid "Documents"
+msgstr ""
+
+msgid "Early-payment discount"
 msgstr ""
 
 msgid "No discount"
@@ -5323,6 +5371,14 @@ msgstr ""
 msgid "This takes %(contact)s to %(projected)s, %(over)s over its credit limit of %(limit)s. Request an override to go ahead."
 msgstr ""
 
+#, python-format
+msgid "%(contact)s is on credit hold: %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "%(contact)s is on credit hold: %(reason)s. Request an override to go ahead."
+msgstr ""
+
 msgid "Say why the sale should go ahead over the credit limit."
 msgstr ""
 
@@ -5547,10 +5603,66 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
-msgid "sale price"
+msgid "item supplier links"
 msgstr ""
 
-msgid "purchase price"
+msgid "price list assignment"
+msgstr ""
+
+msgid "customer prices"
+msgstr ""
+
+msgid "parent category"
+msgstr ""
+
+msgid "path"
+msgstr ""
+
+msgid "depth"
+msgstr ""
+
+msgid "item category"
+msgstr ""
+
+msgid "item categories"
+msgstr ""
+
+msgid "Give the category a name."
+msgstr ""
+
+msgid "Choose a category of this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(name)s can't move inside itself or one of its sub-categories. Choose a category outside it."
+msgstr ""
+
+#, python-format
+msgid "Categories can be %(max)d levels deep at most: under %(parent)s, %(name)s would reach level %(level)d. Choose a parent closer to the top."
+msgstr ""
+
+msgid "Tracked stock"
+msgstr ""
+
+msgid "Untracked goods"
+msgstr ""
+
+msgid "Service"
+msgstr ""
+
+msgid "SKU"
+msgstr ""
+
+msgid "barcode"
+msgstr ""
+
+msgid "category"
+msgstr ""
+
+msgid "base sale price"
+msgstr ""
+
+msgid "base cost"
 msgstr ""
 
 msgid "sales account"
@@ -5559,10 +5671,28 @@ msgstr ""
 msgid "purchase account"
 msgstr ""
 
+msgid "inventory account"
+msgstr ""
+
+msgid "cost of goods sold account"
+msgstr ""
+
 msgid "sales tax code"
 msgstr ""
 
 msgid "purchase tax code"
+msgstr ""
+
+msgid "sales tax code key"
+msgstr ""
+
+msgid "purchase tax code key"
+msgstr ""
+
+msgid "sold"
+msgstr ""
+
+msgid "purchased"
 msgstr ""
 
 msgid "track inventory"
@@ -5571,7 +5701,163 @@ msgstr ""
 msgid "archived"
 msgstr ""
 
+msgid "image"
+msgstr ""
+
 msgid "items"
+msgstr ""
+
+msgid "Give the item a code."
+msgstr ""
+
+msgid "Give the item a name."
+msgstr ""
+
+msgid "Choose tracked stock, untracked goods or a service."
+msgstr ""
+
+msgid "Custom fields must be a set of named values."
+msgstr ""
+
+msgid "Choose one of this organisation's records."
+msgstr ""
+
+msgid "Enter a price of zero or more."
+msgstr ""
+
+#, python-format
+msgid "%(account)s can't hold inventory: choose an Inventory-type asset account."
+msgstr ""
+
+#, python-format
+msgid "%(account)s can't take cost of goods sold: choose a cost-of-sales account."
+msgstr ""
+
+msgid "Only tracked stock has an inventory account: clear it, or make the item tracked."
+msgstr ""
+
+#, python-format
+msgid "%(code)s can't be the item's %(side)s tax code: choose a %(side)s code."
+msgstr ""
+
+msgid "sales"
+msgstr ""
+
+msgid "purchase"
+msgstr ""
+
+msgid "supplier SKU"
+msgstr ""
+
+msgid "last cost"
+msgstr ""
+
+msgid "lead time (days)"
+msgstr ""
+
+msgid "minimum order quantity"
+msgstr ""
+
+msgid "preferred supplier"
+msgstr ""
+
+msgid "item supplier"
+msgstr ""
+
+msgid "item suppliers"
+msgstr ""
+
+msgid "Choose an item of this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a supplier of this organisation: add the supplier role first."
+msgstr ""
+
+msgid "Use a three-letter currency code such as CAD or USD."
+msgstr ""
+
+#, python-format
+msgid "%(item)s already has a preferred supplier (%(supplier)s). Make this one preferred instead, or leave it as another supplier."
+msgstr ""
+
+msgid "prices include tax"
+msgstr ""
+
+msgid "default price list"
+msgstr ""
+
+msgid "price list"
+msgstr ""
+
+msgid "price lists"
+msgstr ""
+
+msgid "Give the price list a name."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is already the default price list. Make this list the default instead, or leave it as another list."
+msgstr ""
+
+msgid "price"
+msgstr ""
+
+msgid "minimum quantity"
+msgstr ""
+
+msgid "valid from"
+msgstr ""
+
+msgid "valid to"
+msgstr ""
+
+msgid "Enter a minimum quantity above zero (1 for every quantity)."
+msgstr ""
+
+#, python-format
+msgid "The price can't end before it starts: choose an end date on or after %(start)s."
+msgstr ""
+
+#, python-format
+msgid "%(owner)s already has a price for %(item)s from a quantity of %(qty)s, valid %(start)s to %(end)s. Change the dates so they don't overlap, or edit that price."
+msgstr ""
+
+msgid "from the start"
+msgstr ""
+
+msgid "with no end date"
+msgstr ""
+
+msgid "Another price for this item and quantity overlaps these dates."
+msgstr ""
+
+msgid "price list item"
+msgstr ""
+
+msgid "price list items"
+msgstr ""
+
+msgid "Choose a price list of this organisation."
+msgstr ""
+
+msgid "contact price list"
+msgstr ""
+
+msgid "contact price lists"
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a customer of this organisation: add the customer role first."
+msgstr ""
+
+msgid "customer"
+msgstr ""
+
+msgid "customer item price"
+msgstr ""
+
+msgid "customer item prices"
 msgstr ""
 
 msgid "Waiting to try again"
@@ -6950,9 +7236,6 @@ msgstr ""
 msgid "Billing and subscription"
 msgstr ""
 
-msgid "category"
-msgstr ""
-
 msgid "message details"
 msgstr ""
 
@@ -7282,6 +7565,14 @@ msgstr ""
 
 #, python-format
 msgid "No invoice was created for %(date)s: %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "Invoice %(number)s for %(contact)s: %(amount)s still owing"
+msgstr ""
+
+#, python-format
+msgid "The %(step)s reminder went out on %(date)s. %(actions)s"
 msgstr ""
 
 #, python-format
@@ -8018,7 +8309,7 @@ msgstr ""
 msgid "There's no such goods receipt."
 msgstr ""
 
-msgid "Ask for the tiles, aging or suppliers section."
+msgid "Ask for the tiles, aging, suppliers or discounts section."
 msgstr ""
 
 msgid "Draft purchase order"
@@ -8060,6 +8351,55 @@ msgstr ""
 msgid "cheques"
 msgstr ""
 
+msgid "supplier bank details"
+msgstr ""
+
+msgid "Choose EFT, cheque or bank payment."
+msgstr ""
+
+msgid "Add at least one bill to the batch."
+msgstr ""
+
+msgid "Each bill appears once in a batch."
+msgstr ""
+
+msgid "Only a draft batch can be changed."
+msgstr ""
+
+msgid "This batch's payments are posted: cancel it instead."
+msgstr ""
+
+#, python-format
+msgid "%(bill)s isn't an approved bill awaiting payment."
+msgstr ""
+
+#, python-format
+msgid "%(bill)s has %(owed)s open: the payment settles %(amount)s."
+msgstr ""
+
+#, python-format
+msgid "%(supplier)s can't be paid by EFT: %(why)s"
+msgstr ""
+
+msgid "Only a draft cheque batch issues cheques."
+msgstr ""
+
+msgid "EFT batches make a file and cheque batches issue cheques."
+msgstr ""
+
+msgid "Only an EFT batch with its file ready can be marked as sent."
+msgstr ""
+
+msgid "Say why the batch is cancelled."
+msgstr ""
+
+msgid "A confirmed or cancelled batch can't be cancelled."
+msgstr ""
+
+#, python-format
+msgid "Cheque %(number)s has cleared: the batch can't be cancelled."
+msgstr ""
+
 msgid "Only an approved purchase order can be billed."
 msgstr ""
 
@@ -8067,6 +8407,71 @@ msgid "That receipt isn't one of this purchase order's."
 msgstr ""
 
 msgid "Everything received on this purchase order is billed already."
+msgstr ""
+
+msgid "EFT payment in transit until the bank confirms the file"
+msgstr ""
+
+msgid "The organisation has no accounts payable account: add it to the chart."
+msgstr ""
+
+msgid "A bill payment is more than zero."
+msgstr ""
+
+#, python-format
+msgid "Bill %(number)s"
+msgstr ""
+
+#, python-format
+msgid "%(bill)s is another supplier's bill."
+msgstr ""
+
+#, python-format
+msgid "A bill can't be paid before its own date (%(date)s)."
+msgstr ""
+
+#, python-format
+msgid "This payment is already %(status)s."
+msgstr ""
+
+#, python-format
+msgid "Payment to %(contact)s"
+msgstr ""
+
+#, python-format
+msgid "This batch is %(status)s."
+msgstr ""
+
+msgid "Post the batch's payments before confirming it."
+msgstr ""
+
+#, python-format
+msgid "Payment batch %(batch)s confirmed by the bank"
+msgstr ""
+
+msgid "Say why the payment is voided."
+msgstr ""
+
+msgid "This payment is already void."
+msgstr ""
+
+#, python-format
+msgid "Void of payment to %(contact)s — %(reason)s"
+msgstr ""
+
+msgid "Choose to apply or skip the discount."
+msgstr ""
+
+msgid "Say why the discount is applied or skipped."
+msgstr ""
+
+msgid "The discount of a posted payment can't be changed: void the payment instead."
+msgstr ""
+
+msgid "Give the discount to apply: the bill's terms offer none."
+msgstr ""
+
+msgid "With that discount the payment settles more than the bill owes."
 msgstr ""
 
 msgid "Add a Holdbacks payable account to the chart of accounts to post holdbacks."
@@ -8185,6 +8590,17 @@ msgstr ""
 msgid "Cheque %(number)s pays posted bill payments: void it with its payments so they are reversed."
 msgstr ""
 
+#, python-format
+msgid "Cheque %(number)s voided: %(reason)s"
+msgstr ""
+
+msgid "Only an issued or printed cheque can be reprinted."
+msgstr ""
+
+#, python-format
+msgid "Reprinted as %(number)s"
+msgstr ""
+
 msgid "Month"
 msgstr ""
 
@@ -8204,6 +8620,21 @@ msgid "Total"
 msgstr ""
 
 msgid "commitments"
+msgstr ""
+
+#, python-format
+msgid "%(supplier)s is paid more than an EFT file can carry (99,999,999.99)."
+msgstr ""
+
+#, python-format
+msgid "Add EFT bank details for %(suppliers)s, or take them out of the batch."
+msgstr ""
+
+msgid "Only a draft EFT batch makes a CPA 005 file."
+msgstr ""
+
+#, python-format
+msgid "Complete the EFT settings of %(account)s first: %(fields)s."
 msgstr ""
 
 #, python-format
@@ -8642,16 +9073,43 @@ msgstr ""
 msgid "reason for cancelling"
 msgstr ""
 
+msgid "clearing account"
+msgstr ""
+
+msgid "EFT payments credit this clearing account until the bank confirms the file (E-06-T02); confirming moves the total to the bank account."
+msgstr ""
+
+msgid "clearing journal"
+msgstr ""
+
 msgid "payment batch"
 msgstr ""
 
 msgid "payment batches"
 msgstr ""
 
+msgid "Automatic (the payment term's window)"
+msgstr ""
+
+msgid "Entered"
+msgstr ""
+
+msgid "Applied by override"
+msgstr ""
+
+msgid "Skipped by override"
+msgstr ""
+
 msgid "In a batch, not posted"
 msgstr ""
 
 msgid "early-payment discount"
+msgstr ""
+
+msgid "discount set by"
+msgstr ""
+
+msgid "reason for the discount override"
 msgstr ""
 
 msgid "reason for voiding"
@@ -8708,6 +9166,48 @@ msgstr ""
 msgid "reprint of"
 msgstr ""
 
+msgid "originator ID"
+msgstr ""
+
+msgid "destination data centre"
+msgstr ""
+
+msgid "originator short name"
+msgstr ""
+
+msgid "originator long name"
+msgstr ""
+
+msgid "return institution number"
+msgstr ""
+
+msgid "return transit number"
+msgstr ""
+
+msgid "return account number"
+msgstr ""
+
+msgid "transaction code"
+msgstr ""
+
+msgid "EFT clearing account"
+msgstr ""
+
+msgid "EFT originator settings"
+msgstr ""
+
+msgid "account number"
+msgstr ""
+
+msgid "Choose a clearing account of this organisation."
+msgstr ""
+
+msgid "The EFT clearing account is a Clearing account of this organisation."
+msgstr ""
+
+msgid "No bank details for EFT on the supplier."
+msgstr ""
+
 msgid "All"
 msgstr ""
 
@@ -8715,6 +9215,26 @@ msgid "Overdue"
 msgstr ""
 
 msgid "1–30 days"
+msgstr ""
+
+msgid "There's no payment batch with this id in this organisation."
+msgstr ""
+
+msgid "There's no cheque with this id in this organisation."
+msgstr ""
+
+#, python-format
+msgid "There's no bill with the id %(id)s."
+msgstr ""
+
+msgid "This batch has no EFT file yet."
+msgstr ""
+
+#, python-format
+msgid "There's no cheque with the id %(id)s."
+msgstr ""
+
+msgid "There's no bank account with this id in this organisation."
 msgstr ""
 
 msgid "See purchase orders and goods receipts"
@@ -8922,22 +9442,11 @@ msgid "That applies %(total)s, but the credit has only %(left)s left."
 msgstr ""
 
 #, python-format
-msgid "%(bill)s is another supplier's bill."
-msgstr ""
-
-#, python-format
-msgid "%(bill)s isn't an approved bill awaiting payment."
-msgstr ""
-
-#, python-format
 msgid "%(bill)s has %(owed)s open: %(amount)s is more than it is owed."
 msgstr ""
 
 #, python-format
 msgid "A credit can't be applied before its own date (%(date)s)."
-msgstr ""
-
-msgid "The organisation has no accounts payable account: add it to the chart."
 msgstr ""
 
 #, python-format
@@ -8965,10 +9474,6 @@ msgid "Someone else saved this supplier credit: reload it to see their changes."
 msgstr ""
 
 msgid "Only a draft supplier credit can be deleted."
-msgstr ""
-
-#, python-format
-msgid "There's no bill with the id %(id)s."
 msgstr ""
 
 msgid "Cheques"
@@ -9299,6 +9804,9 @@ msgstr ""
 msgid "Age by due date or invoice date."
 msgstr ""
 
+msgid "Choose a valid date."
+msgstr ""
+
 msgid "There's no such report."
 msgstr ""
 
@@ -9338,6 +9846,25 @@ msgid "Financing activities"
 msgstr ""
 
 msgid "Net cash from operating activities"
+msgstr ""
+
+msgid "Accounts receivable control balance"
+msgstr ""
+
+msgid "Accounts payable control balance"
+msgstr ""
+
+msgid "Open items (sub-ledger)"
+msgstr ""
+
+msgid "Journals on the control account without a contact"
+msgstr ""
+
+msgid "Not explained"
+msgstr ""
+
+#, python-format
+msgid "The control account differs from the open items by %(amount)s. Journals without a contact found: %(count)s."
 msgstr ""
 
 #, python-format
@@ -9407,6 +9934,18 @@ msgid "favourite report"
 msgstr ""
 
 msgid "favourite reports"
+msgstr ""
+
+msgid "Invoice date"
+msgstr ""
+
+msgid "aging buckets"
+msgstr ""
+
+msgid "age by"
+msgstr ""
+
+msgid "aging settings"
 msgstr ""
 
 msgid "Overpayment"
@@ -9581,6 +10120,61 @@ msgstr ""
 msgid "customer credits"
 msgstr ""
 
+msgid "Not a draft or waiting for approval: nothing to approve."
+msgstr ""
+
+msgid "Only an approved invoice can be sent."
+msgstr ""
+
+msgid "Nobody at this customer receives emails: add an address."
+msgstr ""
+
+msgid "This customer doesn't get statements by email."
+msgstr ""
+
+msgid "Nothing owed: no statement to send."
+msgstr ""
+
+msgid "Something went wrong with this row; nothing was changed. Try it again."
+msgstr ""
+
+msgid "Choose approve, send, statements, export or print."
+msgstr ""
+
+msgid "Your role doesn't allow this action."
+msgstr ""
+
+msgid "Choose invoices from the list."
+msgstr ""
+
+msgid "Select at least one invoice."
+msgstr ""
+
+#, python-format
+msgid "Select at most %(max)s invoices at a time."
+msgstr ""
+
+msgid "Draft invoice"
+msgstr ""
+
+msgid "This row has nothing to act on."
+msgstr ""
+
+msgid "Amount due"
+msgstr ""
+
+msgid "Invoice or customer"
+msgstr ""
+
+msgid "There's no bulk action with this id."
+msgstr ""
+
+msgid "This bulk action has no file."
+msgstr ""
+
+msgid "The file isn't ready yet."
+msgstr ""
+
 #, python-format
 msgid "%(note)s is already %(status)s."
 msgstr ""
@@ -9684,9 +10278,6 @@ msgid ""
 "Thank you for your business."
 msgstr ""
 
-msgid "Only an approved invoice can be sent."
-msgstr ""
-
 msgid "Add at least one email address to send the invoice to."
 msgstr ""
 
@@ -9694,6 +10285,18 @@ msgid "That customer doesn't exist."
 msgstr ""
 
 msgid "The due date is before the invoice date."
+msgstr ""
+
+#, python-format
+msgid "%(field)s is a date like 2026-09-30."
+msgstr ""
+
+#, python-format
+msgid "%(field)s is an amount like 1000.00."
+msgstr ""
+
+#, python-format
+msgid "There's no %(tab)s tab on the invoices list."
 msgstr ""
 
 msgid "Only a draft invoice can be edited: revise or void a posted invoice."
@@ -9718,6 +10321,13 @@ msgstr ""
 msgid "Late interest"
 msgstr ""
 
+msgid "Credit notes"
+msgstr ""
+
+#, python-format
+msgid "The list can't be sorted by %(key)s."
+msgstr ""
+
 msgid "An invoice still open at the conversion date, entered with the conversion balances: it posts nothing itself (the opening journal carries Accounts receivable)."
 msgstr ""
 
@@ -9736,10 +10346,13 @@ msgstr ""
 msgid "what is disputed"
 msgstr ""
 
-msgid "current revision"
+msgid "reminders paused"
 msgstr ""
 
-msgid "Draft invoice"
+msgid "No reminder is sent for this invoice until reminders are resumed."
+msgstr ""
+
+msgid "current revision"
 msgstr ""
 
 msgid "invoice line"
@@ -10031,7 +10644,25 @@ msgstr ""
 msgid "Each escalation action is listed once."
 msgstr ""
 
-msgid "customer"
+msgid "Recorded (no provider connected)"
+msgstr ""
+
+msgid "step day"
+msgstr ""
+
+msgid "amount owing"
+msgstr ""
+
+msgid "messages"
+msgstr ""
+
+msgid "escalation done"
+msgstr ""
+
+msgid "reminder log entry"
+msgstr ""
+
+msgid "reminder log"
 msgstr ""
 
 msgid "recorded by"
@@ -10118,7 +10749,49 @@ msgstr ""
 msgid "late fee charges"
 msgstr ""
 
+msgid "Send"
+msgstr ""
+
+msgid "Send statements"
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+msgid "result file name"
+msgstr ""
+
+msgid "invoice bulk action"
+msgstr ""
+
+msgid "invoice bulk actions"
+msgstr ""
+
+msgid "bulk action"
+msgstr ""
+
+msgid "shown as"
+msgstr ""
+
+msgid "invoice bulk action row"
+msgstr ""
+
+msgid "invoice bulk action rows"
+msgstr ""
+
+msgid "Ask for the tiles, aging, customers or quotes section."
+msgstr ""
+
+msgid "see quotes"
+msgstr ""
+
 msgid "This allocation was already removed."
+msgstr ""
+
+msgid "This allocation took an early-payment discount: delete (void) the payment to undo it, then record it again."
 msgstr ""
 
 #, python-format
@@ -10126,9 +10799,6 @@ msgid "This payment is reconciled with the %(account)s statement line of %(date)
 msgstr ""
 
 msgid "Say why the payment is deleted."
-msgstr ""
-
-msgid "This payment is already void."
 msgstr ""
 
 msgid "The credit this payment left was used (applied to an invoice or refunded): remove that first."
@@ -10346,7 +11016,46 @@ msgstr ""
 msgid "The invoice needs approval before it is posted."
 msgstr ""
 
+#, python-format
+msgid "%(days)s days before the due date"
+msgstr ""
+
+#, python-format
+msgid "%(days)s days overdue"
+msgstr ""
+
+#, python-format
+msgid "invoice %(number)s, %(step)s reminder"
+msgstr ""
+
+msgid "The customer is now on credit hold."
+msgstr ""
+
 msgid "Standard reminders"
+msgstr ""
+
+msgid "Only a posted invoice that isn't void has reminders to pause."
+msgstr ""
+
+msgid "Send until must be after send from."
+msgstr ""
+
+msgid "Two steps can't be on the same day by the same channel."
+msgstr ""
+
+msgid "There's no reminder schedule with this id in this organisation."
+msgstr ""
+
+msgid "Make another schedule the default before removing this one."
+msgstr ""
+
+msgid "There's no open invoice with this id in this organisation."
+msgstr ""
+
+msgid "Use a whole number of days."
+msgstr ""
+
+msgid "Choose one of the reminder templates."
 msgstr ""
 
 #, python-format
@@ -10441,13 +11150,11 @@ msgstr ""
 msgid "supersedes the version issued on"
 msgstr ""
 
-msgid "Invoice date"
-msgstr ""
-
 msgid "Terms"
 msgstr ""
 
-msgid "Amount due"
+#, python-format
+msgid "Pay %(pay)s by %(until)s to save %(saving)s."
 msgstr ""
 
 msgid "Payment advice"
@@ -10457,6 +11164,10 @@ msgid "Payment advice — detach and return with your payment"
 msgstr ""
 
 msgid "To"
+msgstr ""
+
+#, python-format
+msgid "Paid by %(until)s"
 msgstr ""
 
 msgid "Amount enclosed"
@@ -11829,9 +12540,6 @@ msgid "Invoices"
 msgstr ""
 
 msgid "Quotes"
-msgstr ""
-
-msgid "Credit notes"
 msgstr ""
 
 msgid "Payments received"

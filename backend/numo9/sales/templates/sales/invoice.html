@@ -12,6 +12,7 @@
   .totals .grand td { border-block-start: 1.5pt solid #111111; font-weight: 700; padding-block-start: 6pt; }
   .totals .due td { font-weight: 700; font-size: 11pt; }
   .notes { margin-block-start: 18pt; font-size: 9pt; white-space: pre-line; }
+  .early-discount { margin-block-start: 8pt; text-align: end; font-weight: 600; }
   .registrations { font-size: 8pt; color: #5B6472; margin-block-start: 6pt; }
   .pay-advice { break-inside: avoid; margin-block-start: 24pt; border-block-start: 1pt dashed #5B6472; padding-block-start: 10pt; }
   .pay-advice h2 { font-size: 11pt; margin: 0 0 6pt; }
@@ -72,6 +73,7 @@
     {% if amount_paid %}<tr><td>{% translate "Paid" %}</td><td class="num">−{{ amount_paid|money:document_locale }}</td></tr>{% endif %}
     <tr class="due"><td>{% translate "Amount due" %}</td><td class="num">{{ amount_due|money:document_locale }}</td></tr>
   </table>
+  {% if early_discount %}<p class="early-discount">{% blocktranslate with pay=early_discount.pay|money:document_locale until=early_discount.until|docdate:document_locale saving=early_discount.amount|money:document_locale %}Pay {{ pay }} by {{ until }} to save {{ saving }}.{% endblocktranslate %}</p>{% endif %}
   {% if issuer.qst_number %}<div class="registrations">{% blocktranslate with qst=issuer.qst_number %}QST registration: {{ qst }}{% endblocktranslate %}</div>{% endif %}
   {% if notes %}<div class="notes">{{ notes }}</div>{% endif %}
   <section class="pay-advice" aria-label="{% translate 'Payment advice' %}">
@@ -82,6 +84,7 @@
       <tr><td class="muted">{% translate "Invoice number" %}</td><td>{{ document_number }}</td></tr>
       {% if due_date %}<tr><td class="muted">{% translate "Due date" %}</td><td>{{ due_date|docdate:document_locale }}</td></tr>{% endif %}
       <tr><td class="muted">{% translate "Amount due" %}</td><td><strong>{{ amount_due|money:document_locale }}</strong></td></tr>
+      {% if early_discount %}<tr><td class="muted">{% blocktranslate with until=early_discount.until|docdate:document_locale %}Paid by {{ until }}{% endblocktranslate %}</td><td><strong>{{ early_discount.pay|money:document_locale }}</strong></td></tr>{% endif %}
       <tr><td class="muted">{% translate "Amount enclosed" %}</td><td>______________________</td></tr>
     </table>
   </section>

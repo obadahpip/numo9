@@ -35,6 +35,13 @@ first.
   its total;
 - ``confirm_batch(batch, user)`` — the bank confirmed the file: the clearing transfer, if any,
   and status Confirmed.
+
+**Early-payment discount** (E-07): ``auto`` — worked out when the payment posts (the payment
+term's window by the payment date); ``manual`` — a figure entered with the payment; and the
+**overrides** (E-07-T06) ``override_discount(payment, mode, user, reason=, amount=)`` on a pending
+payment: *apply* — take the discount even outside the window (the amount given, or what the term
+still offers), *skip* — take none even inside it. An override needs a reason and is audited
+(``purchases.bill_payment.discount_overridden``, with the discount before and after).
 """
 
 from __future__ import annotations
@@ -44,7 +51,7 @@ from collections.abc import Iterable
 from decimal import Decimal
 from typing import Any
 
-from django.db import transaction
+from django.db import models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
@@ -63,6 +70,7 @@ from .models import (
     BillPayment,
     BillPaymentStatus,
     BillStatus,
+    DiscountSource,
     PaymentBatch,
     PaymentBatchStatus,
     PaymentMethod,
@@ -126,6 +134,34 @@ def auto_allocate(supplier: Any, amount: Decimal) -> list[tuple[Bill, Decimal]]:
     return plan
 
 
+def already_discounted(bill: Bill, *, excluding: Any = None) -> Decimal:
+    """The early-payment discounts the bill's posted payments took."""
+    rows = BillPayment._base_manager.filter(bill_id=bill.pk, status=BillPaymentStatus.POSTED)
+    if excluding is not None:
+        rows = rows.exclude(pk=excluding)
+    return _money(rows.aggregate(total=models.Sum("discount"))["total"])
+
+
+def auto_discount(bill: Bill, amount: Decimal, day: dt.date, *, excluding: Any = None) -> Decimal:
+    """The discount a payment of ``amount`` on ``day`` earns on ``bill`` (E-07-T04): the payment
+    term's window and base, pro-rata for a part payment (``documents.early_discount``)."""
+    from numo9.documents.early_discount import document_terms, for_payment
+
+    terms = document_terms(bill)
+    if terms is None:
+        return ZERO
+    open_balance = _money(bill.amount_due)
+    earned = for_payment(
+        terms,
+        amount,
+        day,
+        open_balance=open_balance,
+        already_discounted=already_discounted(bill, excluding=excluding),
+        document_date=bill.date,
+    )
+    return _money(earned.discount)
+
+
 def record_payment(
     bill: Bill,
     bank_account: Any,
@@ -133,13 +169,16 @@ def record_payment(
     amount: Decimal,
     user: Any = None,
     *,
-    discount: Decimal = ZERO,
+    discount: Decimal | None = None,
     method: str = PaymentMethod.BANK,
     reference: str = "",
     batch: PaymentBatch | None = None,
 ) -> BillPayment:
-    """A pending payment of ``bill`` (nothing posted)."""
-    value, taken = _money(amount), _money(discount)
+    """A pending payment of ``bill`` (nothing posted). ``discount`` ``None`` (the default): the
+    early-payment discount is worked out when the payment posts, from its date (E-07-T04); a
+    figure: that discount, as entered."""
+    value = _money(amount)
+    taken = ZERO if discount is None else _money(discount)
     if value <= ZERO or taken < ZERO:
         raise _refuse(_("A bill payment is more than zero."), "purchases.payment.not_positive")
     with org_context(bill.organisation):
@@ -153,6 +192,7 @@ def record_payment(
             date=date,
             amount=value,
             discount=taken,
+            discount_source=DiscountSource.AUTO if discount is None else DiscountSource.MANUAL,
             currency=getattr(bank_account, "currency", "CAD") or "CAD",
             reference=" ".join((reference or "").split())[:100],
             created_by=_person(user),
@@ -175,29 +215,28 @@ def _in_transit(payment: BillPayment) -> bool:
 
 
 def payment_lines(payment: BillPayment, bill: Bill) -> list[LineSpec]:
-    """The payment's journal lines (module docstring)."""
-    from numo9.ledger.template import discount_account
+    """The payment's journal lines (module docstring; the discount's, with the tax-adjust
+    option, are ``documents.discount_posting``'s)."""
+    from numo9.documents.discount_posting import PURCHASE, discount_lines
 
     label = _("Bill %(number)s") % {"number": bill.number or bill.supplier_invoice_no}
-    lines = [
+    return [
         LineSpec(ap_account(), debit=payment.settled, contact=payment.contact, description=label),
         LineSpec(_credit_account(payment), credit=Decimal(payment.amount), description=label),
+        *discount_lines(bill, Decimal(payment.discount), PURCHASE, payment.contact),
     ]
-    if Decimal(payment.discount) > ZERO:
-        lines.append(
-            LineSpec(
-                discount_account(bill.organisation, "purchase"),
-                credit=Decimal(payment.discount),
-                contact=payment.contact,
-                description=_("Early-payment discount, %(bill)s") % {"bill": label},
-            )
-        )
-    return lines
 
 
 def _allocate(payment: BillPayment) -> Bill:
-    """Lock the bill and take what the payment settles off it (module docstring)."""
-    bill = Bill._base_manager.select_for_update().get(pk=payment.bill_id)
+    """Lock the bill and take what the payment settles off it (module docstring); an automatic
+    discount is worked out here, on the payment's date (E-07-T04)."""
+    bill = (
+        Bill._base_manager.select_for_update(of=("self",))
+        .select_related("terms")
+        .get(pk=payment.bill_id)
+    )
+    if payment.discount_source == DiscountSource.AUTO and bill.status in OPEN_BILL:
+        payment.discount = auto_discount(bill, Decimal(payment.amount), payment.date)
     if bill.contact_id != payment.contact_id:
         raise _refuse(
             _("%(bill)s is another supplier's bill."),
@@ -268,7 +307,8 @@ def post_payment(
         )
         locked.journal_entry = entry
         locked.status = BillPaymentStatus.POSTED
-        locked.save(update_fields=["journal_entry", "status", "updated_at"])
+        locked.save(update_fields=["journal_entry", "status", "discount", "updated_at"])
+        payment.discount = locked.discount
         payment.journal_entry, payment.status = entry, locked.status
         audit.record(
             "purchases.bill_payment.posted",
@@ -291,7 +331,7 @@ def pay_bill(
     user: Any = None,
     reference: str = "",
     *,
-    discount: Decimal = ZERO,
+    discount: Decimal | None = None,
     method: str = PaymentMethod.BANK,
 ) -> BillPayment:
     """Record and post a payment of one bill in one transaction."""
@@ -450,4 +490,75 @@ def void_payment(
             actor=person,
         )
         payment.status, payment.void_entry = locked.status, locked.void_entry
+        return locked
+
+
+APPLY = "apply"
+SKIP = "skip"
+
+
+def full_discount_left(bill: Bill) -> Decimal:
+    """What the bill's payment term still offers as a discount, ignoring the window."""
+    from numo9.documents.early_discount import document_terms
+
+    terms = document_terms(bill)
+    if terms is None:
+        return ZERO
+    return max(_money(terms.base_amount * terms.pct / 100) - already_discounted(bill), ZERO)
+
+
+def override_discount(
+    payment: BillPayment,
+    mode: str,
+    user: Any = None,
+    *,
+    reason: str,
+    amount: Decimal | None = None,
+) -> BillPayment:
+    """Apply or skip the early-payment discount of a pending payment (module docstring)."""
+    person = _person(user)
+    why = " ".join((reason or "").split())
+    if mode not in (APPLY, SKIP):
+        raise _refuse(_("Choose to apply or skip the discount."), "purchases.discount.mode")
+    if not why:
+        raise _refuse(
+            _("Say why the discount is applied or skipped."), "purchases.discount.reason_required"
+        )
+    with org_context(payment.organisation), transaction.atomic():
+        locked = BillPayment._base_manager.select_for_update().get(pk=payment.pk)
+        if locked.status != BillPaymentStatus.PENDING:
+            raise _refuse(
+                _("The discount of a posted payment can't be changed: void the payment instead."),
+                "purchases.discount.posted",
+            )
+        before = (locked.discount_source, f"{locked.discount:.2f}")
+        if mode == SKIP:
+            locked.discount, locked.discount_source = ZERO, DiscountSource.SKIPPED
+        else:
+            value = full_discount_left(locked.bill) if amount is None else _money(amount)
+            if value <= ZERO:
+                raise _refuse(
+                    _("Give the discount to apply: the bill's terms offer none."),
+                    "purchases.discount.amount_required",
+                )
+            if value + _money(locked.amount) > _money(locked.bill.amount_due):
+                raise _refuse(
+                    _("With that discount the payment settles more than the bill owes."),
+                    "purchases.payment.over_bill",
+                )
+            locked.discount, locked.discount_source = value, DiscountSource.APPLIED
+        locked.discount_reason = why[:500]
+        locked.save(update_fields=["discount", "discount_source", "discount_reason", "updated_at"])
+        audit.record(
+            "purchases.bill_payment.discount_overridden",
+            obj=locked,
+            changes={
+                "discount_source": [before[0], locked.discount_source],
+                "discount": [before[1], f"{locked.discount:.2f}"],
+            },
+            meta={"bill": str(locked.bill), "mode": mode, "reason": why},
+            actor=person,
+        )
+        payment.discount, payment.discount_source = locked.discount, locked.discount_source
+        payment.discount_reason = locked.discount_reason
         return locked

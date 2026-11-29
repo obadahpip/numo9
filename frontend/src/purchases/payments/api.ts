@@ -102,7 +102,15 @@ export interface BatchInput {
   method: PaymentMethod;
   payment_date: string;
   reference: string;
-  payments: { bill: string; amount: string; discount: string }[];
+  /** `discount` left out: worked out from the payment term when the payment posts (E-07-T04);
+   * `discount_override` apply / skip it with a reason (E-07-T06). */
+  payments: {
+    bill: string;
+    amount: string;
+    discount?: string;
+    discount_override?: "apply" | "skip";
+    discount_reason?: string;
+  }[];
 }
 
 export interface Page<Row, Status extends string> {

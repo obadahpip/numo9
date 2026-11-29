@@ -44,7 +44,11 @@ from .models import (
 )
 from .originators import eft_exclusion, originator_for
 
-Plan = Iterable[tuple[Bill, Decimal, Decimal]]
+#: ``[(bill, amount, discount)]`` — a discount of ``None``: worked out when the payment posts
+#: (the payment term's window, E-07-T04).
+Plan = Iterable[tuple[Bill, Decimal, Decimal | None]]
+#: bill pk → (``apply`` / ``skip``, reason, amount or None): the discount overrides (E-07-T06).
+Overrides = dict[int, tuple[str, str, Decimal | None]]
 
 
 def candidates(bank_account: Any, method: str) -> list[dict[str, Any]]:
@@ -81,10 +85,15 @@ def build(
     *,
     reference: str = "",
     batch: PaymentBatch | None = None,
+    overrides: Overrides | None = None,
 ) -> PaymentBatch:
-    """A draft batch with one pending payment per bill (module docstring)."""
+    """A draft batch with one pending payment per bill (module docstring); ``overrides`` apply
+    or skip a bill's early-payment discount with a reason (E-07-T06)."""
     person = _person(user)
-    wanted = [(bill, _money(amount), _money(discount)) for bill, amount, discount in plan]
+    wanted = [
+        (bill, _money(amount), None if discount is None else _money(discount))
+        for bill, amount, discount in plan
+    ]
     if method not in PaymentMethod.values:
         raise _refuse(_("Choose EFT, cheque or bank payment."), "purchases.batch.method")
     if not wanted:
@@ -120,13 +129,18 @@ def build(
                     bill=str(bill),
                 )
             owed = _money(bill.amount_due)
-            if amount + discount > owed:
+            expected = (
+                bill_payments.auto_discount(bill, amount, payment_date)
+                if discount is None
+                else discount
+            )
+            if amount + expected > owed:
                 raise _refuse(
                     _("%(bill)s has %(owed)s open: the payment settles %(amount)s."),
                     "purchases.payment.over_bill",
                     bill=str(bill),
                     owed=f"{owed:.2f}",
-                    amount=f"{amount + discount:.2f}",
+                    amount=f"{amount + expected:.2f}",
                 )
             if method == PaymentMethod.EFT:
                 why = eft_exclusion(bill.contact)
@@ -137,7 +151,7 @@ def build(
                         supplier=bill.contact.display_name,
                         why=why,
                     )
-            bill_payments.record_payment(
+            row = bill_payments.record_payment(
                 bill,
                 bank_account,
                 payment_date,
@@ -148,6 +162,9 @@ def build(
                 reference=batch.reference,
                 batch=batch,
             )
+            if overrides and bill.pk in overrides:
+                mode, why, value = overrides[bill.pk]
+                bill_payments.override_discount(row, mode, person, reason=why, amount=value)
         batch.recalculate()
         batch.save(update_fields=["total", "updated_at"])
         return batch

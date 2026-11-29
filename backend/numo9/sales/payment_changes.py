@@ -89,6 +89,7 @@ def _allocation_meta(row: PaymentAllocation) -> dict[str, Any]:
         "invoice": str(row.invoice.public_id),
         "invoice_number": row.invoice.number,
         "amount": f"{Decimal(row.amount):.2f}",
+        "discount": f"{Decimal(row.discount):.2f}",
         "payment": str(row.payment.public_id) if row.payment else "",
         "credit": str(row.credit.public_id) if row.credit else "",
     }
@@ -113,11 +114,26 @@ def _remove(allocation: PaymentAllocation, person: Any, reason: str) -> PaymentA
     return removed
 
 
+def _refuse_discounted(allocation: PaymentAllocation) -> None:
+    """An allocation that took an early-payment discount (E-07-T05) is undone with its payment:
+    the discount was posted with the payment (Dr Sales discounts given), so only voiding the
+    payment reverses both."""
+    if Decimal(allocation.discount or 0) > 0:
+        raise PaymentChangeRefused(
+            _(
+                "This allocation took an early-payment discount: delete (void) the payment to "
+                "undo it, then record it again."
+            ),
+            code="sales.allocation.discounted",
+        )
+
+
 def unallocate_payment(
     allocation: PaymentAllocation, user: Any = None, *, reason: str = ""
 ) -> PaymentAllocation:
     """Remove one allocation (module docstring)."""
     person = _person(user)
+    _refuse_discounted(allocation)
     with org_context(allocation.organisation), transaction.atomic(), acting_as(person):
         return _remove(allocation, person, " ".join((reason or "").split()))
 
@@ -132,6 +148,7 @@ def reallocate_payment(
     """Move an allocation to other invoices (module docstring)."""
     person = _person(user)
     text = " ".join((reason or "").split())
+    _refuse_discounted(allocation)
     with org_context(allocation.organisation), transaction.atomic(), acting_as(person):
         removed = _remove(allocation, person, text)
         source: CustomerPayment | CustomerCredit = removed.payment or removed.credit  # type: ignore[assignment]

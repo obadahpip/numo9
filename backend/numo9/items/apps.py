@@ -23,6 +23,15 @@ class ItemsConfig(AppConfig):
         SWEEP_FACTORIES["items.ContactPriceList"] = _sweep_contact_price_list
         SWEEP_FACTORIES["items.CustomerItemPrice"] = _sweep_customer_item_price
 
+        from numo9.contacts.merge import register_reference
+
+        # A contact merge leaves the supplier links, price-list assignment and customer prices
+        # on the merged contact: each has a one-per-item/customer rule a move could break, so
+        # the survivor's own records stay as they are and the merge dialog lists these as kept.
+        register_reference("items.ItemSupplier", "supplier", "keep", _("item supplier links"))
+        register_reference("items.ContactPriceList", "contact", "keep", _("price list assignment"))
+        register_reference("items.CustomerItemPrice", "contact", "keep", _("customer prices"))
+
 
 def _sweep_item(organisation: Any) -> Any:
     import uuid

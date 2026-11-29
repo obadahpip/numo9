@@ -41,18 +41,30 @@ async function mockOverview(page: Page, { agingFailures = 0 } = {}) {
         ? { as_of: "2026-09-30", tiles }
         : section === "aging"
           ? { as_of: "2026-09-30", aging }
-          : {
-              as_of: "2026-09-30",
-              top_suppliers: [
-                {
-                  id: "s1",
-                  name: "Cedar Supply Co.",
-                  owed: "3000.00",
-                  overdue: "2000.00",
-                  bills: 2,
+          : section === "discounts"
+            ? {
+                as_of: "2026-09-30",
+                discounts: {
+                  date_from: "2026-07-03",
+                  date_to: "2026-09-30",
+                  missed: "0.00",
+                  missed_count: 0,
+                  captured: "0.00",
+                  largest: [],
                 },
-              ],
-            };
+              }
+            : {
+                as_of: "2026-09-30",
+                top_suppliers: [
+                  {
+                    id: "s1",
+                    name: "Cedar Supply Co.",
+                    owed: "3000.00",
+                    overdue: "2000.00",
+                    bills: 2,
+                  },
+                ],
+              };
     return route.fulfill({ json: body });
   });
   await page.route(`**/api/v1/o/${ORG}/bills?*`, (route) => {

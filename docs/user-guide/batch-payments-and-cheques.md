@@ -35,8 +35,10 @@ Open **Purchases → Batch payments** (`/o/<org>/purchases/payment-batches`) and
    overdue), **Overdue**, **Discount ends soon** (an early-payment discount ending within 3 days)
    — or search for a supplier or bill number.
 3. Tick bills, or **Select all shown**. Each is paid what it owes; a bill with an open
-   early-payment discount shows a **Save …** badge and is paid the discounted amount (the discount
-   is taken when the payment posts). Change an amount to pay part of a bill.
+   early-payment discount shows a **Save …** badge with its countdown and is paid the discounted
+   amount — the discount itself is worked out when the payment posts, from the batch's payment
+   date (see [Early-payment discounts](early-payment-discounts.md)). Change an amount to pay part
+   of a bill.
 4. The **totals bar** keeps the number of bills and suppliers, the discounts and the amount to pay
    in view. **Create batch** saves it as a *Draft*: nothing is posted yet.
 

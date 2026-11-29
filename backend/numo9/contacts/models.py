@@ -1132,7 +1132,7 @@ class PaymentTerm(AuditedModel, OrgOwnedModel):
     - ``discount_pct`` / ``discount_days`` — early-payment discount (2/10 net 30: 2 % if paid within
       10 days), applied by E-07; the discount window is shorter than the term; ``discount_base``
       — a percent of the document total (with tax, the default) or of the amount before tax
-      (E-07-T01);
+      (E-07-T01); ``discount_tax_adjust`` — the discount also reduces the sales tax (E-07-T04);
     - ``late_interest_pct`` — annual interest on overdue amounts (FN-04 adds how it is charged);
     - ``code`` — the seed's stable key (``net_30``) for terms created with the organisation; empty
       for terms people add. Names are per language (``name_i18n``) like account names.
@@ -1162,6 +1162,15 @@ class PaymentTerm(AuditedModel, OrgOwnedModel):
         choices=DiscountBase.choices,
         default=DiscountBase.TOTAL,
         db_default=DiscountBase.TOTAL,
+    )
+    discount_tax_adjust = models.BooleanField(
+        _("discount reduces the sales tax"),
+        default=False,
+        db_default=False,
+        help_text=_(
+            "Post the GST/HST and QST share of an early-payment discount to the tax accounts "
+            "(the input tax credit or the tax charged falls with the price, E-07-T04)."
+        ),
     )
     late_interest_pct = models.DecimalField(
         _("late interest (% a year)"), max_digits=6, decimal_places=3, default=Decimal("0")

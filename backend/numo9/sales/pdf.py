@@ -167,7 +167,27 @@ def invoice_context(invoice: Invoice) -> dict[str, Any]:
             "terms": invoice.terms.name if invoice.terms_id and invoice.terms else "",
             "amount_paid": invoice.amount_paid,
             "amount_due": result.total - Decimal(invoice.amount_paid),
+            "early_discount": early_discount_line(invoice, result.total),
         }
+
+
+def early_discount_line(invoice: Invoice, total: Decimal) -> dict[str, Any] | None:
+    """The invoice PDF's "Pay … by … to save …" line (E-07-T09): the early-payment discount its
+    terms still offer while the window is open — what to pay, the last day, the saving."""
+    from django.utils import timezone
+
+    from numo9.documents.early_discount import document_terms
+
+    from .receipts import already_discounted
+
+    terms = document_terms(invoice)
+    if terms is None or terms.until is None or terms.until < timezone.localdate():
+        return None
+    owed = total - Decimal(invoice.amount_paid)
+    left = min(max(terms.full_discount - already_discounted(invoice), Decimal("0")), owed)
+    if left <= 0:
+        return None
+    return {"amount": left, "until": terms.until, "pay": owed - left}
 
 
 def credit_note_context(note: CreditNote) -> dict[str, Any]:

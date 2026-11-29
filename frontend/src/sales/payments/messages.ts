@@ -302,4 +302,9 @@ export const pm = defineMessages({
     defaultMessage: "{amount} still owed on this invoice.",
     description: "The invoice's open balance on its payment panel",
   },
+  discountBadge: {
+    id: "sales.payments.discountBadge",
+    defaultMessage: "Save {amount} if {pay} is paid now",
+    description: "Badge on an open invoice: its early-payment discount (E-07-T10)",
+  },
 });

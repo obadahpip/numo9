@@ -196,6 +196,8 @@ def batch_detail(batch: PaymentBatch) -> dict[str, Any]:
                 "status": p.status,
                 "amount": _money(p.amount),
                 "discount": _money(p.discount),
+                "discount_source": p.discount_source,
+                "discount_reason": p.discount_reason,
                 "reference": p.reference,
                 "supplier": {"id": str(p.contact.public_id), "name": p.contact.display_name},
                 "bill": {
@@ -214,22 +216,22 @@ def batch_detail(batch: PaymentBatch) -> dict[str, Any]:
     }
 
 
-def discount_offer(document: Any, today: dt.date) -> dict[str, Any] | None:
-    """The early-payment discount still open on a bill (or invoice): the full amount, the last
-    day and the days left — ``None`` without one or once the window has passed."""
-    from numo9.documents.early_discount import document_terms
+def discount_offer(bill: Bill, today: dt.date) -> dict[str, Any] | None:
+    """The early-payment discount still open on a bill: the amount, the percent, the last day
+    and the days left — ``None`` without one or once the window has passed (E-07-T08 fields)."""
+    from numo9.documents.early_discount import discount_fields, document_terms
 
-    terms = document_terms(document)
-    if terms is None or terms.until is None or terms.full_discount <= 0:
-        return None
-    left = terms.days_left(today)
-    if left is None:
+    fields = discount_fields(
+        bill, Decimal(bill.amount_due), bill_payments.already_discounted(bill), today
+    )
+    terms = document_terms(bill)
+    if fields["discount_available"] is None or terms is None:
         return None
     return {
-        "amount": _money(terms.full_discount),
+        "amount": fields["discount_available"],
         "pct": f"{terms.pct:.2f}",
-        "until": terms.until.isoformat(),
-        "days_left": left,
+        "until": fields["discount_until"],
+        "days_left": fields["discount_days_left"],
     }
 
 
@@ -253,8 +255,24 @@ def candidate_row(row: dict[str, Any], today: dt.date | None = None) -> dict[str
 class BatchPaymentLineSerializer(serializers.Serializer[Any]):
     bill = serializers.UUIDField()
     amount = serializers.DecimalField(max_digits=18, decimal_places=2)
+    #: Left out (or null): worked out from the payment term when the payment posts (E-07-T04).
     discount = serializers.DecimalField(
-        max_digits=18, decimal_places=2, min_value=Decimal("0"), default=Decimal("0")
+        max_digits=18,
+        decimal_places=2,
+        min_value=Decimal("0"),
+        required=False,
+        allow_null=True,
+        default=None,
+    )
+    #: Apply or skip the early-payment discount, with the reason (E-07-T06).
+    discount_override = serializers.ChoiceField(
+        choices=[("apply", "apply"), ("skip", "skip")],
+        required=False,
+        allow_blank=True,
+        default="",
+    )
+    discount_reason = serializers.CharField(
+        required=False, allow_blank=True, default="", max_length=500
     )
 
 
@@ -298,7 +316,7 @@ class SupplierBankSerializer(serializers.Serializer[Any]):
     account_number = serializers.CharField(max_length=20)
 
 
-def _plan(rows: list[dict[str, Any]]) -> list[tuple[Bill, Decimal, Decimal]]:
+def _plan(rows: list[dict[str, Any]]) -> list[tuple[Bill, Decimal, Decimal | None]]:
     wanted = [row["bill"] for row in rows]
     found = {b.public_id: b for b in Bill.objects.filter(public_id__in=wanted)}
     missing = [str(w) for w in wanted if w not in found]
@@ -307,6 +325,14 @@ def _plan(rows: list[dict[str, Any]]) -> list[tuple[Bill, Decimal, Decimal]]:
             {"payments": [_("There's no bill with the id %(id)s.") % {"id": missing[0]}]}
         )
     return [(found[row["bill"]], row["amount"], row["discount"]) for row in rows]
+
+
+def _overrides(rows: list[dict[str, Any]], plan: list[Any]) -> dict[int, Any]:
+    return {
+        bill.pk: (row["discount_override"], row["discount_reason"], row.get("discount"))
+        for row, (bill, _a, _d) in zip(rows, plan, strict=True)
+        if row.get("discount_override")
+    }
 
 
 def _statuses(text: str | None, choices: Any) -> list[str]:
@@ -370,14 +396,19 @@ class PaymentBatchListView(BatchView):
         incoming = PaymentBatchSerializer(data=request.data)
         incoming.is_valid(raise_exception=True)
         data = incoming.validated_data
+        plan = _plan(data["payments"])
         try:
             made = batches.build(
                 _bank(data["bank_account"]),
                 data["method"],
                 data["payment_date"],
-                _plan(data["payments"]),
+                [
+                    (b, a, None if data["payments"][i].get("discount_override") else d)
+                    for i, (b, a, d) in enumerate(plan)
+                ],
                 request.user,
                 reference=data["reference"],
+                overrides=_overrides(data["payments"], plan),
             )
         except LedgerError as error:
             return _refused(error)
@@ -429,15 +460,20 @@ class PaymentBatchDetailView(BatchView):
         incoming = PaymentBatchSerializer(data=request.data)
         incoming.is_valid(raise_exception=True)
         data = incoming.validated_data
+        plan = _plan(data["payments"])
         try:
             batches.build(
                 _bank(data["bank_account"]),
                 data["method"],
                 data["payment_date"],
-                _plan(data["payments"]),
+                [
+                    (b, a, None if data["payments"][i].get("discount_override") else d)
+                    for i, (b, a, d) in enumerate(plan)
+                ],
                 request.user,
                 reference=data["reference"],
                 batch=current,
+                overrides=_overrides(data["payments"], plan),
             )
         except LedgerError as error:
             return _refused(error)

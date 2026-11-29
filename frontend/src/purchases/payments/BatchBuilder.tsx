@@ -27,6 +27,7 @@ import { useLocale } from "next-intl";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 
 import { bankingApi, type BankAccount } from "@/banking/api";
+import { DiscountCountdown } from "@/documents/EarlyDiscountNotice";
 import { useFormatMessage } from "@/i18n";
 
 import { batchUrl, paymentsApi, type CandidateBill, type PaymentMethod } from "./api";
@@ -157,7 +158,8 @@ export function BatchBuilder({
       reference,
       payments: (bills ?? [])
         .filter((b) => chosen.has(b.id))
-        .map((b) => ({ bill: b.id, ...chosen.get(b.id)! })),
+        // The discount is the server's to work out at the payment date (E-07-T04).
+        .map((b) => ({ bill: b.id, amount: chosen.get(b.id)!.amount })),
     });
     setBusy(false);
     if (result.status !== 201) return setError(result.body.detail || fm(pbm.failed));
@@ -297,11 +299,14 @@ export function BatchBuilder({
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium">{label}</span>
                       {bill.discount ? (
-                        <Badge tone="success" data-discount-badge="">
-                          {fm(pbm.discountBadge, {
-                            amount: formatMoney(bill.discount.amount, { locale }),
-                          })}
-                        </Badge>
+                        <>
+                          <Badge tone="success" data-discount-badge="">
+                            {fm(pbm.discountBadge, {
+                              amount: formatMoney(bill.discount.amount, { locale }),
+                            })}
+                          </Badge>
+                          <DiscountCountdown days={bill.discount.days_left} />
+                        </>
                       ) : null}
                     </div>
                     {bill.excluded ? (

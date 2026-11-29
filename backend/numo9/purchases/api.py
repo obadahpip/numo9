@@ -181,10 +181,23 @@ def bill_row(bill: Bill) -> dict[str, Any]:
     }
 
 
+def bill_discount(bill: Bill) -> dict[str, Any]:
+    """The bill's early-payment discount fields (E-07-T08, ``documents.early_discount``)."""
+    from django.utils import timezone
+
+    from numo9.documents.early_discount import discount_fields
+
+    from .bill_payments import OPEN_BILL, already_discounted
+
+    owed = Decimal(bill.amount_due) if bill.status in OPEN_BILL else Decimal("0")
+    return discount_fields(bill, owed, already_discounted(bill), timezone.localdate())
+
+
 def bill_detail(bill: Bill) -> dict[str, Any]:
     lines = bill.lines.select_related("account", "tax_code", "po_line").order_by("position", "pk")
     return {
         **bill_row(bill),
+        **bill_discount(bill),
         "terms": str(bill.terms.public_id) if bill.terms_id and bill.terms else None,
         "currency": bill.currency,
         "tax_mode": bill.tax_mode,
@@ -737,7 +750,9 @@ class BillDuplicatesView(APIView):
         return Response({"results": review_list()})
 
 
-OVERVIEW_SECTIONS = ("tiles", "aging", "suppliers")
+OVERVIEW_SECTIONS = ("tiles", "aging", "suppliers", "discounts")
+#: The missed-discount card looks back this many days (E-07-T11).
+DISCOUNT_DAYS = 90
 
 
 class BillOverviewView(APIView):
@@ -760,7 +775,7 @@ class BillOverviewView(APIView):
             return Response(
                 {
                     "code": "purchases.overview.bad_section",
-                    "detail": _("Ask for the tiles, aging or suppliers section."),
+                    "detail": _("Ask for the tiles, aging, suppliers or discounts section."),
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
@@ -789,4 +804,32 @@ class BillOverviewView(APIView):
                 {**row, "owed": _money(row["owed"]), "overdue": _money(row["overdue"])}
                 for row in overview.top_suppliers(bills, today)
             ]
+        if section in ("", "discounts"):
+            body["discounts"] = _missed_discounts(organisation, today)
         return Response(body)
+
+
+def _missed_discounts(organisation: Any, today: Any) -> dict[str, Any]:
+    """The missed-discount card (E-07-T11): the report of the last ``DISCOUNT_DAYS`` days
+    (``documents.discount_report``, so the card's total is the report's), the five largest."""
+    import datetime as dt
+
+    from numo9.documents.discount_report import discount_report
+
+    start = today - dt.timedelta(days=DISCOUNT_DAYS - 1)
+    report = discount_report(organisation, "purchase", start, today, today=today)
+    largest = sorted(report.missed_rows, key=lambda r: (-r.missed, r.date))[:5]
+    return {
+        "date_from": start.isoformat(),
+        "date_to": today.isoformat(),
+        "missed": _money(report.missed),
+        "missed_count": len(report.missed_rows),
+        "captured": _money(report.captured),
+        "largest": [
+            {
+                **row.as_dict(),
+                "url": f"/o/{organisation.public_id}/purchases/bills/{row.document_id}",
+            }
+            for row in largest
+        ],
+    }

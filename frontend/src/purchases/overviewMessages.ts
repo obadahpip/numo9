@@ -50,6 +50,32 @@ export const om = defineMessages({
     defaultMessage: "Suppliers you owe the most",
     description: "Card heading",
   },
+  discountsCard: {
+    id: "purchases.overview.discountsCard",
+    defaultMessage: "Missed early-payment discounts",
+    description: "Card heading (E-07-T11): discounts not taken in the last 90 days",
+  },
+  discountsTotal: {
+    id: "purchases.overview.discountsTotal",
+    defaultMessage:
+      "{amount} missed on {count, plural, one {# bill} other {# bills}} in the last 90 days",
+    description: "Missed-discount card: the total",
+  },
+  discountsCaptured: {
+    id: "purchases.overview.discountsCaptured",
+    defaultMessage: "{amount} captured",
+    description: "Missed-discount card: the discounts taken in the same days",
+  },
+  discountsEmpty: {
+    id: "purchases.overview.discountsEmpty",
+    defaultMessage: "No early-payment discount was missed in the last 90 days.",
+    description: "Missed-discount card: nothing missed",
+  },
+  discountsEnded: {
+    id: "purchases.overview.discountsEnded",
+    defaultMessage: "{contact} · ended {date}",
+    description: "Missed-discount card: the supplier and when the bill's discount window ended",
+  },
   suppliersEmpty: {
     id: "purchases.overview.suppliersEmpty",
     defaultMessage: "You don't owe any supplier right now.",
