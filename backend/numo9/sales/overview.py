@@ -4,11 +4,12 @@ most and the quotes by status.
 - **Tiles** — Draft, Awaiting approval, Awaiting payment, Overdue: count and amount, taken from
   ``SalesListQuery.tab_counts`` — the list tabs' own numbers (one query source: a tile always
   opens a list of exactly its count, gap-06);
-- **Aging** ("Money coming in") — the invoices still owed, **aged by the K-03 engine**
-  (``reports.aging.age`` over the K-03-T01 open items of the receivables side as at today in the
-  organisation's time zone, by due date, default buckets Current / 1–30 / 31–60 / 61–90 /
-  Over 90): the same figures as the aged receivables report. Credits (credit notes, prepayments)
-  are left out of the bar — it shows what is coming in; the report nets them;
+- **Aging** ("Money coming in") — the invoices still owed (the Awaiting payment tab's rows),
+  **aged by the K-03 engine** (``reports.aging.age``, as K-03-T01 ``OpenDocument`` items, as at
+  today in the organisation's time zone, by due date, default buckets Current / 1–30 / 31–60 /
+  61–90 / Over 90): the bar adds up to the Awaiting payment tile and buckets like the aged
+  receivables report. Credits (credit notes, prepayments) are left out of the bar — it shows what
+  is coming in; the report nets them;
 - **Top owing** — the five customers owed the most on those invoices, with the overdue part
   (everything past the Current bucket) and how many invoices;
 - **Quotes** — count and total per quote status (the ``QuoteStatus`` enum, in its order), quotes
@@ -44,14 +45,44 @@ def tiles(query: SalesListQuery) -> list[dict[str, Any]]:
 
 
 def invoice_aging(query: SalesListQuery) -> Any:
-    """The open invoices as at today aged by the K-03 engine (credits left out)."""
+    """The open invoices aged by the K-03 engine (``reports.aging.age``, default buckets, by due
+    date, as at today). The open items are the Awaiting payment tab's rows — current revisions,
+    what is still owed after payments and credit notes — read in one query of values (10,000
+    invoices, D-09-T11) and handed to the engine as K-03 ``OpenDocument`` items, so the bar adds
+    up to the Awaiting payment tile and buckets exactly as the aged receivables report."""
     from numo9.reports.aging import age, buckets_from
-    from numo9.reports.open_items import open_items
+    from numo9.reports.open_items import OpenDocument
 
+    rows = (
+        query.rows("awaiting_payment")
+        .filter(due__gt=0)
+        .order_by()
+        .values(
+            "pk",
+            "public_id",
+            "contact_id",
+            "number",
+            "date",
+            "due_date",
+            "current_total",
+            "due",
+            "currency",
+        )
+    )
     items = [
-        item
-        for item in open_items(query.organisation, "receivables", query.today)
-        if item.kind == "invoice"
+        OpenDocument(
+            side="receivables",
+            kind="invoice",
+            contact_id=row["contact_id"],
+            document=row["number"],
+            ref=str(row["public_id"]),
+            date=row["date"],
+            due_date=row["due_date"],
+            original=Decimal(row["current_total"]),
+            outstanding=Decimal(row["due"]),
+            currency=row["currency"],
+        )
+        for row in rows
     ]
     return age(items, query.today, "due_date", buckets_from())
 

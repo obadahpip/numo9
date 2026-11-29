@@ -249,30 +249,71 @@ class SalesListQuery:
         return bool(get_resolver().allows(self.organisation, CREDIT_NOTES_FEATURE))
 
     def tab_counts(self, *, show_voided: bool = False) -> dict[str, dict[str, Any]]:
-        """Count and amount of every tab: one query for the invoice tabs, one for the credit notes
-        (``None`` when the package has no credit notes)."""
-        aggregates: dict[str, Any] = {}
-        for tab in TABS:
-            if tab == "credit_notes":
-                continue
-            condition = self.tab_filter(tab, show_voided=show_voided)
-            amount = "due" if tab in OWED_TABS else "current_total"
-            aggregates[f"{tab}__n"] = Count("pk", filter=condition)
-            aggregates[f"{tab}__amount"] = Coalesce(
-                Sum(amount, filter=condition), Value(ZERO), output_field=MONEY
-            )
-        row = self.invoices().aggregate(**aggregates)
-        out: dict[str, dict[str, Any]] = {}
-        for tab in TABS:
-            if tab == "credit_notes":
-                out[tab] = self._note_counts()
-                continue
-            out[tab] = {
-                "count": int(row[f"{tab}__n"]),
-                "amount": Decimal(row[f"{tab}__amount"]).quantize(ZERO),
+        """Count and amount of every tab: one grouped query for the invoice tabs (by status and
+        whether overdue — the ``tab_filter`` conditions, summed per tab here, so a 10,000-invoice
+        organisation is read once), one for the credit notes (``None`` when the package has no
+        credit notes)."""
+        groups = self._groups()
+
+        def summed(rows: list[dict[str, Any]], amount: str) -> dict[str, Any]:
+            value = sum((Decimal(r[amount] or 0) for r in rows), ZERO)
+            return {
+                "count": sum(int(r["n"]) for r in rows),
+                "amount": value.quantize(ZERO),
                 "gated": False,
             }
-        return out
+
+        def where(*statuses: str) -> list[dict[str, Any]]:
+            return [r for r in groups if r["status"] in statuses]
+
+        shown = [r for r in groups if show_voided or r["status"] != InvoiceStatus.VOID]
+        return {
+            "all": summed(shown, "total"),
+            "draft": summed(where(InvoiceStatus.DRAFT), "total"),
+            "awaiting_approval": summed(where(InvoiceStatus.AWAITING_APPROVAL), "total"),
+            "awaiting_payment": summed(where(*OPEN_STATUSES), "owed"),
+            "overdue": summed([r for r in groups if r["late"]], "owed"),
+            "paid": summed(where(InvoiceStatus.PAID), "total"),
+            "credit_notes": self._note_counts(),
+            "void": summed(where(InvoiceStatus.VOID), "total"),
+        }
+
+    def _groups(self) -> list[dict[str, Any]]:
+        """Invoices (not deleted) counted and summed by status and whether overdue — the
+        ``tab_filter`` conditions in one pass. The credit notes applied are joined once,
+        aggregated per invoice (a hash join), not re-queried per row: on 10,000 invoices the
+        correlated sub-select of ``invoices()`` would cost 10,000 lookups (D-09-T11)."""
+        from django.db import connection
+
+        sql = """
+            WITH inv AS (
+                SELECT i.status, i.due_date, i.total,
+                    CASE WHEN i.status = ANY(%(open)s)
+                        THEN GREATEST(i.total - i.amount_paid - COALESCE(c.credited, 0), 0)
+                        ELSE 0 END AS due
+                FROM sales_invoice i
+                LEFT JOIN (
+                    SELECT invoice_id, SUM(amount) AS credited FROM sales_creditapplication
+                    WHERE organisation_id = %(org)s AND reversed_at IS NULL GROUP BY invoice_id
+                ) c ON c.invoice_id = i.id
+                WHERE i.organisation_id = %(org)s AND i.deleted_at IS NULL
+            )
+            SELECT status,
+                (status = ANY(%(open)s) AND due_date < %(today)s AND due > 0) AS late,
+                COUNT(*), COALESCE(SUM(total), 0), COALESCE(SUM(due), 0)
+            FROM inv GROUP BY 1, 2
+        """
+        params = {
+            "org": self.organisation.pk,
+            "open": [str(s) for s in OPEN_STATUSES],
+            "today": self.today,
+        }
+        with connection.cursor() as cursor:
+            cursor.execute(sql, params)
+            return [
+                {"status": status, "late": bool(late), "n": n, "total": total, "owed": owed}
+                for status, late, n, total, owed in cursor.fetchall()
+            ]
 
     def _note_counts(self) -> dict[str, Any]:
         if not self.credit_notes_included():
