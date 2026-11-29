@@ -4568,6 +4568,7 @@
       "deleteReason": "Motif",
       "deleteTitle": "Supprimer ce paiement",
       "deleted": "Le paiement a été supprimé (annulé).",
+      "discountBadge": "Économie de {amount} si {pay} est payé maintenant",
       "emptyBody": "Quand un client vous paie, enregistrez-le ici et imputez-le aux factures qu’il règle.",
       "emptyTitle": "Aucun paiement reçu pour l’instant",
       "failed": "Ça n’a pas fonctionné. Réessayez.",

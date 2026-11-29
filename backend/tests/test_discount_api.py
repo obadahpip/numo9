@@ -100,3 +100,23 @@ def test_invoice_fields_sales_report_and_schema() -> None:
     call_command("spectacular", "--format", "openapi-json", stdout=schema)
     for path in ("purchases", "sales"):
         assert f"/api/v1/o/{{org}}/documents/{path}/early-payment-discounts" in schema.getvalue()
+
+
+def test_open_invoices_carry_the_discount_and_its_suggestion() -> None:
+    """E-07-T10: the payments screen's open invoices say the discount and the days left, and
+    the suggested allocation for a discounted payment is the discounted balance."""
+    books = sales_books()
+    books.update(people(books["org"]))
+    today = timezone.localdate()
+    invoice = approve_invoice(
+        draft(books, [("1", "1000.00", "sales.ON.standard")], terms=term(books["org"]), date=today),
+        books["owner"],
+    )
+    client = client_of(books["owner"])
+    rows = client.get(
+        f"/api/v1/o/{books['org'].public_id}/payments-received/open-invoices",
+        {"customer": str(books["customers"]["ON"].public_id), "amount": "1107.40"},
+    ).json()["results"]
+    row = next(r for r in rows if r["id"] == str(invoice.public_id))
+    assert (row["discount_available"], row["discount_days_left"]) == ("22.60", 10)
+    assert row["suggested"] == "1107.40"

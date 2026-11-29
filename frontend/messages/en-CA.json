@@ -4568,6 +4568,7 @@
       "deleteReason": "Reason",
       "deleteTitle": "Delete this payment",
       "deleted": "The payment was deleted (voided).",
+      "discountBadge": "Save {amount} if {pay} is paid now",
       "emptyBody": "When a customer pays you, record it here and allocate it to the invoices it pays.",
       "emptyTitle": "No payments received yet",
       "failed": "That didn't work. Try again.",

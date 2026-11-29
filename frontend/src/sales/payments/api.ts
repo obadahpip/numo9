@@ -97,6 +97,11 @@ export interface OpenInvoice {
   amount_due: string;
   suggested: string;
   url: string;
+  /** Early-payment discount still offered (E-07-T08/T10); null without one. */
+  discount_available?: string | null;
+  discount_until?: string | null;
+  discount_days_left?: number | null;
+  discount_pay?: string | null;
 }
 
 export interface OpenInvoices {

@@ -31,6 +31,8 @@ test("a batch of 20 bills in under 2 minutes", async ({ page }) => {
   const rows = page.locator("[data-candidates] tbody tr");
   await expect(rows).toHaveCount(20);
   await expect(page.locator("[data-discount-badge]")).toHaveCount(4);
+  // E-07-T10: each discount badge has its countdown.
+  await expect(page.locator("[data-discount-countdown]").first()).toHaveText("2 days left");
   await page.getByRole("button", { name: "Discount ends soon" }).click();
   await expect(rows).toHaveCount(4);
   await page.getByRole("button", { name: "Discount ends soon" }).click();
@@ -47,8 +49,9 @@ test("a batch of 20 bills in under 2 minutes", async ({ page }) => {
   await page.getByRole("button", { name: "Create batch" }).click();
   await expect(page).toHaveURL(new RegExp(`/purchases/payment-batches/${BATCH}$`));
   expect(created).toHaveLength(1);
-  const sent = created[0] as { payments: { bill: string; amount: string; discount: string }[] };
+  const sent = created[0] as { payments: { bill: string; amount: string }[] };
   expect(sent.payments).toHaveLength(20);
-  expect(sent.payments[0]).toEqual({ bill: bills[0]!.id, amount: "98.00", discount: "2.00" });
+  // The discount is worked out by the server at the payment date (E-07-T04).
+  expect(sent.payments[0]).toEqual({ bill: bills[0]!.id, amount: "98.00" });
   expect(Date.now() - started).toBeLessThan(120_000);
 });

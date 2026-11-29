@@ -17,13 +17,14 @@
  * customer already has unused credit, a notice says so and links to the customer credits, where it
  * can be applied to the invoice instead of recording new money.
  */
-import { Button, Input, Skeleton, formatDate, formatMoney, type AppLocale } from "@numo9/ui";
+import { Badge, Button, Input, Skeleton, formatDate, formatMoney, type AppLocale } from "@numo9/ui";
 import { useLocale } from "next-intl";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 
 import { bankingApi, type BankAccount } from "@/banking/api";
 import { contactsApi, type ContactSummary } from "@/contacts/api";
+import { DiscountCountdown } from "@/documents/EarlyDiscountNotice";
 import { firstError } from "@/documents/recurring/RecurringParts";
 import { useFormatMessage } from "@/i18n";
 import { invoicesApi } from "@/sales/invoices/api";
@@ -337,6 +338,19 @@ export function ReceivePaymentScreen({ org, navigate, invoice }: Readonly<Receiv
                     </Link>
                     {row.reference ? (
                       <span className="ms-2 text-xs text-fg-muted">{row.reference}</span>
+                    ) : null}
+                    {row.discount_available ? (
+                      <span className="ms-2 inline-flex gap-1" data-discount-badge="">
+                        <Badge tone="success">
+                          {fm(pm.discountBadge, {
+                            amount: formatMoney(row.discount_available, { locale }),
+                            pay: formatMoney(row.discount_pay ?? row.amount_due, { locale }),
+                          })}
+                        </Badge>
+                        {row.discount_days_left !== null && row.discount_days_left !== undefined ? (
+                          <DiscountCountdown days={row.discount_days_left} />
+                        ) : null}
+                      </span>
                     ) : null}
                   </td>
                   <td className="py-2 tabular-nums">{formatDate(row.date, { locale })}</td>

@@ -229,7 +229,24 @@ def open_invoice_row(invoice: Invoice, suggested: Decimal | None = None) -> dict
         "amount_due": _money(allocating.open_balance(invoice)),
         "suggested": _money(suggested or 0),
         "url": invoice_url(invoice),
+        **_discount(invoice),
     }
+
+
+def _discount(invoice: Invoice) -> dict[str, Any]:
+    """The early-payment discount still offered (E-07-T10 badges, ``discount_fields``)."""
+    from django.utils import timezone
+
+    from numo9.documents.early_discount import discount_fields
+
+    from .receipts import already_discounted
+
+    return discount_fields(
+        invoice,
+        allocating.open_balance(invoice),
+        already_discounted(invoice),
+        timezone.localdate(),
+    )
 
 
 def _with_remaining(rows: QuerySet[CustomerCredit]) -> Any:
@@ -511,7 +528,15 @@ class OpenInvoicesView(APIView):
             amount = Decimal(request.query_params.get("amount") or "0")
         except ArithmeticError:
             amount = Decimal("0")
-        plan = {inv.pk: take for inv, take in allocating.auto_allocate(customer, amount)}
+        from django.utils import timezone
+
+        from .receipts import discounted_plan
+
+        # What a payment of ``amount`` today allocates: discounted invoices take their
+        # discounted balance (E-07-T05), as receive_payment's auto-allocation does.
+        plan = {
+            inv.pk: take for inv, take in discounted_plan(customer, amount, timezone.localdate())
+        }
         return Response(
             {
                 "customer": _party(customer),
