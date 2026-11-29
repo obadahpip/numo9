@@ -3,7 +3,7 @@
 /** The invoice page (D-03a-T13, T14, T16): the editor with its period ribbon, action bar and
  * credit-limit check; Edit on a posted invoice opens revision mode (D-03b-T18);
  * a posted invoice that owes money offers Record payment (D-05-T10) and "Credit this invoice"
- * (D-06-T09); a revised
+ * (D-06-T09) and its reminders — log, pause, dispute (D-07-T11); a revised
  * invoice has the revision selector and its history, and `?revision=n` shows a superseded
  * revision as issued, with what changed (D-03b-T20, T21). */
 import { useRouter } from "next/navigation";
@@ -12,6 +12,7 @@ import { useState } from "react";
 import { CreditThisInvoice } from "../credit-notes/CreditThisInvoice";
 import { CreditLimitCheck } from "../CreditLimitBanner";
 import { InvoicePaymentPanel } from "../payments/InvoicePaymentPanel";
+import { InvoiceReminders } from "../reminders/InvoiceReminders";
 import { invoiceUrl } from "./api";
 import { InvoiceActionBar } from "./InvoiceActionBar";
 import { InvoiceEditor } from "./InvoiceEditor";
@@ -118,6 +119,8 @@ export function InvoiceScreen({
         ) : (
           <>
             <InvoicePaymentPanel org={org} invoice={invoice} />
+            {/* D-07-T11: the reminder log, pause and dispute */}
+            <InvoiceReminders org={org} invoice={invoice} />
             <InvoiceRevisionHistory org={org} invoice={invoice} diff={diff} />
           </>
         )
