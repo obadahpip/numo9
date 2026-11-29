@@ -113,6 +113,7 @@ nav:
       - "Recurring invoices": user-guide/recurring-invoices.md
       - "Receiving payments": user-guide/receiving-payments.md
       - "Credit notes": user-guide/credit-notes.md
+      - "Invoice reminders and statements": user-guide/invoice-reminders-and-statements.md
       - "Purchase orders and receipts": user-guide/purchase-orders.md
       - "Bills and the purchases overview": user-guide/bills.md
       - "Recurring bills and supplier credits": user-guide/recurring-bills-and-supplier-credits.md

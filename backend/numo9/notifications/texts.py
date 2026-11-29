@@ -166,6 +166,12 @@ register_text(
     _("Recurring invoice %(name)s skipped %(date)s"),
     _("No invoice was created for %(date)s: %(reason)s"),
 )
+# Invoice reminders (D-07-T05): a step's escalation tells the owner or the salesperson.
+register_text(
+    "notifications.sales.reminder.escalated",
+    _("Invoice %(number)s for %(contact)s: %(amount)s still owing"),
+    _("The %(step)s reminder went out on %(date)s. %(actions)s"),
+)
 register_text(
     "notifications.sales.recurring.ended",
     _("Recurring invoice %(name)s has ended"),

@@ -118,6 +118,11 @@ export interface ContactDetail extends ContactSummary {
   tax_id: string;
   credit_limit: string | null;
   credit_mode: "warn" | "block";
+  /** D-07: no invoice reminders; on credit hold (by hand or a reminder step's escalation). */
+  reminders_opt_out?: boolean;
+  credit_hold?: boolean;
+  credit_hold_since?: string | null;
+  credit_hold_reason?: string;
   t4a_flag: boolean;
   portal_enabled: boolean;
   statement_pref: string;
@@ -140,6 +145,9 @@ export interface ContactWrite {
   currency?: string;
   credit_limit?: string | null;
   credit_mode?: "warn" | "block";
+  reminders_opt_out?: boolean;
+  credit_hold?: boolean;
+  credit_hold_reason?: string;
   sales_account?: string | null;
   purchase_account?: string | null;
   people?: ContactPersonRow[];

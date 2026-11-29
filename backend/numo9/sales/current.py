@@ -20,7 +20,9 @@ through this module:
   current revision; payments and credit notes negative; credit and credit note refunds positive,
   on their dates). Statements and AR aging therefore agree to the cent (B-02-T13).
 - **Reminders** — ``reminder_context`` (D-07) shows ``current_number`` and is given
-  ``balance`` as the amount due: the current revision's, after partial payments.
+  ``balance`` as the amount due: the current revision's, after partial payments;
+  ``unapplied_credit(contact, currency, as_at)`` is the customer's credit no invoice used yet
+  (an invoice it covers is never reminded, D-07-T03).
 - **Tax reports** — ``current_tax_lines(organisation, start, end, …)``: the posted tax lines with a
   superseded pair (a revision's original and its reversal, both in the range) left out
   (G-05-T02 ``posted_tax_lines(current_only=True)``); the detail labels a revised invoice with its
@@ -224,6 +226,24 @@ def _notes(contact: Any) -> QuerySet[CreditNote]:
         status__in=NOTES_LIVE,
         deleted_at__isnull=True,
     )
+
+
+def unapplied_credit(contact: Any, currency: str, as_at: dt.date) -> Decimal:
+    """What the customer has in credit as at ``as_at`` in ``currency`` that no invoice used yet:
+    customer credits (overpayments, prepayments) and credit notes not applied or refunded. The
+    reminder engine (D-07-T03) never reminds an invoice this covers."""
+    total = ZERO
+    credits = CustomerCredit._base_manager.filter(
+        organisation_id=contact.organisation_id,
+        contact=contact,
+        currency=currency,
+        date__lte=as_at,
+    )
+    for credit in credits:
+        total += max(ZERO, _credit_left(credit, as_at))
+    for note in _notes(contact).filter(currency=currency, date__lte=as_at):
+        total += max(ZERO, _note_left(note, as_at))
+    return total
 
 
 class InvoiceReceivables:

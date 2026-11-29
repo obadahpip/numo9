@@ -13,6 +13,11 @@ but un-ticking it (teardown §3.2). Numo9 gives each contact a ``credit_limit`` 
   requester (segregation of duties, A-03-T08) — approves or declines it. An approval covers one
   document up to the amount asked, is used once, and expires after ``CREDIT_OVERRIDE_DAYS``.
 
+A contact **on credit hold** (``Contact.credit_hold``: set by hand with ``set_credit_hold`` or by a
+reminder step's escalation, D-07-T05) is treated as over its limit whatever it owes, limit or not:
+every new document warns (warn mode) or needs an approved override (block mode, ``409
+contact.credit_hold_blocked``) until the hold is released.
+
 What the contact **owes** (its exposure) comes from the modules that create receivables:
 sales invoices (D-01), sales orders (E-02)… each registers a source with ``register_exposure``.
 A source returns the open amount for the contact in the contact's currency, leaving out the
@@ -114,6 +119,7 @@ class CreditCheck:
     outcome: Outcome
     override: CreditOverride | None = None
     params: dict[str, str] = field(default_factory=dict)
+    on_hold: bool = False
 
     @property
     def projected(self) -> Decimal:
@@ -133,6 +139,8 @@ class CreditCheck:
     def message(self) -> str:
         """The warning people read (empty when within the limit)."""
         if self.outcome in ("warn", "block", "override"):
+            if self.on_hold:
+                return str(errors.CREDIT_HOLD_WARNING) % self.params
             return str(errors.CREDIT_LIMIT_WARNING) % self.params
         return ""
 
@@ -142,13 +150,15 @@ class CreditLimitBlocked(CatalogueError):
 
     def __init__(self, check: CreditCheck, approvers: list[dict[str, str]]) -> None:
         self.check = check
-        super().__init__(errors.CREDIT_LIMIT_BLOCKED, **check.params)
+        error = errors.CREDIT_HOLD_BLOCKED if check.on_hold else errors.CREDIT_LIMIT_BLOCKED
+        super().__init__(error, **check.params)
         self.extra = {
             "contact": str(check.contact.public_id),
             "amount": f"{check.amount:.2f}",
             "exposure": f"{check.exposure:.2f}",
-            "limit": f"{check.limit:.2f}",
+            "limit": None if check.limit is None else f"{check.limit:.2f}",
             "over_by": f"{check.over_by:.2f}",
+            "on_hold": check.on_hold,
             "approvers": approvers,
         }
 
@@ -192,6 +202,8 @@ def check_credit(
     owed = exposure(contact, exclude=document_ref)
     limit = contact.credit_limit
     mode = contact.credit_mode
+    if contact.credit_hold:
+        return _hold_check(contact, value, owed, document_type, document_ref)
     if limit is None:
         return CreditCheck(contact, value, owed, None, mode, "no_limit")
     projected = owed + value
@@ -206,6 +218,46 @@ def check_credit(
     if override is not None:
         return CreditCheck(contact, value, owed, limit, mode, "override", override, params)
     return CreditCheck(contact, value, owed, limit, mode, "block", params=params)
+
+
+def _hold_check(
+    contact: Contact, value: Decimal, owed: Decimal, document_type: str, document_ref: str
+) -> CreditCheck:
+    """A contact on credit hold: warn, or block unless an approved override covers it."""
+    from django.utils.translation import gettext
+
+    reason = contact.credit_hold_reason or gettext("ask someone who manages contacts to release it")
+    params = {"contact": contact.display_name, "reason": reason}
+    limit, mode = contact.credit_limit, contact.credit_mode
+    if mode == CreditMode.WARN:
+        return CreditCheck(contact, value, owed, limit, mode, "warn", params=params, on_hold=True)
+    override = (
+        _matching_override(contact, value, document_type, document_ref) if document_type else None
+    )
+    outcome: Outcome = "override" if override is not None else "block"
+    return CreditCheck(contact, value, owed, limit, mode, outcome, override, params, on_hold=True)
+
+
+@_in_organisation
+@transaction.atomic
+def set_credit_hold(
+    contact: Contact, on_hold: bool, user: Any = None, *, reason: str = ""
+) -> Contact:
+    """Put the contact on credit hold (with why) or release it; audited (an audited record)."""
+    locked: Contact = Contact.objects.select_for_update().get(pk=contact.pk)
+    text = " ".join((reason or "").split())[:300]
+    if locked.credit_hold == on_hold:  # already so: the first hold's date and reason stay
+        return locked
+    locked.credit_hold = on_hold
+    locked.credit_hold_since = (locked.credit_hold_since or timezone.now()) if on_hold else None
+    locked.credit_hold_reason = text if on_hold else ""
+    locked.save(
+        update_fields=["credit_hold", "credit_hold_since", "credit_hold_reason", "updated_at"]
+    )
+    contact.credit_hold = locked.credit_hold
+    contact.credit_hold_since = locked.credit_hold_since
+    contact.credit_hold_reason = locked.credit_hold_reason
+    return locked
 
 
 @_in_organisation
@@ -287,8 +339,9 @@ def request_override(
     if not reason:
         raise api_error(errors.CREDIT_OVERRIDE_REASON)
     check = check_credit(contact, amount, document_ref=document_ref)
-    if check.limit is None:
+    if check.limit is None and not check.on_hold:
         raise ValueError("The contact has no credit limit: nothing to override.")
+    limit = check.limit if check.limit is not None else Decimal("0")
     people = approvers(contact, exclude=[user])
     if not people:
         raise api_error(errors.CREDIT_OVERRIDE_NO_APPROVER)
@@ -297,7 +350,7 @@ def request_override(
         contact=contact,
         amount=check.amount,
         exposure=check.exposure,
-        limit=check.limit,
+        limit=limit,
         currency=contact.currency,
         document_type=document_type,
         document_ref=document_ref,
@@ -313,7 +366,7 @@ def request_override(
             "contact": contact.display_name,
             "person": getattr(user, "name", "") or getattr(user, "email", ""),
             "over": format_money(check.over_by),
-            "limit": format_money(check.limit),
+            "limit": format_money(limit),
             "reason": reason,
         },
         link=_link(contact),

@@ -73,6 +73,9 @@ interface FormState {
   currency: string;
   credit_limit: string;
   credit_mode: "warn" | "block";
+  reminders_opt_out: boolean;
+  credit_hold: boolean;
+  credit_hold_reason: string;
   sales_account: string | null;
   purchase_account: string | null;
   people: ContactPersonRow[];
@@ -90,6 +93,9 @@ function fromDetail(contact: ContactDetail | null): FormState {
     currency: contact?.currency ?? "CAD",
     credit_limit: contact?.credit_limit ?? "",
     credit_mode: contact?.credit_mode ?? "warn",
+    reminders_opt_out: contact?.reminders_opt_out ?? false,
+    credit_hold: contact?.credit_hold ?? false,
+    credit_hold_reason: contact?.credit_hold_reason ?? "",
     sales_account: contact?.sales_account?.id ?? null,
     purchase_account: contact?.purchase_account?.id ?? null,
     people: contact?.people.length ? contact.people : [emptyPerson(true)],
@@ -223,6 +229,9 @@ export function ContactForm({ org, id }: { org: string; id?: string }) {
       currency: form.currency,
       credit_limit: form.credit_limit.trim() || null,
       credit_mode: form.credit_mode,
+      reminders_opt_out: form.reminders_opt_out,
+      credit_hold: form.credit_hold,
+      ...(form.credit_hold ? { credit_hold_reason: form.credit_hold_reason } : {}),
       sales_account: form.sales_account,
       purchase_account: form.purchase_account,
       people: form.people.filter((p) => p.first_name || p.last_name || p.email),
@@ -535,6 +544,25 @@ export function ContactForm({ org, id }: { org: string; id?: string }) {
                 ]}
                 className="flex gap-4"
               />
+            </div>
+            <Checkbox
+              label={fm(fmsg.remindersOptOut)}
+              checked={form.reminders_opt_out}
+              onCheckedChange={(checked) => set("reminders_opt_out", checked === true)}
+            />
+            <div className="flex flex-col gap-2" data-credit-hold="">
+              <Checkbox
+                label={fm(fmsg.creditHold)}
+                checked={form.credit_hold}
+                onCheckedChange={(checked) => set("credit_hold", checked === true)}
+              />
+              {form.credit_hold ? (
+                <Text
+                  label={fm(fmsg.creditHoldReason)}
+                  value={form.credit_hold_reason}
+                  onChange={(v) => set("credit_hold_reason", v)}
+                />
+              ) : null}
             </div>
           </div>
         </Section>

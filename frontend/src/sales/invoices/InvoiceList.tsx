@@ -30,6 +30,7 @@ import { useDebounced } from "@/directory/useDebounced";
 import { useFormatMessage } from "@/i18n";
 
 import { creditNotesApi, creditNoteUrl, type CreditNoteList } from "../credit-notes/api";
+import { rem } from "../reminders/messages";
 import { CreditNoteTable } from "../credit-notes/CreditNoteList";
 import { invoicesApi, type InvoiceList as InvoicePage, type InvoiceStatus } from "./api";
 import { ilm } from "./listMessages";
@@ -206,6 +207,19 @@ export function InvoiceList({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold text-fg">{fm(ilm.title)}</h1>
         <div className="flex flex-wrap gap-2">
+          {/* D-07: the reminder schedule and bulk statements */}
+          <Link
+            href={`/o/${org}/sales/reminders`}
+            className="rounded-md px-3 py-2 text-sm text-fg-link underline"
+          >
+            {fm(rem.invoiceTitle)}
+          </Link>
+          <Link
+            href={`/o/${org}/sales/statement-runs`}
+            className="rounded-md px-3 py-2 text-sm text-fg-link underline"
+          >
+            {fm(rem.statementsLink)}
+          </Link>
           <Link
             href={creditNoteUrl(org, "new")}
             className="rounded-md border border-border px-3 py-2 text-sm font-semibold text-fg"

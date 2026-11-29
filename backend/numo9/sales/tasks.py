@@ -1,4 +1,5 @@
-"""Background jobs of the sales app: quote expiry (D-02-T05), recurring invoices (D-04-T05)."""
+"""Background jobs of the sales app: quote expiry (D-02-T05), recurring invoices (D-04-T05),
+invoice reminders (D-07-T04)."""
 
 from __future__ import annotations
 
@@ -8,6 +9,8 @@ from numo9.jobs.runtime import platform_job
 from .quotes import expire_due
 from .recurring_invoices import JOB as RECURRING_INVOICES
 from .recurring_invoices import generate_all
+from .reminder_runs import JOB as INVOICE_REMINDERS
+from .reminder_runs import run_all
 
 EXPIRE_QUOTES = "numo9.sales.expire_quotes"
 
@@ -25,3 +28,11 @@ def recurring_invoices() -> dict[str, int]:
     each occurrence commits on its own (its run row makes it safe to repeat), so one failing
     template doesn't undo the others' invoices."""
     return generate_all()
+
+
+@platform_job(name=INVOICE_REMINDERS, queue=DEFAULT, atomic=False)
+def invoice_reminders() -> dict[str, int]:
+    """Hourly (beat): each organisation's due reminder steps inside its sending window, in its
+    own time zone (``reminder_runs.run_all``). Not atomic: each step commits with its log row
+    (one per invoice and step), so a repeat or a crash midway never sends a step twice."""
+    return run_all()

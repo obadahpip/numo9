@@ -51,6 +51,7 @@ class SalesConfig(AppConfig):
         SWEEP_FACTORIES["sales.CustomerPayment"] = _sweep_payment
         SWEEP_FACTORIES["sales.CustomerCredit"] = _sweep_credit
         SWEEP_FACTORIES["sales.CreditNote"] = _sweep_credit_note  # the credit notes API (D-06-T08)
+        SWEEP_FACTORIES["sales.ReminderLog"] = _sweep_reminder_log  # the reminders API (D-07-T09)
 
 
 def _sweep_customer(organisation: Any) -> Any:
@@ -183,3 +184,26 @@ def _sweep_credit(organisation: Any) -> Any:
         )
         credit.save()
         return credit
+
+
+def _sweep_reminder_log(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import ReminderLog
+
+    with org_context(organisation):
+        invoice = _sweep_invoice(organisation)
+        log = ReminderLog(
+            organisation=organisation,
+            invoice=invoice,
+            contact=invoice.contact,
+            offset_days=-7,
+            channel="email",
+            scheduled_for=dt.date(2026, 7, 8),
+            status="skipped",
+            reason="not_posted",
+        )
+        log.save()
+        return log

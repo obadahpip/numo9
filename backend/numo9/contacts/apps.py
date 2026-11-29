@@ -44,6 +44,7 @@ class ContactsConfig(AppConfig):
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         SWEEP_FACTORIES["contacts.Contact"] = _sweep_contact
+        SWEEP_FACTORIES["contacts.StatementRun"] = _sweep_statement_run  # D-07-T09
 
         # Every new organisation starts with the default payment terms (B-01-T05).
         post_save.connect(
@@ -75,3 +76,18 @@ def _sweep_contact(organisation: Any) -> Any:
         )
         contact.save()
         return contact
+
+
+def _sweep_statement_run(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import StatementRun
+
+    with org_context(organisation):
+        run = StatementRun(
+            organisation=organisation, kind="outstanding", as_at=dt.date(2026, 6, 30)
+        )
+        run.save()
+        return run

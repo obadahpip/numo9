@@ -23,6 +23,7 @@ from typing import Any
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Prefetch, Q, QuerySet
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -168,6 +169,10 @@ def detail(contact: Contact) -> dict[str, Any]:
     body = {**summary(contact), **{f: getattr(contact, f) for f in CONTACT_FIELDS}}
     body["roles"] = list(contact.roles)
     body["credit_limit"] = None if contact.credit_limit is None else f"{contact.credit_limit:.2f}"
+    # Credit hold (D-07-T05): by hand here, or by a reminder step's escalation.
+    body["credit_hold"] = contact.credit_hold
+    body["credit_hold_since"] = contact.credit_hold_since
+    body["credit_hold_reason"] = contact.credit_hold_reason
     for field in ACCOUNT_DEFAULTS:
         account = getattr(contact, field)
         body[field] = (
@@ -251,6 +256,8 @@ class ContactWriteSerializer(serializers.Serializer[Any]):
     t4a_flag = serializers.BooleanField(required=False)
     portal_enabled = serializers.BooleanField(required=False)
     reminders_opt_out = serializers.BooleanField(required=False)
+    credit_hold = serializers.BooleanField(required=False)
+    credit_hold_reason = serializers.CharField(max_length=300, allow_blank=True, required=False)
     statement_pref = serializers.ChoiceField(choices=StatementPreference.choices, required=False)
     language = serializers.CharField(max_length=8, required=False)
     custom_fields = serializers.DictField(required=False)
@@ -270,6 +277,16 @@ def _apply(contact: Contact, data: dict[str, Any]) -> None:
     for field in CONTACT_FIELDS:
         if field in data:
             setattr(contact, field, data[field])
+    if "credit_hold" in data:  # D-07-T05: on hold since now, with why; released clears both
+        on_hold = bool(data["credit_hold"])
+        if on_hold and not contact.credit_hold:
+            contact.credit_hold_since = timezone.now()
+        contact.credit_hold = on_hold
+        if not on_hold:
+            contact.credit_hold_since = None
+            contact.credit_hold_reason = ""
+    if contact.credit_hold and "credit_hold_reason" in data:
+        contact.credit_hold_reason = " ".join(data["credit_hold_reason"].split())
     for field, model in ((f, Account) for f in ACCOUNT_DEFAULTS):
         if field in data:
             ref = data[field]

@@ -816,6 +816,13 @@ CREDIT_LIMIT_BLOCKED = define(
     ),
     status.HTTP_409_CONFLICT,
 )
+# A customer on credit hold (D-07-T05: by hand, or a reminder step's escalation).
+CREDIT_HOLD_WARNING = _("%(contact)s is on credit hold: %(reason)s")
+CREDIT_HOLD_BLOCKED = define(
+    "contact.credit_hold_blocked",
+    _("%(contact)s is on credit hold: %(reason)s. Request an override to go ahead."),
+    status.HTTP_409_CONFLICT,
+)
 CREDIT_OVERRIDE_REASON = define(
     "contact.credit_override_reason",
     _("Say why the sale should go ahead over the credit limit."),

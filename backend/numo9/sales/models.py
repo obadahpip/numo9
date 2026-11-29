@@ -10,7 +10,8 @@ paid) so payments and aging see it, and **without a journal** — the opening jo
 conversion carries the receivable. ``current_revision`` is the latest ``InvoiceRevision`` once
 posted invoices become editable (D-03b fills it; empty until then). ``disputed`` (D-07-T07) — the
 customer disputes the invoice: reminders and late fees stop until it is resolved
-(``sales.disputes``).
+(``sales.disputes``); ``reminders_paused`` (D-07-T03) — no reminder for this invoice until
+resumed (``sales.reminders``).
 
 Credit notes (D-06-T01): ``CreditNote`` and ``CreditNoteLine`` on the same document base, numbered
 ``CN-0001`` at approval; optionally the invoice it credits ("Credit this invoice", D-06-T02).
@@ -122,6 +123,12 @@ class Invoice(DocumentBase):
     )
     disputed_at = models.DateTimeField(_("disputed since"), null=True, blank=True)
     dispute_reason = models.TextField(_("what is disputed"), blank=True, default="")
+    reminders_paused = models.BooleanField(
+        _("reminders paused"),
+        default=False,
+        db_default=False,
+        help_text=_("No reminder is sent for this invoice until reminders are resumed."),
+    )
     current_revision = models.ForeignKey(
         "sales.InvoiceRevision",
         on_delete=models.PROTECT,
@@ -1035,6 +1042,76 @@ class ReminderStep(OrgOwnedModel):
                     )
                 }
             )
+
+
+class ReminderLogStatus(models.TextChoices):
+    SENT = "sent", _("Sent")
+    WOULD_SEND = "would_send", _("Recorded (no provider connected)")
+    SKIPPED = "skipped", _("Skipped")
+    FAILED = "failed", _("Failed")
+
+
+class ReminderLog(OrgOwnedModel):
+    """What one reminder step did for one invoice (D-07-T04) — the invoice's reminder log.
+
+    **One row per (invoice, step)**, whatever happened — sent, recorded by a channel with no
+    provider (``would_send``), skipped with its ``reason`` (an eligibility code of
+    ``sales.reminders``, ``no_email`` / ``no_phone`` from the channel, ``superseded`` when a later
+    step was due the same day, ``missed`` when the step's day is long past) or failed — so a step
+    never runs twice for an invoice, however often the job runs. ``scheduled_for`` is the step's
+    day (due date + offset), ``number`` and ``amount_due`` the current revision's at the time,
+    ``recipients`` / ``message_ids`` what the channel reached (A-07 message log), ``text`` what a
+    text channel would have sent, ``escalations`` the step's escalation actions carried out
+    (D-07-T05)."""
+
+    invoice = models.ForeignKey(
+        Invoice, on_delete=models.CASCADE, related_name="reminder_logs", verbose_name=_("invoice")
+    )
+    step = models.ForeignKey(
+        ReminderStep,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="logs",
+        verbose_name=_("step"),
+    )
+    contact = models.ForeignKey(
+        "contacts.Contact", on_delete=models.PROTECT, related_name="+", verbose_name=_("customer")
+    )
+    offset_days = models.SmallIntegerField(_("days from the due date"))
+    channel = models.CharField(_("channel"), max_length=10, choices=ReminderChannelKind.choices)
+    template = models.CharField(_("template"), max_length=100, blank=True)
+    scheduled_for = models.DateField(_("step day"))
+    status = models.CharField(_("status"), max_length=12, choices=ReminderLogStatus.choices)
+    reason = models.CharField(_("reason"), max_length=40, blank=True)
+    number = models.CharField(_("invoice number"), max_length=50, blank=True)
+    amount_due = _money(_("amount owing"))
+    recipients = models.JSONField(_("sent to"), default=list, blank=True)
+    message_ids = models.JSONField(_("messages"), default=list, blank=True)
+    text = models.TextField(_("text"), blank=True)
+    escalations = models.JSONField(_("escalation done"), default=list, blank=True, db_default=[])
+
+    class Meta:
+        ordering = ("invoice", "created_at", "pk")
+        verbose_name = _("reminder log entry")
+        verbose_name_plural = _("reminder log")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["invoice", "step"],
+                condition=models.Q(step__isnull=False),
+                name="sales_reminder_log_once",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=ReminderLogStatus.values),
+                name="sales_reminder_log_status_valid",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["contact", "created_at"], name="sales_reminder_log_contact"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.invoice} {self.offset_days:+d} {self.status}"
 
 
 # ---- payments received (D-05) ------------------------------------------------------------------

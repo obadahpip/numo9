@@ -21,6 +21,9 @@ a supplier has both) — never inferred from transactions (gap-19). It is an org
 - ``portal_enabled`` — the contact may use the client portal; ``statement_pref`` — how statements
   reach it; ``language`` — the language of its documents and emails; ``reminders_opt_out`` — the
   customer asked for no invoice reminders (D-07-T07: no reminder is sent for its invoices);
+  ``credit_hold`` (with ``credit_hold_since`` / ``credit_hold_reason``) — put on hold by hand or
+  by a reminder step's escalation (D-07-T05): like a customer over its credit limit, a new
+  invoice needs an approved override in block mode and carries a warning in warn mode;
 - ``status`` — active or archived. Archiving is the contact's "delete": an archived contact keeps
   its history and can be restored. ``deleted_at`` is left to the merge (B-01-T12), which retires
   the merged contact and keeps its number as an alias.
@@ -190,6 +193,18 @@ class Contact(AuditedModel, OrgOwnedModel):
         _("no invoice reminders"),
         default=False,
         help_text=_("The customer asked not to receive invoice reminders."),
+    )
+    credit_hold = models.BooleanField(
+        _("on credit hold"),
+        default=False,
+        db_default=False,
+        help_text=_(
+            "New invoices need an approved override (block mode) or show a warning (warn mode)."
+        ),
+    )
+    credit_hold_since = models.DateTimeField(_("on credit hold since"), null=True, blank=True)
+    credit_hold_reason = models.CharField(
+        _("why on credit hold"), max_length=300, blank=True, db_default=""
     )
     statement_pref = models.CharField(
         _("statements"),
