@@ -1,0 +1,269 @@
+"use client";
+
+/**
+ * The organisation home's widget bodies (K-05-T07): each renders one widget's answer from
+ * `dashboard/widgets/<key>` — every figure links to the report that produced it, zero shows as
+ * `$0.00` with an empty state that says what to do, charts use the design-system `BarChart`
+ * (zero baseline, CAD axis, table fallback).
+ */
+import {
+  AgingBar,
+  BarChart,
+  Badge,
+  formatDate,
+  formatMoney,
+  intlLocale,
+  type AppLocale,
+} from "@numo9/ui";
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import type { useFormatMessage } from "@/i18n";
+
+import type { WidgetData } from "./api";
+import { BankCashBody } from "./BankCashWidget";
+import { dm } from "./messages";
+
+type Fm = ReturnType<typeof useFormatMessage>;
+
+interface BodyProps {
+  org: string;
+  data: WidgetData;
+  locale: AppLocale;
+  fm: Fm;
+}
+
+const money = (value: unknown, locale: AppLocale) =>
+  formatMoney(String(value ?? "0.00"), { locale });
+
+function ReportLink({ href, fm }: { href?: string; fm: Fm }) {
+  return href ? (
+    <Link href={href} className="text-sm text-fg-accent underline" data-widget-report="">
+      {fm(dm.open)}
+    </Link>
+  ) : null;
+}
+
+function Figure({ label, value, href }: { label: string; value: string; href?: string }) {
+  const body = (
+    <>
+      <span className="text-fg-muted">{label}</span>
+      <span className="font-semibold tabular-nums text-fg">{value}</span>
+    </>
+  );
+  return href ? (
+    <Link href={href} className="flex justify-between gap-3 hover:underline">
+      {body}
+    </Link>
+  ) : (
+    <div className="flex justify-between gap-3">{body}</div>
+  );
+}
+
+interface CashMonth {
+  month: string;
+  start: string;
+  in: string;
+  out: string;
+}
+
+function CashInOut({ data, locale, fm }: BodyProps) {
+  const months = (data.months as CashMonth[] | undefined) ?? [];
+  const empty = months.every((m) => Number(m.in) === 0 && Number(m.out) === 0);
+  return (
+    <div className="flex flex-col gap-2">
+      <BarChart
+        categories={months.map((m) => ({
+          key: m.month,
+          label: new Intl.DateTimeFormat(intlLocale(locale), {
+            month: "short",
+            timeZone: "UTC",
+          }).format(new Date(`${m.start}T00:00:00Z`)),
+        }))}
+        series={[
+          { key: "in", label: fm(dm.moneyIn), values: months.map((m) => m.in) },
+          { key: "out", label: fm(dm.moneyOut), values: months.map((m) => m.out) },
+        ]}
+        locale={locale}
+        labels={{
+          chart: fm(dm.cashChart, { months: months.length }),
+          showTable: fm(dm.showTable),
+          showChart: fm(dm.showChart),
+          category: fm(dm.month),
+        }}
+      />
+      {empty ? (
+        <p className="text-sm text-fg-muted">{fm(dm.noCashMoves, { months: months.length })}</p>
+      ) : null}
+      <ReportLink href={data.href} fm={fm} />
+    </div>
+  );
+}
+
+interface AgedBucket {
+  key: string;
+  label: string;
+  amount: string;
+}
+
+function Aged({ data, locale, fm, side }: BodyProps & { side: "receivables" | "payables" }) {
+  const buckets = (data.buckets as AgedBucket[] | undefined) ?? [];
+  return (
+    <div className="flex flex-col gap-3">
+      <Figure
+        label={fm(dm.owedTotal, { side, count: Number(data.open_count ?? 0) })}
+        value={money(data.total, locale)}
+        href={data.href}
+      />
+      <Figure
+        label={fm(dm.overdue, { count: Number(data.overdue_count ?? 0) })}
+        value={money(data.overdue, locale)}
+        href={data.href}
+      />
+      <AgingBar
+        buckets={buckets.map((b) => ({ key: b.key, label: b.label, amount: b.amount }))}
+        locale={locale}
+        labels={{
+          chart: (total) => fm(dm.agingBar, { total }),
+          empty: fm(dm.nothingOwed, { side }),
+        }}
+      />
+    </div>
+  );
+}
+
+function Pnl({ data, locale, fm }: BodyProps) {
+  return (
+    <div className="flex flex-col gap-2 text-sm">
+      <p className="text-xs font-semibold text-fg-muted">
+        {fm(dm.pnlPeriod, { period: String(data.period ?? "mtd") })}
+      </p>
+      <Figure label={fm(dm.income)} value={money(data.income, locale)} href={data.href} />
+      <Figure label={fm(dm.expenses)} value={money(data.expenses, locale)} href={data.href} />
+      <Figure label={fm(dm.netProfit)} value={money(data.net, locale)} href={data.href} />
+    </div>
+  );
+}
+
+interface Watched {
+  id: string;
+  code: string;
+  name: string;
+  balance: string;
+  href: string;
+}
+
+function Watchlist({ data, locale, fm }: BodyProps) {
+  const accounts = (data.accounts as Watched[] | undefined) ?? [];
+  if (!accounts.length) return <p className="text-sm text-fg-muted">{fm(dm.noAccounts)}</p>;
+  return (
+    <ul className="flex flex-col gap-1 text-sm">
+      {accounts.map((a) => (
+        <li key={a.id}>
+          <Figure
+            label={fm(dm.watchAccount, { code: a.code, name: a.name })}
+            value={money(a.balance, locale)}
+            href={a.href}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Exceptions({ data, fm }: BodyProps) {
+  const rows = (data.severities as { severity: string; count: number; href: string }[]) ?? [];
+  return (
+    <ul className="flex flex-wrap gap-3 text-sm" data-exception-counts="">
+      {rows.map((row) => (
+        <li key={row.severity}>
+          <Link href={row.href} className="hover:underline" data-severity={row.severity}>
+            {fm(dm.severity, { severity: row.severity, count: row.count })}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Approvals({ data, fm }: BodyProps) {
+  const kinds =
+    (data.kinds as { kind: string; label: string; count: number; href: string }[]) ?? [];
+  return (
+    <div className="flex flex-col gap-2 text-sm">
+      <p className="text-fg">{fm(dm.approvalsWaiting, { count: Number(data.waiting ?? 0) })}</p>
+      <ul className="flex flex-wrap gap-3">
+        {kinds.map((k) => (
+          <li key={k.kind}>
+            <Link href={k.href} className="hover:underline">
+              {fm(dm.approvalKind, { label: k.label, count: k.count })}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <ReportLink href={data.href} fm={fm} />
+    </div>
+  );
+}
+
+interface DeadlineRow {
+  label: string;
+  due_date: string;
+  status: string;
+  href: string;
+}
+
+function Deadlines({ data, locale, fm }: BodyProps) {
+  const items = (data.items as DeadlineRow[] | undefined) ?? [];
+  if (!items.length) return <p className="text-sm text-fg-muted">{fm(dm.noDeadlines)}</p>;
+  return (
+    <ul className="flex flex-col gap-2 text-sm">
+      {items.slice(0, 4).map((item) => (
+        <li key={item.label + item.due_date} className="flex items-center justify-between gap-2">
+          <Link href={item.href} className="hover:underline">
+            {fm(dm.deadlineLine, {
+              label: item.label,
+              date: formatDate(item.due_date, { locale }),
+            })}
+          </Link>
+          <Badge
+            tone={
+              item.status === "overdue"
+                ? "danger"
+                : item.status === "due_soon"
+                  ? "warning"
+                  : "neutral"
+            }
+          >
+            {fm(dm.deadlineStatus, { status: item.status })}
+          </Badge>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function WidgetBody(props: BodyProps): ReactNode {
+  switch (props.data.widget) {
+    case "bank_cash":
+      return <BankCashBody {...props} />;
+    case "cash_in_out":
+      return <CashInOut {...props} />;
+    case "invoices_owed":
+      return <Aged {...props} side="receivables" />;
+    case "bills_to_pay":
+      return <Aged {...props} side="payables" />;
+    case "pnl_snapshot":
+      return <Pnl {...props} />;
+    case "account_watchlist":
+      return <Watchlist {...props} />;
+    case "exceptions":
+      return <Exceptions {...props} />;
+    case "approvals":
+      return <Approvals {...props} />;
+    case "deadlines":
+      return <Deadlines {...props} />;
+    default:
+      return null;
+  }
+}

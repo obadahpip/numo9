@@ -6,7 +6,7 @@ WAIT_TIMEOUT ?= 900
 PYTHON ?= python
 MAKEMESSAGES := python manage.py makemessages -l en_CA -l fr_CA --no-location --no-wrap
 
-.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-assurance fixtures-phase1
+.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance fixtures-phase1
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -73,6 +73,10 @@ perf-reports: ## k6: report runs p95 < 3 s over a 100,000-line ledger (K-01-T17;
 perf-invoices: ## k6: invoices list and sales overview p95 < 1 s over 10,000 invoices (D-09-T11; needs k6)
 	$(COMPOSE_DEV) exec -T backend python manage.py seed_sales_list --invoices 10000 --password "$${SEED_PASSWORD:?set SEED_PASSWORD}"
 	k6 run -e BASE_URL=$${BASE_URL:-http://127.0.0.1:8000} -e PASSWORD="$$SEED_PASSWORD" tools/perf/k6/invoices-list.js
+perf-org-dashboard: ## Organisation home < 1.5 s on the fixture org: pytest budget + k6 p95 (K-05-T10; k6 part needs k6)
+	cd backend && $(PYTHON) -m pytest -q -p no:cacheprovider tests/test_org_dashboard_performance.py
+	$(COMPOSE_DEV) exec -T backend python manage.py seed_report_books --lines 100000 --password "$${SEED_PASSWORD:?set SEED_PASSWORD}"
+	k6 run -e BASE_URL=$${BASE_URL:-http://127.0.0.1:8000} -e PASSWORD="$$SEED_PASSWORD" tools/perf/k6/org-dashboard.js
 
 perf-assurance: ## Nightly assurance run timed on 500 fixture orgs, must fit 60 min (K-09-T26; scratch DB)
 	$(COMPOSE_DEV) exec -T -e NUMO9_ALLOW_FIXTURES=1 backend python manage.py make_fixture_practice --orgs 500 --lines 500 --scratch

@@ -127,7 +127,7 @@ LIBRARY: dict[str, WidgetType] = {
             "exceptions",
             _("Exceptions"),
             _("Open exceptions by severity."),
-            CORE,
+            "accounting.assurance.read",  # the assurance engine's own key (K-09-T20)
         ),
         WidgetType(
             "approvals",
