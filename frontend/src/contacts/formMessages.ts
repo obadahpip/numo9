@@ -92,6 +92,22 @@ export const fmsg = defineMessages({
     defaultMessage: "Block until approved",
     description: "Option",
   },
+  remindersOptOut: {
+    id: "contacts.form.remindersOptOut",
+    defaultMessage: "No invoice reminders",
+    description: "Checkbox: the customer asked not to receive invoice reminders (D-07)",
+  },
+  creditHold: {
+    id: "contacts.form.creditHold",
+    defaultMessage: "On credit hold",
+    description:
+      "Checkbox: new invoices need an override (block) or warn (D-07); set by hand or by a reminder step",
+  },
+  creditHoldReason: {
+    id: "contacts.form.creditHoldReason",
+    defaultMessage: "Why on credit hold",
+    description: "Field",
+  },
   salesAccount: {
     id: "contacts.form.salesAccount",
     defaultMessage: "Default sales account",
