@@ -2935,6 +2935,89 @@
     "unread": "Unread:",
     "yesterday": "Yesterday"
   },
+  "orgHome": {
+    "add": "Add",
+    "addNamed": "Add {name}",
+    "addWidget": "Add widget",
+    "added": "{name} added to your dashboard.",
+    "aged": {
+      "bar": "By age: {total}",
+      "none": "{side, select, payables {No bills to pay.} other {Nothing owed — every invoice is paid.}}",
+      "overdue": "Overdue ({count})",
+      "total": "{side, select, payables {To pay} other {Owed to you}} ({count})"
+    },
+    "already": "On your dashboard",
+    "approvals": {
+      "kind": "{label}: {count}",
+      "waiting": "{count, plural, =0 {Nothing waits for your approval.} one {# item waits for your approval.} other {# items wait for your approval.}}"
+    },
+    "asOf": "Data as of {time}",
+    "bank": {
+      "accounts": "Bank accounts",
+      "add": "Add bank account",
+      "cashDefinition": "Cash counts: {types}",
+      "negative": "Negative balance — see the exception",
+      "none": "No bank account yet. Add your bank account to see your balances here.",
+      "notInCash": "Not in cash",
+      "pettyCash": "Petty cash",
+      "statement": "Statement {amount}",
+      "totalCash": "Total cash",
+      "type": "{type, select, chequing {Chequing} savings {Savings} cash {Cash} credit_card {Credit card} line_of_credit {Line of credit} loan {Loan} clearing {Clearing} other {{type}}}"
+    },
+    "cash": {
+      "chart": "Cash in and out, last {months} months",
+      "in": "Money in",
+      "month": "Month",
+      "none": "No money in or out in {months} months.",
+      "out": "Money out",
+      "showChart": "Show as chart",
+      "showTable": "Show as table"
+    },
+    "close": "Close",
+    "customise": "Customise dashboard",
+    "customising": "Customising your dashboard",
+    "deadlines": {
+      "line": "{label} · due {date}",
+      "none": "No filing due. Set up GST/HST to see your deadlines here.",
+      "status": "{status, select, overdue {Overdue} due_soon {Due soon} other {Upcoming}}"
+    },
+    "done": "Done",
+    "drag": "Move {name}",
+    "dragInstructions": "To move a widget, press Space, use the arrow keys, then press Space again to drop it or Escape to cancel.",
+    "exceptions": {
+      "severity": "{severity, select, critical {Critical} warning {Warning} other {Info}}: {count}"
+    },
+    "failed": "{name} couldn't be loaded",
+    "failedBody": "Something went wrong on our side and nothing was changed.",
+    "forbidden": "Your role doesn't include {name}",
+    "forbiddenBody": "Ask an owner or admin of the organisation if you need it.",
+    "gated": "{name} needs the {product} product",
+    "gatedBody": "It comes with {product}. Your data is safe and the rest of your home works.",
+    "layoutFailed": "Your dashboard couldn't be loaded",
+    "library": "Widget library",
+    "libraryBody": "Choose what your home shows. Nothing here is advertising.",
+    "loading": "Loading {name}",
+    "moved": "{name} moved to position {position} of {count}.",
+    "open": "Open the report",
+    "pnl": {
+      "expenses": "Expenses",
+      "income": "Income",
+      "net": "Net profit",
+      "period": "{period, select, ytd {Year to date} other {Month to date}}"
+    },
+    "reference": "Reference: {reference}",
+    "remove": "Remove {name}",
+    "removed": "{name} removed from your dashboard.",
+    "reset": "Reset to my role's default",
+    "retry": "Try again",
+    "saveFailed": "Your dashboard wasn't saved: {reason}",
+    "seePackages": "See packages",
+    "title": "Home",
+    "watchlist": {
+      "account": "{code} · {name}",
+      "none": "Choose up to 10 accounts to watch in the dashboard settings."
+    }
+  },
   "orgSwitcher": {
     "button": "Switch organisation",
     "current": "Current",

@@ -2935,6 +2935,89 @@
     "unread": "Unread:",
     "yesterday": "Yesterday"
   },
+  "orgHome": {
+    "add": "Ajouter",
+    "addNamed": "Ajouter {name}",
+    "addWidget": "Ajouter un widget",
+    "added": "{name} ajouté à votre tableau de bord.",
+    "aged": {
+      "bar": "Par ancienneté : {total}",
+      "none": "{side, select, payables {Aucune facture à payer.} other {Rien à recevoir — toutes les factures sont payées.}}",
+      "overdue": "En retard ({count})",
+      "total": "{side, select, payables {À payer} other {À recevoir}} ({count})"
+    },
+    "already": "Sur votre tableau de bord",
+    "approvals": {
+      "kind": "{label} : {count}",
+      "waiting": "{count, plural, =0 {Rien n'attend votre approbation.} one {# élément attend votre approbation.} other {# éléments attendent votre approbation.}}"
+    },
+    "asOf": "Données en date de {time}",
+    "bank": {
+      "accounts": "Comptes bancaires",
+      "add": "Ajouter un compte bancaire",
+      "cashDefinition": "Comptent comme encaisse : {types}",
+      "negative": "Solde négatif — voir l'exception",
+      "none": "Aucun compte bancaire pour l'instant. Ajoutez votre compte bancaire pour voir vos soldes ici.",
+      "notInCash": "Hors encaisse",
+      "pettyCash": "Petite caisse",
+      "statement": "Relevé {amount}",
+      "totalCash": "Encaisse totale",
+      "type": "{type, select, chequing {Chèques} savings {Épargne} cash {Caisse} credit_card {Carte de crédit} line_of_credit {Marge de crédit} loan {Prêt} clearing {Compte d'attente} other {{type}}}"
+    },
+    "cash": {
+      "chart": "Entrées et sorties d'argent, {months} derniers mois",
+      "in": "Entrées d'argent",
+      "month": "Mois",
+      "none": "Aucune entrée ni sortie d'argent en {months} mois.",
+      "out": "Sorties d'argent",
+      "showChart": "Afficher sous forme de graphique",
+      "showTable": "Afficher sous forme de tableau"
+    },
+    "close": "Fermer",
+    "customise": "Personnaliser le tableau de bord",
+    "customising": "Personnalisation de votre tableau de bord",
+    "deadlines": {
+      "line": "{label} · échéance le {date}",
+      "none": "Aucune déclaration à produire. Configurez la TPS/TVH pour voir vos échéances ici.",
+      "status": "{status, select, overdue {En retard} due_soon {Bientôt dû} other {À venir}}"
+    },
+    "done": "Terminé",
+    "drag": "Déplacer {name}",
+    "dragInstructions": "Pour déplacer un widget, appuyez sur Espace, utilisez les flèches, puis appuyez de nouveau sur Espace pour le déposer ou sur Échap pour annuler.",
+    "exceptions": {
+      "severity": "{severity, select, critical {Critique} warning {Avertissement} other {Information}} : {count}"
+    },
+    "failed": "{name} n'a pas pu être chargé",
+    "failedBody": "Un problème est survenu de notre côté et rien n'a été modifié.",
+    "forbidden": "Votre rôle n'inclut pas {name}",
+    "forbiddenBody": "Demandez à un propriétaire ou à un administrateur de l'organisation si vous en avez besoin.",
+    "gated": "{name} nécessite le produit {product}",
+    "gatedBody": "Il est inclus avec {product}. Vos données sont en sécurité et le reste de votre page d'accueil fonctionne.",
+    "layoutFailed": "Votre tableau de bord n'a pas pu être chargé",
+    "library": "Bibliothèque de widgets",
+    "libraryBody": "Choisissez ce que votre page d'accueil affiche. Rien ici n'est de la publicité.",
+    "loading": "Chargement de {name}",
+    "moved": "{name} déplacé à la position {position} sur {count}.",
+    "open": "Ouvrir le rapport",
+    "pnl": {
+      "expenses": "Dépenses",
+      "income": "Revenus",
+      "net": "Bénéfice net",
+      "period": "{period, select, ytd {Depuis le début de l'exercice} other {Depuis le début du mois}}"
+    },
+    "reference": "Référence : {reference}",
+    "remove": "Retirer {name}",
+    "removed": "{name} retiré de votre tableau de bord.",
+    "reset": "Rétablir la disposition par défaut de mon rôle",
+    "retry": "Réessayer",
+    "saveFailed": "Votre tableau de bord n'a pas été enregistré : {reason}",
+    "seePackages": "Voir les forfaits",
+    "title": "Accueil",
+    "watchlist": {
+      "account": "{code} · {name}",
+      "none": "Choisissez jusqu'à 10 comptes à surveiller dans les paramètres du tableau de bord."
+    }
+  },
   "orgSwitcher": {
     "button": "Switch organisation",
     "current": "Current",

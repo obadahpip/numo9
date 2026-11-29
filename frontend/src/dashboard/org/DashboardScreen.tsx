@@ -1,0 +1,406 @@
+"use client";
+
+/**
+ * Organisation home (K-05-T07; wireframes docs/design/wireframes/K-05-dashboard.md): the person's
+ * widgets in a responsive grid (1 column on mobile, 2 from 768 px, 12 columns — widgets 6 wide —
+ * from 1280 px). Each widget loads **on its own** (`dashboard/widgets/<key>`) with a skeleton in
+ * its final size, its own error card with **Try again** (only that widget reloads) and its gated
+ * or permission state: one failing widget never breaks the others.
+ *
+ * **Customise dashboard** opens edit mode: reorder by dragging the handle (dnd-kit: pointer,
+ * touch, keyboard — Space, arrows, Space), remove (✕), **Add widget** (the library drawer),
+ * **Reset to my role's default**, **Done** saves the layout (`PUT dashboard`). Moves, additions
+ * and removals are announced in a polite live region.
+ */
+import {
+  closestCenter,
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  arrayMove,
+  rectSortingStrategy,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import {
+  Button,
+  CloseIcon,
+  Drawer,
+  ErrorState,
+  ExplainPanel,
+  IconButton,
+  Skeleton,
+  formatTime,
+  type AppLocale,
+} from "@numo9/ui";
+import Link from "next/link";
+import { useLocale } from "next-intl";
+import { useCallback, useEffect, useState } from "react";
+
+import { useFormatMessage } from "@/i18n";
+
+import {
+  orgDashboardApi,
+  type DashboardBody,
+  type LayoutWidget,
+  type WidgetData,
+  type WidgetGate,
+} from "./api";
+import { dm } from "./messages";
+import { WidgetBody } from "./widgets";
+
+type Load =
+  | { status: "loading" }
+  | { status: "ready"; data: WidgetData }
+  | { status: "error"; reference?: string }
+  | { status: "gated"; gate: WidgetGate }
+  | { status: "forbidden"; gate: WidgetGate };
+
+function useWidget(org: string, key: string): [Load, () => void] {
+  const [load, setLoad] = useState<Load>({ status: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let cancelled = false;
+    setLoad({ status: "loading" });
+    orgDashboardApi
+      .widget(org, key)
+      .then((result) => {
+        if (cancelled) return;
+        if (result.status === 200 && result.body?.widget === key)
+          setLoad({ status: "ready", data: result.body });
+        else if (result.status === 402) setLoad({ status: "gated", gate: result.body });
+        else if (result.status === 403) setLoad({ status: "forbidden", gate: result.body });
+        else setLoad({ status: "error", reference: result.requestId });
+      })
+      .catch(() => !cancelled && setLoad({ status: "error" }));
+    return () => {
+      cancelled = true;
+    };
+  }, [org, key, attempt]);
+  return [load, () => setAttempt((n) => n + 1)];
+}
+
+function WidgetCard({
+  org,
+  widget,
+  editing,
+  onRemove,
+}: {
+  org: string;
+  widget: LayoutWidget;
+  editing: boolean;
+  onRemove: () => void;
+}) {
+  const fm = useFormatMessage();
+  const locale = useLocale() as AppLocale;
+  const [load, retry] = useWidget(org, widget.key);
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id: widget.key,
+    disabled: !editing,
+  });
+  const style = { transform: CSS.Transform.toString(transform), transition };
+  const titleId = `widget-${widget.key}-title`;
+  return (
+    <section
+      ref={setNodeRef}
+      style={style}
+      aria-labelledby={titleId}
+      data-widget={widget.key}
+      data-widget-state={load.status}
+      className={`flex min-h-48 flex-col gap-3 rounded-lg border border-border bg-surface p-4 md:col-span-1 xl:col-span-6 ${
+        isDragging ? "shadow-elevation-2" : ""
+      }`}
+    >
+      <header className="flex items-center gap-2">
+        {editing ? (
+          <button
+            type="button"
+            className="flex size-touch-target shrink-0 cursor-grab items-center justify-center rounded-md text-fg-muted"
+            aria-label={fm(dm.drag, { name: widget.name })}
+            {...attributes}
+            {...listeners}
+          >
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5" fill="currentColor">
+              <circle cx="7" cy="5" r="1.5" />
+              <circle cx="13" cy="5" r="1.5" />
+              <circle cx="7" cy="10" r="1.5" />
+              <circle cx="13" cy="10" r="1.5" />
+              <circle cx="7" cy="15" r="1.5" />
+              <circle cx="13" cy="15" r="1.5" />
+            </svg>
+          </button>
+        ) : null}
+        <h2 id={titleId} className="flex-1 text-base font-semibold text-fg">
+          {widget.name}
+        </h2>
+        {editing ? (
+          <IconButton
+            label={fm(dm.remove, { name: widget.name })}
+            onClick={onRemove}
+            icon={<CloseIcon />}
+          />
+        ) : null}
+      </header>
+      <div className={editing ? "opacity-60" : ""}>
+        {load.status === "loading" ? (
+          <div role="status" aria-busy="true" className="flex flex-col gap-2">
+            <span className="sr-only">{fm(dm.loading, { name: widget.name })}</span>
+            <Skeleton className="h-5 w-2/3" />
+            <Skeleton className="h-5 w-1/2" />
+            <Skeleton className="h-16 w-full" />
+          </div>
+        ) : load.status === "error" ? (
+          <ErrorState
+            title={fm(dm.failed, { name: widget.name })}
+            body={fm(dm.failedBody)}
+            retryLabel={fm(dm.retry)}
+            onRetry={retry}
+            reference={load.reference}
+            referenceLabel={(reference) => fm(dm.reference, { reference })}
+            headingLevel={3}
+          />
+        ) : load.status === "gated" ? (
+          <ExplainPanel
+            kind="gated"
+            title={fm(dm.gated, { name: widget.name, product: load.gate.product_name ?? "" })}
+            body={fm(dm.gatedBody, { product: load.gate.product_name ?? "" })}
+            actions={[
+              <Link
+                key="packages"
+                href={`/o/${org}/settings/subscription`}
+                className="text-sm font-semibold underline"
+              >
+                {fm(dm.seePackages)}
+              </Link>,
+            ]}
+          />
+        ) : load.status === "forbidden" ? (
+          <ExplainPanel
+            kind="permission"
+            title={fm(dm.forbidden, { name: widget.name })}
+            body={fm(dm.forbiddenBody)}
+          />
+        ) : (
+          <WidgetBody org={org} data={load.data} locale={locale} fm={fm} />
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function DashboardScreen({ org }: { org: string }) {
+  const fm = useFormatMessage();
+  const locale = useLocale() as AppLocale;
+  const [body, setBody] = useState<DashboardBody | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [loadedAt, setLoadedAt] = useState<Date | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState<LayoutWidget[]>([]);
+  const [drawer, setDrawer] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+  const [error, setError] = useState("");
+
+  const load = useCallback(() => {
+    setFailed(false);
+    void orgDashboardApi
+      .layout(org)
+      .then((result) => {
+        if (result.status === 200 && Array.isArray(result.body?.widgets)) {
+          setBody(result.body);
+          setLoadedAt(new Date());
+        } else setFailed(true);
+      })
+      .catch(() => setFailed(true));
+  }, [org]);
+  useEffect(load, [load]);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  // The page heading is there from the first paint: loading and failure sit under it.
+  if (failed || !body) {
+    return (
+      <div className="flex flex-col gap-4" data-org-dashboard="" aria-busy={!failed}>
+        <h1 className="text-2xl font-bold text-fg">{fm(dm.title)}</h1>
+        {failed ? (
+          <ErrorState
+            title={fm(dm.layoutFailed)}
+            body={fm(dm.failedBody)}
+            retryLabel={fm(dm.retry)}
+            onRetry={load}
+            headingLevel={2}
+          />
+        ) : (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Skeleton className="h-48 w-full" />
+            <Skeleton className="h-48 w-full" />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const widgets = editing ? draft : body.widgets;
+  const start = () => {
+    setDraft(body.widgets);
+    setEditing(true);
+    setError("");
+  };
+  const onDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+    const from = draft.findIndex((w) => w.key === active.id);
+    const to = draft.findIndex((w) => w.key === over.id);
+    if (from < 0 || to < 0) return;
+    const moved = arrayMove(draft, from, to);
+    setDraft(moved);
+    setAnnouncement(fm(dm.moved, { name: moved[to]!.name, position: to + 1, count: moved.length }));
+  };
+  const remove = (key: string) => {
+    const gone = draft.find((w) => w.key === key);
+    setDraft(draft.filter((w) => w.key !== key));
+    if (gone) setAnnouncement(fm(dm.removed, { name: gone.name }));
+  };
+  const add = (key: string) => {
+    const found = body.library.find((w) => w.key === key);
+    if (!found || draft.some((w) => w.key === key)) return;
+    const settings = Object.fromEntries(
+      Object.entries(found.settings_schema)
+        .filter(([, spec]) => spec.default !== null && spec.default !== undefined)
+        .map(([name, spec]) => [name, spec.default]),
+    );
+    setDraft([...draft, { ...found, settings }]);
+    setAnnouncement(fm(dm.added, { name: found.name }));
+  };
+  const save = async () => {
+    const result = await orgDashboardApi.save(
+      org,
+      draft.map((w) => ({ key: w.key, settings: w.settings })),
+    );
+    if (result.status === 200 && Array.isArray(result.body?.widgets)) {
+      setBody(result.body);
+      setEditing(false);
+      setDrawer(false);
+    } else {
+      setError(fm(dm.saveFailed, { reason: result.body?.detail ?? "" }));
+    }
+  };
+  const reset = async () => {
+    const result = await orgDashboardApi.reset(org);
+    if (result.status === 200 && Array.isArray(result.body?.widgets)) {
+      setBody(result.body);
+      setDraft(result.body.widgets);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-4" data-org-dashboard="">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl font-bold text-fg">
+            {editing ? fm(dm.customising) : fm(dm.title)}
+          </h1>
+          {loadedAt ? (
+            <p className="text-sm text-fg-muted" data-as-of="">
+              {fm(dm.asOf, { time: formatTime(loadedAt, { locale }) })}
+            </p>
+          ) : null}
+        </div>
+        {editing ? (
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" onClick={() => setDrawer(true)}>
+              {fm(dm.addWidget)}
+            </Button>
+            <Button variant="secondary" onClick={() => void reset()}>
+              {fm(dm.reset)}
+            </Button>
+            <Button variant="primary" onClick={() => void save()}>
+              {fm(dm.done)}
+            </Button>
+          </div>
+        ) : (
+          <Button variant="secondary" onClick={start}>
+            {fm(dm.customise)}
+          </Button>
+        )}
+      </div>
+      {error ? (
+        <p role="alert" className="text-sm text-fg-danger">
+          {error}
+        </p>
+      ) : null}
+      <p aria-live="polite" className="sr-only" data-dashboard-announcer="">
+        {announcement}
+      </p>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={onDragEnd}
+        accessibility={{ screenReaderInstructions: { draggable: fm(dm.dragInstructions) } }}
+      >
+        <SortableContext items={widgets.map((w) => w.key)} strategy={rectSortingStrategy}>
+          <div
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12"
+            data-widget-grid=""
+          >
+            {widgets.map((widget) => (
+              <WidgetCard
+                key={widget.key}
+                org={org}
+                widget={widget}
+                editing={editing}
+                onRemove={() => remove(widget.key)}
+              />
+            ))}
+          </div>
+        </SortableContext>
+      </DndContext>
+      <Drawer
+        open={drawer}
+        onOpenChange={setDrawer}
+        title={fm(dm.library)}
+        description={fm(dm.libraryBody)}
+        closeLabel={fm(dm.close)}
+      >
+        <ul className="flex flex-col gap-3" data-widget-library="">
+          {body.library.map((widget) => {
+            const shown = draft.some((w) => w.key === widget.key);
+            return (
+              <li
+                key={widget.key}
+                data-library-widget={widget.key}
+                className="flex items-start justify-between gap-3 rounded-md border border-border p-3"
+              >
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-semibold text-fg">{widget.name}</span>
+                  <span className="text-xs text-fg-muted">{widget.description}</span>
+                </div>
+                {shown ? (
+                  <span className="text-xs text-fg-muted">{fm(dm.already)}</span>
+                ) : (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    aria-label={fm(dm.addNamed, { name: widget.name })}
+                    onClick={() => add(widget.key)}
+                  >
+                    {fm(dm.add)}
+                  </Button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </Drawer>
+    </div>
+  );
+}
