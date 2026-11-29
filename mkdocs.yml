@@ -118,6 +118,7 @@ nav:
       - "Purchase orders and receipts": user-guide/purchase-orders.md
       - "Bills and the purchases overview": user-guide/bills.md
       - "Recurring bills and supplier credits": user-guide/recurring-bills-and-supplier-credits.md
+      - "Batch payments and cheques": user-guide/batch-payments-and-cheques.md
       - "Expense claims": user-guide/expense-claims.md
       - "Changing your GST/HST filing frequency": user-guide/changing-filing-frequency.md
       - "Stopping and restarting GST/HST or QST filing": user-guide/stopping-and-restarting-filing.md

@@ -21,6 +21,14 @@ class PurchasesConfig(AppConfig):
         # A cheque keeps the payee it was written to (E-06-T06).
         register_reference("purchases.Cheque", "payee", "keep", _("cheques"))
 
+        from numo9.banking.reconciliation.find import BILL_PAYERS
+
+        from .bill_payments import reconcile_payer
+
+        # Bills paid from the reconcile screen post through the bill payment service (E-06-T02).
+        if reconcile_payer not in BILL_PAYERS:
+            BILL_PAYERS.append(reconcile_payer)
+
         from .recode import register_recode_exclusions
 
         register_recode_exclusions()  # find & recode exclusions (C-07-T03)
@@ -52,6 +60,9 @@ class PurchasesConfig(AppConfig):
         # The recurring bills and supplier credits APIs name their models (E-03-T07).
         SWEEP_FACTORIES["purchases.RecurringBillTemplate"] = _sweep_recurring_bill
         SWEEP_FACTORIES["purchases.SupplierCredit"] = _sweep_supplier_credit
+        # The batch payments and cheques APIs name their models (E-06-T11).
+        SWEEP_FACTORIES["purchases.PaymentBatch"] = _sweep_payment_batch
+        SWEEP_FACTORIES["purchases.Cheque"] = _sweep_cheque
         # A supplier credit's journal opens the credit (E-03-T06).
         register_source(
             "purchases.supplier_credit",
@@ -107,3 +118,53 @@ def _sweep_supplier_credit(organisation: Any) -> Any:
         )
         credit.save()
         return credit
+
+
+def _sweep_bank(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.banking.services import create_bank_account
+
+    return create_bank_account(
+        organisation, type="chequing", display_name=f"Sweep {uuid.uuid4().hex[:8]}"
+    )
+
+
+def _sweep_payment_batch(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import PaymentBatch
+
+    with org_context(organisation):
+        batch = PaymentBatch(
+            organisation=organisation,
+            bank_account=_sweep_bank(organisation),
+            method="cheque",
+            payment_date=dt.date(2026, 6, 15),
+        )
+        batch.save()
+        return batch
+
+
+def _sweep_cheque(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import Cheque
+
+    with org_context(organisation):
+        cheque = Cheque(
+            organisation=organisation,
+            bank_account=_sweep_bank(organisation),
+            number=1,
+            payee=_sweep_supplier(organisation),
+            payee_name="Sweep",
+            date=dt.date(2026, 6, 15),
+            amount=Decimal("1.00"),
+        )
+        cheque.save()
+        return cheque

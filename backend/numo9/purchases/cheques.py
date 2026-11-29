@@ -22,6 +22,17 @@ a payee and links the bill payments it pays (their ``reference`` becomes the che
   payment standing.
 
 Every change is audited (``purchases.cheque.<status>``).
+
+**Void and reverse** (E-06-T08) — ``void_cheque(cheque, user, reason=, date=)``: one transaction
+— every payment on the cheque is voided through ``bill_payments.void_payment`` (a posted one's
+journal reversed, the bill owing again), then the cheque becomes Void with the reason. A cleared
+cheque can't be voided (the bank paid it).
+
+**Reprint** (E-06-T08) — ``reprint(cheque, user, reason=)``: the printer misfed or the cheque was
+spoiled; the payment stands, only the paper changes — a new cheque is issued under the **next
+number** for the same payee, amount, date, memo and batch (``reissue_of`` = the old one), its
+payments move to it, and the old cheque is voided with the reason (default "Reprinted as
+<number>"). Only an Issued or Printed cheque can be reprinted.
 """
 
 from __future__ import annotations
@@ -229,7 +240,10 @@ def change_status(
                     params={"number": str(locked)},
                 )
             locked.voided_at, locked.void_reason = now, reason[:500]
-            BillPayment._base_manager.filter(cheque=locked).update(cheque=None, reference="")
+            # Pending payments are free for another cheque; void ones keep the cheque they were on.
+            BillPayment._base_manager.filter(cheque=locked).exclude(
+                status=BillPaymentStatus.VOID
+            ).update(cheque=None, reference="")
         elif status == S.PRINTED:
             locked.printed_at = now
         elif status == S.CLEARED:
@@ -252,3 +266,57 @@ def change_status(
 def is_stale(cheque: Cheque, today: dt.date, days: int = DEFAULT_STALE_DAYS) -> bool:
     """Issued or printed and still not cleared ``days`` after its date (the E-06-T09 rule)."""
     return cheque.status in (S.ISSUED, S.PRINTED) and (today - cheque.date).days > days
+
+
+def void_cheque(
+    cheque: Cheque, user: Any = None, *, reason: str, date: dt.date | None = None
+) -> Cheque:
+    """Void a cheque and reverse its payments (module docstring)."""
+    from .bill_payments import void_payment
+
+    why = " ".join((reason or "").split())
+    if not why:
+        raise ChequeRefused(
+            _("Say why the cheque is voided."), code="purchases.cheque.reason_required"
+        )
+    with org_context(cheque.organisation), transaction.atomic():
+        locked = Cheque._base_manager.select_for_update().get(pk=cheque.pk)
+        if S.VOID not in MOVES.get(locked.status, frozenset()):
+            return change_status(locked, S.VOID, user, reason=why)  # refused, naming the move
+        for payment in locked.payments.exclude(status=BillPaymentStatus.VOID).order_by("pk"):
+            void_payment(
+                payment,
+                user,
+                reason=_("Cheque %(number)s voided: %(reason)s")
+                % {"number": str(locked), "reason": why},
+                date=date,
+            )
+        return change_status(locked, S.VOID, user, reason=why)
+
+
+def reprint(cheque: Cheque, user: Any = None, *, reason: str = "") -> Cheque:
+    """Reissue a misfed cheque under the next number and void the old one (module
+    docstring); returns the new cheque."""
+    with org_context(cheque.organisation), transaction.atomic():
+        old = Cheque._base_manager.select_for_update().get(pk=cheque.pk)
+        if old.status not in (S.ISSUED, S.PRINTED):
+            raise ChequeRefused(
+                _("Only an issued or printed cheque can be reprinted."),
+                code="purchases.cheque.not_reprintable",
+            )
+        payments = list(old.payments.exclude(status=BillPaymentStatus.VOID).order_by("pk"))
+        new = issue(
+            old.bank_account,
+            old.payee,
+            Decimal(old.amount),
+            old.date,
+            payments=payments,
+            batch=old.batch,
+            memo=old.memo,
+            user=user,
+            reissue_of=old,
+        )
+        why = " ".join((reason or "").split())
+        why = (f"{why} — " if why else "") + _("Reprinted as %(number)s") % {"number": str(new)}
+        change_status(old, S.VOID, user, reason=why)
+        return new

@@ -1193,12 +1193,33 @@ class PaymentBatch(AuditedModel, OrgOwnedModel):
     )
     file_name = models.CharField(_("file name"), max_length=100, blank=True)
     file_sha256 = models.CharField(_("file checksum (SHA-256)"), max_length=64, blank=True)
+    file_content = EncryptedField(_("file"), blank=True, null=True)
     generated_at = models.DateTimeField(_("file made at"), null=True, blank=True)
     sent_at = models.DateTimeField(_("sent at"), null=True, blank=True)
     sent_by = _user(_("sent by"))
     confirmed_at = models.DateTimeField(_("confirmed at"), null=True, blank=True)
     cancelled_at = models.DateTimeField(_("cancelled at"), null=True, blank=True)
     cancel_reason = models.CharField(_("reason for cancelling"), max_length=500, blank=True)
+    clearing_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="clearing_batches",
+        verbose_name=_("clearing account"),
+        help_text=_(
+            "EFT payments credit this clearing account until the bank confirms the file "
+            "(E-06-T02); confirming moves the total to the bank account."
+        ),
+    )
+    clearing_entry = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="cleared_payment_batch",
+        verbose_name=_("clearing journal"),
+    )
 
     class Meta:
         ordering = ("-payment_date", "-pk")
@@ -1515,3 +1536,113 @@ class Cheque(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.number:06d}"
+
+
+# ---- EFT originator settings and supplier bank details (E-06-T03) ------------------------------
+
+
+class BankOriginatorSettings(AuditedModel, OrgOwnedModel):
+    """The CPA 005 (EFT) settings of one bank account (E-06-T03), given by the bank when the
+    organisation signs up for its EFT/direct-payment service:
+
+    - ``originator_id`` — the 10-character originator ID the bank assigned (encrypted);
+    - ``data_centre`` — the 5-digit destination data centre (processing centre) of the file;
+    - ``short_name`` (15) / ``long_name`` (30) — the originator's names printed on the
+      payees' statements;
+    - the **return account** — where rejected payments come back: ``return_institution``
+      (3 digits), ``return_transit`` (5 digits) and ``return_account`` (up to 12 digits,
+      encrypted);
+    - ``transaction_code`` — the CPA standard transaction code of the payments (default 450,
+      *miscellaneous payments* / accounts payable);
+    - ``eft_clearing_account`` — when set, EFT batches credit this clearing account until the
+      bank confirms the file (E-06-T02), the default of ``PaymentBatch.clearing_account``.
+
+    The encrypted fields are stored envelope-encrypted (``EncryptedField``, S-03-T04) and never
+    written to the audit log (masked)."""
+
+    bank_account = models.OneToOneField(
+        "banking.BankAccount",
+        on_delete=models.CASCADE,
+        related_name="originator_settings",
+        verbose_name=_("bank account"),
+    )
+    originator_id = EncryptedField(_("originator ID"), max_length=10, blank=True)
+    data_centre = models.CharField(_("destination data centre"), max_length=5, blank=True)
+    short_name = models.CharField(_("originator short name"), max_length=15, blank=True)
+    long_name = models.CharField(_("originator long name"), max_length=30, blank=True)
+    return_institution = models.CharField(_("return institution number"), max_length=3, blank=True)
+    return_transit = models.CharField(_("return transit number"), max_length=5, blank=True)
+    return_account = EncryptedField(_("return account number"), max_length=12, blank=True)
+    transaction_code = models.CharField(
+        _("transaction code"), max_length=3, default="450", db_default="450"
+    )
+    eft_clearing_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("EFT clearing account"),
+    )
+
+    class Meta:
+        verbose_name = _("EFT originator settings")
+        verbose_name_plural = _("EFT originator settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(data_centre="") | models.Q(data_centre__regex=r"^[0-9]{5}$"),
+                name="purchases_originator_data_centre_digits",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(return_institution="")
+                | models.Q(return_institution__regex=r"^[0-9]{3}$"),
+                name="purchases_originator_institution_digits",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(return_transit="")
+                | models.Q(return_transit__regex=r"^[0-9]{5}$"),
+                name="purchases_originator_transit_digits",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(transaction_code__regex=r"^[0-9]{3}$"),
+                name="purchases_originator_transaction_code_digits",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.bank_account} EFT"
+
+
+class SupplierBankDetails(AuditedModel, OrgOwnedModel):
+    """Where a supplier is paid by EFT (E-06-T03): institution (3 digits), transit (5 digits) and
+    account number (up to 12 digits, encrypted, shown masked: ``••••6789``). A supplier without
+    them is left out of an EFT batch with the reason (E-06 edge case)."""
+
+    contact = models.OneToOneField(
+        "contacts.Contact",
+        on_delete=models.CASCADE,
+        related_name="supplier_bank_details",
+        verbose_name=_("supplier"),
+    )
+    institution = models.CharField(_("institution number"), max_length=3)
+    transit = models.CharField(_("transit number"), max_length=5)
+    account_number = EncryptedField(_("account number"), max_length=12)
+
+    class Meta:
+        verbose_name = _("supplier bank details")
+        verbose_name_plural = _("supplier bank details")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(institution__regex=r"^[0-9]{3}$")
+                & models.Q(transit__regex=r"^[0-9]{5}$"),
+                name="purchases_supplierbank_digits",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.contact} {self.masked}"
+
+    @property
+    def masked(self) -> str:
+        digits = str(self.account_number or "")
+        return f"••••{digits[-4:]}" if digits else ""

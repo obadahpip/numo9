@@ -121,3 +121,22 @@ def for_payment(
         discount = min(cents(full * amount / terms.discounted_total), left)
         discount = min(discount, max(open_balance - amount, ZERO))
     return PaymentDiscount(discount, amount + discount, True)
+
+
+def document_terms(document: Any) -> EarlyDiscount | None:
+    """The early-payment discount terms of an invoice or bill — from its payment term
+    (``document.terms``: discount %, days and base), its date, due date and totals — or ``None``
+    when its term has no discount."""
+    term = getattr(document, "terms", None)
+    pct = Decimal(str(getattr(term, "discount_pct", 0) or 0))
+    days = int(getattr(term, "discount_days", 0) or 0)
+    if term is None or pct <= 0 or days <= 0:
+        return None
+    total = Decimal(document.total or 0)
+    return EarlyDiscount(
+        pct=pct,
+        until=window_until(document.date, days, getattr(document, "due_date", None)),
+        total=total,
+        pre_tax=total - Decimal(getattr(document, "tax_total", 0) or 0),
+        base=getattr(term, "discount_base", TOTAL) or TOTAL,
+    )

@@ -3,8 +3,9 @@ a deposit to open invoices creates the payment through the D-05 payment service.
 
 Acceptance (integration): a deposit matched to 3 invoices creates 3 allocations (one payment,
 the invoices Paid, AR down by the deposit). Also: two customers → two payments; invoices plus an
-existing transaction; totals checked before anything is written; bills are found but paying one
-is refused until a bill payment service exists (E-06-T02), writing nothing."""
+existing transaction; totals checked before anything is written; a bill matched to a withdrawal
+is paid through the bill payment service (E-06-T02) — without one registered, paying is refused,
+writing nothing."""
 
 from __future__ import annotations
 
@@ -112,18 +113,11 @@ def test_search_text_amount_and_ledger(made: dict[str, Any]) -> None:
     assert set(body) == {"invoices", "bills", "ledger_lines"}
 
 
-def test_bills_found_but_payment_unavailable() -> None:
-    from tests.payment_helpers import payment_books
-
-    made = payment_books()
+def _bill_line(made: dict[str, Any], bill: Any) -> StatementLine:
     made["bank"].is_reconciled_tracking = True
     with org_context(made["org"]):
         made["bank"].save()
-    bill = posted_bill(made, "250.00", "SUP-1")
-    found = find_candidates(made["bank"], kinds=["bill"])
-    assert [(row["number"], row["payable"]) for row in found.bills] == [(bill.number, False)]
-    with org_context(made["org"]):
-        stmt = StatementLine.objects.create(
+        line: StatementLine = StatementLine.objects.create(
             organisation=made["org"],
             bank_account=made["bank"],
             date=DAY,
@@ -131,6 +125,39 @@ def test_bills_found_but_payment_unavailable() -> None:
             description="CHQ 001",
             fingerprint="chq-001",
         )
+        return line
+
+
+def test_bill_matched_creates_the_bill_payment() -> None:
+    """E-06-T02 registers the bill payment service: a withdrawal matched to an open bill pays it
+    (Dr AP / Cr bank) and joins the match."""
+    from numo9.purchases.models import Bill, BillPayment, BillStatus
+    from tests.payment_helpers import fund, payment_books
+
+    made = payment_books()
+    fund(made)
+    bill = posted_bill(made, "250.00", "SUP-1")
+    found = find_candidates(made["bank"], kinds=["bill"])
+    assert [(row["number"], row["payable"]) for row in found.bills] == [(bill.number, True)]
+    stmt = _bill_line(made, bill)
+    match = find_and_match([stmt], bills=[(bill, bill.amount_due)], user=made["owner"])
+    assert match.source == "find"
+    with org_context(made["org"]):
+        payment = BillPayment.objects.get(bill=bill)
+        assert payment.amount == D("250.00") and payment.reference
+        assert Bill.objects.get(pk=bill.pk).status == BillStatus.PAID
+
+
+def test_bills_found_but_payment_unavailable(monkeypatch: pytest.MonkeyPatch) -> None:
+    from numo9.banking.reconciliation import find
+    from tests.payment_helpers import payment_books
+
+    monkeypatch.setattr(find, "BILL_PAYERS", [])
+    made = payment_books()
+    bill = posted_bill(made, "250.00", "SUP-1")
+    found = find_candidates(made["bank"], kinds=["bill"])
+    assert [(row["number"], row["payable"]) for row in found.bills] == [(bill.number, False)]
+    stmt = _bill_line(made, bill)
     with refused("banking.reconcile.bill_payment_unavailable", 422):
         find_and_match([stmt], bills=[(bill, bill.amount_due)], user=made["owner"])
     with org_context(made["org"]):
