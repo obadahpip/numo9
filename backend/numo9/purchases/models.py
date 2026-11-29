@@ -1272,6 +1272,15 @@ class PaymentBatch(AuditedModel, OrgOwnedModel):
         return self.total
 
 
+class DiscountSource(models.TextChoices):
+    """How a bill payment's early-payment discount was set (E-07-T04/T06)."""
+
+    AUTO = "auto", _("Automatic (the payment term's window)")
+    MANUAL = "manual", _("Entered")
+    APPLIED = "applied", _("Applied by override")
+    SKIPPED = "skipped", _("Skipped by override")
+
+
 class BillPaymentStatus(models.TextChoices):
     PENDING = "pending", _("In a batch, not posted")
     POSTED = "posted", _("Posted")
@@ -1317,6 +1326,13 @@ class BillPayment(AuditedModel, OrgOwnedModel):
     amount = models.DecimalField(_("amount paid"), max_digits=18, decimal_places=2)
     discount = models.DecimalField(
         _("early-payment discount"), max_digits=18, decimal_places=2, default=Decimal("0.00")
+    )
+    discount_source = models.CharField(
+        _("discount set by"),
+        max_length=8,
+        choices=DiscountSource.choices,
+        default=DiscountSource.AUTO,
+        db_default=DiscountSource.AUTO,
     )
     currency = models.CharField(_("currency"), max_length=3, default="CAD")
     reference = models.CharField(_("reference"), max_length=100, blank=True)
@@ -1371,6 +1387,10 @@ class BillPayment(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(status__in=BillPaymentStatus.values),
                 name="purchases_billpayment_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(discount_source__in=DiscountSource.values),
+                name="purchases_billpayment_discount_source_valid",
             ),
             # Posted (or voided after posting) payments have their journal; pending ones don't.
             models.CheckConstraint(

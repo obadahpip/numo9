@@ -253,8 +253,14 @@ def candidate_row(row: dict[str, Any], today: dt.date | None = None) -> dict[str
 class BatchPaymentLineSerializer(serializers.Serializer[Any]):
     bill = serializers.UUIDField()
     amount = serializers.DecimalField(max_digits=18, decimal_places=2)
+    #: Left out (or null): worked out from the payment term when the payment posts (E-07-T04).
     discount = serializers.DecimalField(
-        max_digits=18, decimal_places=2, min_value=Decimal("0"), default=Decimal("0")
+        max_digits=18,
+        decimal_places=2,
+        min_value=Decimal("0"),
+        required=False,
+        allow_null=True,
+        default=None,
     )
 
 
@@ -298,7 +304,7 @@ class SupplierBankSerializer(serializers.Serializer[Any]):
     account_number = serializers.CharField(max_length=20)
 
 
-def _plan(rows: list[dict[str, Any]]) -> list[tuple[Bill, Decimal, Decimal]]:
+def _plan(rows: list[dict[str, Any]]) -> list[tuple[Bill, Decimal, Decimal | None]]:
     wanted = [row["bill"] for row in rows]
     found = {b.public_id: b for b in Bill.objects.filter(public_id__in=wanted)}
     missing = [str(w) for w in wanted if w not in found]

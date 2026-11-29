@@ -44,7 +44,9 @@ from .models import (
 )
 from .originators import eft_exclusion, originator_for
 
-Plan = Iterable[tuple[Bill, Decimal, Decimal]]
+#: ``[(bill, amount, discount)]`` — a discount of ``None``: worked out when the payment posts
+#: (the payment term's window, E-07-T04).
+Plan = Iterable[tuple[Bill, Decimal, Decimal | None]]
 
 
 def candidates(bank_account: Any, method: str) -> list[dict[str, Any]]:
@@ -84,7 +86,10 @@ def build(
 ) -> PaymentBatch:
     """A draft batch with one pending payment per bill (module docstring)."""
     person = _person(user)
-    wanted = [(bill, _money(amount), _money(discount)) for bill, amount, discount in plan]
+    wanted = [
+        (bill, _money(amount), None if discount is None else _money(discount))
+        for bill, amount, discount in plan
+    ]
     if method not in PaymentMethod.values:
         raise _refuse(_("Choose EFT, cheque or bank payment."), "purchases.batch.method")
     if not wanted:
@@ -120,13 +125,18 @@ def build(
                     bill=str(bill),
                 )
             owed = _money(bill.amount_due)
-            if amount + discount > owed:
+            expected = (
+                bill_payments.auto_discount(bill, amount, payment_date)
+                if discount is None
+                else discount
+            )
+            if amount + expected > owed:
                 raise _refuse(
                     _("%(bill)s has %(owed)s open: the payment settles %(amount)s."),
                     "purchases.payment.over_bill",
                     bill=str(bill),
                     owed=f"{owed:.2f}",
-                    amount=f"{amount + discount:.2f}",
+                    amount=f"{amount + expected:.2f}",
                 )
             if method == PaymentMethod.EFT:
                 why = eft_exclusion(bill.contact)
