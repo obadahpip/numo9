@@ -35,7 +35,7 @@ test("a batch of 20 bills in under 2 minutes", async ({ page }) => {
   await expect(rows).toHaveCount(4);
   await page.getByRole("button", { name: "Discount ends soon" }).click();
   await page.getByRole("button", { name: "Overdue" }).click();
-  await expect(rows).toHaveCount(2); // due 18 and 19 June
+  await expect(rows).toHaveCount(4); // due 18 and 19 June (bills 1, 2, 13 and 14)
   await page.getByRole("button", { name: "Overdue" }).click();
   await page.getByRole("checkbox", { name: "Select all shown" }).click();
   const bar = page.getByRole("region", { name: "Batch totals" });

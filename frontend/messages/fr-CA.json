@@ -3568,6 +3568,7 @@
       "paymentsCaption": "{count, plural, one {# paiement} other {# paiements}}",
       "preview": "Aperçu",
       "previewBody": "Format Lettre, chèque en haut avec deux talons, à 100 %. Imprimez à la taille réelle sur du papier chèque.",
+      "previewFailed": "Le chèque ne peut pas être affiché : vérifiez que les numéros de transit, d’institution et de compte des chèques du compte bancaire sont saisis.",
       "previewTitle": "Chèque {number}",
       "print": "Imprimer",
       "printCheques": "Aperçu et impression des chèques",

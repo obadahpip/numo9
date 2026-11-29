@@ -367,6 +367,12 @@ export const pbm = defineMessages({
       "Letter, cheque on top with two vouchers, at 100 %. Print at actual size on cheque stock.",
     description: "Print preview hint",
   },
+  previewFailed: {
+    id: "purchases.payments.previewFailed",
+    defaultMessage:
+      "The cheque can't be shown: check that the bank account's transit, institution and cheque account numbers are entered.",
+    description: "Print preview error (the MICR numbers are missing)",
+  },
   print: { id: "purchases.payments.print", defaultMessage: "Print", description: "Button" },
   printSelected: {
     id: "purchases.payments.printSelected",

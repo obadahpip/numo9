@@ -119,6 +119,43 @@ function VoidDialog({
   );
 }
 
+/** The cheque's PDF at 100 %: fetched and shown from a blob: URL — the only frame source the
+ * CSP allows (frame-src blob:, like the bill editor's document pane). */
+function ChequePreview({ org, cheque }: Readonly<{ org: string; cheque: ChequeRow }>) {
+  const fm = useFormatMessage();
+  const [url, setUrl] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let made = "";
+    let cancelled = false;
+    setUrl(null);
+    setFailed(false);
+    void fetch(paymentsApi.chequePdfUrl(org, cheque.id), { credentials: "same-origin" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        const blob = await response.blob();
+        if (cancelled) return;
+        made = URL.createObjectURL(blob);
+        setUrl(made);
+      })
+      .catch(() => !cancelled && setFailed(true));
+    return () => {
+      cancelled = true;
+      if (made) URL.revokeObjectURL(made);
+    };
+  }, [org, cheque.id]);
+  if (failed) return <p role="alert">{fm(pbm.previewFailed)}</p>;
+  if (url === null) return <Skeleton className="h-[70vh]" />;
+  return (
+    <iframe
+      title={fm(pbm.previewTitle, { number: cheque.number })}
+      src={`${url}#zoom=100`}
+      className="h-[70vh] w-full border border-border"
+      data-cheque-preview=""
+    />
+  );
+}
+
 export function ChequeRegister({ org, batch }: Readonly<{ org: string; batch?: string }>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -339,14 +376,7 @@ export function ChequeRegister({ org, batch }: Readonly<{ org: string; batch?: s
           ) : null
         }
       >
-        {preview ? (
-          <iframe
-            title={fm(pbm.previewTitle, { number: preview.number })}
-            src={`${paymentsApi.chequePdfUrl(org, preview.id)}#zoom=100`}
-            className="h-[70vh] w-full border border-border"
-            data-cheque-preview=""
-          />
-        ) : null}
+        {preview ? <ChequePreview org={org} cheque={preview} /> : null}
       </Dialog>
     </div>
   );

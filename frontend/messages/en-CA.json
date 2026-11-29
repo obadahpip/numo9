@@ -3568,6 +3568,7 @@
       "paymentsCaption": "{count, plural, one {# payment} other {# payments}}",
       "preview": "Preview",
       "previewBody": "Letter, cheque on top with two vouchers, at 100 %. Print at actual size on cheque stock.",
+      "previewFailed": "The cheque can't be shown: check that the bank account's transit, institution and cheque account numbers are entered.",
       "previewTitle": "Cheque {number}",
       "print": "Print",
       "printCheques": "Preview and print cheques",

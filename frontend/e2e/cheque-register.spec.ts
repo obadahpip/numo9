@@ -66,7 +66,10 @@ test("void needs a reason; preview, stale chip and mark cleared", async ({ page 
 
   await row("001001").getByRole("button", { name: "Preview" }).click();
   const preview = page.getByRole("dialog", { name: "Cheque 001001" });
-  await expect(preview.locator("[data-cheque-preview]")).toHaveAttribute("src", /\/pdf#zoom=100$/);
+  await expect(preview.locator("[data-cheque-preview]")).toHaveAttribute(
+    "src",
+    /^blob:.*#zoom=100$/,
+  );
   await expectAccessible(page);
   await preview.getByRole("button", { name: "Close" }).first().click();
 
