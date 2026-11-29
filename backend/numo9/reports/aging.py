@@ -195,3 +195,19 @@ def age_side(
     from .open_items import open_items
 
     return age(open_items(organisation, side, as_at, contacts), as_at, basis, buckets_from(edges))
+
+
+def org_aging(organisation: Any) -> tuple[tuple[int, ...], str]:
+    """The organisation's aging buckets (edges) and basis (K-03-T06 ``AgingSettings``), or the
+    defaults — what a report run that names none uses."""
+    from .models import AgingSettings
+
+    found = AgingSettings._base_manager.filter(organisation=organisation).first()
+    if found is None:
+        return DEFAULT_EDGES, "due_date"
+    try:
+        edges = tuple(int(v) for v in found.buckets)
+        buckets_from(edges)
+    except (TypeError, ValueError, ReportError):
+        edges = DEFAULT_EDGES
+    return edges, found.basis if found.basis in BASES else "due_date"

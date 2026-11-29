@@ -3801,6 +3801,27 @@
     "valueTo": "and"
   },
   "reports": {
+    "aging": {
+      "ageBy": "Age by",
+      "ageByOption": "{basis, select, due_date {Due date} invoice_date {Invoice date} other {Organisation setting}}",
+      "bar": "{contact}: {total} by age",
+      "buckets": "Buckets (days)",
+      "bucketsHint": "30, 60, 90",
+      "contacts": "{side, select, payables {Suppliers} other {Customers}} by age",
+      "nothingOwed": "Nothing open on this date.",
+      "queued": "{count, plural, one {A statement is} other {# statements are}} queued for sending.",
+      "save": "Save settings",
+      "saveFailed": "The settings weren't saved: {reason}",
+      "saved": "Aging settings saved.",
+      "select": "Select {contact}",
+      "selectAll": "Select all",
+      "sendFailed": "The statements weren't queued: {reason}",
+      "sendStatements": "Send statements ({count})",
+      "settings": "Aging settings",
+      "settingsBody": "The buckets and basis every aged receivables and payables report uses unless a run names its own.",
+      "statement": "Statement",
+      "statementFor": "Statement for {contact}"
+    },
     "basis": {
       "accrual": "Accrual",
       "cash": "Cash",
@@ -3822,6 +3843,14 @@
       "none": "No comparison",
       "previous": "Previous periods",
       "priorYear": "Prior year"
+    },
+    "control": {
+      "difference": "Difference {amount}",
+      "differenceBody": "Control balance {control}, open items {subledger}. These journals posted to the control account without a contact, so no customer or supplier holds them: add the contact or reverse them.",
+      "journal": "{journal} · {amount}",
+      "reconciled": "✓ The control account agrees with the open items",
+      "reconciledBody": "Control balance {control} = open items {subledger}. Difference 0.00.",
+      "unexplained": "Not explained by the journals listed: {amount}"
     },
     "drill": {
       "amount": "Amount",

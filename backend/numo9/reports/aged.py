@@ -1,17 +1,22 @@
-"""Aged receivables reports (K-03-T03) on the K-01 report engine — and the base the aged payables
-reports (K-03-T04) reuse with ``side = "payables"``.
+"""Aged receivables (K-03-T03) and aged payables (K-03-T04) reports on the K-01 report engine —
+one base, the side (``receivables`` / ``payables``) the only difference.
 
 - ``aged_receivables_summary`` — one row per customer with an open balance as at the date: the
   amount in each aging bucket and the total;
 - ``aged_receivables_detail`` — per customer, a section with each open document (number, date, due
-  date, days) in its bucket's column, then the customer's total.
+  date, days) in its bucket's column, then the customer's total;
+- ``aged_payables_summary`` / ``aged_payables_detail`` — the same per supplier, from the payables
+  open items (``numo9.purchases.open_items``: bills less the holdback still held, payments and
+  supplier credits applied as at the date; unused supplier credits negative).
 
 Parameters: ``as_of`` — the as-at date (default today, in the organisation's time zone);
 ``age_by`` — ``due_date`` / ``invoice_date`` (the aging basis; ``basis`` is the reports' cash /
-accrual parameter); ``buckets`` — the bucket edges in days, ``"30,60,90"``. The figures come from
-the open-item query (K-03-T01) through the aging engine (K-03-T02), so **every total is the sum of
-the open items**: a customer's row is the sum of its documents, the report's total the sum of the
-rows — payments, credits and revisions dated after ``as_at`` don't count.
+accrual parameter); ``buckets`` — the bucket edges in days, ``"30,60,90"``. A run that names no
+``age_by`` or ``buckets`` takes the organisation's aging settings (K-03-T06, ``org_aging``) —
+``30,60,90`` by due date when it has none; the run's parameters answer what was used. The figures
+come from the open-item query (K-03-T01) through the aging engine (K-03-T02), so **every total is
+the sum of the open items**: a customer's row is the sum of its documents, the report's total the
+sum of the rows — payments, credits and revisions dated after ``as_at`` don't count.
 
 Columns: one per bucket, then **Total**. Customers are sorted by name; a customer whose open items
 net to zero (an invoice and a credit of the same amount) still shows, with its items.
@@ -26,7 +31,7 @@ from typing import Any, ClassVar
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy as _lazy
 
-from .aging import BASES, Aging, age_side, buckets_from, parse_edges
+from .aging import BASES, Aging, age_side, buckets_from, org_aging, parse_edges
 from .engine import Column, ParamSpec, ReportDefinition, ReportRow, register
 from .open_items import ZERO, Side
 
@@ -35,13 +40,14 @@ class _AgedReport(ReportDefinition):
     side: ClassVar[Side] = "receivables"
     params = (
         ParamSpec("as_of", "date"),
-        ParamSpec("age_by", "choice", "due_date", BASES),
-        ParamSpec("buckets", "text", "30,60,90"),
+        ParamSpec("age_by", "choice", None, BASES),
+        ParamSpec("buckets", "text", None),
     )
 
     def clean_params(self, raw: Any) -> dict[str, Any]:
         params = super().clean_params(raw)
-        params["buckets"] = ",".join(str(edge) for edge in parse_edges(params["buckets"]))
+        if params["buckets"]:
+            params["buckets"] = ",".join(str(edge) for edge in parse_edges(params["buckets"]))
         return params
 
     def columns(self, params: dict[str, Any]) -> list[Column]:
@@ -53,6 +59,11 @@ class _AgedReport(ReportDefinition):
 
         as_at = params.get("as_of") or organisation_today(organisation)
         params["as_of"] = as_at
+        edges, basis = org_aging(organisation)
+        if not params.get("buckets"):
+            params["buckets"] = ",".join(str(edge) for edge in edges)
+        if not params.get("age_by"):
+            params["age_by"] = basis
         aging = age_side(
             organisation,
             self.side,
@@ -166,3 +177,30 @@ class AgedReceivablesDetail(_Detail):
     category = "sales"
     side = "receivables"
     keywords = (_lazy("aged debtors"), _lazy("AR aging detail"), _lazy("open invoices"))
+
+
+@register
+class AgedPayablesSummary(_Summary):
+    id = "aged_payables_summary"
+    slug = "aged-payables-summary"
+    name = _lazy("Aged payables summary")
+    description = _lazy(
+        "What the organisation owes each supplier on a date, split by how long it has been due: "
+        "current, 1–30, 31–60, 61–90 and over 90 days."
+    )
+    category = "purchases"
+    side = "payables"
+    keywords = (_lazy("aged creditors"), _lazy("AP aging"), "comptes fournisseurs chronologiques")
+
+
+@register
+class AgedPayablesDetail(_Detail):
+    id = "aged_payables_detail"
+    slug = "aged-payables-detail"
+    name = _lazy("Aged payables detail")
+    description = _lazy(
+        "Each supplier's open bills and unused supplier credits on a date, in their aging bucket."
+    )
+    category = "purchases"
+    side = "payables"
+    keywords = (_lazy("aged creditors"), _lazy("AP aging detail"), _lazy("open bills"))

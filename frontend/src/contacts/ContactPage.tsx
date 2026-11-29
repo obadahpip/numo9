@@ -1,9 +1,10 @@
 "use client";
 
 /** A contact's page: Details (B-01-T15 form), Activity (B-02-T10), Statements (B-02-T11) and, for
- * suppliers, Supplier statements reconciliation (B-02-T12). */
+ * suppliers, Supplier statements reconciliation (B-02-T12). `?tab=statements` opens a tab (the
+ * aging report's statement link, K-03-T07). */
 import { Tabs } from "@numo9/ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
 
@@ -13,9 +14,15 @@ import { ReconciliationTab } from "./ReconciliationTab";
 import { StatementsTab } from "./StatementsTab";
 import { tm } from "./tabMessages";
 
+const TABS = ["details", "activity", "statements", "reconciliation"];
+
 export function ContactPage({ org, id }: { org: string; id: string }) {
   const fm = useFormatMessage();
   const [tab, setTab] = useState("details");
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("tab");
+    if (asked && TABS.includes(asked)) setTab(asked);
+  }, []);
   return (
     <Tabs
       label={fm(tm.tabs)}

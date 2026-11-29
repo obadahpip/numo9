@@ -3801,6 +3801,27 @@
     "valueTo": "and"
   },
   "reports": {
+    "aging": {
+      "ageBy": "Classer selon",
+      "ageByOption": "{basis, select, due_date {Date d'échéance} invoice_date {Date de facture} other {Paramètre de l'organisation}}",
+      "bar": "{contact} : {total} par ancienneté",
+      "buckets": "Tranches (jours)",
+      "bucketsHint": "30, 60, 90",
+      "contacts": "{side, select, payables {Fournisseurs} other {Clients}} par ancienneté",
+      "nothingOwed": "Rien d'ouvert à cette date.",
+      "queued": "{count, plural, one {Un relevé est} other {# relevés sont}} en file d'attente d'envoi.",
+      "save": "Enregistrer les paramètres",
+      "saveFailed": "Les paramètres n'ont pas été enregistrés : {reason}",
+      "saved": "Paramètres de classement chronologique enregistrés.",
+      "select": "Sélectionner {contact}",
+      "selectAll": "Tout sélectionner",
+      "sendFailed": "Les relevés n'ont pas été mis en file d'attente : {reason}",
+      "sendStatements": "Envoyer les relevés ({count})",
+      "settings": "Paramètres de classement chronologique",
+      "settingsBody": "Les tranches et la base qu'utilise chaque rapport chronologique des comptes clients et fournisseurs, sauf si une exécution précise les siennes.",
+      "statement": "Relevé",
+      "statementFor": "Relevé de {contact}"
+    },
     "basis": {
       "accrual": "Accrual",
       "cash": "Cash",
@@ -3822,6 +3843,14 @@
       "none": "No comparison",
       "previous": "Previous periods",
       "priorYear": "Prior year"
+    },
+    "control": {
+      "difference": "Écart de {amount}",
+      "differenceBody": "Solde du compte de contrôle {control}, éléments ouverts {subledger}. Ces écritures ont été passées au compte de contrôle sans contact, donc aucun client ni fournisseur ne les porte : ajoutez le contact ou contrepassez-les.",
+      "journal": "{journal} · {amount}",
+      "reconciled": "✓ Le compte de contrôle concorde avec les éléments ouverts",
+      "reconciledBody": "Solde du compte de contrôle {control} = éléments ouverts {subledger}. Écart 0,00.",
+      "unexplained": "Non expliqué par les écritures listées : {amount}"
     },
     "drill": {
       "amount": "Amount",
