@@ -54,6 +54,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | 35 | Practice staff — assignments | V-05-T04 | Organisations (direct) and groups (with role) a person works on, search to add, remove; effective at once |
 | 36 | Practice home — dashboard | V-04-T06 … T09 | Cards (large number, label, drill link to the pre-filtered directory), my organisations / all practice, per-card error with retry, 30-day deadlines, workload per staff, customise (reorder, hide) |
 | K-05 | Organisation dashboard | K-05-T01 | Role default layouts, widget library, empty/gated/error states, edit mode, mobile, chart rules — [K-05 dashboard wireframes](wireframes/K-05-dashboard.md) |
+| H-01 | Items catalog — list, editor (all sections), account auto-create preview, empty states, bulk edit | H-01-T01 | Category tree, chips, saved views and column chooser; progressive editor with type chooser; account preview with no CoA set-up first; teaching empty state; bulk edit with preview — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -897,3 +898,109 @@ old system with French headers, saved in Windows-1252.
 | 2 | Gap band | Dashed grey "Not registered" band from the day after the stop to the day before the restart (open-ended while stopped); no period in it |
 | 3 | Event markers and history | A stop (red) and restart (green) marker at their dates; the list names the reason, note, person and time — never "System" |
 | 4 | Editor warning | A document dated in the gap that uses the registration's tax codes warns `REGISTRATION_STOPPED` inline (G-03b-T12) |
+
+## H-01 · Items catalog (H-01-T01)
+
+Phase 2, deliverable H-01 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-01
+card, §3.1–§3.5). Low-fidelity frames for the items list, the item editor with all its sections,
+the account auto-create preview, the empty states and the bulk-edit drawer. Same conventions as
+above: yellow numbered markers are annotations, the legend is under each frame, sample data is
+Canadian (Ontario organisation, CAD, GST/HST). Screens are built from `@numo9/ui` only (H-01-T16
+… T19, T22). The design is original: Xero's item screens were not copied (§2.3 of the plan).
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task;
+as for the earlier wireframe tasks, the SVG frames import into Figma as editable layers. The frames
+are approved when the project lead signs off the H-01 pull request.
+
+Rules fixed here (binding for H-01-T16 … T23):
+
+- **Progressive form.** A new item asks for four things — name, type, sale price, sales tax code;
+  identifiers, accounts, stock & costing, suppliers, pricing, image and custom fields are
+  collapsible sections with defaults. A collapsed section shows a one-line summary of its values.
+- **Three separate identifiers.** Code (required), SKU and barcode are different fields; code and
+  SKU are unique in the organisation with case ignored (SKU trimmed); a barcode is kept as text
+  (leading zeros) and unique when present.
+- **No chart-of-accounts prerequisite** (gap #18). Choosing *Tracked stock* on the first tracked
+  item shows which Inventory and COGS accounts will be created or reused, before saving.
+- **Explain the price.** Price precedence is spelled out wherever prices are shown: customer price
+  → the contact's price list → the default price list → the item's base price.
+- **Microcopy** follows §3.5: say what happened, why and how to fix it, name the record.
+
+### H-01.1 Items list
+
+![Items list](wireframes/h01-71-items-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Category tree | Hierarchical categories (up to 5 levels) with item counts; selecting a category filters its whole subtree; "+ New category"; drag or "Move to…" from the keyboard |
+| 2 | Search and chips | Search on name, code, SKU and barcode (exact SKU/barcode match first); type chips (Tracked / Untracked / Service) and status chips (Active / Archived) |
+| 3 | Views and columns | Saved views (personal and shared) and the column chooser of `DataTable` |
+| 4 | Stock and margin badges | On hand (green, amber at zero or negative) and margin % — placeholders until H-03 and H-12; `—` for services and untracked goods, which never hold stock |
+| 5 | Rows | Code, name, SKU, type badge, category path, base sale price, base cost; `Enter` opens the editor |
+| 6 | Bulk bar | Appears with a selection: "Select all N matching"; Category, Tax codes, Accounts, Archive open the bulk-edit drawer (H-01.5) |
+| 7 | Actions | Import (H-01-T21) and "+ Add item" (`n`, or `Alt+Shift+I` anywhere) |
+
+States: loading skeleton, teaching empty state and gated state (H-01.4), read-only when the package
+was downgraded (rows open read-only, no Add / Import / bulk actions).
+
+**Keyboard map**
+
+| Key | Action |
+|---|---|
+| / | Focus search |
+| n | New item |
+| j / k | Next / previous row |
+| x | Select the focused row |
+| Enter | Open the item |
+| Shift+B | Bulk edit the selection |
+
+### H-01.2 Item editor — all sections
+
+![Item editor](wireframes/h01-72-item-editor.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Type chooser | Three cards with plain descriptions: *Tracked stock* — "Numo9 counts it and posts cost of goods sold"; *Untracked goods* — bought and sold, not counted; *Service* — never touches stock. A tracked item with stock or posted movements can't change type (archive instead, H-01-T09) |
+| 2 | Prices and tax | Base sale price and base cost (`MoneyInput`); sales tax code defaults from the organisation's province (G-02); "We sell this" / "We buy this" switch the item in or out of sales and purchase pickers |
+| 3 | Account auto-create card | Shown when *Tracked stock* is chosen and the organisation has no Inventory/COGS accounts yet; opens the preview (H-01.3) |
+| 4 | Identifiers | Code, SKU, barcode with camera scan (`BarcodeDetector`, fallback `@zxing/browser`, H-01-T18); a duplicate is flagged while typing, before save |
+| 5 | Accounts & tax | Sales, purchase, inventory and COGS account pickers filtered by side and type; purchase tax code; an expired tax code (G-01) shows a warning and suggests its replacement |
+| 6 | Stock & costing | Collapsed; units (H-02), locations and reorder point (H-03, H-07), costing (H-05) |
+| 7 | Suppliers | Supplier, supplier SKU, last cost and currency, lead time, minimum order; exactly one preferred supplier per item |
+| 8 | Pricing | The item's rows in each price list (currency, tax-inclusive or not, minimum quantity, validity dates) and customer-specific prices; the precedence line |
+| 9 | Image & custom fields | Image up to 5 MB (images only, H-01-T13); the organisation's custom fields |
+| 10 | Save bar | Sticky; `Ctrl+Enter` saves, `Esc` cancels; leaving with unsaved changes asks first |
+
+### H-01.3 Account auto-create preview
+
+![Account auto-create preview](wireframes/h01-73-account-auto-create.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Account to create | Not found → will create *1500 Inventory* (Inventory type, GIFI 1121); code and name editable |
+| 2 | Account found | An existing account of the right type is reused (*5000 Cost of goods sold*, GIFI 8518); "Use another account" picks a different one |
+| 3 | Rules | A taken code moves to the next free one and says so; nothing is created before confirming; later tracked items reuse the accounts; audited (H-01-T08) |
+| 4 | Actions | Back keeps the form as it was; "Create and save" creates the accounts and saves the item in one step |
+
+### H-01.4 Empty, gated and no-result states
+
+![Items empty states](wireframes/h01-74-items-empty-states.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Teaching empty state | "No items yet — add your first item, import a list, or scan a barcode"; says no inventory accounts are needed first |
+| 2 | Actions | Add item, Import items, Scan a barcode (opens the editor with the scanned barcode filled) |
+| 3 | Gated | Package without Inventory: an explicit card naming the package and what it includes, with "See packages" — never a silent redirect; services and untracked goods stay available (`accounting.items_basic`) |
+| 4 | No results | Names the search and the filters, with "Clear filters" and "Search all categories" |
+
+### H-01.5 Bulk-edit drawer
+
+![Items bulk edit](wireframes/h01-75-items-bulk-edit.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Scope | How many items and which selection ("214 matching Fasteners · Active") |
+| 2 | What to change | One of Category, Tax codes, Accounts (pickers filtered as in the editor) or Archive |
+| 3 | New value | The category path, tax code or account |
+| 4 | Preview | Counts (will change / already set / can't change, with the reason per row), first 50 rows current → new, full list as CSV |
+| 5 | Progress and results | Runs as a background job with per-row results (V-03 pattern, H-01-T22); every change is audited |

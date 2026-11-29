@@ -28,7 +28,15 @@ MIGRATION_LINTER_OPTIONS = {
     # the customer index build on an index of blanks; the table has one row per organisation.
     # Reviewed (B-03-T05): contacts.external_id is new and "" on every existing row, and the
     # unique constraint is partial (non-empty values only), so adding it can't fail or rewrite.
-    "ignore_name": ["0002_user_public_id", "0004_subscription_billing", "0013_external_id"],
+    # Reviewed (H-01-T04): items.sku and items.barcode are new (0003) and NULL on every existing
+    # row; the code was already unique for items not archived, and the migration renames the
+    # archived duplicates before the unconditional unique index is built (items table is small).
+    "ignore_name": [
+        "0002_user_public_id",
+        "0004_subscription_billing",
+        "0013_external_id",
+        "0004_remove_item_items_item_code_unique_and_more",
+    ],
 }
 
 SECRET_KEY = env_str("DJANGO_SECRET_KEY", "test-insecure-secret-key")

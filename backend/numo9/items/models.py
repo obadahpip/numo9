@@ -1,41 +1,289 @@
-"""Item stub (D-01-T02), pending H-01: what a document line takes from an item.
+"""Items catalog (H-01): categories, items, supplier links and price lists.
 
-- ``code`` (unique in the organisation, case-insensitive, among items not archived) and ``name``;
-- ``description`` — the line's default description (else the name);
-- ``sales_price`` / ``purchase_price`` — default unit prices (4 decimals);
-- ``sales_account`` / ``purchase_account`` — default accounts (C-01);
-- ``sales_tax_key`` / ``purchase_tax_key`` — default tax codes by key (G-01 code keys, such as
-  ``sales.zero_rated`` for basic groceries or ``sales.exempt`` for exempt services). Keys, not
-  code versions: the version in force on the document date is resolved per document (G-01-T08),
-  and the key is the item step of the place-of-supply precedence (G-02);
-- ``is_tracked`` — always False until H-01 adds inventory;
-- ``archived_at`` — archived items are hidden from pickers.
+``ItemCategory`` (H-01-T02) — the organisation's tree of item categories ("Hardware → Fasteners →
+Screws"), stored as a **materialised path**: ``path`` is the chain of the ancestors' and the
+category's own public ids (``"<hex>/<hex>/"``), so a subtree is one indexed ``path LIKE 'x%'``
+query and a cycle can't be represented. ``depth`` runs from 1 (top level) to
+``CATEGORY_MAX_DEPTH`` (5), also a database check. Siblings are ordered by ``sort`` then name;
+a name is unique among its siblings (case ignored). Moving a category (a new ``parent``) moves
+its subtree with it; a move inside itself or deeper than five levels is refused
+(``inventory.category.into_itself`` / ``inventory.category.too_deep``).
+``numo9.items.categories.ordered_tree`` returns the tree in display order.
+
+``Item`` (D-01-T02 stub, extended by H-01-T03): one product or service of the catalog.
+
+- ``code`` (unique in the organisation, case ignored — archived items keep theirs) and
+  ``name``; ``description`` — the line's default description (else the name);
+- ``type`` — tracked stock (counted, costed, posts COGS), untracked goods or service (never touch
+  stock); ``is_tracked`` mirrors ``type == tracked`` (database check) for the stock hooks;
+- ``sku`` (trimmed; unique in the organisation, case ignored) and ``barcode`` (text: leading
+  zeros kept, spaces removed; unique in the organisation) — optional, NULL when absent;
+- ``category`` — an ``ItemCategory`` of the organisation;
+- ``sales_price`` / ``purchase_price`` — the **base sale price** and **base cost** (aliases
+  ``base_sale_price`` / ``base_cost``), 4 decimals, never negative;
+- ``sales_account`` / ``purchase_account`` / ``inventory_account`` / ``cogs_account`` — default
+  accounts (C-01), each fitting its use (``clean``); only tracked stock has an inventory account;
+- ``sales_tax_code`` / ``purchase_tax_code`` — the default tax code versions (G-01) picked for the
+  item, of the right side; ``sales_tax_key`` / ``purchase_tax_key`` follow them. Resolution uses
+  the **key** (``sales.zero_rated`` for basic groceries, ``sales.exempt``…): the version in force on
+  the document date applies (G-01-T08), and the key is the item step of the place-of-supply
+  precedence (G-02);
+- ``is_sold`` / ``is_purchased`` — offered by sales / purchase pickers;
+- ``status`` — active or archived; ``archived_at`` is set with it (database check). Archived
+  items are hidden from pickers but stay on every document;
+- ``image`` — a ``files.Document`` (A-06); ``custom_fields`` — a JSON object of values.
 
 ``numo9.documents.lines.apply_item`` copies the defaults into a line.
+
+``ItemSupplier`` (H-01-T05) — an item's suppliers; one preferred per item.
+
+Price lists (H-01-T06) — ``PriceList`` (name, currency, tax-inclusive, at most one default per
+organisation), ``PriceListItem`` (an item's price in a list from a minimum quantity over validity
+dates), ``ContactPriceList`` (the one list a customer buys from) and ``CustomerItemPrice`` (a
+customer's own price). Prices of the same list (or customer), item and minimum quantity never
+overlap in time (model check + PostgreSQL exclusion constraint). Precedence on a document
+(H-01-T07): customer price → the contact's list → the default list → the item's base price.
 """
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from decimal import Decimal
-from typing import ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
-from django.db import models
-from django.db.models.functions import Lower
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import RangeOperators
+from django.core.exceptions import ValidationError
+from django.db import models, transaction
+from django.db.models.functions import Coalesce, Concat, Lower, Substr
 from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
 from numo9.tenancy.models import OrgOwnedModel
 
+if TYPE_CHECKING:
+    from numo9.ledger.models import Account
+
+#: Deepest level of the category tree: a top-level category is depth 1 (H-01-T02).
+CATEGORY_MAX_DEPTH = 5
+#: One path segment: a public id in hex and a slash.
+_SEGMENT = 33
+
+
+class ItemsError(ValidationError):
+    """A refused change to the items catalog: ``{field: [error]}``, each error with a stable code
+    (``inventory.…``)."""
+
+    @classmethod
+    def on(cls, field: str, message: Any, code: str) -> ItemsError:
+        return cls({field: ValidationError(message, code=code)})
+
+
+class ItemCategory(AuditedModel, OrgOwnedModel):
+    """A category of items in the organisation's tree (H-01-T02); see the module docstring."""
+
+    parent = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="children",
+        verbose_name=_("parent category"),
+    )
+    name = models.CharField(_("name"), max_length=80)
+    sort = models.PositiveIntegerField(_("sort order"), default=0)
+    path = models.CharField(
+        _("path"), max_length=_SEGMENT * CATEGORY_MAX_DEPTH, editable=False, default=""
+    )
+    depth = models.PositiveSmallIntegerField(_("depth"), default=1, editable=False)
+
+    #: Derived from ``parent``: the parent change is the history line, not the path rewrite.
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"path", "depth"})
+
+    class Meta:
+        ordering = ("path",)
+        verbose_name = _("item category")
+        verbose_name_plural = _("item categories")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(depth__gte=1, depth__lte=CATEGORY_MAX_DEPTH),
+                name="items_category_max_depth",
+            ),
+            models.CheckConstraint(condition=~models.Q(name=""), name="items_category_name"),
+            models.CheckConstraint(
+                condition=models.Q(path__endswith="/"), name="items_category_path_set"
+            ),
+            models.UniqueConstraint(
+                "organisation",
+                Coalesce("parent", models.Value(0)),
+                Lower("name"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_category_name_unique",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # Subtree reads are ``path LIKE 'prefix%'``; the path's public ids are unique anyway.
+            models.Index(
+                fields=("path",), name="items_category_path_idx", opclasses=("varchar_pattern_ops",)
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    @property
+    def segment(self) -> str:
+        return f"{self.public_id.hex}/"
+
+    def ancestor_public_ids(self) -> list[str]:
+        """The ancestors' public ids (hex), top level first."""
+        return [part for part in self.path.split("/") if part][:-1]
+
+    def subtree(self) -> models.QuerySet[ItemCategory]:
+        """This category and every category below it."""
+        return ItemCategory._base_manager.filter(
+            organisation_id=self.organisation_id,
+            path__startswith=self.path,
+            deleted_at__isnull=True,
+        )
+
+    def subtree_height(self) -> int:
+        """Levels from this category down to its deepest descendant (a leaf: 1)."""
+        deepest = self.subtree().order_by("-depth").values_list("depth", flat=True).first()
+        return int(deepest or self.depth) - int(self.depth) + 1
+
+    def clean(self) -> None:
+        self.name = " ".join((self.name or "").split())
+        if not self.name:
+            raise ItemsError.on(
+                "name", _("Give the category a name."), "inventory.category.name_required"
+            )
+        if self.parent_id is None:
+            return
+        # Read the parent afresh: its path or depth may have changed since it was loaded.
+        parent = ItemCategory._base_manager.filter(pk=self.parent_id).first()
+        if parent is None:
+            raise ItemsError.on(
+                "parent",
+                _("Choose a category of this organisation."),
+                "inventory.category.other_organisation",
+            )
+        self.parent = parent
+        if parent.organisation_id != self.organisation_id or parent.deleted_at is not None:
+            raise ItemsError.on(
+                "parent",
+                _("Choose a category of this organisation."),
+                "inventory.category.other_organisation",
+            )
+        if self.pk is not None and (
+            parent.pk == self.pk or parent.path.startswith(self._stored_path() or "\0")
+        ):
+            raise ItemsError.on(
+                "parent",
+                _(
+                    "%(name)s can't move inside itself or one of its sub-categories. Choose a "
+                    "category outside it."
+                )
+                % {"name": self.name},
+                "inventory.category.into_itself",
+            )
+        height = self.subtree_height() if self.pk is not None else 1
+        if parent.depth + height > CATEGORY_MAX_DEPTH:
+            raise ItemsError.on(
+                "parent",
+                _(
+                    "Categories can be %(max)d levels deep at most: under %(parent)s, %(name)s "
+                    "would reach level %(level)d. Choose a parent closer to the top."
+                )
+                % {
+                    "max": CATEGORY_MAX_DEPTH,
+                    "parent": parent.name,
+                    "name": self.name,
+                    "level": parent.depth + height,
+                },
+                "inventory.category.too_deep",
+            )
+
+    def _stored_path(self) -> str:
+        if self.pk is None:
+            return ""
+        stored = (
+            ItemCategory._base_manager.filter(pk=self.pk).values_list("path", flat=True).first()
+        )
+        return str(stored or "")
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.clean()
+        old_path = self._stored_path()
+        parent = self.parent
+        self.path = (parent.path if parent is not None else "") + self.segment
+        self.depth = (parent.depth if parent is not None else 0) + 1
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None and "parent" in update_fields:
+            kwargs["update_fields"] = [*update_fields, "path", "depth"]
+        with transaction.atomic():
+            super().save(*args, **kwargs)
+            if old_path and old_path != self.path:
+                # The subtree moves with the category: one UPDATE rewrites the paths' prefix.
+                old_depth = old_path.count("/")
+                ItemCategory._base_manager.filter(
+                    organisation_id=self.organisation_id, path__startswith=old_path
+                ).exclude(pk=self.pk).update(
+                    path=Concat(models.Value(self.path), Substr("path", len(old_path) + 1)),
+                    depth=models.F("depth") + (self.depth - old_depth),
+                )
+
+
+class ItemType(models.TextChoices):
+    """What an item is (H-01): only tracked stock is counted and costed."""
+
+    TRACKED = "tracked", _("Tracked stock")
+    UNTRACKED = "untracked", _("Untracked goods")
+    SERVICE = "service", _("Service")
+
+
+class ItemStatus(models.TextChoices):
+    ACTIVE = "active", _("Active")
+    ARCHIVED = "archived", _("Archived")
+
+
+#: Sales-tax code keys whose sales are not taxable (no PST warning, G-02).
+UNTAXED_SALES_KEYS: frozenset[str] = frozenset(
+    {"sales.zero_rated", "sales.exempt", "sales.out_of_scope"}
+)
+
 
 class Item(AuditedModel, OrgOwnedModel):
+    """A product or service of the organisation's catalog (D-01-T02 stub, H-01-T03 fields)."""
+
     code = models.CharField(_("code"), max_length=40)
     name = models.CharField(_("name"), max_length=200)
     description = models.TextField(_("description"), blank=True)
+    type = models.CharField(
+        _("type"),
+        max_length=12,
+        choices=ItemType.choices,
+        default=ItemType.UNTRACKED,
+        db_default=ItemType.UNTRACKED,
+    )
+    # No SKU / no barcode is NULL, not "": the unique indexes then skip items without one.
+    sku = models.CharField(_("SKU"), max_length=64, null=True, blank=True)  # noqa: DJ001
+    barcode = models.CharField(_("barcode"), max_length=64, null=True, blank=True)  # noqa: DJ001
+    category = models.ForeignKey(
+        ItemCategory,
+        on_delete=models.PROTECT,
+        related_name="items",
+        null=True,
+        blank=True,
+        verbose_name=_("category"),
+    )
+    #: The base sale price (``base_sale_price``) and base cost (``base_cost``): the last step of
+    #: the price precedence (H-01-T07). Column names kept from the D-01-T02 stub.
     sales_price = models.DecimalField(
-        _("sale price"), max_digits=18, decimal_places=4, null=True, blank=True
+        _("base sale price"), max_digits=18, decimal_places=4, null=True, blank=True
     )
     purchase_price = models.DecimalField(
-        _("purchase price"), max_digits=18, decimal_places=4, null=True, blank=True
+        _("base cost"), max_digits=18, decimal_places=4, null=True, blank=True
     )
     sales_account = models.ForeignKey(
         "ledger.Account",
@@ -53,24 +301,107 @@ class Item(AuditedModel, OrgOwnedModel):
         blank=True,
         verbose_name=_("purchase account"),
     )
-    sales_tax_key = models.CharField(_("sales tax code"), max_length=60, blank=True)
-    purchase_tax_key = models.CharField(_("purchase tax code"), max_length=60, blank=True)
-    is_tracked = models.BooleanField(_("track inventory"), default=False)
+    inventory_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("inventory account"),
+    )
+    cogs_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("cost of goods sold account"),
+    )
+    #: The tax code version picked as the default (shown by pickers; an expired version is
+    #: flagged with its replacement). Resolution uses the code's key (``*_tax_key``), so the
+    #: version in force on the document date applies (G-01-T08, G-02).
+    sales_tax_code = models.ForeignKey(
+        "tax.TaxCode",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("sales tax code"),
+    )
+    purchase_tax_code = models.ForeignKey(
+        "tax.TaxCode",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("purchase tax code"),
+    )
+    sales_tax_key = models.CharField(_("sales tax code key"), max_length=60, blank=True)
+    purchase_tax_key = models.CharField(_("purchase tax code key"), max_length=60, blank=True)
+    is_sold = models.BooleanField(_("sold"), default=True, db_default=True)
+    is_purchased = models.BooleanField(_("purchased"), default=True, db_default=True)
+    #: Mirrors ``type == tracked`` (database check); kept for the stock hooks (E-01-T13).
+    is_tracked = models.BooleanField(_("track inventory"), default=False, editable=False)
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=ItemStatus.choices,
+        default=ItemStatus.ACTIVE,
+        db_default=ItemStatus.ACTIVE,
+    )
     archived_at = models.DateTimeField(_("archived"), null=True, blank=True)
+    image = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("image"),
+    )
+    custom_fields = models.JSONField(
+        _("custom fields"), default=dict, db_default=models.Value({}, models.JSONField())
+    )
+
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"is_tracked"})
 
     class Meta:
         ordering = ("code",)
         verbose_name = _("item")
         verbose_name_plural = _("items")
         constraints: ClassVar[list[models.BaseConstraint]] = [
+            # H-01-T04: code and SKU unique in the organisation with case ignored (archived items
+            # keep theirs: they stay on documents); a barcode unique when there is one.
+            models.UniqueConstraint("organisation", Lower("code"), name="items_item_code_unique"),
+            models.UniqueConstraint("organisation", Lower("sku"), name="items_item_sku_unique"),
             models.UniqueConstraint(
-                "organisation",
-                Lower("code"),
-                condition=models.Q(archived_at__isnull=True),
-                name="items_item_code_unique",
+                fields=("organisation", "barcode"),
+                condition=models.Q(barcode__isnull=False),
+                name="items_item_barcode_unique",
             ),
             models.CheckConstraint(
-                condition=models.Q(is_tracked=False), name="items_item_untracked_until_h01"
+                condition=models.Q(type__in=ItemType.values), name="items_item_type_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=ItemStatus.values), name="items_item_status_valid"
+            ),
+            models.CheckConstraint(condition=~models.Q(code=""), name="items_item_code_not_blank"),
+            models.CheckConstraint(
+                condition=models.Q(sku__isnull=True) | ~models.Q(sku=""),
+                name="items_item_sku_not_blank",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(barcode__isnull=True) | ~models.Q(barcode=""),
+                name="items_item_barcode_not_blank",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(is_tracked=True, type=ItemType.TRACKED)
+                | (models.Q(is_tracked=False) & ~models.Q(type=ItemType.TRACKED)),
+                name="items_item_tracked_matches_type",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status=ItemStatus.ACTIVE, archived_at__isnull=True)
+                | models.Q(status=ItemStatus.ARCHIVED, archived_at__isnull=False),
+                name="items_item_status_archived_at",
             ),
             models.CheckConstraint(
                 condition=models.Q(sales_tax_key="") | models.Q(sales_tax_key__startswith="sales."),
@@ -89,10 +420,731 @@ class Item(AuditedModel, OrgOwnedModel):
     def audit_label(self) -> str:
         return str(self)
 
+    # ---- names of the H-01 card ------------------------------------------------------------
+
+    @property
+    def base_sale_price(self) -> Decimal | None:
+        return self.sales_price
+
+    @base_sale_price.setter
+    def base_sale_price(self, value: Decimal | None) -> None:
+        self.sales_price = value
+
+    @property
+    def base_cost(self) -> Decimal | None:
+        return self.purchase_price
+
+    @base_cost.setter
+    def base_cost(self, value: Decimal | None) -> None:
+        self.purchase_price = value
+
+    @property
+    def is_service(self) -> bool:
+        return self.type == ItemType.SERVICE
+
+    @property
+    def is_archived(self) -> bool:
+        return self.status == ItemStatus.ARCHIVED
+
     @property
     def is_taxable(self) -> bool:
         """False for an item whose sales code is zero-rated or exempt (no PST warning, G-02)."""
-        return self.sales_tax_key not in ("sales.zero_rated", "sales.exempt", "sales.out_of_scope")
+        return self.sales_tax_key not in UNTAXED_SALES_KEYS
 
     def default_price(self, side: str) -> Decimal | None:
         return self.sales_price if side == "sales" else self.purchase_price
+
+    # ---- archive ---------------------------------------------------------------------------
+
+    def archive(self) -> None:
+        """Hide the item from pickers; it stays on every document that used it."""
+        if self.status != ItemStatus.ARCHIVED:
+            self.status = ItemStatus.ARCHIVED
+            self.save()
+
+    def reactivate(self) -> None:
+        if self.status != ItemStatus.ACTIVE:
+            self.status = ItemStatus.ACTIVE
+            self.save()
+
+    # ---- validation and save ---------------------------------------------------------------
+
+    def normalise(self) -> None:
+        """Tidy input: code and SKU trimmed, barcode without spaces (leading zeros kept); an
+        empty SKU or barcode is no SKU or barcode; ``is_tracked`` and ``archived_at`` follow
+        ``type`` and ``status``; tax keys follow the picked tax codes."""
+        from django.utils import timezone
+
+        self.code = (self.code or "").strip()
+        self.name = " ".join((self.name or "").split())
+        self.sku = (self.sku or "").strip() or None
+        self.barcode = "".join((self.barcode or "").split()) or None
+        self.is_tracked = self.type == ItemType.TRACKED
+        if self.status == ItemStatus.ARCHIVED and self.archived_at is None:
+            self.archived_at = timezone.now()
+        elif self.status == ItemStatus.ACTIVE:
+            self.archived_at = None
+        if self.sales_tax_code is not None:
+            self.sales_tax_key = self.sales_tax_code.code
+        if self.purchase_tax_code is not None:
+            self.purchase_tax_key = self.purchase_tax_code.code
+        if self.custom_fields is None:
+            self.custom_fields = {}
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if not self.code:
+            refuse("code", _("Give the item a code."), "inventory.item.code_required")
+        if not self.name:
+            refuse("name", _("Give the item a name."), "inventory.item.name_required")
+        if self.type not in ItemType.values:
+            refuse(
+                "type",
+                _("Choose tracked stock, untracked goods or a service."),
+                "inventory.item.type",
+            )
+        if not isinstance(self.custom_fields, dict):
+            refuse(
+                "custom_fields",
+                _("Custom fields must be a set of named values."),
+                "inventory.item.custom_fields",
+            )
+        for field in ("category", "image"):
+            related = getattr(self, field)
+            if related is not None and (
+                related.organisation_id != self.organisation_id or related.deleted_at is not None
+            ):
+                refuse(
+                    field,
+                    _("Choose one of this organisation's records."),
+                    f"inventory.item.{field}",
+                )
+        self._clean_accounts(refuse)
+        self._clean_tax_codes(refuse)
+        for field in ("sales_price", "purchase_price"):
+            value = getattr(self, field)
+            if value is not None and value < 0:
+                refuse(field, _("Enter a price of zero or more."), "inventory.item.negative_price")
+        if errors:
+            raise ItemsError(errors)
+
+    def _clean_accounts(self, refuse: Any) -> None:
+        """Default accounts fit their use (B-01-T06 contexts) and belong to this organisation:
+        sales → a sales account; purchases → a purchase account; inventory → an Inventory-type
+        asset (tracked stock only); COGS → a cost-of-sales expense."""
+        from numo9.ledger.contexts import allowed_in_context
+        from numo9.ledger.models import AccountSubtype
+
+        rules: tuple[tuple[str, Callable[[Account], bool], Any], ...] = (
+            (
+                "sales_account",
+                lambda a: allowed_in_context(a, "sales"),
+                _(
+                    "%(account)s can't be a sales account: choose a revenue or other income "
+                    "account."
+                ),
+            ),
+            (
+                "purchase_account",
+                lambda a: allowed_in_context(a, "purchase"),
+                _(
+                    "%(account)s can't be a purchase account: choose an expense or an asset "
+                    "account."
+                ),
+            ),
+            (
+                "inventory_account",
+                lambda a: a.subtype == AccountSubtype.INVENTORY and not a.is_archived,
+                _("%(account)s can't hold inventory: choose an Inventory-type asset account."),
+            ),
+            (
+                "cogs_account",
+                lambda a: a.subtype == AccountSubtype.COST_OF_SALES and not a.is_archived,
+                _("%(account)s can't take cost of goods sold: choose a cost-of-sales account."),
+            ),
+        )
+        for field, fits, message in rules:
+            account = getattr(self, field)
+            if account is None:
+                continue
+            if account.organisation_id != self.organisation_id or not fits(account):
+                refuse(field, message % {"account": str(account)}, f"inventory.item.{field}")
+        if self.inventory_account_id is not None and self.type != ItemType.TRACKED:
+            refuse(
+                "inventory_account",
+                _(
+                    "Only tracked stock has an inventory account: clear it, or make the item "
+                    "tracked."
+                ),
+                "inventory.item.inventory_account_untracked",
+            )
+
+    def _clean_tax_codes(self, refuse: Any) -> None:
+        for side in ("sales", "purchase"):
+            code = getattr(self, f"{side}_tax_code")
+            if code is None:
+                continue
+            if (
+                code.organisation_id != self.organisation_id
+                or code.side != side
+                or not (code.code.startswith(f"{side}."))
+            ):
+                refuse(
+                    f"{side}_tax_code",
+                    _("%(code)s can't be the item's %(side)s tax code: choose a %(side)s code.")
+                    % {"code": code.code, "side": _("sales") if side == "sales" else _("purchase")},
+                    f"inventory.item.{side}_tax_code",
+                )
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.normalise()
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None:
+            derived = {"is_tracked", "archived_at", "sales_tax_key", "purchase_tax_key"}
+            kwargs["update_fields"] = list({*update_fields, *derived})
+        self.clean()
+        super().save(*args, **kwargs)
+
+
+class ItemSupplier(AuditedModel, OrgOwnedModel):
+    """A supplier of an item (H-01-T05): the supplier's own SKU, the last cost paid and its
+    currency, lead time and minimum order. One supplier once per item; **one preferred supplier
+    per item** (partial unique index): reorder suggestions (H-07, H-11) group by it.
+
+    The currency defaults to the supplier's (R-01); the supplier must be a contact of the
+    organisation with the supplier role. A contact linked to items can't be deleted (PROTECT):
+    archive it instead.
+    """
+
+    item = models.ForeignKey(
+        Item, on_delete=models.CASCADE, related_name="supplier_links", verbose_name=_("item")
+    )
+    supplier = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="item_links",
+        verbose_name=_("supplier"),
+    )
+    supplier_sku = models.CharField(_("supplier SKU"), max_length=64, blank=True)
+    last_cost = models.DecimalField(
+        _("last cost"), max_digits=18, decimal_places=4, null=True, blank=True
+    )
+    currency = models.CharField(_("currency"), max_length=3, blank=True)
+    lead_time_days = models.PositiveIntegerField(_("lead time (days)"), null=True, blank=True)
+    min_order_qty = models.DecimalField(
+        _("minimum order quantity"), max_digits=18, decimal_places=4, null=True, blank=True
+    )
+    preferred = models.BooleanField(_("preferred supplier"), default=False)
+
+    class Meta:
+        ordering = ("-preferred", "pk")
+        verbose_name = _("item supplier")
+        verbose_name_plural = _("item suppliers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("item", "supplier"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_supplier_once_per_item",
+            ),
+            models.UniqueConstraint(
+                fields=("item",),
+                condition=models.Q(preferred=True, deleted_at__isnull=True),
+                name="items_supplier_one_preferred",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(currency__regex=r"^[A-Z]{3}$"),
+                name="items_supplier_currency_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(last_cost__isnull=True) | models.Q(last_cost__gte=0),
+                name="items_supplier_last_cost_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(min_order_qty__isnull=True) | models.Q(min_order_qty__gt=0),
+                name="items_supplier_min_order_positive",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.item} ← {self.supplier}"
+
+    def normalise(self) -> None:
+        from numo9.contacts.validators import normalise_currency
+
+        self.supplier_sku = (self.supplier_sku or "").strip()
+        currency = normalise_currency(self.currency or "")
+        if not currency and self.supplier_id is not None:
+            currency = self.supplier.currency
+        self.currency = currency or ""
+
+    def clean(self) -> None:
+        from numo9.contacts.validators import validate_currency
+
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if self.item_id is not None and self.item.organisation_id != self.organisation_id:
+            refuse("item", _("Choose an item of this organisation."), "inventory.supplier.item")
+        supplier = self.supplier if self.supplier_id is not None else None
+        if supplier is not None and (
+            supplier.organisation_id != self.organisation_id or not supplier.is_supplier
+        ):
+            refuse(
+                "supplier",
+                _("%(name)s isn't a supplier of this organisation: add the supplier role first.")
+                % {"name": supplier.display_name},
+                "inventory.supplier.not_supplier",
+            )
+        try:
+            validate_currency(self.currency)
+        except ValidationError:
+            refuse(
+                "currency",
+                _("Use a three-letter currency code such as CAD or USD."),
+                "inventory.supplier.currency",
+            )
+        if self.preferred and self.item_id is not None:
+            other = (
+                ItemSupplier._base_manager.filter(
+                    item_id=self.item_id, preferred=True, deleted_at__isnull=True
+                )
+                .exclude(pk=self.pk)
+                .select_related("supplier")
+                .first()
+            )
+            if other is not None:
+                refuse(
+                    "preferred",
+                    _(
+                        "%(item)s already has a preferred supplier (%(supplier)s). Make this one "
+                        "preferred instead, or leave it as another supplier."
+                    )
+                    % {"item": self.item.code, "supplier": other.supplier.display_name},
+                    "inventory.supplier.preferred_taken",
+                )
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.normalise()
+        self.clean()
+        super().save(*args, **kwargs)
+
+    @transaction.atomic
+    def make_preferred(self) -> None:
+        """Make this supplier the item's preferred one (the previous one stops being it)."""
+        for other in ItemSupplier._base_manager.filter(
+            item_id=self.item_id, preferred=True, deleted_at__isnull=True
+        ).exclude(pk=self.pk):
+            other.preferred = False
+            other.save(update_fields=["preferred", "updated_at"])
+        if not self.preferred:
+            self.preferred = True
+            self.save(update_fields=["preferred", "updated_at"])
+
+
+# ---- price lists (H-01-T06) ----------------------------------------------------------------------
+
+
+def _date_label(day: Any, open_label: Any) -> str:
+    return f"{day.day} {day.strftime('%b %Y')}" if day is not None else str(open_label)
+
+
+class PriceList(AuditedModel, OrgOwnedModel):
+    """A named list of item prices (H-01-T06): Base, Wholesale, Retail… in one currency, with
+    prices that include tax or not. At most one list per organisation is the **default** (the
+    precedence step after the contact's own list, H-01-T07). Names are unique, case ignored."""
+
+    name = models.CharField(_("name"), max_length=80)
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    tax_inclusive = models.BooleanField(_("prices include tax"), default=False)
+    is_default = models.BooleanField(_("default price list"), default=False)
+
+    class Meta:
+        ordering = ("-is_default", "name")
+        verbose_name = _("price list")
+        verbose_name_plural = _("price lists")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("name"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_pricelist_name_unique",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(is_default=True, deleted_at__isnull=True),
+                name="items_pricelist_one_default",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(currency__regex=r"^[A-Z]{3}$"),
+                name="items_pricelist_currency_format",
+            ),
+            models.CheckConstraint(condition=~models.Q(name=""), name="items_pricelist_name"),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    def clean(self) -> None:
+        from numo9.contacts.validators import normalise_currency, validate_currency
+
+        self.name = " ".join((self.name or "").split())
+        self.currency = normalise_currency(self.currency)
+        errors: dict[str, list[ValidationError]] = {}
+        if not self.name:
+            errors["name"] = [
+                ValidationError(_("Give the price list a name."), code="inventory.pricelist.name")
+            ]
+        try:
+            validate_currency(self.currency)
+        except ValidationError:
+            errors["currency"] = [
+                ValidationError(
+                    _("Use a three-letter currency code such as CAD or USD."),
+                    code="inventory.pricelist.currency",
+                )
+            ]
+        if self.is_default and self.deleted_at is None:
+            other = (
+                PriceList._base_manager.filter(
+                    organisation_id=self.organisation_id, is_default=True, deleted_at__isnull=True
+                )
+                .exclude(pk=self.pk)
+                .first()
+            )
+            if other is not None:
+                errors["is_default"] = [
+                    ValidationError(
+                        _(
+                            "%(name)s is already the default price list. Make this list the "
+                            "default instead, or leave it as another list."
+                        )
+                        % {"name": other.name},
+                        code="inventory.pricelist.default_taken",
+                    )
+                ]
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.clean()
+        super().save(*args, **kwargs)
+
+    @transaction.atomic
+    def make_default(self) -> None:
+        """Make this list the organisation's default (the previous default stops being it)."""
+        for other in PriceList._base_manager.filter(
+            organisation_id=self.organisation_id, is_default=True, deleted_at__isnull=True
+        ).exclude(pk=self.pk):
+            other.is_default = False
+            other.save(update_fields=["is_default", "updated_at"])
+        if not self.is_default:
+            self.is_default = True
+            self.save(update_fields=["is_default", "updated_at"])
+
+
+class EffectivePrice(AuditedModel, OrgOwnedModel):
+    """A price from a minimum quantity over a period (``valid_from`` … ``valid_to``, both
+    inclusive, null = open): the base of ``PriceListItem`` and ``CustomerItemPrice``. Prices of
+    the same owner, item and minimum quantity never overlap in time — refused by ``clean`` with
+    a message naming the existing price, and by a PostgreSQL exclusion constraint."""
+
+    item = models.ForeignKey(Item, on_delete=models.CASCADE, related_name="+")
+    price = models.DecimalField(_("price"), max_digits=18, decimal_places=4)
+    min_qty = models.DecimalField(
+        _("minimum quantity"), max_digits=18, decimal_places=4, default=Decimal("1")
+    )
+    valid_from = models.DateField(_("valid from"), null=True, blank=True)
+    valid_to = models.DateField(_("valid to"), null=True, blank=True)
+
+    #: The field naming the owner of the price (the price list or the customer).
+    owner_field: ClassVar[str] = ""
+
+    class Meta:
+        abstract = True
+
+    def owner_label(self) -> str:
+        return str(getattr(self, self.owner_field))
+
+    def _overlapping(self) -> Any:
+        others = (
+            type(self)
+            ._base_manager.filter(
+                **{
+                    self.owner_field: getattr(self, f"{self.owner_field}_id"),
+                    "item_id": self.item_id,
+                    "min_qty": self.min_qty,
+                    "deleted_at__isnull": True,
+                }
+            )
+            .exclude(pk=self.pk)
+        )
+        if self.valid_to is not None:
+            others = others.filter(
+                models.Q(valid_from__isnull=True) | models.Q(valid_from__lte=self.valid_to)
+            )
+        if self.valid_from is not None:
+            others = others.filter(
+                models.Q(valid_to__isnull=True) | models.Q(valid_to__gte=self.valid_from)
+            )
+        return others.order_by("valid_from").first()
+
+    def clean_price(self, errors: dict[str, list[ValidationError]]) -> None:
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if self.item_id is not None and self.item.organisation_id != self.organisation_id:
+            refuse("item", _("Choose an item of this organisation."), "inventory.price.item")
+        if self.price is not None and self.price < 0:
+            refuse("price", _("Enter a price of zero or more."), "inventory.price.negative")
+        if self.min_qty is None or self.min_qty <= 0:
+            refuse(
+                "min_qty",
+                _("Enter a minimum quantity above zero (1 for every quantity)."),
+                "inventory.price.min_qty",
+            )
+        if self.valid_from and self.valid_to and self.valid_to < self.valid_from:
+            refuse(
+                "valid_to",
+                _("The price can't end before it starts: choose an end date on or after %(start)s.")
+                % {"start": _date_label(self.valid_from, "")},
+                "inventory.price.range",
+            )
+        if errors or self.item_id is None:
+            return
+        other = self._overlapping()
+        if other is not None:
+            refuse(
+                "valid_from",
+                _(
+                    "%(owner)s already has a price for %(item)s from a quantity of %(qty)s, valid "
+                    "%(start)s to %(end)s. Change the dates so they don't overlap, or edit that "
+                    "price."
+                )
+                % {
+                    "owner": self.owner_label(),
+                    "item": self.item.code,
+                    "qty": f"{other.min_qty.normalize():f}",
+                    "start": _date_label(other.valid_from, _("from the start")),
+                    "end": _date_label(other.valid_to, _("with no end date")),
+                },
+                "inventory.price.overlap",
+            )
+
+
+def _no_overlap(owner: str, name: str) -> ExclusionConstraint:
+    from numo9.tax.models import DateRange
+
+    return ExclusionConstraint(
+        name=name,
+        index_type="GIST",
+        expressions=[
+            (owner, RangeOperators.EQUAL),
+            ("item", RangeOperators.EQUAL),
+            ("min_qty", RangeOperators.EQUAL),
+            (
+                DateRange("valid_from", "valid_to", models.Value("[]")),
+                RangeOperators.OVERLAPS,
+            ),
+        ],
+        condition=models.Q(deleted_at__isnull=True),
+        violation_error_code="inventory.price.overlap",
+        violation_error_message=_("Another price for this item and quantity overlaps these dates."),
+    )
+
+
+def _price_checks(prefix: str) -> list[models.BaseConstraint]:
+    return [
+        models.CheckConstraint(condition=models.Q(price__gte=0), name=f"{prefix}_price_positive"),
+        models.CheckConstraint(
+            condition=models.Q(min_qty__gt=0), name=f"{prefix}_min_qty_positive"
+        ),
+        models.CheckConstraint(
+            condition=models.Q(valid_from__isnull=True)
+            | models.Q(valid_to__isnull=True)
+            | models.Q(valid_to__gte=models.F("valid_from")),
+            name=f"{prefix}_range_valid",
+        ),
+    ]
+
+
+class PriceListItem(EffectivePrice):
+    """An item's price in a price list (H-01-T06), from ``min_qty`` (quantity breaks) and over
+    its validity dates, in the list's currency."""
+
+    price_list = models.ForeignKey(
+        PriceList, on_delete=models.CASCADE, related_name="entries", verbose_name=_("price list")
+    )
+    item = models.ForeignKey(
+        Item, on_delete=models.CASCADE, related_name="price_list_entries", verbose_name=_("item")
+    )
+
+    owner_field = "price_list"
+
+    class Meta:
+        ordering = ("price_list", "item", "min_qty", "valid_from")
+        verbose_name = _("price list item")
+        verbose_name_plural = _("price list items")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            *_price_checks("items_pricelistitem"),
+            # PostgreSQL only (btree_gist): added by PostgresOnlyAddConstraint in the migration.
+            _no_overlap("price_list", "items_pricelistitem_no_overlap"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.price_list} · {self.item.code} ≥ {self.min_qty}"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+        if self.price_list_id is not None and self.price_list.organisation_id != (
+            self.organisation_id
+        ):
+            errors["price_list"] = [
+                ValidationError(
+                    _("Choose a price list of this organisation."), code="inventory.price.list"
+                )
+            ]
+        self.clean_price(errors)
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.clean()
+        super().save(*args, **kwargs)
+
+
+class ContactPriceList(AuditedModel, OrgOwnedModel):
+    """The price list a customer buys from (H-01-T06): at most one per contact. A list in
+    another currency than the contact's is allowed (R-01 converts on the document date)."""
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="price_list_assignments",
+        verbose_name=_("contact"),
+    )
+    price_list = models.ForeignKey(
+        PriceList,
+        on_delete=models.PROTECT,
+        related_name="contact_assignments",
+        verbose_name=_("price list"),
+    )
+
+    class Meta:
+        verbose_name = _("contact price list")
+        verbose_name_plural = _("contact price lists")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("contact",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_contactpricelist_one_per_contact",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.contact} → {self.price_list}"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+        _clean_customer(self, errors)
+        if self.price_list_id is not None and (
+            self.price_list.organisation_id != self.organisation_id
+            or self.price_list.deleted_at is not None
+        ):
+            errors["price_list"] = [
+                ValidationError(
+                    _("Choose a price list of this organisation."), code="inventory.price.list"
+                )
+            ]
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.clean()
+        super().save(*args, **kwargs)
+
+
+def _clean_customer(record: Any, errors: dict[str, list[ValidationError]]) -> None:
+    contact = record.contact if record.contact_id is not None else None
+    if contact is not None and (
+        contact.organisation_id != record.organisation_id or not contact.is_customer
+    ):
+        errors["contact"] = [
+            ValidationError(
+                _("%(name)s isn't a customer of this organisation: add the customer role first.")
+                % {"name": contact.display_name},
+                code="inventory.price.not_customer",
+            )
+        ]
+
+
+class CustomerItemPrice(EffectivePrice):
+    """A customer-specific price of an item (H-01-T06): the first step of the precedence
+    (H-01-T07), in the given currency (the customer's by default), from ``min_qty`` and over
+    its validity dates."""
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="item_prices",
+        verbose_name=_("customer"),
+    )
+    item = models.ForeignKey(
+        Item, on_delete=models.CASCADE, related_name="customer_prices", verbose_name=_("item")
+    )
+    currency = models.CharField(_("currency"), max_length=3, blank=True)
+
+    owner_field = "contact"
+
+    class Meta:
+        ordering = ("contact", "item", "min_qty", "valid_from")
+        verbose_name = _("customer item price")
+        verbose_name_plural = _("customer item prices")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            *_price_checks("items_customerprice"),
+            models.CheckConstraint(
+                condition=models.Q(currency__regex=r"^[A-Z]{3}$"),
+                name="items_customerprice_currency_format",
+            ),
+            # PostgreSQL only (btree_gist): added by PostgresOnlyAddConstraint in the migration.
+            _no_overlap("contact", "items_customerprice_no_overlap"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.contact} · {self.item.code} ≥ {self.min_qty}"
+
+    def owner_label(self) -> str:
+        return str(self.contact.display_name)
+
+    def clean(self) -> None:
+        from numo9.contacts.validators import normalise_currency, validate_currency
+
+        errors: dict[str, list[ValidationError]] = {}
+        currency = normalise_currency(self.currency or "")
+        if not currency and self.contact_id is not None:
+            currency = self.contact.currency
+        self.currency = currency
+        try:
+            validate_currency(self.currency)
+        except ValidationError:
+            errors["currency"] = [
+                ValidationError(
+                    _("Use a three-letter currency code such as CAD or USD."),
+                    code="inventory.price.currency",
+                )
+            ]
+        _clean_customer(self, errors)
+        self.clean_price(errors)
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.clean()
+        super().save(*args, **kwargs)

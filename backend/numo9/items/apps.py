@@ -1,11 +1,119 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
 
 class ItemsConfig(AppConfig):
     """Items (H-01): products and services picked on document lines. D-01-T02 adds the minimal
-    stub the document grid needs; H-01 adds pricing, inventory tracking and the item UI."""
+    stub the document grid needs; H-01 adds categories, the catalog fields, supplier links,
+    price lists, inventory tracking and the item UI."""
 
     name = "numo9.items"
     label = "items"
     verbose_name = _("Items")
+
+    def ready(self) -> None:
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        # Rows the tenant-isolation sweep makes for the item endpoints (H-01-T10, T11).
+        SWEEP_FACTORIES["items.Item"] = _sweep_item
+        SWEEP_FACTORIES["items.ItemSupplier"] = _sweep_item_supplier
+        SWEEP_FACTORIES["items.PriceList"] = _sweep_price_list
+        SWEEP_FACTORIES["items.ContactPriceList"] = _sweep_contact_price_list
+        SWEEP_FACTORIES["items.CustomerItemPrice"] = _sweep_customer_item_price
+
+
+def _sweep_item(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.tenancy.context import org_context
+
+    from .models import Item
+
+    with org_context(organisation):
+        item = Item(organisation=organisation, code=f"SWEEP-{uuid.uuid4().hex[:8]}", name="Sweep")
+        item.save()
+        return item
+
+
+def _sweep_item_supplier(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.contacts.models import Contact
+    from numo9.tenancy.context import org_context
+
+    from .models import ItemSupplier
+
+    with org_context(organisation):
+        supplier = Contact(
+            organisation=organisation,
+            display_name=f"Sweep supplier {uuid.uuid4().hex[:8]}",
+            roles=["supplier"],
+        )
+        supplier.save()
+        link = ItemSupplier(
+            organisation=organisation, item=_sweep_item(organisation), supplier=supplier
+        )
+        link.save()
+        return link
+
+
+def _sweep_customer(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.contacts.models import Contact
+
+    customer = Contact(
+        organisation=organisation,
+        display_name=f"Sweep customer {uuid.uuid4().hex[:8]}",
+        roles=["customer"],
+    )
+    customer.save()
+    return customer
+
+
+def _sweep_price_list(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.tenancy.context import org_context
+
+    from .models import PriceList
+
+    with org_context(organisation):
+        price_list = PriceList(organisation=organisation, name=f"Sweep {uuid.uuid4().hex[:8]}")
+        price_list.save()
+        return price_list
+
+
+def _sweep_contact_price_list(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .models import ContactPriceList
+
+    with org_context(organisation):
+        row = ContactPriceList(
+            organisation=organisation,
+            contact=_sweep_customer(organisation),
+            price_list=_sweep_price_list(organisation),
+        )
+        row.save()
+        return row
+
+
+def _sweep_customer_item_price(organisation: Any) -> Any:
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import CustomerItemPrice
+
+    with org_context(organisation):
+        row = CustomerItemPrice(
+            organisation=organisation,
+            contact=_sweep_customer(organisation),
+            item=_sweep_item(organisation),
+            price=Decimal("1.00"),
+        )
+        row.save()
+        return row

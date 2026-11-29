@@ -97,12 +97,13 @@ def test_item_rules(org: Organisation) -> None:
     _item(org)
     for fields in (
         {"code": "design"},  # case-insensitive duplicate
-        {"code": "X1", "is_tracked": True},
         {"code": "X2", "sales_tax_key": "purchase.ON.standard"},
         {"code": "X3", "purchase_tax_key": "sales.ON.standard"},
     ):
         with pytest.raises(IntegrityError), transaction.atomic():
             _item(org, **fields)
     with org_context(org):
-        Item.objects.filter(code="DESIGN").update(archived_at=timezone.now())
-    _item(org)  # an archived item's code can be reused
+        Item.objects.filter(code="DESIGN").update(status="archived", archived_at=timezone.now())
+    # H-01-T04: an archived item keeps its code (it stays on documents), so it can't be reused.
+    with pytest.raises(IntegrityError), transaction.atomic():
+        _item(org)

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1560" viewBox="0 0 1440 1560" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Item editor — all sections">
+<title>Numo9 wireframe — Item editor — all sections</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Items › New item</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">New item</text>
+<rect x="24" y="148" width="900" height="380" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="180" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Basics</text>
+<text x="48" y="206" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Name *</text>
+<rect x="48" y="214" width="560" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="60" y="235.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Oak dining chair</text>
+<text x="48" y="280" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Type *</text>
+<rect x="48" y="290" width="268" height="88" rx="6" fill="#FFF6CC" stroke="#111111" stroke-width="1"/>
+<circle cx="70" cy="312" r="7" fill="#111111" stroke="#111111"/>
+<text x="86" y="317" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Tracked stock</text>
+<text x="86" y="341" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Numo9 counts it and posts</text>
+<text x="86" y="359" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">cost of goods sold</text>
+<rect x="332" y="290" width="268" height="88" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="354" cy="312" r="7" fill="#FFFFFF" stroke="#111111"/>
+<text x="370" y="317" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Untracked goods</text>
+<text x="370" y="341" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Bought and sold, not</text>
+<text x="370" y="359" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">counted (supplies)</text>
+<rect x="616" y="290" width="268" height="88" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="638" cy="312" r="7" fill="#FFFFFF" stroke="#111111"/>
+<text x="654" y="317" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Service</text>
+<text x="654" y="341" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Work or time; never</text>
+<text x="654" y="359" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">touches stock</text>
+<circle cx="36" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="304" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="48" y="404" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Sale price (base)</text>
+<rect x="48" y="412" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="60" y="433.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$129.00</text>
+<text x="332" y="404" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Cost (base)</text>
+<rect x="332" y="412" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="344" y="433.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$80.00</text>
+<text x="616" y="404" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Sales tax code</text>
+<rect x="616" y="412" width="284" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="628" y="433.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HST ON 13 % (from Ontario)</text>
+<text x="616" y="470" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Defaults from the organisation&#x27;s province (G-02)</text>
+<circle cx="36" cy="420" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="424" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="48" y="506" font-size="13" fill="#111111" font-weight="400" text-anchor="start">☑ We sell this    ☑ We buy this</text>
+<rect x="948" y="148" width="468" height="238" rx="6" fill="#FFF6CC" stroke="#FFD100" stroke-width="1"/>
+<text x="972" y="180" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Accounts for tracked stock</text>
+<text x="972" y="206" font-size="13" fill="#111111" font-weight="400" text-anchor="start">This is the first tracked item, so Numo9 will create:</text>
+<text x="972" y="238" font-size="13" fill="#111111" font-weight="600" text-anchor="start">1500 · Inventory (asset, GIFI 1121)</text>
+<text x="972" y="264" font-size="13" fill="#111111" font-weight="600" text-anchor="start">5000 · Cost of goods sold (GIFI 8518)</text>
+<text x="972" y="294" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Change the code or name, or map existing accounts.</text>
+<text x="972" y="322" font-size="13" fill="#3538CD" font-weight="600" text-anchor="start">Edit accounts</text>
+<text x="1092" y="322" font-size="13" fill="#3538CD" font-weight="600" text-anchor="start">Use existing…</text>
+<text x="972" y="360" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Created only when you save the item. No CoA set-up first.</text>
+<circle cx="940" cy="160" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="940" y="164" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="552" width="1392" height="150" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="584" font-size="15" fill="#111111" font-weight="700" text-anchor="start">▾ Identifiers</text>
+<text x="330" y="584" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Code CH-100 · SKU CH-100 · Barcode 062000123456</text>
+<circle cx="16" cy="578" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="582" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="48" y="616" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Code *</text>
+<rect x="48" y="624" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="60" y="645.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100</text>
+<text x="48" y="674" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Unique; case ignored</text>
+<text x="332" y="616" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">SKU</text>
+<rect x="332" y="624" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="344" y="645.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100</text>
+<text x="332" y="674" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Unique; trimmed, case ignored</text>
+<text x="616" y="616" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Barcode (EAN/UPC)</text>
+<rect x="616" y="624" width="330" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="628" y="645.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">062000123456</text>
+<rect x="956" y="624" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1016" y="645" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">📷 Scan</text>
+<text x="616" y="680" font-size="11" fill="#B54708" font-weight="400" text-anchor="start">Leading zeros kept; already used by HG-35 → warning before save</text>
+<rect x="24" y="714" width="1392" height="214" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="746" font-size="15" fill="#111111" font-weight="700" text-anchor="start">▾ Accounts &amp; tax</text>
+<text x="330" y="746" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Sales 4000 · Purchases 5000 · Inventory 1500 · COGS 5000 · Purchase tax HST ON</text>
+<circle cx="16" cy="740" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="744" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="48" y="778" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Sales account</text>
+<rect x="48" y="786" width="320" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="60" y="807.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4000 · Sales</text>
+<text x="392" y="778" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Purchase account</text>
+<rect x="392" y="786" width="320" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="404" y="807.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5000 · Cost of goods sold</text>
+<text x="736" y="778" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Inventory account</text>
+<rect x="736" y="786" width="320" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="748" y="807.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1500 · Inventory</text>
+<text x="1080" y="778" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">COGS account</text>
+<rect x="1080" y="786" width="312" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1092" y="807.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5000 · Cost of goods sold</text>
+<text x="48" y="848" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Purchase tax code</text>
+<rect x="48" y="856" width="320" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="60" y="877.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HST ON 13 % (purchases)</text>
+<text x="392" y="878" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Pickers list only accounts that fit (sales: revenue; inventory: Inventory type)</text>
+<text x="392" y="898" font-size="11" fill="#B54708" font-weight="400" text-anchor="start">⚠ An expired tax code shows its replacement: &#x27;HST NS 15 % ended 31 Mar 2025 → use HST NS 14 %&#x27;</text>
+<rect x="24" y="940" width="1392" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="972" font-size="15" fill="#111111" font-weight="700" text-anchor="start">▸ Stock &amp; costing</text>
+<text x="330" y="972" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Units, locations, reorder point, costing — added by H-02 … H-05</text>
+<circle cx="16" cy="966" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="970" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="1004" width="1392" height="180" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="1036" font-size="15" fill="#111111" font-weight="700" text-anchor="start">▾ Suppliers</text>
+<text x="330" y="1036" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">2 suppliers · preferred: Laurentian Woodworks (lead time 14 days)</text>
+<circle cx="16" cy="1030" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="1034" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="48" y="1056" width="1344" height="30" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="1076" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Supplier</text>
+<text x="372" y="1076" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Supplier SKU</text>
+<text x="572" y="1076" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Last cost</text>
+<text x="712" y="1076" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Currency</text>
+<text x="832" y="1076" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Lead time</text>
+<text x="972" y="1076" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Min. order</text>
+<text x="1112" y="1076" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Preferred</text>
+<text x="60" y="1112" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Laurentian Woodworks</text>
+<text x="372" y="1112" font-size="13" fill="#111111" font-weight="400" text-anchor="start">LW-CH-100</text>
+<text x="572" y="1112" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$80.00</text>
+<text x="712" y="1112" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CAD</text>
+<text x="832" y="1112" font-size="13" fill="#111111" font-weight="400" text-anchor="start">14 days</text>
+<text x="972" y="1112" font-size="13" fill="#111111" font-weight="400" text-anchor="start">10</text>
+<text x="1112" y="1112" font-size="13" fill="#111111" font-weight="400" text-anchor="start">● Preferred</text>
+<text x="60" y="1142" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Vermont Chair Co.</text>
+<text x="372" y="1142" font-size="13" fill="#111111" font-weight="400" text-anchor="start">VCC-3301</text>
+<text x="572" y="1142" font-size="13" fill="#111111" font-weight="400" text-anchor="start">US$61.00</text>
+<text x="712" y="1142" font-size="13" fill="#111111" font-weight="400" text-anchor="start">USD</text>
+<text x="832" y="1142" font-size="13" fill="#111111" font-weight="400" text-anchor="start">21 days</text>
+<text x="972" y="1142" font-size="13" fill="#111111" font-weight="400" text-anchor="start">24</text>
+<text x="1112" y="1142" font-size="13" fill="#111111" font-weight="400" text-anchor="start">○</text>
+<text x="60" y="1172" font-size="13" fill="#3538CD" font-weight="600" text-anchor="start">+ Link a supplier   (one preferred supplier per item)</text>
+<rect x="24" y="1196" width="1392" height="196" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="1228" font-size="15" fill="#111111" font-weight="700" text-anchor="start">▾ Pricing</text>
+<text x="330" y="1228" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">3 price lists · 1 customer-specific price</text>
+<circle cx="16" cy="1222" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="1226" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="48" y="1248" width="1344" height="30" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="1268" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Price list</text>
+<text x="342" y="1268" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Currency</text>
+<text x="462" y="1268" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Tax</text>
+<text x="572" y="1268" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Min. qty</text>
+<text x="692" y="1268" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Price</text>
+<text x="832" y="1268" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Valid from</text>
+<text x="972" y="1268" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Valid to</text>
+<text x="60" y="1302" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Base (default)</text>
+<text x="342" y="1302" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CAD</text>
+<text x="462" y="1302" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Excl.</text>
+<text x="572" y="1302" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="692" y="1302" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$129.00</text>
+<text x="832" y="1302" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="972" y="1302" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="60" y="1328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Wholesale</text>
+<text x="342" y="1328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CAD</text>
+<text x="462" y="1328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Excl.</text>
+<text x="572" y="1328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">10</text>
+<text x="692" y="1328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$104.00</text>
+<text x="832" y="1328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Jan 2027</text>
+<text x="972" y="1328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="60" y="1354" font-size="13" fill="#111111" font-weight="400" text-anchor="start">US retail</text>
+<text x="342" y="1354" font-size="13" fill="#111111" font-weight="400" text-anchor="start">USD</text>
+<text x="462" y="1354" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Excl.</text>
+<text x="572" y="1354" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="692" y="1354" font-size="13" fill="#111111" font-weight="400" text-anchor="start">US$99.00</text>
+<text x="832" y="1354" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="972" y="1354" font-size="13" fill="#111111" font-weight="400" text-anchor="start">31 Dec 2026</text>
+<text x="60" y="1380" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Customer: Maple Café</text>
+<text x="342" y="1380" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CAD</text>
+<text x="462" y="1380" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Excl.</text>
+<text x="572" y="1380" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="692" y="1380" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$115.00</text>
+<text x="832" y="1380" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Dec 2026</text>
+<text x="972" y="1380" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1392" y="1382" font-size="11" fill="#5B6472" font-weight="400" text-anchor="end">Precedence: customer price → contact&#x27;s list → default list → base price</text>
+<rect x="24" y="1404" width="1392" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="1436" font-size="15" fill="#111111" font-weight="700" text-anchor="start">▸ Image &amp; custom fields</text>
+<text x="330" y="1436" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">chair.jpg · 2 custom fields</text>
+<circle cx="16" cy="1430" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="1434" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<rect x="0" y="1490" width="1440" height="70" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="24" y="1530" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="start">Unsaved changes — leaving asks first</text>
+<rect x="1130" y="1507" width="120" height="36" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1190" y="1530" font-size="13" fill="#FFFFFF" font-weight="500" text-anchor="middle">Cancel  Esc</text>
+<rect x="1264" y="1507" width="152" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1340.0" y="1530.0" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Save  Ctrl+Enter</text>
+<circle cx="1112" cy="1525" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1112" y="1529" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">10</text>
+</svg>

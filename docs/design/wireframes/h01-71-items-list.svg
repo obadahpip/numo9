@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Items list">
+<title>Numo9 wireframe — Items list</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Items</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Items</text>
+<rect x="1196" y="100" width="120" height="34" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1256.0" y="122.0" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Import</text>
+<rect x="1324" y="100" width="92" height="34" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1370.0" y="122.0" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">+ Add item</text>
+<circle cx="1180" cy="117" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1180" y="121" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="24" y="150" width="248" height="720" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="178" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Categories</text>
+<rect x="32" y="188" width="232" height="26" rx="6" fill="#FFF6CC" stroke="#FFD100" stroke-width="1"/>
+<text x="44" y="206" font-size="13" fill="#111111" font-weight="600" text-anchor="start">All items</text>
+<text x="252" y="206" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">1,284</text>
+<text x="44" y="236" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▾ Hardware</text>
+<text x="252" y="236" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">612</text>
+<text x="60" y="266" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▾ Fasteners</text>
+<text x="252" y="266" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">240</text>
+<text x="76" y="296" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Screws</text>
+<text x="252" y="296" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">131</text>
+<text x="76" y="326" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Bolts</text>
+<text x="252" y="326" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">109</text>
+<text x="60" y="356" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▾ Hinges</text>
+<text x="252" y="356" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">88</text>
+<text x="44" y="386" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▾ Lumber</text>
+<text x="252" y="386" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">402</text>
+<text x="60" y="416" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▾ Hardwood</text>
+<text x="252" y="416" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">151</text>
+<text x="44" y="446" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Services</text>
+<text x="252" y="446" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">46</text>
+<text x="44" y="476" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Uncategorised</text>
+<text x="252" y="476" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">224</text>
+<text x="40" y="530" font-size="13" fill="#3538CD" font-weight="600" text-anchor="start">+ New category</text>
+<text x="40" y="556" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Up to 5 levels; drag to move</text>
+<circle cx="16" cy="178" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="182" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="292" y="150" width="420" height="34" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="304" y="172" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Search name, code, SKU or barcode   /</text>
+<rect x="728" y="154" width="63" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="759.5" y="171" font-size="12" fill="#111111" font-weight="400" text-anchor="middle">Tracked</text>
+<rect x="799" y="154" width="77" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="837.5" y="171" font-size="12" fill="#111111" font-weight="400" text-anchor="middle">Untracked</text>
+<rect x="884" y="154" width="63" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="915.5" y="171" font-size="12" fill="#111111" font-weight="400" text-anchor="middle">Service</text>
+<rect x="955" y="154" width="56" height="26" rx="13" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="983.0" y="171" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Active</text>
+<rect x="1019" y="154" width="70" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1054.0" y="171" font-size="12" fill="#111111" font-weight="400" text-anchor="middle">Archived</text>
+<circle cx="284" cy="167" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="284" y="171" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="1250" y="172" font-size="13" fill="#111111" font-weight="600" text-anchor="end">View: Reorder watch ▾</text>
+<text x="1410" y="172" font-size="13" fill="#111111" font-weight="600" text-anchor="end">Columns ▾</text>
+<circle cx="1424" cy="150" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1424" y="154" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="292" y="200" width="1124" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="300" y="210" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="324" y="223" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Code</text>
+<text x="424" y="223" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Name</text>
+<text x="652" y="223" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">SKU</text>
+<text x="772" y="223" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Type</text>
+<text x="882" y="223" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Category</text>
+<text x="1120" y="223" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Sale price</text>
+<text x="1210" y="223" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Cost</text>
+<text x="1300" y="223" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Margin</text>
+<text x="1390" y="223" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">On hand</text>
+<rect x="292" y="236" width="1124" height="44" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="300" y="251" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="324" y="263" font-size="13" fill="#111111" font-weight="600" text-anchor="start">CH-100</text>
+<text x="424" y="263" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Oak dining chair</text>
+<text x="652" y="263" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100</text>
+<rect x="768" y="247" width="82" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="809" y="262" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Tracked</text>
+<text x="882" y="263" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Furniture</text>
+<text x="1120" y="263" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$129.00</text>
+<text x="1210" y="263" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$80.00</text>
+<text x="1300" y="263" font-size="13" fill="#111111" font-weight="400" text-anchor="end">38 %</text>
+<text x="1390" y="263" font-size="13" fill="#0B6E4F" font-weight="600" text-anchor="end">6</text>
+<rect x="292" y="280" width="1124" height="44" rx="0" fill="#FFF6CC" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="300" y="295" width="14" height="14" rx="3" fill="#111111" stroke="#98A2B3" stroke-width="1"/>
+<text x="324" y="307" font-size="13" fill="#111111" font-weight="600" text-anchor="start">HG-35</text>
+<text x="424" y="307" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Brass hinge 35 mm</text>
+<text x="652" y="307" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HG-35-BR</text>
+<rect x="768" y="291" width="82" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="809" y="306" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Tracked</text>
+<text x="882" y="307" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Hardware › Hinges</text>
+<text x="1120" y="307" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$4.50</text>
+<text x="1210" y="307" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$1.90</text>
+<text x="1300" y="307" font-size="13" fill="#111111" font-weight="400" text-anchor="end">58 %</text>
+<text x="1390" y="307" font-size="13" fill="#B54708" font-weight="600" text-anchor="end">0</text>
+<rect x="292" y="324" width="1124" height="44" rx="0" fill="#FFF6CC" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="300" y="339" width="14" height="14" rx="3" fill="#111111" stroke="#98A2B3" stroke-width="1"/>
+<text x="324" y="351" font-size="13" fill="#111111" font-weight="600" text-anchor="start">SCR-8</text>
+<text x="424" y="351" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Wood screw #8 × 1½&quot;</text>
+<text x="652" y="351" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SCR-8-150</text>
+<rect x="768" y="335" width="82" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="809" y="350" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Tracked</text>
+<text x="882" y="351" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Fasteners › Screws</text>
+<text x="1120" y="351" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$0.12</text>
+<text x="1210" y="351" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$0.04</text>
+<text x="1300" y="351" font-size="13" fill="#111111" font-weight="400" text-anchor="end">67 %</text>
+<text x="1390" y="351" font-size="13" fill="#0B6E4F" font-weight="600" text-anchor="end">12,400</text>
+<rect x="292" y="368" width="1124" height="44" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="300" y="383" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="324" y="395" font-size="13" fill="#111111" font-weight="600" text-anchor="start">GLUE-1</text>
+<text x="424" y="395" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Wood glue 1 L</text>
+<text x="652" y="395" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="768" y="379" width="82" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="809" y="394" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Untracked</text>
+<text x="882" y="395" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Hardware</text>
+<text x="1120" y="395" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$18.00</text>
+<text x="1210" y="395" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$9.75</text>
+<text x="1300" y="395" font-size="13" fill="#111111" font-weight="400" text-anchor="end">46 %</text>
+<text x="1390" y="395" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">—</text>
+<rect x="292" y="412" width="1124" height="44" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="300" y="427" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="324" y="439" font-size="13" fill="#111111" font-weight="600" text-anchor="start">INSTALL</text>
+<text x="424" y="439" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Installation (hour)</text>
+<text x="652" y="439" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="768" y="423" width="82" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="809" y="438" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Service</text>
+<text x="882" y="439" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Services</text>
+<text x="1120" y="439" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$85.00</text>
+<text x="1210" y="439" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1300" y="439" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">—</text>
+<text x="1390" y="439" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">—</text>
+<rect x="292" y="456" width="1124" height="44" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="300" y="471" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="324" y="483" font-size="13" fill="#111111" font-weight="600" text-anchor="start">DLV</text>
+<text x="424" y="483" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Delivery — GTA</text>
+<text x="652" y="483" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="768" y="467" width="82" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="809" y="482" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Service</text>
+<text x="882" y="483" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Services</text>
+<text x="1120" y="483" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$45.00</text>
+<text x="1210" y="483" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$20.00</text>
+<text x="1300" y="483" font-size="13" fill="#111111" font-weight="400" text-anchor="end">56 %</text>
+<text x="1390" y="483" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">—</text>
+<rect x="292" y="500" width="1124" height="44" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="300" y="515" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="324" y="527" font-size="13" fill="#111111" font-weight="600" text-anchor="start">OAK-1</text>
+<text x="424" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Oak boards 1×6×8</text>
+<text x="652" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="start">OAK-168</text>
+<rect x="768" y="511" width="82" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="809" y="526" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Tracked</text>
+<text x="882" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Lumber › Hardwood</text>
+<text x="1120" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$24.00</text>
+<text x="1210" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="end">$15.40</text>
+<text x="1300" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="end">36 %</text>
+<text x="1390" y="527" font-size="13" fill="#B54708" font-weight="600" text-anchor="end">−2</text>
+<circle cx="1416" cy="260" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="264" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="284" cy="436" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="284" y="440" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="1410" y="570" font-size="11" fill="#5B6472" font-weight="400" text-anchor="end">Placeholder badges until H-03 (on hand) and H-12 (margin)</text>
+<rect x="470" y="800" width="760" height="52" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="494" y="832" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="start">2 selected · Select all 1,284 matching</text>
+<rect x="824" y="810" width="90" height="32" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="869" y="831" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Category</text>
+<rect x="922" y="810" width="90" height="32" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="967" y="831" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Tax codes</text>
+<rect x="1020" y="810" width="90" height="32" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1065" y="831" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Accounts</text>
+<rect x="1118" y="810" width="90" height="32" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1163" y="831" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Archive</text>
+<circle cx="458" cy="826" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="458" y="830" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="292" y="880" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Keys: / search · n new · j/k move · x select · Enter open · Shift+B bulk edit</text>
+</svg>
