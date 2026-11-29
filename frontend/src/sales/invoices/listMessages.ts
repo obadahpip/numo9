@@ -109,6 +109,103 @@ export const ilm = defineMessages({
     defaultMessage: "Page {page} of {pages}",
     description: "Pager",
   },
+  savedViews: {
+    id: "sales.invoiceList.savedViews",
+    defaultMessage: "Saved views",
+    description: "Accessible name of the saved view chips",
+  },
+  saveView: {
+    id: "sales.invoiceList.saveView",
+    defaultMessage: "Save view",
+    description: "Button: name the list's current tab, search, columns and sort",
+  },
+  viewName: {
+    id: "sales.invoiceList.viewName",
+    defaultMessage: "View name",
+    description: "Field: the name of a saved view",
+  },
+  saveViewConfirm: {
+    id: "sales.invoiceList.saveViewConfirm",
+    defaultMessage: "Save",
+    description: "Button: save the named view",
+  },
+  cancel: { id: "sales.invoiceList.cancel", defaultMessage: "Cancel", description: "Button" },
+  updateView: {
+    id: "sales.invoiceList.updateView",
+    defaultMessage: "Update {name}",
+    description: "Button: overwrite the applied saved view with the list's current state",
+  },
+  deleteView: {
+    id: "sales.invoiceList.deleteView",
+    defaultMessage: "Delete {name}",
+    description: "Button: delete the applied saved view",
+  },
+  viewNotSaved: {
+    id: "sales.invoiceList.viewNotSaved",
+    defaultMessage: "The view couldn't be saved. Choose another name and try again.",
+    description: "Error under the view name field",
+  },
+  keyboardHint: {
+    id: "sales.invoiceList.keyboardHint",
+    defaultMessage:
+      "Keyboard: J and K move between rows, X selects a row, Shift+X selects every row up to it.",
+    description: "Hint under the invoices grid",
+  },
+  bulkAction: {
+    id: "sales.invoiceList.bulkAction",
+    defaultMessage:
+      "{action, select, approve {Approve} send {Send} statements {Send statements} export {Export} print {Print} other {Run}}",
+    description: "Bulk bar button",
+  },
+  bulkLabel: {
+    id: "sales.invoiceList.bulkLabel",
+    defaultMessage:
+      "{action, select, approve {Approve} send {Send} statements {Send statements for} export {Export} print {Print} other {Run}} {count, plural, one {# selected invoice} other {# selected invoices}}",
+    description: "Accessible name of a bulk bar button",
+  },
+  bulkPanel: {
+    id: "sales.invoiceList.bulkPanel",
+    defaultMessage: "Bulk action",
+    description: "Accessible name of the bulk action's progress panel",
+  },
+  bulkRunning: {
+    id: "sales.invoiceList.bulkRunning",
+    defaultMessage:
+      "{action, select, approve {Approving} send {Sending} statements {Sending statements} export {Exporting} print {Preparing to print} other {Working}}: {done} of {total} done…",
+    description: "Progress of a bulk action",
+  },
+  bulkDone: {
+    id: "sales.invoiceList.bulkDone",
+    defaultMessage:
+      "{action, select, approve {Approve} send {Send} statements {Send statements} export {Export} print {Print} other {Bulk action}} finished: {succeeded} done, {skipped} skipped, {failed} failed.",
+    description: "Result of a bulk action",
+  },
+  bulkFile: {
+    id: "sales.invoiceList.bulkFile",
+    defaultMessage:
+      "{action, select, export {Download the CSV} print {Open the PDF to print} other {Download the file}}",
+    description: "Link to the bulk action's file",
+  },
+  bulkProblem: {
+    id: "sales.invoiceList.bulkProblem",
+    defaultMessage: "{label}: {message}",
+    description: "A row of the bulk action that was skipped or failed: invoice or customer, why",
+  },
+  bulkResults: {
+    id: "sales.invoiceList.bulkResults",
+    defaultMessage: "Download every row's result (CSV)",
+    description: "Link to the bulk action's per-row results",
+  },
+  bulkDismiss: {
+    id: "sales.invoiceList.bulkDismiss",
+    defaultMessage: "Close",
+    description: "Button: hide the bulk action's result",
+  },
+  bulkRefused: {
+    id: "sales.invoiceList.bulkRefused",
+    defaultMessage: "The bulk action couldn't start.",
+    description: "Error: the bulk action was refused",
+  },
   draft: {
     id: "sales.invoiceList.draft",
     defaultMessage: "Draft",

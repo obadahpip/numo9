@@ -123,7 +123,8 @@ it("list rows show the number they are known by and the Revised badge", async ()
   const table = await screen.findByRole("grid", { name: "Invoices" });
   await within(table).findByText("102");
   const rows = within(table).getAllByRole("row").slice(1);
-  expect(rows.map((r) => within(r).getAllByRole("gridcell")[0]!.textContent)).toEqual([
+  // cell 0 is the row checkbox (D-09-T09 selection)
+  expect(rows.map((r) => within(r).getAllByRole("gridcell")[1]!.textContent)).toEqual([
     "101-1Revised",
     "102",
     "Draft",

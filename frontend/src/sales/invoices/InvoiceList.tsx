@@ -9,6 +9,11 @@
  * "Show voided" adds voided invoices to All. `?tab=` opens a tab directly (the overview tiles and
  * the aging bar link here).
  *
+ * D-09-T09: the column chooser (the grid's), saved view chips (tab, search, Show voided, columns,
+ * sort, density — the person's default view opens first), row selection with the bulk bar
+ * (approve, send, send statements, export, print — a background job with a result per row) and
+ * list keys: J / K move, X selects, Shift+X selects a range.
+ *
  * The Credit notes tab lists the credit notes from the same endpoint; a package without credit
  * notes keeps the tab and shows the locked panel inside it from the API's 402 — never hidden,
  * never a redirect (gap-14).
@@ -35,7 +40,7 @@ import {
 } from "@numo9/ui";
 import { useLocale } from "next-intl";
 import Link from "next/link";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 
 import { GatedPanel, decisionFromError } from "@/catalogue/Gated";
 import { lm } from "@/contacts/listMessages";
@@ -54,11 +59,14 @@ import {
   type InvoiceStatus,
   type InvoiceTab,
 } from "./api";
+import { BulkButtons, BulkProgress, useBulkJob } from "./BulkActions";
 import { ilm } from "./listMessages";
 import { statusLabels } from "./messages";
 import { RevisedBadge } from "./revisions/RevisedBadge";
+import { SavedViewChips } from "./SavedViewChips";
+import { listViewsApi, stateOf, viewFields, type ListView } from "./savedViews";
 
-export { isInvoiceTab, type InvoiceTab } from "./api";
+export type { InvoiceTab } from "./api";
 
 export const SEARCH_DEBOUNCE_MS = 300;
 
@@ -213,6 +221,15 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
   const [status, setStatus] = useState<DataGridStatus>("loading");
   const [gated, setGated] = useState<FeatureDecision | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [views, setViews] = useState<ListView[]>([]);
+  const [activeView, setActiveView] = useState<string | null>(null);
+  const reload = useCallback(() => {
+    setSelected(new Set());
+    setAttempt((n) => n + 1);
+  }, []);
+  const bulk = useBulkJob(org, reload);
+  const columnIds = useMemo(() => columns.map((c) => c.id), [columns]);
   const search = view.search.trim();
   const sort = sortParam(view);
 
@@ -245,6 +262,65 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
     };
   }, [org, tab, search, sort, page, showVoided, attempt]);
 
+  const applyView = useCallback(
+    (saved: ListView) => {
+      const state = stateOf(saved, columnIds);
+      setTab(state.tab);
+      setShowVoided(state.showVoided);
+      setView(state.view);
+      setPage(1);
+      setSelected(new Set());
+      setActiveView(saved.id);
+    },
+    [columnIds],
+  );
+
+  // The person's saved views; the default one opens first (unless a tab was asked for).
+  useEffect(() => {
+    let cancelled = false;
+    void listViewsApi
+      .list(org)
+      .then((result) => {
+        if (cancelled || result.status !== 200 || !Array.isArray(result.body)) return;
+        setViews(result.body);
+        const opening = result.body.find((v) => v.is_default);
+        if (opening && initialTab === "all") applyView(opening);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per organisation
+  }, [org]);
+
+  const current = { tab, showVoided, view };
+  const active = views.find((v) => v.id === activeView) ?? null;
+  const modified =
+    active !== null &&
+    JSON.stringify(viewFields(stateOf(active, columnIds), columnIds)) !==
+      JSON.stringify(viewFields(current, columnIds));
+
+  const saveView = async (name: string): Promise<string | null> => {
+    const result = await listViewsApi.create(org, { name, ...viewFields(current, columnIds) });
+    if (result.status !== 201) return fm(ilm.viewNotSaved);
+    setViews((all) => [...all, result.body]);
+    setActiveView(result.body.id);
+    return null;
+  };
+  const updateView = async () => {
+    if (!active) return;
+    const result = await listViewsApi.update(org, active.id, viewFields(current, columnIds));
+    if (result.status === 200)
+      setViews((all) => all.map((v) => (v.id === active.id ? result.body : v)));
+  };
+  const deleteView = async (saved: ListView) => {
+    const result = await listViewsApi.remove(org, saved.id);
+    if (result.status === 204 || result.status === 200) {
+      setViews((all) => all.filter((v) => v.id !== saved.id));
+      setActiveView(null);
+    }
+  };
+
   const tabs = new Map((list?.tabs ?? []).map((t) => [t.key, t]));
   const creditNotesLocked = tabs.get("credit_notes")?.gated === true;
   // rows of another tab never show here
@@ -255,6 +331,7 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
   const chooseTab = (value: InvoiceTab) => {
     setTab(value);
     setPage(1);
+    setSelected(new Set());
     setGated(null);
     const url = new URL(window.location.href);
     if (value === "all") url.searchParams.delete("tab");
@@ -311,6 +388,22 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
         isFiltered={search !== ""}
         searchPlaceholder={fm(ilm.search)}
         onRowOpen={(row) => window.location.assign(row.url)}
+        selectable
+        letterKeys
+        selectedIds={selected}
+        onSelectionChange={setSelected}
+        bulkActions={(chosen) => (
+          <BulkButtons
+            count={chosen.length}
+            busy={bulk.job !== null && bulk.job.status !== "completed"}
+            onRun={(action) =>
+              void bulk.start(
+                action,
+                chosen.map((r) => r.id),
+              )
+            }
+          />
+        )}
         toolbar={
           tab === "all" ? (
             <span className="inline-flex min-h-touch-target items-center text-sm">
@@ -330,6 +423,13 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
         noResultsState={<EmptyState title={fm(ilm.noResults)} compact />}
         errorState={errorState}
       />
+    );
+    body = (
+      <>
+        <BulkProgress job={bulk.job} error={bulk.error} onDismiss={bulk.dismiss} />
+        {body}
+        <p className="text-xs text-fg-muted">{fm(ilm.keyboardHint)}</p>
+      </>
     );
   }
 
@@ -371,6 +471,15 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
           </Link>
         </div>
       </div>
+      <SavedViewChips
+        views={views}
+        activeId={activeView}
+        modified={modified}
+        onApply={applyView}
+        onSave={saveView}
+        onUpdate={() => void updateView()}
+        onDelete={(saved) => void deleteView(saved)}
+      />
       <div role="tablist" aria-label={fm(ilm.tabs)} className="flex flex-wrap gap-1">
         {INVOICE_TABS.map((name) => (
           <button

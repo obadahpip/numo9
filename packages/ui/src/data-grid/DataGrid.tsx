@@ -57,6 +57,11 @@ export interface DataGridProps<T> {
   onSelectionChange?: (ids: Set<string>) => void;
   /** Bulk bar actions for the selected rows (shown while rows are selected). */
   bulkActions?: (selected: T[]) => ReactNode;
+  /**
+   * List keys (D-09-T09): J / K move to the next / previous row, X selects or unselects the
+   * focused row, Shift+X selects every row from the last one chosen to the focused one.
+   */
+  letterKeys?: boolean;
   /** Open a row: Enter on a focused row, or a click on it. */
   onRowOpen?: (row: T) => void;
   /** Open a row in a new tab: Ctrl/⌘+Enter on a focused row, or Ctrl/⌘+click (V-01-T13). */
@@ -113,7 +118,8 @@ function cellText(value: unknown): string {
  * Search box over searchable columns (accent-insensitive, every word), filter chips per column,
  * column chooser, density (comfortable/compact), sticky header, row selection with a bulk bar,
  * loading / empty / no-results / error states. Keyboard: Tab into the rows, ↑/↓ (PageUp/PageDown,
- * Home/End) move, Space selects, Shift+↑/↓ extends, Enter opens.
+ * Home/End) move, Space selects, Shift+↑/↓ extends, Enter opens; with `letterKeys` also J/K move,
+ * X selects and Shift+X selects a range (D-09-T09).
  */
 export function DataGrid<T>({
   data,
@@ -127,6 +133,7 @@ export function DataGrid<T>({
   selectedIds,
   onSelectionChange,
   bulkActions,
+  letterKeys = false,
   onRowOpen,
   onRowOpenNewTab,
   manual = false,
@@ -285,6 +292,23 @@ export function DataGrid<T>({
       Home: 0,
       End: rows.length - 1,
     };
+    const letter = letterKeys && !event.ctrlKey && !event.metaKey && !event.altKey;
+    const key = event.key.toLowerCase();
+    if (letter && (key === "j" || key === "k")) {
+      event.preventDefault();
+      focusRow(key === "j" ? index + 1 : index - 1);
+      return;
+    }
+    if (letter && selectable && key === "x") {
+      event.preventDefault();
+      if (event.shiftKey && anchorIndex.current !== null) {
+        selectRange(anchorIndex.current, index);
+      } else {
+        anchorIndex.current = index;
+        toggleRow(row.id);
+      }
+      return;
+    }
     if (event.key in moves) {
       event.preventDefault();
       const target = moves[event.key]!;
