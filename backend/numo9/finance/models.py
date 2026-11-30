@@ -334,6 +334,12 @@ class Loan(AuditedModel, OrgOwnedModel):
     def __str__(self) -> str:
         return self.label
 
+    def clean(self) -> None:
+        """Every rule of FN-01-T05 (``numo9.finance.validation``), all problems at once."""
+        from .validation import validate_loan
+
+        validate_loan(self)
+
     # ---- derived -------------------------------------------------------------------------
 
     @property
@@ -424,6 +430,11 @@ class LoanRateChange(AuditedModel, OrgOwnedModel):
     def __str__(self) -> str:
         return f"{self.loan} · {self.new_rate} % from {self.effective_date.isoformat()}"
 
+    def clean(self) -> None:
+        from .validation import validate_rate_change
+
+        validate_rate_change(self)
+
 
 class FeeTreatment(models.TextChoices):
     """A fee added to the amount financed (capitalised) or charged as an expense on its date."""
@@ -466,3 +477,8 @@ class LoanFee(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.description} · {self.amount}"
+
+    def clean(self) -> None:
+        from .validation import validate_fee
+
+        validate_fee(self)

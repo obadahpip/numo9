@@ -5544,6 +5544,114 @@ msgstr ""
 msgid "loan fees"
 msgstr ""
 
+msgid "Enter the amount of the loan, above zero (for example 35,000.00)."
+msgstr ""
+
+msgid "Enter the yearly interest rate from the contract, 0 or more (for example 6.99)."
+msgstr ""
+
+#, python-format
+msgid "An annual rate of %(rate)s %% is above 100 %%. Enter the yearly rate as a percentage, for example 6.99 for 6.99 %%."
+msgstr ""
+
+#, python-format
+msgid "A term is from 1 to %(max)d months (50 years). You entered %(term)d."
+msgstr ""
+
+#, python-format
+msgid "An amortization period is from 1 to %(max)d months. You entered %(months)d."
+msgstr ""
+
+#, python-format
+msgid "The amortization period (%(amortisation)d months) is shorter than the term (%(term)d months). Make it at least %(term)d months, or leave it empty to use the term."
+msgstr ""
+
+msgid "A balloon payment can't be negative. Enter 0 or leave it empty for none."
+msgstr ""
+
+#, python-format
+msgid "The balloon (%(balloon)s) must be less than the amount (%(principal)s). Lower the balloon or check the amount."
+msgstr ""
+
+msgid "Enter the payment from the contract, above zero, or choose another payment type."
+msgstr ""
+
+#, fuzzy
+#| msgid "Use the two-letter country code, e.g. CA."
+msgid "Use a three-letter currency code, for example CAD or USD."
+msgstr "Utilisez le code de pays à deux lettres, p. ex. CA."
+
+#, python-format
+msgid "The first payment (%(first)s) is before the money was paid out (%(paid)s). Move the first payment to %(paid)s or later, or correct the disbursement date."
+msgstr ""
+
+msgid "Enter the term in months (for example 60). A loan without a fixed term needs a custom payment, or is a revolving line of credit."
+msgstr ""
+
+#, python-format
+msgid "%(frequency)s payments over %(months)d months come to %(count)s payments, not a whole number. Choose a period that is a multiple of %(step)d months, or another payment frequency."
+msgstr ""
+
+msgid "An interest-only loan repays the whole amount with the last payment, so it has no separate balloon. Leave the balloon empty, or choose blended payments with a balloon."
+msgstr ""
+
+#, python-format
+msgid "Interest on the daily balance compounds daily or not at all, not %(compounding)s. Choose Daily or Simple compounding, or turn off daily-balance interest."
+msgstr ""
+
+msgid "A revolving line of credit isn't paid down on a fixed schedule. Choose interest only or a custom payment, or turn off revolving for a fixed-term loan."
+msgstr ""
+
+msgid "The loan account of a borrowed loan is a liability account."
+msgstr ""
+
+msgid "The loan account of a loan you lent is an asset (receivable) account."
+msgstr ""
+
+msgid "Interest on a borrowed loan goes to an expense account."
+msgstr ""
+
+msgid "Interest on a loan you lent goes to a revenue account."
+msgstr ""
+
+msgid "Accrued interest on a borrowed loan is a liability account."
+msgstr ""
+
+msgid "Accrued interest on a loan you lent is an asset account."
+msgstr ""
+
+#, fuzzy
+#| msgid "Choose a unit of this organisation."
+msgid "Choose an account of this organisation."
+msgstr "Choisissez une unité de cette organisation."
+
+#, fuzzy, python-format
+#| msgid "%(account)s would be %(amount)s on %(date)s"
+msgid "%(account)s is of type %(type)s. %(rule)s"
+msgstr "%(account)s serait à %(amount)s le %(date)s"
+
+#, python-format
+msgid "%(account)s isn't a bank account. Choose the bank account payments come from."
+msgstr ""
+
+msgid "Enter the new yearly rate as a percentage from 0 to 100, for example 7.25."
+msgstr ""
+
+msgid "Say why the rate changes (the lender's notice, a prime rate change…)."
+msgstr ""
+
+#, python-format
+msgid "The rate change (%(date)s) is before the loan started (%(start)s). Choose %(start)s or later."
+msgstr ""
+
+msgid "Name the fee (for example Documentation fee)."
+msgstr ""
+
+#, fuzzy
+#| msgid "Enter a factor above zero."
+msgid "Enter the fee's amount, above zero."
+msgstr "Entrez un facteur supérieur à zéro."
+
 msgid "No founding slot with this number."
 msgstr ""
 
