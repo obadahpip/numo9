@@ -18,6 +18,8 @@ class ItemsConfig(AppConfig):
 
         # Rows the tenant-isolation sweep makes for the item endpoints (H-01-T10, T11).
         SWEEP_FACTORIES["items.Item"] = _sweep_item
+        SWEEP_FACTORIES["items.ItemCategory"] = _sweep_category
+        SWEEP_FACTORIES["items.PriceListItem"] = _sweep_price_list_item
         SWEEP_FACTORIES["items.ItemSupplier"] = _sweep_item_supplier
         SWEEP_FACTORIES["items.PriceList"] = _sweep_price_list
         SWEEP_FACTORIES["items.ContactPriceList"] = _sweep_contact_price_list
@@ -121,6 +123,37 @@ def _sweep_customer_item_price(organisation: Any) -> Any:
         row = CustomerItemPrice(
             organisation=organisation,
             contact=_sweep_customer(organisation),
+            item=_sweep_item(organisation),
+            price=Decimal("1.00"),
+        )
+        row.save()
+        return row
+
+
+def _sweep_category(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.tenancy.context import org_context
+
+    from .models import ItemCategory
+
+    with org_context(organisation):
+        category = ItemCategory(organisation=organisation, name=f"Sweep {uuid.uuid4().hex[:8]}")
+        category.save()
+        return category
+
+
+def _sweep_price_list_item(organisation: Any) -> Any:
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import PriceListItem
+
+    with org_context(organisation):
+        row = PriceListItem(
+            organisation=organisation,
+            price_list=_sweep_price_list(organisation),
             item=_sweep_item(organisation),
             price=Decimal("1.00"),
         )

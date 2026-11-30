@@ -704,6 +704,11 @@ class ItemSupplier(AuditedModel, OrgOwnedModel):
     def __str__(self) -> str:
         return f"{self.item} ← {self.supplier}"
 
+    @property
+    def item_public_id(self) -> Any:
+        """The item's public id: the route of the item's suppliers (H-01-T11)."""
+        return self.item.public_id
+
     def normalise(self) -> None:
         from numo9.contacts.validators import normalise_currency
 
@@ -1033,6 +1038,11 @@ class PriceListItem(EffectivePrice):
     def __str__(self) -> str:
         return f"{self.price_list} · {self.item.code} ≥ {self.min_qty}"
 
+    @property
+    def price_list_public_id(self) -> Any:
+        """The list's public id: the route of the list's prices (H-01-T11)."""
+        return self.price_list.public_id
+
     def clean(self) -> None:
         errors: dict[str, list[ValidationError]] = {}
         if self.price_list_id is not None and self.price_list.organisation_id != (
@@ -1082,6 +1092,10 @@ class ContactPriceList(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.contact} → {self.price_list}"
+
+    @property
+    def contact_public_id(self) -> Any:
+        return self.contact.public_id
 
     def clean(self) -> None:
         errors: dict[str, list[ValidationError]] = {}
@@ -1151,6 +1165,11 @@ class CustomerItemPrice(EffectivePrice):
 
     def __str__(self) -> str:
         return f"{self.contact} · {self.item.code} ≥ {self.min_qty}"
+
+    @property
+    def contact_public_id(self) -> Any:
+        """The customer's public id: the route of the customer's prices (H-01-T11)."""
+        return self.contact.public_id
 
     def owner_label(self) -> str:
         return str(self.contact.display_name)

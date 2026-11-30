@@ -1,8 +1,9 @@
-"""Items routes (H-01-T10…T13), under /api/v1/."""
+"""Items routes (H-01-T10…T13), under /api/v1/: items, categories, suppliers, price lists and
+customer prices."""
 
 from django.urls import path
 
-from . import api
+from . import api, catalog_api
 
 ORG = "o/<uuid:org>/inventory/"
 
@@ -23,5 +24,43 @@ urlpatterns = [
         f"{ORG}items/<uuid:public_id>/restore",
         api.ItemRestoreView.as_view(),
         name="inventory-item-restore",
+    ),
+]
+
+CATEGORY = f"{ORG}categories/<uuid:public_id>"
+SUPPLIERS = f"{ORG}items/<uuid:item_public_id>/suppliers"
+LIST = f"{ORG}price-lists/<uuid:public_id>"
+LIST_ITEMS = f"{ORG}price-lists/<uuid:price_list_public_id>/items"
+CONTACT = "o/<uuid:org>/contacts/<uuid:contact_public_id>"
+
+urlpatterns += [
+    path(f"{ORG}categories", catalog_api.CategoryListView.as_view(), name="inventory-categories"),
+    path(CATEGORY, catalog_api.CategoryDetailView.as_view(), name="inventory-category"),
+    path(SUPPLIERS, catalog_api.ItemSupplierListView.as_view(), name="inventory-item-suppliers"),
+    path(
+        f"{SUPPLIERS}/<uuid:public_id>",
+        catalog_api.ItemSupplierDetailView.as_view(),
+        name="inventory-item-supplier",
+    ),
+    path(
+        f"{ORG}price-lists", catalog_api.PriceListListView.as_view(), name="inventory-price-lists"
+    ),
+    path(LIST, catalog_api.PriceListDetailView.as_view(), name="inventory-price-list"),
+    path(LIST_ITEMS, catalog_api.PriceListItemsView.as_view(), name="inventory-price-list-items"),
+    path(
+        f"{LIST_ITEMS}/<uuid:public_id>",
+        catalog_api.PriceListItemDetailView.as_view(),
+        name="inventory-price-list-item",
+    ),
+    path(f"{CONTACT}/prices", catalog_api.ContactPricesView.as_view(), name="contact-prices"),
+    path(
+        f"{CONTACT}/prices/<uuid:public_id>",
+        catalog_api.ContactPriceDetailView.as_view(),
+        name="contact-price",
+    ),
+    path(
+        f"{CONTACT}/price-list",
+        catalog_api.ContactPriceListView.as_view(),
+        name="contact-price-list",
     ),
 ]

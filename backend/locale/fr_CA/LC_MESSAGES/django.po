@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 02:16-0500\n"
+"POT-Creation-Date: 2026-11-30 02:45-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5956,6 +5956,30 @@ msgstr "affectation au groupe"
 #| msgid "customer credits"
 msgid "customer prices"
 msgstr "crédits clients"
+
+#, fuzzy, python-format
+#| msgid "A group can't move inside itself or one of its sub-groups."
+msgid "%(name)s still has items or sub-categories. Move them to another category first."
+msgstr "Un groupe ne peut pas être déplacé dans lui-même ni dans l’un de ses sous-groupes."
+
+#, fuzzy
+#| msgid "Choose one of this supplier's bills."
+msgid "Choose the supplier."
+msgstr "Choisissez une des factures de ce fournisseur."
+
+#, python-format
+msgid "Customers buy from %(name)s. Assign them another list first, then delete it."
+msgstr ""
+
+#, fuzzy
+#| msgid "Choose the contact to set."
+msgid "Choose the item."
+msgstr "Choisissez le contact à attribuer."
+
+#, fuzzy
+#| msgid "Enter the number."
+msgid "Enter the price."
+msgstr "Entrez le numéro."
 
 #, python-format
 msgid "%(item)s has stock movements, so it stays tracked stock: Numo9 needs them to value its stock and cost its sales. Archive it instead, and add a new item of the other type."
