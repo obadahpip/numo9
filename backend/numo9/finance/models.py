@@ -46,6 +46,10 @@ and its ledger accounts. The conventions behind every number are ADR-0010 (the p
   draft; an active loan changes through events (FN-02).
 
 Every row is organisation-owned (row-level security), audited (field diffs) and soft-deleted.
+
+``LoanScheduleVersion`` / ``LoanScheduleLine`` (FN-02-T03) store the amortisation schedule: one
+active version per loan, a new version per recalculation, posted lines immutable; the line table
+is hash-partitioned by organisation like the journal lines.
 """
 
 from __future__ import annotations
@@ -53,6 +57,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -639,3 +644,219 @@ class LoanEvent(AuditedModel, OrgOwnedModel):
     def signed_amount(self) -> Decimal:
         """What the event adds to the balance owed: + a draw, − a repayment."""
         return self.amount if self.kind == LoanEventKind.DRAW else -self.amount
+
+
+# ---- amortisation schedules (FN-02-T03) ----------------------------------------------------
+
+
+class LoanScheduleVersion(AuditedModel, OrgOwnedModel):
+    """One amortisation schedule of a loan (FN-02-T03, ADR-0010 §5).
+
+    Every calculation of the schedule — the first one and every recalculation (rate change,
+    extra payment, payment holiday, restructure, FN-02-T10) — is a **new version** with its
+    ``reason``; versions are never rewritten, so the schedule each posting was made from stays
+    readable. ``version`` counts from 1 per loan (``finance_schedule_version_unique``) and exactly
+    one version per loan is ``active`` (``finance_schedule_one_active``, partial unique). The
+    creation is audited (``finance.loanscheduleversion.created``: version, reason, who).
+    ``numo9.finance.versions.create_version`` stores an engine ``Schedule`` as the next version.
+    """
+
+    loan = models.ForeignKey(
+        Loan, on_delete=models.PROTECT, related_name="schedule_versions", verbose_name=_("loan")
+    )
+    version = models.PositiveIntegerField(_("version"))
+    reason = models.CharField(_("reason"), max_length=500)
+    active = models.BooleanField(_("active"), default=True)
+
+    class Meta:
+        ordering = ("loan", "version")
+        verbose_name = _("loan schedule version")
+        verbose_name_plural = _("loan schedule versions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("loan", "version"), name="finance_schedule_version_unique"
+            ),
+            models.UniqueConstraint(
+                fields=("loan",),
+                condition=models.Q(active=True),
+                name="finance_schedule_one_active",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(version__gte=1), name="finance_schedule_version_positive"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(reason=""), name="finance_schedule_version_reason"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.loan} · v{self.version}"
+
+
+class ScheduleLineStatus(models.TextChoices):
+    SCHEDULED = "scheduled", _("Scheduled")
+    POSTED = "posted", _("Posted")
+    SKIPPED = "skipped", _("Skipped")
+
+
+class ScheduleLineLocked(ValidationError):
+    """A posted schedule line can't change (ADR-0010 §5); the database refuses it too."""
+
+
+def _line_locked_error(n: int) -> ScheduleLineLocked:
+    return ScheduleLineLocked(
+        _(
+            "Payment %(n)s is posted: it can't be changed or deleted. Reverse its journal, "
+            "then recalculate the schedule."
+        ),
+        code="finance.schedule.line_posted",
+        params={"n": n},
+    )
+
+
+class LoanScheduleLine(OrgOwnedModel):
+    """One payment of a schedule version (FN-02-T03, ADR-0010 §2, §5).
+
+    ``n`` (1, 2, …; unique per version), ``due`` (the contractual date) and ``date`` (the payment
+    date: ``due`` rolled forward to a business day when the loan says so, never earlier), then the
+    money columns of the engine's ``ScheduleLine`` — ``opening``, ``payment``, ``interest``,
+    ``principal``, ``closing``, ``cumulative_interest`` — each ``numeric(18, 2)`` rounded by the
+    engine. ``status``: scheduled, posted (``posted_journal`` is the FN-03 entry — set exactly
+    when posted) or skipped (a payment holiday).
+
+    **Posted lines are immutable**: the model refuses to save or delete a line stored as posted,
+    and the trigger ``finance_loanscheduleline_posted_immutable`` refuses ``UPDATE`` / ``DELETE``
+    of such a row at the database (raw SQL and bulk updates included). A recalculation copies
+    posted lines into the new version unchanged (FN-02-T10). Scheduled → posted is allowed.
+
+    Like ``ledger_journalline`` the table is **hash-partitioned by organisation** (16 partitions,
+    ``numo9.finance.partitions``): primary key ``(organisation, id)``, ``id`` from the sequence
+    ``finance_loanscheduleline_id_seq``; ``organisation`` repeats the version's. No public id,
+    creator or soft delete of its own (the version's are used) and not audited line by line (the
+    version's creation event stands for its lines).
+    """
+
+    pk = models.CompositePrimaryKey("organisation", "id")
+    id = models.BigIntegerField(
+        _("line ID"),
+        editable=False,
+        db_default=models.Func(models.Value("finance_loanscheduleline_id_seq"), function="nextval"),
+    )
+    version = models.ForeignKey(
+        LoanScheduleVersion,
+        on_delete=models.PROTECT,
+        related_name="lines",
+        verbose_name=_("schedule version"),
+    )
+    n = models.PositiveSmallIntegerField(_("payment number"))
+    due = models.DateField(_("due date"))
+    date = models.DateField(_("payment date"))
+    opening = models.DecimalField(
+        _("opening balance"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES
+    )
+    payment = models.DecimalField(
+        _("payment"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES
+    )
+    interest = models.DecimalField(
+        _("interest"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES
+    )
+    principal = models.DecimalField(
+        _("principal"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES
+    )
+    closing = models.DecimalField(
+        _("closing balance"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES
+    )
+    cumulative_interest = models.DecimalField(
+        _("cumulative interest"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES
+    )
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=ScheduleLineStatus.choices,
+        default=ScheduleLineStatus.SCHEDULED,
+    )
+    posted_journal = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        db_index=False,
+        verbose_name=_("posted journal"),
+    )
+
+    public_id = None  # type: ignore[assignment]
+    created_by = None
+    deleted_at = None
+
+    class Meta:
+        ordering = ("version_id", "n")
+        verbose_name = _("loan schedule line")
+        verbose_name_plural = _("loan schedule lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            # Includes the partition key (a unique constraint of a partitioned table must).
+            models.UniqueConstraint(
+                fields=("organisation", "version", "n"), name="finance_schedule_line_n_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(n__gte=1), name="finance_schedule_line_n_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(date__gte=models.F("due")),
+                name="finance_schedule_line_date_on_or_after_due",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(payment__gte=0, interest__gte=0),
+                name="finance_schedule_line_amounts_not_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=ScheduleLineStatus.values),
+                name="finance_schedule_line_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(status=ScheduleLineStatus.POSTED, posted_journal__isnull=False)
+                    | (
+                        ~models.Q(status=ScheduleLineStatus.POSTED)
+                        & models.Q(posted_journal__isnull=True)
+                    )
+                ),
+                name="finance_schedule_line_journal_when_posted",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # The schedule line a posted journal came from (FN-03 reversal, drill-down).
+            models.Index(
+                fields=("organisation", "posted_journal"),
+                name="finance_schedule_line_jnl_idx",
+                condition=models.Q(posted_journal__isnull=False),
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.version_id}/{self.n} {self.date.isoformat()} {self.payment}"
+
+    # ---- posted lines are immutable (ADR-0010 §5) -------------------------------------------
+
+    def _stored_status(self) -> str | None:
+        if self._state.adding or self.id is None or not self.organisation_id:
+            return None
+        status: str | None = (
+            type(self)
+            ._base_manager.filter(organisation_id=self.organisation_id, id=self.id)
+            .values_list("status", flat=True)
+            .first()
+        )
+        return status
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.version_id is not None and not self.organisation_id:
+            self.organisation_id = self.version.organisation_id
+        if self._stored_status() == ScheduleLineStatus.POSTED:
+            raise _line_locked_error(self.n)
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        if self._stored_status() == ScheduleLineStatus.POSTED:
+            raise _line_locked_error(self.n)
+        return super().delete(*args, **kwargs)

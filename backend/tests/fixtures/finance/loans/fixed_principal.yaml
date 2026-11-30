@@ -1,0 +1,77 @@
+# FN-02-T02 — reference loan fixture. Written by tests/loan_reference_calculators.py from
+# two independent calculators (never by the engine); edit only with the accountant's
+# sign-off; regenerate from backend/ with
+#   python -m tests.loan_reference_calculators --write
+id: fixed_principal
+title: Fixed-principal loan 50,000 at 7.5 % over 24 months
+terms:
+  currency: CAD
+  principal: '50000.00'
+  nominal_rate: '0.075'
+  compounding: monthly
+  payment_frequency: monthly
+  payments: 24
+  disbursement_date: '2026-12-01'
+  first_payment_date: '2027-01-01'
+  payment_type: fixed_principal
+  balloon: '0.00'
+  business_day_roll: false
+events: []
+conventions:
+- 'Periodic rate i = (1 + j/m)^(m/p) - 1 (simple: j/p), held to 28 significant digits.'
+- Line interest = opening x i, rounded half-up to the cent; principal = payment - interest.
+- 'Blended payment = (P - B*v^n)*i/(1 - v^n), rounded half-up; 0 %: (P - B)/n.'
+- 'The last payment = opening + interest: it absorbs the rounding residual (and any balloon).'
+- Dates keep the first payment's day, clipped to the month's end; semi-monthly 15th and last.
+- Business-day roll (when on) moves the paid date only; the nominal date anchors the next one.
+- 'Rate change (periodic basis): new rate from the first period starting on/after its date.'
+- 'Extra payment: all to principal with the scheduled payment; payment kept, term shortens.'
+- 'Daily basis: sum of end-of-day balances x j/365 per period, rounded once, paid on the date.'
+notes:
+- Principal 50,000 ÷ 24 = 2,083.33 per payment; the last line takes 2,083.41.
+verification:
+  calculator_a: exact rationals (fractions.Fraction); fractional powers as p-th roots by integer Newton
+    iteration to 80 places; rate then rounded to 28 significant digits; dates by calendar.monthrange (tests/loan_reference_calculators.py).
+  calculator_b: IEEE-754 floats with the numpy-financial pmt/ipmt formulas by hand and spreadsheet ROUND
+    (15 significant digits, half-up); dates by dateutil.relativedelta.
+  lines_compared: 24
+  differences: 0
+  max_unrounded_interest_gap: 5.68e-14
+  max_periodic_rate_gap: 8.67e-19
+  half_cent_ties: []
+  expected_from: calculator A (B agrees on every line to the cent)
+expected:
+  periodic_rates:
+  - '0.00625'
+  payments: []
+  final_payment: '2096.43'
+  count: 24
+  total_interest: '3906.26'
+  total_paid: '53906.26'
+  payoff_date: '2028-12-01'
+  closing_balance: '0.00'
+lines:
+- {n: 1, date: '2027-01-01', opening: '50000.00', payment: '2395.83', interest: '312.50', principal: '2083.33', closing: '47916.67', cumulative_interest: '312.50'}
+- {n: 2, date: '2027-02-01', opening: '47916.67', payment: '2382.81', interest: '299.48', principal: '2083.33', closing: '45833.34', cumulative_interest: '611.98'}
+- {n: 3, date: '2027-03-01', opening: '45833.34', payment: '2369.79', interest: '286.46', principal: '2083.33', closing: '43750.01', cumulative_interest: '898.44'}
+- {n: 4, date: '2027-04-01', opening: '43750.01', payment: '2356.77', interest: '273.44', principal: '2083.33', closing: '41666.68', cumulative_interest: '1171.88'}
+- {n: 5, date: '2027-05-01', opening: '41666.68', payment: '2343.75', interest: '260.42', principal: '2083.33', closing: '39583.35', cumulative_interest: '1432.30'}
+- {n: 6, date: '2027-06-01', opening: '39583.35', payment: '2330.73', interest: '247.40', principal: '2083.33', closing: '37500.02', cumulative_interest: '1679.70'}
+- {n: 7, date: '2027-07-01', opening: '37500.02', payment: '2317.71', interest: '234.38', principal: '2083.33', closing: '35416.69', cumulative_interest: '1914.08'}
+- {n: 8, date: '2027-08-01', opening: '35416.69', payment: '2304.68', interest: '221.35', principal: '2083.33', closing: '33333.36', cumulative_interest: '2135.43'}
+- {n: 9, date: '2027-09-01', opening: '33333.36', payment: '2291.66', interest: '208.33', principal: '2083.33', closing: '31250.03', cumulative_interest: '2343.76'}
+- {n: 10, date: '2027-10-01', opening: '31250.03', payment: '2278.64', interest: '195.31', principal: '2083.33', closing: '29166.70', cumulative_interest: '2539.07'}
+- {n: 11, date: '2027-11-01', opening: '29166.70', payment: '2265.62', interest: '182.29', principal: '2083.33', closing: '27083.37', cumulative_interest: '2721.36'}
+- {n: 12, date: '2027-12-01', opening: '27083.37', payment: '2252.60', interest: '169.27', principal: '2083.33', closing: '25000.04', cumulative_interest: '2890.63'}
+- {n: 13, date: '2028-01-01', opening: '25000.04', payment: '2239.58', interest: '156.25', principal: '2083.33', closing: '22916.71', cumulative_interest: '3046.88'}
+- {n: 14, date: '2028-02-01', opening: '22916.71', payment: '2226.56', interest: '143.23', principal: '2083.33', closing: '20833.38', cumulative_interest: '3190.11'}
+- {n: 15, date: '2028-03-01', opening: '20833.38', payment: '2213.54', interest: '130.21', principal: '2083.33', closing: '18750.05', cumulative_interest: '3320.32'}
+- {n: 16, date: '2028-04-01', opening: '18750.05', payment: '2200.52', interest: '117.19', principal: '2083.33', closing: '16666.72', cumulative_interest: '3437.51'}
+- {n: 17, date: '2028-05-01', opening: '16666.72', payment: '2187.50', interest: '104.17', principal: '2083.33', closing: '14583.39', cumulative_interest: '3541.68'}
+- {n: 18, date: '2028-06-01', opening: '14583.39', payment: '2174.48', interest: '91.15', principal: '2083.33', closing: '12500.06', cumulative_interest: '3632.83'}
+- {n: 19, date: '2028-07-01', opening: '12500.06', payment: '2161.46', interest: '78.13', principal: '2083.33', closing: '10416.73', cumulative_interest: '3710.96'}
+- {n: 20, date: '2028-08-01', opening: '10416.73', payment: '2148.43', interest: '65.10', principal: '2083.33', closing: '8333.40', cumulative_interest: '3776.06'}
+- {n: 21, date: '2028-09-01', opening: '8333.40', payment: '2135.41', interest: '52.08', principal: '2083.33', closing: '6250.07', cumulative_interest: '3828.14'}
+- {n: 22, date: '2028-10-01', opening: '6250.07', payment: '2122.39', interest: '39.06', principal: '2083.33', closing: '4166.74', cumulative_interest: '3867.20'}
+- {n: 23, date: '2028-11-01', opening: '4166.74', payment: '2109.37', interest: '26.04', principal: '2083.33', closing: '2083.41', cumulative_interest: '3893.24'}
+- {n: 24, date: '2028-12-01', opening: '2083.41', payment: '2096.43', interest: '13.02', principal: '2083.41', closing: '0.00', cumulative_interest: '3906.26'}

@@ -1391,3 +1391,92 @@ Rules fixed here (binding for FN-01-T03 … T16):
 | 3 | Tabs | Summary · Schedule · Payments · Postings · Documents (Schedule, Payments and Postings are FN-02 / FN-03) |
 | 4 | Terms | The terms as agreed, the disbursement entry, security, financed asset (I-01) |
 | 5 | Accounts and history | Linked accounts and the audit trail of the loan |
+## FN-02 · Payment calculator & amortisation schedule (FN-02-T01)
+
+Phase 2, deliverable FN-02 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, FN-02
+card, §3.1 "Explain every number" and "Preview before commit", §3.5, EXTRA X7). Low-fidelity frames
+for the loan detail's Schedule tab with its summary tiles, the principal-vs-interest chart with its
+table alternative, the rate-change and extra-payment dialogs with their before/after diff, and the
+"what if I pay extra" slider. Same conventions as above (yellow numbered markers, legend under each
+frame, Canadian sample data). Every number in the frames is the real schedule of the reference car
+loan (35,000.00 at 6.99 % for 60 monthly payments from 1 Dec 2026 → 692.88; FN-02-T02 fixture
+`car_loan`). Screens are built from `@numo9/ui` only (FN-02-T15 … T18). The design is original:
+Xero has no loan module.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the FN-02 pull request.
+
+Rules fixed here (binding for FN-02-T15 … T18):
+
+- **Posted lines never move.** Every recalculation dialog says so, shows posted rows unchanged and
+  highlights only the rows that change; saving creates a new schedule version with its reason.
+- **The last payment absorbs the rounding.** Each line is rounded to the cent; the final payment
+  differs by the residual and the row says so ("Last payment adjusted −0.24 for rounding").
+- **Every tile explains itself.** Payment, total interest, interest this year (calendar and fiscal)
+  and payoff date carry `ⓘ Explain` with the formula and inputs (§3.1 rule 4).
+- **Charts are never the only way.** The chart has a Chart/Table switch and a table with the same
+  numbers (`role="table"`); interest is hatched as well as coloured.
+- **Preview is free, saving is explicit.** The slider and the dialogs calculate as you type; only
+  "Save version" / "Make it a plan" change anything, and the server confirms the numbers.
+
+### FN-02.1 Schedule tab and summary tiles
+
+![Schedule tab](wireframes/fn02-98-schedule-tab.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Summary tiles | Payment (frequency, count, last payment), total interest (and total cost), interest this year (calendar and fiscal year to date), payoff date (and interest remaining) — FN-02-T09 values |
+| 2 | Version | Active schedule version with its reason and date; the menu lists earlier versions and opens their diff (FN-02-T12) |
+| 3 | Actions | Change rate, Extra payment, Payment holiday (dialogs FN-02-T17); Export PDF / XLSX (FN-02-T19) |
+| 4 | Table | #, date, opening, payment, interest, principal, closing, cumulative interest, status; sticky header; virtualised (360 rows scroll smoothly); numbers right-aligned in tabular figures |
+| 5 | Status chips | Posted (links to its journal entry) or Scheduled; posted rows are read-only |
+| 6 | Final line | Payment adjusted by the rounding residual so the closing balance is exactly 0.00 |
+
+### FN-02.2 Principal vs interest chart
+
+![Principal vs interest chart](wireframes/fn02-99-principal-interest-chart.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Chart / Table switch | Segmented control; the choice is remembered per person |
+| 2 | Stacked area | Principal (solid) and interest (hatched) per payment; y axis in dollars, x axis payment dates |
+| 3 | Legend | Pattern and label, never colour alone |
+| 4 | Tooltip | Payment number and date, interest, principal, balance after; keyboard: arrow keys move between payments |
+| 5 | Table alternative | Interest and principal by year (and by payment when expanded), same data as the chart (FN-02-T16, axe) |
+
+### FN-02.3 Rate-change dialog with diff
+
+![Rate change dialog](wireframes/fn02-100-rate-change-dialog.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Change | New annual rate (accepts "7.49", "7.49 %" or "0.0749"), effective date, reason (required, kept in the version history) |
+| 2 | Then | Recalculate the payment and keep the payoff date (default), or keep the payment and move the payoff date |
+| 3 | Diff | Before/after payment and interest per row; changed rows highlighted with a bar (not colour alone); posted rows shown unchanged; long runs collapsed |
+| 4 | Totals delta | Payment, total interest and payoff date before → after with the difference |
+| 5 | Save | Creates schedule version 2 (FN-02-T10); Cancel keeps nothing |
+
+### FN-02.4 Extra-payment dialog with diff
+
+![Extra payment dialog](wireframes/fn02-101-extra-payment-dialog.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Kind | One-time (lump sum) or every payment (recurring extra) |
+| 2 | Amount and timing | Amount, the payment it goes with, and whether the payment or the end date stays; an amount above the balance owing is capped and pays the loan off |
+| 3 | Diff | Changed rows highlighted; rows no longer needed are listed as removed |
+| 4 | Effect | Interest saved, new payoff date, payments left |
+| 5 | Save | New schedule version; the bank line is matched to the split when it arrives (FN-03) |
+
+### FN-02.5 What-if slider and its states
+
+![What-if slider](wireframes/fn02-102-what-if-slider.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Card | On the loan's Summary tab; nothing is saved while trying amounts |
+| 2 | Slider and amount | Drag or type; arrow keys ±$10, Page Up/Down ±$100; the slider stops at the balance owing |
+| 3 | Results | Interest saved, new payoff date, new monthly outflow — computed in the browser (< 100 ms, FN-02-T13/T18) |
+| 4 | Actions | Reset; "Make it a plan" opens the extra-payment dialog (FN-02.4) pre-filled with the recurring extra, where the server confirms the numbers |
+| 5 | States | Zero, pays off in one go, loan with posted payments (extra starts at the next unposted payment), line of credit (no slider) |

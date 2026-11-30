@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1110   Remaining: 1677   Progress: 39.83%
+TOTAL ATOMIC TASKS: 2787   Completed: 1116   Remaining: 1671   Progress: 40.04%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1455,12 +1455,12 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-03-T15 — Docs: locations guide
 
 [FN-02]
-❌ FN-02-T01 — Wireframes: schedule tab, summary tiles, chart, rate-change and extra-payment dialogs with diff, what-if slider
-❌ FN-02-T02 — Reference fixtures tests/fixtures/finance/loans/*.yaml: 12 loans (car 35,000 / 6.99 % / 60 m → 692.88; equipment quarterly; mortgage semi-annual compounding; 0 %; balloon; interest-only; fixed-principal; semi-monthly; LOC daily; USD loan; rate change; early repayment) with expected lines from two independent calculators
-❌ FN-02-T03 — LoanScheduleVersion (loan, version, reason, created_by, created_at, active) and LoanScheduleLine (version, n, date, opening, payment, interest, principal, closing, cumulative_interest, status, posted_journal FK) partitioned by org
-❌ FN-02-T04 — Periodic-rate converter (nominal j, compounding m, payments p → effective periodic rate) Decimal, 28 digits
-❌ FN-02-T05 — Payment-date generator (rrule by frequency, month-end handling, semi-monthly, business-day roll setting)
-❌ FN-02-T06 — Blended (annuity) generator with cent rounding and final-payment residual adjustment
+✅ FN-02-T01 — Wireframes: schedule tab, summary tiles, chart, rate-change and extra-payment dialogs with diff, what-if slider
+✅ FN-02-T02 — Reference fixtures tests/fixtures/finance/loans/*.yaml: 12 loans (car 35,000 / 6.99 % / 60 m → 692.88; equipment quarterly; mortgage semi-annual compounding; 0 %; balloon; interest-only; fixed-principal; semi-monthly; LOC daily; USD loan; rate change; early repayment) with expected lines from two independent calculators
+✅ FN-02-T03 — LoanScheduleVersion (loan, version, reason, created_by, created_at, active) and LoanScheduleLine (version, n, date, opening, payment, interest, principal, closing, cumulative_interest, status, posted_journal FK) partitioned by org
+✅ FN-02-T04 — Periodic-rate converter (nominal j, compounding m, payments p → effective periodic rate) Decimal, 28 digits
+✅ FN-02-T05 — Payment-date generator (rrule by frequency, month-end handling, semi-monthly, business-day roll setting)
+✅ FN-02-T06 — Blended (annuity) generator with cent rounding and final-payment residual adjustment
 ❌ FN-02-T07 — Fixed-principal, interest-only and balloon generators
 ❌ FN-02-T08 — Daily-basis / LOC interest calculator (actual/365 on daily balances from draws/repayments)
 ❌ FN-02-T09 — Summary service (payment, count, total interest, total cost, payoff date, YTD interest calendar and fiscal, remaining interest)
