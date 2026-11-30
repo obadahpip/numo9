@@ -412,6 +412,7 @@ class BookReconciliationReport(ReportDefinition):
     summary as totals."""
 
     id = "book_reconciliation"
+    cacheable = True  # K-07-T13
     slug = "book-reconciliation"
     name = _lazy("Book reconciliation")
     description = _lazy(

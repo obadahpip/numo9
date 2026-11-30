@@ -153,6 +153,7 @@ def net_income(data: PnlData) -> list[Decimal]:
 @register
 class ProfitAndLossReport(ReportDefinition):
     id = "profit_and_loss"
+    cacheable = True  # K-07-T13
     slug = "profit-and-loss"
     name = _lazy("Profit and loss")
     description = _lazy(
@@ -325,6 +326,7 @@ def _ordered_non_current(accounts: list[Any]) -> list[Any]:
 @register
 class BalanceSheetReport(ReportDefinition):
     id = "balance_sheet"
+    cacheable = True  # K-07-T13
     slug = "balance-sheet"
     name = _lazy("Balance sheet")
     description = _lazy("Assets, liabilities and equity on a date, with comparisons.")
@@ -542,6 +544,7 @@ def earnings_at(organisation: Any, dates: list[dt.date], book: str) -> list[Deci
 @register
 class MovementsInEquityReport(ReportDefinition):
     id = "retained_earnings"
+    cacheable = True  # K-07-T13
     slug = "retained-earnings"
     name = _lazy("Statement of retained earnings")
     description = _lazy(

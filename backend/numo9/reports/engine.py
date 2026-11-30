@@ -171,6 +171,8 @@ class ReportDefinition:
     params: ClassVar[tuple[ParamSpec, ...]] = ()
     #: Other words people search the report by (K-01-T18): "TB", "income statement"…
     keywords: ClassVar[tuple[str | Promise, ...]] = ()
+    #: Reads only the ledger and the chart: its runs may be cached by ledger version (K-07-T13).
+    cacheable: ClassVar[bool] = False
 
     def clean_params(self, raw: Mapping[str, Any] | None) -> dict[str, Any]:
         raw = dict(raw or {})

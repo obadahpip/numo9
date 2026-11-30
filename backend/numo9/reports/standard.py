@@ -26,6 +26,7 @@ ZERO = Decimal("0.00")
 @register
 class TrialBalanceReport(ReportDefinition):
     id = "trial_balance"
+    cacheable = True  # K-07-T13
     slug = "trial-balance"
     name = _("Trial balance")
     description = _("Every account's debit or credit balance on a date, in one book.")
