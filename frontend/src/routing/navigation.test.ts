@@ -10,6 +10,7 @@ describe("primary navigation (A-10-T05)", () => {
       "contacts",
       "accounting",
       "banking",
+      "inventory",
       "reports",
       "documents",
       "settings",

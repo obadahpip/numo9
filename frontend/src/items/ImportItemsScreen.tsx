@@ -96,7 +96,7 @@ export function ImportItemsScreen({ org }: Readonly<{ org: string }>) {
       <section className="flex flex-col gap-2 rounded-md border border-border p-4">
         <h2 className="text-lg font-semibold text-fg">{fm(imm.exportTitle)}</h2>
         <p className="text-sm text-fg">{fm(imm.exportBody)}</p>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <a href={exportUrl(org, "csv")} className="text-sm font-semibold underline" download>
             {fm(imm.exportCsv)}
           </a>
@@ -107,10 +107,11 @@ export function ImportItemsScreen({ org }: Readonly<{ org: string }>) {
       </section>
       <section className="flex flex-col gap-3 rounded-md border border-border p-4">
         <h2 className="text-lg font-semibold text-fg">{fm(imm.importTitle)}</h2>
-        <p className="text-sm text-fg-muted">{fm(imm.help)}</p>
+        <p className="text-sm text-fg-muted [overflow-wrap:anywhere]">{fm(imm.help)}</p>
         <label className="flex flex-col gap-1 text-sm font-semibold text-fg">
           {fm(imm.file)}
           <input
+            className="max-w-full"
             type="file"
             accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             onChange={(event) => {
@@ -134,8 +135,8 @@ export function ImportItemsScreen({ org }: Readonly<{ org: string }>) {
             <h3 className="text-base font-semibold text-fg">{fm(imm.mapping)}</h3>
             <ul className="grid gap-2 md:grid-cols-2">
               {answer.headers.map((header) => (
-                <li key={header} className="flex items-center gap-2 text-sm">
-                  <span className="w-40 font-semibold">{header}</span>
+                <li key={header} className="flex flex-wrap items-center gap-2 text-sm">
+                  <span className="w-40 max-w-full font-semibold break-words">{header}</span>
                   <select
                     aria-label={fm(imm.columnFor, { header })}
                     className="min-h-10 flex-1 rounded-md border border-border bg-surface px-2"

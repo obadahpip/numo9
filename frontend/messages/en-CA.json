@@ -5705,6 +5705,7 @@
       "contacts": "Contacts",
       "documents": "Documents",
       "home": "Home",
+      "inventory": "Inventory",
       "locked": "{product} isn't in this organisation's package",
       "lockedUnknown": "Not in this organisation's package",
       "main": "Main",

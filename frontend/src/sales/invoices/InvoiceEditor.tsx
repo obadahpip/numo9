@@ -474,7 +474,7 @@ export function InvoiceEditor({
         items={itemLines.items}
         onItemPick={itemLines.onItemPick}
         itemHints={itemLines.itemHints}
-        defaultHiddenColumns={itemLines.items.length ? ["discount"] : undefined}
+        defaultHiddenColumns={itemLines.items.length ? ["discount"] : ["item", "discount"]}
       />
 
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">

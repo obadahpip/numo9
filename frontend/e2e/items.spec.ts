@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { expectAccessible, mockCsrf } from "./auth-helpers";
-import { REVENUE, mockInvoiceEditor } from "./invoices-fixtures";
+import { CUSTOMER, REVENUE, mockInvoiceEditor } from "./invoices-fixtures";
 
 /**
  * H-01 items screens on a mocked API: the items list (T16 — badges, category tree, type chips,
@@ -169,8 +169,8 @@ test("item editor: a first tracked item with the accounts preview (F1 steps 1–
     r.fulfill({ json: detail() }),
   );
   await page.goto(`/o/${ORG}/inventory/items/new`);
-  await page.getByLabel("Name").fill("Oak dining chair");
-  await page.getByLabel("Code").fill("CH-100");
+  await page.getByLabel("Name", { exact: true }).fill("Oak dining chair");
+  await page.getByLabel("Code", { exact: true }).fill("CH-100");
   await page.getByRole("radio", { name: /Tracked stock/ }).check();
   await expect(page.getByText("1500 Inventory")).toBeVisible();
   await expect(page.getByText("5000 Cost of goods sold")).toBeVisible();
@@ -290,6 +290,9 @@ test("invoice line: picking an item fills description, account and price (T20)",
   );
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`/o/${ORG}/sales/invoices/new`);
+  const form = page.getByRole("form", { name: "New invoice" });
+  await expect(form.getByRole("option", { name: "Maple Leaf Supply Ltd." })).toBeAttached();
+  await form.getByRole("combobox", { name: "Customer" }).selectOption(CUSTOMER);
   const picker = page.getByRole("combobox", { name: "Item, line 1" });
   await picker.fill("CH-100");
   await page.getByRole("option", { name: /CH-100 Oak dining chair/ }).click();
