@@ -1207,3 +1207,82 @@ Rules fixed here (binding for J-01-T02 … T12):
 | 3 | Picker | Type the code or name; only active and on-hold projects are offered |
 | 4 | Required project | An account set to "Require a project" refuses a line without one, naming the line and the account |
 | 5 | Rules | Keyboard as in every grid; split a line to split its cost between projects |
+## H-03 · Locations & stock on hand (H-03-T01)
+
+Phase 2, deliverable H-03 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-03
+card, §3.1, §3.5, §3.6). Low-fidelity frames for the locations tree, the on-hand pivot (items ×
+locations), the stock card of an item and the location switcher used on every stock screen, with
+the insufficient-stock and back-dated messages. Same conventions as above (yellow numbered markers,
+legend under each frame, Canadian sample data). Screens are built from `@numo9/ui` only (H-03-T09
+… T12). The design is original: Xero has no multi-location stock (gap #18), and its item screens
+were not copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the H-03 pull request.
+
+Rules fixed here (binding for H-03-T02 … T15):
+
+- **A tree of locations.** Warehouse → zone → bin (three levels shown); each location has a code
+  (unique in the organisation, case ignored), a name and an optional address. Exactly one location
+  is the default (★) — new documents start there; the first one, "Main", is created when Inventory
+  is turned on.
+- **On hand is never typed.** On hand per item × location is the sum of stock movements up to the
+  "as at" date; the cached level row is updated in the same transaction as each movement.
+  Available = on hand − reserved; on order = approved purchase orders not yet received.
+- **Negative stock is refused** unless back-ordering is on for the item (its own setting, else the
+  organisation's default). The message names the quantity and the location (§3.5).
+- **Archive only at zero stock.** A location holding stock can't be archived; archiving the
+  default asks for the new default first.
+- **Quantities in the base unit** of each item (H-02).
+
+### H-03.1 Locations tree
+
+![Locations tree](wireframes/h03-88-locations-tree.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Search and status chips | Search on code and name; Active / Archived chips with counts |
+| 2 | Actions | "+ Location" (code, name, parent, address) and Import |
+| 3 | Tree | Drag handle to re-parent (H-03-T09); expand/collapse; items in stock and on-hand totals include the locations inside |
+| 4 | Default | ★ marks the one default location; "Make default" moves it in one step |
+| 5 | Row menu | Edit, add a location inside, make default, archive |
+| 6 | Archive guard | A location with stock is refused with its quantity and what to do (transfer or adjust to zero); archiving the default asks for the new default |
+| 7 | Rules | Levels, unique code, one default, zero-stock archive, base unit, audit history |
+
+### H-03.2 On-hand pivot
+
+![On-hand pivot](wireframes/h03-89-on-hand-pivot.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Location switcher | All locations or one location (with what is inside it) — see H-03.4 |
+| 2 | As at | Any past date: the quantities are the movements up to that date |
+| 3 | Chips | Low stock, out of stock, negative (back-ordered) filters with counts |
+| 4 | Columns | One column per location (a parent includes its zones), then total on hand, reserved, available, on order |
+| 5 | Stock chips | Low (at or below the reorder point, H-07), Out (zero), Back-order (below zero) |
+| 6 | Rows | Virtualised list; a quantity opens the stock card for that item and location; Export (CSV, XLSX) of what is shown |
+
+### H-03.3 Stock card
+
+![Stock card](wireframes/h03-90-stock-card.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tiles | On hand, reserved, available, on order in the item's base unit; the item's back-ordering setting and where to change it |
+| 2 | Filters | Location switcher, date range, movement type chips; Export |
+| 3 | Source | Each row links to its document (receipt, invoice, transfer, adjustment) and back |
+| 4 | Running qty | Opening + in − out, row by row — the same values the API returns |
+| 5 | Rules | Order, drill, location scope, base unit, cost columns arriving with H-05, empty state |
+
+### H-03.4 Location switcher and stock messages
+
+![Location switcher](wireframes/h03-91-location-switcher.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Switcher | Same control on every stock screen; remembered per person and organisation; one-location organisations see a label only |
+| 2 | Options | Searchable tree with codes; the default is starred; archived locations are hidden |
+| 3 | Include inside | Whether zones and bins are included in a parent's figures |
+| 4 | Insufficient stock | "Only 6 units of SKU CH-100 are in Montréal Store. Reduce the quantity to 6, choose another location, or turn on back-ordering for this item." with where else the item is |
+| 5 | Back-dated | A back-dated issue is checked at its date and against later movements, with a message naming the date, quantity and location |

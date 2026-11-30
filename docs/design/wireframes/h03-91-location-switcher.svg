@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Locations &amp; stock — location switcher and stock messages">
+<title>Numo9 wireframe — Locations &amp; stock — location switcher and stock messages</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Stock on hand</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Location switcher</text>
+<text x="24" y="166" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Location</text>
+<rect x="24" y="172" width="240" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="36" y="193" font-size="13" fill="#111111" font-weight="400" text-anchor="start">⌂ Main Warehouse</text>
+<text x="250" y="193" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">▾</text>
+<rect x="24" y="210" width="360" height="400" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<rect x="36" y="222" width="336" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="48" y="243" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Find a location…</text>
+<text x="48" y="284" font-size="13" fill="#111111" font-weight="400" text-anchor="start">All locations</text>
+<text x="330" y="284" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end"></text>
+<rect x="32" y="302" width="344" height="30" rx="4" fill="#FFF8D6" stroke="#FFF8D6" stroke-width="1"/>
+<text x="360" y="322" font-size="13" fill="#111111" font-weight="700" text-anchor="end">✓</text>
+<text x="48" y="322" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Main Warehouse</text>
+<text x="330" y="322" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">MAIN ★</text>
+<text x="66" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Zone A — Receiving</text>
+<text x="330" y="360" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">MAIN-A</text>
+<text x="84" y="398" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Bin A-01</text>
+<text x="330" y="398" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">MAIN-A-01</text>
+<text x="66" y="436" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Zone B — Bulk</text>
+<text x="330" y="436" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">MAIN-B</text>
+<text x="48" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Montréal Store</text>
+<text x="330" y="474" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">MTL</text>
+<text x="66" y="512" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Back room</text>
+<text x="330" y="512" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">MTL-BR</text>
+<line x1="36" y1="536" x2="372" y2="536" stroke="#EAECF0" stroke-width="1"/>
+<text x="48" y="558" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Include zones and bins</text>
+<rect x="320" y="544" width="36" height="20" rx="10" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="48" y="590" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Archived locations are hidden here.</text>
+<circle cx="12" cy="160" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="164" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<circle cx="396" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="396" y="304" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="396" cy="554" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="396" y="558" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="420" y="172" width="996" height="210" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="444" y="204" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Behaviour</text>
+<text x="444" y="236" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• The same switcher heads every stock screen (on hand, stock card, adjustments, transfers, counts).</text>
+<text x="444" y="266" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• The choice is remembered per person and organisation; a new document starts at the default location (★).</text>
+<text x="444" y="296" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Keyboard: L opens it, type to filter, ↑↓ to move, Enter to pick, Esc to close. Screen readers hear the full path.</text>
+<text x="444" y="326" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• An organisation with one location sees its name only — no picker, nothing to choose.</text>
+<rect x="420" y="404" width="996" height="206" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="444" y="436" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Issue beyond what is on hand</text>
+<rect x="444" y="452" width="948" height="40" rx="4" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="460" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="760" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Montréal Store ▾</text>
+<text x="1000" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="start">8 ea</text>
+<text x="1200" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$129.00</text>
+<rect x="444" y="500" width="948" height="92" rx="6" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="464" y="528" font-size="13" fill="#B42318" font-weight="700" text-anchor="start">Only 6 units of SKU CH-100 are in Montréal Store.</text>
+<text x="464" y="552" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Reduce the quantity to 6, choose another location, or turn on back-ordering for this item.</text>
+<text x="464" y="576" font-size="13" fill="#3538CD" font-weight="600" text-anchor="start">Main Warehouse has 46.</text>
+<circle cx="1404" cy="520" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="524" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="640" width="1392" height="180" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="672" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Back-dated movements</text>
+<text x="48" y="702" font-size="13" fill="#111111" font-weight="400" text-anchor="start">A back-dated issue is checked at its own date and against every later movement, so it can't leave a later issue short.</text>
+<text x="48" y="730" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Message: “On 3 Nov 2026 only 2 units of SKU CH-100 were in Main Warehouse. Date the issue later, or record the receipt first.”</text>
+<text x="48" y="758" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Items with back-ordering on can go below zero; the pivot shows them with the Back-order chip.</text>
+<circle cx="16" cy="656" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="660" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+</svg>

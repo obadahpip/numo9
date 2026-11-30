@@ -125,6 +125,7 @@ nav:
       - "Early-payment discounts": user-guide/early-payment-discounts.md
       - "Items and price lists": user-guide/items-and-price-lists.md
       - "Units of measure": user-guide/units-of-measure.md
+      - "Locations and stock on hand": user-guide/locations-and-stock-on-hand.md
       - "Currencies and exchange rates": user-guide/currencies-and-exchange-rates.md
       - "Projects and project profitability": user-guide/projects.md
       - "Expense claims": user-guide/expense-claims.md

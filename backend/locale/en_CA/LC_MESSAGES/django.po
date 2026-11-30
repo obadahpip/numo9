@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:28-0500\n"
+"POT-Creation-Date: 2026-11-30 11:29-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -977,6 +977,15 @@ msgid "Item made active again"
 msgstr ""
 
 msgid "Inventory accounts created"
+msgstr ""
+
+msgid "Location archived"
+msgstr ""
+
+msgid "Location made active again"
+msgstr ""
+
+msgid "Made the default location"
 msgstr ""
 
 #, python-format
@@ -5812,6 +5821,145 @@ msgstr ""
 msgid "Column"
 msgstr ""
 
+msgid "This organisation has no default location. Make one of its locations the default."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is archived: restore it before making it the default."
+msgstr ""
+
+#, python-format
+msgid "%(name)s holds the default location and there is no other active location. Add another location and make it the default before archiving %(name)s."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is or holds the default location. Choose the new default location before archiving it."
+msgstr ""
+
+#, python-format
+msgid "Choose an active location outside %(name)s as the new default: %(other)s can't be."
+msgstr ""
+
+msgid "inside location"
+msgstr ""
+
+msgid "street address"
+msgstr ""
+
+msgid "default location"
+msgstr ""
+
+msgid "archived"
+msgstr ""
+
+msgid "depth"
+msgstr ""
+
+msgid "location"
+msgstr ""
+
+msgid "locations"
+msgstr ""
+
+msgid "Use a short code without spaces, e.g. MAIN or MAIN-A-01 (letters, digits, dot, dash or underscore; 32 characters at most)."
+msgstr ""
+
+#, python-format
+msgid "The code %(code)s is already used by the location %(name)s."
+msgstr ""
+
+msgid "Give the location a name."
+msgstr ""
+
+msgid "Choose active or archived."
+msgstr ""
+
+msgid "An archived location can't be the default. Make another location the default first."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is already the default location. Use “Make default” to move the default here."
+msgstr ""
+
+#, python-format
+msgid "%(name)s (%(code)s) holds %(qty)s units of %(count)s items, so it can't be archived yet. Transfer the stock to another location or adjust it to zero, then archive it."
+msgstr ""
+
+#, python-format
+msgid "%(name)s (%(code)s) has stock of %(count)s items, some of it back-ordered (below zero), so it can't be archived yet. Receive, transfer or adjust the stock to zero, then archive it."
+msgstr ""
+
+#, python-format
+msgid "%(inside)s is inside %(name)s and still active: archive the locations inside it first, or archive %(name)s with everything inside it."
+msgstr ""
+
+msgid "Choose a location of this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(name)s can't be inside itself or inside a location within it."
+msgstr ""
+
+#, python-format
+msgid "%(parent)s is archived: choose an active location, or restore it first."
+msgstr ""
+
+#, python-format
+msgid "Locations go %(max)s levels deep at most (warehouse, zone, bin): %(name)s can't go inside %(parent)s."
+msgstr ""
+
+msgid "quantity on hand"
+msgstr ""
+
+msgid "quantity reserved"
+msgstr ""
+
+msgid "quantity on order"
+msgstr ""
+
+msgid "stock level"
+msgstr ""
+
+msgid "stock levels"
+msgstr ""
+
+msgid "Choose an item of this organisation."
+msgstr ""
+
+#, python-format
+msgid "SKU %(sku)s"
+msgstr ""
+
+#, python-format
+msgid "On %(date)s only %(qty)s units of %(item)s are in %(location)s, so an issue of %(requested)s dated %(as_of)s would leave it short. Date the issue later, reduce the quantity to %(qty)s, or record the receipt first."
+msgstr ""
+
+#, python-format
+msgid "Only %(qty)s units of %(item)s are in %(location)s. Reduce the quantity to %(qty)s, choose another location, or turn on back-ordering for this item."
+msgstr ""
+
+#, python-format
+msgid "No units of %(item)s are in %(location)s. Choose another location, or turn on back-ordering for this item."
+msgstr ""
+
+msgid "Enter a quantity as a number."
+msgstr ""
+
+#, python-format
+msgid "Use at most %(places)s decimals for a stock quantity."
+msgstr ""
+
+#, python-format
+msgid "%(item)s isn't tracked stock: services and untracked items never change stock."
+msgstr ""
+
+#, python-format
+msgid "%(location)s is archived: choose an active location, or restore it first."
+msgstr ""
+
+msgid "A stock change belongs to one organisation."
+msgstr ""
+
 msgid "Use true or false."
 msgstr ""
 
@@ -5996,9 +6144,6 @@ msgstr ""
 msgid "path"
 msgstr ""
 
-msgid "depth"
-msgstr ""
-
 msgid "item category"
 msgstr ""
 
@@ -6076,9 +6221,6 @@ msgstr ""
 msgid "track inventory"
 msgstr ""
 
-msgid "archived"
-msgstr ""
-
 msgid "image"
 msgstr ""
 
@@ -6095,6 +6237,12 @@ msgid "sales unit"
 msgstr ""
 
 msgid "quantity precision"
+msgstr ""
+
+msgid "allow back-orders"
+msgstr ""
+
+msgid "Issue this item beyond what is on hand (stock goes below zero until it is received). Empty: the organisation's default."
 msgstr ""
 
 msgid "items"
@@ -6166,9 +6314,6 @@ msgid "item supplier"
 msgstr ""
 
 msgid "item suppliers"
-msgstr ""
-
-msgid "Choose an item of this organisation."
 msgstr ""
 
 #, python-format
@@ -8446,6 +8591,12 @@ msgid "match: price tolerance (%)"
 msgstr ""
 
 msgid "How far a bill's unit price may be from the purchase order's and still be within tolerance (amber), as a percentage (E-01-T07). Empty: the over-receipt tolerance."
+msgstr ""
+
+msgid "allow back-orders by default"
+msgstr ""
+
+msgid "Whether a tracked item may be issued beyond what is on hand (stock goes below zero until it is received) when the item has no setting of its own (H-03-T04)."
 msgstr ""
 
 msgid "sales: default due date"

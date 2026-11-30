@@ -56,7 +56,7 @@ def test_sku_unique_per_organisation_case_ignored() -> None:
 
 @pytest.mark.skip(reason="skip-until H-04-T14: stock movements arrive with H-04")
 def test_services_never_affect_stock() -> None:  # pragma: no cover - enabled by H-04-T14
-    from numo9.inventory.models import StockMovement  # type: ignore[import-not-found]
+    from numo9.inventory.models import StockMovement  # type: ignore[attr-defined]
 
     org = Organisation.objects.create(name="Maple & Pine Supply Co.")
     service = make(org, "SV-1", type="service")

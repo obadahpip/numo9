@@ -1,0 +1,553 @@
+"""Stock locations and levels (H-03).
+
+``Location`` (H-03-T02) — where an organisation keeps stock: a tree of at most
+``LOCATION_MAX_DEPTH`` levels (warehouse → zone → bin). Each location has a ``code`` (unique in
+the organisation with case ignored, archived ones included: movements keep naming them), a
+``name``, an optional address and a status (active / archived, ``archived_at`` kept in step —
+database check). **Exactly one live location is the default** (``is_default``, partial unique
+index on the organisation): new documents start there. The first one, "Main", is created when the
+organisation is first entitled to Inventory (``numo9.inventory.locations``). A location can't be
+inside itself, inside another organisation's location or inside an archived one.
+
+``StockLevel`` (H-03-T03) — the cached quantities of one item at one location: on hand, reserved
+(confirmed sales orders / quotes when reservation is on) and on order (approved purchase orders
+not yet received), in the item's **base unit** (H-02). One row per item × location (unique). On
+hand is never typed: it is the sum of the item's stock movements there (H-04) and is changed only
+by ``numo9.inventory.stock.StockLevelService`` in the movement's transaction, under a row lock.
+Quantities are ``Decimal(QTY_DIGITS, QTY_PLACES)``: six decimals cover an item's quantity
+precision (up to 4 on document lines) after a unit conversion (factors have 6 decimals).
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any, ClassVar
+
+from django.core.exceptions import ValidationError
+from django.db import models
+from django.db.models.functions import Lower
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+
+from numo9.audit.mixins import AuditedModel
+from numo9.tenancy.models import OrgOwnedModel
+
+#: Deepest level of the location tree: warehouse (1) → zone (2) → bin (3).
+LOCATION_MAX_DEPTH = 3
+#: Stock quantities: Decimal(24, 6) in the item's base unit (H-03-T03; H-04 movements reuse it).
+QTY_DIGITS = 24
+QTY_PLACES = 6
+#: What a location code may hold: a letter or digit, then letters, digits, ".", "_" or "-".
+LOCATION_CODE_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$"
+
+
+class InventoryError(ValidationError):
+    """A refused stock change: ``{field: [error]}`` or a single message, each with a stable code
+    (``inventory.…``). ``status_code`` is the HTTP status the API answers with."""
+
+    status_code = 400
+
+    @classmethod
+    def on(cls, field: str, message: Any, code: str) -> InventoryError:
+        return cls({field: ValidationError(message, code=code)})
+
+    def as_response(self) -> Any:
+        """The API answer: ``{"code", "detail"}`` (plus ``field`` for a field error) with
+        ``status_code`` — the shape of the other 409 answers (e.g. the item type lock)."""
+        from rest_framework.response import Response
+
+        if hasattr(self, "error_dict"):
+            field, errors = next(iter(self.error_dict.items()))
+            first = errors[0]
+            body = {"code": first.code, "detail": str(first.messages[0]), "field": field}
+        else:
+            first = self.error_list[0]
+            body = {"code": first.code, "detail": str(first.messages[0])}
+        return Response(body, status=self.status_code)
+
+
+class LocationHasStock(InventoryError):
+    """Archiving a location that still holds stock (H-03-T07)."""
+
+    status_code = 409
+
+
+class DefaultLocationNeeded(InventoryError):
+    """Archiving the default location without naming the new default (H-03-T07)."""
+
+    status_code = 409
+
+
+class LocationStatus(models.TextChoices):
+    ACTIVE = "active", _("Active")
+    ARCHIVED = "archived", _("Archived")
+
+
+class Location(AuditedModel, OrgOwnedModel):
+    """A place where stock is kept (H-03-T02); see the module docstring.
+
+    - ``parent`` — the location it is inside (empty for a warehouse or store);
+    - ``code`` / ``name`` — short code (``MAIN-A-01``) and display name ("Bin A-01");
+    - ``address_*`` — optional street address (a warehouse's, usually);
+    - ``is_default`` — the one default location of the organisation (always active);
+    - ``status`` / ``archived_at`` — archived locations are hidden from pickers and hold no stock
+      (H-03-T07);
+    - ``depth`` — 1 for a top-level location, derived from ``parent``.
+    """
+
+    parent = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="children",
+        verbose_name=_("inside location"),
+    )
+    code = models.CharField(_("code"), max_length=32)
+    name = models.CharField(_("name"), max_length=120)
+    address_line1 = models.CharField(_("street address"), max_length=200, blank=True)
+    address_line2 = models.CharField(_("address line 2"), max_length=200, blank=True)
+    city = models.CharField(_("city"), max_length=100, blank=True)
+    province = models.CharField(
+        _("province or territory"),
+        max_length=50,
+        blank=True,
+        help_text=_("Two-letter code (ON, QC…) for a Canadian address."),
+    )
+    postal_code = models.CharField(_("postal code"), max_length=16, blank=True)
+    country = models.CharField(
+        _("country"),
+        max_length=2,
+        default="CA",
+        help_text=_("ISO 3166-1 two-letter code; CA for Canada."),
+    )
+    is_default = models.BooleanField(_("default location"), default=False)
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=LocationStatus.choices,
+        default=LocationStatus.ACTIVE,
+        db_default=LocationStatus.ACTIVE,
+    )
+    archived_at = models.DateTimeField(_("archived"), null=True, blank=True)
+    depth = models.PositiveSmallIntegerField(_("depth"), default=1, editable=False)
+
+    #: Derived from ``parent`` and ``status``: those changes are the history lines.
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"depth", "archived_at"})
+
+    class Meta:
+        ordering = ("depth", "code")
+        verbose_name = _("location")
+        verbose_name_plural = _("locations")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("code"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="inventory_location_code_unique",
+            ),
+            # Exactly one default per organisation: at most one here, at least one kept by the
+            # seed, ``make_default`` and the archive guard (H-03-T07).
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(is_default=True, deleted_at__isnull=True),
+                name="inventory_location_one_default",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(code__regex=LOCATION_CODE_PATTERN),
+                name="inventory_location_code_format",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(name=""), name="inventory_location_name_not_blank"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=LocationStatus.values),
+                name="inventory_location_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status=LocationStatus.ACTIVE, archived_at__isnull=True)
+                | models.Q(status=LocationStatus.ARCHIVED, archived_at__isnull=False),
+                name="inventory_location_status_archived_at",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(is_default=False) | models.Q(status=LocationStatus.ACTIVE),
+                name="inventory_location_default_active",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(depth__gte=1, depth__lte=LOCATION_MAX_DEPTH),
+                name="inventory_location_max_depth",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(parent=models.F("pk")), name="inventory_location_not_own_parent"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "parent"), name="inventory_location_parent_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.code} {self.name}"
+
+    def audit_label(self) -> str:
+        return str(self)
+
+    def audit_action(self, verb: str) -> str:
+        """Archiving, reactivating and becoming the default read as their own actions in the
+        audit log (H-03-T14)."""
+        return super().audit_action(getattr(self, "_audit_verb", None) or verb)
+
+    def _audit_write(
+        self, adding: bool, before: dict[str, Any] | None, after: dict[str, Any]
+    ) -> None:
+        verb = None
+        if not adding and before is not None:
+            if before.get("status") != after.get("status"):
+                verb = (
+                    "archived" if after.get("status") == LocationStatus.ARCHIVED else "reactivated"
+                )
+            elif not before.get("is_default") and after.get("is_default"):
+                verb = "made_default"
+        self._audit_verb = verb
+        try:
+            super()._audit_write(adding, before, after)
+        finally:
+            self._audit_verb = None
+
+    @property
+    def is_archived(self) -> bool:
+        return self.status == LocationStatus.ARCHIVED
+
+    # ---- tree --------------------------------------------------------------------------------
+
+    def ancestors(self) -> list[Location]:
+        """The locations this one is inside, nearest first."""
+        chain: list[Location] = []
+        node = self.parent if self.parent_id is not None else None
+        while node is not None and len(chain) <= LOCATION_MAX_DEPTH:
+            chain.append(node)
+            node = node.parent if node.parent_id is not None else None
+        return chain
+
+    def descendant_ids(self) -> list[int]:
+        """Primary keys of the live locations inside this one, at any level."""
+        found: list[int] = []
+        frontier = [self.pk]
+        while frontier:
+            frontier = list(
+                Location._base_manager.filter(
+                    organisation_id=self.organisation_id,
+                    parent_id__in=frontier,
+                    deleted_at__isnull=True,
+                ).values_list("pk", flat=True)
+            )
+            found.extend(frontier)
+        return found
+
+    def subtree_height(self) -> int:
+        """Levels in this location's subtree: 1 without children, 2 with children only…"""
+        height, frontier = 1, [self.pk]
+        while True:
+            frontier = list(
+                Location._base_manager.filter(
+                    parent_id__in=frontier, deleted_at__isnull=True
+                ).values_list("pk", flat=True)
+            )
+            if not frontier:
+                return height
+            height += 1
+
+    def path_label(self) -> str:
+        """ "Main Warehouse › Zone A › Bin A-01"."""
+        return " › ".join([*(a.name for a in reversed(self.ancestors())), self.name])
+
+    # ---- validation and save -----------------------------------------------------------------
+
+    def normalise(self) -> None:
+        self.code = (self.code or "").strip()
+        self.name = " ".join((self.name or "").split())
+        self.province = (self.province or "").strip().upper()
+        self.country = (self.country or "CA").strip().upper()
+        self.postal_code = " ".join((self.postal_code or "").upper().split())
+        if self.status == LocationStatus.ARCHIVED and self.archived_at is None:
+            self.archived_at = timezone.now()
+        elif self.status == LocationStatus.ACTIVE:
+            self.archived_at = None
+        parent = self.parent if self.parent_id is not None else None
+        self.depth = parent.depth + 1 if parent is not None else 1
+
+    def clean(self) -> None:
+        import re
+
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if not re.match(LOCATION_CODE_PATTERN, self.code):
+            refuse(
+                "code",
+                _(
+                    "Use a short code without spaces, e.g. MAIN or MAIN-A-01 (letters, digits, "
+                    "dot, dash or underscore; 32 characters at most)."
+                ),
+                "inventory.location.code",
+            )
+        else:
+            taken = (
+                Location._base_manager.filter(
+                    organisation_id=self.organisation_id,
+                    code__iexact=self.code,
+                    deleted_at__isnull=True,
+                )
+                .exclude(pk=self.pk)
+                .first()
+            )
+            if taken is not None:
+                refuse(
+                    "code",
+                    _("The code %(code)s is already used by the location %(name)s.")
+                    % {"code": self.code, "name": taken.name},
+                    "inventory.location.code_taken",
+                )
+        if not self.name:
+            refuse("name", _("Give the location a name."), "inventory.location.name_required")
+        if self.status not in LocationStatus.values:
+            refuse("status", _("Choose active or archived."), "inventory.location.status")
+        self._clean_parent(refuse)
+        if self.is_archived and self.pk is not None and self._archiving():
+            self._clean_archive()
+        if self.is_default:
+            if self.status != LocationStatus.ACTIVE:
+                refuse(
+                    "is_default",
+                    _(
+                        "An archived location can't be the default. Make another location the "
+                        "default first."
+                    ),
+                    "inventory.location.default_archived",
+                )
+            other = (
+                Location._base_manager.filter(
+                    organisation_id=self.organisation_id,
+                    is_default=True,
+                    deleted_at__isnull=True,
+                )
+                .exclude(pk=self.pk)
+                .first()
+            )
+            if other is not None:
+                refuse(
+                    "is_default",
+                    _(
+                        "%(name)s is already the default location. Use “Make default” to move "
+                        "the default here."
+                    )
+                    % {"name": other.name},
+                    "inventory.location.default_taken",
+                )
+        if errors:
+            raise InventoryError(errors)
+
+    def _archiving(self) -> bool:
+        before = Location._base_manager.filter(pk=self.pk).values_list("status", flat=True).first()
+        return before == LocationStatus.ACTIVE
+
+    def _clean_archive(self) -> None:
+        """H-03-T07: an archived location holds no stock and has no active location inside.
+        ``numo9.inventory.locations.archive_location`` archives a subtree bottom-up and moves the
+        default first."""
+        holding = StockLevel._base_manager.filter(location_id=self.pk).exclude(qty_on_hand=0)
+        quantities = list(holding.values_list("qty_on_hand", flat=True))
+        if quantities:
+            from .stock import format_qty
+
+            params = {"name": self.name, "code": self.code, "count": len(quantities)}
+            if all(q > 0 for q in quantities):
+                message = _(
+                    "%(name)s (%(code)s) holds %(qty)s units of %(count)s items, so it can't be "
+                    "archived yet. Transfer the stock to another location or adjust it to zero, "
+                    "then archive it."
+                ) % {**params, "qty": format_qty(sum(quantities, Decimal(0)))}
+            else:
+                message = (
+                    _(
+                        "%(name)s (%(code)s) has stock of %(count)s items, some of it "
+                        "back-ordered (below zero), so it can't be archived yet. Receive, "
+                        "transfer or adjust the stock to zero, then archive it."
+                    )
+                    % params
+                )
+            raise LocationHasStock(message, code="inventory.location.has_stock")
+        inside = (
+            Location._base_manager.filter(
+                parent_id=self.pk, status=LocationStatus.ACTIVE, deleted_at__isnull=True
+            )
+            .order_by("code")
+            .first()
+        )
+        if inside is not None:
+            raise InventoryError.on(
+                "status",
+                _(
+                    "%(inside)s is inside %(name)s and still active: archive the locations "
+                    "inside it first, or archive %(name)s with everything inside it."
+                )
+                % {"inside": inside.name, "name": self.name},
+                "inventory.location.active_inside",
+            )
+
+    def _clean_parent(self, refuse: Any) -> None:
+        parent = self.parent if self.parent_id is not None else None
+        if parent is None:
+            return
+        if parent.organisation_id != self.organisation_id or parent.deleted_at is not None:
+            refuse(
+                "parent", _("Choose a location of this organisation."), "inventory.location.parent"
+            )
+            return
+        if self.pk is not None and (
+            parent.pk == self.pk or any(a.pk == self.pk for a in parent.ancestors())
+        ):
+            refuse(
+                "parent",
+                _("%(name)s can't be inside itself or inside a location within it.")
+                % {"name": self.name},
+                "inventory.location.into_itself",
+            )
+            return
+        if parent.is_archived and not self.is_archived:
+            refuse(
+                "parent",
+                _("%(parent)s is archived: choose an active location, or restore it first.")
+                % {"parent": parent.name},
+                "inventory.location.parent_archived",
+            )
+        height = self.subtree_height() if self.pk is not None else 1
+        if parent.depth + height > LOCATION_MAX_DEPTH:
+            refuse(
+                "parent",
+                _(
+                    "Locations go %(max)s levels deep at most (warehouse, zone, bin): %(name)s "
+                    "can't go inside %(parent)s."
+                )
+                % {"max": LOCATION_MAX_DEPTH, "name": self.name, "parent": parent.name},
+                "inventory.location.too_deep",
+            )
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        from django.db import transaction
+
+        self.normalise()
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None:
+            kwargs["update_fields"] = list({*update_fields, "depth", "archived_at"})
+        if update_fields is None or set(update_fields) - {"updated_at", "deleted_at"}:
+            self.clean()
+        moved = self.pk is not None and self._parent_changed()
+        with transaction.atomic():
+            super().save(*args, **kwargs)
+            if moved:
+                self._redepth_children()
+
+    def _parent_changed(self) -> bool:
+        before = (
+            Location._base_manager.filter(pk=self.pk).values_list("parent_id", flat=True).first()
+        )
+        return before != self.parent_id
+
+    def _redepth_children(self) -> None:
+        """A moved location carries its subtree: the levels inside follow its new depth."""
+        frontier, depth = [self.pk], self.depth
+        while frontier:
+            depth += 1
+            children = Location._base_manager.filter(parent_id__in=frontier)
+            children.update(depth=depth)
+            frontier = list(children.values_list("pk", flat=True))
+
+
+class StockLevel(OrgOwnedModel):
+    """The cached quantities of an item at a location (H-03-T03); see the module docstring.
+
+    Not audited row by row: every change of ``qty_on_hand`` comes from a stock movement, and the
+    movement is the record (H-04). ``updated_at`` is the time of the last change.
+    """
+
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="stock_levels", verbose_name=_("item")
+    )
+    location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="stock_levels", verbose_name=_("location")
+    )
+    qty_on_hand = models.DecimalField(
+        _("quantity on hand"),
+        max_digits=QTY_DIGITS,
+        decimal_places=QTY_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    qty_reserved = models.DecimalField(
+        _("quantity reserved"),
+        max_digits=QTY_DIGITS,
+        decimal_places=QTY_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    qty_on_order = models.DecimalField(
+        _("quantity on order"),
+        max_digits=QTY_DIGITS,
+        decimal_places=QTY_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+
+    class Meta:
+        ordering = ("item_id", "location_id")
+        verbose_name = _("stock level")
+        verbose_name_plural = _("stock levels")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("item", "location"), name="inventory_stocklevel_item_location"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(qty_reserved__gte=0),
+                name="inventory_stocklevel_reserved_not_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(qty_on_order__gte=0),
+                name="inventory_stocklevel_on_order_not_negative",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # The on-hand pivot and the archive guard read a location's rows.
+            models.Index(fields=("organisation", "location"), name="inventory_stock_loc_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.item_id} @ {self.location_id}: {self.qty_on_hand}"
+
+    @property
+    def qty_available(self) -> Decimal:
+        """On hand − reserved (can be negative with back-ordering)."""
+        return Decimal(self.qty_on_hand) - Decimal(self.qty_reserved)
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+        item = self.item if self.item_id is not None else None
+        if item is not None and item.organisation_id != self.organisation_id:
+            errors["item"] = [
+                ValidationError(_("Choose an item of this organisation."), "inventory.stock.item")
+            ]
+        location = self.location if self.location_id is not None else None
+        if location is not None and location.organisation_id != self.organisation_id:
+            errors["location"] = [
+                ValidationError(
+                    _("Choose a location of this organisation."), "inventory.stock.location"
+                )
+            ]
+        if errors:
+            raise InventoryError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)

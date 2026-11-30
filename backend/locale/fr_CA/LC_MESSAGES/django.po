@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:28-0500\n"
+"POT-Creation-Date: 2026-11-30 11:29-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -987,6 +987,15 @@ msgstr "Article réactivé"
 
 msgid "Inventory accounts created"
 msgstr "Comptes de stock créés"
+
+msgid "Location archived"
+msgstr "Emplacement archivé"
+
+msgid "Location made active again"
+msgstr "Emplacement réactivé"
+
+msgid "Made the default location"
+msgstr "Défini comme emplacement par défaut"
 
 #, python-format
 msgid "%(start)s to %(end)s · times in %(zone)s"
@@ -6095,6 +6104,147 @@ msgstr ""
 msgid "Column"
 msgstr "colonnes"
 
+msgid "This organisation has no default location. Make one of its locations the default."
+msgstr "Cette organisation n’a pas d’emplacement par défaut. Faites de l’un de ses emplacements l’emplacement par défaut."
+
+#, python-format
+msgid "%(name)s is archived: restore it before making it the default."
+msgstr "%(name)s est archivé : restaurez-le avant d’en faire l’emplacement par défaut."
+
+#, python-format
+msgid "%(name)s holds the default location and there is no other active location. Add another location and make it the default before archiving %(name)s."
+msgstr "%(name)s contient l’emplacement par défaut et il n’y a aucun autre emplacement actif. Ajoutez un autre emplacement et faites-en l’emplacement par défaut avant d’archiver %(name)s."
+
+#, python-format
+msgid "%(name)s is or holds the default location. Choose the new default location before archiving it."
+msgstr "%(name)s est ou contient l’emplacement par défaut. Choisissez le nouvel emplacement par défaut avant de l’archiver."
+
+#, python-format
+msgid "Choose an active location outside %(name)s as the new default: %(other)s can't be."
+msgstr "Choisissez comme nouvel emplacement par défaut un emplacement actif hors de %(name)s : %(other)s ne peut pas l’être."
+
+msgid "inside location"
+msgstr "dans l’emplacement"
+
+msgid "street address"
+msgstr "adresse municipale"
+
+msgid "default location"
+msgstr "emplacement par défaut"
+
+msgid "archived"
+msgstr "archivé"
+
+msgid "depth"
+msgstr ""
+
+msgid "location"
+msgstr "emplacement"
+
+msgid "locations"
+msgstr "emplacements"
+
+msgid "Use a short code without spaces, e.g. MAIN or MAIN-A-01 (letters, digits, dot, dash or underscore; 32 characters at most)."
+msgstr "Utilisez un code court sans espaces, par exemple MAIN ou MAIN-A-01 (lettres, chiffres, point, tiret ou trait de soulignement; 32 caractères au plus)."
+
+#, python-format
+msgid "The code %(code)s is already used by the location %(name)s."
+msgstr "Le code %(code)s est déjà utilisé par l’emplacement %(name)s."
+
+msgid "Give the location a name."
+msgstr "Donnez un nom à l’emplacement."
+
+msgid "Choose active or archived."
+msgstr "Choisissez actif ou archivé."
+
+msgid "An archived location can't be the default. Make another location the default first."
+msgstr "Un emplacement archivé ne peut pas être l’emplacement par défaut. Faites d’abord d’un autre emplacement l’emplacement par défaut."
+
+#, python-format
+msgid "%(name)s is already the default location. Use “Make default” to move the default here."
+msgstr "%(name)s est déjà l’emplacement par défaut. Utilisez « Définir par défaut » pour déplacer l’emplacement par défaut ici."
+
+#, python-format
+msgid "%(name)s (%(code)s) holds %(qty)s units of %(count)s items, so it can't be archived yet. Transfer the stock to another location or adjust it to zero, then archive it."
+msgstr "%(name)s (%(code)s) contient %(qty)s unités de %(count)s articles et ne peut donc pas encore être archivé. Transférez le stock vers un autre emplacement ou ajustez-le à zéro, puis archivez-le."
+
+#, python-format
+msgid "%(name)s (%(code)s) has stock of %(count)s items, some of it back-ordered (below zero), so it can't be archived yet. Receive, transfer or adjust the stock to zero, then archive it."
+msgstr "%(name)s (%(code)s) a du stock de %(count)s articles, dont une partie en commande en souffrance (sous zéro), et ne peut donc pas encore être archivé. Recevez, transférez ou ajustez le stock à zéro, puis archivez-le."
+
+#, python-format
+msgid "%(inside)s is inside %(name)s and still active: archive the locations inside it first, or archive %(name)s with everything inside it."
+msgstr "%(inside)s se trouve dans %(name)s et est encore actif : archivez d’abord les emplacements qu’il contient, ou archivez %(name)s avec tout ce qu’il contient."
+
+msgid "Choose a location of this organisation."
+msgstr "Choisissez un emplacement de cette organisation."
+
+#, python-format
+msgid "%(name)s can't be inside itself or inside a location within it."
+msgstr "%(name)s ne peut pas se trouver dans lui-même ni dans un emplacement qu’il contient."
+
+#, python-format
+msgid "%(parent)s is archived: choose an active location, or restore it first."
+msgstr "%(parent)s est archivé : choisissez un emplacement actif, ou restaurez-le d’abord."
+
+#, python-format
+msgid "Locations go %(max)s levels deep at most (warehouse, zone, bin): %(name)s can't go inside %(parent)s."
+msgstr "Les emplacements comptent %(max)s niveaux au plus (entrepôt, zone, casier) : %(name)s ne peut pas aller dans %(parent)s."
+
+msgid "quantity on hand"
+msgstr "quantité en stock"
+
+msgid "quantity reserved"
+msgstr "quantité réservée"
+
+msgid "quantity on order"
+msgstr "quantité en commande"
+
+msgid "stock level"
+msgstr "niveau de stock"
+
+msgid "stock levels"
+msgstr "niveaux de stock"
+
+#, fuzzy
+#| msgid "Choose a role used in this organisation."
+msgid "Choose an item of this organisation."
+msgstr "Choisissez un rôle utilisé dans cette organisation."
+
+#, python-format
+msgid "SKU %(sku)s"
+msgstr "SKU %(sku)s"
+
+#, python-format
+msgid "On %(date)s only %(qty)s units of %(item)s are in %(location)s, so an issue of %(requested)s dated %(as_of)s would leave it short. Date the issue later, reduce the quantity to %(qty)s, or record the receipt first."
+msgstr "Le %(date)s, seulement %(qty)s unités de %(item)s sont dans %(location)s; une sortie de %(requested)s datée du %(as_of)s laisserait donc le stock insuffisant. Datez la sortie plus tard, réduisez la quantité à %(qty)s ou enregistrez d’abord la réception."
+
+#, python-format
+msgid "Only %(qty)s units of %(item)s are in %(location)s. Reduce the quantity to %(qty)s, choose another location, or turn on back-ordering for this item."
+msgstr "Seulement %(qty)s unités de %(item)s sont dans %(location)s. Réduisez la quantité à %(qty)s, choisissez un autre emplacement ou activez les commandes en souffrance pour cet article."
+
+#, python-format
+msgid "No units of %(item)s are in %(location)s. Choose another location, or turn on back-ordering for this item."
+msgstr "Aucune unité de %(item)s n’est dans %(location)s. Choisissez un autre emplacement ou activez les commandes en souffrance pour cet article."
+
+msgid "Enter a quantity as a number."
+msgstr "Saisissez une quantité sous forme de nombre."
+
+#, python-format
+msgid "Use at most %(places)s decimals for a stock quantity."
+msgstr "Utilisez au plus %(places)s décimales pour une quantité en stock."
+
+#, python-format
+msgid "%(item)s isn't tracked stock: services and untracked items never change stock."
+msgstr "%(item)s n’est pas un article stocké : les services et les articles non suivis ne modifient jamais le stock."
+
+#, python-format
+msgid "%(location)s is archived: choose an active location, or restore it first."
+msgstr "%(location)s est archivé : choisissez un emplacement actif, ou restaurez-le d’abord."
+
+msgid "A stock change belongs to one organisation."
+msgstr "Une modification de stock appartient à une seule organisation."
+
 #, fuzzy
 #| msgid "Use sales or purchase."
 msgid "Use true or false."
@@ -6308,9 +6458,6 @@ msgstr "date de paiement"
 msgid "path"
 msgstr ""
 
-msgid "depth"
-msgstr ""
-
 msgid "item category"
 msgstr ""
 
@@ -6407,9 +6554,6 @@ msgstr "bons de commande"
 msgid "track inventory"
 msgstr "suivre l’inventaire"
 
-msgid "archived"
-msgstr "archivé"
-
 msgid "image"
 msgstr ""
 
@@ -6427,6 +6571,12 @@ msgstr "unité de vente"
 
 msgid "quantity precision"
 msgstr "précision des quantités"
+
+msgid "allow back-orders"
+msgstr "permettre les commandes en souffrance"
+
+msgid "Issue this item beyond what is on hand (stock goes below zero until it is received). Empty: the organisation's default."
+msgstr "Sortir cet article au-delà de la quantité en stock (le stock passe sous zéro jusqu’à la réception). Vide : la valeur par défaut de l’organisation."
 
 msgid "items"
 msgstr "articles"
@@ -6523,11 +6673,6 @@ msgstr "fournisseur"
 #| msgid "supplier"
 msgid "item suppliers"
 msgstr "fournisseur"
-
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
-msgid "Choose an item of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
 
 #, fuzzy, python-format
 #| msgid "This user isn't a member of this organisation. Choose one of its users."
@@ -9035,6 +9180,12 @@ msgstr "rapprochement : tolérance de prix (%)"
 
 msgid "How far a bill's unit price may be from the purchase order's and still be within tolerance (amber), as a percentage (E-01-T07). Empty: the over-receipt tolerance."
 msgstr "Écart permis entre le prix unitaire d'une facture fournisseur et celui du bon de commande pour rester dans la tolérance (orange), en pourcentage (E-01-T07). Vide : la tolérance de surréception."
+
+msgid "allow back-orders by default"
+msgstr "permettre les commandes en souffrance par défaut"
+
+msgid "Whether a tracked item may be issued beyond what is on hand (stock goes below zero until it is received) when the item has no setting of its own (H-03-T04)."
+msgstr "Si un article stocké peut être sorti au-delà de la quantité en stock (le stock passe sous zéro jusqu’à la réception) lorsque l’article n’a pas son propre réglage (H-03-T04)."
 
 msgid "sales: default due date"
 msgstr "ventes : échéance par défaut"

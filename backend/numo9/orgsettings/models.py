@@ -348,6 +348,16 @@ class OrganisationSettings(AuditedModel, OrgOwnedModel):
             "tolerance (amber), as a percentage (E-01-T07). Empty: the over-receipt tolerance."
         ),
     )
+    # ---- inventory (H-03-T04) -----------------------------------------------------------------
+    inventory_allow_backorder = models.BooleanField(
+        _("allow back-orders by default"),
+        default=False,
+        db_default=False,
+        help_text=_(
+            "Whether a tracked item may be issued beyond what is on hand (stock goes below zero "
+            "until it is received) when the item has no setting of its own (H-03-T04)."
+        ),
+    )
 
     # ---- default payment terms -------------------------------------------------------------
     sales_terms_type = models.CharField(
