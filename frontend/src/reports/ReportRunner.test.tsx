@@ -51,14 +51,50 @@ it("runs on this financial year by default and shows the header and the rows", a
   );
 });
 
-it("Update runs again with the book switched; Enter in a field submits too", async () => {
-  const urls = serve();
+it("the book switch runs the other book at once and remembers it (K-07-T15)", async () => {
+  const calls: { url: string; method: string; body: string }[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      serveJson((url, init) => {
+        calls.push({ url, method: init?.method ?? "GET", body: String(init?.body ?? "") });
+        if (url.endsWith("/reports")) return { body: CATALOGUE };
+        if (url.endsWith("/book")) return { status: 204, body: null };
+        return { body: BODY };
+      }),
+    ),
+  );
   renderWithIntl(<ReportRunner org={ORG} slug="account-activity" />);
   await screen.findByRole("table");
   const book = screen.getByRole("group", { name: "Book" });
+  expect(within(book).queryByRole("button", { name: "Side by side" })).toBeNull();
   await userEvent.click(within(book).getByRole("button", { name: "Tax" }));
-  await userEvent.click(screen.getByRole("button", { name: "Update" }));
-  expect(urls.at(-1)).toContain("book=tax");
+  const saved = calls.find((c) => c.url.endsWith("/reports/account-activity/book"));
+  expect(saved).toMatchObject({ method: "PUT" });
+  expect(JSON.parse(saved!.body)).toEqual({ book: "tax" });
+  await vi.waitFor(() =>
+    expect(calls.some((c) => c.url.includes("/run?") && c.url.includes("book=tax"))).toBe(true),
+  );
+  expect(within(book).getByRole("button", { name: "Tax" })).toHaveAttribute("aria-pressed", "true");
+});
+
+it("opens on the book the person chose last time; a link's book wins", () => {
+  const report = summary({
+    book: "side_by_side",
+    params: [
+      { name: "as_of", kind: "date", default: null, choices: [], required: false },
+      {
+        name: "book",
+        kind: "choice",
+        default: "accounting",
+        choices: ["accounting", "tax", "side_by_side"],
+        required: false,
+      },
+    ],
+  });
+  expect(initialParams(report, undefined, "2026-07-31").book).toBe("side_by_side");
+  expect(initialParams(report, new URLSearchParams("book=tax"), "2026-07-31").book).toBe("tax");
+  expect(initialParams(summary({ book: "nope" }), undefined, "2026-07-31").book).toBe("accounting");
 });
 
 it("names the product when the report isn't in the package", async () => {

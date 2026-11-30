@@ -48,5 +48,6 @@ urlpatterns = [
         api.ReportLayoutListView.as_view(),
         name="report-layouts",
     ),
+    path(f"{ORG}reports/<slug:report>/book", api.ReportBookView.as_view(), name="report-book"),
     path(f"{ORG}reports/<slug:report>/notes", api.ReportNoteView.as_view(), name="report-notes"),
 ]

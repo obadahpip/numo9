@@ -4,11 +4,11 @@
  * Report runner (K-01-T13, wireframe 55): a sticky parameter bar built from the report's
  * parameter schema — date range presets (FYE-aware on the server) or custom dates, or a balance
  * date; comparisons (none / N previous periods / prior year, up to 12); the basis chip (the
- * organisation default from tax settings, or the override); the accounting/tax book switch; the
- * tracking filter — with **Update** (and Enter in any field). Then the report header (K-01-T06)
+ * organisation default from tax settings, or the override); the tracking filter — with **Update** (and Enter in any field). Then the report header (K-01-T06)
  * and the results in the design-system `ReportTable` (sticky header and first column, ⤢ drill on
  * each figure, compact view, windowed for long reports; a 12-column comparison scrolls inside the
- * table). Export menu: PDF, XLSX (also for Google Sheets), CSV — the same body as the screen.
+ * table). The book switch (K-07-T15) sits in the title bar: Accounting · Tax · Side by side runs
+ * at once and is remembered per person per report. Export menu: PDF, XLSX (also for Google Sheets), CSV — the same body as the screen.
  * Tax reports (G-05-T10) add the tax period presets (current, last filed), the tie-out card and
  * the flags and document links of their rows (`tax/TaxPanel.tsx`). The aged receivables and
  * payables reports (K-03) add the age-by and bucket fields and the organisation's aging settings
@@ -43,19 +43,13 @@ import {
   type ReportSummary,
 } from "./api";
 import { AGING_SUMMARIES, AgingBars } from "./aging/AgingBars";
+import { BookSwitch } from "./BookSwitch";
 import { AGING_REPORTS, AgingSettingsPanel } from "./aging/AgingSettingsPanel";
 import { CONTROL_REPORTS, ControlCard } from "./aging/ControlCard";
 import { am } from "./aging/messages";
 import { TAX_PERIODS, TaxRowsPanel, TieOutCard, TIE_REPORT } from "./tax/TaxPanel";
 import { tm } from "./tax/messages";
-import {
-  basisLabels,
-  bookLabels,
-  compareLabels,
-  exportLabels,
-  presetLabels,
-  runner,
-} from "./messages";
+import { basisLabels, compareLabels, exportLabels, presetLabels, runner } from "./messages";
 
 export const PRESETS = [
   "this_month",
@@ -117,6 +111,9 @@ export function initialParams(
   const names = new Set(report.params.map((p) => p.name));
   if (names.has("date_from") && names.has("date_to")) params.preset = "this_financial_year";
   if (names.has("as_of") && !params.as_of) params.as_of = today;
+  // K-07-T15: the book this person last chose on the report, unless the link names one.
+  const book = report.params.find((p) => p.name === "book");
+  if (book && report.book && book.choices.includes(report.book)) params.book = report.book;
   search?.forEach((value, key) => {
     if (key === "preset" || key === "layout" || names.has(key)) params[key] = value;
   });
@@ -253,6 +250,7 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
   const periodReport = names.has("date_from") && names.has("date_to");
   const query = runQuery(report, params);
   const comparing = names.has("compare") && params.compare && params.compare !== "none";
+  const bookChoices = report.params.find((p) => p.name === "book")?.choices ?? [];
 
   return (
     <div className="flex flex-col gap-4">
@@ -285,6 +283,19 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
               ))}
             </ul>
           </details>
+          {bookChoices.length ? (
+            <BookSwitch
+              choices={bookChoices}
+              value={params.book ?? "accounting"}
+              disabled={state === "running"}
+              onChange={(book) => {
+                const next = { ...params, book };
+                setParams(next);
+                void reportsApi.setBook(org, report.slug, book);
+                void run(report, next);
+              }}
+            />
+          ) : null}
           {renderLayoutEditor ? (
             <Button variant="secondary" onClick={() => setEditing(true)} disabled={!body}>
               {fm(runner.editLayout)}
@@ -448,28 +459,6 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
               }))}
             />
           </label>
-        ) : null}
-        {names.has("book") ? (
-          <div role="group" aria-label={fm(runner.book)} className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-fg" aria-hidden="true">
-              {fm(runner.book)}
-            </span>
-            <div className="flex">
-              {["accounting", "tax"].map((book, i) => (
-                <Button
-                  key={book}
-                  type="button"
-                  size="sm"
-                  variant={(params.book ?? "accounting") === book ? "primary" : "secondary"}
-                  aria-pressed={(params.book ?? "accounting") === book}
-                  className={i === 0 ? "rounded-e-none" : "rounded-s-none"}
-                  onClick={() => set("book", book)}
-                >
-                  {fm(bookLabels[book]!)}
-                </Button>
-              ))}
-            </div>
-          </div>
         ) : null}
         {names.has("tracking") ? (
           <label className="flex flex-col gap-1 text-xs font-semibold text-fg">

@@ -10273,6 +10273,9 @@ msgstr ""
 msgid "There's no such report layout."
 msgstr ""
 
+msgid "Choose one of the report's books."
+msgstr ""
+
 msgid "Accounting-only entries (no category)"
 msgstr ""
 
@@ -10425,6 +10428,15 @@ msgid "favourite report"
 msgstr ""
 
 msgid "favourite reports"
+msgstr ""
+
+msgid "chosen at"
+msgstr ""
+
+msgid "report book choice"
+msgstr ""
+
+msgid "report book choices"
 msgstr ""
 
 msgid "Invoice date"

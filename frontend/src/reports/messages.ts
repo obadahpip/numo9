@@ -385,6 +385,11 @@ export const bookLabels: Record<string, MessageDescriptor> = defineMessages({
     description: "Book option",
   },
   tax: { id: "reports.book.tax", defaultMessage: "Tax", description: "Book option" },
+  side_by_side: {
+    id: "reports.book.sideBySide",
+    defaultMessage: "Side by side",
+    description: "Book option: the accounting and tax books in adjacent columns (K-07)",
+  },
 });
 
 export const exportLabels: Record<string, MessageDescriptor> = defineMessages({

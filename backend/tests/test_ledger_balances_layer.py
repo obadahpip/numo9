@@ -131,5 +131,11 @@ def test_reports_and_trial_balance_read_through_the_layer(books: dict[str, Any])
 def test_no_report_module_filters_lines_by_book_itself() -> None:
     """Every report reads the books through ``numo9.ledger.balances`` (K-07-T05)."""
     root = Path(__file__).resolve().parents[1] / "numo9" / "reports"
-    offenders = [p.name for p in root.glob("*.py") if "book__in" in p.read_text(encoding="utf-8")]
+    # models.py is skipped: its book__in is a check constraint on a person's book choice (K-07-T15),
+    # not a filter on journal lines.
+    offenders = [
+        p.name
+        for p in root.glob("*.py")
+        if p.name != "models.py" and "book__in" in p.read_text(encoding="utf-8")
+    ]
     assert offenders == []

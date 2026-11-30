@@ -16,6 +16,8 @@
 - ``GET reports/<report>/export?file=pdf|xlsx|csv`` — the same body as a file (K-01-T10;
   ``file``, not ``format``: DRF keeps ``format`` for its renderers);
 - ``PUT``/``DELETE reports/<report>/favourite`` — star / unstar;
+- ``PUT reports/<report>/book`` ``{book}`` — remember the person's book on the report (K-07-T15);
+  the catalogue returns it per report (``book``, null = the default);
 - ``GET``/``POST reports/<report>/layouts`` — the report's layouts / save one (``status`` draft or
   custom, ``name``, ``params``, ``config``, ``notes``);
 - ``GET``/``DELETE reports/layouts/<id>``, ``POST reports/layouts/<id>/publish``;
@@ -56,7 +58,7 @@ from numo9.tenancy.context import current_org
 
 from .drill import drill
 from .engine import ReportDefinition, ReportError, registry
-from .models import LayoutStatus, ReportFavourite, ReportLayout
+from .models import LayoutStatus, ReportBookChoice, ReportFavourite, ReportLayout
 from .permissions import LAYOUTS_MANAGE, REPORTS_VIEW
 from .runner import layout_summary, report_body
 
@@ -161,6 +163,9 @@ class ReportCatalogueView(APIView):
         starred = set(
             ReportFavourite.objects.filter(user=request.user).values_list("report_id", flat=True)
         )
+        books = dict(
+            ReportBookChoice.objects.filter(user=request.user).values_list("report_id", "book")
+        )
         categories = []
         for category, reports in registry.by_category().items():
             categories.append(
@@ -173,6 +178,8 @@ class ReportCatalogueView(APIView):
                             "product_name": product_name(product_of(report.feature)),
                             "available": resolver.allows(organisation, report.feature),
                             "favourite": report.id in starred,
+                            # K-07-T15: the book the person last chose on it (null: default).
+                            "book": books.get(report.id),
                         }
                         for report in reports
                     ],
@@ -291,6 +298,36 @@ class ReportFavouriteView(APIView):
         ReportFavourite.objects.filter(
             user=request.user, report_id=registry.get(report).id
         ).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ReportBookView(APIView):
+    """``PUT reports/<report>/book`` ``{book}`` (K-07-T15): remember the book the person chose on
+    the report (one of its ``book`` choices) — the catalogue returns it, the runner opens on it."""
+
+    @requires_permission(REPORTS_VIEW.key)
+    @requires_feature(CORE)  # gated by the report's own feature key (_report)
+    @extend_schema(
+        operation_id="reports_book_choice",
+        summary="Remember the book chosen on a report",
+        request=dict,
+        responses={204: None},
+    )
+    def put(self, request: Request, org: Any, report: str) -> Response:
+        definition = _report(report)
+        spec = next((p for p in definition.params if p.name == "book"), None)
+        data = request.data if isinstance(request.data, dict) else {}
+        book = str(data.get("book") or "")
+        if spec is None or book not in spec.choices:
+            return _refused(
+                ReportError(_("Choose one of the report's books."), code="reports.book.unknown")
+            )
+        ReportBookChoice.objects.update_or_create(
+            organisation=current_org(),
+            user=request.user,
+            report_id=definition.id,
+            defaults={"book": book},
+        )
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

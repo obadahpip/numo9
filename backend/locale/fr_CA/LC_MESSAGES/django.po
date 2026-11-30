@@ -11117,6 +11117,11 @@ msgstr ""
 msgid "There's no such report layout."
 msgstr ""
 
+#, fuzzy
+#| msgid "Choose one of the practice's groups."
+msgid "Choose one of the report's books."
+msgstr "Choisissez l’un des groupes du cabinet."
+
 msgid "Accounting-only entries (no category)"
 msgstr ""
 
@@ -11324,6 +11329,21 @@ msgstr ""
 #| msgid "Reports"
 msgid "favourite reports"
 msgstr "Rapports"
+
+#, fuzzy
+#| msgid "version"
+msgid "chosen at"
+msgstr "version"
+
+#, fuzzy
+#| msgid "Credit note"
+msgid "report book choice"
+msgstr "Note de crédit"
+
+#, fuzzy
+#| msgid "Credit note"
+msgid "report book choices"
+msgstr "Note de crédit"
 
 #, fuzzy
 #| msgid "invoice page"

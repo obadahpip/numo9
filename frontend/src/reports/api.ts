@@ -26,6 +26,8 @@ export interface ReportSummary {
   product_name: string;
   available: boolean;
   favourite: boolean;
+  /** The book this person last chose on the report (K-07-T15); null or absent: its default. */
+  book?: string | null;
 }
 
 export type LayoutStatus = "draft" | "published" | "custom";
@@ -173,6 +175,12 @@ export const reportsApi = {
   favourite: (org: string, report: string, on: boolean): Promise<ApiResult<unknown>> =>
     apiRequest(`${base(org)}/${encodeURIComponent(report)}/favourite`, {
       method: on ? "PUT" : "DELETE",
+    }),
+  /** Remember the book chosen on a report for this person (K-07-T15). */
+  setBook: (org: string, report: string, book: string): Promise<ApiResult<unknown>> =>
+    apiRequest(`${base(org)}/${encodeURIComponent(report)}/book`, {
+      method: "PUT",
+      body: { book },
     }),
   layouts: (org: string, report: string): Promise<ApiResult<{ results: ReportLayout[] }>> =>
     apiRequest(`${base(org)}/${encodeURIComponent(report)}/layouts`),
