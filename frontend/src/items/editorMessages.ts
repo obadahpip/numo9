@@ -209,7 +209,7 @@ export const iem = defineMessages({
   },
   failed: {
     id: "inventory.item.form.failed",
-    defaultMessage: "The item couldn't be saved. Check the fields marked and try again.",
+    defaultMessage: "The item couldn't be saved. Review the fields marked and try again.",
     description: "Error summary",
   },
   loadFailed: {

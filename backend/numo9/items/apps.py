@@ -32,6 +32,15 @@ class ItemsConfig(AppConfig):
         # Items and categories in the global search (H-01-T14).
         register_search()
 
+        from numo9.imports.fields import register_entity
+        from numo9.imports.runs import register_runner
+
+        from .importing import ITEM_IMPORT, import_items
+
+        # Item import (H-01-T21) on the B-03 framework.
+        register_entity(ITEM_IMPORT)
+        register_runner(ITEM_IMPORT.key, import_items)
+
         from numo9.workspace.saved_views import register_list
 
         # Saved views of the items list (H-01-T16).

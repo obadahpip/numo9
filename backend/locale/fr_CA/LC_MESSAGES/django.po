@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 03:35-0500\n"
+"POT-Creation-Date: 2026-11-30 03:58-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6008,6 +6008,60 @@ msgstr ""
 #, python-format
 msgid "%(name)s is still being checked. Try again in a moment."
 msgstr ""
+
+msgid "Choose a CSV or Excel file."
+msgstr "Choisissez un fichier CSV ou Excel."
+
+#, python-format
+msgid "Import at most %(max)d items at a time."
+msgstr "Importez au plus %(max)d articles à la fois."
+
+msgid "The mapping isn't readable."
+msgstr "La correspondance des colonnes est illisible."
+
+msgid "Use csv or xlsx."
+msgstr "Utilisez csv ou xlsx."
+
+#, python-format
+msgid "%(value)s isn't an amount."
+msgstr "%(value)s n’est pas un montant."
+
+#, python-format
+msgid "Use tracked, untracked or service, not %(value)s."
+msgstr ""
+
+msgid "Use yes or no."
+msgstr "Utilisez oui ou non."
+
+msgid "Use active or archived."
+msgstr "Utilisez actif ou archivé."
+
+#, python-format
+msgid "No account has the code %(code)s."
+msgstr "Aucun compte n’a le code %(code)s."
+
+#, python-format
+msgid "No category is called %(name)s."
+msgstr "Aucune catégorie ne s’appelle %(name)s."
+
+#, python-format
+msgid "Several categories are called %(name)s: give the full name."
+msgstr "Plusieurs catégories s’appellent %(name)s : indiquez le nom complet."
+
+#, python-format
+msgid "Code %(code)s and SKU %(sku)s are two different items."
+msgstr ""
+
+msgid "A new item needs a code and a name."
+msgstr ""
+
+#, python-format
+msgid "Items import: %(file)s"
+msgstr "Importation d’articles : %(file)s"
+
+#, python-format
+msgid "Row %(row)s already has this code."
+msgstr "La ligne %(row)s a déjà ce code."
 
 #, fuzzy
 #| msgid "payment date"

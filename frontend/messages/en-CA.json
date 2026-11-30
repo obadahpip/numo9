@@ -2716,7 +2716,7 @@
         "description": {
           "label": "Description on lines"
         },
-        "failed": "The item couldn't be saved. Check the fields marked and try again.",
+        "failed": "The item couldn't be saved. Review the fields marked and try again.",
         "identifiers": "Identifiers",
         "inventoryAccount": {
           "label": "Inventory account"
@@ -2782,6 +2782,34 @@
           "untracked": "Untracked goods",
           "untrackedHelp": "Goods you buy or sell without counting them, such as supplies."
         }
+      },
+      "import": {
+        "action": "What happens",
+        "actionLabel": "{action, select, create {New} update {Changed} unchanged {Unchanged} error {Problem} other {Other}}",
+        "apply": "Import {count, plural, one {# item} other {# items}}",
+        "back": "All items",
+        "change": "{field}: {before} → {after}",
+        "check": "Review the file",
+        "columnFor": "Field for column {header}",
+        "details": "Details",
+        "done": "Import finished. It's one entry in the audit log.",
+        "empty": "(empty)",
+        "exportBody": "Download every active item in the same columns the import reads.",
+        "exportCsv": "Download CSV",
+        "exportTitle": "Export",
+        "exportXlsx": "Download Excel (.xlsx)",
+        "failed": "The file couldn't be read: {reason}",
+        "fieldProblem": "{field}: {message}",
+        "file": "CSV or Excel file",
+        "help": "Rows match items by code, then by SKU — never by name. A blank cell leaves the field as it is; __CLEAR__ empties it. Nothing is saved until you choose Import.",
+        "ignore": "Don't import",
+        "importTitle": "Import",
+        "item": "Item",
+        "mapping": "Columns",
+        "recheck": "Review again",
+        "row": "Row",
+        "title": "Import or export items",
+        "totals": "{create, number} new · {update, number} changed · {unchanged, number} unchanged · {error, number} with problems"
       },
       "lines": {
         "noItems": "No matching items",
