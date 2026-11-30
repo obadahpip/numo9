@@ -6210,6 +6210,46 @@ msgstr ""
 msgid "Choose an item of this organisation."
 msgstr "Choisissez un rôle utilisé dans cette organisation."
 
+#, python-format
+msgid "SKU %(sku)s"
+msgstr ""
+
+#, python-format
+msgid "On %(date)s only %(qty)s units of %(item)s are in %(location)s, so an issue of %(requested)s dated %(as_of)s would leave it short. Date the issue later, reduce the quantity to %(qty)s, or record the receipt first."
+msgstr ""
+
+#, python-format
+msgid "Only %(qty)s units of %(item)s are in %(location)s. Reduce the quantity to %(qty)s, choose another location, or turn on back-ordering for this item."
+msgstr ""
+
+#, python-format
+msgid "No units of %(item)s are in %(location)s. Choose another location, or turn on back-ordering for this item."
+msgstr ""
+
+#, fuzzy
+#| msgid "Enter the number."
+msgid "Enter a quantity as a number."
+msgstr "Entrez le numéro."
+
+#, fuzzy, python-format
+#| msgid "Use at most %(places)d decimals in a quantity."
+msgid "Use at most %(places)s decimals for a stock quantity."
+msgstr "Utilisez au plus %(places)d décimales dans une quantité."
+
+#, python-format
+msgid "%(item)s isn't tracked stock: services and untracked items never change stock."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "%(account)s is archived: choose another account."
+msgid "%(location)s is archived: choose an active location, or restore it first."
+msgstr "%(account)s est archivé : choisissez un autre compte."
+
+#, fuzzy
+#| msgid "Both accounts must belong to the organisation."
+msgid "A stock change belongs to one organisation."
+msgstr "Les deux comptes doivent appartenir à l'organisation."
+
 #, fuzzy
 #| msgid "Use sales or purchase."
 msgid "Use true or false."

@@ -5893,6 +5893,40 @@ msgstr ""
 msgid "Choose an item of this organisation."
 msgstr ""
 
+#, python-format
+msgid "SKU %(sku)s"
+msgstr ""
+
+#, python-format
+msgid "On %(date)s only %(qty)s units of %(item)s are in %(location)s, so an issue of %(requested)s dated %(as_of)s would leave it short. Date the issue later, reduce the quantity to %(qty)s, or record the receipt first."
+msgstr ""
+
+#, python-format
+msgid "Only %(qty)s units of %(item)s are in %(location)s. Reduce the quantity to %(qty)s, choose another location, or turn on back-ordering for this item."
+msgstr ""
+
+#, python-format
+msgid "No units of %(item)s are in %(location)s. Choose another location, or turn on back-ordering for this item."
+msgstr ""
+
+msgid "Enter a quantity as a number."
+msgstr ""
+
+#, python-format
+msgid "Use at most %(places)s decimals for a stock quantity."
+msgstr ""
+
+#, python-format
+msgid "%(item)s isn't tracked stock: services and untracked items never change stock."
+msgstr ""
+
+#, python-format
+msgid "%(location)s is archived: choose an active location, or restore it first."
+msgstr ""
+
+msgid "A stock change belongs to one organisation."
+msgstr ""
+
 msgid "Use true or false."
 msgstr ""
 
