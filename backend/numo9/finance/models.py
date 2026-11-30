@@ -381,3 +381,88 @@ class Loan(AuditedModel, OrgOwnedModel):
             return None
         count, rest = divmod(months * self.payments_per_year, 12)
         return count if rest == 0 else None
+
+
+# ---- rate changes and fees (FN-01-T04) -----------------------------------------------------
+
+
+class LoanRateChange(AuditedModel, OrgOwnedModel):
+    """A change of a variable loan's rate (or a renegotiated fixed rate) from a date.
+
+    ``new_rate`` is the nominal annual percentage from ``effective_date`` on, ``reason`` says why
+    (the lender's notice, prime moved…). How the change applies inside the period it falls in is
+    the loan's ``rate_change_basis`` (ADR-0010 §4); FN-02's recalculation turns each change into a
+    new schedule version. One change per loan and day."""
+
+    loan = models.ForeignKey(
+        Loan, on_delete=models.PROTECT, related_name="rate_changes", verbose_name=_("loan")
+    )
+    effective_date = models.DateField(_("effective date"))
+    new_rate = models.DecimalField(
+        _("new annual rate (%)"), max_digits=RATE_DIGITS, decimal_places=RATE_PLACES
+    )
+    reason = models.CharField(_("reason"), max_length=500)
+
+    class Meta:
+        ordering = ("loan", "effective_date", "pk")
+        verbose_name = _("loan rate change")
+        verbose_name_plural = _("loan rate changes")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(new_rate__gte=0), name="finance_rate_change_not_negative"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(reason=""), name="finance_rate_change_reason"
+            ),
+            models.UniqueConstraint(
+                fields=("loan", "effective_date"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="finance_rate_change_one_per_day",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.loan} · {self.new_rate} % from {self.effective_date.isoformat()}"
+
+
+class FeeTreatment(models.TextChoices):
+    """A fee added to the amount financed (capitalised) or charged as an expense on its date."""
+
+    CAPITALISE = "capitalise", _("Add to the loan")
+    EXPENSE = "expense", _("Expense it")
+
+
+class LoanFee(AuditedModel, OrgOwnedModel):
+    """A fee of the loan (documentation, registration, broker…), ADR-0010 §6: a *capitalised*
+    fee joins the amount financed (and the schedule's principal); an *expensed* fee is charged to
+    the interest expense account on its date and leaves the schedule alone."""
+
+    loan = models.ForeignKey(
+        Loan, on_delete=models.PROTECT, related_name="fees", verbose_name=_("loan")
+    )
+    description = models.CharField(_("description"), max_length=200)
+    amount = models.DecimalField(_("amount"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES)
+    treatment = models.CharField(
+        _("treatment"), max_length=12, choices=FeeTreatment.choices, default=FeeTreatment.EXPENSE
+    )
+    date = models.DateField(_("date"))
+
+    class Meta:
+        ordering = ("loan", "date", "pk")
+        verbose_name = _("loan fee")
+        verbose_name_plural = _("loan fees")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="finance_fee_amount_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(treatment__in=FeeTreatment.values),
+                name="finance_fee_treatment_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(description=""), name="finance_fee_description"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.description} · {self.amount}"

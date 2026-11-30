@@ -19,6 +19,8 @@ class FinanceConfig(AppConfig):
 
         # Rows the tenant-isolation sweep makes for the loan endpoints (FN-01-T03, T11).
         SWEEP_FACTORIES["finance.Loan"] = _sweep_loan
+        SWEEP_FACTORIES["finance.LoanRateChange"] = _sweep_rate_change
+        SWEEP_FACTORIES["finance.LoanFee"] = _sweep_fee
 
 
 def _sweep_loan(organisation: Any) -> Any:
@@ -40,3 +42,43 @@ def _sweep_loan(organisation: Any) -> Any:
         )
         loan.save()
         return loan
+
+
+def _sweep_rate_change(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import LoanRateChange
+
+    with org_context(organisation):
+        row = LoanRateChange(
+            organisation=organisation,
+            loan=_sweep_loan(organisation),
+            effective_date=dt.date(2027, 1, 1),
+            new_rate=Decimal("6.0000"),
+            reason="Sweep",
+        )
+        row.save()
+        return row
+
+
+def _sweep_fee(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import LoanFee
+
+    with org_context(organisation):
+        row = LoanFee(
+            organisation=organisation,
+            loan=_sweep_loan(organisation),
+            description="Sweep",
+            amount=Decimal("10.00"),
+            date=dt.date(2026, 11, 1),
+        )
+        row.save()
+        return row

@@ -5505,6 +5505,45 @@ msgstr ""
 msgid "loans"
 msgstr ""
 
+#, fuzzy
+#| msgid "effective to"
+msgid "effective date"
+msgstr "en vigueur jusqu’au"
+
+msgid "new annual rate (%)"
+msgstr ""
+
+#, fuzzy
+#| msgid "Main role changed"
+msgid "loan rate change"
+msgstr "Rôle principal modifié"
+
+#, fuzzy
+#| msgid "Main role changed"
+msgid "loan rate changes"
+msgstr "Rôle principal modifié"
+
+#, fuzzy
+#| msgid "Sent to the bank"
+msgid "Add to the loan"
+msgstr "Envoyé à la banque"
+
+#, fuzzy
+#| msgid "expense claim"
+msgid "Expense it"
+msgstr "note de frais"
+
+#, fuzzy
+#| msgid "Statement"
+msgid "treatment"
+msgstr "Relevé"
+
+msgid "loan fee"
+msgstr ""
+
+msgid "loan fees"
+msgstr ""
+
 msgid "No founding slot with this number."
 msgstr ""
 

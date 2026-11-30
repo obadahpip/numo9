@@ -5196,6 +5196,33 @@ msgstr ""
 msgid "loans"
 msgstr ""
 
+msgid "effective date"
+msgstr ""
+
+msgid "new annual rate (%)"
+msgstr ""
+
+msgid "loan rate change"
+msgstr ""
+
+msgid "loan rate changes"
+msgstr ""
+
+msgid "Add to the loan"
+msgstr ""
+
+msgid "Expense it"
+msgstr ""
+
+msgid "treatment"
+msgstr ""
+
+msgid "loan fee"
+msgstr ""
+
+msgid "loan fees"
+msgstr ""
+
 msgid "No founding slot with this number."
 msgstr ""
 
