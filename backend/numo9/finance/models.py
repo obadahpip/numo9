@@ -297,6 +297,13 @@ class Loan(AuditedModel, OrgOwnedModel):
     disbursement_account = _account_fk(
         _("disbursed to"), _("The bank, dealer or clearing account the money went to.")
     )
+    #: Revolving line of credit (FN-01-T09): money is drawn and repaid as ``LoanEvent`` rows; for
+    #: a revolving loan ``principal`` is the **credit limit** (never disbursed at once).
+    #: ``daily_balance_basis``: interest on the end-of-day balance, actual/365 (ADR-0010 §1).
+    is_revolving = models.BooleanField(_("revolving"), default=False, db_default=False)
+    daily_balance_basis = models.BooleanField(
+        _("interest on the daily balance"), default=False, db_default=False
+    )
     #: An existing loan entering Numo9 mid-life (FN-01-T08): what was still owed on a date, the
     #: next payment and the payments left; the opening balance enters the books through the
     #: conversion balances (C-05) when the date is before the conversion date, otherwise it is
@@ -551,3 +558,64 @@ class LoanFee(AuditedModel, OrgOwnedModel):
         from .validation import validate_fee
 
         validate_fee(self)
+
+
+# ---- revolving line of credit events (FN-01-T09) ------------------------------------------
+
+
+class LoanEventKind(models.TextChoices):
+    DRAW = "draw", _("Draw")
+    REPAYMENT = "repayment", _("Repayment")
+
+
+class LoanEvent(AuditedModel, OrgOwnedModel):
+    """A draw on or a repayment of a revolving line of credit, posted once (``entry``): a draw
+    is Dr bank / Cr the loan account (the balance owed goes up), a repayment Dr the loan account
+    / Cr bank (it goes down). FN-02's daily-balance interest reads the balance day by day from
+    these rows (actual/365 on end-of-day balances)."""
+
+    loan = models.ForeignKey(
+        Loan, on_delete=models.PROTECT, related_name="events", verbose_name=_("loan")
+    )
+    kind = models.CharField(_("kind"), max_length=10, choices=LoanEventKind.choices)
+    date = models.DateField(_("date"))
+    amount = models.DecimalField(_("amount"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES)
+    account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("bank account"),
+    )
+    memo = models.CharField(_("memo"), max_length=200, blank=True)
+    entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal entry"),
+    )
+
+    class Meta:
+        ordering = ("loan", "date", "pk")
+        verbose_name = _("loan event")
+        verbose_name_plural = _("loan events")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="finance_event_amount_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=LoanEventKind.values), name="finance_event_kind_valid"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("loan", "date"), name="finance_event_loan_date_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.get_kind_display()} {self.amount} · {self.date.isoformat()}"
+
+    @property
+    def signed_amount(self) -> Decimal:
+        """What the event adds to the balance owed: + a draw, − a repayment."""
+        return self.amount if self.kind == LoanEventKind.DRAW else -self.amount

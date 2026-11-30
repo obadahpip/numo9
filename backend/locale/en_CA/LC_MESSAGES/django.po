@@ -5031,6 +5031,10 @@ msgid "%(loan)s is an existing loan: its balance entered the books as an opening
 msgstr ""
 
 #, python-format
+msgid "%(loan)s is a revolving line of credit: record each draw instead of a disbursement of the whole limit."
+msgstr ""
+
+#, python-format
 msgid "%(loan)s is %(status)s: it can't be disbursed."
 msgstr ""
 
@@ -5266,6 +5270,12 @@ msgstr ""
 msgid "The bank, dealer or clearing account the money went to."
 msgstr ""
 
+msgid "revolving"
+msgstr ""
+
+msgid "interest on the daily balance"
+msgstr ""
+
 msgid "existing loan"
 msgstr ""
 
@@ -5318,6 +5328,24 @@ msgid "loan fee"
 msgstr ""
 
 msgid "loan fees"
+msgstr ""
+
+msgid "Draw"
+msgstr ""
+
+msgid "Repayment"
+msgstr ""
+
+msgid "memo"
+msgstr ""
+
+msgid "journal entry"
+msgstr ""
+
+msgid "loan event"
+msgstr ""
+
+msgid "loan events"
 msgstr ""
 
 #, python-format
@@ -5398,6 +5426,40 @@ msgid "Accrued interest payable"
 msgstr ""
 
 msgid "Accrued interest receivable"
+msgstr ""
+
+#, python-format
+msgid "%(loan)s isn't a revolving line of credit: record its disbursement and payments instead of draws."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is %(status)s: no more draws or repayments."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is in %(currency)s: foreign-currency posting comes with R-02."
+msgstr ""
+
+msgid "Enter an amount above zero."
+msgstr ""
+
+msgid "Choose the bank account the money comes from or goes to."
+msgstr ""
+
+#, python-format
+msgid "Drawing %(amount)s would take %(loan)s to %(after)s, above its limit of %(limit)s. You can draw up to %(available)s."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s owes %(owed)s: a repayment of %(amount)s is more than that. Enter %(owed)s or less."
+msgstr ""
+
+#, python-format
+msgid "Draw — %(loan)s"
+msgstr ""
+
+#, python-format
+msgid "Repayment — %(loan)s"
 msgstr ""
 
 msgid "Enter the amount of the loan, above zero (for example 35,000.00)."
@@ -7670,9 +7732,6 @@ msgid "reverse automatically on"
 msgstr ""
 
 msgid "An accrual's reversal is posted by itself on this date."
-msgstr ""
-
-msgid "journal entry"
 msgstr ""
 
 msgid "journal entries"
@@ -10588,9 +10647,6 @@ msgid "pay to the order of"
 msgstr ""
 
 msgid "cheque date"
-msgstr ""
-
-msgid "memo"
 msgstr ""
 
 msgid "printed at"

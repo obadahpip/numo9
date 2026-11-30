@@ -5287,6 +5287,10 @@ msgstr ""
 msgid "%(loan)s is an existing loan: its balance entered the books as an opening balance, so it isn't disbursed again."
 msgstr ""
 
+#, python-format
+msgid "%(loan)s is a revolving line of credit: record each draw instead of a disbursement of the whole limit."
+msgstr ""
+
 #, fuzzy, python-format
 #| msgid "%(order)s is %(status)s: it can't be edited."
 msgid "%(loan)s is %(status)s: it can't be disbursed."
@@ -5596,6 +5600,12 @@ msgstr "suspendu le"
 msgid "The bank, dealer or clearing account the money went to."
 msgstr "Le plan comptable n’a aucun compte de bénéfices non répartis où porter le résultat de l’exercice."
 
+msgid "revolving"
+msgstr ""
+
+msgid "interest on the daily balance"
+msgstr ""
+
 msgid "existing loan"
 msgstr ""
 
@@ -5673,6 +5683,32 @@ msgstr ""
 
 msgid "loan fees"
 msgstr ""
+
+msgid "Draw"
+msgstr ""
+
+#, fuzzy
+#| msgid "arguments"
+msgid "Repayment"
+msgstr "arguments"
+
+msgid "memo"
+msgstr "mémo"
+
+#, fuzzy
+#| msgid "Accounting"
+msgid "journal entry"
+msgstr "Comptabilité"
+
+#, fuzzy
+#| msgid "last event at"
+msgid "loan event"
+msgstr "dernier événement le"
+
+#, fuzzy
+#| msgid "audit events"
+msgid "loan events"
+msgstr "événements du journal d’audit"
 
 #, fuzzy, python-format
 #| msgid "%(order)s is %(status)s: it can't be edited."
@@ -5777,6 +5813,47 @@ msgstr "Comptable"
 #| msgid "Accountant delegate"
 msgid "Accrued interest receivable"
 msgstr "Délégué comptable"
+
+#, python-format
+msgid "%(loan)s isn't a revolving line of credit: record its disbursement and payments instead of draws."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "%(journal)s is %(status)s: only drafts can be edited."
+msgid "%(loan)s is %(status)s: no more draws or repayments."
+msgstr "%(journal)s a le statut « %(status)s » : seuls les brouillons peuvent être modifiés."
+
+#, python-format
+msgid "%(loan)s is in %(currency)s: foreign-currency posting comes with R-02."
+msgstr ""
+
+#, fuzzy
+#| msgid "Enter a factor above zero."
+msgid "Enter an amount above zero."
+msgstr "Entrez un facteur supérieur à zéro."
+
+#, fuzzy
+#| msgid "Choose the account the money leaves and the account it goes to."
+msgid "Choose the bank account the money comes from or goes to."
+msgstr "Choisissez le compte d'où part l'argent et le compte où il arrive."
+
+#, python-format
+msgid "Drawing %(amount)s would take %(loan)s to %(after)s, above its limit of %(limit)s. You can draw up to %(available)s."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "%(bill)s has %(owed)s open: %(amount)s is more than it is owed."
+msgid "%(loan)s owes %(owed)s: a repayment of %(amount)s is more than that. Enter %(owed)s or less."
+msgstr "%(bill)s a %(owed)s d’ouvert : %(amount)s dépasse le montant dû."
+
+#, python-format
+msgid "Draw — %(loan)s"
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Amount due (%(currency)s)"
+msgid "Repayment — %(loan)s"
+msgstr "Montant dû (%(currency)s)"
 
 msgid "Enter the amount of the loan, above zero (for example 35,000.00)."
 msgstr ""
@@ -8254,11 +8331,6 @@ msgstr "contrepasser automatiquement le"
 
 msgid "An accrual's reversal is posted by itself on this date."
 msgstr "La contrepassation d'une régularisation est passée d'elle-même à cette date."
-
-#, fuzzy
-#| msgid "Accounting"
-msgid "journal entry"
-msgstr "Comptabilité"
 
 msgid "journal entries"
 msgstr ""
@@ -11496,9 +11568,6 @@ msgstr "payez à l’ordre de"
 
 msgid "cheque date"
 msgstr "date du chèque"
-
-msgid "memo"
-msgstr "mémo"
 
 msgid "printed at"
 msgstr "imprimé le"

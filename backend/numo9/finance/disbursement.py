@@ -85,6 +85,15 @@ def _check(loan: Loan) -> None:
             "finance.loan.already_opened",
             loan=loan.label,
         )
+    if loan.is_revolving:
+        raise _refuse(
+            _(
+                "%(loan)s is a revolving line of credit: record each draw instead of a "
+                "disbursement of the whole limit."
+            ),
+            "finance.loan.revolving",
+            loan=loan.label,
+        )
     if loan.status in CLOSED_STATUSES:
         raise _refuse(
             _("%(loan)s is %(status)s: it can't be disbursed."),

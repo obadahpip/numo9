@@ -41,6 +41,7 @@ MIGRATION_LINTER_OPTIONS = {
         "0004_remove_item_items_item_code_unique_and_more",
         "0003_loan_disbursement",
         "0004_loan_existing",
+        "0005_loan_revolving_loanevent",
     ],
 }
 

@@ -21,6 +21,7 @@ class FinanceConfig(AppConfig):
         SWEEP_FACTORIES["finance.Loan"] = _sweep_loan
         SWEEP_FACTORIES["finance.LoanRateChange"] = _sweep_rate_change
         SWEEP_FACTORIES["finance.LoanFee"] = _sweep_fee
+        SWEEP_FACTORIES["finance.LoanEvent"] = _sweep_event
 
 
 def _sweep_loan(organisation: Any) -> Any:
@@ -79,6 +80,35 @@ def _sweep_fee(organisation: Any) -> Any:
             description="Sweep",
             amount=Decimal("10.00"),
             date=dt.date(2026, 11, 1),
+        )
+        row.save()
+        return row
+
+
+def _sweep_event(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.ledger.models import Account
+    from numo9.tenancy.context import org_context
+
+    from .models import LoanEvent
+
+    with org_context(organisation):
+        bank = Account(
+            organisation=organisation,
+            code=f"1{Account._base_manager.filter(organisation=organisation).count():03d}",
+            name_i18n={"en-ca": "Sweep bank"},
+            subtype="bank",
+        )
+        bank.save()
+        row = LoanEvent(
+            organisation=organisation,
+            loan=_sweep_loan(organisation),
+            kind="draw",
+            date=dt.date(2026, 12, 1),
+            amount=Decimal("10.00"),
+            account=bank,
         )
         row.save()
         return row
