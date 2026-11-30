@@ -484,6 +484,7 @@ The one settings row of an organisation (A-05-T01). Business record: `OrgOwnedMo
 | `po_over_receipt` | varchar(8) | no | Beyond the tolerance: `warn` (default; received once confirmed) or `block` (refused) |
 | `po_match_quantity_tolerance_percent` | numeric(5,2) | yes | 3-way match: billing more than ordered or received within this % is amber, beyond it red (empty = the over-receipt tolerance, E-01-T07) |
 | `po_match_price_tolerance_percent` | numeric(5,2) | yes | 3-way match: a bill unit price within this % of the PO price is amber, beyond it red (empty = the over-receipt tolerance, E-01-T07) |
+| `inventory_allow_backorder` | boolean | no | Default for items without their own setting: may a tracked item be issued below zero (default false, H-03-T04) |
 
 Audit actions: `orgsettings.organisationsettings.created`, `.updated`.
 
@@ -831,6 +832,7 @@ A product or service of the organisation's catalog (D-01-T02 stub, H-01-T03 fiel
 | `archived_at` | timestamp with time zone | yes | Archived |
 | `image_id` | bigint | yes | Image → `files_document` |
 | `custom_fields` | jsonb | no | Custom fields |
+| `allow_backorder` | boolean | yes | May the item be issued below zero; NULL = the organisation's `inventory_allow_backorder` (H-03-T04) |
 
 Constraints: `items_item_code_unique`, `items_item_sku_unique`, `items_item_barcode_unique`, `items_item_type_valid`, `items_item_status_valid`, `items_item_code_not_blank`, `items_item_sku_not_blank`, `items_item_barcode_not_blank`, `items_item_tracked_matches_type`, `items_item_status_archived_at`, `items_item_sales_tax_key_side`, `items_item_purchase_tax_key_side`.
 
@@ -922,6 +924,50 @@ A customer-specific price of an item (H-01-T06): the first step of the precedenc
 Constraints: `items_customerprice_price_positive`, `items_customerprice_min_qty_positive`, `items_customerprice_range_valid`, `items_customerprice_currency_format`, `items_customerprice_no_overlap`.
 
 Audit actions: `items.customeritemprice.created`, `.updated`, `.deleted`.
+
+## Inventory (`inventory`) {#inventory}
+
+Stock locations and the cached stock level per item × location (H-03). On hand changes only
+through `numo9.inventory.stock.StockLevelService` (row lock, negative check, as-of check for
+back-dated movements); archiving goes through `numo9.inventory.locations.archive_location`. The
+"Main" default location is seeded when an organisation is first entitled to Inventory
+(`numo9.entitlements.activation`).
+
+### `inventory_location` — Location {#inventory-location}
+
+A place where stock is kept (H-03-T02): warehouse → zone → bin, three levels at most. `OrgOwnedModel` and `AuditedModel`; row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `parent_id` | bigint | yes | The location it is inside → `inventory_location` |
+| `code` | varchar(32) | no | Letters, digits, `.`, `_`, `-`; unique in the organisation, case ignored |
+| `name` | varchar(120) | no | Name |
+| `address_line1`, `address_line2`, `city`, `province`, `postal_code` | varchar | no | Optional street address |
+| `country` | varchar(2) | no | ISO 3166-1 code (default `CA`) |
+| `is_default` | boolean | no | The organisation's one default location (always active) |
+| `status` | varchar(10) | no | `active` or `archived`; archived only at zero on hand (H-03-T07) |
+| `archived_at` | timestamp with time zone | yes | Set with `status = archived` |
+| `depth` | smallint | no | 1–3, derived from the parent |
+
+Constraints: `inventory_location_code_unique`, `inventory_location_one_default` (partial unique: one live default per organisation), `inventory_location_code_format`, `inventory_location_name_not_blank`, `inventory_location_status_valid`, `inventory_location_status_archived_at`, `inventory_location_default_active`, `inventory_location_max_depth`, `inventory_location_not_own_parent`.
+
+Audit actions: `inventory.location.created`, `.updated`, `.deleted`, `.archived`, `.reactivated`, `.made_default`.
+
+### `inventory_stocklevel` — Stock level {#inventory-stocklevel}
+
+The cached quantities of an item at a location (H-03-T03), in the item's base unit. `OrgOwnedModel`; row-level security; not audited row by row (stock movements are the record, H-04).
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel`; `updated_at` is the last change |
+| `item_id` | bigint | no | Item → `items_item` (PROTECT) |
+| `location_id` | bigint | no | Location → `inventory_location` (PROTECT) |
+| `qty_on_hand` | numeric(24,6) | no | Σ movements; below zero only for back-ordered items |
+| `qty_reserved` | numeric(24,6) | no | Reserved for confirmed sales orders; never below zero |
+| `qty_on_order` | numeric(24,6) | no | On approved purchase orders not yet received; never below zero |
+
+Constraints: `inventory_stocklevel_item_location` (unique item × location), `inventory_stocklevel_reserved_not_negative`, `inventory_stocklevel_on_order_not_negative`.
 
 ## Notifications (`notifications`) {#notifications}
 
