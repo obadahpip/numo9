@@ -16,6 +16,10 @@ Purchases:
   the bill debited), or the opposite when a bill is voided or a receipt reversed, and keeps a
   ``GrniClearing`` row. Called after receipts, receipt reversals, bill approval and bill void.
   A bill line coded to GRNI itself needs no clearing (its own journal clears it).
+- **Bills without a purchase order** (H-04-T07) — a tracked line on a bill with no PO line is a
+  receipt at the line's cost per base unit: the bill debits the line's account, the receipt posts
+  **Dr Inventory / Cr that account** — Inventory instead of the expense; voiding the bill reverses
+  it. A line already coded to the inventory account posts nothing more (its stock still moves).
 - ``bill_posted(bill, user)`` / ``bill_voided(bill, user, date)`` — what bill approval and void
   call (``numo9.purchases.bill_posting``).
 """
@@ -282,8 +286,49 @@ def settle_grni(
 # ---- bills ---------------------------------------------------------------------------------
 
 
+def _unmatched_tracked(bill: Any) -> list[Any]:
+    return [
+        line
+        for line in bill.lines.filter(po_line__isnull=True)
+        .select_related("item__inventory_account", "account")
+        .order_by("position", "pk")
+        if _tracked(line) and Decimal(line.quantity) != 0
+    ]
+
+
 def bill_posted(bill: Any, user: Any = ACTING) -> None:
-    """Bill approval (``numo9.purchases.bill_posting.approve``): clear GRNI for its PO lines."""
+    """Bill approval (``numo9.purchases.bill_posting.approve``): tracked lines without a PO are
+    receipts (H-04-T07), PO lines clear GRNI (H-04-T06)."""
+    from .locations import default_location
+
+    lines = _unmatched_tracked(bill)
+    if lines:
+        location = default_location(bill.organisation)
+        MovementService.record(
+            [
+                MovementLine(
+                    line.item,
+                    location,
+                    _base(Decimal(line.base_qty if line.base_qty is not None else line.quantity)),
+                    MovementType.RECEIPT,
+                    unit_cost=base_cost(line),
+                    # The bill debited the line's account; the receipt moves it to Inventory.
+                    contra_account=line.account,
+                    source_line_id=str(line.public_id),
+                    contact=bill.contact,
+                    description=_("Received on bill %(number)s") % {"number": bill.number},
+                )
+                for line in lines
+            ],
+            date=bill.date,
+            source_type=sources.BILL,
+            source_id=str(bill.public_id),
+            narration=_("Stock received on bill %(number)s — %(contact)s")
+            % {"number": bill.number, "contact": bill.contact.display_name},
+            journal_type=JournalType.PURCHASE,
+            module=LockModule.AP,
+            user=user,
+        )
     po_lines = [
         line.po_line
         for line in bill.lines.filter(po_line__isnull=False).select_related("po_line__item")
@@ -292,9 +337,27 @@ def bill_posted(bill: Any, user: Any = ACTING) -> None:
 
 
 def bill_voided(bill: Any, user: Any = ACTING, date: dt.date | None = None) -> None:
-    """Bill void: give back the GRNI clearing of its PO lines."""
+    """Bill void: its receipts are reversed and its GRNI clearing given back."""
+    day = date or bill.date
+    received = list(
+        StockMovement._base_manager.filter(
+            organisation_id=bill.organisation_id,
+            source_type=sources.BILL,
+            source_id=str(bill.public_id),
+            reversal_of__isnull=True,
+            reversed_by__isnull=True,
+        ).order_by("pk")
+    )
+    if received:
+        MovementService.reverse(
+            received,
+            date=day,
+            reason=_("Bill %(number)s voided") % {"number": bill.number},
+            module=LockModule.AP,
+            user=user,
+        )
     po_lines = [
         line.po_line
         for line in bill.lines.filter(po_line__isnull=False).select_related("po_line__item")
     ]
-    settle_grni(po_lines, date or bill.date, user, excluding=bill)
+    settle_grni(po_lines, day, user, excluding=bill)

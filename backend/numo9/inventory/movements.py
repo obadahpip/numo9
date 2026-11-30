@@ -215,3 +215,96 @@ class MovementService:
             ]
             StockMovement._base_manager.bulk_create(rows)
             return Recorded(rows, entry, [entry] if entry is not None else [])
+
+    @staticmethod
+    def reverse(
+        movements: Sequence[StockMovement],
+        *,
+        date: dt.date,
+        reason: str,
+        module: str = LockModule.GL,
+        user: Any = ACTING,
+    ) -> Recorded:
+        """Reverse ``movements`` (H-04-T09, T12): one opposite movement each (``reversal_of``)
+        at the same unit and total cost, with the source of the movement it reverses, and the
+        **reversal of every journal** they posted (C-02 ``reverse``: the mirror entry on
+        ``date``), in one transaction. A journal is reversed only with every movement it
+        carries; a movement is reversed once; a reason is required."""
+        from numo9.ledger.models import JournalEntry
+        from numo9.ledger.periods import assert_can_post
+        from numo9.ledger.services import reverse as reverse_journal
+
+        reason = " ".join((reason or "").split())
+        if len(reason) < 3:
+            raise InventoryError(
+                _("Say why the stock is reversed."), code="inventory.movement.reason"
+            )
+        if not movements:
+            return Recorded()
+        organisation = movements[0].organisation
+        person = acting_user() if user is ACTING else user
+        with org_context(organisation), transaction.atomic():
+            ids = [m.pk for m in movements]
+            locked = list(
+                StockMovement._base_manager.select_for_update(of=("self",))
+                .filter(pk__in=ids)
+                .select_related("item", "location", "journal_entry")
+                .order_by("pk")
+            )
+            for movement in locked:
+                if movement.reversal_of_id is not None:
+                    raise InventoryError(
+                        _("A reversal can't be reversed: record a new movement instead."),
+                        code="inventory.movement.reverse_reversal",
+                    )
+                if StockMovement._base_manager.filter(reversal_of_id=movement.pk).exists():
+                    raise InventoryError(
+                        _("This stock movement was already reversed."),
+                        code="inventory.movement.reversed",
+                    )
+            assert_can_post(organisation, date, person, module)
+            StockLevelService.apply_many(
+                StockChange(m.item, m.location, -Decimal(m.base_qty), date) for m in locked
+            )
+            reversals: dict[int, Any] = {}
+            for entry_id in sorted({m.journal_entry_id for m in locked if m.journal_entry_id}):
+                carried = set(
+                    StockMovement._base_manager.filter(journal_entry_id=entry_id).values_list(
+                        "pk", flat=True
+                    )
+                )
+                if not carried <= set(ids):
+                    raise InventoryError(
+                        _("Reverse every stock movement of the journal together."),
+                        code="inventory.movement.partial_journal",
+                    )
+                entry = JournalEntry._base_manager.get(pk=entry_id)
+                reversals[entry_id] = reverse_journal(
+                    entry, date=date, narration=reason, user=person, module=module
+                )
+            creator = person if getattr(person, "is_authenticated", False) else None
+            rows = [
+                StockMovement(
+                    organisation=organisation,
+                    item=m.item,
+                    location=m.location,
+                    date=date,
+                    type=m.type,
+                    base_qty=-Decimal(m.base_qty),
+                    unit_cost=m.unit_cost,
+                    total_cost=-Decimal(m.total_cost),
+                    source_type=m.source_type,
+                    source_id=m.source_id,
+                    source_line_id=m.source_line_id,
+                    journal_entry=reversals.get(m.journal_entry_id or 0),
+                    reversal_of=m,
+                    batch_ref=m.batch_ref,
+                    serial_ref=m.serial_ref,
+                    description=reason[:300],
+                    created_by=creator,
+                )
+                for m in locked
+            ]
+            StockMovement._base_manager.bulk_create(rows)
+            entries = list(reversals.values())
+            return Recorded(rows, entries[0] if entries else None, entries)
