@@ -190,6 +190,10 @@ class ExchangeRate(AuditedModel, OrgOwnedModel):
                 condition=models.Q(source__in=RateSource.values),
                 name="currencies_exchangerate_source_valid",
             ),
+            models.CheckConstraint(
+                condition=~models.Q(source=RateSource.MANUAL) | ~models.Q(reason=""),
+                name="currencies_exchangerate_manual_has_reason",
+            ),
         ]
 
     def __str__(self) -> str:

@@ -123,7 +123,7 @@ def _candidate_days(source: str, target: str, date: dt.date, provider: str) -> l
     earliest = date - dt.timedelta(days=FALLBACK_DAYS)
     pairs = [(source, target), (target, source)]
     days: set[dt.date] = {date}
-    org = ExchangeRate.objects.filter(date__gte=earliest, date__lt=date)
+    org = ExchangeRate.objects.filter(deleted_at__isnull=True, date__gte=earliest, date__lt=date)
     for a, b in pairs:
         days.update(
             org.filter(from_currency=a, to_currency=b).values_list("date", flat=True).distinct()
@@ -144,7 +144,7 @@ def _on_day(
     source: str, target: str, day: dt.date, provider: str
 ) -> tuple[Decimal, str, str] | None:
     for kind in ORG_SOURCES:
-        rows = ExchangeRate.objects.filter(date=day, source=kind)
+        rows = ExchangeRate.objects.filter(deleted_at__isnull=True, date=day, source=kind)
         direct = rows.filter(from_currency=source, to_currency=target).first()
         if direct is not None:
             return _q(direct.rate), str(kind), ""

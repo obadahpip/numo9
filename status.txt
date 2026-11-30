@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1027   Remaining: 1760   Progress: 36.85%
+TOTAL ATOMIC TASKS: 2787   Completed: 1028   Remaining: 1759   Progress: 36.89%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1360,7 +1360,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ R-01-T02 — Rate provider interface + Bank of Canada adapter
 ✅ R-01-T03 — Nightly beat job with retry and alert on failure
 ✅ R-01-T04 — Rate resolver (document date → override → feed → prior business day)
-❌ R-01-T05 — Manual override with audit and reason
+✅ R-01-T05 — Manual override with audit and reason
 ❌ R-01-T06 — Base currency lock after first posting
 ❌ R-01-T07 — Contact currency default (B-01)
 ❌ R-01-T08 — API /api/v1/currencies/, /exchange-rates/
