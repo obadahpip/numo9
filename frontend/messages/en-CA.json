@@ -3088,10 +3088,12 @@
       "testerHint": "Type a quantity with a unit (\"2 case\", \"3bx\", \"24\"); the result updates as you type.",
       "testerInput": "Quantity with a unit",
       "testerPath": "via {path}",
+      "testerPlaceholder": "2 box",
       "testerResult": "{quantity} {from} = {result} {to}",
       "title": "Units of measure",
       "to": "To unit",
       "unitColumn": "Unit",
+      "unitOption": "{code} — {name}",
       "unknownUnit": "Numo9 doesn't know the unit “{unit}”. Pick a unit from the list, or add it under Units."
     }
   },

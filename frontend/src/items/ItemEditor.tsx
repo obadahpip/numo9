@@ -57,6 +57,8 @@ import {
 } from "./api";
 import { BarcodeField } from "./BarcodeField";
 import { iem } from "./editorMessages";
+import { ItemUnitsSection } from "./ItemUnitsSection";
+import { um } from "./unitMessages";
 
 /** What the editor holds: text fields as typed, references as ids. */
 export interface ItemValues {
@@ -77,6 +79,11 @@ export interface ItemValues {
   cogs_account: string | null;
   is_sold: boolean;
   description: string;
+  /** Units (H-02-T12): unit ids; precision as a string "0"…"6". */
+  base_unit: string | null;
+  purchase_unit: string | null;
+  sales_unit: string | null;
+  quantity_precision: string;
 }
 
 export const EMPTY_ITEM: ItemValues = {
@@ -97,6 +104,10 @@ export const EMPTY_ITEM: ItemValues = {
   cogs_account: null,
   is_sold: true,
   description: "",
+  base_unit: null,
+  purchase_unit: null,
+  sales_unit: null,
+  quantity_precision: "4",
 };
 
 const money = (value: string | null) => (value === null ? "" : String(Number(value)));
@@ -120,6 +131,10 @@ export function valuesOf(item: Item): ItemValues {
     cogs_account: item.cogs_account?.id ?? null,
     is_sold: item.is_sold,
     description: item.description,
+    base_unit: item.base_unit?.id ?? null,
+    purchase_unit: item.purchase_unit?.id ?? null,
+    sales_unit: item.sales_unit?.id ?? null,
+    quantity_precision: String(item.quantity_precision ?? 4),
   };
 }
 
@@ -145,6 +160,11 @@ export function inputOf(values: ItemValues): ItemInput {
     cogs_account: tracked ? values.cogs_account : null,
     is_sold: values.is_sold,
     description: values.description,
+    // Empty base unit on a new item: the server takes the organisation's "ea" (each).
+    ...(values.base_unit ? { base_unit: values.base_unit } : {}),
+    purchase_unit: values.purchase_unit,
+    sales_unit: values.sales_unit,
+    quantity_precision: Number(values.quantity_precision),
   };
 }
 
@@ -153,6 +173,7 @@ export function fieldErrors(body: ItemRefusal | null): Record<string, string> {
   if (!body) return {};
   const out: Record<string, string> = {};
   if (body.code === "inventory.item.type_locked" && body.detail) out.type = body.detail;
+  if (body.code === "inventory.item.base_unit_locked" && body.detail) out.base_unit = body.detail;
   for (const [field, value] of Object.entries(body)) {
     if (Array.isArray(value) && typeof value[0] === "string") out[field] = value[0];
   }
@@ -713,6 +734,25 @@ export function ItemEditor({
             </FieldBox>
           </>
         ) : null}
+      </Section>
+
+      <Section
+        id="units"
+        title={fm(um.section)}
+        open={Boolean(tracked || values.purchase_unit || values.sales_unit || errors.base_unit)}
+      >
+        <ItemUnitsSection
+          org={org}
+          itemId={item?.id ?? null}
+          values={values}
+          onChange={(key, value) => setValues((current) => ({ ...current, [key]: value }))}
+          locked={item?.base_unit_locked ?? null}
+          errors={{
+            base_unit: errors.base_unit,
+            purchase_unit: errors.purchase_unit,
+            sales_unit: errors.sales_unit,
+          }}
+        />
       </Section>
 
       <Section id="description" title={fm(iem.more)} open={Boolean(values.description)}>

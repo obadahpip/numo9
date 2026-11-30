@@ -73,6 +73,13 @@ export interface Item extends ItemRow {
   archived_at: string | null;
   created_at: string;
   category_path: { id: string; name: string }[];
+  /** Units (H-02): the base unit stock is held in, the grids' default units, the precision. */
+  base_unit?: { id: string; code: string; name: string } | null;
+  purchase_unit?: { id: string; code: string; name: string } | null;
+  sales_unit?: { id: string; code: string; name: string } | null;
+  quantity_precision?: number;
+  /** Why the base unit can't change (movements or lines in it), else null. */
+  base_unit_locked?: string | null;
 }
 
 export interface ItemListPage {
@@ -118,6 +125,10 @@ export interface ItemInput {
   image?: string | null;
   /** Confirm the account preview: create the proposed inventory / COGS accounts. */
   provision_accounts?: boolean;
+  base_unit?: string | null;
+  purchase_unit?: string | null;
+  sales_unit?: string | null;
+  quantity_precision?: number;
 }
 
 /** An inventory or COGS account a tracked item uses or would create (H-01-T08). */

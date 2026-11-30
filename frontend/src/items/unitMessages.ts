@@ -248,6 +248,16 @@ export const um = defineMessages({
     defaultMessage: "Conversion tester",
     description: "Heading",
   },
+  unitOption: {
+    id: "inventory.unit.unitOption",
+    defaultMessage: "{code} — {name}",
+    description: "A unit in a list: its code (never translated) and name",
+  },
+  testerPlaceholder: {
+    id: "inventory.unit.testerPlaceholder",
+    defaultMessage: "2 box",
+    description: "Placeholder of the tester: a quantity and a unit code",
+  },
   testerInput: {
     id: "inventory.unit.testerInput",
     defaultMessage: "Quantity with a unit",
