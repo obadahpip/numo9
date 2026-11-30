@@ -276,7 +276,8 @@ def merge_side_by_side(
     accounting: Sequence[ReportRow], tax: Sequence[ReportRow]
 ) -> list[ReportRow]:
     """Rows of the two runs matched by key: the accounting run's order, a row only in the tax book
-    after its predecessor there; values Accounting · Adjustments · Tax per column."""
+    after its predecessor there; values Accounting · Adjustments · Tax per column; the drill per
+    column in its book (``_side_drill``)."""
     by_key = {row.key: row for row in tax}
     order = [row.key for row in accounting]
     known = set(order)
@@ -298,8 +299,20 @@ def merge_side_by_side(
             av = a.values[i] if a is not None and i < len(a.values) else None
             tv = t.values[i] if t is not None and i < len(t.values) else None
             values += _three(av, tv)
-        out.append(dataclasses.replace(base, values=values))
+        out.append(dataclasses.replace(base, values=values, drill=_side_drill(base.drill, width)))
     return out
+
+
+def _side_drill(drill: dict[str, Any] | None, width: int) -> dict[str, Any] | None:
+    """The drill of a merged row: per column, the accounting figure drills into the accounting
+    book, the tax figure into the tax book; an adjustment (a difference) has no drill (``None``)."""
+    if drill is None:
+        return None
+    base = drill.get("columns") or [{} for _ in range(width)]
+    columns: list[dict[str, Any] | None] = []
+    for column in base:
+        columns += [{**column, "book": "accounting"}, None, {**column, "book": "tax"}]
+    return {**drill, "columns": columns}
 
 
 class ReportRegistry:

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1050   Remaining: 1737   Progress: 37.67%
+TOTAL ATOMIC TASKS: 2787   Completed: 1051   Remaining: 1736   Progress: 37.71%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1385,7 +1385,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ K-07-T13 — Report cache keyed by (org, report, params, book, ledger version)
 ✅ K-07-T14 — API: book param on all report endpoints + /api/v1/reports/book-reconciliation/
 ✅ K-07-T15 — Book switch component in report header (persists per user per report)
-❌ K-07-T16 — Side-by-side layout (Accounting · Adjustments · Tax columns) generic for P&L/BS/TB
+✅ K-07-T16 — Side-by-side layout (Accounting · Adjustments · Tax columns) generic for P&L/BS/TB
 ❌ K-07-T17 — Tax-book visual treatment (accent border, label) across reports and journals
 ❌ K-07-T18 — Adjustment category picker in manual journal editor (tax-adjustment type)
 ❌ K-07-T19 — Book Reconciliation report screen with summary card and drill-down

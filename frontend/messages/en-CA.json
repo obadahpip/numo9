@@ -4515,6 +4515,11 @@
       "unknown": "There's no such report",
       "unknownBody": "The address may be old. Every report is listed on the report home.",
       "update": "Update"
+    },
+    "sideBySide": {
+      "accounting": "Accounting",
+      "adjustments": "Adjustments",
+      "tax": "Tax"
     }
   },
   "routes": {

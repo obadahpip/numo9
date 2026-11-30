@@ -4,6 +4,7 @@ import { vi } from "vitest";
 
 import { renderWithIntl } from "@/test/intl";
 
+import type { ReportBody } from "./api";
 import { BODY, CATALOGUE, ORG, serveJson, summary } from "./fixtures";
 import {
   initialParams,
@@ -221,4 +222,41 @@ describe("K-02-T13: statement defaults and toggles", () => {
       "Bank overdraft — Petty Cash",
     ]);
   });
+});
+
+it("side by side (K-07-T16): Accounting · Adjustments · Tax under the period, no drill on adjustments", async () => {
+  const side: ReportBody = {
+    ...BODY,
+    columns: [
+      { key: "p0:accounting", label: "1 May 2026 to 31 Jul 2026 · Accounting" },
+      { key: "p0:adjustments", label: "1 May 2026 to 31 Jul 2026 · Adjustments" },
+      { key: "p0:tax", label: "1 May 2026 to 31 Jul 2026 · Tax" },
+    ],
+    rows: [
+      {
+        key: "account:6400",
+        label: "6400 · Amortization",
+        kind: "row" as const,
+        level: 1,
+        values: ["3000.00", "-3000.00", "0.00"],
+        drill: {
+          account: "6400",
+          columns: [{ book: "accounting" }, null, { book: "tax" }],
+        } as unknown as ReportBody["rows"][number]["drill"],
+        notes: {},
+      },
+    ],
+    totals: [],
+  };
+  expect(toTableRows(side)[0]!.noDrill).toEqual([1]);
+  serve({ body: side });
+  renderWithIntl(<ReportRunner org={ORG} slug="account-activity" />);
+  const table = await screen.findByRole("table");
+  expect(
+    within(table).getByRole("columnheader", { name: "1 May 2026 to 31 Jul 2026" }),
+  ).toHaveAttribute("colspan", "3");
+  for (const name of ["Accounting", "Adjustments", "Tax"]) {
+    expect(within(table).getByRole("columnheader", { name })).toBeVisible();
+  }
+  expect(within(table).getByText("$3,000.00")).toBeVisible();
 });

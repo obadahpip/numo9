@@ -129,3 +129,45 @@ it("computes the visible window with overscan", () => {
   expect(visibleWindow(1000, 4000, 400, 40, 5)).toEqual([95, 115]);
   expect(visibleWindow(10, 4000, 400, 40, 5)).toEqual([10, 10]);
 });
+
+it("side by side (K-07-T16): grouped headers, adjustment and tax columns, no drill on a difference", async () => {
+  const onDrill = vi.fn();
+  render(
+    <ReportTable
+      caption="Profit and loss"
+      columns={[
+        { key: "p0:accounting", label: "Accounting", group: "2026" },
+        { key: "p0:adjustments", label: "Adjustments", group: "2026", tone: "adjustment" },
+        { key: "p0:tax", label: "Tax", group: "2026", tone: "tax" },
+      ]}
+      rows={[
+        {
+          key: "account:6400",
+          label: "6400 · Amortization",
+          kind: "row",
+          values: ["3000.00", "-3000.00", "0.00"],
+          drillable: true,
+          noDrill: [1],
+        },
+      ]}
+      locale="en-CA"
+      labels={labels}
+      onDrill={onDrill}
+    />,
+  );
+  const table = screen.getByRole("table", { name: "Profit and loss" });
+  const group = within(table).getByRole("columnheader", { name: "2026" });
+  expect(group).toHaveAttribute("colspan", "3");
+  expect(within(table).getByRole("columnheader", { name: "Tax" })).toHaveAttribute(
+    "data-tone",
+    "tax",
+  );
+  expect(
+    screen.queryByRole("button", { name: "Show the lines of 6400 · Amortization, Adjustments" }),
+  ).toBeNull();
+  await userEvent.click(
+    screen.getByRole("button", { name: "Show the lines of 6400 · Amortization, Tax" }),
+  );
+  expect(onDrill).toHaveBeenCalledWith(expect.objectContaining({ key: "account:6400" }), 2);
+  await expectNoAxeViolations(table.closest("[data-report-table]") as HTMLElement);
+});

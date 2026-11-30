@@ -25,6 +25,7 @@ import {
   Skeleton,
   Switch,
   type AppLocale,
+  type ReportTableColumn,
   type ReportTableRow,
 } from "@numo9/ui";
 import Link from "next/link";
@@ -49,7 +50,14 @@ import { CONTROL_REPORTS, ControlCard } from "./aging/ControlCard";
 import { am } from "./aging/messages";
 import { TAX_PERIODS, TaxRowsPanel, TieOutCard, TIE_REPORT } from "./tax/TaxPanel";
 import { tm } from "./tax/messages";
-import { basisLabels, compareLabels, exportLabels, presetLabels, runner } from "./messages";
+import {
+  basisLabels,
+  compareLabels,
+  exportLabels,
+  presetLabels,
+  runner,
+  sideBySide,
+} from "./messages";
 
 export const PRESETS = [
   "this_month",
@@ -128,15 +136,48 @@ export function withoutCode(label: string): string {
 }
 
 export function toTableRows(body: ReportBody, { codes = true } = {}): ReportTableRow[] {
-  return [...body.rows, ...body.totals].map((row) => ({
-    key: row.key,
-    label: !codes && row.key.startsWith("account:") ? withoutCode(row.label) : row.label,
-    kind: row.kind,
-    level: row.level,
-    values: row.values,
-    drillable: row.drill !== null,
-    notes: row.notes,
-  }));
+  return [...body.rows, ...body.totals].map((row) => {
+    // Side by side (K-07-T16): a figure without a drill column (an adjustment) has no ⤢.
+    const perColumn = (row.drill as { columns?: unknown[] } | null)?.columns;
+    const noDrill = Array.isArray(perColumn)
+      ? perColumn.flatMap((column, index) => (column === null ? [index] : []))
+      : undefined;
+    return {
+      key: row.key,
+      label: !codes && row.key.startsWith("account:") ? withoutCode(row.label) : row.label,
+      kind: row.kind,
+      level: row.level,
+      values: row.values,
+      drillable: row.drill !== null,
+      noDrill: noDrill?.length ? noDrill : undefined,
+      notes: row.notes,
+    };
+  });
+}
+
+const SIDE_PARTS = ["accounting", "adjustments", "tax"] as const;
+
+/**
+ * Side by side (K-07-T14/T16): the server's `p0:accounting` · `p0:adjustments` · `p0:tax`
+ * columns ("Jan–Dec 2026 · Accounting"…) become Accounting · Adjustments · Tax under a group
+ * heading per period; the adjustments column is muted, the tax column carries the tax-book
+ * accent. Other reports' columns pass through.
+ */
+export function toTableColumns(
+  body: ReportBody,
+  labels: Record<(typeof SIDE_PARTS)[number], string>,
+): ReportTableColumn[] {
+  return body.columns.map((column) => {
+    const part = SIDE_PARTS.find((p) => column.key.endsWith(`:${p}`));
+    if (!part) return column;
+    const at = column.label.lastIndexOf(" · ");
+    return {
+      key: column.key,
+      label: labels[part],
+      group: at > 0 ? column.label.slice(0, at) : column.label,
+      tone: part === "adjustments" ? "adjustment" : part === "tax" ? "tax" : undefined,
+    };
+  });
 }
 
 export interface ReportRunnerProps {
@@ -583,7 +624,11 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
           ) : null}
           <ReportTable
             caption={header.title}
-            columns={body.columns}
+            columns={toTableColumns(body, {
+              accounting: fm(sideBySide.accounting),
+              adjustments: fm(sideBySide.adjustments),
+              tax: fm(sideBySide.tax),
+            })}
             rows={toTableRows(body, { codes })}
             locale={locale}
             compact={compact}

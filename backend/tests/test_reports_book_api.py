@@ -63,6 +63,10 @@ def test_side_by_side_profit_and_loss(ctx: dict[str, Any]) -> None:
             accounting, adjustments, tax = (Decimal(v or "0") for v in row["values"])
             assert accounting + adjustments == tax
     assert body["header"]["book_label"] == "Accounting and tax books, side by side"
+    # K-07-T16: each figure drills into its own book; an adjustment has no drill.
+    row = next(r for r in body["rows"] if r["kind"] == "row" and r["drill"])
+    books = [None if c is None else c["book"] for c in row["drill"]["columns"]]
+    assert books == ["accounting", None, "tax"]
     tax = client.get(f"{base}/profit-and-loss/run", {**YEAR, "book": "tax"}).json()
     assert total(tax, "net_income") == ["23500.00"] and tax["header"]["book_label"] == "Tax book"
 

@@ -24,6 +24,16 @@ export type ReportRowKind = "section" | "row" | "total" | "text";
 export interface ReportTableColumn {
   key: string;
   label: string;
+  /**
+   * A group heading shared by adjacent columns (K-07-T16, side by side: the period over its
+   * Accounting · Adjustments · Tax columns): a second header row spans each run of one group.
+   */
+  group?: string;
+  /**
+   * K-07-T16/T17: `adjustment` — a book-tax difference column (muted, italic figures); `tax` —
+   * a tax-book column (the tax accent border at its start).
+   */
+  tone?: "adjustment" | "tax";
 }
 
 export interface ReportTableRow {
@@ -35,6 +45,8 @@ export interface ReportTableRow {
   values: (string | null)[];
   /** The row can drill into its figures (K-01-T05). */
   drillable?: boolean;
+  /** Columns (by index) whose figure has no drill — side by side, the adjustments (K-07-T16). */
+  noDrill?: readonly number[];
   /** Cell notes by column key ("" = the whole row), shown as a marker with the text. */
   notes?: Record<string, string>;
 }
@@ -51,6 +63,28 @@ export interface ReportTableLabels {
 }
 
 const ZERO = /^-?0*(\.0*)?$/;
+
+/** K-07-T16/T17: the look of an adjustments or a tax-book column. */
+function toneClass(tone: ReportTableColumn["tone"]): string | false {
+  if (tone === "adjustment") return "bg-surface-subtle italic text-fg-muted";
+  if (tone === "tax") return "border-s-2 border-s-border-accent";
+  return false;
+}
+
+/** Runs of adjacent columns of one group: the side-by-side header row (none without groups). */
+export function columnGroups(
+  columns: readonly ReportTableColumn[],
+): { label: string; span: number }[] | null {
+  if (!columns.some((column) => column.group)) return null;
+  const out: { label: string; span: number }[] = [];
+  for (const column of columns) {
+    const label = column.group ?? "";
+    const last = out.at(-1);
+    if (last && last.label === label) last.span += 1;
+    else out.push({ label, span: 1 });
+  }
+  return out;
+}
 
 /** A figure that counts as activity: present and not zero. */
 export function hasActivity(value: string | null | undefined): boolean {
@@ -164,6 +198,7 @@ export function ReportTable({
 
   const money = (value: string) => formatMoney(value, { locale, accounting });
   const cell = compact ? "px-3 py-1" : "px-3 py-2";
+  const groups = useMemo(() => columnGroups(columns), [columns]);
   const shown = rows.slice(first, last);
 
   return (
@@ -192,6 +227,24 @@ export function ReportTable({
         <table className="w-full border-separate border-spacing-0 text-sm">
           <caption className="sr-only">{caption}</caption>
           <thead>
+            {groups ? (
+              <tr data-column-groups="">
+                <td className="sticky start-0 top-0 z-20 border-b border-border bg-surface-muted" />
+                {groups.map((group, index) => (
+                  <th
+                    key={`${group.label}-${index}`}
+                    scope="colgroup"
+                    colSpan={group.span}
+                    className={cn(
+                      "top-0 whitespace-nowrap border-b border-s border-border bg-surface-muted text-center font-semibold text-fg",
+                      cell,
+                    )}
+                  >
+                    {group.label}
+                  </th>
+                ))}
+              </tr>
+            ) : null}
             <tr>
               <th
                 scope="col"
@@ -206,9 +259,11 @@ export function ReportTable({
                 <th
                   key={column.key}
                   scope="col"
+                  data-tone={column.tone}
                   className={cn(
                     "sticky top-0 z-10 min-w-32 whitespace-nowrap border-b border-border bg-surface-muted text-end font-semibold text-fg",
                     cell,
+                    toneClass(column.tone),
                   )}
                 >
                   {column.label}
@@ -267,11 +322,16 @@ export function ReportTable({
                               cell,
                               strong && "font-semibold",
                               row.kind === "total" && "border-t border-t-border-strong",
+                              toneClass(column.tone),
                             )}
                             data-column={column.key}
+                            data-tone={column.tone}
                           >
                             <span className="inline-flex items-center justify-end gap-1">
-                              {value !== null && row.drillable && onDrill ? (
+                              {value !== null &&
+                              row.drillable &&
+                              onDrill &&
+                              !row.noDrill?.includes(index) ? (
                                 <button
                                   type="button"
                                   className="inline-flex size-6 items-center justify-center rounded text-fg-muted opacity-0 hover:bg-surface-muted focus-visible:opacity-100 group-hover:opacity-100"

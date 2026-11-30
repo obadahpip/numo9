@@ -66,3 +66,54 @@ test("the book switch runs the tax book at once and is remembered (K-07-T15)", a
   ).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => runs.at(-1)?.searchParams.get("book")).toBe("tax");
 });
+
+test("side by side shows Accounting · Adjustments · Tax that reconcile per line (K-07-T16)", async ({
+  page,
+}) => {
+  await mockCsrf(page);
+  await page.route("**/api/v1/o/acme/reports", (r) =>
+    r.fulfill({ json: catalogue("side_by_side") }),
+  );
+  await page.route("**/api/v1/o/acme/reports/*/run*", (r) => {
+    const body = profitAndLoss(1);
+    const three = (a: string, t: string) => [a, (Number(t) - Number(a)).toFixed(2), t];
+    return r.fulfill({
+      json: {
+        ...body,
+        params: { ...body.params, book: "side_by_side" },
+        columns: ["Accounting", "Adjustments", "Tax"].map((part) => ({
+          key: `p0:${part.toLowerCase()}`,
+          label: `Jan–Dec 2026 · ${part}`,
+        })),
+        rows: body.rows.map((row) =>
+          row.kind === "row"
+            ? {
+                ...row,
+                values:
+                  row.key === "account:5400"
+                    ? three("2400.00", "1900.00")
+                    : three("6200.00", "6200.00"),
+                drill: { ...row.drill, columns: [{ book: "accounting" }, null, { book: "tax" }] },
+              }
+            : row,
+        ),
+        totals: body.totals.map((row) => ({ ...row, values: three("3800.00", "4300.00") })),
+        header: { ...body.header, book_label: "Accounting and tax books, side by side" },
+      },
+    });
+  });
+  await page.goto("/o/acme/reports/profit-and-loss");
+  const table = page.getByRole("table");
+  await expect(table.getByRole("columnheader", { name: "Jan–Dec 2026" })).toHaveAttribute(
+    "colspan",
+    "3",
+  );
+  const rent = table.locator('[data-row="account:5400"] td');
+  await expect(rent).toHaveText(["$2,400.00", "-$500.00", "$1,900.00"]);
+  await expect(table.locator('[data-row="net_income"] td')).toHaveText([
+    "$3,800.00",
+    "$500.00",
+    "$4,300.00",
+  ]);
+  await expect(page.getByText("Accounting and tax books, side by side")).toBeVisible();
+});

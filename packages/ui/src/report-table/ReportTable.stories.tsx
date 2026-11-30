@@ -82,3 +82,56 @@ export const NoActivity: Story = {
     labels,
   },
 };
+
+/** K-07-T16/T17: accounting and tax books side by side — the adjustments column muted, the tax
+ * column with the tax-book accent border; each row reconciles (accounting + adjustments = tax). */
+export const SideBySide: Story = {
+  args: {
+    caption: "Profit and loss — side by side",
+    columns: [
+      { key: "p0:accounting", label: "Accounting", group: "Jan–Dec 2026" },
+      { key: "p0:adjustments", label: "Adjustments", group: "Jan–Dec 2026", tone: "adjustment" },
+      { key: "p0:tax", label: "Tax", group: "Jan–Dec 2026", tone: "tax" },
+    ],
+    rows: [
+      { key: "section:revenue", label: "Revenue", kind: "section", values: [] },
+      {
+        key: "account:4000",
+        label: "4000 · Sales",
+        kind: "row",
+        level: 1,
+        values: ["120000.00", "0.00", "120000.00"],
+        drillable: true,
+        noDrill: [1],
+      },
+      { key: "section:expenses", label: "Operating expenses", kind: "section", values: [] },
+      {
+        key: "account:6400",
+        label: "6400 · Amortization",
+        kind: "row",
+        level: 1,
+        values: ["3000.00", "-3000.00", "0.00"],
+        drillable: true,
+        noDrill: [1],
+      },
+      {
+        key: "account:6410",
+        label: "6410 · Capital cost allowance",
+        kind: "row",
+        level: 1,
+        values: ["0.00", "4500.00", "4500.00"],
+        drillable: true,
+        noDrill: [1],
+      },
+      {
+        key: "net_income",
+        label: "Net income",
+        kind: "total",
+        values: ["25000.00", "-1500.00", "23500.00"],
+      },
+    ],
+    locale: "en-CA",
+    labels,
+    onDrill: () => undefined,
+  },
+};
