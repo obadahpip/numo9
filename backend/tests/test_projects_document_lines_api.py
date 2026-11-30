@@ -3,6 +3,8 @@ shared grid's Project column); an unknown project is refused on its line."""
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 from django.test import Client
 
@@ -30,7 +32,7 @@ def test_invoice_lines_carry_their_project() -> None:
         "unit_price": "900",
         "account": str(books["revenue"].public_id),
     }
-    body = {
+    body: dict[str, Any] = {
         "customer": str(books["customers"]["ON"].public_id),
         "date": DAY.isoformat(),
         "lines": [{**line, "project": str(reno.public_id)}, line],
@@ -54,7 +56,7 @@ def test_bill_lines_carry_their_project() -> None:
     with org_context(org):
         expense = Account.objects.filter(type="expense").order_by("code").first()
     assert expense is not None
-    body = {
+    body: dict[str, Any] = {
         "supplier": str(books["supplier"].public_id),
         "date": DAY.isoformat(),
         "supplier_invoice_no": "NT-311",
