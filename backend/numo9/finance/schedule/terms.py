@@ -62,6 +62,8 @@ class LoanTerms:
     ``nominal_rate`` is the annual rate as a fraction (``Decimal("0.0699")`` for 6.99 %);
     ``payments`` is the number of payments ``n``; ``balloon`` is paid with the last payment;
     ``payment_amount`` is the lender's stated payment of a ``custom`` loan (ignored otherwise);
+    ``daily_basis`` charges actual/365 interest on the balance up to each actual payment date
+    (FN-02-T08) instead of the periodic rate — it needs the ``disbursement_date``;
     ``calendar`` is used for the business-day roll (default: federal holidays).
     """
 
@@ -77,6 +79,7 @@ class LoanTerms:
     business_day_roll: bool = False
     currency: str = "CAD"
     payment_amount: Decimal | None = None
+    daily_basis: bool = False
     calendar: BusinessCalendar | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
@@ -104,6 +107,8 @@ class LoanTerms:
             self.payment_amount is None or self.payment_amount <= 0
         ):
             raise ValueError("A custom payment loan needs the lender's payment amount.")
+        if self.daily_basis and self.disbursement_date is None:
+            raise ValueError("A daily-basis loan needs its disbursement date to count the days.")
         if self.disbursement_date and self.disbursement_date > self.first_payment_date:
             raise ValueError(
                 f"The first payment ({self.first_payment_date.isoformat()}) can't be before the "

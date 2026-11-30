@@ -12,16 +12,19 @@ One loop makes the lines of every periodic loan; what differs between the paymen
 - ``custom`` — the lender's stated payment (``LoanTerms.payment_amount``); a payment below the
   interest due grows the balance (negative amortisation, ``ScheduleLine.negative_amortisation``).
 
-Each line: ``interest = opening × i`` half-up to the cent; ``principal = payment − interest``;
-``closing = opening − principal``. The **last payment** is ``opening + interest`` — it absorbs the
-rounding residual and the balloon, so the closing balance is exactly 0.00. A line whose payment
-would be more than what is owed pays the loan off there (the schedule ends early).
+Each line: ``interest = opening × i`` half-up to the cent (a daily-basis loan: actual/365 on the
+balance from the previous actual payment date, ``daily.days_interest``);
+``principal = payment − interest``; ``closing = opening − principal``. The **last payment** is
+``opening + interest`` — it absorbs the rounding residual and the balloon, so the closing balance
+is exactly 0.00. A line whose payment would be more than what is owed pays the loan off there (the
+schedule ends early).
 """
 
 from __future__ import annotations
 
 from decimal import Decimal, localcontext
 
+from numo9.finance.schedule.daily import ONE_DAY, RateTimeline, days_interest
 from numo9.finance.schedule.dates import payment_dates
 from numo9.finance.schedule.rates import periodic_rate
 from numo9.finance.schedule.terms import (
@@ -101,8 +104,15 @@ def generate_schedule(terms: LoanTerms) -> Schedule:
     lines: list[ScheduleLine] = []
     balance = terms.principal
     cumulative = ZERO
+    timeline = RateTimeline(terms.nominal_rate)
+    previous = terms.disbursement_date
     for when in dates:
-        interest = interest_for(balance, rate)
+        if terms.daily_basis and previous is not None:
+            # actual/365 from the previous payment (or disbursement) date to the actual date
+            interest = days_interest(balance, previous, when.date - ONE_DAY, timeline)
+            previous = when.date
+        else:
+            interest = interest_for(balance, rate)
         due = balance + interest
         paid = line_payment(terms, regular, interest)
         if when.n == terms.payments or due <= paid:
