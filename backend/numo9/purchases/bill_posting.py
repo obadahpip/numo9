@@ -247,6 +247,9 @@ def approve(bill: Bill, user: Any, *, with_variance: bool = False) -> Bill:
             module=LockModule.AP,
         )
         apply_billed(locked, 1)
+        from numo9.inventory.hooks import bill_posted
+
+        bill_posted(locked, person)  # H-04: GRNI clearing, tracked lines without a PO
         previous = locked.status
         locked.status = BillStatus.AWAITING_PAYMENT
         locked.journal_entry = entry
@@ -405,6 +408,9 @@ def void(bill: Bill, user: Any, *, date: Any = None, reason: str = "") -> Bill:
             module=LockModule.AP,
         )
         apply_billed(locked, -1)
+        from numo9.inventory.hooks import bill_voided
+
+        bill_voided(locked, person, date or locked.date)  # H-04: undo its stock and GRNI clearing
         previous = locked.status
         locked.status = BillStatus.VOID
         locked.void_entry = reversal

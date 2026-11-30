@@ -1019,3 +1019,62 @@ class StockTransferLine(StockDocumentLine):
                 condition=models.Q(quantity__gt=0), name="inventory_transferline_quantity_positive"
             ),
         ]
+
+
+class GrniClearing(OrgOwnedModel):
+    """One clearing of Goods received not invoiced for a purchase order line (H-04-T06): the
+    value of received-and-billed stock moved from GRNI to the account the supplier's bill
+    debited (``account``) — Dr GRNI / Cr that account — by the ``journal_entry`` it posted, or
+    the opposite (a negative ``amount``) when a bill is voided or a receipt reversed. The
+    cleared value of a line is the sum of its rows; ``numo9.inventory.hooks.settle_grni`` keeps
+    it equal to the value received that has been billed. Append-only."""
+
+    po_line = models.ForeignKey(
+        "purchases.PurchaseOrderLine",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("PO line"),
+    )
+    bill_line = models.ForeignKey(
+        "purchases.BillLine",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("bill line"),
+    )
+    account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("account cleared to"),
+    )
+    date = models.DateField(_("date"))
+    qty = models.DecimalField(
+        _("quantity cleared"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    amount = models.DecimalField(_("amount cleared"), max_digits=18, decimal_places=2)
+    journal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+
+    class Meta:
+        ordering = ("date", "id")
+        verbose_name = _("GRNI clearing")
+        verbose_name_plural = _("GRNI clearings")
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "po_line"), name="inventory_grni_line_idx"),
+        ]
+        triggers: ClassVar[list[Any]] = [
+            pgtrigger.Protect(name="append_only", operation=pgtrigger.Update | pgtrigger.Delete),
+        ]
+
+    def __str__(self) -> str:
+        return f"GRNI {self.amount} @ {self.po_line_id}"

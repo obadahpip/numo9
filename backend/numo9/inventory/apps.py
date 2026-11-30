@@ -38,6 +38,13 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.Location"] = _sweep_location
         SWEEP_FACTORIES["inventory.StockMovement"] = _sweep_movement
 
+        from numo9.purchases.stock import set_sink
+
+        from .hooks import InventorySink
+
+        # Goods receipts of tracked items move stock and post Dr Inventory / Cr GRNI (H-04-T06).
+        set_sink(InventorySink())
+
         from .asof import MovementLedgerProvider
         from .stock import set_as_of_provider
 
