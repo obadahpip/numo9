@@ -7801,6 +7801,11 @@ msgstr ""
 msgid "This recode has run already."
 msgstr "%(name)s est déjà téléversé."
 
+#, fuzzy
+#| msgid "Line %(line)d (%(account)s): a tax adjustment posts to the tax book only — set the line's book to Tax."
+msgid "A recode can't move lines to another book: a line's book is fixed once it is posted. Reverse the journal and post it again with the right book, or post the difference as a Tax adjustment journal."
+msgstr "Ligne %(line)d (%(account)s) : un ajustement fiscal se comptabilise dans le livre fiscal seulement — choisissez le livre Fiscal pour cette ligne."
+
 msgid "Choose the new account, tax code, tracking or contact."
 msgstr ""
 

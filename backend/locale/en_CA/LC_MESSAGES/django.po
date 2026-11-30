@@ -7297,6 +7297,9 @@ msgstr ""
 msgid "This recode has run already."
 msgstr ""
 
+msgid "A recode can't move lines to another book: a line's book is fixed once it is posted. Reverse the journal and post it again with the right book, or post the difference as a Tax adjustment journal."
+msgstr ""
+
 msgid "Choose the new account, tax code, tracking or contact."
 msgstr ""
 

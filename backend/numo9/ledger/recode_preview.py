@@ -19,6 +19,9 @@
   (``tax_delta``): a tax recode **recalculates the tax split** and asks for confirmation
   (``needs_confirmation``). Rates come from the tax app (``register_tax_rates``).
 
+A ``book`` in ``changes`` is refused (``ledger.recode.book_immutable``, K-07-T08): a posted line's
+book is fixed; the re-post keeps every line's book.
+
 ``changes`` — any of ``account`` (an active account's public id), ``tax_code`` (a code key, or
 ``""`` to clear), ``tracking`` (``{category: option}``, an option of ``None`` removes the
 category), ``contact`` (a contact's public id, or ``None`` to clear). Anything else is refused
@@ -97,6 +100,21 @@ class Changes:
 def clean_changes(organisation: Any, changes: Any) -> Changes:
     from numo9.contacts.models import Contact
 
+    if isinstance(changes, dict) and "book" in changes:
+        # K-07-T08 (ADR-0008 §5): a posted line's book never changes — not even by a recode.
+        raise ValidationError(
+            {
+                "changes": ValidationError(
+                    _(
+                        "A recode can't move lines to another book: a line's book is fixed once "
+                        "it is posted. Reverse the journal and post it again with the right book, "
+                        "or post the difference as a Tax adjustment journal."
+                    ),
+                    code="ledger.recode.book_immutable",
+                    params={"field": "book"},
+                )
+            }
+        )
     if not isinstance(changes, dict) or not changes or set(changes) - set(FIELDS):
         raise _invalid(_("Choose the new account, tax code, tracking or contact."), "changes")
     values: dict[str, Any] = {}
