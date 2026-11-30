@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:29-0500\n"
+"POT-Creation-Date: 2026-11-30 11:30-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5854,6 +5854,49 @@ msgstr ""
 #| msgid "Amount due (%(currency)s)"
 msgid "Repayment — %(loan)s"
 msgstr "Montant dû (%(currency)s)"
+
+#, python-format
+msgid "%(loan)s is %(status)s, so its terms are fixed (%(fields)s). Record a rate change or a restructure instead."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "%(journal)s is %(from)s: it can't become %(to)s."
+msgid "A %(from)s loan can't become %(to)s. %(hint)s"
+msgstr "%(journal)s a le statut « %(from)s » : il ne peut pas passer au statut « %(to)s »."
+
+msgid "Activate it first."
+msgstr ""
+
+msgid "It is closed: record a new loan instead."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s still has %(owed)s outstanding. Record the final payment first, or write the rest off with a reason."
+msgstr ""
+
+msgid "Say why (the new lender or contract, or why the balance won't be settled)."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s needs its loan and interest accounts before it is activated. Confirm the accounts Numo9 proposes, or choose existing ones."
+msgstr ""
+
+#, python-format
+msgid "Enter the disbursement date and the first payment date before activating %(loan)s: the schedule starts from them."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
+msgid "%(loan)s is in %(currency)s. Loans in another currency than %(base)s can be activated once foreign-currency posting (R-02) is available."
+msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
+
+#, python-format
+msgid "%(loan)s is active. Pay it off, refinance or write it off before archiving."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s still has a balance: a loan is archived only when nothing is owed."
+msgstr ""
 
 msgid "Enter the amount of the loan, above zero (for example 35,000.00)."
 msgstr ""

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1101   Remaining: 1686   Progress: 39.50%
+TOTAL ATOMIC TASKS: 2787   Completed: 1102   Remaining: 1685   Progress: 39.54%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1420,7 +1420,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ FN-01-T07 — Disbursement service: post Dr bank/clearing / Cr loan liability via post_journal() or link an existing JE (prevent double posting)
 ✅ FN-01-T08 — Existing-loan onboarding: opening balance at conversion date, remaining term, next payment date; opening entry through C-05 conversion balances when before conversion date
 ✅ FN-01-T09 — Revolving LOC mode: draws/repayments as loan events, daily-balance basis flag
-❌ FN-01-T10 — Status machine (draft → active → paid off / refinanced / written off) with guards and audit
+✅ FN-01-T10 — Status machine (draft → active → paid off / refinanced / written off) with guards and audit
 ❌ FN-01-T11 — APIs /api/v1/finance/loans/ (CRUD in draft, activate, events), feature key finance.loans, permissions (finance.loans.manage, .view)
 ❌ FN-01-T12 — Attach contract documents (A-06) and optional asset link (I-01 FK, nullable; wired when I-01 merges)
 ❌ FN-01-T13 — Loans list screen (balance, next payment, rate, status chips, filters, saved views, empty state)

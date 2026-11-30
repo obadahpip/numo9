@@ -280,6 +280,11 @@ class Loan(AuditedModel, OrgOwnedModel):
     status = models.CharField(
         _("status"), max_length=12, choices=LoanStatus.choices, default=LoanStatus.DRAFT
     )
+    #: Status changes (FN-01-T10, ``numo9.finance.status``): when and why the status last
+    #: changed; ``archived_at`` — hidden from the list, only with nothing owed.
+    status_changed_at = models.DateTimeField(_("status changed at"), null=True, blank=True)
+    status_reason = models.CharField(_("reason"), max_length=500, blank=True, db_default="")
+    archived_at = models.DateTimeField(_("archived at"), null=True, blank=True)
     #: The disbursement (FN-01-T07): the posted entry that put the principal on the loan account —
     #: posted by Numo9 or an existing entry linked to it — and where the money went (the bank,
     #: or a dealer / clearing account). One loan, one disbursement entry: never posted twice.
@@ -409,6 +414,12 @@ class Loan(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return self.label
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        from .status import check_terms_locked
+
+        check_terms_locked(self)
+        super().save(*args, **kwargs)
 
     def clean(self) -> None:
         """Every rule of FN-01-T05 (``numo9.finance.validation``), all problems at once."""
