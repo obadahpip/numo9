@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1043   Remaining: 1744   Progress: 37.42%
+TOTAL ATOMIC TASKS: 2787   Completed: 1044   Remaining: 1743   Progress: 37.46%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1378,7 +1378,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ K-07-T06 — Per-book retained earnings roll at year end (C-06 extension)
 ✅ K-07-T07 — Opening balances per book at conversion (C-05 adds tax column, defaults = accounting)
 ✅ K-07-T08 — Immutability: book cannot change on posted lines; recode (C-07) refuses book changes
-❌ K-07-T09 — Property test: TB(accounting) = 0 and TB(tax) = 0 over random journal sets
+✅ K-07-T09 — Property test: TB(accounting) = 0 and TB(tax) = 0 over random journal sets
 ❌ K-07-T10 — Property test: accounting NI − Σ(tax adjustments affecting P&L) + Σ(accounting-only) = tax NI
 ❌ K-07-T11 — Book Reconciliation report query by account with causing journals
 ❌ K-07-T12 — Schedule 1-style NI reconciliation output grouped by category
