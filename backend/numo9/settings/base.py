@@ -366,6 +366,10 @@ BREACHED_PASSWORD_CHECK = env_bool("NUMO9_BREACHED_PASSWORD_CHECK", True)
 BREACHED_PASSWORD_API = "https://api.pwnedpasswords.com/range/"  # noqa: S105 — a URL
 BREACHED_PASSWORD_TIMEOUT = 3.0  # seconds; the check fails open (logged) when the API is down
 
+# Exchange rates (R-01-T02): the Bank of Canada Valet API (daily FX rates, ~16:30 ET).
+NUMO9_FX_BOC_URL = env_str("NUMO9_FX_BOC_URL", "https://www.bankofcanada.ca/valet")
+NUMO9_FX_TIMEOUT = float(env_int("NUMO9_FX_TIMEOUT", 15))  # seconds per request
+
 # ---- Authentication: django-allauth headless (A-02) ---------------------------------------------
 # allauth for the web app's JSON API (/_allauth/browser/v1/…); Django's ModelBackend still serves
 # the admin login.
