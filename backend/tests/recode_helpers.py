@@ -36,8 +36,12 @@ def recode_books() -> dict[str, Any]:
         books["acme"] = contact(org, "Acme Ltd", roles=["customer"])
         books["bolt"] = contact(org, "Bolt Supply", roles=["supplier"])
 
-        def post(day: dt.date, lines: list[LineSpec], user: Any, **extra: Any) -> Any:
-            return post_journal(JournalSpec(date=day, lines=lines, **extra), user=user)
+        def post(
+            day: dt.date, lines: list[LineSpec], user: Any, caller: str | None = None, **extra: Any
+        ) -> Any:
+            return post_journal(
+                JournalSpec(date=day, lines=lines, **extra), user=user, caller=caller
+            )
 
         b = books
         books["entries"] = [
@@ -93,6 +97,9 @@ def recode_books() -> dict[str, Any]:
                 ],
                 b["adviser"],
                 narration="CCA adjustment",
+                # Tax-only lines on a bank account: a system process that posts the tax book
+                # (K-07-T03).
+                caller="corporate_tax",
             ),
         ]
     return books

@@ -45,4 +45,6 @@ def post(
                 narration="test",
             ),
             user=books["adviser"],
+            # Tax-only lines on a bank account: only a system process posts those (K-07-T03).
+            caller="corporate_tax" if book == "tax" else None,
         )

@@ -49,7 +49,8 @@ def _move(accounts: dict[str, Any], amount: str, on: dt.date, book: str = Book.B
                 for line in spec.lines
             ),
         )
-    return post_journal(spec, user=None)
+    # Tax-only lines on a bank account: only a system process posts those (K-07-T03).
+    return post_journal(spec, user=None, caller=None if book == Book.BOTH else "corporate_tax")
 
 
 @pytest.fixture
