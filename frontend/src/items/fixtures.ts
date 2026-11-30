@@ -1,5 +1,13 @@
 /** Fixtures of the items suites (H-01-T16…T20). */
-import type { Category, Item, ItemListPage, ItemRow, PriceList, ResolvedLine } from "./api";
+import type {
+  Category,
+  Item,
+  ItemListPage,
+  ItemRow,
+  PriceList,
+  ResolvedLine,
+  UnitRow,
+} from "./api";
 
 export { serveJson } from "@/banking/fixtures";
 
@@ -133,3 +141,37 @@ export function resolved(over: Partial<ResolvedLine> = {}): ResolvedLine {
     ...over,
   };
 }
+
+// ---- units of measure (H-02) --------------------------------------------------------------------
+
+export function unitRow(
+  code: string,
+  name: string,
+  dimension: UnitRow["dimension"],
+  over: Partial<UnitRow> = {},
+): UnitRow {
+  return {
+    id: `unit-${code}`,
+    code,
+    name,
+    name_i18n: { "en-ca": name },
+    dimension,
+    is_system: true,
+    position: 0,
+    aliases: [name.toLowerCase(), `${name.toLowerCase()}s`],
+    in_use: { items: 0, lines: 0 },
+    conversions: [],
+    ...over,
+  };
+}
+
+export const UNITS: UnitRow[] = [
+  unitRow("ea", "Each", "count", { in_use: { items: 212, lines: 640 }, aliases: ["each", "pcs"] }),
+  unitRow("box", "Box", "count", { in_use: { items: 18, lines: 41 }, aliases: ["boxes", "bx"] }),
+  unitRow("case", "Case", "count", { in_use: { items: 6, lines: 12 }, aliases: ["cases", "cs"] }),
+  unitRow("dz", "Dozen", "count", { conversions: ["1 dz = 12 ea"] }),
+  unitRow("kg", "Kilogram", "mass", { conversions: ["1 kg = 1000 g"] }),
+  unitRow("g", "Gram", "mass", { conversions: ["1 kg = 1000 g"] }),
+  unitRow("L", "Litre", "volume"),
+  unitRow("h", "Hour", "time", { aliases: ["hour", "hours", "hr"] }),
+];

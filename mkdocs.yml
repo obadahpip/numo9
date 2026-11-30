@@ -71,6 +71,7 @@ nav:
       - "ADR-0006 — Invoice revisions": adr/0006-invoice-revisions.md
       - "ADR-0007 — Bank accounts never depend on a feed": adr/0007-bank-accounts-never-depend-on-a-feed.md
       - "ADR-0008 — Two-book model": adr/0008-two-book-model.md
+      - "ADR-0009 — Unit conversion precision and rounding": adr/0009-unit-conversion-precision-and-rounding.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
@@ -123,6 +124,7 @@ nav:
       - "Batch payments and cheques": user-guide/batch-payments-and-cheques.md
       - "Early-payment discounts": user-guide/early-payment-discounts.md
       - "Items and price lists": user-guide/items-and-price-lists.md
+      - "Units of measure": user-guide/units-of-measure.md
       - "Currencies and exchange rates": user-guide/currencies-and-exchange-rates.md
       - "Expense claims": user-guide/expense-claims.md
       - "Changing your GST/HST filing frequency": user-guide/changing-filing-frequency.md

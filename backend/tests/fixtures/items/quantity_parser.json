@@ -1,0 +1,344 @@
+{
+  "about": "H-02-T06 quantity parser fixtures, shared by the backend (numo9.items.quantities) and the grid (frontend). Units are an organisation's 14 defaults. quantity is a decimal string; unit is a unit code or null (the line's unit stays); error is the rule code. units: the default units with the aliases the units API sends (numo9.items.quantities.aliases_of), checked by the backend test.",
+  "units": [
+    {
+      "code": "ea",
+      "name": "Each",
+      "dimension": "count",
+      "aliases": [
+        "each",
+        "eaches",
+        "eachs",
+        "pc",
+        "pcs",
+        "piece",
+        "pieces",
+        "u",
+        "unit",
+        "units"
+      ]
+    },
+    {
+      "code": "box",
+      "name": "Box",
+      "dimension": "count",
+      "aliases": [
+        "boxes",
+        "boxs",
+        "bx",
+        "bxs"
+      ]
+    },
+    {
+      "code": "case",
+      "name": "Case",
+      "dimension": "count",
+      "aliases": [
+        "casees",
+        "cases",
+        "cs",
+        "cse"
+      ]
+    },
+    {
+      "code": "dz",
+      "name": "Dozen",
+      "dimension": "count",
+      "aliases": [
+        "doz",
+        "dozen",
+        "dozenes",
+        "dozens",
+        "dzn"
+      ]
+    },
+    {
+      "code": "pk",
+      "name": "Pack",
+      "dimension": "count",
+      "aliases": [
+        "pack",
+        "packes",
+        "packs",
+        "pkg",
+        "pkt"
+      ]
+    },
+    {
+      "code": "pr",
+      "name": "Pair",
+      "dimension": "count",
+      "aliases": [
+        "pair",
+        "paires",
+        "pairs",
+        "prs"
+      ]
+    },
+    {
+      "code": "kg",
+      "name": "Kilogram",
+      "dimension": "mass",
+      "aliases": [
+        "kgs",
+        "kilo",
+        "kilogram",
+        "kilogrames",
+        "kilograms",
+        "kilos"
+      ]
+    },
+    {
+      "code": "g",
+      "name": "Gram",
+      "dimension": "mass",
+      "aliases": [
+        "gr",
+        "gram",
+        "grames",
+        "grams",
+        "grs"
+      ]
+    },
+    {
+      "code": "L",
+      "name": "Litre",
+      "dimension": "volume",
+      "aliases": [
+        "liter",
+        "liters",
+        "litre",
+        "litrees",
+        "litres",
+        "lt",
+        "ltr"
+      ]
+    },
+    {
+      "code": "mL",
+      "name": "Millilitre",
+      "dimension": "volume",
+      "aliases": [
+        "milliliter",
+        "milliliters",
+        "millilitre",
+        "millilitrees",
+        "millilitres"
+      ]
+    },
+    {
+      "code": "m",
+      "name": "Metre",
+      "dimension": "length",
+      "aliases": [
+        "meter",
+        "meters",
+        "metre",
+        "metrees",
+        "metres",
+        "mtr"
+      ]
+    },
+    {
+      "code": "cm",
+      "name": "Centimetre",
+      "dimension": "length",
+      "aliases": [
+        "centimeter",
+        "centimeters",
+        "centimetre",
+        "centimetrees",
+        "centimetres"
+      ]
+    },
+    {
+      "code": "h",
+      "name": "Hour",
+      "dimension": "time",
+      "aliases": [
+        "hour",
+        "houres",
+        "hours",
+        "hr",
+        "hrs"
+      ]
+    },
+    {
+      "code": "min",
+      "name": "Minute",
+      "dimension": "time",
+      "aliases": [
+        "mins",
+        "minute",
+        "minutees",
+        "minutes"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "input": "2 box",
+      "quantity": "2",
+      "unit": "box"
+    },
+    {
+      "input": "2bx",
+      "quantity": "2",
+      "unit": "box"
+    },
+    {
+      "input": "24",
+      "quantity": "24",
+      "unit": null
+    },
+    {
+      "input": "  3 BX ",
+      "quantity": "3",
+      "unit": "box"
+    },
+    {
+      "input": "2 boxes",
+      "quantity": "2",
+      "unit": "box"
+    },
+    {
+      "input": "1 Box",
+      "quantity": "1",
+      "unit": "box"
+    },
+    {
+      "input": "2 cs",
+      "quantity": "2",
+      "unit": "case"
+    },
+    {
+      "input": "2 cases",
+      "quantity": "2",
+      "unit": "case"
+    },
+    {
+      "input": "12 pcs",
+      "quantity": "12",
+      "unit": "ea"
+    },
+    {
+      "input": "12ea",
+      "quantity": "12",
+      "unit": "ea"
+    },
+    {
+      "input": "1 each",
+      "quantity": "1",
+      "unit": "ea"
+    },
+    {
+      "input": "1 doz",
+      "quantity": "1",
+      "unit": "dz"
+    },
+    {
+      "input": "2.5L",
+      "quantity": "2.5",
+      "unit": "L"
+    },
+    {
+      "input": "2.5 l",
+      "quantity": "2.5",
+      "unit": "L"
+    },
+    {
+      "input": "250 ml",
+      "quantity": "250",
+      "unit": "mL"
+    },
+    {
+      "input": "250mL",
+      "quantity": "250",
+      "unit": "mL"
+    },
+    {
+      "input": "1,500 g",
+      "quantity": "1500",
+      "unit": "g"
+    },
+    {
+      "input": "0.75 kg",
+      "quantity": "0.75",
+      "unit": "kg"
+    },
+    {
+      "input": ".5 kg",
+      "quantity": "0.5",
+      "unit": "kg"
+    },
+    {
+      "input": "3 kilos",
+      "quantity": "3",
+      "unit": "kg"
+    },
+    {
+      "input": "1.5 hr",
+      "quantity": "1.5",
+      "unit": "h"
+    },
+    {
+      "input": "3 hours",
+      "quantity": "3",
+      "unit": "h"
+    },
+    {
+      "input": "45 min",
+      "quantity": "45",
+      "unit": "min"
+    },
+    {
+      "input": "2 m",
+      "quantity": "2",
+      "unit": "m"
+    },
+    {
+      "input": "2 metres",
+      "quantity": "2",
+      "unit": "m"
+    },
+    {
+      "input": "30cm",
+      "quantity": "30",
+      "unit": "cm"
+    },
+    {
+      "input": "-1 ea",
+      "quantity": "-1",
+      "unit": "ea"
+    },
+    {
+      "input": "1.2345",
+      "quantity": "1.2345",
+      "unit": null
+    },
+    {
+      "input": "2 zz",
+      "error": "inventory.quantity.unknown_unit"
+    },
+    {
+      "input": "box",
+      "error": "inventory.quantity.invalid"
+    },
+    {
+      "input": "",
+      "error": "inventory.quantity.invalid"
+    },
+    {
+      "input": "2 box extra",
+      "error": "inventory.quantity.invalid"
+    },
+    {
+      "input": "1,5",
+      "error": "inventory.quantity.invalid"
+    },
+    {
+      "input": "1.23456",
+      "error": "inventory.quantity.invalid"
+    }
+  ]
+}

@@ -20,7 +20,9 @@ bills, purchase orders and supplier credits.
 ``DocumentLineBase`` (line): ``position``, ``item`` (D-01-T02 stub), ``description``,
 ``quantity`` (4 decimals), ``unit_price`` (4 decimals), line discount (amount or %), ``account``,
 ``tax_code`` (a version, G-01), ``tax_overridden`` (the "changed from default" dot, G-02),
-``tracking`` and the calculated ``net`` / ``tax_amount`` / ``amount``.
+``tracking`` and the calculated ``net`` / ``tax_amount`` / ``amount``; units of measure (H-02-T07):
+``entered_unit``, ``base_qty`` (computed), ``base_qty_residual`` and ``base_unit_price``, with
+``entered_qty`` / ``unit_price_per_entered_unit`` naming ``quantity`` / ``unit_price``.
 
 Concrete documents add their own number, status and the line's foreign key to the header
 (``document = ForeignKey(<Header>, related_name="lines")``).
@@ -169,10 +171,68 @@ class DocumentLineBase(OrgOwnedModel):
     net = _money(_("net"))
     tax_amount = _money(_("tax"))
     amount = _money(_("amount"))
+    #: Units of measure (H-02-T07). ``quantity`` and ``unit_price`` are what was entered — the
+    #: quantity in ``entered_unit`` and the price per entered unit (aliases ``entered_qty`` and
+    #: ``unit_price_per_entered_unit``), so the calculator, PDFs and postings are unchanged.
+    #: ``base_qty`` is the quantity in the item's base unit and ``base_unit_price`` the price
+    #: (or cost) per base unit — both computed by ``numo9.documents.lines.apply_units`` on save
+    #: (H-02-T08), with the rounding residual of ``base_qty`` kept. Lines without an item have
+    #: no base quantity.
+    entered_unit = models.ForeignKey(
+        "items.Unit",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("unit"),
+    )
+    base_qty = models.DecimalField(
+        _("base quantity"), max_digits=18, decimal_places=6, null=True, blank=True
+    )
+    base_qty_residual = models.DecimalField(
+        _("base quantity rounding"),
+        max_digits=24,
+        decimal_places=12,
+        default=ZERO,
+        db_default=ZERO,
+    )
+    base_unit_price = models.DecimalField(
+        _("price per base unit"), max_digits=18, decimal_places=6, null=True, blank=True
+    )
 
     class Meta:
         abstract = True
         ordering = ("position", "id")
+
+    # ---- names of the H-02 card ---------------------------------------------------------------
+
+    @property
+    def entered_qty(self) -> Decimal:
+        return self.quantity
+
+    @entered_qty.setter
+    def entered_qty(self, value: Decimal) -> None:
+        self.quantity = value
+
+    @property
+    def unit_price_per_entered_unit(self) -> Decimal:
+        return self.unit_price
+
+    @unit_price_per_entered_unit.setter
+    def unit_price_per_entered_unit(self, value: Decimal) -> None:
+        self.unit_price = value
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        """Run the units hook (H-02-T08) before saving: base quantity, residual and price per
+        base unit follow the item, entered unit, quantity and price."""
+        from .lines import UNIT_INPUTS, UNIT_OUTPUTS, apply_units
+
+        update_fields = kwargs.get("update_fields")
+        if update_fields is None or UNIT_INPUTS & set(update_fields):
+            apply_units(self)
+            if update_fields is not None:
+                kwargs["update_fields"] = list({*update_fields, *UNIT_OUTPUTS})
+        super().save(*args, **kwargs)
 
     @classmethod
     def line_constraints(cls, prefix: str) -> list[models.BaseConstraint]:

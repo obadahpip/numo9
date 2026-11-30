@@ -73,6 +73,13 @@ export interface Item extends ItemRow {
   archived_at: string | null;
   created_at: string;
   category_path: { id: string; name: string }[];
+  /** Units (H-02): the base unit stock is held in, the grids' default units, the precision. */
+  base_unit?: { id: string; code: string; name: string } | null;
+  purchase_unit?: { id: string; code: string; name: string } | null;
+  sales_unit?: { id: string; code: string; name: string } | null;
+  quantity_precision?: number;
+  /** Why the base unit can't change (movements or lines in it), else null. */
+  base_unit_locked?: string | null;
 }
 
 export interface ItemListPage {
@@ -118,6 +125,10 @@ export interface ItemInput {
   image?: string | null;
   /** Confirm the account preview: create the proposed inventory / COGS accounts. */
   provision_accounts?: boolean;
+  base_unit?: string | null;
+  purchase_unit?: string | null;
+  sales_unit?: string | null;
+  quantity_precision?: number;
 }
 
 /** An inventory or COGS account a tracked item uses or would create (H-01-T08). */
@@ -319,4 +330,94 @@ export const priceListsApi = {
       method: "PUT",
       body: { price_list: priceList },
     }),
+};
+
+// ---- units of measure (H-02-T10) ----------------------------------------------------------------
+
+export type UnitDimension = "count" | "mass" | "volume" | "length" | "time";
+
+export interface UnitRef {
+  id: string;
+  code: string;
+  name: string;
+}
+
+/** A unit of the catalogue (`unit_body` in numo9/items/units_api.py). */
+export interface UnitRow extends UnitRef {
+  name_i18n: Record<string, string>;
+  dimension: UnitDimension;
+  is_system: boolean;
+  position: number;
+  aliases: string[];
+  in_use: { items: number; lines: number } | null;
+  conversions: string[];
+}
+
+export interface UnitInput {
+  code?: string;
+  name?: string;
+  name_i18n?: Record<string, string>;
+  dimension?: UnitDimension;
+}
+
+export interface Conversion {
+  id: string;
+  item: { id: string; code: string; name: string } | null;
+  scope: "item" | "global";
+  from_unit: UnitRef;
+  to_unit: UnitRef;
+  factor: string;
+  label: string;
+}
+
+export interface ConversionInput {
+  item?: string | null;
+  from_unit?: string;
+  to_unit?: string;
+  factor?: string;
+}
+
+export interface ConvertResult {
+  quantity: string;
+  from: UnitRef;
+  to: UnitRef;
+  factor: string;
+  result: string;
+  residual: string;
+  path: string[];
+  steps: { from: string; to: string; factor: string; scope: "item" | "global" }[];
+  text: string;
+}
+
+/** A 409 / 400 refusal with a rule code (`inventory.unit.in_use`, `inventory.unit.no_conversion`). */
+export interface CodedRefusal {
+  code?: string;
+  detail?: string;
+}
+
+export const unitsApi = {
+  list: (org: string): Promise<ApiResult<{ results: UnitRow[]; counts: Record<string, number> }>> =>
+    apiRequest(`${inv(org)}/units`),
+  create: (org: string, body: UnitInput): Promise<ApiResult<UnitRow>> =>
+    apiRequest(`${inv(org)}/units`, { method: "POST", body }),
+  update: (org: string, id: string, body: UnitInput): Promise<ApiResult<UnitRow>> =>
+    apiRequest(`${inv(org)}/units/${enc(id)}`, { method: "PATCH", body }),
+  remove: (org: string, id: string): Promise<ApiResult<CodedRefusal>> =>
+    apiRequest(`${inv(org)}/units/${enc(id)}`, { method: "DELETE" }),
+  conversions: (org: string, item?: string): Promise<ApiResult<{ results: Conversion[] }>> =>
+    apiRequest(`${inv(org)}/conversions${item ? `?item=${enc(item)}` : ""}`),
+  addConversion: (org: string, body: ConversionInput): Promise<ApiResult<Conversion>> =>
+    apiRequest(`${inv(org)}/conversions`, { method: "POST", body }),
+  removeConversion: (org: string, id: string): Promise<ApiResult<unknown>> =>
+    apiRequest(`${inv(org)}/conversions/${enc(id)}`, { method: "DELETE" }),
+  convert: (
+    org: string,
+    query: { item?: string; qty: string; from?: string; to?: string },
+  ): Promise<ApiResult<ConvertResult & CodedRefusal>> => {
+    const params = new URLSearchParams({ qty: query.qty });
+    if (query.item) params.set("item", query.item);
+    if (query.from) params.set("from", query.from);
+    if (query.to) params.set("to", query.to);
+    return apiRequest(`${inv(org)}/units/convert?${params.toString()}`);
+  },
 };

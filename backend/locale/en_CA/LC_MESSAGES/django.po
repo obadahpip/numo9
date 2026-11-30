@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 05:34-0500\n"
+"POT-Creation-Date: 2026-11-30 09:52-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4458,6 +4458,13 @@ msgstr ""
 msgid "Early-payment discount"
 msgstr ""
 
+msgid "That unit doesn't exist."
+msgstr ""
+
+#, python-format
+msgid "%(qty)s %(unit)s isn't a whole number of %(name)s. Review the quantity and unit."
+msgstr ""
+
 msgid "No discount"
 msgstr ""
 
@@ -4501,6 +4508,18 @@ msgid "tax changed from the default"
 msgstr ""
 
 msgid "tracking"
+msgstr ""
+
+msgid "unit"
+msgstr ""
+
+msgid "base quantity"
+msgstr ""
+
+msgid "base quantity rounding"
+msgstr ""
+
+msgid "price per base unit"
 msgstr ""
 
 msgid "occurrence date"
@@ -5814,6 +5833,9 @@ msgstr ""
 msgid "This file doesn't exist."
 msgstr ""
 
+msgid "This unit doesn't exist."
+msgstr ""
+
 msgid "A tracked item needs an Inventory account and a Cost of goods sold account. Numo9 will create the accounts shown: confirm to continue."
 msgstr ""
 
@@ -5885,6 +5907,18 @@ msgstr ""
 
 #, python-format
 msgid "%(item)s has stock movements, so it stays tracked stock: Numo9 needs them to value its stock and cost its sales. Archive it instead, and add a new item of the other type."
+msgstr ""
+
+#, python-format
+msgid "%(item)s has stock movements, so its base unit is locked: changing it would restate past quantities. Add a conversion instead, or archive the item and add a new one."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is on %(count)d document lines that hold their quantity in its base unit, so the base unit is locked. Add a conversion instead, or archive the item and add a new one."
+msgstr ""
+
+#, python-format
+msgid "%(name)s can't be deleted: %(items)d items and %(lines)d document lines use it. Choose another unit on those items first; documents keep the unit they were entered in. You can still rename it."
 msgstr ""
 
 #, python-format
@@ -6045,6 +6079,21 @@ msgstr ""
 msgid "image"
 msgstr ""
 
+msgid "base unit"
+msgstr ""
+
+msgid "The unit stock is held in, e.g. each."
+msgstr ""
+
+msgid "purchase unit"
+msgstr ""
+
+msgid "sales unit"
+msgstr ""
+
+msgid "quantity precision"
+msgstr ""
+
 msgid "items"
 msgstr ""
 
@@ -6069,6 +6118,16 @@ msgid "%(account)s can't take cost of goods sold: choose a cost-of-sales account
 msgstr ""
 
 msgid "Only tracked stock has an inventory account: clear it, or make the item tracked."
+msgstr ""
+
+msgid "Tracked stock needs a base unit: choose the unit you count it in, e.g. each."
+msgstr ""
+
+msgid "Choose a unit of this organisation."
+msgstr ""
+
+#, python-format
+msgid "Use 0 to %(max)d decimals for quantities."
 msgstr ""
 
 #, python-format
@@ -6273,9 +6332,6 @@ msgstr ""
 msgid "Use at most 6 decimals and 12 digits before the point, e.g. 0.083333."
 msgstr ""
 
-msgid "Choose a unit of this organisation."
-msgstr ""
-
 #, python-format
 msgid "Choose two different units: 1 %(code)s is always 1 %(code)s."
 msgstr ""
@@ -6329,7 +6385,51 @@ msgstr ""
 msgid "Cost of goods sold"
 msgstr ""
 
+msgid "Type a quantity such as 24, 2 box or 2bx."
+msgstr ""
+
+msgid "Type a quantity."
+msgstr ""
+
+#, python-format
+msgid "Use at most %(places)d decimals in a quantity."
+msgstr ""
+
+#, python-format
+msgid "Numo9 doesn't know the unit “%(unit)s”. Pick a unit from the list, or add it under Units."
+msgstr ""
+
 msgid "Item category"
+msgstr ""
+
+#, python-format
+msgid "Numo9 doesn't know how many %(to)s are in a %(from)s for %(item)s. Add the conversion under the item's Units (for example 1 %(from)s = 12 %(to)s)."
+msgstr ""
+
+#, python-format
+msgid "Numo9 doesn't know how many %(to)s are in a %(from)s. Add a conversion for all items under Units, or under the item."
+msgstr ""
+
+#, python-format
+msgid "%(path)s loops back with a different factor. Change or remove one of these conversions so every path gives the same answer."
+msgstr ""
+
+msgid "Use count, mass, volume, length or time."
+msgstr ""
+
+msgid "Give the unit a code, e.g. plt."
+msgstr ""
+
+msgid "Choose a unit."
+msgstr ""
+
+msgid "Enter a factor above zero."
+msgstr ""
+
+msgid "Choose the unit to convert from."
+msgstr ""
+
+msgid "Choose the unit to convert to."
 msgstr ""
 
 msgid "Waiting to try again"
@@ -9837,6 +9937,9 @@ msgid "Enter, submit and see your own expense claims"
 msgstr ""
 
 msgid "There's no purchase order with this id in this organisation."
+msgstr ""
+
+msgid "That item doesn't exist."
 msgstr ""
 
 msgid "The delivery date is before the order date."

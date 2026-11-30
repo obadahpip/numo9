@@ -230,6 +230,7 @@ def _save(credit: SupplierCredit, values: dict[str, Any], records: dict[str, Any
             organisation=credit.organisation,
             document=credit,
             position=position,
+            entered_unit=line.get("unit"),
             description=line["description"],
             quantity=line["quantity"],
             unit_price=line["unit_price"],

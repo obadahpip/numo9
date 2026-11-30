@@ -31,7 +31,10 @@ its subtree with it; a move inside itself or deeper than five levels is refused
 - ``is_sold`` / ``is_purchased`` — offered by sales / purchase pickers;
 - ``status`` — active or archived; ``archived_at`` is set with it (database check). Archived
   items are hidden from pickers but stay on every document;
-- ``image`` — a ``files.Document`` (A-06); ``custom_fields`` — a JSON object of values.
+- ``image`` — a ``files.Document`` (A-06); ``custom_fields`` — a JSON object of values;
+- ``base_unit`` / ``purchase_unit`` / ``sales_unit`` / ``quantity_precision`` (H-02-T04) — the
+  unit stock is held in (required for tracked stock; a new item takes "ea"), the default units of
+  the purchase and sales grids, and the decimals base quantities are rounded to (4; 0–6).
 
 ``numo9.documents.lines.apply_item`` copies the defaults into a line.
 
@@ -51,7 +54,8 @@ length, time). Every organisation starts with the 14 en-CA defaults (``DEFAULT_U
 ``is_system``); people add their own (pallet, roll…). ``UnitConversion`` (H-02-T03): 1 *from*
 = ``factor`` *to*, exact to 6 decimals and above zero, either for one item (1 box = 12 each of
 this item) or global (``item`` empty: 1 kg = 1,000 g); the global ones for physical units are
-seeded with the units (``DEFAULT_CONVERSIONS``).
+seeded with the units (``DEFAULT_CONVERSIONS``). ``numo9.items.units.UnitConverter`` (H-02-T05)
+finds the factor and path between two units (item conversions first) and refuses loops.
 """
 
 from __future__ import annotations
@@ -257,6 +261,12 @@ class ItemStatus(models.TextChoices):
     ARCHIVED = "archived", _("Archived")
 
 
+#: Decimals of an item's base quantity (H-02): 4 by default, 6 at most (the factors' precision).
+DEFAULT_QUANTITY_PRECISION = 4
+MAX_QUANTITY_PRECISION = 6
+#: The unit a new item is held in when none is given (H-02-T04): "each".
+DEFAULT_BASE_UNIT_CODE = "ea"
+
 #: Sales-tax code keys whose sales are not taxable (no PST warning, G-02).
 UNTAXED_SALES_KEYS: frozenset[str] = frozenset(
     {"sales.zero_rated", "sales.exempt", "sales.out_of_scope"}
@@ -371,6 +381,40 @@ class Item(AuditedModel, OrgOwnedModel):
     custom_fields = models.JSONField(
         _("custom fields"), default=dict, db_default=models.Value({}, models.JSONField())
     )
+    #: Units of measure (H-02-T04): stock is always held in the base unit; the purchase and
+    #: sales units are the defaults the document grids pick (else the base unit). A new item
+    #: takes the organisation's "ea" (each) when none is given; tracked stock must have one.
+    base_unit = models.ForeignKey(
+        "items.Unit",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("base unit"),
+        help_text=_("The unit stock is held in, e.g. each."),
+    )
+    purchase_unit = models.ForeignKey(
+        "items.Unit",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("purchase unit"),
+    )
+    sales_unit = models.ForeignKey(
+        "items.Unit",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("sales unit"),
+    )
+    #: Decimals the base quantity is rounded to (H-02 business rule: default 4, at most 6).
+    quantity_precision = models.PositiveSmallIntegerField(
+        _("quantity precision"),
+        default=DEFAULT_QUANTITY_PRECISION,
+        db_default=DEFAULT_QUANTITY_PRECISION,
+    )
 
     audit_exclude: ClassVar[frozenset[str]] = frozenset({"is_tracked"})
 
@@ -421,6 +465,15 @@ class Item(AuditedModel, OrgOwnedModel):
                 condition=models.Q(purchase_tax_key="")
                 | models.Q(purchase_tax_key__startswith="purchase."),
                 name="items_item_purchase_tax_key_side",
+            ),
+            # H-02-T04: tracked stock is held in a base unit; base quantities keep 0–6 decimals.
+            models.CheckConstraint(
+                condition=models.Q(base_unit__isnull=False) | ~models.Q(type=ItemType.TRACKED),
+                name="items_item_tracked_base_unit",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(quantity_precision__lte=MAX_QUANTITY_PRECISION),
+                name="items_item_quantity_precision_max",
             ),
         ]
 
@@ -516,6 +569,8 @@ class Item(AuditedModel, OrgOwnedModel):
             self.purchase_tax_key = self.purchase_tax_code.code
         if self.custom_fields is None:
             self.custom_fields = {}
+        if self.base_unit_id is None and self.pk is None and self.organisation_id is not None:
+            self.base_unit = default_base_unit(self.organisation_id)
 
     def clean(self) -> None:
         errors: dict[str, list[ValidationError]] = {}
@@ -525,6 +580,7 @@ class Item(AuditedModel, OrgOwnedModel):
 
         if not self.code:
             refuse("code", _("Give the item a code."), "inventory.item.code_required")
+        self._clean_units(refuse)
         if not self.name:
             refuse("name", _("Give the item a name."), "inventory.item.name_required")
         if self.type not in ItemType.values:
@@ -558,6 +614,12 @@ class Item(AuditedModel, OrgOwnedModel):
             check_type_change(self, self.type)
         except ItemTypeLocked as locked:
             refuse("type", locked.message, locked.code)
+        from .guards import BaseUnitLocked, check_base_unit_change
+
+        try:
+            check_base_unit_change(self)
+        except BaseUnitLocked as locked:
+            refuse("base_unit", locked.message, locked.code)
         for field in ("sales_price", "purchase_price"):
             value = getattr(self, field)
             if value is not None and value < 0:
@@ -616,6 +678,29 @@ class Item(AuditedModel, OrgOwnedModel):
                 "inventory.item.inventory_account_untracked",
             )
 
+    def _clean_units(self, refuse: Any) -> None:
+        """H-02-T04: tracked stock has a base unit; every unit is a live unit of this
+        organisation; the precision is 0–6 decimals."""
+        if self.type == ItemType.TRACKED and self.base_unit_id is None:
+            refuse(
+                "base_unit",
+                _("Tracked stock needs a base unit: choose the unit you count it in, e.g. each."),
+                "inventory.item.base_unit_required",
+            )
+        for field in ("base_unit", "purchase_unit", "sales_unit"):
+            if getattr(self, f"{field}_id") is None:
+                continue
+            unit = getattr(self, field)
+            if unit.organisation_id != self.organisation_id or unit.deleted_at is not None:
+                refuse(field, _("Choose a unit of this organisation."), f"inventory.item.{field}")
+        precision = self.quantity_precision
+        if precision is None or not 0 <= int(precision) <= MAX_QUANTITY_PRECISION:
+            refuse(
+                "quantity_precision",
+                _("Use 0 to %(max)d decimals for quantities.") % {"max": MAX_QUANTITY_PRECISION},
+                "inventory.item.quantity_precision",
+            )
+
     def _clean_unique(self, refuse: Any) -> None:
         """Code, SKU (case ignored) and barcode are unique in the organisation (H-01-T04): name
         the item that has it, before the database index refuses it."""
@@ -666,6 +751,19 @@ class Item(AuditedModel, OrgOwnedModel):
             kwargs["update_fields"] = list({*update_fields, *derived})
         self.clean()
         super().save(*args, **kwargs)
+
+
+def default_base_unit(organisation_id: Any) -> Unit | None:
+    """The organisation's live "ea" unit (each), the base unit of a new item (H-02-T04)."""
+    return (
+        Unit._base_manager.filter(
+            organisation_id=organisation_id,
+            code__iexact=DEFAULT_BASE_UNIT_CODE,
+            deleted_at__isnull=True,
+        )
+        .order_by("pk")
+        .first()
+    )
 
 
 class ItemSupplier(AuditedModel, OrgOwnedModel):
@@ -1577,6 +1675,14 @@ class UnitConversion(AuditedModel, OrgOwnedModel):
                         % {"from": source.code, "to": target.code},
                         "inventory.conversion.exists",
                     )
+        if not errors and len(units) == 2:
+            # H-02-T05: a conversion that closes a loop with a different factor is refused.
+            from .units import ConversionLoop, check_loops
+
+            try:
+                check_loops(self)
+            except ConversionLoop as loop:
+                refuse("factor", loop.message, loop.code)
         if errors:
             raise ItemsError(errors)
 

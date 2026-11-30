@@ -45,6 +45,12 @@ export interface InvoiceLine {
   net: string;
   tax_amount: string;
   amount: string;
+  /** Units of measure (H-02-T08): the unit entered, the base quantity and unit. */
+  unit?: { id: string; code: string; name: string } | null;
+  base_qty?: string | null;
+  base_unit?: { id: string; code: string; name: string } | null;
+  base_unit_price?: string | null;
+  unit_warning?: string | null;
 }
 
 export interface Invoice {
@@ -102,6 +108,8 @@ export interface InvoiceLineInput {
   account: string | null;
   tax_code: string | null;
   tax_overridden?: boolean;
+  /** The unit entered (H-02-T13); left out: the item's sales unit. */
+  unit?: string | null;
 }
 
 export interface InvoiceInput {

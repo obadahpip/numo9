@@ -273,6 +273,7 @@ DOCUMENT_FIELDS = (
 DOCUMENT_LINE_FIELDS = (
     "position", "item_id", "description", "quantity", "unit_price", "discount_type",
     "discount_value", "account_id", "tax_code_id", "tax_overridden", "tracking",
+    "entered_unit_id",
 )  # fmt: skip
 TOTAL_FIELDS = ("subtotal", "discount_total", "tax_total", "total")
 

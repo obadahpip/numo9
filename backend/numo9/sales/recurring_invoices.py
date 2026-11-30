@@ -169,6 +169,7 @@ def build_invoice(template: Any, day: dt.date) -> Any:
             document=invoice,
             position=position,
             item=line.item,
+            entered_unit=line.entered_unit,
             description=text(line.description),
             quantity=quantity,
             unit_price=price,

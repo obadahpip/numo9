@@ -116,6 +116,7 @@ def bill_from_purchase_order(
                 document=bill,
                 position=position,
                 item=line.item,
+                entered_unit=line.entered_unit,
                 description=line.description,
                 quantity=quantity,
                 unit_price=line.unit_price,

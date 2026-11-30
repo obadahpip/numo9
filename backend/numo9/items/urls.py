@@ -1,9 +1,9 @@
 """Items routes (H-01-T10…T13), under /api/v1/: items, categories, suppliers, price lists and
-customer prices."""
+customer prices; units of measure and conversions (H-02-T10)."""
 
 from django.urls import path
 
-from . import api, bulk_api, catalog_api, import_api, pricing_api
+from . import api, bulk_api, catalog_api, import_api, pricing_api, units_api
 
 ORG = "o/<uuid:org>/inventory/"
 
@@ -81,5 +81,24 @@ urlpatterns += [
         f"{CONTACT}/price-list",
         catalog_api.ContactPriceListView.as_view(),
         name="contact-price-list",
+    ),
+]
+
+# Units of measure (H-02-T10).
+urlpatterns += [
+    path(f"{ORG}units", units_api.UnitListView.as_view(), name="inventory-units"),
+    path(
+        f"{ORG}units/convert", units_api.UnitConvertView.as_view(), name="inventory-units-convert"
+    ),
+    path(f"{ORG}units/<uuid:public_id>", units_api.UnitDetailView.as_view(), name="inventory-unit"),
+    path(
+        f"{ORG}conversions",
+        units_api.ConversionListView.as_view(),
+        name="inventory-conversions",
+    ),
+    path(
+        f"{ORG}conversions/<uuid:public_id>",
+        units_api.ConversionDetailView.as_view(),
+        name="inventory-conversion",
     ),
 ]

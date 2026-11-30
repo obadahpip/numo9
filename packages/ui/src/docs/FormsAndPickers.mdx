@@ -2,6 +2,7 @@ import { Canvas, Meta } from "@storybook/blocks";
 
 import * as Forms from "../forms/Form.stories";
 import * as Pickers from "../pickers/Pickers.stories";
+import * as Units from "../units/Units.stories";
 import { Do, DoDont, Dont } from "./DoDont";
 
 <Meta title="Guidelines/Forms and pickers" />
@@ -52,5 +53,30 @@ Currency input, Account picker (filtered by type and side) and Contact picker (A
   <Dont>
     <p>A free-text Province field or a "State/ZIP" label.</p>
     <p>Native `input type=date` with the browser's own format.</p>
+  </Dont>
+</DoDont>
+
+## Units of measure
+
+The unit catalogue grouped by dimension with in-use badges, and the grid's unit picker with
+forgiving quantity input — `2 box`, `2bx`, `24` (H-02).
+
+<Canvas of={Units.CatalogueStory} />
+
+<Canvas of={Units.PickerStory} />
+
+<DoDont>
+  <Do>
+    <p>
+      Show codes as they are (`ea`, `box`, `kg`) in every language and translate only the names.
+    </p>
+    <p>
+      Keep units without a conversion in the picker, greyed out with "no conversion", so people see
+      why they can't pick them.
+    </p>
+  </Do>
+  <Dont>
+    <p>Silently drop the unit a person typed ("2 crate"): keep the text and flag the cell.</p>
+    <p>Hide a unit in use or delete it without saying how many items and lines use it.</p>
   </Dont>
 </DoDont>

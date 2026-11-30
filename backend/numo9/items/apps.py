@@ -12,6 +12,8 @@ ITEM_AUDIT_TYPES = (
     "items.PriceListItem",
     "items.ContactPriceList",
     "items.CustomerItemPrice",
+    "items.Unit",
+    "items.UnitConversion",
 )
 
 
@@ -59,6 +61,8 @@ class ItemsConfig(AppConfig):
         SWEEP_FACTORIES["items.PriceList"] = _sweep_price_list
         SWEEP_FACTORIES["items.ContactPriceList"] = _sweep_contact_price_list
         SWEEP_FACTORIES["items.CustomerItemPrice"] = _sweep_customer_item_price
+        SWEEP_FACTORIES["items.Unit"] = _sweep_unit
+        SWEEP_FACTORIES["items.UnitConversion"] = _sweep_unit_conversion
 
         from numo9.contacts.merge import register_reference
 
@@ -208,6 +212,42 @@ def _sweep_price_list_item(organisation: Any) -> Any:
             price_list=_sweep_price_list(organisation),
             item=_sweep_item(organisation),
             price=Decimal("1.00"),
+        )
+        row.save()
+        return row
+
+
+def _sweep_unit(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.tenancy.context import org_context
+
+    from .models import Unit
+
+    with org_context(organisation):
+        unit = Unit(
+            organisation=organisation,
+            code=f"sw{uuid.uuid4().hex[:8]}",
+            name_i18n={"en-ca": "Sweep"},
+        )
+        unit.save()
+        return unit
+
+
+def _sweep_unit_conversion(organisation: Any) -> Any:
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import UnitConversion
+
+    with org_context(organisation):
+        row = UnitConversion(
+            organisation=organisation,
+            item=_sweep_item(organisation),
+            from_unit=_sweep_unit(organisation),
+            to_unit=_sweep_unit(organisation),
+            factor=Decimal("2"),
         )
         row.save()
         return row

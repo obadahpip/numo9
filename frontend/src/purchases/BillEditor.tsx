@@ -47,6 +47,7 @@ import { useTaxDefaults } from "@/documents/useTaxDefaults";
 import { filesApi, type FileDocument } from "@/files/api";
 import { uploadFile } from "@/files/upload";
 import { useItemLines } from "@/items/useItemLines";
+import { useLineUnits } from "@/items/useLineUnits";
 import { EarlyDiscountNotice } from "@/documents/EarlyDiscountNotice";
 import { DocumentRate } from "@/currencies/DocumentRate";
 import { useFormatMessage } from "@/i18n";
@@ -86,6 +87,7 @@ export function gridLine(line: BillLine): DocumentGridLine {
     item: line.item?.id ?? "",
     account: line.account?.id ?? null,
     taxCode: line.tax_code?.id ?? null,
+    unit: line.unit?.id ?? null,
   };
 }
 
@@ -106,6 +108,8 @@ export function billLines(lines: readonly DocumentGridLine[], poLines: Record<st
         po_line: poLines[line.id] ?? null,
         // H-01-T20: the catalog item picked on the line.
         ...(line.item ? { item: line.item } : {}),
+        // H-02-T13: the unit the line is entered in.
+        ...(line.unit ? { unit: line.unit } : {}),
       };
     });
 }
@@ -343,6 +347,8 @@ export function BillEditor({
     date,
     setLines,
   });
+  // H-02-T13: the unit picker and "2 box" in the quantity.
+  const lineUnits = useLineUnits({ org, side: "purchase", lines, setLines });
   const pickerAccounts = useMemo(() => accounts.map(pickerAccount), [accounts]);
   const pickerCodes = useMemo(() => codes.map(pickerTaxCode), [codes]);
   const accountDefaults = useMemo(
@@ -635,7 +641,14 @@ export function BillEditor({
           taxAuto={taxDefaults.taxAuto}
           taxOverridden={taxDefaults.taxOverridden}
           onResetTax={taxDefaults.reset}
-          labels={{ ...linesLabels, noItems: itemLines.noItems, itemTypes: itemLines.itemTypes }}
+          labels={{
+            ...linesLabels,
+            ...lineUnits.labels,
+            noItems: itemLines.noItems,
+            itemTypes: itemLines.itemTypes,
+          }}
+          units={lineUnits.units}
+          lineUnits={lineUnits.lineUnits}
           locale={locale}
           readOnly={!editable}
           items={itemLines.items}

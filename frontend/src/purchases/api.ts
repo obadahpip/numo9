@@ -27,6 +27,12 @@ export interface BillLine {
   net: string;
   tax_amount: string;
   amount: string;
+  /** Units of measure (H-02-T08): the unit entered, the base quantity and unit. */
+  unit?: { id: string; code: string; name: string } | null;
+  base_qty?: string | null;
+  base_unit?: { id: string; code: string; name: string } | null;
+  base_unit_price?: string | null;
+  unit_warning?: string | null;
 }
 
 export interface Bill {
@@ -78,6 +84,8 @@ export interface BillLineInput {
   account: string | null;
   tax_code: string | null;
   po_line?: string | null;
+  /** The unit entered (H-02-T13); left out: the item's purchase unit. */
+  unit?: string | null;
 }
 
 export interface BillInput {
