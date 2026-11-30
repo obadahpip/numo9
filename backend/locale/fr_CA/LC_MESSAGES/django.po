@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 02:45-0500\n"
+"POT-Creation-Date: 2026-11-30 02:47-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6352,6 +6352,29 @@ msgstr "code d’erreur"
 msgid "Base price"
 msgstr "prix d’achat"
 
+#, fuzzy
+#| msgid "%(name)s is already uploaded."
+msgid "This field is required."
+msgstr "%(name)s est déjà téléversé."
+
+msgid "Use sales or purchase."
+msgstr "Utilisez ventes ou achats."
+
+#, fuzzy
+#| msgid "Use a date like 2026-03-31."
+msgid "Use a date like 2026-11-07."
+msgstr "Utilisez une date comme 2026-03-31."
+
+#, fuzzy
+#| msgid "Enter the number."
+msgid "Enter a number."
+msgstr "Entrez le numéro."
+
+#, fuzzy
+#| msgid "last seen"
+msgid "Base cost"
+msgstr "vu pour la dernière fois"
+
 msgid "Cost of goods sold"
 msgstr ""
 
@@ -12692,9 +12715,6 @@ msgstr "Autorité fiscale inconnue."
 
 msgid "Unknown tax component."
 msgstr "Composante de taxe inconnue."
-
-msgid "Use sales or purchase."
-msgstr "Utilisez ventes ou achats."
 
 #, python-format
 msgid "%(code)s already exists: add a version to it instead."

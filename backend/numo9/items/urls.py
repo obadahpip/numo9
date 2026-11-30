@@ -3,7 +3,7 @@ customer prices."""
 
 from django.urls import path
 
-from . import api, catalog_api
+from . import api, catalog_api, pricing_api
 
 ORG = "o/<uuid:org>/inventory/"
 
@@ -34,6 +34,7 @@ LIST_ITEMS = f"{ORG}price-lists/<uuid:price_list_public_id>/items"
 CONTACT = "o/<uuid:org>/contacts/<uuid:contact_public_id>"
 
 urlpatterns += [
+    path(f"{ORG}prices/resolve", pricing_api.PriceResolveView.as_view(), name="inventory-prices"),
     path(f"{ORG}categories", catalog_api.CategoryListView.as_view(), name="inventory-categories"),
     path(CATEGORY, catalog_api.CategoryDetailView.as_view(), name="inventory-category"),
     path(SUPPLIERS, catalog_api.ItemSupplierListView.as_view(), name="inventory-item-suppliers"),
