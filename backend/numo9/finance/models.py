@@ -272,6 +272,23 @@ class Loan(AuditedModel, OrgOwnedModel):
     status = models.CharField(
         _("status"), max_length=12, choices=LoanStatus.choices, default=LoanStatus.DRAFT
     )
+    #: The disbursement (FN-01-T07): the posted entry that put the principal on the loan account —
+    #: posted by Numo9 or an existing entry linked to it — and where the money went (the bank,
+    #: or a dealer / clearing account). One loan, one disbursement entry: never posted twice.
+    disbursement_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("disbursement entry"),
+    )
+    disbursement_linked = models.BooleanField(
+        _("disbursement linked to an existing entry"), default=False, db_default=False
+    )
+    disbursement_account = _account_fk(
+        _("disbursed to"), _("The bank, dealer or clearing account the money went to.")
+    )
 
     class Meta:
         ordering = ("-created_at", "pk")
@@ -324,6 +341,11 @@ class Loan(AuditedModel, OrgOwnedModel):
                 | models.Q(first_payment_date__isnull=True)
                 | models.Q(disbursement_date__lte=models.F("first_payment_date")),
                 name="finance_loan_disbursed_before_first_payment",
+            ),
+            models.UniqueConstraint(
+                fields=("disbursement_entry",),
+                condition=models.Q(disbursement_entry__isnull=False, deleted_at__isnull=True),
+                name="finance_loan_one_loan_per_disbursement",
             ),
         ]
         indexes: ClassVar[list[models.Index]] = [

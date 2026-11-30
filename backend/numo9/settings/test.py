@@ -31,11 +31,15 @@ MIGRATION_LINTER_OPTIONS = {
     # Reviewed (H-01-T04): items.sku and items.barcode are new (0003) and NULL on every existing
     # row; the code was already unique for items not archived, and the migration renames the
     # archived duplicates before the unconditional unique index is built (items table is small).
+    # Reviewed (FN-01-T07…T12): finance_loan is new on the FN-01 branch and empty when the later
+    # FN-01 migrations add its columns; their foreign-key indexes and the partial unique index
+    # on the disbursement entry build on an empty table.
     "ignore_name": [
         "0002_user_public_id",
         "0004_subscription_billing",
         "0013_external_id",
         "0004_remove_item_items_item_code_unique_and_more",
+        "0003_loan_disbursement",
     ],
 }
 

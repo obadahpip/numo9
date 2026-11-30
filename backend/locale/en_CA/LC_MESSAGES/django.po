@@ -5022,6 +5022,57 @@ msgstr ""
 msgid "%(name)s, added to %(organisation)s, contains a virus (%(signature)s). It was moved to quarantine and can't be opened or downloaded. If you expected this file, ask the sender for a clean copy."
 msgstr ""
 
+#, python-format
+msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed once: reverse that journal first if it was wrong."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is %(status)s: it can't be disbursed."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has no loan account yet. Confirm its accounts first (Numo9 proposes them), then record the disbursement."
+msgstr ""
+
+#, python-format
+msgid "Disbursement — %(loan)s"
+msgstr ""
+
+msgid "Choose the account the money went to (the bank, or the dealer's clearing account)."
+msgstr ""
+
+msgid "Choose an account of this organisation."
+msgstr ""
+
+msgid "The money goes to a bank or clearing account, not to the loan account itself."
+msgstr ""
+
+msgid "Enter the disbursement date — the day the money was paid out."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is in %(currency)s. Posting in another currency than %(base)s comes with foreign-currency posting (R-02); record it in %(base)s for now."
+msgstr ""
+
+#, python-format
+msgid "%(account)s already has %(amount)s on %(journals)s, close to %(date)s. If that is this loan's money, link that entry instead; if not, confirm to post the disbursement."
+msgstr ""
+
+msgid "Choose a journal of this organisation."
+msgstr ""
+
+#, python-format
+msgid "Journal %(journal)s isn't posted (it is %(status)s). Link a posted journal."
+msgstr ""
+
+#, python-format
+msgid "Journal %(journal)s has no %(side)s of %(amount)s on %(account)s, so it isn't this loan's disbursement. Recode the entry to the loan account, or post the disbursement instead."
+msgstr ""
+
+#, python-format
+msgid "Journal %(journal)s is already the disbursement of another loan."
+msgstr ""
+
 msgid "Vehicle loan"
 msgstr ""
 
@@ -5190,6 +5241,18 @@ msgstr ""
 msgid "The bank account payments come from or go to."
 msgstr ""
 
+msgid "disbursement entry"
+msgstr ""
+
+msgid "disbursement linked to an existing entry"
+msgstr ""
+
+msgid "disbursed to"
+msgstr ""
+
+msgid "The bank, dealer or clearing account the money went to."
+msgstr ""
+
 msgid "loan"
 msgstr ""
 
@@ -5322,9 +5385,6 @@ msgid "Accrued interest on a borrowed loan is a liability account."
 msgstr ""
 
 msgid "Accrued interest on a loan you lent is an asset account."
-msgstr ""
-
-msgid "Choose an account of this organisation."
 msgstr ""
 
 #, python-format

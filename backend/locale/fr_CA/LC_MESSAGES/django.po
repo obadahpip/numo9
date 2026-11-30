@@ -5279,6 +5279,68 @@ msgstr ""
 msgid "%(name)s, added to %(organisation)s, contains a virus (%(signature)s). It was moved to quarantine and can't be opened or downloaded. If you expected this file, ask the sender for a clean copy."
 msgstr ""
 
+#, python-format
+msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed once: reverse that journal first if it was wrong."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "%(order)s is %(status)s: it can't be edited."
+msgid "%(loan)s is %(status)s: it can't be disbursed."
+msgstr "%(order)s a le statut « %(status)s » : il ne peut pas être modifié."
+
+#, python-format
+msgid "%(loan)s has no loan account yet. Confirm its accounts first (Numo9 proposes them), then record the disbursement."
+msgstr ""
+
+#, python-format
+msgid "Disbursement — %(loan)s"
+msgstr ""
+
+#, fuzzy
+#| msgid "Choose the account the money leaves and the account it goes to."
+msgid "Choose the account the money went to (the bank, or the dealer's clearing account)."
+msgstr "Choisissez le compte d'où part l'argent et le compte où il arrive."
+
+#, fuzzy
+#| msgid "Choose a unit of this organisation."
+msgid "Choose an account of this organisation."
+msgstr "Choisissez une unité de cette organisation."
+
+#, fuzzy
+#| msgid "The organisation has no %(role)s account: add it to the chart of accounts."
+msgid "The money goes to a bank or clearing account, not to the loan account itself."
+msgstr "L'organisation n'a pas de compte %(role)s : ajoutez-le au plan comptable."
+
+msgid "Enter the disbursement date — the day the money was paid out."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
+msgid "%(loan)s is in %(currency)s. Posting in another currency than %(base)s comes with foreign-currency posting (R-02); record it in %(base)s for now."
+msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
+
+#, python-format
+msgid "%(account)s already has %(amount)s on %(journals)s, close to %(date)s. If that is this loan's money, link that entry instead; if not, confirm to post the disbursement."
+msgstr ""
+
+#, fuzzy
+#| msgid "Choose a unit of this organisation."
+msgid "Choose a journal of this organisation."
+msgstr "Choisissez une unité de cette organisation."
+
+#, python-format
+msgid "Journal %(journal)s isn't posted (it is %(status)s). Link a posted journal."
+msgstr ""
+
+#, python-format
+msgid "Journal %(journal)s has no %(side)s of %(amount)s on %(account)s, so it isn't this loan's disbursement. Recode the entry to the loan account, or post the disbursement instead."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Journal %(number)s line %(line)d is already matched to a statement line."
+msgid "Journal %(journal)s is already the disbursement of another loan."
+msgstr "La ligne %(line)d de l’écriture %(number)s est déjà rapprochée d’une ligne de relevé."
+
 msgid "Vehicle loan"
 msgstr ""
 
@@ -5499,6 +5561,24 @@ msgstr "compte du grand livre"
 msgid "The bank account payments come from or go to."
 msgstr ""
 
+#, fuzzy
+#| msgid "statement sent"
+msgid "disbursement entry"
+msgstr "relevé envoyé"
+
+msgid "disbursement linked to an existing entry"
+msgstr ""
+
+#, fuzzy
+#| msgid "suspended at"
+msgid "disbursed to"
+msgstr "suspendu le"
+
+#, fuzzy
+#| msgid "The chart has no Retained earnings account to open the year's result to."
+msgid "The bank, dealer or clearing account the money went to."
+msgstr "Le plan comptable n’a aucun compte de bénéfices non répartis où porter le résultat de l’exercice."
+
 msgid "loan"
 msgstr ""
 
@@ -5662,11 +5742,6 @@ msgstr ""
 
 msgid "Accrued interest on a loan you lent is an asset account."
 msgstr ""
-
-#, fuzzy
-#| msgid "Choose a unit of this organisation."
-msgid "Choose an account of this organisation."
-msgstr "Choisissez une unité de cette organisation."
 
 #, fuzzy, python-format
 #| msgid "%(account)s would be %(amount)s on %(date)s"
