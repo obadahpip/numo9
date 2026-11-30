@@ -18,7 +18,14 @@ from django.db import IntegrityError, transaction
 from django.utils import translation
 
 from numo9.audit.models import AuditEvent
-from numo9.items.models import DEFAULT_UNITS, ItemsError, Unit, UnitDimension, seed_units
+from numo9.items.models import (
+    DEFAULT_UNITS,
+    ItemsError,
+    Unit,
+    UnitConversion,
+    UnitDimension,
+    seed_units,
+)
 from numo9.tenancy.context import TenantContextMissing, org_context
 from numo9.tenancy.models import Organisation
 from tests.item_helpers import ordinary_role, raw_count, rls_flags
@@ -66,6 +73,7 @@ def test_each_organisation_has_its_own_units(org: Organisation) -> None:
 
 def test_seeding_is_idempotent_and_fills_what_is_missing(org: Organisation) -> None:
     assert seed_units(org) == 0
+    UnitConversion._base_manager.filter(organisation=org, from_unit__code="dz").delete()
     Unit._base_manager.filter(organisation=org, code="dz").delete()
     assert seed_units(org) == 1
     assert Unit._base_manager.filter(organisation=org, code="dz", is_system=True).count() == 1
@@ -82,6 +90,7 @@ def test_seeding_skips_a_code_the_organisation_already_has_in_another_case(
 
 def test_the_migration_seeds_organisations_created_before_it(org: Organisation) -> None:
     migration = import_module("numo9.items.migrations.0007_unit")
+    UnitConversion._base_manager.all().delete()
     Unit._base_manager.all().delete()
     migration.seed_existing_organisations(apps, None)
     assert Unit._base_manager.filter(organisation=org).count() == 14

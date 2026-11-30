@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 04:03-0500\n"
+"POT-Creation-Date: 2026-11-30 05:34-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6597,6 +6597,95 @@ msgstr "fournisseur"
 msgid "customer item prices"
 msgstr "Client Stripe"
 
+msgid "Count"
+msgstr "Nombre"
+
+msgid "Mass"
+msgstr "Masse"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Length"
+msgstr "Longueur"
+
+msgid "Time"
+msgstr "Temps"
+
+msgid "The name per language, e.g. {\"en-ca\": \"Box\"}."
+msgstr "Le nom par langue, par exemple {\"fr-ca\": \"Boîte\"}."
+
+msgid "dimension"
+msgstr "dimension"
+
+msgid "default unit"
+msgstr "unité par défaut"
+
+msgid "unit of measure"
+msgstr "unité de mesure"
+
+msgid "units of measure"
+msgstr "unités de mesure"
+
+msgid "Use a short code without spaces that starts with a letter, e.g. box or kg (16 characters at most)."
+msgstr "Utilisez un code court sans espace qui commence par une lettre, par exemple box ou kg (16 caractères au plus)."
+
+#, python-format
+msgid "The code %(code)s is already used by the unit %(name)s."
+msgstr "Le code %(code)s est déjà utilisé par l’unité %(name)s."
+
+#, python-format
+msgid "%(code)s is one of the default units: its code can't change. Rename it, or add a unit with the new code."
+msgstr "%(code)s est l’une des unités par défaut : son code ne peut pas changer. Renommez-la ou ajoutez une unité avec le nouveau code."
+
+msgid "Choose what the unit measures: count, mass, volume, length or time."
+msgstr "Choisissez ce que mesure l’unité : nombre, masse, volume, longueur ou temps."
+
+msgid "Empty for a conversion that applies to every item (1 kg = 1,000 g)."
+msgstr "Vide pour une conversion qui s’applique à tous les articles (1 kg = 1 000 g)."
+
+msgid "from unit"
+msgstr "unité d’origine"
+
+msgid "to unit"
+msgstr "unité cible"
+
+msgid "factor"
+msgstr "facteur"
+
+msgid "How many to-units one from-unit holds, e.g. 12 for 1 box = 12 each."
+msgstr "Combien d’unités cibles contient une unité d’origine, par exemple 12 pour 1 boîte = 12 unités."
+
+msgid "unit conversion"
+msgstr "conversion d’unités"
+
+msgid "unit conversions"
+msgstr "conversions d’unités"
+
+msgid "all items"
+msgstr "tous les articles"
+
+msgid "Enter a factor above zero, e.g. 12."
+msgstr "Entrez un facteur supérieur à zéro, par exemple 12."
+
+msgid "Use at most 6 decimals and 12 digits before the point, e.g. 0.083333."
+msgstr "Utilisez au plus 6 décimales et 12 chiffres avant la virgule, par exemple 0,083333."
+
+msgid "Choose a unit of this organisation."
+msgstr "Choisissez une unité de cette organisation."
+
+#, python-format
+msgid "Choose two different units: 1 %(code)s is always 1 %(code)s."
+msgstr "Choisissez deux unités différentes : 1 %(code)s vaut toujours 1 %(code)s."
+
+#, python-format
+msgid "%(from)s and %(to)s measure different things, so a conversion for every item can't link them. Add it under the item instead (for example 1 bag = 25 kg)."
+msgstr "%(from)s et %(to)s ne mesurent pas la même chose : une conversion pour tous les articles ne peut pas les relier. Ajoutez-la plutôt dans l’article (par exemple 1 sac = 25 kg)."
+
+#, python-format
+msgid "A conversion from %(from)s to %(to)s already exists here: change its factor instead."
+msgstr "Une conversion de %(from)s à %(to)s existe déjà ici : modifiez plutôt son facteur."
+
 msgid "See items, categories, suppliers and price lists"
 msgstr ""
 
@@ -6653,50 +6742,6 @@ msgstr ""
 
 msgid "Item category"
 msgstr "Catégorie d’articles"
-
-msgid "Count"
-msgstr "Nombre"
-
-msgid "Mass"
-msgstr "Masse"
-
-msgid "Volume"
-msgstr "Volume"
-
-msgid "Length"
-msgstr "Longueur"
-
-msgid "Time"
-msgstr "Temps"
-
-msgid "The name per language, e.g. {\"en-ca\": \"Box\"}."
-msgstr "Le nom par langue, par exemple {\"fr-ca\": \"Boîte\"}."
-
-msgid "dimension"
-msgstr "dimension"
-
-msgid "default unit"
-msgstr "unité par défaut"
-
-msgid "unit of measure"
-msgstr "unité de mesure"
-
-msgid "units of measure"
-msgstr "unités de mesure"
-
-msgid "Use a short code without spaces that starts with a letter, e.g. box or kg (16 characters at most)."
-msgstr "Utilisez un code court sans espace qui commence par une lettre, par exemple box ou kg (16 caractères au plus)."
-
-#, python-format
-msgid "The code %(code)s is already used by the unit %(name)s."
-msgstr "Le code %(code)s est déjà utilisé par l’unité %(name)s."
-
-#, python-format
-msgid "%(code)s is one of the default units: its code can't change. Rename it, or add a unit with the new code."
-msgstr "%(code)s est l’une des unités par défaut : son code ne peut pas changer. Renommez-la ou ajoutez une unité avec le nouveau code."
-
-msgid "Choose what the unit measures: count, mass, volume, length or time."
-msgstr "Choisissez ce que mesure l’unité : nombre, masse, volume, longueur ou temps."
 
 msgid "Waiting to try again"
 msgstr "En attente d’un nouvel essai"

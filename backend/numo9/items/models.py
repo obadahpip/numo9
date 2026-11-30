@@ -48,7 +48,10 @@ Units of measure (H-02) — ``Unit`` (H-02-T02): the organisation's catalogue of
 kg, L…), each with a code (``ea``; never translated, unique in the organisation with case
 ignored), a name per language (``name_i18n``, translated) and a dimension (count, mass, volume,
 length, time). Every organisation starts with the 14 en-CA defaults (``DEFAULT_UNITS``,
-``is_system``); people add their own (pallet, roll…).
+``is_system``); people add their own (pallet, roll…). ``UnitConversion`` (H-02-T03): 1 *from*
+= ``factor`` *to*, exact to 6 decimals and above zero, either for one item (1 box = 12 each of
+this item) or global (``item`` empty: 1 kg = 1,000 g); the global ones for physical units are
+seeded with the units (``DEFAULT_CONVERSIONS``).
 """
 
 from __future__ import annotations
@@ -1416,4 +1419,206 @@ def seed_units(organisation: Any, model: Any = None) -> int:
         if code.lower() not in existing
     ]
     model._base_manager.bulk_create(rows, ignore_conflicts=True)
+    return len(rows)
+
+
+#: Global conversions every new organisation starts with: 1 *from* = factor *to*.
+DEFAULT_CONVERSIONS: tuple[tuple[str, str, str], ...] = (
+    ("dz", "ea", "12"),
+    ("kg", "g", "1000"),
+    ("L", "mL", "1000"),
+    ("m", "cm", "100"),
+    ("h", "min", "60"),
+)
+#: Factor precision: Decimal(18, 6) — at most 12 digits before the point.
+CONVERSION_FACTOR_DIGITS = 18
+CONVERSION_FACTOR_PLACES = 6
+
+
+class UnitConversion(AuditedModel, OrgOwnedModel):
+    """1 ``from_unit`` = ``factor`` ``to_unit`` (H-02-T03): for one ``item`` (1 box = 12 each of
+    this chair; may cross dimensions — 1 bag = 25 kg) or global when ``item`` is empty (1 kg =
+    1,000 g; inside one dimension). The factor is exact (6 decimals) and above zero — model and
+    database check. The two units differ, belong to the organisation, and a pair is defined once
+    per item (or once globally) among live conversions. The converter (H-02-T05) tries the item's
+    conversions before the global ones, follows chains both ways and refuses cycles.
+    """
+
+    item = models.ForeignKey(
+        Item,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="unit_conversions",
+        verbose_name=_("item"),
+        help_text=_("Empty for a conversion that applies to every item (1 kg = 1,000 g)."),
+    )
+    from_unit = models.ForeignKey(
+        Unit, on_delete=models.PROTECT, related_name="+", verbose_name=_("from unit")
+    )
+    to_unit = models.ForeignKey(
+        Unit, on_delete=models.PROTECT, related_name="+", verbose_name=_("to unit")
+    )
+    factor = models.DecimalField(
+        _("factor"),
+        max_digits=CONVERSION_FACTOR_DIGITS,
+        decimal_places=CONVERSION_FACTOR_PLACES,
+        help_text=_("How many to-units one from-unit holds, e.g. 12 for 1 box = 12 each."),
+    )
+
+    class Meta:
+        ordering = ("item_id", "from_unit_id", "to_unit_id")
+        verbose_name = _("unit conversion")
+        verbose_name_plural = _("unit conversions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(factor__gt=0), name="items_unitconversion_factor_positive"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(from_unit=models.F("to_unit")),
+                name="items_unitconversion_two_units",
+            ),
+            models.UniqueConstraint(
+                "organisation",
+                Coalesce("item", models.Value(0)),
+                "from_unit",
+                "to_unit",
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_unitconversion_once",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "item"), name="items_unitconversion_item_idx"),
+        ]
+
+    def __str__(self) -> str:
+        factor = f"{Decimal(self.factor).normalize():f}" if self.factor is not None else "?"
+        return f"1 {self.from_unit} = {factor} {self.to_unit}"
+
+    def audit_label(self) -> str:
+        scope = self.item.code if self.item is not None else _("all items")
+        return f"{self} ({scope})"
+
+    def clean(self) -> None:
+        from decimal import InvalidOperation
+
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        try:
+            factor = Decimal(self.factor) if self.factor is not None else None
+        except (InvalidOperation, TypeError, ValueError):
+            factor = None
+        if factor is not None and factor.is_finite():
+            self.factor = factor
+        if factor is None or not factor.is_finite() or factor <= 0:
+            refuse(
+                "factor", _("Enter a factor above zero, e.g. 12."), "inventory.conversion.factor"
+            )
+        elif factor != factor.quantize(Decimal(1).scaleb(-CONVERSION_FACTOR_PLACES)) or (
+            factor.adjusted() >= CONVERSION_FACTOR_DIGITS - CONVERSION_FACTOR_PLACES
+        ):
+            refuse(
+                "factor",
+                _("Use at most 6 decimals and 12 digits before the point, e.g. 0.083333."),
+                "inventory.conversion.factor_precision",
+            )
+        item = self.item if self.item_id is not None else None
+        if item is not None and item.organisation_id != self.organisation_id:
+            refuse("item", _("Choose an item of this organisation."), "inventory.conversion.item")
+        units = {}
+        for field in ("from_unit", "to_unit"):
+            if getattr(self, f"{field}_id") is None:
+                continue
+            unit = getattr(self, field)
+            if unit.organisation_id != self.organisation_id or unit.deleted_at is not None:
+                refuse(field, _("Choose a unit of this organisation."), "inventory.conversion.unit")
+            else:
+                units[field] = unit
+        if len(units) == 2:
+            source, target = units["from_unit"], units["to_unit"]
+            if source.pk == target.pk:
+                refuse(
+                    "to_unit",
+                    _("Choose two different units: 1 %(code)s is always 1 %(code)s.")
+                    % {"code": source.code},
+                    "inventory.conversion.same_unit",
+                )
+            elif self.item_id is None and source.dimension != target.dimension:
+                refuse(
+                    "to_unit",
+                    _(
+                        "%(from)s and %(to)s measure different things, so a conversion for every "
+                        "item can't link them. Add it under the item instead (for example 1 bag "
+                        "= 25 kg)."
+                    )
+                    % {"from": source.code, "to": target.code},
+                    "inventory.conversion.dimension",
+                )
+            else:
+                taken = UnitConversion._base_manager.filter(
+                    organisation_id=self.organisation_id,
+                    item__isnull=self.item_id is None,
+                    from_unit_id=source.pk,
+                    to_unit_id=target.pk,
+                    deleted_at__isnull=True,
+                ).exclude(pk=self.pk)
+                if self.item_id is not None:
+                    taken = taken.filter(item_id=self.item_id)
+                if taken.exists():
+                    refuse(
+                        "to_unit",
+                        _(
+                            "A conversion from %(from)s to %(to)s already exists here: change "
+                            "its factor instead."
+                        )
+                        % {"from": source.code, "to": target.code},
+                        "inventory.conversion.exists",
+                    )
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        update_fields = kwargs.get("update_fields")
+        if update_fields is None or set(update_fields) - {"updated_at", "deleted_at"}:
+            self.clean()
+        super().save(*args, **kwargs)
+
+
+def seed_unit_conversions(
+    organisation: Any, unit_model: Any = None, conversion_model: Any = None
+) -> int:
+    """Create the default global conversions an organisation lacks (``DEFAULT_CONVERSIONS``,
+    between its live units with those codes); returns how many were made. Platform bulk insert
+    like ``seed_units``; a pair the organisation already defines (or whose unit it removed) is
+    skipped."""
+    unit_model = unit_model or Unit
+    conversion_model = conversion_model or UnitConversion
+    units = dict(
+        unit_model._base_manager.filter(
+            organisation_id=organisation.pk, deleted_at__isnull=True, is_system=True
+        ).values_list("code", "pk")
+    )
+    existing = set(
+        conversion_model._base_manager.filter(
+            organisation_id=organisation.pk, item__isnull=True, deleted_at__isnull=True
+        ).values_list("from_unit_id", "to_unit_id")
+    )
+    rows = [
+        conversion_model(
+            organisation_id=organisation.pk,
+            item=None,
+            from_unit_id=units[source],
+            to_unit_id=units[target],
+            factor=Decimal(factor),
+        )
+        for source, target, factor in DEFAULT_CONVERSIONS
+        if source in units
+        and target in units
+        and (units[source], units[target]) not in existing
+        and (units[target], units[source]) not in existing
+    ]
+    conversion_model._base_manager.bulk_create(rows, ignore_conflicts=True)
     return len(rows)

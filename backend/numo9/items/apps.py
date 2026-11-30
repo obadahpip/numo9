@@ -81,9 +81,10 @@ class ItemsConfig(AppConfig):
 
 def _seed_new_organisation(sender: Any, instance: Any, created: bool, **kwargs: Any) -> None:
     if created and not kwargs.get("raw"):
-        from .models import seed_units
+        from .models import seed_unit_conversions, seed_units
 
         seed_units(instance)
+        seed_unit_conversions(instance)
 
 
 def _sweep_item(organisation: Any) -> Any:
