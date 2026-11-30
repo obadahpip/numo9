@@ -1069,3 +1069,75 @@ Rules fixed here (binding for K-07-T15 … T19):
 | 1 | Journal type | Tax adjustment: banner "Tax book only" with the accent |
 | 2 | Category column | Required on revenue and expense lines; not offered on balance-sheet lines |
 | 3 | Picker | Name, plain-language description and Schedule 1 line; type to filter, `Enter` selects |
+
+## H-02 · Units of measure (H-02-T01)
+
+Phase 2, deliverable H-02 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-02
+card, §3.1 "Forgiving inputs", §3.5). Low-fidelity frames for the unit catalogue, the units section
+of the item editor, the unit picker and quantity parsing in the document grid, and the add-conversion
+dialog with its tester. Same conventions as above (yellow numbered markers, legend under each frame,
+Canadian sample data). Screens are built from `@numo9/ui` only (H-02-T11 … T13). The design is
+original: Xero has no unit of measure (gap #18).
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the H-02 pull request.
+
+Rules fixed here (binding for H-02-T04 … T14):
+
+- **Stock is held in the base unit.** Every stock item has one base unit; purchase and sales units
+  are defaults for lines. The base unit can't change once the item has movements (H-02-T09).
+- **Exact conversions.** A factor is a decimal with 6 places, always above zero; item conversions
+  are tried before global ones (1 kg = 1,000 g); chains are followed (case → box → each); a loop
+  is refused.
+- **Codes are not translated, names are.** `ea`, `box`, `kg` stay the same in French; "Each" becomes
+  "Unité" in Phase 6 (H-02-T14).
+- **Forgiving quantity input.** "2 box", "2bx" and "24" are all accepted in a quantity cell.
+- **Microcopy** follows §3.5: a missing conversion names both units and says where to add it.
+
+### H-02.1 Unit catalogue
+
+![Unit catalogue](wireframes/h02-76-unit-catalogue.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Search and dimension chips | Search on code and name; chips filter by dimension (count, mass, volume, length, time) with counts |
+| 2 | Actions | "+ Add unit" (code, name, dimension) and Import |
+| 3 | Grouped table | One table per dimension; System units (the 14 en-CA defaults every organisation gets) and Custom ones |
+| 4 | In-use badge | How many items use the unit; an in-use unit can be renamed but not deleted |
+| 5 | In-use guard | Deleting a unit in use is refused with the counts and the alternative (archive) — H-02-T09 |
+
+### H-02.2 Item editor — Units section
+
+![Item units section](wireframes/h02-77-item-units-section.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Units | Base unit (required for tracked stock), purchase unit and sales unit; quantity precision (default 4 decimals; the frame shows an item set to 0) |
+| 2 | Lock | With stock movements the base unit is locked and says why |
+| 3 | Conversions | This item's conversions plus the global ones that apply; add and remove inline |
+| 4 | Live tester | "2 case = 96 ea" with the path used, updated while typing |
+| 5 | Rules | Precision, order of lookup, chains, loops, rounding residual |
+
+### H-02.3 Document grid — unit picker
+
+![Grid unit picker](wireframes/h02-78-grid-unit-picker.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Quantity | Accepts "2 box", "3bx" or "24"; a recognised unit moves into the Unit column |
+| 2 | Unit and base quantity | Unit picker next to the quantity; base quantity shown in the item's base unit; the unit price is per entered unit |
+| 3 | Picker | The units the item can be converted to, with the conversion; units without a path are shown disabled |
+| 4 | Missing conversion | §3.5 message naming both units and where to add the conversion |
+| 5 | Typing rules | What the quantity cell accepts; keyboard as in every grid |
+
+### H-02.4 Add conversion and tester states
+
+![Conversion tester](wireframes/h02-79-conversion-tester.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Conversion | 1 *from* = factor *to*; the factor is above zero |
+| 2 | Scope | This item only, or all items (global) |
+| 3 | Tester states | Result with path; zero or negative factor refused; a loop with different factors refused; no path found |
+| 4 | Actions | Add saves the conversion; Cancel keeps nothing |

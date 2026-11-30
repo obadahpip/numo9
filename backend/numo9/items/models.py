@@ -43,6 +43,15 @@ dates), ``ContactPriceList`` (the one list a customer buys from) and ``CustomerI
 customer's own price). Prices of the same list (or customer), item and minimum quantity never
 overlap in time (model check + PostgreSQL exclusion constraint). Precedence on a document
 (H-01-T07): customer price → the contact's list → the default list → the item's base price.
+
+Units of measure (H-02) — ``Unit`` (H-02-T02): the organisation's catalogue of units (each, box,
+kg, L…), each with a code (``ea``; never translated, unique in the organisation with case
+ignored), a name per language (``name_i18n``, translated) and a dimension (count, mass, volume,
+length, time). Every organisation starts with the 14 en-CA defaults (``DEFAULT_UNITS``,
+``is_system``); people add their own (pallet, roll…). ``UnitConversion`` (H-02-T03): 1 *from*
+= ``factor`` *to*, exact to 6 decimals and above zero, either for one item (1 box = 12 each of
+this item) or global (``item`` empty: 1 kg = 1,000 g); the global ones for physical units are
+seeded with the units (``DEFAULT_CONVERSIONS``).
 """
 
 from __future__ import annotations
@@ -56,6 +65,7 @@ from django.contrib.postgres.fields import RangeOperators
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.db.models.functions import Coalesce, Concat, Lower, Substr
+from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
@@ -1215,3 +1225,400 @@ class CustomerItemPrice(EffectivePrice):
     def save(self, *args: Any, **kwargs: Any) -> None:
         self.clean()
         super().save(*args, **kwargs)
+
+
+# ---- units of measure (H-02) ---------------------------------------------------------------------
+
+#: The language a unit's name is entered in first (as for payment terms and accounts).
+UNIT_SOURCE_LANGUAGE = "en-ca"
+#: A unit code: a letter, then letters, digits, ".", "_" or "-"; no spaces (the quantity parser
+#: reads "2 box" and "2bx", H-02-T06), at most 16 characters.
+UNIT_CODE_PATTERN = r"^[A-Za-z][A-Za-z0-9._-]{0,15}$"
+
+
+class UnitDimension(models.TextChoices):
+    """What a unit measures: conversions only make sense inside one dimension, except item
+    conversions between count and another dimension (1 bag = 25 kg of this item)."""
+
+    COUNT = "count", _("Count")
+    MASS = "mass", _("Mass")
+    VOLUME = "volume", _("Volume")
+    LENGTH = "length", _("Length")
+    TIME = "time", _("Time")
+
+
+#: The units every new organisation starts with (en-CA): (code, English name, dimension).
+#: French names arrive with Phase 6 (H-02-T14 makes the names translatable, codes are not).
+DEFAULT_UNITS: tuple[tuple[str, str, str], ...] = (
+    ("ea", "Each", UnitDimension.COUNT),
+    ("box", "Box", UnitDimension.COUNT),
+    ("case", "Case", UnitDimension.COUNT),
+    ("dz", "Dozen", UnitDimension.COUNT),
+    ("pk", "Pack", UnitDimension.COUNT),
+    ("pr", "Pair", UnitDimension.COUNT),
+    ("kg", "Kilogram", UnitDimension.MASS),
+    ("g", "Gram", UnitDimension.MASS),
+    ("L", "Litre", UnitDimension.VOLUME),
+    ("mL", "Millilitre", UnitDimension.VOLUME),
+    ("m", "Metre", UnitDimension.LENGTH),
+    ("cm", "Centimetre", UnitDimension.LENGTH),
+    ("h", "Hour", UnitDimension.TIME),
+    ("min", "Minute", UnitDimension.TIME),
+)
+
+
+class Unit(AuditedModel, OrgOwnedModel):
+    """A unit of measure of the organisation (H-02-T02); see the module docstring.
+
+    - ``code`` — what lines show and the quantity parser reads (``box``); unique in the
+      organisation with case ignored among live units; a system unit's code can't change;
+    - ``name_i18n`` — the name per language (``{"en-ca": "Box"}``), required in English;
+    - ``dimension`` — count, mass, volume, length or time;
+    - ``is_system`` — one of the seeded defaults (``DEFAULT_UNITS``), set by the seed only;
+    - ``position`` — order inside its dimension (the seed's order, then added units).
+
+    A unit is soft-deleted (``deleted_at``); deleting one in use is refused by H-02-T09.
+    """
+
+    code = models.CharField(_("code"), max_length=16)
+    name_i18n = models.JSONField(
+        _("name"), default=dict, help_text=_('The name per language, e.g. {"en-ca": "Box"}.')
+    )
+    dimension = models.CharField(
+        _("dimension"), max_length=8, choices=UnitDimension.choices, default=UnitDimension.COUNT
+    )
+    is_system = models.BooleanField(_("default unit"), default=False, editable=False)
+    position = models.PositiveSmallIntegerField(_("position"), default=0)
+
+    class Meta:
+        ordering = ("dimension", "position", "code")
+        verbose_name = _("unit of measure")
+        verbose_name_plural = _("units of measure")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("code"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_unit_code_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(code__regex=UNIT_CODE_PATTERN), name="items_unit_code_format"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(dimension__in=UnitDimension.values),
+                name="items_unit_dimension_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.code
+
+    def audit_label(self) -> str:
+        return f"{self.code} — {self.name}"
+
+    @property
+    def name(self) -> str:
+        return self.name_in(translation.get_language() or UNIT_SOURCE_LANGUAGE)
+
+    def name_in(self, language: str) -> str:
+        names = self.name_i18n or {}
+        return str(names.get(language.lower()) or names.get(UNIT_SOURCE_LANGUAGE) or self.code)
+
+    def normalise(self) -> None:
+        self.code = (self.code or "").strip()
+        names = {k: " ".join(str(v).split()) for k, v in (self.name_i18n or {}).items() if v}
+        self.name_i18n = {str(k).lower(): v for k, v in names.items() if v}
+
+    def clean(self) -> None:
+        import re
+
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if not re.match(UNIT_CODE_PATTERN, self.code):
+            refuse(
+                "code",
+                _(
+                    "Use a short code without spaces that starts with a letter, e.g. box or kg "
+                    "(16 characters at most)."
+                ),
+                "inventory.unit.code",
+            )
+        else:
+            taken = (
+                Unit._base_manager.filter(
+                    organisation_id=self.organisation_id,
+                    code__iexact=self.code,
+                    deleted_at__isnull=True,
+                )
+                .exclude(pk=self.pk)
+                .first()
+            )
+            if taken is not None:
+                refuse(
+                    "code",
+                    _("The code %(code)s is already used by the unit %(name)s.")
+                    % {"code": self.code, "name": taken.name},
+                    "inventory.unit.code_taken",
+                )
+        if self.pk is not None and self.is_system:
+            before = Unit._base_manager.filter(pk=self.pk).values_list("code", flat=True).first()
+            if before is not None and before != self.code:
+                refuse(
+                    "code",
+                    _(
+                        "%(code)s is one of the default units: its code can't change. Rename it, "
+                        "or add a unit with the new code."
+                    )
+                    % {"code": before},
+                    "inventory.unit.system_code",
+                )
+        if not self.name_i18n.get(UNIT_SOURCE_LANGUAGE):
+            refuse("name_i18n", _("Enter the English name."), "inventory.unit.name_required")
+        if self.dimension not in UnitDimension.values:
+            refuse(
+                "dimension",
+                _("Choose what the unit measures: count, mass, volume, length or time."),
+                "inventory.unit.dimension",
+            )
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.normalise()
+        update_fields = kwargs.get("update_fields")
+        if update_fields is None or set(update_fields) - {"updated_at", "deleted_at", "position"}:
+            self.clean()
+        super().save(*args, **kwargs)
+
+
+def seed_units(organisation: Any, model: Any = None) -> int:
+    """Create the default units an organisation lacks (by code, case ignored); returns how many
+    were made. One bulk insert by the platform, no audit event per row (like the payment terms):
+    part of creating the organisation, not someone's change. ``model`` lets a data migration
+    pass its historical model."""
+    model = model or Unit
+    existing = {
+        code.lower()
+        for code in model._base_manager.filter(
+            organisation_id=organisation.pk, deleted_at__isnull=True
+        ).values_list("code", flat=True)
+    }
+    rows = [
+        model(
+            organisation_id=organisation.pk,
+            code=code,
+            name_i18n={UNIT_SOURCE_LANGUAGE: name},
+            dimension=dimension,
+            is_system=True,
+            position=position,
+        )
+        for position, (code, name, dimension) in enumerate(DEFAULT_UNITS)
+        if code.lower() not in existing
+    ]
+    model._base_manager.bulk_create(rows, ignore_conflicts=True)
+    return len(rows)
+
+
+#: Global conversions every new organisation starts with: 1 *from* = factor *to*.
+DEFAULT_CONVERSIONS: tuple[tuple[str, str, str], ...] = (
+    ("dz", "ea", "12"),
+    ("kg", "g", "1000"),
+    ("L", "mL", "1000"),
+    ("m", "cm", "100"),
+    ("h", "min", "60"),
+)
+#: Factor precision: Decimal(18, 6) — at most 12 digits before the point.
+CONVERSION_FACTOR_DIGITS = 18
+CONVERSION_FACTOR_PLACES = 6
+
+
+class UnitConversion(AuditedModel, OrgOwnedModel):
+    """1 ``from_unit`` = ``factor`` ``to_unit`` (H-02-T03): for one ``item`` (1 box = 12 each of
+    this chair; may cross dimensions — 1 bag = 25 kg) or global when ``item`` is empty (1 kg =
+    1,000 g; inside one dimension). The factor is exact (6 decimals) and above zero — model and
+    database check. The two units differ, belong to the organisation, and a pair is defined once
+    per item (or once globally) among live conversions. The converter (H-02-T05) tries the item's
+    conversions before the global ones, follows chains both ways and refuses cycles.
+    """
+
+    item = models.ForeignKey(
+        Item,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="unit_conversions",
+        verbose_name=_("item"),
+        help_text=_("Empty for a conversion that applies to every item (1 kg = 1,000 g)."),
+    )
+    from_unit = models.ForeignKey(
+        Unit, on_delete=models.PROTECT, related_name="+", verbose_name=_("from unit")
+    )
+    to_unit = models.ForeignKey(
+        Unit, on_delete=models.PROTECT, related_name="+", verbose_name=_("to unit")
+    )
+    factor = models.DecimalField(
+        _("factor"),
+        max_digits=CONVERSION_FACTOR_DIGITS,
+        decimal_places=CONVERSION_FACTOR_PLACES,
+        help_text=_("How many to-units one from-unit holds, e.g. 12 for 1 box = 12 each."),
+    )
+
+    class Meta:
+        ordering = ("item_id", "from_unit_id", "to_unit_id")
+        verbose_name = _("unit conversion")
+        verbose_name_plural = _("unit conversions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(factor__gt=0), name="items_unitconversion_factor_positive"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(from_unit=models.F("to_unit")),
+                name="items_unitconversion_two_units",
+            ),
+            models.UniqueConstraint(
+                "organisation",
+                Coalesce("item", models.Value(0)),
+                "from_unit",
+                "to_unit",
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_unitconversion_once",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "item"), name="items_unitconversion_item_idx"),
+        ]
+
+    def __str__(self) -> str:
+        factor = f"{Decimal(self.factor).normalize():f}" if self.factor is not None else "?"
+        return f"1 {self.from_unit} = {factor} {self.to_unit}"
+
+    def audit_label(self) -> str:
+        scope = self.item.code if self.item is not None else _("all items")
+        return f"{self} ({scope})"
+
+    def clean(self) -> None:
+        from decimal import InvalidOperation
+
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        try:
+            factor = Decimal(self.factor) if self.factor is not None else None
+        except (InvalidOperation, TypeError, ValueError):
+            factor = None
+        if factor is not None and factor.is_finite():
+            self.factor = factor
+        if factor is None or not factor.is_finite() or factor <= 0:
+            refuse(
+                "factor", _("Enter a factor above zero, e.g. 12."), "inventory.conversion.factor"
+            )
+        elif factor != factor.quantize(Decimal(1).scaleb(-CONVERSION_FACTOR_PLACES)) or (
+            factor.adjusted() >= CONVERSION_FACTOR_DIGITS - CONVERSION_FACTOR_PLACES
+        ):
+            refuse(
+                "factor",
+                _("Use at most 6 decimals and 12 digits before the point, e.g. 0.083333."),
+                "inventory.conversion.factor_precision",
+            )
+        item = self.item if self.item_id is not None else None
+        if item is not None and item.organisation_id != self.organisation_id:
+            refuse("item", _("Choose an item of this organisation."), "inventory.conversion.item")
+        units = {}
+        for field in ("from_unit", "to_unit"):
+            if getattr(self, f"{field}_id") is None:
+                continue
+            unit = getattr(self, field)
+            if unit.organisation_id != self.organisation_id or unit.deleted_at is not None:
+                refuse(field, _("Choose a unit of this organisation."), "inventory.conversion.unit")
+            else:
+                units[field] = unit
+        if len(units) == 2:
+            source, target = units["from_unit"], units["to_unit"]
+            if source.pk == target.pk:
+                refuse(
+                    "to_unit",
+                    _("Choose two different units: 1 %(code)s is always 1 %(code)s.")
+                    % {"code": source.code},
+                    "inventory.conversion.same_unit",
+                )
+            elif self.item_id is None and source.dimension != target.dimension:
+                refuse(
+                    "to_unit",
+                    _(
+                        "%(from)s and %(to)s measure different things, so a conversion for every "
+                        "item can't link them. Add it under the item instead (for example 1 bag "
+                        "= 25 kg)."
+                    )
+                    % {"from": source.code, "to": target.code},
+                    "inventory.conversion.dimension",
+                )
+            else:
+                taken = UnitConversion._base_manager.filter(
+                    organisation_id=self.organisation_id,
+                    item__isnull=self.item_id is None,
+                    from_unit_id=source.pk,
+                    to_unit_id=target.pk,
+                    deleted_at__isnull=True,
+                ).exclude(pk=self.pk)
+                if self.item_id is not None:
+                    taken = taken.filter(item_id=self.item_id)
+                if taken.exists():
+                    refuse(
+                        "to_unit",
+                        _(
+                            "A conversion from %(from)s to %(to)s already exists here: change "
+                            "its factor instead."
+                        )
+                        % {"from": source.code, "to": target.code},
+                        "inventory.conversion.exists",
+                    )
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        update_fields = kwargs.get("update_fields")
+        if update_fields is None or set(update_fields) - {"updated_at", "deleted_at"}:
+            self.clean()
+        super().save(*args, **kwargs)
+
+
+def seed_unit_conversions(
+    organisation: Any, unit_model: Any = None, conversion_model: Any = None
+) -> int:
+    """Create the default global conversions an organisation lacks (``DEFAULT_CONVERSIONS``,
+    between its live units with those codes); returns how many were made. Platform bulk insert
+    like ``seed_units``; a pair the organisation already defines (or whose unit it removed) is
+    skipped."""
+    unit_model = unit_model or Unit
+    conversion_model = conversion_model or UnitConversion
+    units = dict(
+        unit_model._base_manager.filter(
+            organisation_id=organisation.pk, deleted_at__isnull=True, is_system=True
+        ).values_list("code", "pk")
+    )
+    existing = set(
+        conversion_model._base_manager.filter(
+            organisation_id=organisation.pk, item__isnull=True, deleted_at__isnull=True
+        ).values_list("from_unit_id", "to_unit_id")
+    )
+    rows = [
+        conversion_model(
+            organisation_id=organisation.pk,
+            item=None,
+            from_unit_id=units[source],
+            to_unit_id=units[target],
+            factor=Decimal(factor),
+        )
+        for source, target, factor in DEFAULT_CONVERSIONS
+        if source in units
+        and target in units
+        and (units[source], units[target]) not in existing
+        and (units[target], units[source]) not in existing
+    ]
+    conversion_model._base_manager.bulk_create(rows, ignore_conflicts=True)
+    return len(rows)

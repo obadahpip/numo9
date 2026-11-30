@@ -69,6 +69,23 @@ class ItemsConfig(AppConfig):
         register_reference("items.ContactPriceList", "contact", "keep", _("price list assignment"))
         register_reference("items.CustomerItemPrice", "contact", "keep", _("customer prices"))
 
+        from django.db.models.signals import post_save
+
+        from numo9.tenancy.models import Organisation
+
+        # Every new organisation starts with the default units of measure (H-02-T02).
+        post_save.connect(
+            _seed_new_organisation, sender=Organisation, dispatch_uid="items_seed_units"
+        )
+
+
+def _seed_new_organisation(sender: Any, instance: Any, created: bool, **kwargs: Any) -> None:
+    if created and not kwargs.get("raw"):
+        from .models import seed_unit_conversions, seed_units
+
+        seed_units(instance)
+        seed_unit_conversions(instance)
+
 
 def _sweep_item(organisation: Any) -> Any:
     import uuid

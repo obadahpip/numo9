@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 04:03-0500\n"
+"POT-Creation-Date: 2026-11-30 05:34-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6197,6 +6197,95 @@ msgid "customer item price"
 msgstr ""
 
 msgid "customer item prices"
+msgstr ""
+
+msgid "Count"
+msgstr ""
+
+msgid "Mass"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "The name per language, e.g. {\"en-ca\": \"Box\"}."
+msgstr ""
+
+msgid "dimension"
+msgstr ""
+
+msgid "default unit"
+msgstr ""
+
+msgid "unit of measure"
+msgstr ""
+
+msgid "units of measure"
+msgstr ""
+
+msgid "Use a short code without spaces that starts with a letter, e.g. box or kg (16 characters at most)."
+msgstr ""
+
+#, python-format
+msgid "The code %(code)s is already used by the unit %(name)s."
+msgstr ""
+
+#, python-format
+msgid "%(code)s is one of the default units: its code can't change. Rename it, or add a unit with the new code."
+msgstr ""
+
+msgid "Choose what the unit measures: count, mass, volume, length or time."
+msgstr ""
+
+msgid "Empty for a conversion that applies to every item (1 kg = 1,000 g)."
+msgstr ""
+
+msgid "from unit"
+msgstr ""
+
+msgid "to unit"
+msgstr ""
+
+msgid "factor"
+msgstr ""
+
+msgid "How many to-units one from-unit holds, e.g. 12 for 1 box = 12 each."
+msgstr ""
+
+msgid "unit conversion"
+msgstr ""
+
+msgid "unit conversions"
+msgstr ""
+
+msgid "all items"
+msgstr ""
+
+msgid "Enter a factor above zero, e.g. 12."
+msgstr ""
+
+msgid "Use at most 6 decimals and 12 digits before the point, e.g. 0.083333."
+msgstr ""
+
+msgid "Choose a unit of this organisation."
+msgstr ""
+
+#, python-format
+msgid "Choose two different units: 1 %(code)s is always 1 %(code)s."
+msgstr ""
+
+#, python-format
+msgid "%(from)s and %(to)s measure different things, so a conversion for every item can't link them. Add it under the item instead (for example 1 bag = 25 kg)."
+msgstr ""
+
+#, python-format
+msgid "A conversion from %(from)s to %(to)s already exists here: change its factor instead."
 msgstr ""
 
 msgid "See items, categories, suppliers and price lists"
