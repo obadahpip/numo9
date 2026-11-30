@@ -62,7 +62,7 @@ from .models import (
 from .recode_exclusions import MODULE_OF_TYPE
 from .recode_preview import Changes, PreviewLine, clean_changes, fingerprint, preview
 from .sequence import format_journal_number
-from .validation import JournalSpec, LineSpec
+from .validation import JournalSpec, LineSpec, foreign_fields
 
 ASYNC_THRESHOLD = 200
 JOB = "numo9.ledger.recode"
@@ -248,6 +248,7 @@ def _line_spec(line: JournalLine, after: dict[str, Any] | None, changes: Changes
             tax_code=line.tax_code,
             tax_category=line.tax_category_id,
             project=line.project_id,
+            **foreign_fields(line),
         )
     account: Account = changes.account if "account" in changes.values else line.account  # type: ignore[assignment]
     if "contact" in changes.values:
@@ -265,6 +266,7 @@ def _line_spec(line: JournalLine, after: dict[str, Any] | None, changes: Changes
         tax_code=after.get("tax_code") or "",
         tax_category=line.tax_category_id,
         project=line.project_id,
+        **foreign_fields(line),
     )
 
 

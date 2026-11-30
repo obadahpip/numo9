@@ -135,6 +135,9 @@ def _lines(entry: JournalEntry, checked: ValidatedJournal) -> list[JournalLine]:
             description=" ".join((line.spec.description or "").split())[:500],
             tax_code=line.spec.tax_code or "",
             tax_category_id=line.tax_category_id,
+            currency=line.currency,
+            foreign_amount=line.foreign_amount,
+            exchange_rate=line.exchange_rate,
         )
         for line in checked.lines
     ]
@@ -151,6 +154,11 @@ def _audit_lines(lines: list[JournalLine]) -> list[dict[str, Any]]:
             "contact": str(line.contact_id) if line.contact_id else None,
             "project": line.project_id,
             "tax_category": line.tax_category_id,
+            **(
+                {"currency": line.currency, "foreign_amount": f"{line.foreign_amount:.2f}"}
+                if line.currency and line.foreign_amount is not None
+                else {}
+            ),
         }
         for line in lines
     ]
@@ -399,6 +407,9 @@ def _spec_of(entry: JournalEntry) -> JournalSpec:
                 description=line.description,
                 tax_code=line.tax_code,
                 tax_category=line.tax_category_id,
+                currency=line.currency or "",
+                foreign_amount=line.foreign_amount,
+                exchange_rate=line.exchange_rate,
             )
             for line in lines
         ),
@@ -564,6 +575,12 @@ def reverse(
                     description=line.description,
                     tax_code=line.tax_code,
                     tax_category=line.tax_category_id,
+                    # R-02-T01: the reversal mirrors the foreign amount too.
+                    currency=line.currency or "",
+                    foreign_amount=-line.foreign_amount
+                    if line.foreign_amount is not None
+                    else None,
+                    exchange_rate=line.exchange_rate,
                 )
                 for line in lines
             ),
