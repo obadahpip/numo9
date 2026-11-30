@@ -50,6 +50,7 @@ from rest_framework.views import APIView
 
 from numo9.catalogue.drf import requires_feature
 from numo9.documents.calculator import AMOUNT, NONE, PERCENT
+from numo9.documents.line_units import resolve_units, unit_row
 from numo9.documents.models import TaxMode
 from numo9.ledger.models import LedgerError
 from numo9.rbac.drf import requires_permission
@@ -116,6 +117,7 @@ def line_row(line: InvoiceLine | RecurringInvoiceLine) -> dict[str, Any]:
         "net": _money(line.net),
         "tax_amount": _money(line.tax_amount),
         "amount": _money(line.amount),
+        **unit_row(line),
     }
 
 
@@ -242,6 +244,8 @@ class InvoiceLineSerializer(serializers.Serializer[Any]):
     tax_code = serializers.UUIDField(required=False, allow_null=True, default=None)
     tax_overridden = serializers.BooleanField(required=False, default=False)
     tracking = serializers.DictField(child=serializers.CharField(), required=False, default=dict)
+    #: The unit the quantity and price are entered in (H-02); empty: the item's sales unit.
+    unit = serializers.UUIDField(required=False, allow_null=True, default=None)
 
 
 class InvoiceSerializer(serializers.Serializer[Any]):
@@ -307,14 +311,12 @@ def _resolve(values: dict[str, Any]) -> dict[str, Any]:
         raise serializers.ValidationError(
             {"due_date": [_("The due date is before the invoice date.")]}
         )
-    return {
-        "customer": customer,
-        "terms": terms,
-        "lines": [
-            {**line, **{field: rows.get(line[field]) for field, rows in records.items()}}
-            for line in lines
-        ],
-    }
+    resolved = [
+        {**line, **{field: rows.get(line[field]) for field, rows in records.items()}}
+        for line in lines
+    ]
+    resolve_units(resolved, "sales")
+    return {"customer": customer, "terms": terms, "lines": resolved}
 
 
 HEADER = (
@@ -362,6 +364,7 @@ def _save(invoice: Invoice, values: dict[str, Any], records: dict[str, Any]) -> 
             document=invoice,
             position=position,
             item=line["item"],
+            entered_unit=line.get("unit"),
             description=line["description"],
             quantity=line["quantity"],
             unit_price=line["unit_price"],

@@ -4659,6 +4659,15 @@ msgstr "Documents"
 msgid "Early-payment discount"
 msgstr "escompte pour paiement anticipé"
 
+#, fuzzy
+#| msgid "That account doesn't exist."
+msgid "That unit doesn't exist."
+msgstr "Ce compte n'existe pas."
+
+#, python-format
+msgid "%(qty)s %(unit)s isn't a whole number of %(name)s. Check the quantity and unit."
+msgstr ""
+
 msgid "No discount"
 msgstr "Aucun escompte"
 
@@ -10723,6 +10732,11 @@ msgstr "Saisir, soumettre et consulter vos propres notes de frais"
 
 msgid "There's no purchase order with this id in this organisation."
 msgstr "Aucun bon de commande ne porte cet identifiant dans cette organisation."
+
+#, fuzzy
+#| msgid "This item doesn't exist."
+msgid "That item doesn't exist."
+msgstr "Cet article n’existe pas."
 
 msgid "The delivery date is before the order date."
 msgstr "La date de livraison est antérieure à la date de commande."

@@ -222,6 +222,18 @@ class DocumentLineBase(OrgOwnedModel):
     def unit_price_per_entered_unit(self, value: Decimal) -> None:
         self.unit_price = value
 
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        """Run the units hook (H-02-T08) before saving: base quantity, residual and price per
+        base unit follow the item, entered unit, quantity and price."""
+        from .lines import UNIT_INPUTS, UNIT_OUTPUTS, apply_units
+
+        update_fields = kwargs.get("update_fields")
+        if update_fields is None or UNIT_INPUTS & set(update_fields):
+            apply_units(self)
+            if update_fields is not None:
+                kwargs["update_fields"] = list({*update_fields, *UNIT_OUTPUTS})
+        super().save(*args, **kwargs)
+
     @classmethod
     def line_constraints(cls, prefix: str) -> list[models.BaseConstraint]:
         return [

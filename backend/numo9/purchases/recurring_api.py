@@ -243,6 +243,7 @@ def _save(
             organisation=template.organisation,
             document=template,
             position=position,
+            entered_unit=line.get("unit"),
             description=line["description"],
             quantity=line["quantity"],
             unit_price=line["unit_price"],

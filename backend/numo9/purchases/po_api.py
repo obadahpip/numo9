@@ -32,6 +32,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Count, Q
 from django.http import HttpResponse
@@ -46,6 +47,7 @@ from rest_framework.views import APIView
 
 from numo9.catalogue.drf import CORE, requires_feature
 from numo9.documents.calculator import AMOUNT, NONE, PERCENT
+from numo9.documents.line_units import resolve_units, unit_row
 from numo9.documents.models import TaxMode
 from numo9.ledger.models import LedgerError
 from numo9.rbac.drf import requires_permission
@@ -115,6 +117,12 @@ def _refused(error: Any) -> Response:
 # ---- payloads ------------------------------------------------------------------------------
 
 
+def _item(item: Any) -> dict[str, Any] | None:
+    if item is None:
+        return None
+    return {"id": str(item.public_id), "code": item.code, "name": item.name}
+
+
 def line_row(line: PurchaseOrderLine) -> dict[str, Any]:
     return {
         "id": str(line.public_id),
@@ -141,6 +149,8 @@ def line_row(line: PurchaseOrderLine) -> dict[str, Any]:
         "net": _money(line.net),
         "tax_amount": _money(line.tax_amount),
         "amount": _money(line.amount),
+        "item": _item(line.item),
+        **unit_row(line),
     }
 
 
@@ -254,6 +264,9 @@ class OrderLineSerializer(serializers.Serializer[Any]):
     account = serializers.UUIDField(required=False, allow_null=True, default=None)
     tax_code = serializers.UUIDField(required=False, allow_null=True, default=None)
     tracking = serializers.DictField(child=serializers.CharField(), required=False, default=dict)
+    #: The catalog item and the unit the line is ordered in (H-02); left out: kept as they are.
+    item = serializers.UUIDField(required=False, allow_null=True)
+    unit = serializers.UUIDField(required=False, allow_null=True)
 
 
 class OrderSerializer(serializers.Serializer[Any]):
@@ -304,6 +317,7 @@ LINE_FIELDS = (
 def _resolve(values: dict[str, Any]) -> dict[str, Any]:
     """Public ids → records (the supplier, terms, accounts, tax codes)."""
     from numo9.contacts.models import Contact, PaymentTerm
+    from numo9.items.models import Item
     from numo9.ledger.models import Account
     from numo9.tax.models import TaxCode
 
@@ -327,7 +341,17 @@ def _resolve(values: dict[str, Any]) -> dict[str, Any]:
             public_id__in={x["tax_code"] for x in lines if x["tax_code"]}
         )
     }
+    items = {
+        i.public_id: i
+        for i in Item.objects.filter(
+            public_id__in={x.get("item") for x in lines if x.get("item")}, deleted_at__isnull=True
+        )
+    }
     for number, line in enumerate(lines):
+        if line.get("item") and line["item"] not in items:
+            errors.setdefault("lines", {}).setdefault(str(number), {})["item"] = [
+                _("That item doesn't exist.")
+            ]
         for field, found in (("account", accounts), ("tax_code", codes)):
             if line[field] and line[field] not in found:
                 errors.setdefault("lines", {}).setdefault(str(number), {})[field] = [
@@ -337,18 +361,17 @@ def _resolve(values: dict[str, Any]) -> dict[str, Any]:
         errors["delivery_date"] = [_("The delivery date is before the order date.")]
     if errors:
         raise serializers.ValidationError(errors)
-    return {
-        "supplier": supplier,
-        "terms": terms,
-        "lines": [
-            {
-                **line,
-                "account": accounts.get(line["account"]),
-                "tax_code": codes.get(line["tax_code"]),
-            }
-            for line in lines
-        ],
-    }
+    resolved = [
+        {
+            **line,
+            "account": accounts.get(line["account"]),
+            "tax_code": codes.get(line["tax_code"]),
+            **({"item": items.get(line["item"])} if "item" in line else {}),
+        }
+        for line in lines
+    ]
+    resolve_units(resolved, "purchase")
+    return {"supplier": supplier, "terms": terms, "lines": resolved}
 
 
 def _keep_lines(order: PurchaseOrder, wanted: list[dict[str, Any]]) -> None:
@@ -397,7 +420,16 @@ def _keep_lines(order: PurchaseOrder, wanted: list[dict[str, Any]]) -> None:
         for field in LINE_FIELDS:
             setattr(line, field, values[field])
         line.tracking = dict(values["tracking"] or {})
-        line.save()
+        if "item" in values:
+            line.item = values["item"]
+        if "unit" in values:
+            line.entered_unit = values["unit"]
+        try:
+            line.save()
+        except DjangoValidationError as error:
+            raise serializers.ValidationError(
+                {"lines": {str(position): error.message_dict}}
+            ) from None
 
 
 def _save(order: PurchaseOrder, values: dict[str, Any], records: dict[str, Any], user: Any) -> Any:

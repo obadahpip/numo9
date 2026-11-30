@@ -163,6 +163,7 @@ def build_bill(template: Any, day: dt.date) -> Bill:
             document=bill,
             position=position,
             item=line.item,
+            entered_unit=line.entered_unit,
             description=text(line.description),
             quantity=Decimal(line.quantity),
             unit_price=Decimal(line.unit_price),

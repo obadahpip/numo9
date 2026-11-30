@@ -48,6 +48,7 @@ from rest_framework.views import APIView
 from numo9.catalogue.drf import requires_feature
 from numo9.documents.calculator import AMOUNT, NONE, PERCENT
 from numo9.documents.formatting import format_date
+from numo9.documents.line_units import resolve_units, unit_row
 from numo9.documents.models import TaxMode
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
@@ -163,6 +164,7 @@ def line_row(line: Any) -> dict[str, Any]:
         "net": _money(line.net),
         "tax_amount": _money(line.tax_amount),
         "amount": _money(line.amount),
+        **unit_row(line),
     }
 
 
@@ -264,6 +266,8 @@ class BillLineSerializer(serializers.Serializer[Any]):
     tax_code = serializers.UUIDField(required=False, allow_null=True, default=None)
     tracking = serializers.DictField(child=serializers.CharField(), required=False, default=dict)
     po_line = serializers.UUIDField(required=False, allow_null=True, default=None)
+    #: The unit the quantity and price are entered in (H-02); empty: the item's purchase unit.
+    unit = serializers.UUIDField(required=False, allow_null=True, default=None)
 
 
 class BillSerializer(serializers.Serializer[Any]):
@@ -352,20 +356,18 @@ def _resolve(values: dict[str, Any]) -> dict[str, Any]:
         raise serializers.ValidationError(
             {"due_date": [_("The due date is before the bill date.")]}
         )
-    return {
-        "supplier": supplier,
-        "terms": terms,
-        "lines": [
-            {
-                **line,
-                "item": items.get(line["item"]),
-                "account": accounts.get(line["account"]),
-                "tax_code": codes.get(line["tax_code"]),
-                "po_line": po_lines.get(line["po_line"]),
-            }
-            for line in lines
-        ],
-    }
+    resolved = [
+        {
+            **line,
+            "item": items.get(line["item"]),
+            "account": accounts.get(line["account"]),
+            "tax_code": codes.get(line["tax_code"]),
+            "po_line": po_lines.get(line["po_line"]),
+        }
+        for line in lines
+    ]
+    resolve_units(resolved, "purchase")
+    return {"supplier": supplier, "terms": terms, "lines": resolved}
 
 
 HEADER = (
@@ -427,6 +429,7 @@ def _save(bill: Bill, values: dict[str, Any], records: dict[str, Any]) -> Bill:
             document=bill,
             position=position,
             item=line.get("item"),
+            entered_unit=line.get("unit"),
             description=line["description"],
             quantity=line["quantity"],
             unit_price=line["unit_price"],

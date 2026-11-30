@@ -4458,6 +4458,13 @@ msgstr ""
 msgid "Early-payment discount"
 msgstr ""
 
+msgid "That unit doesn't exist."
+msgstr ""
+
+#, python-format
+msgid "%(qty)s %(unit)s isn't a whole number of %(name)s. Check the quantity and unit."
+msgstr ""
+
 msgid "No discount"
 msgstr ""
 
@@ -9897,6 +9904,9 @@ msgid "Enter, submit and see your own expense claims"
 msgstr ""
 
 msgid "There's no purchase order with this id in this organisation."
+msgstr ""
+
+msgid "That item doesn't exist."
 msgstr ""
 
 msgid "The delivery date is before the order date."

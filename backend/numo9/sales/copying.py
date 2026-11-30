@@ -8,10 +8,10 @@
   invoice copy has no number until it is approved and no due date until the editor sets it from
   the terms; a quote copy takes its ``QU-`` number and expires after the organisation's default
   validity (30 days);
-- the lines, in order: item, description, quantity, unit price, line discount, account, tax code,
-  the "changed from default" flag and tracking — identical. From a quote to an invoice, only the
-  lines that count (the selected options, D-02-T03); a quote to a quote keeps every line with its
-  optional / alternative flags and selection;
+- the lines, in order: item, unit (H-02), description, quantity, unit price, line discount,
+  account, tax code, the "changed from default" flag and tracking — identical. From a quote to an
+  invoice, only the lines that count (the selected options, D-02-T03); a quote to a quote keeps
+  every line with its optional / alternative flags and selection;
 - the figures are recalculated (server-authoritative) and the copy is audited with its source
   (``sales.invoice.copied`` / ``sales.quote.copied``).
 """
@@ -42,6 +42,7 @@ HEADER = (
 LINE = (
     "position",
     "item",
+    "entered_unit",
     "description",
     "quantity",
     "unit_price",
