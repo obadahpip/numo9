@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="780" viewBox="0 0 1440 780" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Stock movements — movement list">
+<title>Numo9 wireframe — Stock movements — movement list</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Movements</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Stock movements</text>
+<rect x="24" y="150" width="300" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="172" font-size="13" fill="#98A2B3" font-weight="400" text-anchor="start">🔍 Item, SKU, document or journal no.</text>
+<circle cx="20" cy="146" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="150" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="336" y="154" width="45" height="26" rx="13" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="358.5" y="171" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">All</text>
+<rect x="389" y="154" width="101" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="439.5" y="171" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Receipts 38</text>
+<rect x="498" y="154" width="94" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="545.0" y="171" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Issues 112</text>
+<rect x="600" y="154" width="115" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="657.5" y="171" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Adjustments 9</text>
+<rect x="723" y="154" width="108" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="777.0" y="171" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Transfers 14</text>
+<rect x="839" y="154" width="101" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="889.5" y="171" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Reversals 3</text>
+<circle cx="340" cy="146" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="340" y="150" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="980" y="132" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Location</text>
+<rect x="980" y="140" width="210" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="992" y="162" font-size="13" fill="#111111" font-weight="400" text-anchor="start">All locations</text>
+<text x="1178" y="162" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="end">▾</text>
+<text x="1206" y="132" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Dates</text>
+<rect x="1206" y="140" width="210" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1218" y="162" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Nov – 30 Nov 2026</text>
+<text x="1404" y="162" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="end">▾</text>
+<circle cx="1416" cy="140" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="144" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="204" width="1392" height="34" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Date</text>
+<text x="126" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Type</text>
+<text x="256" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Item</text>
+<text x="516" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Location</text>
+<text x="742" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Qty</text>
+<text x="852" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Unit cost</text>
+<text x="972" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Value</text>
+<text x="996" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Source</text>
+<text x="1146" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Journal</text>
+<text x="1276" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start"></text>
+<text x="36" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="start">30 Nov</text>
+<text x="126" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Adjustment</text>
+<text x="256" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="516" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Main Warehouse</text>
+<text x="742" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−2</text>
+<text x="852" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="end">57.95</text>
+<text x="972" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−115.90</text>
+<text x="996" y="261" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">ADJ-0012</text>
+<text x="1146" y="261" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">J-1048</text>
+<text x="1276" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="start">⋯</text>
+<line x1="24" y1="274" x2="1416" y2="274" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="297" font-size="13" fill="#111111" font-weight="400" text-anchor="start">28 Nov</text>
+<text x="126" y="297" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Transfer out</text>
+<text x="256" y="297" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="516" y="297" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Bin A-01</text>
+<text x="742" y="297" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−6</text>
+<text x="852" y="297" font-size="13" fill="#111111" font-weight="400" text-anchor="end">57.95</text>
+<text x="972" y="297" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−347.70</text>
+<text x="996" y="297" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">TRF-0007</text>
+<text x="1146" y="297" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1276" y="297" font-size="13" fill="#111111" font-weight="400" text-anchor="start">⋯</text>
+<line x1="24" y1="310" x2="1416" y2="310" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="start">28 Nov</text>
+<text x="126" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Transfer in</text>
+<text x="256" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="516" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Montréal Store</text>
+<text x="742" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="end">6</text>
+<text x="852" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="end">57.95</text>
+<text x="972" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="end">347.70</text>
+<text x="996" y="333" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">TRF-0007</text>
+<text x="1146" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1276" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="start">⋯</text>
+<line x1="24" y1="346" x2="1416" y2="346" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="369" font-size="13" fill="#111111" font-weight="400" text-anchor="start">25 Nov</text>
+<text x="126" y="369" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Issue</text>
+<text x="256" y="369" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TB-200 Maple table</text>
+<text x="516" y="369" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Main Warehouse</text>
+<text x="742" y="369" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−1</text>
+<text x="852" y="369" font-size="13" fill="#111111" font-weight="400" text-anchor="end">310.00</text>
+<text x="972" y="369" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−310.00</text>
+<text x="996" y="369" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">INV-0412-1</text>
+<text x="1146" y="369" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">J-1031</text>
+<text x="1276" y="369" font-size="13" fill="#111111" font-weight="400" text-anchor="start">⋯</text>
+<line x1="24" y1="382" x2="1416" y2="382" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="405" font-size="13" fill="#111111" font-weight="400" text-anchor="start">25 Nov</text>
+<text x="126" y="405" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Issue ↺</text>
+<text x="256" y="405" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TB-200 Maple table</text>
+<text x="516" y="405" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Main Warehouse</text>
+<text x="742" y="405" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2</text>
+<text x="852" y="405" font-size="13" fill="#111111" font-weight="400" text-anchor="end">310.00</text>
+<text x="972" y="405" font-size="13" fill="#111111" font-weight="400" text-anchor="end">620.00</text>
+<text x="996" y="405" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">INV-0412</text>
+<text x="1146" y="405" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">J-1030</text>
+<text x="1276" y="405" font-size="13" fill="#111111" font-weight="400" text-anchor="start">⋯</text>
+<line x1="24" y1="418" x2="1416" y2="418" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="441" font-size="13" fill="#111111" font-weight="400" text-anchor="start">22 Nov</text>
+<text x="126" y="441" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Receipt</text>
+<text x="256" y="441" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SC-12 Wood screws</text>
+<text x="516" y="441" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Main Warehouse</text>
+<text x="742" y="441" font-size="13" fill="#111111" font-weight="400" text-anchor="end">24</text>
+<text x="852" y="441" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.25</text>
+<text x="972" y="441" font-size="13" fill="#111111" font-weight="400" text-anchor="end">6.00</text>
+<text x="996" y="441" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">GRN PO-0088</text>
+<text x="1146" y="441" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">J-1022</text>
+<text x="1276" y="441" font-size="13" fill="#111111" font-weight="400" text-anchor="start">⋯</text>
+<line x1="24" y1="454" x2="1416" y2="454" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="start">20 Nov</text>
+<text x="126" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Issue (return)</text>
+<text x="256" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="516" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Montréal Store</text>
+<text x="742" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1</text>
+<text x="852" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="end">57.95</text>
+<text x="972" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="end">57.95</text>
+<text x="996" y="477" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">CN-0019</text>
+<text x="1146" y="477" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">J-1019</text>
+<text x="1276" y="477" font-size="13" fill="#111111" font-weight="400" text-anchor="start">⋯</text>
+<line x1="24" y1="490" x2="1416" y2="490" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="1180" cy="200" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1180" y="204" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="620" cy="200" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="620" y="204" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="24" y="520" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Showing 7 of 176 · Export CSV</text>
+<rect x="24" y="550" width="1392" height="186" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="582" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Movement list rules</text>
+<text x="48" y="612" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Read-only: every change of stock is a movement; corrections are reversals (↺ marks the movement that reverses another).</text>
+<text x="48" y="640" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Filters by type, location (with what is inside), date range and source; search on item, SKU, document or journal number.</text>
+<text x="48" y="668" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Quantities in the item's base unit; value = qty × unit cost; transfers carry value but post no journal.</text>
+<text x="48" y="696" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Source opens the document (receipt, bill, invoice revision, credit note, adjustment, transfer); Journal opens the journal.</text>
+<text x="48" y="724" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• The row menu: open the stock card of the item at that location; reverse a manual adjustment or transfer from its document.</text>
+</svg>
