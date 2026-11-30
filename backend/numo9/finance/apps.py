@@ -1,0 +1,42 @@
+from typing import Any
+
+from django.apps import AppConfig
+from django.utils.translation import gettext_lazy as _
+
+
+class FinanceConfig(AppConfig):
+    """Finance module (FN-01…FN-05, Quotation §4 ★): the loan register, amortisation schedules,
+    automatic loan posting, credit-terms interest and finance reports. FN-01 adds the loan
+    register (``Loan`` and its rate changes, fees and events), the account provisioner, the
+    disbursement and existing-loan onboarding services and the loans API."""
+
+    name = "numo9.finance"
+    label = "finance"
+    verbose_name = _("Finance")
+
+    def ready(self) -> None:
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        # Rows the tenant-isolation sweep makes for the loan endpoints (FN-01-T03, T11).
+        SWEEP_FACTORIES["finance.Loan"] = _sweep_loan
+
+
+def _sweep_loan(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import Loan
+
+    with org_context(organisation):
+        loan = Loan(
+            organisation=organisation,
+            reference=f"SWEEP-{Loan._base_manager.count()}",
+            principal=Decimal("1000.00"),
+            nominal_annual_rate=Decimal("5.0000"),
+            term_months=12,
+            first_payment_date=dt.date(2026, 12, 1),
+        )
+        loan.save()
+        return loan

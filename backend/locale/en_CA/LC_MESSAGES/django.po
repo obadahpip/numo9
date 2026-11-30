@@ -5022,6 +5022,180 @@ msgstr ""
 msgid "%(name)s, added to %(organisation)s, contains a virus (%(signature)s). It was moved to quarantine and can't be opened or downloaded. If you expected this file, ask the sender for a clean copy."
 msgstr ""
 
+msgid "Vehicle loan"
+msgstr ""
+
+msgid "Equipment loan"
+msgstr ""
+
+msgid "Term loan"
+msgstr ""
+
+msgid "Shareholder loan"
+msgstr ""
+
+msgid "Lease-type financing"
+msgstr ""
+
+msgid "Mortgage"
+msgstr ""
+
+msgid "Borrowed"
+msgstr ""
+
+msgid "Lent"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Variable"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Semi-annual"
+msgstr ""
+
+msgid "Annual"
+msgstr ""
+
+msgid "Daily"
+msgstr ""
+
+msgid "Simple (no compounding)"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Every two weeks"
+msgstr ""
+
+msgid "Twice a month"
+msgstr ""
+
+msgid "Quarterly"
+msgstr ""
+
+msgid "Yearly"
+msgstr ""
+
+msgid "Blended (principal and interest)"
+msgstr ""
+
+msgid "Fixed principal plus interest"
+msgstr ""
+
+msgid "Interest only"
+msgstr ""
+
+msgid "Custom payment"
+msgstr ""
+
+msgid "From the next period"
+msgstr ""
+
+msgid "Split the period by days"
+msgstr ""
+
+msgid "Paid off"
+msgstr ""
+
+msgid "Refinanced"
+msgstr ""
+
+msgid "Written off"
+msgstr ""
+
+msgid "loan type"
+msgstr ""
+
+msgid "direction"
+msgstr ""
+
+msgid "lender or borrower"
+msgstr ""
+
+msgid "The contract or loan number."
+msgstr ""
+
+msgid "annual interest rate (%)"
+msgstr ""
+
+msgid "The nominal annual rate as a percentage, e.g. 6.99."
+msgstr ""
+
+msgid "rate type"
+msgstr ""
+
+msgid "compounding"
+msgstr ""
+
+msgid "payment frequency"
+msgstr ""
+
+msgid "term (months)"
+msgstr ""
+
+msgid "amortization (months)"
+msgstr ""
+
+msgid "When longer than the term, e.g. 300 months on a 60-month mortgage term."
+msgstr ""
+
+msgid "payment type"
+msgstr ""
+
+msgid "payment amount"
+msgstr ""
+
+msgid "The lender's stated payment, for a custom payment."
+msgstr ""
+
+msgid "balloon / residual"
+msgstr ""
+
+msgid "disbursement date"
+msgstr ""
+
+msgid "first payment date"
+msgstr ""
+
+msgid "roll payments to the next business day"
+msgstr ""
+
+msgid "rate change applies"
+msgstr ""
+
+msgid "security / collateral"
+msgstr ""
+
+msgid "loan account"
+msgstr ""
+
+msgid "The liability (borrowed) or receivable (lent) account of this loan."
+msgstr ""
+
+msgid "interest account"
+msgstr ""
+
+msgid "Interest expense (borrowed) or interest income (lent)."
+msgstr ""
+
+msgid "accrued interest account"
+msgstr ""
+
+msgid "The bank account payments come from or go to."
+msgstr ""
+
+msgid "loan"
+msgstr ""
+
+msgid "loans"
+msgstr ""
+
 msgid "No founding slot with this number."
 msgstr ""
 
@@ -8903,12 +9077,6 @@ msgstr ""
 msgid "An active package keeps at least one product. Add another product first."
 msgstr ""
 
-msgid "Monthly"
-msgstr ""
-
-msgid "Annual"
-msgstr ""
-
 msgid "Before tax"
 msgstr ""
 
@@ -12666,9 +12834,6 @@ msgstr ""
 
 #, python-format
 msgid "There's no %(side)s tax code %(code)s."
-msgstr ""
-
-msgid "Quarterly"
 msgstr ""
 
 msgid "registration"

@@ -1,0 +1,374 @@
+"""Finance module models (FN-01): the loan register.
+
+``Loan`` (FN-01-T03) — one financing arrangement of the organisation, with its contractual terms
+and its ledger accounts. The conventions behind every number are ADR-0010 (the plan's
+"ADR-007 loan engine"); the schedule engine of FN-02 reads exactly these fields:
+
+- ``type`` (``LoanType``: vehicle, equipment, term, line of credit, shareholder, lease-type
+  financing, mortgage) and ``direction`` (``LoanDirection``: borrowed — a liability — or lent —
+  a receivable). ``is_shareholder_loan`` (type shareholder) tags the loan for the tax-book
+  reports (FN-05);
+- ``contact`` — the lender (borrowed) or the borrower (lent), a ``contacts.Contact``;
+  ``reference`` — the contract number (searchable); ``name`` — optional label (default
+  "<type> — <contact>");
+- ``currency`` — ISO 4217, CAD by default (a foreign-currency loan waits for R-02 to post);
+- ``principal`` — the amount financed, 2 decimals, above zero;
+- ``nominal_annual_rate`` — the **nominal** annual rate ``j`` as a **percentage** with 4
+  decimals (``6.9900`` = 6.99 %), never an effective rate or an APR; ``rate_type`` fixed or
+  variable (variable loans record their changes as ``LoanRateChange`` rows, FN-01-T04);
+- ``compounding`` (``Compounding``: monthly 12, semi-annual 2, annual 1, daily 365, simple —
+  ``COMPOUNDING_PER_YEAR``) and ``payment_frequency`` (``PaymentFrequency``: weekly 52, bi-weekly
+  26, semi-monthly 24, monthly 12, quarterly 4, annual 1 — ``PAYMENTS_PER_YEAR``); FN-02's
+  engine turns them into the effective periodic rate ``(1 + j/m)^(m/p) − 1`` (simple: ``j/p``);
+- ``term_months`` — the contract (renewal) term; ``amortisation_months`` — the amortization
+  period when longer (a 25-year mortgage on a 5-year term), empty = the term;
+  ``number_of_payments`` = amortization months × p / 12 (a whole number, FN-01-T05);
+- ``payment_type`` (``PaymentType``: blended — annuity, fixed principal, interest-only, custom)
+  and ``payment_amount`` — the lender's stated payment (custom; otherwise computed by FN-02);
+- ``balloon_amount`` — residual paid with the last payment (empty = none; below the principal);
+- ``disbursement_date`` (money paid out) and ``first_payment_date``; the disbursement is on or
+  before the first payment;
+- ``roll_to_business_day`` — payment dates on a weekend or holiday move to the next business
+  day (interest follows the actual date only for daily-basis loans, ADR-0010 §3);
+- ``rate_change_basis`` (``RateChangeBasis``: from the next period, or split by days) — how a
+  rate change in the middle of a period is applied (ADR-0010 §4);
+- ``security_note`` — the security / collateral as text;
+- ledger links (C-01 accounts, set by the provisioner of FN-01-T06): ``loan_account`` — the
+  liability (borrowed) or receivable (lent) sub-account of this loan; ``interest_account`` —
+  interest expense (borrowed) or income (lent); ``accrued_interest_account``; ``bank_account``
+  — the bank account payments come from (or go to);
+- ``status`` (``LoanStatus``): draft → active → paid off / refinanced / written off
+  (``TRANSITIONS``; the service with guards and audit is FN-01-T10). Terms are editable only in
+  draft; an active loan changes through events (FN-02).
+
+Every row is organisation-owned (row-level security), audited (field diffs) and soft-deleted.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any, ClassVar
+
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+from numo9.audit.mixins import AuditedModel
+from numo9.tenancy.models import OrgOwnedModel
+
+MONEY_DIGITS, MONEY_PLACES = 18, 2
+RATE_DIGITS, RATE_PLACES = 7, 4  # a percentage: 0.0000 … 999.9999
+ZERO = Decimal("0.00")
+
+
+class LoanType(models.TextChoices):
+    VEHICLE = "vehicle", _("Vehicle loan")
+    EQUIPMENT = "equipment", _("Equipment loan")
+    TERM = "term", _("Term loan")
+    LINE_OF_CREDIT = "line_of_credit", _("Line of credit")
+    SHAREHOLDER = "shareholder", _("Shareholder loan")
+    LEASE_FINANCING = "lease_financing", _("Lease-type financing")
+    MORTGAGE = "mortgage", _("Mortgage")
+
+
+class LoanDirection(models.TextChoices):
+    """Borrowed: the organisation owes the money (a liability). Lent: it is owed (a receivable)."""
+
+    BORROWED = "borrowed", _("Borrowed")
+    LENT = "lent", _("Lent")
+
+
+class RateType(models.TextChoices):
+    FIXED = "fixed", _("Fixed")
+    VARIABLE = "variable", _("Variable")
+
+
+class Compounding(models.TextChoices):
+    MONTHLY = "monthly", _("Monthly")
+    SEMI_ANNUAL = "semi_annual", _("Semi-annual")
+    ANNUAL = "annual", _("Annual")
+    DAILY = "daily", _("Daily")
+    SIMPLE = "simple", _("Simple (no compounding)")
+
+
+#: m — compounding periods per year (ADR-0010 §1); simple interest has none.
+COMPOUNDING_PER_YEAR: dict[str, int | None] = {
+    Compounding.MONTHLY: 12,
+    Compounding.SEMI_ANNUAL: 2,
+    Compounding.ANNUAL: 1,
+    Compounding.DAILY: 365,
+    Compounding.SIMPLE: None,
+}
+
+
+class PaymentFrequency(models.TextChoices):
+    WEEKLY = "weekly", _("Weekly")
+    BIWEEKLY = "biweekly", _("Every two weeks")
+    SEMI_MONTHLY = "semi_monthly", _("Twice a month")
+    MONTHLY = "monthly", _("Monthly")
+    QUARTERLY = "quarterly", _("Quarterly")
+    ANNUAL = "annual", _("Yearly")
+
+
+#: p — payments per year (ADR-0010 §1).
+PAYMENTS_PER_YEAR: dict[str, int] = {
+    PaymentFrequency.WEEKLY: 52,
+    PaymentFrequency.BIWEEKLY: 26,
+    PaymentFrequency.SEMI_MONTHLY: 24,
+    PaymentFrequency.MONTHLY: 12,
+    PaymentFrequency.QUARTERLY: 4,
+    PaymentFrequency.ANNUAL: 1,
+}
+
+
+class PaymentType(models.TextChoices):
+    BLENDED = "blended", _("Blended (principal and interest)")
+    FIXED_PRINCIPAL = "fixed_principal", _("Fixed principal plus interest")
+    INTEREST_ONLY = "interest_only", _("Interest only")
+    CUSTOM = "custom", _("Custom payment")
+
+
+class RateChangeBasis(models.TextChoices):
+    """How a rate change inside a payment period applies (ADR-0010 §4)."""
+
+    NEXT_PERIOD = "next_period", _("From the next period")
+    SPLIT_BY_DAYS = "split_by_days", _("Split the period by days")
+
+
+class LoanStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    ACTIVE = "active", _("Active")
+    PAID_OFF = "paid_off", _("Paid off")
+    REFINANCED = "refinanced", _("Refinanced")
+    WRITTEN_OFF = "written_off", _("Written off")
+
+
+#: The status machine (FN-01-T10): the statuses each status may move to.
+TRANSITIONS: dict[str, frozenset[str]] = {
+    LoanStatus.DRAFT: frozenset({LoanStatus.ACTIVE}),
+    LoanStatus.ACTIVE: frozenset(
+        {LoanStatus.PAID_OFF, LoanStatus.REFINANCED, LoanStatus.WRITTEN_OFF}
+    ),
+    LoanStatus.PAID_OFF: frozenset(),
+    LoanStatus.REFINANCED: frozenset(),
+    LoanStatus.WRITTEN_OFF: frozenset(),
+}
+
+#: Statuses in which the loan is over (no more payments).
+CLOSED_STATUSES: frozenset[str] = frozenset(
+    {LoanStatus.PAID_OFF, LoanStatus.REFINANCED, LoanStatus.WRITTEN_OFF}
+)
+
+
+def _account_fk(verbose: Any, help_text: Any) -> Any:
+    return models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=verbose,
+        help_text=help_text,
+    )
+
+
+class Loan(AuditedModel, OrgOwnedModel):
+    """A loan of the organisation (module docstring)."""
+
+    type = models.CharField(
+        _("loan type"), max_length=20, choices=LoanType.choices, default=LoanType.TERM
+    )
+    direction = models.CharField(
+        _("direction"),
+        max_length=10,
+        choices=LoanDirection.choices,
+        default=LoanDirection.BORROWED,
+    )
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("lender or borrower"),
+    )
+    reference = models.CharField(
+        _("reference"), max_length=60, blank=True, help_text=_("The contract or loan number.")
+    )
+    name = models.CharField(_("name"), max_length=120, blank=True)
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    principal = models.DecimalField(
+        _("amount"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES
+    )
+    nominal_annual_rate = models.DecimalField(
+        _("annual interest rate (%)"),
+        max_digits=RATE_DIGITS,
+        decimal_places=RATE_PLACES,
+        default=Decimal("0.0000"),
+        help_text=_("The nominal annual rate as a percentage, e.g. 6.99."),
+    )
+    rate_type = models.CharField(
+        _("rate type"), max_length=10, choices=RateType.choices, default=RateType.FIXED
+    )
+    compounding = models.CharField(
+        _("compounding"), max_length=12, choices=Compounding.choices, default=Compounding.MONTHLY
+    )
+    payment_frequency = models.CharField(
+        _("payment frequency"),
+        max_length=12,
+        choices=PaymentFrequency.choices,
+        default=PaymentFrequency.MONTHLY,
+    )
+    term_months = models.PositiveSmallIntegerField(_("term (months)"), null=True, blank=True)
+    amortisation_months = models.PositiveSmallIntegerField(
+        _("amortization (months)"),
+        null=True,
+        blank=True,
+        help_text=_("When longer than the term, e.g. 300 months on a 60-month mortgage term."),
+    )
+    payment_type = models.CharField(
+        _("payment type"), max_length=16, choices=PaymentType.choices, default=PaymentType.BLENDED
+    )
+    payment_amount = models.DecimalField(
+        _("payment amount"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        null=True,
+        blank=True,
+        help_text=_("The lender's stated payment, for a custom payment."),
+    )
+    balloon_amount = models.DecimalField(
+        _("balloon / residual"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        null=True,
+        blank=True,
+    )
+    disbursement_date = models.DateField(_("disbursement date"), null=True, blank=True)
+    first_payment_date = models.DateField(_("first payment date"), null=True, blank=True)
+    roll_to_business_day = models.BooleanField(
+        _("roll payments to the next business day"), default=False
+    )
+    rate_change_basis = models.CharField(
+        _("rate change applies"),
+        max_length=16,
+        choices=RateChangeBasis.choices,
+        default=RateChangeBasis.NEXT_PERIOD,
+    )
+    security_note = models.TextField(_("security / collateral"), blank=True)
+    loan_account = _account_fk(
+        _("loan account"), _("The liability (borrowed) or receivable (lent) account of this loan.")
+    )
+    interest_account = _account_fk(
+        _("interest account"), _("Interest expense (borrowed) or interest income (lent).")
+    )
+    accrued_interest_account = _account_fk(_("accrued interest account"), "")
+    bank_account = _account_fk(
+        _("bank account"), _("The bank account payments come from or go to.")
+    )
+    status = models.CharField(
+        _("status"), max_length=12, choices=LoanStatus.choices, default=LoanStatus.DRAFT
+    )
+
+    class Meta:
+        ordering = ("-created_at", "pk")
+        verbose_name = _("loan")
+        verbose_name_plural = _("loans")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(type__in=LoanType.values), name="finance_loan_type_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(direction__in=LoanDirection.values),
+                name="finance_loan_direction_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=LoanStatus.values), name="finance_loan_status_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(compounding__in=Compounding.values),
+                name="finance_loan_compounding_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(payment_frequency__in=PaymentFrequency.values),
+                name="finance_loan_frequency_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(payment_type__in=PaymentType.values),
+                name="finance_loan_payment_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(principal__gt=0), name="finance_loan_principal_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(nominal_annual_rate__gte=0),
+                name="finance_loan_rate_not_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(term_months__isnull=True) | models.Q(term_months__gte=1),
+                name="finance_loan_term_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(balloon_amount__isnull=True)
+                | (
+                    models.Q(balloon_amount__gte=0)
+                    & models.Q(balloon_amount__lt=models.F("principal"))
+                ),
+                name="finance_loan_balloon_below_principal",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(disbursement_date__isnull=True)
+                | models.Q(first_payment_date__isnull=True)
+                | models.Q(disbursement_date__lte=models.F("first_payment_date")),
+                name="finance_loan_disbursed_before_first_payment",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "status"), name="finance_loan_status_idx"),
+            models.Index(fields=("organisation", "reference"), name="finance_loan_reference_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return self.label
+
+    # ---- derived -------------------------------------------------------------------------
+
+    @property
+    def label(self) -> str:
+        """The loan's name, else "<type> — <lender>" ("Vehicle loan — RBC Royal Bank")."""
+        if self.name:
+            return self.name
+        kind = str(LoanType(self.type).label)
+        contact = self.contact.display_name if self.contact is not None else ""
+        return f"{kind} — {contact}" if contact else kind
+
+    @property
+    def is_shareholder_loan(self) -> bool:
+        """Tagged for the tax-book reports (FN-05)."""
+        return self.type == LoanType.SHAREHOLDER
+
+    @property
+    def is_borrowed(self) -> bool:
+        return self.direction == LoanDirection.BORROWED
+
+    @property
+    def is_draft(self) -> bool:
+        return self.status == LoanStatus.DRAFT
+
+    @property
+    def payments_per_year(self) -> int:
+        return PAYMENTS_PER_YEAR[self.payment_frequency]
+
+    @property
+    def amortisation_period_months(self) -> int | None:
+        """The schedule's horizon: the amortization period, else the term."""
+        return self.amortisation_months or self.term_months
+
+    @property
+    def number_of_payments(self) -> int | None:
+        """Payments over the amortization period, or None when it isn't a whole number (or the
+        loan has no term) — FN-01-T05 refuses the former."""
+        months = self.amortisation_period_months
+        if not months:
+            return None
+        count, rest = divmod(months * self.payments_per_year, 12)
+        return count if rest == 0 else None

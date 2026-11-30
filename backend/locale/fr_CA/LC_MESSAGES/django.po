@@ -5279,6 +5279,232 @@ msgstr ""
 msgid "%(name)s, added to %(organisation)s, contains a virus (%(signature)s). It was moved to quarantine and can't be opened or downloaded. If you expected this file, ask the sender for a clean copy."
 msgstr ""
 
+msgid "Vehicle loan"
+msgstr ""
+
+#, fuzzy
+#| msgid "payment method"
+msgid "Equipment loan"
+msgstr "mode de paiement"
+
+msgid "Term loan"
+msgstr ""
+
+#, fuzzy
+#| msgid "Shareholder loan account code"
+msgid "Shareholder loan"
+msgstr "Numéro du compte Prêt de l'actionnaire"
+
+msgid "Lease-type financing"
+msgstr ""
+
+msgid "Mortgage"
+msgstr ""
+
+msgid "Borrowed"
+msgstr ""
+
+msgid "Lent"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+#, fuzzy
+#| msgid "Taxable"
+msgid "Variable"
+msgstr "Taxable"
+
+msgid "Monthly"
+msgstr "Mensuel"
+
+msgid "Semi-annual"
+msgstr ""
+
+msgid "Annual"
+msgstr "Annuel"
+
+msgid "Daily"
+msgstr ""
+
+msgid "Simple (no compounding)"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+#, fuzzy
+#| msgid "Everyone else"
+msgid "Every two weeks"
+msgstr "Tous les autres"
+
+msgid "Twice a month"
+msgstr ""
+
+msgid "Quarterly"
+msgstr "Trimestriel"
+
+msgid "Yearly"
+msgstr ""
+
+msgid "Blended (principal and interest)"
+msgstr ""
+
+msgid "Fixed principal plus interest"
+msgstr ""
+
+#, fuzzy
+#| msgid "Sales only"
+msgid "Interest only"
+msgstr "Ventes seulement"
+
+#, fuzzy
+#| msgid "first payment"
+msgid "Custom payment"
+msgstr "premier paiement"
+
+#, fuzzy
+#| msgid "Close the organisation"
+msgid "From the next period"
+msgstr "Fermer l’organisation"
+
+#, fuzzy
+#| msgid "grace period (days)"
+msgid "Split the period by days"
+msgstr "délai de grâce (jours)"
+
+#, fuzzy
+#| msgid "Paid"
+msgid "Paid off"
+msgstr "Payée"
+
+msgid "Refinanced"
+msgstr ""
+
+#, fuzzy
+#| msgid "Percent off"
+msgid "Written off"
+msgstr "Pourcentage de rabais"
+
+#, fuzzy
+#| msgid "job type"
+msgid "loan type"
+msgstr "type de tâche"
+
+#, fuzzy
+#| msgid "depreciation"
+msgid "direction"
+msgstr "amortissement"
+
+msgid "lender or borrower"
+msgstr ""
+
+#, fuzzy
+#| msgid "Number"
+msgid "The contract or loan number."
+msgstr "Numéro"
+
+msgid "annual interest rate (%)"
+msgstr ""
+
+msgid "The nominal annual rate as a percentage, e.g. 6.99."
+msgstr ""
+
+#, fuzzy
+#| msgid "name typed"
+msgid "rate type"
+msgstr "nom tapé"
+
+#, fuzzy
+#| msgid "founding slot"
+msgid "compounding"
+msgstr "place de membre fondateur"
+
+#, fuzzy
+#| msgid "amount due"
+msgid "payment frequency"
+msgstr "montant dû"
+
+#, fuzzy
+#| msgid "months"
+msgid "term (months)"
+msgstr "mois"
+
+#, fuzzy
+#| msgid "organisation"
+msgid "amortization (months)"
+msgstr "organisation"
+
+msgid "When longer than the term, e.g. 300 months on a 60-month mortgage term."
+msgstr ""
+
+#, fuzzy
+#| msgid "payment date"
+msgid "payment type"
+msgstr "date de paiement"
+
+#, fuzzy
+#| msgid "payment date"
+msgid "payment amount"
+msgstr "date de paiement"
+
+msgid "The lender's stated payment, for a custom payment."
+msgstr ""
+
+msgid "balloon / residual"
+msgstr ""
+
+#, fuzzy
+#| msgid "document date"
+msgid "disbursement date"
+msgstr "date du document"
+
+#, fuzzy
+#| msgid "first payment"
+msgid "first payment date"
+msgstr "premier paiement"
+
+msgid "roll payments to the next business day"
+msgstr ""
+
+#, fuzzy
+#| msgid "rate applied"
+msgid "rate change applies"
+msgstr "taux appliqué"
+
+msgid "security / collateral"
+msgstr ""
+
+#, fuzzy
+#| msgid "bank account"
+msgid "loan account"
+msgstr "compte bancaire"
+
+msgid "The liability (borrowed) or receivable (lent) account of this loan."
+msgstr ""
+
+#, fuzzy
+#| msgid "to account"
+msgid "interest account"
+msgstr "compte d'arrivée"
+
+msgid "Interest expense (borrowed) or interest income (lent)."
+msgstr ""
+
+#, fuzzy
+#| msgid "ledger account"
+msgid "accrued interest account"
+msgstr "compte du grand livre"
+
+msgid "The bank account payments come from or go to."
+msgstr ""
+
+msgid "loan"
+msgstr ""
+
+msgid "loans"
+msgstr ""
+
 msgid "No founding slot with this number."
 msgstr ""
 
@@ -9491,12 +9717,6 @@ msgstr "%(product)s n’est pas encore actif : il ne peut pas être ajouté à u
 
 msgid "An active package keeps at least one product. Add another product first."
 msgstr "Un forfait actif garde au moins un produit. Ajoutez d’abord un autre produit."
-
-msgid "Monthly"
-msgstr "Mensuel"
-
-msgid "Annual"
-msgstr "Annuel"
 
 msgid "Before tax"
 msgstr "Avant taxes"
@@ -13947,9 +14167,6 @@ msgstr ""
 #, python-format
 msgid "There's no %(side)s tax code %(code)s."
 msgstr "Il n'y a pas de code de taxe %(code)s (%(side)s)."
-
-msgid "Quarterly"
-msgstr "Trimestriel"
 
 #, fuzzy
 #| msgid "tax registration"

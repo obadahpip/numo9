@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1094   Remaining: 1693   Progress: 39.25%
+TOTAL ATOMIC TASKS: 2787   Completed: 1095   Remaining: 1692   Progress: 39.29%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1413,7 +1413,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 [FN-01]
 ✅ FN-01-T01 — ADR-007 loan engine (rate conventions, compounding vs payment frequency, rounding, schedule versioning, posting model)
 ✅ FN-01-T02 — Wireframes: loans list, quick form, "More terms", existing-loan mode, account preview, loan detail shell
-❌ FN-01-T03 — Loan model (fields above, OrgOwnedModel, status machine) + migration; register in tenant sweep
+✅ FN-01-T03 — Loan model (fields above, OrgOwnedModel, status machine) + migration; register in tenant sweep
 ❌ FN-01-T04 — LoanRateChange model (loan, effective_date, new_rate, reason) and LoanFee model (amount, treatment capitalise/expense, date)
 ❌ FN-01-T05 — Validation service (ranges, date order: disbursement ≤ first payment, balloon < principal, frequency/compounding combos) with plain-language messages
 ❌ FN-01-T06 — LoanAccountProvisioner: propose/create liability sub-account under Loan/LOC parent, interest expense/income, accrued interest accounts with GIFI defaults (2780/3140 long-term debt, 8710 interest); preview → confirm
