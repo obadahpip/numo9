@@ -86,6 +86,14 @@ ACTION_LABELS: dict[str, Promise] = {
     "inventory.location.archived": _("Location archived"),
     "inventory.location.reactivated": _("Location made active again"),
     "inventory.location.made_default": _("Made the default location"),
+    "finance.loan.accounts_provisioned": _("Loan accounts created"),
+    "finance.loan.disbursed": _("Loan disbursed"),
+    "finance.loan.opened": _("Existing loan's balance recorded"),
+    "finance.loan.drawn": _("Drawn on the line of credit"),
+    "finance.loan.repaid": _("Line of credit repaid"),
+    "finance.loan.status_changed": _("Loan status changed"),
+    "finance.loan.archived": _("Loan archived"),
+    "finance.loan.restored": _("Loan brought back"),
 }
 
 TYPE_LABELS: dict[str, Promise] = {

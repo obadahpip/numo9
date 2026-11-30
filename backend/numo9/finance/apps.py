@@ -3,6 +3,14 @@ from typing import Any
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
+#: The record types of the loan register's audit history (FN-01-T16).
+FINANCE_AUDIT_TYPES = (
+    "finance.Loan",
+    "finance.LoanRateChange",
+    "finance.LoanFee",
+    "finance.LoanEvent",
+)
+
 
 class FinanceConfig(AppConfig):
     """Finance module (FN-01…FN-05, Quotation §4 ★): the loan register, amortisation schedules,
@@ -20,6 +28,11 @@ class FinanceConfig(AppConfig):
 
         # Saved views of the loans list (FN-01-T13).
         register_list("finance.loans", _("Loans"))
+
+        from numo9.audit.query import register_scope
+
+        # The loan register's history in the audit viewer: ``?scope=finance`` (FN-01-T16).
+        register_scope("finance", FINANCE_AUDIT_TYPES)
 
         from .search import register as register_search
 

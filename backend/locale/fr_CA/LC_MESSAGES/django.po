@@ -997,6 +997,30 @@ msgstr "Emplacement réactivé"
 msgid "Made the default location"
 msgstr "Défini comme emplacement par défaut"
 
+msgid "Loan accounts created"
+msgstr "Comptes du prêt créés"
+
+msgid "Loan disbursed"
+msgstr "Prêt décaissé"
+
+msgid "Existing loan's balance recorded"
+msgstr "Solde du prêt existant enregistré"
+
+msgid "Drawn on the line of credit"
+msgstr "Prélèvement sur la marge de crédit"
+
+msgid "Line of credit repaid"
+msgstr "Marge de crédit remboursée"
+
+msgid "Loan status changed"
+msgstr "Statut du prêt modifié"
+
+msgid "Loan archived"
+msgstr "Prêt archivé"
+
+msgid "Loan brought back"
+msgstr "Prêt rétabli"
+
 #, python-format
 msgid "%(start)s to %(end)s · times in %(zone)s"
 msgstr "Du %(start)s au %(end)s · heures en %(zone)s"

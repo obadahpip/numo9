@@ -988,6 +988,30 @@ msgstr ""
 msgid "Made the default location"
 msgstr ""
 
+msgid "Loan accounts created"
+msgstr ""
+
+msgid "Loan disbursed"
+msgstr ""
+
+msgid "Existing loan's balance recorded"
+msgstr ""
+
+msgid "Drawn on the line of credit"
+msgstr ""
+
+msgid "Line of credit repaid"
+msgstr ""
+
+msgid "Loan status changed"
+msgstr ""
+
+msgid "Loan archived"
+msgstr ""
+
+msgid "Loan brought back"
+msgstr ""
+
 #, python-format
 msgid "%(start)s to %(end)s · times in %(zone)s"
 msgstr ""
