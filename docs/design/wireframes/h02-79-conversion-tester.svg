@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Add conversion dialog and conversion tester states">
+<title>Numo9 wireframe — Add conversion dialog and conversion tester states</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Inventory settings › Units</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Units of measure</text>
+<rect x="0" y="140" width="1440" height="680" rx="0" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<rect x="360" y="170" width="720" height="560" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="388" y="210" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Add a conversion</text>
+<text x="388" y="248" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Quantity</text>
+<rect x="388" y="256" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="400" y="277" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="524" y="248" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">From unit</text>
+<rect x="524" y="256" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="536" y="277" font-size="13" fill="#111111" font-weight="400" text-anchor="start">case</text>
+<text x="724" y="277" font-size="16" fill="#111111" font-weight="700" text-anchor="start">=</text>
+<text x="748" y="248" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Factor</text>
+<rect x="748" y="256" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="760" y="277" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="904" y="248" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">To unit</text>
+<rect x="904" y="256" width="148" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="916" y="277" font-size="13" fill="#111111" font-weight="400" text-anchor="start">box</text>
+<circle cx="376" cy="246" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="376" y="250" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="388" y="328" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Applies to</text>
+<rect x="388" y="336" width="664" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="400" y="357" font-size="13" fill="#111111" font-weight="400" text-anchor="start">This item only — CH-100 Oak dining chair</text>
+<circle cx="376" cy="326" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="376" y="330" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="388" y="410" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Tester</text>
+<rect x="388" y="424" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="400" y="445" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2 case</text>
+<text x="544" y="445" font-size="13" fill="#067647" font-weight="600" text-anchor="start">96 ea</text>
+<text x="1052" y="445" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">via case → box → each</text>
+<rect x="388" y="476" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="400" y="497" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0 box</text>
+<text x="544" y="497" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">Enter a factor above zero, e.g. 12.</text>
+<text x="1052" y="497" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">zero or negative refused</text>
+<rect x="388" y="528" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="400" y="549" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 box</text>
+<text x="544" y="549" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">box → case → box loops with different factors</text>
+<text x="1052" y="549" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">loop refused</text>
+<rect x="388" y="580" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="400" y="601" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3 kg</text>
+<text x="544" y="601" font-size="13" fill="#B54708" font-weight="600" text-anchor="start">No path from kg to ea for this item</text>
+<text x="1052" y="601" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">missing conversion</text>
+<circle cx="376" cy="440" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="376" y="444" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="824" y="676" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="874.0" y="697" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Cancel</text>
+<rect x="936" y="676" width="116" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="994.0" y="697" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Add</text>
+<circle cx="1064" cy="668" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1064" y="672" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+</svg>

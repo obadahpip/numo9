@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Document grid — unit picker and quantity parsing">
+<title>Numo9 wireframe — Document grid — unit picker and quantity parsing</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Purchases › Purchase orders › PO-0042</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">PO-0042 · Northwood Timber Ltd.</text>
+<rect x="24" y="160" width="1220" height="196" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="160" width="1220" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">#</text>
+<text x="86" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Item</text>
+<text x="246" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Description</text>
+<text x="582" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Qty</text>
+<text x="606" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Unit</text>
+<text x="822" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Base qty</text>
+<text x="972" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Unit price</text>
+<text x="996" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Tax</text>
+<text x="1232" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Amount</text>
+<line x1="24" y1="196" x2="1244" y2="196" stroke="#D0D5DD"/>
+<text x="36" y="221" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="86" y="221" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100</text>
+<text x="246" y="221" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Oak dining chair</text>
+<text x="582" y="221" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2</text>
+<text x="606" y="221" font-size="13" fill="#111111" font-weight="400" text-anchor="start">box ▾</text>
+<text x="822" y="221" font-size="13" fill="#111111" font-weight="400" text-anchor="end">24 ea</text>
+<text x="972" y="221" font-size="13" fill="#111111" font-weight="400" text-anchor="end">60.00 / box</text>
+<text x="996" y="221" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HST 13%</text>
+<text x="1232" y="221" font-size="13" fill="#111111" font-weight="400" text-anchor="end">120.00</text>
+<line x1="24" y1="236" x2="1244" y2="236" stroke="#D0D5DD"/>
+<text x="36" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2</text>
+<text x="86" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SC-08</text>
+<text x="246" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Wood screws #8</text>
+<text x="582" y="261" font-size="13" fill="#111111" font-weight="700" text-anchor="end"> 3bx</text>
+<text x="606" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="start">box ▾</text>
+<text x="822" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="end">300 ea</text>
+<text x="972" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="end">9.50 / box</text>
+<text x="996" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HST 13%</text>
+<text x="1232" y="261" font-size="13" fill="#111111" font-weight="400" text-anchor="end">28.50</text>
+<line x1="24" y1="276" x2="1244" y2="276" stroke="#D0D5DD"/>
+<text x="36" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3</text>
+<text x="86" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">GL-1</text>
+<text x="246" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Wood glue</text>
+<text x="582" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2.5</text>
+<text x="606" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">L ▾</text>
+<text x="822" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2.5 L</text>
+<text x="972" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="end">11.00 / L</text>
+<text x="996" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HST 13%</text>
+<text x="1232" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="end">27.50</text>
+<line x1="24" y1="316" x2="1244" y2="316" stroke="#D0D5DD"/>
+<text x="36" y="341" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="86" y="341" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Assembly service</text>
+<text x="246" y="341" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Install on site</text>
+<text x="582" y="341" font-size="13" fill="#111111" font-weight="400" text-anchor="end">3</text>
+<text x="606" y="341" font-size="13" fill="#111111" font-weight="400" text-anchor="start">h ▾</text>
+<text x="822" y="341" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<text x="972" y="341" font-size="13" fill="#111111" font-weight="400" text-anchor="end">75.00 / h</text>
+<text x="996" y="341" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HST 13%</text>
+<text x="1232" y="341" font-size="13" fill="#111111" font-weight="400" text-anchor="end">225.00</text>
+<circle cx="552" cy="150" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="552" y="154" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<circle cx="690" cy="150" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="690" y="154" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="500" y="372" width="300" height="230" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="516" y="398" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Units for SC-08</text>
+<rect x="508" y="408" width="284" height="38" rx="6" fill="#FFFBEB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="522" y="432" font-size="13" fill="#111111" font-weight="700" text-anchor="start">box</text>
+<text x="580" y="432" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">1 box = 100 ea  ✓</text>
+<rect x="508" y="452" width="284" height="38" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="522" y="476" font-size="13" fill="#111111" font-weight="700" text-anchor="start">ea</text>
+<text x="580" y="476" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">base unit</text>
+<rect x="508" y="496" width="284" height="38" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="522" y="520" font-size="13" fill="#111111" font-weight="700" text-anchor="start">case</text>
+<text x="580" y="520" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">1 case = 10 box</text>
+<rect x="508" y="540" width="284" height="38" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="522" y="564" font-size="13" fill="#5B6472" font-weight="700" text-anchor="start">kg</text>
+<text x="580" y="564" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">no conversion</text>
+<text x="512" y="366" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">▲ unit list of line 2 (SC-08)</text>
+<circle cx="812" cy="392" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="812" y="396" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="640" width="900" height="76" rx="6" fill="#FEF3F2" stroke="#FDA29B" stroke-width="1"/>
+<text x="44" y="668" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">Numo9 doesn't know how many 'each' are in a 'kg' for this item. Add the conversion under</text>
+<text x="44" y="690" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">Units (for example 1 box = 12 each).</text>
+<circle cx="12" cy="676" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="680" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="948" y="640" width="468" height="160" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="968" y="668" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Typing in Qty</text>
+<text x="968" y="698" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">"2 box" or "2bx" → qty 2, unit box</text>
+<text x="968" y="722" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">"24" → qty 24 in the line's unit</text>
+<text x="968" y="746" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Unknown unit → stays in the cell, flagged</text>
+<text x="968" y="770" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tab moves on; Ctrl+D duplicates the line</text>
+<circle cx="936" cy="660" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="936" y="664" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+</svg>

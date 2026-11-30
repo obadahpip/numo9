@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Item editor — Units section">
+<title>Numo9 wireframe — Item editor — Units section</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Items › CH-100 Oak dining chair</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">CH-100 Oak dining chair</text>
+<rect x="24" y="148" width="900" height="640" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="180" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Stock &amp; costing  ›  Units</text>
+<text x="48" y="208" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Base unit * (stock is held in it)</text>
+<rect x="48" y="216" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="60" y="237" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea — Each</text>
+<text x="328" y="208" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Purchase unit</text>
+<rect x="328" y="216" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="340" y="237" font-size="13" fill="#111111" font-weight="400" text-anchor="start">box — Box</text>
+<text x="608" y="208" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Sales unit</text>
+<rect x="608" y="216" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="620" y="237" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea — Each</text>
+<circle cx="36" cy="210" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="214" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="48" y="282" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Quantity precision</text>
+<rect x="48" y="290" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="60" y="311" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0 decimals</text>
+<text x="228" y="311" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Each-based item: fractional quantities are flagged on lines.</text>
+<rect x="48" y="340" width="820" height="44" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="64" y="367" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">Base unit locked — this item has stock movements. Changing it would restate past quantities.</text>
+<circle cx="36" cy="362" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="366" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="48" y="420" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Conversions for this item</text>
+<rect x="48" y="432" width="820" height="156" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="48" y="432" width="820" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="455" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">From</text>
+<text x="200" y="455" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">=</text>
+<text x="356" y="455" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Factor</text>
+<text x="380" y="455" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">To</text>
+<text x="520" y="455" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Scope</text>
+<text x="760" y="455" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start"></text>
+<line x1="48" y1="468" x2="868" y2="468" stroke="#D0D5DD"/>
+<text x="60" y="493" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 box</text>
+<text x="200" y="493" font-size="13" fill="#111111" font-weight="400" text-anchor="start">=</text>
+<text x="356" y="493" font-size="13" fill="#111111" font-weight="400" text-anchor="end">12</text>
+<text x="380" y="493" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea</text>
+<text x="520" y="493" font-size="13" fill="#111111" font-weight="400" text-anchor="start">This item</text>
+<text x="760" y="493" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Remove</text>
+<line x1="48" y1="508" x2="868" y2="508" stroke="#D0D5DD"/>
+<text x="60" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 case</text>
+<text x="200" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">=</text>
+<text x="356" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="end">4</text>
+<text x="380" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">box</text>
+<text x="520" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">This item</text>
+<text x="760" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Remove</text>
+<line x1="48" y1="548" x2="868" y2="548" stroke="#D0D5DD"/>
+<text x="60" y="573" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 dz</text>
+<text x="200" y="573" font-size="13" fill="#111111" font-weight="400" text-anchor="start">=</text>
+<text x="356" y="573" font-size="13" fill="#111111" font-weight="400" text-anchor="end">12</text>
+<text x="380" y="573" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea</text>
+<text x="520" y="573" font-size="13" fill="#111111" font-weight="400" text-anchor="start">All items (global)</text>
+<text x="760" y="573" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="48" y="600" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="128.0" y="621" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">+ Add conversion</text>
+<circle cx="36" cy="448" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="452" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="48" y="650" width="820" height="110" rx="6" fill="#FFFBEB" stroke="#FFD100" stroke-width="1"/>
+<text x="64" y="678" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Conversion tester</text>
+<rect x="64" y="692" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="76" y="713" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2 case</text>
+<text x="240" y="713" font-size="16" fill="#111111" font-weight="700" text-anchor="start">=</text>
+<rect x="264" y="692" width="200" height="32" rx="6" fill="#F9FAFB" stroke="#98A2B3" stroke-width="1"/>
+<text x="276" y="713" font-size="13" fill="#111111" font-weight="400" text-anchor="start">96 ea</text>
+<text x="484" y="713" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">via case → box → each (4 × 12)</text>
+<text x="64" y="748" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Type a quantity with a unit ("2 case", "3bx", "24"); the result updates as you type.</text>
+<circle cx="36" cy="700" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="704" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="948" y="148" width="468" height="300" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="968" y="180" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Rules</text>
+<text x="968" y="212" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Factors are exact decimals (6 places), always above zero.</text>
+<text x="968" y="240" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Item conversions are tried first, then global ones.</text>
+<text x="968" y="268" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">A chain (case → box → each) is followed automatically.</text>
+<text x="968" y="296" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">A loop (box → case → box with other factors) is refused.</text>
+<text x="968" y="324" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Base quantity rounds to the item's precision; the</text>
+<text x="968" y="352" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">rounding residual is kept on the line.</text>
+<circle cx="936" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="936" y="174" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+</svg>
