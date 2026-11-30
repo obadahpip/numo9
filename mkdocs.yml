@@ -100,6 +100,7 @@ nav:
       - "Invoice fixtures": architecture/invoice-fixtures.md
       - "Report engine": architecture/reports.md
       - "Find and recode with undo": architecture/find-and-recode.md
+      - "Currencies and exchange rates": architecture/currencies.md
   - Operations:
       - "Operations runbook": operations/runbook.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md
@@ -121,6 +122,7 @@ nav:
       - "Batch payments and cheques": user-guide/batch-payments-and-cheques.md
       - "Early-payment discounts": user-guide/early-payment-discounts.md
       - "Items and price lists": user-guide/items-and-price-lists.md
+      - "Currencies and exchange rates": user-guide/currencies-and-exchange-rates.md
       - "Expense claims": user-guide/expense-claims.md
       - "Changing your GST/HST filing frequency": user-guide/changing-filing-frequency.md
       - "Stopping and restarting GST/HST or QST filing": user-guide/stopping-and-restarting-filing.md

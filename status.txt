@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1034   Remaining: 1753   Progress: 37.10%
+TOTAL ATOMIC TASKS: 2787   Completed: 1035   Remaining: 1752   Progress: 37.14%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1367,7 +1367,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ R-01-T09 — Currencies settings UI with history chart and override
 ✅ R-01-T10 — Rate display/change component for document headers
 ✅ R-01-T11 — Gap-11 test: multi-currency available on Accounting package
-❌ R-01-T12 — i18n + guide
+✅ R-01-T12 — i18n + guide
 
 [K-07]
 ❌ K-07-T01 — ADR-004 two-book model (book dimension semantics, RE per book, immutability)

@@ -6188,9 +6188,6 @@ msgstr ""
 msgid "Base price"
 msgstr ""
 
-msgid "This field is required."
-msgstr ""
-
 msgid "Use sales or purchase."
 msgstr ""
 

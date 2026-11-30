@@ -6590,11 +6590,6 @@ msgstr "code d’erreur"
 msgid "Base price"
 msgstr "prix d’achat"
 
-#, fuzzy
-#| msgid "%(name)s is already uploaded."
-msgid "This field is required."
-msgstr "%(name)s est déjà téléversé."
-
 msgid "Use sales or purchase."
 msgstr "Utilisez ventes ou achats."
 
