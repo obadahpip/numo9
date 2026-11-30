@@ -693,6 +693,150 @@ known).
 
 Audit actions: `files.inboundaddress.created`, `.updated`.
 
+## Items (`items`) {#items}
+
+The items catalog (H-01): categories, items, supplier links and price lists. Price precedence on a line (`numo9.items.pricing`, H-01-T07): the customer's own price → the customer's list → the default list → the item's base price. Import/export: `numo9.items.importing` (H-01-T21); bulk edit: `numo9.items.bulk_edit` (H-01-T22). Global search indexes items (SKU and barcode as exact keys, H-01-T14).
+
+### `items_itemcategory` — Item category {#items-itemcategory}
+
+A category of items in the organisation's tree (H-01-T02); see the module docstring. `OrgOwnedModel` and `AuditedModel`; row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `parent_id` | bigint | yes | Parent category → `items_itemcategory` |
+| `name` | varchar | no | Name |
+| `sort` | integer | no | Sort order |
+| `path` | varchar | no | Materialised path of public ids (`<hex>/<hex>/`): a subtree is one `LIKE 'x%'` query |
+| `depth` | smallint | no | 1 (top) to 5 |
+
+Constraints: `items_category_max_depth`, `items_category_name`, `items_category_path_set`, `items_category_name_unique`.
+
+Audit actions: `items.itemcategory.created`, `.updated`, `.deleted`.
+
+### `items_item` — Item {#items-item}
+
+A product or service of the organisation's catalog (D-01-T02 stub, H-01-T03 fields). `OrgOwnedModel` and `AuditedModel`; row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `code` | varchar | no | Item code; unique in the organisation, case ignored (`items_item_code_unique`) |
+| `name` | varchar | no | Name |
+| `description` | text | no | Description |
+| `type` | varchar | no | `tracked`, `untracked` or `service`; a tracked item with stock movements keeps its type (H-01-T09) |
+| `sku` | varchar | yes | SKU, trimmed; unique in the organisation, case ignored; NULL when absent |
+| `barcode` | varchar | yes | Barcode as text (leading zeros kept, spaces removed); unique in the organisation; NULL when absent |
+| `category_id` | bigint | yes | Category → `items_itemcategory` |
+| `sales_price` | numeric | yes | Base sale price |
+| `purchase_price` | numeric | yes | Base cost |
+| `sales_account_id` | bigint | yes | Sales account → `ledger_account` |
+| `purchase_account_id` | bigint | yes | Purchase account → `ledger_account` |
+| `inventory_account_id` | bigint | yes | Inventory account → `ledger_account` |
+| `cogs_account_id` | bigint | yes | Cost of goods sold account → `ledger_account` |
+| `sales_tax_code_id` | bigint | yes | Sales tax code → `tax_taxcode` |
+| `purchase_tax_code_id` | bigint | yes | Purchase tax code → `tax_taxcode` |
+| `sales_tax_key` | varchar | no | Sales tax code key |
+| `purchase_tax_key` | varchar | no | Purchase tax code key |
+| `is_sold` | boolean | no | Sold |
+| `is_purchased` | boolean | no | Purchased |
+| `is_tracked` | boolean | no | Track inventory |
+| `status` | varchar | no | Status |
+| `archived_at` | timestamp with time zone | yes | Archived |
+| `image_id` | bigint | yes | Image → `files_document` |
+| `custom_fields` | jsonb | no | Custom fields |
+
+Constraints: `items_item_code_unique`, `items_item_sku_unique`, `items_item_barcode_unique`, `items_item_type_valid`, `items_item_status_valid`, `items_item_code_not_blank`, `items_item_sku_not_blank`, `items_item_barcode_not_blank`, `items_item_tracked_matches_type`, `items_item_status_archived_at`, `items_item_sales_tax_key_side`, `items_item_purchase_tax_key_side`.
+
+Audit actions: `items.item.created`, `.updated`, `.deleted`, `.archived`, `.reactivated`.
+
+### `items_itemsupplier` — Item supplier {#items-itemsupplier}
+
+A supplier of an item (H-01-T05): the supplier's own SKU, the last cost paid and its     currency, lead time and minimum order. One supplier once per item; **one preferred supplier     per item** (partial unique index): reorder suggestions (H-07, H-11) group by it. `OrgOwnedModel` and `AuditedModel`; row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `item_id` | bigint | no | Item → `items_item` |
+| `supplier_id` | bigint | no | Supplier → `contacts_contact` |
+| `supplier_sku` | varchar | no | Supplier sku |
+| `last_cost` | numeric | yes | Last cost |
+| `currency` | varchar | no | Currency |
+| `lead_time_days` | integer | yes | Lead time (days) |
+| `min_order_qty` | numeric | yes | Minimum order quantity |
+| `preferred` | boolean | no | Preferred supplier |
+
+Constraints: `items_supplier_once_per_item`, `items_supplier_one_preferred`, `items_supplier_currency_format`, `items_supplier_last_cost_positive`, `items_supplier_min_order_positive`.
+
+Audit actions: `items.itemsupplier.created`, `.updated`, `.deleted`.
+
+### `items_pricelist` — Price list {#items-pricelist}
+
+A named list of item prices (H-01-T06): Base, Wholesale, Retail… in one currency, with     prices that include tax or not. At most one list per organisation is the **default** (the     precedence step after the contact's own list, H-01-T07). Names are unique, case ignored. `OrgOwnedModel` and `AuditedModel`; row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `name` | varchar | no | Name |
+| `currency` | varchar | no | Currency |
+| `tax_inclusive` | boolean | no | Prices include tax |
+| `is_default` | boolean | no | Default price list |
+
+Constraints: `items_pricelist_name_unique`, `items_pricelist_one_default`, `items_pricelist_currency_format`, `items_pricelist_name`.
+
+Audit actions: `items.pricelist.created`, `.updated`, `.deleted`.
+
+### `items_pricelistitem` — Price list item {#items-pricelistitem}
+
+An item's price in a price list (H-01-T06), from ``min_qty`` (quantity breaks) and over     its validity dates, in the list's currency. `OrgOwnedModel` and `AuditedModel`; row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `price` | numeric | no | Price |
+| `min_qty` | numeric | no | Minimum quantity |
+| `valid_from` | date | yes | Valid from |
+| `valid_to` | date | yes | Valid to |
+| `price_list_id` | bigint | no | Price list → `items_pricelist` |
+| `item_id` | bigint | no | Item → `items_item` |
+
+Constraints: `items_pricelistitem_price_positive`, `items_pricelistitem_min_qty_positive`, `items_pricelistitem_range_valid`, `items_pricelistitem_no_overlap`.
+
+Audit actions: `items.pricelistitem.created`, `.updated`, `.deleted`.
+
+### `items_contactpricelist` — Contact price list {#items-contactpricelist}
+
+The price list a customer buys from (H-01-T06): at most one per contact. A list in     another currency than the contact's is allowed (R-01 converts on the document date). `OrgOwnedModel` and `AuditedModel`; row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `contact_id` | bigint | no | Contact → `contacts_contact` |
+| `price_list_id` | bigint | no | Price list → `items_pricelist` |
+
+Constraints: `items_contactpricelist_one_per_contact`.
+
+Audit actions: `items.contactpricelist.created`, `.updated`, `.deleted`.
+
+### `items_customeritemprice` — Customer item price {#items-customeritemprice}
+
+A customer-specific price of an item (H-01-T06): the first step of the precedence     (H-01-T07), in the given currency (the customer's by default), from ``min_qty`` and over     its validity dates. `OrgOwnedModel` and `AuditedModel`; row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `price` | numeric | no | Price |
+| `min_qty` | numeric | no | Minimum quantity |
+| `valid_from` | date | yes | Valid from |
+| `valid_to` | date | yes | Valid to |
+| `contact_id` | bigint | no | Customer → `contacts_contact` |
+| `item_id` | bigint | no | Item → `items_item` |
+| `currency` | varchar | no | Currency |
+
+Constraints: `items_customerprice_price_positive`, `items_customerprice_min_qty_positive`, `items_customerprice_range_valid`, `items_customerprice_currency_format`, `items_customerprice_no_overlap`.
+
+Audit actions: `items.customeritemprice.created`, `.updated`, `.deleted`.
+
 ## Notifications (`notifications`) {#notifications}
 
 The notification centre (A-07); see [Notifications and email](../architecture/notifications.md).
