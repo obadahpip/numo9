@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Loan detail shell — header, summary tiles and tabs">
+<title>Numo9 wireframe — Loan detail shell — header, summary tiles and tabs</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Finance</text>
+<rect x="684" y="52" width="60" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Finance › Loans</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Vehicle loan — RBC Royal Bank</text>
+<rect x="420" y="104" width="56" height="24" rx="12" fill="#ECFDF3" stroke="#ECFDF3" stroke-width="1"/>
+<text x="448.0" y="120" font-size="12" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<text x="500" y="122" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">VL-2026-0418 · borrowed · CAD</text>
+<rect x="1040" y="100" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1100.0" y="121" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Record event ▾</text>
+<rect x="1172" y="100" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1232.0" y="121" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Documents</text>
+<rect x="1304" y="100" width="112" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1360.0" y="121" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">More ▾</text>
+<circle cx="1416" cy="96" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="100" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="148" width="336" height="92" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="176" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Balance</text>
+<text x="40" y="214" font-size="20" fill="#111111" font-weight="800" text-anchor="start">34,604.84</text>
+<rect x="376" y="148" width="336" height="92" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="392" y="176" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Next payment</text>
+<text x="392" y="214" font-size="20" fill="#111111" font-weight="800" text-anchor="start">1 Jan 2027 · 692.88</text>
+<rect x="728" y="148" width="336" height="92" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="744" y="176" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Interest this year</text>
+<text x="744" y="214" font-size="20" fill="#111111" font-weight="800" text-anchor="start">203.88</text>
+<rect x="1080" y="148" width="336" height="92" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1096" y="176" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Paid off</text>
+<text x="1096" y="214" font-size="20" fill="#111111" font-weight="800" text-anchor="start">1 Nov 2031</text>
+<circle cx="12" cy="144" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="148" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="24" y="280" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Summary</text>
+<rect x="24" y="288" width="76" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="154" y="280" font-size="14" fill="#111111" font-weight="500" text-anchor="start">Schedule</text>
+<text x="284" y="280" font-size="14" fill="#111111" font-weight="500" text-anchor="start">Payments</text>
+<text x="414" y="280" font-size="14" fill="#111111" font-weight="500" text-anchor="start">Postings</text>
+<text x="544" y="280" font-size="14" fill="#111111" font-weight="500" text-anchor="start">Documents</text>
+<line x1="24" y1="292" x2="1416" y2="292" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="12" cy="274" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="278" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="312" width="680" height="300" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="340" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Terms</text>
+<text x="40" y="372" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Amount</text>
+<text x="220" y="372" font-size="13" fill="#111111" font-weight="400" text-anchor="start">35,000.00</text>
+<text x="40" y="404" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Rate</text>
+<text x="220" y="404" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6.99 % fixed, compounded monthly</text>
+<text x="40" y="436" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Payments</text>
+<text x="220" y="436" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Monthly, blended, 60</text>
+<text x="40" y="468" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">First payment</text>
+<text x="220" y="468" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Dec 2026</text>
+<text x="40" y="500" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Disbursed</text>
+<text x="220" y="500" font-size="13" fill="#111111" font-weight="400" text-anchor="start">15 Nov 2026 · JE-000412 (posted)</text>
+<text x="40" y="532" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Security</text>
+<text x="220" y="532" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2026 Ford Transit</text>
+<text x="40" y="564" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Financed asset</text>
+<text x="220" y="564" font-size="13" fill="#111111" font-weight="400" text-anchor="start">— (Fixed assets, I-01)</text>
+<circle cx="12" cy="308" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="312" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="728" y="312" width="688" height="300" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="744" y="340" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Accounts and history</text>
+<text x="744" y="372" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Liability</text>
+<text x="900" y="372" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2701 Vehicle loan — RBC Royal Bank</text>
+<text x="744" y="404" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Interest</text>
+<text x="900" y="404" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6050 Interest expense</text>
+<text x="744" y="436" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Accrued interest</text>
+<text x="900" y="436" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2629 Accrued interest payable</text>
+<text x="744" y="468" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Paid from</text>
+<text x="900" y="468" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1010 Chequing — RBC</text>
+<text x="744" y="520" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">History: created 14 Nov by M. Roy · activated 15 Nov · disbursement posted</text>
+<text x="744" y="544" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Status: Active → Paid off / Refinanced / Written off (with a reason)</text>
+<circle cx="716" cy="308" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="716" y="312" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="24" y="652" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Draft loans show Edit terms and Activate; active loans change only through events (rate change, extra payment, restructure).</text>
+<text x="24" y="672" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Schedule, Payments and Postings tabs are filled by FN-02 and FN-03; Documents holds the signed contract (A-06).</text>
+</svg>

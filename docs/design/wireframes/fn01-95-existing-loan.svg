@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Loan editor — existing loan (mid-life) mode">
+<title>Numo9 wireframe — Loan editor — existing loan (mid-life) mode</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Finance</text>
+<rect x="684" y="52" width="60" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Finance › Loans › New loan</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Add an existing loan</text>
+<rect x="24" y="148" width="900" height="40" rx="6" fill="#FFF7CC" stroke="#FFD100" stroke-width="1"/>
+<text x="40" y="173" font-size="13" fill="#111111" font-weight="700" text-anchor="start">●  This loan already exists — it started before today</text>
+<circle cx="12" cy="144" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="148" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="24" y="222" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Original terms (from the contract)</text>
+<text x="24" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Original amount</text>
+<rect x="24" y="248" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="36" y="269" font-size="13" fill="#111111" font-weight="400" text-anchor="start">48,000.00</text>
+<text x="240" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Annual rate</text>
+<rect x="240" y="248" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="252" y="269" font-size="13" fill="#111111" font-weight="400" text-anchor="start">8.25 %</text>
+<text x="396" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Term</text>
+<rect x="396" y="248" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="408" y="269" font-size="13" fill="#111111" font-weight="400" text-anchor="start">36 months</text>
+<text x="552" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Payments</text>
+<rect x="552" y="248" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="564" y="269" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Monthly ▾</text>
+<text x="728" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">First payment</text>
+<rect x="728" y="248" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="740" y="269" font-size="13" fill="#111111" font-weight="400" text-anchor="start">15 Jan 2026</text>
+<text x="24" y="342" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Where it stands</text>
+<circle cx="12" cy="336" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="340" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="24" y="360" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Balance as at</text>
+<rect x="24" y="368" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="36" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">31 Oct 2026</text>
+<text x="24" y="418" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Your conversion date: 1 Nov 2026</text>
+<text x="240" y="360" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Balance owed</text>
+<rect x="240" y="368" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="252" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">36,912.40</text>
+<text x="456" y="360" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Next payment</text>
+<rect x="456" y="368" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="468" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">15 Nov 2026</text>
+<text x="672" y="360" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Payments left</text>
+<rect x="672" y="368" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="684" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">26</text>
+<text x="672" y="418" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Schedule shows 26 — matches</text>
+<rect x="24" y="460" width="900" height="132" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="12" cy="456" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="460" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="40" y="488" font-size="14" fill="#111111" font-weight="700" text-anchor="start">How the opening balance gets into the books</text>
+<text x="40" y="516" font-size="13" fill="#111111" font-weight="400" text-anchor="start">The balance date is before your conversion date (1 Nov 2026), so Numo9 adds 36,912.40 to the</text>
+<text x="40" y="536" font-size="13" fill="#111111" font-weight="400" text-anchor="start">conversion balances on 2702 Equipment loan — BDC. Nothing is posted twice.</text>
+<text x="40" y="568" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Balance date on or after the conversion date?  Post it from an offset account, or link the entry that already holds it.</text>
+<rect x="948" y="148" width="468" height="220" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<circle cx="1404" cy="148" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="152" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="968" y="178" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Remaining schedule (FN-02)</text>
+<text x="968" y="214" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Next payment 15 Nov 2026 · 1,512.00</text>
+<text x="968" y="240" font-size="13" fill="#111111" font-weight="400" text-anchor="start">26 payments left · paid off 15 Dec 2028</text>
+<text x="968" y="266" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Interest still to pay 2,400.87</text>
+<text x="968" y="300" font-size="12" fill="#067647" font-weight="600" text-anchor="start">The lender's statement shows 36,912.40 — matches</text>
+<text x="968" y="322" font-size="12" fill="#067647" font-weight="600" text-anchor="start">the schedule after the 15 Oct payment.</text>
+<rect x="1100" y="760" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1160.0" y="781" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Cancel</text>
+<rect x="1232" y="760" width="184" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1324.0" y="781" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Save draft   Ctrl+Enter</text>
+</svg>

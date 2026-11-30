@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Loan editor — type cards and the five-field quick form">
+<title>Numo9 wireframe — Loan editor — type cards and the five-field quick form</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Finance</text>
+<rect x="684" y="52" width="60" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Finance › Loans › New loan</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Add a loan</text>
+<text x="24" y="168" font-size="14" fill="#111111" font-weight="700" text-anchor="start">What kind of financing?</text>
+<circle cx="12" cy="162" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="166" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="184" width="196" height="84" rx="8" fill="#FFF7CC" stroke="#111111" stroke-width="2"/>
+<rect x="36" y="198" width="28" height="28" rx="6" fill="#FFD100" stroke="#F2F4F7" stroke-width="1"/>
+<text x="76" y="218" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Vehicle loan</text>
+<text x="36" y="250" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">A car, van or truck</text>
+<rect x="228" y="184" width="196" height="84" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="240" y="198" width="28" height="28" rx="6" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="280" y="218" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Equipment loan</text>
+<text x="240" y="250" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Machines, tools, computers</text>
+<rect x="432" y="184" width="196" height="84" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="444" y="198" width="28" height="28" rx="6" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="484" y="218" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Term loan</text>
+<text x="444" y="250" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">A fixed amount repaid over time</text>
+<rect x="636" y="184" width="196" height="84" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="648" y="198" width="28" height="28" rx="6" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="688" y="218" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Line of credit</text>
+<text x="648" y="250" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Draw and repay as you need</text>
+<rect x="840" y="184" width="196" height="84" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="852" y="198" width="28" height="28" rx="6" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="892" y="218" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Shareholder loan</text>
+<text x="852" y="250" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Money to or from an owner</text>
+<rect x="1044" y="184" width="196" height="84" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="1056" y="198" width="28" height="28" rx="6" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="1096" y="218" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Mortgage</text>
+<text x="1056" y="250" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Property, longer amortization</text>
+<rect x="1248" y="184" width="196" height="84" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="1260" y="198" width="28" height="28" rx="6" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="1300" y="218" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Lease-type financing</text>
+<text x="1260" y="250" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Payments that finance an asset</text>
+<text x="24" y="304" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Direction</text>
+<rect x="24" y="312" width="360" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="26" y="314" width="178" height="28" rx="5" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="115" y="333" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">We borrowed</text>
+<text x="294" y="333" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">We lent</text>
+<text x="408" y="304" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Lender (contact)</text>
+<rect x="408" y="312" width="400" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="420" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="start">RBC Royal Bank</text>
+<text x="832" y="304" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Contract / reference</text>
+<rect x="832" y="312" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="844" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="start">VL-2026-0418</text>
+<circle cx="12" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="304" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="380" width="900" height="180" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="408" font-size="14" fill="#111111" font-weight="700" text-anchor="start">From the lender's paper</text>
+<circle cx="12" cy="402" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="406" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="40" y="428" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Amount</text>
+<rect x="40" y="436" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="52" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">35,000.00 CAD</text>
+<text x="256" y="428" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Annual rate</text>
+<rect x="256" y="436" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="268" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6.99 %</text>
+<text x="256" y="486" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">6.99, 6.99% or 0.0699</text>
+<text x="412" y="428" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Term</text>
+<rect x="412" y="436" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="424" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">60 months</text>
+<text x="568" y="428" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Payments</text>
+<rect x="568" y="436" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="580" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Monthly ▾</text>
+<text x="744" y="428" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">First payment</text>
+<rect x="744" y="436" width="164" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="756" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Dec 2026</text>
+<rect x="948" y="380" width="468" height="180" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="968" y="408" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Schedule preview (FN-02)</text>
+<circle cx="1404" cy="380" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="384" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="968" y="446" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Payment</text>
+<text x="968" y="476" font-size="22" fill="#111111" font-weight="800" text-anchor="start">692.88 / month</text>
+<text x="1188" y="446" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Total interest</text>
+<text x="1188" y="476" font-size="18" fill="#111111" font-weight="700" text-anchor="start">6,572.80</text>
+<text x="968" y="512" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Paid off</text>
+<text x="968" y="534" font-size="13" fill="#111111" font-weight="600" text-anchor="start">1 Nov 2031 · 60 payments</text>
+<text x="1188" y="512" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">ⓘ Explain</text>
+<rect x="24" y="580" width="900" height="40" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="605" font-size="13" fill="#111111" font-weight="600" text-anchor="start">▸ More terms — disbursement, compounding, payment type, balloon, fees, security</text>
+<circle cx="12" cy="576" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="580" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="636" width="900" height="40" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="661" font-size="13" fill="#111111" font-weight="500" text-anchor="start">○  This loan already exists — it started before today (current balance, next payment)</text>
+<rect x="24" y="692" width="900" height="40" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="717" font-size="13" fill="#111111" font-weight="500" text-anchor="start">▸ Accounts — 2701 Vehicle loan — RBC Royal Bank (new) · 6050 Interest expense · 1010 Chequing</text>
+<circle cx="12" cy="688" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="692" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="1100" y="820" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1160.0" y="841" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Cancel</text>
+<rect x="1232" y="820" width="184" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1324.0" y="841" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Save draft   Ctrl+Enter</text>
+<text x="24" y="840" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Activate from the loan page once the terms are checked: terms can be edited only while the loan is a draft.</text>
+</svg>
