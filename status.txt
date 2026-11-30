@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1063   Remaining: 1724   Progress: 38.14%
+TOTAL ATOMIC TASKS: 2787   Completed: 1064   Remaining: 1723   Progress: 38.18%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1400,7 +1400,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-02-T04 — Item fields: base_unit (required for stock items), purchase_unit, sales_unit, quantity_precision; migration with default "each"
 ✅ H-02-T05 — UnitConverter service: path search over item-specific then global conversions; cycle detection; returns factor and path
 ✅ H-02-T06 — Quantity parser ("2 box", "2bx", "24") → (qty, unit) using unit codes and aliases
-❌ H-02-T07 — Document line fields: entered_unit, entered_qty, base_qty (computed), unit_price_per_entered_unit; migration on sales/purchase/stock line models
+✅ H-02-T07 — Document line fields: entered_unit, entered_qty, base_qty (computed), unit_price_per_entered_unit; migration on sales/purchase/stock line models
 ❌ H-02-T08 — Line calculation hook in DocumentGrid service: compute base_qty and per-base cost/price; rounding residual stored
 ❌ H-02-T09 — Base-unit change guard and unit-in-use delete guard
 ❌ H-02-T10 — APIs /api/v1/inventory/units/, /conversions/, /units/convert?item=&from=&to=&qty=

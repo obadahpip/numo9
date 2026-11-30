@@ -4503,6 +4503,18 @@ msgstr ""
 msgid "tracking"
 msgstr ""
 
+msgid "unit"
+msgstr ""
+
+msgid "base quantity"
+msgstr ""
+
+msgid "base quantity rounding"
+msgstr ""
+
+msgid "price per base unit"
+msgstr ""
+
 msgid "occurrence date"
 msgstr ""
 

@@ -4706,6 +4706,24 @@ msgstr "taxe modifiée par rapport à la valeur par défaut"
 msgid "tracking"
 msgstr "Banque"
 
+#, fuzzy
+#| msgid "to unit"
+msgid "unit"
+msgstr "unité cible"
+
+#, fuzzy
+#| msgid "Quantity"
+msgid "base quantity"
+msgstr "Quantité"
+
+msgid "base quantity rounding"
+msgstr ""
+
+#, fuzzy
+#| msgid "group staff assignment"
+msgid "price per base unit"
+msgstr "affectation au groupe"
+
 msgid "occurrence date"
 msgstr "date d’occurrence"
 
