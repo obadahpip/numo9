@@ -52,7 +52,9 @@ from numo9.finance.schedule.events import (
     Restructure,
 )
 from numo9.finance.schedule.generate import (
+    Continuation,
     blended_payment,
+    continuation,
     fixed_principal_schedule,
     generate_schedule,
     interest_only_schedule,
@@ -84,6 +86,8 @@ from numo9.finance.schedule.terms import (
 )
 
 __all__ = [
+    "Continuation",
+    "continuation",
     "ChangeKind",
     "LineChange",
     "ScheduleDiff",

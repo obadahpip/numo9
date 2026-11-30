@@ -395,6 +395,69 @@ def project(
     )
 
 
+@dataclass(frozen=True)
+class Continuation:
+    """The state of a schedule at payment ``n`` (the first one after the ``kept`` lines): enough
+    for a client to regenerate the rest instantly (the TypeScript what-if preview, FN-02-T13).
+
+    ``exact`` is true when nothing recorded changes the schedule from ``n`` on (no later rate
+    change, holiday, restructure or extra payment, not daily-basis): then the preview's lines are
+    the server's to the cent; otherwise the preview is approximate until the server confirms."""
+
+    n: int
+    balance: Decimal
+    cumulative_interest: Decimal
+    periodic_rate: Decimal
+    regular: Decimal
+    payment_type: PaymentType
+    payments: int
+    dates: tuple[PaymentDate, ...]
+    exact: bool
+
+
+def continuation(
+    terms: LoanTerms, events: Sequence[Event] = (), *, kept: Sequence[ScheduleLine] = ()
+) -> Continuation | None:
+    """The state after ``kept`` (``None`` when the kept lines already pay the loan off)."""
+    if kept and kept[-1].closing == ZERO:
+        return None
+    effects = _effects(terms, events, len(kept))
+    timeline = _Timeline(terms)
+    base_plan = _Plan(terms.payment_type, terms.payment_amount, terms.balloon)
+    start = len(kept) + 1
+    total = effects.payments
+    balance = kept[-1].closing if kept else terms.principal
+    rate = regular = ZERO
+    for n in range(1, start + 1):
+        plan = effects.plan(n, base_plan)
+        rate = periodic_rate(
+            effects.rate(n, terms.nominal_rate), terms.compounding, terms.payment_frequency
+        )
+        if n in effects.reamortise:
+            opening = kept[n - 1].opening if n <= len(kept) else balance
+            regular = plan.regular(opening, rate, total - n + 1)
+    exact = not (
+        terms.daily_basis
+        or any(n > start for n in effects.reamortise)
+        or any(n >= start for n in effects.skipped)
+        or any(n >= start for n in effects.lump)
+        or effects.recurring
+        or any(n >= start for n in effects.splits)
+        or any(s > start for s, _, _ in effects.plans)
+    )
+    return Continuation(
+        n=start,
+        balance=balance,
+        cumulative_interest=kept[-1].cumulative_interest if kept else ZERO,
+        periodic_rate=rate,
+        regular=regular,
+        payment_type=effects.plan(start, base_plan).payment_type,
+        payments=total,
+        dates=tuple(timeline.date(n) for n in range(start, total + 1)),
+        exact=exact,
+    )
+
+
 def _split_interest(
     balance: Decimal, timeline: _Timeline, n: int, split: tuple[dt.date, Decimal, Decimal]
 ) -> Decimal:

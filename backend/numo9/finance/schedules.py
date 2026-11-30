@@ -9,6 +9,8 @@ and the recalculation service (FN-02-T10, ADR-0010 §4–§5).
 - ``ensure_schedule(loan)`` — the active schedule version, created as version 1 ("Initial
   schedule") the first time it is asked for (an active loan with periodic payments);
 - ``version_diff(older, newer)`` — changed lines and totals delta between two versions;
+- ``what_if(loan, extra)`` — the schedule with ``extra`` paid with every remaining payment,
+  against the current one (interest saved, new payoff date); nothing is saved (FN-02-T13);
 - ``preview(loan, event)`` / ``commit(loan, event, reason, user)`` — recalculation: the lines of
   the active version **dated before the event and every posted line** (with the lines between,
   so the kept part is the first ``k`` payments) are kept; the engine regenerates the later lines
@@ -44,6 +46,7 @@ from .models import (
     ScheduleLineStatus,
 )
 from .schedule import (
+    Continuation,
     Event,
     ExtraPayment,
     LineStatus,
@@ -55,6 +58,7 @@ from .schedule import (
     Schedule,
     ScheduleDiff,
     ScheduleLine,
+    continuation,
     diff,
     project,
     resolve_from,
@@ -353,7 +357,74 @@ def commit(loan: Loan, event: Event, reason: str, user: Any | None = None) -> Re
     )
 
 
+@dataclass(frozen=True)
+class WhatIf:
+    """A what-if projection (FN-02-T13): the current schedule against the same schedule with
+    ``extra`` paid with every payment from ``start.n`` on. Nothing is saved."""
+
+    extra: Decimal
+    kept: int
+    baseline: tuple[ScheduleLine, ...]
+    projection: Schedule
+    start: Continuation
+
+    @property
+    def diff(self) -> ScheduleDiff:
+        return diff(self.baseline, self.projection.lines)
+
+    @property
+    def interest_saved(self) -> Decimal:
+        return self.diff.interest_saved
+
+    @property
+    def payments_saved(self) -> int:
+        return -self.diff.delta.count
+
+
+def what_if(loan: Loan, extra: Decimal, as_of: dt.date | None = None) -> WhatIf:
+    """What paying ``extra`` more with every payment after ``as_of`` (default: today) would do:
+    interest saved and the new payoff date (EXTRA X7); nothing is saved. The payments already
+    made (dated on or before ``as_of``) and every posted line are kept."""
+    from django.utils import timezone
+
+    if extra < 0:
+        raise RecalculationRefused(
+            _("Enter an extra amount of zero or more."), code="finance.schedule.extra_negative"
+        )
+    as_of = as_of or timezone.localdate()
+    terms = terms_for(loan)
+    version = active_version(loan)
+    baseline = (
+        tuple(engine_line(row) for row in stored_rows(version))
+        if version is not None
+        else projected(loan).lines
+    )
+    kept = 0
+    for line in baseline:
+        if line.date <= as_of or line.status is LineStatus.POSTED:
+            kept = line.n
+    if kept >= len(baseline):
+        raise RecalculationRefused(
+            _("Every payment of this loan is made; there is nothing left to pay early."),
+            code="finance.schedule.nothing_left",
+        )
+    history = events_for(loan)
+    start = continuation(terms, history, kept=baseline[:kept])
+    if start is None:  # pragma: no cover - kept < len(baseline) means a balance is left
+        raise RecalculationRefused(_("The loan is paid off."), code="finance.schedule.paid_off")
+    events = list(history)
+    if extra > 0:
+        events.append(ExtraPayment(start.dates[0].due, extra, recurring=True, from_n=start.n))
+    try:
+        projection = project(terms, events, kept=baseline[:kept])
+    except ValueError as error:
+        raise RecalculationRefused(str(error), code="finance.schedule.refused") from None
+    return WhatIf(extra=extra, kept=kept, baseline=baseline, projection=projection, start=start)
+
+
 __all__ = [
+    "WhatIf",
+    "what_if",
     "INITIAL_REASON",
     "NotPeriodic",
     "Recalculation",
