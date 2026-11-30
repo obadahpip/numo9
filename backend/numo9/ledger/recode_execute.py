@@ -246,6 +246,7 @@ def _line_spec(line: JournalLine, after: dict[str, Any] | None, changes: Changes
             tracking=dict(line.tracking or {}),
             description=line.description,
             tax_code=line.tax_code,
+            tax_category=line.tax_category_id,
         )
     account: Account = changes.account if "account" in changes.values else line.account  # type: ignore[assignment]
     if "contact" in changes.values:
@@ -261,6 +262,7 @@ def _line_spec(line: JournalLine, after: dict[str, Any] | None, changes: Changes
         tracking=dict(after.get("tracking") or {}),
         description=line.description,
         tax_code=after.get("tax_code") or "",
+        tax_category=line.tax_category_id,
     )
 
 

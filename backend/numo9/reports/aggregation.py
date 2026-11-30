@@ -14,7 +14,9 @@
   zero); drafts and entries awaiting approval never do;
 - lines are read by ``(organisation, account, date, book)`` — index
   ``ledger_line_account_date_idx`` on the line's own copy of its entry's date (migration
-  ``ledger.0016``) — and the book filter is ``book ∈ (both, <book>)`` (K-01-T03).
+  ``ledger.0016``) — and the book filter is ``book ∈ (both, <book>)`` (K-01-T03). The queries
+  themselves live in the book-aware layer ``numo9.ledger.balances`` (K-07-T05), shared with the
+  trial balance, the year-end roll and the book reconciliation.
 
 ``snapshot()`` runs a report's queries in one **repeatable-read** transaction, so postings made
 while a report runs (other connections) never mix into it: every query sees the same ledger.
@@ -32,8 +34,7 @@ from decimal import Decimal
 from typing import Any
 
 from django.db import connection, transaction
-from django.db.models import Case, DecimalField, F, Q, Sum, When
-from django.db.models.functions import Coalesce
+from django.db.models import DecimalField, F
 
 from .parameters import DateRange, book_filter, tracking_filter
 
@@ -68,17 +69,16 @@ def _lines(
     tracking: dict[str, list[str]] | None,
     accounts: Iterable[int] | None,
 ) -> Any:
-    from numo9.ledger.models import LOCKED_STATUSES, JournalLine
+    """Posted lines of the book (``numo9.ledger.balances``, K-07-T05) with the tracking filter."""
+    from numo9.ledger.balances import posted_lines
 
-    rows = JournalLine.objects.filter(
-        book__in=book_filter(book), entry__status__in=LOCKED_STATUSES
-    ).filter(tracking_filter(tracking))
-    if accounts is not None:
-        rows = rows.filter(account_id__in=list(accounts))
-    return rows
+    book_filter(book)  # an unknown book is a report error (reports.book.unknown)
+    return posted_lines(book, accounts=accounts).filter(tracking_filter(tracking))
 
 
 def _net() -> Any:
+    """Debit − credit of a line (for callers building their own sums, e.g. the direct cash
+    flow)."""
     return F("debit") - F("credit")
 
 
@@ -89,31 +89,12 @@ def period_movements(
     tracking: dict[str, list[str]] | None = None,
     accounts: Iterable[int] | None = None,
 ) -> dict[int, list[Decimal]]:
-    if not ranges:
-        return {}
-    first = min(r.start for r in ranges)
-    last = max(r.end for r in ranges)
-    sums = {
-        f"p{i}": Coalesce(
-            Sum(
-                Case(
-                    When(Q(date__gte=r.start, date__lte=r.end), then=_net()),
-                    default=ZERO,
-                    output_field=MONEY,
-                )
-            ),
-            ZERO,
-            output_field=MONEY,
-        )
-        for i, r in enumerate(ranges)
-    }
-    rows = (
-        _lines(book, tracking, accounts)
-        .filter(date__gte=first, date__lte=last)
-        .values("account_id")
-        .annotate(**sums)
+    from numo9.ledger import balances
+
+    book_filter(book)
+    return balances.period_movements(
+        ranges, book=book, tracking=tracking_filter(tracking), accounts=accounts
     )
-    return {row["account_id"]: [row[f"p{i}"] for i in range(len(ranges))] for row in rows}
 
 
 def balances_at(
@@ -123,20 +104,9 @@ def balances_at(
     tracking: dict[str, list[str]] | None = None,
     accounts: Iterable[int] | None = None,
 ) -> dict[int, list[Decimal]]:
-    if not dates:
-        return {}
-    sums = {
-        f"b{i}": Coalesce(
-            Sum(Case(When(date__lte=day, then=_net()), default=ZERO, output_field=MONEY)),
-            ZERO,
-            output_field=MONEY,
-        )
-        for i, day in enumerate(dates)
-    }
-    rows = (
-        _lines(book, tracking, accounts)
-        .filter(date__lte=max(dates))
-        .values("account_id")
-        .annotate(**sums)
+    from numo9.ledger import balances
+
+    book_filter(book)
+    return balances.balances_at(
+        dates, book=book, tracking=tracking_filter(tracking), accounts=accounts
     )
-    return {row["account_id"]: [row[f"b{i}"] for i in range(len(dates))] for row in rows}

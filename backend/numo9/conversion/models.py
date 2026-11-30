@@ -157,6 +157,16 @@ class ConversionLine(AuditedModel, OrgOwnedModel):
         verbose_name=_("contact"),
         help_text=_("For an account that requires a contact (a shareholder loan…)."),
     )
+    #: The tax book's opening balance (K-07-T07): both empty = the same as the accounting
+    #: columns (the line opens in both books); otherwise the tax book opens with these (a
+    #: different undepreciated capital cost, a reserve the tax book doesn't have…), both zero
+    #: meaning no balance in the tax book.
+    tax_debit = models.DecimalField(
+        _("tax book debit"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
+    tax_credit = models.DecimalField(
+        _("tax book credit"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
 
     class Meta:
         ordering = ("session", "account__code", "pk")
@@ -173,10 +183,40 @@ class ConversionLine(AuditedModel, OrgOwnedModel):
                 condition=models.Q(deleted_at__isnull=True),
                 name="conversion_line_one_per_account",
             ),
+            # K-07-T07: no tax column, or a tax balance on one side at most (both zero: none).
+            models.CheckConstraint(
+                condition=models.Q(tax_debit__isnull=True, tax_credit__isnull=True)
+                | (
+                    models.Q(tax_debit__gte=0, tax_credit=0)
+                    | models.Q(tax_debit=0, tax_credit__gte=0)
+                ),
+                name="conversion_line_tax_one_side",
+            ),
         ]
 
     def __str__(self) -> str:
         return f"{self.account} · {self.debit or self.credit}"
+
+    @property
+    def has_tax_column(self) -> bool:
+        return self.tax_debit is not None or self.tax_credit is not None
+
+    @property
+    def net(self) -> Decimal:
+        """The accounting book's opening balance, debit positive."""
+        return (self.debit or ZERO) - (self.credit or ZERO)
+
+    @property
+    def tax_net(self) -> Decimal:
+        """The tax book's opening balance, debit positive (K-07-T07): the accounting one when
+        the tax column is empty."""
+        if not self.has_tax_column:
+            return self.net
+        return (self.tax_debit or ZERO) - (self.tax_credit or ZERO)
+
+    @property
+    def differs_by_book(self) -> bool:
+        return self.tax_net != self.net
 
     def clean(self) -> None:
         debit, credit = self.debit or ZERO, self.credit or ZERO
@@ -194,6 +234,16 @@ class ConversionLine(AuditedModel, OrgOwnedModel):
                 _("Enter the account's balance as a debit or a credit."),
                 code="conversion.line.empty",
             )
+        if self.has_tax_column:
+            tax_debit, tax_credit = self.tax_debit or ZERO, self.tax_credit or ZERO
+            if tax_debit < 0 or tax_credit < 0 or (tax_debit > 0 and tax_credit > 0):
+                raise ValidationError(
+                    _(
+                        "The tax book balance is a positive debit or a positive credit (leave "
+                        "both empty when it is the same as the accounting balance)."
+                    ),
+                    code="conversion.line.tax_amount",
+                )
         if self.session_id and self.session.is_finalised:
             raise ValidationError(
                 _("The conversion is finalised: correct it with a correcting opening journal."),

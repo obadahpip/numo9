@@ -388,6 +388,26 @@ msgstr ""
 msgid "%(rule)s has no parameter %(param)s."
 msgstr ""
 
+msgid "Books out of balance"
+msgstr ""
+
+msgid "The accounting and tax books don't reconcile: a book's trial balance isn't zero, or accounting net income plus the adjustments isn't tax net income."
+msgstr ""
+
+#, python-format
+msgid "From %(date_from)s to %(date_to)s the books differ by %(difference)s that no accounting-only or tax-only entry explains. Open the book reconciliation to find the journal."
+msgstr ""
+
+msgid "Tax-only line without a category"
+msgstr ""
+
+msgid "A posted journal changes revenue or expenses in the tax book only without saying which Schedule 1 line the difference goes on."
+msgstr ""
+
+#, python-format
+msgid "%(journal)s (%(date)s) has %(lines)s tax-only line(s) on revenue or expense accounts without a tax adjustment category (%(accounts)s). Reverse it and post it again as a tax adjustment with its category, so Schedule 1 shows it on the right line."
+msgstr ""
+
 msgid "Negative cash or bank balance"
 msgstr ""
 
@@ -3889,6 +3909,14 @@ msgid "%(account)s is %(control)s but its open documents add up to %(documents)s
 msgstr ""
 
 #, python-format
+msgid "Tax book: debits %(debits)s · credits %(credits)s · difference %(difference)s — the tax column must balance too (an empty tax column uses the accounting balance)."
+msgstr ""
+
+#, python-format
+msgid "%(account)s opens the same in both books (its open documents): leave its tax column empty."
+msgstr ""
+
+#, python-format
 msgid "%(account)s requires a contact: choose one for its line."
 msgstr ""
 
@@ -4030,6 +4058,12 @@ msgstr ""
 msgid "For an account that requires a contact (a shareholder loan…)."
 msgstr ""
 
+msgid "tax book debit"
+msgstr ""
+
+msgid "tax book credit"
+msgstr ""
+
 msgid "conversion line"
 msgstr ""
 
@@ -4043,6 +4077,9 @@ msgid "A line has a debit or a credit, not both."
 msgstr ""
 
 msgid "Enter the account's balance as a debit or a credit."
+msgstr ""
+
+msgid "The tax book balance is a positive debit or a positive credit (leave both empty when it is the same as the accounting balance)."
 msgstr ""
 
 msgid "invoice"
@@ -6829,6 +6866,27 @@ msgstr ""
 msgid "Draft journal"
 msgstr ""
 
+msgid "Addition to net income"
+msgstr ""
+
+msgid "Deduction from net income"
+msgstr ""
+
+msgid "Schedule 1 line"
+msgstr ""
+
+msgid "The T2 Schedule 1 line the difference is reported on (blank: other)."
+msgstr ""
+
+msgid "usual direction"
+msgstr ""
+
+msgid "tax adjustment category"
+msgstr ""
+
+msgid "tax adjustment categories"
+msgstr ""
+
 msgid "line ID"
 msgstr ""
 
@@ -7158,6 +7216,14 @@ msgid "Line %(line)d (%(account)s): a tax adjustment can't touch a bank account.
 msgstr ""
 
 #, python-format
+msgid "Line %(line)d (%(account)s): choose the tax adjustment category — the Schedule 1 line this difference goes on (for example Capital cost allowance)."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d (%(account)s): only a tax adjustment journal can post to the tax book alone. Set the line's book to Both, or post the difference as a Tax adjustment journal."
+msgstr ""
+
+#, python-format
 msgid "%(type)s journals are posted by Numo9 itself (the %(process)s process), not by hand. Choose General, Adjusting, Reclass or Tax adjustment."
 msgstr ""
 
@@ -7249,6 +7315,9 @@ msgid "This line can't be recoded any more (it changed, or is excluded now) — 
 msgstr ""
 
 msgid "This recode has run already."
+msgstr ""
+
+msgid "A recode can't move lines to another book: a line's book is fixed once it is posted. Reverse the journal and post it again with the right book, or post the difference as a Tax adjustment journal."
 msgstr ""
 
 msgid "Choose the new account, tax code, tracking or contact."
@@ -7436,6 +7505,66 @@ msgstr ""
 msgid "Reversal of %(number)s"
 msgstr ""
 
+msgid "Amortization add-back"
+msgstr ""
+
+msgid "Book amortization of tangible and intangible assets, added back for tax."
+msgstr ""
+
+msgid "Capital cost allowance"
+msgstr ""
+
+msgid "Capital cost allowance claimed instead of book amortization."
+msgstr ""
+
+msgid "Meals and entertainment (50 %)"
+msgstr ""
+
+msgid "The non-deductible half of meals and entertainment."
+msgstr ""
+
+msgid "Fines and penalties"
+msgstr ""
+
+msgid "Non-deductible fines and penalties."
+msgstr ""
+
+msgid "Provision for income taxes"
+msgstr ""
+
+msgid "Income tax expense in the books, added back."
+msgstr ""
+
+msgid "Charitable donations"
+msgstr ""
+
+msgid "Donations deducted in the books; claimed on Schedule 2 instead."
+msgstr ""
+
+msgid "Reserves — end of year"
+msgstr ""
+
+msgid "Non-deductible reserves from the financial statements at the end of the year."
+msgstr ""
+
+msgid "Reserves — start of year"
+msgstr ""
+
+msgid "Reserves from the financial statements at the start of the year, deducted."
+msgstr ""
+
+msgid "Other additions"
+msgstr ""
+
+msgid "Any other amount added to net income for tax."
+msgstr ""
+
+msgid "Other deductions"
+msgstr ""
+
+msgid "Any other amount deducted from net income for tax."
+msgstr ""
+
 msgid "Choose the home province or territory (e.g. ON)."
 msgstr ""
 
@@ -7538,6 +7667,14 @@ msgstr ""
 
 #, python-format
 msgid "Debits %(debits)s ≠ credits %(credits)s in the %(book)s (difference %(difference)s)."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: “%(category)s” isn't a tax adjustment category."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: a tax adjustment category explains a difference between the books — it goes on a line of one book only, not both."
 msgstr ""
 
 msgid "There's no recurring journal with this id in this organisation."
@@ -10156,6 +10293,37 @@ msgstr ""
 msgid "There's no such report layout."
 msgstr ""
 
+msgid "Choose one of the report's books."
+msgstr ""
+
+msgid "Accounting-only entries (no category)"
+msgstr ""
+
+msgid "Tax-only entries (no category)"
+msgstr ""
+
+#, python-format
+msgid "The two books don't reconcile: %(amount)s isn't explained by accounting-only or tax-only entries."
+msgstr ""
+
+msgid "Accounting only"
+msgstr ""
+
+msgid "Tax only"
+msgstr ""
+
+msgid "Balance sheet"
+msgstr ""
+
+msgid "Accounting net income"
+msgstr ""
+
+msgid "Adjustments"
+msgstr ""
+
+msgid "Tax net income"
+msgstr ""
+
 #, python-format
 msgid "The net change in cash for %(period)s (%(flow)s) doesn't equal the change in the cash accounts (%(cash)s) — the books need a look before this is used."
 msgstr ""
@@ -10221,6 +10389,9 @@ msgstr ""
 msgid "Year to date — unaudited"
 msgstr ""
 
+msgid "Accounting and tax books, side by side"
+msgstr ""
+
 msgid "Closing balance"
 msgstr ""
 
@@ -10277,6 +10448,15 @@ msgid "favourite report"
 msgstr ""
 
 msgid "favourite reports"
+msgstr ""
+
+msgid "chosen at"
+msgstr ""
+
+msgid "report book choice"
+msgstr ""
+
+msgid "report book choices"
 msgstr ""
 
 msgid "Invoice date"
@@ -12927,9 +13107,6 @@ msgid "Workload"
 msgstr ""
 
 msgid "Organisations per staff member and their open tasks."
-msgstr ""
-
-msgid "Balance sheet"
 msgstr ""
 
 msgid "statement of financial position"

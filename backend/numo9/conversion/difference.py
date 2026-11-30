@@ -23,7 +23,13 @@ receivable and payable control lines equal the open documents?
 - ``reasons`` — why it can't be finalised, each a code and a message naming the figures
   (``conversion.unbalanced``, ``conversion.control_mismatch``, ``conversion.empty``,
   ``conversion.finalised``, ``conversion.contact_required`` — a line on an account that requires
-  a contact, a shareholder loan…, without one); ``can_finalise`` is true when there are none.
+  a contact, a shareholder loan…, without one; ``conversion.tax_unbalanced`` — the tax book's
+  column doesn't balance; ``conversion.tax_control`` — an AR / AP control line with a different
+  tax balance: the open documents are the same in both books); ``can_finalise`` is true when
+  there are none;
+- ``tax_debits`` / ``tax_credits`` / ``tax_difference`` (K-07-T07) — the **tax book's** opening
+  trial balance: each line's tax column, or its accounting amounts when the tax column is empty
+  (the default: the books open alike).
 
 Amounts are ``Decimal`` to the cent; ``as_dict()`` is the API's shape (strings).
 """
@@ -104,6 +110,19 @@ class Difference:
     finalised: bool = False
     #: Lines on an account that requires a contact, without one (not a control account).
     missing_contacts: list[Any] = field(default_factory=list)
+    #: K-07-T07: the tax book's opening trial balance (tax column, else the accounting one).
+    tax_debits: Decimal = ZERO
+    tax_credits: Decimal = ZERO
+    #: Control accounts (AR / AP) whose tax column differs from the accounting balance.
+    tax_controls: list[Any] = field(default_factory=list)
+
+    @property
+    def tax_difference(self) -> Decimal:
+        return self.tax_debits - self.tax_credits
+
+    @property
+    def tax_balanced(self) -> bool:
+        return self.tax_difference == ZERO
 
     @property
     def difference(self) -> Decimal:
@@ -164,6 +183,33 @@ class Difference:
                     },
                 )
             )
+        if self.balanced and not self.tax_balanced:
+            out.append(
+                Reason(
+                    "conversion.tax_unbalanced",
+                    _(
+                        "Tax book: debits %(debits)s · credits %(credits)s · difference "
+                        "%(difference)s — the tax column must balance too (an empty tax column "
+                        "uses the accounting balance)."
+                    )
+                    % {
+                        "debits": format_amount(self.tax_debits),
+                        "credits": format_amount(self.tax_credits),
+                        "difference": format_amount(abs(self.tax_difference)),
+                    },
+                )
+            )
+        for account in self.tax_controls:
+            out.append(
+                Reason(
+                    "conversion.tax_control",
+                    _(
+                        "%(account)s opens the same in both books (its open documents): leave "
+                        "its tax column empty."
+                    )
+                    % {"account": str(account)},
+                )
+            )
         for account in self.missing_contacts:
             out.append(
                 Reason(
@@ -191,6 +237,12 @@ class Difference:
             "opening_equity_missing": self.opening_equity_missing,
             "reasons": [r.as_dict() for r in self.reasons],
             "can_finalise": self.can_finalise,
+            "tax": {
+                "debits": f"{self.tax_debits:.2f}",
+                "credits": f"{self.tax_credits:.2f}",
+                "difference": f"{self.tax_difference:.2f}",
+                "balanced": self.tax_balanced,
+            },
         }
 
 
@@ -213,6 +265,8 @@ def difference(session: ConversionSession) -> Difference:
         result = Difference(
             debits=sum((line.debit for line in lines), ZERO),
             credits=sum((line.credit for line in lines), ZERO),
+            tax_debits=sum((max(line.tax_net, ZERO) for line in lines), ZERO),
+            tax_credits=sum((max(-line.tax_net, ZERO) for line in lines), ZERO),
             lines=len(lines),
             finalised=session.is_finalised,
             opening_equity_missing=not any(
@@ -231,6 +285,11 @@ def difference(session: ConversionSession) -> Difference:
             if line.account.require_contact
             and line.contact_id is None
             and line.account_id not in control_ids
+        ]
+        result.tax_controls = [
+            line.account
+            for line in lines
+            if line.account_id in control_ids and line.differs_by_book
         ]
         for role, kind, side in CONTROLS:
             account = Account.objects.filter(system_role=role).first()

@@ -19,6 +19,11 @@ urlpatterns = [
         name="report-aging-statements",
     ),
     path(
+        f"{ORG}reports/book-reconciliation",
+        api.BookReconciliationView.as_view(),
+        name="report-book-reconciliation",
+    ),
+    path(
         f"{ORG}reports/layouts/<uuid:public_id>",
         api.ReportLayoutDetailView.as_view(),
         name="report-layout",
@@ -43,5 +48,6 @@ urlpatterns = [
         api.ReportLayoutListView.as_view(),
         name="report-layouts",
     ),
+    path(f"{ORG}reports/<slug:report>/book", api.ReportBookView.as_view(), name="report-book"),
     path(f"{ORG}reports/<slug:report>/notes", api.ReportNoteView.as_view(), name="report-notes"),
 ]

@@ -20,6 +20,11 @@
      (a closing trial balance of the old system) are rolled into Retained earnings: one line
      for their net, the year's income statement starting from zero. A mid-year conversion posts
      them to their accounts (the year-to-date comparatives);
+   - **per book** (K-07-T07, ADR-0008 §4): a line whose tax column is empty (or equal) opens in
+     both books (``book = both``); a line with a different tax balance opens as an
+     ``accounting`` line (the accounting columns) and a ``tax`` line (the tax column), so each
+     book's opening trial balance balances on its own (the tax column must balance too:
+     ``conversion.tax_unbalanced``). The roll into Retained earnings is per book the same way;
 
 4. marks the session finalised (by, at, ``opening_entry``) — its lines and documents can't
    change any more; corrections are correcting opening journals (C-05-T07);
@@ -48,6 +53,7 @@ from django.utils.translation import gettext as _
 from numo9.ledger.models import (
     Account,
     AccountType,
+    Book,
     JournalCategory,
     JournalEntry,
     JournalType,
@@ -108,6 +114,22 @@ def _per_contact(session: ConversionSession, kind: str, side: str) -> list[tuple
     )
 
 
+def _book_lines(account: Any, accounting: Decimal, tax: Decimal, **fields: Any) -> list[LineSpec]:
+    """The opening of ``account`` in each book (K-07-T07): one ``both`` line when the books
+    agree, else an ``accounting`` and a ``tax`` line (a zero balance posts nothing)."""
+    if accounting == tax:
+        if accounting == ZERO:
+            return []
+        debit, credit = _side(accounting)
+        return [LineSpec(account=account, debit=debit, credit=credit, **fields)]
+    out = []
+    for book, amount in ((Book.ACCOUNTING, accounting), (Book.TAX, tax)):
+        if amount != ZERO:
+            debit, credit = _side(amount)
+            out.append(LineSpec(account=account, debit=debit, credit=credit, book=book, **fields))
+    return out
+
+
 def opening_lines(session: ConversionSession) -> list[LineSpec]:
     """The opening journal's lines (module docstring, step 3)."""
     text = _("Opening balance at %(date)s") % {"date": session.conversion_date.isoformat()}
@@ -123,17 +145,18 @@ def opening_lines(session: ConversionSession) -> list[LineSpec]:
             controls[account.pk] = (kind, side)
     roll = starts_fiscal_year(session)
     specs: list[LineSpec] = []
-    profit_and_loss = ZERO  # net debit of the revenue and expense lines rolled
+    # Net debit of the revenue and expense lines rolled, per book.
+    profit_and_loss = {Book.ACCOUNTING: ZERO, Book.TAX: ZERO}
     for line in lines:
         account = line.account
-        net = line.debit - line.credit
         if roll and account.type in PL_TYPES:
-            profit_and_loss += net
+            profit_and_loss[Book.ACCOUNTING] += line.net
+            profit_and_loss[Book.TAX] += line.tax_net
             continue
         if account.pk in controls:
             kind, side = controls[account.pk]
             split = _per_contact(session, kind, side)
-            if split:  # the difference checked that they add up to the line
+            if split:  # the difference checked that they add up to the line (in both books)
                 for contact, amount in split:
                     debit, credit = _side(amount)
                     specs.append(
@@ -146,28 +169,27 @@ def opening_lines(session: ConversionSession) -> list[LineSpec]:
                         )
                     )
                 continue
-        specs.append(
-            LineSpec(
-                account=account,
-                debit=line.debit,
-                credit=line.credit,
+        specs.extend(
+            _book_lines(
+                account,
+                line.net,
+                line.tax_net,
                 contact=line.contact,
                 description=line.description or text,
             )
         )
-    if profit_and_loss != ZERO:
+    if any(profit_and_loss.values()):
         retained = Account.objects.filter(system_role=SystemRole.RETAINED_EARNINGS).first()
         if retained is None:
             raise refused(
                 _("The chart has no Retained earnings account to open the year's result to."),
                 "conversion.no_retained_earnings",
             )
-        debit, credit = _side(profit_and_loss)
-        specs.append(
-            LineSpec(
-                account=retained,
-                debit=debit,
-                credit=credit,
+        specs.extend(
+            _book_lines(
+                retained,
+                profit_and_loss[Book.ACCOUNTING],
+                profit_and_loss[Book.TAX],
                 description=_("Prior years' result (revenue and expenses at %(date)s)")
                 % {"date": session.conversion_date.isoformat()},
             )

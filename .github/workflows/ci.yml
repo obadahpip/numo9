@@ -128,6 +128,16 @@ jobs:
             exit 1
           fi
 
+      - name: Two books reconcile on every ledger fixture — release gate (K-07-T20)
+        run: python manage.py tieout_books --load
+
+      - name: Two books — canary, injected drift must fail the gate (K-07-T20)
+        run: |
+          if python manage.py tieout_books --inject-drift; then
+            echo "::error::tieout_books passed with injected drift — the gate is broken"
+            exit 1
+          fi
+
       - name: Security settings — check --deploy, 0 warnings (staging, prod; S-03-T01, T04 keys)
         run: |
           for module in staging prod; do

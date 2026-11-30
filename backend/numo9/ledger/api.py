@@ -79,6 +79,9 @@ class JournalLineSerializer(serializers.Serializer[Any]):
     description = serializers.CharField(allow_blank=True)
     tax_code = serializers.CharField(allow_blank=True)
     tracking = serializers.DictField()
+    tax_category = serializers.DictField(
+        allow_null=True, help_text="Tax adjustment category (K-07-T04): key, name, Schedule 1 line"
+    )
 
 
 class JournalDetailSerializer(JournalSummarySerializer):
@@ -303,7 +306,14 @@ def _line(line: JournalLine) -> dict[str, Any]:
         "description": line.description,
         "tax_code": line.tax_code,
         "tracking": line.tracking or {},
+        "tax_category": _category(line),
     }
+
+
+def _category(line: JournalLine) -> dict[str, Any] | None:
+    from .tax_categories import as_dict
+
+    return as_dict(line.tax_category) if line.tax_category_id is not None else None
 
 
 def _audit(entry: JournalEntry) -> list[dict[str, Any]]:
@@ -333,7 +343,9 @@ class JournalDetailView(APIView):
         )
         if entry is None:
             raise NotFound(_("There's no journal with this id in this organisation."))
-        lines = list(entry.lines.order_by("line_no").select_related("account", "contact"))
+        lines = list(
+            entry.lines.order_by("line_no").select_related("account", "contact", "tax_category")
+        )
         body = _summary(entry)
         body.update(
             total=_money(sum((line.debit for line in lines), Decimal("0"))),
@@ -358,3 +370,23 @@ class JournalDetailView(APIView):
         body["approval"], body["viewer"] = _approval(entry, request.user)
         assert current_org() is not None  # noqa: S101 - RequiresPermission answered 404 otherwise
         return Response(body)
+
+
+class TaxAdjustmentCategoriesView(APIView):
+    """``GET tax-adjustment-categories`` (K-07-T18): the Schedule 1 categories a tax adjustment
+    line picks from — key, translated name and description, Schedule 1 line, usual direction — in
+    the picker's order (active ones only)."""
+
+    @requires_permission(JOURNALS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="tax_adjustment_categories",
+        summary="The tax adjustment categories (Schedule 1 lines) for tax adjustment journals",
+        responses={200: dict},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from .models import TaxAdjustmentCategory
+        from .tax_categories import as_dict
+
+        rows = TaxAdjustmentCategory.objects.filter(is_active=True).order_by("sort", "key")
+        return Response({"results": [as_dict(row) for row in rows]})

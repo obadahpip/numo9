@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1035   Remaining: 1752   Progress: 37.14%
+TOTAL ATOMIC TASKS: 2787   Completed: 1057   Remaining: 1730   Progress: 37.93%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1370,28 +1370,28 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ R-01-T12 — i18n + guide
 
 [K-07]
-❌ K-07-T01 — ADR-004 two-book model (book dimension semantics, RE per book, immutability)
-❌ K-07-T02 — Wireframes: book switch, side-by-side layout, reconciliation report, adjustment category picker
-❌ K-07-T03 — DB constraint/validator: book ∈ {accounting, tax, both}; tax only on tax-adjustment/system journal types
-❌ K-07-T04 — TaxAdjustmentCategory seed (Schedule 1 lines) + FK on tax-adjustment journal lines
-❌ K-07-T05 — Book-aware ledger query layer (ledger.balances(book=…)) replacing direct queries in K-01
-❌ K-07-T06 — Per-book retained earnings roll at year end (C-06 extension)
-❌ K-07-T07 — Opening balances per book at conversion (C-05 adds tax column, defaults = accounting)
-❌ K-07-T08 — Immutability: book cannot change on posted lines; recode (C-07) refuses book changes
-❌ K-07-T09 — Property test: TB(accounting) = 0 and TB(tax) = 0 over random journal sets
-❌ K-07-T10 — Property test: accounting NI − Σ(tax adjustments affecting P&L) + Σ(accounting-only) = tax NI
-❌ K-07-T11 — Book Reconciliation report query by account with causing journals
-❌ K-07-T12 — Schedule 1-style NI reconciliation output grouped by category
-❌ K-07-T13 — Report cache keyed by (org, report, params, book, ledger version)
-❌ K-07-T14 — API: book param on all report endpoints + /api/v1/reports/book-reconciliation/
-❌ K-07-T15 — Book switch component in report header (persists per user per report)
-❌ K-07-T16 — Side-by-side layout (Accounting · Adjustments · Tax columns) generic for P&L/BS/TB
-❌ K-07-T17 — Tax-book visual treatment (accent border, label) across reports and journals
-❌ K-07-T18 — Adjustment category picker in manual journal editor (tax-adjustment type)
-❌ K-07-T19 — Book Reconciliation report screen with summary card and drill-down
-❌ K-07-T20 — Release-gate CI job: run reconciliation on all fixtures, fail if ≠ 0
-❌ K-07-T21 — Exceptions rule (K-09): "Books out of balance" and "tax-only line without category"
-❌ K-07-T22 — i18n + accountant guide "How the two books work"
+✅ K-07-T01 — ADR-004 two-book model (book dimension semantics, RE per book, immutability)
+✅ K-07-T02 — Wireframes: book switch, side-by-side layout, reconciliation report, adjustment category picker
+✅ K-07-T03 — DB constraint/validator: book ∈ {accounting, tax, both}; tax only on tax-adjustment/system journal types
+✅ K-07-T04 — TaxAdjustmentCategory seed (Schedule 1 lines) + FK on tax-adjustment journal lines
+✅ K-07-T05 — Book-aware ledger query layer (ledger.balances(book=…)) replacing direct queries in K-01
+✅ K-07-T06 — Per-book retained earnings roll at year end (C-06 extension)
+✅ K-07-T07 — Opening balances per book at conversion (C-05 adds tax column, defaults = accounting)
+✅ K-07-T08 — Immutability: book cannot change on posted lines; recode (C-07) refuses book changes
+✅ K-07-T09 — Property test: TB(accounting) = 0 and TB(tax) = 0 over random journal sets
+✅ K-07-T10 — Property test: accounting NI − Σ(tax adjustments affecting P&L) + Σ(accounting-only) = tax NI
+✅ K-07-T11 — Book Reconciliation report query by account with causing journals
+✅ K-07-T12 — Schedule 1-style NI reconciliation output grouped by category
+✅ K-07-T13 — Report cache keyed by (org, report, params, book, ledger version)
+✅ K-07-T14 — API: book param on all report endpoints + /api/v1/reports/book-reconciliation/
+✅ K-07-T15 — Book switch component in report header (persists per user per report)
+✅ K-07-T16 — Side-by-side layout (Accounting · Adjustments · Tax columns) generic for P&L/BS/TB
+✅ K-07-T17 — Tax-book visual treatment (accent border, label) across reports and journals
+✅ K-07-T18 — Adjustment category picker in manual journal editor (tax-adjustment type)
+✅ K-07-T19 — Book Reconciliation report screen with summary card and drill-down
+✅ K-07-T20 — Release-gate CI job: run reconciliation on all fixtures, fail if ≠ 0
+✅ K-07-T21 — Exceptions rule (K-09): "Books out of balance" and "tax-only line without category"
+✅ K-07-T22 — i18n + accountant guide "How the two books work"
 
 [H-02]
 ❌ H-02-T01 — Wireframes: unit catalogue, item units section, grid unit picker, conversion tester

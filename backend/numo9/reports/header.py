@@ -10,7 +10,8 @@
 - ``status_label`` — "Year to date — unaudited" when the period (or balance date) ends **after
   today**: the figures can still change; empty otherwise;
 - ``basis_label`` — G-06 via K-01-T03: "Basis: Cash (organisation default)" or "(this report)";
-- ``book_label`` — "Accounting book" or "Tax book".
+- ``book_label`` — "Accounting book", "Tax book" or, side by side (K-07-T14), "Accounting and tax
+  books, side by side".
 
 Labels are in the report's language (the person's, or the document language of an export).
 """
@@ -76,7 +77,10 @@ def report_header(
                 label = _("As at %(date)s") % {"date": format_date(as_of, locale)}
                 end = as_of
             status = _("Year to date — unaudited") if end > today else ""
-            book_label = _("Tax book") if book == "tax" else _("Accounting book")
+            book_label = {
+                "tax": _("Tax book"),
+                "side_by_side": _("Accounting and tax books, side by side"),
+            }.get(book, _("Accounting book"))
             basis_label = resolve_basis(organisation, basis).label
     return ReportHeader(
         title=title,

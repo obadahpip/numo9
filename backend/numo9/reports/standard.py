@@ -15,19 +15,20 @@ from collections.abc import Sequence
 from decimal import Decimal
 from typing import Any
 
-from django.db.models import Sum
-from django.db.models.functions import Coalesce
 from django.utils.translation import gettext_lazy as _
 
 from .engine import Column, ParamSpec, ReportDefinition, ReportRow, register
 
 BOOKS = ("accounting", "tax")
+BOOKS_SIDE_BY_SIDE = (*BOOKS, "side_by_side")
 ZERO = Decimal("0.00")
 
 
 @register
 class TrialBalanceReport(ReportDefinition):
     id = "trial_balance"
+    cacheable = True  # K-07-T13
+    side_by_side = True  # K-07-T14
     slug = "trial-balance"
     name = _("Trial balance")
     description = _("Every account's debit or credit balance on a date, in one book.")
@@ -35,7 +36,7 @@ class TrialBalanceReport(ReportDefinition):
     keywords = (_("TB"), _("balances"), "balance de vérification")
     params = (
         ParamSpec("as_of", "date"),
-        ParamSpec("book", "choice", "accounting", BOOKS),
+        ParamSpec("book", "choice", "accounting", BOOKS_SIDE_BY_SIDE),
         ParamSpec("date_from", "date"),
     )
 
@@ -65,25 +66,15 @@ class TrialBalanceReport(ReportDefinition):
         return params.get("as_of") or timezone.localdate()
 
     def _periodic(self, params: dict[str, Any]) -> list[tuple[Any, list[Decimal]]]:
-        from numo9.ledger.models import LOCKED_STATUSES, Account, JournalLine
-        from numo9.ledger.trial_balance import book_lines_filter
+        from numo9.ledger.balances import totals
+        from numo9.ledger.models import Account
 
         from .aggregation import balances_at
 
         start: dt.date = params["date_from"]
         end = self._end(params)
         opening = balances_at([start - dt.timedelta(days=1)], book=params["book"])
-        moves = {
-            row["account_id"]: (row["debit"], row["credit"])
-            for row in JournalLine.objects.filter(
-                entry__status__in=LOCKED_STATUSES,
-                entry__date__gte=start,
-                entry__date__lte=end,
-                book__in=book_lines_filter(params["book"]),
-            )
-            .values("account_id")
-            .annotate(debit=Coalesce(Sum("debit"), ZERO), credit=Coalesce(Sum("credit"), ZERO))
-        }
+        moves = totals(params["book"], date_from=start, as_of=end)
         ids = set(moves) | {pk for pk, (value,) in opening.items() if value}
         out = []
         for account in Account.objects.filter(pk__in=ids).order_by("code"):
@@ -160,22 +151,15 @@ class AccountActivityReport(ReportDefinition):
         ]
 
     def query(self, organisation: Any, params: dict[str, Any]) -> Any:
-        from numo9.ledger.models import LOCKED_STATUSES, Account, JournalLine
-        from numo9.ledger.trial_balance import book_lines_filter
+        from numo9.ledger.balances import totals
+        from numo9.ledger.models import Account
 
         start: dt.date = params["date_from"]
         end: dt.date = params["date_to"]
-        sums = (
-            JournalLine.objects.filter(
-                entry__status__in=LOCKED_STATUSES,
-                entry__date__gte=start,
-                entry__date__lte=end,
-                book__in=book_lines_filter(params["book"]),
-            )
-            .values("account_id")
-            .annotate(debit=Coalesce(Sum("debit"), ZERO), credit=Coalesce(Sum("credit"), ZERO))
-        )
-        by_account = {row["account_id"]: row for row in sums}
+        by_account = {
+            pk: {"account_id": pk, "debit": debit, "credit": credit}
+            for pk, (debit, credit) in totals(params["book"], date_from=start, as_of=end).items()
+        }
         accounts = Account.objects.filter(pk__in=by_account).order_by("code")
         return [(account, by_account[account.pk]) for account in accounts]
 

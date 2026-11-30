@@ -44,10 +44,13 @@ def set_line(
     credit: Any = 0,
     description: str = "",
     contact: Any = None,
+    tax_debit: Any = None,
+    tax_credit: Any = None,
 ) -> Any:
     """Create or replace the account's opening balance in the session (C-05-T02); validated —
     one side only, positive, the session still a draft. ``contact``: for an account that
-    requires one (C-05-T09)."""
+    requires one (C-05-T09). ``tax_debit`` / ``tax_credit``: the tax book's balance when it
+    differs (K-07-T07; both ``None`` — the default — opens the account alike in both books)."""
     from decimal import Decimal
 
     from .models import ConversionLine
@@ -62,6 +65,11 @@ def set_line(
         line.credit = Decimal(str(credit or 0))
         line.description = description
         line.contact = contact
+        no_tax = tax_debit in (None, "") and tax_credit in (None, "")
+        line.tax_debit = None if no_tax else Decimal(str(tax_debit or 0))
+        line.tax_credit = None if no_tax else Decimal(str(tax_credit or 0))
+        if not no_tax and line.tax_debit == line.debit and line.tax_credit == line.credit:
+            line.tax_debit = line.tax_credit = None  # the same as accounting: no tax column
         line.full_clean(exclude=["organisation", "session", "account", "contact"])
         line.save()
         return line

@@ -120,6 +120,7 @@ def test_drafts_and_tax_book_lines_do_not_count(
             ),
             organisation=org,
             user=None,
+            caller="corporate_tax",  # a system process posting the tax book (K-07-T03)
         )
     assert ledger_balance(bank) == D("0.00")
 

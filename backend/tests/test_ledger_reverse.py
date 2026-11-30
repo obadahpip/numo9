@@ -81,6 +81,9 @@ def invoice(org: Organisation, acc: dict[str, Account]) -> JournalEntry:
             ),
         ),
         user=None,
+        # A tax-only pair rides along with ordinary lines: only a system process that posts the
+        # tax book may do that (K-07-T03), e.g. the corporate tax computation (G-08).
+        caller="corporate_tax",
     )
 
 

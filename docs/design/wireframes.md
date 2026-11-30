@@ -55,6 +55,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | 36 | Practice home — dashboard | V-04-T06 … T09 | Cards (large number, label, drill link to the pre-filtered directory), my organisations / all practice, per-card error with retry, 30-day deadlines, workload per staff, customise (reorder, hide) |
 | K-05 | Organisation dashboard | K-05-T01 | Role default layouts, widget library, empty/gated/error states, edit mode, mobile, chart rules — [K-05 dashboard wireframes](wireframes/K-05-dashboard.md) |
 | H-01 | Items catalog — list, editor (all sections), account auto-create preview, empty states, bulk edit | H-01-T01 | Category tree, chips, saved views and column chooser; progressive editor with type chooser; account preview with no CoA set-up first; teaching empty state; bulk edit with preview — **sign-off pending: review with project lead** |
+| K-07 | Two books — book switch, side-by-side layout, book reconciliation report, adjustment category picker | K-07-T02 | Persistent book switch with a tax-book accent; Accounting · Adjustments · Tax columns; summary card with difference 0.00 ✓ and drill-down to journals; Schedule 1 grouping; category picker with descriptions — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -1004,3 +1005,67 @@ was downgraded (rows open read-only, no Add / Import / bulk actions).
 | 3 | New value | The category path, tax code or account |
 | 4 | Preview | Counts (will change / already set / can't change, with the reason per row), first 50 rows current → new, full list as CSV |
 | 5 | Progress and results | Runs as a background job with per-row results (V-03 pattern, H-01-T22); every change is audited |
+
+## K-07 · Two-book engine (K-07-T02)
+
+Phase 2, deliverable K-07 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, K-07
+card, §3; ADR-0008). Low-fidelity frames for the book switch in report headers, the side-by-side
+layout, the Book Reconciliation report and the adjustment category picker of tax-adjustment
+journals. Same conventions as above (yellow numbered markers, Canadian sample data). The tax book
+has its own accent colour (`#7A2E8E`, purple — never conveyed by colour alone: the label "Tax book"
+always goes with it). Built from `@numo9/ui` only (K-07-T15 … T19).
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. They are approved when the project lead signs off
+the K-07 pull request.
+
+Rules fixed here (binding for K-07-T15 … T19):
+
+- **The book is always visible.** Every report header has the switch *Accounting book · Tax book ·
+  Side by side*; the choice is remembered per person per report. Accounting is the default.
+- **The tax book looks different.** Accent border and a "Tax book" label on the report body, the
+  journal editor of tax adjustments and any journal shown in the tax book.
+- **Every difference is explained.** Side by side shows Adjustments = Tax − Accounting per row; the
+  reconciliation names the journals and the Schedule 1 category of each difference.
+- **Difference is a check, not a number to read.** The summary card shows `0.00 ✓` in green, or the
+  amount in red with "The books don't reconcile — see the accounts below".
+
+### K-07.1 Book switch
+
+![Book switch](wireframes/k07-81-book-switch.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Book switch | Segmented control; `Alt+1` / `Alt+2` / `Alt+3`; remembered per person per report (K-07-T15) |
+| 2 | Tax-book label | "Tax book" tab label on the accent border of the report body (K-07-T17) |
+| 3 | Same report, tax book | Same rows and drill-downs, tax-book figures |
+
+### K-07.2 Side by side
+
+![Side by side](wireframes/k07-82-side-by-side.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Side by side selected | One period; comparison columns are off in this layout |
+| 2 | Adjustments column | Tax − Accounting per row; a non-zero value opens the causing journals |
+| 3 | Tax column | Tax-book accent; ⓘ shows the adjustment category of the difference |
+
+### K-07.3 Book Reconciliation report
+
+![Book reconciliation](wireframes/k07-83-book-reconciliation.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Summary card | Accounting NI · Adjustments · Tax NI · Difference (0.00 ✓ green, else red with the amount) |
+| 2 | By account | Accounting balance, accounting-only, tax-only, tax balance; drill-down to each journal |
+| 3 | Schedule 1 | Additions and deductions grouped by adjustment category, ending with tax NI |
+
+### K-07.4 Adjustment category picker
+
+![Adjustment category picker](wireframes/k07-84-adjustment-category-picker.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Journal type | Tax adjustment: banner "Tax book only" with the accent |
+| 2 | Category column | Required on revenue and expense lines; not offered on balance-sheet lines |
+| 3 | Picker | Name, plain-language description and Schedule 1 line; type to filter, `Enter` selects |

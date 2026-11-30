@@ -378,6 +378,25 @@ export const basisLabels: Record<string, MessageDescriptor> = defineMessages({
   cash: { id: "reports.basis.cash", defaultMessage: "Cash", description: "Basis option" },
 });
 
+/** Side-by-side column headings (K-07-T16): under each period's group heading. */
+export const sideBySide = defineMessages({
+  accounting: {
+    id: "reports.sideBySide.accounting",
+    defaultMessage: "Accounting",
+    description: "Side-by-side report column: the accounting book's figure",
+  },
+  adjustments: {
+    id: "reports.sideBySide.adjustments",
+    defaultMessage: "Adjustments",
+    description: "Side-by-side report column: tax book minus accounting book",
+  },
+  tax: {
+    id: "reports.sideBySide.tax",
+    defaultMessage: "Tax",
+    description: "Side-by-side report column: the tax book's figure",
+  },
+});
+
 export const bookLabels: Record<string, MessageDescriptor> = defineMessages({
   accounting: {
     id: "reports.book.accounting",
@@ -385,6 +404,11 @@ export const bookLabels: Record<string, MessageDescriptor> = defineMessages({
     description: "Book option",
   },
   tax: { id: "reports.book.tax", defaultMessage: "Tax", description: "Book option" },
+  side_by_side: {
+    id: "reports.book.sideBySide",
+    defaultMessage: "Side by side",
+    description: "Book option: the accounting and tax books in adjacent columns (K-07)",
+  },
 });
 
 export const exportLabels: Record<string, MessageDescriptor> = defineMessages({

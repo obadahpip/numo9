@@ -884,6 +884,69 @@ class JournalEntry(LockGuardMixin, AuditedModel, OrgOwnedModel):
         return deleted
 
 
+class AdjustmentDirection(models.TextChoices):
+    """How a tax adjustment category usually moves net income for tax (K-07-T04)."""
+
+    ADDITION = "addition", _("Addition to net income")
+    DEDUCTION = "deduction", _("Deduction from net income")
+
+
+class TaxAdjustmentCategory(models.Model):
+    """A Schedule 1 line that explains a book-tax difference (platform data, K-07-T04, ADR-0008).
+
+    Every tax-adjustment journal line on a revenue or expense account names one (amortization
+    add-back, CCA deduction, 50 % meals and entertainment…); an accounting-only line may name one
+    too. The Book Reconciliation report and the Schedule 1-style NI reconciliation group the
+    differences by category (K-07-T11, T12). Seeded by ``numo9.ledger.tax_categories``
+    (``seed_tax_categories``, data migration and after every ``migrate``); rows are referenced
+    by posted lines, so a category is retired (``is_active``), never deleted.
+    """
+
+    key = models.SlugField(_("key"), max_length=40, unique=True)
+    name = models.CharField(_("name"), max_length=120)
+    description = models.CharField(_("description"), max_length=300, blank=True)
+    schedule1_line = models.CharField(
+        _("Schedule 1 line"),
+        max_length=8,
+        blank=True,
+        help_text=_("The T2 Schedule 1 line the difference is reported on (blank: other)."),
+    )
+    direction = models.CharField(
+        _("usual direction"), max_length=12, choices=AdjustmentDirection.choices
+    )
+    sort = models.PositiveSmallIntegerField(_("order"), default=0)
+    is_active = models.BooleanField(_("active"), default=True)
+
+    class Meta:
+        ordering = ("sort", "key")
+        verbose_name = _("tax adjustment category")
+        verbose_name_plural = _("tax adjustment categories")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(direction__in=AdjustmentDirection.values),
+                name="ledger_taxcategory_direction_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return str(self.label)
+
+    @property
+    def label(self) -> Any:
+        """The translated name of a seeded category (its stored name otherwise)."""
+        from .tax_categories import LABELS
+
+        found = LABELS.get(self.key)
+        return found[0] if found else self.name
+
+    @property
+    def help_text(self) -> Any:
+        from .tax_categories import LABELS
+
+        found = LABELS.get(self.key)
+        return found[1] if found else self.description
+
+
 class JournalLine(OrgOwnedModel):
     """One debit or credit of an entry (C-02-T02).
 
@@ -934,6 +997,18 @@ class JournalLine(OrgOwnedModel):
     tracking = models.JSONField(_("tracking"), default=dict, blank=True)
     description = models.CharField(_("description"), max_length=500, blank=True)
     tax_code = models.CharField(_("tax code"), max_length=60, blank=True)
+    #: The Schedule 1 category a one-book line explains (K-07-T04): required on tax-adjustment
+    #: lines on revenue and expense accounts, optional on accounting-only lines, never on lines
+    #: of both books.
+    tax_category = models.ForeignKey(
+        TaxAdjustmentCategory,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        db_index=False,
+        verbose_name=_("tax adjustment category"),
+    )
 
     # Lines have no public id of their own (the entry's is used), no creator (the entry's) and are
     # never soft-deleted (posted lines are append-only; draft lines are replaced).

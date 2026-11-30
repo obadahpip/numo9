@@ -23,6 +23,9 @@ code                               when
                                    (another organisation's, or deleted) — C-03-T02
 ``ledger.account.archived``        an archived account (C-01 ``assert_postable``)
 ``ledger.account.not_leaf``        a parent account (post to a sub-account)
+``ledger.journal.tax_category_missing`` a tax adjustment category that doesn't exist (K-07-T04)
+``ledger.journal.tax_category_both`` a category on a line of both books: a category explains a
+                                   one-book difference (K-07-T04)
 ``ledger.journal.unbalanced``      debits ≠ credits in a book the entry touches —
                                    "Debits 1,000.00 ≠ credits 999.99 in the tax book
                                    (difference 0.01)"
@@ -109,6 +112,9 @@ class LineSpec:
     tracking: dict[str, Any] = field(default_factory=dict)
     description: str = ""
     tax_code: str = ""
+    #: The Schedule 1 category a one-book line explains (K-07-T04): a
+    #: ``TaxAdjustmentCategory``, its id or its key.
+    tax_category: Any = None
     #: The tax the line carries, per component (G-05-T02): not compared, never stored here.
     tax_parts: tuple[TaxPart, ...] = field(default=(), compare=False, repr=False)
 
@@ -138,6 +144,8 @@ class ValidatedLine:
     credit: Decimal
     book: str
     spec: LineSpec
+    #: The resolved ``TaxAdjustmentCategory`` id (K-07-T04).
+    tax_category_id: int | None = None
 
 
 @dataclass(frozen=True)
@@ -335,6 +343,7 @@ def validate_journal(
                 "ledger.journal.contact_missing",
                 line=line_no,
             )
+        category_id = _tax_category(problems, line_no, line)
         key = line.account.pk if isinstance(line.account, Account) else line.account
         account = accounts.get(key) if isinstance(key, int) else None
         if account is None:
@@ -355,7 +364,9 @@ def validate_journal(
                     )
                 )
             validated.append(
-                ValidatedLine(line_no, account, debit or ZERO, credit or ZERO, line.book, line)
+                ValidatedLine(
+                    line_no, account, debit or ZERO, credit or ZERO, line.book, line, category_id
+                )
             )
     # A balance message about a journal whose amounts are themselves wrong would only confuse.
     totals = _totals(amounts) if amounts_valid else {}
@@ -377,6 +388,35 @@ def validate_journal(
     touched = set(totals)
     scope = Book.BOTH if touched == {Book.ACCOUNTING, Book.TAX} else touched.pop()
     return ValidatedJournal(spec, tuple(validated), scope, totals)
+
+
+def _tax_category(problems: _Problems, line_no: int, line: LineSpec) -> int | None:
+    """K-07-T04: the line's category id, checked (exists; only on a one-book line)."""
+    if line.tax_category is None or line.tax_category == "":
+        return None
+    from .models import TaxAdjustmentCategory
+    from .tax_categories import resolve
+
+    try:
+        category = resolve(line.tax_category)
+    except (TaxAdjustmentCategory.DoesNotExist, ValueError):
+        problems.add(
+            _("Line %(line)d: “%(category)s” isn't a tax adjustment category."),
+            "ledger.journal.tax_category_missing",
+            line=line_no,
+            category=str(line.tax_category),
+        )
+        return None
+    if line.book == Book.BOTH:
+        problems.add(
+            _(
+                "Line %(line)d: a tax adjustment category explains a difference between the "
+                "books — it goes on a line of one book only, not both."
+            ),
+            "ledger.journal.tax_category_both",
+            line=line_no,
+        )
+    return int(category.pk)
 
 
 def _totals(lines: Sequence[tuple[Decimal, Decimal, str]]) -> dict[str, tuple[Decimal, Decimal]]:

@@ -49,8 +49,10 @@ def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
     from django.apps import apps as global_apps
 
     from .gifi import seed_gifi
+    from .tax_categories import seed_tax_categories
 
     seed_gifi(kwargs.get("apps") or global_apps, missing_only=True)
+    seed_tax_categories(kwargs.get("apps") or global_apps, missing_only=True)
 
 
 def _has_posted_lines(account: Any) -> bool:

@@ -11,8 +11,10 @@ only, refused by the service for anyone else).
 - ``PATCH conversion/`` ``{conversion_date?, lock_balances?, step?, completed_steps?}`` — the
   wizard saves its progress here at every step;
 - ``GET conversion/lines`` · ``PUT conversion/lines`` ``{lines: [{account, debit, credit,
-  description, contact}]}`` — set the opening balances of those accounts (a line with neither a
-  debit nor a credit removes the account's balance); all or nothing, problems per row;
+  description, contact, tax_debit, tax_credit}]}`` (the tax columns, K-07-T07: the tax book's
+  balance when it differs — empty means the same as accounting) — set the opening balances of
+  those accounts (a line with neither a debit nor a credit removes the account's balance); all
+  or nothing, problems per row;
 - ``GET conversion/documents?kind=invoice|bill`` · ``POST conversion/documents`` ``{kind,
   rows, dry_run}`` — add open documents (the paste-friendly grids: ``contact`` by id or name);
   all or nothing, problems per row (``dry_run`` validates only) ·
@@ -139,6 +141,9 @@ def line_row(line: ConversionLine) -> dict[str, Any]:
         },
         "debit": _money(line.debit),
         "credit": _money(line.credit),
+        # K-07-T07: the tax book's balance when it differs (null = same as accounting).
+        "tax_debit": _money(line.tax_debit) if line.has_tax_column else None,
+        "tax_credit": _money(line.tax_credit) if line.has_tax_column else None,
         "description": line.description,
         "contact": _contact(line.contact),
     }
@@ -297,6 +302,16 @@ class LineInSerializer(serializers.Serializer[Any]):
     credit = serializers.CharField(required=False, allow_blank=True, default="")
     description = serializers.CharField(required=False, allow_blank=True, default="")
     contact = serializers.CharField(required=False, allow_blank=True, allow_null=True)
+    tax_debit = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        allow_null=True,
+        default=None,
+        help_text="Tax book balance when it differs (K-07-T07); empty = same as accounting",
+    )
+    tax_credit = serializers.CharField(
+        required=False, allow_blank=True, allow_null=True, default=None
+    )
 
 
 class LinesSerializer(serializers.Serializer[Any]):
@@ -305,6 +320,12 @@ class LinesSerializer(serializers.Serializer[Any]):
 
 def _amount_or_zero(text: str) -> str:
     return (text or "").replace(",", "").strip() or "0"
+
+
+def _tax_amount(text: str | None) -> str | None:
+    """A tax column cell (K-07-T07): ``None`` when empty (the accounting balance applies)."""
+    cleaned = (text or "").replace(",", "").strip()
+    return cleaned or None
 
 
 class ConversionLinesView(APIView):
@@ -373,6 +394,8 @@ class ConversionLinesView(APIView):
                                 credit=credit,
                                 description=row["description"],
                                 contact=contact,
+                                tax_debit=_tax_amount(row.get("tax_debit")),
+                                tax_credit=_tax_amount(row.get("tax_credit")),
                             )
                 except (DjangoValidationError, ArithmeticError) as error:
                     found = (

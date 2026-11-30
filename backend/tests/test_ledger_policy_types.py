@@ -41,8 +41,10 @@ def lines(org: Organisation, debit: str, credit: str, book: str = "tax") -> tupl
 
     with org_context(org):
         d, c = Account.objects.get(code=debit), Account.objects.get(code=credit)
+    # A tax-only line on an expense account names its Schedule 1 category (K-07-T04).
+    category = "cca" if book == "tax" and d.type == "expense" else None
     return (
-        LineSpec(d, debit=Decimal("417.22"), book=book),
+        LineSpec(d, debit=Decimal("417.22"), book=book, tax_category=category),
         LineSpec(c, credit=Decimal("417.22"), book=book),
     )
 
@@ -73,7 +75,11 @@ def test_tax_adjustment_in_both_books_lists_every_line(org: Organisation) -> Non
                 journal_type=JournalCategory.TAX_ADJUSTMENT,
             )
         )
-    assert codes(raised.value) == ["ledger.journal.tax_adjustment_book"] * 2
+    assert codes(raised.value) == [
+        "ledger.journal.tax_adjustment_book",
+        "ledger.journal.tax_category_required",  # K-07-T04: the expense line has no category
+        "ledger.journal.tax_adjustment_book",
+    ]
 
 
 def test_tax_book_tax_adjustment_posts(org: Organisation) -> None:

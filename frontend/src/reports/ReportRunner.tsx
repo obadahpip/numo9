@@ -4,11 +4,11 @@
  * Report runner (K-01-T13, wireframe 55): a sticky parameter bar built from the report's
  * parameter schema — date range presets (FYE-aware on the server) or custom dates, or a balance
  * date; comparisons (none / N previous periods / prior year, up to 12); the basis chip (the
- * organisation default from tax settings, or the override); the accounting/tax book switch; the
- * tracking filter — with **Update** (and Enter in any field). Then the report header (K-01-T06)
+ * organisation default from tax settings, or the override); the tracking filter — with **Update** (and Enter in any field). Then the report header (K-01-T06)
  * and the results in the design-system `ReportTable` (sticky header and first column, ⤢ drill on
  * each figure, compact view, windowed for long reports; a 12-column comparison scrolls inside the
- * table). Export menu: PDF, XLSX (also for Google Sheets), CSV — the same body as the screen.
+ * table). The book switch (K-07-T15) sits in the title bar: Accounting · Tax · Side by side runs
+ * at once and is remembered per person per report. Export menu: PDF, XLSX (also for Google Sheets), CSV — the same body as the screen.
  * Tax reports (G-05-T10) add the tax period presets (current, last filed), the tie-out card and
  * the flags and document links of their rows (`tax/TaxPanel.tsx`). The aged receivables and
  * payables reports (K-03) add the age-by and bucket fields and the organisation's aging settings
@@ -17,6 +17,7 @@
 import {
   Badge,
   Button,
+  cn,
   ErrorState,
   ExplainPanel,
   Input,
@@ -25,12 +26,14 @@ import {
   Skeleton,
   Switch,
   type AppLocale,
+  type ReportTableColumn,
   type ReportTableRow,
 } from "@numo9/ui";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 
+import { TAX_BOOK_FRAME } from "@/components/TaxBook";
 import { useFormatMessage } from "@/i18n";
 import { taxSettingsUrl } from "@/tax/settings/links";
 
@@ -43,6 +46,8 @@ import {
   type ReportSummary,
 } from "./api";
 import { AGING_SUMMARIES, AgingBars } from "./aging/AgingBars";
+import { BookSwitch } from "./BookSwitch";
+import { BOOK_RECONCILIATION, BookReconciliationPanel } from "./books/BookReconciliationPanel";
 import { AGING_REPORTS, AgingSettingsPanel } from "./aging/AgingSettingsPanel";
 import { CONTROL_REPORTS, ControlCard } from "./aging/ControlCard";
 import { am } from "./aging/messages";
@@ -50,11 +55,11 @@ import { TAX_PERIODS, TaxRowsPanel, TieOutCard, TIE_REPORT } from "./tax/TaxPane
 import { tm } from "./tax/messages";
 import {
   basisLabels,
-  bookLabels,
   compareLabels,
   exportLabels,
   presetLabels,
   runner,
+  sideBySide,
 } from "./messages";
 
 export const PRESETS = [
@@ -117,6 +122,9 @@ export function initialParams(
   const names = new Set(report.params.map((p) => p.name));
   if (names.has("date_from") && names.has("date_to")) params.preset = "this_financial_year";
   if (names.has("as_of") && !params.as_of) params.as_of = today;
+  // K-07-T15: the book this person last chose on the report, unless the link names one.
+  const book = report.params.find((p) => p.name === "book");
+  if (book && report.book && book.choices.includes(report.book)) params.book = report.book;
   search?.forEach((value, key) => {
     if (key === "preset" || key === "layout" || names.has(key)) params[key] = value;
   });
@@ -131,15 +139,48 @@ export function withoutCode(label: string): string {
 }
 
 export function toTableRows(body: ReportBody, { codes = true } = {}): ReportTableRow[] {
-  return [...body.rows, ...body.totals].map((row) => ({
-    key: row.key,
-    label: !codes && row.key.startsWith("account:") ? withoutCode(row.label) : row.label,
-    kind: row.kind,
-    level: row.level,
-    values: row.values,
-    drillable: row.drill !== null,
-    notes: row.notes,
-  }));
+  return [...body.rows, ...body.totals].map((row) => {
+    // Side by side (K-07-T16): a figure without a drill column (an adjustment) has no ⤢.
+    const perColumn = (row.drill as { columns?: unknown[] } | null)?.columns;
+    const noDrill = Array.isArray(perColumn)
+      ? perColumn.flatMap((column, index) => (column === null ? [index] : []))
+      : undefined;
+    return {
+      key: row.key,
+      label: !codes && row.key.startsWith("account:") ? withoutCode(row.label) : row.label,
+      kind: row.kind,
+      level: row.level,
+      values: row.values,
+      drillable: row.drill !== null,
+      noDrill: noDrill?.length ? noDrill : undefined,
+      notes: row.notes,
+    };
+  });
+}
+
+const SIDE_PARTS = ["accounting", "adjustments", "tax"] as const;
+
+/**
+ * Side by side (K-07-T14/T16): the server's `p0:accounting` · `p0:adjustments` · `p0:tax`
+ * columns ("Jan–Dec 2026 · Accounting"…) become Accounting · Adjustments · Tax under a group
+ * heading per period; the adjustments column is muted, the tax column carries the tax-book
+ * accent. Other reports' columns pass through.
+ */
+export function toTableColumns(
+  body: ReportBody,
+  labels: Record<(typeof SIDE_PARTS)[number], string>,
+): ReportTableColumn[] {
+  return body.columns.map((column) => {
+    const part = SIDE_PARTS.find((p) => column.key.endsWith(`:${p}`));
+    if (!part) return column;
+    const at = column.label.lastIndexOf(" · ");
+    return {
+      key: column.key,
+      label: labels[part],
+      group: at > 0 ? column.label.slice(0, at) : column.label,
+      tone: part === "adjustments" ? "adjustment" : part === "tax" ? "tax" : undefined,
+    };
+  });
 }
 
 export interface ReportRunnerProps {
@@ -253,6 +294,8 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
   const periodReport = names.has("date_from") && names.has("date_to");
   const query = runQuery(report, params);
   const comparing = names.has("compare") && params.compare && params.compare !== "none";
+  const bookChoices = report.params.find((p) => p.name === "book")?.choices ?? [];
+  const taxBook = body?.params.book === "tax";
 
   return (
     <div className="flex flex-col gap-4">
@@ -285,6 +328,19 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
               ))}
             </ul>
           </details>
+          {bookChoices.length ? (
+            <BookSwitch
+              choices={bookChoices}
+              value={params.book ?? "accounting"}
+              disabled={state === "running"}
+              onChange={(book) => {
+                const next = { ...params, book };
+                setParams(next);
+                void reportsApi.setBook(org, report.slug, book);
+                void run(report, next);
+              }}
+            />
+          ) : null}
           {renderLayoutEditor ? (
             <Button variant="secondary" onClick={() => setEditing(true)} disabled={!body}>
               {fm(runner.editLayout)}
@@ -449,28 +505,6 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             />
           </label>
         ) : null}
-        {names.has("book") ? (
-          <div role="group" aria-label={fm(runner.book)} className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-fg" aria-hidden="true">
-              {fm(runner.book)}
-            </span>
-            <div className="flex">
-              {["accounting", "tax"].map((book, i) => (
-                <Button
-                  key={book}
-                  type="button"
-                  size="sm"
-                  variant={(params.book ?? "accounting") === book ? "primary" : "secondary"}
-                  aria-pressed={(params.book ?? "accounting") === book}
-                  className={i === 0 ? "rounded-e-none" : "rounded-s-none"}
-                  onClick={() => set("book", book)}
-                >
-                  {fm(bookLabels[book]!)}
-                </Button>
-              ))}
-            </div>
-          </div>
-        ) : null}
         {names.has("tracking") ? (
           <label className="flex flex-col gap-1 text-xs font-semibold text-fg">
             {fm(runner.tracking)}
@@ -514,9 +548,10 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
 
       {body && header && state !== "gated" ? (
         <section
-          className="flex flex-col gap-3"
+          className={cn("flex flex-col gap-3", taxBook && TAX_BOOK_FRAME)}
           aria-busy={state === "running"}
           data-report-body=""
+          data-book={String(body.params.book ?? "")}
         >
           <header className="flex flex-col gap-0.5" data-report-header="">
             <p className="text-lg font-semibold text-fg">{header.display_name}</p>
@@ -537,7 +572,13 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
                   <Badge tone="neutral">{header.basis_label}</Badge>
                 </Link>
               ) : null}
-              <Badge tone="neutral">{header.book_label}</Badge>
+              {/* K-07-T17: the tax book's label carries the accent, as its frame does. */}
+              <Badge
+                tone={taxBook ? "accent" : "neutral"}
+                data-tax-book-label={taxBook ? "" : undefined}
+              >
+                {header.book_label}
+              </Badge>
             </div>
             {(body.alerts ?? [])
               .filter(
@@ -579,6 +620,9 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             ) : null}
           </header>
           {report.id === TIE_REPORT ? <TieOutCard body={body} /> : null}
+          {report.id === BOOK_RECONCILIATION ? (
+            <BookReconciliationPanel org={org} body={body} />
+          ) : null}
           {CONTROL_REPORTS.has(report.id) ? <ControlCard org={org} body={body} /> : null}
           {AGING_REPORTS.has(report.id) ? (
             <AgingSettingsPanel
@@ -594,7 +638,11 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
           ) : null}
           <ReportTable
             caption={header.title}
-            columns={body.columns}
+            columns={toTableColumns(body, {
+              accounting: fm(sideBySide.accounting),
+              adjustments: fm(sideBySide.adjustments),
+              tax: fm(sideBySide.tax),
+            })}
             rows={toTableRows(body, { codes })}
             locale={locale}
             compact={compact}

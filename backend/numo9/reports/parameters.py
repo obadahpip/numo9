@@ -18,7 +18,8 @@ G-06 tax-settings default unless the report overrides it, with the header label 
 (organisation default)").
 
 **Book** — ``book_filter(book)``: the line books of a report book (``both`` + the book; lines of
-the other book only never count). ``accounting`` by default; ``tax`` is filled in K-07.
+the other book only never count). ``accounting`` by default, or ``tax`` (K-07); the rule itself
+is ``numo9.ledger.balances.line_books``.
 
 **Tracking** — ``tracking_filter(selection)``: ``{category: [option, …]}`` → a filter on the lines'
 ``tracking`` JSON (a line matches when, for every category chosen, its option is one of those).
@@ -51,6 +52,8 @@ PRESETS = (
 COMPARISONS = ("none", "previous", "prior_year")
 MAX_COMPARISONS = 12
 BOOKS = ("accounting", "tax")
+#: The book choices of a report that can show both books side by side (K-07-T14).
+BOOKS_SIDE_BY_SIDE = (*BOOKS, "side_by_side")
 TRACKING_KEY = re.compile(r"^[A-Za-z0-9-]+(?:_[A-Za-z0-9-]+)*$")
 
 
@@ -199,11 +202,14 @@ def resolve_basis(organisation: Any, override: str | None = None) -> Basis:
 
 
 def book_filter(book: str = "accounting") -> list[str]:
-    from numo9.ledger.models import Book
+    """The line books of a report book (``numo9.ledger.balances.line_books``, K-07-T05); an
+    unknown book is a ``ReportError``."""
+    from numo9.ledger.balances import UnknownBook, line_books
 
-    if book not in BOOKS:
-        raise ReportError(f"Unknown book {book!r}.", code="reports.book.unknown")
-    return [Book.BOTH, book]
+    try:
+        return line_books(book)
+    except UnknownBook:
+        raise ReportError(f"Unknown book {book!r}.", code="reports.book.unknown") from None
 
 
 def tracking_filter(selection: dict[str, list[str]] | None, prefix: str = "") -> Q:

@@ -38,11 +38,14 @@ import { useDocumentLinesLabels } from "@/documents/labels";
 import { useDebounced } from "@/directory/useDebounced";
 import type { FileDocument } from "@/files/api";
 import { uploadFile } from "@/files/upload";
+import { TaxBookFrame } from "@/components/TaxBook";
 import { useFormatMessage } from "@/i18n";
 
-import { getJournal } from "../api";
+import { getJournal, type TaxCategory } from "../api";
 import {
+  CATEGORY_TYPES,
   filledLines,
+  linesFor,
   SELECTABLE_TYPES,
   writeApi,
   type CheckResult,
@@ -155,7 +158,7 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
       journal_type: journalType,
       narration,
       auto_reverse_on: autoReverse || null,
-      lines: filledLines(lines),
+      lines: linesFor(journalType, lines),
       attachments: documents.map((document) => document.id),
     }),
     [date, journalType, narration, autoReverse, lines, documents],
@@ -191,6 +194,22 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
     (check?.needs.contact_lines ?? []).includes(filledIndexes.indexOf(index) + 1);
   const contactNeeded = lines.some(contactRequired);
   const showContacts = contactColumn || contactNeeded;
+
+  // K-07-T18: a tax adjustment's lines name their Schedule 1 category (required on revenue and
+  // expense accounts; the description of the chosen one shows under it).
+  const taxAdjustment = journalType === "tax_adjustment";
+  const [categories, setCategories] = useState<TaxCategory[] | null>(null);
+  useEffect(() => {
+    if (!taxAdjustment || categories) return;
+    writeApi
+      .taxCategories(org)
+      .then((result) => setCategories(result.status === 200 ? result.body.results : []))
+      .catch(() => setCategories([]));
+  }, [org, taxAdjustment, categories]);
+  const categoryRequired = (line: LineInput) =>
+    taxAdjustment && CATEGORY_TYPES.has(accountOf(line.account)?.type ?? "");
+  const categoryOf = (key: string | null | undefined) =>
+    (categories ?? []).find((category) => category.key === key);
 
   const chooseAccount = (index: number, accountId: string) => {
     setLine(index, { account: accountId });
@@ -238,6 +257,7 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
           book: line.book,
           contact: line.contact?.id ?? null,
           description: line.description,
+          tax_category: line.tax_category?.key ?? null,
         })),
       );
       setNarration(source.narration);
@@ -412,124 +432,179 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
         ) : null}
       </section>
 
-      <table className="w-full text-sm">
-        <caption className="pb-2 text-start text-lg font-semibold text-fg">{fm(wm.lines)}</caption>
-        <thead>
-          <tr className="text-start text-xs text-fg-muted">
-            <th scope="col" className="w-2/5 py-1 text-start">
-              {fm(wm.account)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(wm.debit)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(wm.credit)}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {fm(wm.description)}
-            </th>
-            {showContacts ? (
-              <th scope="col" className="py-1 ps-2 text-start" data-column="contact">
-                {fm(wm.contact)}
+      <TaxBookFrame active={journalType === "tax_adjustment"}>
+        <table className="w-full text-sm">
+          <caption className="pb-2 text-start text-lg font-semibold text-fg">
+            {fm(wm.lines)}
+          </caption>
+          <thead>
+            <tr className="text-start text-xs text-fg-muted">
+              <th scope="col" className="w-2/5 py-1 text-start">
+                {fm(wm.account)}
               </th>
-            ) : null}
-          </tr>
-        </thead>
-        <tbody>
-          {lines.map((line, index) => {
-            const n = index + 1;
-            return (
-              <tr key={index} className="border-t border-border align-top" data-line={n}>
-                <td className="py-2 pe-2">
-                  <AccountPicker
-                    ref={(element) => {
-                      accountRefs.current[index] = element;
-                    }}
-                    aria-label={fm(wm.accountOfLine, { line: n })}
-                    accounts={pickerAccounts}
-                    context="journal"
-                    value={line.account || null}
-                    onChange={(accountId) => chooseAccount(index, accountId ?? "")}
-                    typeLabels={accountTypes}
-                    emptyMessage={noAccounts}
-                    placeholder={fm(wm.chooseAccount)}
-                  />
-                  {line.account && chipFor(line.account) ? (
-                    <p
-                      data-chip="negative-cash"
-                      className="mt-1 inline-flex rounded-full bg-surface-danger-subtle px-2 py-0.5 text-xs font-medium text-fg-danger"
-                    >
-                      {chipFor(line.account)}
-                    </p>
-                  ) : null}
-                </td>
-                <td className="py-2 pe-2">
-                  <Input
-                    numeric
-                    inputMode="decimal"
-                    aria-label={fm(wm.debitOfLine, { line: n })}
-                    value={line.debit}
-                    onChange={(e) => setLine(index, { debit: e.target.value, credit: "" })}
-                  />
-                </td>
-                <td className="py-2 pe-2">
-                  <Input
-                    numeric
-                    inputMode="decimal"
-                    aria-label={fm(wm.creditOfLine, { line: n })}
-                    value={line.credit}
-                    onChange={(e) => setLine(index, { credit: e.target.value, debit: "" })}
-                  />
-                </td>
-                <td className="py-2">
-                  <Input
-                    aria-label={fm(wm.descriptionOfLine, { line: n })}
-                    value={line.description}
-                    onChange={(e) => setLine(index, { description: e.target.value })}
-                    onKeyDown={showContacts ? undefined : tabOut(index)}
-                  />
-                </td>
-                {showContacts ? (
-                  <td className="py-2 ps-2" data-column="contact">
-                    <select
+              <th scope="col" className="py-1 text-end">
+                {fm(wm.debit)}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {fm(wm.credit)}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {fm(wm.description)}
+              </th>
+              {taxAdjustment ? (
+                <th scope="col" className="py-1 ps-2 text-start" data-column="tax-category">
+                  {fm(wm.taxCategory)}
+                </th>
+              ) : null}
+              {showContacts ? (
+                <th scope="col" className="py-1 ps-2 text-start" data-column="contact">
+                  {fm(wm.contact)}
+                </th>
+              ) : null}
+            </tr>
+          </thead>
+          <tbody>
+            {lines.map((line, index) => {
+              const n = index + 1;
+              return (
+                <tr key={index} className="border-t border-border align-top" data-line={n}>
+                  <td className="py-2 pe-2">
+                    <AccountPicker
                       ref={(element) => {
-                        contactRefs.current[index] = element;
+                        accountRefs.current[index] = element;
                       }}
-                      aria-label={fm(wm.contactOfLine, { line: n })}
-                      aria-required={contactRequired(line, index) || undefined}
-                      aria-invalid={(contactRequired(line, index) && !line.contact) || undefined}
-                      data-required={contactRequired(line, index) ? "true" : undefined}
-                      value={line.contact ?? ""}
-                      onChange={(e) => setLine(index, { contact: e.target.value || null })}
-                      onKeyDown={tabOut(index)}
-                      className={`min-h-touch-target w-full rounded-md border bg-surface px-2 text-sm text-fg ${
-                        contactRequired(line, index) && !line.contact
-                          ? "border-border-danger"
-                          : "border-border"
-                      }`}
-                    >
-                      <option value="">{fm(wm.noContact)}</option>
-                      {(contacts ?? []).map((contact) => (
-                        <option key={contact.id} value={contact.id}>
-                          {contact.display_name}
-                        </option>
-                      ))}
-                    </select>
-                    {contactRequired(line, index) && !line.contact ? (
+                      aria-label={fm(wm.accountOfLine, { line: n })}
+                      accounts={pickerAccounts}
+                      context="journal"
+                      value={line.account || null}
+                      onChange={(accountId) => chooseAccount(index, accountId ?? "")}
+                      typeLabels={accountTypes}
+                      emptyMessage={noAccounts}
+                      placeholder={fm(wm.chooseAccount)}
+                    />
+                    {line.account && chipFor(line.account) ? (
                       <p
-                        className="mt-1 text-xs font-medium text-fg-danger"
-                        data-contact-required=""
+                        data-chip="negative-cash"
+                        className="mt-1 inline-flex rounded-full bg-surface-danger-subtle px-2 py-0.5 text-xs font-medium text-fg-danger"
                       >
-                        {fm(wm.contactRequired)}
+                        {chipFor(line.account)}
                       </p>
                     ) : null}
                   </td>
-                ) : null}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                  <td className="py-2 pe-2">
+                    <Input
+                      numeric
+                      inputMode="decimal"
+                      aria-label={fm(wm.debitOfLine, { line: n })}
+                      value={line.debit}
+                      onChange={(e) => setLine(index, { debit: e.target.value, credit: "" })}
+                    />
+                  </td>
+                  <td className="py-2 pe-2">
+                    <Input
+                      numeric
+                      inputMode="decimal"
+                      aria-label={fm(wm.creditOfLine, { line: n })}
+                      value={line.credit}
+                      onChange={(e) => setLine(index, { credit: e.target.value, debit: "" })}
+                    />
+                  </td>
+                  <td className="py-2">
+                    <Input
+                      aria-label={fm(wm.descriptionOfLine, { line: n })}
+                      value={line.description}
+                      onChange={(e) => setLine(index, { description: e.target.value })}
+                      onKeyDown={showContacts || taxAdjustment ? undefined : tabOut(index)}
+                    />
+                  </td>
+                  {taxAdjustment ? (
+                    <td className="py-2 ps-2" data-column="tax-category">
+                      <select
+                        aria-label={fm(wm.taxCategoryOfLine, { line: n })}
+                        aria-required={categoryRequired(line) || undefined}
+                        aria-invalid={(categoryRequired(line) && !line.tax_category) || undefined}
+                        aria-describedby={
+                          line.tax_category ? `${headingId}-category-${index}` : undefined
+                        }
+                        value={line.tax_category ?? ""}
+                        onChange={(e) => setLine(index, { tax_category: e.target.value || null })}
+                        onKeyDown={showContacts ? undefined : tabOut(index)}
+                        className={`min-h-touch-target w-full rounded-md border bg-surface px-2 text-sm text-fg ${
+                          categoryRequired(line) && !line.tax_category
+                            ? "border-border-danger"
+                            : "border-border"
+                        }`}
+                      >
+                        <option value="">{fm(wm.noTaxCategory)}</option>
+                        {(categories ?? []).map((category) => (
+                          <option key={category.key} value={category.key}>
+                            {fm(wm.taxCategoryOption, {
+                              name: category.name,
+                              line: category.schedule1_line,
+                            })}
+                          </option>
+                        ))}
+                      </select>
+                      {line.tax_category && categoryOf(line.tax_category) ? (
+                        <p
+                          id={`${headingId}-category-${index}`}
+                          className="mt-1 text-xs text-fg-muted"
+                          data-category-description=""
+                        >
+                          {categoryOf(line.tax_category)!.description}
+                        </p>
+                      ) : categoryRequired(line) ? (
+                        <p
+                          className="mt-1 text-xs font-medium text-fg-danger"
+                          data-category-required=""
+                        >
+                          {fm(wm.taxCategoryRequired)}
+                        </p>
+                      ) : null}
+                    </td>
+                  ) : null}
+                  {showContacts ? (
+                    <td className="py-2 ps-2" data-column="contact">
+                      <select
+                        ref={(element) => {
+                          contactRefs.current[index] = element;
+                        }}
+                        aria-label={fm(wm.contactOfLine, { line: n })}
+                        aria-required={contactRequired(line, index) || undefined}
+                        aria-invalid={(contactRequired(line, index) && !line.contact) || undefined}
+                        data-required={contactRequired(line, index) ? "true" : undefined}
+                        value={line.contact ?? ""}
+                        onChange={(e) => setLine(index, { contact: e.target.value || null })}
+                        onKeyDown={tabOut(index)}
+                        className={`min-h-touch-target w-full rounded-md border bg-surface px-2 text-sm text-fg ${
+                          contactRequired(line, index) && !line.contact
+                            ? "border-border-danger"
+                            : "border-border"
+                        }`}
+                      >
+                        <option value="">{fm(wm.noContact)}</option>
+                        {(contacts ?? []).map((contact) => (
+                          <option key={contact.id} value={contact.id}>
+                            {contact.display_name}
+                          </option>
+                        ))}
+                      </select>
+                      {contactRequired(line, index) && !line.contact ? (
+                        <p
+                          className="mt-1 text-xs font-medium text-fg-danger"
+                          data-contact-required=""
+                        >
+                          {fm(wm.contactRequired)}
+                        </p>
+                      ) : null}
+                    </td>
+                  ) : null}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </TaxBookFrame>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           <Button

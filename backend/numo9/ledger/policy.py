@@ -12,9 +12,18 @@ code                                       when
 =========================================  =====================================================
 ``ledger.journal.tax_adjustment_book``     a tax-adjustment journal line not in the tax book
 ``ledger.journal.tax_adjustment_bank``     a tax-adjustment journal line on a bank account
+``ledger.journal.tax_category_required``   a tax-adjustment journal line on a revenue or expense
+                                           account without a tax adjustment category — the
+                                           Schedule 1 line it explains (K-07-T04)
 ``ledger.journal.system_type``             a system type (Closing, Payroll, Depreciation) posted
                                            by anyone but its process (``caller``: ``year_end``,
                                            ``payroll``, ``depreciation``)
+``ledger.journal.tax_book_type``           a tax-only line (``book = tax``) on any other journal
+                                           than a tax adjustment, a Closing / Depreciation
+                                           journal, an opening balance or a system process that
+                                           posts the tax book (K-07-T03, ADR-0008 §1) — an
+                                           invoice, bill or general journal is the same fact in
+                                           both books
 =========================================  =====================================================
 
 **Account flags** (C-03-T04, set on the account in C-01):
@@ -79,6 +88,31 @@ SYSTEM_CALLERS: dict[str, str] = {
 }
 
 
+#: Account types whose tax-adjustment lines need a category: they change net income (K-07-T04).
+PL_TYPES = frozenset({AccountType.REVENUE, AccountType.EXPENSE})
+
+#: Journal types (``JournalCategory``) whose lines may be in the tax book only (K-07-T03).
+TAX_BOOK_CATEGORIES: frozenset[str] = frozenset(
+    {JournalCategory.TAX_ADJUSTMENT, JournalCategory.CLOSING, JournalCategory.DEPRECIATION}
+)
+#: Processes that post tax-only lines themselves (K-07-T03, ADR-0008 §1): the year-end roll per
+#: book (C-06), conversion opening balances per book (C-05/K-07-T07), the re-post of a recode
+#: (C-07: the original's books, unchanged), the CCA claim (I-03) and the corporate tax
+#: computation (G-08).
+TAX_BOOK_CALLERS: frozenset[str] = frozenset(
+    {"year_end", "conversion", "recode", "cca", "corporate_tax"}
+)
+
+
+def may_post_tax_book(spec: Any, caller: str | None) -> bool:
+    """Whether a journal may carry tax-only lines (K-07-T03)."""
+    return (
+        spec.journal_type in TAX_BOOK_CATEGORIES
+        or spec.type == JournalType.OPENING
+        or caller in TAX_BOOK_CALLERS
+    )
+
+
 class JournalRuleError(LedgerError):
     """The journal breaks one or more business rules; ``error_list`` has every problem."""
 
@@ -97,7 +131,8 @@ def _account_label(account: Any) -> str:
 
 def type_rules(checked: ValidatedJournal, problems: Problems, caller: str | None) -> None:
     """C-03-T03: tax adjustments post to the tax book only, never to a bank account; system
-    types only from their own process."""
+    types only from their own process. K-07-T03: tax-only lines only on journals allowed to post
+    the tax book (``may_post_tax_book``)."""
     journal_type = checked.spec.journal_type
     if journal_type == JournalCategory.TAX_ADJUSTMENT:
         for line in checked.lines:
@@ -115,6 +150,30 @@ def type_rules(checked: ValidatedJournal, problems: Problems, caller: str | None
                 problems.add(
                     _("Line %(line)d (%(account)s): a tax adjustment can't touch a bank account."),
                     "ledger.journal.tax_adjustment_bank",
+                    line=line.line_no,
+                    account=_account_label(line.account),
+                )
+            if line.account.type in PL_TYPES and line.tax_category_id is None:
+                problems.add(
+                    _(
+                        "Line %(line)d (%(account)s): choose the tax adjustment category — the "
+                        "Schedule 1 line this difference goes on (for example Capital cost "
+                        "allowance)."
+                    ),
+                    "ledger.journal.tax_category_required",
+                    line=line.line_no,
+                    account=_account_label(line.account),
+                )
+    elif not may_post_tax_book(checked.spec, caller):
+        for line in checked.lines:
+            if line.book == Book.TAX:
+                problems.add(
+                    _(
+                        "Line %(line)d (%(account)s): only a tax adjustment journal can post to "
+                        "the tax book alone. Set the line's book to Both, or post the difference "
+                        "as a Tax adjustment journal."
+                    ),
+                    "ledger.journal.tax_book_type",
                     line=line.line_no,
                     account=_account_label(line.account),
                 )

@@ -64,14 +64,11 @@ def _money(value: Any) -> Decimal:
 
 
 def _control_lines(organisation: Any, side: Side, as_at: dt.date) -> Any:
-    from numo9.ledger.models import LOCKED_STATUSES, Book, JournalLine
+    from numo9.ledger.balances import posted_lines
 
-    return JournalLine._base_manager.filter(
-        organisation=organisation,
-        account__system_role=control_role(side),
-        entry__status__in=sorted(LOCKED_STATUSES),
-        book__in=(Book.BOTH, Book.ACCOUNTING),
-        date__lte=as_at,
+    # The accounting book (K-07-T05: the book-aware query layer).
+    return posted_lines("accounting", date_to=as_at, organisation=organisation).filter(
+        account__system_role=control_role(side)
     )
 
 

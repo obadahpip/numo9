@@ -76,6 +76,8 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # Canada), the same for every organisation; an organisation's own rates are OrgOwned.
         "currencies.Currency",
         "currencies.FeedRate",
+        # Tax adjustment categories (K-07-T04): the T2 Schedule 1 lines, the same for everyone.
+        "ledger.TaxAdjustmentCategory",
         # CRA per-kilometre allowance rates (E-04-T02): published rates, the same for everyone.
         "purchases.MileageRate",
         # Organisation directory (V-01-T02): a derived, cross-organisation read model of directory

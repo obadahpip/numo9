@@ -12,6 +12,7 @@ class ReportsConfig(AppConfig):
     def ready(self) -> None:
         from . import (  # noqa: F401 — registers them
             aged,
+            book_reconciliation,
             cashflow,
             control,
             ledger_detail,

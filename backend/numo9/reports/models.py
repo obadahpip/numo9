@@ -156,6 +156,38 @@ class ReportFavourite(OrgOwnedModel):
         return f"{self.report_id} ★ {self.user_id}"
 
 
+class ReportBookChoice(OrgOwnedModel):
+    """The book a person last chose on a report (K-07-T15): accounting, tax or side by side — per
+    person, per organisation, per report; the runner opens the report on it."""
+
+    report_id = models.CharField(_("report"), max_length=60)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="+",
+        verbose_name=_("person"),
+    )
+    book = models.CharField(_("book"), max_length=20)
+    updated_at = models.DateTimeField(_("chosen at"), auto_now=True)
+
+    class Meta:
+        ordering = ("report_id",)
+        verbose_name = _("report book choice")
+        verbose_name_plural = _("report book choices")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["organisation", "user", "report_id"], name="reports_book_choice_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(book__in=["accounting", "tax", "side_by_side"]),
+                name="reports_book_choice_book",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.report_id} · {self.book} · {self.user_id}"
+
+
 class AgingBasis(models.TextChoices):
     DUE_DATE = "due_date", _("Due date")
     INVOICE_DATE = "invoice_date", _("Invoice date")

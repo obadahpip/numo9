@@ -215,6 +215,7 @@ def _restore(
                     tracking=dict(line.tracking or {}),
                     description=line.description,
                     tax_code=line.tax_code,
+                    tax_category=line.tax_category_id,
                 )
             )
             continue
@@ -228,6 +229,7 @@ def _restore(
                 tracking=dict(coding.get("tracking") or {}),
                 description=line.description,
                 tax_code=coding.get("tax_code") or "",
+                tax_category=line.tax_category_id,
             )
         )
     restored = post_repost(

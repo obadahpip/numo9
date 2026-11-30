@@ -618,6 +618,7 @@ class TaxTieOutReport(TaxReport):
         from django.db.models import Sum
         from django.db.models.functions import Coalesce
 
+        from numo9.ledger.balances import posted_lines
         from numo9.ledger.models import LOCKED_STATUSES, Account, JournalLine
         from numo9.ledger.sequence import format_journal_number
 
@@ -634,12 +635,8 @@ class TaxTieOutReport(TaxReport):
             account = accounts.get(role)
             if account is None:
                 continue
-            moved = JournalLine.objects.filter(
-                account=account,
-                entry__status__in=LOCKED_STATUSES,
-                entry__date__gte=start,
-                entry__date__lte=end,
-                book__in=("both", "accounting"),
+            moved = posted_lines(  # the accounting book (K-07-T05)
+                "accounting", date_from=start, date_to=end, accounts=[account.pk]
             ).aggregate(d=Coalesce(Sum("debit"), ZERO), c=Coalesce(Sum("credit"), ZERO))
             gl = (moved["d"] - moved["c"]) * sign
             report = lines.filter(kind__in=kinds, side=side).aggregate(

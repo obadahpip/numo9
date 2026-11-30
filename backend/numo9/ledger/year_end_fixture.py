@@ -25,7 +25,7 @@ from django.db import transaction
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
 
-from .models import Account, Book, JournalEntry
+from .models import Account, Book, JournalCategory, JournalEntry
 from .services import post_journal
 from .validation import JournalSpec, LineSpec
 
@@ -66,10 +66,20 @@ def _post(
         JournalSpec(
             date=day,
             lines=[
-                LineSpec(account=accounts[debit], debit=Decimal(amount), book=book),
+                LineSpec(
+                    account=accounts[debit],
+                    debit=Decimal(amount),
+                    book=book,
+                    # K-07-T04: a tax-only expense line names its Schedule 1 category.
+                    tax_category="cca" if book == Book.TAX else None,
+                ),
                 LineSpec(account=accounts[credit], credit=Decimal(amount), book=book),
             ],
             narration=f"{NARRATION}: {what}",
+            # The CCA claim is a book-tax difference: a tax adjustment journal (K-07-T03).
+            journal_type=(
+                JournalCategory.TAX_ADJUSTMENT if book == Book.TAX else JournalCategory.GENERAL
+            ),
         ),
         user=None,
     )

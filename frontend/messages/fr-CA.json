@@ -1221,6 +1221,11 @@
     "updateMethod": "Mettre à jour le mode de paiement",
     "yours": "Votre forfait"
   },
+  "books": {
+    "taxBook": {
+      "label": "Tax book"
+    }
+  },
   "bulk": {
     "action": {
       "export": "Export",
@@ -3169,6 +3174,7 @@
       "status": "Statut",
       "statusName": "{status, select, draft {Brouillon} awaiting_approval {En attente d’approbation} posted {Comptabilisée} reversed {Contrepassée} other {{status}}}",
       "system": "le système",
+      "taxCategory": "Schedule 1: {name} (line {line})",
       "title": "Écriture {number}",
       "totalIn": "Total, {book}",
       "type": "Type",
@@ -3206,6 +3212,7 @@
       "loading": "Loading accounts…",
       "narration": "Narration",
       "noContact": "No contact",
+      "noTaxCategory": "Choose a category",
       "outOfBalance": "Out of balance by {amount}",
       "overrideBody": "As an adviser you may post it anyway. The reason is kept with the journal and in the audit log.",
       "overrideConfirm": "Post with this reason",
@@ -3219,6 +3226,10 @@
       "saveDraft": "Save as draft",
       "showContacts": "Show contact column",
       "submitForApproval": "Submit for approval",
+      "taxCategory": "Schedule 1 category",
+      "taxCategoryOfLine": "Schedule 1 category, line {line}",
+      "taxCategoryOption": "{name} (line {line})",
+      "taxCategoryRequired": "Choose the Schedule 1 line this difference goes on — a revenue or expense line of a tax adjustment needs one.",
       "title": "New manual journal",
       "totals": "Debits {debit} · Credits {credit}",
       "type": "Journal type",
@@ -4350,7 +4361,36 @@
     },
     "book": {
       "accounting": "Accounting",
+      "sideBySide": "Side by side",
       "tax": "Tax"
+    },
+    "books": {
+      "account": "{code} · {name}",
+      "accountFigures": "Accounting {accounting} · accounting only {accountingOnly} · tax only {taxOnly} · tax {tax}",
+      "accountingNi": "Accounting NI",
+      "additions": "Add",
+      "adjustments": "Adjustments",
+      "bookName": "{book, select, accounting {Accounting only} tax {Tax only} other {{book}}}",
+      "byAccount": "Differences by account",
+      "colAmount": "Amount",
+      "colBook": "Book",
+      "colCategory": "Schedule 1 category",
+      "colDate": "Date",
+      "colJournal": "Journal",
+      "deductions": "Deduct",
+      "difference": "Difference",
+      "differenceOk": "{amount} ✓",
+      "draftJournal": "Journal",
+      "failed": "The reconciliation couldn't be loaded. Try again in a moment.",
+      "journals": "Journals behind the difference",
+      "line": "{label} (line {line})",
+      "noDifferences": "No differences between the books in this period.",
+      "none": "None",
+      "notReconciled": "{amount} isn't explained by accounting-only or tax-only entries. Ask your adviser to review the journals below.",
+      "reconciled": "The books reconcile: every difference is explained.",
+      "schedule": "Schedule 1 — net income for tax purposes",
+      "summary": "From accounting net income to tax net income",
+      "taxNi": "Tax NI"
     },
     "category": {
       "banking": "Banking",
@@ -4514,6 +4554,11 @@
       "unknown": "There's no such report",
       "unknownBody": "The address may be old. Every report is listed on the report home.",
       "update": "Update"
+    },
+    "sideBySide": {
+      "accounting": "Accounting",
+      "adjustments": "Adjustments",
+      "tax": "Tax"
     }
   },
   "routes": {

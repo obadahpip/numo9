@@ -3,7 +3,8 @@
 - ``POST journals`` — write a manual journal and post it (``"post": false`` keeps it a draft):
   ``date``, ``journal_type`` (General / Adjusting / Reclass / Tax adjustment — the system types
   are never accepted here), ``narration``, ``auto_reverse_on``, ``lines`` (``account``,
-  ``debit``, ``credit``, ``book``, ``contact``, ``description``, ``tracking``), ``attachments``
+  ``debit``, ``credit``, ``book``, ``contact``, ``description``, ``tracking``, ``tax_category``
+  — K-07-T04), ``attachments``
   (document ids) and ``override_reason`` (an adviser posting past the cash guard). 201 with the
   journal (the read API's detail shape).
 - ``POST journals/check`` — the same body, nothing written: every problem the journal would
@@ -84,6 +85,14 @@ class LineInputSerializer(serializers.Serializer[Any]):
     contact = serializers.UUIDField(required=False, allow_null=True, default=None)
     description = serializers.CharField(required=False, allow_blank=True, default="")
     tracking = serializers.DictField(required=False, default=dict)
+    tax_category = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        allow_null=True,
+        default=None,
+        help_text="Tax adjustment category key (K-07-T04), e.g. cca — required on the revenue "
+        "and expense lines of a tax adjustment journal",
+    )
 
 
 class JournalInputSerializer(serializers.Serializer[Any]):
@@ -160,6 +169,7 @@ def _resolve(data: dict[str, Any]) -> tuple[JournalSpec, list[Document]]:
                 contact=contacts.get(line["contact"]) if line.get("contact") else None,
                 tracking=line.get("tracking") or {},
                 description=line.get("description") or "",
+                tax_category=line.get("tax_category") or None,
             )
             for line in lines
         ),

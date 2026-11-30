@@ -41,8 +41,11 @@ from typing import Any, ClassVar
 
 import structlog
 from django.utils.functional import Promise
+from django.utils.translation import gettext as _
 
 PARAM_KINDS = ("date", "choice", "bool", "int", "text")
+#: The book value that runs a report in both books, side by side (K-07-T14).
+SIDE_BY_SIDE = "side_by_side"
 ROW_KINDS = ("section", "row", "total", "text")
 log = structlog.get_logger("numo9.reports")
 
@@ -171,6 +174,11 @@ class ReportDefinition:
     params: ClassVar[tuple[ParamSpec, ...]] = ()
     #: Other words people search the report by (K-01-T18): "TB", "income statement"…
     keywords: ClassVar[tuple[str | Promise, ...]] = ()
+    #: Reads only the ledger and the chart: its runs may be cached by ledger version (K-07-T13).
+    cacheable: ClassVar[bool] = False
+    #: Takes ``book=side_by_side`` (K-07-T14, T16): every value column becomes Accounting ·
+    #: Adjustments · Tax, from one run per book.
+    side_by_side: ClassVar[bool] = False
 
     def clean_params(self, raw: Mapping[str, Any] | None) -> dict[str, Any]:
         raw = dict(raw or {})
@@ -202,6 +210,8 @@ class ReportDefinition:
         from numo9.tenancy.context import org_context
 
         params = self.clean_params(raw)
+        if self.side_by_side and params.get("book") == SIDE_BY_SIDE:
+            return self._side_by_side(organisation, params)
         with org_context(organisation):
             data = self.query(organisation, params)
             rows = self.rows(data, params)
@@ -219,6 +229,30 @@ class ReportDefinition:
                 )
         return dataclasses.replace(result, alerts=alerts) if alerts else result
 
+    def _side_by_side(self, organisation: Any, params: dict[str, Any]) -> ReportResult:
+        """One run per book merged column by column (ADR-0008 §6): Accounting · Adjustments (tax −
+        accounting) · Tax, so each row reconciles by construction."""
+        accounting = self.run(organisation, {**params, "book": "accounting"})
+        tax = self.run(organisation, {**params, "book": "tax"})
+        columns = [
+            Column(f"{column.key}:{book}", label)
+            for column in accounting.columns
+            for book, label in (
+                ("accounting", f"{column.label} · {_('Accounting')}"),
+                ("adjustments", f"{column.label} · {_('Adjustments')}"),
+                ("tax", f"{column.label} · {_('Tax')}"),
+            )
+        ]
+        alerts = [*accounting.alerts, *(a for a in tax.alerts if a not in accounting.alerts)]
+        return ReportResult(
+            self,
+            params,
+            columns,
+            merge_side_by_side(accounting.rows, tax.rows),
+            merge_side_by_side(accounting.totals, tax.totals),
+            alerts,
+        )
+
     def summary(self) -> dict[str, Any]:
         return {
             "id": self.id,
@@ -229,6 +263,56 @@ class ReportDefinition:
             "feature": self.feature,
             "params": [spec.as_dict() for spec in self.params],
         }
+
+
+def _three(accounting: Decimal | None, tax: Decimal | None) -> list[Decimal | None]:
+    if accounting is None and tax is None:
+        return [None, None, None]
+    a, t = accounting or Decimal("0.00"), tax or Decimal("0.00")
+    return [a, t - a, t]
+
+
+def merge_side_by_side(
+    accounting: Sequence[ReportRow], tax: Sequence[ReportRow]
+) -> list[ReportRow]:
+    """Rows of the two runs matched by key: the accounting run's order, a row only in the tax book
+    after its predecessor there; values Accounting · Adjustments · Tax per column; the drill per
+    column in its book (``_side_drill``)."""
+    by_key = {row.key: row for row in tax}
+    order = [row.key for row in accounting]
+    known = set(order)
+    previous: str | None = None
+    for row in tax:
+        if row.key not in known:
+            at = order.index(previous) + 1 if previous is not None else 0
+            order.insert(at, row.key)
+            known.add(row.key)
+        previous = row.key
+    mine = {row.key: row for row in accounting}
+    out = []
+    for key in order:
+        a, t = mine.get(key), by_key.get(key)
+        base = a if a is not None else by_key[key]
+        width = max(len(a.values) if a else 0, len(t.values) if t else 0)
+        values: list[Decimal | None] = []
+        for i in range(width):
+            av = a.values[i] if a is not None and i < len(a.values) else None
+            tv = t.values[i] if t is not None and i < len(t.values) else None
+            values += _three(av, tv)
+        out.append(dataclasses.replace(base, values=values, drill=_side_drill(base.drill, width)))
+    return out
+
+
+def _side_drill(drill: dict[str, Any] | None, width: int) -> dict[str, Any] | None:
+    """The drill of a merged row: per column, the accounting figure drills into the accounting
+    book, the tax figure into the tax book; an adjustment (a difference) has no drill (``None``)."""
+    if drill is None:
+        return None
+    base = drill.get("columns") or [{} for _ in range(width)]
+    columns: list[dict[str, Any] | None] = []
+    for column in base:
+        columns += [{**column, "book": "accounting"}, None, {**column, "book": "tax"}]
+    return {**drill, "columns": columns}
 
 
 class ReportRegistry:
