@@ -5,12 +5,14 @@ import { expectAccessible, mockCsrf } from "./auth-helpers";
 /**
  * H-01 items screens on a mocked API: the items list (T16 — badges, category tree, type chips,
  * search) and the item editor (T17 — flow F1 steps 1–4: a tracked item on a fresh organisation,
- * the inventory and COGS accounts preview, save). Rules are tested on the real API in
+ * the inventory and COGS accounts preview, save) and the price lists screen (T19 — bulk +5 % with
+ * a preview of old and new prices). Rules are tested on the real API in
  * backend/tests/test_items_*.
  */
 const ORG = "acme";
 const CHAIR = "11111111-0000-4000-8000-000000000001";
 const SV = "11111111-0000-4000-8000-000000000002";
+const LIST = "33333333-0000-4000-8000-000000000001";
 const CHAIRS = "22222222-0000-4000-8000-000000000002";
 
 const row = (over: Record<string, unknown> = {}) => ({
@@ -176,5 +178,71 @@ test("item editor: a first tracked item with the accounts preview (F1 steps 1–
   await expect.poll(() => sent.provision_accounts).toBe(true);
   expect(sent.type).toBe("tracked");
   await expect(page).toHaveURL(new RegExp(`/inventory/items/${CHAIR}$`));
+  await expectAccessible(page);
+});
+
+test("price lists: a bulk +5 % change previews old and new prices", async ({ page }) => {
+  await mockCatalog(page);
+  await page.route("**/api/v1/o/acme/inventory/price-lists", (r) =>
+    r.fulfill({
+      json: {
+        results: [
+          {
+            id: LIST,
+            name: "Wholesale",
+            currency: "CAD",
+            tax_inclusive: false,
+            is_default: false,
+            item_count: 1,
+            customer_count: 0,
+          },
+        ],
+      },
+    }),
+  );
+  await page.route(`**/api/v1/o/acme/inventory/price-lists/${LIST}/items`, (r) =>
+    r.fulfill({
+      json: {
+        results: [
+          {
+            id: "e1",
+            item: { id: CHAIR, code: "CH-100", name: "Oak dining chair" },
+            price: "120.0000",
+            min_qty: "1",
+            valid_from: null,
+            valid_to: null,
+          },
+        ],
+      },
+    }),
+  );
+  const applied: boolean[] = [];
+  await page.route(`**/api/v1/o/acme/inventory/price-lists/${LIST}/bulk-change`, (r) => {
+    const body = r.request().postDataJSON() as { apply: boolean };
+    applied.push(body.apply);
+    return r.fulfill({
+      json: {
+        applied: body.apply,
+        percent: "5",
+        count: 1,
+        results: [
+          {
+            id: "e1",
+            item: { id: CHAIR, code: "CH-100", name: "Oak dining chair" },
+            min_qty: "1",
+            old_price: "120.0000",
+            new_price: "126.0000",
+          },
+        ],
+      },
+    });
+  });
+  await page.goto(`/o/${ORG}/inventory/price-lists`);
+  await page.getByRole("button", { name: /Wholesale/ }).click();
+  await page.getByLabel("Change by (%)").fill("5");
+  await page.getByRole("button", { name: "Preview" }).click();
+  await expect(page.getByText("$126.00")).toBeVisible();
+  await page.getByRole("button", { name: "Apply to 1 price" }).click();
+  await expect.poll(() => applied).toEqual([false, true]);
   await expectAccessible(page);
 });

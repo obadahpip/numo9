@@ -58,6 +58,11 @@ urlpatterns += [
         catalog_api.PriceListItemDetailView.as_view(),
         name="inventory-price-list-item",
     ),
+    path(
+        f"{ORG}price-lists/<uuid:price_list_public_id>/bulk-change",
+        catalog_api.PriceListBulkChangeView.as_view(),
+        name="inventory-price-list-bulk-change",
+    ),
     path(f"{CONTACT}/prices", catalog_api.ContactPricesView.as_view(), name="contact-prices"),
     path(
         f"{CONTACT}/prices/<uuid:public_id>",

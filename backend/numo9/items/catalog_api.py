@@ -13,6 +13,10 @@
   assigned to it: ``inventory.pricelist.in_use``).
 - ``inventory/price-lists/<list>/items`` — ``GET`` (``?item=``) / ``POST`` the list's prices;
   ``…/items/<id>`` — ``PATCH`` / ``DELETE``.
+- ``inventory/price-lists/<list>/bulk-change`` — ``POST {"percent": "5", "apply": false,
+  "items": [ids]?}``: every price of the list still in force (or of the items given) raised or
+  lowered by the percentage, rounded to the cent — ``apply: false`` previews old and new prices,
+  ``apply: true`` saves them in one audit batch (H-01-T19, ``numo9.items.price_changes``).
 - ``contacts/<contact>/prices`` — ``GET`` the customer's price list and own prices, ``POST`` a
   customer price; ``…/prices/<id>`` — ``PATCH`` / ``DELETE``; ``contacts/<contact>/price-list`` —
   ``PUT {"price_list": id | null}`` assigns (or clears) the customer's list.
@@ -658,3 +662,42 @@ class ContactPriceListView(APIView):
                     )
                 )
         return Response({"price_list": price_list_body(price_list) if price_list else None})
+
+
+class BulkChangeSerializer(serializers.Serializer[Any]):
+    percent = serializers.DecimalField(max_digits=7, decimal_places=3)
+    apply = serializers.BooleanField(default=False)
+    items = serializers.ListField(child=serializers.UUIDField(), required=False, max_length=10000)
+
+
+class PriceListBulkChangeView(APIView):
+    queryset = PriceListItem._base_manager.none()
+
+    @requires_permission(ITEMS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="inventory_price_list_bulk_change",
+        summary="Raise or lower a price list's prices by a percentage: preview, then apply",
+        request=BulkChangeSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, price_list_public_id: Any) -> Response:
+        from .price_changes import MAX_PERCENT, change_prices
+
+        price_list = _get(PriceList, price_list_public_id)
+        data = _valid(BulkChangeSerializer, request.data, partial=False)
+        percent = data["percent"]
+        if abs(percent) > MAX_PERCENT or percent == 0:
+            raise ValidationError(
+                {"percent": [_("Enter a change between -100 % and +100 %, other than 0.")]}
+            )
+        items = [str(i) for i in data.get("items") or []] or None
+        changes = change_prices(price_list, percent, items=items, apply=data["apply"])
+        return Response(
+            {
+                "applied": data["apply"],
+                "percent": f"{percent.normalize():f}",
+                "count": len(changes),
+                "results": [c.as_dict() for c in changes],
+            }
+        )
