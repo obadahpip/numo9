@@ -2,7 +2,8 @@
 
 /**
  * A loan's detail page (FN-01-T14 shell, FN-02-T15): tabs **Terms** (the loan editor) and
- * **Schedule** (summary tiles, the amortisation table, recalculation and what-if — FN-02).
+ * **Schedule** (summary tiles, the principal vs interest chart, the amortisation table,
+ * recalculation and what-if — FN-02).
  * `?tab=schedule` opens the schedule; the choice is kept in the URL so it can be shared.
  */
 import { Tabs } from "@numo9/ui";
@@ -12,6 +13,7 @@ import { useFormatMessage } from "@/i18n";
 
 import { LoanEditor } from "./LoanEditor";
 import { LoanSchedule } from "./schedule/LoanSchedule";
+import { PrincipalInterestChart } from "./schedule/PrincipalInterestChart";
 import { sm } from "./schedule/messages";
 
 export interface LoanDetailProps {
@@ -41,7 +43,13 @@ export function LoanDetail({ org, id }: LoanDetailProps) {
           label: fm(sm.tabSchedule),
           content: (
             <div className="pt-4">
-              <LoanSchedule org={org} id={id} />
+              <LoanSchedule org={org} id={id}>
+                {(schedule) =>
+                  schedule.lines.length ? (
+                    <PrincipalInterestChart lines={schedule.lines} currency={schedule.currency} />
+                  ) : null
+                }
+              </LoanSchedule>
             </div>
           ),
         },

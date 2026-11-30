@@ -2762,6 +2762,26 @@
       "type": "{type, select, vehicle {Vehicle loan} equipment {Equipment loan} term {Term loan} line_of_credit {Line of credit} shareholder {Shareholder loan} lease_financing {Lease-type financing} mortgage {Mortgage} other {Loan}}"
     },
     "schedule": {
+      "chart": {
+        "balance": "Balance after",
+        "byPayment": "Show every payment",
+        "byPaymentTable": "Interest and principal by payment",
+        "byYear": "Interest and principal by year",
+        "chart": "Chart",
+        "chartLabel": "Principal (solid) and interest (hatched) of each of the {count, plural, one {# payment} other {# payments}}",
+        "date": "Date",
+        "interest": "Interest",
+        "keys": "Use ← and → to move between payments, Home and End for the first and last.",
+        "legend": "Legend",
+        "number": "#",
+        "payments": "Payments",
+        "principal": "Principal",
+        "readout": "Payment {n} · {date}: interest {interest}, principal {principal}, balance after {balance}",
+        "table": "Table",
+        "title": "Principal and interest",
+        "view": "Show as",
+        "year": "Year"
+      },
       "colClosing": "Closing",
       "colCumulative": "Cumulative interest",
       "colDate": "Date",
