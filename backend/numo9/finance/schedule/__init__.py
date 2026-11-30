@@ -7,10 +7,12 @@ models (FN-01 ``Loan``, FN-02-T03 schedule versions) call it and store what it r
 - ``rates`` — nominal rate, compounding and payment frequency → periodic rate (FN-02-T04);
 - ``dates`` — payment dates by frequency, month-end clipping, business-day roll (FN-02-T05);
 - ``terms`` — ``LoanTerms`` in, ``Schedule`` / ``ScheduleLine`` out, half-up cent rounding;
-- ``blended`` — level (annuity) payment schedule with the final-payment residual (FN-02-T06).
+- ``blended`` — level (annuity) payment schedule with the final-payment residual (FN-02-T06);
+- ``generate`` — the shared loop and the balloon, fixed-principal, interest-only and custom
+  payment variants (FN-02-T07).
 """
 
-from numo9.finance.schedule.blended import blended_payment, blended_schedule
+from numo9.finance.schedule.blended import blended_schedule
 from numo9.finance.schedule.dates import (
     FEDERAL_CALENDAR,
     BusinessCalendar,
@@ -18,6 +20,13 @@ from numo9.finance.schedule.dates import (
     WeekendCalendar,
     payment_dates,
     roll_forward,
+)
+from numo9.finance.schedule.generate import (
+    blended_payment,
+    fixed_principal_schedule,
+    generate_schedule,
+    interest_only_schedule,
+    principal_instalment,
 )
 from numo9.finance.schedule.rates import (
     DAYS_IN_YEAR,
@@ -56,9 +65,13 @@ __all__ = [
     "blended_payment",
     "blended_schedule",
     "daily_rate",
+    "fixed_principal_schedule",
+    "generate_schedule",
     "interest_for",
+    "interest_only_schedule",
     "payment_dates",
     "periodic_rate",
+    "principal_instalment",
     "roll_forward",
     "round_cent",
 ]
