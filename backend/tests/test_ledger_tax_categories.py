@@ -76,9 +76,7 @@ def test_seed_loaded_with_schedule1_lines() -> None:
 def test_required_on_tax_adjustment_pl_lines(org: Organisation, books: dict[str, Any]) -> None:
     with org_context(org), pytest.raises(JournalRuleError) as raised:
         post_journal(cca_spec(books, category=None), user=None)
-    assert [e.code for e in raised.value.error_list] == [  # type: ignore[attr-defined]
-        "ledger.journal.tax_category_required"
-    ]
+    assert [e.code for e in raised.value.error_list] == ["ledger.journal.tax_category_required"]
     assert raised.value.messages[0].startswith("Line 1 (5410")
 
 
@@ -114,9 +112,7 @@ def test_category_only_on_one_book_lines_and_must_exist(
                 ),
                 user=None,
             )
-        assert [e.code for e in both.value.error_list] == [  # type: ignore[attr-defined]
-            "ledger.journal.tax_category_both"
-        ]
+        assert [e.code for e in both.value.error_list] == ["ledger.journal.tax_category_both"]
         with pytest.raises(JournalInvalid) as unknown:
             post_journal(cca_spec(books, category="cca-typo"), user=None)
         assert "cca-typo" in unknown.value.messages[0]

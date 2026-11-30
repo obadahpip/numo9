@@ -99,7 +99,8 @@ def drill(
     tracking: dict[str, list[str]] | None = None,
     page: int = 1,
 ) -> Drill:
-    from numo9.ledger.models import LOCKED_STATUSES, Account, JournalLine
+    from numo9.ledger.balances import posted_lines
+    from numo9.ledger.models import Account
     from numo9.ledger.sequence import format_journal_number
     from numo9.tenancy.context import org_context
 
@@ -109,12 +110,10 @@ def drill(
         )
         if found is None:
             raise ReportError(f"There's no account {account!r}.", code="reports.drill.account")
-        rows = JournalLine.objects.filter(
-            account=found,
-            book__in=book_filter(book),
-            entry__status__in=LOCKED_STATUSES,
-            date__lte=date_to,
-        ).filter(tracking_filter(tracking))
+        book_filter(book)
+        rows = posted_lines(book, date_to=date_to, accounts=[found.pk]).filter(
+            tracking_filter(tracking)
+        )
         if date_from is not None:
             rows = rows.filter(date__gte=date_from)
         summary = rows.aggregate(

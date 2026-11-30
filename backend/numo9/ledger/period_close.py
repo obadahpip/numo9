@@ -33,8 +33,7 @@ from decimal import Decimal
 from typing import Any
 
 from django.db import transaction
-from django.db.models import Q, Sum
-from django.db.models.functions import Coalesce
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -49,7 +48,6 @@ from .models import (
     CloseKind,
     JournalCategory,
     JournalEntry,
-    JournalLine,
     JournalType,
     LedgerError,
     PeriodClose,
@@ -209,22 +207,16 @@ def fiscal_year_of(organisation: Any, day: dt.date) -> tuple[dt.date, dt.date]:
 def pl_balances(organisation: Any, book: str, start: dt.date, end: dt.date) -> dict[int, Decimal]:
     """Net debit balance (debit − credit) of each revenue / expense account in ``book`` over the
     posted lines dated ``start``…``end``."""
-    from .models import LOCKED_STATUSES
+    from .balances import balances
 
-    rows = (
-        JournalLine.objects.filter(
-            organisation=organisation,
-            book__in=[Book.BOTH, book],
-            entry__status__in=sorted(LOCKED_STATUSES),
-            entry__date__gte=start,
-            entry__date__lte=end,
-            account__type__in=PL_TYPES,
-        )
-        .values("account_id")
-        .annotate(debit=Coalesce(Sum("debit"), ZERO), credit=Coalesce(Sum("credit"), ZERO))
-        .order_by("account_id")
+    accounts = Account._base_manager.filter(organisation=organisation, type__in=PL_TYPES)
+    return balances(
+        book,
+        date_from=start,
+        as_of=end,
+        accounts=accounts.values_list("pk", flat=True),
+        organisation=organisation,
     )
-    return {r["account_id"]: r["debit"] - r["credit"] for r in rows if r["debit"] != r["credit"]}
 
 
 def net_income(organisation: Any, book: str, start: dt.date, end: dt.date) -> Decimal:

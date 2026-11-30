@@ -24,12 +24,11 @@ import datetime as dt
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-from django.db.models import Sum
-from django.db.models.functions import Coalesce
-
 from numo9.tenancy.context import current_org
 
-from .models import LOCKED_STATUSES, Account, Book, JournalLine
+from .balances import line_books
+from .balances import totals as book_totals
+from .models import Account, Book
 
 ZERO = Decimal("0.00")
 TB_BOOKS = (Book.ACCOUNTING, Book.TAX)
@@ -82,10 +81,11 @@ class TrialBalance:
 
 
 def book_lines_filter(book: str) -> list[str]:
-    """The line books that make up ``book`` (both + the book itself)."""
+    """The line books that make up ``book`` (both + the book itself) —
+    ``numo9.ledger.balances.line_books`` (K-07-T05)."""
     if book not in TB_BOOKS:
         raise ValueError(f"A trial balance is for the accounting or the tax book, not {book!r}.")
-    return [Book.BOTH, book]
+    return line_books(book)
 
 
 def trial_balance(
@@ -95,19 +95,8 @@ def trial_balance(
     organisation = current_org()
     if organisation is None:
         raise ValueError("A trial balance needs an active organisation.")
-    lines = JournalLine.objects.filter(
-        organisation=organisation,
-        book__in=book_lines_filter(book),
-        entry__status__in=sorted(LOCKED_STATUSES),
-    )
-    if as_of is not None:
-        lines = lines.filter(entry__date__lte=as_of)
-    sums = (
-        lines.values("account_id")
-        .annotate(debit=Coalesce(Sum("debit"), ZERO), credit=Coalesce(Sum("credit"), ZERO))
-        .order_by()
-    )
-    totals = {row["account_id"]: (row["debit"], row["credit"]) for row in sums}
+    book_lines_filter(book)
+    totals = book_totals(book, as_of=as_of, organisation=organisation)
     accounts = Account._base_manager.filter(organisation=organisation, pk__in=list(totals)).only(
         "pk", "code", "name_i18n", "type"
     )

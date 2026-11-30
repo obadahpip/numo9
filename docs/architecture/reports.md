@@ -42,7 +42,10 @@ approval never count.
   (29 February → 28 February).
 - **Basis** — `resolve_basis(org, override)`: the G-06 default unless the report overrides it,
   with the header label (`Basis: Cash (organisation default)` / `(this report)`).
-- **Book** — `book_filter(book)`: `["both", book]`; `accounting` or `tax`.
+- **Book** — `book_filter(book)`: `["both", book]`; `accounting` or `tax`. The rule and every
+  ledger query by book live in `numo9.ledger.balances` (K-07-T05): `line_books`, `only_in`,
+  `posted_lines`, `totals`, `balances`, `period_movements`, `balances_at`; no report filters lines
+  by book itself (a test checks it).
 - **Tracking** — `tracking_filter({category: [options]})`: lines whose option is one of those
   chosen, for every category chosen.
 

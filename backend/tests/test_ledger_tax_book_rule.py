@@ -68,7 +68,7 @@ def test_invoice_line_in_the_tax_book_is_refused(org: Organisation) -> None:
             ),
             user=None,
         )
-    codes = [e.code for e in raised.value.error_list]  # type: ignore[attr-defined]
+    codes = [e.code for e in raised.value.error_list]
     assert codes == ["ledger.journal.tax_book_type"] * 2
     assert raised.value.messages[0].startswith("Line 3 (5400")
 
