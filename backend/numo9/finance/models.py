@@ -13,13 +13,17 @@ and its ledger accounts. The conventions behind every number are ADR-0010 (the p
   "<type> — <contact>");
 - ``currency`` — ISO 4217, CAD by default (a foreign-currency loan waits for R-02 to post);
 - ``principal`` — the amount financed, 2 decimals, above zero;
-- ``nominal_annual_rate`` — the **nominal** annual rate ``j`` as a **percentage** with 4
-  decimals (``6.9900`` = 6.99 %), never an effective rate or an APR; ``rate_type`` fixed or
+- ``nominal_annual_rate`` — the **nominal** annual rate as a **percentage** with 4 decimals
+  (``6.9900`` = 6.99 %), never an effective rate or an APR. The FN-02 engine
+  (``numo9.finance.schedule``) works with the fraction ``j = nominal_annual_rate / 100``
+  (``Decimal("0.0699")``) — ``annual_rate_fraction``; ``rate_type`` fixed or
   variable (variable loans record their changes as ``LoanRateChange`` rows, FN-01-T04);
 - ``compounding`` (``Compounding``: monthly 12, semi-annual 2, annual 1, daily 365, simple —
-  ``COMPOUNDING_PER_YEAR``) and ``payment_frequency`` (``PaymentFrequency``: weekly 52, bi-weekly
-  26, semi-monthly 24, monthly 12, quarterly 4, annual 1 — ``PAYMENTS_PER_YEAR``); FN-02's
-  engine turns them into the effective periodic rate ``(1 + j/m)^(m/p) − 1`` (simple: ``j/p``);
+  ``COMPOUNDING_PER_YEAR``) and ``payment_frequency`` (``PaymentFrequency``: weekly 52,
+  bi-weekly 26, semi-monthly 24 — the 15th and the last day, monthly 12, quarterly 4, annual 1
+  — ``PAYMENTS_PER_YEAR``). The choice values are the engine's own enum values, so a field is
+  passed to the engine as it is; the engine turns them into the effective periodic rate
+  ``(1 + j/m)^(m/p) − 1`` (simple: ``j/p``);
 - ``term_months`` — the contract (renewal) term; ``amortisation_months`` — the amortization
   period when longer (a 25-year mortgage on a 5-year term), empty = the term;
   ``number_of_payments`` = amortization months × p / 12 (a whole number, FN-01-T05);
@@ -102,7 +106,7 @@ COMPOUNDING_PER_YEAR: dict[str, int | None] = {
 
 class PaymentFrequency(models.TextChoices):
     WEEKLY = "weekly", _("Weekly")
-    BIWEEKLY = "biweekly", _("Every two weeks")
+    BI_WEEKLY = "bi_weekly", _("Every two weeks")
     SEMI_MONTHLY = "semi_monthly", _("Twice a month")
     MONTHLY = "monthly", _("Monthly")
     QUARTERLY = "quarterly", _("Quarterly")
@@ -112,7 +116,7 @@ class PaymentFrequency(models.TextChoices):
 #: p — payments per year (ADR-0010 §1).
 PAYMENTS_PER_YEAR: dict[str, int] = {
     PaymentFrequency.WEEKLY: 52,
-    PaymentFrequency.BIWEEKLY: 26,
+    PaymentFrequency.BI_WEEKLY: 26,
     PaymentFrequency.SEMI_MONTHLY: 24,
     PaymentFrequency.MONTHLY: 12,
     PaymentFrequency.QUARTERLY: 4,
@@ -353,6 +357,11 @@ class Loan(AuditedModel, OrgOwnedModel):
     @property
     def is_draft(self) -> bool:
         return self.status == LoanStatus.DRAFT
+
+    @property
+    def annual_rate_fraction(self) -> Decimal:
+        """``j`` for the FN-02 engine: the stored percentage / 100 (6.99 → 0.0699)."""
+        return self.nominal_annual_rate / Decimal(100)
 
     @property
     def payments_per_year(self) -> int:

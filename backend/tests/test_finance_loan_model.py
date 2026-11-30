@@ -72,6 +72,7 @@ def test_a_car_loan_saves_with_the_adr_defaults(org: Organisation) -> None:
     assert loan.rate_change_basis == RateChangeBasis.NEXT_PERIOD
     assert loan.currency == "CAD"
     assert loan.nominal_annual_rate == Decimal("6.9900")
+    assert loan.annual_rate_fraction == Decimal("0.0699")  # what the FN-02 engine takes
     assert loan.label == "Vehicle loan — RBC Royal Bank"
     assert loan.number_of_payments == 60
     assert loan.is_borrowed and loan.is_draft and not loan.is_shareholder_loan
@@ -99,7 +100,7 @@ def test_frequency_tables_match_adr_0009() -> None:
     }
     assert PAYMENTS_PER_YEAR == {
         "weekly": 52,
-        "biweekly": 26,
+        "bi_weekly": 26,
         "semi_monthly": 24,
         "monthly": 12,
         "quarterly": 4,

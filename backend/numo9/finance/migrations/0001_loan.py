@@ -142,7 +142,7 @@ class Migration(migrations.Migration):
                     models.CharField(
                         choices=[
                             ("weekly", "Weekly"),
-                            ("biweekly", "Every two weeks"),
+                            ("bi_weekly", "Every two weeks"),
                             ("semi_monthly", "Twice a month"),
                             ("monthly", "Monthly"),
                             ("quarterly", "Quarterly"),
@@ -394,7 +394,7 @@ class Migration(migrations.Migration):
                                 "payment_frequency__in",
                                 [
                                     "weekly",
-                                    "biweekly",
+                                    "bi_weekly",
                                     "semi_monthly",
                                     "monthly",
                                     "quarterly",
