@@ -2678,6 +2678,251 @@
     "uploadFailed": "We couldn't read the file: {reason}",
     "what": "What are you importing?"
   },
+  "inventory": {
+    "item": {
+      "barcode": {
+        "body": "Hold the barcode inside the frame. Numo9 fills the field when it reads it.",
+        "camera": "Camera view",
+        "close": "Close",
+        "duplicate": "{code} {name} already has this barcode. Each barcode belongs to one item.",
+        "noCamera": "Numo9 can't use the camera here. Allow camera access in the browser, or type the barcode.",
+        "open": "Open it",
+        "scan": "Scan",
+        "title": "Scan a barcode",
+        "typeInstead": "Type it instead"
+      },
+      "bulk": {
+        "action": "Change",
+        "actionOption": "{action, select, category {Category} tax_codes {Sales tax code} accounts {Sales account} archive {Archive} reactivate {Make active again} other {Other}}",
+        "apply": "Apply to {count, plural, one {# item} other {# items}}",
+        "dismiss": "Close",
+        "done": "{succeeded, number} changed · {skipped, number} already so · {failed, number} not changed",
+        "failedRow": "{item}: {reason}",
+        "none": "None (clear it)",
+        "refused": "The bulk edit didn't start: {reason}",
+        "running": "Working on {count, plural, one {# item} other {# items}}…",
+        "value": "New value"
+      },
+      "form": {
+        "accounts": "Accounts",
+        "archive": "Archive",
+        "archivedNotice": "This item is archived: it's hidden from pickers and kept on every document.",
+        "backToList": "All items",
+        "barcode": {
+          "label": "Barcode"
+        },
+        "basics": "The basics",
+        "cancel": "Cancel",
+        "category": {
+          "label": "Category",
+          "none": "No category"
+        },
+        "choose": "Choose…",
+        "code": {
+          "hint": "Short and unique, e.g. CH-100. It's how lines and imports find the item.",
+          "label": "Code"
+        },
+        "cogsAccount": {
+          "label": "Cost of goods sold account"
+        },
+        "description": {
+          "label": "Description on lines"
+        },
+        "failed": "The item couldn't be saved. Review the fields marked and try again.",
+        "identifiers": "Identifiers",
+        "inventoryAccount": {
+          "label": "Inventory account"
+        },
+        "isPurchased": {
+          "label": "I buy this item"
+        },
+        "isSold": {
+          "label": "I sell this item"
+        },
+        "keyboardHint": "Ctrl+Enter saves, Esc cancels.",
+        "loadFailed": "The item couldn't be loaded.",
+        "more": "Description",
+        "name": {
+          "label": "Name"
+        },
+        "newTitle": "New item",
+        "noAccounts": "No matching accounts",
+        "preview": {
+          "create": "Saving creates these accounts:",
+          "edit": "Choose other accounts under Accounts.",
+          "existing": "This item will use these accounts:",
+          "new": "New · GIFI {gifi}",
+          "role": "{role, select, inventory {Inventory asset} cogs {Cost of goods sold} other {Account}}",
+          "row": "{code} {name}",
+          "title": "Accounts for tracked stock"
+        },
+        "purchaseAccount": {
+          "label": "Purchase account"
+        },
+        "purchasePrice": {
+          "label": "Cost"
+        },
+        "purchaseTax": {
+          "label": "Purchase tax code"
+        },
+        "purchasing": "Purchasing",
+        "restore": "Make active again",
+        "retry": "Try again",
+        "salesAccount": {
+          "label": "Sales account"
+        },
+        "salesPrice": {
+          "label": "Sale price"
+        },
+        "salesTax": {
+          "label": "Sales tax code"
+        },
+        "save": "Save item",
+        "saved": "Item saved.",
+        "saving": "Saving…",
+        "sku": {
+          "label": "SKU"
+        },
+        "title": "{code} {name}",
+        "type": {
+          "gated": "Tracked stock is part of the Inventory product, which isn't in this package.",
+          "label": "Type",
+          "service": "Service",
+          "serviceHelp": "Work or time you bill. Never affects stock.",
+          "tracked": "Tracked stock",
+          "trackedHelp": "Numo9 counts it and posts the cost of goods sold when you sell it.",
+          "untracked": "Untracked goods",
+          "untrackedHelp": "Goods you buy or sell without counting them, such as supplies."
+        }
+      },
+      "import": {
+        "action": "What happens",
+        "actionLabel": "{action, select, create {New} update {Changed} unchanged {Unchanged} error {Problem} other {Other}}",
+        "apply": "Import {count, plural, one {# item} other {# items}}",
+        "back": "All items",
+        "change": "{field}: {before} → {after}",
+        "check": "Review the file",
+        "columnFor": "Field for column {header}",
+        "details": "Details",
+        "done": "Import finished. It's one entry in the audit log.",
+        "empty": "(empty)",
+        "exportBody": "Download every active item in the same columns the import reads.",
+        "exportCsv": "Download CSV",
+        "exportTitle": "Export",
+        "exportXlsx": "Download Excel (.xlsx)",
+        "failed": "The file couldn't be read: {reason}",
+        "fieldProblem": "{field}: {message}",
+        "file": "CSV or Excel file",
+        "help": "Rows match items by code, then by SKU — never by name. A blank cell leaves the field as it is; __CLEAR__ empties it. Nothing is saved until you choose Import.",
+        "ignore": "Don't import",
+        "importTitle": "Import",
+        "item": "Item",
+        "mapping": "Columns",
+        "recheck": "Review again",
+        "row": "Row",
+        "title": "Import or export items",
+        "totals": "{create, number} new · {update, number} changed · {unchanged, number} unchanged · {error, number} with problems"
+      },
+      "lines": {
+        "noItems": "No matching items",
+        "priceSource": "Price: {source}",
+        "stockHint": "Tracked stock: quantities move stock once approved",
+        "typeService": "Service",
+        "typeTracked": "Tracked",
+        "typeUntracked": "Goods"
+      },
+      "list": {
+        "addItem": "Add item",
+        "allCategories": "All categories",
+        "archivedBadge": "Archived",
+        "barcode": "Barcode",
+        "caption": "Items",
+        "categories": "Categories",
+        "category": "Category",
+        "categoryCount": "{name} ({count, number})",
+        "code": "Code",
+        "emptyBody": "Add your first item, import a list, or scan a barcode.",
+        "emptyTitle": "No items yet",
+        "failed": "The items couldn't be loaded.",
+        "import": "Import or export",
+        "keyboardHint": "Keyboard: / searches, N adds an item, J and K move between rows, Enter opens, X selects.",
+        "loading": "Loading items…",
+        "margin": "Margin",
+        "marginBadge": "{pct} %",
+        "more": "Show more",
+        "name": "Name",
+        "noCategory": "No category",
+        "noMargin": "No price or cost",
+        "noResults": "No items match the search or the filters.",
+        "notStocked": "Not stocked",
+        "priceLists": "Price lists",
+        "purchasePrice": "Cost",
+        "readOnly": "You can see the items but not change them.",
+        "results": "{shown, number} of {total, number} items",
+        "retry": "Try again",
+        "salesPrice": "Sale price",
+        "scanFirst": "Scan a barcode",
+        "search": "Search name, code, SKU or barcode",
+        "sku": "SKU",
+        "statusChip": "{status, select, active {Active} archived {Archived} all {All} other {Other}}",
+        "statuses": "Item status",
+        "stock": "Stock",
+        "stockOnHand": "{qty} on hand",
+        "stockPending": "Counted once stock is set up",
+        "title": "Items",
+        "type": "Type",
+        "typeChip": "{type, select, all {All types} tracked {Tracked stock} untracked {Untracked goods} service {Services} other {Other}} ({count, number})",
+        "typeChipGated": "Tracked stock (Inventory product)",
+        "typeLabel": "{type, select, tracked {Tracked stock} untracked {Untracked goods} service {Service} other {Other}}",
+        "types": "Item types",
+        "viewNotSaved": "The view couldn't be saved. Try another name."
+      }
+    },
+    "priceList": {
+      "actions": "Actions",
+      "addPrice": "Add price",
+      "always": "Any date",
+      "applied": "{count, plural, one {# price} other {# prices}} changed. The change is in the audit log.",
+      "apply": "Apply to {count, plural, one {# price} other {# prices}}",
+      "assign": "Assign",
+      "assignCount": "{count, plural, =0 {No customer buys from this list yet.} one {# customer buys from this list.} other {# customers buy from this list.}}",
+      "assignTitle": "Customers on this list",
+      "assigned": "{customer} now buys from {list}.",
+      "bulkTitle": "Change every price by a percentage",
+      "choose": "Choose a price list to see its prices.",
+      "chooseCustomer": "Choose a customer",
+      "chooseItem": "Choose an item",
+      "create": "Add list",
+      "currency": "Currency",
+      "customer": "Customer",
+      "defaultBadge": "Default",
+      "discard": "Discard",
+      "failed": "That didn't work: {reason}",
+      "failedPlain": "That didn't work. Try again.",
+      "item": "Item",
+      "itemsLink": "All items",
+      "listButton": "{name} · {currency} · {items, plural, one {# price} other {# prices}}",
+      "lists": "Price lists",
+      "makeDefault": "Make it the default list",
+      "minQty": "From quantity",
+      "name": "Name",
+      "new": "New",
+      "newList": "New price list",
+      "noPrices": "No prices in this list yet.",
+      "none": "No price lists yet. Add one for wholesale or retail prices.",
+      "old": "Now",
+      "percent": "Change by (%)",
+      "percentHint": "5 raises prices by 5 %, -10 lowers them. New prices are rounded to the cent.",
+      "preview": "Preview",
+      "price": "Price",
+      "prices": "Prices in {name}",
+      "remove": "Remove the price of {item}",
+      "removeShort": "Remove",
+      "title": "Price lists",
+      "validFrom": "From",
+      "validTo": "Until"
+    }
+  },
   "jobs": {
     "tray": {
       "button": "{active, plural, =0 {Background jobs} one {Background jobs: # running} other {Background jobs: # running}}",
@@ -4192,8 +4437,10 @@
     "conversion": "Conversion balances",
     "documents": "Documents",
     "home": "Home",
+    "items": "Items",
     "journals": "Journals",
     "placeholder": "This screen is a placeholder until its deliverable is built.",
+    "priceLists": "Price lists",
     "purchaseOrders": "Purchase orders",
     "purchases": "Purchases overview",
     "reports": "Reports",
@@ -5458,6 +5705,7 @@
       "contacts": "Contacts",
       "documents": "Documents",
       "home": "Home",
+      "inventory": "Inventory",
       "locked": "{product} isn't in this organisation's package",
       "lockedUnknown": "Not in this organisation's package",
       "main": "Main",

@@ -46,6 +46,8 @@ class Doc:
     organisation_id: int | None = None
     object_type: str = ""
     object_id: str = ""
+    #: Identifiers matched exactly besides ``code`` (an item's SKU and barcode, H-01-T14).
+    keys: tuple[str, ...] = ()
 
 
 ToDocument = Callable[[Any], Doc | None]
@@ -173,6 +175,7 @@ def index(instance: Any) -> SearchDocument | None:
                 "url": doc.url[:300],
                 "permission_key": doc.permission_key,
                 "feature_key": doc.feature_key,
+                "exact_keys": [k.upper()[:64] for k in doc.keys if k] or None,
             },
         )
         _write_vector(row.pk)

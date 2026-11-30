@@ -46,6 +46,7 @@ import { useDocumentCalculation, type MirrorTaxCode } from "@/documents/useDocum
 import { useTaxDefaults } from "@/documents/useTaxDefaults";
 import { filesApi, type FileDocument } from "@/files/api";
 import { uploadFile } from "@/files/upload";
+import { useItemLines } from "@/items/useItemLines";
 import { EarlyDiscountNotice } from "@/documents/EarlyDiscountNotice";
 import { useFormatMessage } from "@/i18n";
 import { taxApi, type TaxCode } from "@/tax/api";
@@ -81,6 +82,7 @@ export function gridLine(line: BillLine): DocumentGridLine {
         : line.discount_type === "amount"
           ? value.toFixed(2)
           : "",
+    item: line.item?.id ?? "",
     account: line.account?.id ?? null,
     taxCode: line.tax_code?.id ?? null,
   };
@@ -101,6 +103,8 @@ export function billLines(lines: readonly DocumentGridLine[], poLines: Record<st
         account: line.account,
         tax_code: line.taxCode,
         po_line: poLines[line.id] ?? null,
+        // H-01-T20: the catalog item picked on the line.
+        ...(line.item ? { item: line.item } : {}),
       };
     });
 }
@@ -330,6 +334,14 @@ export function BillEditor({
     );
   }, [org, id, documentId]);
 
+  // H-01-T20: items on the lines — the picker fills description, account and cost.
+  const itemLines = useItemLines({
+    org,
+    side: "purchase",
+    contact: supplier || null,
+    date,
+    setLines,
+  });
   const pickerAccounts = useMemo(() => accounts.map(pickerAccount), [accounts]);
   const pickerCodes = useMemo(() => codes.map(pickerTaxCode), [codes]);
   const accountDefaults = useMemo(
@@ -620,9 +632,13 @@ export function BillEditor({
           taxAuto={taxDefaults.taxAuto}
           taxOverridden={taxDefaults.taxOverridden}
           onResetTax={taxDefaults.reset}
-          labels={linesLabels}
+          labels={{ ...linesLabels, noItems: itemLines.noItems, itemTypes: itemLines.itemTypes }}
           locale={locale}
           readOnly={!editable}
+          items={itemLines.items}
+          onItemPick={itemLines.onItemPick}
+          itemHints={itemLines.itemHints}
+          defaultHiddenColumns={itemLines.items.length ? ["discount"] : ["item", "discount"]}
         />
 
         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">

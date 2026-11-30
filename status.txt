@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1004   Remaining: 1783   Progress: 36.02%
+TOTAL ATOMIC TASKS: 2787   Completed: 1023   Remaining: 1764   Progress: 36.71%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1335,25 +1335,25 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-01-T04 — DB constraints: unique (org, lower(sku)), unique (org, lower(code)), partial unique (org, barcode) where barcode not null; check constraint type ∈ set
 ✅ H-01-T05 — ItemSupplier model (item, supplier contact, supplier_sku, last_cost, currency, lead_time_days, min_order_qty, preferred flag; one preferred per item)
 ✅ H-01-T06 — PriceList (name, currency, tax-inclusive flag, is_default) and PriceListItem (price list, item, price, min_qty, valid_from, valid_to) + ContactPriceList assignment and CustomerItemPrice override
-❌ H-01-T07 — PriceResolver service: resolves price for (item, contact, date, qty, currency) by precedence; returns price + source label for the UI
-❌ H-01-T08 — InventoryAccountProvisioner service: on first tracked item, find existing Inventory-typed and COGS accounts or propose creation (1500 Inventory / 5000 COGS with GIFI 1121 / 8518 defaults); returns a preview, applies on confirmation; audited
-❌ H-01-T09 — Item type-change guard: block tracked→other when movements exist; archive instead; error message per §3.5
-❌ H-01-T10 — Item CRUD API /api/v1/inventory/items/ (list with filters: type, category subtree, status, search on name/sku/barcode/code; detail; create; update; archive) with feature key inventory.items; serializer validation
-❌ H-01-T11 — Category, supplier-link, price-list, customer-price APIs (/categories/, /items/{id}/suppliers/, /price-lists/, /price-lists/{id}/items/, /contacts/{id}/prices/)
-❌ H-01-T12 — Price resolution endpoint /api/v1/inventory/prices/resolve used by DocumentGrid on item select
-❌ H-01-T13 — Item image upload via A-06 storage (5 MB limit, image MIME only, thumbnail generation 64/256 px)
-❌ H-01-T14 — Register items, categories in global search (A-09) with SKU/barcode exact-match boost
-❌ H-01-T15 — Audit hooks: create/update/archive item, price changes (old/new), supplier link changes
-❌ H-01-T16 — Items list screen: DataTable with category tree filter, type/status chips, column chooser, saved views, stock/margin badges (placeholder until H-03/H-12), keyboard nav
-❌ H-01-T17 — Item editor: progressive sections, type chooser with descriptions, account and tax pickers filtered by side/type, account-auto-create preview card, unsaved-changes guard
-❌ H-01-T18 — Barcode field with camera scan (BarcodeDetector → @zxing/browser fallback), manual entry, duplicate warning while typing
-❌ H-01-T19 — Price lists screen: list grid, item price grid with effective dates, assign to contacts, bulk % change with preview
-❌ H-01-T20 — DocumentGrid integration: item column selects item → fills description, account, tax code, price from resolver; service items hide quantity-tracking hints
-❌ H-01-T21 — Item import/export (CSV/XLSX) with column mapping, external ID / SKU matching, non-destructive updates, dry-run report (reuse B-03 import framework)
-❌ H-01-T22 — Bulk edit action (category, tax codes, accounts, archive) via V-03 job pattern with per-row result
-❌ H-01-T23 — i18n keys for all H-01 strings (inventory.item.*), pseudo-locale check
-❌ H-01-T24 — Acceptance tests: SKU unique; services never affect stock (asserted after H-04 integration, test written now with skip-until marker removed in H-04-T14); price list applies per contact
-❌ H-01-T25 — Docs: item model in data dictionary; user guide page "Items and price lists"
+✅ H-01-T07 — PriceResolver service: resolves price for (item, contact, date, qty, currency) by precedence; returns price + source label for the UI
+✅ H-01-T08 — InventoryAccountProvisioner service: on first tracked item, find existing Inventory-typed and COGS accounts or propose creation (1500 Inventory / 5000 COGS with GIFI 1121 / 8518 defaults); returns a preview, applies on confirmation; audited
+✅ H-01-T09 — Item type-change guard: block tracked→other when movements exist; archive instead; error message per §3.5
+✅ H-01-T10 — Item CRUD API /api/v1/inventory/items/ (list with filters: type, category subtree, status, search on name/sku/barcode/code; detail; create; update; archive) with feature key inventory.items; serializer validation
+✅ H-01-T11 — Category, supplier-link, price-list, customer-price APIs (/categories/, /items/{id}/suppliers/, /price-lists/, /price-lists/{id}/items/, /contacts/{id}/prices/)
+✅ H-01-T12 — Price resolution endpoint /api/v1/inventory/prices/resolve used by DocumentGrid on item select
+✅ H-01-T13 — Item image upload via A-06 storage (5 MB limit, image MIME only, thumbnail generation 64/256 px)
+✅ H-01-T14 — Register items, categories in global search (A-09) with SKU/barcode exact-match boost
+✅ H-01-T15 — Audit hooks: create/update/archive item, price changes (old/new), supplier link changes
+✅ H-01-T16 — Items list screen: DataTable with category tree filter, type/status chips, column chooser, saved views, stock/margin badges (placeholder until H-03/H-12), keyboard nav
+✅ H-01-T17 — Item editor: progressive sections, type chooser with descriptions, account and tax pickers filtered by side/type, account-auto-create preview card, unsaved-changes guard
+✅ H-01-T18 — Barcode field with camera scan (BarcodeDetector → @zxing/browser fallback), manual entry, duplicate warning while typing
+✅ H-01-T19 — Price lists screen: list grid, item price grid with effective dates, assign to contacts, bulk % change with preview
+✅ H-01-T20 — DocumentGrid integration: item column selects item → fills description, account, tax code, price from resolver; service items hide quantity-tracking hints
+✅ H-01-T21 — Item import/export (CSV/XLSX) with column mapping, external ID / SKU matching, non-destructive updates, dry-run report (reuse B-03 import framework)
+✅ H-01-T22 — Bulk edit action (category, tax codes, accounts, archive) via V-03 job pattern with per-row result
+✅ H-01-T23 — i18n keys for all H-01 strings (inventory.item.*), pseudo-locale check
+✅ H-01-T24 — Acceptance tests: SKU unique; services never affect stock (asserted after H-04 integration, test written now with skip-until marker removed in H-04-T14); price list applies per contact
+✅ H-01-T25 — Docs: item model in data dictionary; user guide page "Items and price lists"
 
 [R-01]
 ❌ R-01-T01 — Currency (ISO 4217 seed), OrgCurrency, ExchangeRate (date, from, to, rate, source feed/manual) models

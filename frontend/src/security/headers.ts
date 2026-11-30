@@ -24,6 +24,15 @@ export const PERMISSIONS_POLICY = [
   "usb=()",
 ].join(", ");
 
+/**
+ * The inventory screens scan barcodes with the camera (H-01-T18): there the camera is allowed
+ * for this origin only; every other page keeps it off.
+ */
+export const SCANNING_PERMISSIONS_POLICY = PERMISSIONS_POLICY.replace("camera=()", "camera=(self)");
+
+/** Pages that may use the camera (Next applies the last matching rule's value). */
+export const SCANNING_SOURCES = ["/o/:org/inventory/:path*"];
+
 export const HSTS = "max-age=31536000; includeSubDomains; preload";
 
 export const API_CSP =
@@ -46,5 +55,9 @@ export function headerRules(production: boolean) {
   return [
     { source: "/:path*", headers: securityHeaders({ production }) },
     { source: "/api/:path*", headers: [{ key: "Content-Security-Policy", value: API_CSP }] },
+    ...SCANNING_SOURCES.map((source) => ({
+      source,
+      headers: [{ key: "Permissions-Policy", value: SCANNING_PERMISSIONS_POLICY }],
+    })),
   ];
 }

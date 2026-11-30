@@ -200,14 +200,26 @@ export function LineGrid({
   const baseId = useId();
   const table = useRef<HTMLTableElement>(null);
   const [hidden, setHiddenState] = useState<string[]>(defaultHiddenColumns);
+  /** The person chose the columns (now or before): the defaults no longer apply. */
+  const chosen = useRef(false);
   // The saved choice is read after mounting (the server render has no storage).
   useEffect(() => {
     const saved = columnStore?.load();
-    if (saved) setHiddenState(saved.filter((id) => columns.some((c) => c.id === id && c.optional)));
+    if (saved) {
+      chosen.current = true;
+      setHiddenState(saved.filter((id) => columns.some((c) => c.id === id && c.optional)));
+    }
     // Only on mount / store change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [columnStore]);
+  // Defaults that arrive later (H-01-T20: the Item column shows once the catalog has items)
+  // apply while the person hasn't chosen.
+  const defaultsKey = defaultHiddenColumns.join(",");
+  useEffect(() => {
+    if (!chosen.current) setHiddenState(defaultsKey ? defaultsKey.split(",") : []);
+  }, [defaultsKey]);
   const setHidden = (next: string[]) => {
+    chosen.current = true;
     setHiddenState(next);
     columnStore?.save(next);
   };

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 21:40-0500\n"
+"POT-Creation-Date: 2026-11-30 04:03-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -948,6 +948,15 @@ msgid "Founding place given"
 msgstr ""
 
 msgid "Founding place released"
+msgstr ""
+
+msgid "Item archived"
+msgstr ""
+
+msgid "Item made active again"
+msgstr ""
+
+msgid "Inventory accounts created"
 msgstr ""
 
 #, python-format
@@ -2636,6 +2645,12 @@ msgstr ""
 msgid "Add, edit, import and archive customers and suppliers"
 msgstr ""
 
+msgid "See the items picked on invoices and bills: services and untracked goods"
+msgstr ""
+
+msgid "Add, edit, import and archive services and untracked goods"
+msgstr ""
+
 msgid "See the chart of accounts and its GIFI codes"
 msgstr ""
 
@@ -2754,6 +2769,12 @@ msgid "Run financial reports: balance sheet, income statement, trial balance"
 msgstr ""
 
 msgid "See data-quality findings and fix suggestions"
+msgstr ""
+
+msgid "See tracked stock items, item categories, suppliers and price lists"
+msgstr ""
+
+msgid "Add and edit tracked stock items, categories, supplier links, price lists and customer prices"
 msgstr ""
 
 msgid "See GST/HST, QST and PST tax codes and rates"
@@ -5600,6 +5621,39 @@ msgstr ""
 msgid "Column"
 msgstr ""
 
+msgid "Use true or false."
+msgstr ""
+
+msgid "Use tracked, untracked or service."
+msgstr ""
+
+msgid "This category doesn't exist."
+msgstr ""
+
+msgid "Use active, archived or all."
+msgstr ""
+
+msgid "Order by code, name, sales_price or updated_at."
+msgstr ""
+
+msgid "This record doesn't exist."
+msgstr ""
+
+msgid "This tax code doesn't exist."
+msgstr ""
+
+msgid "This file doesn't exist."
+msgstr ""
+
+msgid "A tracked item needs an Inventory account and a Cost of goods sold account. Numo9 will create the accounts shown: confirm to continue."
+msgstr ""
+
+msgid "Give the item a code."
+msgstr ""
+
+msgid "Give the item a name."
+msgstr ""
+
 msgid "Items"
 msgstr ""
 
@@ -5610,6 +5664,124 @@ msgid "price list assignment"
 msgstr ""
 
 msgid "customer prices"
+msgstr ""
+
+msgid "There's no bulk edit with this id."
+msgstr ""
+
+msgid "Choose category, tax codes, accounts, archive or reactivate."
+msgstr ""
+
+msgid "Choose what to change."
+msgstr ""
+
+msgid "Items bulk edit"
+msgstr ""
+
+msgid "This item doesn't exist."
+msgstr ""
+
+msgid "Nothing to change."
+msgstr ""
+
+msgid "Choose items from the list."
+msgstr ""
+
+msgid "Select at least one item."
+msgstr ""
+
+#, python-format
+msgid "Select at most %(max)s items at a time."
+msgstr ""
+
+#, python-format
+msgid "%(name)s still has items or sub-categories. Move them to another category first."
+msgstr ""
+
+msgid "Choose the supplier."
+msgstr ""
+
+#, python-format
+msgid "Customers buy from %(name)s. Assign them another list first, then delete it."
+msgstr ""
+
+msgid "Choose the item."
+msgstr ""
+
+msgid "Enter the price."
+msgstr ""
+
+msgid "Enter a change between -100 % and +100 %, other than 0."
+msgstr ""
+
+#, python-format
+msgid "%(item)s has stock movements, so it stays tracked stock: Numo9 needs them to value its stock and cost its sales. Archive it instead, and add a new item of the other type."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a picture. Choose a PNG, JPEG or HEIC image."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is %(size)s. Item pictures can be 5 MB at most: choose a smaller one."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is still being checked. Try again in a moment."
+msgstr ""
+
+msgid "Choose a CSV or Excel file."
+msgstr ""
+
+#, python-format
+msgid "Import at most %(max)d items at a time."
+msgstr ""
+
+msgid "The mapping isn't readable."
+msgstr ""
+
+msgid "Use csv or xlsx."
+msgstr ""
+
+#, python-format
+msgid "%(value)s isn't an amount."
+msgstr ""
+
+#, python-format
+msgid "Use tracked, untracked or service, not %(value)s."
+msgstr ""
+
+msgid "Use yes or no."
+msgstr ""
+
+msgid "Use active or archived."
+msgstr ""
+
+#, python-format
+msgid "No account has the code %(code)s."
+msgstr ""
+
+#, python-format
+msgid "No category is called %(name)s."
+msgstr ""
+
+#, python-format
+msgid "Several categories are called %(name)s: give the full name."
+msgstr ""
+
+#, python-format
+msgid "Code %(code)s and SKU %(sku)s are two different items."
+msgstr ""
+
+msgid "A new item needs a code and a name."
+msgstr ""
+
+#, python-format
+msgid "Items import: %(file)s"
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s already has this code."
 msgstr ""
 
 msgid "parent category"
@@ -5707,12 +5879,6 @@ msgstr ""
 msgid "items"
 msgstr ""
 
-msgid "Give the item a code."
-msgstr ""
-
-msgid "Give the item a name."
-msgstr ""
-
 msgid "Choose tracked stock, untracked goods or a service."
 msgstr ""
 
@@ -5734,6 +5900,10 @@ msgid "%(account)s can't take cost of goods sold: choose a cost-of-sales account
 msgstr ""
 
 msgid "Only tracked stock has an inventory account: clear it, or make the item tracked."
+msgstr ""
+
+#, python-format
+msgid "%(other)s already uses the %(field)s %(value)s. Enter another %(field)s, or edit that item."
 msgstr ""
 
 #, python-format
@@ -5858,6 +6028,53 @@ msgid "customer item price"
 msgstr ""
 
 msgid "customer item prices"
+msgstr ""
+
+msgid "See items, categories, suppliers and price lists"
+msgstr ""
+
+msgid "Add, edit, import and archive items, categories and price lists"
+msgstr ""
+
+msgid "No price set: enter one on the line, or give the item a base price."
+msgstr ""
+
+#, python-format
+msgid ", from %(qty)s"
+msgstr ""
+
+msgid "Customer price"
+msgstr ""
+
+#, python-format
+msgid "%(list)s price list"
+msgstr ""
+
+msgid " (default)"
+msgstr ""
+
+msgid "Base price"
+msgstr ""
+
+msgid "This field is required."
+msgstr ""
+
+msgid "Use sales or purchase."
+msgstr ""
+
+msgid "Use a date like 2026-11-07."
+msgstr ""
+
+msgid "Enter a number."
+msgstr ""
+
+msgid "Base cost"
+msgstr ""
+
+msgid "Cost of goods sold"
+msgstr ""
+
+msgid "Item category"
 msgstr ""
 
 msgid "Waiting to try again"
@@ -11226,6 +11443,9 @@ msgstr ""
 msgid "search vector"
 msgstr ""
 
+msgid "exact keys"
+msgstr ""
+
 msgid "search document"
 msgstr ""
 
@@ -11392,9 +11612,6 @@ msgid "Unknown tax authority."
 msgstr ""
 
 msgid "Unknown tax component."
-msgstr ""
-
-msgid "Use sales or purchase."
 msgstr ""
 
 #, python-format

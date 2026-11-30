@@ -16,7 +16,7 @@ import pytest
 from django.apps import apps
 from django.db import IntegrityError, connection, transaction
 
-from numo9.items.models import Item, ItemStatus, ItemType
+from numo9.items.models import Item, ItemsError, ItemStatus, ItemType
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
 
@@ -44,7 +44,10 @@ def raw(org: Organisation, code: str, **fields: Any) -> None:
 
 
 def refused(write: Any, *args: Any, **kwargs: Any) -> None:
-    with pytest.raises(IntegrityError), transaction.atomic():
+    # The model names the clash first (H-01-T10, ``inventory.item.*_taken``); raw inserts reach
+    # the database, whose index refuses them.
+    errors = IntegrityError if write is raw else (IntegrityError, ItemsError)
+    with pytest.raises(errors), transaction.atomic():
         write(*args, **kwargs)
 
 
@@ -125,9 +128,10 @@ def test_migration_renames_clashing_archived_codes(org: Organisation) -> None:
         cursor.execute("DROP INDEX items_item_code_unique")  # an expression index
         cursor.execute("ALTER TABLE items_item DROP CONSTRAINT items_item_code_not_blank")
     old = item(org, "DESIGN", status=ItemStatus.ARCHIVED)
-    current = item(org, "design")
+    raw(org, "design")
     raw(org, "")
     with org_context(org):
+        current = Item._base_manager.get(organisation=org, code="design")
         migration.unique_codes(apps, None)
         old.refresh_from_db()
         current.refresh_from_db()

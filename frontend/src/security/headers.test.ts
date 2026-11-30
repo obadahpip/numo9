@@ -1,4 +1,11 @@
-import { API_CSP, HSTS, PERMISSIONS_POLICY, headerRules, securityHeaders } from "./headers";
+import {
+  API_CSP,
+  HSTS,
+  PERMISSIONS_POLICY,
+  SCANNING_PERMISSIONS_POLICY,
+  headerRules,
+  securityHeaders,
+} from "./headers";
 
 function asMap(production: boolean): Map<string, string> {
   return new Map(securityHeaders({ production }).map(({ key, value }) => [key, value]));
@@ -24,6 +31,18 @@ describe("security headers (S-03-T10)", () => {
       expect(PERMISSIONS_POLICY).toContain(`${feature}=()`);
     }
     expect(PERMISSIONS_POLICY).toContain('payment=(self "https://js.stripe.com")');
+  });
+
+  it("the inventory screens may use the camera for barcode scanning, nothing else may", () => {
+    expect(SCANNING_PERMISSIONS_POLICY).toContain("camera=(self)");
+    expect(SCANNING_PERMISSIONS_POLICY).toContain("microphone=()");
+    const rules = headerRules(true);
+    const scanning = rules.filter((r) =>
+      r.headers.some((h) => h.key === "Permissions-Policy" && h.value.includes("camera=(self)")),
+    );
+    expect(scanning.map((r) => r.source)).toEqual(["/o/:org/inventory/:path*"]);
+    // the scanning rule comes after the catch-all, so it wins on those pages only
+    expect(rules.findIndex((r) => r.source === "/:path*")).toBe(0);
   });
 
   it("API routes get a data-only policy; pages keep the middleware's nonce CSP", () => {

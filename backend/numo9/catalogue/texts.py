@@ -32,6 +32,12 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.accounting.contacts.write": _(
         "Add, edit, import and archive customers and suppliers"
     ),
+    "catalogue.feature.accounting.items_basic.read": _(
+        "See the items picked on invoices and bills: services and untracked goods"
+    ),
+    "catalogue.feature.accounting.items_basic.write": _(
+        "Add, edit, import and archive services and untracked goods"
+    ),
     "catalogue.feature.accounting.chart_of_accounts.read": _(
         "See the chart of accounts and its GIFI codes"
     ),
@@ -121,6 +127,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     ),
     "catalogue.feature.accounting.assurance.read": _(
         "See data-quality findings and fix suggestions"
+    ),
+    "catalogue.feature.inventory.items.read": _(
+        "See tracked stock items, item categories, suppliers and price lists"
+    ),
+    "catalogue.feature.inventory.items.write": _(
+        "Add and edit tracked stock items, categories, supplier links, price lists and customer "
+        "prices"
     ),
     "catalogue.feature.tax.codes.read": _("See GST/HST, QST and PST tax codes and rates"),
     "catalogue.feature.tax.codes.write": _("Add and edit tax codes and rates"),

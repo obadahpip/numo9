@@ -420,6 +420,22 @@ class Item(AuditedModel, OrgOwnedModel):
     def audit_label(self) -> str:
         return str(self)
 
+    def audit_action(self, verb: str) -> str:
+        """Archiving and reactivating read as their own actions in the audit log (H-01-T15)."""
+        return super().audit_action(getattr(self, "_audit_status_verb", None) or verb)
+
+    def _audit_write(
+        self, adding: bool, before: dict[str, Any] | None, after: dict[str, Any]
+    ) -> None:
+        verb = None
+        if not adding and before is not None and before.get("status") != after.get("status"):
+            verb = "archived" if after.get("status") == ItemStatus.ARCHIVED else "reactivated"
+        self._audit_status_verb = verb
+        try:
+            super()._audit_write(adding, before, after)
+        finally:
+            self._audit_status_verb = None
+
     # ---- names of the H-01 card ------------------------------------------------------------
 
     @property
@@ -525,6 +541,13 @@ class Item(AuditedModel, OrgOwnedModel):
                 )
         self._clean_accounts(refuse)
         self._clean_tax_codes(refuse)
+        self._clean_unique(refuse)
+        from .guards import ItemTypeLocked, check_type_change
+
+        try:
+            check_type_change(self, self.type)
+        except ItemTypeLocked as locked:
+            refuse("type", locked.message, locked.code)
         for field in ("sales_price", "purchase_price"):
             value = getattr(self, field)
             if value is not None and value < 0:
@@ -582,6 +605,31 @@ class Item(AuditedModel, OrgOwnedModel):
                 ),
                 "inventory.item.inventory_account_untracked",
             )
+
+    def _clean_unique(self, refuse: Any) -> None:
+        """Code, SKU (case ignored) and barcode are unique in the organisation (H-01-T04): name
+        the item that has it, before the database index refuses it."""
+        others = Item._base_manager.filter(organisation_id=self.organisation_id).exclude(pk=self.pk)
+        checks = (
+            ("code", self.code, {"code__iexact": self.code}),
+            ("sku", self.sku, {"sku__iexact": self.sku}),
+            ("barcode", self.barcode, {"barcode": self.barcode}),
+        )
+        labels = {"code": _("code"), "sku": _("SKU"), "barcode": _("barcode")}
+        for field, value, lookup in checks:
+            if not value:
+                continue
+            other = others.filter(**lookup).first()
+            if other is not None:
+                refuse(
+                    field,
+                    _(
+                        "%(other)s already uses the %(field)s %(value)s. Enter another %(field)s, "
+                        "or edit that item."
+                    )
+                    % {"other": str(other), "field": labels[field], "value": value},
+                    f"inventory.item.{field}_taken",
+                )
 
     def _clean_tax_codes(self, refuse: Any) -> None:
         for side in ("sales", "purchase"):
@@ -671,6 +719,11 @@ class ItemSupplier(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.item} ← {self.supplier}"
+
+    @property
+    def item_public_id(self) -> Any:
+        """The item's public id: the route of the item's suppliers (H-01-T11)."""
+        return self.item.public_id
 
     def normalise(self) -> None:
         from numo9.contacts.validators import normalise_currency
@@ -1001,6 +1054,11 @@ class PriceListItem(EffectivePrice):
     def __str__(self) -> str:
         return f"{self.price_list} · {self.item.code} ≥ {self.min_qty}"
 
+    @property
+    def price_list_public_id(self) -> Any:
+        """The list's public id: the route of the list's prices (H-01-T11)."""
+        return self.price_list.public_id
+
     def clean(self) -> None:
         errors: dict[str, list[ValidationError]] = {}
         if self.price_list_id is not None and self.price_list.organisation_id != (
@@ -1050,6 +1108,10 @@ class ContactPriceList(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.contact} → {self.price_list}"
+
+    @property
+    def contact_public_id(self) -> Any:
+        return self.contact.public_id
 
     def clean(self) -> None:
         errors: dict[str, list[ValidationError]] = {}
@@ -1119,6 +1181,11 @@ class CustomerItemPrice(EffectivePrice):
 
     def __str__(self) -> str:
         return f"{self.contact} · {self.item.code} ≥ {self.min_qty}"
+
+    @property
+    def contact_public_id(self) -> Any:
+        """The customer's public id: the route of the customer's prices (H-01-T11)."""
+        return self.contact.public_id
 
     def owner_label(self) -> str:
         return str(self.contact.display_name)

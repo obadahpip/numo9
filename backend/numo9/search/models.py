@@ -21,6 +21,8 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from django.contrib.postgres.fields import ArrayField
+from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVectorField
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -43,6 +45,11 @@ class SearchDocument(OrgOwnedModel):
     permission_key = models.CharField(_("permission"), max_length=100, blank=True)
     feature_key = models.CharField(_("feature"), max_length=100, blank=True)
     search_vector = SearchVectorField(_("search vector"), null=True, editable=False)
+    #: Other identifiers matched exactly, upper case (an item's SKU and barcode, H-01-T14): an
+    #: exact hit ranks with an exact code.
+    exact_keys = ArrayField(
+        models.CharField(max_length=64), verbose_name=_("exact keys"), null=True, blank=True
+    )
 
     class Meta:
         verbose_name = _("search document")
@@ -57,6 +64,7 @@ class SearchDocument(OrgOwnedModel):
             models.Index(fields=("organisation", "object_type"), name="search_doc_type_idx"),
             models.Index(fields=("organisation", "code"), name="search_doc_code_idx"),
             models.Index(fields=("organisation", "amount"), name="search_doc_amount_idx"),
+            GinIndex(fields=("exact_keys",), name="search_doc_exact_keys_idx"),
         ]
 
     def __str__(self) -> str:

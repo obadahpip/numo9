@@ -26,6 +26,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.orgsettings.urls")),  # organisation settings, locks (A-05)
     path("api/v1/", include("numo9.imports.urls")),  # imports and exports (B-03-T11)
     path("api/v1/", include("numo9.contacts.urls")),  # contacts (B-01-T11)
+    path("api/v1/", include("numo9.items.urls")),  # items catalog (H-01-T10)
     path("api/v1/", include("numo9.ledger.urls")),  # journals read API (C-02-T15)
     path("api/v1/", include("numo9.conversion.urls")),  # conversion balances (C-05-T09)
     path("api/v1/", include("numo9.banking.urls")),  # bank accounts and transactions (F-01-T07)

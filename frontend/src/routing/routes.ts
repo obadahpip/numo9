@@ -60,6 +60,16 @@ const labels = defineMessages({
     defaultMessage: "Purchase orders",
     description: "Module name (E-01)",
   },
+  items: {
+    id: "routes.items",
+    defaultMessage: "Items",
+    description: "Module name (H-01): the items catalog",
+  },
+  priceLists: {
+    id: "routes.priceLists",
+    defaultMessage: "Price lists",
+    description: "Module name (H-01): price lists",
+  },
   settingsGeneral: {
     id: "routes.settingsGeneral",
     defaultMessage: "Settings: General",
@@ -336,6 +346,29 @@ export const ORG_MODULES: readonly OrgModule[] = [
       "pos",
       "accountspayable/purchaseorders.aspx",
     ],
+  },
+  {
+    // H-01-T16: the items catalog. Services and untracked goods are part of Accounting, so the
+    // list is open on every package; tracked stock is gated inside it (inventory.items).
+    path: "inventory/items",
+    feature: "accounting.items_basic.read",
+    label: labels.items,
+    aliases: [
+      "inventory",
+      "items",
+      "item",
+      "products",
+      "products-and-services",
+      "inventory/items/list",
+      "inventory/browse.aspx",
+    ],
+  },
+  {
+    // H-01-T19: price lists and customer prices.
+    path: "inventory/price-lists",
+    feature: "accounting.items_basic.read",
+    label: labels.priceLists,
+    aliases: ["price-lists", "pricelists", "pricing"],
   },
   {
     // K-01: the report home lists every report, gated ones too (named, never hidden), so the

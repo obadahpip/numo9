@@ -138,6 +138,9 @@ def line_row(line: Any) -> dict[str, Any]:
     return {
         "id": str(line.public_id),
         "position": line.position,
+        "item": None
+        if line.item_id is None
+        else {"id": str(line.item.public_id), "code": line.item.code, "name": line.item.name},
         "description": line.description,
         "quantity": f"{line.quantity:.4f}",
         "unit_price": f"{line.unit_price:.4f}",
@@ -248,6 +251,8 @@ def _bill(public_id: Any) -> Bill:
 
 
 class BillLineSerializer(serializers.Serializer[Any]):
+    #: The catalog item picked on the line (H-01-T20): its defaults were filled by the grid.
+    item = serializers.UUIDField(required=False, allow_null=True, default=None)
     description = serializers.CharField(required=False, allow_blank=True, default="")
     quantity = serializers.DecimalField(max_digits=18, decimal_places=4, default=Decimal("1"))
     unit_price = serializers.DecimalField(max_digits=18, decimal_places=4, default=Decimal("0"))
@@ -289,6 +294,7 @@ class BillSerializer(serializers.Serializer[Any]):
 def _resolve(values: dict[str, Any]) -> dict[str, Any]:
     """Public ids → records (the supplier, terms, accounts, tax codes, PO lines)."""
     from numo9.contacts.models import Contact, PaymentTerm
+    from numo9.items.models import Item
     from numo9.ledger.models import Account
     from numo9.tax.models import TaxCode
 
@@ -320,8 +326,20 @@ def _resolve(values: dict[str, Any]) -> dict[str, Any]:
             public_id__in={x["po_line"] for x in lines if x["po_line"]}
         )
     }
+    items = {
+        i.public_id: i
+        for i in Item.objects.filter(
+            public_id__in={x.get("item") for x in lines if x.get("item")}, deleted_at__isnull=True
+        )
+    }
     for number, line in enumerate(lines):
-        for field, found in (("account", accounts), ("tax_code", codes), ("po_line", po_lines)):
+        line.setdefault("item", None)
+        for field, found in (
+            ("item", items),
+            ("account", accounts),
+            ("tax_code", codes),
+            ("po_line", po_lines),
+        ):
             if line[field] and line[field] not in found:
                 errors.setdefault("lines", {}).setdefault(str(number), {})[field] = [
                     _("That %(field)s doesn't exist.") % {"field": field.replace("_", " ")}
@@ -338,6 +356,7 @@ def _resolve(values: dict[str, Any]) -> dict[str, Any]:
         "lines": [
             {
                 **line,
+                "item": items.get(line["item"]),
                 "account": accounts.get(line["account"]),
                 "tax_code": codes.get(line["tax_code"]),
                 "po_line": po_lines.get(line["po_line"]),
@@ -397,6 +416,7 @@ def _save(bill: Bill, values: dict[str, Any], records: dict[str, Any]) -> Bill:
             organisation=bill.organisation,
             document=bill,
             position=position,
+            item=line.get("item"),
             description=line["description"],
             quantity=line["quantity"],
             unit_price=line["unit_price"],

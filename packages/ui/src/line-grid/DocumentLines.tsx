@@ -17,6 +17,7 @@ import {
   type TaxCodeSide,
   type TaxCodeType,
 } from "../pickers/TaxCodePicker";
+import { ItemPicker, type PickerItem } from "../pickers/ItemPicker";
 import { useOptionalToast } from "../primitives/Toast";
 import { Tooltip } from "../primitives/Tooltip";
 import {
@@ -75,6 +76,10 @@ export interface DocumentLinesLabels extends LineGridLabels {
   undo: string;
   /** How else to undo, for screen readers: "Add the line again". */
   undoAlt: string;
+  /** Item picker (H-01-T20): nothing matches the typed text. */
+  noItems?: string;
+  /** Item picker type badges (H-01-T20). */
+  itemTypes?: Record<PickerItem["type"], string>;
 }
 
 export interface DocumentLinesProps {
@@ -122,6 +127,15 @@ export interface DocumentLinesProps {
    * fields of the line (`line[column.id]`), kept through edits like the typed ones.
    */
   extraColumns?: readonly LineColumn[];
+  /**
+   * The catalog (H-01-T20): the Item column becomes a picker of these items (line.item is the
+   * item id); picking one calls `onItemPick`, where the document fills the line's description,
+   * account, tax code and price from the price resolver.
+   */
+  items?: readonly PickerItem[];
+  onItemPick?: (lineId: string, item: PickerItem | null) => void;
+  /** A short note under a line's item, per line id (tracked stock: "Stock moves on approval"). */
+  itemHints?: Readonly<Record<string, string>>;
 }
 
 /** Bank mode: the typed amount is the line; item, quantity, discount and the computed amount go. */
@@ -323,11 +337,49 @@ export function DocumentLines({
   problems = {},
   bank = false,
   extraColumns = [],
+  items,
+  onItemPick,
+  itemHints = {},
 }: DocumentLinesProps) {
   const toast = useOptionalToast();
   const [invalid, setInvalid] = useState<Record<string, string[]>>({});
   const columns: LineColumn[] = [
-    { id: "item", header: labels.item, kind: "text", width: 120, optional: true },
+    items
+      ? {
+          id: "item",
+          header: labels.item,
+          kind: "custom",
+          width: 200,
+          optional: true,
+          render: ({ id, label, value, onChange: set, onKeyDown, line, invalid: bad }) => {
+            const hint = itemHints[line.id];
+            return (
+              <div className="flex flex-col">
+                <ItemPicker
+                  id={id}
+                  aria-label={label}
+                  aria-invalid={bad || undefined}
+                  items={items}
+                  value={(value as string | null) || null}
+                  onChange={(itemId, item) => {
+                    set(itemId ?? "");
+                    onItemPick?.(line.id, item);
+                  }}
+                  typeLabels={labels.itemTypes ?? { tracked: "", untracked: "", service: "" }}
+                  emptyMessage={labels.noItems ?? ""}
+                  disabled={readOnly}
+                  onKeyDownCapture={onKeyDown}
+                />
+                {hint ? (
+                  <span className="px-2 text-[11px] text-fg-muted" data-item-hint="">
+                    {hint}
+                  </span>
+                ) : null}
+              </div>
+            );
+          },
+        }
+      : { id: "item", header: labels.item, kind: "text", width: 120, optional: true },
     { id: "description", header: labels.description, kind: "text" },
     {
       id: "quantity",

@@ -11,7 +11,7 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 from numo9.documents.lines import apply_item
-from numo9.items.models import Item
+from numo9.items.models import Item, ItemsError
 from numo9.ledger.models import Account
 from numo9.ledger.template import load_template
 from numo9.tax.supply_context import resolve_line
@@ -100,10 +100,11 @@ def test_item_rules(org: Organisation) -> None:
         {"code": "X2", "sales_tax_key": "purchase.ON.standard"},
         {"code": "X3", "purchase_tax_key": "sales.ON.standard"},
     ):
-        with pytest.raises(IntegrityError), transaction.atomic():
+        # The model names a duplicate code first (H-01-T10); the database refuses the rest.
+        with pytest.raises((IntegrityError, ItemsError)), transaction.atomic():
             _item(org, **fields)
     with org_context(org):
         Item.objects.filter(code="DESIGN").update(status="archived", archived_at=timezone.now())
     # H-01-T04: an archived item keeps its code (it stays on documents), so it can't be reused.
-    with pytest.raises(IntegrityError), transaction.atomic():
+    with pytest.raises((IntegrityError, ItemsError)), transaction.atomic():
         _item(org)
