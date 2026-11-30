@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1138   Remaining: 1649   Progress: 40.83%
+TOTAL ATOMIC TASKS: 2787   Completed: 1139   Remaining: 1648   Progress: 40.87%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1504,7 +1504,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-03-T12 — Item detail "Stock" tab and list stock badge wired to StockLevel
 
 [H-04]
-❌ H-04-T03 — StockAdjustment and StockTransfer document models (draft/posted/reversed) with lines
+✅ H-04-T03 — StockAdjustment and StockTransfer document models (draft/posted/reversed) with lines
 ❌ H-04-T04 — AdjustmentReason catalogue seeded (count, damage, expiry, write-down, opening, other) with default expense account mapping
 ❌ H-04-T05 — MovementService.record() — validates, calls StockLevelService, asks CostingService (H-05; temporary fixed-cost stub until H-05) for unit cost, builds JE lines, posts via post_journal() atomically
 ❌ H-04-T06 — GRN hook (E-01): receipt movements on GRN post; GRNI clearing on bill match

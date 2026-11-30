@@ -91,10 +91,22 @@ def _credit_notes(ids: list[str]) -> dict[str, tuple[str, str]]:
     )
 
 
+def _documents(kind: str) -> Resolver:
+    def resolve(ids: list[str]) -> dict[str, tuple[str, str]]:
+        from .models import StockAdjustment, StockTransfer
+
+        model: Any = StockAdjustment if kind == "adjustments" else StockTransfer
+        return _by_public_id(model, ids, lambda d: str(d), f"inventory/{kind}/{{row.public_id}}")
+
+    return resolve
+
+
 register(GOODS_RECEIPT, _receipts)
 register(BILL, _bills)
 register(INVOICE_REVISION, _revisions)
 register(CREDIT_NOTE, _credit_notes)
+register(ADJUSTMENT, _documents("adjustments"))
+register(TRANSFER, _documents("transfers"))
 
 
 def describe(movements: Iterable[Any], organisation: Any) -> dict[tuple[str, str], dict[str, Any]]:
