@@ -5223,6 +5223,33 @@ msgstr ""
 msgid "loan fees"
 msgstr ""
 
+msgid "Loans"
+msgstr ""
+
+msgid "Lines of credit"
+msgstr ""
+
+msgid "Shareholder loans"
+msgstr ""
+
+msgid "Loans to shareholders"
+msgstr ""
+
+msgid "Loans receivable"
+msgstr ""
+
+msgid "Interest expense"
+msgstr ""
+
+msgid "Interest income"
+msgstr ""
+
+msgid "Accrued interest payable"
+msgstr ""
+
+msgid "Accrued interest receivable"
+msgstr ""
+
 msgid "Enter the amount of the loan, above zero (for example 35,000.00)."
 msgstr ""
 

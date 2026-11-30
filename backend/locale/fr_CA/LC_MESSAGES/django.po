@@ -5544,6 +5544,49 @@ msgstr ""
 msgid "loan fees"
 msgstr ""
 
+#, fuzzy
+#| msgid "Loan"
+msgid "Loans"
+msgstr "Prêt"
+
+#, fuzzy
+#| msgid "Line of credit"
+msgid "Lines of credit"
+msgstr "Marge de crédit"
+
+#, fuzzy
+#| msgid "Shareholder loan account code"
+msgid "Shareholder loans"
+msgstr "Numéro du compte Prêt de l'actionnaire"
+
+msgid "Loans to shareholders"
+msgstr ""
+
+#, fuzzy
+#| msgid "Accountant delegate"
+msgid "Loans receivable"
+msgstr "Délégué comptable"
+
+#, fuzzy
+#| msgid "Other expenses"
+msgid "Interest expense"
+msgstr "Autres charges"
+
+#, fuzzy
+#| msgid "error code"
+msgid "Interest income"
+msgstr "code d’erreur"
+
+#, fuzzy
+#| msgid "Accountant"
+msgid "Accrued interest payable"
+msgstr "Comptable"
+
+#, fuzzy
+#| msgid "Accountant delegate"
+msgid "Accrued interest receivable"
+msgstr "Délégué comptable"
+
 msgid "Enter the amount of the loan, above zero (for example 35,000.00)."
 msgstr ""
 
@@ -15446,9 +15489,6 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
 #~ msgstr "Bénéfices non répartis d'ouverture, résultat net, dividendes, autres variations et bénéfices non répartis de clôture d'une période, avec comparaisons."
-
-#~ msgid "Other expenses"
-#~ msgstr "Autres charges"
 
 #~ msgid "income statement"
 #~ msgstr "état des résultats"
