@@ -8,6 +8,7 @@ and the recalculation service (FN-02-T10, ADR-0010 §4–§5).
   engine events, each with the payment it applies from;
 - ``ensure_schedule(loan)`` — the active schedule version, created as version 1 ("Initial
   schedule") the first time it is asked for (an active loan with periodic payments);
+- ``version_diff(older, newer)`` — changed lines and totals delta between two versions;
 - ``preview(loan, event)`` / ``commit(loan, event, reason, user)`` — recalculation: the lines of
   the active version **dated before the event and every posted line** (with the lines between,
   so the kept part is the first ``k`` payments) are kept; the engine regenerates the later lines
@@ -52,7 +53,9 @@ from .schedule import (
     RateChange,
     Restructure,
     Schedule,
+    ScheduleDiff,
     ScheduleLine,
+    diff,
     project,
     resolve_from,
 )
@@ -186,6 +189,16 @@ def engine_line(row: LoanScheduleLine) -> ScheduleLine:
     )
 
 
+def version_diff(older: LoanScheduleVersion, newer: LoanScheduleVersion) -> ScheduleDiff:
+    """What changed from one stored version of a loan to another (FN-02-T12)."""
+    if older.loan_id != newer.loan_id:
+        raise ValueError("Both versions must belong to the same loan.")
+    return diff(
+        [engine_line(row) for row in stored_rows(older)],
+        [engine_line(row) for row in stored_rows(newer)],
+    )
+
+
 def kept_count(rows: list[LoanScheduleLine], event_date: dt.date) -> int:
     """How many first lines a recalculation keeps: through the last line that is dated before
     ``event_date`` or posted."""
@@ -226,6 +239,11 @@ class Recalculation:
     before: tuple[ScheduleLine, ...]
     after: Schedule
     version: LoanScheduleVersion | None = None  # the new version once committed
+
+    @property
+    def diff(self) -> ScheduleDiff:
+        """Before → after: changed lines and totals delta (FN-02-T12)."""
+        return diff(self.before, self.after.lines)
 
 
 def _with_from(event: Event, from_n: int) -> Event:
@@ -351,4 +369,5 @@ __all__ = [
     "projected",
     "stored_rows",
     "terms_for",
+    "version_diff",
 ]

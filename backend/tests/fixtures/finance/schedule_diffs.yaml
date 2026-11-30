@@ -1,0 +1,455 @@
+# FN-02-T12 — version diff reference values. Written by tests/loan_diff_reference.py from
+# reference calculator A (never by the engine); regenerate from backend/ with
+#   python -m tests.loan_diff_reference --write
+cases:
+- loan: early_repayment
+  changes:
+  - n: 12
+    kind: changed
+    fields:
+    - payment
+    - principal
+    - closing
+  - n: 13
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 14
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 15
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 16
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 17
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 18
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 19
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 20
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 21
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 22
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 23
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 24
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 25
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 26
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 27
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 28
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 29
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 30
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 31
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 32
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 33
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 34
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 35
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 36
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 37
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 38
+    kind: changed
+    fields:
+    - opening
+    - interest
+    - principal
+    - closing
+  - n: 39
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 40
+    kind: removed
+    fields: []
+  - n: 41
+    kind: removed
+    fields: []
+  - n: 42
+    kind: removed
+    fields: []
+  - n: 43
+    kind: removed
+    fields: []
+  - n: 44
+    kind: removed
+    fields: []
+  - n: 45
+    kind: removed
+    fields: []
+  - n: 46
+    kind: removed
+    fields: []
+  - n: 47
+    kind: removed
+    fields: []
+  - n: 48
+    kind: removed
+    fields: []
+  before:
+    count: 48
+    total_interest: '3127.06'
+    total_paid: '28127.06'
+    final_payment: '586.00'
+    payoff_date: '2030-12-01'
+  after:
+    count: 39
+    total_interest: '2291.76'
+    total_paid: '27291.76'
+    final_payment: '24.52'
+    payoff_date: '2030-03-01'
+  delta:
+    count: -9
+    total_interest: '-835.30'
+    total_paid: '-835.30'
+    payoff_days: -275
+- loan: rate_change
+  changes:
+  - n: 13
+    kind: changed
+    fields:
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 14
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 15
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 16
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 17
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 18
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 19
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 20
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 21
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 22
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 23
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 24
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 25
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 26
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 27
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 28
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 29
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 30
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 31
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 32
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 33
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 34
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 35
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+    - closing
+  - n: 36
+    kind: changed
+    fields:
+    - opening
+    - payment
+    - interest
+    - principal
+  before:
+    count: 36
+    total_interest: '2855.65'
+    total_paid: '32855.65'
+    final_payment: '912.55'
+    payoff_date: '2029-11-01'
+  after:
+    count: 36
+    total_interest: '3191.25'
+    total_paid: '33191.25'
+    final_payment: '926.61'
+    payoff_date: '2029-11-01'
+  delta:
+    count: 0
+    total_interest: '335.60'
+    total_paid: '335.60'
+    payoff_days: 0

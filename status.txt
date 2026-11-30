@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1121   Remaining: 1666   Progress: 40.22%
+TOTAL ATOMIC TASKS: 2787   Completed: 1122   Remaining: 1665   Progress: 40.26%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1466,7 +1466,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ FN-02-T09 — Summary service (payment, count, total interest, total cost, payoff date, YTD interest calendar and fiscal, remaining interest)
 ✅ FN-02-T10 — Recalculation engine: rate change, extra payment (lump/recurring), payment holiday, restructure → new version regenerating lines after event date; posted lines copied unchanged
 ✅ FN-02-T11 — Cross-check harness comparing engine to numpy-financial for random loans (tolerance 0.005 per line pre-rounding)
-❌ FN-02-T12 — Version diff service (changed lines, totals delta)
+✅ FN-02-T12 — Version diff service (changed lines, totals delta)
 ❌ FN-02-T13 — What-if endpoint (stateless projection with extra payment) and TypeScript port of the generator for instant slider preview, parity-tested against the API
 ❌ FN-02-T14 — APIs /finance/loans/{id}/schedule, /schedule/versions, /recalculate (preview + commit), /what-if, export PDF/XLSX
 ❌ FN-02-T15 — Schedule tab UI (virtualised table, chips, sticky header, export) and summary tiles

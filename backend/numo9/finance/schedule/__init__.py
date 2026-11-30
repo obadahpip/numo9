@@ -10,6 +10,7 @@ models (FN-01 ``Loan``, FN-02-T03 schedule versions) call it and store what it r
 - ``blended`` — level (annuity) payment schedule with the final-payment residual (FN-02-T06);
 - ``daily`` — actual/365 interest on daily balances; the line-of-credit schedule (FN-02-T08);
 - ``summary`` — payment, count, totals, payoff date, YTD and remaining interest (FN-02-T09);
+- ``diff`` — what changed between two versions: changed lines, totals delta (FN-02-T12);
 - ``events`` — rate change, extra payment, payment holiday, restructure (FN-02-T10);
 - ``generate`` — the shared loop and the balloon, fixed-principal, interest-only and custom
   payment variants (FN-02-T07); ``project`` regenerates a schedule after its kept (posted)
@@ -33,6 +34,14 @@ from numo9.finance.schedule.dates import (
     WeekendCalendar,
     payment_dates,
     roll_forward,
+)
+from numo9.finance.schedule.diff import (
+    ChangeKind,
+    LineChange,
+    ScheduleDiff,
+    Totals,
+    TotalsDelta,
+    diff,
 )
 from numo9.finance.schedule.events import (
     Event,
@@ -75,6 +84,12 @@ from numo9.finance.schedule.terms import (
 )
 
 __all__ = [
+    "ChangeKind",
+    "LineChange",
+    "ScheduleDiff",
+    "Totals",
+    "TotalsDelta",
+    "diff",
     "Event",
     "EventKind",
     "ExtraPayment",
