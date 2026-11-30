@@ -97,7 +97,7 @@ zero like the accounting book's.
 
 A posted line's book is part of the posted row: the C-02 trigger refuses any UPDATE, and the Django
 guard refuses it first. Find & recode (C-07) never changes a book: a batch asking for one is refused
-(`ledger.recode.book`, K-07-T08); to move an amount between books, reverse the journal and post the
+(`ledger.recode.book_immutable`, K-07-T08); to move an amount between books, reverse the journal and post the
 right one.
 
 ### 6. Reports

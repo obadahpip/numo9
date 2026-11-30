@@ -11118,6 +11118,40 @@ msgid "There's no such report layout."
 msgstr ""
 
 #, python-format
+msgid "The two books don't reconcile: %(amount)s isn't explained by accounting-only or tax-only entries."
+msgstr ""
+
+#, fuzzy
+#| msgid "Accounting"
+msgid "Accounting only"
+msgstr "Comptabilité"
+
+#, fuzzy
+#| msgid "Sales only"
+msgid "Tax only"
+msgstr "Ventes seulement"
+
+#, fuzzy
+#| msgid "Balance"
+msgid "Balance sheet"
+msgstr "Solde"
+
+#, fuzzy
+#| msgid "net income"
+msgid "Accounting net income"
+msgstr "résultat net"
+
+#, fuzzy
+#| msgid "Documents"
+msgid "Adjustments"
+msgstr "Documents"
+
+#, fuzzy
+#| msgid "error code"
+msgid "Tax net income"
+msgstr "code d’erreur"
+
+#, python-format
 msgid "The net change in cash for %(period)s (%(flow)s) doesn't equal the change in the cash accounts (%(cash)s) — the books need a look before this is used."
 msgstr ""
 
@@ -14412,11 +14446,6 @@ msgstr ""
 
 msgid "Organisations per staff member and their open tasks."
 msgstr ""
-
-#, fuzzy
-#| msgid "Balance"
-msgid "Balance sheet"
-msgstr "Solde"
 
 #, fuzzy
 #| msgid "Statement of activity"
