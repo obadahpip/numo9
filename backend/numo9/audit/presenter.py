@@ -80,6 +80,9 @@ ACTION_LABELS: dict[str, Promise] = {
     "platform.impersonation.ended": _("Numo9 support session ended"),
     "founding.slot.allocated": _("Founding place given"),
     "founding.slot.released": _("Founding place released"),
+    "items.item.archived": _("Item archived"),
+    "items.item.reactivated": _("Item made active again"),
+    "inventory.accounts.provisioned": _("Inventory accounts created"),
 }
 
 TYPE_LABELS: dict[str, Promise] = {

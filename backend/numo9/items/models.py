@@ -420,6 +420,22 @@ class Item(AuditedModel, OrgOwnedModel):
     def audit_label(self) -> str:
         return str(self)
 
+    def audit_action(self, verb: str) -> str:
+        """Archiving and reactivating read as their own actions in the audit log (H-01-T15)."""
+        return super().audit_action(getattr(self, "_audit_status_verb", None) or verb)
+
+    def _audit_write(
+        self, adding: bool, before: dict[str, Any] | None, after: dict[str, Any]
+    ) -> None:
+        verb = None
+        if not adding and before is not None and before.get("status") != after.get("status"):
+            verb = "archived" if after.get("status") == ItemStatus.ARCHIVED else "reactivated"
+        self._audit_status_verb = verb
+        try:
+            super()._audit_write(adding, before, after)
+        finally:
+            self._audit_status_verb = None
+
     # ---- names of the H-01 card ------------------------------------------------------------
 
     @property

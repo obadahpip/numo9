@@ -3,6 +3,17 @@ from typing import Any
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
+#: The record types of the items catalog's audit history (H-01-T15).
+ITEM_AUDIT_TYPES = (
+    "items.Item",
+    "items.ItemCategory",
+    "items.ItemSupplier",
+    "items.PriceList",
+    "items.PriceListItem",
+    "items.ContactPriceList",
+    "items.CustomerItemPrice",
+)
+
 
 class ItemsConfig(AppConfig):
     """Items (H-01): products and services picked on document lines. D-01-T02 adds the minimal
@@ -20,6 +31,11 @@ class ItemsConfig(AppConfig):
 
         # Items and categories in the global search (H-01-T14).
         register_search()
+
+        from numo9.audit.query import register_scope
+
+        # The items catalog's history in the audit viewer: ``?scope=items`` (H-01-T15).
+        register_scope("items", ITEM_AUDIT_TYPES)
 
         # Rows the tenant-isolation sweep makes for the item endpoints (H-01-T10, T11).
         SWEEP_FACTORIES["items.Item"] = _sweep_item
