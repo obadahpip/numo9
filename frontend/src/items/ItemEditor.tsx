@@ -42,6 +42,7 @@ import { pickerTaxCode } from "@/banking/MoneyForm";
 import { useFormLabels } from "@/components/useFormLabels";
 import { useDocumentLinesLabels } from "@/documents/labels";
 import { useFormatMessage } from "@/i18n";
+import { ItemTabs } from "@/inventory/StockCard";
 import { taxApi, type TaxCode } from "@/tax/api";
 
 import {
@@ -485,6 +486,9 @@ export function ItemEditor({
           {fm(iem.backToList)}
         </Link>
       </div>
+      {item && item.type === "tracked" ? (
+        <ItemTabs org={org} item={item.id} current="details" />
+      ) : null}
       {item?.archived ? (
         <p className="rounded-md bg-surface-muted p-3 text-sm text-fg">{fm(iem.archivedNotice)}</p>
       ) : null}
