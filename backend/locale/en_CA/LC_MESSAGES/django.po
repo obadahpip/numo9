@@ -6351,6 +6351,20 @@ msgstr ""
 msgid "Cost of goods sold"
 msgstr ""
 
+msgid "Type a quantity such as 24, 2 box or 2bx."
+msgstr ""
+
+msgid "Type a quantity."
+msgstr ""
+
+#, python-format
+msgid "Use at most %(places)d decimals in a quantity."
+msgstr ""
+
+#, python-format
+msgid "Numo9 doesn't know the unit “%(unit)s”. Pick a unit from the list, or add it under Units."
+msgstr ""
+
 msgid "Item category"
 msgstr ""
 
