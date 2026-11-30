@@ -163,7 +163,7 @@ def _ranges(loan: Loan, errors: _Errors) -> None:
                 "balloon_amount",
                 _(
                     "The balloon (%(balloon)s) must be less than the amount (%(principal)s). "
-                    "Lower the balloon or check the amount."
+                    "Lower the balloon or verify the amount."
                 )
                 % {"balloon": _amount(balloon), "principal": _amount(principal)},
                 "finance.loan.balloon_too_high",

@@ -75,7 +75,7 @@ def test_balloon_at_or_above_the_amount_names_both(org: Organisation) -> None:
     assert codes == {"balloon_amount": ["finance.loan.balloon_too_high"]}
     assert messages["balloon_amount"] == [
         "The balloon (40,000.00) must be less than the amount (35,000.00). Lower the balloon or "
-        "check the amount."
+        "verify the amount."
     ]
     validate_loan(loan_of(org, balloon_amount=Decimal("34999.99")))
 

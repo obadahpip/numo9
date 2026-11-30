@@ -25,6 +25,7 @@ back.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from decimal import Decimal
 from typing import Any
 
@@ -224,7 +225,7 @@ def write_off(loan: Loan, *, reason: str, user: Any = None) -> Loan:
 
 
 #: The API's ``POST …/status`` targets.
-CHANGES = {
+CHANGES: dict[str, Callable[..., Loan]] = {
     LoanStatus.ACTIVE: activate,
     LoanStatus.PAID_OFF: mark_paid_off,
     LoanStatus.REFINANCED: mark_refinanced,

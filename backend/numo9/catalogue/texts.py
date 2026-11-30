@@ -135,6 +135,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
         "Add and edit tracked stock items, categories, supplier links, price lists and customer "
         "prices"
     ),
+    "catalogue.feature.finance.loans.read": _(
+        "See loans, their schedules' terms, accounts, balances and events"
+    ),
+    "catalogue.feature.finance.loans.write": _(
+        "Add loans, create their accounts, record disbursements, draws, repayments, rate changes "
+        "and fees"
+    ),
     "catalogue.feature.tax.codes.read": _("See GST/HST, QST and PST tax codes and rates"),
     "catalogue.feature.tax.codes.write": _("Add and edit tax codes and rates"),
     "catalogue.feature.tax.returns.read": _("See GST/HST and QST returns and filing periods"),

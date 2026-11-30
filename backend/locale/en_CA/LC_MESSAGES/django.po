@@ -2806,6 +2806,12 @@ msgstr ""
 msgid "Add and edit tracked stock items, categories, supplier links, price lists and customer prices"
 msgstr ""
 
+msgid "See loans, their schedules' terms, accounts, balances and events"
+msgstr ""
+
+msgid "Add loans, create their accounts, record disbursements, draws, repayments, rate changes and fees"
+msgstr ""
+
 msgid "See GST/HST, QST and PST tax codes and rates"
 msgstr ""
 
@@ -5023,6 +5029,45 @@ msgid "%(name)s, added to %(organisation)s, contains a virus (%(signature)s). It
 msgstr ""
 
 #, python-format
+msgid "Enter the rate as a number, for example 6.99, 6.99% or 0.0699."
+msgstr ""
+
+msgid "Use draft, active, paid_off, refinanced or written_off."
+msgstr ""
+
+msgid "Choose a loan type from the list."
+msgstr ""
+
+msgid "Use borrowed or lent."
+msgstr ""
+
+msgid "Use true, false or all."
+msgstr ""
+
+msgid "Order by created_at, reference, principal or nominal_annual_rate."
+msgstr ""
+
+msgid "This contact doesn't exist."
+msgstr ""
+
+msgid "Enter the amount of the loan, above zero (for example 35,000.00)."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has postings or is no longer a draft, so it can't be deleted. Archive it once nothing is owed."
+msgstr ""
+
+msgid "This journal doesn't exist."
+msgstr ""
+
+msgid "Enter an amount above zero."
+msgstr ""
+
+#, python-format
+msgid "A rate change is recorded on an active loan. While %(loan)s is a draft, edit its rate directly."
+msgstr ""
+
+#, python-format
 msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed once: reverse that journal first if it was wrong."
 msgstr ""
 
@@ -5364,7 +5409,7 @@ msgid "Enter the balance still owed, above zero. A loan with nothing owed is pai
 msgstr ""
 
 #, python-format
-msgid "The balance owed (%(balance)s) is more than the amount financed (%(principal)s). Check the balance on the lender's statement, or the loan amount."
+msgid "The balance owed (%(balance)s) is more than the amount financed (%(principal)s). Verify the balance on the lender's statement, or the loan amount."
 msgstr ""
 
 #, python-format
@@ -5399,6 +5444,12 @@ msgstr ""
 
 #, python-format
 msgid "Journal %(journal)s has no %(amount)s on %(account)s, so it doesn't hold this loan's balance. Recode it to the loan account, or post the opening balance."
+msgstr ""
+
+msgid "See loans, their terms, accounts, balances and events"
+msgstr ""
+
+msgid "Add and edit loans, create their accounts, record disbursements, draws, repayments, rate changes and fees, and change their status"
 msgstr ""
 
 msgid "Loans"
@@ -5438,9 +5489,6 @@ msgstr ""
 
 #, python-format
 msgid "%(loan)s is in %(currency)s: foreign-currency posting comes with R-02."
-msgstr ""
-
-msgid "Enter an amount above zero."
 msgstr ""
 
 msgid "Choose the bank account the money comes from or goes to."
@@ -5503,9 +5551,6 @@ msgstr ""
 msgid "%(loan)s still has a balance: a loan is archived only when nothing is owed."
 msgstr ""
 
-msgid "Enter the amount of the loan, above zero (for example 35,000.00)."
-msgstr ""
-
 msgid "Enter the yearly interest rate from the contract, 0 or more (for example 6.99)."
 msgstr ""
 
@@ -5529,7 +5574,7 @@ msgid "A balloon payment can't be negative. Enter 0 or leave it empty for none."
 msgstr ""
 
 #, python-format
-msgid "The balloon (%(balloon)s) must be less than the amount (%(principal)s). Lower the balloon or check the amount."
+msgid "The balloon (%(balloon)s) must be less than the amount (%(principal)s). Lower the balloon or verify the amount."
 msgstr ""
 
 msgid "Enter the payment from the contract, above zero, or choose another payment type."

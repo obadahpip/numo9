@@ -107,7 +107,7 @@ def _check(
         raise _refuse(
             _(
                 "The balance owed (%(balance)s) is more than the amount financed (%(principal)s). "
-                "Check the balance on the lender's statement, or the loan amount."
+                "Verify the balance on the lender's statement, or the loan amount."
             ),
             "finance.loan.opening_balance_too_high",
             balance=_money(balance),
