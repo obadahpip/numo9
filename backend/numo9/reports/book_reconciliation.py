@@ -17,6 +17,11 @@ journals that cause each difference.
   ``difference``: tax NI from the statement − (accounting NI + adjustments), 0.00 when the
   reconciliation nets against the two P&Ls.
 
+``schedule1(organisation, date_from=…, date_to=…)`` (K-07-T12) → ``Schedule1``: the same
+differences on revenue and expense accounts as a T2 Schedule 1 — accounting NI, additions and
+deductions grouped by tax adjustment category (by their effect on tax NI), tax NI from the tax
+book's income statement and the difference (0.00).
+
 Every figure is read through the book-aware layer (``numo9.ledger.balances``). Call inside the
 organisation's context.
 """
@@ -240,6 +245,143 @@ def book_reconciliation(
     # tax-only debit (CCA) deducts.
     adjustments = sum((row.accounting_only - row.tax_only for row in rows if row.is_pl), ZERO)
     return Reconciliation(date_from, date_to, rows, Summary(accounting_ni, adjustments, tax_ni))
+
+
+# ---- Schedule 1-style net income reconciliation (K-07-T12) ------------------------------------
+
+#: Group keys of one-book P&L lines without a category (ADR-0008 §1).
+UNCATEGORISED = {Book.ACCOUNTING: "accounting_only", Book.TAX: "tax_only"}
+
+
+@dataclass
+class ScheduleLine:
+    """One Schedule 1 line: a category (or an uncategorised group) and its effect on tax NI."""
+
+    key: str
+    label: str
+    schedule1_line: str
+    amount: Decimal  # positive: added (an addition) or deducted (a deduction)
+    causes: list[Cause] = field(default_factory=list)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "key": self.key,
+            "label": self.label,
+            "schedule1_line": self.schedule1_line,
+            "amount": f"{self.amount:.2f}",
+            "journals": [cause.as_dict() for cause in self.causes],
+        }
+
+
+@dataclass
+class Schedule1:
+    date_from: dt.date
+    date_to: dt.date
+    accounting_net_income: Decimal
+    additions: list[ScheduleLine]
+    deductions: list[ScheduleLine]
+    tax_net_income: Decimal  # from the tax book's income statement
+
+    @property
+    def total_additions(self) -> Decimal:
+        return sum((line.amount for line in self.additions), ZERO)
+
+    @property
+    def total_deductions(self) -> Decimal:
+        return sum((line.amount for line in self.deductions), ZERO)
+
+    @property
+    def computed_tax_net_income(self) -> Decimal:
+        return self.accounting_net_income + self.total_additions - self.total_deductions
+
+    @property
+    def difference(self) -> Decimal:
+        return self.tax_net_income - self.computed_tax_net_income
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "date_from": self.date_from.isoformat(),
+            "date_to": self.date_to.isoformat(),
+            "accounting_net_income": f"{self.accounting_net_income:.2f}",
+            "additions": [line.as_dict() for line in self.additions],
+            "total_additions": f"{self.total_additions:.2f}",
+            "deductions": [line.as_dict() for line in self.deductions],
+            "total_deductions": f"{self.total_deductions:.2f}",
+            "computed_tax_net_income": f"{self.computed_tax_net_income:.2f}",
+            "tax_net_income": f"{self.tax_net_income:.2f}",
+            "difference": f"{self.difference:.2f}",
+            "reconciled": self.difference == ZERO,
+        }
+
+
+def schedule1(organisation: Any, *, date_from: dt.date, date_to: dt.date) -> Schedule1:
+    """Accounting NI → additions → deductions → tax NI, the book-tax differences on revenue and
+    expense accounts grouped by their Schedule 1 category (K-07-T04). A group goes under
+    additions or deductions by its **effect** on tax NI (an accounting-only debit — book
+    amortization — adds back; a tax-only debit — CCA — deducts); one-book lines without a
+    category are grouped as "Accounting-only entries" / "Tax-only entries (no category)"."""
+    from numo9.ledger.models import Account
+
+    from .parameters import DateRange
+    from .statements import net_income, pnl_figures
+
+    pl = list(
+        Account.objects.filter(deleted_at__isnull=True, type__in=PL_TYPES).values_list(
+            "pk", flat=True
+        )
+    )
+    effects: dict[str, Decimal] = defaultdict(lambda: ZERO)
+    causes: dict[str, list[Cause]] = defaultdict(list)
+    meta: dict[str, tuple[str, str, int]] = {}
+    categories: dict[str, Any] = {}
+    for book, sign in ((Book.ACCOUNTING, 1), (Book.TAX, -1)):
+        lines = balances.posted_lines(
+            book, date_from=date_from, date_to=date_to, accounts=pl, one_book_only=True
+        ).select_related("entry", "tax_category")
+        per_entry: dict[tuple[str, int], Decimal] = defaultdict(lambda: ZERO)
+        entries: dict[int, Any] = {}
+        for line in lines:
+            category = line.tax_category
+            if category is not None:
+                key = category.key
+                categories[key] = category
+                meta[key] = (str(category.label), category.schedule1_line, category.sort)
+            else:
+                key = UNCATEGORISED[book]
+                meta[key] = (
+                    str(
+                        _("Accounting-only entries (no category)")
+                        if book == Book.ACCOUNTING
+                        else _("Tax-only entries (no category)")
+                    ),
+                    "",
+                    10_000,
+                )
+            net = line.debit - line.credit
+            effects[key] += sign * net
+            per_entry[(key, line.entry_id)] += net
+            entries[line.entry_id] = line.entry
+        for (key, entry_id), amount in per_entry.items():
+            causes[key].append(Cause(entries[entry_id], book, amount, categories.get(key)))
+    additions: list[ScheduleLine] = []
+    deductions: list[ScheduleLine] = []
+    for key in sorted(effects, key=lambda k: (meta[k][2], k)):
+        effect = effects[key]
+        if effect == ZERO:
+            continue
+        label, line_no, _sort = meta[key]
+        group = sorted(causes[key], key=lambda c: (c.entry.date, c.entry.number or 0))
+        target = additions if effect > ZERO else deductions
+        target.append(ScheduleLine(key, label, line_no, abs(effect), group))
+    span = [DateRange(date_from, date_to)]
+    return Schedule1(
+        date_from,
+        date_to,
+        net_income(pnl_figures(span, Book.ACCOUNTING))[0],
+        additions,
+        deductions,
+        net_income(pnl_figures(span, Book.TAX))[0],
+    )
 
 
 # ---- the report (catalogue, runner, exports) -------------------------------------------------

@@ -10273,6 +10273,12 @@ msgstr ""
 msgid "There's no such report layout."
 msgstr ""
 
+msgid "Accounting-only entries (no category)"
+msgstr ""
+
+msgid "Tax-only entries (no category)"
+msgstr ""
+
 #, python-format
 msgid "The two books don't reconcile: %(amount)s isn't explained by accounting-only or tax-only entries."
 msgstr ""
