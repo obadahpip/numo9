@@ -233,11 +233,12 @@ def _queryset() -> QuerySet[Item]:
         .annotate(total=Sum("qty_on_hand"))
         .values("total")
     )
-    return (
+    rows: QuerySet[Item] = (
         Item.objects.filter(deleted_at__isnull=True)
         .select_related("category", "image", "base_unit", "purchase_unit", "sales_unit")
         .annotate(stock_on_hand=Subquery(on_hand))
     )
+    return rows
 
 
 def _one(public_id: Any) -> Item:
