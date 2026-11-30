@@ -85,6 +85,11 @@ const labels = defineMessages({
     defaultMessage: "Settings: Tax codes",
     description: "Settings section: GST/HST, QST and PST codes and rates (G-01)",
   },
+  settingsCurrencies: {
+    id: "routes.settingsCurrencies",
+    defaultMessage: "Settings: Currencies",
+    description: "Settings section",
+  },
   settingsLockDates: {
     id: "routes.settingsLockDates",
     defaultMessage: "Settings: Lock dates",
@@ -152,6 +157,11 @@ const sectionLabels = defineMessages({
     id: "settings.nav.taxCodes",
     defaultMessage: "Tax codes",
     description: "Settings section: GST/HST, QST and PST codes and rates",
+  },
+  currencies: {
+    id: "settings.nav.currencies",
+    defaultMessage: "Currencies",
+    description: "Settings section",
   },
   lockDates: {
     id: "settings.nav.lockDates",
@@ -413,6 +423,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.settingsTaxCodes,
     sectionLabel: sectionLabels.taxCodes,
     aliases: ["tax-codes", "tax-rates", "settings/tax-rates", "setup/taxrates.aspx"],
+  },
+  {
+    // R-01-T09: multi-currency is part of the Accounting product (gap-11).
+    path: "settings/currencies",
+    feature: "accounting.multi_currency.read",
+    label: labels.settingsCurrencies,
+    sectionLabel: sectionLabels.currencies,
+    aliases: ["currencies", "settings/currency", "exchange-rates", "setup/currencies.aspx"],
   },
   {
     path: "settings/lock-dates",
