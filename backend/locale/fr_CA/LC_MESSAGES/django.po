@@ -9624,6 +9624,24 @@ msgstr "Saisissez un montant (0 ou plus)."
 msgid "Enter a rate of zero or more."
 msgstr "Saisissez un montant (0 ou plus)."
 
+#, fuzzy, python-format
+#| msgid "Line %(line)d: %(message)s"
+msgid "Line %(line)d: "
+msgstr "Ligne %(line)d : %(message)s"
+
+#, python-format
+msgid "%(project)s is archived, so it doesn't take anything new. Restore it (status: Active) first, or choose another project."
+msgstr ""
+
+#, python-format
+msgid "%(project)s is completed, so it doesn't take new costs or time. Reopen the project (status: Active) to record this, or choose another project."
+msgstr ""
+
+#, fuzzy
+#| msgid "That person isn't in this organisation."
+msgid "A line's project isn't in this organisation."
+msgstr "Cette personne ne fait pas partie de cette organisation."
+
 #, fuzzy
 #| msgid "Created"
 msgid "a draft bill"

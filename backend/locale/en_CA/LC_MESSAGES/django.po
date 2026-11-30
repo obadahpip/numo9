@@ -9015,6 +9015,21 @@ msgstr ""
 msgid "Enter a rate of zero or more."
 msgstr ""
 
+#, python-format
+msgid "Line %(line)d: "
+msgstr ""
+
+#, python-format
+msgid "%(project)s is archived, so it doesn't take anything new. Restore it (status: Active) first, or choose another project."
+msgstr ""
+
+#, python-format
+msgid "%(project)s is completed, so it doesn't take new costs or time. Reopen the project (status: Active) to record this, or choose another project."
+msgstr ""
+
+msgid "A line's project isn't in this organisation."
+msgstr ""
+
 msgid "a draft bill"
 msgstr ""
 

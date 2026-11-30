@@ -22,6 +22,14 @@ class ProjectsConfig(AppConfig):
         # The projects' history in the audit viewer: ``?scope=projects``.
         register_scope("projects", PROJECT_AUDIT_TYPES)
 
+        from numo9.ledger import services as ledger
+
+        from .rules import project_posting_guard
+
+        # Completed projects take no new cost, archived ones nothing (J-01-T06).
+        if project_posting_guard not in ledger.POSTING_GUARDS:
+            ledger.POSTING_GUARDS.append(project_posting_guard)
+
         # Rows the tenant-isolation sweep makes for the project endpoints (J-01-T07).
         SWEEP_FACTORIES["projects.Project"] = _sweep_project
         SWEEP_FACTORIES["projects.ProjectTask"] = _sweep_task
