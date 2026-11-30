@@ -452,7 +452,6 @@ class BookReconciliationReport(ReportDefinition):
                     f"{row.account.code} · {row.account.name}",
                     values=[row.accounting, row.accounting_only, row.tax_only, row.tax],
                     level=1,
-                    drill={"account": row.account.code},
                 )
                 for row in mine
             )

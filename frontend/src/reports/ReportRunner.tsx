@@ -47,6 +47,7 @@ import {
 } from "./api";
 import { AGING_SUMMARIES, AgingBars } from "./aging/AgingBars";
 import { BookSwitch } from "./BookSwitch";
+import { BOOK_RECONCILIATION, BookReconciliationPanel } from "./books/BookReconciliationPanel";
 import { AGING_REPORTS, AgingSettingsPanel } from "./aging/AgingSettingsPanel";
 import { CONTROL_REPORTS, ControlCard } from "./aging/ControlCard";
 import { am } from "./aging/messages";
@@ -619,6 +620,9 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             ) : null}
           </header>
           {report.id === TIE_REPORT ? <TieOutCard body={body} /> : null}
+          {report.id === BOOK_RECONCILIATION ? (
+            <BookReconciliationPanel org={org} body={body} />
+          ) : null}
           {CONTROL_REPORTS.has(report.id) ? <ControlCard org={org} body={body} /> : null}
           {AGING_REPORTS.has(report.id) ? (
             <AgingSettingsPanel

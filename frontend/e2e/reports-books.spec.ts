@@ -159,3 +159,106 @@ test.describe("@visual tax book (K-07-T17)", () => {
     await expect(page.locator("[data-report-body]")).toHaveScreenshot("reports-tax-book.png");
   });
 });
+
+test("the Book Reconciliation: summary card 0.00 ✓, Schedule 1 and the journals (K-07-T19)", async ({
+  page,
+}) => {
+  await mockCsrf(page);
+  const copy = catalogue(null);
+  copy.categories[0]!.reports.push({
+    ...copy.categories[0]!.reports[1]!,
+    id: "book_reconciliation",
+    slug: "book-reconciliation",
+    name: "Book reconciliation",
+    description: "Accounting book to tax book by account.",
+    params: [
+      { name: "date_from", kind: "date", default: null, choices: [], required: true },
+      { name: "date_to", kind: "date", default: null, choices: [], required: true },
+    ],
+  });
+  await page.route("**/api/v1/o/acme/reports", (r) => r.fulfill({ json: copy }));
+  await page.route("**/api/v1/o/acme/reports/book-reconciliation/run*", (r) => {
+    const body = profitAndLoss(1);
+    return r.fulfill({
+      json: {
+        ...body,
+        report: "book_reconciliation",
+        columns: [
+          { key: "accounting", label: "Accounting book" },
+          { key: "accounting_only", label: "Accounting only" },
+          { key: "tax_only", label: "Tax only" },
+          { key: "tax", label: "Tax book" },
+        ],
+        rows: [],
+        totals: [],
+        header: { ...body.header, title: "Book reconciliation" },
+      },
+    });
+  });
+  await page.route("**/api/v1/o/acme/reports/book-reconciliation?*", (r) =>
+    r.fulfill({
+      json: {
+        date_from: "2026-01-01",
+        date_to: "2026-12-31",
+        reconciled: true,
+        summary: {
+          accounting_net_income: "25000.00",
+          adjustments: "-1500.00",
+          tax_net_income: "23500.00",
+          difference: "0.00",
+          reconciled: true,
+        },
+        accounts: [
+          {
+            account: { id: "a1", code: "6410", name: "Capital cost allowance", type: "expense" },
+            section: "profit_and_loss",
+            accounting: "0.00",
+            accounting_only: "0.00",
+            tax_only: "4500.00",
+            tax: "4500.00",
+            difference: "0.00",
+            causes: [
+              {
+                entry: "e1",
+                number: "J-0014",
+                date: "2026-12-20",
+                journal_type: "tax_adjustment",
+                narration: "CCA claim 2026",
+                book: "tax",
+                amount: "4500.00",
+                category: { key: "cca", name: "Capital cost allowance" },
+              },
+            ],
+          },
+        ],
+        schedule1: {
+          accounting_net_income: "25000.00",
+          additions: [],
+          total_additions: "0.00",
+          deductions: [
+            {
+              key: "cca",
+              label: "Capital cost allowance",
+              schedule1_line: "403",
+              amount: "4500.00",
+            },
+          ],
+          total_deductions: "4500.00",
+          tax_net_income: "23500.00",
+          difference: "0.00",
+          reconciled: true,
+        },
+      },
+    }),
+  );
+  await page.goto("/o/acme/reports/book-reconciliation");
+  const card = page.locator("[data-summary]");
+  await expect(card).toHaveAttribute("data-summary", "reconciled");
+  await expect(card).toContainText("$0.00 ✓");
+  await expect(page.locator("[data-schedule-line=cca]")).toContainText("(line 403)");
+  await page.getByText("6410 · Capital cost allowance").click();
+  await expect(page.getByRole("link", { name: "J-0014" })).toHaveAttribute(
+    "href",
+    "/o/acme/accounting/journals/e1",
+  );
+});
