@@ -30,6 +30,9 @@ class ProjectsConfig(AppConfig):
         if project_posting_guard not in ledger.POSTING_GUARDS:
             ledger.POSTING_GUARDS.append(project_posting_guard)
 
+        # The Project P&L report in the K-01 engine (J-01-T10).
+        from . import report  # noqa: F401 — registers it
+
         # Rows the tenant-isolation sweep makes for the project endpoints (J-01-T07).
         SWEEP_FACTORIES["projects.Project"] = _sweep_project
         SWEEP_FACTORIES["projects.ProjectTask"] = _sweep_task

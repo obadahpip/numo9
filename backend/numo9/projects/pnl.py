@@ -89,10 +89,11 @@ def _lines(
     date_from: dt.date | None,
     date_to: dt.date | None,
     tracking: Q | None = None,
+    book: str = BOOK,
 ) -> Any:
     from numo9.ledger.balances import posted_lines
 
-    rows = posted_lines(BOOK, date_from=date_from, date_to=date_to).filter(project__isnull=False)
+    rows = posted_lines(book, date_from=date_from, date_to=date_to).filter(project__isnull=False)
     if project_ids is not None:
         rows = rows.filter(project_id__in=list(project_ids))
     if tracking is not None:
@@ -126,14 +127,16 @@ def project_pnls(
     date_from: dt.date | None = None,
     date_to: dt.date | None = None,
     tracking: Q | None = None,
+    book: str = BOOK,
 ) -> dict[int, ProjectPnl]:
     """``{project_id: ProjectPnl}`` of the active organisation's projects with lines (or of
-    ``project_ids``, each present even without lines) over the range (module docstring)."""
+    ``project_ids``, each present even without lines) over the range (module docstring);
+    ``book`` — ``accounting`` (default) or ``tax`` (the Project P&L report's book switch)."""
     from numo9.ledger.models import AccountType
 
     wanted = None if project_ids is None else list(project_ids)
     rows = (
-        _lines(wanted, date_from, date_to, tracking)
+        _lines(wanted, date_from, date_to, tracking, book)
         .filter(account__type__in=(AccountType.REVENUE, AccountType.EXPENSE))
         .values("project_id")
         .annotate(

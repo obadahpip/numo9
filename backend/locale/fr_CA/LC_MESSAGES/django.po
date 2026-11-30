@@ -9662,6 +9662,42 @@ msgstr ""
 msgid "Add, edit, complete and archive projects and their tasks"
 msgstr ""
 
+#, fuzzy
+#| msgid "Profit and loss"
+msgid "Project profit and loss"
+msgstr "État des résultats"
+
+msgid "Revenue, direct costs, time costs and margin of each project for a period."
+msgstr ""
+
+msgid "project P&L"
+msgstr ""
+
+#, fuzzy
+#| msgid "On posting"
+msgid "job costing"
+msgstr "À la comptabilisation"
+
+msgid "project profitability"
+msgstr ""
+
+msgid "Direct costs"
+msgstr ""
+
+#, fuzzy
+#| msgid "last seen"
+msgid "Time at cost"
+msgstr "vu pour la dernière fois"
+
+msgid "Margin"
+msgstr ""
+
+msgid "Margin %"
+msgstr ""
+
+msgid "Total"
+msgstr "Total"
+
 #, fuzzy, python-format
 #| msgid "Line %(line)d: %(message)s"
 msgid "Line %(line)d: "
@@ -10111,9 +10147,6 @@ msgstr "Valeur ouverte"
 
 msgid "Budget"
 msgstr "Budget"
-
-msgid "Total"
-msgstr "Total"
 
 msgid "commitments"
 msgstr "engagements"

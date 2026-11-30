@@ -9043,6 +9043,36 @@ msgstr ""
 msgid "Add, edit, complete and archive projects and their tasks"
 msgstr ""
 
+msgid "Project profit and loss"
+msgstr ""
+
+msgid "Revenue, direct costs, time costs and margin of each project for a period."
+msgstr ""
+
+msgid "project P&L"
+msgstr ""
+
+msgid "job costing"
+msgstr ""
+
+msgid "project profitability"
+msgstr ""
+
+msgid "Direct costs"
+msgstr ""
+
+msgid "Time at cost"
+msgstr ""
+
+msgid "Margin"
+msgstr ""
+
+msgid "Margin %"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
 #, python-format
 msgid "Line %(line)d: "
 msgstr ""
@@ -9405,9 +9435,6 @@ msgid "Open value"
 msgstr ""
 
 msgid "Budget"
-msgstr ""
-
-msgid "Total"
 msgstr ""
 
 msgid "commitments"
