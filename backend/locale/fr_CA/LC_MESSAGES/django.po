@@ -392,6 +392,26 @@ msgstr "Règle"
 msgid "%(rule)s has no parameter %(param)s."
 msgstr "%(rule)s n'a pas de paramètre %(param)s."
 
+msgid "Books out of balance"
+msgstr "Livres non concordants"
+
+msgid "The accounting and tax books don't reconcile: a book's trial balance isn't zero, or accounting net income plus the adjustments isn't tax net income."
+msgstr "Les livres comptable et fiscal ne concordent pas : la balance de vérification d'un livre n'est pas nulle, ou le bénéfice comptable plus les ajustements n'est pas égal au bénéfice fiscal."
+
+#, python-format
+msgid "From %(date_from)s to %(date_to)s the books differ by %(difference)s that no accounting-only or tax-only entry explains. Open the book reconciliation to find the journal."
+msgstr "Du %(date_from)s au %(date_to)s, les livres diffèrent de %(difference)s, sans écriture propre au livre comptable ou au livre fiscal pour l'expliquer. Ouvrez la conciliation des livres pour trouver l'écriture."
+
+msgid "Tax-only line without a category"
+msgstr "Ligne fiscale sans catégorie"
+
+msgid "A posted journal changes revenue or expenses in the tax book only without saying which Schedule 1 line the difference goes on."
+msgstr "Une écriture comptabilisée modifie des produits ou des charges dans le livre fiscal seulement, sans indiquer la ligne de l'annexe 1 où va l'écart."
+
+#, python-format
+msgid "%(journal)s (%(date)s) has %(lines)s tax-only line(s) on revenue or expense accounts without a tax adjustment category (%(accounts)s). Reverse it and post it again as a tax adjustment with its category, so Schedule 1 shows it on the right line."
+msgstr "%(journal)s (%(date)s) comporte %(lines)s ligne(s) du livre fiscal seulement sur des comptes de produits ou de charges sans catégorie d'ajustement fiscal (%(accounts)s). Contrepassez-la et comptabilisez-la de nouveau comme ajustement fiscal avec sa catégorie, pour que l'annexe 1 l'affiche sur la bonne ligne."
+
 msgid "Negative cash or bank balance"
 msgstr "Solde de caisse ou de banque négatif"
 

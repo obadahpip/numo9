@@ -77,6 +77,8 @@ organisation (`practice_summary(orgs)` — average and lowest score, critical co
 | `DORMANT_USER_WITH_ADMIN` | A person with user-management rights (`organisation.members.manage`) hasn't signed in for `days` days (never signed in: counted from joining) | `days` = 60 (7–365) | warning | user | no | — (link: Users and roles) |
 | `CONTACT_BANK_DETAILS_CHANGED` | A contact's bank or payment details changed in the last `lookback_days` (audit log: masked bank fields) — check the change with the supplier before paying | `lookback_days` = 30 | warning | contact | no | — |
 | `TAX_CODE_OVERRIDE_RATE` | Over the last `lookback_days`, the share of posted lines whose tax code differs from their account's default exceeds `threshold_pct` (at least `min_lines` lines with a default) | `threshold_pct` = 20; `min_lines` = 20; `lookback_days` = 90 | info | organisation | no | — |
+| `BOOKS_OUT_OF_BALANCE` | Over the financial year to date, a book's trial balance isn't zero or the Book Reconciliation (K-07-T11) doesn't net to 0.00 against the two income statements — the same check as the release gate `manage.py tieout_books` (K-07-T21) | — | critical | organisation | no | — (link: Book reconciliation) |
+| `TAX_LINE_NO_CATEGORY` | A posted journal (not a reversal) has a tax-only line (`book = tax`) on a revenue or expense account without a tax adjustment category, so Schedule 1 can't place it (K-07-T21) | — | warning | journal | yes | — (explain: reverse and post again as a tax adjustment with its category) |
 
 ## Plain-language explanations
 

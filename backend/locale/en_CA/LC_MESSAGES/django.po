@@ -388,6 +388,26 @@ msgstr ""
 msgid "%(rule)s has no parameter %(param)s."
 msgstr ""
 
+msgid "Books out of balance"
+msgstr ""
+
+msgid "The accounting and tax books don't reconcile: a book's trial balance isn't zero, or accounting net income plus the adjustments isn't tax net income."
+msgstr ""
+
+#, python-format
+msgid "From %(date_from)s to %(date_to)s the books differ by %(difference)s that no accounting-only or tax-only entry explains. Open the book reconciliation to find the journal."
+msgstr ""
+
+msgid "Tax-only line without a category"
+msgstr ""
+
+msgid "A posted journal changes revenue or expenses in the tax book only without saying which Schedule 1 line the difference goes on."
+msgstr ""
+
+#, python-format
+msgid "%(journal)s (%(date)s) has %(lines)s tax-only line(s) on revenue or expense accounts without a tax adjustment category (%(accounts)s). Reverse it and post it again as a tax adjustment with its category, so Schedule 1 shows it on the right line."
+msgstr ""
+
 msgid "Negative cash or bank balance"
 msgstr ""
 
