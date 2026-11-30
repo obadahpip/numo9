@@ -5283,6 +5283,10 @@ msgstr ""
 msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed once: reverse that journal first if it was wrong."
 msgstr ""
 
+#, python-format
+msgid "%(loan)s is an existing loan: its balance entered the books as an opening balance, so it isn't disbursed again."
+msgstr ""
+
 #, fuzzy, python-format
 #| msgid "%(order)s is %(status)s: it can't be edited."
 msgid "%(loan)s is %(status)s: it can't be disbursed."
@@ -5449,6 +5453,19 @@ msgid "Written off"
 msgstr "Pourcentage de rabais"
 
 #, fuzzy
+#| msgid "version"
+msgid "Conversion balances"
+msgstr "version"
+
+#, fuzzy
+#| msgid "Opening balance"
+msgid "Opening entry posted"
+msgstr "Solde d’ouverture"
+
+msgid "Existing entry linked"
+msgstr ""
+
+#, fuzzy
 #| msgid "job type"
 msgid "loan type"
 msgstr "type de tâche"
@@ -5579,6 +5596,39 @@ msgstr "suspendu le"
 msgid "The bank, dealer or clearing account the money went to."
 msgstr "Le plan comptable n’a aucun compte de bénéfices non répartis où porter le résultat de l’exercice."
 
+msgid "existing loan"
+msgstr ""
+
+#, fuzzy
+#| msgid "Balance"
+msgid "balance owed"
+msgstr "Solde"
+
+#, fuzzy
+#| msgid "Balance"
+msgid "balance as at"
+msgstr "Solde"
+
+#, fuzzy
+#| msgid "next payment attempt"
+msgid "next payment date"
+msgstr "prochaine tentative de paiement"
+
+#, fuzzy
+#| msgid "amount due"
+msgid "payments left"
+msgstr "montant dû"
+
+#, fuzzy
+#| msgid "opening balance date"
+msgid "opening balance recorded by"
+msgstr "date du solde d’ouverture"
+
+#, fuzzy
+#| msgid "opening document"
+msgid "opening entry"
+msgstr "document d’ouverture"
+
 msgid "loan"
 msgstr ""
 
@@ -5622,6 +5672,67 @@ msgid "loan fee"
 msgstr ""
 
 msgid "loan fees"
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "%(order)s is %(status)s: it can't be edited."
+msgid "%(loan)s is %(status)s: it can't be opened."
+msgstr "%(order)s a le statut « %(status)s » : il ne peut pas être modifié."
+
+#, fuzzy, python-format
+#| msgid "%(component)s has no control account: add the %(role)s account first."
+msgid "%(loan)s has no loan account yet. Confirm its accounts first."
+msgstr "%(component)s n'a pas de compte de contrôle : ajoutez d'abord le compte %(role)s."
+
+#, python-format
+msgid "%(loan)s already has its balance in the books. An existing loan's opening balance is recorded once."
+msgstr ""
+
+msgid "Enter the balance still owed, above zero. A loan with nothing owed is paid off."
+msgstr ""
+
+#, python-format
+msgid "The balance owed (%(balance)s) is more than the amount financed (%(principal)s). Check the balance on the lender's statement, or the loan amount."
+msgstr ""
+
+#, python-format
+msgid "The balance date (%(as_of)s) is before the money was paid out (%(paid)s). Choose %(paid)s or later."
+msgstr ""
+
+#, python-format
+msgid "The next payment (%(next)s) must come after the balance date (%(as_of)s): the balance is what was owed before that payment."
+msgstr ""
+
+#, python-format
+msgid "Payments left is from 1 to %(total)s (the loan's number of payments)."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Opening balance at %(date)s"
+msgid "Opening balance — %(loan)s"
+msgstr "Solde d’ouverture au %(date)s"
+
+#, python-format
+msgid "Choose the account that holds %(loan)s's balance today (for example the bank loan or suspense account it was recorded in), or link the entry that already records it."
+msgstr ""
+
+#, fuzzy
+#| msgid "Choose two different accounts: money can't be transferred to the same account."
+msgid "The offset account can't be the loan account itself."
+msgstr "Choisissez deux comptes différents : on ne peut pas virer de l'argent vers le même compte."
+
+#, fuzzy, python-format
+#| msgid "Opening balance at %(date)s"
+msgid "Opening balance of %(loan)s"
+msgstr "Solde d’ouverture au %(date)s"
+
+#, fuzzy
+#| msgid "Choose a unit of this organisation."
+msgid "Link a posted journal of this organisation."
+msgstr "Choisissez une unité de cette organisation."
+
+#, python-format
+msgid "Journal %(journal)s has no %(amount)s on %(account)s, so it doesn't hold this loan's balance. Recode it to the loan account, or post the opening balance."
 msgstr ""
 
 #, fuzzy

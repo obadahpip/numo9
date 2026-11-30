@@ -163,6 +163,14 @@ CLOSED_STATUSES: frozenset[str] = frozenset(
 )
 
 
+class OpeningSource(models.TextChoices):
+    """How an existing loan's opening balance entered the books (FN-01-T08)."""
+
+    CONVERSION = "conversion", _("Conversion balances")
+    POSTED = "posted", _("Opening entry posted")
+    LINKED = "linked", _("Existing entry linked")
+
+
 def _account_fk(verbose: Any, help_text: Any) -> Any:
     return models.ForeignKey(
         "ledger.Account",
@@ -289,6 +297,37 @@ class Loan(AuditedModel, OrgOwnedModel):
     disbursement_account = _account_fk(
         _("disbursed to"), _("The bank, dealer or clearing account the money went to.")
     )
+    #: An existing loan entering Numo9 mid-life (FN-01-T08): what was still owed on a date, the
+    #: next payment and the payments left; the opening balance enters the books through the
+    #: conversion balances (C-05) when the date is before the conversion date, otherwise it is
+    #: posted from an offset account or linked to an entry that holds it (``opening_source``).
+    is_existing = models.BooleanField(_("existing loan"), default=False, db_default=False)
+    opening_balance = models.DecimalField(
+        _("balance owed"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        null=True,
+        blank=True,
+    )
+    opening_balance_date = models.DateField(_("balance as at"), null=True, blank=True)
+    next_payment_date = models.DateField(_("next payment date"), null=True, blank=True)
+    remaining_payments = models.PositiveSmallIntegerField(_("payments left"), null=True, blank=True)
+    opening_source = models.CharField(
+        _("opening balance recorded by"),
+        max_length=12,
+        choices=OpeningSource.choices,
+        blank=True,
+        default="",
+        db_default="",
+    )
+    opening_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("opening entry"),
+    )
 
     class Meta:
         ordering = ("-created_at", "pk")
@@ -341,6 +380,14 @@ class Loan(AuditedModel, OrgOwnedModel):
                 | models.Q(first_payment_date__isnull=True)
                 | models.Q(disbursement_date__lte=models.F("first_payment_date")),
                 name="finance_loan_disbursed_before_first_payment",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(opening_source__in=["", *OpeningSource.values]),
+                name="finance_loan_opening_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(opening_balance__isnull=True) | models.Q(opening_balance__gt=0),
+                name="finance_loan_opening_balance_positive",
             ),
             models.UniqueConstraint(
                 fields=("disbursement_entry",),

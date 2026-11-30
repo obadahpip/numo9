@@ -76,6 +76,15 @@ def _check(loan: Loan) -> None:
             loan=loan.label,
             journal=_journal(loan.disbursement_entry),
         )
+    if loan.opening_source:
+        raise _refuse(
+            _(
+                "%(loan)s is an existing loan: its balance entered the books as an opening "
+                "balance, so it isn't disbursed again."
+            ),
+            "finance.loan.already_opened",
+            loan=loan.label,
+        )
     if loan.status in CLOSED_STATUSES:
         raise _refuse(
             _("%(loan)s is %(status)s: it can't be disbursed."),

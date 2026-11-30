@@ -5027,6 +5027,10 @@ msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed
 msgstr ""
 
 #, python-format
+msgid "%(loan)s is an existing loan: its balance entered the books as an opening balance, so it isn't disbursed again."
+msgstr ""
+
+#, python-format
 msgid "%(loan)s is %(status)s: it can't be disbursed."
 msgstr ""
 
@@ -5160,6 +5164,15 @@ msgstr ""
 msgid "Written off"
 msgstr ""
 
+msgid "Conversion balances"
+msgstr ""
+
+msgid "Opening entry posted"
+msgstr ""
+
+msgid "Existing entry linked"
+msgstr ""
+
 msgid "loan type"
 msgstr ""
 
@@ -5253,6 +5266,27 @@ msgstr ""
 msgid "The bank, dealer or clearing account the money went to."
 msgstr ""
 
+msgid "existing loan"
+msgstr ""
+
+msgid "balance owed"
+msgstr ""
+
+msgid "balance as at"
+msgstr ""
+
+msgid "next payment date"
+msgstr ""
+
+msgid "payments left"
+msgstr ""
+
+msgid "opening balance recorded by"
+msgstr ""
+
+msgid "opening entry"
+msgstr ""
+
 msgid "loan"
 msgstr ""
 
@@ -5284,6 +5318,59 @@ msgid "loan fee"
 msgstr ""
 
 msgid "loan fees"
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is %(status)s: it can't be opened."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has no loan account yet. Confirm its accounts first."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s already has its balance in the books. An existing loan's opening balance is recorded once."
+msgstr ""
+
+msgid "Enter the balance still owed, above zero. A loan with nothing owed is paid off."
+msgstr ""
+
+#, python-format
+msgid "The balance owed (%(balance)s) is more than the amount financed (%(principal)s). Check the balance on the lender's statement, or the loan amount."
+msgstr ""
+
+#, python-format
+msgid "The balance date (%(as_of)s) is before the money was paid out (%(paid)s). Choose %(paid)s or later."
+msgstr ""
+
+#, python-format
+msgid "The next payment (%(next)s) must come after the balance date (%(as_of)s): the balance is what was owed before that payment."
+msgstr ""
+
+#, python-format
+msgid "Payments left is from 1 to %(total)s (the loan's number of payments)."
+msgstr ""
+
+#, python-format
+msgid "Opening balance — %(loan)s"
+msgstr ""
+
+#, python-format
+msgid "Choose the account that holds %(loan)s's balance today (for example the bank loan or suspense account it was recorded in), or link the entry that already records it."
+msgstr ""
+
+msgid "The offset account can't be the loan account itself."
+msgstr ""
+
+#, python-format
+msgid "Opening balance of %(loan)s"
+msgstr ""
+
+msgid "Link a posted journal of this organisation."
+msgstr ""
+
+#, python-format
+msgid "Journal %(journal)s has no %(amount)s on %(account)s, so it doesn't hold this loan's balance. Recode it to the loan account, or post the opening balance."
 msgstr ""
 
 msgid "Loans"
