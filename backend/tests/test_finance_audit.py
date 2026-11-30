@@ -81,6 +81,9 @@ def test_loan_history_with_diffs_and_labels(ctx: dict[str, Any]) -> None:
         "finance.Loan",
         "finance.LoanRateChange",
         "finance.LoanFee",
+        # the rate change recalculates the schedule (FN-02-T10/T14): versions 1 and 2 + event
+        "finance.LoanScheduleVersion",
+        "finance.LoanScheduleEvent",
     }
     actions = {r["action"]: r for r in rows}
     for action, label in (

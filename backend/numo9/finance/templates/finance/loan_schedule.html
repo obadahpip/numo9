@@ -1,0 +1,54 @@
+{% extends "documents/base.html" %}
+{% load i18n %}
+{% comment %}
+  FN-02-T19 — amortisation schedule (PDF): Letter, one-inch margins (documents/base.html), headed
+  by the organisation's printed name; the summary, then one row per payment.
+{% endcomment %}
+{% block title %}{% translate "Amortisation schedule" %} — {{ loan_label }}{% endblock %}
+{% block style %}
+  .summary { width: auto; margin-block-end: 12pt; }
+  .summary th { text-transform: none; font-size: 8pt; padding-inline-end: 12pt; border: 0; }
+  .summary td { font-size: 9pt; border: 0; padding: 1pt 0; }
+  .schedule th, .schedule td { font-size: 7.5pt; padding-inline-end: 4pt; }
+  .schedule thead { display: table-header-group; }
+  .schedule tr { page-break-inside: avoid; }
+  .schedule tr.muted td { color: #5B6472; }
+{% endblock %}
+{% block content %}
+  <h1>{% translate "Amortisation schedule" %}</h1>
+  <table class="summary">
+    <tbody>
+      {% for label, value in summary %}
+      <tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <table class="schedule">
+    <thead>
+      <tr>
+        <th class="num">{{ columns.0 }}</th>
+        <th>{{ columns.1 }}</th>
+        <th class="num">{{ columns.2 }}</th>
+        <th class="num">{{ columns.3 }}</th>
+        <th class="num">{{ columns.4 }}</th>
+        <th class="num">{{ columns.5 }}</th>
+        <th class="num">{{ columns.6 }}</th>
+        <th class="num">{{ columns.7 }}</th>
+        <th class="num">{{ columns.8 }}</th>
+        <th>{{ columns.9 }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr{% if row.muted %} class="muted"{% endif %}>
+        <td class="num">{{ row.n }}</td>
+        <td>{{ row.date }}</td>
+        {% for amount in row.money %}<td class="num">{{ amount }}</td>{% endfor %}
+        <td>{{ row.status }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="10">{% translate "This loan has no payments yet." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

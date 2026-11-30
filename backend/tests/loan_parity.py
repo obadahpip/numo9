@@ -87,20 +87,10 @@ def _line(line: ScheduleLine) -> dict[str, Any]:
 
 
 def start_json(start: Continuation) -> dict[str, Any]:
-    """The continuation as the API sends it to the browser (camelCase, amounts as strings)."""
-    return {
-        "n": start.n,
-        "balance": str(start.balance),
-        "cumulativeInterest": str(start.cumulative_interest),
-        "periodicRate": str(start.periodic_rate),
-        "regular": str(start.regular),
-        "paymentType": start.payment_type.value,
-        "payments": start.payments,
-        "dates": [
-            {"n": d.n, "due": d.due.isoformat(), "date": d.date.isoformat()} for d in start.dates
-        ],
-        "exact": start.exact,
-    }
+    """The continuation exactly as the what-if API sends it to the browser."""
+    from numo9.finance.schedule_api import continuation_json
+
+    return continuation_json(start)
 
 
 def _schedule(name: str) -> dict[str, Any]:

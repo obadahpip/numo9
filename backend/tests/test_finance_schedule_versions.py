@@ -126,7 +126,15 @@ def test_money_columns_are_numeric_18_2() -> None:
             [TABLE],
         )
         rows = cursor.fetchall()
-    names = ["closing", "cumulative_interest", "interest", "opening", "payment", "principal"]
+    names = [
+        "closing",
+        "cumulative_interest",
+        "extra",  # FN-02-T14
+        "interest",
+        "opening",
+        "payment",
+        "principal",
+    ]
     assert rows == [(name, 18, 2) for name in names]
 
 

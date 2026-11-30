@@ -769,6 +769,15 @@ class LoanScheduleLine(OrgOwnedModel):
     cumulative_interest = models.DecimalField(
         _("cumulative interest"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES
     )
+    #: The extra / early repayment paid with this payment (part of ``payment``, all principal;
+    #: FN-02-T10 events) — 0 for a regular payment.
+    extra = models.DecimalField(
+        _("extra payment"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        default=ZERO,
+        db_default=ZERO,
+    )
     status = models.CharField(
         _("status"),
         max_length=10,

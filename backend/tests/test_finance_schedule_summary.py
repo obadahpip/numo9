@@ -48,17 +48,12 @@ def _lines(name: str) -> tuple[list[ScheduleLine], Decimal | None]:
                 n=row["n"],
                 due=day(row.get("due", row["date"])),
                 date=day(row["date"]),
-                **{
-                    k: D(row[k])
-                    for k in (
-                        "opening",
-                        "payment",
-                        "interest",
-                        "principal",
-                        "closing",
-                        "cumulative_interest",
-                    )
-                },
+                opening=D(row["opening"]),
+                payment=D(row["payment"]),
+                interest=D(row["interest"]),
+                principal=D(row["principal"]),
+                closing=D(row["closing"]),
+                cumulative_interest=D(row["cumulative_interest"]),
             )
             for row in data["lines"]
         ]

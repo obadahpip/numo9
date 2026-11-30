@@ -178,7 +178,7 @@ def stored_rows(version: LoanScheduleVersion) -> list[LoanScheduleLine]:
 
 
 def engine_line(row: LoanScheduleLine) -> ScheduleLine:
-    """A stored line as an engine line (extra payments are not stored separately: 0)."""
+    """A stored line as an engine line."""
     return ScheduleLine(
         n=row.n,
         due=row.due,
@@ -189,6 +189,7 @@ def engine_line(row: LoanScheduleLine) -> ScheduleLine:
         principal=row.principal,
         closing=row.closing,
         cumulative_interest=row.cumulative_interest,
+        extra=row.extra,
         status=LineStatus(row.status),
     )
 

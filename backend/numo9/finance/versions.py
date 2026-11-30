@@ -33,6 +33,7 @@ COPIED = (
     "principal",
     "closing",
     "cumulative_interest",
+    "extra",
     "status",
     "posted_journal_id",
 )
@@ -90,6 +91,7 @@ def create_version(
                     principal=line.principal,
                     closing=line.closing,
                     cumulative_interest=line.cumulative_interest,
+                    extra=line.extra,
                     status=line.status.value,
                 )
                 for line in schedule.lines[len(kept) :]
