@@ -9,6 +9,7 @@ models (FN-01 ``Loan``, FN-02-T03 schedule versions) call it and store what it r
 - ``terms`` — ``LoanTerms`` in, ``Schedule`` / ``ScheduleLine`` out, half-up cent rounding;
 - ``blended`` — level (annuity) payment schedule with the final-payment residual (FN-02-T06);
 - ``daily`` — actual/365 interest on daily balances; the line-of-credit schedule (FN-02-T08);
+- ``summary`` — payment, count, totals, payoff date, YTD and remaining interest (FN-02-T09);
 - ``generate`` — the shared loop and the balloon, fixed-principal, interest-only and custom
   payment variants (FN-02-T07).
 """
@@ -47,6 +48,7 @@ from numo9.finance.schedule.rates import (
     daily_rate,
     periodic_rate,
 )
+from numo9.finance.schedule.summary import ScheduleSummary, fiscal_year_start, summarise
 from numo9.finance.schedule.terms import (
     CENT,
     LoanTerms,
@@ -58,6 +60,9 @@ from numo9.finance.schedule.terms import (
 )
 
 __all__ = [
+    "ScheduleSummary",
+    "fiscal_year_start",
+    "summarise",
     "BalanceEvent",
     "DailyLine",
     "DailySchedule",
