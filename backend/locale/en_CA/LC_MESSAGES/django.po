@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:52-0500\n"
+"POT-Creation-Date: 2026-11-30 11:28-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -8934,6 +8934,75 @@ msgid "feature flag"
 msgstr ""
 
 msgid "feature flags"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "On hold"
+msgstr ""
+
+msgid "budgeted revenue"
+msgstr ""
+
+msgid "budgeted cost"
+msgstr ""
+
+msgid "target margin %"
+msgstr ""
+
+msgid "project"
+msgstr ""
+
+msgid "projects"
+msgstr ""
+
+msgid "Use a short code without spaces that starts with a letter or a digit, e.g. RENO-24 (20 characters at most)."
+msgstr ""
+
+#, python-format
+msgid "The code %(code)s is already used by the project %(name)s."
+msgstr ""
+
+msgid "Give the project a name."
+msgstr ""
+
+msgid "Choose a status: active, on hold, completed or archived."
+msgstr ""
+
+msgid "Enter a budget of zero or more."
+msgstr ""
+
+msgid "Enter a target margin between -100 % and 100 %."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a customer. Add the Customer role to the contact, or choose a customer."
+msgstr ""
+
+msgid "estimate (hours)"
+msgstr ""
+
+msgid "hourly rate"
+msgstr ""
+
+msgid "project task"
+msgstr ""
+
+msgid "project tasks"
+msgstr ""
+
+msgid "Give the task a name."
+msgstr ""
+
+#, python-format
+msgid "The project already has a task called %(name)s."
+msgstr ""
+
+msgid "Enter an estimate of zero hours or more."
+msgstr ""
+
+msgid "Enter a rate of zero or more."
 msgstr ""
 
 msgid "a draft bill"

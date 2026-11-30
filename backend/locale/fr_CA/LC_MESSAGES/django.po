@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:52-0500\n"
+"POT-Creation-Date: 2026-11-30 11:28-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -9524,6 +9524,92 @@ msgstr "indicateur de fonctionnalité"
 
 msgid "feature flags"
 msgstr "indicateurs de fonctionnalité"
+
+msgid "Projects"
+msgstr ""
+
+msgid "On hold"
+msgstr ""
+
+msgid "budgeted revenue"
+msgstr ""
+
+#, fuzzy
+#| msgid "updated at"
+msgid "budgeted cost"
+msgstr "mis à jour le"
+
+msgid "target margin %"
+msgstr ""
+
+msgid "project"
+msgstr ""
+
+msgid "projects"
+msgstr ""
+
+#, fuzzy
+#| msgid "Use a short code without spaces that starts with a letter, e.g. box or kg (16 characters at most)."
+msgid "Use a short code without spaces that starts with a letter or a digit, e.g. RENO-24 (20 characters at most)."
+msgstr "Utilisez un code court sans espace qui commence par une lettre, par exemple box ou kg (16 caractères au plus)."
+
+#, fuzzy, python-format
+#| msgid "The code %(code)s is already used by the unit %(name)s."
+msgid "The code %(code)s is already used by the project %(name)s."
+msgstr "Le code %(code)s est déjà utilisé par l’unité %(name)s."
+
+#, fuzzy
+#| msgid "Give the rule a name."
+msgid "Give the project a name."
+msgstr "Donnez un nom à la règle."
+
+msgid "Choose a status: active, on hold, completed or archived."
+msgstr ""
+
+#, fuzzy
+#| msgid "Enter an amount (0 or more)."
+msgid "Enter a budget of zero or more."
+msgstr "Saisissez un montant (0 ou plus)."
+
+msgid "Enter a target margin between -100 % and 100 %."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "This user isn't a member of this organisation. Choose one of its users."
+msgid "%(name)s isn't a customer. Add the Customer role to the contact, or choose a customer."
+msgstr "Cet utilisateur n’est pas membre de cette organisation. Choisissez l’un de ses utilisateurs."
+
+msgid "estimate (hours)"
+msgstr ""
+
+msgid "hourly rate"
+msgstr ""
+
+msgid "project task"
+msgstr ""
+
+msgid "project tasks"
+msgstr ""
+
+#, fuzzy
+#| msgid "Give the tag a name."
+msgid "Give the task a name."
+msgstr "Donnez un nom à l’étiquette."
+
+#, fuzzy, python-format
+#| msgid "There's already a tag called %(name)s."
+msgid "The project already has a task called %(name)s."
+msgstr "Il y a déjà une étiquette nommée %(name)s."
+
+#, fuzzy
+#| msgid "Enter an amount (0 or more)."
+msgid "Enter an estimate of zero hours or more."
+msgstr "Saisissez un montant (0 ou plus)."
+
+#, fuzzy
+#| msgid "Enter an amount (0 or more)."
+msgid "Enter a rate of zero or more."
+msgstr "Saisissez un montant (0 ou plus)."
 
 #, fuzzy
 #| msgid "Created"
