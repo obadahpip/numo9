@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:28-0500\n"
+"POT-Creation-Date: 2026-11-30 11:29-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5875,6 +5875,24 @@ msgstr ""
 msgid "Locations go %(max)s levels deep at most (warehouse, zone, bin): %(name)s can't go inside %(parent)s."
 msgstr ""
 
+msgid "quantity on hand"
+msgstr ""
+
+msgid "quantity reserved"
+msgstr ""
+
+msgid "quantity on order"
+msgstr ""
+
+msgid "stock level"
+msgstr ""
+
+msgid "stock levels"
+msgstr ""
+
+msgid "Choose an item of this organisation."
+msgstr ""
+
 msgid "Use true or false."
 msgstr ""
 
@@ -6223,9 +6241,6 @@ msgid "item supplier"
 msgstr ""
 
 msgid "item suppliers"
-msgstr ""
-
-msgid "Choose an item of this organisation."
 msgstr ""
 
 #, python-format

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:28-0500\n"
+"POT-Creation-Date: 2026-11-30 11:29-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6183,6 +6183,34 @@ msgid "Locations go %(max)s levels deep at most (warehouse, zone, bin): %(name)s
 msgstr ""
 
 #, fuzzy
+#| msgid "quantity precision"
+msgid "quantity on hand"
+msgstr "précision des quantités"
+
+#, fuzzy
+#| msgid "Email received"
+msgid "quantity reserved"
+msgstr "Courriel reçu"
+
+#, fuzzy
+#| msgid "Email received"
+msgid "quantity on order"
+msgstr "Courriel reçu"
+
+#, fuzzy
+#| msgid "level"
+msgid "stock level"
+msgstr "niveau"
+
+msgid "stock levels"
+msgstr ""
+
+#, fuzzy
+#| msgid "Choose a role used in this organisation."
+msgid "Choose an item of this organisation."
+msgstr "Choisissez un rôle utilisé dans cette organisation."
+
+#, fuzzy
 #| msgid "Use sales or purchase."
 msgid "Use true or false."
 msgstr "Utilisez ventes ou achats."
@@ -6604,11 +6632,6 @@ msgstr "fournisseur"
 #| msgid "supplier"
 msgid "item suppliers"
 msgstr "fournisseur"
-
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
-msgid "Choose an item of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
 
 #, fuzzy, python-format
 #| msgid "This user isn't a member of this organisation. Choose one of its users."

@@ -8,10 +8,19 @@ database check). **Exactly one live location is the default** (``is_default``, p
 index on the organisation): new documents start there. The first one, "Main", is created when the
 organisation is first entitled to Inventory (``numo9.inventory.locations``). A location can't be
 inside itself, inside another organisation's location or inside an archived one.
+
+``StockLevel`` (H-03-T03) — the cached quantities of one item at one location: on hand, reserved
+(confirmed sales orders / quotes when reservation is on) and on order (approved purchase orders
+not yet received), in the item's **base unit** (H-02). One row per item × location (unique). On
+hand is never typed: it is the sum of the item's stock movements there (H-04) and is changed only
+by ``numo9.inventory.stock.StockLevelService`` in the movement's transaction, under a row lock.
+Quantities are ``Decimal(QTY_DIGITS, QTY_PLACES)``: six decimals cover an item's quantity
+precision (up to 4 on document lines) after a unit conversion (factors have 6 decimals).
 """
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
@@ -25,6 +34,9 @@ from numo9.tenancy.models import OrgOwnedModel
 
 #: Deepest level of the location tree: warehouse (1) → zone (2) → bin (3).
 LOCATION_MAX_DEPTH = 3
+#: Stock quantities: Decimal(24, 6) in the item's base unit (H-03-T03; H-04 movements reuse it).
+QTY_DIGITS = 24
+QTY_PLACES = 6
 #: What a location code may hold: a letter or digit, then letters, digits, ".", "_" or "-".
 LOCATION_CODE_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$"
 
@@ -375,3 +387,91 @@ class Location(AuditedModel, OrgOwnedModel):
             children = Location._base_manager.filter(parent_id__in=frontier)
             children.update(depth=depth)
             frontier = list(children.values_list("pk", flat=True))
+
+
+class StockLevel(OrgOwnedModel):
+    """The cached quantities of an item at a location (H-03-T03); see the module docstring.
+
+    Not audited row by row: every change of ``qty_on_hand`` comes from a stock movement, and the
+    movement is the record (H-04). ``updated_at`` is the time of the last change.
+    """
+
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="stock_levels", verbose_name=_("item")
+    )
+    location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="stock_levels", verbose_name=_("location")
+    )
+    qty_on_hand = models.DecimalField(
+        _("quantity on hand"),
+        max_digits=QTY_DIGITS,
+        decimal_places=QTY_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    qty_reserved = models.DecimalField(
+        _("quantity reserved"),
+        max_digits=QTY_DIGITS,
+        decimal_places=QTY_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    qty_on_order = models.DecimalField(
+        _("quantity on order"),
+        max_digits=QTY_DIGITS,
+        decimal_places=QTY_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+
+    class Meta:
+        ordering = ("item_id", "location_id")
+        verbose_name = _("stock level")
+        verbose_name_plural = _("stock levels")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("item", "location"), name="inventory_stocklevel_item_location"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(qty_reserved__gte=0),
+                name="inventory_stocklevel_reserved_not_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(qty_on_order__gte=0),
+                name="inventory_stocklevel_on_order_not_negative",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # The on-hand pivot and the archive guard read a location's rows.
+            models.Index(fields=("organisation", "location"), name="inventory_stock_loc_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.item_id} @ {self.location_id}: {self.qty_on_hand}"
+
+    @property
+    def qty_available(self) -> Decimal:
+        """On hand − reserved (can be negative with back-ordering)."""
+        return Decimal(self.qty_on_hand) - Decimal(self.qty_reserved)
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+        item = self.item if self.item_id is not None else None
+        if item is not None and item.organisation_id != self.organisation_id:
+            errors["item"] = [
+                ValidationError(_("Choose an item of this organisation."), "inventory.stock.item")
+            ]
+        location = self.location if self.location_id is not None else None
+        if location is not None and location.organisation_id != self.organisation_id:
+            errors["location"] = [
+                ValidationError(
+                    _("Choose a location of this organisation."), "inventory.stock.location"
+                )
+            ]
+        if errors:
+            raise InventoryError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
