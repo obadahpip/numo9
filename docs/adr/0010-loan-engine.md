@@ -46,11 +46,18 @@ the terms, so the `Loan` record carries exactly the inputs the engine needs.
 
 ### 1. Rate conventions
 
-- The loan stores the **nominal annual rate** `j` as a percentage (`Loan.nominal_annual_rate`,
+- The loan stores the **nominal annual rate** as a percentage (`Loan.nominal_annual_rate`,
   4 decimals: `6.9900` = 6.99 %), never an effective rate or an APR. Forms accept `6.99`,
-  `6.99%` or `0.0699` (phase plan §3.1 rule 7) and always store the percentage.
+  `6.99%` or `0.0699` (phase plan §3.1 rule 7) and always store the percentage. The engine
+  (`numo9.finance.schedule`, FN-02) works with the **fraction** `j = nominal_annual_rate / 100`
+  (`Decimal("0.0699")`, `Loan.annual_rate_fraction`).
 - **Compounding frequency** `m` (`Loan.compounding`) and **payment frequency** `p`
   (`Loan.payment_frequency`) are separate fields:
+
+  The choice values are the engine's `StrEnum` values, so a loan's field goes to the engine as
+  it is: compounding `monthly`, `semi_annual`, `annual`, `daily`, `simple`; payment frequency
+  `weekly`, `bi_weekly`, `semi_monthly`, `monthly`, `quarterly`, `annual`; payment type
+  `blended`, `fixed_principal`, `interest_only`, `custom`.
 
   | compounding | m | | payment frequency | p |
   |---|---|---|---|---|
@@ -66,8 +73,9 @@ the terms, so the `Loan` record carries exactly the inputs the engine needs.
   a *mortgage* defaults to semi-annual compounding (Canadian practice). A 0 % loan has `i = 0`
   (payment = principal ÷ n).
 - **Daily-balance basis** (`Loan.daily_balance_basis`, lines of credit and loans the lender
-  charges on the daily balance): interest = Σ over days of `balance × j / 365` (actual/365, leap
-  years included as 365), summed per period then rounded. Compounding must then be *daily* or
+  charges on the daily balance): interest = Σ over days of `end-of-day balance × j / 365`
+  (actual/365, leap years included as 365), summed over the statement period and rounded once
+  per statement period. Compounding must then be *daily* or
   *simple* — any other combination is refused by the FN-01 validation service.
 - **Number of payments** `n = term_months × p / 12` must be a whole number (60 months weekly =
   260; 1 month weekly is refused with a plain message). The schedule's horizon is the
@@ -77,16 +85,20 @@ the terms, so the `Loan` record carries exactly the inputs the engine needs.
 
 ### 2. Arithmetic and rounding
 
-- `decimal.Context(prec=28, rounding=ROUND_HALF_UP)` for every engine computation (the
-  28-digit default precision, made explicit so no caller's context leaks in).
+- Intermediate values (the periodic rate, the annuity factor) are computed in a local
+  `decimal.Context(prec=28)` with the default **half-even** rounding of the context — 28
+  significant digits, made explicit so no caller's context leaks in. Money is then rounded
+  **ROUND_HALF_UP to the cent** (`quantize(Decimal("0.01"), ROUND_HALF_UP)`): the payment once,
+  and the interest of each line.
 - **Blended payment** (annuity): `PMT = (P − B·(1+i)^−n) · i / (1 − (1+i)^−n)` where `B` is the
   balloon (0 without one), rounded **half up to the cent once**. A lender's stated payment
   (`payment_type = custom`, `payment_amount`) replaces it.
 - **Per line**: `interest = round_half_up(opening × i, 0.01)` (daily basis: the period's daily
   sum, rounded once); `principal = payment − interest`; `closing = opening − principal`. Every
   stored money value has 2 decimals; nothing is rounded twice.
-- **Final-payment residual**: the last line pays `closing_before + interest` (+ balloon), so the
-  closing balance is exactly `0.00` (or the balloon / renewal balance). The difference against
+- **Final-payment residual**: the last line pays `opening + interest` (the balloon included),
+  so the closing balance is exactly `0.00` (or the renewal balance at the end of a shorter
+  term). The difference against
   the regular payment is the residual (≤ a few cents on ordinary loans; FN-02 fixtures assert
   `≤ 0.01` per payment period on the balloon adjustment).
 - **Fixed principal**: `principal = round(P − B) / n` per line, the last absorbing the cents.
@@ -98,10 +110,12 @@ the terms, so the `Loan` record carries exactly the inputs the engine needs.
 ### 3. Dates
 
 - Payment dates come from the first payment date and the frequency (FN-02-T05): monthly dates
-  keep the first payment's day, clamped to month end (31 Jan → 28/29 Feb → 31 Mar); semi-monthly
-  is the 15th and the last day of the month; weekly / bi-weekly add 7 / 14 days.
-- `Loan.roll_to_business_day` (default off): a date on a weekend or statutory holiday moves to
-  the next business day. **Interest follows the actual date only for daily-basis loans**; a
+  keep the first payment's day, clipped to month end (31 Jan → 28/29 Feb → 31 Mar — the anchor
+  stays 31; a day-30 start stays on the 30th); semi-monthly is the 15th and the last day of the
+  month; weekly / bi-weekly add 7 / 14 days.
+- `Loan.roll_to_business_day` (default off): a date on a weekend or federal statutory holiday
+  moves forward to the next business day. Rolling one date never moves the later anchors (the
+  next date is computed from the unrolled sequence). **Interest follows the actual date only for daily-basis loans**; a
   periodic loan's interest stays the periodic amount (its date moves, its maths doesn't).
 - `disbursement_date ≤ first_payment_date` always (validation). The first period's interest on a
   periodic loan is a full period's `i` whatever the gap (lenders' convention); a daily-basis loan
@@ -114,11 +128,14 @@ A rate change (`LoanRateChange`: effective date, new rate, reason) is applied ac
 
 - `next_period` (default for periodic loans) — the old rate applies to the whole period in which
   the change falls; the new rate starts with the first period that **begins** on or after the
-  effective date. The blended payment is re-computed from that period on the remaining balance
-  and remaining number of payments (unless the lender keeps the payment: then the term moves).
+  effective date. The remaining balance is **re-amortised over the remaining payments** (the
+  blended payment is re-computed from that period on; the term does not move).
 - `split_by_days` — the period's interest is split by days: `opening × j_old × d_old / 365 +
   opening × j_new × d_new / 365`, rounded once. Daily-basis loans **always** split by days
   (their interest is daily anyway); the setting is ignored for them.
+
+**Extra / early repayment**: an extra payment goes entirely to principal on its date; the
+regular payment stays the same, so the term shortens (the last payment absorbs the residual).
 
 ### 5. Schedule versions; posted lines are immutable
 
@@ -178,7 +195,8 @@ book reports (FN-05) but post the same lines.
 - Good: every number on a schedule is reproducible from the stored fields; the lender's letter is
   matched to the cent; the posted past is safe from recalculation; one posting path keeps the
   ledger's rules (locks, approvals, two books) for loans too.
-- Good: the `Loan` model (FN-01-T03) has exactly the fields FN-02 needs: `principal`,
+- Good: the `Loan` model (FN-01-T03) has exactly the fields FN-02 needs (rate converted with
+  `/ 100`, enum values passed as they are): `principal`,
   `nominal_annual_rate`, `compounding`, `payment_frequency`, `term_months`,
   `amortisation_months`, `payment_type`, `payment_amount`, `balloon_amount`,
   `first_payment_date`, `disbursement_date`, `roll_to_business_day`, `rate_change_basis`,
