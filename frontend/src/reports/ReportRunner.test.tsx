@@ -260,3 +260,19 @@ it("side by side (K-07-T16): Accounting · Adjustments · Tax under the period, 
   }
   expect(within(table).getByText("$3,000.00")).toBeVisible();
 });
+
+it("a run in the tax book is framed with the accent and labelled (K-07-T17)", async () => {
+  serve({
+    body: {
+      ...BODY,
+      params: { ...BODY.params, book: "tax" },
+      header: { ...BODY.header, book_label: "Tax book" },
+    },
+  });
+  renderWithIntl(<ReportRunner org={ORG} slug="account-activity" />);
+  await screen.findByRole("table");
+  const section = document.querySelector("[data-report-body]")!;
+  expect(section).toHaveAttribute("data-book", "tax");
+  expect(section.className).toContain("border-s-border-accent");
+  expect(screen.getByText("Tax book").closest("[data-tax-book-label]")).not.toBeNull();
+});

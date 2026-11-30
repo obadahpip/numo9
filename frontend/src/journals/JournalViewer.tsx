@@ -2,6 +2,7 @@
 
 import {
   Badge,
+  cn,
   ErrorState,
   formatDate,
   formatDateTime,
@@ -14,6 +15,7 @@ import { useLocale } from "next-intl";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
+import { TAX_BOOK_ROW, TaxBookFrame } from "@/components/TaxBook";
 import { defineMessages, useFormatMessage } from "@/i18n";
 import type { AppLocale } from "@/i18n/locales";
 
@@ -346,71 +348,80 @@ export function JournalViewer({ org, id }: Readonly<{ org: string; id: string }>
           {fm(m.lines)}
         </h2>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-start text-fg-muted">
-                <th scope="col" className="py-2 pe-3 text-start">
-                  {fm(m.colLine)}
-                </th>
-                <th scope="col" className="py-2 pe-3 text-start">
-                  {fm(m.colAccount)}
-                </th>
-                <th scope="col" className="py-2 pe-3 text-start">
-                  {fm(m.colDescription)}
-                </th>
-                <th scope="col" className="py-2 pe-3 text-start">
-                  {fm(m.colContact)}
-                </th>
-                <th scope="col" className="py-2 pe-3 text-start">
-                  {fm(m.colTax)}
-                </th>
-                <th scope="col" className="py-2 pe-3 text-start">
-                  {fm(m.colBook)}
-                </th>
-                <th scope="col" className="py-2 pe-3 text-end">
-                  {fm(m.colDebit)}
-                </th>
-                <th scope="col" className="py-2 text-end">
-                  {fm(m.colCredit)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {journal.lines.map((line) => (
-                <tr key={line.line} className="border-b border-border" data-line={line.line}>
-                  <td className="py-2 pe-3">{line.line}</td>
-                  <td className="py-2 pe-3">
-                    <span className="font-mono">{line.account.code}</span> {line.account.name}
-                  </td>
-                  <td className="py-2 pe-3">{line.description}</td>
-                  <td className="py-2 pe-3">{line.contact?.name ?? ""}</td>
-                  <td className="py-2 pe-3">{line.tax_code}</td>
-                  <td className="py-2 pe-3">{bookBadge(line.book)}</td>
-                  <td className="py-2 pe-3 text-end tabular-nums">
-                    {Number(line.debit) ? money(line.debit) : ""}
-                  </td>
-                  <td className="py-2 text-end tabular-nums">
-                    {Number(line.credit) ? money(line.credit) : ""}
-                  </td>
+          <TaxBookFrame active={journal.book_scope === "tax"}>
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border text-start text-fg-muted">
+                  <th scope="col" className="py-2 pe-3 text-start">
+                    {fm(m.colLine)}
+                  </th>
+                  <th scope="col" className="py-2 pe-3 text-start">
+                    {fm(m.colAccount)}
+                  </th>
+                  <th scope="col" className="py-2 pe-3 text-start">
+                    {fm(m.colDescription)}
+                  </th>
+                  <th scope="col" className="py-2 pe-3 text-start">
+                    {fm(m.colContact)}
+                  </th>
+                  <th scope="col" className="py-2 pe-3 text-start">
+                    {fm(m.colTax)}
+                  </th>
+                  <th scope="col" className="py-2 pe-3 text-start">
+                    {fm(m.colBook)}
+                  </th>
+                  <th scope="col" className="py-2 pe-3 text-end">
+                    {fm(m.colDebit)}
+                  </th>
+                  <th scope="col" className="py-2 text-end">
+                    {fm(m.colCredit)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              {(["accounting", "tax"] as const).map((book) => {
-                const totals = journal.books[book];
-                if (!totals) return null;
-                return (
-                  <tr key={book} className="font-semibold" data-total={book}>
-                    <th scope="row" colSpan={6} className="py-2 pe-3 text-end">
-                      {fm(m.totalIn, { book: fm(m.bookName, { book }) })}
-                    </th>
-                    <td className="py-2 pe-3 text-end tabular-nums">{money(totals.debit)}</td>
-                    <td className="py-2 text-end tabular-nums">{money(totals.credit)}</td>
+              </thead>
+              <tbody>
+                {journal.lines.map((line) => (
+                  <tr
+                    key={line.line}
+                    className="border-b border-border"
+                    data-line={line.line}
+                    data-book={line.book}
+                  >
+                    <td className={cn("py-2 pe-3", line.book === "tax" && `${TAX_BOOK_ROW} ps-2`)}>
+                      {line.line}
+                    </td>
+                    <td className="py-2 pe-3">
+                      <span className="font-mono">{line.account.code}</span> {line.account.name}
+                    </td>
+                    <td className="py-2 pe-3">{line.description}</td>
+                    <td className="py-2 pe-3">{line.contact?.name ?? ""}</td>
+                    <td className="py-2 pe-3">{line.tax_code}</td>
+                    <td className="py-2 pe-3">{bookBadge(line.book)}</td>
+                    <td className="py-2 pe-3 text-end tabular-nums">
+                      {Number(line.debit) ? money(line.debit) : ""}
+                    </td>
+                    <td className="py-2 text-end tabular-nums">
+                      {Number(line.credit) ? money(line.credit) : ""}
+                    </td>
                   </tr>
-                );
-              })}
-            </tfoot>
-          </table>
+                ))}
+              </tbody>
+              <tfoot>
+                {(["accounting", "tax"] as const).map((book) => {
+                  const totals = journal.books[book];
+                  if (!totals) return null;
+                  return (
+                    <tr key={book} className="font-semibold" data-total={book}>
+                      <th scope="row" colSpan={6} className="py-2 pe-3 text-end">
+                        {fm(m.totalIn, { book: fm(m.bookName, { book }) })}
+                      </th>
+                      <td className="py-2 pe-3 text-end tabular-nums">{money(totals.debit)}</td>
+                      <td className="py-2 text-end tabular-nums">{money(totals.credit)}</td>
+                    </tr>
+                  );
+                })}
+              </tfoot>
+            </table>
+          </TaxBookFrame>
         </div>
       </section>
 

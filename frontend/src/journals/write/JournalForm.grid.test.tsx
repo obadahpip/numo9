@@ -149,3 +149,12 @@ it("F-07-T06: a prefill (the Shareholder-loan remedy) starts the journal with it
   );
   expect(document.querySelector("[data-difference]")).toHaveTextContent("Balanced");
 });
+
+it("a tax adjustment's lines are framed as the tax book (K-07-T17)", async () => {
+  renderWithIntl(<JournalForm org="acme" />);
+  await screen.findByRole("combobox", { name: "Account, line 1" });
+  expect(document.querySelector("[data-tax-book]")).toBeNull();
+  await userEvent.click(screen.getByRole("radio", { name: "Tax adjustment" }));
+  expect(document.querySelector("[data-tax-book]")).not.toBeNull();
+  expect(screen.getByText("Tax book")).toBeVisible();
+});

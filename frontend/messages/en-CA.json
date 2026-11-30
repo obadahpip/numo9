@@ -1221,6 +1221,11 @@
     "updateMethod": "Update payment method",
     "yours": "Your package"
   },
+  "books": {
+    "taxBook": {
+      "label": "Tax book"
+    }
+  },
   "bulk": {
     "action": {
       "export": "Export",

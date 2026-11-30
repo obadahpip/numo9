@@ -1221,6 +1221,11 @@
     "updateMethod": "Mettre à jour le mode de paiement",
     "yours": "Votre forfait"
   },
+  "books": {
+    "taxBook": {
+      "label": "Tax book"
+    }
+  },
   "bulk": {
     "action": {
       "export": "Export",

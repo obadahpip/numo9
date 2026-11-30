@@ -17,6 +17,7 @@
 import {
   Badge,
   Button,
+  cn,
   ErrorState,
   ExplainPanel,
   Input,
@@ -32,6 +33,7 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 
+import { TAX_BOOK_FRAME } from "@/components/TaxBook";
 import { useFormatMessage } from "@/i18n";
 import { taxSettingsUrl } from "@/tax/settings/links";
 
@@ -292,6 +294,7 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
   const query = runQuery(report, params);
   const comparing = names.has("compare") && params.compare && params.compare !== "none";
   const bookChoices = report.params.find((p) => p.name === "book")?.choices ?? [];
+  const taxBook = body?.params.book === "tax";
 
   return (
     <div className="flex flex-col gap-4">
@@ -544,9 +547,10 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
 
       {body && header && state !== "gated" ? (
         <section
-          className="flex flex-col gap-3"
+          className={cn("flex flex-col gap-3", taxBook && TAX_BOOK_FRAME)}
           aria-busy={state === "running"}
           data-report-body=""
+          data-book={String(body.params.book ?? "")}
         >
           <header className="flex flex-col gap-0.5" data-report-header="">
             <p className="text-lg font-semibold text-fg">{header.display_name}</p>
@@ -567,7 +571,13 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
                   <Badge tone="neutral">{header.basis_label}</Badge>
                 </Link>
               ) : null}
-              <Badge tone="neutral">{header.book_label}</Badge>
+              {/* K-07-T17: the tax book's label carries the accent, as its frame does. */}
+              <Badge
+                tone={taxBook ? "accent" : "neutral"}
+                data-tax-book-label={taxBook ? "" : undefined}
+              >
+                {header.book_label}
+              </Badge>
             </div>
             {(body.alerts ?? [])
               .filter(

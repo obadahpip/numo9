@@ -117,3 +117,45 @@ test("side by side shows Accounting · Adjustments · Tax that reconcile per lin
   ]);
   await expect(page.getByText("Accounting and tax books, side by side")).toBeVisible();
 });
+
+test("a tax-book run carries the accent frame and the Tax book label (K-07-T17)", async ({
+  page,
+}) => {
+  await mockCsrf(page);
+  await page.route("**/api/v1/o/acme/reports", (r) => r.fulfill({ json: catalogue("tax") }));
+  await page.route("**/api/v1/o/acme/reports/*/run*", (r) => {
+    const body = profitAndLoss(1);
+    return r.fulfill({
+      json: {
+        ...body,
+        params: { ...body.params, book: "tax" },
+        header: { ...body.header, book_label: "Tax book" },
+      },
+    });
+  });
+  await page.goto("/o/acme/reports/profit-and-loss");
+  const section = page.locator("[data-report-body]");
+  await expect(section).toHaveAttribute("data-book", "tax");
+  await expect(section.locator("[data-tax-book-label]")).toHaveText("Tax book");
+});
+
+test.describe("@visual tax book (K-07-T17)", () => {
+  test("a P&L in the tax book", async ({ page }) => {
+    await mockCsrf(page);
+    await page.route("**/api/v1/o/acme/reports", (r) => r.fulfill({ json: catalogue("tax") }));
+    await page.route("**/api/v1/o/acme/reports/*/run*", (r) => {
+      const body = profitAndLoss(1);
+      return r.fulfill({
+        json: {
+          ...body,
+          params: { ...body.params, book: "tax" },
+          header: { ...body.header, book_label: "Tax book" },
+        },
+      });
+    });
+    await page.goto("/o/acme/reports/profit-and-loss");
+    await expect(page.getByRole("table")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator("[data-report-body]")).toHaveScreenshot("reports-tax-book.png");
+  });
+});
