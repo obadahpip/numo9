@@ -20,6 +20,10 @@
 - ``POST finance/loans/<id>/disbursement`` — post it (``account``, ``date``, ``not_duplicate``)
   or link ``entry`` (FN-01-T07).
 - ``POST finance/loans/<id>/opening-balance`` — existing-loan onboarding (FN-01-T08).
+- ``GET`` / ``POST finance/loans/<id>/documents`` and ``DELETE …/documents/<attachment id>`` —
+  the contract and other documents (A-06 attachments, FN-01-T12);
+- ``financed_asset`` — the I-01 asset the loan financed: a nullable placeholder refused until
+  Fixed assets is installed (``numo9.finance.assets``);
 - ``GET`` / ``POST finance/loans/<id>/events`` — the loan's timeline (disbursement, opening
   balance, draws, repayments, rate changes, fees, status changes) / record a ``draw``,
   ``repayment`` (FN-01-T09), ``rate_change`` or ``fee`` (FN-01-T04).
@@ -57,6 +61,7 @@ from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
 from . import status as loan_status
+from .assets import asset_summary, assets_available, resolve_asset
 from .balances import outstanding
 from .disbursement import DisbursementRefused, disburse, link_disbursement
 from .models import (
@@ -251,6 +256,9 @@ def detail(loan: Loan) -> dict[str, Any]:
                 }
                 for f in loan.fees.filter(deleted_at__isnull=True)
             ],
+            "financed_asset": asset_summary(loan.financed_asset_ref),
+            "assets_available": assets_available(),
+            "documents_count": len(documents_of(loan)),
             "archived_at": loan.archived_at,
             "created_at": loan.created_at,
         }
@@ -380,6 +388,8 @@ class LoanWriteSerializer(serializers.Serializer[Any]):
     interest_account = serializers.UUIDField(allow_null=True, required=False)
     accrued_interest_account = serializers.UUIDField(allow_null=True, required=False)
     bank_account = serializers.UUIDField(allow_null=True, required=False)
+    #: The I-01 asset this loan financed (refused until Fixed assets is installed, FN-01-T12).
+    financed_asset = serializers.UUIDField(allow_null=True, required=False)
     #: Create and link the proposed accounts on save (the preview's confirm).
     provision_accounts = serializers.BooleanField(required=False, default=False)
 
@@ -409,12 +419,18 @@ def apply(loan: Loan, data: dict[str, Any]) -> None:
             setattr(
                 loan, field, _lookup(Account, data[field], field, _("This account doesn't exist."))
             )
+    if "financed_asset" in data:
+        asset = resolve_asset(data["financed_asset"])
+        loan.financed_asset_ref = asset.public_id if asset is not None else None
 
 
 def save(loan: Loan, data: dict[str, Any], user: Any) -> Loan | Response:
     confirm = bool(data.pop("provision_accounts", False))
     with transaction.atomic():
-        apply(loan, data)
+        try:
+            apply(loan, data)
+        except DjangoValidationError as error:
+            raise drf_errors(error) from None
         try:
             loan.full_clean(exclude=["organisation", "created_by"])
             loan.save()
@@ -1022,3 +1038,79 @@ class LoanEventsView(APIView):
         except DjangoValidationError as error:
             raise drf_errors(error) from None
         return Response({"results": timeline(_one(public_id))}, status=201)
+
+
+# ---- documents (FN-01-T12, A-06 attachments) ----------------------------------------------
+
+RECORD_TYPE = "finance.Loan"
+
+
+def documents_of(loan: Loan) -> list[Any]:
+    from numo9.files import attachments
+
+    return list(attachments.attachments_of(RECORD_TYPE, loan.public_id))
+
+
+class DocumentSerializer(serializers.Serializer[Any]):
+    document = serializers.UUIDField()
+
+
+class LoanDocumentsView(APIView):
+    """``GET`` / ``POST finance/loans/<id>/documents``: the loan's contract and other documents,
+    attached through A-06 (uploaded first, scanned; a quarantined file is refused)."""
+
+    queryset = Loan._base_manager.none()
+
+    @requires_permission(LOANS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="finance_loans_documents",
+        summary="The documents attached to the loan (contract…), newest first",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.files.serializers import AttachmentSerializer
+
+        links = documents_of(_one(public_id))
+        return Response({"results": AttachmentSerializer(links, many=True).data})
+
+    @requires_permission(LOANS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="finance_loans_documents_attach",
+        summary="Attach an uploaded document (the signed contract…) to the loan",
+        request=DocumentSerializer,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.files import attachments
+        from numo9.files.api import get_document
+        from numo9.files.serializers import AttachmentSerializer
+
+        loan = _one(public_id)
+        incoming = DocumentSerializer(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        document = get_document(incoming.validated_data["document"])
+        link = attachments.attach(document, RECORD_TYPE, loan.public_id, user=request.user)
+        return Response(AttachmentSerializer(link).data, status=201)
+
+
+class LoanDocumentDetailView(APIView):
+    queryset = Loan._base_manager.none()
+
+    @requires_permission(LOANS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="finance_loans_documents_detach",
+        summary="Detach a document from the loan (it stays in the documents inbox)",
+        responses={204: None},
+    )
+    def delete(self, request: Request, org: Any, public_id: Any, attachment_id: Any) -> Response:
+        from numo9.files import attachments
+
+        loan = _one(public_id)
+        link = next((a for a in documents_of(loan) if a.public_id == attachment_id), None)
+        if link is None:
+            raise NotFound
+        attachments.detach(link)
+        return Response(status=204)

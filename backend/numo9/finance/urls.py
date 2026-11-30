@@ -31,4 +31,10 @@ urlpatterns = [
         name="finance-loan-opening-balance",
     ),
     path(f"{LOAN}/events", api.LoanEventsView.as_view(), name="finance-loan-events"),
+    path(f"{LOAN}/documents", api.LoanDocumentsView.as_view(), name="finance-loan-documents"),
+    path(
+        f"{LOAN}/documents/<uuid:attachment_id>",
+        api.LoanDocumentDetailView.as_view(),
+        name="finance-loan-document",
+    ),
 ]

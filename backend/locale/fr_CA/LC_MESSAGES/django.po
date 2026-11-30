@@ -5324,6 +5324,12 @@ msgstr "Entrez un montant supérieur à zéro."
 msgid "A rate change is recorded on an active loan. While %(loan)s is a draft, edit its rate directly."
 msgstr "Un changement de taux s’enregistre sur un prêt actif. Tant que %(loan)s est un brouillon, modifiez directement son taux."
 
+msgid "Fixed assets isn't set up yet, so a loan can't be linked to an asset. Note the asset under security for now."
+msgstr "Les immobilisations ne sont pas encore configurées : un prêt ne peut donc pas être lié à un bien. Notez le bien sous sûreté pour l’instant."
+
+msgid "This asset doesn't exist in this organisation."
+msgstr "Ce bien n’existe pas dans cette organisation."
+
 #, python-format
 msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed once: reverse that journal first if it was wrong."
 msgstr "%(loan)s est déjà décaissé par l’écriture %(journal)s. Un prêt est décaissé une seule fois : contrepassez d’abord cette écriture si elle était erronée."
@@ -5559,6 +5565,12 @@ msgstr "compte d’intérêts courus"
 
 msgid "The bank account payments come from or go to."
 msgstr "Le compte bancaire d’où partent ou où arrivent les versements."
+
+msgid "financed asset"
+msgstr "bien financé"
+
+msgid "The fixed asset this loan financed (available with Fixed assets)."
+msgstr "L’immobilisation financée par ce prêt (offert avec les immobilisations)."
 
 msgid "disbursement entry"
 msgstr "écriture de décaissement"

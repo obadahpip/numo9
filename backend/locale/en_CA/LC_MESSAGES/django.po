@@ -5067,6 +5067,12 @@ msgstr ""
 msgid "A rate change is recorded on an active loan. While %(loan)s is a draft, edit its rate directly."
 msgstr ""
 
+msgid "Fixed assets isn't set up yet, so a loan can't be linked to an asset. Note the asset under security for now."
+msgstr ""
+
+msgid "This asset doesn't exist in this organisation."
+msgstr ""
+
 #, python-format
 msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed once: reverse that journal first if it was wrong."
 msgstr ""
@@ -5301,6 +5307,12 @@ msgid "accrued interest account"
 msgstr ""
 
 msgid "The bank account payments come from or go to."
+msgstr ""
+
+msgid "financed asset"
+msgstr ""
+
+msgid "The fixed asset this loan financed (available with Fixed assets)."
 msgstr ""
 
 msgid "disbursement entry"

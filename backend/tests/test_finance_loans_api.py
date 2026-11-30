@@ -256,13 +256,14 @@ def test_in_openapi_schema(ctx: dict[str, Any]) -> None:
         "/disbursement",
         "/opening-balance",
         "/events",
+        "/documents",
     ):
         assert f"/api/v1/o/{{org}}/finance/loans/{{public_id}}{tail}" in paths
 
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.finance_sweep_urls")
-    assert len(results) == 11
+    assert len(results) == 13
     assert [r.problems for r in results if not r.ok] == []
 
 

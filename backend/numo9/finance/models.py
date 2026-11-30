@@ -280,6 +280,15 @@ class Loan(AuditedModel, OrgOwnedModel):
     status = models.CharField(
         _("status"), max_length=12, choices=LoanStatus.choices, default=LoanStatus.DRAFT
     )
+    #: The financed asset (FN-01-T12): the public id of the I-01 asset the loan financed — a
+    #: nullable placeholder until Fixed assets merges (``numo9.finance.assets``), then replaced by
+    #: a nullable foreign key filled from it.
+    financed_asset_ref = models.UUIDField(
+        _("financed asset"),
+        null=True,
+        blank=True,
+        help_text=_("The fixed asset this loan financed (available with Fixed assets)."),
+    )
     #: Status changes (FN-01-T10, ``numo9.finance.status``): when and why the status last
     #: changed; ``archived_at`` — hidden from the list, only with nothing owed.
     status_changed_at = models.DateTimeField(_("status changed at"), null=True, blank=True)
