@@ -50,6 +50,7 @@ import {
   type ItemRow,
   type ItemType,
 } from "./api";
+import { ItemBulkEdit } from "./ItemBulkEdit";
 import { itm } from "./listMessages";
 import { itemViewsApi, itemViewFields, itemViewState, type ItemListState } from "./savedViews";
 
@@ -246,6 +247,7 @@ export function ItemList({
   const [attempt, setAttempt] = useState(0);
   const [views, setViews] = useState<ListView[]>([]);
   const [activeView, setActiveView] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
   const { view, category, types } = state;
   const search = view.search.trim();
   const ordering = orderingParam(view);
@@ -544,6 +546,19 @@ export function ItemList({
               searchPlaceholder={fm(itm.search)}
               onRowOpen={(row) => navigate(itemUrl(org, row.id))}
               letterKeys
+              selectable={canManage}
+              selectedIds={selected}
+              onSelectionChange={setSelected}
+              bulkActions={(chosen) => (
+                <ItemBulkEdit
+                  org={org}
+                  ids={chosen.map((r) => r.id)}
+                  onDone={() => {
+                    setOffset(0);
+                    setAttempt((n) => n + 1);
+                  }}
+                />
+              )}
               emptyState={
                 <EmptyState
                   title={fm(itm.emptyTitle)}

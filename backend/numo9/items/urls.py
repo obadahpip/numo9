@@ -3,7 +3,7 @@ customer prices."""
 
 from django.urls import path
 
-from . import api, catalog_api, import_api, pricing_api
+from . import api, bulk_api, catalog_api, import_api, pricing_api
 
 ORG = "o/<uuid:org>/inventory/"
 
@@ -13,6 +13,12 @@ urlpatterns = [
         f"{ORG}items/account-preview",
         api.ItemAccountPreviewView.as_view(),
         name="inventory-items-account-preview",
+    ),
+    path(f"{ORG}items/bulk", bulk_api.ItemBulkView.as_view(), name="inventory-items-bulk"),
+    path(
+        f"{ORG}items/bulk/<uuid:job_id>",
+        bulk_api.ItemBulkDetailView.as_view(),
+        name="inventory-items-bulk-detail",
     ),
     path(f"{ORG}items/import", import_api.ItemImportView.as_view(), name="inventory-items-import"),
     path(f"{ORG}items/export", import_api.ItemExportView.as_view(), name="inventory-items-export"),

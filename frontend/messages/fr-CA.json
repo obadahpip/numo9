@@ -2691,6 +2691,18 @@
         "title": "Scan a barcode",
         "typeInstead": "Type it instead"
       },
+      "bulk": {
+        "action": "Change",
+        "actionOption": "{action, select, category {Category} tax_codes {Sales tax code} accounts {Sales account} archive {Archive} reactivate {Make active again} other {Other}}",
+        "apply": "Apply to {count, plural, one {# item} other {# items}}",
+        "dismiss": "Close",
+        "done": "{succeeded, number} changed · {skipped, number} already so · {failed, number} not changed",
+        "failedRow": "{item}: {reason}",
+        "none": "None (clear it)",
+        "refused": "The bulk edit didn't start: {reason}",
+        "running": "Working on {count, plural, one {# item} other {# items}}…",
+        "value": "New value"
+      },
       "form": {
         "accounts": "Accounts",
         "archive": "Archive",
