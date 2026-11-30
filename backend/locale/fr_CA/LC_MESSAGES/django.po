@@ -6844,6 +6844,36 @@ msgstr ""
 msgid "%(path)s loops back with a different factor. Change or remove one of these conversions so every path gives the same answer."
 msgstr ""
 
+#, fuzzy
+#| msgid "Choose what the unit measures: count, mass, volume, length or time."
+msgid "Use count, mass, volume, length or time."
+msgstr "Choisissez ce que mesure l’unité : nombre, masse, volume, longueur ou temps."
+
+#, fuzzy
+#| msgid "Give the tag a name."
+msgid "Give the unit a code, e.g. plt."
+msgstr "Donnez un nom à l’étiquette."
+
+#, fuzzy
+#| msgid "Choose a contact."
+msgid "Choose a unit."
+msgstr "Choisissez un contact."
+
+#, fuzzy
+#| msgid "Enter a factor above zero, e.g. 12."
+msgid "Enter a factor above zero."
+msgstr "Entrez un facteur supérieur à zéro, par exemple 12."
+
+#, fuzzy
+#| msgid "Choose the contact to set."
+msgid "Choose the unit to convert from."
+msgstr "Choisissez le contact à attribuer."
+
+#, fuzzy
+#| msgid "Choose the contact to set."
+msgid "Choose the unit to convert to."
+msgstr "Choisissez le contact à attribuer."
+
 msgid "Waiting to try again"
 msgstr "En attente d’un nouvel essai"
 

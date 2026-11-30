@@ -6414,6 +6414,24 @@ msgstr ""
 msgid "%(path)s loops back with a different factor. Change or remove one of these conversions so every path gives the same answer."
 msgstr ""
 
+msgid "Use count, mass, volume, length or time."
+msgstr ""
+
+msgid "Give the unit a code, e.g. plt."
+msgstr ""
+
+msgid "Choose a unit."
+msgstr ""
+
+msgid "Enter a factor above zero."
+msgstr ""
+
+msgid "Choose the unit to convert from."
+msgstr ""
+
+msgid "Choose the unit to convert to."
+msgstr ""
+
 msgid "Waiting to try again"
 msgstr ""
 

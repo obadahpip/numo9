@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1066   Remaining: 1721   Progress: 38.25%
+TOTAL ATOMIC TASKS: 2787   Completed: 1067   Remaining: 1720   Progress: 38.28%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1403,7 +1403,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-02-T07 — Document line fields: entered_unit, entered_qty, base_qty (computed), unit_price_per_entered_unit; migration on sales/purchase/stock line models
 ✅ H-02-T08 — Line calculation hook in DocumentGrid service: compute base_qty and per-base cost/price; rounding residual stored
 ✅ H-02-T09 — Base-unit change guard and unit-in-use delete guard
-❌ H-02-T10 — APIs /api/v1/inventory/units/, /conversions/, /units/convert?item=&from=&to=&qty=
+✅ H-02-T10 — APIs /api/v1/inventory/units/, /conversions/, /units/convert?item=&from=&to=&qty=
 ❌ H-02-T11 — Unit catalogue screen (in-use badges, add/edit, dimension grouping)
 ❌ H-02-T12 — Item editor "Units" section with conversion table and live tester
 ❌ H-02-T13 — Grid unit picker + inline "2 box" parsing on PO, GRN, bill, invoice, adjustment lines
