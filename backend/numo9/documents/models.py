@@ -20,9 +20,10 @@ bills, purchase orders and supplier credits.
 ``DocumentLineBase`` (line): ``position``, ``item`` (D-01-T02 stub), ``description``,
 ``quantity`` (4 decimals), ``unit_price`` (4 decimals), line discount (amount or %), ``account``,
 ``tax_code`` (a version, G-01), ``tax_overridden`` (the "changed from default" dot, G-02),
-``tracking`` and the calculated ``net`` / ``tax_amount`` / ``amount``; units of measure (H-02-T07):
-``entered_unit``, ``base_qty`` (computed), ``base_qty_residual`` and ``base_unit_price``, with
-``entered_qty`` / ``unit_price_per_entered_unit`` naming ``quantity`` / ``unit_price``.
+``tracking``, ``project`` (J-01) and the calculated ``net`` / ``tax_amount`` / ``amount``; units of
+measure (H-02-T07): ``entered_unit``, ``base_qty`` (computed), ``base_qty_residual`` and
+``base_unit_price``, with ``entered_qty`` / ``unit_price_per_entered_unit`` naming ``quantity`` /
+``unit_price``.
 
 Concrete documents add their own number, status and the line's foreign key to the header
 (``document = ForeignKey(<Header>, related_name="lines")``).
@@ -168,6 +169,15 @@ class DocumentLineBase(OrgOwnedModel):
     )
     tax_overridden = models.BooleanField(_("tax changed from the default"), default=False)
     tracking = models.JSONField(_("tracking"), default=dict, blank=True)
+    #: The project the line is for (J-01-T03), carried to its journal line on posting.
+    project = models.ForeignKey(
+        "projects.Project",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("project"),
+    )
     net = _money(_("net"))
     tax_amount = _money(_("tax"))
     amount = _money(_("amount"))

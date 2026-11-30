@@ -179,6 +179,7 @@ def build_invoice(template: Any, day: dt.date) -> Any:
             tax_code=line.tax_code,
             tax_overridden=line.tax_overridden,
             tracking=dict(line.tracking or {}),
+            project=line.project,
         ).save()
     return recalculate(invoice)
 

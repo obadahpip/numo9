@@ -50,6 +50,7 @@ def preview_lines(bill: Bill | SupplierCredit) -> list[PreviewLine]:
             tax_code=line.tax_code,
             description=line.description,
             tracking=dict(line.tracking or {}),
+            project=line.project_id,
             itc_pct=itc,
             tax_overridden=line.tax_overridden,
         )

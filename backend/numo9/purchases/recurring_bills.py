@@ -173,6 +173,7 @@ def build_bill(template: Any, day: dt.date) -> Bill:
             tax_code=line.tax_code,
             tax_overridden=line.tax_overridden,
             tracking=dict(line.tracking or {}),
+            project=line.project,
         ).save()
     return recalculate(bill)
 

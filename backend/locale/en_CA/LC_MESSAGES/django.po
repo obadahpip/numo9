@@ -4510,6 +4510,9 @@ msgstr ""
 msgid "tracking"
 msgstr ""
 
+msgid "project"
+msgstr ""
+
 msgid "unit"
 msgstr ""
 
@@ -8949,9 +8952,6 @@ msgid "budgeted cost"
 msgstr ""
 
 msgid "target margin %"
-msgstr ""
-
-msgid "project"
 msgstr ""
 
 msgid "projects"

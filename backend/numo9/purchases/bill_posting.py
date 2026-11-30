@@ -109,6 +109,7 @@ def bill_lines(bill: Bill, shown: Preview) -> tuple[LineSpec, ...]:
                 description=line.description,
                 contact=line.contact,
                 tracking=dict(line.tracking or {}),
+                project=line.project,
             )
             lines.insert(
                 index + 1,

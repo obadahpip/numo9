@@ -995,6 +995,18 @@ class JournalLine(OrgOwnedModel):
         verbose_name=_("contact"),
     )
     tracking = models.JSONField(_("tracking"), default=dict, blank=True)
+    #: The project the line is for (J-01-T03): revenue and cost by project (the project P&L).
+    #: Nullable and without a default, so adding it rewrites nothing (partitioned table); its
+    #: index is partial (lines with a project only).
+    project = models.ForeignKey(
+        "projects.Project",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="journal_lines",
+        db_index=False,
+        verbose_name=_("project"),
+    )
     description = models.CharField(_("description"), max_length=500, blank=True)
     tax_code = models.CharField(_("tax code"), max_length=60, blank=True)
     #: The Schedule 1 category a one-book line explains (K-07-T04): required on tax-adjustment
@@ -1054,6 +1066,12 @@ class JournalLine(OrgOwnedModel):
                 fields=("organisation", "contact"),
                 name="ledger_line_contact_idx",
                 condition=models.Q(contact__isnull=False),
+            ),
+            # A project's lines (the project P&L and its drill-down, J-01-T05).
+            models.Index(
+                fields=("organisation", "project", "date"),
+                name="ledger_line_project_idx",
+                condition=models.Q(project__isnull=False),
             ),
         ]
 
