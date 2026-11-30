@@ -80,6 +80,16 @@ const labels = defineMessages({
     defaultMessage: "Units of measure",
     description: "Module name (H-02): the unit catalogue",
   },
+  locations: {
+    id: "routes.locations",
+    defaultMessage: "Locations",
+    description: "Module name (H-03): stock locations",
+  },
+  stockOnHand: {
+    id: "routes.stockOnHand",
+    defaultMessage: "Stock on hand",
+    description: "Module name (H-03): the on-hand pivot",
+  },
   loans: {
     id: "routes.loans",
     defaultMessage: "Loans",
@@ -408,6 +418,20 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "accounting.items_basic.read",
     label: labels.units,
     aliases: ["units", "uom", "units-of-measure"],
+  },
+  {
+    // H-03-T09: stock locations (Inventory product).
+    path: "inventory/locations",
+    feature: "inventory.items.read",
+    label: labels.locations,
+    aliases: ["locations", "warehouses", "inventory/warehouses"],
+  },
+  {
+    // H-03-T10: the on-hand pivot (Inventory product).
+    path: "inventory/stock",
+    feature: "inventory.items.read",
+    label: labels.stockOnHand,
+    aliases: ["stock", "on-hand", "stock-on-hand", "inventory/on-hand"],
   },
   {
     // FN-01-T13: the loan register (Finance product).
