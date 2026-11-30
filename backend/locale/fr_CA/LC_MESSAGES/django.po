@@ -6096,6 +6096,93 @@ msgid "Column"
 msgstr "colonnes"
 
 #, fuzzy
+#| msgid "The organisation has no %(role)s account: add it to the chart of accounts."
+msgid "This organisation has no default location. Make one of its locations the default."
+msgstr "L'organisation n'a pas de compte %(role)s : ajoutez-le au plan comptable."
+
+#, fuzzy, python-format
+#| msgid "%(name)s is archived: restore it or choose another account."
+msgid "%(name)s is archived: restore it before making it the default."
+msgstr "%(name)s est archivé : restaurez-le ou choisissez un autre compte."
+
+#, fuzzy
+#| msgid "selection"
+msgid "inside location"
+msgstr "sélection"
+
+#, fuzzy
+#| msgid "street address or PO box"
+msgid "street address"
+msgstr "adresse municipale ou case postale"
+
+#, fuzzy
+#| msgid "error code"
+msgid "default location"
+msgstr "code d’erreur"
+
+msgid "archived"
+msgstr "archivé"
+
+msgid "depth"
+msgstr ""
+
+#, fuzzy
+#| msgid "Action"
+msgid "location"
+msgstr "Action"
+
+#, fuzzy
+#| msgid "organisation"
+msgid "locations"
+msgstr "organisation"
+
+#, fuzzy
+#| msgid "Use a short code without spaces that starts with a letter, e.g. box or kg (16 characters at most)."
+msgid "Use a short code without spaces, e.g. MAIN or MAIN-A-01 (letters, digits, dot, dash or underscore; 32 characters at most)."
+msgstr "Utilisez un code court sans espace qui commence par une lettre, par exemple box ou kg (16 caractères au plus)."
+
+#, fuzzy, python-format
+#| msgid "The code %(code)s is already used by the project %(name)s."
+msgid "The code %(code)s is already used by the location %(name)s."
+msgstr "Le code %(code)s est déjà utilisé par le projet %(name)s."
+
+#, fuzzy
+#| msgid "Give the tag a name."
+msgid "Give the location a name."
+msgstr "Donnez un nom à l’étiquette."
+
+#, fuzzy
+#| msgid "Use active or archived."
+msgid "Choose active or archived."
+msgstr "Utilisez actif ou archivé."
+
+msgid "An archived location can't be the default. Make another location the default first."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is already the default location. Use “Make default” to move the default here."
+msgstr ""
+
+#, fuzzy
+#| msgid "Choose a role used in this organisation."
+msgid "Choose a location of this organisation."
+msgstr "Choisissez un rôle utilisé dans cette organisation."
+
+#, fuzzy, python-format
+#| msgid "A group can't move inside itself or one of its sub-groups."
+msgid "%(name)s can't be inside itself or inside a location within it."
+msgstr "Un groupe ne peut pas être déplacé dans lui-même ni dans l’un de ses sous-groupes."
+
+#, fuzzy, python-format
+#| msgid "%(account)s is archived: choose another account."
+msgid "%(parent)s is archived: choose an active location, or restore it first."
+msgstr "%(account)s est archivé : choisissez un autre compte."
+
+#, python-format
+msgid "Locations go %(max)s levels deep at most (warehouse, zone, bin): %(name)s can't go inside %(parent)s."
+msgstr ""
+
+#, fuzzy
 #| msgid "Use sales or purchase."
 msgid "Use true or false."
 msgstr "Utilisez ventes ou achats."
@@ -6308,9 +6395,6 @@ msgstr "date de paiement"
 msgid "path"
 msgstr ""
 
-msgid "depth"
-msgstr ""
-
 msgid "item category"
 msgstr ""
 
@@ -6406,9 +6490,6 @@ msgstr "bons de commande"
 
 msgid "track inventory"
 msgstr "suivre l’inventaire"
-
-msgid "archived"
-msgstr "archivé"
 
 msgid "image"
 msgstr ""

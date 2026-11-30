@@ -5812,6 +5812,69 @@ msgstr ""
 msgid "Column"
 msgstr ""
 
+msgid "This organisation has no default location. Make one of its locations the default."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is archived: restore it before making it the default."
+msgstr ""
+
+msgid "inside location"
+msgstr ""
+
+msgid "street address"
+msgstr ""
+
+msgid "default location"
+msgstr ""
+
+msgid "archived"
+msgstr ""
+
+msgid "depth"
+msgstr ""
+
+msgid "location"
+msgstr ""
+
+msgid "locations"
+msgstr ""
+
+msgid "Use a short code without spaces, e.g. MAIN or MAIN-A-01 (letters, digits, dot, dash or underscore; 32 characters at most)."
+msgstr ""
+
+#, python-format
+msgid "The code %(code)s is already used by the location %(name)s."
+msgstr ""
+
+msgid "Give the location a name."
+msgstr ""
+
+msgid "Choose active or archived."
+msgstr ""
+
+msgid "An archived location can't be the default. Make another location the default first."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is already the default location. Use “Make default” to move the default here."
+msgstr ""
+
+msgid "Choose a location of this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(name)s can't be inside itself or inside a location within it."
+msgstr ""
+
+#, python-format
+msgid "%(parent)s is archived: choose an active location, or restore it first."
+msgstr ""
+
+#, python-format
+msgid "Locations go %(max)s levels deep at most (warehouse, zone, bin): %(name)s can't go inside %(parent)s."
+msgstr ""
+
 msgid "Use true or false."
 msgstr ""
 
@@ -5996,9 +6059,6 @@ msgstr ""
 msgid "path"
 msgstr ""
 
-msgid "depth"
-msgstr ""
-
 msgid "item category"
 msgstr ""
 
@@ -6074,9 +6134,6 @@ msgid "purchased"
 msgstr ""
 
 msgid "track inventory"
-msgstr ""
-
-msgid "archived"
 msgstr ""
 
 msgid "image"

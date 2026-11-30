@@ -310,6 +310,10 @@ def _record_history(organisation: Organisation, products: set[str], now: datetim
             ],
             ignore_conflicts=True,
         )
+        # First entitlement to a product: its set-up hooks (H-03-T02: Inventory's location).
+        from .activation import activated
+
+        activated(organisation, [code for code, pk in ids.items() if pk in missing])
     rows.filter(product_id__in=list(ids.values()), last_entitled_at__lt=now).update(
         last_entitled_at=now
     )
