@@ -131,6 +131,7 @@ def test_functional_roles_start_small() -> None:
                 "reports.reports.view",
                 "purchases.expenses.own",  # self-service (E-04-T08)
                 "inventory.items.view",  # picks items on quotes and invoices (H-01-T10)
+                "inventory.stock.view",  # sees stock on hand and stock cards (H-03-T08)
             },
         ),
         (
@@ -150,6 +151,7 @@ def test_functional_roles_start_small() -> None:
                 "purchases.expenses.own",
                 "reports.reports.view",
                 "inventory.items.view",  # inventory read-only (H-01-T10)
+                "inventory.stock.view",  # stock read-only: receipts move it (H-03-T08)
             },
         ),
     ):

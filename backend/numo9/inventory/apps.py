@@ -30,6 +30,12 @@ class InventoryConfig(AppConfig):
         # The locations' history in the audit viewer: ``?scope=locations`` (H-03-T14).
         register_scope("locations", LOCATION_AUDIT_TYPES)
 
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        # Rows the tenant-isolation sweep makes for the stock endpoints (H-03-T08, H-04-T13).
+        SWEEP_FACTORIES["inventory.Location"] = _sweep_location
+        SWEEP_FACTORIES["inventory.StockMovement"] = _sweep_movement
+
         from .asof import MovementLedgerProvider
         from .stock import set_as_of_provider
 
@@ -41,3 +47,41 @@ def _seed_default_location(organisation: Any) -> None:
     from .locations import seed_default_location
 
     seed_default_location(organisation)
+
+
+def _sweep_location(organisation: Any) -> Any:
+    import uuid
+
+    from .models import Location
+
+    made = Location(organisation=organisation, code=f"SW-{uuid.uuid4().hex[:8]}", name="Sweep")
+    made.save()
+    return made
+
+
+def _sweep_movement(organisation: Any) -> Any:
+    import datetime as dt
+    import uuid
+    from decimal import Decimal
+
+    from numo9.items.models import Item, ItemType
+
+    from .models import MovementType, StockMovement
+
+    item = Item(
+        organisation=organisation,
+        code=f"SW-{uuid.uuid4().hex[:8]}",
+        name="Sweep item",
+        type=ItemType.TRACKED,
+    )
+    item.save()
+    made = StockMovement(
+        organisation=organisation,
+        item=item,
+        location=_sweep_location(organisation),
+        date=dt.date(2026, 1, 1),
+        type=MovementType.RECEIPT,
+        base_qty=Decimal(1),
+    )
+    made.save()
+    return made
