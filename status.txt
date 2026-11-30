@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1082   Remaining: 1705   Progress: 38.82%
+TOTAL ATOMIC TASKS: 2787   Completed: 1083   Remaining: 1704   Progress: 38.86%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1441,7 +1441,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ J-01-T08 — Project column in shared line grid (D-01) with picker
 ✅ J-01-T09 — Project list and page with budget vs actual cards and drill-down
 ✅ J-01-T10 — Project P&L report in K-01 engine (with tracking filter)
-❌ J-01-T11 — Global search (A-09) indexing for projects
+✅ J-01-T11 — Global search (A-09) indexing for projects
 ❌ J-01-T12 — i18n keys + guide
 
 [H-03]

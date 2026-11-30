@@ -30,6 +30,11 @@ class ProjectsConfig(AppConfig):
         if project_posting_guard not in ledger.POSTING_GUARDS:
             ledger.POSTING_GUARDS.append(project_posting_guard)
 
+        from .search import register as register_search
+
+        # Projects in the global search: the code finds and opens the project (J-01-T11).
+        register_search()
+
         # The Project P&L report in the K-01 engine (J-01-T10).
         from . import report  # noqa: F401 — registers it
 
