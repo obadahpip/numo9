@@ -614,6 +614,12 @@ class Item(AuditedModel, OrgOwnedModel):
             check_type_change(self, self.type)
         except ItemTypeLocked as locked:
             refuse("type", locked.message, locked.code)
+        from .guards import BaseUnitLocked, check_base_unit_change
+
+        try:
+            check_base_unit_change(self)
+        except BaseUnitLocked as locked:
+            refuse("base_unit", locked.message, locked.code)
         for field in ("sales_price", "purchase_price"):
             value = getattr(self, field)
             if value is not None and value < 0:

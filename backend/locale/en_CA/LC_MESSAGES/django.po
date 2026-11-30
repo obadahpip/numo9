@@ -5833,6 +5833,9 @@ msgstr ""
 msgid "This file doesn't exist."
 msgstr ""
 
+msgid "This unit doesn't exist."
+msgstr ""
+
 msgid "A tracked item needs an Inventory account and a Cost of goods sold account. Numo9 will create the accounts shown: confirm to continue."
 msgstr ""
 
@@ -5904,6 +5907,18 @@ msgstr ""
 
 #, python-format
 msgid "%(item)s has stock movements, so it stays tracked stock: Numo9 needs them to value its stock and cost its sales. Archive it instead, and add a new item of the other type."
+msgstr ""
+
+#, python-format
+msgid "%(item)s has stock movements, so its base unit is locked: changing it would restate past quantities. Add a conversion instead, or archive the item and add a new one."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is on %(count)d document lines that hold their quantity in its base unit, so the base unit is locked. Add a conversion instead, or archive the item and add a new one."
+msgstr ""
+
+#, python-format
+msgid "%(name)s can't be deleted: %(items)d items and %(lines)d document lines use it. Choose another unit on those items first; documents keep the unit they were entered in. You can still rename it."
 msgstr ""
 
 #, python-format
