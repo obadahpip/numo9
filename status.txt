@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1021   Remaining: 1766   Progress: 36.63%
+TOTAL ATOMIC TASKS: 2787   Completed: 1022   Remaining: 1765   Progress: 36.67%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1352,7 +1352,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-01-T21 — Item import/export (CSV/XLSX) with column mapping, external ID / SKU matching, non-destructive updates, dry-run report (reuse B-03 import framework)
 ✅ H-01-T22 — Bulk edit action (category, tax codes, accounts, archive) via V-03 job pattern with per-row result
 ✅ H-01-T23 — i18n keys for all H-01 strings (inventory.item.*), pseudo-locale check
-❌ H-01-T24 — Acceptance tests: SKU unique; services never affect stock (asserted after H-04 integration, test written now with skip-until marker removed in H-04-T14); price list applies per contact
+✅ H-01-T24 — Acceptance tests: SKU unique; services never affect stock (asserted after H-04 integration, test written now with skip-until marker removed in H-04-T14); price list applies per contact
 ❌ H-01-T25 — Docs: item model in data dictionary; user guide page "Items and price lists"
 
 [R-01]
