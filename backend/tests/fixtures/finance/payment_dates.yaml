@@ -1,0 +1,276 @@
+# FN-02-T02/T05 — reference payment dates. Written by tests/loan_reference_calculators.py
+# from two independent date calculators (never by the engine); regenerate with
+# `python -m tests.loan_reference_calculators --write` from backend/.
+description: Payment dates by frequency (FN-02-T05). Calculator A (calendar.monthrange) and calculator
+  B (dateutil.relativedelta) agree on every date. Monthly-type dates keep the first payment's day, clipped
+  to the month's last day; semi-monthly is the 15th and the last day; with the roll on, a weekend or listed
+  holiday moves the paid date to the next business day and the nominal date anchors the next payment.
+holiday_sets:
+  federal_2027:
+  - '2027-01-01'
+  - '2027-03-26'
+  - '2027-03-29'
+  - '2027-05-24'
+  - '2027-07-01'
+  - '2027-09-06'
+  - '2027-09-30'
+  - '2027-10-11'
+  - '2027-11-11'
+  - '2027-12-27'
+  - '2027-12-28'
+cases:
+- name: monthly_31_jan
+  frequency: monthly
+  first_payment_date: '2027-01-31'
+  count: 14
+  business_day_roll: false
+  note: 31 Jan → 28 Feb, 31 Mar …
+  nominal:
+  - '2027-01-31'
+  - '2027-02-28'
+  - '2027-03-31'
+  - '2027-04-30'
+  - '2027-05-31'
+  - '2027-06-30'
+  - '2027-07-31'
+  - '2027-08-31'
+  - '2027-09-30'
+  - '2027-10-31'
+  - '2027-11-30'
+  - '2027-12-31'
+  - '2028-01-31'
+  - '2028-02-29'
+- name: monthly_31_jan_leap
+  frequency: monthly
+  first_payment_date: '2028-01-31'
+  count: 3
+  business_day_roll: false
+  note: 29 Feb in a leap year
+  nominal:
+  - '2028-01-31'
+  - '2028-02-29'
+  - '2028-03-31'
+- name: monthly_30_jan
+  frequency: monthly
+  first_payment_date: '2027-01-30'
+  count: 4
+  business_day_roll: false
+  note: '30th: 28 Feb, then 30 Mar'
+  nominal:
+  - '2027-01-30'
+  - '2027-02-28'
+  - '2027-03-30'
+  - '2027-04-30'
+- name: monthly_29th
+  frequency: monthly
+  first_payment_date: '2027-12-29'
+  count: 4
+  business_day_roll: false
+  note: '29th: 29 Feb in 2028'
+  nominal:
+  - '2027-12-29'
+  - '2028-01-29'
+  - '2028-02-29'
+  - '2028-03-29'
+- name: monthly_30_apr
+  frequency: monthly
+  first_payment_date: '2027-04-30'
+  count: 4
+  business_day_roll: false
+  note: 'day 30 is kept: 30 May'
+  nominal:
+  - '2027-04-30'
+  - '2027-05-30'
+  - '2027-06-30'
+  - '2027-07-30'
+- name: monthly_1st
+  frequency: monthly
+  first_payment_date: '2026-12-01'
+  count: 3
+  business_day_roll: false
+  nominal:
+  - '2026-12-01'
+  - '2027-01-01'
+  - '2027-02-01'
+- name: quarterly_31_jan
+  frequency: quarterly
+  first_payment_date: '2027-01-31'
+  count: 6
+  business_day_roll: false
+  nominal:
+  - '2027-01-31'
+  - '2027-04-30'
+  - '2027-07-31'
+  - '2027-10-31'
+  - '2028-01-31'
+  - '2028-04-30'
+- name: quarterly_30_nov
+  frequency: quarterly
+  first_payment_date: '2027-11-30'
+  count: 3
+  business_day_roll: false
+  note: 30 Nov → 29 Feb 2028
+  nominal:
+  - '2027-11-30'
+  - '2028-02-29'
+  - '2028-05-30'
+- name: annual_29_feb
+  frequency: annual
+  first_payment_date: '2028-02-29'
+  count: 5
+  business_day_roll: false
+  note: leap day → 28 Feb, 29 Feb 2032
+  nominal:
+  - '2028-02-29'
+  - '2029-02-28'
+  - '2030-02-28'
+  - '2031-02-28'
+  - '2032-02-29'
+- name: annual_31_dec
+  frequency: annual
+  first_payment_date: '2026-12-31'
+  count: 3
+  business_day_roll: false
+  nominal:
+  - '2026-12-31'
+  - '2027-12-31'
+  - '2028-12-31'
+- name: semi_monthly_from_15th
+  frequency: semi_monthly
+  first_payment_date: '2027-01-15'
+  count: 8
+  business_day_roll: false
+  nominal:
+  - '2027-01-15'
+  - '2027-01-31'
+  - '2027-02-15'
+  - '2027-02-28'
+  - '2027-03-15'
+  - '2027-03-31'
+  - '2027-04-15'
+  - '2027-04-30'
+- name: semi_monthly_from_month_end
+  frequency: semi_monthly
+  first_payment_date: '2027-01-31'
+  count: 6
+  business_day_roll: false
+  nominal:
+  - '2027-01-31'
+  - '2027-02-15'
+  - '2027-02-28'
+  - '2027-03-15'
+  - '2027-03-31'
+  - '2027-04-15'
+- name: semi_monthly_leap
+  frequency: semi_monthly
+  first_payment_date: '2028-02-15'
+  count: 3
+  business_day_roll: false
+  nominal:
+  - '2028-02-15'
+  - '2028-02-29'
+  - '2028-03-15'
+- name: weekly
+  frequency: weekly
+  first_payment_date: '2026-12-24'
+  count: 4
+  business_day_roll: false
+  note: across the year end
+  nominal:
+  - '2026-12-24'
+  - '2026-12-31'
+  - '2027-01-07'
+  - '2027-01-14'
+- name: bi_weekly
+  frequency: bi_weekly
+  first_payment_date: '2027-02-19'
+  count: 4
+  business_day_roll: false
+  nominal:
+  - '2027-02-19'
+  - '2027-03-05'
+  - '2027-03-19'
+  - '2027-04-02'
+- name: monthly_1st_rolled
+  frequency: monthly
+  first_payment_date: '2026-12-01'
+  count: 13
+  business_day_roll: true
+  holidays: federal_2027
+  note: 1 Jan 2027 holiday → Mon 4 Jan; Saturdays/Sundays → Monday; anchor kept
+  nominal:
+  - '2026-12-01'
+  - '2027-01-01'
+  - '2027-02-01'
+  - '2027-03-01'
+  - '2027-04-01'
+  - '2027-05-01'
+  - '2027-06-01'
+  - '2027-07-01'
+  - '2027-08-01'
+  - '2027-09-01'
+  - '2027-10-01'
+  - '2027-11-01'
+  - '2027-12-01'
+  paid:
+  - '2026-12-01'
+  - '2027-01-04'
+  - '2027-02-01'
+  - '2027-03-01'
+  - '2027-04-01'
+  - '2027-05-03'
+  - '2027-06-01'
+  - '2027-07-02'
+  - '2027-08-02'
+  - '2027-09-01'
+  - '2027-10-01'
+  - '2027-11-01'
+  - '2027-12-01'
+- name: monthly_31_jan_rolled
+  frequency: monthly
+  first_payment_date: '2027-01-31'
+  count: 12
+  business_day_roll: true
+  holidays: federal_2027
+  note: 31 Jan 2027 is a Sunday → 1 Feb; 31 Jul Sat → 2 Aug; 31 Oct Sun → 1 Nov
+  nominal:
+  - '2027-01-31'
+  - '2027-02-28'
+  - '2027-03-31'
+  - '2027-04-30'
+  - '2027-05-31'
+  - '2027-06-30'
+  - '2027-07-31'
+  - '2027-08-31'
+  - '2027-09-30'
+  - '2027-10-31'
+  - '2027-11-30'
+  - '2027-12-31'
+  paid:
+  - '2027-02-01'
+  - '2027-03-01'
+  - '2027-03-31'
+  - '2027-04-30'
+  - '2027-05-31'
+  - '2027-06-30'
+  - '2027-08-02'
+  - '2027-08-31'
+  - '2027-10-01'
+  - '2027-11-01'
+  - '2027-11-30'
+  - '2027-12-31'
+- name: weekly_rolled_christmas
+  frequency: weekly
+  first_payment_date: '2027-12-20'
+  count: 3
+  business_day_roll: true
+  holidays: federal_2027
+  note: Mon 27 Dec and Tue 28 Dec 2027 are the observed Christmas and Boxing Day
+  nominal:
+  - '2027-12-20'
+  - '2027-12-27'
+  - '2028-01-03'
+  paid:
+  - '2027-12-20'
+  - '2027-12-29'
+  - '2028-01-03'

@@ -1,0 +1,73 @@
+# FN-02-T02 — reference loan fixture. Written by tests/loan_reference_calculators.py from
+# two independent calculators (never by the engine); edit only with the accountant's
+# sign-off; regenerate from backend/ with
+#   python -m tests.loan_reference_calculators --write
+id: loc_daily
+title: Line of credit at 7.45 %, interest on daily balances (actual/365), monthly
+terms:
+  currency: CAD
+  principal: '0.00'
+  nominal_rate: '0.0745'
+  compounding: daily
+  payment_frequency: monthly
+  payments: 3
+  disbursement_date: '2027-01-04'
+  first_payment_date: '2027-01-31'
+  payment_type: line_of_credit
+  balloon: '0.00'
+  business_day_roll: false
+events:
+- kind: draw
+  date: '2027-01-04'
+  amount: '20000.00'
+- kind: draw
+  date: '2027-01-20'
+  amount: '5000.00'
+- kind: repayment
+  date: '2027-02-10'
+  amount: '8000.00'
+- kind: draw
+  date: '2027-02-28'
+  amount: '3000.00'
+- kind: repayment
+  date: '2027-03-15'
+  amount: '10000.00'
+conventions:
+- 'Periodic rate i = (1 + j/m)^(m/p) - 1 (simple: j/p), held to 28 significant digits.'
+- Line interest = opening x i, rounded half-up to the cent; principal = payment - interest.
+- 'Blended payment = (P - B*v^n)*i/(1 - v^n), rounded half-up; 0 %: (P - B)/n.'
+- 'The last payment = opening + interest: it absorbs the rounding residual (and any balloon).'
+- Dates keep the first payment's day, clipped to the month's end; semi-monthly 15th and last.
+- Business-day roll (when on) moves the paid date only; the nominal date anchors the next one.
+- 'Rate change (periodic basis): new rate from the first period starting on/after its date.'
+- 'Extra payment: all to principal with the scheduled payment; payment kept, term shortens.'
+- 'Daily basis: sum of end-of-day balances x j/365 per period, rounded once, paid on the date.'
+notes:
+- 'Revolving: no term; interest is paid on each statement date, never capitalised.'
+- 'payment = interest + repayments; principal = repayments − draws (negative: net draw).'
+verification:
+  calculator_a: exact rationals (fractions.Fraction); fractional powers as p-th roots by integer Newton
+    iteration to 80 places; rate then rounded to 28 significant digits; dates by calendar.monthrange (tests/loan_reference_calculators.py).
+  calculator_b: IEEE-754 floats with the numpy-financial pmt/ipmt formulas by hand and spreadsheet ROUND
+    (15 significant digits, half-up); dates by dateutil.relativedelta.
+  lines_compared: 3
+  differences: 0
+  max_unrounded_interest_gap: 1.42e-14
+  max_periodic_rate_gap: 0.0
+  half_cent_ties: []
+  expected_from: calculator A (B agrees on every line to the cent)
+expected:
+  periodic_rates:
+  - '0.0002041095890410958904109589041'
+  count: 3
+  total_interest: '330.86'
+  total_paid: '18330.86'
+  closing_balance: '10000.00'
+  statement_dates:
+  - '2027-01-31'
+  - '2027-02-28'
+  - '2027-03-31'
+lines:
+- {n: 1, date: '2027-01-31', days: 28, opening: '0.00', draws: '25000.00', repayments: '0.00', payment: '126.55', interest: '126.55', principal: '-25000.00', closing: '25000.00', cumulative_interest: '126.55'}
+- {n: 2, date: '2027-02-28', days: 28, opening: '25000.00', draws: '3000.00', repayments: '8000.00', payment: '8112.46', interest: '112.46', principal: '5000.00', closing: '20000.00', cumulative_interest: '239.01'}
+- {n: 3, date: '2027-03-31', days: 31, opening: '20000.00', draws: '0.00', repayments: '10000.00', payment: '10091.85', interest: '91.85', principal: '10000.00', closing: '10000.00', cumulative_interest: '330.86'}
