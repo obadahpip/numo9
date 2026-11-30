@@ -50,6 +50,7 @@ from numo9.tenancy.context import current_org
 
 from . import provisioning
 from .guards import ItemTypeLocked
+from .images import ImageRefused, clear_image, image_urls, set_image
 from .models import Item, ItemCategory, ItemStatus, ItemType
 from .permissions import ITEMS_MANAGE, ITEMS_VIEW
 
@@ -138,8 +139,23 @@ def summary(item: Item) -> dict[str, Any]:
         "on_hand": None,
         "margin_pct": margin_pct(item),
         "image": str(item.image.public_id) if item.image is not None else None,
+        "thumbnail": _thumbnail(item),
         "updated_at": item.updated_at,
     }
+
+
+def _thumbnail(item: Item) -> str | None:
+    """The 64 px thumbnail's signed URL (H-01-T13); the key's prefix was checked when set."""
+    from numo9.files import storage
+
+    from .images import thumbnail_key
+
+    document = item.image
+    if document is None or not document.is_clean:
+        return None
+    return storage.signed_key_url(
+        thumbnail_key(document, 64), name=f"{item.code}-64.jpg", mime="image/jpeg"
+    ).url
 
 
 def detail(item: Item) -> dict[str, Any]:
@@ -152,6 +168,7 @@ def detail(item: Item) -> dict[str, Any]:
     body["sales_tax_key"] = item.sales_tax_key
     body["purchase_tax_key"] = item.purchase_tax_key
     body["custom_fields"] = item.custom_fields
+    body["image_urls"] = image_urls(item)
     body["archived_at"] = item.archived_at
     body["created_at"] = item.created_at
     category = item.category
@@ -572,3 +589,45 @@ class ItemRestoreView(_StatusView):
     )
     def post(self, request: Request, org: Any, public_id: Any) -> Response:
         return self._change(public_id)
+
+
+class ImageSerializer(serializers.Serializer[Any]):
+    document = serializers.UUIDField()
+
+
+class ItemImageView(APIView):
+    """``PUT`` / ``DELETE inventory/items/<id>/image`` (H-01-T13): set or clear the picture."""
+
+    queryset = Item._base_manager.none()
+
+    @requires_permission(ITEMS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="inventory_items_image_set",
+        summary="Set the item's picture from an uploaded document (image, 5 MB at most)",
+        request=ImageSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def put(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.files.models import Document
+
+        item = _one(public_id)
+        incoming = ImageSerializer(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        document = _lookup(
+            Document, incoming.validated_data["document"], "document", _("This file doesn't exist.")
+        )
+        try:
+            set_image(item, document)
+        except ImageRefused as refused:
+            raise ValidationError(
+                {"document": [serializers.ErrorDetail(refused.message, code=refused.code)]}
+            ) from None
+        return Response(detail(_one(public_id)))
+
+    @requires_permission(ITEMS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(operation_id="inventory_items_image_clear", responses={200: OpenApiTypes.OBJECT})
+    def delete(self, request: Request, org: Any, public_id: Any) -> Response:
+        clear_image(_one(public_id))
+        return Response(detail(_one(public_id)))

@@ -21,6 +21,11 @@ urlpatterns = [
         name="inventory-item-archive",
     ),
     path(
+        f"{ORG}items/<uuid:public_id>/image",
+        api.ItemImageView.as_view(),
+        name="inventory-item-image",
+    ),
+    path(
         f"{ORG}items/<uuid:public_id>/restore",
         api.ItemRestoreView.as_view(),
         name="inventory-item-restore",

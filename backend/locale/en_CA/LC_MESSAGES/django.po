@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 02:47-0500\n"
+"POT-Creation-Date: 2026-11-30 02:49-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5676,6 +5676,18 @@ msgstr ""
 
 #, python-format
 msgid "%(item)s has stock movements, so it stays tracked stock: Numo9 needs them to value its stock and cost its sales. Archive it instead, and add a new item of the other type."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a picture. Choose a PNG, JPEG or HEIC image."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is %(size)s. Item pictures can be 5 MB at most: choose a smaller one."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is still being checked. Try again in a moment."
 msgstr ""
 
 msgid "parent category"
