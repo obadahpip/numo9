@@ -197,6 +197,7 @@ def build_draft(invoice: Invoice, values: dict[str, Any], version: int) -> Any:
                     "tax_overridden": line["tax_overridden"],
                     "tracking": dict(line["tracking"] or {}),
                     "entered_unit_id": line["unit"].pk if line.get("unit") else None,
+                    "project_id": line["project"].pk if line.get("project") else None,
                 }
                 for position, line in enumerate(resolved["lines"])
             ]

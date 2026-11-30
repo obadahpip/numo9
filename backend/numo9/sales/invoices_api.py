@@ -53,6 +53,7 @@ from numo9.documents.calculator import AMOUNT, NONE, PERCENT
 from numo9.documents.line_units import resolve_units, unit_row
 from numo9.documents.models import TaxMode
 from numo9.ledger.models import LedgerError
+from numo9.projects.lines import project_ref, projects_by_id
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
@@ -114,6 +115,7 @@ def line_row(line: InvoiceLine | RecurringInvoiceLine) -> dict[str, Any]:
         "tax_code": _ref(line.tax_code, code=getattr(line.tax_code, "code", "")),
         "tax_overridden": line.tax_overridden,
         "tracking": dict(line.tracking or {}),
+        "project": project_ref(line),
         "net": _money(line.net),
         "tax_amount": _money(line.tax_amount),
         "amount": _money(line.amount),
@@ -246,6 +248,8 @@ class InvoiceLineSerializer(serializers.Serializer[Any]):
     tracking = serializers.DictField(child=serializers.CharField(), required=False, default=dict)
     #: The unit the quantity and price are entered in (H-02); empty: the item's sales unit.
     unit = serializers.UUIDField(required=False, allow_null=True, default=None)
+    #: The line's project (J-01-T08): the grid's optional Project column.
+    project = serializers.UUIDField(required=False, allow_null=True, default=None)
 
 
 class InvoiceSerializer(serializers.Serializer[Any]):
@@ -299,6 +303,9 @@ def _resolve(values: dict[str, Any]) -> dict[str, Any]:
 
     records = {"item": found(Item, "item"), "account": found(Account, "account")}
     records["tax_code"] = found(TaxCode, "tax_code")
+    for line in lines:
+        line.setdefault("project", None)
+    records["project"] = projects_by_id(x["project"] for x in lines)
     for number, line in enumerate(lines):
         for field, rows in records.items():
             if line[field] and line[field] not in rows:
@@ -374,6 +381,7 @@ def _save(invoice: Invoice, values: dict[str, Any], records: dict[str, Any]) -> 
             tax_code=line["tax_code"],
             tax_overridden=line["tax_overridden"],
             tracking=dict(line["tracking"] or {}),
+            project=line["project"],
         ).save()
     return recalculate(invoice)
 

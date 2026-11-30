@@ -23,6 +23,8 @@ export interface BillLine {
   account: { id: string; code: string; name: string } | null;
   tax_code: { id: string; code: string } | null;
   tracking: Record<string, string>;
+  /** The line's project (J-01-T08); absent from older payloads. */
+  project?: { id: string; code: string; name: string } | null;
   po_line: string | null;
   net: string;
   tax_amount: string;

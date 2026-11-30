@@ -3722,6 +3722,13 @@
       "title": "You can't do this here yet"
     }
   },
+  "projects": {
+    "lines": {
+      "noProjects": "No matching projects",
+      "onHold": "On hold",
+      "project": "Project"
+    }
+  },
   "purchases": {
     "bill": {
       "approve": "Approve",

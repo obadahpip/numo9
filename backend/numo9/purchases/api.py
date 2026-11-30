@@ -50,6 +50,7 @@ from numo9.documents.calculator import AMOUNT, NONE, PERCENT
 from numo9.documents.formatting import format_date
 from numo9.documents.line_units import resolve_units, unit_row
 from numo9.documents.models import TaxMode
+from numo9.projects.lines import project_ref, projects_by_id
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
@@ -158,6 +159,7 @@ def line_row(line: Any) -> dict[str, Any]:
         if line.tax_code is None
         else {"id": str(line.tax_code.public_id), "code": line.tax_code.code},
         "tracking": dict(line.tracking or {}),
+        "project": project_ref(line),
         "po_line": str(line.po_line.public_id)
         if getattr(line, "po_line_id", None) and line.po_line
         else None,
@@ -268,6 +270,8 @@ class BillLineSerializer(serializers.Serializer[Any]):
     po_line = serializers.UUIDField(required=False, allow_null=True, default=None)
     #: The unit the quantity and price are entered in (H-02); empty: the item's purchase unit.
     unit = serializers.UUIDField(required=False, allow_null=True, default=None)
+    #: The line's project (J-01-T08): the grid's optional Project column.
+    project = serializers.UUIDField(required=False, allow_null=True, default=None)
 
 
 class BillSerializer(serializers.Serializer[Any]):
@@ -338,10 +342,13 @@ def _resolve(values: dict[str, Any]) -> dict[str, Any]:
             public_id__in={x.get("item") for x in lines if x.get("item")}, deleted_at__isnull=True
         )
     }
+    projects = projects_by_id(x.get("project") for x in lines)
     for number, line in enumerate(lines):
         line.setdefault("item", None)
+        line.setdefault("project", None)
         for field, found in (
             ("item", items),
+            ("project", projects),
             ("account", accounts),
             ("tax_code", codes),
             ("po_line", po_lines),
@@ -363,6 +370,7 @@ def _resolve(values: dict[str, Any]) -> dict[str, Any]:
             "account": accounts.get(line["account"]),
             "tax_code": codes.get(line["tax_code"]),
             "po_line": po_lines.get(line["po_line"]),
+            "project": projects.get(line["project"]),
         }
         for line in lines
     ]
@@ -439,6 +447,7 @@ def _save(bill: Bill, values: dict[str, Any], records: dict[str, Any]) -> Bill:
             tax_code=line["tax_code"],
             tracking=dict(line["tracking"] or {}),
             po_line=line["po_line"],
+            project=line.get("project"),
         ).save()
     return recalculate(bill)
 

@@ -42,6 +42,8 @@ export interface InvoiceLine {
   tax_code: { id: string; code: string } | null;
   tax_overridden: boolean;
   tracking: Record<string, string>;
+  /** The line's project (J-01-T08); absent from older payloads. */
+  project?: { id: string; code: string; name: string } | null;
   net: string;
   tax_amount: string;
   amount: string;
