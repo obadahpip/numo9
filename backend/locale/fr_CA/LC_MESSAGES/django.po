@@ -4714,7 +4714,7 @@ msgid "tracking"
 msgstr "Banque"
 
 msgid "project"
-msgstr ""
+msgstr "projet"
 
 msgid "unit"
 msgstr "unité"
@@ -7099,10 +7099,8 @@ msgstr "Aucun compte ne porte cet identifiant dans cette organisation."
 msgid "There's no contact with this id in this organisation."
 msgstr "Aucun contact ne porte cet identifiant dans cette organisation."
 
-#, fuzzy
-#| msgid "There's no contact with this id in this organisation."
 msgid "There's no project with this id in this organisation."
-msgstr "Aucun contact ne porte cet identifiant dans cette organisation."
+msgstr "Aucun projet ne porte cet identifiant dans cette organisation."
 
 msgid "One of the documents isn't in this organisation."
 msgstr "Un des documents n'appartient pas à cette organisation."
@@ -7367,7 +7365,7 @@ msgid "require an attachment"
 msgstr ""
 
 msgid "require a project"
-msgstr ""
+msgstr "exiger un projet"
 
 msgid "default tax code"
 msgstr ""
@@ -7934,10 +7932,9 @@ msgstr "Ligne %(line)d : %(account)s exige un contact — choisissez-en un pour 
 msgid "Line %(line)d: %(account)s requires a tracking category — choose one for the line."
 msgstr "Ligne %(line)d : %(account)s exige une catégorie de suivi — choisissez-en une pour la ligne."
 
-#, fuzzy, python-format
-#| msgid "Line %(line)d: %(account)s requires a contact — choose one for the line."
+#, python-format
 msgid "Line %(line)d: %(account)s requires a project — choose one for the line."
-msgstr "Ligne %(line)d : %(account)s exige un contact — choisissez-en un pour la ligne."
+msgstr "Ligne %(line)d : %(account)s exige un projet — choisissez-en un pour la ligne."
 
 #, python-format
 msgid "%(account)s requires an attachment: attach the supporting document to the journal."
@@ -9541,180 +9538,144 @@ msgstr "indicateur de fonctionnalité"
 msgid "feature flags"
 msgstr "indicateurs de fonctionnalité"
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "There's no such project."
-msgstr "bons de commande"
+msgstr "Ce projet n’existe pas."
 
 msgid "That customer doesn't exist."
 msgstr "Ce client n’existe pas."
 
 #, python-format
 msgid "%(project)s is used on transaction lines, so it can't be deleted. Archive it instead: it stays on its lines and reports."
-msgstr ""
+msgstr "%(project)s figure sur des lignes d’opérations : il ne peut pas être supprimé. Archivez-le plutôt : il reste sur ses lignes et dans les rapports."
 
-#, fuzzy
-#| msgid "The end date is before the start date."
 msgid "The end of the range is before its start."
-msgstr "La date de fin est antérieure à la date de début."
+msgstr "La fin de la période est antérieure à son début."
 
-#, fuzzy
-#| msgid "Use sales or purchase."
 msgid "Use revenue or cost."
-msgstr "Utilisez ventes ou achats."
+msgstr "Utilisez revenue ou cost."
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "There's no such page."
-msgstr "bons de commande"
+msgstr "Cette page n’existe pas."
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "There's no such task."
-msgstr "bons de commande"
+msgstr "Cette tâche n’existe pas."
 
 msgid "Projects"
-msgstr ""
+msgstr "Projets"
 
 msgid "On hold"
-msgstr ""
+msgstr "En attente"
 
 msgid "budgeted revenue"
-msgstr ""
+msgstr "revenus prévus"
 
-#, fuzzy
-#| msgid "updated at"
 msgid "budgeted cost"
-msgstr "mis à jour le"
+msgstr "coûts prévus"
 
 msgid "target margin %"
-msgstr ""
+msgstr "marge visée (%)"
 
 msgid "projects"
-msgstr ""
+msgstr "projets"
 
-#, fuzzy
-#| msgid "Use a short code without spaces that starts with a letter, e.g. box or kg (16 characters at most)."
 msgid "Use a short code without spaces that starts with a letter or a digit, e.g. RENO-24 (20 characters at most)."
-msgstr "Utilisez un code court sans espace qui commence par une lettre, par exemple box ou kg (16 caractères au plus)."
+msgstr "Utilisez un code court sans espace qui commence par une lettre ou un chiffre, par exemple RENO-24 (20 caractères au plus)."
 
-#, fuzzy, python-format
-#| msgid "The code %(code)s is already used by the unit %(name)s."
+#, python-format
 msgid "The code %(code)s is already used by the project %(name)s."
-msgstr "Le code %(code)s est déjà utilisé par l’unité %(name)s."
+msgstr "Le code %(code)s est déjà utilisé par le projet %(name)s."
 
-#, fuzzy
-#| msgid "Give the rule a name."
 msgid "Give the project a name."
-msgstr "Donnez un nom à la règle."
+msgstr "Donnez un nom au projet."
 
 msgid "Choose a status: active, on hold, completed or archived."
-msgstr ""
+msgstr "Choisissez un statut : actif, en attente, terminé ou archivé."
 
-#, fuzzy
-#| msgid "Enter an amount (0 or more)."
 msgid "Enter a budget of zero or more."
-msgstr "Saisissez un montant (0 ou plus)."
+msgstr "Saisissez un budget de zéro ou plus."
 
 msgid "Enter a target margin between -100 % and 100 %."
-msgstr ""
+msgstr "Saisissez une marge visée entre -100 % et 100 %."
 
-#, fuzzy, python-format
-#| msgid "This user isn't a member of this organisation. Choose one of its users."
+#, python-format
 msgid "%(name)s isn't a customer. Add the Customer role to the contact, or choose a customer."
-msgstr "Cet utilisateur n’est pas membre de cette organisation. Choisissez l’un de ses utilisateurs."
+msgstr "%(name)s n’est pas un client. Ajoutez le rôle Client au contact ou choisissez un client."
 
 msgid "estimate (hours)"
-msgstr ""
+msgstr "estimation (heures)"
 
 msgid "hourly rate"
-msgstr ""
+msgstr "taux horaire"
 
 msgid "project task"
-msgstr ""
+msgstr "tâche de projet"
 
 msgid "project tasks"
-msgstr ""
+msgstr "tâches de projet"
 
-#, fuzzy
-#| msgid "Give the tag a name."
 msgid "Give the task a name."
-msgstr "Donnez un nom à l’étiquette."
+msgstr "Donnez un nom à la tâche."
 
-#, fuzzy, python-format
-#| msgid "There's already a tag called %(name)s."
+#, python-format
 msgid "The project already has a task called %(name)s."
-msgstr "Il y a déjà une étiquette nommée %(name)s."
+msgstr "Le projet a déjà une tâche nommée %(name)s."
 
-#, fuzzy
-#| msgid "Enter an amount (0 or more)."
 msgid "Enter an estimate of zero hours or more."
-msgstr "Saisissez un montant (0 ou plus)."
+msgstr "Saisissez une estimation de zéro heure ou plus."
 
-#, fuzzy
-#| msgid "Enter an amount (0 or more)."
 msgid "Enter a rate of zero or more."
-msgstr "Saisissez un montant (0 ou plus)."
+msgstr "Saisissez un taux de zéro ou plus."
 
 msgid "See projects, their tasks and their profitability"
-msgstr ""
+msgstr "Voir les projets, leurs tâches et leur rentabilité"
 
 msgid "Add, edit, complete and archive projects and their tasks"
-msgstr ""
+msgstr "Ajouter, modifier, terminer et archiver les projets et leurs tâches"
 
-#, fuzzy
-#| msgid "Profit and loss"
 msgid "Project profit and loss"
-msgstr "État des résultats"
+msgstr "Résultats par projet"
 
 msgid "Revenue, direct costs, time costs and margin of each project for a period."
-msgstr ""
+msgstr "Revenus, coûts directs, coût du temps et marge de chaque projet pour une période."
 
 msgid "project P&L"
-msgstr ""
+msgstr "résultats du projet"
 
-#, fuzzy
-#| msgid "On posting"
 msgid "job costing"
-msgstr "À la comptabilisation"
+msgstr "coût de revient par projet"
 
 msgid "project profitability"
-msgstr ""
+msgstr "rentabilité des projets"
 
 msgid "Direct costs"
-msgstr ""
+msgstr "Coûts directs"
 
-#, fuzzy
-#| msgid "last seen"
 msgid "Time at cost"
-msgstr "vu pour la dernière fois"
+msgstr "Temps au coût"
 
 msgid "Margin"
-msgstr ""
+msgstr "Marge"
 
 msgid "Margin %"
-msgstr ""
+msgstr "Marge (%)"
 
 msgid "Total"
 msgstr "Total"
 
-#, fuzzy, python-format
-#| msgid "Line %(line)d: %(message)s"
+#, python-format
 msgid "Line %(line)d: "
-msgstr "Ligne %(line)d : %(message)s"
+msgstr "Ligne %(line)d : "
 
 #, python-format
 msgid "%(project)s is archived, so it doesn't take anything new. Restore it (status: Active) first, or choose another project."
-msgstr ""
+msgstr "%(project)s est archivé : il ne reçoit plus rien. Rétablissez-le (statut : Actif) d’abord, ou choisissez un autre projet."
 
 #, python-format
 msgid "%(project)s is completed, so it doesn't take new costs or time. Reopen the project (status: Active) to record this, or choose another project."
-msgstr ""
+msgstr "%(project)s est terminé : il ne reçoit plus de coûts ni de temps. Rouvrez le projet (statut : Actif) pour l’enregistrer, ou choisissez un autre projet."
 
-#, fuzzy
-#| msgid "That person isn't in this organisation."
 msgid "A line's project isn't in this organisation."
-msgstr "Cette personne ne fait pas partie de cette organisation."
+msgstr "Le projet d’une ligne n’appartient pas à cette organisation."
 
 #, fuzzy
 #| msgid "Created"

@@ -126,6 +126,7 @@ nav:
       - "Items and price lists": user-guide/items-and-price-lists.md
       - "Units of measure": user-guide/units-of-measure.md
       - "Currencies and exchange rates": user-guide/currencies-and-exchange-rates.md
+      - "Projects and project profitability": user-guide/projects.md
       - "Expense claims": user-guide/expense-claims.md
       - "Changing your GST/HST filing frequency": user-guide/changing-filing-frequency.md
       - "Stopping and restarting GST/HST or QST filing": user-guide/stopping-and-restarting-filing.md
