@@ -32,6 +32,11 @@ class ItemsConfig(AppConfig):
         # Items and categories in the global search (H-01-T14).
         register_search()
 
+        from numo9.workspace.saved_views import register_list
+
+        # Saved views of the items list (H-01-T16).
+        register_list("inventory.items", _("Items"))
+
         from numo9.audit.query import register_scope
 
         # The items catalog's history in the audit viewer: ``?scope=items`` (H-01-T15).

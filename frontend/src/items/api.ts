@@ -1,0 +1,322 @@
+/**
+ * Client for the items catalog API (H-01-T10…T13), under `/api/v1/o/<org>/inventory/…` and
+ * `/api/v1/o/<org>/contacts/<id>/prices`. Every call resolves (never throws on an HTTP error).
+ */
+import { apiRequest, type ApiResult } from "@/auth/client";
+
+export type ItemType = "tracked" | "untracked" | "service";
+export type ItemStatus = "active" | "archived";
+
+export const ITEM_TYPES: readonly ItemType[] = ["tracked", "untracked", "service"];
+
+export interface Ref {
+  id: string;
+  code?: string;
+  name: string;
+}
+
+export interface ItemCategoryRef {
+  id: string;
+  name: string;
+  depth: number;
+}
+
+/** A row of the items list (`summary` in numo9/items/api.py). */
+export interface ItemRow {
+  id: string;
+  code: string;
+  name: string;
+  type: ItemType;
+  sku: string | null;
+  barcode: string | null;
+  category: ItemCategoryRef | null;
+  sales_price: string | null;
+  purchase_price: string | null;
+  is_sold: boolean;
+  is_purchased: boolean;
+  status: ItemStatus;
+  archived: boolean;
+  /** Stock badge: null until locations & stock on hand (H-03). */
+  on_hand: string | null;
+  /** Base margin in % (1 dp), null when the price or the cost is missing. */
+  margin_pct: string | null;
+  image: string | null;
+  thumbnail: string | null;
+  updated_at: string;
+}
+
+export interface ItemAccountRef {
+  id: string;
+  code: string;
+  name: string;
+}
+
+export interface ItemTaxCodeRef {
+  id: string;
+  code: string;
+  name: string;
+  effective_to: string | null;
+}
+
+export interface Item extends ItemRow {
+  description: string;
+  sales_account: ItemAccountRef | null;
+  purchase_account: ItemAccountRef | null;
+  inventory_account: ItemAccountRef | null;
+  cogs_account: ItemAccountRef | null;
+  sales_tax_code: ItemTaxCodeRef | null;
+  purchase_tax_code: ItemTaxCodeRef | null;
+  sales_tax_key: string;
+  purchase_tax_key: string;
+  custom_fields: Record<string, unknown>;
+  image_urls: Record<string, string> | null;
+  archived_at: string | null;
+  created_at: string;
+  category_path: { id: string; name: string }[];
+}
+
+export interface ItemListPage {
+  results: ItemRow[];
+  count: number;
+  next_offset: number | null;
+  type_counts: Record<ItemType, number>;
+  inventory_included: boolean;
+}
+
+export interface ItemListQuery {
+  q?: string;
+  types?: readonly ItemType[];
+  category?: string | null;
+  status?: "active" | "archived" | "all";
+  sold?: boolean;
+  purchased?: boolean;
+  ordering?: string;
+  limit?: number;
+  offset?: number;
+}
+
+/** What an item can be saved with (`ItemWriteSerializer`). */
+export interface ItemInput {
+  code?: string;
+  name?: string;
+  description?: string;
+  type?: ItemType;
+  sku?: string | null;
+  barcode?: string | null;
+  category?: string | null;
+  sales_price?: string | null;
+  purchase_price?: string | null;
+  sales_account?: string | null;
+  purchase_account?: string | null;
+  inventory_account?: string | null;
+  cogs_account?: string | null;
+  sales_tax_code?: string | null;
+  purchase_tax_code?: string | null;
+  is_sold?: boolean;
+  is_purchased?: boolean;
+  custom_fields?: Record<string, unknown>;
+  image?: string | null;
+  /** Confirm the account preview: create the proposed inventory / COGS accounts. */
+  provision_accounts?: boolean;
+}
+
+/** An inventory or COGS account a tracked item uses or would create (H-01-T08). */
+export interface AccountProposal {
+  role: "inventory" | "cogs";
+  action: "existing" | "create";
+  code: string;
+  name: string;
+  gifi: string;
+  /** The existing account's public id (hex), null when it would be created. */
+  account: string | null;
+}
+
+export interface AccountPreview {
+  accounts: AccountProposal[];
+  needs_confirmation: boolean;
+}
+
+/** Refusal shapes: field errors, the account preview (400) and the type lock (409). */
+export interface ItemRefusal {
+  code?: string;
+  detail?: string;
+  field?: string;
+  accounts?: AccountProposal[];
+  [field: string]: unknown;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  full_name: string;
+  depth: number;
+  sort: number;
+  parent: string | null;
+  item_count: number | null;
+}
+
+export interface PriceList {
+  id: string;
+  name: string;
+  currency: string;
+  tax_inclusive: boolean;
+  is_default: boolean;
+  item_count: number | null;
+  customer_count: number | null;
+}
+
+export interface PriceEntry {
+  id: string;
+  item: { id: string; code: string; name: string };
+  price: string;
+  min_qty: string;
+  valid_from: string | null;
+  valid_to: string | null;
+  currency?: string;
+}
+
+export interface PriceEntryInput {
+  item?: string;
+  price?: string;
+  min_qty?: string;
+  valid_from?: string | null;
+  valid_to?: string | null;
+}
+
+/** One row of a bulk price change (preview or applied, H-01-T19). */
+export interface BulkPriceRow {
+  id: string;
+  item: { id: string; code: string; name: string };
+  min_qty: string;
+  old_price: string;
+  new_price: string;
+}
+
+export interface BulkPriceResult {
+  applied: boolean;
+  percent: string;
+  results: BulkPriceRow[];
+  count: number;
+}
+
+/** The price of an item on a line, with its source and the line defaults (H-01-T12). */
+export interface ResolvedLine {
+  item: {
+    id: string;
+    code: string;
+    name: string;
+    type: ItemType;
+    is_tracked: boolean;
+    is_service: boolean;
+  };
+  description: string;
+  account: ItemAccountRef | null;
+  tax_code: ItemTaxCodeRef | null;
+  tax_key: string;
+  price: {
+    price: string | null;
+    currency: string;
+    source: string;
+    label: string;
+    tax_inclusive: boolean;
+  };
+}
+
+const enc = encodeURIComponent;
+const inv = (org: string) => `/api/v1/o/${enc(org)}/inventory`;
+
+export function itemListUrl(org: string, query: ItemListQuery = {}): string {
+  const params = new URLSearchParams();
+  if (query.q?.trim()) params.set("q", query.q.trim());
+  if (query.types?.length) params.set("type", query.types.join(","));
+  if (query.category) params.set("category", query.category);
+  if (query.status && query.status !== "active") params.set("status", query.status);
+  if (query.sold !== undefined) params.set("sold", String(query.sold));
+  if (query.purchased !== undefined) params.set("purchased", String(query.purchased));
+  if (query.ordering && query.ordering !== "code") params.set("ordering", query.ordering);
+  if (query.limit) params.set("limit", String(query.limit));
+  if (query.offset) params.set("offset", String(query.offset));
+  const text = params.toString();
+  return `${inv(org)}/items${text ? `?${text}` : ""}`;
+}
+
+export function itemUrl(org: string, id: string): string {
+  return `/o/${org}/inventory/items/${id}`;
+}
+
+export const itemsApi = {
+  list: (org: string, query: ItemListQuery = {}): Promise<ApiResult<ItemListPage>> =>
+    apiRequest(itemListUrl(org, query)),
+  get: (org: string, id: string): Promise<ApiResult<Item>> =>
+    apiRequest(`${inv(org)}/items/${enc(id)}`),
+  create: (org: string, body: ItemInput): Promise<ApiResult<Item & ItemRefusal>> =>
+    apiRequest(`${inv(org)}/items`, { method: "POST", body }),
+  update: (org: string, id: string, body: ItemInput): Promise<ApiResult<Item & ItemRefusal>> =>
+    apiRequest(`${inv(org)}/items/${enc(id)}`, { method: "PATCH", body }),
+  archive: (org: string, id: string): Promise<ApiResult<Item>> =>
+    apiRequest(`${inv(org)}/items/${enc(id)}/archive`, { method: "POST" }),
+  restore: (org: string, id: string): Promise<ApiResult<Item>> =>
+    apiRequest(`${inv(org)}/items/${enc(id)}/restore`, { method: "POST" }),
+  accountPreview: (org: string): Promise<ApiResult<AccountPreview>> =>
+    apiRequest(`${inv(org)}/items/account-preview`),
+  categories: (org: string): Promise<ApiResult<{ results: Category[] }>> =>
+    apiRequest(`${inv(org)}/categories`),
+  resolve: (
+    org: string,
+    query: {
+      item: string;
+      side: "sales" | "purchase";
+      contact?: string | null;
+      date?: string;
+      qty?: string;
+      currency?: string;
+    },
+  ): Promise<ApiResult<ResolvedLine>> => {
+    const params = new URLSearchParams({ item: query.item, side: query.side });
+    if (query.contact) params.set("contact", query.contact);
+    if (query.date) params.set("date", query.date);
+    if (query.qty) params.set("qty", query.qty);
+    if (query.currency) params.set("currency", query.currency);
+    return apiRequest(`${inv(org)}/prices/resolve?${params.toString()}`);
+  },
+};
+
+export const priceListsApi = {
+  list: (org: string): Promise<ApiResult<{ results: PriceList[] }>> =>
+    apiRequest(`${inv(org)}/price-lists`),
+  create: (org: string, body: Partial<PriceList>): Promise<ApiResult<PriceList>> =>
+    apiRequest(`${inv(org)}/price-lists`, { method: "POST", body }),
+  update: (org: string, id: string, body: Partial<PriceList>): Promise<ApiResult<PriceList>> =>
+    apiRequest(`${inv(org)}/price-lists/${enc(id)}`, { method: "PATCH", body }),
+  entries: (org: string, id: string): Promise<ApiResult<{ results: PriceEntry[] }>> =>
+    apiRequest(`${inv(org)}/price-lists/${enc(id)}/items`),
+  addEntry: (org: string, id: string, body: PriceEntryInput): Promise<ApiResult<PriceEntry>> =>
+    apiRequest(`${inv(org)}/price-lists/${enc(id)}/items`, { method: "POST", body }),
+  updateEntry: (
+    org: string,
+    id: string,
+    entry: string,
+    body: PriceEntryInput,
+  ): Promise<ApiResult<PriceEntry>> =>
+    apiRequest(`${inv(org)}/price-lists/${enc(id)}/items/${enc(entry)}`, {
+      method: "PATCH",
+      body,
+    }),
+  removeEntry: (org: string, id: string, entry: string): Promise<ApiResult<unknown>> =>
+    apiRequest(`${inv(org)}/price-lists/${enc(id)}/items/${enc(entry)}`, { method: "DELETE" }),
+  bulkChange: (
+    org: string,
+    id: string,
+    body: { percent: string; apply: boolean; items?: string[] },
+  ): Promise<ApiResult<BulkPriceResult>> =>
+    apiRequest(`${inv(org)}/price-lists/${enc(id)}/bulk-change`, { method: "POST", body }),
+  assign: (
+    org: string,
+    contact: string,
+    priceList: string | null,
+  ): Promise<ApiResult<{ price_list: PriceList | null }>> =>
+    apiRequest(`/api/v1/o/${enc(org)}/contacts/${enc(contact)}/price-list`, {
+      method: "PUT",
+      body: { price_list: priceList },
+    }),
+};
