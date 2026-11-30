@@ -16,6 +16,7 @@ export {
   type PickerContact,
 } from "./ContactPicker";
 export { CurrencyInput, type CurrencyInputProps } from "./CurrencyInput";
+export { ItemPicker, type ItemPickerProps, type PickerItem } from "./ItemPicker";
 export {
   Calendar,
   DatePicker,

@@ -2783,6 +2783,14 @@
           "untrackedHelp": "Goods you buy or sell without counting them, such as supplies."
         }
       },
+      "lines": {
+        "noItems": "No matching items",
+        "priceSource": "Price: {source}",
+        "stockHint": "Tracked stock: quantities move stock once approved",
+        "typeService": "Service",
+        "typeTracked": "Tracked",
+        "typeUntracked": "Goods"
+      },
       "list": {
         "addItem": "Add item",
         "allCategories": "All categories",

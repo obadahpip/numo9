@@ -13,6 +13,8 @@ export type TaxMode = "exclusive" | "inclusive" | "no_tax";
 export interface BillLine {
   id: string;
   position: number;
+  /** The catalog item picked on the line (H-01-T20). */
+  item?: { id: string; code: string; name: string } | null;
   description: string;
   quantity: string;
   unit_price: string;

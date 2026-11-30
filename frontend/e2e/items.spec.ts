@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { expectAccessible, mockCsrf } from "./auth-helpers";
+import { REVENUE, mockInvoiceEditor } from "./invoices-fixtures";
 
 /**
  * H-01 items screens on a mocked API: the items list (T16 — badges, category tree, type chips,
@@ -245,4 +246,59 @@ test("price lists: a bulk +5 % change previews old and new prices", async ({ pag
   await page.getByRole("button", { name: "Apply to 1 price" }).click();
   await expect.poll(() => applied).toEqual([false, true]);
   await expectAccessible(page);
+});
+
+test("invoice line: picking an item fills description, account and price (T20)", async ({
+  page,
+}) => {
+  const state = await mockInvoiceEditor(page);
+  await page.route("**/api/v1/o/acme/inventory/items?*", (r) =>
+    r.fulfill({
+      json: {
+        results: [row({ is_sold: true }), service],
+        count: 2,
+        next_offset: null,
+        type_counts: { tracked: 1, untracked: 0, service: 1 },
+        inventory_included: true,
+      },
+    }),
+  );
+  await page.route("**/api/v1/o/acme/inventory/prices/resolve?*", (r) =>
+    r.fulfill({
+      json: {
+        item: {
+          id: CHAIR,
+          code: "CH-100",
+          name: "Oak dining chair",
+          type: "tracked",
+          is_tracked: true,
+          is_service: false,
+        },
+        description: "Oak dining chair",
+        account: { id: REVENUE, code: "4000", name: "Sales" },
+        tax_code: null,
+        tax_key: "",
+        price: {
+          price: "135.0000",
+          currency: "CAD",
+          source: "price_list",
+          label: "Wholesale price list",
+          tax_inclusive: false,
+        },
+      },
+    }),
+  );
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`/o/${ORG}/sales/invoices/new`);
+  const picker = page.getByRole("combobox", { name: "Item, line 1" });
+  await picker.fill("CH-100");
+  await page.getByRole("option", { name: /CH-100 Oak dining chair/ }).click();
+  await expect(page.getByRole("textbox", { name: "Description, line 1" })).toHaveValue(
+    "Oak dining chair",
+  );
+  await expect(page.getByRole("textbox", { name: "Unit price, line 1" })).toHaveValue("135.00");
+  await expect(page.getByText("Price: Wholesale price list")).toBeVisible();
+  await page.getByRole("button", { name: "Save draft" }).click();
+  await expect.poll(() => state.posts.length).toBeGreaterThan(0);
+  expect(state.posts[0]?.body).toMatchObject({ lines: [{ item: CHAIR, account: REVENUE }] });
 });
