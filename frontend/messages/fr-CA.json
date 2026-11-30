@@ -3030,6 +3030,7 @@
       "chooseUnit": "Choose a unit",
       "code": "Code",
       "codeHint": "Short, no spaces, starts with a letter (e.g. plt). Codes are never translated.",
+      "conversionNote": "1 {from} = {factor} {to}",
       "conversions": "Conversions",
       "conversionsTitle": "Conversions for this item",
       "custom": "Custom",

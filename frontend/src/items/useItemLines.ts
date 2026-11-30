@@ -94,6 +94,8 @@ export function useItemLines({
                 : {
                     ...line,
                     item: item.id,
+                    // H-02-T13: the new item's sales / purchase unit applies (useLineUnits).
+                    unit: line.item === item.id ? line.unit : null,
                     description: answer.description || line.description,
                     account: answer.account?.id ?? line.account,
                     unitPrice: price !== null ? Number(price).toFixed(2) : line.unitPrice,

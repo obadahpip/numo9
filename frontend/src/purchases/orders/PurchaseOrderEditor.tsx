@@ -36,6 +36,8 @@ import { TaxNotices } from "@/documents/TaxNotices";
 import { useDocumentCalculation, type MirrorTaxCode } from "@/documents/useDocumentCalculation";
 import { useTaxDefaults } from "@/documents/useTaxDefaults";
 import { useFormatMessage } from "@/i18n";
+import { useItemLines } from "@/items/useItemLines";
+import { useLineUnits } from "@/items/useLineUnits";
 import { taxApi, type TaxCode } from "@/tax/api";
 
 import { billUrl } from "../BillEditor";
@@ -84,6 +86,8 @@ export function gridLine(line: PurchaseOrderLine): DocumentGridLine {
           : "",
     account: line.account?.id ?? null,
     taxCode: line.tax_code?.id ?? null,
+    item: line.item?.id ?? "",
+    unit: line.unit?.id ?? null,
   };
 }
 
@@ -102,6 +106,9 @@ export function orderLines(lines: readonly DocumentGridLine[], known: ReadonlySe
         discount_value: discount.value,
         account: line.account,
         tax_code: line.taxCode,
+        // H-02-T13: the catalog item and the unit ordered in.
+        item: line.item || null,
+        unit: line.unit ?? null,
       };
     });
 }
@@ -207,6 +214,15 @@ export function PurchaseOrderEditor({ org, id, navigate }: Readonly<PurchaseOrde
   }, [org, id, fill]);
 
   const known = useMemo(() => new Set(order?.lines.map((line) => line.id) ?? []), [order]);
+  // H-02-T13: items on the lines (as on bills) and their units — picker and "2 box" typing.
+  const itemLines = useItemLines({
+    org,
+    side: "purchase",
+    contact: supplier || null,
+    date,
+    setLines,
+  });
+  const lineUnits = useLineUnits({ org, side: "purchase", lines, setLines });
   const pickerAccounts = useMemo(() => accounts.map(pickerAccount), [accounts]);
   const pickerCodes = useMemo(() => codes.map(pickerTaxCode), [codes]);
   const accountDefaults = useMemo(
@@ -495,9 +511,20 @@ export function PurchaseOrderEditor({ org, id, navigate }: Readonly<PurchaseOrde
         taxAuto={taxDefaults.taxAuto}
         taxOverridden={taxDefaults.taxOverridden}
         onResetTax={taxDefaults.reset}
-        labels={linesLabels}
+        labels={{
+          ...linesLabels,
+          ...lineUnits.labels,
+          noItems: itemLines.noItems,
+          itemTypes: itemLines.itemTypes,
+        }}
         locale={locale}
         readOnly={!editable}
+        items={itemLines.items}
+        onItemPick={itemLines.onItemPick}
+        itemHints={itemLines.itemHints}
+        defaultHiddenColumns={itemLines.items.length ? ["discount"] : ["item", "discount"]}
+        units={lineUnits.units}
+        lineUnits={lineUnits.lineUnits}
       />
 
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">

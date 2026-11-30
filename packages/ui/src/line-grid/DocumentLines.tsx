@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import type { AppLocale } from "../format/locale";
 import { parseMoney } from "../format/parse";
@@ -18,6 +18,8 @@ import {
   type TaxCodeType,
 } from "../pickers/TaxCodePicker";
 import { ItemPicker, type PickerItem } from "../pickers/ItemPicker";
+import { parseQuantity, unitLookup, type PickerUnit } from "../units/quantity";
+import { UnitPicker } from "../units/UnitPicker";
 import { useOptionalToast } from "../primitives/Toast";
 import { Tooltip } from "../primitives/Tooltip";
 import {
@@ -39,6 +41,19 @@ export interface DocumentGridLine extends DocumentLine {
   discount: string;
   account: string | null;
   taxCode: string | null;
+  /** The unit the quantity and price are entered in (H-02): a unit id; empty: the default. */
+  unit?: string | null;
+}
+
+/**
+ * Units of a line (H-02-T13), per line id, worked out by the document from the line's item:
+ * a note per unit id ("1 box = 12 ea", "base unit"), the units without a path to the item's
+ * base unit, and the base quantity to show ("24 ea").
+ */
+export interface DocumentLineUnits {
+  notes?: Readonly<Record<string, string>>;
+  unavailable?: readonly string[];
+  baseQty?: string;
 }
 
 /** The server's (or the mirror's) figures for a line: shown in Tax amount and Amount. */
@@ -80,6 +95,14 @@ export interface DocumentLinesLabels extends LineGridLabels {
   noItems?: string;
   /** Item picker type badges (H-01-T20). */
   itemTypes?: Record<PickerItem["type"], string>;
+  /** Unit column (H-02-T13). */
+  unit?: string;
+  /** Base quantity column (H-02-T13). */
+  baseQty?: string;
+  /** Unit picker note of a unit without a path to the item's base unit. */
+  noConversion?: string;
+  /** A unit typed in the quantity that isn't in the catalogue: (unit) → message. */
+  unknownUnit?: (unit: string) => string;
 }
 
 export interface DocumentLinesProps {
@@ -136,10 +159,26 @@ export interface DocumentLinesProps {
   onItemPick?: (lineId: string, item: PickerItem | null) => void;
   /** A short note under a line's item, per line id (tracked stock: "Stock moves on approval"). */
   itemHints?: Readonly<Record<string, string>>;
+  /**
+   * Units of measure (H-02-T13): a Unit column after Qty (a picker of these units) and a Base
+   * qty column; the quantity cell also reads "2 box" / "2bx" — on leaving the cell (Tab, Enter,
+   * a click elsewhere), a recognised unit moves into the Unit column and the number stays; an unknown unit
+   * keeps the text and flags the cell.
+   */
+  units?: readonly PickerUnit[];
+  /** Per line id: conversions, units without a path and the base quantity. */
+  lineUnits?: Readonly<Record<string, DocumentLineUnits>>;
 }
 
 /** Bank mode: the typed amount is the line; item, quantity, discount and the computed amount go. */
-const BANK_DROPPED: ReadonlySet<string> = new Set(["item", "quantity", "discount", "amount"]);
+const BANK_DROPPED: ReadonlySet<string> = new Set([
+  "item",
+  "quantity",
+  "unit",
+  "baseQty",
+  "discount",
+  "amount",
+]);
 
 let counter = 0;
 export function newDocumentLine(): DocumentGridLine {
@@ -340,9 +379,88 @@ export function DocumentLines({
   items,
   onItemPick,
   itemHints = {},
+  units,
+  lineUnits = {},
 }: DocumentLinesProps) {
   const toast = useOptionalToast();
   const [invalid, setInvalid] = useState<Record<string, string[]>>({});
+  const lookup = useMemo(() => (units ? unitLookup(units) : null), [units]);
+  const [unknown, setUnknown] = useState<Record<string, string>>({});
+
+  /** Read "2 box" in a line's quantity: the unit moves to the Unit column (H-02-T13). */
+  const commitQuantity = (lineId: string, text: string) => {
+    if (!lookup || readOnly) return;
+    const parsed = parseQuantity(text, lookup);
+    const flag = (bad: boolean, typed = "") => {
+      setInvalid((flags) => {
+        const others = (flags[lineId] ?? []).filter((c) => c !== "quantity");
+        const next = { ...flags, [lineId]: bad ? [...others, "quantity"] : others };
+        if (!next[lineId]?.length) delete next[lineId];
+        return next;
+      });
+      setUnknown((all) => {
+        const rest = { ...all };
+        if (bad && typed) rest[lineId] = typed;
+        else delete rest[lineId];
+        return rest;
+      });
+    };
+    if (!parsed.ok) {
+      flag(text.trim() !== "", parsed.error === "unknown_unit" ? parsed.typed : "");
+      return;
+    }
+    flag(false);
+    if (!parsed.unit && parsed.quantity === text.trim()) return;
+    onChange(
+      lines.map((line) =>
+        line.id !== lineId
+          ? line
+          : {
+              ...line,
+              quantity: parsed.quantity,
+              ...(parsed.unit ? { unit: parsed.unit.id } : {}),
+            },
+      ),
+    );
+  };
+
+  const unitColumns: LineColumn[] = units
+    ? [
+        {
+          id: "unit",
+          header: labels.unit ?? "",
+          kind: "custom",
+          width: 112,
+          render: ({ id, label, value, onChange: set, onKeyDown, line, invalid: bad }) => {
+            const info = lineUnits[line.id];
+            return (
+              <UnitPicker
+                id={id}
+                aria-label={label}
+                aria-invalid={bad || undefined}
+                units={units}
+                value={(value as string | null | undefined) || null}
+                onChange={(unitId) => set(unitId)}
+                notes={info?.notes}
+                unavailable={info?.unavailable ? new Set(info.unavailable) : undefined}
+                unavailableLabel={labels.noConversion}
+                disabled={readOnly}
+                onKeyDown={onKeyDown}
+              />
+            );
+          },
+        },
+        {
+          id: "baseQty",
+          header: labels.baseQty ?? "",
+          kind: "text",
+          width: 96,
+          readOnly: true,
+          optional: true,
+        },
+      ]
+    : [];
+
   const columns: LineColumn[] = [
     items
       ? {
@@ -386,21 +504,35 @@ export function DocumentLines({
       header: labels.quantity,
       kind: "custom",
       width: 88,
-      render: ({ id, label, value, onChange: set, onKeyDown, invalid: bad }) => (
-        <input
-          id={id}
-          aria-label={label}
-          aria-invalid={bad || undefined}
-          inputMode="decimal"
-          autoComplete="off"
-          value={(value as string | undefined) ?? ""}
-          readOnly={readOnly}
-          onChange={(event) => set(event.target.value)}
-          onKeyDown={onKeyDown}
-          className="min-h-10 w-full rounded-sm border border-transparent bg-transparent px-2 text-end text-sm text-fg tabular-nums hover:border-border focus:border-border-strong focus:bg-surface"
-        />
-      ),
+      render: ({ id, label, value, onChange: set, onKeyDown, line, invalid: bad }) => {
+        const typed = unknown[line.id];
+        const message = typed && labels.unknownUnit ? labels.unknownUnit(typed) : "";
+        return (
+          <div className="flex flex-col">
+            <input
+              id={id}
+              aria-label={label}
+              aria-invalid={bad || undefined}
+              aria-description={message || undefined}
+              inputMode={units ? "text" : "decimal"}
+              autoComplete="off"
+              value={(value as string | undefined) ?? ""}
+              readOnly={readOnly}
+              onChange={(event) => set(event.target.value)}
+              onBlur={(event) => commitQuantity(line.id, event.target.value)}
+              onKeyDown={onKeyDown}
+              className="min-h-10 w-full rounded-sm border border-transparent bg-transparent px-2 text-end text-sm text-fg tabular-nums hover:border-border focus:border-border-strong focus:bg-surface aria-invalid:border-border-danger"
+            />
+            {message ? (
+              <span className="px-2 text-[11px] text-fg-danger" data-unit-unknown="">
+                {message}
+              </span>
+            ) : null}
+          </div>
+        );
+      },
     },
+    ...unitColumns,
     { id: "unitPrice", header: labels.unitPrice, kind: "money", width: 120 },
     {
       id: "discount",
@@ -541,11 +673,12 @@ export function DocumentLines({
     ...line,
     taxAmount: amounts[line.id]?.tax ?? null,
     amount: amounts[line.id]?.amount ?? null,
+    ...(units ? { baseQty: lineUnits[line.id]?.baseQty ?? "" } : {}),
   }));
 
   const strip = (next: DocumentLine[]): DocumentGridLine[] =>
     next.map((line) => {
-      const { taxAmount: _tax, amount: _amount, ...rest } = line;
+      const { taxAmount: _tax, amount: _amount, baseQty: _base, ...rest } = line;
       return rest as DocumentGridLine;
     });
 

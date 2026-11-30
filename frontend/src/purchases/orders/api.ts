@@ -47,6 +47,14 @@ export interface PurchaseOrderLine {
   net: string;
   tax_amount: string;
   amount: string;
+  /** The catalog item (H-02-T13; the PO API takes it since H-02-T08). */
+  item?: { id: string; code: string; name: string } | null;
+  /** Units of measure (H-02-T08): the unit entered, the base quantity and unit. */
+  unit?: { id: string; code: string; name: string } | null;
+  base_qty?: string | null;
+  base_unit?: { id: string; code: string; name: string } | null;
+  base_unit_price?: string | null;
+  unit_warning?: string | null;
 }
 
 export interface PurchaseOrderRow {
@@ -107,6 +115,8 @@ export interface PurchaseOrderLineInput {
   discount_value: string;
   account: string | null;
   tax_code: string | null;
+  item?: string | null;
+  unit?: string | null;
 }
 
 export interface PurchaseOrderInput {

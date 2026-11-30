@@ -8,6 +8,7 @@ export {
   type DocumentGridLine,
   type PastedLines,
   type DocumentLineAmounts,
+  type DocumentLineUnits,
   type DocumentLinesLabels,
   type DocumentLinesProps,
 } from "./DocumentLines";

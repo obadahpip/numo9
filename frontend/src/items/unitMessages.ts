@@ -312,6 +312,11 @@ export const um = defineMessages({
     defaultMessage: "no conversion",
     description: "Unit picker note on a unit without a path",
   },
+  conversionNote: {
+    id: "inventory.unit.conversionNote",
+    defaultMessage: "1 {from} = {factor} {to}",
+    description: "Unit picker note: the unit's conversion to the item's base unit (codes)",
+  },
   pricePerUnit: {
     id: "inventory.unit.pricePerUnit",
     defaultMessage: "Price per {unit}",
