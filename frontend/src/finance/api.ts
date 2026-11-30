@@ -262,4 +262,10 @@ export const loansApi = {
     apiRequest(`${base(org)}/${enc(id)}/activate`, { method: "POST", body }),
   opening: (org: string, id: string, body: OpeningInput): Promise<ApiResult<Loan & LoanRefusal>> =>
     apiRequest(`${base(org)}/${enc(id)}/opening-balance`, { method: "POST", body }),
+  addEvent: (
+    org: string,
+    id: string,
+    body: Record<string, string | null>,
+  ): Promise<ApiResult<{ results: unknown[] } & LoanRefusal>> =>
+    apiRequest(`${base(org)}/${enc(id)}/events`, { method: "POST", body }),
 };

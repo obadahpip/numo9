@@ -128,3 +128,128 @@ test("loans list: locked panel without the Finance product (never a redirect)", 
   await expect(page.getByText(/Finance/).first()).toBeVisible();
   await expectAccessible(page);
 });
+
+const detail = {
+  ...row({ status: "draft", balance: "0.00" }),
+  compounding: "monthly",
+  amortisation_months: null,
+  payment_type: "blended",
+  payment_amount: null,
+  balloon_amount: null,
+  disbursement_date: null,
+  first_payment_date: "2026-12-01",
+  roll_to_business_day: false,
+  rate_change_basis: "next_period",
+  security_note: "",
+  daily_balance_basis: false,
+  loan_account: { id: "a-2701", code: "2701", name: "Vehicle loan — RBC Royal Bank" },
+  interest_account: { id: "a-6050", code: "6050", name: "Interest expense" },
+  accrued_interest_account: null,
+  bank_account: { id: "a-1010", code: "1010", name: "Chequing account" },
+  terms_locked: false,
+  allowed_statuses: ["active"],
+  disbursement: { entry: null, linked: false, account: null },
+  opening: {
+    balance: null,
+    as_of: null,
+    next_payment_date: null,
+    remaining_payments: null,
+    source: "",
+    entry: null,
+  },
+  fees: [],
+  financed_asset: null,
+  assets_available: false,
+  documents_count: 0,
+};
+
+const preview = {
+  needs_confirmation: true,
+  accounts: [
+    {
+      role: "loan",
+      action: "create",
+      code: "2701",
+      name: "Vehicle loan — RBC Royal Bank",
+      gifi: "3140",
+      subtype: "non_current_liability",
+      parent_code: "2700",
+      account: null,
+    },
+    {
+      role: "interest",
+      action: "existing",
+      code: "6050",
+      name: "Interest expense",
+      gifi: "8710",
+      subtype: "operating_expense",
+      parent_code: "",
+      account: "a-6050",
+    },
+  ],
+};
+
+test("loan editor: register a car loan (F4 steps 1–4)", async ({ page }) => {
+  await mockLoans(page);
+  await page.route("**/api/v1/o/acme/contacts?*", (r) =>
+    r.fulfill({
+      json: {
+        results: [{ id: RBC, display_name: "RBC Royal Bank", legal_name: "", email: "" }],
+        count: 1,
+        next_offset: null,
+      },
+    }),
+  );
+  await page.route("**/api/v1/o/acme/accounts?*", (r) =>
+    r.fulfill({
+      json: {
+        results: [{ id: "a-1010", code: "1010", name: "Chequing account", is_bank: true }],
+        count: 1,
+      },
+    }),
+  );
+  await page.route("**/api/v1/o/acme/finance/loans/account-preview", (r) =>
+    r.fulfill({ json: preview }),
+  );
+  let sent: Record<string, unknown> = {};
+  await page.route("**/api/v1/o/acme/finance/loans", async (r) => {
+    if (r.request().method() !== "POST") return r.fallback();
+    sent = r.request().postDataJSON() as Record<string, unknown>;
+    return r.fulfill({ status: 201, json: detail });
+  });
+  await page.route(`**/api/v1/o/acme/finance/loans/${CAR}`, (r) => r.fulfill({ json: detail }));
+
+  // 1. Finance → Loans → "Add loan".
+  await page.goto(`/o/${ORG}/finance/loans`);
+  await page.getByRole("link", { name: "Add loan" }).first().click();
+  await expect(page).toHaveURL(new RegExp(`/o/${ORG}/finance/loans/new$`));
+  // 2. Type, lender, amount, rate, term, monthly, first payment.
+  await page.getByRole("radio", { name: /Vehicle loan/ }).check();
+  await page.getByLabel("Lender").click();
+  await page.getByRole("option", { name: /RBC Royal Bank/ }).click();
+  await page.getByLabel("Amount", { exact: true }).fill("35000");
+  await page.getByLabel("Annual rate").fill("6.99%");
+  await page.getByLabel("Term (months)").fill("60");
+  await page.getByLabel("Payments").selectOption("monthly");
+  await page.getByLabel("First payment").fill("2026-12-01");
+  // 3. Schedule card (the payment, total interest and payoff date come with FN-02's preview).
+  await expect(page.getByText("60 payments · Monthly")).toBeVisible();
+  // 4. Accounts: the loan's own liability sub-account and the interest expense; the bank.
+  await expect(page.getByText("2701 Vehicle loan — RBC Royal Bank")).toBeVisible();
+  await expect(page.getByText("6050 Interest expense")).toBeVisible();
+  await page.getByLabel("Paid from").selectOption("a-1010");
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "Save loan" }).click();
+  await expect.poll(() => sent.provision_accounts).toBe(true);
+  expect(sent).toMatchObject({
+    type: "vehicle",
+    contact: RBC,
+    principal: "35000",
+    nominal_annual_rate: "6.99%",
+    term_months: 60,
+    payment_frequency: "monthly",
+    first_payment_date: "2026-12-01",
+    bank_account: "a-1010",
+  });
+  await expect(page).toHaveURL(new RegExp(`/finance/loans/${CAR}$`));
+});
