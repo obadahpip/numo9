@@ -60,8 +60,11 @@ describe("keyboard shortcuts (A-09-T08)", () => {
       "N R",
       "N A",
       "N T",
+      "N L",
       "N U",
     ]);
+    expect(rows[10]).toHaveTextContent("Add loan");
+    expect(rows[10]).toHaveTextContent("Alt+Shift+L");
     expect(rows[2]).toHaveTextContent("New contact");
     expect(rows[2]).not.toHaveTextContent("Coming soon");
     expect(rows[0]).toHaveTextContent("New invoice");

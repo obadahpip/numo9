@@ -47,6 +47,11 @@ const m = defineMessages({
     description: "Quick-create: between bank accounts",
   },
   user: { id: "quickCreate.user", defaultMessage: "Invite a user", description: "Quick-create" },
+  loan: {
+    id: "quickCreate.loan",
+    defaultMessage: "Add loan",
+    description: "Quick-create: a loan in the register (FN-01-T15)",
+  },
   bankAccount: {
     id: "quickCreate.bankAccount",
     defaultMessage: "Add bank account",
@@ -67,6 +72,8 @@ export interface QuickCreate {
   availableIn?: string;
   /** A direct shortcut as well: Alt + this key (Alt+T → transfer money, F-06-T08). */
   alt?: string;
+  /** A direct shortcut as well: Alt + Shift + this key (Alt+Shift+L → add loan, FN-01-T15). */
+  altShift?: string;
 }
 
 export const QUICK_CREATE: readonly QuickCreate[] = [
@@ -152,6 +159,16 @@ export const QUICK_CREATE: readonly QuickCreate[] = [
     alt: "T",
   },
   {
+    // FN-01-T15: the loan editor (Finance product; locked in the palette without it).
+    id: "loan",
+    key: "L",
+    label: m.loan,
+    path: "finance/loans/new",
+    permission: "finance.loans.manage",
+    feature: "finance.loans.write",
+    altShift: "L",
+  },
+  {
     id: "user",
     key: "U",
     label: m.user,
@@ -166,9 +183,12 @@ export function shortcutOf(entry: QuickCreate): string {
   return `N ${entry.key}`;
 }
 
-/** Every shortcut of an entry as written in the UI: ["N T", "Alt+T"]. */
+/** Every shortcut of an entry as written in the UI: ["N T", "Alt+T"], ["N L", "Alt+Shift+L"]. */
 export function shortcutsOf(entry: QuickCreate): string[] {
-  return entry.alt ? [shortcutOf(entry), `Alt+${entry.alt}`] : [shortcutOf(entry)];
+  const all = [shortcutOf(entry)];
+  if (entry.alt) all.push(`Alt+${entry.alt}`);
+  if (entry.altShift) all.push(`Alt+Shift+${entry.altShift}`);
+  return all;
 }
 
 /** The entry whose direct Alt shortcut this is (`code` is the physical key: ⌥T on a Mac). */
@@ -176,6 +196,15 @@ export function quickCreateForAlt(key: string, code = ""): QuickCreate | undefin
   const upper = key.toUpperCase();
   return QUICK_CREATE.find(
     (entry) => entry.alt !== undefined && (entry.alt === upper || code === `Key${entry.alt}`),
+  );
+}
+
+/** The entry whose direct Alt+Shift shortcut this is (`code` is the physical key). */
+export function quickCreateForAltShift(key: string, code = ""): QuickCreate | undefined {
+  const upper = key.toUpperCase();
+  return QUICK_CREATE.find(
+    (entry) =>
+      entry.altShift !== undefined && (entry.altShift === upper || code === `Key${entry.altShift}`),
   );
 }
 

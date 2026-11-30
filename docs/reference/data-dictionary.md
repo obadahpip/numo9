@@ -968,6 +968,74 @@ The cached quantities of an item at a location (H-03-T03), in the item's base un
 | `qty_on_order` | numeric(24,6) | no | On approved purchase orders not yet received; never below zero |
 
 Constraints: `inventory_stocklevel_item_location` (unique item × location), `inventory_stocklevel_reserved_not_negative`, `inventory_stocklevel_on_order_not_negative`.
+## Finance (`finance`) {#finance}
+
+Design: [ADR-0010 loan engine](../adr/0010-loan-engine.md) (FN-01, the plan's "ADR-007"); user
+guide [Loans](../user-guide/loans.md). Every table is a business record: `OrgOwnedModel`
+(organisation, public id, created by/at, updated at, soft delete), `AuditedModel` (field diffs;
+`?scope=finance` in the audit viewer) and forced row-level security.
+
+### `finance_loan` — Loan {#finance-loan}
+
+One financing arrangement (FN-01-T03). Terms are editable only while `status` is `draft`
+(`finance.loan.terms_locked`); after that they change through events (FN-02).
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `type` | varchar(20) | no | `vehicle`, `equipment`, `term`, `line_of_credit`, `shareholder`, `lease_financing`, `mortgage` |
+| `direction` | varchar(10) | no | `borrowed` (a liability) or `lent` (a receivable) |
+| `contact_id` | bigint → `contacts_contact` | yes | Lender (borrowed) or borrower (lent) |
+| `reference` | varchar(60) | no | Contract or loan number (blank allowed); exact key in the global search |
+| `name` | varchar(120) | no | Optional label; default "<type> — <contact>" |
+| `currency` | varchar(3) | no | ISO 4217, default `CAD`; another currency waits for R-02 to post |
+| `principal` | numeric(18, 2) | no | Above zero (`finance_loan_principal_positive`); a revolving line's credit limit |
+| `nominal_annual_rate` | numeric(7, 4) | no | Nominal annual **percentage** (6.9900 = 6.99 %), ≥ 0; the engine uses ÷ 100 |
+| `rate_type` | varchar(10) | no | `fixed` or `variable` |
+| `compounding` | varchar(12) | no | `monthly` (12), `semi_annual` (2), `annual` (1), `daily` (365), `simple` |
+| `payment_frequency` | varchar(12) | no | `weekly` (52), `bi_weekly` (26), `semi_monthly` (24: 15th and last day), `monthly` (12), `quarterly` (4), `annual` (1) |
+| `term_months` | smallint | yes | Contract (renewal) term, ≥ 1; empty for a revolving line or a demand loan |
+| `amortisation_months` | smallint | yes | Amortization when longer than the term; empty = the term |
+| `payment_type` | varchar(16) | no | `blended`, `fixed_principal`, `interest_only`, `custom` |
+| `payment_amount` | numeric(18, 2) | yes | The lender's stated payment (`custom`) |
+| `balloon_amount` | numeric(18, 2) | yes | ≥ 0 and below the principal (`finance_loan_balloon_below_principal`) |
+| `disbursement_date`, `first_payment_date` | date | yes | Disbursement on or before the first payment (`finance_loan_disbursed_before_first_payment`) |
+| `roll_to_business_day` | boolean | no | Payment dates move to the next business day |
+| `rate_change_basis` | varchar(16) | no | `next_period` or `split_by_days` (ADR-0010 §4) |
+| `is_revolving`, `daily_balance_basis` | boolean | no | Revolving line of credit (draws / repayments); interest on the end-of-day balance (actual/365) |
+| `security_note` | text | no | Security / collateral |
+| `loan_account_id`, `interest_account_id`, `accrued_interest_account_id`, `bank_account_id` | bigint → `ledger_account` | yes | Ledger links (FN-01-T06 provisioner) |
+| `status` | varchar(12) | no | `draft` → `active` → `paid_off` / `refinanced` / `written_off` |
+| `status_changed_at`, `status_reason` | timestamptz, varchar(500) | yes / no | Last status change and its reason |
+| `archived_at` | timestamptz | yes | Archived (only when nothing is owed) |
+| `disbursement_entry_id` | bigint → `ledger_journalentry` | yes | The one posted or linked disbursement; one loan per entry (`finance_loan_one_loan_per_disbursement`) |
+| `disbursement_linked` | boolean | no | The entry was linked (nothing posted by Numo9) |
+| `disbursement_account_id` | bigint → `ledger_account` | yes | Where the money went (bank, dealer / clearing) |
+| `is_existing`, `opening_balance`, `opening_balance_date`, `next_payment_date`, `remaining_payments` | — | — | An existing loan entered mid-life (FN-01-T08); `opening_balance` > 0 |
+| `opening_source` | varchar(12) | no | `conversion`, `posted` or `linked` (blank: not an existing loan) |
+| `opening_entry_id` | bigint → `ledger_journalentry` | yes | The posted / linked / correcting opening entry |
+| `financed_asset_ref` | uuid | yes | Placeholder for the I-01 asset's public id (refused until Fixed assets is installed; becomes a FK then) |
+
+Indexes: `(organisation, status)`, `(organisation, reference)`. Audit actions besides the field
+diffs: `finance.loan.accounts_provisioned`, `.disbursed`, `.opened`, `.drawn`, `.repaid`,
+`.status_changed`, `.archived`, `.restored`. Documents (contract) are A-06 attachments with
+record type `finance.Loan`.
+
+### `finance_loanratechange` — Loan rate change {#finance-loanratechange}
+
+A new rate from a date (FN-01-T04): `loan_id`, `effective_date`, `new_rate` (percentage, ≥ 0),
+`reason` (required). One per loan and day among live rows (`finance_rate_change_one_per_day`);
+not before the loan started.
+
+### `finance_loanfee` — Loan fee {#finance-loanfee}
+
+A fee of the loan (FN-01-T04): `loan_id`, `description` (required), `amount` (> 0), `date`,
+`treatment` — `capitalise` (added to the amount financed) or `expense` (charged on its date).
+
+### `finance_loanevent` — Line of credit draw or repayment {#finance-loanevent}
+
+FN-01-T09: `loan_id`, `kind` (`draw` / `repayment`), `date`, `amount` (> 0), `account_id` (the
+bank account), `memo`, `entry_id` (its posted journal). A draw raises the balance owed (Dr bank /
+Cr loan), a repayment lowers it; draws stay within the limit, repayments within the balance.
 
 ## Notifications (`notifications`) {#notifications}
 

@@ -1286,3 +1286,108 @@ Rules fixed here (binding for H-03-T02 … T15):
 | 3 | Include inside | Whether zones and bins are included in a parent's figures |
 | 4 | Insufficient stock | "Only 6 units of SKU CH-100 are in Montréal Store. Reduce the quantity to 6, choose another location, or turn on back-ordering for this item." with where else the item is |
 | 5 | Back-dated | A back-dated issue is checked at its date and against later movements, with a message naming the date, quantity and location |
+## FN-01 · Loan register (FN-01-T02)
+
+Phase 2, deliverable FN-01 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, §6.3
+FN-01 card, §3.1 principles 3 and 5, §3.4 flow F4, §3.5). Low-fidelity frames for the loans list
+(with its teaching empty state), the loan editor's type cards and five-field quick form, "More
+terms" with inline validation, the existing-loan (mid-life) mode, the account auto-create preview
+and the loan detail shell. Same conventions as above (yellow numbered markers, legend under each
+frame, Canadian sample data). Screens are built from `@numo9/ui` only (FN-01-T13, T14). The design
+is original: Xero has no loan module (beyond Xero, Quotation §4 ★); the rate and rounding
+conventions are ADR-0010 (the plan's "ADR-007").
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the FN-01 pull request.
+
+Rules fixed here (binding for FN-01-T03 … T16):
+
+- **Five numbers first.** A loan starts with the numbers on the lender's paper — amount, annual
+  rate, term, payment frequency, first payment date — plus type, direction and lender. Everything
+  else (disbursement date, compounding, payment type, balloon, fees, security, currency, business
+  day roll, rate-change basis, daily-balance interest) is under "More terms" with defaults.
+- **Forgiving rate input.** "6.99", "6.99%" and "0.0699" are the same rate; the stored value is
+  the nominal annual percentage (ADR-0010 §1).
+- **Preview before commit.** Accounts are created only when the loan is saved, after the preview
+  lists them (new or existing, with GIFI and parent). One liability (or receivable) sub-account per
+  loan.
+- **Terms are a draft's.** Once active a loan changes only through events (rate change, extra
+  payment, restructure — FN-02); the editor is read-only and says so.
+- **Never posted twice.** The disbursement is posted by Numo9 or linked to the entry that already
+  holds it; an existing loan opens through the conversion balances when it predates the
+  conversion date.
+- **Microcopy** follows §3.5: each refusal names the values and says how to fix them.
+
+### FN-01.1 Loans list and empty state
+
+![Loans list](wireframes/fn01-92-loans-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Search and status chips | `/` searches lender, reference and type; chips filter by status with counts (all, active, draft, paid off, refinanced, written off) |
+| 2 | Filters and saved views | Type and direction filters; saved views on the list views API (list key `finance.loans`) |
+| 3 | Balance and next payment | Balance in the loan's currency, right-aligned, tabular figures; next payment date and amount (FN-02 fills the amount) |
+| 4 | Status chip | Colour and text (never colour alone): Draft, Active, Paid off, Refinanced, Written off |
+| 5 | Add loan | Opens the editor; `Alt+Shift+L` from anywhere, `n` on the list; `j/k`, `Enter` as in every list |
+| 6 | Empty state | "Record a car, equipment or shareholder loan — Numo9 splits every payment into principal and interest for you." with Add loan and Add an existing loan |
+
+### FN-01.2 Loan editor — type cards and quick form
+
+![Loan quick form](wireframes/fn01-93-loan-quick-form.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Type cards | Vehicle, equipment, term, line of credit, shareholder, mortgage, lease-type financing — icon, name, one plain line; the type sets defaults (mortgage → semi-annual compounding, line of credit → revolving, daily balance) |
+| 2 | Direction, contact, reference | Borrowed / lent; lender or borrower picked from contacts; contract number (searchable) |
+| 3 | The five numbers | Amount, annual rate, term, payment frequency, first payment date |
+| 4 | Live preview | Payment, total interest and payoff date from the FN-02 engine; `ⓘ Explain` shows the formula |
+| 5 | More terms | Collapsed by default (FN-01.3) |
+| 6 | Existing loan and accounts | The existing-loan toggle (FN-01.4) and the accounts card (FN-01.5) |
+
+### FN-01.3 More terms and inline validation
+
+![More terms](wireframes/fn01-94-more-terms.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Terms | Disbursement date, compounding, payment type, rate type, amortization (longer than the term → renewal balance) |
+| 2 | Inline error | A field-level message on the field it concerns, naming both values |
+| 3 | Fees | Name, amount, date and treatment: add to the loan (capitalise) or expense it |
+| 4 | Security and asset | Free-text security note; the financed-asset picker is shown disabled until Fixed assets (I-01) is merged |
+| 5 | Cross-field checks | Disbursement after first payment, a term that isn't a whole number of payments, daily-balance interest with periodic compounding — each with the fix |
+
+### FN-01.4 Existing loan (mid-life)
+
+![Existing loan](wireframes/fn01-95-existing-loan.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Toggle | "This loan already exists" switches the editor to existing-loan mode |
+| 2 | Where it stands | Balance owed as at a date, next payment date and payments left; the conversion date is shown as a hint |
+| 3 | Opening balance | Before the conversion date: added to the conversion balances (C-05); on or after it: posted from an offset account or linked to an existing entry |
+| 4 | Remaining schedule | Next payment, payments left, payoff date; compares with the lender's statement (§3.5 "Loan schedule mismatch") |
+
+### FN-01.5 Account auto-create preview
+
+![Account preview](wireframes/fn01-96-account-preview.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Preview | Every account the loan will use, before anything is created |
+| 2 | Roles | Loan liability (or receivable), interest expense (or income), accrued interest, paid-from bank account |
+| 3 | Action | New (with code, name, GIFI, parent) or Existing; each can be swapped for an existing account |
+| 4 | Defaults | GIFI 3140 / 2780 / 2701 and 8710; one sub-account per loan under the Loan or Line-of-credit parent |
+| 5 | Parent refused | A parent with transactions can't take sub-accounts (C-01 post-to-leaf rule): a new parent is proposed instead |
+
+### FN-01.6 Loan detail shell
+
+![Loan detail](wireframes/fn01-97-loan-detail-shell.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Name, status chip, reference, direction, currency; Record event, Documents, More (status changes with a reason) |
+| 2 | Summary tiles | Balance, next payment, interest this year, payoff date |
+| 3 | Tabs | Summary · Schedule · Payments · Postings · Documents (Schedule, Payments and Postings are FN-02 / FN-03) |
+| 4 | Terms | The terms as agreed, the disbursement entry, security, financed asset (I-01) |
+| 5 | Accounts and history | Linked accounts and the audit trail of the loan |

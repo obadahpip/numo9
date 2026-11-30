@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="980" viewBox="0 0 1440 980" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Loans list with filters, saved views and the teaching empty state">
+<title>Numo9 wireframe — Loans list with filters, saved views and the teaching empty state</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Finance</text>
+<rect x="684" y="52" width="60" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Finance › Loans</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Loans</text>
+<rect x="1196" y="100" width="220" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1306.0" y="121" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">+ Add loan   Alt+Shift+L</text>
+<circle cx="1186" cy="96" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1186" y="100" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="148" width="320" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="36" y="169" font-size="13" fill="#98A2B3" font-weight="400" text-anchor="start">Search lender, reference or type   /</text>
+<rect x="360" y="152" width="49" height="24" rx="12" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="384.5" y="168" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">All 6</text>
+<rect x="417" y="152" width="70" height="24" rx="12" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="452.0" y="168" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">Active 4</text>
+<rect x="495" y="152" width="63" height="24" rx="12" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="526.5" y="168" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">Draft 1</text>
+<rect x="566" y="152" width="84" height="24" rx="12" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="608.0" y="168" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">Paid off 1</text>
+<rect x="658" y="152" width="98" height="24" rx="12" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="707.0" y="168" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">Refinanced 0</text>
+<rect x="764" y="152" width="105" height="24" rx="12" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="816.5" y="168" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">Written off 0</text>
+<circle cx="352" cy="146" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="352" y="150" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="900" y="148" width="170" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="912" y="169" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Type: any ▾</text>
+<rect x="1080" y="148" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1092" y="169" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Direction: any ▾</text>
+<rect x="1250" y="148" width="166" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1262" y="169" font-size="13" fill="#111111" font-weight="400" text-anchor="start">View: My loans ▾</text>
+<circle cx="1416" cy="146" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="150" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="196" width="1392" height="40" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="221" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Loan</text>
+<text x="342" y="221" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Lender / borrower</text>
+<text x="572" y="221" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Type</text>
+<text x="732" y="221" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Rate</text>
+<text x="852" y="221" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Balance (CAD)</text>
+<text x="1022" y="221" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Next payment</text>
+<text x="1202" y="221" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Status</text>
+<rect x="24" y="236" width="1392" height="48" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="258" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Vehicle loan — RBC</text>
+<text x="36" y="274" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">VL-2026-0418</text>
+<text x="342" y="265" font-size="13" fill="#111111" font-weight="400" text-anchor="start">RBC Royal Bank</text>
+<text x="572" y="265" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Vehicle</text>
+<text x="732" y="265" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6.99 %</text>
+<text x="990" y="265" font-size="13" fill="#111111" font-weight="600" text-anchor="end">35,000.00</text>
+<text x="1022" y="265" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Dec 2026 · 692.88</text>
+<rect x="1202" y="248" width="56" height="24" rx="12" fill="#ECFDF3" stroke="#ECFDF3" stroke-width="1"/>
+<text x="1230.0" y="264" font-size="12" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<rect x="24" y="284" width="1392" height="48" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="306" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Equipment loan — BDC</text>
+<text x="36" y="322" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">EQ-77120</text>
+<text x="342" y="313" font-size="13" fill="#111111" font-weight="400" text-anchor="start">BDC</text>
+<text x="572" y="313" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Equipment</text>
+<text x="732" y="313" font-size="13" fill="#111111" font-weight="400" text-anchor="start">8.25 %</text>
+<text x="990" y="313" font-size="13" fill="#111111" font-weight="600" text-anchor="end">48,912.40</text>
+<text x="1022" y="313" font-size="13" fill="#111111" font-weight="400" text-anchor="start">15 Dec 2026 · 1,512.00</text>
+<rect x="1202" y="296" width="56" height="24" rx="12" fill="#ECFDF3" stroke="#ECFDF3" stroke-width="1"/>
+<text x="1230.0" y="312" font-size="12" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<rect x="24" y="332" width="1392" height="48" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="354" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Line of credit — TD</text>
+<text x="36" y="370" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">LOC-4821</text>
+<text x="342" y="361" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TD Canada Trust</text>
+<text x="572" y="361" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Line of credit</text>
+<text x="732" y="361" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Prime + 1.50</text>
+<text x="990" y="361" font-size="13" fill="#111111" font-weight="600" text-anchor="end">12,400.00</text>
+<text x="1022" y="361" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—  interest monthly</text>
+<rect x="1202" y="344" width="56" height="24" rx="12" fill="#ECFDF3" stroke="#ECFDF3" stroke-width="1"/>
+<text x="1230.0" y="360" font-size="12" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<rect x="24" y="380" width="1392" height="48" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="402" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Shareholder loan — A. Tremblay</text>
+<text x="36" y="418" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">SH-001</text>
+<text x="342" y="409" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Anne Tremblay</text>
+<text x="572" y="409" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Shareholder · from</text>
+<text x="732" y="409" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0.00 %</text>
+<text x="990" y="409" font-size="13" fill="#111111" font-weight="600" text-anchor="end">20,000.00</text>
+<text x="1022" y="409" font-size="13" fill="#111111" font-weight="400" text-anchor="start">No fixed payments</text>
+<rect x="1202" y="392" width="56" height="24" rx="12" fill="#ECFDF3" stroke="#ECFDF3" stroke-width="1"/>
+<text x="1230.0" y="408" font-size="12" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<rect x="24" y="428" width="1392" height="48" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="450" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Mortgage — Desjardins</text>
+<text x="36" y="466" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">MTG-55</text>
+<text x="342" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Desjardins</text>
+<text x="572" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mortgage</text>
+<text x="732" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5.24 %</text>
+<text x="990" y="457" font-size="13" fill="#111111" font-weight="600" text-anchor="end">—</text>
+<text x="1022" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Not active yet</text>
+<rect x="1202" y="440" width="49" height="24" rx="12" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="1226.5" y="456" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">Draft</text>
+<rect x="24" y="476" width="1392" height="48" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="498" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Van loan — Ford Credit</text>
+<text x="36" y="514" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">FC-2019-3</text>
+<text x="342" y="505" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Ford Credit</text>
+<text x="572" y="505" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Vehicle</text>
+<text x="732" y="505" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4.90 %</text>
+<text x="990" y="505" font-size="13" fill="#111111" font-weight="600" text-anchor="end">0.00</text>
+<text x="1022" y="505" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="1202" y="488" width="70" height="24" rx="12" fill="#EFF8FF" stroke="#EFF8FF" stroke-width="1"/>
+<text x="1237.0" y="504" font-size="12" fill="#175CD3" font-weight="600" text-anchor="middle">Paid off</text>
+<circle cx="1000" cy="250" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1000" y="254" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="1300" cy="250" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1300" y="254" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="24" y="548" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Totals — owed 116,312.40 · lent 0.00 · interest this year 3,982.17   ⓘ Explain</text>
+<text x="1416" y="548" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">j / k move · Enter opens · n new</text>
+<line x1="0" y1="570" x2="1440" y2="570" stroke="#D0D5DD" stroke-width="1"/>
+<text x="24" y="594" font-size="13" fill="#5B6472" font-weight="700" text-anchor="start">Empty state (no loans yet)</text>
+<rect x="320" y="608" width="800" height="230" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="688" y="628" width="64" height="64" rx="32" fill="#FFF7CC" stroke="#FFD100" stroke-width="1"/>
+<text x="720" y="668" font-size="26" fill="#111111" font-weight="800" text-anchor="middle">$</text>
+<text x="720" y="724" font-size="15" fill="#111111" font-weight="600" text-anchor="middle">Record a car, equipment or shareholder loan — Numo9 splits every</text>
+<text x="720" y="746" font-size="15" fill="#111111" font-weight="600" text-anchor="middle">payment into principal and interest for you.</text>
+<rect x="560" y="772" width="150" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="635.0" y="793" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">+ Add loan</text>
+<rect x="722" y="772" width="170" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="807.0" y="793" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Add an existing loan</text>
+<circle cx="308" cy="608" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="308" y="612" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>

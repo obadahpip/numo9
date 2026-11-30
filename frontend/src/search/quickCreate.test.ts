@@ -11,7 +11,7 @@ import {
 import { shortcutFor } from "./shortcuts";
 
 describe("quick-create registry (A-09-T06)", () => {
-  it("documents the eleven shortcuts N I, N B, N C, N Q, N P, N J, N S, N R, N A, N T, N U", () => {
+  it("documents the twelve shortcuts N I, N B, N C, N Q, N P, N J, N S, N R, N A, N T, N L, N U", () => {
     expect(QUICK_CREATE.map(shortcutOf)).toEqual([
       "N I",
       "N B",
@@ -23,9 +23,10 @@ describe("quick-create registry (A-09-T06)", () => {
       "N R",
       "N A",
       "N T",
+      "N L",
       "N U",
     ]);
-    expect(new Set(QUICK_CREATE.map((e) => e.key)).size).toBe(11);
+    expect(new Set(QUICK_CREATE.map((e) => e.key)).size).toBe(12);
     for (const entry of QUICK_CREATE) {
       expect(entry.permission).toMatch(/^[a-z_]+\.[a-z_]+\.[a-z_]+$/);
       expect(entry.feature).toBeTruthy();
@@ -50,6 +51,7 @@ describe("quick-create registry (A-09-T06)", () => {
       "receive",
       "bank-account",
       "transfer", // F-06-T08: the transfer dialog is here
+      "loan", // FN-01-T15: the loan editor
       "user",
     ]);
     const none = offeredQuickCreates(new Set(["contacts.contacts.view"]), () => null);
@@ -110,5 +112,29 @@ describe("quick-create registry (A-09-T06)", () => {
     );
     const mover = offeredQuickCreates(new Set(["accounting.banking.transfer"]), () => null);
     expect(mover.map((o) => o.entry.id)).toEqual(["transfer"]);
+  });
+
+  it("loans (FN-01-T15): Add loan with N L and Alt+Shift+L, locked without Finance", () => {
+    const loan = quickCreateFor("l");
+    expect(loan?.path).toBe("finance/loans/new");
+    expect(loan && shortcutsOf(loan)).toEqual(["N L", "Alt+Shift+L"]);
+    const keys = { ctrlKey: false, metaKey: false };
+    expect(shortcutFor({ key: "L", altKey: true, shiftKey: true, ...keys }, null, 0)).toEqual({
+      kind: "create",
+      entry: loan,
+    });
+    expect(
+      shortcutFor({ key: "Ò", code: "KeyL", altKey: true, shiftKey: true, ...keys }, null, 0),
+    ).toEqual({ kind: "create", entry: loan });
+    // Alt+L alone isn't a shortcut; Alt+Shift+T isn't the transfer's.
+    expect(shortcutFor({ key: "l", altKey: true, ...keys }, null, 0)).toEqual({ kind: "none" });
+    expect(shortcutFor({ key: "T", altKey: true, shiftKey: true, ...keys }, null, 0)).toEqual({
+      kind: "none",
+    });
+    const owner = offeredQuickCreates(new Set(["finance.loans.manage"]), (f) =>
+      f.startsWith("finance.") ? "Part of Finance" : null,
+    );
+    expect(owner).toEqual([{ entry: loan, reason: "Part of Finance" }]);
+    expect(quickCreateUrl("acme", loan!)).toBe("/o/acme/finance/loans/new");
   });
 });

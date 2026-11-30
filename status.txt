@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1092   Remaining: 1695   Progress: 39.18%
+TOTAL ATOMIC TASKS: 2787   Completed: 1110   Remaining: 1677   Progress: 39.83%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1411,24 +1411,24 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-02-T16 — Docs: units guide; ADR note on rounding precision
 
 [FN-01]
-❌ FN-01-T01 — ADR-007 loan engine (rate conventions, compounding vs payment frequency, rounding, schedule versioning, posting model)
-❌ FN-01-T02 — Wireframes: loans list, quick form, "More terms", existing-loan mode, account preview, loan detail shell
-❌ FN-01-T03 — Loan model (fields above, OrgOwnedModel, status machine) + migration; register in tenant sweep
-❌ FN-01-T04 — LoanRateChange model (loan, effective_date, new_rate, reason) and LoanFee model (amount, treatment capitalise/expense, date)
-❌ FN-01-T05 — Validation service (ranges, date order: disbursement ≤ first payment, balloon < principal, frequency/compounding combos) with plain-language messages
-❌ FN-01-T06 — LoanAccountProvisioner: propose/create liability sub-account under Loan/LOC parent, interest expense/income, accrued interest accounts with GIFI defaults (2780/3140 long-term debt, 8710 interest); preview → confirm
-❌ FN-01-T07 — Disbursement service: post Dr bank/clearing / Cr loan liability via post_journal() or link an existing JE (prevent double posting)
-❌ FN-01-T08 — Existing-loan onboarding: opening balance at conversion date, remaining term, next payment date; opening entry through C-05 conversion balances when before conversion date
-❌ FN-01-T09 — Revolving LOC mode: draws/repayments as loan events, daily-balance basis flag
-❌ FN-01-T10 — Status machine (draft → active → paid off / refinanced / written off) with guards and audit
-❌ FN-01-T11 — APIs /api/v1/finance/loans/ (CRUD in draft, activate, events), feature key finance.loans, permissions (finance.loans.manage, .view)
-❌ FN-01-T12 — Attach contract documents (A-06) and optional asset link (I-01 FK, nullable; wired when I-01 merges)
-❌ FN-01-T13 — Loans list screen (balance, next payment, rate, status chips, filters, saved views, empty state)
-❌ FN-01-T14 — Loan editor (quick form + More terms, type cards, account preview, existing-loan toggle, inline validation)
-❌ FN-01-T15 — Global search registration (lender, reference, type) and quick-create Alt+Shift+L
-❌ FN-01-T16 — i18n keys (finance.loan.*), audit hooks
-❌ FN-01-T17 — Acceptance tests: loan creates liability account link; data validated; disbursement single-posting
-❌ FN-01-T18 — Docs: loan types guide; data dictionary entries
+✅ FN-01-T01 — ADR-007 loan engine (rate conventions, compounding vs payment frequency, rounding, schedule versioning, posting model)
+✅ FN-01-T02 — Wireframes: loans list, quick form, "More terms", existing-loan mode, account preview, loan detail shell
+✅ FN-01-T03 — Loan model (fields above, OrgOwnedModel, status machine) + migration; register in tenant sweep
+✅ FN-01-T04 — LoanRateChange model (loan, effective_date, new_rate, reason) and LoanFee model (amount, treatment capitalise/expense, date)
+✅ FN-01-T05 — Validation service (ranges, date order: disbursement ≤ first payment, balloon < principal, frequency/compounding combos) with plain-language messages
+✅ FN-01-T06 — LoanAccountProvisioner: propose/create liability sub-account under Loan/LOC parent, interest expense/income, accrued interest accounts with GIFI defaults (2780/3140 long-term debt, 8710 interest); preview → confirm
+✅ FN-01-T07 — Disbursement service: post Dr bank/clearing / Cr loan liability via post_journal() or link an existing JE (prevent double posting)
+✅ FN-01-T08 — Existing-loan onboarding: opening balance at conversion date, remaining term, next payment date; opening entry through C-05 conversion balances when before conversion date
+✅ FN-01-T09 — Revolving LOC mode: draws/repayments as loan events, daily-balance basis flag
+✅ FN-01-T10 — Status machine (draft → active → paid off / refinanced / written off) with guards and audit
+✅ FN-01-T11 — APIs /api/v1/finance/loans/ (CRUD in draft, activate, events), feature key finance.loans, permissions (finance.loans.manage, .view)
+✅ FN-01-T12 — Attach contract documents (A-06) and optional asset link (I-01 FK, nullable; wired when I-01 merges)
+✅ FN-01-T13 — Loans list screen (balance, next payment, rate, status chips, filters, saved views, empty state)
+✅ FN-01-T14 — Loan editor (quick form + More terms, type cards, account preview, existing-loan toggle, inline validation)
+✅ FN-01-T15 — Global search registration (lender, reference, type) and quick-create Alt+Shift+L
+✅ FN-01-T16 — i18n keys (finance.loan.*), audit hooks
+✅ FN-01-T17 — Acceptance tests: loan creates liability account link; data validated; disbursement single-posting
+✅ FN-01-T18 — Docs: loan types guide; data dictionary entries
 
 [J-01]
 ✅ J-01-T01 — Wireframes: project list (cards/table), project page, line-grid project column

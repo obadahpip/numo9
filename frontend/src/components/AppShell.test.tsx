@@ -81,6 +81,7 @@ describe("Numo9 AppShell (A-10-T05)", () => {
       "Banking",
       "Projects",
       "Inventory",
+      "Finance",
       "Reports",
       "Documents",
       "Settings",

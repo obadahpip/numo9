@@ -10,7 +10,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 10,
-      "feature_count": 42
+      "feature_count": 44
     },
     {
       "code": "tax",
@@ -46,7 +46,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 40,
-      "feature_count": 0
+      "feature_count": 2
     },
     {
       "code": "finance",
@@ -58,7 +58,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 50,
-      "feature_count": 0
+      "feature_count": 2
     },
     {
       "code": "practice",
@@ -130,6 +130,28 @@
       "area": "contacts",
       "action": "read",
       "is_read_only": true,
+      "product": "accounting",
+      "product_name": "Accounting",
+      "packages": []
+    },
+    {
+      "key": "accounting.items_basic.read",
+      "description": "See the items picked on invoices and bills: services and untracked goods",
+      "description_i18n_key": "catalogue.feature.accounting.items_basic.read",
+      "area": "items_basic",
+      "action": "read",
+      "is_read_only": true,
+      "product": "accounting",
+      "product_name": "Accounting",
+      "packages": []
+    },
+    {
+      "key": "accounting.items_basic.write",
+      "description": "Add, edit, import and archive services and untracked goods",
+      "description_i18n_key": "catalogue.feature.accounting.items_basic.write",
+      "area": "items_basic",
+      "action": "write",
+      "is_read_only": false,
       "product": "accounting",
       "product_name": "Accounting",
       "packages": []
@@ -649,6 +671,50 @@
       "is_read_only": true,
       "product": "tax",
       "product_name": "Tax",
+      "packages": []
+    },
+    {
+      "key": "inventory.items.read",
+      "description": "See tracked stock items, item categories, suppliers and price lists",
+      "description_i18n_key": "catalogue.feature.inventory.items.read",
+      "area": "items",
+      "action": "read",
+      "is_read_only": true,
+      "product": "inventory",
+      "product_name": "Inventory",
+      "packages": []
+    },
+    {
+      "key": "inventory.items.write",
+      "description": "Add and edit tracked stock items, categories, supplier links, price lists and customer prices",
+      "description_i18n_key": "catalogue.feature.inventory.items.write",
+      "area": "items",
+      "action": "write",
+      "is_read_only": false,
+      "product": "inventory",
+      "product_name": "Inventory",
+      "packages": []
+    },
+    {
+      "key": "finance.loans.read",
+      "description": "See loans, their schedules' terms, accounts, balances and events",
+      "description_i18n_key": "catalogue.feature.finance.loans.read",
+      "area": "loans",
+      "action": "read",
+      "is_read_only": true,
+      "product": "finance",
+      "product_name": "Finance",
+      "packages": []
+    },
+    {
+      "key": "finance.loans.write",
+      "description": "Add loans, create their accounts, record disbursements, draws, repayments, rate changes and fees",
+      "description_i18n_key": "catalogue.feature.finance.loans.write",
+      "area": "loans",
+      "action": "write",
+      "is_read_only": false,
+      "product": "finance",
+      "product_name": "Finance",
       "packages": []
     },
     {

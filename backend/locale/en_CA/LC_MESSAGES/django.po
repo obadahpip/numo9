@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:29-0500\n"
+"POT-Creation-Date: 2026-11-30 11:30-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -986,6 +986,30 @@ msgid "Location made active again"
 msgstr ""
 
 msgid "Made the default location"
+msgstr ""
+
+msgid "Loan accounts created"
+msgstr ""
+
+msgid "Loan disbursed"
+msgstr ""
+
+msgid "Existing loan's balance recorded"
+msgstr ""
+
+msgid "Drawn on the line of credit"
+msgstr ""
+
+msgid "Line of credit repaid"
+msgstr ""
+
+msgid "Loan status changed"
+msgstr ""
+
+msgid "Loan archived"
+msgstr ""
+
+msgid "Loan brought back"
 msgstr ""
 
 #, python-format
@@ -2804,6 +2828,12 @@ msgid "See tracked stock items, item categories, suppliers and price lists"
 msgstr ""
 
 msgid "Add and edit tracked stock items, categories, supplier links, price lists and customer prices"
+msgstr ""
+
+msgid "See loans, their schedules' terms, accounts, balances and events"
+msgstr ""
+
+msgid "Add loans, create their accounts, record disbursements, draws, repayments, rate changes and fees"
 msgstr ""
 
 msgid "See GST/HST, QST and PST tax codes and rates"
@@ -5022,6 +5052,636 @@ msgstr ""
 msgid "%(name)s, added to %(organisation)s, contains a virus (%(signature)s). It was moved to quarantine and can't be opened or downloaded. If you expected this file, ask the sender for a clean copy."
 msgstr ""
 
+#, python-format
+msgid "Enter the rate as a number, for example 6.99, 6.99% or 0.0699."
+msgstr ""
+
+msgid "Use draft, active, paid_off, refinanced or written_off."
+msgstr ""
+
+msgid "Choose a loan type from the list."
+msgstr ""
+
+msgid "Use borrowed or lent."
+msgstr ""
+
+msgid "Use true, false or all."
+msgstr ""
+
+msgid "Order by created_at, reference, principal or nominal_annual_rate."
+msgstr ""
+
+msgid "This contact doesn't exist."
+msgstr ""
+
+msgid "Enter the amount of the loan, above zero (for example 35,000.00)."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has postings or is no longer a draft, so it can't be deleted. Archive it once nothing is owed."
+msgstr ""
+
+msgid "This journal doesn't exist."
+msgstr ""
+
+msgid "Enter an amount above zero."
+msgstr ""
+
+#, python-format
+msgid "A rate change is recorded on an active loan. While %(loan)s is a draft, edit its rate directly."
+msgstr ""
+
+msgid "Loans"
+msgstr ""
+
+msgid "Fixed assets isn't set up yet, so a loan can't be linked to an asset. Note the asset under security for now."
+msgstr ""
+
+msgid "This asset doesn't exist in this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed once: reverse that journal first if it was wrong."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is an existing loan: its balance entered the books as an opening balance, so it isn't disbursed again."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is a revolving line of credit: record each draw instead of a disbursement of the whole limit."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is %(status)s: it can't be disbursed."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has no loan account yet. Confirm its accounts first (Numo9 proposes them), then record the disbursement."
+msgstr ""
+
+#, python-format
+msgid "Disbursement — %(loan)s"
+msgstr ""
+
+msgid "Choose the account the money went to (the bank, or the dealer's clearing account)."
+msgstr ""
+
+msgid "Choose an account of this organisation."
+msgstr ""
+
+msgid "The money goes to a bank or clearing account, not to the loan account itself."
+msgstr ""
+
+msgid "Enter the disbursement date — the day the money was paid out."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is in %(currency)s. Posting in another currency than %(base)s comes with foreign-currency posting (R-02); record it in %(base)s for now."
+msgstr ""
+
+#, python-format
+msgid "%(account)s already has %(amount)s on %(journals)s, close to %(date)s. If that is this loan's money, link that entry instead; if not, confirm to post the disbursement."
+msgstr ""
+
+msgid "Choose a journal of this organisation."
+msgstr ""
+
+#, python-format
+msgid "Journal %(journal)s isn't posted (it is %(status)s). Link a posted journal."
+msgstr ""
+
+#, python-format
+msgid "Journal %(journal)s has no %(side)s of %(amount)s on %(account)s, so it isn't this loan's disbursement. Recode the entry to the loan account, or post the disbursement instead."
+msgstr ""
+
+#, python-format
+msgid "Journal %(journal)s is already the disbursement of another loan."
+msgstr ""
+
+msgid "Vehicle loan"
+msgstr ""
+
+msgid "Equipment loan"
+msgstr ""
+
+msgid "Term loan"
+msgstr ""
+
+msgid "Shareholder loan"
+msgstr ""
+
+msgid "Lease-type financing"
+msgstr ""
+
+msgid "Mortgage"
+msgstr ""
+
+msgid "Borrowed"
+msgstr ""
+
+msgid "Lent"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Variable"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Semi-annual"
+msgstr ""
+
+msgid "Annual"
+msgstr ""
+
+msgid "Daily"
+msgstr ""
+
+msgid "Simple (no compounding)"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Every two weeks"
+msgstr ""
+
+msgid "Twice a month"
+msgstr ""
+
+msgid "Quarterly"
+msgstr ""
+
+msgid "Yearly"
+msgstr ""
+
+msgid "Blended (principal and interest)"
+msgstr ""
+
+msgid "Fixed principal plus interest"
+msgstr ""
+
+msgid "Interest only"
+msgstr ""
+
+msgid "Custom payment"
+msgstr ""
+
+msgid "From the next period"
+msgstr ""
+
+msgid "Split the period by days"
+msgstr ""
+
+msgid "Paid off"
+msgstr ""
+
+msgid "Refinanced"
+msgstr ""
+
+msgid "Written off"
+msgstr ""
+
+msgid "Conversion balances"
+msgstr ""
+
+msgid "Opening entry posted"
+msgstr ""
+
+msgid "Existing entry linked"
+msgstr ""
+
+msgid "loan type"
+msgstr ""
+
+msgid "direction"
+msgstr ""
+
+msgid "lender or borrower"
+msgstr ""
+
+msgid "The contract or loan number."
+msgstr ""
+
+msgid "annual interest rate (%)"
+msgstr ""
+
+msgid "The nominal annual rate as a percentage, e.g. 6.99."
+msgstr ""
+
+msgid "rate type"
+msgstr ""
+
+msgid "compounding"
+msgstr ""
+
+msgid "payment frequency"
+msgstr ""
+
+msgid "term (months)"
+msgstr ""
+
+msgid "amortization (months)"
+msgstr ""
+
+msgid "When longer than the term, e.g. 300 months on a 60-month mortgage term."
+msgstr ""
+
+msgid "payment type"
+msgstr ""
+
+msgid "payment amount"
+msgstr ""
+
+msgid "The lender's stated payment, for a custom payment."
+msgstr ""
+
+msgid "balloon / residual"
+msgstr ""
+
+msgid "disbursement date"
+msgstr ""
+
+msgid "first payment date"
+msgstr ""
+
+msgid "roll payments to the next business day"
+msgstr ""
+
+msgid "rate change applies"
+msgstr ""
+
+msgid "security / collateral"
+msgstr ""
+
+msgid "loan account"
+msgstr ""
+
+msgid "The liability (borrowed) or receivable (lent) account of this loan."
+msgstr ""
+
+msgid "interest account"
+msgstr ""
+
+msgid "Interest expense (borrowed) or interest income (lent)."
+msgstr ""
+
+msgid "accrued interest account"
+msgstr ""
+
+msgid "The bank account payments come from or go to."
+msgstr ""
+
+msgid "financed asset"
+msgstr ""
+
+msgid "The fixed asset this loan financed (available with Fixed assets)."
+msgstr ""
+
+msgid "disbursement entry"
+msgstr ""
+
+msgid "disbursement linked to an existing entry"
+msgstr ""
+
+msgid "disbursed to"
+msgstr ""
+
+msgid "The bank, dealer or clearing account the money went to."
+msgstr ""
+
+msgid "revolving"
+msgstr ""
+
+msgid "interest on the daily balance"
+msgstr ""
+
+msgid "existing loan"
+msgstr ""
+
+msgid "balance owed"
+msgstr ""
+
+msgid "balance as at"
+msgstr ""
+
+msgid "next payment date"
+msgstr ""
+
+msgid "payments left"
+msgstr ""
+
+msgid "opening balance recorded by"
+msgstr ""
+
+msgid "opening entry"
+msgstr ""
+
+msgid "loan"
+msgstr ""
+
+msgid "loans"
+msgstr ""
+
+msgid "effective date"
+msgstr ""
+
+msgid "new annual rate (%)"
+msgstr ""
+
+msgid "loan rate change"
+msgstr ""
+
+msgid "loan rate changes"
+msgstr ""
+
+msgid "Add to the loan"
+msgstr ""
+
+msgid "Expense it"
+msgstr ""
+
+msgid "treatment"
+msgstr ""
+
+msgid "loan fee"
+msgstr ""
+
+msgid "loan fees"
+msgstr ""
+
+msgid "Draw"
+msgstr ""
+
+msgid "Repayment"
+msgstr ""
+
+msgid "memo"
+msgstr ""
+
+msgid "journal entry"
+msgstr ""
+
+msgid "loan event"
+msgstr ""
+
+msgid "loan events"
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is %(status)s: it can't be opened."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has no loan account yet. Confirm its accounts first."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s already has its balance in the books. An existing loan's opening balance is recorded once."
+msgstr ""
+
+msgid "Enter the balance still owed, above zero. A loan with nothing owed is paid off."
+msgstr ""
+
+#, python-format
+msgid "The balance owed (%(balance)s) is more than the amount financed (%(principal)s). Verify the balance on the lender's statement, or the loan amount."
+msgstr ""
+
+#, python-format
+msgid "The balance date (%(as_of)s) is before the money was paid out (%(paid)s). Choose %(paid)s or later."
+msgstr ""
+
+#, python-format
+msgid "The next payment (%(next)s) must come after the balance date (%(as_of)s): the balance is what was owed before that payment."
+msgstr ""
+
+#, python-format
+msgid "Payments left is from 1 to %(total)s (the loan's number of payments)."
+msgstr ""
+
+#, python-format
+msgid "Opening balance — %(loan)s"
+msgstr ""
+
+#, python-format
+msgid "Choose the account that holds %(loan)s's balance today (for example the bank loan or suspense account it was recorded in), or link the entry that already records it."
+msgstr ""
+
+msgid "The offset account can't be the loan account itself."
+msgstr ""
+
+#, python-format
+msgid "Opening balance of %(loan)s"
+msgstr ""
+
+msgid "Link a posted journal of this organisation."
+msgstr ""
+
+#, python-format
+msgid "Journal %(journal)s has no %(amount)s on %(account)s, so it doesn't hold this loan's balance. Recode it to the loan account, or post the opening balance."
+msgstr ""
+
+msgid "See loans, their terms, accounts, balances and events"
+msgstr ""
+
+msgid "Add and edit loans, create their accounts, record disbursements, draws, repayments, rate changes and fees, and change their status"
+msgstr ""
+
+msgid "Lines of credit"
+msgstr ""
+
+msgid "Shareholder loans"
+msgstr ""
+
+msgid "Loans to shareholders"
+msgstr ""
+
+msgid "Loans receivable"
+msgstr ""
+
+msgid "Interest expense"
+msgstr ""
+
+msgid "Interest income"
+msgstr ""
+
+msgid "Accrued interest payable"
+msgstr ""
+
+msgid "Accrued interest receivable"
+msgstr ""
+
+#, python-format
+msgid "%(loan)s isn't a revolving line of credit: record its disbursement and payments instead of draws."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is %(status)s: no more draws or repayments."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is in %(currency)s: foreign-currency posting comes with R-02."
+msgstr ""
+
+msgid "Choose the bank account the money comes from or goes to."
+msgstr ""
+
+#, python-format
+msgid "Drawing %(amount)s would take %(loan)s to %(after)s, above its limit of %(limit)s. You can draw up to %(available)s."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s owes %(owed)s: a repayment of %(amount)s is more than that. Enter %(owed)s or less."
+msgstr ""
+
+#, python-format
+msgid "Draw — %(loan)s"
+msgstr ""
+
+#, python-format
+msgid "Repayment — %(loan)s"
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is %(status)s, so its terms are fixed (%(fields)s). Record a rate change or a restructure instead."
+msgstr ""
+
+#, python-format
+msgid "A %(from)s loan can't become %(to)s. %(hint)s"
+msgstr ""
+
+msgid "Activate it first."
+msgstr ""
+
+msgid "It is closed: record a new loan instead."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s still has %(owed)s outstanding. Record the final payment first, or write the rest off with a reason."
+msgstr ""
+
+msgid "Say why (the new lender or contract, or why the balance won't be settled)."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s needs its loan and interest accounts before it is activated. Confirm the accounts Numo9 proposes, or choose existing ones."
+msgstr ""
+
+#, python-format
+msgid "Enter the disbursement date and the first payment date before activating %(loan)s: the schedule starts from them."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is in %(currency)s. Loans in another currency than %(base)s can be activated once foreign-currency posting (R-02) is available."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is active. Pay it off, refinance or write it off before archiving."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s still has a balance: a loan is archived only when nothing is owed."
+msgstr ""
+
+msgid "Enter the yearly interest rate from the contract, 0 or more (for example 6.99)."
+msgstr ""
+
+#, python-format
+msgid "An annual rate of %(rate)s %% is above 100 %%. Enter the yearly rate as a percentage, for example 6.99 for 6.99 %%."
+msgstr ""
+
+#, python-format
+msgid "A term is from 1 to %(max)d months (50 years). You entered %(term)d."
+msgstr ""
+
+#, python-format
+msgid "An amortization period is from 1 to %(max)d months. You entered %(months)d."
+msgstr ""
+
+#, python-format
+msgid "The amortization period (%(amortisation)d months) is shorter than the term (%(term)d months). Make it at least %(term)d months, or leave it empty to use the term."
+msgstr ""
+
+msgid "A balloon payment can't be negative. Enter 0 or leave it empty for none."
+msgstr ""
+
+#, python-format
+msgid "The balloon (%(balloon)s) must be less than the amount (%(principal)s). Lower the balloon or verify the amount."
+msgstr ""
+
+msgid "Enter the payment from the contract, above zero, or choose another payment type."
+msgstr ""
+
+msgid "Use a three-letter currency code, for example CAD or USD."
+msgstr ""
+
+#, python-format
+msgid "The first payment (%(first)s) is before the money was paid out (%(paid)s). Move the first payment to %(paid)s or later, or correct the disbursement date."
+msgstr ""
+
+msgid "Enter the term in months (for example 60). A loan without a fixed term needs a custom payment, or is a revolving line of credit."
+msgstr ""
+
+#, python-format
+msgid "%(frequency)s payments over %(months)d months come to %(count)s payments, not a whole number. Choose a period that is a multiple of %(step)d months, or another payment frequency."
+msgstr ""
+
+msgid "An interest-only loan repays the whole amount with the last payment, so it has no separate balloon. Leave the balloon empty, or choose blended payments with a balloon."
+msgstr ""
+
+#, python-format
+msgid "Interest on the daily balance compounds daily or not at all, not %(compounding)s. Choose Daily or Simple compounding, or turn off daily-balance interest."
+msgstr ""
+
+msgid "A revolving line of credit isn't paid down on a fixed schedule. Choose interest only or a custom payment, or turn off revolving for a fixed-term loan."
+msgstr ""
+
+msgid "The loan account of a borrowed loan is a liability account."
+msgstr ""
+
+msgid "The loan account of a loan you lent is an asset (receivable) account."
+msgstr ""
+
+msgid "Interest on a borrowed loan goes to an expense account."
+msgstr ""
+
+msgid "Interest on a loan you lent goes to a revenue account."
+msgstr ""
+
+msgid "Accrued interest on a borrowed loan is a liability account."
+msgstr ""
+
+msgid "Accrued interest on a loan you lent is an asset account."
+msgstr ""
+
+#, python-format
+msgid "%(account)s is of type %(type)s. %(rule)s"
+msgstr ""
+
+#, python-format
+msgid "%(account)s isn't a bank account. Choose the bank account payments come from."
+msgstr ""
+
+msgid "Enter the new yearly rate as a percentage from 0 to 100, for example 7.25."
+msgstr ""
+
+msgid "Say why the rate changes (the lender's notice, a prime rate change…)."
+msgstr ""
+
+#, python-format
+msgid "The rate change (%(date)s) is before the loan started (%(start)s). Choose %(start)s or later."
+msgstr ""
+
+msgid "Name the fee (for example Documentation fee)."
+msgstr ""
+
+msgid "Enter the fee's amount, above zero."
+msgstr ""
+
 msgid "No founding slot with this number."
 msgstr ""
 
@@ -7196,9 +7856,6 @@ msgstr ""
 msgid "An accrual's reversal is posted by itself on this date."
 msgstr ""
 
-msgid "journal entry"
-msgstr ""
-
 msgid "journal entries"
 msgstr ""
 
@@ -8903,12 +9560,6 @@ msgstr ""
 msgid "An active package keeps at least one product. Add another product first."
 msgstr ""
 
-msgid "Monthly"
-msgstr ""
-
-msgid "Annual"
-msgstr ""
-
 msgid "Before tax"
 msgstr ""
 
@@ -10118,9 +10769,6 @@ msgid "pay to the order of"
 msgstr ""
 
 msgid "cheque date"
-msgstr ""
-
-msgid "memo"
 msgstr ""
 
 msgid "printed at"
@@ -12666,9 +13314,6 @@ msgstr ""
 
 #, python-format
 msgid "There's no %(side)s tax code %(code)s."
-msgstr ""
-
-msgid "Quarterly"
 msgstr ""
 
 msgid "registration"

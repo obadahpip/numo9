@@ -79,6 +79,7 @@ INSTALLED_APPS = [
     "numo9.currencies",  # R-01 currencies and rates
     "numo9.projects",  # J-01 projects / engagements
     "numo9.inventory",  # H-03 locations and stock levels
+    "numo9.finance",  # FN-01 loan register (Finance module)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     "django.contrib.admin",

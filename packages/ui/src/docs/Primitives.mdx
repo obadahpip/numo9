@@ -1,5 +1,6 @@
 import { Canvas, Meta } from "@storybook/blocks";
 
+import * as LoanStatus from "../primitives/LoanStatusBadge.stories";
 import * as Primitives from "../primitives/Primitives.stories";
 import { Do, DoDont, Dont } from "./DoDont";
 
@@ -124,3 +125,7 @@ Tabs switch between views of the same record; every tab has a title (no unlabell
     </p>
   </Dont>
 </DoDont>
+
+Loan statuses (FN-01) use the same badge: draft, active, paid off, refinanced, written off.
+
+<Canvas of={LoanStatus.AllStates} />

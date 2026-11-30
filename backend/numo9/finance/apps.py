@@ -1,0 +1,136 @@
+from typing import Any
+
+from django.apps import AppConfig
+from django.utils.translation import gettext_lazy as _
+
+#: The record types of the loan register's audit history (FN-01-T16).
+FINANCE_AUDIT_TYPES = (
+    "finance.Loan",
+    "finance.LoanRateChange",
+    "finance.LoanFee",
+    "finance.LoanEvent",
+)
+
+
+class FinanceConfig(AppConfig):
+    """Finance module (FN-01…FN-05, Quotation §4 ★): the loan register, amortisation schedules,
+    automatic loan posting, credit-terms interest and finance reports. FN-01 adds the loan
+    register (``Loan`` and its rate changes, fees and events), the account provisioner, the
+    disbursement and existing-loan onboarding services and the loans API."""
+
+    name = "numo9.finance"
+    label = "finance"
+    verbose_name = _("Finance")
+
+    def ready(self) -> None:
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+        from numo9.workspace.saved_views import register_list
+
+        # Saved views of the loans list (FN-01-T13).
+        register_list("finance.loans", _("Loans"))
+
+        from numo9.audit.query import register_scope
+
+        # The loan register's history in the audit viewer: ``?scope=finance`` (FN-01-T16).
+        register_scope("finance", FINANCE_AUDIT_TYPES)
+
+        from .search import register as register_search
+
+        # Loans in the global search: lender, reference, type (FN-01-T15).
+        register_search()
+
+        # Rows the tenant-isolation sweep makes for the loan endpoints (FN-01-T03, T11).
+        SWEEP_FACTORIES["finance.Loan"] = _sweep_loan
+        SWEEP_FACTORIES["finance.LoanRateChange"] = _sweep_rate_change
+        SWEEP_FACTORIES["finance.LoanFee"] = _sweep_fee
+        SWEEP_FACTORIES["finance.LoanEvent"] = _sweep_event
+
+
+def _sweep_loan(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import Loan
+
+    with org_context(organisation):
+        loan = Loan(
+            organisation=organisation,
+            reference=f"SWEEP-{Loan._base_manager.count()}",
+            principal=Decimal("1000.00"),
+            nominal_annual_rate=Decimal("5.0000"),
+            term_months=12,
+            first_payment_date=dt.date(2026, 12, 1),
+        )
+        loan.save()
+        return loan
+
+
+def _sweep_rate_change(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import LoanRateChange
+
+    with org_context(organisation):
+        row = LoanRateChange(
+            organisation=organisation,
+            loan=_sweep_loan(organisation),
+            effective_date=dt.date(2027, 1, 1),
+            new_rate=Decimal("6.0000"),
+            reason="Sweep",
+        )
+        row.save()
+        return row
+
+
+def _sweep_fee(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import LoanFee
+
+    with org_context(organisation):
+        row = LoanFee(
+            organisation=organisation,
+            loan=_sweep_loan(organisation),
+            description="Sweep",
+            amount=Decimal("10.00"),
+            date=dt.date(2026, 11, 1),
+        )
+        row.save()
+        return row
+
+
+def _sweep_event(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.ledger.models import Account
+    from numo9.tenancy.context import org_context
+
+    from .models import LoanEvent
+
+    with org_context(organisation):
+        bank = Account(
+            organisation=organisation,
+            code=f"1{Account._base_manager.filter(organisation=organisation).count():03d}",
+            name_i18n={"en-ca": "Sweep bank"},
+            subtype="bank",
+        )
+        bank.save()
+        row = LoanEvent(
+            organisation=organisation,
+            loan=_sweep_loan(organisation),
+            kind="draw",
+            date=dt.date(2026, 12, 1),
+            amount=Decimal("10.00"),
+            account=bank,
+        )
+        row.save()
+        return row

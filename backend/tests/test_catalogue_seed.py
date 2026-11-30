@@ -56,8 +56,9 @@ def test_seven_products_and_planned_companion_apps() -> None:
 def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     keys = list(FeatureKey.objects.select_related("product"))
     prefixes = {k.product.code for k in keys}
-    # Phase 2 adds the items keys (catalogue 0004, H-01-T10): accounting.items_basic, inventory.
-    assert prefixes == {"accounting", "tax", "practice", "portal", "inventory"}
+    # Phase 2 adds the items keys (catalogue 0004, H-01-T10): accounting.items_basic, inventory;
+    # and the loan register's (catalogue 0005, FN-01-T11): finance.loans.
+    assert prefixes == {"accounting", "tax", "practice", "portal", "inventory", "finance"}
     for feature in keys:
         product, _area, action = split_key(feature.key)
         assert product == feature.product.code
@@ -73,7 +74,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "accounting.journals.approve",
         "tax.returns.approve",
     } <= seeded
-    assert len(seeded) == len(keys) == 63
+    assert len(seeded) == len(keys) == 65
 
 
 def test_seed_is_idempotent() -> None:

@@ -1,10 +1,17 @@
 /**
  * Global keyboard shortcuts in an organisation (A-09-T08): `?` opens the shortcut sheet; `N` then
  * a letter opens a quick-create action (`N C` → new contact, T06 registry); an entry's direct Alt
- * shortcut does too (Alt+T → transfer money, F-06-T08); Ctrl/⌘+K the palette (T07). Single keys never fire while typing (inputs, text areas, selects, editable content), with
+ * shortcut does too (Alt+T → transfer money, F-06-T08), and Alt+Shift ones (Alt+Shift+L → add
+ * loan, FN-01-T15); Ctrl/⌘+K the palette (T07). Single keys never fire while typing (inputs, text areas, selects, editable content), with
  * a modifier (other than Shift for `?`), or while a dialog is open.
  */
-import { QUICK_CREATE, quickCreateFor, quickCreateForAlt, type QuickCreate } from "./quickCreate";
+import {
+  QUICK_CREATE,
+  quickCreateFor,
+  quickCreateForAlt,
+  quickCreateForAltShift,
+  type QuickCreate,
+} from "./quickCreate";
 
 /** How long after `N` the second key counts. */
 export const SEQUENCE_MS = 1500;
@@ -22,6 +29,7 @@ export interface KeyLike {
   ctrlKey: boolean;
   metaKey: boolean;
   altKey: boolean;
+  shiftKey?: boolean;
 }
 
 /** What a key press does, given when `N` was pressed last (`pendingSince`, ms) and now. */
@@ -31,7 +39,10 @@ export function shortcutFor(
   now: number,
 ): ShortcutAction {
   if (event.altKey && !event.ctrlKey && !event.metaKey) {
-    const entry = quickCreateForAlt(event.key, event.code);
+    // Alt+Shift+L → add loan (FN-01-T15); plain Alt shortcuts keep Alt+T → transfer.
+    const entry = event.shiftKey
+      ? quickCreateForAltShift(event.key, event.code)
+      : quickCreateForAlt(event.key, event.code);
     return entry && !entry.availableIn ? { kind: "create", entry } : { kind: "none" };
   }
   if (event.ctrlKey || event.metaKey || event.altKey) return { kind: "none" };
