@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1040   Remaining: 1747   Progress: 37.32%
+TOTAL ATOMIC TASKS: 2787   Completed: 1041   Remaining: 1746   Progress: 37.35%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1375,7 +1375,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ K-07-T03 — DB constraint/validator: book ∈ {accounting, tax, both}; tax only on tax-adjustment/system journal types
 ✅ K-07-T04 — TaxAdjustmentCategory seed (Schedule 1 lines) + FK on tax-adjustment journal lines
 ✅ K-07-T05 — Book-aware ledger query layer (ledger.balances(book=…)) replacing direct queries in K-01
-❌ K-07-T06 — Per-book retained earnings roll at year end (C-06 extension)
+✅ K-07-T06 — Per-book retained earnings roll at year end (C-06 extension)
 ❌ K-07-T07 — Opening balances per book at conversion (C-05 adds tax column, defaults = accounting)
 ❌ K-07-T08 — Immutability: book cannot change on posted lines; recode (C-07) refuses book changes
 ❌ K-07-T09 — Property test: TB(accounting) = 0 and TB(tax) = 0 over random journal sets

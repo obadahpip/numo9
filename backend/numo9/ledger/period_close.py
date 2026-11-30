@@ -14,7 +14,13 @@ are zeroed by a closing journal (type Closing, posted by the ``year_end`` proces
 fiscal year end against **Retained earnings**; the same in the **tax** book (``both`` + ``tax``
 lines; its own net income when the books differ). Then the general ledger is closed to the year
 end (as ``close``, kind year-end). A December close already there is folded into the year-end.
-At most one open year-end close per year end: no closing journal is created twice.
+At most one open year-end close per year end: no closing journal is created twice. The Retained
+earnings account therefore carries one balance per book (``balances.retained_earnings``,
+K-07-T06); the close's audit event records each book's net income and retained earnings.
+
+``year_end_summary(organisation, fiscal_year_end)`` (K-07-T06) — per book: retained earnings at
+the start of the year, the year's net income, retained earnings at its end, and the closing
+journal of the book (``None`` while the year is open).
 
 ``reopen(period_close, user, reason, force=False)`` (T05) — **advisers only**, a reason is
 required; only the latest open close of the module, unless ``force``. The lock dates go back
@@ -41,6 +47,7 @@ from numo9.orgsettings.locks import is_adviser
 from numo9.orgsettings.models import LockDate, LockLevel, LockModule
 from numo9.tenancy.context import org_context
 
+from .balances import BOOKS, retained_earnings
 from .models import (
     Account,
     AccountType,
@@ -142,7 +149,13 @@ def _validate_close(organisation: Any, module: str, period_end: dt.date) -> None
 
 
 def _close_row(
-    organisation: Any, module: str, period_end: dt.date, person: Any, kind: str, **fields: Any
+    organisation: Any,
+    module: str,
+    period_end: dt.date,
+    person: Any,
+    kind: str,
+    meta: dict[str, Any] | None = None,
+    **fields: Any,
 ) -> PeriodClose:
     from numo9.audit.service import record
 
@@ -178,6 +191,7 @@ def _close_row(
             "period_end": period_end.isoformat(),
             "kind": kind,
             "previous_lock": previous,
+            **(meta or {}),
         },
     )
     return row
@@ -305,6 +319,7 @@ def close_year(organisation: Any, fiscal_year_end: dt.date, user: Any) -> Period
             month.reason = _("Replaced by the year-end close.")
             month.save()
         _validate_close(organisation, LockModule.GL, end)
+        income = {book: str(net_income(organisation, book, start, end)) for book in BOOKS}
         accounting = _closing_entry(organisation, Book.ACCOUNTING, start, end, person)
         tax = _closing_entry(organisation, Book.TAX, start, end, person)
         row = _close_row(
@@ -313,6 +328,14 @@ def close_year(organisation: Any, fiscal_year_end: dt.date, user: Any) -> Period
             end,
             person,
             CloseKind.YEAR_END,
+            # K-07-T06: each book's net income and retained earnings after the roll, audited.
+            meta={
+                "net_income": income,
+                "retained_earnings": {
+                    book: str(retained_earnings(book, end, organisation=organisation))
+                    for book in BOOKS
+                },
+            },
             accounting_entry=accounting,
             tax_entry=tax,
         )
@@ -320,6 +343,49 @@ def close_year(organisation: Any, fiscal_year_end: dt.date, user: Any) -> Period
             row.previous_lock = month.previous_lock
             row.save(update_fields=["previous_lock"])
         return row
+
+
+def year_end_summary(organisation: Any, fiscal_year_end: dt.date) -> dict[str, dict[str, Any]]:
+    """Retained earnings per book around a fiscal year (K-07-T06, module docstring). Net income is
+    the year's revenue − expenses before its closing journals."""
+    start, end = fiscal_year_of(organisation, fiscal_year_end)
+    with org_context(organisation):
+        row = (
+            PeriodClose._base_manager.filter(
+                organisation=organisation,
+                kind=CloseKind.YEAR_END,
+                period_end=end,
+                reopened_at__isnull=True,
+            )
+            .select_related("accounting_entry", "tax_entry")
+            .first()
+        )
+        closing: dict[str, JournalEntry | None] = {
+            Book.ACCOUNTING: row.accounting_entry if row is not None else None,
+            Book.TAX: row.tax_entry if row is not None else None,
+        }
+        out: dict[str, dict[str, Any]] = {}
+        for book in BOOKS:
+            entry = closing[book]
+            income = net_income(organisation, book, start, end)
+            if entry is not None:  # the roll zeroed the year: add back what it moved
+                income = _rolled(entry)
+            out[book] = {
+                "opening": retained_earnings(
+                    book, start - dt.timedelta(days=1), organisation=organisation
+                ),
+                "net_income": income,
+                "closing": retained_earnings(book, end, organisation=organisation),
+                "closing_entry": entry,
+            }
+        return out
+
+
+def _rolled(entry: JournalEntry) -> Decimal:
+    """The net income a closing journal moved to retained earnings (its RE line, credit +)."""
+    lines = entry.lines.filter(account__system_role="retained_earnings")
+    line = lines.values("debit", "credit").first()
+    return (line["credit"] - line["debit"]) if line else ZERO
 
 
 def year_end_check(organisation: Any, date: dt.date) -> ClosedPeriod | None:

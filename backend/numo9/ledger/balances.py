@@ -16,6 +16,9 @@ written once:
 - ``totals(book, …)`` → ``{account_id: (debits, credits)}``;
 - ``period_movements(ranges, book=…)`` / ``balances_at(dates, book=…)`` — one grouped query for
   several columns (moved here from ``reports.aggregation``, K-01-T04, which re-exports them);
+- ``retained_earnings(book, as_of)`` — the Retained earnings account's balance in a book: the
+  year-end roll posts one closing journal per book (C-06-T04), so the one account carries two
+  balances, one per book (K-07-T06, ADR-0008 §3).
 
 Drafts and entries awaiting approval never count.
 """
@@ -191,3 +194,21 @@ def balances_at(
         rows = rows.filter(tracking)
     found: Any = rows.values("account_id").annotate(**sums)
     return {row["account_id"]: [row[f"b{i}"] for i in range(len(dates))] for row in found}
+
+
+def retained_earnings(book: str, as_of: dt.date, *, organisation: Any = None) -> Decimal:
+    """The Retained earnings account's credit balance in ``book`` on ``as_of`` (K-07-T06):
+    opening balances, the year-end rolls of that book and anything else posted to it.
+    ``0.00`` when the chart has no Retained earnings account."""
+    from .models import Account, SystemRole
+
+    query = Account._base_manager.filter(system_role=SystemRole.RETAINED_EARNINGS)
+    if organisation is not None:
+        query = query.filter(organisation=organisation)
+    else:
+        query = Account.objects.filter(system_role=SystemRole.RETAINED_EARNINGS)
+    account = query.order_by("pk").first()
+    if account is None:
+        return ZERO
+    net = balances(book, as_of=as_of, accounts=[account.pk], organisation=organisation)
+    return -net.get(account.pk, ZERO)
