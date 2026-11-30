@@ -92,7 +92,8 @@ test("a tax adjustment requires a Schedule 1 category and shows its description"
     });
   });
   await page.goto(`/o/${ORG}/accounting/journals/new`);
-  await page.getByRole("radio", { name: "Tax adjustment" }).click();
+  await page.getByRole("radio", { name: "Tax adjustment" }).check({ force: true });
+  await expect(page.getByRole("radio", { name: "Tax adjustment" })).toBeChecked();
   await expect(page.locator("[data-tax-book]")).toBeVisible();
   await expect(page.locator("[data-tax-book-label]")).toHaveText("Tax book");
 
