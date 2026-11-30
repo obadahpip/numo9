@@ -105,6 +105,10 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "staff.DormantAlert",
                 # Staff activity (V-05-T07): reviewed — per-user counts, no tenant data.
                 "staff.StaffActivityDaily",
+                # Currencies (R-01-T01): reviewed — the ISO 4217 list and the published feed
+                # rates, the same for every tenant (an organisation's own rates are OrgOwned).
+                "currencies.Currency",
+                "currencies.FeedRate",
             }
         )
         == PLATFORM_MODELS

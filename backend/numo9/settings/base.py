@@ -76,6 +76,7 @@ INSTALLED_APPS = [
     "numo9.reports",  # K-01 report engine
     "numo9.dashboard",  # K-05 organisation dashboard
     "numo9.assurance",  # K-09 exceptions engine
+    "numo9.currencies",  # R-01 currencies and rates
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     "django.contrib.admin",
@@ -365,6 +366,10 @@ BREACHED_PASSWORD_CHECK = env_bool("NUMO9_BREACHED_PASSWORD_CHECK", True)
 BREACHED_PASSWORD_API = "https://api.pwnedpasswords.com/range/"  # noqa: S105 — a URL
 BREACHED_PASSWORD_TIMEOUT = 3.0  # seconds; the check fails open (logged) when the API is down
 
+# Exchange rates (R-01-T02): the Bank of Canada Valet API (daily FX rates, ~16:30 ET).
+NUMO9_FX_BOC_URL = env_str("NUMO9_FX_BOC_URL", "https://www.bankofcanada.ca/valet")
+NUMO9_FX_TIMEOUT = float(env_int("NUMO9_FX_TIMEOUT", 15))  # seconds per request
+
 # ---- Authentication: django-allauth headless (A-02) ---------------------------------------------
 # allauth for the web app's JSON API (/_allauth/browser/v1/…); Django's ModelBackend still serves
 # the admin login.
@@ -607,6 +612,12 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.staff.aggregate_activity": {
         "task": "numo9.staff.aggregate_activity",
         "schedule": crontab(minute=37),  # hourly: today's squares fill in during the day
+    },
+    # Exchange rates (R-01-T03): the Bank of Canada publishes by 16:30 ET; the last 7 days are
+    # fetched (a missed night, a revised rate), retried with backoff, one alert if all tries fail.
+    "numo9.currencies.fetch_rates": {
+        "task": "numo9.currencies.fetch_rates",
+        "schedule": crontab(minute=13, hour=22),  # 22:13 UTC = 17:13 / 18:13 Toronto
     },
     # Exceptions engine (K-09-T05): every organisation's rules re-evaluated overnight.
     "numo9.assurance.nightly": {

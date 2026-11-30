@@ -363,6 +363,57 @@ A note on one cell of a report (K-01-T09). Business record: `OrgOwnedModel` and 
 `row_key` (`account:5400`), `column_key` (empty = the whole row), `text`. One live note per cell
 (`reports_note_cell_unique`, `reports_note_layout_cell_unique`).
 
+## Currencies (`currencies`) {#currencies}
+
+Design: [Currencies and exchange rates](../architecture/currencies.md) (R-01).
+
+### `currencies_currency` — Currency {#currencies-currency}
+
+The ISO 4217 list (R-01-T01). Platform data (the same for every organisation), seeded from
+`numo9/currencies/data/iso4217.json`.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `code` | varchar(3) | no | Unique; three capital letters (`currencies_currency_code_iso`) |
+| `name`, `name_fr` | varchar(80) | no | English and French names |
+| `minor_units` | smallint | no | Decimals (2 for CAD, 0 for JPY, 3 for KWD); at most 4 |
+| `is_active` | boolean | no | A retired code is made inactive, never deleted |
+
+### `currencies_feedrate` — Published exchange rate {#currencies-feedrate}
+
+A published daily rate (R-01-T02). Platform data: stored once for every organisation.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `provider` | varchar(16) | no | `boc` (Bank of Canada Valet) |
+| `date` | date | no | The publication day |
+| `currency` | varchar(3) | no | ISO code; `(provider, date, currency)` unique (`currencies_feedrate_one_per_day`) |
+| `rate` | numeric(20, 10) | no | One unit of `currency` in CAD; above zero |
+| `fetched_at` | timestamptz | no | Last time the row was written |
+
+### `currencies_orgcurrency` — Organisation currency {#currencies-orgcurrency}
+
+A foreign currency the organisation turned on (R-01-T01). Business record: `OrgOwnedModel`,
+`AuditedModel`, row-level security. `currency` (ISO code; never the base currency), `is_enabled`
+(turned off keeps the row and its rates). One live row per organisation and currency
+(`currencies_orgcurrency_one_per_org`).
+
+### `currencies_exchangerate` — Exchange rate {#currencies-exchangerate}
+
+The organisation's own rate for a day (R-01-T01, T05). Business record: `OrgOwnedModel`,
+`AuditedModel`, row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `date` | date | no | The day documents use it for |
+| `from_currency`, `to_currency` | varchar(3) | no | 1 `from` = `rate` `to`; different (`currencies_exchangerate_two_currencies`) |
+| `rate` | numeric(20, 10) | no | Above zero (`currencies_exchangerate_rate_positive`) |
+| `source` | varchar(8) | no | `manual` (an override) or `import` |
+| `reason` | varchar(500) | no | Why; required for `manual` (`currencies_exchangerate_manual_has_reason`) |
+
+`(organisation, date, from_currency, to_currency, source)` is unique among live rows
+(`currencies_exchangerate_one_per_day`).
+
 ## Organisation settings (`orgsettings`)
 
 Design: [Organisation settings and lock dates](../architecture/organisation-settings.md).
@@ -389,7 +440,7 @@ The one settings row of an organisation (A-05-T01). Business record: `OrgOwnedMo
 | `email` | varchar(254) | no | Email address |
 | `website` | varchar(200) | no | Website URL |
 | `fye_month`, `fye_day` | smallint | no | Fiscal year end; 12/31 by default; month 1–12, day 1–31 (`orgsettings_fye_month_valid`, `orgsettings_fye_day_valid`) and a day the month has (model) |
-| `base_currency` | varchar(3) | no | Always `CAD` (`orgsettings_base_currency_cad`); not editable |
+| `base_currency` | varchar(3) | no | ISO 4217 code, `CAD` by default (`orgsettings_base_currency_iso`); not editable in the form — changed only through `numo9.currencies.base.change_base_currency`, and only before the first posting (R-01-T06) |
 | `time_zone` | varchar(64) | no | IANA time zone; mirrored to `tenancy_organisation.time_zone` |
 | `time_format` | varchar(3) | no | `12h` (default) or `24h` for the organisation's documents and emails |
 | `sales_terms_type`, `purchase_terms_type` | varchar(32) | no | `days_after_document` (default), `days_after_month_end`, `day_of_following_month`, `day_of_current_month` |

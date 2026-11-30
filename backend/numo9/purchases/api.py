@@ -286,6 +286,8 @@ class BillSerializer(serializers.Serializer[Any]):
     holdback_value = serializers.DecimalField(
         max_digits=18, decimal_places=4, min_value=Decimal("0"), default=Decimal("0")
     )
+    # Empty: the supplier's currency when the organisation has it, else the base (R-01-T07).
+    currency = serializers.CharField(required=False, allow_blank=True, default="", max_length=3)
     lines = BillLineSerializer(many=True, max_length=500)  # type: ignore[call-arg]
     document = serializers.UUIDField(required=False, allow_null=True, default=None)
     version = serializers.IntegerField(required=False, allow_null=True, default=None)
@@ -382,6 +384,8 @@ HEADER = (
 
 
 def _save(bill: Bill, values: dict[str, Any], records: dict[str, Any]) -> Bill:
+    from numo9.currencies.defaults import document_currency
+
     from .bills import recalculate
 
     taken = number_conflict(
@@ -401,6 +405,12 @@ def _save(bill: Bill, values: dict[str, Any], records: dict[str, Any]) -> Bill:
     bill.terms = records["terms"]
     for field in HEADER:
         setattr(bill, field, values[field])
+    try:
+        bill.currency = document_currency(
+            bill.contact, values.get("currency", ""), bill.currency if bill.pk else None
+        )
+    except DjangoValidationError as error:
+        raise serializers.ValidationError(error.message_dict) from None
     bill.supplier_invoice_no = normalise(values["supplier_invoice_no"])
     if bill.due_date is None:
         from numo9.documents.due_dates import document_terms, due_date

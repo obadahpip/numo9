@@ -24,6 +24,9 @@ export const ACCOUNTING_FEATURES = [
   "accounting.bills.approve",
   "accounting.purchase_orders.approve",
   "accounting.expense_claims.approve",
+  // R-01: multi-currency is part of Accounting (gap-11).
+  "accounting.multi_currency.read",
+  "accounting.multi_currency.write",
 ];
 
 export function entitlements(overrides: Record<string, unknown> = {}) {

@@ -4114,6 +4114,141 @@ msgstr ""
 msgid "%(code)s is already on row %(row)d."
 msgstr ""
 
+msgid "This field is required."
+msgstr ""
+
+msgid "Use the date format YYYY-MM-DD."
+msgstr ""
+
+msgid "entered rate"
+msgstr ""
+
+msgid "imported rate"
+msgstr ""
+
+#, python-format
+msgid "%(source)s, %(date)s — prior business day"
+msgstr ""
+
+#, python-format
+msgid "%(source)s, %(date)s"
+msgstr ""
+
+#, python-format
+msgid "1 %(from)s = %(rate)s %(to)s (%(detail)s)"
+msgstr ""
+
+msgid "That currency isn't turned on for this organisation."
+msgstr ""
+
+#, python-format
+msgid "Choose at most %(days)d days."
+msgstr ""
+
+msgid "That exchange rate doesn't exist."
+msgstr ""
+
+msgid "Currencies"
+msgstr ""
+
+#, python-format
+msgid "The base currency stays %(code)s: journal %(number)s was posted on %(date)s, so the ledger is in %(code)s. You can still turn on other currencies for invoices, bills and bank accounts."
+msgstr ""
+
+#, python-format
+msgid "%(code)s is turned on as a foreign currency: turn it off first."
+msgstr ""
+
+#, python-format
+msgid "Turn on %(code)s under Currencies before using it on a document."
+msgstr ""
+
+#, python-format
+msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
+msgstr ""
+
+msgid "French name"
+msgstr ""
+
+msgid "decimals"
+msgstr ""
+
+msgid "currencies"
+msgstr ""
+
+msgid "enabled"
+msgstr ""
+
+msgid "organisation currency"
+msgstr ""
+
+msgid "organisation currencies"
+msgstr ""
+
+#, python-format
+msgid "%(code)s is the organisation's base currency: it is always available."
+msgstr ""
+
+msgid "provider"
+msgstr ""
+
+msgid "rate"
+msgstr ""
+
+msgid "fetched at"
+msgstr ""
+
+msgid "published exchange rate"
+msgstr ""
+
+msgid "published exchange rates"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Imported"
+msgstr ""
+
+msgid "from currency"
+msgstr ""
+
+msgid "to currency"
+msgstr ""
+
+msgid "exchange rate"
+msgstr ""
+
+msgid "exchange rates"
+msgstr ""
+
+msgid "Enter a rate above zero, e.g. 1.3684."
+msgstr ""
+
+msgid "A rate converts between two different currencies."
+msgstr ""
+
+#, python-format
+msgid "Turn on %(code)s under Currencies before entering its rate."
+msgstr ""
+
+msgid "Say why this rate replaces the published one, e.g. “Rate on the bank statement”."
+msgstr ""
+
+#, python-format
+msgid "There's no manual %(from)s rate on %(date)s to remove."
+msgstr ""
+
+msgid "See the organisation's currencies and exchange rates"
+msgstr ""
+
+msgid "Turn currencies on and off, enter exchange rates and change the base currency"
+msgstr ""
+
+#, python-format
+msgid "There's no exchange rate for %(from)s to %(to)s on %(date)s or the %(days)s days before. Enter the rate for that date."
+msgstr ""
+
 #, python-format
 msgid "The dashboard layout wasn't saved: %(problem)s."
 msgstr ""
@@ -5527,9 +5662,6 @@ msgstr ""
 msgid "Importing"
 msgstr ""
 
-msgid "Imported"
-msgstr ""
-
 msgid "sheet"
 msgstr ""
 
@@ -6054,9 +6186,6 @@ msgid " (default)"
 msgstr ""
 
 msgid "Base price"
-msgstr ""
-
-msgid "This field is required."
 msgstr ""
 
 msgid "Use sales or purchase."
@@ -7520,9 +7649,6 @@ msgid "metadata"
 msgstr ""
 
 msgid "Files in object storage sent with the email: [{\"key\", \"filename\", \"content_type\"}]."
-msgstr ""
-
-msgid "provider"
 msgstr ""
 
 msgid "provider message id"
@@ -11598,9 +11724,6 @@ msgstr ""
 msgid "daily staff activity"
 msgstr ""
 
-msgid "Use the date format YYYY-MM-DD."
-msgstr ""
-
 msgid "That tax component doesn't exist."
 msgstr ""
 
@@ -12030,9 +12153,6 @@ msgid "late adjustments"
 msgstr ""
 
 msgid "tax point"
-msgstr ""
-
-msgid "rate"
 msgstr ""
 
 msgid "basis"

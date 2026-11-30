@@ -185,6 +185,9 @@ def approve(bill: Bill, user: Any, *, with_variance: bool = False) -> Bill:
                 bill=str(locked),
                 status=str(BillStatus(locked.status).label).lower(),
             )
+        from numo9.currencies.defaults import assert_base_currency
+
+        assert_base_currency(locked, _refuse, "purchases.bill.foreign_currency")
         _check_supplier_invoice(locked)
         shown = bill_preview(locked)
         if not shown.complete:

@@ -36,6 +36,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.assurance.urls")),  # exceptions engine (K-09)
     path("api/v1/", include("numo9.dashboard.urls")),  # organisation home (K-05)
     path("api/v1/", include("numo9.tax.urls")),  # tax codes and rates (G-01-T11)
+    path("api/v1/", include("numo9.currencies.urls")),  # currencies and exchange rates (R-01)
     path("api/v1/", include("numo9.documents.urls")),  # document calculation (D-01-T09)
     path("api/v1/", include("numo9.billing.urls")),  # subscription billing (U-04)
     path("api/v1/", include("numo9.platform.urls")),  # platform console (U-06)

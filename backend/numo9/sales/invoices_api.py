@@ -262,6 +262,8 @@ class InvoiceSerializer(serializers.Serializer[Any]):
         max_digits=18, decimal_places=4, min_value=Decimal("0"), default=Decimal("0")
     )
     notes = serializers.CharField(required=False, allow_blank=True, default="")
+    # Empty: the customer's currency when the organisation has it, else the base (R-01-T07).
+    currency = serializers.CharField(required=False, allow_blank=True, default="", max_length=3)
     lines = InvoiceLineSerializer(many=True, max_length=500)  # type: ignore[call-arg]
     attachments = serializers.ListField(
         child=serializers.UUIDField(), required=False, default=list, max_length=20
@@ -329,12 +331,22 @@ HEADER = (
 
 
 def _save(invoice: Invoice, values: dict[str, Any], records: dict[str, Any]) -> Invoice:
+    from django.core.exceptions import ValidationError
+
+    from numo9.currencies.defaults import document_currency
+
     from .posting import recalculate
 
     invoice.contact = records["customer"]
     invoice.terms = records["terms"]
     for field in HEADER:
         setattr(invoice, field, values[field])
+    try:
+        invoice.currency = document_currency(
+            invoice.contact, values.get("currency", ""), invoice.currency if invoice.pk else None
+        )
+    except ValidationError as error:
+        raise serializers.ValidationError(error.message_dict) from None
     if invoice.due_date is None:
         from numo9.documents.due_dates import document_terms, due_date
 

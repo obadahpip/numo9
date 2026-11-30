@@ -22,6 +22,7 @@ import {
   Input,
   formatDate,
   formatMoney,
+  todayIn,
   type AppLocale,
   type DataGridColumn,
 } from "@numo9/ui";
@@ -30,6 +31,7 @@ import { useLocale } from "next-intl";
 import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 
 import { RecordHistory } from "@/audit/RecordHistory";
+import { DocumentRate } from "@/currencies/DocumentRate";
 import { useGridLabels } from "@/directory/DirectoryScreen";
 import { useFormatMessage } from "@/i18n";
 
@@ -226,6 +228,13 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
                 .filter(Boolean)
                 .join(" · ")}
             </p>
+            {/* R-01-T10: today's rate of a foreign-currency bank account. */}
+            <DocumentRate
+              org={org}
+              currency={account.currency}
+              date={todayIn(TIME_ZONE)}
+              readOnly
+            />
           </div>
           <div className="flex flex-col items-end gap-1">
             <p className="text-xs text-fg-muted">{fm(m.ledgerBalance)}</p>

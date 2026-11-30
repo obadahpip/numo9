@@ -40,6 +40,7 @@ import { filesApi } from "@/files/api";
 import { uploadFile } from "@/files/upload";
 import { useItemLines } from "@/items/useItemLines";
 import { EarlyDiscountNotice } from "@/documents/EarlyDiscountNotice";
+import { DocumentRate } from "@/currencies/DocumentRate";
 import { useFormatMessage } from "@/i18n";
 import { taxApi, type TaxCode } from "@/tax/api";
 
@@ -454,6 +455,8 @@ export function InvoiceEditor({
           </select>
         </label>
       </fieldset>
+      {/* R-01-T10: the exchange rate of a foreign-currency invoice's date. */}
+      <DocumentRate org={org} currency={invoice?.currency} date={date} readOnly={!editable} />
 
       <DocumentLines
         lines={lines}

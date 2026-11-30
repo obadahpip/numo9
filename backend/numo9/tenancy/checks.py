@@ -72,6 +72,10 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "packages.PromoCode",
         # CRA GIFI codes (C-01-T04): the published list, the same for every organisation.
         "ledger.GifiCode",
+        # Currencies (R-01-T01): the ISO 4217 list and the published daily rates (Bank of
+        # Canada), the same for every organisation; an organisation's own rates are OrgOwned.
+        "currencies.Currency",
+        "currencies.FeedRate",
         # CRA per-kilometre allowance rates (E-04-T02): published rates, the same for everyone.
         "purchases.MileageRate",
         # Organisation directory (V-01-T02): a derived, cross-organisation read model of directory
