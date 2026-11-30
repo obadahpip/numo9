@@ -18,6 +18,8 @@ export const ACCOUNTING_FEATURES = [
   "accounting.documents.read",
   "accounting.banking.read",
   "accounting.banking.write",
+  "accounting.projects.read",
+  "accounting.projects.write",
   "accounting.documents.write",
   "accounting.sales_invoices.read",
   "accounting.sales_invoices.write",

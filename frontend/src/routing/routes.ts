@@ -65,6 +65,11 @@ const labels = defineMessages({
     defaultMessage: "Items",
     description: "Module name (H-01): the items catalog",
   },
+  projects: {
+    id: "routes.projects",
+    defaultMessage: "Projects",
+    description: "Module name (J-01): projects and their profitability",
+  },
   priceLists: {
     id: "routes.priceLists",
     defaultMessage: "Price lists",
@@ -377,6 +382,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
       "inventory/items/list",
       "inventory/browse.aspx",
     ],
+  },
+  {
+    // J-01-T09: projects — part of the Accounting product (gap #51), not an add-on.
+    path: "projects",
+    feature: "accounting.projects.read",
+    label: labels.projects,
+    aliases: ["project", "jobs", "engagements", "projects/list", "projects/projects.aspx"],
   },
   {
     // H-01-T19: price lists and customer prices.

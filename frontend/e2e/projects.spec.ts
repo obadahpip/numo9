@@ -4,7 +4,8 @@ import { CUSTOMER, REVENUE, mockInvoiceEditor } from "./invoices-fixtures";
 
 /**
  * J-01 projects on a mocked API: the optional Project column of the shared line grid (T08 —
- * hidden by default, the column chooser shows it, the picker sends the project with the line).
+ * hidden by default, the column chooser shows it, the picker sends the project with the line) and
+ * the projects list and project page (T09 — cards or table, health colour, every figure drills).
  * Rules are tested on the real API in backend/tests/test_projects_*.
  */
 const ORG = "acme";
@@ -102,4 +103,86 @@ test("line grid: the Project column is hidden by default; the chooser shows it (
   await page.getByRole("button", { name: "Save draft" }).click();
   await expect.poll(() => state.posts.length).toBeGreaterThan(0);
   expect(state.posts[0]?.body).toMatchObject({ lines: [{ project: RENO, account: REVENUE }] });
+});
+
+test("projects list: cards or table with the margin health; a card opens the project (T09)", async ({
+  page,
+}) => {
+  await mockProjects(page);
+  await page.goto(`/o/${ORG}/projects`);
+  const card = page.getByRole("link", { name: /RENO-24/ });
+  await expect(card.getByText("68.0 % · On target")).toBeVisible();
+  await expect(page.getByText("20.0 % · Below target")).toBeVisible();
+  await page.getByRole("button", { name: "Table" }).click();
+  await expect(page.getByRole("columnheader", { name: "Margin" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("table")).toBeVisible(); // the view is remembered
+});
+
+test("project page: every figure drills to its lines (T09)", async ({ page }) => {
+  await mockProjects(page);
+  await page.route(`**/api/v1/o/${ORG}/projects/${RENO}`, (r) =>
+    r.fulfill({ json: { ...project(), tasks: [] } }),
+  );
+  await page.route(`**/api/v1/o/${ORG}/projects/${RENO}/pnl*`, (r) =>
+    r.fulfill({
+      json: {
+        project: { id: RENO, code: "RENO-24" },
+        from: "2026-11-01",
+        to: "2026-11-30",
+        pnl: figures(),
+        life: figures(),
+        budget: {
+          revenue: "18400.00",
+          cost: "13800.00",
+          margin: "4600.00",
+          remaining_cost: "12600.00",
+          remaining_revenue: "14650.00",
+        },
+        target_margin_pct: "25.00",
+        time_cost_available: false,
+      },
+    }),
+  );
+  await page.route(`**/api/v1/o/${ORG}/projects/${RENO}/lines*`, (r) => {
+    const kind = new URL(r.request().url()).searchParams.get("kind");
+    const amount = kind === "revenue" ? "3750.00" : "1200.00";
+    return r.fulfill({
+      json: {
+        kind,
+        total: amount,
+        count: 1,
+        page: 1,
+        pages: 1,
+        page_size: 50,
+        lines: [
+          {
+            date: "2026-11-04",
+            journal: "JE-0003",
+            narration: "",
+            description: "",
+            account: { code: "5100", name: "Job materials" },
+            contact: "Northwood Timber",
+            amount,
+            source: {
+              type: "purchases.bill",
+              url: `/o/${ORG}/purchases/bills/b1`,
+              journal_url: "",
+            },
+          },
+        ],
+      },
+    });
+  });
+  await page.goto(`/o/${ORG}/projects/${RENO}`);
+  for (const [name, total] of [
+    [/Revenue: \$3,750.00/, "$3,750.00"],
+    [/Direct costs: \$1,200.00/, "$1,200.00"],
+    [/Costs: \$1,200.00/, "$1,200.00"],
+  ] as const) {
+    await page.getByRole("button", { name }).click();
+    const panel = page.getByRole("region", { name: new RegExp(`· \\${total} ·`) });
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole("link")).toHaveAttribute("href", `/o/${ORG}/purchases/bills/b1`);
+  }
 });
