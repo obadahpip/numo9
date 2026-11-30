@@ -24,6 +24,8 @@ class InventoryConfig(AppConfig):
         # The first time an organisation is entitled to Inventory it gets the "Main" default
         # location (H-03-T02).
         on_activation(INVENTORY_PRODUCT, _seed_default_location)
+        # … and the six system adjustment reasons with their accounts (H-04-T04).
+        on_activation(INVENTORY_PRODUCT, _seed_reasons)
 
         from numo9.audit.query import register_scope
 
@@ -41,6 +43,12 @@ class InventoryConfig(AppConfig):
 
         # The back-dated stock check reads the movement history (H-03-T06).
         set_as_of_provider(MovementLedgerProvider())
+
+
+def _seed_reasons(organisation: Any) -> None:
+    from .reasons import ensure_reasons
+
+    ensure_reasons(organisation)
 
 
 def _seed_default_location(organisation: Any) -> None:

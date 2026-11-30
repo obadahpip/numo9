@@ -846,13 +846,86 @@ class StockDocumentLine(OrgOwnedModel):
         super().save(*args, **kwargs)
 
 
+class ReasonCode(models.TextChoices):
+    """The seeded adjustment reasons (H-04-T04); organisations may add their own codes."""
+
+    COUNT = "count", _("Stock count")
+    DAMAGE = "damage", _("Damage")
+    EXPIRY = "expiry", _("Expiry")
+    WRITE_DOWN = "write_down", _("Write-down")
+    OPENING = "opening", _("Opening stock")
+    OTHER = "other", _("Other")
+
+
+class AdjustmentReason(AuditedModel, OrgOwnedModel):
+    """Why stock is adjusted (H-04-T04): a code, a name and the account the adjustment posts
+    against (Dr/Cr Inventory vs this account). Every organisation gets the six system reasons
+    (``numo9.inventory.reasons.ensure_reasons``): count, damage, expiry and write-down and other
+    post to *Inventory adjustments* (5040, else cost of goods sold); opening stock posts to the
+    *Conversion balances suspense* account of the opening balances (C-05). A reason without an
+    account takes that default when an adjustment is posted."""
+
+    code = models.CharField(_("code"), max_length=32)
+    name = models.CharField(_("name"), max_length=80)
+    account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("account"),
+    )
+    is_system = models.BooleanField(_("system reason"), default=False)
+    is_active = models.BooleanField(_("active"), default=True)
+    position = models.PositiveSmallIntegerField(_("position"), default=0)
+
+    class Meta:
+        ordering = ("position", "code")
+        verbose_name = _("adjustment reason")
+        verbose_name_plural = _("adjustment reasons")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                "code",
+                condition=models.Q(deleted_at__isnull=True),
+                name="inventory_reason_code_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(code__regex=r"^[a-z][a-z0-9_]{0,31}$"),
+                name="inventory_reason_code_format",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.label
+
+    def audit_label(self) -> str:
+        return self.label
+
+    @property
+    def label(self) -> str:
+        """The system reasons' names in the person's language; others as entered."""
+        if self.is_system and self.code in ReasonCode.values:
+            return str(ReasonCode(self.code).label)
+        return self.name
+
+
 class StockAdjustment(StockDocument):
     """A stock adjustment (H-04-T03): + / − quantities of items at one location for a reason
-    (H-04-T04), posted against the reason's account. Its journal is ``journal_entry``; its
-    reversal's is ``reversal_entry``."""
+    (H-04-T04: count, damage, expiry, write-down, opening, other), posted against the reason's
+    account. Its journal is ``journal_entry``; its reversal's is ``reversal_entry``."""
 
     location = models.ForeignKey(
         Location, on_delete=models.PROTECT, related_name="+", verbose_name=_("location")
+    )
+    #: Required to post (H-04-T04); a draft may be saved without it.
+    reason = models.ForeignKey(
+        AdjustmentReason,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reason"),
     )
     journal_entry = models.ForeignKey(
         "ledger.JournalEntry",
