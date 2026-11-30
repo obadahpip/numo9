@@ -2680,6 +2680,98 @@
   },
   "inventory": {
     "item": {
+      "form": {
+        "accounts": "Accounts",
+        "archive": "Archive",
+        "archivedNotice": "This item is archived: it's hidden from pickers and kept on every document.",
+        "backToList": "All items",
+        "barcode": {
+          "label": "Barcode"
+        },
+        "basics": "The basics",
+        "cancel": "Cancel",
+        "category": {
+          "label": "Category",
+          "none": "No category"
+        },
+        "choose": "Choose…",
+        "code": {
+          "hint": "Short and unique, e.g. CH-100. It's how lines and imports find the item.",
+          "label": "Code"
+        },
+        "cogsAccount": {
+          "label": "Cost of goods sold account"
+        },
+        "description": {
+          "label": "Description on lines"
+        },
+        "failed": "The item couldn't be saved. Check the fields marked and try again.",
+        "identifiers": "Identifiers",
+        "inventoryAccount": {
+          "label": "Inventory account"
+        },
+        "isPurchased": {
+          "label": "I buy this item"
+        },
+        "isSold": {
+          "label": "I sell this item"
+        },
+        "keyboardHint": "Ctrl+Enter saves, Esc cancels.",
+        "loadFailed": "The item couldn't be loaded.",
+        "more": "Description",
+        "name": {
+          "label": "Name"
+        },
+        "newTitle": "New item",
+        "noAccounts": "No matching accounts",
+        "preview": {
+          "create": "Saving creates these accounts:",
+          "edit": "Choose other accounts under Accounts.",
+          "existing": "This item will use these accounts:",
+          "new": "New · GIFI {gifi}",
+          "role": "{role, select, inventory {Inventory asset} cogs {Cost of goods sold} other {Account}}",
+          "row": "{code} {name}",
+          "title": "Accounts for tracked stock"
+        },
+        "purchaseAccount": {
+          "label": "Purchase account"
+        },
+        "purchasePrice": {
+          "label": "Cost"
+        },
+        "purchaseTax": {
+          "label": "Purchase tax code"
+        },
+        "purchasing": "Purchasing",
+        "restore": "Make active again",
+        "retry": "Try again",
+        "salesAccount": {
+          "label": "Sales account"
+        },
+        "salesPrice": {
+          "label": "Sale price"
+        },
+        "salesTax": {
+          "label": "Sales tax code"
+        },
+        "save": "Save item",
+        "saved": "Item saved.",
+        "saving": "Saving…",
+        "sku": {
+          "label": "SKU"
+        },
+        "title": "{code} {name}",
+        "type": {
+          "gated": "Tracked stock is part of the Inventory product, which isn't in this package.",
+          "label": "Type",
+          "service": "Service",
+          "serviceHelp": "Work or time you bill. Never affects stock.",
+          "tracked": "Tracked stock",
+          "trackedHelp": "Numo9 counts it and posts the cost of goods sold when you sell it.",
+          "untracked": "Untracked goods",
+          "untrackedHelp": "Goods you buy or sell without counting them, such as supplies."
+        }
+      },
       "list": {
         "addItem": "Add item",
         "allCategories": "All categories",

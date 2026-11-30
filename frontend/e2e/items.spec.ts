@@ -4,7 +4,9 @@ import { expectAccessible, mockCsrf } from "./auth-helpers";
 
 /**
  * H-01 items screens on a mocked API: the items list (T16 — badges, category tree, type chips,
- * search). Rules are tested on the real API in backend/tests/test_items_*.
+ * search) and the item editor (T17 — flow F1 steps 1–4: a tracked item on a fresh organisation,
+ * the inventory and COGS accounts preview, save). Rules are tested on the real API in
+ * backend/tests/test_items_*.
  */
 const ORG = "acme";
 const CHAIR = "11111111-0000-4000-8000-000000000001";
@@ -43,6 +45,25 @@ const service = row({
   purchase_price: null,
   margin_pct: null,
 });
+const detail = (over: Record<string, unknown> = {}) => ({
+  ...row(),
+  description: "",
+  sales_account: null,
+  purchase_account: null,
+  inventory_account: { id: "a-1500", code: "1500", name: "Inventory" },
+  cogs_account: { id: "a-5000", code: "5000", name: "Cost of goods sold" },
+  sales_tax_code: null,
+  purchase_tax_code: null,
+  sales_tax_key: "",
+  purchase_tax_key: "",
+  custom_fields: {},
+  image_urls: null,
+  archived_at: null,
+  created_at: "2026-11-30T10:00:00Z",
+  category_path: [],
+  ...over,
+});
+
 async function mockCatalog(page: Page) {
   await mockCsrf(page);
   await page.route("**/api/v1/o/acme/views?*", (r) => r.fulfill({ json: [] }));
@@ -99,5 +120,61 @@ test("items list: badges, category tree, type chips and a barcode search", async
   await page.getByRole("searchbox").fill("0012345678905");
   await expect(grid.getByText("Design consultation")).toHaveCount(0);
   await expect(grid.getByText("Oak dining chair")).toBeVisible();
+  await expectAccessible(page);
+});
+
+test("item editor: a first tracked item with the accounts preview (F1 steps 1–4)", async ({
+  page,
+}) => {
+  await mockCatalog(page);
+  await page.route("**/api/v1/o/acme/accounts?*", (r) =>
+    r.fulfill({ json: { results: [], count: 0 } }),
+  );
+  await page.route("**/api/v1/o/acme/tax/codes?*", (r) => r.fulfill({ json: { results: [] } }));
+  await page.route("**/api/v1/o/acme/inventory/items/account-preview", (r) =>
+    r.fulfill({
+      json: {
+        needs_confirmation: true,
+        accounts: [
+          {
+            role: "inventory",
+            action: "create",
+            code: "1500",
+            name: "Inventory",
+            gifi: "1121",
+            account: null,
+          },
+          {
+            role: "cogs",
+            action: "create",
+            code: "5000",
+            name: "Cost of goods sold",
+            gifi: "8320",
+            account: null,
+          },
+        ],
+      },
+    }),
+  );
+  let sent: Record<string, unknown> = {};
+  await page.route("**/api/v1/o/acme/inventory/items", async (r) => {
+    if (r.request().method() !== "POST") return r.fallback();
+    sent = r.request().postDataJSON() as Record<string, unknown>;
+    return r.fulfill({ status: 201, json: detail({ name: sent.name, code: sent.code }) });
+  });
+  await page.route(`**/api/v1/o/acme/inventory/items/${CHAIR}`, (r) =>
+    r.fulfill({ json: detail() }),
+  );
+  await page.goto(`/o/${ORG}/inventory/items/new`);
+  await page.getByLabel("Name").fill("Oak dining chair");
+  await page.getByLabel("Code").fill("CH-100");
+  await page.getByRole("radio", { name: /Tracked stock/ }).check();
+  await expect(page.getByText("1500 Inventory")).toBeVisible();
+  await expect(page.getByText("5000 Cost of goods sold")).toBeVisible();
+  await page.getByLabel("Sale price").fill("150");
+  await page.getByRole("button", { name: "Save item" }).click();
+  await expect.poll(() => sent.provision_accounts).toBe(true);
+  expect(sent.type).toBe("tracked");
+  await expect(page).toHaveURL(new RegExp(`/inventory/items/${CHAIR}$`));
   await expectAccessible(page);
 });
