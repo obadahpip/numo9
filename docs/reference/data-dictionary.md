@@ -389,7 +389,7 @@ The one settings row of an organisation (A-05-T01). Business record: `OrgOwnedMo
 | `email` | varchar(254) | no | Email address |
 | `website` | varchar(200) | no | Website URL |
 | `fye_month`, `fye_day` | smallint | no | Fiscal year end; 12/31 by default; month 1–12, day 1–31 (`orgsettings_fye_month_valid`, `orgsettings_fye_day_valid`) and a day the month has (model) |
-| `base_currency` | varchar(3) | no | Always `CAD` (`orgsettings_base_currency_cad`); not editable |
+| `base_currency` | varchar(3) | no | ISO 4217 code, `CAD` by default (`orgsettings_base_currency_iso`); not editable in the form — changed only through `numo9.currencies.base.change_base_currency`, and only before the first posting (R-01-T06) |
 | `time_zone` | varchar(64) | no | IANA time zone; mirrored to `tenancy_organisation.time_zone` |
 | `time_format` | varchar(3) | no | `12h` (default) or `24h` for the organisation's documents and emails |
 | `sales_terms_type`, `purchase_terms_type` | varchar(32) | no | `days_after_document` (default), `days_after_month_end`, `day_of_following_month`, `day_of_current_month` |

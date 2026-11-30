@@ -3,8 +3,9 @@
 ``OrganisationSettings`` (A-05-T01) is the one settings row of an organisation: who it is (legal
 and display name, industry, business structure), where it is (a Canadian mailing address and an
 optional separate physical address — Province and Postal code, never "State" and "ZIP", gap-39),
-how to reach it (phone, email, website), its fiscal year end, its base currency (CAD, locked), its
-time zone and default time format, and the default payment terms of sales and purchases.
+how to reach it (phone, email, website), its fiscal year end, its base currency (CAD by default;
+changed only before the first posting — ``numo9.currencies.base``, R-01-T06), its time zone
+and default time format, and the default payment terms of sales and purchases.
 
 It is an organisation record (``OrgOwnedModel``: scoped to the active organisation, public UUID,
 soft delete) with every change in the audit log (``AuditedModel``, A-04), so a change made by a
@@ -44,7 +45,7 @@ from .validators import (
     validate_province,
 )
 
-#: Base currency of every Numo9 organisation (multi-currency adds foreign currencies, not a base).
+#: Default base currency of a Numo9 organisation (locked after the first posting, R-01-T06).
 BASE_CURRENCY = "CAD"
 #: Default country of an address (ISO 3166-1 alpha-2).
 CANADA = "CA"
@@ -373,9 +374,10 @@ class OrganisationSettings(AuditedModel, OrgOwnedModel):
         verbose_name_plural = _("organisation settings")
         constraints: ClassVar[list[models.BaseConstraint]] = [
             models.UniqueConstraint(fields=["organisation"], name="orgsettings_one_per_org"),
+            # CAD by default; another ISO code only before the first posting (R-01-T06).
             models.CheckConstraint(
-                condition=models.Q(base_currency=BASE_CURRENCY),
-                name="orgsettings_base_currency_cad",
+                condition=models.Q(base_currency__regex=r"^[A-Z]{3}$"),
+                name="orgsettings_base_currency_iso",
             ),
             models.CheckConstraint(
                 condition=models.Q(fye_month__gte=1, fye_month__lte=12),
@@ -455,8 +457,33 @@ class OrganisationSettings(AuditedModel, OrgOwnedModel):
                 self.phone = normalise_phone(self.phone)
             except ValidationError as error:
                 errors.setdefault("phone", []).append(error)
+        self._clean_base_currency(errors)
         if errors:
             raise ValidationError(errors)
+
+    def _clean_base_currency(self, errors: dict[str, list[ValidationError]]) -> None:
+        """An ISO code; changed only before the first posting (R-01-T06, numo9.currencies.base)."""
+        from numo9.contacts.validators import validate_currency
+        from numo9.currencies.base import check_base_change
+
+        try:
+            validate_currency(self.base_currency)
+        except ValidationError as error:
+            errors.setdefault("base_currency", []).append(error)
+            return
+        if not self.pk:
+            return
+        stored = (
+            type(self)
+            ._base_manager.filter(pk=self.pk)
+            .values_list("base_currency", flat=True)
+            .first()
+        )
+        if stored and stored != self.base_currency:
+            try:
+                check_base_change(self.organisation, stored, self.base_currency)
+            except ValidationError as error:
+                errors.setdefault("base_currency", []).extend(error.error_dict["base_currency"])
 
     def _clean_address(self, kind: str, errors: dict[str, list[ValidationError]]) -> None:
         """Canadian addresses: a known province, a ``A1A 1A1`` postal code in that province."""
@@ -491,7 +518,7 @@ class OrganisationSettings(AuditedModel, OrgOwnedModel):
                 errors.setdefault(f"{kind}_postal_code", []).append(error)
 
     def normalise(self) -> None:
-        """Tidy user input before validation (surrounding spaces, the locked currency)."""
+        """Tidy user input before validation (surrounding spaces, the currency code)."""
         for name in ("legal_name", "display_name", "industry", "email", "website", "phone"):
             setattr(self, name, (getattr(self, name) or "").strip())
         for kind in ADDRESS_KINDS:
@@ -505,7 +532,7 @@ class OrganisationSettings(AuditedModel, OrgOwnedModel):
                 setattr(self, f"{kind}_province", province)
                 postal = normalise_postal_code(getattr(self, f"{kind}_postal_code"))
                 setattr(self, f"{kind}_postal_code", postal)
-        self.base_currency = BASE_CURRENCY
+        self.base_currency = (self.base_currency or BASE_CURRENCY).strip().upper()
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         self.normalise()

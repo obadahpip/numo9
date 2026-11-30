@@ -105,14 +105,13 @@ def test_another_organisation_has_its_own_row(org: Organisation, other_org: Orga
     assert OrganisationSettings.objects.count() == 1
 
 
-def test_base_currency_is_locked_to_cad(org: Organisation) -> None:
+def test_base_currency_defaults_to_cad_and_is_an_iso_code(org: Organisation) -> None:
     item = settings_for(org)
-    item.base_currency = "USD"
-    item.save()  # the model puts CAD back
-    item.refresh_from_db()
     assert item.base_currency == "CAD"
+    # Changing it before the first posting is R-01-T06 (tests/test_currencies_base_lock.py); the
+    # database accepts ISO-shaped codes only.
     with pytest.raises(IntegrityError), transaction.atomic():
-        OrganisationSettings.objects.filter(pk=item.pk).update(base_currency="USD")
+        OrganisationSettings.objects.filter(pk=item.pk).update(base_currency="usd")
 
 
 def test_base_currency_is_not_editable() -> None:
