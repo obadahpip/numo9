@@ -16,6 +16,16 @@ hand is never typed: it is the sum of the item's stock movements there (H-04) an
 by ``numo9.inventory.stock.StockLevelService`` in the movement's transaction, under a row lock.
 Quantities are ``Decimal(QTY_DIGITS, QTY_PLACES)``: six decimals cover an item's quantity
 precision (up to 4 on document lines) after a unit conversion (factors have 6 decimals).
+
+``StockMovement`` (H-04-T02) — one change of stock: an item at a location on a date, of a type
+(receipt, issue, adjustment, transfer out / in, assembly issue / receipt), with a **signed** base
+quantity (+ in, − out), its unit cost and total cost (same sign as the quantity), the source it
+came from (``source_type`` / ``source_id`` / ``source_line_id``: a goods receipt, a bill, an
+invoice revision, a credit note, an adjustment, a transfer…), the journal it posted
+(``journal_entry``; none for a transfer between locations of one inventory account), the movement
+it reverses (``reversal_of``: one reversal per movement) and nullable batch / serial references
+(H-06). Movements are **append-only**: a ``django-pgtrigger`` trigger refuses every UPDATE and
+DELETE at the database, so a correction is always a new, opposite movement.
 """
 
 from __future__ import annotations
@@ -23,6 +33,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, ClassVar
 
+import pgtrigger
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models.functions import Lower
@@ -550,4 +561,144 @@ class StockLevel(OrgOwnedModel):
     def save(self, *args: Any, **kwargs: Any) -> None:
         if kwargs.get("update_fields") is None:
             self.clean()
+        super().save(*args, **kwargs)
+
+
+# ---- stock movements (H-04) -----------------------------------------------------------------
+
+#: Unit costs: Decimal(18, 6) per base unit (a per-base price has 6 decimals, H-02-T08).
+COST_DIGITS = 18
+COST_PLACES = 6
+
+
+class MovementType(models.TextChoices):
+    """What a movement is (H-04). The sign of the quantity says in or out; a reversal has the
+    type of the movement it reverses and the opposite sign."""
+
+    RECEIPT = "receipt", _("Receipt")
+    ISSUE = "issue", _("Issue")
+    ADJUSTMENT = "adjustment", _("Adjustment")
+    TRANSFER_OUT = "transfer_out", _("Transfer out")
+    TRANSFER_IN = "transfer_in", _("Transfer in")
+    ASSEMBLY_ISSUE = "assembly_issue", _("Assembly component issue")
+    ASSEMBLY_RECEIPT = "assembly_receipt", _("Assembly finished receipt")
+
+
+class StockMovement(OrgOwnedModel):
+    """One change of stock (H-04-T02); see the module docstring. Created only by
+    ``numo9.inventory.movements.MovementService``; never updated or deleted (database trigger).
+    """
+
+    item = models.ForeignKey(
+        "items.Item",
+        on_delete=models.PROTECT,
+        related_name="stock_movements",
+        verbose_name=_("item"),
+    )
+    location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="movements", verbose_name=_("location")
+    )
+    date = models.DateField(_("date"))
+    type = models.CharField(_("type"), max_length=20, choices=MovementType.choices)
+    base_qty = models.DecimalField(
+        _("quantity (base unit)"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    unit_cost = models.DecimalField(
+        _("unit cost"),
+        max_digits=COST_DIGITS,
+        decimal_places=COST_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    total_cost = models.DecimalField(
+        _("total cost"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    #: The document the movement came from: ``purchases.goods_receipt``, ``purchases.bill``,
+    #: ``sales.invoice_revision``, ``sales.credit_note``, ``inventory.adjustment``,
+    #: ``inventory.transfer``… with its public id, and the document line when there is one.
+    source_type = models.CharField(_("source document type"), max_length=60, blank=True)
+    source_id = models.CharField(_("source document"), max_length=64, blank=True)
+    source_line_id = models.CharField(_("source line"), max_length=64, blank=True)
+    journal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="stock_movements",
+        verbose_name=_("journal"),
+    )
+    reversal_of = models.OneToOneField(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="reversed_by",
+        verbose_name=_("reverses"),
+    )
+    #: Batch and serial references (H-06 tracks batches and serial numbers).
+    batch_ref = models.CharField(  # noqa: DJ001 — NULL: no batch, distinct from ""
+        _("batch"), max_length=64, null=True, blank=True
+    )
+    serial_ref = models.CharField(  # noqa: DJ001 — NULL: no serial number
+        _("serial number"), max_length=64, null=True, blank=True
+    )
+    description = models.CharField(_("description"), max_length=300, blank=True)
+
+    class Meta:
+        ordering = ("date", "id")
+        verbose_name = _("stock movement")
+        verbose_name_plural = _("stock movements")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=~models.Q(base_qty=0), name="inventory_movement_qty_not_zero"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(unit_cost__gte=0), name="inventory_movement_cost_not_negative"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(base_qty__gt=0, total_cost__gte=0)
+                | models.Q(base_qty__lt=0, total_cost__lte=0),
+                name="inventory_movement_total_sign",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(type__in=MovementType.values),
+                name="inventory_movement_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(reversal_of=models.F("pk")),
+                name="inventory_movement_not_own_reversal",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # Drill from a document to its movements (H-04-T16).
+            models.Index(
+                fields=("organisation", "source_type", "source_id"),
+                name="inventory_movement_source_idx",
+            ),
+        ]
+        triggers: ClassVar[list[Any]] = [
+            # Append-only (H-04-T02): corrections are reversals, never edits or deletes.
+            pgtrigger.Protect(
+                name="append_only",
+                operation=pgtrigger.Update | pgtrigger.Delete,
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.get_type_display()} {self.base_qty} × {self.item_id} @ {self.location_id}"
+
+    @property
+    def is_reversal(self) -> bool:
+        return self.reversal_of_id is not None
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self._state.adding:
+            raise InventoryError(
+                _("A stock movement can't be changed: reverse it instead."),
+                code="inventory.movement.append_only",
+            )
         super().save(*args, **kwargs)

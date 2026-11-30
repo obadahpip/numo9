@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1131   Remaining: 1656   Progress: 40.58%
+TOTAL ATOMIC TASKS: 2787   Completed: 1132   Remaining: 1655   Progress: 40.62%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1493,7 +1493,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 
 [H-04]
 ✅ H-04-T01 — Wireframes: adjustment editor, transfer editor, movement list, drill links
-❌ H-04-T02 — StockMovement model (org, item, location, date, type, base_qty signed, unit_cost, total_cost, source_type/source_id, journal_entry FK, reversal_of FK, batch/serial refs nullable, created_by) append-only via django-pgtrigger (no UPDATE/DELETE)
+✅ H-04-T02 — StockMovement model (org, item, location, date, type, base_qty signed, unit_cost, total_cost, source_type/source_id, journal_entry FK, reversal_of FK, batch/serial refs nullable, created_by) append-only via django-pgtrigger (no UPDATE/DELETE)
 
 [H-03]
 ❌ H-03-T06 — As-of on-hand query (Σ movements ≤ date) with index (org, item, location, date)

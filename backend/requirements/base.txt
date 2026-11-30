@@ -62,3 +62,5 @@ python-dateutil==2.9.0.post0
 regex==2026.11.25
 # Contact-name similarity of reconciliation suggestions (F-05-T04)
 rapidfuzz==3.14.6
+# Database triggers declared on models: append-only stock movements (H-04-T02)
+django-pgtrigger==4.17.0
