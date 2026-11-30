@@ -4,6 +4,9 @@ pytest==9.2.0
 pytest-django==4.14.0
 pytest-cov==7.1.0
 hypothesis==6.170.10
+# Loan schedule cross-check against numpy-financial pmt / ipmt / fv (FN-02-T11, tests only)
+numpy==2.5.5
+numpy-financial==1.0.0
 # Frozen clocks in tests (V-05-T06 dormant alert at day 60, not 59)
 freezegun==1.5.5
 django-migration-linter==6.0.0
