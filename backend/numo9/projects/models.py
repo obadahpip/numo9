@@ -273,6 +273,11 @@ class ProjectTask(AuditedModel, OrgOwnedModel):
     def audit_label(self) -> str:
         return f"{self.project.code} · {self.name}" if self.project_id else self.name
 
+    @property
+    def project_public_id(self) -> Any:
+        """The project's public id (the task routes are nested under it)."""
+        return self.project.public_id
+
     def clean(self) -> None:
         errors: dict[str, list[ValidationError]] = {}
 

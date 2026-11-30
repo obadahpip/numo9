@@ -8949,6 +8949,28 @@ msgstr ""
 msgid "feature flags"
 msgstr ""
 
+msgid "There's no such project."
+msgstr ""
+
+msgid "That customer doesn't exist."
+msgstr ""
+
+#, python-format
+msgid "%(project)s is used on transaction lines, so it can't be deleted. Archive it instead: it stays on its lines and reports."
+msgstr ""
+
+msgid "The end of the range is before its start."
+msgstr ""
+
+msgid "Use revenue or cost."
+msgstr ""
+
+msgid "There's no such page."
+msgstr ""
+
+msgid "There's no such task."
+msgstr ""
+
 msgid "Projects"
 msgstr ""
 
@@ -9013,6 +9035,12 @@ msgid "Enter an estimate of zero hours or more."
 msgstr ""
 
 msgid "Enter a rate of zero or more."
+msgstr ""
+
+msgid "See projects, their tasks and their profitability"
+msgstr ""
+
+msgid "Add, edit, complete and archive projects and their tasks"
 msgstr ""
 
 #, python-format
@@ -11088,9 +11116,6 @@ msgid ""
 msgstr ""
 
 msgid "Add at least one email address to send the invoice to."
-msgstr ""
-
-msgid "That customer doesn't exist."
 msgstr ""
 
 msgid "The due date is before the invoice date."

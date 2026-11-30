@@ -9541,6 +9541,38 @@ msgstr "indicateur de fonctionnalité"
 msgid "feature flags"
 msgstr "indicateurs de fonctionnalité"
 
+#, fuzzy
+#| msgid "purchase orders"
+msgid "There's no such project."
+msgstr "bons de commande"
+
+msgid "That customer doesn't exist."
+msgstr "Ce client n’existe pas."
+
+#, python-format
+msgid "%(project)s is used on transaction lines, so it can't be deleted. Archive it instead: it stays on its lines and reports."
+msgstr ""
+
+#, fuzzy
+#| msgid "The end date is before the start date."
+msgid "The end of the range is before its start."
+msgstr "La date de fin est antérieure à la date de début."
+
+#, fuzzy
+#| msgid "Use sales or purchase."
+msgid "Use revenue or cost."
+msgstr "Utilisez ventes ou achats."
+
+#, fuzzy
+#| msgid "purchase orders"
+msgid "There's no such page."
+msgstr "bons de commande"
+
+#, fuzzy
+#| msgid "purchase orders"
+msgid "There's no such task."
+msgstr "bons de commande"
+
 msgid "Projects"
 msgstr ""
 
@@ -9623,6 +9655,12 @@ msgstr "Saisissez un montant (0 ou plus)."
 #| msgid "Enter an amount (0 or more)."
 msgid "Enter a rate of zero or more."
 msgstr "Saisissez un montant (0 ou plus)."
+
+msgid "See projects, their tasks and their profitability"
+msgstr ""
+
+msgid "Add, edit, complete and archive projects and their tasks"
+msgstr ""
 
 #, fuzzy, python-format
 #| msgid "Line %(line)d: %(message)s"
@@ -12101,9 +12139,6 @@ msgstr ""
 
 msgid "Add at least one email address to send the invoice to."
 msgstr ""
-
-msgid "That customer doesn't exist."
-msgstr "Ce client n’existe pas."
 
 msgid "The due date is before the invoice date."
 msgstr "La date d’échéance est antérieure à la date de la facture."
