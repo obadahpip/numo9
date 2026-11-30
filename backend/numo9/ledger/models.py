@@ -20,7 +20,7 @@ log (``AuditedModel``):
 - ``gifi`` — the CRA GIFI code (``GifiCode``, C-01-T04), validated against the seeded list:
   never a total line, and in a section that fits the account's type;
 - ``require_contact`` / ``require_tracking`` / ``require_attachment`` — enforced on journal lines
-  by C-03 (gap-46);
+  by C-03 (gap-46); ``require_project`` (J-01-T04) the same way;
 - ``itc_restriction_pct`` — the share of an ITC/ITR that may be claimed on this account's
   purchases (50 for meals and entertainment, G-01-T05); null = the tax code's rule;
 - ``default_tax_key`` — the default sales/purchase tax code key, resolved to a G-01 tax code in
@@ -387,6 +387,8 @@ class Account(AuditedModel, OrgOwnedModel):
     require_contact = models.BooleanField(_("require a contact"), default=False)
     require_tracking = models.BooleanField(_("require a tracking category"), default=False)
     require_attachment = models.BooleanField(_("require an attachment"), default=False)
+    #: Every line on the account needs a project (J-01-T04, gap #46): job costs, project revenue.
+    require_project = models.BooleanField(_("require a project"), default=False, db_default=False)
     default_tax_key = models.CharField(_("default tax code"), max_length=60, blank=True)
     #: Share of the input tax credit (and QST refund) that may be claimed on purchases posted to
     #: this account, e.g. 50 for meals and entertainment (G-01-T05); null = the tax code's rule.

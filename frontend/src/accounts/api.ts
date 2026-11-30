@@ -22,6 +22,8 @@ export interface Account {
   require_contact: boolean;
   require_tracking: boolean;
   require_attachment: boolean;
+  /** Every line needs a project (J-01-T04); absent from older payloads. */
+  require_project?: boolean;
   default_tax_key: string;
   status: "active" | "archived";
   archived_at: string | null;
@@ -50,6 +52,7 @@ export type AccountChanges = Partial<
     | "require_contact"
     | "require_tracking"
     | "require_attachment"
+    | "require_project"
     | "default_tax_key"
   >
 > & { gifi?: string | null };

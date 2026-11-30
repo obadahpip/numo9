@@ -7099,6 +7099,11 @@ msgstr "Aucun compte ne porte cet identifiant dans cette organisation."
 msgid "There's no contact with this id in this organisation."
 msgstr "Aucun contact ne porte cet identifiant dans cette organisation."
 
+#, fuzzy
+#| msgid "There's no contact with this id in this organisation."
+msgid "There's no project with this id in this organisation."
+msgstr "Aucun contact ne porte cet identifiant dans cette organisation."
+
 msgid "One of the documents isn't in this organisation."
 msgstr "Un des documents n'appartient pas à cette organisation."
 
@@ -7359,6 +7364,9 @@ msgid "require a tracking category"
 msgstr ""
 
 msgid "require an attachment"
+msgstr ""
+
+msgid "require a project"
 msgstr ""
 
 msgid "default tax code"
@@ -7925,6 +7933,11 @@ msgstr "Ligne %(line)d : %(account)s exige un contact — choisissez-en un pour 
 #, python-format
 msgid "Line %(line)d: %(account)s requires a tracking category — choose one for the line."
 msgstr "Ligne %(line)d : %(account)s exige une catégorie de suivi — choisissez-en une pour la ligne."
+
+#, fuzzy, python-format
+#| msgid "Line %(line)d: %(account)s requires a contact — choose one for the line."
+msgid "Line %(line)d: %(account)s requires a project — choose one for the line."
+msgstr "Ligne %(line)d : %(account)s exige un contact — choisissez-en un pour la ligne."
 
 #, python-format
 msgid "%(account)s requires an attachment: attach the supporting document to the journal."

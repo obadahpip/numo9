@@ -135,6 +135,7 @@ def _row(
         "require_contact": account.require_contact,
         "require_tracking": account.require_tracking,
         "require_attachment": account.require_attachment,
+        "require_project": account.require_project,
         "default_tax_key": account.default_tax_key,
         "status": account.status,
         "archived_at": account.archived_at,
@@ -208,6 +209,7 @@ class AccountWriteSerializer(serializers.Serializer[Any]):
     require_contact = serializers.BooleanField(required=False)
     require_tracking = serializers.BooleanField(required=False)
     require_attachment = serializers.BooleanField(required=False)
+    require_project = serializers.BooleanField(required=False)
     default_tax_key = serializers.CharField(allow_blank=True, max_length=40, required=False)
 
 
@@ -225,6 +227,7 @@ def _apply(account: Account, data: dict[str, Any]) -> None:
         "require_contact",
         "require_tracking",
         "require_attachment",
+        "require_project",
         "default_tax_key",
     ):
         if field in data:

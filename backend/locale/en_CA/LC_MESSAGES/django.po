@@ -6678,6 +6678,9 @@ msgstr ""
 msgid "There's no contact with this id in this organisation."
 msgstr ""
 
+msgid "There's no project with this id in this organisation."
+msgstr ""
+
 msgid "One of the documents isn't in this organisation."
 msgstr ""
 
@@ -6920,6 +6923,9 @@ msgid "require a tracking category"
 msgstr ""
 
 msgid "require an attachment"
+msgstr ""
+
+msgid "require a project"
 msgstr ""
 
 msgid "default tax code"
@@ -7425,6 +7431,10 @@ msgstr ""
 
 #, python-format
 msgid "Line %(line)d: %(account)s requires a tracking category — choose one for the line."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: %(account)s requires a project — choose one for the line."
 msgstr ""
 
 #, python-format

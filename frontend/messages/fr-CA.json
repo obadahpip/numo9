@@ -33,6 +33,7 @@
       "name": "Name",
       "requireAttachment": "Every transaction needs an attachment",
       "requireContact": "Every line needs a contact",
+      "requireProject": "Every line needs a project",
       "requireTracking": "Every line needs tracking (class or location)",
       "restore": "Restore account",
       "rules": "Posting rules",
