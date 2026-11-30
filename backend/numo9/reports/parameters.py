@@ -52,6 +52,8 @@ PRESETS = (
 COMPARISONS = ("none", "previous", "prior_year")
 MAX_COMPARISONS = 12
 BOOKS = ("accounting", "tax")
+#: The book choices of a report that can show both books side by side (K-07-T14).
+BOOKS_SIDE_BY_SIDE = (*BOOKS, "side_by_side")
 TRACKING_KEY = re.compile(r"^[A-Za-z0-9-]+(?:_[A-Za-z0-9-]+)*$")
 
 

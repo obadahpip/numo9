@@ -37,6 +37,7 @@ from .parameters import COMPARISONS, MAX_COMPARISONS, DateRange, comparison_rang
 
 ZERO = Decimal("0.00")
 BOOKS = ("accounting", "tax")
+BOOKS_SIDE_BY_SIDE = (*BOOKS, "side_by_side")
 
 # ---- classification (C-01 sub-types) -------------------------------------------------------
 
@@ -154,6 +155,7 @@ def net_income(data: PnlData) -> list[Decimal]:
 class ProfitAndLossReport(ReportDefinition):
     id = "profit_and_loss"
     cacheable = True  # K-07-T13
+    side_by_side = True  # K-07-T14
     slug = "profit-and-loss"
     name = _lazy("Profit and loss")
     description = _lazy(
@@ -167,7 +169,7 @@ class ProfitAndLossReport(ReportDefinition):
         ParamSpec("date_to", "date", required=True),
         ParamSpec("compare", "choice", "none", COMPARISONS),
         ParamSpec("periods", "int", 1),
-        ParamSpec("book", "choice", "accounting", BOOKS),
+        ParamSpec("book", "choice", "accounting", BOOKS_SIDE_BY_SIDE),
     )
 
     def columns(self, params: dict[str, Any]) -> list[Column]:
@@ -327,6 +329,7 @@ def _ordered_non_current(accounts: list[Any]) -> list[Any]:
 class BalanceSheetReport(ReportDefinition):
     id = "balance_sheet"
     cacheable = True  # K-07-T13
+    side_by_side = True  # K-07-T14
     slug = "balance-sheet"
     name = _lazy("Balance sheet")
     description = _lazy("Assets, liabilities and equity on a date, with comparisons.")
@@ -336,7 +339,7 @@ class BalanceSheetReport(ReportDefinition):
         ParamSpec("as_of", "date"),
         ParamSpec("compare", "choice", "none", COMPARISONS),
         ParamSpec("periods", "int", 1),
-        ParamSpec("book", "choice", "accounting", BOOKS),
+        ParamSpec("book", "choice", "accounting", BOOKS_SIDE_BY_SIDE),
     )
 
     def columns(self, params: dict[str, Any]) -> list[Column]:
@@ -545,6 +548,7 @@ def earnings_at(organisation: Any, dates: list[dt.date], book: str) -> list[Deci
 class MovementsInEquityReport(ReportDefinition):
     id = "retained_earnings"
     cacheable = True  # K-07-T13
+    side_by_side = True  # K-07-T14
     slug = "retained-earnings"
     name = _lazy("Statement of retained earnings")
     description = _lazy(

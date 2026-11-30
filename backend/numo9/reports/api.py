@@ -5,7 +5,14 @@
   ``favourite`` (starred by the person); plus the layouts of the organisation by status
   (``drafts``, ``published``, ``custom``) for the report home tabs;
 - ``GET reports/<report>/run`` — the report body (header, columns, rows, totals, notes): the
-  report's parameters and ``preset`` in the query, ``layout`` (a layout id) to apply one;
+  report's parameters and ``preset`` in the query, ``layout`` (a layout id) to apply one. Every
+  ledger report takes ``book`` = ``accounting`` (default) or ``tax``; the trial balance, P&L,
+  balance sheet and retained earnings also ``side_by_side`` — each column as Accounting ·
+  Adjustments · Tax (K-07-T14). Reports over documents (aged, tax, control) are the same in
+  both books and take none;
+- ``GET reports/book-reconciliation`` — ``date_from`` / ``date_to`` (default: this financial
+  year): the Book Reconciliation by account with the causing journals and the Schedule 1-style
+  NI reconciliation (K-07-T11, T12, T14);
 - ``GET reports/<report>/export?file=pdf|xlsx|csv`` — the same body as a file (K-01-T10;
   ``file``, not ``format``: DRF keeps ``format`` for its renderers);
 - ``PUT``/``DELETE reports/<report>/favourite`` — star / unstar;
@@ -192,7 +199,17 @@ class ReportRunView(APIView):
     @extend_schema(
         operation_id="reports_run",
         summary="Run a report: header, columns, rows, totals and notes",
-        parameters=[OpenApiParameter("preset", str), OpenApiParameter("layout", str)],
+        parameters=[
+            OpenApiParameter("preset", str),
+            OpenApiParameter("layout", str),
+            OpenApiParameter(
+                "book",
+                str,
+                enum=["accounting", "tax", "side_by_side"],
+                description="Book of a ledger report (K-07-T14): accounting (default), tax, or "
+                "side_by_side (trial balance, P&L, balance sheet, retained earnings).",
+            ),
+        ],
         responses={200: dict},
     )
     def get(self, request: Request, org: Any, report: str) -> Response:
@@ -222,6 +239,13 @@ class ReportExportView(APIView):
             OpenApiParameter("file", str, required=True),
             OpenApiParameter("preset", str),
             OpenApiParameter("layout", str),
+            OpenApiParameter(
+                "book",
+                str,
+                enum=["accounting", "tax", "side_by_side"],
+                description="Book of a ledger report (K-07-T14): accounting (default), tax, or "
+                "side_by_side (trial balance, P&L, balance sheet, retained earnings).",
+            ),
         ],
         responses={200: bytes},
     )
@@ -391,5 +415,55 @@ class ReportNoteView(APIView):
                 "row": str(data.get("row") or ""),
                 "column": str(data.get("column") or ""),
                 "text": note.text if note else "",
+            }
+        )
+
+
+class BookReconciliationView(APIView):
+    """``GET reports/book-reconciliation`` (K-07-T14): the Book Reconciliation (K-07-T11) and the
+    Schedule 1-style NI reconciliation (K-07-T12) for ``date_from``…``date_to`` (default: this
+    financial year), gated like the book_reconciliation report."""
+
+    @requires_permission(REPORTS_VIEW.key)
+    @requires_feature(CORE)  # gated by the report's own feature key (_report)
+    @extend_schema(
+        operation_id="reports_book_reconciliation",
+        summary="Accounting book to tax book: by account with the causing journals, and Schedule 1",
+        parameters=[
+            OpenApiParameter("date_from", str, description="ISO date; default: financial year"),
+            OpenApiParameter("date_to", str, description="ISO date; default: financial year"),
+        ],
+        responses={200: dict},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.orgsettings.service import get_settings
+
+        from .book_reconciliation import book_reconciliation, schedule1
+        from .parameters import resolve_range
+
+        _report("book_reconciliation")
+        query = request.query_params
+        organisation = current_org()
+        try:
+            date_from = _date(query.get("date_from"), "date_from")
+            date_to = _date(query.get("date_to"), "date_to")
+            if date_from is None or date_to is None:
+                span = resolve_range(
+                    "this_financial_year", timezone.localdate(), get_settings(organisation)
+                )
+                date_from, date_to = date_from or span.start, date_to or span.end
+            if date_from > date_to:
+                raise ReportError(
+                    "date_from must be on or before date_to.", code="reports.param.invalid"
+                )
+        except ReportError as error:
+            return _refused(error)
+        reconciliation = book_reconciliation(organisation, date_from=date_from, date_to=date_to)
+        return Response(
+            {
+                **reconciliation.as_dict(),
+                "schedule1": schedule1(
+                    organisation, date_from=date_from, date_to=date_to
+                ).as_dict(),
             }
         )

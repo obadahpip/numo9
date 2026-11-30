@@ -10366,6 +10366,9 @@ msgstr ""
 msgid "Year to date — unaudited"
 msgstr ""
 
+msgid "Accounting and tax books, side by side"
+msgstr ""
+
 msgid "Closing balance"
 msgstr ""
 

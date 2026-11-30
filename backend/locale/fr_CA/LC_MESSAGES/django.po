@@ -11243,6 +11243,9 @@ msgstr "taux de conversion (30 jours)"
 msgid "Year to date — unaudited"
 msgstr ""
 
+msgid "Accounting and tax books, side by side"
+msgstr ""
+
 #, fuzzy
 #| msgid "Opening balance"
 msgid "Closing balance"

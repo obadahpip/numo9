@@ -20,6 +20,7 @@ from django.utils.translation import gettext_lazy as _
 from .engine import Column, ParamSpec, ReportDefinition, ReportRow, register
 
 BOOKS = ("accounting", "tax")
+BOOKS_SIDE_BY_SIDE = (*BOOKS, "side_by_side")
 ZERO = Decimal("0.00")
 
 
@@ -27,6 +28,7 @@ ZERO = Decimal("0.00")
 class TrialBalanceReport(ReportDefinition):
     id = "trial_balance"
     cacheable = True  # K-07-T13
+    side_by_side = True  # K-07-T14
     slug = "trial-balance"
     name = _("Trial balance")
     description = _("Every account's debit or credit balance on a date, in one book.")
@@ -34,7 +36,7 @@ class TrialBalanceReport(ReportDefinition):
     keywords = (_("TB"), _("balances"), "balance de vérification")
     params = (
         ParamSpec("as_of", "date"),
-        ParamSpec("book", "choice", "accounting", BOOKS),
+        ParamSpec("book", "choice", "accounting", BOOKS_SIDE_BY_SIDE),
         ParamSpec("date_from", "date"),
     )
 
