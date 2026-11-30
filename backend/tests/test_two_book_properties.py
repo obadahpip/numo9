@@ -162,3 +162,35 @@ def test_property_each_book_trial_balance_is_zero(
             assert sum(balances.balances(book).values(), ZERO) == ZERO
 
     in_rollback(check)
+
+
+def report_net_income(book: str) -> Decimal:
+    """Net income of ``book`` for the year, from the income statement report (K-02)."""
+    from numo9.reports.parameters import DateRange
+    from numo9.reports.statements import net_income, pnl_figures
+
+    span = DateRange(dt.date(2026, 1, 1), dt.date(2026, 12, 31))
+    return net_income(pnl_figures([span], book))[0]
+
+
+def one_book_pl(acc: dict[str, Account], book: str) -> Decimal:
+    """Σ(debit − credit) of the lines of ``book`` only, on revenue and expense accounts."""
+    pl = [a.pk for a in acc.values() if a.type in ("revenue", "expense")]
+    return sum(balances.balances(book, accounts=pl, one_book_only=True).values(), ZERO)
+
+
+@PROPERTY
+@given(journals=st.lists(journal(), min_size=1, max_size=4))
+def test_property_accounting_ni_less_adjustments_is_tax_ni(
+    acc: dict[str, Account], journals: list[tuple[str, list[Line]]]
+) -> None:
+    """K-07-T10: accounting NI − Σ(tax adjustments affecting P&L) + Σ(accounting-only) = tax NI."""
+
+    def check() -> None:
+        post_all(acc, journals)
+        accounting, tax = report_net_income(Book.ACCOUNTING), report_net_income(Book.TAX)
+        tax_adjustments = one_book_pl(acc, Book.TAX)
+        accounting_only = one_book_pl(acc, Book.ACCOUNTING)
+        assert accounting - tax_adjustments + accounting_only == tax
+
+    in_rollback(check)
