@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1160   Remaining: 1627   Progress: 41.62%
+TOTAL ATOMIC TASKS: 2787   Completed: 1161   Remaining: 1626   Progress: 41.66%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1480,7 +1480,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ R-02-T01 — Add currency, rate, foreign amount fields to document and JE lines (CAD remains ledger amount)
 ✅ R-02-T02 — Conversion service with banker-safe rounding and line-sum reconciliation (rounding line to 860-type account)
 ✅ R-02-T03 — Foreign invoice/bill posting (AR/AP in CAD at doc rate, foreign amount tracked)
-❌ R-02-T04 — Realised FX on payment allocation (incl. partial payments)
+✅ R-02-T04 — Realised FX on payment allocation (incl. partial payments)
 ❌ R-02-T05 — Cross-currency payment (USD doc, CAD bank)
 ❌ R-02-T06 — Foreign-currency bank accounts (F-01 types with currency)
 ❌ R-02-T07 — Unrealised revaluation job: preview, post, auto-reverse next period

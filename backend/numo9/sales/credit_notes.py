@@ -37,6 +37,7 @@ from numo9.orgsettings.models import DocType, LockModule
 from numo9.orgsettings.numbering import allocate_number
 from numo9.tenancy.context import org_context
 
+from . import fx
 from .models import (
     CreditApplication,
     CreditNote,
@@ -368,6 +369,13 @@ def apply_credit_note(
                     owed=f"{owed:.2f}",
                     amount=f"{amount:.2f}",
                 )
+            exchange: dict[str, Any] = {}
+            if fx.foreign(row):  # R-02-T04: the note's CAD against the invoice's
+                relieved = fx.relief(row, amount, closes=amount == owed)
+                exchange = {
+                    "base_amount": relieved,
+                    "realised_fx": fx.carried(amount, fx.rate_of(locked)) - relieved,
+                }
             application = CreditApplication(
                 organisation=row.organisation,
                 credit_note=locked,
@@ -375,8 +383,22 @@ def apply_credit_note(
                 amount=amount,
                 date=day,
                 created_by=person,
+                **exchange,
             )
             application.save()
+            if application.realised_fx:
+                application.fx_entry = fx.post_fx(
+                    organisation=row.organisation,
+                    contact=row.contact,
+                    date=day,
+                    realised=Decimal(application.realised_fx),
+                    currency=row.currency,
+                    narration=_("Exchange gain or loss on %(invoice)s")
+                    % {"invoice": row.number or row},
+                    source_id=str(row.public_id),
+                    person=person,
+                )
+                application.save(update_fields=["fx_entry"])
             refresh_status(row)  # Partially paid / Paid (D-05-T07)
             made.append(application)
         locked.amount_applied = _money(locked.amount_applied) + total
@@ -399,6 +421,7 @@ def unapply_credit_note(application: CreditApplication, user: Any = None) -> Cre
             return row
         locked = CreditNote._base_manager.select_for_update().get(pk=row.credit_note_id)
         invoice = Invoice._base_manager.select_for_update().get(pk=row.invoice_id)
+        fx.undo_fx(row, person=_person(user))  # R-02-T04
         row.reversed_at = timezone.now()
         row.save(update_fields=["reversed_at"])
         locked.amount_applied = max(ZERO, _money(locked.amount_applied) - _money(row.amount))

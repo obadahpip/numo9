@@ -136,6 +136,7 @@ def payment_row(payment: CustomerPayment) -> dict[str, Any]:
         "credit": _money(_credit_left(payment)),
         "unallocated": _money(allocating.available(payment)),
         "currency": payment.currency,
+        "exchange_rate": str(payment.exchange_rate),
         "reference": payment.reference,
         "url": payment_url(payment),
     }
@@ -148,6 +149,9 @@ def _allocation(row: PaymentAllocation) -> dict[str, Any]:
         "amount": _money(row.amount),
         "invoice": _invoice_ref(row.invoice),
         "removed_at": row.reversed_at.isoformat() if row.reversed_at else None,
+        # R-02-T04: the CAD it took off a foreign invoice and the realised gain (+) / loss (−)
+        "base_amount": None if row.base_amount is None else _money(row.base_amount),
+        "realised_fx": _money(row.realised_fx),
     }
 
 
@@ -380,6 +384,15 @@ class PaymentSerializer(serializers.Serializer[Any]):
     allocations = AllocationSerializer(  # type: ignore[call-arg]
         many=True, required=False, allow_null=True, default=None, max_length=500
     )
+    # R-02-T04: a foreign payment's rate; empty: the rate of its date.
+    exchange_rate = serializers.DecimalField(
+        max_digits=20,
+        decimal_places=10,
+        min_value=Decimal("0.0000000001"),
+        required=False,
+        allow_null=True,
+        default=None,
+    )
 
 
 class AllocateSerializer(serializers.Serializer[Any]):
@@ -499,6 +512,7 @@ class PaymentListView(PaymentView):
                 request.user,
                 allocations=plan,
                 reference=data["reference"],
+                exchange_rate=data.get("exchange_rate"),
             )
         except LedgerError as error:
             return _refused(error)
