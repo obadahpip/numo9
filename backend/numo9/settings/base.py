@@ -613,6 +613,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.staff.aggregate_activity",
         "schedule": crontab(minute=37),  # hourly: today's squares fill in during the day
     },
+    # Exchange rates (R-01-T03): the Bank of Canada publishes by 16:30 ET; the last 7 days are
+    # fetched (a missed night, a revised rate), retried with backoff, one alert if all tries fail.
+    "numo9.currencies.fetch_rates": {
+        "task": "numo9.currencies.fetch_rates",
+        "schedule": crontab(minute=13, hour=22),  # 22:13 UTC = 17:13 / 18:13 Toronto
+    },
     # Exceptions engine (K-09-T05): every organisation's rules re-evaluated overnight.
     "numo9.assurance.nightly": {
         "task": "numo9.assurance.nightly",
