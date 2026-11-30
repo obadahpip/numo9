@@ -51,6 +51,32 @@ class InventoryError(ValidationError):
     def on(cls, field: str, message: Any, code: str) -> InventoryError:
         return cls({field: ValidationError(message, code=code)})
 
+    def as_response(self) -> Any:
+        """The API answer: ``{"code", "detail"}`` (plus ``field`` for a field error) with
+        ``status_code`` — the shape of the other 409 answers (e.g. the item type lock)."""
+        from rest_framework.response import Response
+
+        if hasattr(self, "error_dict"):
+            field, errors = next(iter(self.error_dict.items()))
+            first = errors[0]
+            body = {"code": first.code, "detail": str(first.messages[0]), "field": field}
+        else:
+            first = self.error_list[0]
+            body = {"code": first.code, "detail": str(first.messages[0])}
+        return Response(body, status=self.status_code)
+
+
+class LocationHasStock(InventoryError):
+    """Archiving a location that still holds stock (H-03-T07)."""
+
+    status_code = 409
+
+
+class DefaultLocationNeeded(InventoryError):
+    """Archiving the default location without naming the new default (H-03-T07)."""
+
+    status_code = 409
+
 
 class LocationStatus(models.TextChoices):
     ACTIVE = "active", _("Active")
@@ -288,6 +314,8 @@ class Location(AuditedModel, OrgOwnedModel):
         if self.status not in LocationStatus.values:
             refuse("status", _("Choose active or archived."), "inventory.location.status")
         self._clean_parent(refuse)
+        if self.is_archived and self.pk is not None and self._archiving():
+            self._clean_archive()
         if self.is_default:
             if self.status != LocationStatus.ACTIVE:
                 refuse(
@@ -319,6 +347,54 @@ class Location(AuditedModel, OrgOwnedModel):
                 )
         if errors:
             raise InventoryError(errors)
+
+    def _archiving(self) -> bool:
+        before = Location._base_manager.filter(pk=self.pk).values_list("status", flat=True).first()
+        return before == LocationStatus.ACTIVE
+
+    def _clean_archive(self) -> None:
+        """H-03-T07: an archived location holds no stock and has no active location inside.
+        ``numo9.inventory.locations.archive_location`` archives a subtree bottom-up and moves the
+        default first."""
+        holding = StockLevel._base_manager.filter(location_id=self.pk).exclude(qty_on_hand=0)
+        quantities = list(holding.values_list("qty_on_hand", flat=True))
+        if quantities:
+            from .stock import format_qty
+
+            params = {"name": self.name, "code": self.code, "count": len(quantities)}
+            if all(q > 0 for q in quantities):
+                message = _(
+                    "%(name)s (%(code)s) holds %(qty)s units of %(count)s items, so it can't be "
+                    "archived yet. Transfer the stock to another location or adjust it to zero, "
+                    "then archive it."
+                ) % {**params, "qty": format_qty(sum(quantities, Decimal(0)))}
+            else:
+                message = (
+                    _(
+                        "%(name)s (%(code)s) has stock of %(count)s items, some of it "
+                        "back-ordered (below zero), so it can't be archived yet. Receive, "
+                        "transfer or adjust the stock to zero, then archive it."
+                    )
+                    % params
+                )
+            raise LocationHasStock(message, code="inventory.location.has_stock")
+        inside = (
+            Location._base_manager.filter(
+                parent_id=self.pk, status=LocationStatus.ACTIVE, deleted_at__isnull=True
+            )
+            .order_by("code")
+            .first()
+        )
+        if inside is not None:
+            raise InventoryError.on(
+                "status",
+                _(
+                    "%(inside)s is inside %(name)s and still active: archive the locations "
+                    "inside it first, or archive %(name)s with everything inside it."
+                )
+                % {"inside": inside.name, "name": self.name},
+                "inventory.location.active_inside",
+            )
 
     def _clean_parent(self, refuse: Any) -> None:
         parent = self.parent if self.parent_id is not None else None

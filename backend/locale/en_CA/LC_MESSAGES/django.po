@@ -5819,6 +5819,18 @@ msgstr ""
 msgid "%(name)s is archived: restore it before making it the default."
 msgstr ""
 
+#, python-format
+msgid "%(name)s holds the default location and there is no other active location. Add another location and make it the default before archiving %(name)s."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is or holds the default location. Choose the new default location before archiving it."
+msgstr ""
+
+#, python-format
+msgid "Choose an active location outside %(name)s as the new default: %(other)s can't be."
+msgstr ""
+
 msgid "inside location"
 msgstr ""
 
@@ -5858,6 +5870,18 @@ msgstr ""
 
 #, python-format
 msgid "%(name)s is already the default location. Use “Make default” to move the default here."
+msgstr ""
+
+#, python-format
+msgid "%(name)s (%(code)s) holds %(qty)s units of %(count)s items, so it can't be archived yet. Transfer the stock to another location or adjust it to zero, then archive it."
+msgstr ""
+
+#, python-format
+msgid "%(name)s (%(code)s) has stock of %(count)s items, some of it back-ordered (below zero), so it can't be archived yet. Receive, transfer or adjust the stock to zero, then archive it."
+msgstr ""
+
+#, python-format
+msgid "%(inside)s is inside %(name)s and still active: archive the locations inside it first, or archive %(name)s with everything inside it."
 msgstr ""
 
 msgid "Choose a location of this organisation."
