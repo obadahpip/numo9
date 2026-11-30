@@ -12,6 +12,9 @@ code                                       when
 =========================================  =====================================================
 ``ledger.journal.tax_adjustment_book``     a tax-adjustment journal line not in the tax book
 ``ledger.journal.tax_adjustment_bank``     a tax-adjustment journal line on a bank account
+``ledger.journal.tax_category_required``   a tax-adjustment journal line on a revenue or expense
+                                           account without a tax adjustment category — the
+                                           Schedule 1 line it explains (K-07-T04)
 ``ledger.journal.system_type``             a system type (Closing, Payroll, Depreciation) posted
                                            by anyone but its process (``caller``: ``year_end``,
                                            ``payroll``, ``depreciation``)
@@ -85,6 +88,9 @@ SYSTEM_CALLERS: dict[str, str] = {
 }
 
 
+#: Account types whose tax-adjustment lines need a category: they change net income (K-07-T04).
+PL_TYPES = frozenset({AccountType.REVENUE, AccountType.EXPENSE})
+
 #: Journal types (``JournalCategory``) whose lines may be in the tax book only (K-07-T03).
 TAX_BOOK_CATEGORIES: frozenset[str] = frozenset(
     {JournalCategory.TAX_ADJUSTMENT, JournalCategory.CLOSING, JournalCategory.DEPRECIATION}
@@ -144,6 +150,17 @@ def type_rules(checked: ValidatedJournal, problems: Problems, caller: str | None
                 problems.add(
                     _("Line %(line)d (%(account)s): a tax adjustment can't touch a bank account."),
                     "ledger.journal.tax_adjustment_bank",
+                    line=line.line_no,
+                    account=_account_label(line.account),
+                )
+            if line.account.type in PL_TYPES and line.tax_category_id is None:
+                problems.add(
+                    _(
+                        "Line %(line)d (%(account)s): choose the tax adjustment category — the "
+                        "Schedule 1 line this difference goes on (for example Capital cost "
+                        "allowance)."
+                    ),
+                    "ledger.journal.tax_category_required",
                     line=line.line_no,
                     account=_account_label(line.account),
                 )

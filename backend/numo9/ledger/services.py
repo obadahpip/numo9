@@ -127,6 +127,7 @@ def _lines(entry: JournalEntry, checked: ValidatedJournal) -> list[JournalLine]:
             tracking=dict(line.spec.tracking or {}),
             description=" ".join((line.spec.description or "").split())[:500],
             tax_code=line.spec.tax_code or "",
+            tax_category_id=line.tax_category_id,
         )
         for line in checked.lines
     ]
@@ -141,6 +142,7 @@ def _audit_lines(lines: list[JournalLine]) -> list[dict[str, Any]]:
             "credit": f"{line.credit:.2f}",
             "book": line.book,
             "contact": str(line.contact_id) if line.contact_id else None,
+            "tax_category": line.tax_category_id,
         }
         for line in lines
     ]
@@ -387,6 +389,7 @@ def _spec_of(entry: JournalEntry) -> JournalSpec:
                 tracking=line.tracking,
                 description=line.description,
                 tax_code=line.tax_code,
+                tax_category=line.tax_category_id,
             )
             for line in lines
         ),
@@ -550,6 +553,7 @@ def reverse(
                     tracking=line.tracking,
                     description=line.description,
                     tax_code=line.tax_code,
+                    tax_category=line.tax_category_id,
                 )
                 for line in lines
             ),

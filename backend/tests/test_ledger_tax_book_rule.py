@@ -40,8 +40,14 @@ def org() -> Organisation:
 
 
 def _lines(book: str) -> tuple[LineSpec, ...]:
+    category = "cca" if book == "tax" else None  # K-07-T04
     return (
-        LineSpec(Account.objects.get(code="5400"), debit=Decimal("100.00"), book=book),
+        LineSpec(
+            Account.objects.get(code="5400"),
+            debit=Decimal("100.00"),
+            book=book,
+            tax_category=category,
+        ),
         LineSpec(Account.objects.get(code="1550"), credit=Decimal("100.00"), book=book),
     )
 

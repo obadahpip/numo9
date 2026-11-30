@@ -85,7 +85,9 @@ def books(org: Organisation) -> Iterator[dict[str, Any]]:
                 journal_type="tax_adjustment",
                 narration="CCA vs. book amortization",
                 lines=(
-                    LineSpec(acc["amort"], debit=Decimal("40.00"), book=Book.TAX),
+                    LineSpec(
+                        acc["amort"], debit=Decimal("40.00"), book=Book.TAX, tax_category="cca"
+                    ),
                     LineSpec(acc["accum"], credit=Decimal("40.00"), book=Book.TAX),
                 ),
             ),

@@ -79,6 +79,9 @@ class JournalLineSerializer(serializers.Serializer[Any]):
     description = serializers.CharField(allow_blank=True)
     tax_code = serializers.CharField(allow_blank=True)
     tracking = serializers.DictField()
+    tax_category = serializers.DictField(
+        allow_null=True, help_text="Tax adjustment category (K-07-T04): key, name, Schedule 1 line"
+    )
 
 
 class JournalDetailSerializer(JournalSummarySerializer):
@@ -303,7 +306,14 @@ def _line(line: JournalLine) -> dict[str, Any]:
         "description": line.description,
         "tax_code": line.tax_code,
         "tracking": line.tracking or {},
+        "tax_category": _category(line),
     }
+
+
+def _category(line: JournalLine) -> dict[str, Any] | None:
+    from .tax_categories import as_dict
+
+    return as_dict(line.tax_category) if line.tax_category_id is not None else None
 
 
 def _audit(entry: JournalEntry) -> list[dict[str, Any]]:
@@ -333,7 +343,9 @@ class JournalDetailView(APIView):
         )
         if entry is None:
             raise NotFound(_("There's no journal with this id in this organisation."))
-        lines = list(entry.lines.order_by("line_no").select_related("account", "contact"))
+        lines = list(
+            entry.lines.order_by("line_no").select_related("account", "contact", "tax_category")
+        )
         body = _summary(entry)
         body.update(
             total=_money(sum((line.debit for line in lines), Decimal("0"))),

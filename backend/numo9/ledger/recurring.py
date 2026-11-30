@@ -33,7 +33,7 @@ from django.utils.translation import gettext as _
 from .models import SELECTABLE_CATEGORIES, Book, RecurringJournalTemplate
 
 SUPPORTED_FREQUENCIES = {DAILY, WEEKLY, MONTHLY, YEARLY}
-LINE_KEYS = {"account", "debit", "credit", "book", "contact", "description"}
+LINE_KEYS = {"account", "debit", "credit", "book", "contact", "description", "tax_category"}
 CENT = Decimal("0.01")
 #: A ceiling on the dates a schedule is asked for at once (preview, catch-up after downtime).
 MAX_OCCURRENCES = 1000
@@ -126,16 +126,17 @@ def clean_lines(lines: Any) -> list[dict[str, Any]]:
             )
         debits += debit
         credits += credit
-        cleaned.append(
-            {
-                "account": str(line["account"]),
-                "debit": f"{debit:.2f}",
-                "credit": f"{credit:.2f}",
-                "book": book,
-                "contact": str(line["contact"]) if line.get("contact") else None,
-                "description": str(line.get("description") or ""),
-            }
-        )
+        kept: dict[str, Any] = {
+            "account": str(line["account"]),
+            "debit": f"{debit:.2f}",
+            "credit": f"{credit:.2f}",
+            "book": book,
+            "contact": str(line["contact"]) if line.get("contact") else None,
+            "description": str(line.get("description") or ""),
+        }
+        if line.get("tax_category"):  # K-07-T04: the Schedule 1 category key of a tax line
+            kept["tax_category"] = str(line["tax_category"])
+        cleaned.append(kept)
     if debits != credits:
         raise _error(
             "lines",
@@ -326,6 +327,7 @@ def spec_for(template: RecurringJournalTemplate, day: dt.date) -> Any:
                 book=line["book"],
                 contact=contacts.get(line["contact"]) if line.get("contact") else None,
                 description=line.get("description") or "",
+                tax_category=line.get("tax_category") or None,
             )
             for line in lines
         ),

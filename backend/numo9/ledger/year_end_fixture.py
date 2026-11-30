@@ -66,7 +66,13 @@ def _post(
         JournalSpec(
             date=day,
             lines=[
-                LineSpec(account=accounts[debit], debit=Decimal(amount), book=book),
+                LineSpec(
+                    account=accounts[debit],
+                    debit=Decimal(amount),
+                    book=book,
+                    # K-07-T04: a tax-only expense line names its Schedule 1 category.
+                    tax_category="cca" if book == Book.TAX else None,
+                ),
                 LineSpec(account=accounts[credit], credit=Decimal(amount), book=book),
             ],
             narration=f"{NARRATION}: {what}",

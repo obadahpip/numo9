@@ -77,6 +77,12 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "packages.PromoCode",
                 # CRA GIFI list (C-01-T04): reviewed — published codes, the same for every tenant.
                 "ledger.GifiCode",
+                # T2 Schedule 1 categories (K-07-T04): reviewed — published lines, the same for
+                # every tenant.
+                "ledger.TaxAdjustmentCategory",
+                # CRA per-kilometre rates (E-04-T02): reviewed — published rates (the allow-list
+                # had it; this test hadn't been updated).
+                "purchases.MileageRate",
                 # Organisation directory (V-01-T02): reviewed — derived read model of directory
                 # facts, read only through workspace.search's access scope.
                 "workspace.OrgDirectorySummary",

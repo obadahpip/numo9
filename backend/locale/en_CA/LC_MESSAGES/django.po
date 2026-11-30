@@ -6829,6 +6829,27 @@ msgstr ""
 msgid "Draft journal"
 msgstr ""
 
+msgid "Addition to net income"
+msgstr ""
+
+msgid "Deduction from net income"
+msgstr ""
+
+msgid "Schedule 1 line"
+msgstr ""
+
+msgid "The T2 Schedule 1 line the difference is reported on (blank: other)."
+msgstr ""
+
+msgid "usual direction"
+msgstr ""
+
+msgid "tax adjustment category"
+msgstr ""
+
+msgid "tax adjustment categories"
+msgstr ""
+
 msgid "line ID"
 msgstr ""
 
@@ -7158,6 +7179,14 @@ msgid "Line %(line)d (%(account)s): a tax adjustment can't touch a bank account.
 msgstr ""
 
 #, python-format
+msgid "Line %(line)d (%(account)s): choose the tax adjustment category — the Schedule 1 line this difference goes on (for example Capital cost allowance)."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d (%(account)s): only a tax adjustment journal can post to the tax book alone. Set the line's book to Both, or post the difference as a Tax adjustment journal."
+msgstr ""
+
+#, python-format
 msgid "%(type)s journals are posted by Numo9 itself (the %(process)s process), not by hand. Choose General, Adjusting, Reclass or Tax adjustment."
 msgstr ""
 
@@ -7436,6 +7465,66 @@ msgstr ""
 msgid "Reversal of %(number)s"
 msgstr ""
 
+msgid "Amortization add-back"
+msgstr ""
+
+msgid "Book amortization of tangible and intangible assets, added back for tax."
+msgstr ""
+
+msgid "Capital cost allowance"
+msgstr ""
+
+msgid "Capital cost allowance claimed instead of book amortization."
+msgstr ""
+
+msgid "Meals and entertainment (50 %)"
+msgstr ""
+
+msgid "The non-deductible half of meals and entertainment."
+msgstr ""
+
+msgid "Fines and penalties"
+msgstr ""
+
+msgid "Non-deductible fines and penalties."
+msgstr ""
+
+msgid "Provision for income taxes"
+msgstr ""
+
+msgid "Income tax expense in the books, added back."
+msgstr ""
+
+msgid "Charitable donations"
+msgstr ""
+
+msgid "Donations deducted in the books; claimed on Schedule 2 instead."
+msgstr ""
+
+msgid "Reserves — end of year"
+msgstr ""
+
+msgid "Non-deductible reserves from the financial statements at the end of the year."
+msgstr ""
+
+msgid "Reserves — start of year"
+msgstr ""
+
+msgid "Reserves from the financial statements at the start of the year, deducted."
+msgstr ""
+
+msgid "Other additions"
+msgstr ""
+
+msgid "Any other amount added to net income for tax."
+msgstr ""
+
+msgid "Other deductions"
+msgstr ""
+
+msgid "Any other amount deducted from net income for tax."
+msgstr ""
+
 msgid "Choose the home province or territory (e.g. ON)."
 msgstr ""
 
@@ -7538,6 +7627,14 @@ msgstr ""
 
 #, python-format
 msgid "Debits %(debits)s ≠ credits %(credits)s in the %(book)s (difference %(difference)s)."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: “%(category)s” isn't a tax adjustment category."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: a tax adjustment category explains a difference between the books — it goes on a line of one book only, not both."
 msgstr ""
 
 msgid "There's no recurring journal with this id in this organisation."

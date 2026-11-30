@@ -7288,6 +7288,37 @@ msgstr "Numéro"
 msgid "Draft journal"
 msgstr "Écriture de journal manuelle"
 
+#, fuzzy
+#| msgid "net income"
+msgid "Addition to net income"
+msgstr "résultat net"
+
+msgid "Deduction from net income"
+msgstr ""
+
+#, fuzzy
+#| msgid "duplicate lines"
+msgid "Schedule 1 line"
+msgstr "lignes en double"
+
+msgid "The T2 Schedule 1 line the difference is reported on (blank: other)."
+msgstr ""
+
+#, fuzzy
+#| msgid "selection"
+msgid "usual direction"
+msgstr "sélection"
+
+#, fuzzy
+#| msgid "Tax adjustment"
+msgid "tax adjustment category"
+msgstr "Ajustement fiscal"
+
+#, fuzzy
+#| msgid "Tax adjustment"
+msgid "tax adjustment categories"
+msgstr "Ajustement fiscal"
+
 msgid "line ID"
 msgstr ""
 
@@ -7643,6 +7674,15 @@ msgid "Line %(line)d (%(account)s): a tax adjustment can't touch a bank account.
 msgstr "Ligne %(line)d (%(account)s) : un ajustement fiscal ne peut pas toucher un compte bancaire."
 
 #, python-format
+msgid "Line %(line)d (%(account)s): choose the tax adjustment category — the Schedule 1 line this difference goes on (for example Capital cost allowance)."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Line %(line)d (%(account)s): a tax adjustment posts to the tax book only — set the line's book to Tax."
+msgid "Line %(line)d (%(account)s): only a tax adjustment journal can post to the tax book alone. Set the line's book to Both, or post the difference as a Tax adjustment journal."
+msgstr "Ligne %(line)d (%(account)s) : un ajustement fiscal se comptabilise dans le livre fiscal seulement — choisissez le livre Fiscal pour cette ligne."
+
+#, python-format
 msgid "%(type)s journals are posted by Numo9 itself (the %(process)s process), not by hand. Choose General, Adjusting, Reclass or Tax adjustment."
 msgstr "Les écritures de type %(type)s sont passées par Numo9 (processus de %(process)s), pas à la main. Choisissez Général, Ajustement, Reclassement ou Ajustement fiscal."
 
@@ -7959,6 +7999,76 @@ msgstr "%(journal)s contrepasse une autre écriture : elle ne peut pas être con
 msgid "Reversal of %(number)s"
 msgstr "Contrepassation de %(number)s"
 
+#, fuzzy
+#| msgid "organisation"
+msgid "Amortization add-back"
+msgstr "organisation"
+
+msgid "Book amortization of tangible and intangible assets, added back for tax."
+msgstr ""
+
+msgid "Capital cost allowance"
+msgstr ""
+
+msgid "Capital cost allowance claimed instead of book amortization."
+msgstr ""
+
+msgid "Meals and entertainment (50 %)"
+msgstr ""
+
+msgid "The non-deductible half of meals and entertainment."
+msgstr ""
+
+#, fuzzy
+#| msgid "receipts and payments"
+msgid "Fines and penalties"
+msgstr "encaissements et décaissements"
+
+msgid "Non-deductible fines and penalties."
+msgstr ""
+
+msgid "Provision for income taxes"
+msgstr ""
+
+msgid "Income tax expense in the books, added back."
+msgstr ""
+
+#, fuzzy
+#| msgid "active organisations"
+msgid "Charitable donations"
+msgstr "organisations actives"
+
+msgid "Donations deducted in the books; claimed on Schedule 2 instead."
+msgstr ""
+
+msgid "Reserves — end of year"
+msgstr ""
+
+msgid "Non-deductible reserves from the financial statements at the end of the year."
+msgstr ""
+
+msgid "Reserves — start of year"
+msgstr ""
+
+msgid "Reserves from the financial statements at the start of the year, deducted."
+msgstr ""
+
+#, fuzzy
+#| msgid "Other debits"
+msgid "Other additions"
+msgstr "Autres débits"
+
+msgid "Any other amount added to net income for tax."
+msgstr ""
+
+#, fuzzy
+#| msgid "Other debits"
+msgid "Other deductions"
+msgstr "Autres débits"
+
+msgid "Any other amount deducted from net income for tax."
+msgstr ""
+
 msgid "Choose the home province or territory (e.g. ON)."
 msgstr ""
 
@@ -8070,6 +8180,15 @@ msgstr ""
 
 #, python-format
 msgid "Debits %(debits)s ≠ credits %(credits)s in the %(book)s (difference %(difference)s)."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Line %(line)d (%(account)s): a tax adjustment can't touch a bank account."
+msgid "Line %(line)d: “%(category)s” isn't a tax adjustment category."
+msgstr "Ligne %(line)d (%(account)s) : un ajustement fiscal ne peut pas toucher un compte bancaire."
+
+#, python-format
+msgid "Line %(line)d: a tax adjustment category explains a difference between the books — it goes on a line of one book only, not both."
 msgstr ""
 
 #, fuzzy
@@ -14324,9 +14443,6 @@ msgstr "Relevé des opérations"
 #~ msgid "direct method"
 #~ msgstr "méthode directe"
 
-#~ msgid "receipts and payments"
-#~ msgstr "encaissements et décaissements"
-
 #~ msgid "General ledger detail"
 #~ msgstr "Grand livre détaillé"
 
@@ -14383,9 +14499,6 @@ msgstr "Relevé des opérations"
 
 #~ msgid "P&L"
 #~ msgstr "État des résultats"
-
-#~ msgid "net income"
-#~ msgstr "résultat net"
 
 #~ msgid "BS"
 #~ msgstr "Bilan"
