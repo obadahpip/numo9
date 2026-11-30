@@ -112,6 +112,8 @@ class LineSpec:
     tracking: dict[str, Any] = field(default_factory=dict)
     description: str = ""
     tax_code: str = ""
+    #: The project the line is for (J-01-T03): a ``projects.Project`` or its id.
+    project: Any = None
     #: The Schedule 1 category a one-book line explains (K-07-T04): a
     #: ``TaxAdjustmentCategory``, its id or its key.
     tax_category: Any = None

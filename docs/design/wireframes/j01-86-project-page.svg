@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Project page — budget vs actual, profitability and drill-down">
+<title>Numo9 wireframe — Project page — budget vs actual, profitability and drill-down</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Projects</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Projects › RENO-24</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">RENO-24 · Kitchen renovation — Larch St.</text>
+<text x="24" y="148" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Birchwood Homes · Nov 2, 2026 – Jan 29, 2027 · Target margin 25%</text>
+<rect x="1000" y="104" width="90" height="32" rx="16" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1045" y="125" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Active ▾</text>
+<rect x="1104" y="104" width="80" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1144" y="125" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Edit</text>
+<rect x="1196" y="104" width="88" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1240" y="125" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Archive</text>
+<circle cx="990" cy="96" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="990" y="100" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="170" width="300" height="96" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="42" y="196" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Budget</text>
+<text x="42" y="230" font-size="24" fill="#111111" font-weight="800" text-anchor="start">18,400.00</text>
+<text x="42" y="254" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">revenue · costs 13,800.00</text>
+<rect x="342" y="170" width="300" height="96" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="360" y="196" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Actual</text>
+<text x="360" y="230" font-size="24" fill="#111111" font-weight="800" text-anchor="start">12,950.00</text>
+<text x="360" y="254" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">costs to date</text>
+<rect x="660" y="170" width="300" height="96" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="678" y="196" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Remaining</text>
+<text x="678" y="230" font-size="24" fill="#111111" font-weight="800" text-anchor="start">850.00</text>
+<text x="678" y="254" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">cost budget left</text>
+<rect x="978" y="170" width="300" height="96" rx="6" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="996" y="196" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Margin %</text>
+<text x="996" y="230" font-size="24" fill="#111111" font-weight="800" text-anchor="start">29.6%</text>
+<text x="996" y="254" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">target 25% · on track</text>
+<circle cx="16" cy="184" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="188" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="24" y="304" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Budget vs actual (Nov 1, 2026 – Nov 30, 2026 ▾)</text>
+<circle cx="430" cy="298" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="430" y="302" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="318" width="760" height="236" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="318" width="760" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="341" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start"></text>
+<text x="420" y="341" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Budget</text>
+<text x="560" y="341" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Actual</text>
+<text x="700" y="341" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Remaining</text>
+<text x="770" y="341" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end"></text>
+<line x1="24" y1="354" x2="784" y2="354" stroke="#D0D5DD"/>
+<text x="40" y="382" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Revenue</text>
+<text x="420" y="382" font-size="13" fill="#111111" font-weight="400" text-anchor="end">18,400.00</text>
+<text x="560" y="382" font-size="13" fill="#0B5CAD" font-weight="600" text-anchor="end">18,400.00 ›</text>
+<text x="700" y="382" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<line x1="24" y1="398" x2="784" y2="398" stroke="#D0D5DD"/>
+<text x="40" y="426" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Direct costs</text>
+<text x="420" y="426" font-size="13" fill="#111111" font-weight="400" text-anchor="end">13,800.00</text>
+<text x="560" y="426" font-size="13" fill="#0B5CAD" font-weight="600" text-anchor="end">12,950.00 ›</text>
+<text x="700" y="426" font-size="13" fill="#111111" font-weight="400" text-anchor="end">850.00</text>
+<line x1="24" y1="442" x2="784" y2="442" stroke="#D0D5DD"/>
+<text x="40" y="470" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Time at cost</text>
+<text x="420" y="470" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<text x="560" y="470" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="700" y="470" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<line x1="24" y1="486" x2="784" y2="486" stroke="#D0D5DD"/>
+<text x="40" y="514" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Margin</text>
+<text x="420" y="514" font-size="13" fill="#111111" font-weight="700" text-anchor="end">4,600.00</text>
+<text x="560" y="514" font-size="13" fill="#111111" font-weight="700" text-anchor="end">5,450.00</text>
+<text x="700" y="514" font-size="13" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="40" y="540" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Time at cost arrives with timesheets (J-02); until then it is 0.00.</text>
+<circle cx="574" cy="360" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="574" y="364" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="808" y="300" width="476" height="300" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="828" y="328" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Direct costs · 12,950.00 · 6 lines</text>
+<line x1="808" y1="338" x2="1284" y2="338" stroke="#D0D5DD"/>
+<text x="828" y="362" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Nov 4</text>
+<text x="900" y="362" font-size="13" fill="#0B5CAD" font-weight="600" text-anchor="start">Bill B-0311 · Northwood Timber</text>
+<text x="1268" y="362" font-size="13" fill="#111111" font-weight="400" text-anchor="end">6,200.00</text>
+<line x1="808" y1="378" x2="1284" y2="378" stroke="#D0D5DD"/>
+<text x="828" y="402" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Nov 9</text>
+<text x="900" y="402" font-size="13" fill="#0B5CAD" font-weight="600" text-anchor="start">Bill B-0318 · Plumb Pro</text>
+<text x="1268" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="end">3,450.00</text>
+<line x1="808" y1="418" x2="1284" y2="418" stroke="#D0D5DD"/>
+<text x="828" y="442" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Nov 12</text>
+<text x="900" y="442" font-size="13" fill="#0B5CAD" font-weight="600" text-anchor="start">Expense claim EC-0042</text>
+<text x="1268" y="442" font-size="13" fill="#111111" font-weight="400" text-anchor="end">180.00</text>
+<line x1="808" y1="458" x2="1284" y2="458" stroke="#D0D5DD"/>
+<text x="828" y="482" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Nov 18</text>
+<text x="900" y="482" font-size="13" fill="#0B5CAD" font-weight="600" text-anchor="start">Journal J-0577</text>
+<text x="1268" y="482" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,120.00</text>
+<line x1="808" y1="498" x2="1284" y2="498" stroke="#D0D5DD"/>
+<text x="828" y="522" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Nov 22</text>
+<text x="900" y="522" font-size="13" fill="#0B5CAD" font-weight="600" text-anchor="start">Bill B-0331 · Tile Depot</text>
+<text x="1268" y="522" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2,000.00</text>
+<text x="828" y="580" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Each line opens its invoice, bill, claim or journal</text>
+<circle cx="1296" cy="316" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1296" y="320" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="24" y="600" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Tasks</text>
+<rect x="24" y="614" width="760" height="166" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="614" width="760" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="637" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Task</text>
+<text x="420" y="637" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Estimate (h)</text>
+<text x="560" y="637" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Rate</text>
+<text x="700" y="637" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Estimate value</text>
+<line x1="24" y1="652" x2="784" y2="652" stroke="#D0D5DD"/>
+<text x="40" y="676" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Demolition</text>
+<text x="420" y="676" font-size="13" fill="#111111" font-weight="400" text-anchor="end">16</text>
+<text x="560" y="676" font-size="13" fill="#111111" font-weight="400" text-anchor="end">65.00</text>
+<text x="700" y="676" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,040.00</text>
+<line x1="24" y1="688" x2="784" y2="688" stroke="#D0D5DD"/>
+<text x="40" y="712" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Cabinet install</text>
+<text x="420" y="712" font-size="13" fill="#111111" font-weight="400" text-anchor="end">40</text>
+<text x="560" y="712" font-size="13" fill="#111111" font-weight="400" text-anchor="end">75.00</text>
+<text x="700" y="712" font-size="13" fill="#111111" font-weight="400" text-anchor="end">3,000.00</text>
+<line x1="24" y1="724" x2="784" y2="724" stroke="#D0D5DD"/>
+<text x="40" y="748" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Finishing</text>
+<text x="420" y="748" font-size="13" fill="#111111" font-weight="400" text-anchor="end">24</text>
+<text x="560" y="748" font-size="13" fill="#111111" font-weight="400" text-anchor="end">70.00</text>
+<text x="700" y="748" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,680.00</text>
+<text x="40" y="770" font-size="13" fill="#0B5CAD" font-weight="600" text-anchor="start">+ Add task</text>
+<circle cx="16" cy="596" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="600" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="808" y="640" width="476" height="140" rx="6" fill="#FEF3F2" stroke="#FDA29B" stroke-width="1"/>
+<text x="828" y="668" font-size="13" fill="#B42318" font-weight="700" text-anchor="start">Completed project</text>
+<text x="828" y="692" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">FIT-07 is completed, so it doesn't take new costs or time.</text>
+<text x="828" y="714" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">Reopen the project (status: Active) to record this bill line,</text>
+<text x="828" y="736" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">or choose another project.</text>
+<circle cx="1296" cy="656" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1296" y="660" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+</svg>

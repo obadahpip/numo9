@@ -113,6 +113,12 @@ def _contact_id(value: Any) -> int | None:
     return int(value)
 
 
+def _project_id(value: Any) -> int | None:
+    if value is None or value == "":
+        return None
+    return int(getattr(value, "pk", value))
+
+
 def _lines(entry: JournalEntry, checked: ValidatedJournal) -> list[JournalLine]:
     return [
         JournalLine(
@@ -125,6 +131,7 @@ def _lines(entry: JournalEntry, checked: ValidatedJournal) -> list[JournalLine]:
             book=line.book,
             contact_id=_contact_id(line.spec.contact),
             tracking=dict(line.spec.tracking or {}),
+            project_id=_project_id(line.spec.project),
             description=" ".join((line.spec.description or "").split())[:500],
             tax_code=line.spec.tax_code or "",
             tax_category_id=line.tax_category_id,
@@ -142,6 +149,7 @@ def _audit_lines(lines: list[JournalLine]) -> list[dict[str, Any]]:
             "credit": f"{line.credit:.2f}",
             "book": line.book,
             "contact": str(line.contact_id) if line.contact_id else None,
+            "project": line.project_id,
             "tax_category": line.tax_category_id,
         }
         for line in lines
@@ -387,6 +395,7 @@ def _spec_of(entry: JournalEntry) -> JournalSpec:
                 book=line.book,
                 contact=line.contact_id,
                 tracking=line.tracking,
+                project=line.project_id,
                 description=line.description,
                 tax_code=line.tax_code,
                 tax_category=line.tax_category_id,
@@ -551,6 +560,7 @@ def reverse(
                     book=line.book,
                     contact=line.contact_id,
                     tracking=line.tracking,
+                    project=line.project_id,
                     description=line.description,
                     tax_code=line.tax_code,
                     tax_category=line.tax_category_id,

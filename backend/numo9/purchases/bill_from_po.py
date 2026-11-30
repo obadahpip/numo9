@@ -125,6 +125,7 @@ def bill_from_purchase_order(
                 account=line.account,
                 tax_code=line.tax_code,
                 tracking=dict(line.tracking or {}),
+                project=line.project,
                 po_line=line,
             ).save()
         return recalculate(bill)

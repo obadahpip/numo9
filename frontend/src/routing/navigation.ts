@@ -64,6 +64,11 @@ const labels = defineMessages({
     defaultMessage: "Banking",
     description: "Top navigation item: bank, credit card and cash accounts (F-01)",
   },
+  projects: {
+    id: "shell.nav.projects",
+    defaultMessage: "Projects",
+    description: "Top navigation item: projects and their profitability (J-01)",
+  },
   inventory: {
     id: "shell.nav.inventory",
     defaultMessage: "Inventory",
@@ -110,6 +115,8 @@ export const PRIMARY_NAV: readonly PrimaryNavEntry[] = [
     section: "accounting",
   },
   { id: "banking", label: labels.banking, modulePath: "banking", section: "banking" },
+  // J-01: projects (part of Accounting, gap #51).
+  { id: "projects", label: labels.projects, modulePath: "projects", section: "projects" },
   // H-01: items and price lists (services are part of Accounting, so the item is never locked).
   {
     id: "inventory",

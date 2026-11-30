@@ -18,6 +18,12 @@ export {
 export { CurrencyInput, type CurrencyInputProps } from "./CurrencyInput";
 export { ItemPicker, type ItemPickerProps, type PickerItem } from "./ItemPicker";
 export {
+  ProjectPicker,
+  projectOffered,
+  type PickerProject,
+  type ProjectPickerProps,
+} from "./ProjectPicker";
+export {
   Calendar,
   DatePicker,
   defaultDateShortcuts,

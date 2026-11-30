@@ -40,6 +40,7 @@ import { filesApi } from "@/files/api";
 import { uploadFile } from "@/files/upload";
 import { useItemLines } from "@/items/useItemLines";
 import { useLineUnits } from "@/items/useLineUnits";
+import { useProjectLines } from "@/projects/useProjectLines";
 import { EarlyDiscountNotice } from "@/documents/EarlyDiscountNotice";
 import { DocumentRate } from "@/currencies/DocumentRate";
 import { useFormatMessage } from "@/i18n";
@@ -77,6 +78,8 @@ export function gridLine(
           ? value.toFixed(2)
           : "",
     item: line.item?.id ?? "",
+    // J-01-T08: the line's project (the grid's optional Project column).
+    project: line.project?.id ?? null,
     account: line.account?.id ?? null,
     taxCode: line.tax_code?.id ?? null,
     unit: line.unit?.id ?? null,
@@ -105,6 +108,8 @@ export function invoiceLines(
         ...(line.item ? { item: line.item } : {}),
         // H-02-T13: the unit the line is entered in.
         ...(line.unit ? { unit: line.unit } : {}),
+        // J-01-T08: the project picked in the optional Project column.
+        ...(line.project ? { project: line.project } : {}),
       };
     });
 }
@@ -241,6 +246,7 @@ export function InvoiceEditor({
   }, [id, revenue]);
 
   // H-01-T20: items on the lines — the picker fills description, account and price.
+  const projectLines = useProjectLines(org);
   const itemLines = useItemLines({
     org,
     side: "sales",
@@ -480,6 +486,7 @@ export function InvoiceEditor({
         labels={{
           ...linesLabels,
           ...lineUnits.labels,
+          ...projectLines.labels,
           noItems: itemLines.noItems,
           itemTypes: itemLines.itemTypes,
         }}
@@ -490,6 +497,7 @@ export function InvoiceEditor({
         items={itemLines.items}
         onItemPick={itemLines.onItemPick}
         itemHints={itemLines.itemHints}
+        projects={projectLines.projects}
         defaultHiddenColumns={itemLines.items.length ? ["discount"] : ["item", "discount"]}
       />
 

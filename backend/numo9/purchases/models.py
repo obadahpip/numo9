@@ -1082,6 +1082,15 @@ class ExpenseClaimLine(OrgOwnedModel):
         _("amount"), max_digits=18, decimal_places=2, default=Decimal("0.00")
     )
     tracking = models.JSONField(_("tracking"), default=dict, blank=True)
+    #: The project the expense is for (J-01-T03), carried to the reimbursement bill's line.
+    project = models.ForeignKey(
+        "projects.Project",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("project"),
+    )
     # receipt
     merchant = models.CharField(_("merchant"), max_length=200, blank=True)
     tax_code = models.ForeignKey(

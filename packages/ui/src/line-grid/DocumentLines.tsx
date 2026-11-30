@@ -20,6 +20,7 @@ import {
 import { ItemPicker, type PickerItem } from "../pickers/ItemPicker";
 import { parseQuantity, unitLookup, type PickerUnit } from "../units/quantity";
 import { UnitPicker } from "../units/UnitPicker";
+import { ProjectPicker, projectOffered, type PickerProject } from "../pickers/ProjectPicker";
 import { useOptionalToast } from "../primitives/Toast";
 import { Tooltip } from "../primitives/Tooltip";
 import {
@@ -43,6 +44,8 @@ export interface DocumentGridLine extends DocumentLine {
   taxCode: string | null;
   /** The unit the quantity and price are entered in (H-02): a unit id; empty: the default. */
   unit?: string | null;
+  /** The line's project id (J-01-T08); empty: none. */
+  project?: string | null;
 }
 
 /**
@@ -103,6 +106,10 @@ export interface DocumentLinesLabels extends LineGridLabels {
   noConversion?: string;
   /** A unit typed in the quantity that isn't in the catalogue: (unit) → message. */
   unknownUnit?: (unit: string) => string;
+  /** The optional Project column (J-01-T08): header, no match, on-hold badge. */
+  project?: string;
+  noProjects?: string;
+  projectOnHold?: string;
 }
 
 export interface DocumentLinesProps {
@@ -168,6 +175,12 @@ export interface DocumentLinesProps {
   units?: readonly PickerUnit[];
   /** Per line id: conversions, units without a path and the base quantity. */
   lineUnits?: Readonly<Record<string, DocumentLineUnits>>;
+  /**
+   * Projects (J-01-T08): with them the grid has an optional Project column — hidden by default,
+   * shown from the column chooser — whose picker offers active and on-hold projects
+   * (`line.project` is the project id).
+   */
+  projects?: readonly PickerProject[];
 }
 
 /** Bank mode: the typed amount is the line; item, quantity, discount and the computed amount go. */
@@ -225,6 +238,17 @@ function matchAccount(
   return found?.id ?? null;
 }
 
+/** Find a pasted project by code, then by name (case-insensitive), among those offered. */
+function matchProject(text: string, projects: readonly PickerProject[]): string | null {
+  const wanted = text.trim().toLowerCase();
+  const usable = projects.filter(projectOffered);
+  const found =
+    usable.find((p) => p.code.toLowerCase() === wanted) ??
+    usable.find((p) => p.name.toLowerCase() === wanted) ??
+    usable.find((p) => `${p.code} ${p.name}`.toLowerCase() === wanted);
+  return found?.id ?? null;
+}
+
 /** Find a pasted tax code by key, name or detail, among those offered on the side and date. */
 function matchTaxCode(
   text: string,
@@ -264,6 +288,7 @@ export function pasteRows(
     accounts: readonly PickerAccount[];
     taxCodes: readonly PickerTaxCode[];
     locale: AppLocale;
+    projects?: readonly PickerProject[];
   },
 ): PastedLines {
   const lines = [...current];
@@ -308,6 +333,10 @@ export function pasteRows(
             ? matchTaxCode(text, context.taxCodes, context.side, context.date)
             : null;
           if (text && line.taxCode === null) bad.push(column);
+          break;
+        case "project":
+          line.project = text ? matchProject(text, context.projects ?? []) : null;
+          if (text && line.project === null) bad.push(column);
           break;
         default:
           break; // calculated columns: pasted values are ignored
@@ -381,6 +410,7 @@ export function DocumentLines({
   itemHints = {},
   units,
   lineUnits = {},
+  projects,
 }: DocumentLinesProps) {
   const toast = useOptionalToast();
   const [invalid, setInvalid] = useState<Record<string, string[]>>({});
@@ -558,6 +588,31 @@ export function DocumentLines({
         );
       },
     },
+    ...(projects
+      ? [
+          {
+            id: "project",
+            header: labels.project ?? "Project",
+            kind: "custom",
+            width: 200,
+            optional: true,
+            render: ({ id, label, value, onChange: set, onKeyDown, invalid: bad }) => (
+              <ProjectPicker
+                id={id}
+                aria-label={label}
+                aria-invalid={bad || undefined}
+                projects={projects}
+                value={(value as string | null | undefined) || null}
+                onChange={(projectId) => set(projectId)}
+                onHoldLabel={labels.projectOnHold}
+                emptyMessage={labels.noProjects ?? ""}
+                disabled={readOnly}
+                onKeyDownCapture={onKeyDown}
+              />
+            ),
+          } satisfies LineColumn,
+        ]
+      : []),
     {
       id: "account",
       header: labels.account,
@@ -714,6 +769,7 @@ export function DocumentLines({
                 accounts,
                 taxCodes,
                 locale,
+                projects,
               });
               onChange(pasted.lines);
               setInvalid((flags) => ({ ...flags, ...pasted.invalid }));
@@ -725,7 +781,11 @@ export function DocumentLines({
       locale={locale}
       currency={currency}
       readOnly={readOnly}
-      defaultHiddenColumns={bank ? [] : defaultHiddenColumns}
+      // The Project column (J-01-T08) is always hidden until the person shows it.
+      defaultHiddenColumns={[
+        ...(bank ? [] : defaultHiddenColumns),
+        ...(projects ? ["project"] : []),
+      ]}
       columnStore={columnStore}
       stacked
       onLineRemoved={(_line, index, restore) =>

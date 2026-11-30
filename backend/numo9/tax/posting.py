@@ -112,6 +112,8 @@ class TaxedLine:
     contact: Any = None
     tracking: dict[str, Any] = field(default_factory=dict)
     tax_code: str = ""
+    #: The document line's project (J-01-T03), carried to its journal line.
+    project: Any = None
     #: The document line's code was changed from its default (G-02; the tax audit flag).
     overridden: bool = False
 
@@ -171,6 +173,7 @@ def journal_lines(
                     debit=not sale,
                     contact=entry.contact or contact,
                     tracking=dict(entry.tracking),
+                    project=entry.project,
                     description=entry.description,
                     tax_code=entry.tax_code,
                     tax_parts=tax_parts(entry.tax, overridden=entry.overridden),

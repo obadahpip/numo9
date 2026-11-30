@@ -2,7 +2,7 @@
 
 /**
  * Account drawer (C-01-T12): an account's details, balance in each book, posting rules (contact,
- * tracking, attachment required), GIFI mapping with search by number or description, the default
+ * tracking, project — J-01-T04 — attachment required), GIFI mapping with search by number or description, the default
  * tax key, and archive / restore (the server's reason shown when refused).
  */
 import { Button, Checkbox, Drawer, formatMoney, Input, type AppLocale } from "@numo9/ui";
@@ -34,6 +34,7 @@ export function AccountDrawer({
     require_contact: account.require_contact,
     require_tracking: account.require_tracking,
     require_attachment: account.require_attachment,
+    require_project: account.require_project ?? false,
   });
   const [gifi, setGifi] = useState(account.gifi);
   const [taxKey, setTaxKey] = useState(account.default_tax_key);
@@ -159,6 +160,7 @@ export function AccountDrawer({
             [
               ["require_contact", m.requireContact],
               ["require_tracking", m.requireTracking],
+              ["require_project", m.requireProject],
               ["require_attachment", m.requireAttachment],
             ] as const
           ).map(([key, label]) => (

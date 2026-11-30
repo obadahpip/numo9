@@ -3,8 +3,8 @@
 - ``POST journals`` — write a manual journal and post it (``"post": false`` keeps it a draft):
   ``date``, ``journal_type`` (General / Adjusting / Reclass / Tax adjustment — the system types
   are never accepted here), ``narration``, ``auto_reverse_on``, ``lines`` (``account``,
-  ``debit``, ``credit``, ``book``, ``contact``, ``description``, ``tracking``, ``tax_category``
-  — K-07-T04), ``attachments``
+  ``debit``, ``credit``, ``book``, ``contact``, ``project`` — J-01, ``description``,
+  ``tracking``, ``tax_category`` — K-07-T04), ``attachments``
   (document ids) and ``override_reason`` (an adviser posting past the cash guard). 201 with the
   journal (the read API's detail shape).
 - ``POST journals/check`` — the same body, nothing written: every problem the journal would
@@ -42,6 +42,7 @@ from numo9.catalogue.drf import requires_feature
 from numo9.contacts.models import Contact
 from numo9.files.models import Document
 from numo9.orgsettings.locks import acting_user, is_adviser
+from numo9.projects.models import Project
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
@@ -83,6 +84,9 @@ class LineInputSerializer(serializers.Serializer[Any]):
     )
     book = serializers.ChoiceField(choices=Book.choices, required=False, default=Book.BOTH)
     contact = serializers.UUIDField(required=False, allow_null=True, default=None)
+    project = serializers.UUIDField(
+        required=False, allow_null=True, default=None, help_text="The project's id (J-01)"
+    )
     description = serializers.CharField(required=False, allow_blank=True, default="")
     tracking = serializers.DictField(required=False, default=dict)
     tax_category = serializers.CharField(
@@ -139,6 +143,11 @@ def _resolve(data: dict[str, Any]) -> tuple[JournalSpec, list[Document]]:
         c.public_id: c
         for c in Contact.objects.filter(public_id__in=contact_ids, deleted_at__isnull=True)
     }
+    project_ids = {line["project"] for line in lines if line.get("project")}
+    projects = {
+        p.public_id: p
+        for p in Project.objects.filter(public_id__in=project_ids, deleted_at__isnull=True)
+    }
     missing: dict[str, Any] = {}
     for index, line in enumerate(lines):
         problems: dict[str, list[str]] = {}
@@ -146,6 +155,8 @@ def _resolve(data: dict[str, Any]) -> tuple[JournalSpec, list[Document]]:
             problems["account"] = [_("There's no account with this id in this organisation.")]
         if line.get("contact") and line["contact"] not in contacts:
             problems["contact"] = [_("There's no contact with this id in this organisation.")]
+        if line.get("project") and line["project"] not in projects:
+            problems["project"] = [_("There's no project with this id in this organisation.")]
         if problems:
             missing[str(index)] = problems
     documents = list(Document.objects.filter(public_id__in=data.get("attachments") or []))
@@ -168,6 +179,7 @@ def _resolve(data: dict[str, Any]) -> tuple[JournalSpec, list[Document]]:
                 book=line["book"],
                 contact=contacts.get(line["contact"]) if line.get("contact") else None,
                 tracking=line.get("tracking") or {},
+                project=projects.get(line["project"]) if line.get("project") else None,
                 description=line.get("description") or "",
                 tax_category=line.get("tax_category") or None,
             )

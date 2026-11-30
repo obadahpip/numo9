@@ -33,6 +33,7 @@
       "name": "Name",
       "requireAttachment": "Every transaction needs an attachment",
       "requireContact": "Every line needs a contact",
+      "requireProject": "Every line needs a project",
       "requireTracking": "Every line needs tracking (class or location)",
       "restore": "Restore account",
       "rules": "Posting rules",
@@ -3721,6 +3722,108 @@
       "title": "You can't do this here yet"
     }
   },
+  "projects": {
+    "dialog": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "create": "Create project",
+      "saveFailed": "The project couldn't be saved."
+    },
+    "field": {
+      "budgetCost": "Budgeted costs",
+      "budgetRevenue": "Budgeted revenue",
+      "code": "Code",
+      "customer": "Customer",
+      "endDate": "End date",
+      "internal": "Internal project",
+      "name": "Name",
+      "startDate": "Start date",
+      "status": "Status",
+      "targetMargin": "Target margin %"
+    },
+    "figure": {
+      "costs": "Costs",
+      "directCosts": "Direct costs",
+      "margin": "Margin",
+      "marginHealth": "{pct} % · {health}",
+      "marginPct": "{pct} %",
+      "marginTitle": "Margin %",
+      "noMargin": "No revenue yet",
+      "noTarget": "No target",
+      "revenue": "Revenue",
+      "target": "Target {pct} %",
+      "timeCost": "Time at cost",
+      "timeCostLater": "Time at cost arrives with timesheets; until then it is 0.00."
+    },
+    "health": {
+      "danger": "Losing money",
+      "good": "On target",
+      "none": "No revenue yet",
+      "warning": "Below target"
+    },
+    "lines": {
+      "noProjects": "No matching projects",
+      "onHold": "On hold",
+      "project": "Project"
+    },
+    "list": {
+      "cards": "Cards",
+      "emptyBody": "Track what each job earns and costs. Create a project and choose it on invoice, bill and journal lines.",
+      "emptyTitle": "No projects yet",
+      "failed": "The projects couldn't be loaded.",
+      "new": "New project",
+      "noResults": "No projects match {search}. Clear the search.",
+      "retry": "Try again",
+      "search": "Search code, name or customer",
+      "statusChip": "{status} {count}",
+      "statuses": "Status",
+      "table": "Table",
+      "title": "Projects",
+      "view": "View"
+    },
+    "none": "—",
+    "page": {
+      "actions": "Actions",
+      "actual": "Actual",
+      "actualSub": "costs to date",
+      "addTask": "Add task",
+      "amount": "Amount",
+      "back": "Projects",
+      "budget": "Budget",
+      "budgetSub": "revenue · costs {cost}",
+      "budgetVsActual": "Budget vs actual",
+      "completedNote": "This project is completed: it doesn't take new costs or time. Set it back to Active to record more.",
+      "date": "Date",
+      "drillFigure": "{amount} ›",
+      "estimate": "Estimate (h)",
+      "estimateValue": "Estimate value",
+      "figure": "Figure",
+      "from": "From",
+      "heading": "{code} · {name}",
+      "linesTitle": "{figure} · {amount} · {count, plural, one {# line} other {# lines}}",
+      "noLines": "No lines in this range.",
+      "noTasks": "No tasks yet. Add one with its estimate and rate.",
+      "notFound": "There's no such project.",
+      "rate": "Rate",
+      "remaining": "Remaining",
+      "remainingColumn": "Remaining",
+      "remainingSub": "cost budget left",
+      "removeGlyph": "×",
+      "removeTask": "Remove {task}",
+      "showLines": "Show the lines behind {figure}: {amount}",
+      "source": "Transaction",
+      "statusChanged": "Status changed to {status}.",
+      "task": "Task",
+      "tasks": "Tasks",
+      "to": "To"
+    },
+    "status": {
+      "active": "Active",
+      "archived": "Archived",
+      "completed": "Completed",
+      "onHold": "On hold"
+    }
+  },
   "purchases": {
     "bill": {
       "approve": "Approve",
@@ -4656,6 +4759,7 @@
     "journals": "Journals",
     "placeholder": "This screen is a placeholder until its deliverable is built.",
     "priceLists": "Price lists",
+    "projects": "Projects",
     "purchaseOrders": "Purchase orders",
     "purchases": "Purchases overview",
     "reports": "Reports",
@@ -5927,6 +6031,7 @@
       "locked": "{product} isn't in this organisation's package",
       "lockedUnknown": "Not in this organisation's package",
       "main": "Main",
+      "projects": "Projects",
       "reports": "Reports",
       "settings": "Settings"
     },

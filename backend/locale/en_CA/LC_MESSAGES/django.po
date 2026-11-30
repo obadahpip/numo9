@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:52-0500\n"
+"POT-Creation-Date: 2026-11-30 11:28-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4510,6 +4510,9 @@ msgstr ""
 msgid "tracking"
 msgstr ""
 
+msgid "project"
+msgstr ""
+
 msgid "unit"
 msgstr ""
 
@@ -6675,6 +6678,9 @@ msgstr ""
 msgid "There's no contact with this id in this organisation."
 msgstr ""
 
+msgid "There's no project with this id in this organisation."
+msgstr ""
+
 msgid "One of the documents isn't in this organisation."
 msgstr ""
 
@@ -6917,6 +6923,9 @@ msgid "require a tracking category"
 msgstr ""
 
 msgid "require an attachment"
+msgstr ""
+
+msgid "require a project"
 msgstr ""
 
 msgid "default tax code"
@@ -7422,6 +7431,10 @@ msgstr ""
 
 #, python-format
 msgid "Line %(line)d: %(account)s requires a tracking category — choose one for the line."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: %(account)s requires a project — choose one for the line."
 msgstr ""
 
 #, python-format
@@ -8936,6 +8949,145 @@ msgstr ""
 msgid "feature flags"
 msgstr ""
 
+msgid "There's no such project."
+msgstr ""
+
+msgid "That customer doesn't exist."
+msgstr ""
+
+#, python-format
+msgid "%(project)s is used on transaction lines, so it can't be deleted. Archive it instead: it stays on its lines and reports."
+msgstr ""
+
+msgid "The end of the range is before its start."
+msgstr ""
+
+msgid "Use revenue or cost."
+msgstr ""
+
+msgid "There's no such page."
+msgstr ""
+
+msgid "There's no such task."
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "On hold"
+msgstr ""
+
+msgid "budgeted revenue"
+msgstr ""
+
+msgid "budgeted cost"
+msgstr ""
+
+msgid "target margin %"
+msgstr ""
+
+msgid "projects"
+msgstr ""
+
+msgid "Use a short code without spaces that starts with a letter or a digit, e.g. RENO-24 (20 characters at most)."
+msgstr ""
+
+#, python-format
+msgid "The code %(code)s is already used by the project %(name)s."
+msgstr ""
+
+msgid "Give the project a name."
+msgstr ""
+
+msgid "Choose a status: active, on hold, completed or archived."
+msgstr ""
+
+msgid "Enter a budget of zero or more."
+msgstr ""
+
+msgid "Enter a target margin between -100 % and 100 %."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a customer. Add the Customer role to the contact, or choose a customer."
+msgstr ""
+
+msgid "estimate (hours)"
+msgstr ""
+
+msgid "hourly rate"
+msgstr ""
+
+msgid "project task"
+msgstr ""
+
+msgid "project tasks"
+msgstr ""
+
+msgid "Give the task a name."
+msgstr ""
+
+#, python-format
+msgid "The project already has a task called %(name)s."
+msgstr ""
+
+msgid "Enter an estimate of zero hours or more."
+msgstr ""
+
+msgid "Enter a rate of zero or more."
+msgstr ""
+
+msgid "See projects, their tasks and their profitability"
+msgstr ""
+
+msgid "Add, edit, complete and archive projects and their tasks"
+msgstr ""
+
+msgid "Project profit and loss"
+msgstr ""
+
+msgid "Revenue, direct costs, time costs and margin of each project for a period."
+msgstr ""
+
+msgid "project P&L"
+msgstr ""
+
+msgid "job costing"
+msgstr ""
+
+msgid "project profitability"
+msgstr ""
+
+msgid "Direct costs"
+msgstr ""
+
+msgid "Time at cost"
+msgstr ""
+
+msgid "Margin"
+msgstr ""
+
+msgid "Margin %"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: "
+msgstr ""
+
+#, python-format
+msgid "%(project)s is archived, so it doesn't take anything new. Restore it (status: Active) first, or choose another project."
+msgstr ""
+
+#, python-format
+msgid "%(project)s is completed, so it doesn't take new costs or time. Reopen the project (status: Active) to record this, or choose another project."
+msgstr ""
+
+msgid "A line's project isn't in this organisation."
+msgstr ""
+
 msgid "a draft bill"
 msgstr ""
 
@@ -9283,9 +9435,6 @@ msgid "Open value"
 msgstr ""
 
 msgid "Budget"
-msgstr ""
-
-msgid "Total"
 msgstr ""
 
 msgid "commitments"
@@ -10994,9 +11143,6 @@ msgid ""
 msgstr ""
 
 msgid "Add at least one email address to send the invoice to."
-msgstr ""
-
-msgid "That customer doesn't exist."
 msgstr ""
 
 msgid "The due date is before the invoice date."

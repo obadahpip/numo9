@@ -1141,3 +1141,69 @@ Rules fixed here (binding for H-02-T04 … T14):
 | 2 | Scope | This item only, or all items (global) |
 | 3 | Tester states | Result with path; zero or negative factor refused; a loop with different factors refused; no path found |
 | 4 | Actions | Add saves the conversion; Cancel keeps nothing |
+
+## J-01 · Projects (J-01-T01)
+
+Phase 2, deliverable J-01 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, J-01
+card, §3.1, §3.5, §3.6). Low-fidelity frames for the project list (cards and table), the project
+page with budget vs actual and the drill-down to lines, and the optional Project column of the
+shared line grid with its picker. Same conventions as above (yellow numbered markers, legend under
+each frame, Canadian sample data). Screens are built from `@numo9/ui` only (J-01-T08, T09).
+Projects are part of the Accounting product (gap #51) — no add-on prompt. The design is original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the J-01 pull request.
+
+Rules fixed here (binding for J-01-T02 … T12):
+
+- **One project per line.** The project is a dimension of every transaction line (invoice, bill,
+  expense claim, journal; time entries with J-02). A line split across two projects is two lines.
+- **Margin health colour is never alone.** Green at or above the target margin, amber below it, red
+  below zero — always with the percentage printed next to the colour.
+- **Every figure drills.** Revenue and direct costs open the lines behind them; each line opens its
+  invoice, bill, claim or journal.
+- **Projects are archived, never deleted** once a line uses them. A completed project takes no new
+  costs or time until it is reopened (the message says how).
+- **Microcopy** follows §3.5: the "requires a project" refusal names the line and the account; the
+  completed-project refusal names the project and the way out.
+
+### J-01.1 Projects list — cards and table
+
+![Projects list](wireframes/j01-85-projects-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Search and status chips | Search on code, name and customer; chips filter by status (Active, On hold, Completed, Archived) with counts; Active is the default |
+| 2 | View toggle | Cards or table; the choice is remembered on the device |
+| 3 | New project | Code (unique in the organisation), name, customer (optional — internal projects have none), dates, budget, target margin |
+| 4 | Project card | Code, name, customer, status, revenue, costs, margin chip, target and budget used |
+| 5 | Margin health | Green ≥ target, amber below target, red below zero; the percentage is always printed |
+| 6 | Table | Same figures as columns; a row opens the project |
+| 7 | Empty and gated states | First-run explanation with the action; read-only people don't see New project; no-result message names the search |
+
+### J-01.2 Project page — budget vs actual and drill-down
+
+![Project page](wireframes/j01-86-project-page.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Status and actions | Status menu (Active, On hold, Completed, Archived), Edit, Archive |
+| 2 | Header figures | Budget · Actual · Remaining · Margin % — the margin card takes the health colour |
+| 3 | Date range | The P&L for a range (this month by default); the same numbers as the Project P&L report |
+| 4 | Budget vs actual | Revenue, direct costs, time at cost (0.00 until timesheets, J-02), margin; actual figures are links |
+| 5 | Drill-down | The lines behind a figure, each linking to its source document; the panel total equals the figure |
+| 6 | Tasks | Name, estimate hours, rate and estimate value; add and edit inline |
+| 7 | Completed project | A cost posted to a completed project is refused with the reopen hint |
+
+### J-01.3 Line grid — Project column and picker
+
+![Line grid project column](wireframes/j01-87-line-grid-project-column.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Column chooser | Project is an optional column, hidden by default; ticking it shows it and the choice is remembered per person and document type |
+| 2 | Project column | Between Unit price and Account; empty means no project |
+| 3 | Picker | Type the code or name; only active and on-hold projects are offered |
+| 4 | Required project | An account set to "Require a project" refuses a line without one, naming the line and the account |
+| 5 | Rules | Keyboard as in every grid; split a line to split its cost between projects |

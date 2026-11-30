@@ -79,6 +79,7 @@ class JournalLineSerializer(serializers.Serializer[Any]):
     description = serializers.CharField(allow_blank=True)
     tax_code = serializers.CharField(allow_blank=True)
     tracking = serializers.DictField()
+    project = serializers.DictField(allow_null=True, help_text="The line's project (J-01)")
     tax_category = serializers.DictField(
         allow_null=True, help_text="Tax adjustment category (K-07-T04): key, name, Schedule 1 line"
     )
@@ -306,6 +307,9 @@ def _line(line: JournalLine) -> dict[str, Any]:
         "description": line.description,
         "tax_code": line.tax_code,
         "tracking": line.tracking or {},
+        "project": {"id": str(project.public_id), "code": project.code, "name": project.name}
+        if (project := line.project) is not None
+        else None,
         "tax_category": _category(line),
     }
 
@@ -344,7 +348,9 @@ class JournalDetailView(APIView):
         if entry is None:
             raise NotFound(_("There's no journal with this id in this organisation."))
         lines = list(
-            entry.lines.order_by("line_no").select_related("account", "contact", "tax_category")
+            entry.lines.order_by("line_no").select_related(
+                "account", "contact", "tax_category", "project"
+            )
         )
         body = _summary(entry)
         body.update(

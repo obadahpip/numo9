@@ -34,6 +34,8 @@ code                                       when
                                            category, without one
 ``ledger.journal.attachment_required``     a line on an account that requires an attachment, on
                                            a journal with no document attached
+``ledger.journal.project_required``        a line on an account that requires a project (J-01-T04),
+                                           without one — journals and documents alike
 =========================================  =====================================================
 
 **Expense journals** (C-03-T06) — manual journals with a line on an expense account, when the
@@ -192,8 +194,8 @@ def type_rules(checked: ValidatedJournal, problems: Problems, caller: str | None
 
 def account_flag_rules(checked: ValidatedJournal, problems: Problems, attachments: int) -> None:
     """C-03-T04: each line honours its account's ``require_contact`` / ``require_tracking`` /
-    ``require_attachment`` flags (an attachment is on the journal, so it is named once per
-    account)."""
+    ``require_project`` (J-01-T04) / ``require_attachment`` flags (an attachment is on the
+    journal, so it is named once per account)."""
     wanting_attachment: list[str] = []
     for line in checked.lines:
         account = line.account
@@ -212,6 +214,13 @@ def account_flag_rules(checked: ValidatedJournal, problems: Problems, attachment
                     "the line."
                 ),
                 "ledger.journal.tracking_required",
+                line=line.line_no,
+                account=label,
+            )
+        if account.require_project and not line.spec.project:
+            problems.add(
+                _("Line %(line)d: %(account)s requires a project — choose one for the line."),
+                "ledger.journal.project_required",
                 line=line.line_no,
                 account=label,
             )

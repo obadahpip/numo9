@@ -147,6 +147,11 @@ export const m = defineMessages({
     defaultMessage: "Every line needs tracking (class or location)",
     description: "Flag",
   },
+  requireProject: {
+    id: "accounts.drawer.requireProject",
+    defaultMessage: "Every line needs a project",
+    description: "Flag (J-01-T04): lines on the account are refused without a project",
+  },
   requireAttachment: {
     id: "accounts.drawer.requireAttachment",
     defaultMessage: "Every transaction needs an attachment",

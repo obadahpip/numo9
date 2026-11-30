@@ -414,6 +414,41 @@ The organisation's own rate for a day (R-01-T01, T05). Business record: `OrgOwne
 `(organisation, date, from_currency, to_currency, source)` is unique among live rows
 (`currencies_exchangerate_one_per_day`).
 
+## Projects (`projects`) {#projects}
+
+User guide: [Projects and project profitability](../user-guide/projects.md) (J-01). Both tables
+are organisation-owned with row-level security; rows are soft-deleted (a project used on a line is
+archived instead).
+
+### `projects_project` — Project {#projects-project}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `code` | varchar(20) | no | A letter or digit, then letters, digits, `.`, `_`, `-` (`projects_project_code_format`); unique in the organisation with case ignored among live rows (`projects_project_code_unique`) |
+| `name` | varchar(200) | no | |
+| `description` | text | no | |
+| `contact_id` | bigint → `contacts_contact` | yes | The customer (Customer role); empty for an internal project |
+| `status` | varchar(10) | no | `active`, `on_hold`, `completed`, `archived` (`projects_project_status_valid`) |
+| `start_date`, `end_date` | date | yes | End not before start (`projects_project_dates_ordered`) |
+| `budget_revenue`, `budget_cost` | numeric(18, 2) | no | Never negative (`projects_project_budget_not_negative`) |
+| `target_margin_pct` | numeric(5, 2) | yes | −100 to 100 (`projects_project_target_margin_range`) |
+
+### `projects_projecttask` — Project task {#projects-projecttask}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `project_id` | bigint → `projects_project` | no | |
+| `name` | varchar(200) | no | Unique in its project with case ignored among live rows (`projects_task_name_unique`) |
+| `estimate_hours` | numeric(9, 2) | yes | Not negative |
+| `rate` | numeric(18, 4) | yes | Hourly rate; not negative |
+| `position` | integer | no | Order in the project |
+
+The project dimension (J-01-T03): `project_id` (nullable, → `projects_project`) on
+`ledger_journalline` (partial index `ledger_line_project_idx` on `(organisation, project, date)`
+where a project is set), on every sales and purchase document line table and on
+`purchases_expenseclaimline`. `ledger_account.require_project` (boolean, default false) refuses
+a posted line without a project on the account (J-01-T04).
+
 ## Organisation settings (`orgsettings`)
 
 Design: [Organisation settings and lock dates](../architecture/organisation-settings.md).

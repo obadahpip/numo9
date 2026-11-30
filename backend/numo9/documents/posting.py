@@ -62,6 +62,8 @@ class PreviewLine:
     tax_code: Any = None
     description: str = ""
     tracking: dict[str, Any] = field(default_factory=dict)
+    #: The line's project (J-01-T03): a ``projects.Project`` or its id; carried to the journal.
+    project: Any = None
     #: The line's own claimable share of input tax (0–100), before the account's and the tax
     #: code's (G-01-T05 order); a bill of an organisation not registered on its date passes 0.
     itc_pct: Decimal | None = None
@@ -249,6 +251,7 @@ def preview(
                 tax,
                 description=line.description,
                 tracking=dict(line.tracking),
+                project=line.project,
                 tax_code=line.tax_code.code if line.tax_code is not None else "",
                 overridden=line.tax_overridden,
             )

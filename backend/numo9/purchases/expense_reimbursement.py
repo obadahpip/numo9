@@ -163,6 +163,7 @@ def _bill_lines(claim: ExpenseClaim, bill: Bill) -> None:
             account=account,
             tax_code=tax_code,
             tracking=dict(line.tracking or {}),
+            project=line.project,
         ).save()
 
 
