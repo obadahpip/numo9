@@ -16,6 +16,11 @@ class ItemsConfig(AppConfig):
     def ready(self) -> None:
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
+        from .search import register as register_search
+
+        # Items and categories in the global search (H-01-T14).
+        register_search()
+
         # Rows the tenant-isolation sweep makes for the item endpoints (H-01-T10, T11).
         SWEEP_FACTORIES["items.Item"] = _sweep_item
         SWEEP_FACTORIES["items.ItemCategory"] = _sweep_category

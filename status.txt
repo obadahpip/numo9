@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1011   Remaining: 1776   Progress: 36.28%
+TOTAL ATOMIC TASKS: 2787   Completed: 1012   Remaining: 1775   Progress: 36.31%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1342,7 +1342,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-01-T11 — Category, supplier-link, price-list, customer-price APIs (/categories/, /items/{id}/suppliers/, /price-lists/, /price-lists/{id}/items/, /contacts/{id}/prices/)
 ✅ H-01-T12 — Price resolution endpoint /api/v1/inventory/prices/resolve used by DocumentGrid on item select
 ✅ H-01-T13 — Item image upload via A-06 storage (5 MB limit, image MIME only, thumbnail generation 64/256 px)
-❌ H-01-T14 — Register items, categories in global search (A-09) with SKU/barcode exact-match boost
+✅ H-01-T14 — Register items, categories in global search (A-09) with SKU/barcode exact-match boost
 ❌ H-01-T15 — Audit hooks: create/update/archive item, price changes (old/new), supplier link changes
 ❌ H-01-T16 — Items list screen: DataTable with category tree filter, type/status chips, column chooser, saved views, stock/margin badges (placeholder until H-03/H-12), keyboard nav
 ❌ H-01-T17 — Item editor: progressive sections, type chooser with descriptions, account and tax pickers filtered by side/type, account-auto-create preview card, unsaved-changes guard

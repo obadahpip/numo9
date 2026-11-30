@@ -93,6 +93,11 @@ def ranked_documents(query: str, limit: int = MAX_RESULTS) -> list[tuple[int, fl
             keep(TIER_EXACT_CODE, 1.0, document)
         for document in coded.filter(ucode__startswith=text.upper()).order_by("ucode")[:limit]:
             keep(TIER_CODE_PREFIX, 1.0 / (1 + len(document.code)), document)
+    compact = "".join(text.split()).upper()
+    if compact and len(compact) <= 64:
+        # An item's SKU or barcode typed or scanned whole (H-01-T14): an exact-code hit.
+        for document in rows.filter(exact_keys__contains=[compact])[:limit]:
+            keep(TIER_EXACT_CODE, 1.0, document)
     amount = parse_amount(text)
     if amount is not None:
         for document in rows.filter(Q(amount=amount) | Q(amount=-amount))[:limit]:
