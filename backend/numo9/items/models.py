@@ -415,6 +415,18 @@ class Item(AuditedModel, OrgOwnedModel):
         default=DEFAULT_QUANTITY_PRECISION,
         db_default=DEFAULT_QUANTITY_PRECISION,
     )
+    #: H-03-T04: may a tracked item be issued beyond what is on hand? Empty: the organisation's
+    #: default (``OrganisationSettings.inventory_allow_backorder``); see ``backorder_allowed``.
+    allow_backorder = models.BooleanField(
+        _("allow back-orders"),
+        null=True,
+        blank=True,
+        default=None,
+        help_text=_(
+            "Issue this item beyond what is on hand (stock goes below zero until it is "
+            "received). Empty: the organisation's default."
+        ),
+    )
 
     audit_exclude: ClassVar[frozenset[str]] = frozenset({"is_tracked"})
 
@@ -529,6 +541,15 @@ class Item(AuditedModel, OrgOwnedModel):
     def is_taxable(self) -> bool:
         """False for an item whose sales code is zero-rated or exempt (no PST warning, G-02)."""
         return self.sales_tax_key not in UNTAXED_SALES_KEYS
+
+    @property
+    def backorder_allowed(self) -> bool:
+        """The item's own back-order setting, else the organisation's default (H-03-T04)."""
+        if self.allow_backorder is not None:
+            return bool(self.allow_backorder)
+        from numo9.orgsettings.service import get_settings
+
+        return bool(get_settings(self.organisation).inventory_allow_backorder)
 
     def default_price(self, side: str) -> Decimal | None:
         return self.sales_price if side == "sales" else self.purchase_price

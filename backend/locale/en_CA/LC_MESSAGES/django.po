@@ -6172,6 +6172,12 @@ msgstr ""
 msgid "quantity precision"
 msgstr ""
 
+msgid "allow back-orders"
+msgstr ""
+
+msgid "Issue this item beyond what is on hand (stock goes below zero until it is received). Empty: the organisation's default."
+msgstr ""
+
 msgid "items"
 msgstr ""
 
@@ -8518,6 +8524,12 @@ msgid "match: price tolerance (%)"
 msgstr ""
 
 msgid "How far a bill's unit price may be from the purchase order's and still be within tolerance (amber), as a percentage (E-01-T07). Empty: the over-receipt tolerance."
+msgstr ""
+
+msgid "allow back-orders by default"
+msgstr ""
+
+msgid "Whether a tracked item may be issued beyond what is on hand (stock goes below zero until it is received) when the item has no setting of its own (H-03-T04)."
 msgstr ""
 
 msgid "sales: default due date"
