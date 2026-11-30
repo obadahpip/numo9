@@ -129,6 +129,7 @@ nav:
       - "Locations and stock on hand": user-guide/locations-and-stock-on-hand.md
       - "Currencies and exchange rates": user-guide/currencies-and-exchange-rates.md
       - "Projects and project profitability": user-guide/projects.md
+      - "Loans": user-guide/loans.md
       - "Expense claims": user-guide/expense-claims.md
       - "Changing your GST/HST filing frequency": user-guide/changing-filing-frequency.md
       - "Stopping and restarting GST/HST or QST filing": user-guide/stopping-and-restarting-filing.md

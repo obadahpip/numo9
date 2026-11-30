@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1109   Remaining: 1678   Progress: 39.79%
+TOTAL ATOMIC TASKS: 2787   Completed: 1110   Remaining: 1677   Progress: 39.83%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1428,7 +1428,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ FN-01-T15 — Global search registration (lender, reference, type) and quick-create Alt+Shift+L
 ✅ FN-01-T16 — i18n keys (finance.loan.*), audit hooks
 ✅ FN-01-T17 — Acceptance tests: loan creates liability account link; data validated; disbursement single-posting
-❌ FN-01-T18 — Docs: loan types guide; data dictionary entries
+✅ FN-01-T18 — Docs: loan types guide; data dictionary entries
 
 [J-01]
 ✅ J-01-T01 — Wireframes: project list (cards/table), project page, line-grid project column
