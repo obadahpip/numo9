@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 05:34-0500\n"
+"POT-Creation-Date: 2026-11-30 11:27-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6376,6 +6376,29 @@ msgstr "archivé"
 msgid "image"
 msgstr ""
 
+#, fuzzy
+#| msgid "base currency"
+msgid "base unit"
+msgstr "devise de base"
+
+msgid "The unit stock is held in, e.g. each."
+msgstr ""
+
+#, fuzzy
+#| msgid "purchase account"
+msgid "purchase unit"
+msgstr "compte d’achats"
+
+#, fuzzy
+#| msgid "sales account"
+msgid "sales unit"
+msgstr "compte de ventes"
+
+#, fuzzy
+#| msgid "Email received"
+msgid "quantity precision"
+msgstr "Courriel reçu"
+
 msgid "items"
 msgstr "articles"
 
@@ -6409,6 +6432,17 @@ msgstr "%(account)s ne peut pas être utilisé sur une ligne d’achat : choisis
 
 msgid "Only tracked stock has an inventory account: clear it, or make the item tracked."
 msgstr ""
+
+msgid "Tracked stock needs a base unit: choose the unit you count it in, e.g. each."
+msgstr ""
+
+msgid "Choose a unit of this organisation."
+msgstr "Choisissez une unité de cette organisation."
+
+#, fuzzy, python-format
+#| msgid "Choose 1 to %(max)d organisations."
+msgid "Use 0 to %(max)d decimals for quantities."
+msgstr "Choisissez de 1 à %(max)d organisations."
 
 #, python-format
 msgid "%(other)s already uses the %(field)s %(value)s. Enter another %(field)s, or edit that item."
@@ -6670,9 +6704,6 @@ msgstr "Entrez un facteur supérieur à zéro, par exemple 12."
 
 msgid "Use at most 6 decimals and 12 digits before the point, e.g. 0.083333."
 msgstr "Utilisez au plus 6 décimales et 12 chiffres avant la virgule, par exemple 0,083333."
-
-msgid "Choose a unit of this organisation."
-msgstr "Choisissez une unité de cette organisation."
 
 #, python-format
 msgid "Choose two different units: 1 %(code)s is always 1 %(code)s."
