@@ -30,6 +30,12 @@ class InventoryConfig(AppConfig):
         # The locations' history in the audit viewer: ``?scope=locations`` (H-03-T14).
         register_scope("locations", LOCATION_AUDIT_TYPES)
 
+        from .asof import MovementLedgerProvider
+        from .stock import set_as_of_provider
+
+        # The back-dated stock check reads the movement history (H-03-T06).
+        set_as_of_provider(MovementLedgerProvider())
+
 
 def _seed_default_location(organisation: Any) -> None:
     from .locations import seed_default_location

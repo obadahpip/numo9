@@ -674,6 +674,12 @@ class StockMovement(OrgOwnedModel):
             ),
         ]
         indexes: ClassVar[list[models.Index]] = [
+            # On hand as at a date = Σ base_qty up to the date (H-03-T06): an index-only scan.
+            models.Index(
+                fields=("organisation", "item", "location", "date"),
+                include=("base_qty",),
+                name="inventory_movement_asof_idx",
+            ),
             # Drill from a document to its movements (H-04-T16).
             models.Index(
                 fields=("organisation", "source_type", "source_id"),
