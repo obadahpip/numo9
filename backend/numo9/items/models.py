@@ -525,6 +525,12 @@ class Item(AuditedModel, OrgOwnedModel):
                 )
         self._clean_accounts(refuse)
         self._clean_tax_codes(refuse)
+        from .guards import ItemTypeLocked, check_type_change
+
+        try:
+            check_type_change(self, self.type)
+        except ItemTypeLocked as locked:
+            refuse("type", locked.message, locked.code)
         for field in ("sales_price", "purchase_price"):
             value = getattr(self, field)
             if value is not None and value < 0:
