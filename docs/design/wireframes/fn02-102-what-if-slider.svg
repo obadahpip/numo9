@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — What-if extra payment slider">
+<title>Numo9 wireframe — What-if extra payment slider</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Finance</text>
+<rect x="716" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="1028" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1150" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1162" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Finance › Loans › LN-0007</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Vehicle loan — Lakeshore Auto Finance</text>
+<rect x="470" y="108" width="60" height="20" rx="10" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="500.0" y="122" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<text x="1416" y="124" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">LN-0007 · 2610 Vehicle loan — Lakeshore</text>
+<text x="24" y="166" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Summary</text>
+<rect x="24" y="174" width="63" height="3" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="144" y="166" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Schedule</text>
+<text x="264" y="166" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Payments</text>
+<text x="384" y="166" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Postings</text>
+<text x="504" y="166" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Documents</text>
+<line x1="0" y1="178" x2="1440" y2="178" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="196" width="1392" height="300" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="232" font-size="16" fill="#111111" font-weight="700" text-anchor="start">What if I pay extra every month?</text>
+<text x="48" y="254" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Try an amount — nothing is saved until you choose “Make it a plan”.</text>
+<circle cx="36" cy="228" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="232" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="48" y="300" width="800" height="6" rx="3" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<rect x="48" y="300" width="160.0" height="6" rx="3" fill="#111111" stroke="#111111" stroke-width="1"/>
+<circle cx="208.0" cy="303" r="12" fill="#FFD100" stroke="#111111" stroke-width="2"/>
+<text x="48.0" y="332" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">$0</text>
+<text x="248.0" y="332" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">$250</text>
+<text x="448.0" y="332" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">$500</text>
+<text x="648.0" y="332" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">$750</text>
+<text x="848.0" y="332" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">$1,000</text>
+<text x="48" y="286" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Extra per month</text>
+<rect x="880" y="284" width="140" height="36" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="892" y="308" font-size="14" fill="#111111" font-weight="600" text-anchor="start">$200.00</text>
+<text x="1032" y="308" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">← or type an amount; arrow keys move $10, Page Up/Down $100</text>
+<circle cx="36" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="304" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="48" y="368" width="440" height="92" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="64" y="394" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Interest saved</text>
+<text x="64" y="426" font-size="24" fill="#111111" font-weight="700" text-anchor="start">$1,724.55</text>
+<text x="64" y="448" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Total interest 6,572.56 → 4,848.01</text>
+<text x="472" y="394" font-size="11" fill="#5B6472" font-weight="500" text-anchor="end">ⓘ Explain</text>
+<rect x="504" y="368" width="440" height="92" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="520" y="394" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">New payoff date</text>
+<text x="520" y="426" font-size="24" fill="#111111" font-weight="700" text-anchor="start">1 Aug 2030</text>
+<text x="520" y="448" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">15 payments sooner than 1 Nov 2031</text>
+<text x="928" y="394" font-size="11" fill="#5B6472" font-weight="500" text-anchor="end">ⓘ Explain</text>
+<rect x="960" y="368" width="440" height="92" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="976" y="394" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">New monthly outflow</text>
+<text x="976" y="426" font-size="24" fill="#111111" font-weight="700" text-anchor="start">$892.88</text>
+<text x="976" y="448" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">692.88 payment + 200.00 extra</text>
+<text x="1384" y="394" font-size="11" fill="#5B6472" font-weight="500" text-anchor="end">ⓘ Explain</text>
+<circle cx="36" cy="372" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="376" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="48" y="528" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Preview is calculated in your browser as you drag (under 100 ms); the server confirms the numbers when you save.</text>
+<rect x="1096" y="520" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1171.0" y="541" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Reset</text>
+<rect x="1256" y="520" width="150" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1331.0" y="541" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Make it a plan</text>
+<circle cx="1416" cy="512" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="516" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="24" y="600" font-size="14" fill="#111111" font-weight="700" text-anchor="start">States</text>
+<rect x="24" y="616" width="1392" height="40" rx="6" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="641" font-size="13" fill="#111111" font-weight="700" text-anchor="start">At $0</text>
+<text x="330" y="641" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Move the slider to see how much interest you could save.</text>
+<rect x="24" y="664" width="1392" height="40" rx="6" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="689" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Extra pays it off in one go</text>
+<text x="330" y="689" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">An extra $35,000.00 pays off the balance — the slider stops at the balance owing.</text>
+<rect x="24" y="712" width="1392" height="40" rx="6" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="737" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Loan with posted payments</text>
+<text x="330" y="737" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Extra payments start from the next unposted payment (1 Jan 2027).</text>
+<rect x="24" y="760" width="1392" height="40" rx="6" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="785" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Line of credit</text>
+<text x="330" y="785" font-size="13" fill="#B54708" font-weight="400" text-anchor="start">No slider: a line of credit has no fixed payoff date. Record a repayment instead.</text>
+<circle cx="16" cy="620" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="624" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+</svg>
