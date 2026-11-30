@@ -70,6 +70,11 @@ const labels = defineMessages({
     defaultMessage: "Price lists",
     description: "Module name (H-01): price lists",
   },
+  units: {
+    id: "routes.units",
+    defaultMessage: "Units of measure",
+    description: "Module name (H-02): the unit catalogue",
+  },
   settingsGeneral: {
     id: "routes.settingsGeneral",
     defaultMessage: "Settings: General",
@@ -379,6 +384,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "accounting.items_basic.read",
     label: labels.priceLists,
     aliases: ["price-lists", "pricelists", "pricing"],
+  },
+  {
+    // H-02-T11: the unit catalogue (units are on every package's document lines).
+    path: "inventory/units",
+    feature: "accounting.items_basic.read",
+    label: labels.units,
+    aliases: ["units", "uom", "units-of-measure"],
   },
   {
     // K-01: the report home lists every report, gated ones too (named, never hidden), so the

@@ -14,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from numo9.items.models import Unit
+from numo9.items.models import DEFAULT_UNITS, Unit
 from numo9.items.quantities import (
     QuantityError,
     QuantityParser,
@@ -103,3 +103,15 @@ def test_a_parser_can_be_built_from_given_units(org: Organisation) -> None:
     assert parser.parse("2bx").unit.code == "box"
     with pytest.raises(UnknownUnit):
         parser.parse("2 kg")
+
+
+def test_the_shared_fixture_lists_the_aliases_the_api_sends(org: Organisation) -> None:
+    """The grid's mirror (H-02-T13) parses with these units: they must match the server's."""
+    shared = json.loads(
+        (Path(__file__).parent / "fixtures" / "items" / "quantity_parser.json").read_text("utf-8")
+    )["units"]
+    with org_context(org):
+        units = {u.code: u for u in Unit.objects.all()}
+    assert [u["code"] for u in shared] == [code for code, _, _ in DEFAULT_UNITS]
+    for row in shared:
+        assert row["aliases"] == aliases_of(units[row["code"]]), row["code"]
