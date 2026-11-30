@@ -5691,6 +5691,56 @@ msgstr "événement du prêt"
 msgid "loan events"
 msgstr "événements du prêt"
 
+msgid "loan schedule version"
+msgstr "version du calendrier de prêt"
+
+msgid "loan schedule versions"
+msgstr "versions du calendrier de prêt"
+
+msgid "Scheduled"
+msgstr "Prévu"
+
+#, python-format
+msgid "Payment %(n)s is posted: it can't be changed or deleted. Reverse its journal, then recalculate the schedule."
+msgstr "Le paiement %(n)s est comptabilisé : il ne peut être ni modifié ni supprimé. Contrepassez son écriture, puis recalculez le calendrier."
+
+msgid "line ID"
+msgstr ""
+
+msgid "schedule version"
+msgstr "version du calendrier"
+
+msgid "payment number"
+msgstr "numéro du paiement"
+
+msgid "payment date"
+msgstr "date de paiement"
+
+#, fuzzy
+#| msgid "arguments"
+msgid "payment"
+msgstr "arguments"
+
+msgid "interest"
+msgstr "intérêts"
+
+msgid "principal"
+msgstr "capital"
+
+msgid "cumulative interest"
+msgstr "intérêts cumulés"
+
+#, fuzzy
+#| msgid "journal"
+msgid "posted journal"
+msgstr "écriture"
+
+msgid "loan schedule line"
+msgstr "ligne du calendrier de prêt"
+
+msgid "loan schedule lines"
+msgstr "lignes du calendrier de prêt"
+
 #, python-format
 msgid "%(loan)s is %(status)s: it can't be opened."
 msgstr "%(loan)s est %(status)s : son solde d’ouverture ne peut pas être enregistré."
@@ -8358,9 +8408,6 @@ msgstr "Ajustement fiscal"
 #| msgid "Tax adjustment"
 msgid "tax adjustment categories"
 msgstr "Ajustement fiscal"
-
-msgid "line ID"
-msgstr ""
 
 msgid "book"
 msgstr ""
@@ -11447,9 +11494,6 @@ msgstr "Envoyé à la banque"
 msgid "Confirmed"
 msgstr "Confirmé"
 
-msgid "payment date"
-msgstr "date de paiement"
-
 msgid "file creation number"
 msgstr "numéro de création du fichier"
 
@@ -13041,11 +13085,6 @@ msgid "reversal journal"
 msgstr "motif de libération"
 
 #, fuzzy
-#| msgid "journal"
-msgid "posted journal"
-msgstr "écriture"
-
-#, fuzzy
 #| msgid "suspended at"
 msgid "superseded at"
 msgstr "suspendu le"
@@ -13418,11 +13457,6 @@ msgstr "Reçu"
 
 msgid "Revised invoice"
 msgstr "Facture révisée"
-
-#, fuzzy
-#| msgid "arguments"
-msgid "payment"
-msgstr "arguments"
 
 #, fuzzy
 #| msgid "ended"

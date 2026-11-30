@@ -9,6 +9,7 @@ FINANCE_AUDIT_TYPES = (
     "finance.LoanRateChange",
     "finance.LoanFee",
     "finance.LoanEvent",
+    "finance.LoanScheduleVersion",
 )
 
 
@@ -44,6 +45,9 @@ class FinanceConfig(AppConfig):
         SWEEP_FACTORIES["finance.LoanRateChange"] = _sweep_rate_change
         SWEEP_FACTORIES["finance.LoanFee"] = _sweep_fee
         SWEEP_FACTORIES["finance.LoanEvent"] = _sweep_event
+        # ...and for the schedule endpoints (FN-02-T03, T14).
+        SWEEP_FACTORIES["finance.LoanScheduleVersion"] = _sweep_schedule_version
+        SWEEP_FACTORIES["finance.LoanScheduleLine"] = _sweep_schedule_line
 
 
 def _sweep_loan(organisation: Any) -> Any:
@@ -134,3 +138,26 @@ def _sweep_event(organisation: Any) -> Any:
         )
         row.save()
         return row
+
+
+def _sweep_schedule_version(organisation: Any) -> Any:
+    from numo9.finance.schedule import LoanTerms, blended_schedule
+
+    from .versions import create_version
+
+    loan = _sweep_loan(organisation)
+    terms = LoanTerms(
+        principal=loan.principal,
+        nominal_rate=loan.annual_rate_fraction,
+        payments=loan.term_months,
+        first_payment_date=loan.first_payment_date,
+    )
+    return create_version(loan, blended_schedule(terms), "Sweep")
+
+
+def _sweep_schedule_line(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    version = _sweep_schedule_version(organisation)
+    with org_context(organisation):
+        return version.lines.order_by("n").first()

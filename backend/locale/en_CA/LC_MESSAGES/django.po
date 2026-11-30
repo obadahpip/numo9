@@ -5432,6 +5432,52 @@ msgstr ""
 msgid "loan events"
 msgstr ""
 
+msgid "loan schedule version"
+msgstr ""
+
+msgid "loan schedule versions"
+msgstr ""
+
+msgid "Scheduled"
+msgstr ""
+
+#, python-format
+msgid "Payment %(n)s is posted: it can't be changed or deleted. Reverse its journal, then recalculate the schedule."
+msgstr ""
+
+msgid "line ID"
+msgstr ""
+
+msgid "schedule version"
+msgstr ""
+
+msgid "payment number"
+msgstr ""
+
+msgid "payment date"
+msgstr ""
+
+msgid "payment"
+msgstr ""
+
+msgid "interest"
+msgstr ""
+
+msgid "principal"
+msgstr ""
+
+msgid "cumulative interest"
+msgstr ""
+
+msgid "posted journal"
+msgstr ""
+
+msgid "loan schedule line"
+msgstr ""
+
+msgid "loan schedule lines"
+msgstr ""
+
 #, python-format
 msgid "%(loan)s is %(status)s: it can't be opened."
 msgstr ""
@@ -7885,9 +7931,6 @@ msgid "tax adjustment category"
 msgstr ""
 
 msgid "tax adjustment categories"
-msgstr ""
-
-msgid "line ID"
 msgstr ""
 
 msgid "book"
@@ -10678,9 +10721,6 @@ msgstr ""
 msgid "Confirmed"
 msgstr ""
 
-msgid "payment date"
-msgstr ""
-
 msgid "file creation number"
 msgstr ""
 
@@ -12033,9 +12073,6 @@ msgstr ""
 msgid "reversal journal"
 msgstr ""
 
-msgid "posted journal"
-msgstr ""
-
 msgid "superseded at"
 msgstr ""
 
@@ -12332,9 +12369,6 @@ msgid "payment received"
 msgstr ""
 
 msgid "Revised invoice"
-msgstr ""
-
-msgid "payment"
 msgstr ""
 
 msgid "refunded"

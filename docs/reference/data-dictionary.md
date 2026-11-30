@@ -1037,6 +1037,45 @@ FN-01-T09: `loan_id`, `kind` (`draw` / `repayment`), `date`, `amount` (> 0), `ac
 bank account), `memo`, `entry_id` (its posted journal). A draw raises the balance owed (Dr bank /
 Cr loan), a repayment lowers it; draws stay within the limit, repayments within the balance.
 
+### `finance_loanscheduleversion` — Loan schedule version {#finance-loanscheduleversion}
+
+One amortisation schedule of a loan (FN-02-T03, ADR-0010 §5). The first calculation and every
+recalculation (rate change, extra payment, payment holiday, restructure) is a new version; the
+creation is audited (`finance.loanscheduleversion.created`, with the reason).
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `loan_id` | bigint → `finance_loan` | no | `PROTECT` |
+| `version` | integer ≥ 1 | no | 1, 2, … per loan; unique per loan (`finance_schedule_version_unique`, `finance_schedule_version_positive`) |
+| `reason` | varchar(500) | no | Why this version exists; not empty (`finance_schedule_version_reason`) |
+| `active` | boolean | no | The schedule in force; exactly one active version per loan (`finance_schedule_one_active`, partial unique) |
+| `created_by_id`, `created_at` | — | — | Who calculated it and when (as every `OrgOwnedModel`) |
+
+### `finance_loanscheduleline` — Loan schedule line {#finance-loanscheduleline}
+
+One payment of a schedule version (FN-02-T03). `OrgOwnedModel` without public id, creator or soft
+delete (the version's are used); not audited line by line; row-level security on the parent and
+every partition. **Hash-partitioned by organisation** into 16 partitions
+(`finance_loanscheduleline_p00` … `p15`, `numo9.finance.partitions`, as `ledger_journalline`):
+primary key `(organisation_id, id)`. **Posted lines are immutable**: the model refuses
+(`finance.schedule.line_posted`) and the trigger `finance_loanscheduleline_posted_immutable`
+refuses `UPDATE` / `DELETE` of a posted row; scheduled → posted is allowed.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `organisation_id` | bigint → `tenancy_organisation` | no | The version's organisation; partition and RLS key |
+| `id` | bigint | no | From `finance_loanscheduleline_id_seq` (owned by the column) |
+| `version_id` | bigint → `finance_loanscheduleversion` | no | `PROTECT` |
+| `n` | smallint ≥ 1 | no | Payment number; unique per version (`finance_schedule_line_n_unique`, with the organisation) |
+| `due` | date | no | Contractual payment date |
+| `date` | date | no | Payment date: `due` rolled forward to a business day when the loan says so; never before `due` (`finance_schedule_line_date_on_or_after_due`) |
+| `opening`, `payment`, `interest`, `principal`, `closing`, `cumulative_interest` | numeric(18, 2) | no | The engine's amounts, half-up to the cent per line; payment and interest ≥ 0 (`finance_schedule_line_amounts_not_negative`) |
+| `status` | varchar(10) | no | `scheduled`, `posted`, `skipped` (`finance_schedule_line_status_valid`) |
+| `posted_journal_id` | bigint → `ledger_journalentry` | yes | The journal the payment posted as (FN-03); set exactly when `status` is `posted` (`finance_schedule_line_journal_when_posted`); `PROTECT` |
+
+Partial index `(organisation, posted_journal)` where a journal is set
+(`finance_schedule_line_jnl_idx`).
+
 ## Notifications (`notifications`) {#notifications}
 
 The notification centre (A-07); see [Notifications and email](../architecture/notifications.md).
