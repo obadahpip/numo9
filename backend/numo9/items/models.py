@@ -54,7 +54,8 @@ length, time). Every organisation starts with the 14 en-CA defaults (``DEFAULT_U
 ``is_system``); people add their own (pallet, roll…). ``UnitConversion`` (H-02-T03): 1 *from*
 = ``factor`` *to*, exact to 6 decimals and above zero, either for one item (1 box = 12 each of
 this item) or global (``item`` empty: 1 kg = 1,000 g); the global ones for physical units are
-seeded with the units (``DEFAULT_CONVERSIONS``).
+seeded with the units (``DEFAULT_CONVERSIONS``). ``numo9.items.units.UnitConverter`` (H-02-T05)
+finds the factor and path between two units (item conversions first) and refuses loops.
 """
 
 from __future__ import annotations
@@ -1668,6 +1669,14 @@ class UnitConversion(AuditedModel, OrgOwnedModel):
                         % {"from": source.code, "to": target.code},
                         "inventory.conversion.exists",
                     )
+        if not errors and len(units) == 2:
+            # H-02-T05: a conversion that closes a loop with a different factor is refused.
+            from .units import ConversionLoop, check_loops
+
+            try:
+                check_loops(self)
+            except ConversionLoop as loop:
+                refuse("factor", loop.message, loop.code)
         if errors:
             raise ItemsError(errors)
 

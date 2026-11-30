@@ -6774,6 +6774,18 @@ msgstr ""
 msgid "Item category"
 msgstr "Catégorie d’articles"
 
+#, python-format
+msgid "Numo9 doesn't know how many %(to)s are in a %(from)s for %(item)s. Add the conversion under the item's Units (for example 1 %(from)s = 12 %(to)s)."
+msgstr ""
+
+#, python-format
+msgid "Numo9 doesn't know how many %(to)s are in a %(from)s. Add a conversion for all items under Units, or under the item."
+msgstr ""
+
+#, python-format
+msgid "%(path)s loops back with a different factor. Change or remove one of these conversions so every path gives the same answer."
+msgstr ""
+
 msgid "Waiting to try again"
 msgstr "En attente d’un nouvel essai"
 
