@@ -77,7 +77,7 @@ class ResolvedRate:
         }
 
 
-def _q(value: Decimal) -> Decimal:
+def quantize_rate(value: Decimal) -> Decimal:
     return value.quantize(_QUANTUM, rounding=ROUND_HALF_UP)
 
 
@@ -147,10 +147,10 @@ def _on_day(
         rows = ExchangeRate.objects.filter(deleted_at__isnull=True, date=day, source=kind)
         direct = rows.filter(from_currency=source, to_currency=target).first()
         if direct is not None:
-            return _q(direct.rate), str(kind), ""
+            return quantize_rate(direct.rate), str(kind), ""
         inverse = rows.filter(from_currency=target, to_currency=source).first()
         if inverse is not None:
-            return _q(ONE / inverse.rate), str(kind), ""
+            return quantize_rate(ONE / inverse.rate), str(kind), ""
     feed = dict(
         FeedRate.objects.filter(
             provider=provider, date=day, currency__in=[source, target]
@@ -158,5 +158,5 @@ def _on_day(
     )
     feed[CAD] = ONE
     if source in feed and target in feed:
-        return _q(feed[source] / feed[target]), FEED, provider
+        return quantize_rate(feed[source] / feed[target]), FEED, provider
     return None

@@ -4,13 +4,15 @@
 
 Every permission Numo9 checks — **95** in 12 modules — generated from each app's `permissions.py` and the system roles' rules ([Roles and permissions](../architecture/permissions.md)). CI fails when this page is out of date.
 
+Every permission Numo9 checks — **95** in 11 modules — generated from each app's `permissions.py` and the system roles' rules ([Roles and permissions](../architecture/permissions.md)). CI fails when this page is out of date.
+
 Risk: low · medium · high · critical (what misuse could do). Scope: where it is checked — organisation, practice or platform. *Owner only*: not given by broad roles.
 
 | Module | Permissions |
 |---|---|
 | [Sales](#sales) | 10 |
 | [Purchases](#purchases) | 12 |
-| [Accounting](#accounting) | 22 |
+| [Accounting](#accounting) | 24 |
 | [Tax](#tax) | 5 |
 | [Inventory](#inventory) | 2 |
 | [Reports](#reports) | 2 |
@@ -73,6 +75,8 @@ Risk: low · medium · high · critical (what misuse could do). Scope: where it 
 | `accounting.banking.view` | See bank, credit card and cash accounts, their balances and transactions | Voir les comptes bancaires, de carte de crédit et de caisse, leurs soldes et leurs opérations | low | organisation | Practice admin, Accountant, Reviewer, Read-only staff, Owner, Admin, Accountant delegate |
 | `accounting.conversion.manage` | Enter and finalise the conversion balances (advisers post corrections after finalising) | Saisir et finaliser les soldes de conversion (les conseillers comptabilisent les corrections après la finalisation) | high | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
 | `accounting.conversion.view` | See the conversion balances, open documents and the difference | Voir les soldes de conversion, les documents ouverts et l’écart | low | organisation | Practice admin, Accountant, Reviewer, Read-only staff, Owner, Admin, Accountant delegate |
+| `accounting.currencies.manage` | Turn currencies on and off, enter exchange rates and change the base currency | Activer et désactiver des devises, saisir des taux de change et changer la devise de base | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
+| `accounting.currencies.view` | See the organisation's currencies and exchange rates | Voir les devises et les taux de change de l’organisation | low | organisation | Practice admin, Accountant, Reviewer, Read-only staff, Owner, Admin, Accountant delegate |
 | `accounting.journals.approve` | Approve or send back manual journals waiting for approval (within an approval limit) | Approve or send back manual journals waiting for approval (within an approval limit) | medium | organisation | Practice admin, Accountant, Reviewer, Owner, Admin, Accountant delegate |
 | `accounting.journals.post` | Write and post manual journals | Rédiger et passer des écritures manuelles | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
 | `accounting.journals.view` | See journals and every posted entry | Voir les écritures de journal et toutes les écritures comptabilisées | low | organisation | Practice admin, Accountant, Reviewer, Read-only staff, Owner, Admin, Accountant delegate |
@@ -185,6 +189,9 @@ Risk: low · medium · high · critical (what misuse could do). Scope: where it 
 | organisation | Accountant delegate | `accountant_delegate` | 65 |
 | organisation | Sales | `sales` | 17 |
 | organisation | Purchasing | `purchasing` | 18 |
+
+| organisation | Sales | `sales` | 16 |
+| organisation | Purchasing | `purchasing` | 17 |
 | organisation | Payroll | `payroll` | 4 |
 | organisation | HR | `hr` | 3 |
 | organisation | Employee | `employee` | 2 |

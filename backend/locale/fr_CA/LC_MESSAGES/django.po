@@ -4300,6 +4300,141 @@ msgstr "%(account)s a des sous-comptes : choisissez-en un."
 msgid "%(code)s is already on row %(row)d."
 msgstr "%(name)s est déjà téléversé."
 
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
+msgid "Use the date format YYYY-MM-DD."
+msgstr "Utilisez le format de date AAAA-MM-JJ."
+
+msgid "entered rate"
+msgstr "taux saisi"
+
+msgid "imported rate"
+msgstr "taux importé"
+
+#, python-format
+msgid "%(source)s, %(date)s — prior business day"
+msgstr "%(source)s, %(date)s — jour ouvrable précédent"
+
+#, python-format
+msgid "%(source)s, %(date)s"
+msgstr "%(source)s, %(date)s"
+
+#, python-format
+msgid "1 %(from)s = %(rate)s %(to)s (%(detail)s)"
+msgstr "1 %(from)s = %(rate)s %(to)s (%(detail)s)"
+
+msgid "That currency isn't turned on for this organisation."
+msgstr "Cette devise n’est pas activée pour cette organisation."
+
+#, python-format
+msgid "Choose at most %(days)d days."
+msgstr "Choisissez au plus %(days)d jours."
+
+msgid "That exchange rate doesn't exist."
+msgstr "Ce taux de change n’existe pas."
+
+msgid "Currencies"
+msgstr "Devises"
+
+#, python-format
+msgid "The base currency stays %(code)s: journal %(number)s was posted on %(date)s, so the ledger is in %(code)s. You can still turn on other currencies for invoices, bills and bank accounts."
+msgstr "La devise de base reste %(code)s : l’écriture %(number)s a été comptabilisée le %(date)s, le grand livre est donc en %(code)s. Vous pouvez toujours activer d’autres devises pour les factures, les factures fournisseurs et les comptes bancaires."
+
+#, python-format
+msgid "%(code)s is turned on as a foreign currency: turn it off first."
+msgstr "%(code)s est activée comme devise étrangère : désactivez-la d’abord."
+
+#, python-format
+msgid "Turn on %(code)s under Currencies before using it on a document."
+msgstr "Activez %(code)s dans Devises avant de l’utiliser sur un document."
+
+#, python-format
+msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
+msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
+
+msgid "French name"
+msgstr "nom français"
+
+msgid "decimals"
+msgstr "décimales"
+
+msgid "currencies"
+msgstr "devises"
+
+msgid "enabled"
+msgstr "activée"
+
+msgid "organisation currency"
+msgstr "devise de l’organisation"
+
+msgid "organisation currencies"
+msgstr "devises de l’organisation"
+
+#, python-format
+msgid "%(code)s is the organisation's base currency: it is always available."
+msgstr "%(code)s est la devise de base de l’organisation : elle est toujours offerte."
+
+msgid "provider"
+msgstr "fournisseur"
+
+msgid "rate"
+msgstr "taux"
+
+msgid "fetched at"
+msgstr "obtenu le"
+
+msgid "published exchange rate"
+msgstr "taux de change publié"
+
+msgid "published exchange rates"
+msgstr "taux de change publiés"
+
+msgid "Manual"
+msgstr "Manuel"
+
+msgid "Imported"
+msgstr "Importé"
+
+msgid "from currency"
+msgstr "devise d’origine"
+
+msgid "to currency"
+msgstr "devise cible"
+
+msgid "exchange rate"
+msgstr "taux de change"
+
+msgid "exchange rates"
+msgstr "taux de change"
+
+msgid "Enter a rate above zero, e.g. 1.3684."
+msgstr "Entrez un taux supérieur à zéro, par exemple 1,3684."
+
+msgid "A rate converts between two different currencies."
+msgstr "Un taux convertit entre deux devises différentes."
+
+#, python-format
+msgid "Turn on %(code)s under Currencies before entering its rate."
+msgstr "Activez %(code)s dans Devises avant d’en saisir le taux."
+
+msgid "Say why this rate replaces the published one, e.g. “Rate on the bank statement”."
+msgstr "Indiquez pourquoi ce taux remplace le taux publié, par exemple « Taux du relevé bancaire »."
+
+#, python-format
+msgid "There's no manual %(from)s rate on %(date)s to remove."
+msgstr "Il n’y a aucun taux manuel %(from)s le %(date)s à supprimer."
+
+msgid "See the organisation's currencies and exchange rates"
+msgstr "Voir les devises et les taux de change de l’organisation"
+
+msgid "Turn currencies on and off, enter exchange rates and change the base currency"
+msgstr "Activer et désactiver des devises, saisir des taux de change et changer la devise de base"
+
+#, python-format
+msgid "There's no exchange rate for %(from)s to %(to)s on %(date)s or the %(days)s days before. Enter the rate for that date."
+msgstr "Il n’y a aucun taux de change de %(from)s vers %(to)s le %(date)s ni dans les %(days)s jours précédents. Entrez le taux pour cette date."
+
 #, python-format
 msgid "The dashboard layout wasn't saved: %(problem)s."
 msgstr ""
@@ -5801,9 +5936,6 @@ msgid "Checked (dry run)"
 msgstr ""
 
 msgid "Importing"
-msgstr ""
-
-msgid "Imported"
 msgstr ""
 
 msgid "sheet"
@@ -8075,9 +8207,6 @@ msgstr "métadonnées"
 
 msgid "Files in object storage sent with the email: [{\"key\", \"filename\", \"content_type\"}]."
 msgstr "Fichiers du stockage d’objets envoyés avec le courriel : [{\"key\", \"filename\", \"content_type\"}]."
-
-msgid "provider"
-msgstr "fournisseur"
 
 msgid "provider message id"
 msgstr "identifiant du message chez le fournisseur"
@@ -12812,9 +12941,6 @@ msgstr "alertes de personnel inactif"
 msgid "daily staff activity"
 msgstr "activité quotidienne du personnel"
 
-msgid "Use the date format YYYY-MM-DD."
-msgstr "Utilisez le format de date AAAA-MM-JJ."
-
 msgid "That tax component doesn't exist."
 msgstr "Cette composante de taxe n'existe pas."
 
@@ -13294,11 +13420,6 @@ msgstr "redressements tardifs"
 #| msgid "tax portions"
 msgid "tax point"
 msgstr "parts de taxe"
-
-#, fuzzy
-#| msgid "rate (%)"
-msgid "rate"
-msgstr "taux (%)"
 
 #, fuzzy
 #| msgid "tax behaviour"

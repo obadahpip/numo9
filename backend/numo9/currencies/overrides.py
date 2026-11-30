@@ -115,7 +115,7 @@ def set_manual_rate(
     why = _reason(reason)
     _check_pair(organisation, source, target)
     with org_context(organisation), transaction.atomic():
-        existing = (
+        existing: ExchangeRate | None = (
             ExchangeRate.objects.select_for_update()
             .filter(
                 deleted_at__isnull=True,
@@ -131,7 +131,7 @@ def set_manual_rate(
             replaced_source = RateSource.MANUAL.value
             existing.rate, existing.reason = value, why
             existing.save()
-            row = existing
+            row: ExchangeRate = existing
         else:
             try:
                 before = resolve_rate(organisation, source, date, target)

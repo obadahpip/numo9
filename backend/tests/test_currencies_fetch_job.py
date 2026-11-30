@@ -30,7 +30,8 @@ class FakeProvider:
     label = "Fake Bank"
 
     def __init__(self, fail: int = 0) -> None:
-        self.fail, self.calls = fail, []
+        self.fail = fail
+        self.calls: list[tuple[dt.date, dt.date]] = []
 
     def fetch(self, start: dt.date, end: dt.date) -> FetchResult:
         self.calls.append((start, end))

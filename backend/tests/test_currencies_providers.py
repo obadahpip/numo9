@@ -42,7 +42,8 @@ class FakeResponse:
 
 class FakeGet:
     def __init__(self, response: Any) -> None:
-        self.response, self.calls = response, []
+        self.response = response
+        self.calls: list[tuple[str, dict[str, Any]]] = []
 
     def __call__(self, url: str, **kwargs: Any) -> Any:
         self.calls.append((url, kwargs))

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1030   Remaining: 1757   Progress: 36.96%
+TOTAL ATOMIC TASKS: 2787   Completed: 1031   Remaining: 1756   Progress: 36.99%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1363,7 +1363,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ R-01-T05 — Manual override with audit and reason
 ✅ R-01-T06 — Base currency lock after first posting
 ✅ R-01-T07 — Contact currency default (B-01)
-❌ R-01-T08 — API /api/v1/currencies/, /exchange-rates/
+✅ R-01-T08 — API /api/v1/currencies/, /exchange-rates/
 ❌ R-01-T09 — Currencies settings UI with history chart and override
 ❌ R-01-T10 — Rate display/change component for document headers
 ❌ R-01-T11 — Gap-11 test: multi-currency available on Accounting package

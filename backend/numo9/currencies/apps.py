@@ -25,12 +25,25 @@ def _sweep_org_currency(organisation: Any) -> Any:
     from .models import Currency, OrgCurrency
 
     with org_context(organisation):
-        used = set(OrgCurrency.objects.values_list("currency", flat=True))
-        code = next(
+        # Every organisation's codes (unscoped manager), so two organisations never share one.
+        used = set(OrgCurrency._base_manager.values_list("currency", flat=True))
+        free = [
             c
             for c in Currency.objects.exclude(code="CAD").values_list("code", flat=True)
             if c not in used
-        )
+        ]
+        # A natural key (the code is in the URL): each organisation gets a code no other
+        # organisation has, so the sweep's "Org 1's id in Org 2's URL" check finds nothing in Org 2.
+        if not free:
+            from .seed import seed_currencies
+
+            seed_currencies(Currency)
+            free = [
+                c
+                for c in Currency.objects.exclude(code="CAD").values_list("code", flat=True)
+                if c not in used
+            ]
+        code = free[0]
         row = OrgCurrency(organisation=organisation, currency=code)
         row.save()
         return row
