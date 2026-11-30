@@ -259,7 +259,15 @@ def test_the_bills_api_refuses_an_unknown_unit(books: dict[str, Any]) -> None:
 
 def test_the_purchase_order_api_takes_an_item_and_unit(books: dict[str, Any]) -> None:
     box = unit(books["org"], "box")
-    body = {
+    line: dict[str, str] = {
+        "item": str(books["chair"].public_id),
+        "unit": str(box.public_id),
+        "description": "Oak dining chair",
+        "quantity": "2",
+        "unit_price": "60.00",
+        "account": str(books["expense"].public_id),
+    }
+    body: dict[str, Any] = {
         "supplier": str(books["supplier"].public_id),
         "date": "2026-06-15",
         "tax_mode": "no_tax",
@@ -284,7 +292,7 @@ def test_the_purchase_order_api_takes_an_item_and_unit(books: dict[str, Any]) ->
     order = made.json()
     edit = {**body, "version": order["version"]}
     edit["lines"] = [
-        {k: v for k, v in body["lines"][0].items() if k not in ("item", "unit")}
+        {k: v for k, v in line.items() if k not in ("item", "unit")}
         | {"id": row["id"], "quantity": "3"}
     ]
     changed = books["client"].patch(
