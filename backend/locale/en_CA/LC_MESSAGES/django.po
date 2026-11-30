@@ -3889,6 +3889,14 @@ msgid "%(account)s is %(control)s but its open documents add up to %(documents)s
 msgstr ""
 
 #, python-format
+msgid "Tax book: debits %(debits)s · credits %(credits)s · difference %(difference)s — the tax column must balance too (an empty tax column uses the accounting balance)."
+msgstr ""
+
+#, python-format
+msgid "%(account)s opens the same in both books (its open documents): leave its tax column empty."
+msgstr ""
+
+#, python-format
 msgid "%(account)s requires a contact: choose one for its line."
 msgstr ""
 
@@ -4030,6 +4038,12 @@ msgstr ""
 msgid "For an account that requires a contact (a shareholder loan…)."
 msgstr ""
 
+msgid "tax book debit"
+msgstr ""
+
+msgid "tax book credit"
+msgstr ""
+
 msgid "conversion line"
 msgstr ""
 
@@ -4043,6 +4057,9 @@ msgid "A line has a debit or a credit, not both."
 msgstr ""
 
 msgid "Enter the account's balance as a debit or a credit."
+msgstr ""
+
+msgid "The tax book balance is a positive debit or a positive credit (leave both empty when it is the same as the accounting balance)."
 msgstr ""
 
 msgid "invoice"

@@ -4050,6 +4050,15 @@ msgstr "Débits %(debits)s · Crédits %(credits)s · Écart %(difference)s — 
 msgid "%(account)s is %(control)s but its open documents add up to %(documents)s (difference %(gap)s)."
 msgstr "%(account)s est de %(control)s, mais ses documents ouverts totalisent %(documents)s (écart %(gap)s)."
 
+#, fuzzy, python-format
+#| msgid "Debits %(debits)s · Credits %(credits)s · Difference %(difference)s — the opening balances must balance before they're finalised."
+msgid "Tax book: debits %(debits)s · credits %(credits)s · difference %(difference)s — the tax column must balance too (an empty tax column uses the accounting balance)."
+msgstr "Débits %(debits)s · Crédits %(credits)s · Écart %(difference)s — les soldes d’ouverture doivent être équilibrés avant d’être finalisés."
+
+#, python-format
+msgid "%(account)s opens the same in both books (its open documents): leave its tax column empty."
+msgstr ""
+
 #, python-format
 msgid "%(account)s requires a contact: choose one for its line."
 msgstr "%(account)s exige un contact : choisissez-en un pour sa ligne."
@@ -4205,6 +4214,16 @@ msgid "For an account that requires a contact (a shareholder loan…)."
 msgstr "Pour un compte qui exige un contact (un prêt d’actionnaire…)."
 
 #, fuzzy
+#| msgid "error code"
+msgid "tax book debit"
+msgstr "code d’erreur"
+
+#, fuzzy
+#| msgid "error code"
+msgid "tax book credit"
+msgstr "code d’erreur"
+
+#, fuzzy
 #| msgid "conversion rate (30 days)"
 msgid "conversion line"
 msgstr "taux de conversion (30 jours)"
@@ -4222,6 +4241,9 @@ msgstr "Une ligne a un débit ou un crédit, pas les deux."
 
 msgid "Enter the account's balance as a debit or a credit."
 msgstr "Saisissez le solde du compte au débit ou au crédit."
+
+msgid "The tax book balance is a positive debit or a positive credit (leave both empty when it is the same as the accounting balance)."
+msgstr ""
 
 msgid "invoice"
 msgstr "facture"
