@@ -21,6 +21,11 @@ class FinanceConfig(AppConfig):
         # Saved views of the loans list (FN-01-T13).
         register_list("finance.loans", _("Loans"))
 
+        from .search import register as register_search
+
+        # Loans in the global search: lender, reference, type (FN-01-T15).
+        register_search()
+
         # Rows the tenant-isolation sweep makes for the loan endpoints (FN-01-T03, T11).
         SWEEP_FACTORIES["finance.Loan"] = _sweep_loan
         SWEEP_FACTORIES["finance.LoanRateChange"] = _sweep_rate_change

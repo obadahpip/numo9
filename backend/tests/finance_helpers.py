@@ -38,7 +38,7 @@ def lender(org: Organisation, name: str = "RBC Royal Bank") -> Contact:
 def car_loan(org: Organisation, *, provision: bool = True, **fields: Any) -> Loan:
     values: dict[str, Any] = {
         "type": LoanType.VEHICLE,
-        "contact": lender(org),
+        "contact": fields.pop("contact") if "contact" in fields else lender(org),
         "reference": "VL-2026-0418",
         "principal": Decimal("35000.00"),
         "nominal_annual_rate": Decimal("6.99"),
