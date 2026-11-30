@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1015   Remaining: 1772   Progress: 36.42%
+TOTAL ATOMIC TASKS: 2787   Completed: 1016   Remaining: 1771   Progress: 36.45%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1346,7 +1346,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-01-T15 — Audit hooks: create/update/archive item, price changes (old/new), supplier link changes
 ✅ H-01-T16 — Items list screen: DataTable with category tree filter, type/status chips, column chooser, saved views, stock/margin badges (placeholder until H-03/H-12), keyboard nav
 ✅ H-01-T17 — Item editor: progressive sections, type chooser with descriptions, account and tax pickers filtered by side/type, account-auto-create preview card, unsaved-changes guard
-❌ H-01-T18 — Barcode field with camera scan (BarcodeDetector → @zxing/browser fallback), manual entry, duplicate warning while typing
+✅ H-01-T18 — Barcode field with camera scan (BarcodeDetector → @zxing/browser fallback), manual entry, duplicate warning while typing
 ❌ H-01-T19 — Price lists screen: list grid, item price grid with effective dates, assign to contacts, bulk % change with preview
 ❌ H-01-T20 — DocumentGrid integration: item column selects item → fills description, account, tax code, price from resolver; service items hide quantity-tracking hints
 ❌ H-01-T21 — Item import/export (CSV/XLSX) with column mapping, external ID / SKU matching, non-destructive updates, dry-run report (reuse B-03 import framework)

@@ -2680,6 +2680,17 @@
   },
   "inventory": {
     "item": {
+      "barcode": {
+        "body": "Hold the barcode inside the frame. Numo9 fills the field when it reads it.",
+        "camera": "Camera view",
+        "close": "Close",
+        "duplicate": "{code} {name} already has this barcode. Each barcode belongs to one item.",
+        "noCamera": "Numo9 can't use the camera here. Allow camera access in the browser, or type the barcode.",
+        "open": "Open it",
+        "scan": "Scan",
+        "title": "Scan a barcode",
+        "typeInstead": "Type it instead"
+      },
       "form": {
         "accounts": "Accounts",
         "archive": "Archive",
