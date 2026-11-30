@@ -64,3 +64,6 @@ is one entry in the audit log.
 
 Every change to an item, a price or a supplier link is in the audit log with its old and new
 values (**Settings → Audit log**).
+
+Items can be bought, stocked and sold in different units (a box of 12, a case of 2 boxes): see
+[Units of measure](units-of-measure.md).
