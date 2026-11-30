@@ -214,6 +214,8 @@ def path_for(declaration: Declaration, world: World) -> str:
         # Statement imports (F-02-T11): an account that doesn't exist — allowed members get past
         # the permission check to its 404.
         "account_public_id": "00000000-0000-4000-8000-000000000000",
+        # Project tasks (J-01-T07): a project that doesn't exist — allowed members get its 404.
+        "project_public_id": "00000000-0000-4000-8000-000000000000",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:
