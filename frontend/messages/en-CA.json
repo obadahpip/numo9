@@ -1991,6 +1991,26 @@
     }
   },
   "currencies": {
+    "rate": {
+      "cancel": "Cancel",
+      "change": "Change",
+      "changeLabel": "Change the {from} rate",
+      "close": "Close",
+      "dialogDay": "This rate is saved for {date}: every document of that day uses it instead of the published rate. The change is recorded in the audit log.",
+      "dialogDocument": "This rate is used for this document only.",
+      "dialogTitle": "{from} rate for {date}",
+      "documentRate": "1 {from} = {rate} {to} (entered on this document)",
+      "failed": "The rate couldn't be saved. Try again.",
+      "fallback": "No rate was published on the document date: the prior business day's is used.",
+      "label": "Exchange rate",
+      "loading": "Looking up the {from} rate…",
+      "missing": "There's no {from} rate for {date}. Enter the rate to use.",
+      "rate": "1 {from} = ? {to}",
+      "rateBad": "Enter a rate above zero, e.g. 1.3684.",
+      "reason": "Reason",
+      "reasonNeeded": "Say why this rate replaces the published one.",
+      "save": "Use this rate"
+    },
     "settings": {
       "add": "Turn on",
       "addLabel": "Currency to turn on",
