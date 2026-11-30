@@ -207,6 +207,7 @@ def bill_detail(bill: Bill) -> dict[str, Any]:
         **bill_discount(bill),
         "terms": str(bill.terms.public_id) if bill.terms_id and bill.terms else None,
         "currency": bill.currency,
+        "exchange_rate": str(bill.exchange_rate),
         "tax_mode": bill.tax_mode,
         "discount_type": bill.discount_type,
         "discount_value": f"{bill.discount_value:.4f}",
@@ -296,6 +297,15 @@ class BillSerializer(serializers.Serializer[Any]):
     )
     # Empty: the supplier's currency when the organisation has it, else the base (R-01-T07).
     currency = serializers.CharField(required=False, allow_blank=True, default="", max_length=3)
+    # R-02-T03: a rate typed on the bill; empty: the rate of its date (R-01 resolver).
+    exchange_rate = serializers.DecimalField(
+        max_digits=20,
+        decimal_places=10,
+        min_value=Decimal("0.0000000001"),
+        required=False,
+        allow_null=True,
+        default=None,
+    )
     lines = BillLineSerializer(many=True, max_length=500)  # type: ignore[call-arg]
     document = serializers.UUIDField(required=False, allow_null=True, default=None)
     version = serializers.IntegerField(required=False, allow_null=True, default=None)
@@ -413,6 +423,7 @@ def _save(bill: Bill, values: dict[str, Any], records: dict[str, Any]) -> Bill:
         )
     bill.contact = records["supplier"]
     bill.terms = records["terms"]
+    before = (bill.currency, bill.date) if bill.pk else None
     for field in HEADER:
         setattr(bill, field, values[field])
     try:
@@ -421,6 +432,11 @@ def _save(bill: Bill, values: dict[str, Any], records: dict[str, Any]) -> Bill:
         )
     except DjangoValidationError as error:
         raise serializers.ValidationError(error.message_dict) from None
+    from numo9.currencies.conversion import set_document_rate
+
+    set_document_rate(
+        bill, values.get("exchange_rate"), changed=before != (bill.currency, bill.date)
+    )
     bill.supplier_invoice_no = normalise(values["supplier_invoice_no"])
     if bill.due_date is None:
         from numo9.documents.due_dates import document_terms, due_date

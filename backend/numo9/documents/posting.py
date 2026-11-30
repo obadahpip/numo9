@@ -34,6 +34,7 @@ from numo9.ledger.validation import JournalSpec, LineSpec
 from numo9.tax.calculator import ComponentTax, LineTax
 from numo9.tax.posting import TaxedLine, journal_lines
 from numo9.tax.recovery import claimable_pct
+from numo9.tenancy.context import current_org
 
 from .calculator import (
     NONE,
@@ -79,6 +80,10 @@ class Preview:
     lines: tuple[LineSpec, ...]
     complete: bool
     contact: Any = None
+    #: R-02-T03: a foreign-currency document — its currency and rate; ``lines`` are then the
+    #: ledger (base currency) amounts, each keeping its document amount (``foreign_amount``).
+    currency: str = ""
+    exchange_rate: Decimal = Decimal("1")
 
     @property
     def side(self) -> str:
@@ -117,6 +122,14 @@ class Preview:
                     "credit": money(line.credit),
                     "description": line.description,
                     "tax_code": line.tax_code,
+                    **(
+                        {
+                            "currency": line.currency,
+                            "foreign_amount": money(line.foreign_amount or 0),
+                        }
+                        if line.currency
+                        else {}
+                    ),
                 }
             )
         return {
@@ -124,6 +137,11 @@ class Preview:
             "debits": money(sum((Decimal(r["debit"]) for r in rows), ZERO)),
             "credits": money(sum((Decimal(r["credit"]) for r in rows), ZERO)),
             "complete": self.complete,
+            **(
+                {"currency": self.currency, "exchange_rate": str(self.exchange_rate)}
+                if self.currency
+                else {}
+            ),
         }
 
 
@@ -220,8 +238,11 @@ def preview(
     discount_type: str = NONE,
     discount_value: Decimal = ZERO,
     contact: Any = None,
+    currency: str = "",
+    exchange_rate: Decimal | None = None,
 ) -> Preview:
-    """The document's calculation and journal lines (module docstring)."""
+    """The document's calculation and journal lines (module docstring). ``currency`` other than
+    the base currency: the journal is converted at ``exchange_rate`` (R-02-T03, ``_converted``)."""
     side = side_of(kind)
     validate_lines(
         kind, date, [LineCheck(line.account, line.tax_code) for line in lines], tax_mode=tax_mode
@@ -256,5 +277,71 @@ def preview(
                 overridden=line.tax_overridden,
             )
         )
-    journal = journal_lines(taxed, side=side, counter=_counter(side), contact=contact)
+    counter = _counter(side)
+    journal = journal_lines(taxed, side=side, counter=counter, contact=contact)
+    from numo9.currencies.conversion import is_foreign
+    from numo9.currencies.rates import base_currency
+
+    if (
+        currency
+        and current_org() is not None
+        and is_foreign(currency, base_currency(current_org()))
+    ):
+        rate = Decimal(exchange_rate or 1)
+        journal = _converted(taxed, journal, side, counter, contact, currency.upper(), rate)
+        return Preview(
+            kind, date, result, tuple(journal), complete, contact, currency.upper(), rate
+        )
     return Preview(kind, date, result, tuple(journal), complete, contact)
+
+
+def _account_pk(line: LineSpec) -> Any:
+    return line.account.pk if isinstance(line.account, Account) else line.account
+
+
+def _converted(
+    taxed: list[TaxedLine],
+    foreign: list[LineSpec],
+    side: str,
+    counter: Account,
+    contact: Any,
+    currency: str,
+    rate: Decimal,
+) -> list[LineSpec]:
+    """R-02-T03: the journal of a foreign-currency document in the base currency.
+
+    Each line's net and tax are converted at the document rate component by component
+    (``convert_line_tax``) and the journal is built again from them, so the tax control lines are
+    the sum of the converted tax the tax lines record (G-05). Every line keeps its document
+    amount (the same line of the document-currency journal); the counter line (AR / AP) is the
+    converted document total and the cent difference goes to Rounding (R-02-T02)."""
+    from collections import defaultdict, deque
+    from dataclasses import replace
+
+    from numo9.currencies.conversion import (
+        convert_line_tax,
+        foreign_line,
+        reconcile,
+        rounding_account,
+        to_base,
+    )
+
+    based = [replace(entry, tax=convert_line_tax(entry.tax, rate)) for entry in taxed]
+    ledger = journal_lines(based, side=side, counter=counter, contact=contact)
+    partners: dict[tuple[Any, bool], deque[LineSpec]] = defaultdict(deque)
+    for line in foreign:
+        partners[(_account_pk(line), Decimal(line.debit) > 0)].append(line)
+    lines: list[LineSpec] = []
+    total: int | None = None
+    target = ZERO
+    for index, line in enumerate(ledger):
+        queue = partners.get((_account_pk(line), Decimal(line.debit) > 0))
+        partner = queue.popleft() if queue else None
+        amount = Decimal(partner.debit) - Decimal(partner.credit) if partner else ZERO
+        lines.append(
+            foreign_line(line, Decimal(line.debit) - Decimal(line.credit), amount, currency, rate)
+        )
+        if _account_pk(line) == counter.pk:
+            total, target = index, to_base(amount, rate)
+    organisation = current_org()
+    return reconcile(lines, rounding_account(organisation), total=total, target=target)

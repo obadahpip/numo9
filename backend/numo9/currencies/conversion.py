@@ -126,17 +126,21 @@ def convert_lines(
     description: str = "",
 ) -> list[LineSpec]:
     """Convert document-currency lines to the ledger (module docstring)."""
-    rate = Decimal(rate)
-    converted: list[LineSpec] = []
-    for line in lines:
-        foreign = _signed(line)
-        converted.append(
-            replace(
-                foreign_line(line, to_base(foreign, rate), foreign, currency, rate),
-                tax_parts=convert_parts(line.tax_parts, rate),
-            )
-        )
+    converted = convert_each(lines, currency=currency, rate=rate)
     return reconcile(converted, rounding_account, total=total, description=description)
+
+
+def convert_each(lines: Sequence[LineSpec], *, currency: str, rate: Decimal) -> list[LineSpec]:
+    """Each line converted on its own, keeping its foreign amount — no balancing (the caller
+    adds its own lines, then ``reconcile``)."""
+    rate = Decimal(rate)
+    return [
+        replace(
+            foreign_line(line, to_base(_signed(line), rate), _signed(line), currency, rate),
+            tax_parts=convert_parts(line.tax_parts, rate),
+        )
+        for line in lines
+    ]
 
 
 def reconcile(
@@ -186,3 +190,75 @@ def convert_line_tax(line_tax: Any, rate: Decimal) -> Any:
         cost = amount - claimable if part.cost else ZERO
         components.append(ComponentTax(part.link, part.rate, amount, claimable, cost))
     return LineTax(line_tax.code, to_base(line_tax.net, rate), tuple(components))
+
+
+# ---- the rate of a document (R-02-T03) ---------------------------------------------------------
+
+
+def document_is_foreign(document: Any) -> bool:
+    from .rates import base_currency
+
+    return is_foreign(document.currency or "", base_currency(document.organisation))
+
+
+def document_rate(document: Any) -> Decimal:
+    """The rate a document converts at: 1 in the base currency; its own rate when one was set
+    (typed or resolved, anything but the default 1); else the rate of its date (R-01 resolver,
+    ``RateMissing`` when none is known)."""
+    if not document_is_foreign(document):
+        return ONE
+    stored = Decimal(document.exchange_rate or ONE)
+    if stored != ONE:
+        return stored
+    from .rates import resolve_rate
+
+    return resolve_rate(document.organisation, document.currency, document.date).rate
+
+
+def fix_rate(document: Any) -> Decimal:
+    """Store the document's rate before it posts (``document_rate``; nothing saved here: the
+    caller saves the document with its other posted figures)."""
+    document.exchange_rate = document_rate(document)
+    return Decimal(document.exchange_rate)
+
+
+def preview_rate(document: Any) -> Decimal:
+    """``document_rate`` for a preview of a draft: the stored rate when no rate is known yet."""
+    from .rates import RateMissing
+
+    try:
+        return document_rate(document)
+    except RateMissing:
+        return Decimal(document.exchange_rate or ONE)
+
+
+def fix_rate_or_refuse(document: Any, refuse: Any) -> Decimal:
+    """``fix_rate`` in an approval: no rate known for the document date is a refusal of the
+    caller's kind (``refuse(message, code)``) naming the missing rate."""
+    from .rates import RateMissing
+
+    try:
+        return fix_rate(document)
+    except RateMissing as error:
+        raise refuse(" ".join(error.messages), "currencies.rate.missing") from None
+
+
+def set_document_rate(document: Any, requested: Any = None, *, changed: bool = True) -> None:
+    """The editors' rule for a document's rate on save (R-02-T03): a rate typed on the document
+    wins; a base-currency document is 1; a foreign one takes the rate of its date when its
+    currency or date changed or it has none yet (kept at 1 when no rate is known: approving it
+    then asks for one); otherwise its rate stays."""
+    from .rates import RateMissing
+
+    if not document_is_foreign(document):
+        document.exchange_rate = ONE
+        return
+    if requested not in (None, ""):
+        document.exchange_rate = Decimal(requested)
+        return
+    if changed or Decimal(document.exchange_rate or ONE) == ONE:
+        document.exchange_rate = ONE
+        try:
+            document.exchange_rate = document_rate(document)
+        except RateMissing:
+            document.exchange_rate = ONE

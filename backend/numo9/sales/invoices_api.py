@@ -175,6 +175,7 @@ def invoice_detail(invoice: Invoice) -> dict[str, Any]:
         **invoice_discount(invoice),
         "terms": str(invoice.terms.public_id) if invoice.terms_id and invoice.terms else None,
         "currency": invoice.currency,
+        "exchange_rate": str(invoice.exchange_rate),
         "tax_mode": invoice.tax_mode,
         "ship_to_country": invoice.ship_to_country,
         "ship_to_province": invoice.ship_to_province,
@@ -272,6 +273,15 @@ class InvoiceSerializer(serializers.Serializer[Any]):
     notes = serializers.CharField(required=False, allow_blank=True, default="")
     # Empty: the customer's currency when the organisation has it, else the base (R-01-T07).
     currency = serializers.CharField(required=False, allow_blank=True, default="", max_length=3)
+    # R-02-T03: a rate typed on the document; empty: the rate of its date (R-01 resolver).
+    exchange_rate = serializers.DecimalField(
+        max_digits=20,
+        decimal_places=10,
+        min_value=Decimal("0.0000000001"),
+        required=False,
+        allow_null=True,
+        default=None,
+    )
     lines = InvoiceLineSerializer(many=True, max_length=500)  # type: ignore[call-arg]
     attachments = serializers.ListField(
         child=serializers.UUIDField(), required=False, default=list, max_length=20
@@ -342,10 +352,12 @@ HEADER = (
 def _save(invoice: Invoice, values: dict[str, Any], records: dict[str, Any]) -> Invoice:
     from django.core.exceptions import ValidationError
 
+    from numo9.currencies.conversion import set_document_rate
     from numo9.currencies.defaults import document_currency
 
     from .posting import recalculate
 
+    before = (invoice.currency, invoice.date) if invoice.pk else None
     invoice.contact = records["customer"]
     invoice.terms = records["terms"]
     for field in HEADER:
@@ -356,6 +368,9 @@ def _save(invoice: Invoice, values: dict[str, Any], records: dict[str, Any]) -> 
         )
     except ValidationError as error:
         raise serializers.ValidationError(error.message_dict) from None
+    set_document_rate(
+        invoice, values.get("exchange_rate"), changed=before != (invoice.currency, invoice.date)
+    )
     if invoice.due_date is None:
         from numo9.documents.due_dates import document_terms, due_date
 

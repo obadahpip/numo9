@@ -26,6 +26,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from numo9.currencies.conversion import fix_rate_or_refuse, preview_rate
 from numo9.documents.posting import Preview, preview
 from numo9.ledger.models import JournalType
 from numo9.ledger.renumber import acting_as
@@ -74,6 +75,8 @@ def credit_note_preview(note: CreditNote) -> Preview:
             discount_type=note.discount_type,
             discount_value=note.discount_value,
             contact=note.contact,
+            currency=note.currency,
+            exchange_rate=preview_rate(note),  # R-02-T03
         )
 
 
@@ -141,6 +144,7 @@ def approve(note: CreditNote, user: Any, *, late_adjustment: bool = False) -> Cr
                 _("A credit note can credit only an approved invoice of the same customer."),
                 "sales.credit_note.invoice_mismatch",
             )
+        fix_rate_or_refuse(locked, _refuse)  # R-02-T03
         shown = credit_note_preview(locked)
         if not shown.complete:
             raise _refuse(

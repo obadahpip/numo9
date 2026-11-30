@@ -25,6 +25,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from numo9.audit import service as audit
+from numo9.currencies.conversion import fix_rate_or_refuse, preview_rate
 from numo9.documents.posting import Preview, preview, result_for
 from numo9.ledger.models import Account, JournalType, LedgerError, SystemRole
 from numo9.ledger.renumber import acting_as
@@ -89,6 +90,8 @@ def supplier_credit_preview(credit: SupplierCredit) -> Preview:
             discount_type=credit.discount_type,
             discount_value=credit.discount_value,
             contact=credit.contact,
+            currency=credit.currency,
+            exchange_rate=preview_rate(credit),  # R-02-T03
         )
 
 
@@ -126,6 +129,7 @@ def approve(credit: SupplierCredit, user: Any) -> SupplierCredit:
                 _("A supplier credit can credit only an approved bill of the same supplier."),
                 "purchases.supplier_credit.bill_mismatch",
             )
+        fix_rate_or_refuse(locked, _refuse)  # R-02-T03
         shown = supplier_credit_preview(locked)
         if not shown.complete:
             raise _refuse(
