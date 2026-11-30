@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1114   Remaining: 1673   Progress: 39.97%
+TOTAL ATOMIC TASKS: 2787   Completed: 1115   Remaining: 1672   Progress: 40.01%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1460,7 +1460,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ❌ FN-02-T03 — LoanScheduleVersion (loan, version, reason, created_by, created_at, active) and LoanScheduleLine (version, n, date, opening, payment, interest, principal, closing, cumulative_interest, status, posted_journal FK) partitioned by org
 ✅ FN-02-T04 — Periodic-rate converter (nominal j, compounding m, payments p → effective periodic rate) Decimal, 28 digits
 ✅ FN-02-T05 — Payment-date generator (rrule by frequency, month-end handling, semi-monthly, business-day roll setting)
-❌ FN-02-T06 — Blended (annuity) generator with cent rounding and final-payment residual adjustment
+✅ FN-02-T06 — Blended (annuity) generator with cent rounding and final-payment residual adjustment
 ❌ FN-02-T07 — Fixed-principal, interest-only and balloon generators
 ❌ FN-02-T08 — Daily-basis / LOC interest calculator (actual/365 on daily balances from draws/repayments)
 ❌ FN-02-T09 — Summary service (payment, count, total interest, total cost, payoff date, YTD interest calendar and fiscal, remaining interest)

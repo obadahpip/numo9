@@ -1,0 +1,139 @@
+"""Loan terms in, schedule lines out — the engine's plain data (FN-02).
+
+``LoanTerms`` carries what a schedule needs from a loan (the FN-01 ``Loan`` model maps its fields
+onto it); ``ScheduleLine`` and ``Schedule`` are what the generators return (FN-02-T03 stores them
+as ``LoanScheduleVersion`` / ``LoanScheduleLine``). Money is ``Decimal`` in cents; rates are
+``Decimal`` fractions; no floats, no ORM.
+
+Rounding (FN-02 card): every amount of a line is rounded **half-up to the cent**
+(``round_cent``); products are worked at ``WORK_CONTEXT`` precision first so that the only
+rounding is the one to the cent.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from dataclasses import dataclass, field
+from decimal import ROUND_HALF_UP, Context, Decimal, localcontext
+from enum import StrEnum
+
+from numo9.finance.schedule.dates import BusinessCalendar
+from numo9.finance.schedule.rates import Compounding, PaymentFrequency, as_rate
+
+CENT = Decimal("0.01")
+ZERO = Decimal("0.00")
+#: Wide enough that balance × 28-digit rate is exact before it is rounded to the cent.
+WORK_CONTEXT = Context(prec=60, rounding=ROUND_HALF_UP)
+
+
+def round_cent(value: Decimal) -> Decimal:
+    """Half-up to the cent (−0.005 → −0.01), the rounding of every schedule amount."""
+    return value.quantize(CENT, rounding=ROUND_HALF_UP)
+
+
+def interest_for(balance: Decimal, rate: Decimal) -> Decimal:
+    """``balance × rate`` worked exactly, then rounded half-up to the cent."""
+    with localcontext(WORK_CONTEXT):
+        return round_cent(balance * rate)
+
+
+class PaymentType(StrEnum):
+    """How each payment is made up (``Loan.payment_type``, FN-01)."""
+
+    BLENDED = "blended"  # level payment of principal + interest (annuity)
+    FIXED_PRINCIPAL = "fixed_principal"  # FN-02-T07
+    INTEREST_ONLY = "interest_only"  # FN-02-T07
+    CUSTOM = "custom"
+
+
+def _money(value: Decimal | str | int, what: str) -> Decimal:
+    if isinstance(value, float):
+        raise TypeError(f"Pass the {what} as a Decimal or a string, not a float.")
+    amount = Decimal(value)
+    if not amount.is_finite() or amount != amount.quantize(CENT):
+        raise ValueError(f"The {what} must be an amount in cents, not {value!r}.")
+    return amount.quantize(CENT)
+
+
+@dataclass(frozen=True)
+class LoanTerms:
+    """The contractual terms a schedule is generated from.
+
+    ``nominal_rate`` is the annual rate as a fraction (``Decimal("0.0699")`` for 6.99 %);
+    ``payments`` is the number of payments ``n``; ``balloon`` is paid with the last payment;
+    ``calendar`` is used for the business-day roll (default: federal holidays).
+    """
+
+    principal: Decimal
+    nominal_rate: Decimal
+    payments: int
+    first_payment_date: dt.date
+    compounding: Compounding = Compounding.MONTHLY
+    payment_frequency: PaymentFrequency = PaymentFrequency.MONTHLY
+    payment_type: PaymentType = PaymentType.BLENDED
+    balloon: Decimal = ZERO
+    disbursement_date: dt.date | None = None
+    business_day_roll: bool = False
+    currency: str = "CAD"
+    calendar: BusinessCalendar | None = field(default=None, compare=False, repr=False)
+
+    def __post_init__(self) -> None:
+        set_ = object.__setattr__
+        set_(self, "principal", _money(self.principal, "loan amount"))
+        set_(self, "balloon", _money(self.balloon, "balloon"))
+        set_(self, "nominal_rate", as_rate(self.nominal_rate))
+        set_(self, "compounding", Compounding(self.compounding))
+        set_(self, "payment_frequency", PaymentFrequency(self.payment_frequency))
+        set_(self, "payment_type", PaymentType(self.payment_type))
+        if self.principal <= 0:
+            raise ValueError("The loan amount must be above zero.")
+        if self.payments < 1:
+            raise ValueError("A loan needs at least one payment.")
+        if not ZERO <= self.balloon < self.principal:
+            raise ValueError("The balloon must be zero or more and less than the loan amount.")
+        if self.disbursement_date and self.disbursement_date > self.first_payment_date:
+            raise ValueError(
+                f"The first payment ({self.first_payment_date.isoformat()}) can't be before the "
+                f"loan is paid out ({self.disbursement_date.isoformat()})."
+            )
+
+
+@dataclass(frozen=True)
+class ScheduleLine:
+    n: int
+    due: dt.date  # contractual date
+    date: dt.date  # payment date (``due`` after the business-day roll)
+    opening: Decimal
+    payment: Decimal
+    interest: Decimal
+    principal: Decimal
+    closing: Decimal
+    cumulative_interest: Decimal
+
+
+@dataclass(frozen=True)
+class Schedule:
+    terms: LoanTerms
+    periodic_rate: Decimal
+    payment: Decimal  # the regular payment
+    lines: tuple[ScheduleLine, ...]
+
+    @property
+    def count(self) -> int:
+        return len(self.lines)
+
+    @property
+    def final_payment(self) -> Decimal:
+        return self.lines[-1].payment
+
+    @property
+    def total_interest(self) -> Decimal:
+        return self.lines[-1].cumulative_interest
+
+    @property
+    def total_paid(self) -> Decimal:
+        return sum((line.payment for line in self.lines), ZERO)
+
+    @property
+    def payoff_date(self) -> dt.date:
+        return self.lines[-1].date
