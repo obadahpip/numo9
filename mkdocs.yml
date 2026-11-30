@@ -70,6 +70,7 @@ nav:
       - "ADR-0005 — Partitioning strategy": adr/0005-partitioning-strategy.md
       - "ADR-0006 — Invoice revisions": adr/0006-invoice-revisions.md
       - "ADR-0007 — Bank accounts never depend on a feed": adr/0007-bank-accounts-never-depend-on-a-feed.md
+      - "ADR-0008 — Two-book model": adr/0008-two-book-model.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md

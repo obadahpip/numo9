@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1035   Remaining: 1752   Progress: 37.14%
+TOTAL ATOMIC TASKS: 2787   Completed: 1036   Remaining: 1751   Progress: 37.17%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1370,7 +1370,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ R-01-T12 — i18n + guide
 
 [K-07]
-❌ K-07-T01 — ADR-004 two-book model (book dimension semantics, RE per book, immutability)
+✅ K-07-T01 — ADR-004 two-book model (book dimension semantics, RE per book, immutability)
 ❌ K-07-T02 — Wireframes: book switch, side-by-side layout, reconciliation report, adjustment category picker
 ❌ K-07-T03 — DB constraint/validator: book ∈ {accounting, tax, both}; tax only on tax-adjustment/system journal types
 ❌ K-07-T04 — TaxAdjustmentCategory seed (Schedule 1 lines) + FK on tax-adjustment journal lines
