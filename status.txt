@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1056   Remaining: 1731   Progress: 37.89%
+TOTAL ATOMIC TASKS: 2787   Completed: 1057   Remaining: 1730   Progress: 37.93%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1391,7 +1391,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ K-07-T19 — Book Reconciliation report screen with summary card and drill-down
 ✅ K-07-T20 — Release-gate CI job: run reconciliation on all fixtures, fail if ≠ 0
 ✅ K-07-T21 — Exceptions rule (K-09): "Books out of balance" and "tax-only line without category"
-❌ K-07-T22 — i18n + accountant guide "How the two books work"
+✅ K-07-T22 — i18n + accountant guide "How the two books work"
 
 [H-02]
 ❌ H-02-T01 — Wireframes: unit catalogue, item units section, grid unit picker, conversion tester
