@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 
@@ -44,6 +44,28 @@ beforeEach(() => {
               results: [
                 account(RENT, "5400", "Rent", "expense", "operating_expense"),
                 account(BANK, "1000", "Chequing", "asset", "bank"),
+              ],
+            },
+          };
+        if (url.endsWith("/tax-adjustment-categories"))
+          return {
+            body: {
+              results: [
+                {
+                  key: "amortization",
+                  name: "Amortization add-back",
+                  description:
+                    "Book amortization of tangible and intangible assets, added back for tax.",
+                  schedule1_line: "104",
+                  direction: "addition",
+                },
+                {
+                  key: "cca",
+                  name: "Capital cost allowance",
+                  description: "Capital cost allowance claimed instead of book amortization.",
+                  schedule1_line: "403",
+                  direction: "deduction",
+                },
               ],
             },
           };
@@ -157,4 +179,39 @@ it("a tax adjustment's lines are framed as the tax book (K-07-T17)", async () =>
   await userEvent.click(screen.getByRole("radio", { name: "Tax adjustment" }));
   expect(document.querySelector("[data-tax-book]")).not.toBeNull();
   expect(screen.getByText("Tax book")).toBeVisible();
+});
+
+it("a tax adjustment asks each revenue or expense line for its Schedule 1 category (K-07-T18)", async () => {
+  const sent: { url: string; body: string }[] = [];
+  const original = globalThis.fetch;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      sent.push({ url: String(input), body: String(init?.body ?? "") });
+      return original(input, init);
+    }),
+  );
+  renderWithIntl(<JournalForm org="acme" />);
+  await screen.findByRole("combobox", { name: "Account, line 1" });
+  expect(screen.queryByRole("columnheader", { name: "Schedule 1 category" })).toBeNull();
+  await userEvent.click(screen.getByRole("radio", { name: "Tax adjustment" }));
+  const picker = await screen.findByRole("combobox", { name: "Schedule 1 category, line 1" });
+  await pick(1, "5400", /Rent/);
+  await waitFor(() => expect(picker).toHaveAttribute("aria-required", "true"));
+  expect(screen.getByText(/needs one/)).toBeVisible();
+  await userEvent.selectOptions(picker, "cca");
+  expect(
+    screen.getByText("Capital cost allowance claimed instead of book amortization."),
+  ).toBeVisible();
+  expect(
+    within(picker).getByRole("option", { name: "Capital cost allowance (line 403)" }),
+  ).toBeInTheDocument();
+  await userEvent.type(screen.getByRole("textbox", { name: "Debit, line 1" }), "100");
+  await pick(2, "1000", /Chequing/);
+  await userEvent.type(screen.getByRole("textbox", { name: "Credit, line 2" }), "100");
+  await waitFor(() => {
+    const checks = sent.filter((c) => c.url.endsWith("/journals/check"));
+    const body = JSON.parse(checks.at(-1)?.body || "{}") as { lines?: unknown[] };
+    expect(body.lines?.[0]).toMatchObject({ book: "tax", tax_category: "cca" });
+  });
 });

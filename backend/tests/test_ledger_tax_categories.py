@@ -178,3 +178,32 @@ def test_account_needs_no_category_outside_tax_adjustments(
         )
         assert all(line.tax_category_id is None for line in entry.lines.all())
         assert Account.objects.filter(pk=books["rent"].pk).exists()
+
+
+def test_categories_endpoint_lists_the_picker_options(
+    org: Organisation, books: dict[str, Any]
+) -> None:
+    """K-07-T18 — GET tax-adjustment-categories: the active categories in the picker's order,
+    with their translated name, description and Schedule 1 line."""
+    client = Client()
+    client.force_login(books["adviser"])
+    sent = client.get(f"/api/v1/o/{org.public_id}/tax-adjustment-categories")
+    assert sent.status_code == 200
+    rows = sent.json()["results"]
+    assert [row["key"] for row in rows] == [key for key, *_rest in SEED]
+    cca = next(row for row in rows if row["key"] == "cca")
+    assert cca == {
+        "key": "cca",
+        "name": "Capital cost allowance",
+        "description": "Capital cost allowance claimed instead of book amortization.",
+        "schedule1_line": "403",
+        "direction": "deduction",
+    }
+    TaxAdjustmentCategory.objects.filter(key="reserves_start").update(is_active=False)
+    keys = [
+        row["key"]
+        for row in client.get(f"/api/v1/o/{org.public_id}/tax-adjustment-categories").json()[
+            "results"
+        ]
+    ]
+    assert "reserves_start" not in keys

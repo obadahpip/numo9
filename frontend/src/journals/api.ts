@@ -19,6 +19,17 @@ export interface JournalLine {
   description: string;
   tax_code: string;
   tracking: Record<string, unknown>;
+  /** The Schedule 1 category of a book-tax difference (K-07-T04/T18), or null. */
+  tax_category?: TaxCategory | null;
+}
+
+/** A tax adjustment category — a Schedule 1 line (K-07-T04). */
+export interface TaxCategory {
+  key: string;
+  name: string;
+  description: string;
+  schedule1_line: string;
+  direction: "addition" | "deduction";
 }
 
 export interface Journal {

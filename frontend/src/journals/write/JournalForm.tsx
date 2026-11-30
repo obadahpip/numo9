@@ -41,9 +41,11 @@ import { uploadFile } from "@/files/upload";
 import { TaxBookFrame } from "@/components/TaxBook";
 import { useFormatMessage } from "@/i18n";
 
-import { getJournal } from "../api";
+import { getJournal, type TaxCategory } from "../api";
 import {
+  CATEGORY_TYPES,
   filledLines,
+  linesFor,
   SELECTABLE_TYPES,
   writeApi,
   type CheckResult,
@@ -156,7 +158,7 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
       journal_type: journalType,
       narration,
       auto_reverse_on: autoReverse || null,
-      lines: filledLines(lines),
+      lines: linesFor(journalType, lines),
       attachments: documents.map((document) => document.id),
     }),
     [date, journalType, narration, autoReverse, lines, documents],
@@ -192,6 +194,22 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
     (check?.needs.contact_lines ?? []).includes(filledIndexes.indexOf(index) + 1);
   const contactNeeded = lines.some(contactRequired);
   const showContacts = contactColumn || contactNeeded;
+
+  // K-07-T18: a tax adjustment's lines name their Schedule 1 category (required on revenue and
+  // expense accounts; the description of the chosen one shows under it).
+  const taxAdjustment = journalType === "tax_adjustment";
+  const [categories, setCategories] = useState<TaxCategory[] | null>(null);
+  useEffect(() => {
+    if (!taxAdjustment || categories) return;
+    writeApi
+      .taxCategories(org)
+      .then((result) => setCategories(result.status === 200 ? result.body.results : []))
+      .catch(() => setCategories([]));
+  }, [org, taxAdjustment, categories]);
+  const categoryRequired = (line: LineInput) =>
+    taxAdjustment && CATEGORY_TYPES.has(accountOf(line.account)?.type ?? "");
+  const categoryOf = (key: string | null | undefined) =>
+    (categories ?? []).find((category) => category.key === key);
 
   const chooseAccount = (index: number, accountId: string) => {
     setLine(index, { account: accountId });
@@ -239,6 +257,7 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
           book: line.book,
           contact: line.contact?.id ?? null,
           description: line.description,
+          tax_category: line.tax_category?.key ?? null,
         })),
       );
       setNarration(source.narration);
@@ -432,6 +451,11 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
               <th scope="col" className="py-1 text-start">
                 {fm(wm.description)}
               </th>
+              {taxAdjustment ? (
+                <th scope="col" className="py-1 ps-2 text-start" data-column="tax-category">
+                  {fm(wm.taxCategory)}
+                </th>
+              ) : null}
               {showContacts ? (
                 <th scope="col" className="py-1 ps-2 text-start" data-column="contact">
                   {fm(wm.contact)}
@@ -490,9 +514,55 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
                       aria-label={fm(wm.descriptionOfLine, { line: n })}
                       value={line.description}
                       onChange={(e) => setLine(index, { description: e.target.value })}
-                      onKeyDown={showContacts ? undefined : tabOut(index)}
+                      onKeyDown={showContacts || taxAdjustment ? undefined : tabOut(index)}
                     />
                   </td>
+                  {taxAdjustment ? (
+                    <td className="py-2 ps-2" data-column="tax-category">
+                      <select
+                        aria-label={fm(wm.taxCategoryOfLine, { line: n })}
+                        aria-required={categoryRequired(line) || undefined}
+                        aria-invalid={(categoryRequired(line) && !line.tax_category) || undefined}
+                        aria-describedby={
+                          line.tax_category ? `${headingId}-category-${index}` : undefined
+                        }
+                        value={line.tax_category ?? ""}
+                        onChange={(e) => setLine(index, { tax_category: e.target.value || null })}
+                        onKeyDown={showContacts ? undefined : tabOut(index)}
+                        className={`min-h-touch-target w-full rounded-md border bg-surface px-2 text-sm text-fg ${
+                          categoryRequired(line) && !line.tax_category
+                            ? "border-border-danger"
+                            : "border-border"
+                        }`}
+                      >
+                        <option value="">{fm(wm.noTaxCategory)}</option>
+                        {(categories ?? []).map((category) => (
+                          <option key={category.key} value={category.key}>
+                            {fm(wm.taxCategoryOption, {
+                              name: category.name,
+                              line: category.schedule1_line,
+                            })}
+                          </option>
+                        ))}
+                      </select>
+                      {line.tax_category && categoryOf(line.tax_category) ? (
+                        <p
+                          id={`${headingId}-category-${index}`}
+                          className="mt-1 text-xs text-fg-muted"
+                          data-category-description=""
+                        >
+                          {categoryOf(line.tax_category)!.description}
+                        </p>
+                      ) : categoryRequired(line) ? (
+                        <p
+                          className="mt-1 text-xs font-medium text-fg-danger"
+                          data-category-required=""
+                        >
+                          {fm(wm.taxCategoryRequired)}
+                        </p>
+                      ) : null}
+                    </td>
+                  ) : null}
                   {showContacts ? (
                     <td className="py-2 ps-2" data-column="contact">
                       <select

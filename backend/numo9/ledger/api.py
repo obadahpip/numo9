@@ -370,3 +370,23 @@ class JournalDetailView(APIView):
         body["approval"], body["viewer"] = _approval(entry, request.user)
         assert current_org() is not None  # noqa: S101 - RequiresPermission answered 404 otherwise
         return Response(body)
+
+
+class TaxAdjustmentCategoriesView(APIView):
+    """``GET tax-adjustment-categories`` (K-07-T18): the Schedule 1 categories a tax adjustment
+    line picks from — key, translated name and description, Schedule 1 line, usual direction — in
+    the picker's order (active ones only)."""
+
+    @requires_permission(JOURNALS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="tax_adjustment_categories",
+        summary="The tax adjustment categories (Schedule 1 lines) for tax adjustment journals",
+        responses={200: dict},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from .models import TaxAdjustmentCategory
+        from .tax_categories import as_dict
+
+        rows = TaxAdjustmentCategory.objects.filter(is_active=True).order_by("sort", "key")
+        return Response({"results": [as_dict(row) for row in rows]})

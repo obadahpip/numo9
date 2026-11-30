@@ -170,6 +170,11 @@ const m = defineMessages({
       "{book, select, both {Both books} accounting {Accounting book} tax {Tax book} other {{book}}}",
     description: "Book badge on a journal or a line",
   },
+  taxCategory: {
+    id: "journals.viewer.taxCategory",
+    defaultMessage: "Schedule 1: {name} (line {line})",
+    description: "A line's tax adjustment category with its Schedule 1 line (K-07-T18)",
+  },
   bookName: {
     id: "journals.viewer.bookName",
     defaultMessage: "{book, select, accounting {accounting book} tax {tax book} other {{book}}}",
@@ -395,7 +400,17 @@ export function JournalViewer({ org, id }: Readonly<{ org: string; id: string }>
                     <td className="py-2 pe-3">{line.description}</td>
                     <td className="py-2 pe-3">{line.contact?.name ?? ""}</td>
                     <td className="py-2 pe-3">{line.tax_code}</td>
-                    <td className="py-2 pe-3">{bookBadge(line.book)}</td>
+                    <td className="py-2 pe-3">
+                      {bookBadge(line.book)}
+                      {line.tax_category ? (
+                        <span className="mt-1 block text-xs text-fg-muted" data-tax-category="">
+                          {fm(m.taxCategory, {
+                            name: line.tax_category.name,
+                            line: line.tax_category.schedule1_line,
+                          })}
+                        </span>
+                      ) : null}
+                    </td>
                     <td className="py-2 pe-3 text-end tabular-nums">
                       {Number(line.debit) ? money(line.debit) : ""}
                     </td>

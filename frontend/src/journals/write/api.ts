@@ -5,7 +5,7 @@
 import { apiRequest, type ApiResult } from "@/auth/client";
 import type { CashRemedy } from "@/banking/api";
 
-import { journalsUrl, type Book, type Journal } from "../api";
+import { journalsUrl, type Book, type Journal, type TaxCategory } from "../api";
 
 /** The journal types a person chooses (C-03-T01); system types never reach the picker. */
 export const SELECTABLE_TYPES = ["general", "adjusting", "reclass", "tax_adjustment"] as const;
@@ -18,6 +18,8 @@ export interface LineInput {
   book: Book;
   contact: string | null;
   description: string;
+  /** K-07-T18: the Schedule 1 category key of a tax adjustment line. */
+  tax_category?: string | null;
 }
 
 export interface JournalInput {
@@ -71,7 +73,30 @@ export interface Refusal {
   shortfalls?: Shortfall[];
 }
 
+/** K-07-T18: the lines a journal of `type` sends — a tax adjustment's are in the tax book. */
+export function linesFor(type: JournalTypeKey, lines: LineInput[]): LineInput[] {
+  const filled = filledLines(lines);
+  if (type === "tax_adjustment") {
+    return filled.map((line) => ({
+      ...line,
+      book: "tax",
+      tax_category: line.tax_category || null,
+    }));
+  }
+  return filled.map((line) => ({
+    ...line,
+    book: line.book === "tax" ? "both" : line.book,
+    tax_category: null,
+  }));
+}
+
+/** Revenue and expense lines of a tax adjustment need a category (server rule, K-07-T04). */
+export const CATEGORY_TYPES: ReadonlySet<string> = new Set(["revenue", "expense"]);
+
 export const writeApi = {
+  /** The Schedule 1 categories a tax adjustment line picks from (K-07-T18). */
+  taxCategories: (org: string): Promise<ApiResult<{ results: TaxCategory[] }>> =>
+    apiRequest(`/api/v1/o/${encodeURIComponent(org)}/tax-adjustment-categories`),
   check: (org: string, body: JournalInput): Promise<ApiResult<CheckResult>> =>
     apiRequest<CheckResult>(journalsUrl(org, "/check"), { method: "POST", body }),
   create: (org: string, body: JournalInput): Promise<ApiResult<Journal & Refusal>> =>

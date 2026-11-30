@@ -73,6 +73,11 @@ urlpatterns = [
     ),
     path(f"{ORG}gifi", accounts_api.GifiSearchView.as_view(), name="gifi-search"),
     path(f"{ORG}journals", journals_api.JournalsView.as_view(), name="journals"),
+    path(
+        f"{ORG}tax-adjustment-categories",
+        api.TaxAdjustmentCategoriesView.as_view(),
+        name="tax-adjustment-categories",
+    ),
     path(f"{ORG}journals/check", journals_api.JournalCheckView.as_view(), name="journals-check"),
     path(
         f"{ORG}journals/<uuid:public_id>/post",

@@ -236,4 +236,30 @@ export const wm = defineMessages({
     defaultMessage: "Submit for approval",
     description: "Button: save the journal and send it to an approver (C-04-T10)",
   },
+  taxCategory: {
+    id: "journals.write.taxCategory",
+    defaultMessage: "Schedule 1 category",
+    description: "Column header: the tax adjustment category of a line (K-07-T18)",
+  },
+  taxCategoryOfLine: {
+    id: "journals.write.taxCategoryOfLine",
+    defaultMessage: "Schedule 1 category, line {line}",
+    description: "Accessible name of a line's tax adjustment category picker",
+  },
+  noTaxCategory: {
+    id: "journals.write.noTaxCategory",
+    defaultMessage: "Choose a category",
+    description: "Empty option of the tax adjustment category picker",
+  },
+  taxCategoryOption: {
+    id: "journals.write.taxCategoryOption",
+    defaultMessage: "{name} (line {line})",
+    description: "A tax adjustment category with its Schedule 1 line number",
+  },
+  taxCategoryRequired: {
+    id: "journals.write.taxCategoryRequired",
+    defaultMessage:
+      "Choose the Schedule 1 line this difference goes on — a revenue or expense line of a tax adjustment needs one.",
+    description: "Hint under a missing tax adjustment category on a revenue or expense line",
+  },
 });
