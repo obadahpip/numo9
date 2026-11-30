@@ -5,6 +5,8 @@ from django.utils.translation import gettext_lazy as _
 
 #: The product whose activation creates the default location (U-01 product code).
 INVENTORY_PRODUCT = "inventory"
+#: The record types of the stock locations' audit history (H-03-T14).
+LOCATION_AUDIT_TYPES = ("inventory.Location",)
 
 
 class InventoryConfig(AppConfig):
@@ -22,6 +24,11 @@ class InventoryConfig(AppConfig):
         # The first time an organisation is entitled to Inventory it gets the "Main" default
         # location (H-03-T02).
         on_activation(INVENTORY_PRODUCT, _seed_default_location)
+
+        from numo9.audit.query import register_scope
+
+        # The locations' history in the audit viewer: ``?scope=locations`` (H-03-T14).
+        register_scope("locations", LOCATION_AUDIT_TYPES)
 
 
 def _seed_default_location(organisation: Any) -> None:

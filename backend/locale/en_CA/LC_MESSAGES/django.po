@@ -979,6 +979,15 @@ msgstr ""
 msgid "Inventory accounts created"
 msgstr ""
 
+msgid "Location archived"
+msgstr ""
+
+msgid "Location made active again"
+msgstr ""
+
+msgid "Made the default location"
+msgstr ""
+
 #, python-format
 msgid "%(start)s to %(end)s · times in %(zone)s"
 msgstr ""

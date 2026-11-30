@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1090   Remaining: 1697   Progress: 39.11%
+TOTAL ATOMIC TASKS: 2787   Completed: 1091   Remaining: 1696   Progress: 39.15%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1451,7 +1451,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-03-T04 — Item field allow_backorder (bool) and org default setting
 ✅ H-03-T05 — StockLevelService.apply(delta, item, location) with row lock and negative check (respect allow_backorder, as-of date check for back-dated movements)
 ✅ H-03-T07 — Location archive guard (zero stock) and default reassignment
-❌ H-03-T14 — i18n keys, audit hooks for location changes
+✅ H-03-T14 — i18n keys, audit hooks for location changes
 ❌ H-03-T15 — Docs: locations guide
 
 [FN-02]

@@ -83,6 +83,9 @@ ACTION_LABELS: dict[str, Promise] = {
     "items.item.archived": _("Item archived"),
     "items.item.reactivated": _("Item made active again"),
     "inventory.accounts.provisioned": _("Inventory accounts created"),
+    "inventory.location.archived": _("Location archived"),
+    "inventory.location.reactivated": _("Location made active again"),
+    "inventory.location.made_default": _("Made the default location"),
 }
 
 TYPE_LABELS: dict[str, Promise] = {
