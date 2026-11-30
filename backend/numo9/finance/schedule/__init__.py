@@ -4,9 +4,18 @@ Plain parameters and dataclasses in, ``Decimal`` amounts and dates out, so the e
 same in the API, in background jobs, in the what-if preview and in tests. The finance app's
 models (FN-01 ``Loan``, FN-02-T03 schedule versions) call it and store what it returns.
 
-- ``rates`` — nominal rate, compounding and payment frequency → periodic rate (FN-02-T04).
+- ``rates`` — nominal rate, compounding and payment frequency → periodic rate (FN-02-T04);
+- ``dates`` — payment dates by frequency, month-end clipping, business-day roll (FN-02-T05).
 """
 
+from numo9.finance.schedule.dates import (
+    FEDERAL_CALENDAR,
+    BusinessCalendar,
+    PaymentDate,
+    WeekendCalendar,
+    payment_dates,
+    roll_forward,
+)
 from numo9.finance.schedule.rates import (
     DAYS_IN_YEAR,
     RATE_CONTEXT,
@@ -19,10 +28,16 @@ from numo9.finance.schedule.rates import (
 
 __all__ = [
     "DAYS_IN_YEAR",
+    "FEDERAL_CALENDAR",
     "RATE_CONTEXT",
+    "BusinessCalendar",
     "Compounding",
+    "PaymentDate",
     "PaymentFrequency",
+    "WeekendCalendar",
     "as_rate",
     "daily_rate",
+    "payment_dates",
     "periodic_rate",
+    "roll_forward",
 ]
