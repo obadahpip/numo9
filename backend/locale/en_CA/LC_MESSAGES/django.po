@@ -6241,6 +6241,49 @@ msgid "Cost of goods sold"
 msgstr ""
 
 msgid "Item category"
+
+msgid "Count"
+msgstr ""
+
+msgid "Mass"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "The name per language, e.g. {\"en-ca\": \"Box\"}."
+msgstr ""
+
+msgid "dimension"
+msgstr ""
+
+msgid "default unit"
+msgstr ""
+
+msgid "unit of measure"
+msgstr ""
+
+msgid "units of measure"
+msgstr ""
+
+msgid "Use a short code without spaces that starts with a letter, e.g. box or kg (16 characters at most)."
+msgstr ""
+
+#, python-format
+msgid "The code %(code)s is already used by the unit %(name)s."
+msgstr ""
+
+#, python-format
+msgid "%(code)s is one of the default units: its code can't change. Rename it, or add a unit with the new code."
+msgstr ""
+
+msgid "Choose what the unit measures: count, mass, volume, length or time."
 msgstr ""
 
 msgid "Waiting to try again"

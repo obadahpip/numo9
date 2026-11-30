@@ -43,6 +43,12 @@ dates), ``ContactPriceList`` (the one list a customer buys from) and ``CustomerI
 customer's own price). Prices of the same list (or customer), item and minimum quantity never
 overlap in time (model check + PostgreSQL exclusion constraint). Precedence on a document
 (H-01-T07): customer price → the contact's list → the default list → the item's base price.
+
+Units of measure (H-02) — ``Unit`` (H-02-T02): the organisation's catalogue of units (each, box,
+kg, L…), each with a code (``ea``; never translated, unique in the organisation with case
+ignored), a name per language (``name_i18n``, translated) and a dimension (count, mass, volume,
+length, time). Every organisation starts with the 14 en-CA defaults (``DEFAULT_UNITS``,
+``is_system``); people add their own (pallet, roll…).
 """
 
 from __future__ import annotations
@@ -56,6 +62,7 @@ from django.contrib.postgres.fields import RangeOperators
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.db.models.functions import Coalesce, Concat, Lower, Substr
+from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
@@ -1215,3 +1222,198 @@ class CustomerItemPrice(EffectivePrice):
     def save(self, *args: Any, **kwargs: Any) -> None:
         self.clean()
         super().save(*args, **kwargs)
+
+
+# ---- units of measure (H-02) ---------------------------------------------------------------------
+
+#: The language a unit's name is entered in first (as for payment terms and accounts).
+UNIT_SOURCE_LANGUAGE = "en-ca"
+#: A unit code: a letter, then letters, digits, ".", "_" or "-"; no spaces (the quantity parser
+#: reads "2 box" and "2bx", H-02-T06), at most 16 characters.
+UNIT_CODE_PATTERN = r"^[A-Za-z][A-Za-z0-9._-]{0,15}$"
+
+
+class UnitDimension(models.TextChoices):
+    """What a unit measures: conversions only make sense inside one dimension, except item
+    conversions between count and another dimension (1 bag = 25 kg of this item)."""
+
+    COUNT = "count", _("Count")
+    MASS = "mass", _("Mass")
+    VOLUME = "volume", _("Volume")
+    LENGTH = "length", _("Length")
+    TIME = "time", _("Time")
+
+
+#: The units every new organisation starts with (en-CA): (code, English name, dimension).
+#: French names arrive with Phase 6 (H-02-T14 makes the names translatable, codes are not).
+DEFAULT_UNITS: tuple[tuple[str, str, str], ...] = (
+    ("ea", "Each", UnitDimension.COUNT),
+    ("box", "Box", UnitDimension.COUNT),
+    ("case", "Case", UnitDimension.COUNT),
+    ("dz", "Dozen", UnitDimension.COUNT),
+    ("pk", "Pack", UnitDimension.COUNT),
+    ("pr", "Pair", UnitDimension.COUNT),
+    ("kg", "Kilogram", UnitDimension.MASS),
+    ("g", "Gram", UnitDimension.MASS),
+    ("L", "Litre", UnitDimension.VOLUME),
+    ("mL", "Millilitre", UnitDimension.VOLUME),
+    ("m", "Metre", UnitDimension.LENGTH),
+    ("cm", "Centimetre", UnitDimension.LENGTH),
+    ("h", "Hour", UnitDimension.TIME),
+    ("min", "Minute", UnitDimension.TIME),
+)
+
+
+class Unit(AuditedModel, OrgOwnedModel):
+    """A unit of measure of the organisation (H-02-T02); see the module docstring.
+
+    - ``code`` — what lines show and the quantity parser reads (``box``); unique in the
+      organisation with case ignored among live units; a system unit's code can't change;
+    - ``name_i18n`` — the name per language (``{"en-ca": "Box"}``), required in English;
+    - ``dimension`` — count, mass, volume, length or time;
+    - ``is_system`` — one of the seeded defaults (``DEFAULT_UNITS``), set by the seed only;
+    - ``position`` — order inside its dimension (the seed's order, then added units).
+
+    A unit is soft-deleted (``deleted_at``); deleting one in use is refused by H-02-T09.
+    """
+
+    code = models.CharField(_("code"), max_length=16)
+    name_i18n = models.JSONField(
+        _("name"), default=dict, help_text=_('The name per language, e.g. {"en-ca": "Box"}.')
+    )
+    dimension = models.CharField(
+        _("dimension"), max_length=8, choices=UnitDimension.choices, default=UnitDimension.COUNT
+    )
+    is_system = models.BooleanField(_("default unit"), default=False, editable=False)
+    position = models.PositiveSmallIntegerField(_("position"), default=0)
+
+    class Meta:
+        ordering = ("dimension", "position", "code")
+        verbose_name = _("unit of measure")
+        verbose_name_plural = _("units of measure")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("code"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="items_unit_code_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(code__regex=UNIT_CODE_PATTERN), name="items_unit_code_format"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(dimension__in=UnitDimension.values),
+                name="items_unit_dimension_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.code
+
+    def audit_label(self) -> str:
+        return f"{self.code} — {self.name}"
+
+    @property
+    def name(self) -> str:
+        return self.name_in(translation.get_language() or UNIT_SOURCE_LANGUAGE)
+
+    def name_in(self, language: str) -> str:
+        names = self.name_i18n or {}
+        return str(names.get(language.lower()) or names.get(UNIT_SOURCE_LANGUAGE) or self.code)
+
+    def normalise(self) -> None:
+        self.code = (self.code or "").strip()
+        names = {k: " ".join(str(v).split()) for k, v in (self.name_i18n or {}).items() if v}
+        self.name_i18n = {str(k).lower(): v for k, v in names.items() if v}
+
+    def clean(self) -> None:
+        import re
+
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if not re.match(UNIT_CODE_PATTERN, self.code):
+            refuse(
+                "code",
+                _(
+                    "Use a short code without spaces that starts with a letter, e.g. box or kg "
+                    "(16 characters at most)."
+                ),
+                "inventory.unit.code",
+            )
+        else:
+            taken = (
+                Unit._base_manager.filter(
+                    organisation_id=self.organisation_id,
+                    code__iexact=self.code,
+                    deleted_at__isnull=True,
+                )
+                .exclude(pk=self.pk)
+                .first()
+            )
+            if taken is not None:
+                refuse(
+                    "code",
+                    _("The code %(code)s is already used by the unit %(name)s.")
+                    % {"code": self.code, "name": taken.name},
+                    "inventory.unit.code_taken",
+                )
+        if self.pk is not None and self.is_system:
+            before = Unit._base_manager.filter(pk=self.pk).values_list("code", flat=True).first()
+            if before is not None and before != self.code:
+                refuse(
+                    "code",
+                    _(
+                        "%(code)s is one of the default units: its code can't change. Rename it, "
+                        "or add a unit with the new code."
+                    )
+                    % {"code": before},
+                    "inventory.unit.system_code",
+                )
+        if not self.name_i18n.get(UNIT_SOURCE_LANGUAGE):
+            refuse("name_i18n", _("Enter the English name."), "inventory.unit.name_required")
+        if self.dimension not in UnitDimension.values:
+            refuse(
+                "dimension",
+                _("Choose what the unit measures: count, mass, volume, length or time."),
+                "inventory.unit.dimension",
+            )
+        if errors:
+            raise ItemsError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.normalise()
+        update_fields = kwargs.get("update_fields")
+        if update_fields is None or set(update_fields) - {"updated_at", "deleted_at", "position"}:
+            self.clean()
+        super().save(*args, **kwargs)
+
+
+def seed_units(organisation: Any, model: Any = None) -> int:
+    """Create the default units an organisation lacks (by code, case ignored); returns how many
+    were made. One bulk insert by the platform, no audit event per row (like the payment terms):
+    part of creating the organisation, not someone's change. ``model`` lets a data migration
+    pass its historical model."""
+    model = model or Unit
+    existing = {
+        code.lower()
+        for code in model._base_manager.filter(
+            organisation_id=organisation.pk, deleted_at__isnull=True
+        ).values_list("code", flat=True)
+    }
+    rows = [
+        model(
+            organisation_id=organisation.pk,
+            code=code,
+            name_i18n={UNIT_SOURCE_LANGUAGE: name},
+            dimension=dimension,
+            is_system=True,
+            position=position,
+        )
+        for position, (code, name, dimension) in enumerate(DEFAULT_UNITS)
+        if code.lower() not in existing
+    ]
+    model._base_manager.bulk_create(rows, ignore_conflicts=True)
+    return len(rows)

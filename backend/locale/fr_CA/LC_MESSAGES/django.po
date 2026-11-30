@@ -3605,10 +3605,8 @@ msgstr ""
 msgid "payment terms"
 msgstr ""
 
-#, fuzzy
-#| msgid "Enter the English text."
 msgid "Enter the English name."
-msgstr "Entrez le texte anglais."
+msgstr "Entrez le nom anglais."
 
 #, python-format
 msgid "Another payment term is already called %(name)s."
@@ -6655,6 +6653,50 @@ msgstr ""
 
 msgid "Item category"
 msgstr "Catégorie d’articles"
+
+msgid "Count"
+msgstr "Nombre"
+
+msgid "Mass"
+msgstr "Masse"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Length"
+msgstr "Longueur"
+
+msgid "Time"
+msgstr "Temps"
+
+msgid "The name per language, e.g. {\"en-ca\": \"Box\"}."
+msgstr "Le nom par langue, par exemple {\"fr-ca\": \"Boîte\"}."
+
+msgid "dimension"
+msgstr "dimension"
+
+msgid "default unit"
+msgstr "unité par défaut"
+
+msgid "unit of measure"
+msgstr "unité de mesure"
+
+msgid "units of measure"
+msgstr "unités de mesure"
+
+msgid "Use a short code without spaces that starts with a letter, e.g. box or kg (16 characters at most)."
+msgstr "Utilisez un code court sans espace qui commence par une lettre, par exemple box ou kg (16 caractères au plus)."
+
+#, python-format
+msgid "The code %(code)s is already used by the unit %(name)s."
+msgstr "Le code %(code)s est déjà utilisé par l’unité %(name)s."
+
+#, python-format
+msgid "%(code)s is one of the default units: its code can't change. Rename it, or add a unit with the new code."
+msgstr "%(code)s est l’une des unités par défaut : son code ne peut pas changer. Renommez-la ou ajoutez une unité avec le nouveau code."
+
+msgid "Choose what the unit measures: count, mass, volume, length or time."
+msgstr "Choisissez ce que mesure l’unité : nombre, masse, volume, longueur ou temps."
 
 msgid "Waiting to try again"
 msgstr "En attente d’un nouvel essai"
