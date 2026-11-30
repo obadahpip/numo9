@@ -130,6 +130,7 @@ def test_functional_roles_start_small() -> None:
                 "sales.payments.delete",
                 "reports.reports.view",
                 "purchases.expenses.own",  # self-service (E-04-T08)
+                "inventory.items.view",  # picks items on quotes and invoices (H-01-T10)
             },
         ),
         (
@@ -148,6 +149,7 @@ def test_functional_roles_start_small() -> None:
                 "purchases.expenses.approve",
                 "purchases.expenses.own",
                 "reports.reports.view",
+                "inventory.items.view",  # inventory read-only (H-01-T10)
             },
         ),
     ):

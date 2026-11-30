@@ -525,6 +525,7 @@ class Item(AuditedModel, OrgOwnedModel):
                 )
         self._clean_accounts(refuse)
         self._clean_tax_codes(refuse)
+        self._clean_unique(refuse)
         from .guards import ItemTypeLocked, check_type_change
 
         try:
@@ -588,6 +589,31 @@ class Item(AuditedModel, OrgOwnedModel):
                 ),
                 "inventory.item.inventory_account_untracked",
             )
+
+    def _clean_unique(self, refuse: Any) -> None:
+        """Code, SKU (case ignored) and barcode are unique in the organisation (H-01-T04): name
+        the item that has it, before the database index refuses it."""
+        others = Item._base_manager.filter(organisation_id=self.organisation_id).exclude(pk=self.pk)
+        checks = (
+            ("code", self.code, {"code__iexact": self.code}),
+            ("sku", self.sku, {"sku__iexact": self.sku}),
+            ("barcode", self.barcode, {"barcode": self.barcode}),
+        )
+        labels = {"code": _("code"), "sku": _("SKU"), "barcode": _("barcode")}
+        for field, value, lookup in checks:
+            if not value:
+                continue
+            other = others.filter(**lookup).first()
+            if other is not None:
+                refuse(
+                    field,
+                    _(
+                        "%(other)s already uses the %(field)s %(value)s. Enter another %(field)s, "
+                        "or edit that item."
+                    )
+                    % {"other": str(other), "field": labels[field], "value": value},
+                    f"inventory.item.{field}_taken",
+                )
 
     def _clean_tax_codes(self, refuse: Any) -> None:
         for side in ("sales", "purchase"):

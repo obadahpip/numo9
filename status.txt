@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1007   Remaining: 1780   Progress: 36.13%
+TOTAL ATOMIC TASKS: 2787   Completed: 1008   Remaining: 1779   Progress: 36.17%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1338,7 +1338,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-01-T07 — PriceResolver service: resolves price for (item, contact, date, qty, currency) by precedence; returns price + source label for the UI
 ✅ H-01-T08 — InventoryAccountProvisioner service: on first tracked item, find existing Inventory-typed and COGS accounts or propose creation (1500 Inventory / 5000 COGS with GIFI 1121 / 8518 defaults); returns a preview, applies on confirmation; audited
 ✅ H-01-T09 — Item type-change guard: block tracked→other when movements exist; archive instead; error message per §3.5
-❌ H-01-T10 — Item CRUD API /api/v1/inventory/items/ (list with filters: type, category subtree, status, search on name/sku/barcode/code; detail; create; update; archive) with feature key inventory.items; serializer validation
+✅ H-01-T10 — Item CRUD API /api/v1/inventory/items/ (list with filters: type, category subtree, status, search on name/sku/barcode/code; detail; create; update; archive) with feature key inventory.items; serializer validation
 ❌ H-01-T11 — Category, supplier-link, price-list, customer-price APIs (/categories/, /items/{id}/suppliers/, /price-lists/, /price-lists/{id}/items/, /contacts/{id}/prices/)
 ❌ H-01-T12 — Price resolution endpoint /api/v1/inventory/prices/resolve used by DocumentGrid on item select
 ❌ H-01-T13 — Item image upload via A-06 storage (5 MB limit, image MIME only, thumbnail generation 64/256 px)

@@ -197,7 +197,8 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
         _("Quotes, invoices and customers."),
         _any(
             _self_service,
-            _org_modules({"sales", "contacts"}, read_only={"reports", "documents"}),
+            # Items read-only: the sales user picks items on quotes and invoices (H-01-T10).
+            _org_modules({"sales", "contacts"}, read_only={"inventory", "reports", "documents"}),
         ),
     ),
     SystemRole(

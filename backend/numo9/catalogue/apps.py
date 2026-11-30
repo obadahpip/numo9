@@ -22,7 +22,9 @@ def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
 
     from django.apps import apps as global_apps
 
-    seed = importlib.import_module("numo9.catalogue.migrations.0003_seed_catalogue").seed
     # The migration state's (historical) models, like the data migration itself: seeding is not
-    # an audited change (U-01-T14 audits changes made to the catalogue afterwards).
-    seed(kwargs.get("apps") or global_apps, missing_only=True)
+    # an audited change (U-01-T14 audits changes made to the catalogue afterwards). Later phases'
+    # keys (0004 items, H-01) are re-seeded the same way.
+    for module in ("0003_seed_catalogue", "0004_items_feature_keys"):
+        seed = importlib.import_module(f"numo9.catalogue.migrations.{module}").seed
+        seed(kwargs.get("apps") or global_apps, missing_only=True)

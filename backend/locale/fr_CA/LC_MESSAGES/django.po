@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 21:40-0500\n"
+"POT-Creation-Date: 2026-11-30 02:16-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2661,6 +2661,12 @@ msgstr ""
 msgid "Add, edit, import and archive customers and suppliers"
 msgstr ""
 
+msgid "See the items picked on invoices and bills: services and untracked goods"
+msgstr ""
+
+msgid "Add, edit, import and archive services and untracked goods"
+msgstr ""
+
 msgid "See the chart of accounts and its GIFI codes"
 msgstr ""
 
@@ -2787,6 +2793,12 @@ msgid "Run financial reports: balance sheet, income statement, trial balance"
 msgstr ""
 
 msgid "See data-quality findings and fix suggestions"
+msgstr ""
+
+msgid "See tracked stock items, item categories, suppliers and price lists"
+msgstr ""
+
+msgid "Add and edit tracked stock items, categories, supplier links, price lists and customer prices"
 msgstr ""
 
 msgid "See GST/HST, QST and PST tax codes and rates"
@@ -5880,6 +5892,53 @@ msgstr ""
 msgid "Column"
 msgstr "colonnes"
 
+#, fuzzy
+#| msgid "Use sales or purchase."
+msgid "Use true or false."
+msgstr "Utilisez ventes ou achats."
+
+msgid "Use tracked, untracked or service."
+msgstr ""
+
+#, fuzzy
+#| msgid "That category doesn't exist."
+msgid "This category doesn't exist."
+msgstr "Cette catégorie n’existe pas."
+
+msgid "Use active, archived or all."
+msgstr ""
+
+msgid "Order by code, name, sales_price or updated_at."
+msgstr ""
+
+#, fuzzy
+#| msgid "That rule doesn't exist."
+msgid "This record doesn't exist."
+msgstr "Cette règle n’existe pas."
+
+#, fuzzy
+#| msgid "That tax code doesn't exist."
+msgid "This tax code doesn't exist."
+msgstr "Ce code de taxe n'existe pas."
+
+#, fuzzy
+#| msgid "That rule doesn't exist."
+msgid "This file doesn't exist."
+msgstr "Cette règle n’existe pas."
+
+msgid "A tracked item needs an Inventory account and a Cost of goods sold account. Numo9 will create the accounts shown: confirm to continue."
+msgstr ""
+
+#, fuzzy
+#| msgid "Give the tag a name."
+msgid "Give the item a code."
+msgstr "Donnez un nom à l’étiquette."
+
+#, fuzzy
+#| msgid "Give the tag a name."
+msgid "Give the item a name."
+msgstr "Donnez un nom à l’étiquette."
+
 msgid "Items"
 msgstr "Articles"
 
@@ -5897,6 +5956,10 @@ msgstr "affectation au groupe"
 #| msgid "customer credits"
 msgid "customer prices"
 msgstr "crédits clients"
+
+#, python-format
+msgid "%(item)s has stock movements, so it stays tracked stock: Numo9 needs them to value its stock and cost its sales. Archive it instead, and add a new item of the other type."
+msgstr ""
 
 #, fuzzy
 #| msgid "payment date"
@@ -6014,16 +6077,6 @@ msgstr ""
 msgid "items"
 msgstr "articles"
 
-#, fuzzy
-#| msgid "Give the tag a name."
-msgid "Give the item a code."
-msgstr "Donnez un nom à l’étiquette."
-
-#, fuzzy
-#| msgid "Give the tag a name."
-msgid "Give the item a name."
-msgstr "Donnez un nom à l’étiquette."
-
 msgid "Choose tracked stock, untracked goods or a service."
 msgstr ""
 
@@ -6053,6 +6106,10 @@ msgid "%(account)s can't take cost of goods sold: choose a cost-of-sales account
 msgstr "%(account)s ne peut pas être utilisé sur une ligne d’achat : choisissez un compte de charges ou d’actif."
 
 msgid "Only tracked stock has an inventory account: clear it, or make the item tracked."
+msgstr ""
+
+#, python-format
+msgid "%(other)s already uses the %(field)s %(value)s. Enter another %(field)s, or edit that item."
 msgstr ""
 
 #, fuzzy, python-format
@@ -6237,6 +6294,42 @@ msgstr "fournisseur"
 #| msgid "Stripe customer"
 msgid "customer item prices"
 msgstr "Client Stripe"
+
+msgid "See items, categories, suppliers and price lists"
+msgstr ""
+
+msgid "Add, edit, import and archive items, categories and price lists"
+msgstr ""
+
+msgid "No price set: enter one on the line, or give the item a base price."
+msgstr ""
+
+#, python-format
+msgid ", from %(qty)s"
+msgstr ""
+
+#, fuzzy
+#| msgid "customer credits"
+msgid "Customer price"
+msgstr "crédits clients"
+
+#, fuzzy, python-format
+#| msgid "error code"
+msgid "%(list)s price list"
+msgstr "code d’erreur"
+
+#, fuzzy
+#| msgid "error code"
+msgid " (default)"
+msgstr "code d’erreur"
+
+#, fuzzy
+#| msgid "purchase price"
+msgid "Base price"
+msgstr "prix d’achat"
+
+msgid "Cost of goods sold"
+msgstr ""
 
 msgid "Waiting to try again"
 msgstr "En attente d’un nouvel essai"
@@ -13911,9 +14004,6 @@ msgstr "Solde"
 #| msgid "Statement of activity"
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
-
-#~ msgid "purchase price"
-#~ msgstr "prix d’achat"
 
 #, python-format
 #~ msgid "%(shortfalls)s. A journal can't take a bank or cash account below zero — record the money coming in first, or ask your adviser."
