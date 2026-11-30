@@ -72,6 +72,7 @@ nav:
       - "ADR-0007 — Bank accounts never depend on a feed": adr/0007-bank-accounts-never-depend-on-a-feed.md
       - "ADR-0008 — Two-book model": adr/0008-two-book-model.md
       - "ADR-0009 — Unit conversion precision and rounding": adr/0009-unit-conversion-precision-and-rounding.md
+      - "ADR-0010 — Loan engine": adr/0010-loan-engine.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
