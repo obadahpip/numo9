@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:27-0500\n"
+"POT-Creation-Date: 2026-11-30 09:52-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4659,14 +4659,12 @@ msgstr "Documents"
 msgid "Early-payment discount"
 msgstr "escompte pour paiement anticipé"
 
-#, fuzzy
-#| msgid "That account doesn't exist."
 msgid "That unit doesn't exist."
-msgstr "Ce compte n'existe pas."
+msgstr "Cette unité n’existe pas."
 
 #, python-format
-msgid "%(qty)s %(unit)s isn't a whole number of %(name)s. Check the quantity and unit."
-msgstr ""
+msgid "%(qty)s %(unit)s isn't a whole number of %(name)s. Review the quantity and unit."
+msgstr "%(qty)s %(unit)s n’est pas un nombre entier de %(name)s. Vérifiez la quantité et l’unité."
 
 msgid "No discount"
 msgstr "Aucun escompte"
@@ -4715,23 +4713,17 @@ msgstr "taxe modifiée par rapport à la valeur par défaut"
 msgid "tracking"
 msgstr "Banque"
 
-#, fuzzy
-#| msgid "to unit"
 msgid "unit"
-msgstr "unité cible"
+msgstr "unité"
 
-#, fuzzy
-#| msgid "Quantity"
 msgid "base quantity"
-msgstr "Quantité"
+msgstr "quantité en unité de base"
 
 msgid "base quantity rounding"
-msgstr ""
+msgstr "arrondi de la quantité de base"
 
-#, fuzzy
-#| msgid "group staff assignment"
 msgid "price per base unit"
-msgstr "affectation au groupe"
+msgstr "prix par unité de base"
 
 msgid "occurrence date"
 msgstr "date d’occurrence"
@@ -6134,10 +6126,8 @@ msgstr "Ce code de taxe n'existe pas."
 msgid "This file doesn't exist."
 msgstr "Cette règle n’existe pas."
 
-#, fuzzy
-#| msgid "This item doesn't exist."
 msgid "This unit doesn't exist."
-msgstr "Cet article n’existe pas."
+msgstr "Cette unité n’existe pas."
 
 msgid "A tracked item needs an Inventory account and a Cost of goods sold account. Numo9 will create the accounts shown: confirm to continue."
 msgstr ""
@@ -6231,15 +6221,15 @@ msgstr ""
 
 #, python-format
 msgid "%(item)s has stock movements, so its base unit is locked: changing it would restate past quantities. Add a conversion instead, or archive the item and add a new one."
-msgstr ""
+msgstr "%(item)s a des mouvements de stock : son unité de base est verrouillée, car la changer modifierait les quantités passées. Ajoutez plutôt une conversion, ou archivez l’article et créez-en un nouveau."
 
 #, python-format
 msgid "%(item)s is on %(count)d document lines that hold their quantity in its base unit, so the base unit is locked. Add a conversion instead, or archive the item and add a new one."
-msgstr ""
+msgstr "%(item)s figure sur %(count)d lignes de documents dont la quantité est exprimée dans son unité de base : l’unité de base est verrouillée. Ajoutez plutôt une conversion, ou archivez l’article et créez-en un nouveau."
 
 #, python-format
 msgid "%(name)s can't be deleted: %(items)d items and %(lines)d document lines use it. Choose another unit on those items first; documents keep the unit they were entered in. You can still rename it."
-msgstr ""
+msgstr "Impossible de supprimer %(name)s : %(items)d articles et %(lines)d lignes de documents l’utilisent. Choisissez d’abord une autre unité pour ces articles; les documents gardent l’unité saisie. Vous pouvez toujours la renommer."
 
 #, python-format
 msgid "%(name)s isn't a picture. Choose a PNG, JPEG or HEIC image."
@@ -6420,28 +6410,20 @@ msgstr "archivé"
 msgid "image"
 msgstr ""
 
-#, fuzzy
-#| msgid "base currency"
 msgid "base unit"
-msgstr "devise de base"
+msgstr "unité de base"
 
 msgid "The unit stock is held in, e.g. each."
-msgstr ""
+msgstr "L’unité dans laquelle le stock est tenu, p. ex. unité."
 
-#, fuzzy
-#| msgid "purchase account"
 msgid "purchase unit"
-msgstr "compte d’achats"
+msgstr "unité d’achat"
 
-#, fuzzy
-#| msgid "sales account"
 msgid "sales unit"
-msgstr "compte de ventes"
+msgstr "unité de vente"
 
-#, fuzzy
-#| msgid "Email received"
 msgid "quantity precision"
-msgstr "Courriel reçu"
+msgstr "précision des quantités"
 
 msgid "items"
 msgstr "articles"
@@ -6478,15 +6460,14 @@ msgid "Only tracked stock has an inventory account: clear it, or make the item t
 msgstr ""
 
 msgid "Tracked stock needs a base unit: choose the unit you count it in, e.g. each."
-msgstr ""
+msgstr "Un article stocké suivi exige une unité de base : choisissez l’unité de comptage, p. ex. unité."
 
 msgid "Choose a unit of this organisation."
 msgstr "Choisissez une unité de cette organisation."
 
-#, fuzzy, python-format
-#| msgid "Choose 1 to %(max)d organisations."
+#, python-format
 msgid "Use 0 to %(max)d decimals for quantities."
-msgstr "Choisissez de 1 à %(max)d organisations."
+msgstr "Utilisez de 0 à %(max)d décimales pour les quantités."
 
 #, python-format
 msgid "%(other)s already uses the %(field)s %(value)s. Enter another %(field)s, or edit that item."
@@ -6816,63 +6797,51 @@ msgid "Cost of goods sold"
 msgstr ""
 
 msgid "Type a quantity such as 24, 2 box or 2bx."
-msgstr ""
+msgstr "Tapez une quantité comme 24, 2 box ou 2bx."
 
 msgid "Type a quantity."
-msgstr ""
+msgstr "Tapez une quantité."
 
 #, python-format
 msgid "Use at most %(places)d decimals in a quantity."
-msgstr ""
+msgstr "Utilisez au plus %(places)d décimales dans une quantité."
 
 #, python-format
 msgid "Numo9 doesn't know the unit “%(unit)s”. Pick a unit from the list, or add it under Units."
-msgstr ""
+msgstr "Numo9 ne connaît pas l’unité « %(unit)s ». Choisissez une unité dans la liste, ou ajoutez-la sous Unités."
 
 msgid "Item category"
 msgstr "Catégorie d’articles"
 
 #, python-format
 msgid "Numo9 doesn't know how many %(to)s are in a %(from)s for %(item)s. Add the conversion under the item's Units (for example 1 %(from)s = 12 %(to)s)."
-msgstr ""
+msgstr "Numo9 ne sait pas combien de %(to)s contient un %(from)s pour %(item)s. Ajoutez la conversion sous Unités de l’article (par exemple 1 %(from)s = 12 %(to)s)."
 
 #, python-format
 msgid "Numo9 doesn't know how many %(to)s are in a %(from)s. Add a conversion for all items under Units, or under the item."
-msgstr ""
+msgstr "Numo9 ne sait pas combien de %(to)s contient un %(from)s. Ajoutez une conversion pour tous les articles sous Unités, ou sous l’article."
 
 #, python-format
 msgid "%(path)s loops back with a different factor. Change or remove one of these conversions so every path gives the same answer."
-msgstr ""
+msgstr "%(path)s revient au point de départ avec un autre facteur. Modifiez ou supprimez l’une de ces conversions pour que chaque chemin donne le même résultat."
 
-#, fuzzy
-#| msgid "Choose what the unit measures: count, mass, volume, length or time."
 msgid "Use count, mass, volume, length or time."
-msgstr "Choisissez ce que mesure l’unité : nombre, masse, volume, longueur ou temps."
+msgstr "Utilisez compte, masse, volume, longueur ou temps."
 
-#, fuzzy
-#| msgid "Give the tag a name."
 msgid "Give the unit a code, e.g. plt."
-msgstr "Donnez un nom à l’étiquette."
+msgstr "Donnez un code à l’unité, p. ex. plt."
 
-#, fuzzy
-#| msgid "Choose a contact."
 msgid "Choose a unit."
-msgstr "Choisissez un contact."
+msgstr "Choisissez une unité."
 
-#, fuzzy
-#| msgid "Enter a factor above zero, e.g. 12."
 msgid "Enter a factor above zero."
-msgstr "Entrez un facteur supérieur à zéro, par exemple 12."
+msgstr "Entrez un facteur supérieur à zéro."
 
-#, fuzzy
-#| msgid "Choose the contact to set."
 msgid "Choose the unit to convert from."
-msgstr "Choisissez le contact à attribuer."
+msgstr "Choisissez l’unité de départ."
 
-#, fuzzy
-#| msgid "Choose the contact to set."
 msgid "Choose the unit to convert to."
-msgstr "Choisissez le contact à attribuer."
+msgstr "Choisissez l’unité d’arrivée."
 
 msgid "Waiting to try again"
 msgstr "En attente d’un nouvel essai"
@@ -10780,8 +10749,6 @@ msgstr "Saisir, soumettre et consulter vos propres notes de frais"
 msgid "There's no purchase order with this id in this organisation."
 msgstr "Aucun bon de commande ne porte cet identifiant dans cette organisation."
 
-#, fuzzy
-#| msgid "This item doesn't exist."
 msgid "That item doesn't exist."
 msgstr "Cet article n’existe pas."
 

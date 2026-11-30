@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1070   Remaining: 1717   Progress: 38.39%
+TOTAL ATOMIC TASKS: 2787   Completed: 1071   Remaining: 1716   Progress: 38.43%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1407,7 +1407,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-02-T11 — Unit catalogue screen (in-use badges, add/edit, dimension grouping)
 ✅ H-02-T12 — Item editor "Units" section with conversion table and live tester
 ✅ H-02-T13 — Grid unit picker + inline "2 box" parsing on PO, GRN, bill, invoice, adjustment lines
-❌ H-02-T14 — i18n keys for units (unit names translatable, codes not)
+✅ H-02-T14 — i18n keys for units (unit names translatable, codes not)
 ❌ H-02-T16 — Docs: units guide; ADR note on rounding precision
 
 [FN-01]

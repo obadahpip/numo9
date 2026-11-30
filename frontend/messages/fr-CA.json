@@ -3050,7 +3050,7 @@
       "editUnit": "Edit {code}",
       "factor": "Factor",
       "factorHint": "How many to-units one from-unit holds: 12 for 1 box = 12 each.",
-      "failedPlain": "That didn't work. Check the fields and try again.",
+      "failedPlain": "That didn't work. Review the fields and try again.",
       "filters": "Filter by what the unit measures",
       "from": "From unit",
       "inUse": "In use",

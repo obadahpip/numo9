@@ -143,7 +143,7 @@ export const um = defineMessages({
   },
   failedPlain: {
     id: "inventory.unit.failedPlain",
-    defaultMessage: "That didn't work. Check the fields and try again.",
+    defaultMessage: "That didn't work. Review the fields and try again.",
     description: "Generic refusal",
   },
   none: {

@@ -238,3 +238,25 @@ def test_tenant_sweep_over_the_unit_routes() -> None:
     assert len(unit_routes) >= 5
     problems = [(r.route, r.problems) for r in results if r.problems]
     assert problems == []
+
+
+def test_unit_names_follow_the_language_codes_never_do(ctx: dict[str, Any]) -> None:
+    """H-02-T14: a unit's name is translatable (name_i18n), its code is not."""
+    box = ctx["units"]["box"]
+    with org_context(ctx["org"]):
+        box.name_i18n = {"en-ca": "Box", "fr-ca": "Boîte"}
+        box.save()
+    english = ok(ctx["client"].get(f"{ctx['inv']}/units/{box.public_id}"))
+    owner = ctx["who"]["owner"]
+    owner.locale = "fr-CA"  # the person's language comes first (A-10-T14)
+    owner.save()
+    french = ok(ctx["client"].get(f"{ctx['inv']}/units/{box.public_id}"))
+    assert (english["code"], english["name"]) == ("box", "Box")
+    assert (french["code"], french["name"]) == ("box", "Boîte")
+    # A unit without a French name falls back to English, still with its code.
+    each = ok(ctx["client"].get(f"{ctx['inv']}/units/{ctx['units']['ea'].public_id}"))
+    assert (each["code"], each["name"]) == ("ea", "Each")
+    # Refusals come from the backend catalogue in the person's language.
+    refused = call(ctx["client"], "post", f"{ctx['inv']}/conversions", {})
+    assert refused.status_code == 400
+    assert refused.json()["from_unit"] == ["Choisissez une unité."]

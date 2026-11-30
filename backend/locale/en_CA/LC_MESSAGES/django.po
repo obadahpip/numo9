@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:27-0500\n"
+"POT-Creation-Date: 2026-11-30 09:52-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4462,7 +4462,7 @@ msgid "That unit doesn't exist."
 msgstr ""
 
 #, python-format
-msgid "%(qty)s %(unit)s isn't a whole number of %(name)s. Check the quantity and unit."
+msgid "%(qty)s %(unit)s isn't a whole number of %(name)s. Review the quantity and unit."
 msgstr ""
 
 msgid "No discount"

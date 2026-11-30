@@ -116,7 +116,7 @@ def fractional_base_warning(line: Any) -> str | None:
     base = item.base_unit
     if base.dimension != "count" or Decimal(line.base_qty) == Decimal(line.base_qty).to_integral():
         return None
-    return _("%(qty)s %(unit)s isn't a whole number of %(name)s. Check the quantity and unit.") % {
+    return _("%(qty)s %(unit)s isn't a whole number of %(name)s. Review the quantity and unit.") % {
         "qty": f"{Decimal(line.base_qty).normalize():f}",
         "unit": base.code,
         "name": base.name.lower(),
