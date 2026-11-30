@@ -10,8 +10,10 @@ models (FN-01 ``Loan``, FN-02-T03 schedule versions) call it and store what it r
 - ``blended`` — level (annuity) payment schedule with the final-payment residual (FN-02-T06);
 - ``daily`` — actual/365 interest on daily balances; the line-of-credit schedule (FN-02-T08);
 - ``summary`` — payment, count, totals, payoff date, YTD and remaining interest (FN-02-T09);
+- ``events`` — rate change, extra payment, payment holiday, restructure (FN-02-T10);
 - ``generate`` — the shared loop and the balloon, fixed-principal, interest-only and custom
-  payment variants (FN-02-T07).
+  payment variants (FN-02-T07); ``project`` regenerates a schedule after its kept (posted)
+  lines with the events applied (FN-02-T10).
 """
 
 from numo9.finance.schedule.blended import blended_schedule
@@ -32,12 +34,23 @@ from numo9.finance.schedule.dates import (
     payment_dates,
     roll_forward,
 )
+from numo9.finance.schedule.events import (
+    Event,
+    EventKind,
+    ExtraPayment,
+    PaymentHoliday,
+    RateChange,
+    Restructure,
+)
 from numo9.finance.schedule.generate import (
     blended_payment,
     fixed_principal_schedule,
     generate_schedule,
     interest_only_schedule,
+    natural_from,
     principal_instalment,
+    project,
+    resolve_from,
 )
 from numo9.finance.schedule.rates import (
     DAYS_IN_YEAR,
@@ -51,8 +64,10 @@ from numo9.finance.schedule.rates import (
 from numo9.finance.schedule.summary import ScheduleSummary, fiscal_year_start, summarise
 from numo9.finance.schedule.terms import (
     CENT,
+    LineStatus,
     LoanTerms,
     PaymentType,
+    RateChangeBasis,
     Schedule,
     ScheduleLine,
     interest_for,
@@ -60,6 +75,17 @@ from numo9.finance.schedule.terms import (
 )
 
 __all__ = [
+    "Event",
+    "EventKind",
+    "ExtraPayment",
+    "LineStatus",
+    "PaymentHoliday",
+    "RateChange",
+    "RateChangeBasis",
+    "Restructure",
+    "natural_from",
+    "project",
+    "resolve_from",
     "ScheduleSummary",
     "fiscal_year_start",
     "summarise",

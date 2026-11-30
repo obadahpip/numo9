@@ -4,12 +4,14 @@
 (two recalculations of one loan can't take the same number): the next version number, the
 previous active version switched off, the new version saved active with its reason (audited:
 ``finance.loanscheduleversion.created`` / ``.updated`` for the one switched off) and one
-``LoanScheduleLine`` per engine line, status *scheduled*. The recalculation engine (FN-02-T10)
-builds on this; it copies posted lines itself.
+``LoanScheduleLine`` per engine line, status *scheduled* (*skipped* for a payment holiday). A
+recalculation (FN-02-T10, ``numo9.finance.schedules.commit``) passes the previous version's kept
+rows: they are copied column for column (posted status and journal included).
 """
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from django.db import transaction
@@ -20,10 +22,34 @@ from numo9.tenancy.context import org_context
 from .models import Loan, LoanScheduleLine, LoanScheduleVersion
 from .schedule import Schedule
 
+#: The columns of a kept line copied into the next version unchanged.
+COPIED = (
+    "n",
+    "due",
+    "date",
+    "opening",
+    "payment",
+    "interest",
+    "principal",
+    "closing",
+    "cumulative_interest",
+    "status",
+    "posted_journal_id",
+)
+
 
 def create_version(
-    loan: Loan, schedule: Schedule, reason: str, user: Any | None = None
+    loan: Loan,
+    schedule: Schedule,
+    reason: str,
+    user: Any | None = None,
+    *,
+    kept: Sequence[LoanScheduleLine] = (),
 ) -> LoanScheduleVersion:
+    """The next version of ``loan`` with the lines of ``schedule``; the first ``len(kept)`` lines
+    are copies of the previous version's ``kept`` rows — every column the same, posted status and
+    journal included (ADR-0010 §5) — and the rest come from the engine (status scheduled, or
+    skipped for a payment holiday)."""
     organisation = loan.organisation
     with org_context(organisation), transaction.atomic():
         Loan._base_manager.select_for_update().filter(pk=loan.pk).first()
@@ -41,8 +67,17 @@ def create_version(
             created_by=user,
         )
         version.save()
+        copies = [
+            LoanScheduleLine(
+                organisation=organisation,
+                version=version,
+                **{name: getattr(row, name) for name in COPIED},
+            )
+            for row in kept
+        ]
         LoanScheduleLine._base_manager.bulk_create(
-            [
+            copies
+            + [
                 LoanScheduleLine(
                     organisation=organisation,
                     version=version,
@@ -55,8 +90,9 @@ def create_version(
                     principal=line.principal,
                     closing=line.closing,
                     cumulative_interest=line.cumulative_interest,
+                    status=line.status.value,
                 )
-                for line in schedule.lines
+                for line in schedule.lines[len(kept) :]
             ]
         )
     return version

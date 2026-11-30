@@ -37,6 +37,22 @@ def interest_for(balance: Decimal, rate: Decimal) -> Decimal:
         return round_cent(balance * rate)
 
 
+class LineStatus(StrEnum):
+    """Status of a schedule line (``LoanScheduleLine.status``, FN-02-T03)."""
+
+    SCHEDULED = "scheduled"
+    POSTED = "posted"  # posted by FN-03: immutable, copied unchanged by every recalculation
+    SKIPPED = "skipped"  # a payment holiday: nothing paid, the interest is capitalised
+
+
+class RateChangeBasis(StrEnum):
+    """How a rate change inside a payment period applies (``Loan.rate_change_basis``,
+    ADR-0010 §4); daily-basis loans always split by days."""
+
+    NEXT_PERIOD = "next_period"
+    SPLIT_BY_DAYS = "split_by_days"
+
+
 class PaymentType(StrEnum):
     """How each payment is made up (``Loan.payment_type``, FN-01)."""
 
@@ -80,6 +96,7 @@ class LoanTerms:
     currency: str = "CAD"
     payment_amount: Decimal | None = None
     daily_basis: bool = False
+    rate_change_basis: RateChangeBasis = RateChangeBasis.NEXT_PERIOD
     calendar: BusinessCalendar | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
@@ -90,6 +107,7 @@ class LoanTerms:
         set_(self, "compounding", Compounding(self.compounding))
         set_(self, "payment_frequency", PaymentFrequency(self.payment_frequency))
         set_(self, "payment_type", PaymentType(self.payment_type))
+        set_(self, "rate_change_basis", RateChangeBasis(self.rate_change_basis))
         if self.payment_amount is not None:
             set_(self, "payment_amount", _money(self.payment_amount, "payment"))
         if self.principal <= 0:
@@ -127,19 +145,29 @@ class ScheduleLine:
     principal: Decimal
     closing: Decimal
     cumulative_interest: Decimal
+    extra: Decimal = ZERO  # extra / early repayment paid with this payment (in ``payment``)
+    status: LineStatus = LineStatus.SCHEDULED
 
     @property
     def negative_amortisation(self) -> bool:
-        """The payment didn't cover the interest: the balance grew (ADR-0010 §2, flagged)."""
-        return self.principal < 0 and self.payment < self.interest
+        """The payment didn't cover the interest: the balance grew (ADR-0010 §2, flagged). A
+        skipped payment (payment holiday) capitalises its interest without being flagged."""
+        return (
+            self.status is not LineStatus.SKIPPED
+            and self.principal < 0
+            and self.payment < self.interest
+        )
 
 
 @dataclass(frozen=True)
 class Schedule:
     terms: LoanTerms
     periodic_rate: Decimal
-    payment: Decimal  # the regular payment
+    payment: Decimal  # the regular payment (the first one when events change it)
     lines: tuple[ScheduleLine, ...]
+    #: every regular payment of a level-payment loan, in order (a new one after each
+    #: re-amortisation: rate change, payment holiday, restructure)
+    payments: tuple[Decimal, ...] = ()
 
     @property
     def count(self) -> int:
