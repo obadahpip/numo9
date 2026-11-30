@@ -74,6 +74,11 @@ const labels = defineMessages({
     defaultMessage: "Inventory",
     description: "Top navigation item: items, price lists (H-01)",
   },
+  finance: {
+    id: "shell.nav.finance",
+    defaultMessage: "Finance",
+    description: "Top navigation item: loans (FN-01)",
+  },
   reports: {
     id: "shell.nav.reports",
     defaultMessage: "Reports",
@@ -124,6 +129,8 @@ export const PRIMARY_NAV: readonly PrimaryNavEntry[] = [
     modulePath: "inventory/items",
     section: "inventory",
   },
+  // FN-01: loans (the Finance product: locked, never hidden, without it).
+  { id: "finance", label: labels.finance, modulePath: "finance/loans", section: "finance" },
   { id: "reports", label: labels.reports, modulePath: "reports", section: "reports" },
   { id: "documents", label: labels.documents, modulePath: "documents", section: "documents" },
   { id: "settings", label: labels.settings, modulePath: "settings/general", section: "settings" },

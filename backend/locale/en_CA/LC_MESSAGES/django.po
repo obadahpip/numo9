@@ -5067,6 +5067,9 @@ msgstr ""
 msgid "A rate change is recorded on an active loan. While %(loan)s is a draft, edit its rate directly."
 msgstr ""
 
+msgid "Loans"
+msgstr ""
+
 msgid "Fixed assets isn't set up yet, so a loan can't be linked to an asset. Note the asset under security for now."
 msgstr ""
 
@@ -5462,9 +5465,6 @@ msgid "See loans, their terms, accounts, balances and events"
 msgstr ""
 
 msgid "Add and edit loans, create their accounts, record disbursements, draws, repayments, rate changes and fees, and change their status"
-msgstr ""
-
-msgid "Loans"
 msgstr ""
 
 msgid "Lines of credit"

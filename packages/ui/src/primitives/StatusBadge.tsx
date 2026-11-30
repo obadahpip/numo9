@@ -40,6 +40,10 @@ export const STATUS_TONES = {
   // Product catalogue (U-01-T11); `active` is the subscription one above
   planned: "neutral",
   retired: "neutral",
+  // Loans (FN-01); `draft` and `active` are the ones above
+  paid_off: "info",
+  refinanced: "accent",
+  written_off: "warning",
   // Generic
   archived: "neutral",
   failed: "danger",

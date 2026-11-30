@@ -5324,6 +5324,9 @@ msgstr "Entrez un montant supérieur à zéro."
 msgid "A rate change is recorded on an active loan. While %(loan)s is a draft, edit its rate directly."
 msgstr "Un changement de taux s’enregistre sur un prêt actif. Tant que %(loan)s est un brouillon, modifiez directement son taux."
 
+msgid "Loans"
+msgstr "Prêts"
+
 msgid "Fixed assets isn't set up yet, so a loan can't be linked to an asset. Note the asset under security for now."
 msgstr "Les immobilisations ne sont pas encore configurées : un prêt ne peut donc pas être lié à un bien. Notez le bien sous sûreté pour l’instant."
 
@@ -5722,9 +5725,6 @@ msgstr "Voir les prêts, leurs conditions, comptes, soldes et événements"
 
 msgid "Add and edit loans, create their accounts, record disbursements, draws, repayments, rate changes and fees, and change their status"
 msgstr "Ajouter et modifier des prêts, créer leurs comptes, enregistrer décaissements, prélèvements, remboursements, changements de taux et frais, et changer leur statut"
-
-msgid "Loans"
-msgstr "Prêts"
 
 msgid "Lines of credit"
 msgstr "Marges de crédit"

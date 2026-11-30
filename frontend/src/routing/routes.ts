@@ -80,6 +80,11 @@ const labels = defineMessages({
     defaultMessage: "Units of measure",
     description: "Module name (H-02): the unit catalogue",
   },
+  loans: {
+    id: "routes.loans",
+    defaultMessage: "Loans",
+    description: "Module name (FN-01): the loan register (Finance)",
+  },
   settingsGeneral: {
     id: "routes.settingsGeneral",
     defaultMessage: "Settings: General",
@@ -403,6 +408,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "accounting.items_basic.read",
     label: labels.units,
     aliases: ["units", "uom", "units-of-measure"],
+  },
+  {
+    // FN-01-T13: the loan register (Finance product).
+    path: "finance/loans",
+    feature: "finance.loans.read",
+    label: labels.loans,
+    aliases: ["finance", "loans", "loan", "financing", "finance/loans/list"],
   },
   {
     // K-01: the report home lists every report, gated ones too (named, never hidden), so the

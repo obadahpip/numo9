@@ -16,6 +16,10 @@ class FinanceConfig(AppConfig):
 
     def ready(self) -> None:
         from numo9.tenancy.sweep import SWEEP_FACTORIES
+        from numo9.workspace.saved_views import register_list
+
+        # Saved views of the loans list (FN-01-T13).
+        register_list("finance.loans", _("Loans"))
 
         # Rows the tenant-isolation sweep makes for the loan endpoints (FN-01-T03, T11).
         SWEEP_FACTORIES["finance.Loan"] = _sweep_loan

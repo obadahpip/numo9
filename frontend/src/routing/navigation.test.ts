@@ -12,6 +12,7 @@ describe("primary navigation (A-10-T05)", () => {
       "banking",
       "projects",
       "inventory",
+      "finance",
       "reports",
       "documents",
       "settings",
@@ -72,6 +73,7 @@ describe("primary navigation (A-10-T05)", () => {
       ["banking", "Not in this organisation's package"],
       ["projects", "Not in this organisation's package"],
       ["inventory", "Not in this organisation's package"],
+      ["finance", "Not in this organisation's package"],
       ["documents", "Not in this organisation's package"],
     ]);
   });
