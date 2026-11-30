@@ -36,7 +36,7 @@ def books() -> dict[str, Any]:
 
 def change(books: dict[str, Any], new_type: str) -> Item:
     with org_context(books["org"]):
-        item = Item.objects.get(pk=books["item"].pk)
+        item: Item = Item.objects.get(pk=books["item"].pk)
         item.type = new_type
         item.save()
         return item

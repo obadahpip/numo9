@@ -85,7 +85,8 @@ class ItemImportView(APIView):
             raise ValidationError(
                 {"file": [_("Import at most %(max)d items at a time.") % {"max": MAX_ROWS}]}
             )
-        raw = request.data.get("columns")
+        form: Any = request.data
+        raw = form.get("columns")
         if raw:
             try:
                 columns = json.loads(raw)
@@ -93,7 +94,7 @@ class ItemImportView(APIView):
                 raise ValidationError({"columns": [_("The mapping isn't readable.")]}) from None
         else:
             columns = as_columns(suggest(ITEM_IMPORT.key, sheet.headers))
-        apply = str(request.data.get("apply", "")).lower() in ("1", "true", "yes")
+        apply = str(form.get("apply", "")).lower() in ("1", "true", "yes")
         try:
             report = import_items(
                 sheet, columns, apply=apply, actor=request.user, filename=upload.name or ""

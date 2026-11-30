@@ -46,7 +46,8 @@ def org(db: Any) -> Organisation:
 
 @pytest.fixture
 def chair(org: Organisation) -> Item:
-    return save(org, Item, code="CH-100", name="Oak dining chair", sales_price=Decimal("150"))
+    made: Item = save(org, Item, code="CH-100", name="Oak dining chair", sales_price=Decimal("150"))
+    return made
 
 
 @pytest.fixture

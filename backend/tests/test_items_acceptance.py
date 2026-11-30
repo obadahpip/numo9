@@ -86,11 +86,11 @@ def test_price_list_applies_per_contact() -> None:
         CustomerItemPrice(organisation=org, contact=vip, item=chair, price=Decimal("110")).save()
     url = f"/api/v1/o/{org.public_id}/inventory/prices/resolve"
 
-    def price(who: Any) -> tuple[str, str]:
+    def price_for(who: Any) -> tuple[str, str]:
         body = client.get(url, {"item": str(chair.public_id), "contact": str(who.public_id)}).json()
         return body["price"]["price"], body["price"]["source"]
 
-    assert price(trade)[0] == "120.0000"
-    assert price(walk_in)[0] == "145.0000"
-    assert price(vip)[0] == "110.0000"
-    assert len({price(trade)[1], price(walk_in)[1], price(vip)[1]}) == 3
+    assert price_for(trade)[0] == "120.0000"
+    assert price_for(walk_in)[0] == "145.0000"
+    assert price_for(vip)[0] == "110.0000"
+    assert len({price_for(trade)[1], price_for(walk_in)[1], price_for(vip)[1]}) == 3
