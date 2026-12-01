@@ -38,6 +38,7 @@ def note_for(books: dict[str, Any], qty: str = "2") -> Any:
     )
     with org_context(books["org"]):
         line = made.lines.order_by("position").first()
+        assert line is not None
         line.item = books["chair"]
         line.save()
     return made

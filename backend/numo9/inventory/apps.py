@@ -37,6 +37,8 @@ class InventoryConfig(AppConfig):
         # Rows the tenant-isolation sweep makes for the stock endpoints (H-03-T08, H-04-T13).
         SWEEP_FACTORIES["inventory.Location"] = _sweep_location
         SWEEP_FACTORIES["inventory.StockMovement"] = _sweep_movement
+        SWEEP_FACTORIES["inventory.StockAdjustment"] = _sweep_adjustment
+        SWEEP_FACTORIES["inventory.StockTransfer"] = _sweep_transfer
 
         from numo9.purchases.stock import set_sink
 
@@ -97,6 +99,33 @@ def _sweep_movement(organisation: Any) -> Any:
         date=dt.date(2026, 1, 1),
         type=MovementType.RECEIPT,
         base_qty=Decimal(1),
+    )
+    made.save()
+    return made
+
+
+def _sweep_adjustment(organisation: Any) -> Any:
+    import datetime as dt
+
+    from .models import StockAdjustment
+
+    made = StockAdjustment(
+        organisation=organisation, date=dt.date(2026, 1, 1), location=_sweep_location(organisation)
+    )
+    made.save()
+    return made
+
+
+def _sweep_transfer(organisation: Any) -> Any:
+    import datetime as dt
+
+    from .models import StockTransfer
+
+    made = StockTransfer(
+        organisation=organisation,
+        date=dt.date(2026, 1, 1),
+        from_location=_sweep_location(organisation),
+        to_location=_sweep_location(organisation),
     )
     made.save()
     return made

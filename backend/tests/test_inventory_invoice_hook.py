@@ -85,6 +85,7 @@ def test_sell_four_posts_cogs_and_issues_stock(books: dict[str, Any]) -> None:
     with org_context(books["org"]):
         [issue] = StockMovement.objects.filter(type="issue")
         revision = invoice.current_revision
+        assert revision is not None
     assert (issue.base_qty, issue.unit_cost, issue.total_cost) == (
         Decimal("-4"),
         Decimal("5"),

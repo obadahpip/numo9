@@ -36,7 +36,7 @@ def test_seed_loads_six_reasons_with_default_accounts(org: Organisation) -> None
         "opening",
         "other",
     ]
-    accounts = {r.code: r.account.code for r in reasons}
+    accounts = {r.code: getattr(r.account, "code", None) for r in reasons}
     assert accounts == {
         "count": "5040",
         "damage": "5040",

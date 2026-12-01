@@ -159,7 +159,7 @@ def test_transfer_nets_to_zero_and_posts_no_journal(books: dict[str, Any]) -> No
     post_adjustment(adjustment(books, ("10", "5")), books["owner"])
     made = post_transfer(transfer(books, "6", "1"), books["owner"])
     assert (made.status, made.number) == ("posted", "TRF-0001")
-    assert (on_hand(books), on_hand(books, "store")) == (3, 7)
+    assert (on_hand(books), on_hand(books, "store")) == (D(3), D(7))
     with org_context(books["org"]):
         rows = list(StockMovement.objects.filter(source_id=str(made.public_id)))
     assert sum(m.base_qty for m in rows) == 0
@@ -176,4 +176,4 @@ def test_transfer_checks_the_source_and_the_lock_date(books: dict[str, Any]) -> 
         LockDate(organisation=books["org"], module="gl", level="everyone", date=DAY).save()
     with pytest.raises(LockedPeriod):
         post_transfer(transfer(books, "1"), books["owner"])
-    assert (on_hand(books), on_hand(books, "store")) == (2, 0)
+    assert (on_hand(books), on_hand(books, "store")) == (D(2), D(0))

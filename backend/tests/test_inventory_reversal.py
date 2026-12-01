@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 
 from numo9.inventory.documents import post_adjustment, post_transfer, reverse_document
-from numo9.inventory.models import InventoryError, StockMovement
+from numo9.inventory.models import InventoryError, StockAdjustment, StockMovement
 from numo9.inventory.movements import MovementService
 from numo9.inventory.stock import InsufficientStock
 from numo9.orgsettings.locks import LockedPeriod
@@ -31,6 +31,7 @@ def test_reversed_adjustment_restores_on_hand(books: dict[str, Any]) -> None:
     damage = post_adjustment(adjustment(books, ("-3", None), reason="damage"), books["owner"])
     assert on_hand(books) == 7
     done = reverse_document(damage, books["owner"], reason="Counted again: not damaged")
+    assert isinstance(done, StockAdjustment) and done.reversal_entry is not None
     assert on_hand(books) == 10
     assert (done.status, done.reversal_reason, done.reversed_by) == (
         "reversed",
@@ -67,7 +68,7 @@ def test_reversed_transfer_moves_the_stock_back(books: dict[str, Any]) -> None:
     post_adjustment(adjustment(books, ("10", "5")), books["owner"])
     moved = post_transfer(transfer(books, "6"), books["owner"])
     reverse_document(moved, books["owner"], reason="Sent to the wrong store")
-    assert (on_hand(books), on_hand(books, "store")) == (10, 0)
+    assert (on_hand(books), on_hand(books, "store")) == (D(10), D(0))
 
 
 def test_transfer_reversal_needs_the_stock_at_the_destination(books: dict[str, Any]) -> None:

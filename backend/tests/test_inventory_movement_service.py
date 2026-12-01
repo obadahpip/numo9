@@ -121,7 +121,7 @@ def test_a_transfer_without_contra_posts_no_journal(books: dict[str, Any]) -> No
     )
     assert done.journal_entry is None
     assert [m.total_cost for m in done.movements] == [Decimal("-15.00"), Decimal("15.00")]
-    assert (on_hand(books), on_hand(books, "store")) == (7, 3)
+    assert (on_hand(books), on_hand(books, "store")) == (Decimal(7), Decimal(3))
 
 
 def nothing_written(books: dict[str, Any]) -> None:

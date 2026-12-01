@@ -62,7 +62,7 @@ def test_adjustment_draft_with_lines_and_base_quantities(books: dict[str, Any]) 
         ).save()
         lines = list(adjustment.lines.all())
     assert adjustment.status == StockDocumentStatus.DRAFT and adjustment.number == ""
-    assert [(line.base_qty, line.entered_unit.code) for line in lines] == [
+    assert [(line.base_qty, getattr(line.entered_unit, "code", None)) for line in lines] == [
         (Decimal("-2"), "ea"),
         (Decimal("24"), "box"),
     ]
