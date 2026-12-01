@@ -98,8 +98,8 @@ class Run:
             D(step["amount"]),
             self.owner,
             allocations=[(target, D(step.get("allocate", step["amount"])))],
-            **({"currency": "USD"} if cad else {}),
-            **({"bank_amount": D(step["bank_amount"])} if step.get("bank_amount") else {}),
+            currency="USD" if cad else "",
+            bank_amount=D(step["bank_amount"]) if step.get("bank_amount") else None,
         )
 
     def credit_note(self, step: dict[str, Any]) -> None:
@@ -213,7 +213,7 @@ class Run:
         )
 
     def assert_expect(self, expect: dict[str, Any]) -> None:
-        pairs = {
+        pairs: dict[str, dict[str, Any]] = {
             "ar": {"account__system_role": "ar"},
             "ap": {"account__system_role": "ap"},
             "bank": {"account": self.usd.gl_account},
@@ -224,7 +224,7 @@ class Run:
         if "clearing" in expect:
             account = clearing_account(self.org, "USD").gl_account
             assert self.balance(account=account) == tuple(D(v) for v in expect["clearing"])
-        singles = {
+        singles: dict[str, dict[str, Any]] = {
             "fx": {"account__system_role": "fx_gain_loss"},
             "hst": {"account__system_role": "gst_hst_payable"},
             "sales": {"account": self.books["revenue"]},
