@@ -168,6 +168,16 @@ CLOSED_STATUSES: frozenset[str] = frozenset(
 )
 
 
+class PostingMode(models.TextChoices):
+    """How a loan's scheduled payments post (FN-03-T05): by the daily job on the payment date,
+    when the bank line is matched (the default: the bank decides the date and the amount), or only
+    when someone confirms ("Post now")."""
+
+    AUTO = "auto", _("Automatically on the payment date")
+    BANK_MATCH = "bank_match", _("When the bank line is matched")
+    MANUAL = "manual", _("Only when someone confirms")
+
+
 class OpeningSource(models.TextChoices):
     """How an existing loan's opening balance entered the books (FN-01-T08)."""
 
@@ -354,6 +364,15 @@ class Loan(AuditedModel, OrgOwnedModel):
         related_name="+",
         verbose_name=_("opening entry"),
     )
+    #: Automatic posting (FN-03-T05): how its scheduled payments post (``PostingMode``) — a
+    #: setting, not a term: it may change while the loan is active.
+    posting_mode = models.CharField(
+        _("payments post"),
+        max_length=12,
+        choices=PostingMode.choices,
+        default=PostingMode.BANK_MATCH,
+        db_default=PostingMode.BANK_MATCH,
+    )
 
     class Meta:
         ordering = ("-created_at", "pk")
@@ -410,6 +429,10 @@ class Loan(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(opening_source__in=["", *OpeningSource.values]),
                 name="finance_loan_opening_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(posting_mode__in=PostingMode.values),
+                name="finance_loan_posting_mode_valid",
             ),
             models.CheckConstraint(
                 condition=models.Q(opening_balance__isnull=True) | models.Q(opening_balance__gt=0),

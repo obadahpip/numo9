@@ -20,7 +20,7 @@ from tests.finance_helpers import car_loan
 def active_car_loan(org: Organisation, **fields: Any) -> Loan:
     """The car loan, disbursed (Dr 1010 / Cr its loan account 35,000.00), active, schedule v1."""
     loan = car_loan(org, **fields)
-    disburse(loan)
+    disburse(loan, not_duplicate=True)
     loan.refresh_from_db()
     activate(loan)
     loan.refresh_from_db()

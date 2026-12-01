@@ -637,6 +637,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.ledger.auto_reversals",
         "schedule": crontab(minute=29),
     },
+    # Loan payments (FN-03-T05): hourly — each organisation on its own date; one journal per
+    # schedule line however many workers or restarts.
+    "numo9.finance.post_loan_payments": {
+        "task": "numo9.finance.post_loan_payments",
+        "schedule": crontab(minute=33),
+    },
     # Quote expiry (D-02-T05): hourly — each organisation's local midnight; idempotent.
     "numo9.sales.expire_quotes": {
         "task": "numo9.sales.expire_quotes",
