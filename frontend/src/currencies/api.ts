@@ -166,3 +166,57 @@ export function firstError(errors: FieldErrors, field?: string): string | null {
   }
   return null;
 }
+
+// ---- unrealised exchange revaluation (R-02-T07 / T10) -----------------------------------------
+
+export interface RevaluationRow {
+  kind: "receivable" | "payable" | "bank";
+  account: { id: string; code: string; name: string };
+  contact: { id: string; name: string } | null;
+  currency: string;
+  foreign_balance: string;
+  carried: string;
+  rate: string;
+  revalued: string;
+  adjustment: string;
+}
+
+export interface RevaluationPreview {
+  date: string;
+  reverse_on: string;
+  rows: RevaluationRow[];
+  total: string;
+  /** A revaluation already posted for the date (its id), or null. */
+  posted: string | null;
+}
+
+export interface Revaluation {
+  id: string;
+  date: string;
+  reverse_on: string;
+  total: string;
+  status: "posted" | "reversed";
+  reversed_on: string | null;
+  journal: { id: string; number: string | null; url: string };
+  rows: RevaluationRow[];
+}
+
+export const previewRevaluation = (
+  org: string,
+  date: string,
+): Promise<ApiResult<RevaluationPreview | FieldErrors>> =>
+  apiRequest<RevaluationPreview | FieldErrors>(
+    `${base(org)}/fx-revaluations/preview${query({ date })}`,
+  );
+
+export const postRevaluation = (
+  org: string,
+  date: string,
+): Promise<ApiResult<Revaluation | FieldErrors>> =>
+  apiRequest<Revaluation | FieldErrors>(`${base(org)}/fx-revaluations`, {
+    method: "POST",
+    body: { date },
+  });
+
+export const listRevaluations = (org: string): Promise<ApiResult<{ results: Revaluation[] }>> =>
+  apiRequest<{ results: Revaluation[] }>(`${base(org)}/fx-revaluations`);

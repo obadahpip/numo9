@@ -18,6 +18,7 @@ import {
   type ComboboxOption,
   type IsoDate,
 } from "@numo9/ui";
+import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 
@@ -70,6 +71,17 @@ const m = defineMessages({
     id: "currencies.settings.baseOpen",
     defaultMessage: "You can change it until the first journal is posted.",
     description: "Base currency status before any posting",
+  },
+  revalue: {
+    id: "currencies.settings.revalue",
+    defaultMessage: "Revalue foreign balances",
+    description: "Link to the exchange revaluation wizard (R-02-T10)",
+  },
+  revalueHelp: {
+    id: "currencies.settings.revalueHelp",
+    defaultMessage:
+      "At a period end, post the unrealised exchange gain or loss on open foreign balances.",
+    description: "Text beside the revaluation link",
   },
   documentsHeading: {
     id: "currencies.settings.documentsHeading",
@@ -439,6 +451,16 @@ export function CurrenciesScreen({
           </div>
         ) : null}
       </section>
+
+      <p className="flex max-w-3xl flex-wrap items-center gap-2 text-sm">
+        <Link
+          href={`/o/${org}/settings/currencies/revaluation`}
+          className="font-medium text-fg-link hover:underline"
+        >
+          {fm(m.revalue)}
+        </Link>
+        <span className="text-fg-muted">{fm(m.revalueHelp)}</span>
+      </p>
 
       <section aria-labelledby="currencies-documents" className="flex max-w-3xl flex-col gap-2">
         <h2 id="currencies-documents" className="text-lg font-semibold">
