@@ -217,3 +217,55 @@ def post_transfer(transfer: StockTransfer, user: Any = ACTING) -> StockTransfer:
         )
         _mark_posted(locked, number, person)
         return locked
+
+
+# ---- reversal (H-04-T12) -----------------------------------------------------------------------
+
+
+def reverse_document(
+    document: StockAdjustment | StockTransfer,
+    user: Any = ACTING,
+    *,
+    reason: str,
+    date: Any = None,
+) -> StockAdjustment | StockTransfer:
+    """Reverse a posted adjustment or transfer: its movements are reversed (opposite movements
+    at the same costs) with the reversal of its journal, on ``date`` (the document's date by
+    default) through the GL lock; the document becomes Reversed with who, when and why. A reason
+    is required; a reversed document can't be reversed again. Reversing a transfer needs the
+    stock still at the destination (checked like an issue)."""
+    from .sales_hooks import movements_of
+
+    person = acting_user() if user is ACTING else user
+    model = type(document)
+    organisation = document.organisation
+    source_type = sources.ADJUSTMENT if model is StockAdjustment else sources.TRANSFER
+    with org_context(organisation), transaction.atomic():
+        locked = model._base_manager.select_for_update().get(pk=document.pk)
+        if locked.status != StockDocumentStatus.POSTED:
+            raise _refuse(
+                _("Only a posted document can be reversed: %(document)s is %(status)s.")
+                % {
+                    "document": str(locked),
+                    "status": str(StockDocumentStatus(locked.status).label).lower(),
+                },
+                "inventory.document.not_reversible",
+            )
+        day = date or locked.date
+        done = MovementService.reverse(
+            movements_of(source_type, str(locked.public_id), organisation),
+            date=day,
+            reason=reason,
+            module=LockModule.GL,
+            user=person,
+        )
+        locked.status = StockDocumentStatus.REVERSED
+        locked.reversed_at = timezone.now()
+        locked.reversed_by = person if getattr(person, "is_authenticated", False) else None
+        locked.reversal_reason = " ".join(reason.split())
+        locked.reversal_date = day
+        if isinstance(locked, StockAdjustment):
+            locked.reversal_entry = done.journal_entry
+        locked.version += 1
+        locked.save()
+        return locked
