@@ -225,12 +225,12 @@ test("loan editor: register a car loan (F4 steps 1–4)", async ({ page }) => {
   await expect(page).toHaveURL(new RegExp(`/o/${ORG}/finance/loans/new$`));
   // 2. Type, lender, amount, rate, term, monthly, first payment.
   await page.getByRole("radio", { name: /Vehicle loan/ }).check();
-  await page.getByLabel("Lender").click();
+  await page.getByLabel("Lender", { exact: true }).click();
   await page.getByRole("option", { name: /RBC Royal Bank/ }).click();
   await page.getByLabel("Amount", { exact: true }).fill("35000");
   await page.getByLabel("Annual rate").fill("6.99%");
   await page.getByLabel("Term (months)").fill("60");
-  await page.getByLabel("Payments").selectOption("monthly");
+  await page.getByLabel("Payments", { exact: true }).selectOption("monthly");
   await page.getByLabel("First payment").fill("2026-12-01");
   // 3. Schedule card (the payment, total interest and payoff date come with FN-02's preview).
   await expect(page.getByText("60 payments · Monthly")).toBeVisible();

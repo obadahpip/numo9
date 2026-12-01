@@ -10,6 +10,7 @@ FINANCE_AUDIT_TYPES = (
     "finance.LoanFee",
     "finance.LoanEvent",
     "finance.LoanScheduleVersion",
+    "finance.LoanScheduleEvent",
 )
 
 

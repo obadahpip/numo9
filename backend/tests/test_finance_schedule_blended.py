@@ -6,24 +6,21 @@ from __future__ import annotations
 
 import datetime as dt
 from decimal import Decimal
-from typing import Any
 
 import pytest
-import yaml
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from numo9.finance.schedule import (
     LoanTerms,
     PaymentFrequency,
-    Schedule,
-    WeekendCalendar,
     blended_payment,
     blended_schedule,
     interest_for,
     periodic_rate,
 )
 from tests import loan_reference_calculators as ref
+from tests.loan_schedule_helpers import as_rows, load, terms_of
 
 day = dt.date.fromisoformat
 FULL = [
@@ -36,42 +33,6 @@ FULL = [
 ]
 # Blended fixtures with an event: lines before the event come from the plain generator.
 PREFIX = {"rate_change": 12, "early_repayment": 11}
-
-
-def load(name: str) -> dict[str, Any]:
-    data: dict[str, Any] = yaml.safe_load((ref.FIXTURES / f"{name}.yaml").read_text("utf-8"))
-    return data
-
-
-def terms_of(data: dict[str, Any]) -> LoanTerms:
-    t = data["terms"]
-    return LoanTerms(
-        principal=Decimal(t["principal"]),
-        nominal_rate=Decimal(t["nominal_rate"]),
-        payments=t["payments"],
-        first_payment_date=day(t["first_payment_date"]),
-        compounding=t["compounding"],
-        payment_frequency=t["payment_frequency"],
-        payment_type=t["payment_type"],
-        balloon=Decimal(t["balloon"]),
-        disbursement_date=day(t["disbursement_date"]),
-        business_day_roll=t["business_day_roll"],
-        currency=t["currency"],
-        calendar=WeekendCalendar.with_holidays(day(h) for h in t.get("holidays", [])),
-    )
-
-
-def as_rows(schedule: Schedule) -> list[dict[str, str | int]]:
-    rows: list[dict[str, str | int]] = []
-    for line in schedule.lines:
-        row: dict[str, str | int] = {"n": line.n, "date": line.date.isoformat()}
-        if line.due != line.date:
-            row["due"] = line.due.isoformat()
-        for name in ("opening", "payment", "interest", "principal", "closing"):
-            row[name] = str(getattr(line, name))
-        row["cumulative_interest"] = str(line.cumulative_interest)
-        rows.append(row)
-    return rows
 
 
 def test_car_loan() -> None:
@@ -93,7 +54,7 @@ def test_matches_fixture_line_by_line(name: str) -> None:
     schedule = blended_schedule(terms_of(data))
     expected = data["expected"]
     assert [str(schedule.payment)] == expected["payments"]
-    assert as_rows(schedule) == data["lines"]
+    assert as_rows(schedule.lines) == data["lines"]
     assert schedule.count == expected["count"]
     assert str(schedule.final_payment) == expected["final_payment"]
     assert str(schedule.total_interest) == expected["total_interest"]
@@ -107,7 +68,7 @@ def test_lines_before_an_event_match(name: str, before_event: int) -> None:
     data = load(name)
     schedule = blended_schedule(terms_of(data))
     assert str(schedule.payment) == data["expected"]["payments"][0]
-    assert as_rows(schedule)[:before_event] == data["lines"][:before_event]
+    assert as_rows(schedule.lines)[:before_event] == data["lines"][:before_event]
     assert schedule.lines[-1].closing == 0
 
 
@@ -140,9 +101,7 @@ def test_single_payment_and_tiny_loans() -> None:
         blended_schedule(LoanTerms(Decimal("0.01"), Decimal("0"), 12, dt.date(2027, 1, 31)))
 
 
-def test_balloon_and_other_types_are_not_blended() -> None:
-    with pytest.raises(NotImplementedError, match="FN-02-T07"):
-        blended_schedule(terms_of(load("balloon")))
+def test_other_types_are_not_blended() -> None:
     with pytest.raises(ValueError, match="not a blended loan"):
         blended_schedule(terms_of(load("fixed_principal")))
 

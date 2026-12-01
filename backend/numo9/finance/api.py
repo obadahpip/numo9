@@ -84,6 +84,7 @@ from .onboarding import onboard_existing
 from .permissions import LOANS_MANAGE, LOANS_VIEW
 from .provisioning import LoanAccountProvisioner, as_dicts
 from .revolving import record_draw, record_repayment
+from .schedules import RecalculationRefused
 from .status import StatusRefused
 
 READ = "finance.loans.read"
@@ -1021,6 +1022,7 @@ class LoanEventsView(APIView):
                     )
                     change.full_clean(exclude=["organisation", "loan", "created_by"])
                     change.save()
+                    _recalculate_rate_change(loan, change, request.user)
                 else:
                     fee = LoanFee(
                         organisation=loan.organisation,
@@ -1033,11 +1035,28 @@ class LoanEventsView(APIView):
                     )
                     fee.full_clean(exclude=["organisation", "loan", "created_by"])
                     fee.save()
-        except (DisbursementRefused, StatusRefused) as refused:
+        except (DisbursementRefused, StatusRefused, RecalculationRefused) as refused:
             return conflict(refused)
         except DjangoValidationError as error:
             raise drf_errors(error) from None
         return Response({"results": timeline(_one(public_id))}, status=201)
+
+
+def _recalculate_rate_change(loan: Loan, change: LoanRateChange, user: Any) -> None:
+    """A rate change of an active loan with a periodic schedule makes its next schedule version
+    (FN-02-T10); a revolving line of credit's interest picks the change up by itself."""
+    from .schedule import RateChange
+    from .schedules import NotPeriodic, commit
+
+    try:
+        commit(
+            loan,
+            RateChange(change.effective_date, change.new_rate / Decimal(100)),
+            change.reason,
+            user,
+        )
+    except NotPeriodic:
+        return
 
 
 # ---- documents (FN-01-T12, A-06 attachments) ----------------------------------------------

@@ -769,6 +769,15 @@ class LoanScheduleLine(OrgOwnedModel):
     cumulative_interest = models.DecimalField(
         _("cumulative interest"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES
     )
+    #: The extra / early repayment paid with this payment (part of ``payment``, all principal;
+    #: FN-02-T10 events) — 0 for a regular payment.
+    extra = models.DecimalField(
+        _("extra payment"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        default=ZERO,
+        db_default=ZERO,
+    )
     status = models.CharField(
         _("status"),
         max_length=10,
@@ -860,3 +869,98 @@ class LoanScheduleLine(OrgOwnedModel):
         if self._stored_status() == ScheduleLineStatus.POSTED:
             raise _line_locked_error(self.n)
         return super().delete(*args, **kwargs)
+
+
+# ---- recalculation events (FN-02-T10) -------------------------------------------------------
+
+
+class ScheduleEventKind(models.TextChoices):
+    RATE_CHANGE = "rate_change", _("Rate change")
+    EXTRA_PAYMENT = "extra_payment", _("Extra payment")
+    PAYMENT_HOLIDAY = "payment_holiday", _("Payment holiday")
+    RESTRUCTURE = "restructure", _("Restructure")
+
+
+class LoanScheduleEvent(AuditedModel, OrgOwnedModel):
+    """A recalculation event of a loan's schedule (FN-02-T10, ADR-0010 §4–§5): what changed, from
+    which payment (``from_n``, fixed when recorded so replaying the events later changes exactly
+    the same payments) and the schedule version it created (``version``).
+
+    - rate change: ``new_rate`` (nominal annual %) from ``date``; the matching ``LoanRateChange``
+      of the loan's timeline is ``rate_change``;
+    - extra payment: ``amount`` paid to principal with payment ``from_n`` (``recurring``: with
+      every payment from then on, up to ``until``);
+    - payment holiday: ``payments`` payments skipped from ``from_n``;
+    - restructure: from ``from_n``, any of ``new_rate``, ``payments`` (remaining payments),
+      ``payment_type``, ``payment_amount``.
+
+    The engine (``numo9.finance.schedule``) replays every event of a loan in date order when it
+    regenerates the lines after the kept (dated-before and posted) ones."""
+
+    loan = models.ForeignKey(
+        Loan, on_delete=models.PROTECT, related_name="schedule_events", verbose_name=_("loan")
+    )
+    version = models.ForeignKey(
+        LoanScheduleVersion,
+        on_delete=models.PROTECT,
+        related_name="events",
+        verbose_name=_("schedule version"),
+    )
+    kind = models.CharField(_("kind"), max_length=20, choices=ScheduleEventKind.choices)
+    date = models.DateField(_("date"))
+    from_n = models.PositiveSmallIntegerField(_("from payment"))
+    amount = models.DecimalField(
+        _("amount"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, null=True, blank=True
+    )
+    recurring = models.BooleanField(_("recurring"), default=False)
+    until = models.DateField(_("until"), null=True, blank=True)
+    payments = models.PositiveSmallIntegerField(_("payments"), null=True, blank=True)
+    new_rate = models.DecimalField(
+        _("new annual rate (%)"),
+        max_digits=RATE_DIGITS,
+        decimal_places=RATE_PLACES,
+        null=True,
+        blank=True,
+    )
+    payment_type = models.CharField(
+        _("payment type"), max_length=20, choices=PaymentType.choices, blank=True
+    )
+    payment_amount = models.DecimalField(
+        _("payment"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, null=True, blank=True
+    )
+    rate_change = models.ForeignKey(
+        LoanRateChange,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("rate change"),
+    )
+    reason = models.CharField(_("reason"), max_length=500)
+
+    class Meta:
+        ordering = ("loan", "date", "pk")
+        verbose_name = _("loan schedule event")
+        verbose_name_plural = _("loan schedule events")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(kind__in=ScheduleEventKind.values),
+                name="finance_schedule_event_kind_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(from_n__gte=1), name="finance_schedule_event_from_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__isnull=True) | models.Q(amount__gt=0),
+                name="finance_schedule_event_amount_positive",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(reason=""), name="finance_schedule_event_reason"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("loan", "date"), name="finance_sched_event_loan_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.get_kind_display()} · {self.date.isoformat()} (from payment {self.from_n})"

@@ -1,8 +1,9 @@
-"""Finance routes (FN-01-T11), under /api/v1/: the loan register."""
+"""Finance routes, under /api/v1/: the loan register (FN-01-T11) and its amortisation schedule
+(FN-02-T14)."""
 
 from django.urls import path
 
-from . import api
+from . import api, schedule_api
 
 ORG = "o/<uuid:org>/finance/"
 LOAN = f"{ORG}loans/<uuid:public_id>"
@@ -37,4 +38,26 @@ urlpatterns = [
         api.LoanDocumentDetailView.as_view(),
         name="finance-loan-document",
     ),
+    path(f"{LOAN}/schedule", schedule_api.LoanScheduleView.as_view(), name="finance-loan-schedule"),
+    path(
+        f"{LOAN}/schedule/versions",
+        schedule_api.LoanScheduleVersionsView.as_view(),
+        name="finance-loan-schedule-versions",
+    ),
+    path(
+        f"{LOAN}/schedule/export",
+        schedule_api.LoanScheduleExportView.as_view(),
+        name="finance-loan-schedule-export",
+    ),
+    path(
+        f"{LOAN}/recalculate/preview",
+        schedule_api.LoanRecalculatePreviewView.as_view(),
+        name="finance-loan-recalculate-preview",
+    ),
+    path(
+        f"{LOAN}/recalculate",
+        schedule_api.LoanRecalculateView.as_view(),
+        name="finance-loan-recalculate",
+    ),
+    path(f"{LOAN}/what-if", schedule_api.LoanWhatIfView.as_view(), name="finance-loan-what-if"),
 ]

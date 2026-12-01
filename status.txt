@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1116   Remaining: 1671   Progress: 40.04%
+TOTAL ATOMIC TASKS: 2787   Completed: 1130   Remaining: 1657   Progress: 40.55%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1461,20 +1461,20 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ FN-02-T04 — Periodic-rate converter (nominal j, compounding m, payments p → effective periodic rate) Decimal, 28 digits
 ✅ FN-02-T05 — Payment-date generator (rrule by frequency, month-end handling, semi-monthly, business-day roll setting)
 ✅ FN-02-T06 — Blended (annuity) generator with cent rounding and final-payment residual adjustment
-❌ FN-02-T07 — Fixed-principal, interest-only and balloon generators
-❌ FN-02-T08 — Daily-basis / LOC interest calculator (actual/365 on daily balances from draws/repayments)
-❌ FN-02-T09 — Summary service (payment, count, total interest, total cost, payoff date, YTD interest calendar and fiscal, remaining interest)
-❌ FN-02-T10 — Recalculation engine: rate change, extra payment (lump/recurring), payment holiday, restructure → new version regenerating lines after event date; posted lines copied unchanged
-❌ FN-02-T11 — Cross-check harness comparing engine to numpy-financial for random loans (tolerance 0.005 per line pre-rounding)
-❌ FN-02-T12 — Version diff service (changed lines, totals delta)
-❌ FN-02-T13 — What-if endpoint (stateless projection with extra payment) and TypeScript port of the generator for instant slider preview, parity-tested against the API
-❌ FN-02-T14 — APIs /finance/loans/{id}/schedule, /schedule/versions, /recalculate (preview + commit), /what-if, export PDF/XLSX
-❌ FN-02-T15 — Schedule tab UI (virtualised table, chips, sticky header, export) and summary tiles
-❌ FN-02-T16 — Principal-vs-interest chart with table alternative
-❌ FN-02-T17 — Rate-change, extra-payment, payment-holiday dialogs with before/after diff and confirm
-❌ FN-02-T18 — What-if slider (interest saved, new payoff date)
-❌ FN-02-T19 — Schedule PDF (WeasyPrint, Letter, inch margins, organisation name header)
-❌ FN-02-T20 — i18n keys, docs (how schedules are calculated; conventions)
+✅ FN-02-T07 — Fixed-principal, interest-only and balloon generators
+✅ FN-02-T08 — Daily-basis / LOC interest calculator (actual/365 on daily balances from draws/repayments)
+✅ FN-02-T09 — Summary service (payment, count, total interest, total cost, payoff date, YTD interest calendar and fiscal, remaining interest)
+✅ FN-02-T10 — Recalculation engine: rate change, extra payment (lump/recurring), payment holiday, restructure → new version regenerating lines after event date; posted lines copied unchanged
+✅ FN-02-T11 — Cross-check harness comparing engine to numpy-financial for random loans (tolerance 0.005 per line pre-rounding)
+✅ FN-02-T12 — Version diff service (changed lines, totals delta)
+✅ FN-02-T13 — What-if endpoint (stateless projection with extra payment) and TypeScript port of the generator for instant slider preview, parity-tested against the API
+✅ FN-02-T14 — APIs /finance/loans/{id}/schedule, /schedule/versions, /recalculate (preview + commit), /what-if, export PDF/XLSX
+✅ FN-02-T15 — Schedule tab UI (virtualised table, chips, sticky header, export) and summary tiles
+✅ FN-02-T16 — Principal-vs-interest chart with table alternative
+✅ FN-02-T17 — Rate-change, extra-payment, payment-holiday dialogs with before/after diff and confirm
+✅ FN-02-T18 — What-if slider (interest saved, new payoff date)
+✅ FN-02-T19 — Schedule PDF (WeasyPrint, Letter, inch margins, organisation name header)
+✅ FN-02-T20 — i18n keys, docs (how schedules are calculated; conventions)
 
 [R-02]
 ❌ R-02-T01 — Add currency, rate, foreign amount fields to document and JE lines (CAD remains ledger amount)
