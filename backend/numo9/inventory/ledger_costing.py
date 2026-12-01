@@ -31,6 +31,7 @@ from decimal import Decimal
 from typing import Any
 
 from django.db.models import Sum
+from django.utils.translation import gettext as _
 
 from .cost_engine import (
     AverageState,
@@ -45,6 +46,7 @@ from .cost_engine import (
 from .costing import strategy
 from .costing_settings import Regime, regime_on, regimes
 from .models import CostBasis, MovementType, StockMovement
+from .stock import format_qty
 
 ZERO = Decimal(0)
 TRANSFERS = frozenset({MovementType.TRANSFER_OUT, MovementType.TRANSFER_IN})
@@ -377,20 +379,30 @@ class CostingSession:
                 if fill.correction:
                     self.corrections.append(self._fill_correction(fill, line, day))
         if recorded != expected and line.type != MovementType.REVALUATION:
+            cause = _("its cost under the costing method differs from the recorded cost")
             self.corrections.append(
-                Correction(
-                    ref, line.item, line.location, expected - recorded, day, None, "reversal"
-                )
+                Correction(ref, line.item, line.location, expected - recorded, day, None, cause)
             )
         unit = per_unit(abs(recorded), abs(qty)) if qty else ZERO
         return Costed(unit, recorded, basis, out)
 
     def _fill_correction(self, fill: Any, line: Any, day: dt.date) -> Correction:
+        """A back-ordered issue covered by this receipt (H-05-T10): its cost becomes the
+        receipt's for the quantity filled; the difference posts on the receipt's date (never
+        before the issue)."""
         target = fill.ref
+        cause = _(
+            "back-order of %(qty)s filled by the receipt of %(date)s at %(cost)s instead of %(was)s"
+        ) % {
+            "qty": format_qty(fill.qty),
+            "date": day.isoformat(),
+            "cost": per_unit(fill.actual, fill.qty),
+            "was": per_unit(fill.provisional, fill.qty),
+        }
         for ref, earlier in self.pending:
             if ref is target:
                 return Correction(
-                    ref, earlier.item, earlier.location, fill.correction, day, None, "backorder"
+                    ref, earlier.item, earlier.location, fill.correction, day, None, cause
                 )
         movement = (
             StockMovement._base_manager.select_related("item", "location")
@@ -398,7 +410,7 @@ class CostingSession:
             .first()
         )
         if movement is None:  # an opening back-order of a setting change: nothing to correct
-            return Correction(None, line.item, line.location, ZERO, day, None, "backorder")
+            return Correction(None, line.item, line.location, ZERO, day, None, cause)
         return Correction(
             movement,
             movement.item,
@@ -406,7 +418,7 @@ class CostingSession:
             fill.correction,
             max(day, movement.date),  # never dated before the issue it corrects
             None,
-            "backorder",
+            cause,
         )
 
     def _note_backdated(self, line: Any, regime: Regime, day: dt.date) -> None:
@@ -469,8 +481,6 @@ def post_corrections(
 ) -> list[StockMovement]:
     """Post each correction as a revaluation movement (``adjusts`` = the corrected movement,
     ``cost_basis`` correction) with its journal, grouped by date."""
-    from django.utils.translation import gettext as _
-
     from numo9.ledger.models import JournalType
     from numo9.orgsettings.models import LockModule
 
