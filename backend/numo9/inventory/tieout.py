@@ -12,6 +12,10 @@ inventory account, a movement whose journal was reversed by hand…).
 
 Used by ``manage.py tieout_inventory`` (the release gate, like ``tieout_books``) and by the
 exceptions-engine rule ``INVENTORY_GL_MISMATCH`` (K-09 registry, ``numo9.inventory.rules``).
+
+``stocklevel_tieout(organisation)`` (H-03-T13) checks the other cache: per item × location, the
+cached ``StockLevel.qty_on_hand`` against Σ movement ``base_qty`` — used by
+``manage.py tieout_stocklevels``.
 """
 
 from __future__ import annotations
@@ -90,3 +94,61 @@ def tieout(organisation: Any, as_of: dt.date | None = None) -> list[AccountTieou
 
 def differences(organisation: Any, as_of: dt.date | None = None) -> list[AccountTieout]:
     return [row for row in tieout(organisation, as_of) if row.difference != 0]
+
+
+# --- Stock levels vs movements (H-03-T13) ---------------------------------------------------
+
+
+@dataclass(frozen=True)
+class StockLevelTieout:
+    """One item × location: the cached ``StockLevel.qty_on_hand`` against Σ movement ``base_qty``.
+
+    ``level`` is ``None`` when movements exist but no ``StockLevel`` row does (the cache lost a
+    row); ``movements`` is zero for a level row nothing ever moved into.
+    """
+
+    item_id: int
+    location_id: int
+    level: Decimal | None
+    movements: Decimal
+
+    @property
+    def cached(self) -> Decimal:
+        return self.level if self.level is not None else Decimal(0)
+
+    @property
+    def difference(self) -> Decimal:
+        return self.cached - self.movements
+
+
+def stocklevel_tieout(organisation: Any) -> list[StockLevelTieout]:
+    """Every item × location of ``organisation`` with a stock level or a movement: the cached
+    quantity on hand against the sum of its movements (H-03 rule: on hand = Σ movements). The
+    cache is kept in the movement's transaction under a row lock (H-03-T05), so every difference
+    means the cache was changed outside ``StockLevelService`` (a raw update, a restore…)."""
+    from .models import StockLevel
+
+    with org_context(organisation):
+        sums: dict[tuple[int, int], Decimal] = {
+            (int(r["item_id"]), int(r["location_id"])): Decimal(r["qty"] or 0)
+            for r in StockMovement._base_manager.filter(organisation_id=organisation.pk)
+            .values("item_id", "location_id")
+            .annotate(qty=Sum("base_qty"))
+            .order_by()
+        }
+        levels: dict[tuple[int, int], Decimal] = {
+            (int(item), int(location)): Decimal(qty)
+            for item, location, qty in StockLevel._base_manager.filter(
+                organisation_id=organisation.pk
+            ).values_list("item_id", "location_id", "qty_on_hand")
+        }
+    keys = sorted({*sums, *levels})
+    return [
+        StockLevelTieout(i, loc, levels.get((i, loc)), sums.get((i, loc), ZERO)) for i, loc in keys
+    ]
+
+
+def stocklevel_differences(organisation: Any) -> list[StockLevelTieout]:
+    """The item × location pairs whose cached on hand differs from Σ movements (a missing level
+    row with non-zero movements counts)."""
+    return [row for row in stocklevel_tieout(organisation) if row.difference != 0]

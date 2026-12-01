@@ -138,6 +138,16 @@ jobs:
             exit 1
           fi
 
+      - name: Stock levels = Σ movements on the inventory fixture — release gate (H-03-T13)
+        run: python manage.py tieout_stocklevels --load
+
+      - name: Stock levels — canary, injected drift must fail the gate (H-03-T13)
+        run: |
+          if python manage.py tieout_stocklevels --inject-drift; then
+            echo "::error::tieout_stocklevels passed with injected drift — the gate is broken"
+            exit 1
+          fi
+
       - name: Security settings — check --deploy, 0 warnings (staging, prod; S-03-T01, T04 keys)
         run: |
           for module in staging prod; do
