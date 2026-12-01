@@ -249,6 +249,16 @@ class OrganisationSettings(AuditedModel, OrgOwnedModel):
             "on another bill from the same supplier."
         ),
     )
+    # ---- documents in foreign currency (R-02-T09) -----------------------------------------------
+    documents_show_currency_code = models.BooleanField(
+        _("always show the currency code on documents"),
+        default=False,
+        db_default=False,
+        help_text=_(
+            "Amounts on invoices, credit notes and quotes print with their currency code "
+            "(“CAD 1,000.00”), not only those in another currency (“USD 1,000.00”)."
+        ),
+    )
     # ---- reports (K-02-T09) -----------------------------------------------------------------
     cash_definition = models.JSONField(
         _("cash for the cash flow statement"),

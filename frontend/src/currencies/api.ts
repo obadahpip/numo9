@@ -32,6 +32,8 @@ export interface CurrenciesPayload {
   base_currency: string;
   base_locked: boolean;
   first_posting_date: string | null;
+  /** R-02-T09: documents print every amount with its currency code ("CAD 1,000.00"). */
+  show_currency_code?: boolean;
   results: OrgCurrency[];
   available?: CurrencyOption[];
 }
@@ -95,6 +97,16 @@ export const setCurrencyEnabled = (
   apiRequest<OrgCurrency | FieldErrors>(`${base(org)}/currencies/${encodeURIComponent(code)}`, {
     method: "PATCH",
     body: { is_enabled: isEnabled },
+  });
+
+/** R-02-T09: the document option "always show the currency code". */
+export const setShowCurrencyCode = (
+  org: string,
+  show: boolean,
+): Promise<ApiResult<Omit<CurrenciesPayload, "results"> | FieldErrors>> =>
+  apiRequest<Omit<CurrenciesPayload, "results"> | FieldErrors>(`${base(org)}/currencies`, {
+    method: "PATCH",
+    body: { show_currency_code: show },
   });
 
 export const changeBaseCurrency = (

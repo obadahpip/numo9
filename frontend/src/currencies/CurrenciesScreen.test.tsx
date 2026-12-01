@@ -170,3 +170,20 @@ it("parses rates typed with a comma or a dot", () => {
   expect(parseRate("0")).toBeNull();
   expect(parseRate("abc")).toBeNull();
 });
+
+it("turns on the document option 'always show the currency code' (R-02-T09)", async () => {
+  const user = userEvent.setup();
+  const calls = serve({ override: false, data: payload({ show_currency_code: false }) });
+  const { container } = renderWithIntl(<CurrenciesScreen org={ORG} canManage />);
+  const option = await screen.findByRole("switch", { name: "Always show the currency code" });
+  expect(option).not.toBeChecked();
+  expect(screen.getByText(/Amounts print as “CAD 1,000.00”/)).toBeVisible();
+  await user.click(option);
+  await waitFor(() => expect(option).toBeChecked());
+  expect(calls.find((c) => c.method === "PATCH")).toMatchObject({
+    url: `/api/v1/o/${ORG}/currencies`,
+    body: { show_currency_code: true },
+  });
+  expect(screen.getByText("Documents will show the currency code.")).toBeVisible();
+  await expectNoAxeViolations(container);
+});

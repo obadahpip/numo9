@@ -152,8 +152,21 @@ def _body(document: Any, result: Any) -> dict[str, Any]:
         ],
         "total": result.total,
         "currency": document.currency,
+        # R-02-T09: foreign amounts print with their code; the option prints it on every document
+        **_currency_display(document.organisation),
         "notes": document.notes,
     }
+
+
+def _currency_display(organisation: Any) -> dict[str, Any]:
+    from numo9.currencies.rates import base_currency
+    from numo9.orgsettings.service import get_settings
+
+    with org_context(organisation):
+        return {
+            "base_currency": base_currency(organisation),
+            "show_currency_code": get_settings(organisation).documents_show_currency_code,
+        }
 
 
 def invoice_context(invoice: Invoice) -> dict[str, Any]:
