@@ -25,3 +25,21 @@ def tracked_item(org: Organisation, code: str = "CH-100", **fields: Any) -> Item
         made = Item(organisation=org, code=code, **values)
         made.save()
         return made
+
+
+def box_of(org: Organisation, item: Item, factor: str = "12") -> Any:
+    """The org's "box" unit with 1 box = ``factor`` of the item's base unit (each)."""
+    from decimal import Decimal
+
+    from numo9.items.models import Unit, UnitConversion
+
+    with org_context(org):
+        box = Unit.objects.get(code="box")
+        UnitConversion(
+            organisation=org,
+            item=item,
+            from_unit=box,
+            to_unit=item.base_unit,
+            factor=Decimal(factor),
+        ).save()
+        return box

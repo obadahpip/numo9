@@ -16,6 +16,16 @@ hand is never typed: it is the sum of the item's stock movements there (H-04) an
 by ``numo9.inventory.stock.StockLevelService`` in the movement's transaction, under a row lock.
 Quantities are ``Decimal(QTY_DIGITS, QTY_PLACES)``: six decimals cover an item's quantity
 precision (up to 4 on document lines) after a unit conversion (factors have 6 decimals).
+
+``StockMovement`` (H-04-T02) — one change of stock: an item at a location on a date, of a type
+(receipt, issue, adjustment, transfer out / in, assembly issue / receipt), with a **signed** base
+quantity (+ in, − out), its unit cost and total cost (same sign as the quantity), the source it
+came from (``source_type`` / ``source_id`` / ``source_line_id``: a goods receipt, a bill, an
+invoice revision, a credit note, an adjustment, a transfer…), the journal it posted
+(``journal_entry``; none for a transfer between locations of one inventory account), the movement
+it reverses (``reversal_of``: one reversal per movement) and nullable batch / serial references
+(H-06). Movements are **append-only**: a ``django-pgtrigger`` trigger refuses every UPDATE and
+DELETE at the database, so a correction is always a new, opposite movement.
 """
 
 from __future__ import annotations
@@ -23,6 +33,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, ClassVar
 
+import pgtrigger
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models.functions import Lower
@@ -551,3 +563,562 @@ class StockLevel(OrgOwnedModel):
         if kwargs.get("update_fields") is None:
             self.clean()
         super().save(*args, **kwargs)
+
+
+# ---- stock movements (H-04) -----------------------------------------------------------------
+
+#: Unit costs: Decimal(18, 6) per base unit (a per-base price has 6 decimals, H-02-T08).
+COST_DIGITS = 18
+COST_PLACES = 6
+
+
+class MovementType(models.TextChoices):
+    """What a movement is (H-04). The sign of the quantity says in or out; a reversal has the
+    type of the movement it reverses and the opposite sign."""
+
+    RECEIPT = "receipt", _("Receipt")
+    ISSUE = "issue", _("Issue")
+    ADJUSTMENT = "adjustment", _("Adjustment")
+    TRANSFER_OUT = "transfer_out", _("Transfer out")
+    TRANSFER_IN = "transfer_in", _("Transfer in")
+    ASSEMBLY_ISSUE = "assembly_issue", _("Assembly component issue")
+    ASSEMBLY_RECEIPT = "assembly_receipt", _("Assembly finished receipt")
+
+
+class StockMovement(OrgOwnedModel):
+    """One change of stock (H-04-T02); see the module docstring. Created only by
+    ``numo9.inventory.movements.MovementService``; never updated or deleted (database trigger).
+    """
+
+    item = models.ForeignKey(
+        "items.Item",
+        on_delete=models.PROTECT,
+        related_name="stock_movements",
+        verbose_name=_("item"),
+    )
+    location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="movements", verbose_name=_("location")
+    )
+    date = models.DateField(_("date"))
+    type = models.CharField(_("type"), max_length=20, choices=MovementType.choices)
+    base_qty = models.DecimalField(
+        _("quantity (base unit)"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    unit_cost = models.DecimalField(
+        _("unit cost"),
+        max_digits=COST_DIGITS,
+        decimal_places=COST_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    total_cost = models.DecimalField(
+        _("total cost"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    #: The document the movement came from: ``purchases.goods_receipt``, ``purchases.bill``,
+    #: ``sales.invoice_revision``, ``sales.credit_note``, ``inventory.adjustment``,
+    #: ``inventory.transfer``… with its public id, and the document line when there is one.
+    source_type = models.CharField(_("source document type"), max_length=60, blank=True)
+    source_id = models.CharField(_("source document"), max_length=64, blank=True)
+    source_line_id = models.CharField(_("source line"), max_length=64, blank=True)
+    journal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="stock_movements",
+        verbose_name=_("journal"),
+    )
+    reversal_of = models.OneToOneField(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="reversed_by",
+        verbose_name=_("reverses"),
+    )
+    #: Batch and serial references (H-06 tracks batches and serial numbers).
+    batch_ref = models.CharField(  # noqa: DJ001 — NULL: no batch, distinct from ""
+        _("batch"), max_length=64, null=True, blank=True
+    )
+    serial_ref = models.CharField(  # noqa: DJ001 — NULL: no serial number
+        _("serial number"), max_length=64, null=True, blank=True
+    )
+    description = models.CharField(_("description"), max_length=300, blank=True)
+
+    class Meta:
+        ordering = ("date", "id")
+        verbose_name = _("stock movement")
+        verbose_name_plural = _("stock movements")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=~models.Q(base_qty=0), name="inventory_movement_qty_not_zero"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(unit_cost__gte=0), name="inventory_movement_cost_not_negative"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(base_qty__gt=0, total_cost__gte=0)
+                | models.Q(base_qty__lt=0, total_cost__lte=0),
+                name="inventory_movement_total_sign",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(type__in=MovementType.values),
+                name="inventory_movement_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(reversal_of=models.F("pk")),
+                name="inventory_movement_not_own_reversal",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # On hand as at a date = Σ base_qty up to the date (H-03-T06): an index-only scan.
+            models.Index(
+                fields=("organisation", "item", "location", "date"),
+                include=("base_qty",),
+                name="inventory_movement_asof_idx",
+            ),
+            # Drill from a document to its movements (H-04-T16).
+            models.Index(
+                fields=("organisation", "source_type", "source_id"),
+                name="inventory_movement_source_idx",
+            ),
+        ]
+        triggers: ClassVar[list[Any]] = [
+            # Append-only (H-04-T02): corrections are reversals, never edits or deletes.
+            pgtrigger.Protect(
+                name="append_only",
+                operation=pgtrigger.Update | pgtrigger.Delete,
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.get_type_display()} {self.base_qty} × {self.item_id} @ {self.location_id}"
+
+    @property
+    def is_reversal(self) -> bool:
+        return self.reversal_of_id is not None
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self._state.adding:
+            raise InventoryError(
+                _("A stock movement can't be changed: reverse it instead."),
+                code="inventory.movement.append_only",
+            )
+        super().save(*args, **kwargs)
+
+
+# ---- stock documents (H-04-T03) ---------------------------------------------------------------
+
+
+class StockDocumentStatus(models.TextChoices):
+    """A stock adjustment or transfer: a draft until posted (movements and journal), then
+    posted; a posted document is corrected by reversing it (H-04-T12), never edited."""
+
+    DRAFT = "draft", _("Draft")
+    POSTED = "posted", _("Posted")
+    REVERSED = "reversed", _("Reversed")
+
+
+class StockDocument(AuditedModel, OrgOwnedModel):
+    """What adjustments and transfers share: number (given when posted: ``ADJ-0001`` /
+    ``TRF-0001``), date, reference, notes, status, who posted and reversed it and when, why it was
+    reversed, and ``version`` (bumped on every saved change: the editors' optimistic check)."""
+
+    number = models.CharField(_("number"), max_length=20, blank=True, default="")
+    date = models.DateField(_("date"))
+    reference = models.CharField(_("reference"), max_length=100, blank=True)
+    notes = models.TextField(_("notes"), blank=True)
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=StockDocumentStatus.choices,
+        default=StockDocumentStatus.DRAFT,
+    )
+    posted_at = models.DateTimeField(_("posted"), null=True, blank=True)
+    posted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("posted by"),
+    )
+    reversed_at = models.DateTimeField(_("reversed"), null=True, blank=True)
+    reversed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reversed by"),
+    )
+    reversal_reason = models.TextField(_("reason for the reversal"), blank=True)
+    reversal_date = models.DateField(_("reversal date"), null=True, blank=True)
+    version = models.PositiveIntegerField(_("version"), default=1)
+
+    class Meta:
+        abstract = True
+
+    def __str__(self) -> str:
+        return self.number or str(_("Draft"))
+
+    def audit_label(self) -> str:
+        return str(self)
+
+    def audit_action(self, verb: str) -> str:
+        """Posting and reversing read as their own actions in the audit log (H-04-T19):
+        ``inventory.stockadjustment.posted`` / ``.reversed``."""
+        return super().audit_action(getattr(self, "_audit_verb", None) or verb)
+
+    def _audit_write(
+        self, adding: bool, before: dict[str, Any] | None, after: dict[str, Any]
+    ) -> None:
+        verb = None
+        if not adding and before is not None and before.get("status") != after.get("status"):
+            verbs: dict[Any, str] = {
+                StockDocumentStatus.POSTED: "posted",
+                StockDocumentStatus.REVERSED: "reversed",
+            }
+            verb = verbs.get(after.get("status"))
+        self._audit_verb = verb
+        try:
+            super()._audit_write(adding, before, after)
+        finally:
+            self._audit_verb = None
+
+    @property
+    def is_draft(self) -> bool:
+        return self.status == StockDocumentStatus.DRAFT
+
+    @classmethod
+    def document_constraints(cls, prefix: str) -> list[models.BaseConstraint]:
+        return [
+            models.UniqueConstraint(
+                "organisation",
+                "number",
+                condition=~models.Q(number=""),
+                name=f"{prefix}_number_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=StockDocumentStatus.values),
+                name=f"{prefix}_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status=StockDocumentStatus.DRAFT)
+                | (~models.Q(number="") & models.Q(posted_at__isnull=False)),
+                name=f"{prefix}_posted_numbered",
+            ),
+        ]
+
+
+class StockDocumentLine(OrgOwnedModel):
+    """A line: the item, the quantity as typed in a unit of the item (``entered_unit``, else its
+    base unit) and the quantity in the base unit (``base_qty``, computed on save by the item's
+    unit conversions, H-02)."""
+
+    position = models.PositiveIntegerField(_("position"), default=0)
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="+", verbose_name=_("item")
+    )
+    entered_unit = models.ForeignKey(
+        "items.Unit",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("unit"),
+    )
+    quantity = models.DecimalField(_("quantity"), max_digits=18, decimal_places=4)
+    base_qty = models.DecimalField(
+        _("base quantity"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES, null=True, blank=True
+    )
+    description = models.CharField(_("description"), max_length=300, blank=True)
+
+    class Meta:
+        abstract = True
+        ordering = ("position", "id")
+
+    def compute_base(self) -> None:
+        """``base_qty`` from the quantity and unit (H-02 converter); refused without a path."""
+        from numo9.items.units import UnitConverter, UnitError, base_quantity
+
+        item = self.item
+        base = item.base_unit if item.base_unit_id is not None else None
+        if base is None:
+            self.base_qty = Decimal(self.quantity)
+            return
+        if self.entered_unit_id is None:
+            self.entered_unit = base
+        try:
+            conversion = UnitConverter(self.organisation_id, item).convert(self.entered_unit, base)
+        except UnitError as error:
+            raise InventoryError.on("entered_unit", error.message, error.code) from error
+        self.base_qty, _residual = base_quantity(
+            self.quantity, conversion.ratio, int(item.quantity_precision)
+        )
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.compute_base()
+        super().save(*args, **kwargs)
+
+
+class ReasonCode(models.TextChoices):
+    """The seeded adjustment reasons (H-04-T04); organisations may add their own codes."""
+
+    COUNT = "count", _("Stock count")
+    DAMAGE = "damage", _("Damage")
+    EXPIRY = "expiry", _("Expiry")
+    WRITE_DOWN = "write_down", _("Write-down")
+    OPENING = "opening", _("Opening stock")
+    OTHER = "other", _("Other")
+
+
+class AdjustmentReason(AuditedModel, OrgOwnedModel):
+    """Why stock is adjusted (H-04-T04): a code, a name and the account the adjustment posts
+    against (Dr/Cr Inventory vs this account). Every organisation gets the six system reasons
+    (``numo9.inventory.reasons.ensure_reasons``): count, damage, expiry and write-down and other
+    post to *Inventory adjustments* (5040, else cost of goods sold); opening stock posts to the
+    *Conversion balances suspense* account of the opening balances (C-05). A reason without an
+    account takes that default when an adjustment is posted."""
+
+    code = models.CharField(_("code"), max_length=32)
+    name = models.CharField(_("name"), max_length=80)
+    account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("account"),
+    )
+    is_system = models.BooleanField(_("system reason"), default=False)
+    is_active = models.BooleanField(_("active"), default=True)
+    position = models.PositiveSmallIntegerField(_("position"), default=0)
+
+    class Meta:
+        ordering = ("position", "code")
+        verbose_name = _("adjustment reason")
+        verbose_name_plural = _("adjustment reasons")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                "code",
+                condition=models.Q(deleted_at__isnull=True),
+                name="inventory_reason_code_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(code__regex=r"^[a-z][a-z0-9_]{0,31}$"),
+                name="inventory_reason_code_format",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.label
+
+    def audit_label(self) -> str:
+        return self.label
+
+    @property
+    def label(self) -> str:
+        """The system reasons' names in the person's language; others as entered."""
+        if self.is_system and self.code in ReasonCode.values:
+            return str(ReasonCode(self.code).label)
+        return self.name
+
+
+class StockAdjustment(StockDocument):
+    """A stock adjustment (H-04-T03): + / − quantities of items at one location for a reason
+    (H-04-T04: count, damage, expiry, write-down, opening, other), posted against the reason's
+    account. Its journal is ``journal_entry``; its reversal's is ``reversal_entry``."""
+
+    location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="+", verbose_name=_("location")
+    )
+    #: Required to post (H-04-T04); a draft may be saved without it.
+    reason = models.ForeignKey(
+        AdjustmentReason,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reason"),
+    )
+    journal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+    reversal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reversal journal"),
+    )
+
+    class Meta:
+        ordering = ("-date", "-id")
+        verbose_name = _("stock adjustment")
+        verbose_name_plural = _("stock adjustments")
+        constraints: ClassVar[list[models.BaseConstraint]] = StockDocument.document_constraints(
+            "inventory_adjustment"
+        )
+
+
+class StockAdjustmentLine(StockDocumentLine):
+    """A line of an adjustment: a signed quantity (+ found / received, − lost / written off)
+    and, for a positive line, an optional unit cost per base unit (else costing decides)."""
+
+    adjustment = models.ForeignKey(
+        StockAdjustment,
+        on_delete=models.CASCADE,
+        related_name="lines",
+        verbose_name=_("adjustment"),
+    )
+    unit_cost = models.DecimalField(
+        _("unit cost"),
+        max_digits=COST_DIGITS,
+        decimal_places=COST_PLACES,
+        null=True,
+        blank=True,
+    )
+
+    class Meta(StockDocumentLine.Meta):
+        verbose_name = _("stock adjustment line")
+        verbose_name_plural = _("stock adjustment lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(unit_cost__isnull=True) | models.Q(unit_cost__gte=0),
+                name="inventory_adjustmentline_cost_not_negative",
+            ),
+        ]
+
+
+class StockTransfer(StockDocument):
+    """A transfer of stock between two locations (H-04-T03): each line becomes a paired
+    transfer-out / transfer-in movement (H-04-T11). The two locations differ (database check)."""
+
+    from_location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="+", verbose_name=_("from")
+    )
+    to_location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="+", verbose_name=_("to")
+    )
+
+    class Meta:
+        ordering = ("-date", "-id")
+        verbose_name = _("stock transfer")
+        verbose_name_plural = _("stock transfers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            *StockDocument.document_constraints("inventory_transfer"),
+            models.CheckConstraint(
+                condition=~models.Q(from_location=models.F("to_location")),
+                name="inventory_transfer_locations_differ",
+            ),
+        ]
+
+
+class StockTransferLine(StockDocumentLine):
+    transfer = models.ForeignKey(
+        StockTransfer, on_delete=models.CASCADE, related_name="lines", verbose_name=_("transfer")
+    )
+
+    class Meta(StockDocumentLine.Meta):
+        verbose_name = _("stock transfer line")
+        verbose_name_plural = _("stock transfer lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(quantity__gt=0), name="inventory_transferline_quantity_positive"
+            ),
+        ]
+
+
+class GrniClearing(OrgOwnedModel):
+    """One clearing of Goods received not invoiced for a purchase order line (H-04-T06): the
+    value of received-and-billed stock moved from GRNI to the account the supplier's bill
+    debited (``account``) — Dr GRNI / Cr that account — by the ``journal_entry`` it posted, or
+    the opposite (a negative ``amount``) when a bill is voided or a receipt reversed. The
+    cleared value of a line is the sum of its rows; ``numo9.inventory.hooks.settle_grni`` keeps
+    it equal to the value received that has been billed. Append-only."""
+
+    po_line = models.ForeignKey(
+        "purchases.PurchaseOrderLine",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("PO line"),
+    )
+    bill_line = models.ForeignKey(
+        "purchases.BillLine",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("bill line"),
+    )
+    account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("account cleared to"),
+    )
+    date = models.DateField(_("date"))
+    qty = models.DecimalField(
+        _("quantity cleared"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    amount = models.DecimalField(_("amount cleared"), max_digits=18, decimal_places=2)
+    journal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+
+    class Meta:
+        ordering = ("date", "id")
+        verbose_name = _("GRNI clearing")
+        verbose_name_plural = _("GRNI clearings")
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "po_line"), name="inventory_grni_line_idx"),
+        ]
+        triggers: ClassVar[list[Any]] = [
+            pgtrigger.Protect(name="append_only", operation=pgtrigger.Update | pgtrigger.Delete),
+        ]
+
+    def __str__(self) -> str:
+        return f"GRNI {self.amount} @ {self.po_line_id}"
+
+
+class CreditNoteReturn(OrgOwnedModel):
+    """A credit-note line whose goods come back into stock (H-04-T10): the line (one return per
+    line) and the location they go back to. Lines without one credit money only. When the credit
+    note is approved the return is a negative issue (``numo9.inventory.sales_hooks``)."""
+
+    line = models.OneToOneField(
+        "sales.CreditNoteLine",
+        on_delete=models.CASCADE,
+        related_name="stock_return",
+        verbose_name=_("credit note line"),
+    )
+    location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="+", verbose_name=_("location")
+    )
+
+    class Meta:
+        verbose_name = _("credit note return")
+        verbose_name_plural = _("credit note returns")
+
+    def __str__(self) -> str:
+        return f"{self.line_id} → {self.location_id}"

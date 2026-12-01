@@ -7,6 +7,12 @@ from django.utils.translation import gettext_lazy as _
 INVENTORY_PRODUCT = "inventory"
 #: The record types of the stock locations' audit history (H-03-T14).
 LOCATION_AUDIT_TYPES = ("inventory.Location",)
+#: The record types of the stock documents' audit history (H-04-T19).
+STOCK_AUDIT_TYPES = (
+    "inventory.StockAdjustment",
+    "inventory.StockTransfer",
+    "inventory.AdjustmentReason",
+)
 
 
 class InventoryConfig(AppConfig):
@@ -24,14 +30,117 @@ class InventoryConfig(AppConfig):
         # The first time an organisation is entitled to Inventory it gets the "Main" default
         # location (H-03-T02).
         on_activation(INVENTORY_PRODUCT, _seed_default_location)
+        # … and the six system adjustment reasons with their accounts (H-04-T04).
+        on_activation(INVENTORY_PRODUCT, _seed_reasons)
 
         from numo9.audit.query import register_scope
 
         # The locations' history in the audit viewer: ``?scope=locations`` (H-03-T14).
         register_scope("locations", LOCATION_AUDIT_TYPES)
+        # Adjustments, transfers and reasons: ``?scope=stock`` (H-04-T19).
+        register_scope("stock", STOCK_AUDIT_TYPES)
+
+        from .search import register as register_search
+
+        # Adjustments and transfers in the global search (H-04-T19).
+        register_search()
+
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        # Rows the tenant-isolation sweep makes for the stock endpoints (H-03-T08, H-04-T13).
+        SWEEP_FACTORIES["inventory.Location"] = _sweep_location
+        SWEEP_FACTORIES["inventory.StockMovement"] = _sweep_movement
+        SWEEP_FACTORIES["inventory.StockAdjustment"] = _sweep_adjustment
+        SWEEP_FACTORIES["inventory.StockTransfer"] = _sweep_transfer
+
+        from numo9.purchases.stock import set_sink
+
+        from .hooks import InventorySink
+
+        # Goods receipts of tracked items move stock and post Dr Inventory / Cr GRNI (H-04-T06).
+        set_sink(InventorySink())
+
+        # The exceptions-engine rule INVENTORY_GL_MISMATCH (H-04-T17, K-09 registry).
+        from . import rules  # noqa: F401
+        from .asof import MovementLedgerProvider
+        from .stock import set_as_of_provider
+
+        # The back-dated stock check reads the movement history (H-03-T06).
+        set_as_of_provider(MovementLedgerProvider())
+
+
+def _seed_reasons(organisation: Any) -> None:
+    from .reasons import ensure_reasons
+
+    ensure_reasons(organisation)
 
 
 def _seed_default_location(organisation: Any) -> None:
     from .locations import seed_default_location
 
     seed_default_location(organisation)
+
+
+def _sweep_location(organisation: Any) -> Any:
+    import uuid
+
+    from .models import Location
+
+    made = Location(organisation=organisation, code=f"SW-{uuid.uuid4().hex[:8]}", name="Sweep")
+    made.save()
+    return made
+
+
+def _sweep_movement(organisation: Any) -> Any:
+    import datetime as dt
+    import uuid
+    from decimal import Decimal
+
+    from numo9.items.models import Item, ItemType
+
+    from .models import MovementType, StockMovement
+
+    item = Item(
+        organisation=organisation,
+        code=f"SW-{uuid.uuid4().hex[:8]}",
+        name="Sweep item",
+        type=ItemType.TRACKED,
+    )
+    item.save()
+    made = StockMovement(
+        organisation=organisation,
+        item=item,
+        location=_sweep_location(organisation),
+        date=dt.date(2026, 1, 1),
+        type=MovementType.RECEIPT,
+        base_qty=Decimal(1),
+    )
+    made.save()
+    return made
+
+
+def _sweep_adjustment(organisation: Any) -> Any:
+    import datetime as dt
+
+    from .models import StockAdjustment
+
+    made = StockAdjustment(
+        organisation=organisation, date=dt.date(2026, 1, 1), location=_sweep_location(organisation)
+    )
+    made.save()
+    return made
+
+
+def _sweep_transfer(organisation: Any) -> Any:
+    import datetime as dt
+
+    from .models import StockTransfer
+
+    made = StockTransfer(
+        organisation=organisation,
+        date=dt.date(2026, 1, 1),
+        from_location=_sweep_location(organisation),
+        to_location=_sweep_location(organisation),
+    )
+    made.save()
+    return made

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Stock movements — drill links">
+<title>Numo9 wireframe — Stock movements — drill links</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Movements › Drill</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Movement ↔ journal ↔ document</text>
+<rect x="24" y="160" width="432" height="200" rx="10" fill="#F9FAFB" stroke="#111111" stroke-width="1"/>
+<text x="44" y="194" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Invoice INV-0412-1</text>
+<text x="44" y="230" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Revision 1 of INV-0412 (current)</text>
+<text x="44" y="260" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TB-200 Maple table × 8</text>
+<text x="44" y="290" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Stock: 8 issued from Main Warehouse</text>
+<text x="44" y="320" font-size="13" fill="#175CD3" font-weight="600" text-anchor="start">→ Movements (2)  → Journal J-1031</text>
+<rect x="504" y="160" width="432" height="200" rx="10" fill="#F9FAFB" stroke="#111111" stroke-width="1"/>
+<text x="524" y="194" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Movement (issue)</text>
+<text x="524" y="230" font-size="13" fill="#111111" font-weight="400" text-anchor="start">25 Nov 2026 · Main Warehouse</text>
+<text x="524" y="260" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TB-200 Maple table −8 ea</text>
+<text x="524" y="290" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Unit cost 310.00 · Value −2,480.00</text>
+<text x="524" y="320" font-size="13" fill="#175CD3" font-weight="600" text-anchor="start">Source → INV-0412-1   Journal → J-1031</text>
+<rect x="984" y="160" width="432" height="200" rx="10" fill="#F9FAFB" stroke="#111111" stroke-width="1"/>
+<text x="1004" y="194" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Journal J-1031</text>
+<text x="1004" y="230" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Sales · 25 Nov 2026 · Posted</text>
+<text x="1004" y="260" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Dr 5000 Cost of goods sold 2,480.00</text>
+<text x="1004" y="290" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Cr 1200 Inventory 2,480.00</text>
+<text x="1004" y="320" font-size="13" fill="#175CD3" font-weight="600" text-anchor="start">Source → Movement · INV-0412-1</text>
+<line x1="460" y1="260" x2="500" y2="260" stroke="#111111" stroke-width="2"/>
+<text x="480" y="250" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">⇄</text>
+<line x1="940" y1="260" x2="980" y2="260" stroke="#111111" stroke-width="2"/>
+<text x="960" y="250" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">⇄</text>
+<circle cx="20" cy="156" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="160" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<circle cx="500" cy="156" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="500" y="160" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="980" cy="156" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="980" y="160" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="392" width="1392" height="196" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="424" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Revision timeline of INV-0412 (D-03b) — stock follows the current revision</text>
+<rect x="48" y="440" width="1344" height="34" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="462" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Revision</text>
+<text x="376" y="462" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Qty</text>
+<text x="400" y="462" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Movement</text>
+<text x="780" y="462" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">COGS journal</text>
+<text x="1180" y="462" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Status</text>
+<text x="60" y="497" font-size="13" fill="#111111" font-weight="400" text-anchor="start">INV-0412 (rev 0)</text>
+<text x="376" y="497" font-size="13" fill="#111111" font-weight="400" text-anchor="end">10</text>
+<text x="400" y="497" font-size="13" fill="#111111" font-weight="400" text-anchor="start">−10 issue, then +10 reversal ↺</text>
+<text x="780" y="497" font-size="13" fill="#111111" font-weight="400" text-anchor="start">J-1012, reversed by J-1030</text>
+<text x="1180" y="497" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Superseded</text>
+<line x1="48" y1="510" x2="1392" y2="510" stroke="#EAECF0" stroke-width="1"/>
+<text x="60" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">INV-0412-1 (rev 1)</text>
+<text x="376" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="end">8</text>
+<text x="400" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">−8 issue</text>
+<text x="780" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">J-1031</text>
+<text x="1180" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Current</text>
+<line x1="48" y1="546" x2="1392" y2="546" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="20" cy="400" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="404" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="620" width="1392" height="186" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="652" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Drill rules</text>
+<text x="48" y="682" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Every movement links to its source document and to the journal it posted (transfers: no journal, the link says so).</text>
+<text x="48" y="710" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• The journal viewer shows “Stock movements” for a journal posted by inventory and opens them; the document shows its movements tab.</text>
+<text x="48" y="738" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• A revision reverses the superseded revision's movements and journal and issues the current one's in the same transaction.</text>
+<text x="48" y="766" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• A reversed movement links to its reversal and back; neither can be edited or deleted (append-only, database trigger).</text>
+<text x="48" y="794" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Links respect permissions: a person without the journal permission sees the journal number without the link.</text>
+<circle cx="16" cy="636" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="640" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+</svg>

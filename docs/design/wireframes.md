@@ -1480,3 +1480,85 @@ Rules fixed here (binding for FN-02-T15 … T18):
 | 3 | Results | Interest saved, new payoff date, new monthly outflow — computed in the browser (< 100 ms, FN-02-T13/T18) |
 | 4 | Actions | Reset; "Make it a plan" opens the extra-payment dialog (FN-02.4) pre-filled with the recurring extra, where the server confirms the numbers |
 | 5 | States | Zero, pays off in one go, loan with posted payments (extra starts at the next unposted payment), line of credit (no slider) |
+
+## H-04 · Stock movements (H-04-T01)
+
+Phase 2, deliverable H-04 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-04
+card, §3.1, §3.5). Low-fidelity frames for the stock adjustment editor, the transfer editor (with
+its reversal dialog), the movement list and the drill links between a movement, its journal and
+its source document. Same conventions as above (yellow numbered markers, legend under each frame,
+Canadian sample data that continues the H-03 frames: CH-100 Oak dining chair at 57.95, Main
+Warehouse, Bin A-01, Montréal Store). Screens are built from `@numo9/ui` only (H-04-T15, T16). The
+design is original: Xero has no stock adjustments, transfers or locations (gap #18), and its
+inventory screens were not copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the H-04 pull request.
+
+Rules fixed here (binding for H-04-T02 … T20):
+
+- **Every change of stock is a movement.** Receipts (goods receipt, bill without a PO), issues
+  (invoice; a credit-note return is a negative issue), adjustments (+/−, with a reason) and
+  transfers (out + in pair). Movements are append-only: never edited or deleted, corrected by a
+  reversal that names the movement it reverses (↺).
+- **Every movement with value posts its journal** through the posting engine in the same
+  transaction: receipt Dr Inventory / Cr GRNI (or the bill line's account), issue Dr COGS /
+  Cr Inventory, adjustment Dr/Cr Inventory against the reason's account. A transfer posts nothing
+  while both locations use the same inventory account.
+- **Draft, then Post.** An adjustment or transfer is a draft until posted; posting checks the lock
+  dates (the message names the lock and the date) and on hand at the date and every later date.
+- **Reason required** on adjustments and on every reversal.
+- **Quantities in any unit, stock in the base unit** (H-02): "2 box" is 24 ea on the movement.
+- **Drill both ways:** document ⇄ movement ⇄ journal; an invoice revision's stock follows the
+  current revision (D-03b).
+
+### H-04.1 Adjustment editor
+
+![Adjustment editor](wireframes/h04-103-adjustment-editor.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Reason | Required picker: stock count, damage, expiry, write-down, opening stock, other — each shows the account it posts against |
+| 2 | Location | Location switcher (H-03.4); the default (★) is preselected |
+| 3 | Quantity | Typed + or − in any of the item's units ("2 box"); on hand at the location shown for reference; zero refused |
+| 4 | Unit cost | Positive lines take the typed cost (else the item's cost); negative lines are valued by costing (a fixed cost until H-05) |
+| 5 | Journal preview | Net change in value and the journal the posting will make |
+| 6 | Messages | Insufficient stock names the line, quantity and location (§3.5); a locked date names the lock |
+| 7 | Actions | Save draft, Post, Cancel; a posted adjustment shows Reverse instead |
+
+### H-04.2 Transfer editor and reversal
+
+![Transfer editor](wireframes/h04-104-transfer-editor.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | From / To | Two location switchers; the same location twice is refused |
+| 2 | Lines | Item, quantity on hand at the source, quantity in any unit, base quantity, cost and value |
+| 3 | Movements | One out and one in per line; the transfer nets to zero; no journal with one inventory account |
+| 4 | Actions | Reverse (posted transfer) and View movements (the movement list filtered to the transfer) |
+| 5 | Reverse dialog | Date and required reason; moves the stock back if the destination still holds it |
+
+### H-04.3 Movement list
+
+![Movement list](wireframes/h04-105-movement-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Search | Item, SKU, document or journal number |
+| 2 | Type chips | All, receipts, issues, adjustments, transfers, reversals, with counts |
+| 3 | Filters | Location (with what is inside) and date range |
+| 4 | Links | Source opens the document; Journal opens the journal (none for a transfer) |
+| 5 | Rows | Read-only; base-unit quantity, unit cost and value; ↺ marks a reversal |
+
+### H-04.4 Drill links and revisions
+
+![Drill links](wireframes/h04-106-drill-links.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Document | The invoice revision (or receipt, bill, credit note, adjustment, transfer) lists its movements and journal |
+| 2 | Movement | Links to its source and its journal, and to its reversal when reversed |
+| 3 | Journal | The journal viewer lists the movements it posted and opens them |
+| 4 | Revisions | Saving a revision reverses the superseded revision's movements and COGS and issues the current one's, in one transaction |
+| 5 | Rules | Transfers have no journal link; append-only; permission-aware links |

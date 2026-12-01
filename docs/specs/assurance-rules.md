@@ -79,6 +79,7 @@ organisation (`practice_summary(orgs)` — average and lowest score, critical co
 | `TAX_CODE_OVERRIDE_RATE` | Over the last `lookback_days`, the share of posted lines whose tax code differs from their account's default exceeds `threshold_pct` (at least `min_lines` lines with a default) | `threshold_pct` = 20; `min_lines` = 20; `lookback_days` = 90 | info | organisation | no | — |
 | `BOOKS_OUT_OF_BALANCE` | Over the financial year to date, a book's trial balance isn't zero or the Book Reconciliation (K-07-T11) doesn't net to 0.00 against the two income statements — the same check as the release gate `manage.py tieout_books` (K-07-T21) | — | critical | organisation | no | — (link: Book reconciliation) |
 | `TAX_LINE_NO_CATEGORY` | A posted journal (not a reversal) has a tax-only line (`book = tax`) on a revenue or expense account without a tax adjustment category, so Schedule 1 can't place it (K-07-T21) | — | warning | journal | yes | — (explain: reverse and post again as a tax adjustment with its category) |
+| `INVENTORY_GL_MISMATCH` | An inventory account's GL balance (accounting book, to today) differs from the valuation of the stock that posts to it — Σ total cost of the stock movements of the items whose inventory account it is (the plan's `inventory_gl_mismatch`; the same check as the release gate `manage.py tieout_inventory`, H-04-T17) | — | critical | account | no | — (explain: look for a manual journal to the inventory account or a stock journal reversed by hand; correct with a stock adjustment or a journal) |
 
 ## Plain-language explanations
 

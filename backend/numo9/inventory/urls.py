@@ -1,0 +1,79 @@
+"""Stock routes, under /api/v1/: locations, stock levels and stock cards (H-03-T08)."""
+
+from django.urls import path
+
+from . import api, documents_api
+
+ORG = "o/<uuid:org>/inventory/"
+LOCATION = f"{ORG}locations/<uuid:public_id>"
+
+urlpatterns = [
+    path(f"{ORG}locations", api.LocationListView.as_view(), name="inventory-locations"),
+    path(LOCATION, api.LocationDetailView.as_view(), name="inventory-location"),
+    path(
+        f"{LOCATION}/archive", api.LocationArchiveView.as_view(), name="inventory-location-archive"
+    ),
+    path(
+        f"{LOCATION}/restore", api.LocationRestoreView.as_view(), name="inventory-location-restore"
+    ),
+    path(
+        f"{LOCATION}/make-default",
+        api.LocationMakeDefaultView.as_view(),
+        name="inventory-location-make-default",
+    ),
+    path(f"{ORG}stock-levels", api.StockLevelListView.as_view(), name="inventory-stock-levels"),
+    path(
+        f"{ORG}items/<uuid:public_id>/stock-card",
+        api.StockCardView.as_view(),
+        name="inventory-item-stock-card",
+    ),
+    path(
+        f"{ORG}credit-notes/<uuid:public_id>/returns",
+        api.CreditNoteReturnsView.as_view(),
+        name="inventory-credit-note-returns",
+    ),
+]
+
+# Stock adjustments, transfers and movements (H-04-T13).
+for kind, views in (
+    (
+        "adjustments",
+        (
+            documents_api.AdjustmentListView,
+            documents_api.AdjustmentDetailView,
+            documents_api.AdjustmentPostView,
+            documents_api.AdjustmentReverseView,
+        ),
+    ),
+    (
+        "transfers",
+        (
+            documents_api.TransferListView,
+            documents_api.TransferDetailView,
+            documents_api.TransferPostView,
+            documents_api.TransferReverseView,
+        ),
+    ),
+):
+    listing, detail, post, reverse = views
+    one = f"{ORG}{kind}/<uuid:public_id>"
+    urlpatterns += [
+        path(f"{ORG}{kind}", listing.as_view(), name=f"inventory-{kind}"),
+        path(one, detail.as_view(), name=f"inventory-{kind}-detail"),
+        path(f"{one}/post", post.as_view(), name=f"inventory-{kind}-post"),
+        path(f"{one}/reverse", reverse.as_view(), name=f"inventory-{kind}-reverse"),
+    ]
+
+urlpatterns += [
+    path(
+        f"{ORG}adjustment-reasons",
+        documents_api.ReasonListView.as_view(),
+        name="inventory-adjustment-reasons",
+    ),
+    path(f"{ORG}movements", documents_api.MovementListView.as_view(), name="inventory-movements"),
+    path(
+        f"{ORG}movements/<uuid:public_id>",
+        documents_api.MovementDetailView.as_view(),
+        name="inventory-movement",
+    ),
+]

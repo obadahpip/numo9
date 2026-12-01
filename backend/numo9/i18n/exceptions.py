@@ -19,6 +19,13 @@ from rest_framework.views import exception_handler as drf_exception_handler
 
 def exception_handler(exc: Exception, context: dict[str, Any]) -> Response | None:
     response = drf_exception_handler(exc, context)
+    if response is None:
+        from numo9.inventory.models import InventoryError
+
+        # A stock refusal raised by a document's stock hook (H-04: insufficient stock on an
+        # invoice, a refused movement): its {"code", "detail"} with its own status (409 / 400).
+        if isinstance(exc, InventoryError):
+            return exc.as_response()  # type: ignore[no-any-return]
     if response is None or not isinstance(exc, APIException):
         return response
     data = response.data

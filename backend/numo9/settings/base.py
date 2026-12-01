@@ -78,10 +78,13 @@ INSTALLED_APPS = [
     "numo9.assurance",  # K-09 exceptions engine
     "numo9.currencies",  # R-01 currencies and rates
     "numo9.projects",  # J-01 projects / engagements
-    "numo9.inventory",  # H-03 locations and stock levels
+    "numo9.inventory",  # H-03 locations and stock levels; H-04 stock movements
     "numo9.finance",  # FN-01 loan register (Finance module)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
+    # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
+    # movements).
+    "pgtrigger",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",

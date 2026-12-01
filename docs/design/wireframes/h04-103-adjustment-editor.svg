@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1060" viewBox="0 0 1440 1060" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Stock movements — adjustment editor">
+<title>Numo9 wireframe — Stock movements — adjustment editor</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Adjustments › New</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">New stock adjustment</text>
+<rect x="330" y="106" width="64" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="362.0" y="123" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Draft</text>
+<text x="24" y="160" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Date</text>
+<rect x="24" y="168" width="200" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="190" font-size="13" fill="#111111" font-weight="400" text-anchor="start">30 Nov 2026</text>
+<text x="212" y="190" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="end">📅</text>
+<text x="244" y="160" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Reason</text>
+<rect x="244" y="168" width="280" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="256" y="190" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Damage</text>
+<text x="512" y="190" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="end">▾</text>
+<text x="544" y="160" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Location</text>
+<rect x="544" y="168" width="320" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="556" y="190" font-size="13" fill="#111111" font-weight="400" text-anchor="start">★ Main Warehouse (MAIN)</text>
+<text x="852" y="190" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="end">▾</text>
+<text x="884" y="160" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Reference</text>
+<rect x="884" y="168" width="260" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="896" y="190" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Count sheet 2026-11</text>
+<circle cx="300" cy="158" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="300" y="162" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<circle cx="620" cy="158" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="620" y="162" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="244" y="214" width="280" height="236" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="260" y="236" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Stock count</text>
+<text x="260" y="250" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">5040 Inventory adjustments</text>
+<rect x="248" y="256" width="272" height="34" rx="4" fill="#FFF8CC" stroke="#FFF8CC" stroke-width="1"/>
+<text x="260" y="272" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Damage</text>
+<text x="260" y="286" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">5040 Inventory adjustments</text>
+<text x="260" y="308" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Expiry</text>
+<text x="260" y="322" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">5040 Inventory adjustments</text>
+<text x="260" y="344" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Write-down</text>
+<text x="260" y="358" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">5040 Inventory adjustments</text>
+<text x="260" y="380" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Opening stock</text>
+<text x="260" y="394" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">3900 Opening balance equity</text>
+<text x="260" y="416" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Other</text>
+<text x="260" y="430" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">5040 Inventory adjustments</text>
+<rect x="24" y="470" width="1214" height="34" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="492" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">#</text>
+<text x="84" y="492" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Item</text>
+<text x="540" y="492" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">On hand</text>
+<text x="680" y="492" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Qty (+ / −)</text>
+<text x="704" y="492" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Unit</text>
+<text x="890" y="492" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Base qty</text>
+<text x="1030" y="492" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Unit cost</text>
+<text x="1170" y="492" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Value</text>
+<text x="1194" y="492" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start"></text>
+<text x="36" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="84" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="540" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="end">46 ea</text>
+<text x="680" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−2</text>
+<text x="704" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea</text>
+<text x="890" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−2</text>
+<text x="1030" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="end">57.95</text>
+<text x="1170" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−115.90</text>
+<text x="1194" y="527" font-size="13" fill="#111111" font-weight="400" text-anchor="start">✕</text>
+<line x1="24" y1="540" x2="1238" y2="540" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="563" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2</text>
+<text x="84" y="563" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TB-200 Maple table</text>
+<text x="540" y="563" font-size="13" fill="#111111" font-weight="400" text-anchor="end">8 ea</text>
+<text x="680" y="563" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−1</text>
+<text x="704" y="563" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea</text>
+<text x="890" y="563" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−1</text>
+<text x="1030" y="563" font-size="13" fill="#111111" font-weight="400" text-anchor="end">310.00</text>
+<text x="1170" y="563" font-size="13" fill="#111111" font-weight="400" text-anchor="end">−310.00</text>
+<text x="1194" y="563" font-size="13" fill="#111111" font-weight="400" text-anchor="start">✕</text>
+<line x1="24" y1="576" x2="1238" y2="576" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="599" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3</text>
+<text x="84" y="599" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SC-12 Wood screws</text>
+<text x="540" y="599" font-size="13" fill="#111111" font-weight="400" text-anchor="end">40 box</text>
+<text x="680" y="599" font-size="13" fill="#111111" font-weight="400" text-anchor="end">+3</text>
+<text x="704" y="599" font-size="13" fill="#111111" font-weight="400" text-anchor="start">box</text>
+<text x="890" y="599" font-size="13" fill="#111111" font-weight="400" text-anchor="end">+36</text>
+<text x="1030" y="599" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.25</text>
+<text x="1170" y="599" font-size="13" fill="#111111" font-weight="400" text-anchor="end">9.00</text>
+<text x="1194" y="599" font-size="13" fill="#111111" font-weight="400" text-anchor="start">✕</text>
+<line x1="24" y1="612" x2="1238" y2="612" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="635" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="84" y="635" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Type an item, SKU or scan a barcode…</text>
+<text x="540" y="635" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="680" y="635" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="704" y="635" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="890" y="635" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1030" y="635" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1170" y="635" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1194" y="635" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<line x1="24" y1="648" x2="1238" y2="648" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="560" cy="466" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="470" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="1000" cy="466" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1000" y="470" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="1176" y="678" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">Net change in value</text>
+<text x="1396" y="678" font-size="15" fill="#111111" font-weight="700" text-anchor="end">−416.90</text>
+<text x="1050" y="704" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">Journal preview</text>
+<text x="1396" y="704" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Dr 5040 416.90 · Cr 1200 Inventory 416.90</text>
+<circle cx="1416" cy="688" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="692" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="732" width="900" height="58" rx="8" fill="#FEF3F2" stroke="#FDA29B" stroke-width="1"/>
+<text x="44" y="756" font-size="13" fill="#B42318" font-weight="700" text-anchor="start">Line 1: Only 46 units of SKU CH-100 are in Main Warehouse.</text>
+<text x="44" y="776" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">Reduce the quantity, choose another location, or turn on back-ordering for this item.</text>
+<circle cx="16" cy="748" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="752" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="1040" y="744" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1100.0" y="765" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Save draft</text>
+<rect x="1176" y="744" width="120" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1236.0" y="765" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Post</text>
+<rect x="1312" y="744" width="104" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1364.0" y="765" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<circle cx="1416" cy="744" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="748" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="24" y="816" width="1392" height="214" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="848" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Adjustment rules</text>
+<text x="48" y="878" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Reason required: count, damage, expiry, write-down, opening or other; each maps to a default account (editable in Inventory settings).</text>
+<text x="48" y="906" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Quantities are typed + or − in any unit of the item (“2 box”); stock moves in the base unit; a line can't be zero.</text>
+<text x="48" y="934" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• A positive line takes the typed unit cost (else the item's cost); a negative line is valued by costing (H-05; a fixed cost until then).</text>
+<text x="48" y="962" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Post moves stock and posts one journal: Dr/Cr Inventory against the reason's account, on the adjustment date (GL lock date applies).</text>
+<text x="48" y="990" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• A posted adjustment is never edited: Reverse it (reason required) — opposite movements and a reversing journal.</text>
+<text x="48" y="1018" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Draft saves anything; Post checks on hand at the date and every later date (back-dated issues can't make later ones short).</text>
+</svg>

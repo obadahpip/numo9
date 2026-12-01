@@ -5,8 +5,9 @@
   ``status`` (``active`` default, ``archived``, ``all``), ``q`` (name, description, code, SKU,
   barcode — exact code / SKU / barcode first), ``sold`` / ``purchased`` (true / false: the sales
   and purchase pickers), ``ordering`` (``code``, ``name``, ``sales_price``, ``updated_at``, with
-  ``-``); pages of ``limit`` (1–200, 50) from ``offset``. Each row carries placeholder stock and
-  margin badges (``on_hand`` null until H-03; ``margin_pct`` from the base price and cost).
+  ``-``); pages of ``limit`` (1–200, 50) from ``offset``. Each row carries the stock and margin
+  badges (``on_hand`` of tracked stock over every location, H-03-T12, null otherwise;
+  ``margin_pct`` from the base price and cost).
 - ``POST inventory/items`` — add an item. A **tracked** item without inventory / COGS accounts
   takes the organisation's (``numo9.items.provisioning``); when one would have to be created the
   answer is 400 ``inventory.item.accounts_needed`` with the preview, and the client confirms with
@@ -131,6 +132,23 @@ def margin_pct(item: Item) -> str | None:
     return f"{((price - cost) / price * 100).quantize(Decimal('0.1'))}"
 
 
+def stock_on_hand(item: Item) -> str | None:
+    """Tracked stock's on hand over every location ("0" before any movement); None otherwise."""
+    if item.type != ItemType.TRACKED:
+        return None
+    if hasattr(item, "stock_on_hand"):
+        total = item.stock_on_hand
+    else:
+        from django.db.models import Sum
+
+        from numo9.inventory.models import StockLevel
+
+        total = StockLevel._base_manager.filter(item_id=item.pk).aggregate(t=Sum("qty_on_hand"))[
+            "t"
+        ]
+    return f"{Decimal(total or 0).normalize():f}"
+
+
 def summary(item: Item) -> dict[str, Any]:
     return {
         "id": str(item.public_id),
@@ -146,8 +164,8 @@ def summary(item: Item) -> dict[str, Any]:
         "is_purchased": item.is_purchased,
         "status": item.status,
         "archived": item.is_archived,
-        # Badges: stock arrives with H-03 (locations & on hand); the margin is the base one.
-        "on_hand": None,
+        # Badges: on hand over every location for tracked stock (H-03-T12); the base margin.
+        "on_hand": stock_on_hand(item),
         "margin_pct": margin_pct(item),
         "image": str(item.image.public_id) if item.image is not None else None,
         "thumbnail": _thumbnail(item),
@@ -204,9 +222,23 @@ def detail(item: Item) -> dict[str, Any]:
 
 
 def _queryset() -> QuerySet[Item]:
-    return Item.objects.filter(deleted_at__isnull=True).select_related(
-        "category", "image", "base_unit", "purchase_unit", "sales_unit"
+    from django.db.models import OuterRef, Subquery, Sum
+
+    from numo9.inventory.models import StockLevel
+
+    # The stock badge (H-03-T12): on hand over every location, from the cached levels.
+    on_hand = (
+        StockLevel._base_manager.filter(item_id=OuterRef("pk"))
+        .values("item_id")
+        .annotate(total=Sum("qty_on_hand"))
+        .values("total")
     )
+    rows: QuerySet[Item] = (
+        Item.objects.filter(deleted_at__isnull=True)
+        .select_related("category", "image", "base_unit", "purchase_unit", "sales_unit")
+        .annotate(stock_on_hand=Subquery(on_hand))
+    )
+    return rows
 
 
 def _one(public_id: Any) -> Item:

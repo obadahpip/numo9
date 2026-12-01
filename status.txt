@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1130   Remaining: 1657   Progress: 40.55%
+TOTAL ATOMIC TASKS: 2787   Completed: 1157   Remaining: 1630   Progress: 41.51%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1492,39 +1492,39 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ❌ R-02-T13 — i18n + guide
 
 [H-04]
-❌ H-04-T01 — Wireframes: adjustment editor, transfer editor, movement list, drill links
-❌ H-04-T02 — StockMovement model (org, item, location, date, type, base_qty signed, unit_cost, total_cost, source_type/source_id, journal_entry FK, reversal_of FK, batch/serial refs nullable, created_by) append-only via django-pgtrigger (no UPDATE/DELETE)
+✅ H-04-T01 — Wireframes: adjustment editor, transfer editor, movement list, drill links
+✅ H-04-T02 — StockMovement model (org, item, location, date, type, base_qty signed, unit_cost, total_cost, source_type/source_id, journal_entry FK, reversal_of FK, batch/serial refs nullable, created_by) append-only via django-pgtrigger (no UPDATE/DELETE)
 
 [H-03]
-❌ H-03-T06 — As-of on-hand query (Σ movements ≤ date) with index (org, item, location, date)
-❌ H-03-T08 — APIs /api/v1/inventory/locations/, /stock-levels/?item=&location=&as_at=, /items/{id}/stock-card/
-❌ H-03-T09 — Locations screen (tree, drag to re-parent, default star, archive)
-❌ H-03-T10 — On-hand pivot screen (virtualised, low-stock chips, as-at picker, export)
-❌ H-03-T11 — Stock card screen/tab with running qty and drill to source document
-❌ H-03-T12 — Item detail "Stock" tab and list stock badge wired to StockLevel
+✅ H-03-T06 — As-of on-hand query (Σ movements ≤ date) with index (org, item, location, date)
+✅ H-03-T08 — APIs /api/v1/inventory/locations/, /stock-levels/?item=&location=&as_at=, /items/{id}/stock-card/
+✅ H-03-T09 — Locations screen (tree, drag to re-parent, default star, archive)
+✅ H-03-T10 — On-hand pivot screen (virtualised, low-stock chips, as-at picker, export)
+✅ H-03-T11 — Stock card screen/tab with running qty and drill to source document
+✅ H-03-T12 — Item detail "Stock" tab and list stock badge wired to StockLevel
 
 [H-04]
-❌ H-04-T03 — StockAdjustment and StockTransfer document models (draft/posted/reversed) with lines
-❌ H-04-T04 — AdjustmentReason catalogue seeded (count, damage, expiry, write-down, opening, other) with default expense account mapping
-❌ H-04-T05 — MovementService.record() — validates, calls StockLevelService, asks CostingService (H-05; temporary fixed-cost stub until H-05) for unit cost, builds JE lines, posts via post_journal() atomically
-❌ H-04-T06 — GRN hook (E-01): receipt movements on GRN post; GRNI clearing on bill match
-❌ H-04-T07 — Bill-without-PO hook: tracked lines on a bill create receipt movements (Dr Inventory instead of expense)
-❌ H-04-T08 — Invoice approval hook: issue movements + COGS JE linked to the invoice revision
-❌ H-04-T09 — Invoice revision hook (D-03b): reverse superseded revision's movements/COGS, issue current revision's, same transaction
-❌ H-04-T10 — Credit-note return hook: return-to-stock option per line with location
-❌ H-04-T11 — Adjustment and transfer posting services (transfer = paired out/in in one transaction)
-❌ H-04-T12 — Reversal service for movements/documents (creates opposite movements and reversing JE, reason required)
-❌ H-04-T13 — APIs /api/v1/inventory/adjustments/, /transfers/, /movements/ (read-only list with filters) + post/reverse actions; lock-date enforcement messages
-❌ H-04-T14 — Enable H-01 "services never affect stock" acceptance test (service item on invoice creates no movement)
-❌ H-04-T15 — Adjustment editor and transfer editor UI (DocumentGrid, reason picker, location pickers, post/draft)
-❌ H-04-T16 — Movement list screen + drill links (movement ↔ JE ↔ source document)
-❌ H-04-T17 — manage.py tieout_inventory (GL Inventory per account vs valuation) + exceptions-engine rule inventory_gl_mismatch (K-09 registry)
-❌ H-04-T18 — Hypothesis property test: random sequence of receipts/issues/adjustments/transfers/revisions → GL inventory = valuation and on-hand = Σ movements
-❌ H-04-T19 — i18n keys, audit hooks, search registration for adjustments/transfers
-❌ H-04-T20 — Docs: posting map table (movement type → JE lines) in data dictionary
+✅ H-04-T03 — StockAdjustment and StockTransfer document models (draft/posted/reversed) with lines
+✅ H-04-T04 — AdjustmentReason catalogue seeded (count, damage, expiry, write-down, opening, other) with default expense account mapping
+✅ H-04-T05 — MovementService.record() — validates, calls StockLevelService, asks CostingService (H-05; temporary fixed-cost stub until H-05) for unit cost, builds JE lines, posts via post_journal() atomically
+✅ H-04-T06 — GRN hook (E-01): receipt movements on GRN post; GRNI clearing on bill match
+✅ H-04-T07 — Bill-without-PO hook: tracked lines on a bill create receipt movements (Dr Inventory instead of expense)
+✅ H-04-T08 — Invoice approval hook: issue movements + COGS JE linked to the invoice revision
+✅ H-04-T09 — Invoice revision hook (D-03b): reverse superseded revision's movements/COGS, issue current revision's, same transaction
+✅ H-04-T10 — Credit-note return hook: return-to-stock option per line with location
+✅ H-04-T11 — Adjustment and transfer posting services (transfer = paired out/in in one transaction)
+✅ H-04-T12 — Reversal service for movements/documents (creates opposite movements and reversing JE, reason required)
+✅ H-04-T13 — APIs /api/v1/inventory/adjustments/, /transfers/, /movements/ (read-only list with filters) + post/reverse actions; lock-date enforcement messages
+✅ H-04-T14 — Enable H-01 "services never affect stock" acceptance test (service item on invoice creates no movement)
+✅ H-04-T15 — Adjustment editor and transfer editor UI (DocumentGrid, reason picker, location pickers, post/draft)
+✅ H-04-T16 — Movement list screen + drill links (movement ↔ JE ↔ source document)
+✅ H-04-T17 — manage.py tieout_inventory (GL Inventory per account vs valuation) + exceptions-engine rule inventory_gl_mismatch (K-09 registry)
+✅ H-04-T18 — Hypothesis property test: random sequence of receipts/issues/adjustments/transfers/revisions → GL inventory = valuation and on-hand = Σ movements
+✅ H-04-T19 — i18n keys, audit hooks, search registration for adjustments/transfers
+✅ H-04-T20 — Docs: posting map table (movement type → JE lines) in data dictionary
 
 [H-02]
-❌ H-02-T15 — Acceptance test: receive 2 boxes of 12 → on-hand +24 (test enabled after H-04)
+✅ H-02-T15 — Acceptance test: receive 2 boxes of 12 → on-hand +24 (test enabled after H-04)
 
 [H-03]
 ❌ H-03-T13 — Reconciliation command manage.py tieout_stocklevels (StockLevel vs Σ movements) + Hypothesis property test

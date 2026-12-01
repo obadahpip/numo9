@@ -85,4 +85,4 @@ def test_failing_sink_rolls_the_receipt_back(books: dict[str, Any]) -> None:
             "approved",
             0,
         )
-    assert type(sink()).__name__ == "NullSink"  # the default is back
+    assert type(sink()).__name__ == "InventorySink"  # the default (H-04-T06) is back

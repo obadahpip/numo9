@@ -176,7 +176,10 @@ def approve(invoice: Invoice, user: Any) -> Invoice:
         # D-03b-T03: revision 0 — every posted invoice has a current revision.
         from .revisions import start_revisions
 
-        start_revisions(locked, entry, person)
+        revision = start_revisions(locked, entry, person)
+        from numo9.inventory.sales_hooks import invoice_posted
+
+        invoice_posted(locked, revision, person)  # H-04: issue tracked stock, post its COGS
         locked.credit_warning = credit.message  # type: ignore[attr-defined]
         return locked
 
@@ -240,6 +243,9 @@ def void(invoice: Invoice, user: Any, *, date: Any = None, reason: str = "") -> 
             user=person,
             module=LockModule.AR,
         )
+        from numo9.inventory.sales_hooks import invoice_voided
+
+        invoice_voided(locked, person, date or locked.date)  # H-04: the stock comes back
         previous = locked.status
         locked.status = InvoiceStatus.VOID
         locked.void_entry = reversal

@@ -17,6 +17,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import { TAX_BOOK_ROW, TaxBookFrame } from "@/components/TaxBook";
 import { defineMessages, useFormatMessage } from "@/i18n";
+import { StockMovementsLink } from "@/inventory/MovementList";
 import type { AppLocale } from "@/i18n/locales";
 
 import { getJournal, type Book, type Journal, type JournalStatus } from "./api";
@@ -337,6 +338,7 @@ export function JournalViewer({ org, id }: Readonly<{ org: string; id: string }>
             ? fm(m.sourceValue, { type: journal.source.type, id: journal.source.id })
             : fm(m.manual)}
         </dd>
+        <StockMovementsLink org={org} journal={journal.id} source={journal.source} />
         <dt className="text-fg-muted">{fm(m.postedBy)}</dt>
         <dd>
           {journal.posted_at

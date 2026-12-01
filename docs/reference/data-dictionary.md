@@ -927,7 +927,8 @@ Audit actions: `items.customeritemprice.created`, `.updated`, `.deleted`.
 
 ## Inventory (`inventory`) {#inventory}
 
-Stock locations and the cached stock level per item × location (H-03). On hand changes only
+Stock locations, the cached stock level per item × location (H-03) and the stock movements,
+adjustments and transfers that change it (H-04). On hand changes only
 through `numo9.inventory.stock.StockLevelService` (row lock, negative check, as-of check for
 back-dated movements); archiving goes through `numo9.inventory.locations.archive_location`. The
 "Main" default location is seeded when an organisation is first entitled to Inventory
@@ -968,6 +969,104 @@ The cached quantities of an item at a location (H-03-T03), in the item's base un
 | `qty_on_order` | numeric(24,6) | no | On approved purchase orders not yet received; never below zero |
 
 Constraints: `inventory_stocklevel_item_location` (unique item × location), `inventory_stocklevel_reserved_not_negative`, `inventory_stocklevel_on_order_not_negative`.
+
+### `inventory_stockmovement` — Stock movement {#inventory-stockmovement}
+
+One change of stock (H-04-T02). `OrgOwnedModel`; row-level security; **append-only**: a
+`django-pgtrigger` trigger (`pgtrigger_append_only_*`) refuses every UPDATE and DELETE at the
+database — a correction is a reversal. Created only by `numo9.inventory.movements.MovementService`
+(`record`, `reverse`), in the transaction of its stock level change and its journal.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel`; `created_by` is who posted it |
+| `item_id` | bigint | no | Tracked item → `items_item` (PROTECT) |
+| `location_id` | bigint | no | Location → `inventory_location` (PROTECT) |
+| `date` | date | no | Movement date (the source document's; a reversal's own date) |
+| `type` | varchar(20) | no | `receipt`, `issue`, `adjustment`, `transfer_out`, `transfer_in`, `assembly_issue`, `assembly_receipt`; a reversal keeps the reversed movement's type |
+| `base_qty` | numeric(24,6) | no | Signed quantity in the item's base unit: + in, − out; never 0 |
+| `unit_cost` | numeric(18,6) | no | Cost per base unit (≥ 0): the source's (PO line, bill line, typed adjustment cost, credited issue), else the costing service's (H-05; fixed-cost stub until then) |
+| `total_cost` | numeric(18,2) | no | `base_qty × unit_cost` to the cent, same sign as the quantity — the valuation is Σ `total_cost` |
+| `source_type`, `source_id`, `source_line_id` | varchar | no | The document it came from (public ids): `purchases.goods_receipt`, `purchases.bill`, `sales.invoice_revision`, `sales.credit_note`, `inventory.adjustment`, `inventory.transfer` |
+| `journal_entry_id` | bigint | yes | The journal it posted → `ledger_journalentry`; empty for a transfer (one inventory account) |
+| `reversal_of_id` | bigint | yes | The movement it reverses (one-to-one: a movement is reversed once) |
+| `batch_ref`, `serial_ref` | varchar(64) | yes | Batch / serial number (H-06) |
+| `description` | varchar(300) | no | Line text or the reversal's reason |
+
+Constraints: `inventory_movement_qty_not_zero`, `inventory_movement_cost_not_negative`, `inventory_movement_total_sign`, `inventory_movement_type_valid`, `inventory_movement_not_own_reversal`. Indexes: `inventory_movement_asof_idx` (organisation, item, location, date) INCLUDE (base_qty) — on hand as at a date is an index-only Σ (H-03-T06); `inventory_movement_source_idx` (organisation, source_type, source_id).
+
+#### Posting map — movement type → journal lines {#inventory-posting-map}
+
+Every movement with a value posts its journal through `post_journal()` in the same transaction
+(H-04-T05); amounts are the movement's `|total_cost|`. **Inventory** is the item's inventory
+account, else the organisation's (`inventory` system account; provisioned when missing, H-01-T08);
+**COGS** the item's cost-of-goods-sold account, else the organisation's.
+
+| Movement | Source | Quantity | Journal lines | Lock module | Journal source |
+|---|---|---|---|---|---|
+| Receipt — goods receipt (E-01) | `purchases.goods_receipt` | + | Dr Inventory / Cr **Goods received not invoiced** (GRNI, 2150… current liability) | AP | the receipt |
+| Receipt reversal — goods receipt reversed | `purchases.goods_receipt` | − | Dr GRNI / Cr Inventory (reversal_of the receipt movement) | AP | the receipt |
+| GRNI clearing on bill match (not a movement; `inventory_grniclearing`) | `purchases.purchase_order` | — | Dr GRNI / Cr the bill line's account, up to the value received **and** billed; the opposite when a bill is voided or a receipt reversed | AP | the PO |
+| Receipt — bill without a PO (tracked line) | `purchases.bill` | + | Dr Inventory / Cr the bill line's account (the bill debited it: net effect Dr Inventory, Cr AP); none when the line is coded to Inventory | AP | the bill |
+| Issue — invoice revision (D-03a / D-03b) | `sales.invoice_revision` | − | Dr COGS / Cr Inventory | AR | the revision |
+| Issue reversal — superseded revision, void | `sales.invoice_revision` | + | C-02 reversal of the revision's COGS journal (Dr Inventory / Cr COGS), on that journal's date (revision) or the void date | AR | the revision |
+| Issue (return) — credit note line returned to stock | `sales.credit_note` | + | Dr Inventory / Cr COGS at the cost the credited invoice issued it at | AR | the credit note |
+| Adjustment + | `inventory.adjustment` | + | Dr Inventory / Cr the reason's account | GL | the adjustment |
+| Adjustment − | `inventory.adjustment` | − | Dr the reason's account / Cr Inventory | GL | the adjustment |
+| Transfer out / in (pair) | `inventory.transfer` | − / + | none (both locations post to one inventory account); value travels at the source's cost | GL | — |
+| Reversal of an adjustment / transfer | the document | opposite | C-02 reversal of the document's journal (none for a transfer) | GL | the document |
+
+Reason accounts (`inventory_adjustmentreason`): count, damage, expiry, write-down, other →
+*Inventory adjustments* (5040, else COGS); opening stock → *Conversion balances suspense* (2900,
+opening balances, C-05). The tie-out `manage.py tieout_inventory` and the exceptions rule
+`INVENTORY_GL_MISMATCH` check GL Inventory per account = Σ `total_cost` (H-04-T17).
+
+### `inventory_adjustmentreason` — Adjustment reason {#inventory-adjustmentreason}
+
+Why stock is adjusted (H-04-T04). `OrgOwnedModel` and `AuditedModel`; row-level security. The six
+system reasons are seeded (unaudited) on first Inventory activation and on first use.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `code` | varchar(32) | no | `count`, `damage`, `expiry`, `write_down`, `opening`, `other` or the organisation's own; snake_case, unique per organisation |
+| `name` | varchar(80) | no | English name; system reasons are shown translated |
+| `account_id` | bigint | yes | The account adjustments post against → `ledger_account`; empty: the code's default |
+| `is_system`, `is_active` | boolean | no | Seeded reason; offered in the picker |
+| `position` | smallint | no | Picker order |
+
+### `inventory_stockadjustment`, `inventory_stocktransfer` — Stock documents {#inventory-stockdocuments}
+
+Adjustments and transfers (H-04-T03). `OrgOwnedModel` and `AuditedModel`; row-level security.
+Status `draft` → `posted` → `reversed` (never edited once posted).
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `number` | varchar(20) | no | Empty on drafts; `ADJ-0001` / `TRF-0001` when posted (gap-free; unique per organisation) |
+| `date`, `reference`, `notes` | — | — | Document date, reference, notes |
+| `status` | varchar(10) | no | `draft`, `posted`, `reversed`; a posted document has a number and `posted_at` (check) |
+| `posted_at`, `posted_by_id`, `reversed_at`, `reversed_by_id`, `reversal_reason`, `reversal_date` | — | yes | Who posted / reversed it, when, why |
+| `version` | integer | no | Bumped on every saved change (editor's optimistic check) |
+| `location_id`, `reason_id`, `journal_entry_id`, `reversal_entry_id` | bigint | — | Adjustment: location, reason (required to post), its journal and its reversal's |
+| `from_location_id`, `to_location_id` | bigint | no | Transfer: two different locations (check `inventory_transfer_locations_differ`) |
+
+Lines (`inventory_stockadjustmentline`, `inventory_stocktransferline`): `item_id`, `entered_unit_id`,
+`quantity` (as typed; signed on adjustments, > 0 on transfers), `base_qty` (H-02 conversion),
+`unit_cost` (adjustments, per base unit, optional), `description`, `position`. Audit actions:
+`inventory.stockadjustment.created` / `.updated` / `.posted` / `.reversed` (same for
+`inventory.stocktransfer`).
+
+### `inventory_grniclearing` — GRNI clearing {#inventory-grniclearing}
+
+The value moved from Goods received not invoiced to the bill line's account for a PO line
+(H-04-T06): `po_line_id`, `bill_line_id`, `account_id` (cleared to), `date`, `qty`, `amount`
+(negative = given back), `journal_entry_id`. Append-only (pgtrigger). The cleared value of a line
+is Σ `amount`.
+
+### `inventory_creditnotereturn` — Credit-note return {#inventory-creditnotereturn}
+
+A credit-note line whose goods come back into stock (H-04-T10): `line_id` (one-to-one →
+`sales_creditnoteline`) and `location_id`. Approving the credit note records the return as a
+negative issue.
 ## Finance (`finance`) {#finance}
 
 Design: [ADR-0010 loan engine](../adr/0010-loan-engine.md) (FN-01, the plan's "ADR-007"); user
