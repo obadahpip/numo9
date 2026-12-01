@@ -92,7 +92,8 @@ export type MovementType =
   | "transfer_out"
   | "transfer_in"
   | "assembly_issue"
-  | "assembly_receipt";
+  | "assembly_receipt"
+  | "revaluation";
 
 export interface MovementRow {
   id: string;
@@ -113,6 +114,9 @@ export interface MovementRow {
   description: string;
   created_at: string;
   running?: string;
+  /** H-05: where the cost came from; a revaluation names the movement it adjusts. */
+  cost_basis?: string;
+  adjusts?: string | null;
 }
 
 export interface StockCard {

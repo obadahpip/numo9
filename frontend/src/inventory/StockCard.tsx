@@ -15,7 +15,9 @@ import { useEffect, useState } from "react";
 import { useFormatMessage } from "@/i18n";
 
 import { stockApi, type LocationRow, type MovementType, type StockCard as Card } from "./api";
+import { cm } from "./costingMessages";
 import { sm } from "./stockMessages";
+import { WhyThisCost } from "./WhyThisCost";
 
 const TYPES: readonly MovementType[] = [
   "receipt",
@@ -139,6 +141,9 @@ export function StockCard({
                 <th className={`${cell} text-end`}>{fm(sm.value)}</th>
                 <th className={`${cell} text-start`}>{fm(sm.source)}</th>
                 <th className={`${cell} text-start`}>{fm(sm.journal)}</th>
+                <th className={`${cell} text-start`}>
+                  <span className="sr-only">{fm(cm.whyButton)}</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -149,13 +154,19 @@ export function StockCard({
                 <td className={`${cell} text-end font-semibold`} data-running="">
                   {card.opening}
                 </td>
-                <td colSpan={4} />
+                <td colSpan={5} />
               </tr>
               {card.results.map((row) => (
                 <tr key={row.id} className="border-t border-border" data-movement={row.id}>
                   <td className={cell}>{row.date}</td>
                   <td className={cell}>
-                    {row.reversal_of ? fm(sm.reversal, { type: row.type_label }) : row.type_label}
+                    {row.cost_basis === "correction"
+                      ? fm(cm.correctionRow)
+                      : row.cost_basis === "landed_cost"
+                        ? fm(cm.landedRow)
+                        : row.reversal_of
+                          ? fm(sm.reversal, { type: row.type_label })
+                          : row.type_label}
                   </td>
                   <td className={cell}>{row.location.name}</td>
                   <td className={`${cell} text-end`}>{row.qty_in}</td>
@@ -183,6 +194,11 @@ export function StockCard({
                       <span className="text-fg-muted">{fm(sm.noJournal)}</span>
                     )}
                   </td>
+                  <td className={cell}>
+                    {Number(row.total_cost) !== 0 ? (
+                      <WhyThisCost org={org} movement={row.id} cost={row.unit_cost} />
+                    ) : null}
+                  </td>
                 </tr>
               ))}
               <tr className="border-t border-border">
@@ -192,7 +208,7 @@ export function StockCard({
                 <td className={`${cell} text-end font-semibold`} data-running="">
                   {card.closing}
                 </td>
-                <td colSpan={4} />
+                <td colSpan={5} />
               </tr>
             </tbody>
           </table>
