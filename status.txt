@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1143   Remaining: 1644   Progress: 41.01%
+TOTAL ATOMIC TASKS: 2787   Completed: 1144   Remaining: 1643   Progress: 41.05%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1509,7 +1509,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-04-T05 — MovementService.record() — validates, calls StockLevelService, asks CostingService (H-05; temporary fixed-cost stub until H-05) for unit cost, builds JE lines, posts via post_journal() atomically
 ✅ H-04-T06 — GRN hook (E-01): receipt movements on GRN post; GRNI clearing on bill match
 ✅ H-04-T07 — Bill-without-PO hook: tracked lines on a bill create receipt movements (Dr Inventory instead of expense)
-❌ H-04-T08 — Invoice approval hook: issue movements + COGS JE linked to the invoice revision
+✅ H-04-T08 — Invoice approval hook: issue movements + COGS JE linked to the invoice revision
 ❌ H-04-T09 — Invoice revision hook (D-03b): reverse superseded revision's movements/COGS, issue current revision's, same transaction
 ❌ H-04-T10 — Credit-note return hook: return-to-stock option per line with location
 ❌ H-04-T11 — Adjustment and transfer posting services (transfer = paired out/in in one transaction)
