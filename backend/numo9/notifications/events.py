@@ -180,3 +180,8 @@ register_event(
     C.REMINDERS,
     title_key="notifications.timesheets.timer.long_running",
 )
+
+# ---- loan postings (FN-03-T04): a payment held by a lock date or a closed period ---------------
+register_event(
+    "finance.loan.payment_held", C.REMINDERS, title_key="notifications.finance.payment_held"
+)

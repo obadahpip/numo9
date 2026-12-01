@@ -28,6 +28,13 @@ so its posting is found whichever version is asked). The database backs this up:
 posting per loan and payment number (``finance_posting_one_per_payment``) and one row per
 idempotency key.
 
+**Locked periods hold, never move** (FN-03-T04). A payment dated on or before a lock date (the
+Bank lock or the GL lock, A-05) or in a closed period (C-06) isn't refused and isn't moved: the
+posting row becomes *held* with the lock's own message ("… is held: The General ledger lock date is
+2027-12-31 (everyone) …"), ``PostingResult.held`` is True, nothing is posted, and the organisation's
+accountants are notified once per reason (``finance.loan.payment_held``, A-07). The next attempt —
+the daily job retries held payments — posts it once the date is open, on its own date.
+
 Refused (``PostingRefused``, codes ``finance.posting.*``): a loan that isn't active, a line that is
 skipped (payment holiday), a loan without its loan, interest or bank account, a loan in another
 currency than the organisation's (foreign-currency loans post with R-02's revaluation, not here).
@@ -98,6 +105,11 @@ class PostingResult:
     @property
     def entry(self) -> Any:
         return self.posting.entry
+
+    @property
+    def held(self) -> bool:
+        """The payment couldn't post on its date (a lock date or a closed period)."""
+        return self.posting.status == PostingStatus.HELD
 
 
 @dataclass(frozen=True)
@@ -236,6 +248,87 @@ def _payments_count(version: LoanScheduleVersion) -> int:
     )
 
 
+def reason_of(error: Any) -> tuple[str, str]:
+    """(code, message) of a lock or closed-period refusal (``LockedPeriod``, ``PeriodClosed``)."""
+    detail = getattr(error, "detail", None)
+    if isinstance(detail, dict):
+        return str(detail.get("code", "")), str(detail.get("detail", ""))
+    return str(getattr(error, "default_code", "")), str(error)
+
+
+def hold(
+    loan: Loan,
+    found: LoanPosting | None,
+    row: LoanScheduleLine,
+    day: dt.date,
+    split: Split,
+    *,
+    source: str,
+    error: Any,
+    person: Any,
+) -> LoanPosting:
+    """Keep payment ``row.n`` *held* with the lock's own message (FN-03-T04): never moved to
+    another date; the daily job tries it again and it posts once the date is open. The
+    organisation's accountants are told once per reason (``finance.loan.payment_held``)."""
+    from numo9.audit import service as audit
+
+    from .alerts import alert
+
+    code, reason = reason_of(error)
+    message = _(
+        "Payment %(n)s of %(loan)s (%(date)s, %(amount)s) is held: %(reason)s It posts by itself "
+        "once that date is open again; Numo9 never moves it to another date."
+    ) % {
+        "n": row.n,
+        "loan": loan.label,
+        "date": day.isoformat(),
+        "amount": money(split.total),
+        "reason": reason,
+    }
+    posting = found or LoanPosting(
+        organisation=loan.organisation, loan=loan, kind=PostingKind.PAYMENT, n=row.n
+    )
+    told = posting.status == PostingStatus.HELD and posting.hold_code == code
+    posting.status = PostingStatus.HELD
+    posting.source = source
+    posting.idempotency_key = payment_key(loan, row.version.version, row.n)
+    posting.version = row.version
+    posting.date = day
+    posting.payment = split.total
+    posting.principal = split.principal
+    posting.interest = split.interest
+    posting.extra = split.extra
+    posting.fee = split.fee
+    posting.variance = split.variance
+    posting.hold_code = code[:60]
+    posting.hold_message = message[:500]
+    if posting.created_by_id is None:
+        posting.created_by = person
+    if not told:
+        from django.utils import timezone
+
+        posting.notified_at = timezone.now()
+    posting.save()
+    if not told:
+        audit.record(
+            "finance.loan.payment_held",
+            obj=loan,
+            meta={"n": row.n, "date": day.isoformat(), "code": code, "reason": reason[:500]},
+            actor=person,
+        )
+        alert(
+            "finance.loan.payment_held",
+            loan,
+            {
+                "n": row.n,
+                "amount": money(split.total),
+                "date": day.isoformat(),
+                "reason": reason,
+            },
+        )
+    return posting
+
+
 def post_payment(
     loan: Loan,
     n: int,
@@ -256,9 +349,11 @@ def post_payment(
     line's ``bank_account``, ``extra`` principal, ``fee`` and ``variance``)."""
     from numo9.audit import service as audit
     from numo9.ledger.models import JournalType
+    from numo9.ledger.periods import PeriodClosed
     from numo9.ledger.renumber import acting_as
     from numo9.ledger.services import post_journal
     from numo9.ledger.validation import JournalSpec
+    from numo9.orgsettings.locks import LockedPeriod
     from numo9.orgsettings.models import LockModule
 
     person = person_of(user)
@@ -315,21 +410,25 @@ def post_payment(
             "count": count,
             "loan": locked.label,
         }
-        entry = post_journal(
-            JournalSpec(
-                date=day,
-                type=JournalType.LOAN_PAYMENT,
-                narration=description,
-                source_type=SOURCE_TYPE,
-                source_id=str(locked.public_id),
-                lines=journal_lines(
-                    locked, split, bank, description, variance_account=variance_account
+        try:
+            entry = post_journal(
+                JournalSpec(
+                    date=day,
+                    type=JournalType.LOAN_PAYMENT,
+                    narration=description,
+                    source_type=SOURCE_TYPE,
+                    source_id=str(locked.public_id),
+                    lines=journal_lines(
+                        locked, split, bank, description, variance_account=variance_account
+                    ),
                 ),
-            ),
-            organisation=organisation,
-            user=person,
-            module=LockModule.BANK if getattr(bank, "is_bank", False) else LockModule.GL,
-        )
+                organisation=organisation,
+                user=person,
+                module=LockModule.BANK if getattr(bank, "is_bank", False) else LockModule.GL,
+            )
+        except (LockedPeriod, PeriodClosed) as error:
+            held = hold(locked, found, row, day, split, source=source, error=error, person=person)
+            return PostingResult(held, False)
         LoanScheduleLine._base_manager.filter(
             organisation_id=organisation.pk, id=row.id, status=ScheduleLineStatus.SCHEDULED
         ).update(status=ScheduleLineStatus.POSTED, posted_journal=entry)
@@ -390,6 +489,7 @@ __all__ = [
     "active_line",
     "check_postable",
     "existing_payment",
+    "hold",
     "journal_lines",
     "post_line",
     "post_payment",
