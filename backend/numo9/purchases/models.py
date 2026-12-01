@@ -1367,6 +1367,15 @@ class BillPayment(AuditedModel, OrgOwnedModel):
         default=Decimal("0.00"),
         db_default=Decimal("0.00"),
     )
+    #: R-02-T05 — a cross-currency payment (a USD document, a CAD bank account): what moved in
+    #: the bank account, in its currency; empty when the bank account is in the payment's.
+    bank_amount = models.DecimalField(
+        _("amount in the bank account's currency"),
+        max_digits=18,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
     reference = models.CharField(_("reference"), max_length=100, blank=True)
     status = models.CharField(
         _("status"),

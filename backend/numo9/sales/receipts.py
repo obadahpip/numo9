@@ -129,6 +129,16 @@ def foreign_payment_lines(
     Cr AR (customer credit)     what is left at the payment's rate
     Cr/Dr FX gain or loss       Σ realised gains (−) losses (+) of the allocations
     Cr/Dr Rounding              conversion cents (R-02-T02)
+
+    R-02-T05 — a **cross-currency** payment (a USD invoice paid into a CAD account,
+    ``bank_amount`` set) debits the bank the CAD it received, through the currency's exchange
+    clearing account (``banking.fx.clearing_account``), credited and debited the same CAD and
+    USD in this journal so it nets to zero; the payment's rate is what the bank gave
+    (``bank_amount / amount``)::
+
+        Dr bank (CAD)               bank_amount
+        Cr exchange clearing        bank_amount                       (USD −amount)
+        Dr exchange clearing        bank_amount                       (USD amount)
     """
     from numo9.currencies.conversion import convert_each, foreign_line, rounding_account, to_base
     from numo9.documents.discount_posting import SALES, discount_lines
@@ -136,7 +146,8 @@ def foreign_payment_lines(
     rate, currency = fx.rate_of(payment), payment.currency.upper()
     organisation = payment.organisation
     ar = ar_account()
-    money_in = [LineSpec(payment.bank_account.gl_account, debit=Decimal(payment.amount))]
+    bank_line = LineSpec(payment.bank_account.gl_account, debit=Decimal(payment.amount))
+    money_in = [] if payment.bank_amount is not None else [bank_line]
     for allocation in made:
         money_in.extend(
             discount_lines(allocation.invoice, Decimal(allocation.discount), SALES, payment.contact)
@@ -146,6 +157,16 @@ def foreign_payment_lines(
             LineSpec(ar, credit=left, contact=payment.contact, description=_("Customer credit"))
         )
     lines = convert_each(money_in, currency=currency, rate=rate)
+    if payment.bank_amount is not None:  # R-02-T05: CAD in the bank, through clearing
+        from numo9.banking.fx import clearing_account
+
+        received = Decimal(payment.bank_amount)
+        clearing = clearing_account(organisation, currency).gl_account
+        lines[:0] = [
+            LineSpec(payment.bank_account.gl_account, debit=received),
+            foreign_line(LineSpec(clearing), -received, -Decimal(payment.amount), currency, rate),
+            foreign_line(LineSpec(clearing), received, Decimal(payment.amount), currency, rate),
+        ]
     realised = ZERO
     for allocation in made:
         settled = Decimal(allocation.amount) + Decimal(allocation.discount)
@@ -249,10 +270,15 @@ def receive_payment(
     allocations: Plan | None = None,
     reference: str = "",
     exchange_rate: Decimal | None = None,
+    currency: str = "",
+    bank_amount: Decimal | None = None,
 ) -> CustomerPayment:
     """Record, post, allocate and keep the rest as a credit (module docstring). R-02-T04: the
     payment is in its bank account's currency; a foreign one converts at ``exchange_rate`` or
-    the rate of its date, and posts the realised exchange gain or loss of its allocations."""
+    the rate of its date, and posts the realised exchange gain or loss of its allocations.
+    R-02-T05: ``currency`` other than the bank account's (whose currency must then be the base)
+    is a cross-currency payment: ``amount`` in ``currency``, ``bank_amount`` what the bank
+    account received (by default ``amount`` at the rate of the date)."""
     person = _person(user)
     value = Decimal(amount).quantize(CENT)
     if value <= ZERO:
@@ -270,11 +296,15 @@ def receive_payment(
             bank_account=bank_account,
             date=date,
             amount=value,
-            currency=(getattr(bank_account, "currency", "CAD") or "CAD").upper(),
+            currency=(currency or getattr(bank_account, "currency", "CAD") or "CAD").upper(),
             reference=" ".join((reference or "").split()),
             created_by=person,
         )
-        payment.exchange_rate = _payment_rate(payment, exchange_rate)
+        cross = payment.currency != (getattr(bank_account, "currency", "") or "CAD").upper()
+        # a cross-currency payment's rate is what the bank gave when its CAD is known
+        known = Decimal("1") if cross and bank_amount else None
+        payment.exchange_rate = _payment_rate(payment, exchange_rate or known)
+        _cross_currency(payment, bank_amount)
         payment.save()
         plan = discounted_plan(contact, value, date) if allocations is None else allocations
         discounts = early_discounts(plan, date)
@@ -314,6 +344,39 @@ def receive_payment(
                 exchange_rate=payment.exchange_rate,
             ).save()
         return payment
+
+
+def _cross_currency(payment: CustomerPayment, bank_amount: Decimal | None) -> None:
+    """R-02-T05: a payment in another currency than its bank account's — the bank account is
+    in the base currency; what it received is ``bank_amount`` (by default the amount at the
+    payment's rate) and the payment's rate becomes ``bank_amount / amount``."""
+    from numo9.currencies.conversion import to_base
+    from numo9.currencies.rates import base_currency, quantize_rate
+
+    held = (getattr(payment.bank_account, "currency", "") or "CAD").upper()
+    if held == payment.currency:
+        return
+    if held != base_currency(payment.organisation):
+        raise ReceiptRefused(
+            _(
+                "%(bank)s holds %(held)s: a payment in %(currency)s goes into a %(currency)s "
+                "account or one in the base currency."
+            )
+            % {"bank": payment.bank_account, "held": held, "currency": payment.currency},
+            code="sales.payment.currency_mismatch",
+        )
+    received = (
+        Decimal(bank_amount).quantize(CENT)
+        if bank_amount
+        else to_base(Decimal(payment.amount), payment.exchange_rate)
+    )
+    if received <= ZERO:
+        raise ReceiptRefused(
+            _("What the bank account received is more than zero."),
+            code="sales.payment.not_positive",
+        )
+    payment.bank_amount = received
+    payment.exchange_rate = quantize_rate(received / Decimal(payment.amount))
 
 
 def _payment_rate(payment: CustomerPayment, requested: Decimal | None) -> Decimal:
