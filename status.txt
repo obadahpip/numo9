@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1206   Remaining: 1581   Progress: 43.27%
+TOTAL ATOMIC TASKS: 2787   Completed: 1207   Remaining: 1580   Progress: 43.31%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1545,7 +1545,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ FN-03-T13 — APIs: /finance/loans/{id}/postings, /post-line, /bank-suggestions, /confirm-bank-match, /statement-match
 ✅ FN-03-T14 — Postings tab UI (posted/upcoming/overdue, drill to JE, manual "post now")
 ✅ FN-03-T15 — Bank coding suggestion card in F-module bank transaction panel
-❌ FN-03-T16 — Property test: random payment/extra/rate-change sequences → GL liability = schedule balance after each posting
+✅ FN-03-T16 — Property test: random payment/extra/rate-change sequences → GL liability = schedule balance after each posting
 ❌ FN-03-T17 — Dashboard tile "Loan payments due this week / overdue" (K-05 widget)
 ❌ FN-03-T18 — i18n keys, audit hooks, docs (posting map for loans)
 
