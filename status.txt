@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1156   Remaining: 1631   Progress: 41.48%
+TOTAL ATOMIC TASKS: 2787   Completed: 1157   Remaining: 1630   Progress: 41.51%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1524,7 +1524,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-04-T20 — Docs: posting map table (movement type → JE lines) in data dictionary
 
 [H-02]
-❌ H-02-T15 — Acceptance test: receive 2 boxes of 12 → on-hand +24 (test enabled after H-04)
+✅ H-02-T15 — Acceptance test: receive 2 boxes of 12 → on-hand +24 (test enabled after H-04)
 
 [H-03]
 ❌ H-03-T13 — Reconciliation command manage.py tieout_stocklevels (StockLevel vs Σ movements) + Hypothesis property test
