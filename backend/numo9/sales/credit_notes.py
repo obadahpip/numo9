@@ -167,6 +167,9 @@ def approve(note: CreditNote, user: Any, *, late_adjustment: bool = False) -> Cr
             module=LockModule.AR,
         )
         locked.number = number
+        from numo9.inventory.sales_hooks import credit_note_posted
+
+        credit_note_posted(locked, person)  # H-04: lines returned to stock come back in
         locked.status = CreditNoteStatus.APPROVED
         locked.journal_entry = entry
         locked.approved_by = person

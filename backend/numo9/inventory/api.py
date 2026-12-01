@@ -44,6 +44,7 @@ from numo9.catalogue.drf import requires_feature
 from numo9.contacts.api import drf_errors
 from numo9.items.models import Item, ItemType
 from numo9.rbac.drf import requires_permission
+from numo9.sales.models import CreditNote
 from numo9.tenancy.context import current_org
 
 from . import sources
@@ -597,3 +598,85 @@ class StockCardView(APIView):
                 "results": body,
             }
         )
+
+
+# ---- credit-note returns (H-04-T10) ------------------------------------------------------------
+
+
+class ReturnLineSerializer(serializers.Serializer[Any]):
+    line = serializers.UUIDField()
+    location = serializers.UUIDField(allow_null=True)
+
+
+class ReturnsSerializer(serializers.Serializer[Any]):
+    lines = ReturnLineSerializer(many=True)
+
+
+def _returns_body(note: Any) -> dict[str, Any]:
+    from .models import CreditNoteReturn
+
+    held = {
+        r.line_id: r
+        for r in CreditNoteReturn.objects.filter(line__document=note).select_related("location")
+    }
+    return {
+        "credit_note": str(note.public_id),
+        "lines": [
+            {
+                "line": str(line.public_id),
+                "item": item_ref(line.item) if line.item_id is not None else None,
+                "tracked": bool(line.item_id is not None and line.item.is_tracked),
+                "location": location_ref(held[line.pk].location) if line.pk in held else None,
+            }
+            for line in note.lines.select_related("item__base_unit").order_by("position", "pk")
+        ],
+    }
+
+
+class CreditNoteReturnsView(APIView):
+    """``credit-notes/<id>/returns`` — which lines of a credit note return to stock, and where
+    (H-04-T10): ``GET``; ``PUT {"lines": [{"line", "location"}]}`` on a draft (``location`` null
+    takes the return off). Sales features and invoice permissions (the credit note's own)."""
+
+    queryset = CreditNote._base_manager.none()  # tenant sweep: rows of CreditNote
+
+    def _note(self, public_id: Any) -> Any:
+        found = CreditNote.objects.filter(public_id=public_id).first()
+        if found is None:
+            raise NotFound
+        return found
+
+    @requires_permission("sales.invoices.view")
+    @requires_feature("accounting.credit_notes.read")
+    @extend_schema(
+        operation_id="inventory_credit_note_returns_get", responses={200: OpenApiTypes.OBJECT}
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        return Response(_returns_body(self._note(public_id)))
+
+    @requires_permission("sales.invoices.write")
+    @requires_feature("accounting.credit_notes.write")
+    @extend_schema(
+        operation_id="inventory_credit_note_returns_set",
+        summary="Choose the credit-note lines that return to stock and their location",
+        request=ReturnsSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def put(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .sales_hooks import set_returns
+
+        note = self._note(public_id)
+        incoming = ReturnsSerializer(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        lines = {line.public_id: line for line in note.lines.select_related("item")}
+        wanted: dict[Any, Any] = {}
+        for row in incoming.validated_data["lines"]:
+            line = lines.get(row["line"])
+            if line is None:
+                raise ValidationError({"lines": [_("A line isn't on this credit note.")]})
+            wanted[line] = one_location(row["location"], active=True) if row["location"] else None
+        try:
+            set_returns(note, wanted)
+        except InventoryError as error:
+            return refused(error)
+        return Response(_returns_body(note))

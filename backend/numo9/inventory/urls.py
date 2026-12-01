@@ -27,4 +27,9 @@ urlpatterns = [
         api.StockCardView.as_view(),
         name="inventory-item-stock-card",
     ),
+    path(
+        f"{ORG}credit-notes/<uuid:public_id>/returns",
+        api.CreditNoteReturnsView.as_view(),
+        name="inventory-credit-note-returns",
+    ),
 ]

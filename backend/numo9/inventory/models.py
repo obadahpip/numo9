@@ -1078,3 +1078,26 @@ class GrniClearing(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"GRNI {self.amount} @ {self.po_line_id}"
+
+
+class CreditNoteReturn(OrgOwnedModel):
+    """A credit-note line whose goods come back into stock (H-04-T10): the line (one return per
+    line) and the location they go back to. Lines without one credit money only. When the credit
+    note is approved the return is a negative issue (``numo9.inventory.sales_hooks``)."""
+
+    line = models.OneToOneField(
+        "sales.CreditNoteLine",
+        on_delete=models.CASCADE,
+        related_name="stock_return",
+        verbose_name=_("credit note line"),
+    )
+    location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="+", verbose_name=_("location")
+    )
+
+    class Meta:
+        verbose_name = _("credit note return")
+        verbose_name_plural = _("credit note returns")
+
+    def __str__(self) -> str:
+        return f"{self.line_id} → {self.location_id}"

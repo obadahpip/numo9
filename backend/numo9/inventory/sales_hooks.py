@@ -140,3 +140,105 @@ def invoice_voided(invoice: Any, user: Any = ACTING, date: dt.date | None = None
             module=LockModule.AR,
             user=user,
         )
+
+
+# ---- credit notes (H-04-T10) ---------------------------------------------------------------------
+
+
+def set_returns(note: Any, returns: dict[Any, Any]) -> list[Any]:
+    """Mark a draft credit note's lines to return to stock: ``{line: location or None}`` (None
+    removes the return). Only tracked lines can come back; the location must be active."""
+    from numo9.sales.models import CreditNote
+
+    from .models import CreditNoteReturn, InventoryError
+
+    status = CreditNote._base_manager.filter(pk=note.pk).values_list("status", flat=True).first()
+    if status not in ("draft", "awaiting_approval"):
+        raise InventoryError(
+            _("Returns to stock are set before the credit note is approved."),
+            code="inventory.return.not_draft",
+        )
+    for line, location in returns.items():
+        if line.document_id != note.pk:
+            raise InventoryError(
+                _("A line isn't on this credit note."), code="inventory.return.foreign_line"
+            )
+        CreditNoteReturn._base_manager.filter(line_id=line.pk).delete()
+        if location is None:
+            continue
+        if line.item is None or not line.item.is_tracked:
+            raise InventoryError(
+                _("Only lines of tracked items can return to stock."),
+                code="inventory.return.not_tracked",
+            )
+        if location.is_archived or location.organisation_id != note.organisation_id:
+            raise InventoryError(
+                _("Choose an active location of this organisation."),
+                code="inventory.return.location",
+            )
+        CreditNoteReturn._base_manager.create(
+            organisation=note.organisation, line=line, location=location
+        )
+    return list(
+        CreditNoteReturn._base_manager.filter(line__document_id=note.pk).select_related(
+            "line", "location"
+        )
+    )
+
+
+def _original_cost(note: Any, item: Any) -> Decimal | None:
+    """The unit cost the credited invoice's current revision issued ``item`` at."""
+    invoice = note.invoice if note.invoice_id is not None else None
+    revision = invoice.current_revision if invoice is not None else None
+    if revision is None:
+        return None
+    cost = (
+        StockMovement._base_manager.filter(
+            organisation_id=note.organisation_id,
+            source_type=sources.INVOICE_REVISION,
+            source_id=str(revision.public_id),
+            item_id=item.pk,
+            reversal_of__isnull=True,
+        )
+        .order_by("pk")
+        .values_list("unit_cost", flat=True)
+        .first()
+    )
+    return Decimal(cost) if cost is not None else None
+
+
+def credit_note_posted(note: Any, user: Any = ACTING) -> None:
+    """Credit-note approval (H-04-T10): returned lines come back in at the original cost."""
+    from .models import CreditNoteReturn
+
+    returns = list(
+        CreditNoteReturn._base_manager.filter(line__document_id=note.pk)
+        .select_related("line__item", "location")
+        .order_by("line__position", "line_id")
+    )
+    lines = [r for r in returns if r.line.item is not None and r.line.item.is_tracked]
+    if not lines:
+        return
+    MovementService.record(
+        [
+            MovementLine(
+                r.line.item,
+                r.location,
+                abs(_qty(r.line)),
+                MovementType.ISSUE,  # a credit-note return is a negative issue
+                unit_cost=_original_cost(note, r.line.item),
+                contra_account=cogs_account(r.line.item),
+                source_line_id=str(r.line.public_id),
+                contact=note.contact,
+                description=_("Returned on credit note %(number)s") % {"number": note.number},
+            )
+            for r in lines
+        ],
+        date=note.date,
+        source_type=sources.CREDIT_NOTE,
+        source_id=str(note.public_id),
+        narration=_("Stock returned — credit note %(number)s") % {"number": note.number},
+        journal_type=JournalType.SALES,
+        module=LockModule.AR,
+        user=user,
+    )
