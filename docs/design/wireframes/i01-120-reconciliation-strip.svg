@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Fixed assets — register to GL reconciliation strip">
+<title>Numo9 wireframe — Fixed assets — register to GL reconciliation strip</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="820" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Accounting › Fixed assets</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Reconciliation strip — states</text>
+<text x="40" y="158" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Balanced</text>
+<rect x="24" y="164" width="1392" height="44" rx="8" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="40" y="191" font-size="14" fill="#067647" font-weight="700" text-anchor="start">Register 48,200.00  ·  GL 48,200.00  ·  Difference 0.00 ✓</text>
+<text x="1400" y="191" font-size="12" fill="#175CD3" font-weight="600" text-anchor="end">Checked against the GL at 30 Nov 2026 · By asset type ▸</text>
+<circle cx="20" cy="160" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="164" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="40" y="222" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Checking</text>
+<rect x="24" y="228" width="1392" height="44" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="40" y="243" width="380" height="14" rx="7" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<text x="1400" y="255" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">Checking the register against the GL…</text>
+<circle cx="20" cy="224" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="228" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="40" y="286" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">GL check failed</text>
+<rect x="24" y="292" width="1392" height="44" rx="8" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1"/>
+<text x="40" y="319" font-size="13" fill="#B54708" font-weight="600" text-anchor="start">⚠ We couldn't check the register against the GL just now. The register is up to date.</text>
+<text x="1400" y="319" font-size="13" fill="#175CD3" font-weight="700" text-anchor="end">Retry</text>
+<circle cx="20" cy="288" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="292" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="40" y="350" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">No access to balances</text>
+<rect x="24" y="356" width="1392" height="44" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="383" font-size="13" fill="#5B6472" font-weight="600" text-anchor="start">Register 48,200.00  ·  GL balances hidden — your role can't view account balances.</text>
+<circle cx="20" cy="352" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="356" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="40" y="414" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Out of balance — expanded</text>
+<rect x="24" y="420" width="1392" height="44" rx="8" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="40" y="447" font-size="14" fill="#B42318" font-weight="700" text-anchor="start">Register 48,200.00  ·  GL 49,450.00  ·  Difference −1,250.00 ✕</text>
+<text x="1400" y="447" font-size="12" fill="#B42318" font-weight="700" text-anchor="end">1 asset type out of balance · Show what differs ▾</text>
+<circle cx="20" cy="416" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="420" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="476" width="1392" height="34" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="498" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Asset type</text>
+<text x="354" y="498" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Register cost</text>
+<text x="474" y="498" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">GL cost</text>
+<text x="594" y="498" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Difference</text>
+<text x="744" y="498" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Register accum.</text>
+<text x="864" y="498" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">GL accum.</text>
+<text x="984" y="498" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Difference</text>
+<text x="1014" y="498" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Accounts</text>
+<text x="36" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Furniture and fixtures</text>
+<text x="354" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="end">8,400.00</text>
+<text x="474" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="end">8,400.00</text>
+<text x="594" y="533" font-size="13" fill="#067647" font-weight="400" text-anchor="end">0.00 ✓</text>
+<text x="744" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2,660.00</text>
+<text x="864" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2,660.00</text>
+<text x="984" y="533" font-size="13" fill="#067647" font-weight="400" text-anchor="end">0.00 ✓</text>
+<text x="1014" y="533" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1620 / 1621</text>
+<line x1="24" y1="546" x2="1416" y2="546" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="569" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Computer equipment</text>
+<text x="354" y="569" font-size="13" fill="#111111" font-weight="400" text-anchor="end">7,200.00</text>
+<text x="474" y="569" font-size="13" fill="#111111" font-weight="400" text-anchor="end">8,450.00</text>
+<text x="594" y="569" font-size="13" fill="#B42318" font-weight="700" text-anchor="end">−1,250.00</text>
+<text x="744" y="569" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2,400.00</text>
+<text x="864" y="569" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2,400.00</text>
+<text x="984" y="569" font-size="13" fill="#067647" font-weight="400" text-anchor="end">0.00 ✓</text>
+<text x="1014" y="569" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1630 / 1631</text>
+<line x1="24" y1="582" x2="1416" y2="582" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="605" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Vehicles</text>
+<text x="354" y="605" font-size="13" fill="#111111" font-weight="400" text-anchor="end">32,600.00</text>
+<text x="474" y="605" font-size="13" fill="#111111" font-weight="400" text-anchor="end">32,600.00</text>
+<text x="594" y="605" font-size="13" fill="#067647" font-weight="400" text-anchor="end">0.00 ✓</text>
+<text x="744" y="605" font-size="13" fill="#111111" font-weight="400" text-anchor="end">5,433.33</text>
+<text x="864" y="605" font-size="13" fill="#111111" font-weight="400" text-anchor="end">5,433.33</text>
+<text x="984" y="605" font-size="13" fill="#067647" font-weight="400" text-anchor="end">0.00 ✓</text>
+<text x="1014" y="605" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1640 / 1641</text>
+<line x1="24" y1="618" x2="1416" y2="618" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="1416" cy="472" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="476" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="630" width="1392" height="92" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="654" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Journal lines on 1630 Computer equipment not tied to an asset</text>
+<text x="40" y="678" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">BILL-0355 · line 3 · 12 Nov 2026 · Monitors (5) · 1,250.00</text>
+<text x="560" y="678" font-size="13" fill="#175CD3" font-weight="700" text-anchor="start">→ Create asset from this line</text>
+<text x="40" y="702" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Each offending line opens its source; creating the asset (or recoding the line) clears the difference.</text>
+<circle cx="20" cy="626" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="630" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="24" y="738" width="1392" height="122" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="768" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Strip rules</text>
+<text x="48" y="796" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Calculated every time the register opens, per asset type: register cost vs the cost account, register accumulated amortization vs its account, at today's date.</text>
+<text x="48" y="822" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Green with ✓ only when every difference is 0.00; otherwise red with the total difference and a drill-down — colour is never the only signal (✓ / ✕ and text).</text>
+<text x="48" y="848" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Loading and failure affect only the strip: the list stays usable; failure offers Retry. People without balance access see the register total only.</text>
+</svg>

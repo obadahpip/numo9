@@ -120,7 +120,15 @@ register(
         ),
     )
 )
-register(Seeder("chart", seed_chart, after=("settings",), models=("ledger.Account",)))
+register(
+    Seeder(
+        "chart",
+        seed_chart,
+        after=("settings",),
+        # The default asset types come with the chart (I-01-T05): copied and wiped with it.
+        models=("ledger.Account", "assets.AssetType"),
+    )
+)
 register(
     Seeder(
         "contacts",

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Fixed assets — empty, loading, error, gated and read-only states">
+<title>Numo9 wireframe — Fixed assets — empty, loading, error, gated and read-only states</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="820" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Accounting › Fixed assets</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Fixed assets — states</text>
+<rect x="24" y="146" width="692" height="330" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="172" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">First run (no assets yet)</text>
+<rect x="330" y="196" width="80" height="64" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="370" y="236" font-size="26" fill="#98A2B3" font-weight="400" text-anchor="middle">▦</text>
+<text x="370" y="296" font-size="14" fill="#111111" font-weight="600" text-anchor="middle">Keep every asset with its cost, amortization and CCA class — and tied to your accounts.</text>
+<text x="370" y="318" font-size="12" fill="#5B6472" font-weight="400" text-anchor="middle">Starts from your conversion date (1 Jan 2026). Nothing to set up first.</text>
+<rect x="144.0" y="346" width="128" height="34" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="208.0" y="368" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">+ Add asset</text>
+<rect x="280.0" y="346" width="148" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="354.0" y="368" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Import register</text>
+<rect x="436.0" y="346" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="516.0" y="368" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Create from a bill</text>
+<text x="370" y="420" font-size="12" fill="#067647" font-weight="600" text-anchor="middle">Reconciliation strip on an empty register: Register 0.00 · GL 0.00 · Difference 0.00 ✓</text>
+<text x="370" y="440" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">(or the GL balance of the fixed-asset accounts if assets were bought before the register)</text>
+<circle cx="20" cy="142" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="146" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="724" y="146" width="692" height="330" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="744" y="172" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Loading</text>
+<rect x="744" y="190" width="652" height="44" rx="8" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<rect x="744" y="250" width="80" height="26" rx="13" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<rect x="834" y="250" width="80" height="26" rx="13" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<rect x="924" y="250" width="80" height="26" rx="13" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1014" y="250" width="80" height="26" rx="13" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<rect x="744" y="296" width="652" height="18" rx="4" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<rect x="744" y="328" width="652" height="18" rx="4" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<rect x="744" y="360" width="652" height="18" rx="4" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<rect x="744" y="392" width="652" height="18" rx="4" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<rect x="744" y="424" width="652" height="18" rx="4" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="744" y="466" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Skeleton rows at the grid's row height; "Loading fixed assets" in the live region.</text>
+<circle cx="720" cy="142" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="720" y="146" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="492" width="452" height="214" rx="8" fill="#FFFFFF" stroke="#FECDCA" stroke-width="1"/>
+<text x="44" y="518" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Error</text>
+<text x="44" y="556" font-size="14" fill="#B42318" font-weight="700" text-anchor="start">⚠ We couldn't load your fixed assets.</text>
+<text x="44" y="580" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Nothing was changed. Check your connection and try again;</text>
+<text x="44" y="598" font-size="12" fill="#111111" font-weight="400" text-anchor="start">if it keeps happening, the reference below helps support.</text>
+<rect x="44" y="618" width="90" height="34" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="89.0" y="640" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Retry</text>
+<text x="44" y="682" font-size="11" fill="#98A2B3" font-weight="400" text-anchor="start">Reference: 7f3a-…-c210</text>
+<circle cx="20" cy="488" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="492" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="488" y="492" width="452" height="214" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="508" y="518" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Gated (package without Fixed Assets &amp; CCA)</text>
+<text x="508" y="556" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Fixed assets is part of Numo9 Fixed Assets &amp; CCA.</text>
+<text x="508" y="580" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Your package (Accounting Essentials) doesn't include it.</text>
+<text x="508" y="598" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Your fixed-asset accounts and their journals stay available.</text>
+<rect x="508" y="618" width="130" height="34" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="573.0" y="640" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">See packages</text>
+<text x="508" y="682" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">API: 402 with the product name · never a silent redirect or a 404</text>
+<circle cx="484" cy="488" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="484" y="492" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="952" y="492" width="464" height="214" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="972" y="518" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Read-only (no assets.manage)</text>
+<rect x="972" y="534" width="424" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="984" y="557" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">You can view the register. Ask an administrator to add, edit or register assets.</text>
+<rect x="972" y="584" width="110" height="34" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1027.0" y="606" font-size="13" fill="#98A2B3" font-weight="600" text-anchor="middle">+ Add asset</text>
+<text x="1092" y="606" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">← not shown at all for read-only roles</text>
+<text x="972" y="646" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Rows open read-only forms; Import, Create from a bill and the</text>
+<text x="972" y="664" font-size="12" fill="#111111" font-weight="400" text-anchor="start">row menu actions are hidden. The strip and exports stay.</text>
+<circle cx="948" cy="488" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="948" y="492" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="724" width="1392" height="148" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="754" font-size="14" fill="#111111" font-weight="700" text-anchor="start">State rules</text>
+<text x="48" y="782" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Empty: one sentence and three buttons (Add asset, Import register, Create from a bill); no "set start date" wall — the conversion date is the default start.</text>
+<text x="48" y="808" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Loading and error never hide the module: the error keeps the page frame and offers Retry; a failed GL check only affects the strip (frame 120).</text>
+<text x="48" y="834" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Gated: the feature key assets.register is missing — the card names the product; the API answers 402 with the product name (I-01-T14).</text>
+<text x="48" y="860" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Read-only: actions that change data are not rendered (not just disabled); everything else, including the strip and exports, stays.</text>
+</svg>
