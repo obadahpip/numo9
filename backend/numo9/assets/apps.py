@@ -20,6 +20,14 @@ class AssetsConfig(AppConfig):
         # transactional tests): missing versions are added, existing rows are kept (I-01-T03).
         post_migrate.connect(_seed_after_migrate, sender=self)
 
+        from numo9.ledger.template import CHART_LOADED
+
+        from .defaults import on_chart_loaded
+
+        if on_chart_loaded not in CHART_LOADED:
+            # The default asset types come with the Canadian chart template (I-01-T05).
+            CHART_LOADED.append(on_chart_loaded)
+
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         # Rows the tenant-isolation sweep makes for the asset endpoints (I-01-T04, T06).
