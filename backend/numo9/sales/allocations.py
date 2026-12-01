@@ -35,6 +35,7 @@ from django.utils.translation import gettext as _
 from numo9.ledger.models import LedgerError
 from numo9.tenancy.context import org_context
 
+from . import fx
 from .invoice_status import refresh_status
 from .models import (
     CreditApplication,
@@ -120,10 +121,16 @@ def allocate(
     *,
     date: dt.date | None = None,
     discounts: dict[int, Decimal] | None = None,
+    post_fx: bool = True,
 ) -> list[PaymentAllocation]:
     """Apply ``source`` to invoices (module docstring). ``discounts`` (invoice pk → amount): the
     early-payment discount each allocation takes (E-07-T05) — it settles amount + discount, both
-    within the invoice's open balance."""
+    within the invoice's open balance.
+
+    R-02-T04: the source and the invoice are in the same currency
+    (``sales.allocation.currency``); a foreign invoice's allocation records the CAD it relieves
+    and the realised exchange gain or loss (``numo9.sales.fx``), posted in an exchange journal of
+    its own unless ``post_fx`` is False (a payment being received posts it in its journal)."""
     person = user if getattr(user, "is_authenticated", False) else None
     wanted = [(invoice, _money(amount)) for invoice, amount in plan]
     discounts = discounts or {}
@@ -163,6 +170,18 @@ def allocate(
                     owed=owed,
                     amount=amount + taken,
                 )
+            if (row.currency or "").upper() != (locked.currency or "").upper():
+                raise _refuse(
+                    _("%(invoice)s is in %(currency)s: it is paid with %(currency)s money."),
+                    "sales.allocation.currency",
+                    invoice=row.number or row,
+                    currency=row.currency,
+                )
+            exchange: dict[str, Any] = {}
+            if fx.foreign(row):  # R-02-T04
+                relieved = fx.relief(row, amount + taken, closes=amount + taken == owed)
+                carried = fx.carried(amount + taken, fx.rate_of(locked))
+                exchange = {"base_amount": relieved, "realised_fx": carried - relieved}
             allocation = PaymentAllocation(
                 organisation=row.organisation,
                 invoice=row,
@@ -170,6 +189,7 @@ def allocate(
                 discount=taken,
                 date=day,
                 created_by=person,
+                **exchange,
                 **(
                     {"payment": locked}
                     if isinstance(locked, CustomerPayment)
@@ -177,6 +197,19 @@ def allocate(
                 ),
             )
             allocation.save()
+            if post_fx and allocation.realised_fx:
+                allocation.fx_entry = fx.post_fx(
+                    organisation=row.organisation,
+                    contact=row.contact,
+                    date=day,
+                    realised=Decimal(allocation.realised_fx),
+                    currency=row.currency,
+                    narration=_("Exchange gain or loss on %(invoice)s")
+                    % {"invoice": row.number or row},
+                    source_id=str(row.public_id),
+                    person=person,
+                )
+                allocation.save(update_fields=["fx_entry"])
             row.amount_paid = _money(row.amount_paid) + amount + taken
             row.save(update_fields=["amount_paid"])
             refresh_status(row)  # Partially paid / Paid (D-05-T07)
@@ -184,13 +217,20 @@ def allocate(
         return made
 
 
-def unallocate(allocation: PaymentAllocation, user: Any = None) -> PaymentAllocation:
+def unallocate(
+    allocation: PaymentAllocation, user: Any = None, *, voiding: Any = None
+) -> PaymentAllocation:
     """Remove an allocation: kept with the time it was removed; the invoice owes it again (with
-    the early-payment discount it took — the payment's void reverses the discount's posting)."""
+    the early-payment discount it took — the payment's void reverses the discount's posting).
+    R-02-T04: its realised exchange gain or loss is reversed (``fx.undo_fx``; ``voiding`` — the
+    payment journal being reversed, which takes its own exchange lines with it)."""
     with org_context(allocation.organisation), transaction.atomic():
         row = PaymentAllocation._base_manager.select_for_update().get(pk=allocation.pk)
         if row.reversed_at is not None:
             return row
+        fx.undo_fx(
+            row, voiding=voiding, person=user if getattr(user, "is_authenticated", False) else None
+        )
         invoice = Invoice._base_manager.select_for_update().get(pk=row.invoice_id)
         settled = _money(row.amount) + _money(row.discount)
         invoice.amount_paid = max(ZERO, _money(invoice.amount_paid) - settled)

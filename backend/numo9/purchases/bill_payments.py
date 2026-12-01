@@ -173,6 +173,7 @@ def record_payment(
     method: str = PaymentMethod.BANK,
     reference: str = "",
     batch: PaymentBatch | None = None,
+    bank_amount: Decimal | None = None,
 ) -> BillPayment:
     """A pending payment of ``bill`` (nothing posted). ``discount`` ``None`` (the default): the
     early-payment discount is worked out when the payment posts, from its date (E-07-T04); a
@@ -193,7 +194,10 @@ def record_payment(
             amount=value,
             discount=taken,
             discount_source=DiscountSource.AUTO if discount is None else DiscountSource.MANUAL,
-            currency=getattr(bank_account, "currency", "CAD") or "CAD",
+            # R-02-T05: the bill's currency; a base-currency account may pay a foreign bill
+            # (cross-currency: ``bank_amount`` is what left the account).
+            currency=(bill.currency or "CAD").upper(),
+            bank_amount=Decimal(bank_amount).quantize(CENT) if bank_amount else None,
             reference=" ".join((reference or "").split())[:100],
             created_by=_person(user),
         )
@@ -220,11 +224,133 @@ def payment_lines(payment: BillPayment, bill: Bill) -> list[LineSpec]:
     from numo9.documents.discount_posting import PURCHASE, discount_lines
 
     label = _("Bill %(number)s") % {"number": bill.number or bill.supplier_invoice_no}
+    if payment.base_amount is not None:
+        return foreign_payment_lines(payment, bill, label)
     return [
         LineSpec(ap_account(), debit=payment.settled, contact=payment.contact, description=label),
         LineSpec(_credit_account(payment), credit=Decimal(payment.amount), description=label),
         *discount_lines(bill, Decimal(payment.discount), PURCHASE, payment.contact),
     ]
+
+
+def foreign_payment_lines(payment: BillPayment, bill: Bill, label: str) -> list[LineSpec]:
+    """R-02-T04 — a foreign-currency bill payment in CAD: Dr AP the CAD it relieves (USD
+    settled) / Cr bank the amount at the payment's rate / Cr Purchase discounts at that rate /
+    Cr (gain) or Dr (loss) FX gain or loss / Rounding for conversion cents."""
+    from numo9.currencies.conversion import (
+        convert_each,
+        foreign_line,
+        fx_account,
+        reconcile,
+        rounding_account,
+    )
+    from numo9.documents.discount_posting import PURCHASE, discount_lines
+
+    rate, currency = Decimal(payment.exchange_rate), payment.currency.upper()
+    organisation = payment.organisation
+    bank_line = LineSpec(
+        _credit_account(payment), credit=Decimal(payment.amount), description=label
+    )
+    money_out = convert_each(
+        [
+            *([] if payment.bank_amount is not None else [bank_line]),
+            *discount_lines(bill, Decimal(payment.discount), PURCHASE, payment.contact),
+        ],
+        currency=currency,
+        rate=rate,
+    )
+    if payment.bank_amount is not None:  # R-02-T05: CAD out of the bank, through clearing
+        from numo9.banking.fx import clearing_account
+
+        paid = Decimal(payment.bank_amount)
+        clearing = clearing_account(organisation, currency).gl_account
+        money_out[:0] = [
+            foreign_line(LineSpec(clearing), -paid, -Decimal(payment.amount), currency, rate),
+            foreign_line(LineSpec(clearing), paid, Decimal(payment.amount), currency, rate),
+            LineSpec(_credit_account(payment), credit=paid, description=label),
+        ]
+    lines = [
+        foreign_line(
+            LineSpec(ap_account(), contact=payment.contact, description=label),
+            Decimal(payment.base_amount or 0),
+            payment.settled,
+            currency,
+            Decimal(bill.exchange_rate),
+        ),
+        *money_out,
+    ]
+    realised = Decimal(payment.realised_fx)
+    if realised:
+        lines.append(
+            LineSpec(
+                fx_account(organisation),
+                debit=ZERO if realised > 0 else -realised,
+                credit=realised if realised > 0 else ZERO,
+                description=_("Realised exchange gain or loss"),
+            )
+        )
+    return reconcile(lines, rounding_account(organisation))
+
+
+def relieved(bill: Bill) -> Decimal:
+    """The CAD already taken off a foreign bill: its posted payments' and its supplier credits'
+    (at the bill's rate)."""
+    from numo9.currencies.conversion import to_base
+
+    from .models import SupplierCreditApplication
+
+    paid = BillPayment._base_manager.filter(
+        bill_id=bill.pk, status=BillPaymentStatus.POSTED, base_amount__isnull=False
+    ).aggregate(total=models.Sum("base_amount"))["total"]
+    credited = sum(
+        (
+            to_base(Decimal(row.amount), Decimal(bill.exchange_rate))
+            for row in SupplierCreditApplication._base_manager.filter(bill_id=bill.pk)
+        ),
+        ZERO,
+    )
+    return Decimal(paid or 0) + credited
+
+
+def _exchange(payment: BillPayment, bill: Bill, owed: Decimal, settled: Decimal) -> None:
+    """R-02-T04: a foreign bill's payment — same currency, its rate, the CAD it relieves and the
+    realised gain or loss (paid less CAD than the payable carried: a gain)."""
+    from numo9.currencies.conversion import document_is_foreign, to_base
+    from numo9.currencies.rates import RateMissing, base_currency, quantize_rate, resolve_rate
+
+    held = (getattr(payment.bank_account, "currency", "") or "CAD").upper()
+    cross = held != (bill.currency or "").upper()
+    if (bill.currency or "").upper() != (payment.currency or "").upper() or (
+        cross and (held != base_currency(bill.organisation) or not document_is_foreign(bill))
+    ):
+        raise _refuse(
+            _("%(bill)s is in %(currency)s: pay it from a %(currency)s account."),
+            "purchases.payment.currency",
+            bill=str(bill),
+            currency=bill.currency,
+        )
+    if not document_is_foreign(bill):
+        payment.exchange_rate, payment.base_amount, payment.realised_fx = Decimal(1), None, ZERO
+        return
+    if cross and payment.bank_amount:  # R-02-T05: the rate the bank gave
+        payment.exchange_rate = quantize_rate(
+            Decimal(payment.bank_amount) / Decimal(payment.amount)
+        )
+    elif Decimal(payment.exchange_rate or 1) == 1:
+        try:
+            payment.exchange_rate = resolve_rate(
+                payment.organisation, payment.currency, payment.date
+            ).rate
+        except RateMissing as error:
+            raise _refuse(" ".join(error.messages), "currencies.rate.missing") from None
+    if cross and not payment.bank_amount:
+        payment.bank_amount = to_base(Decimal(payment.amount), Decimal(payment.exchange_rate))
+    if settled == owed:
+        relief = to_base(Decimal(bill.total), Decimal(bill.exchange_rate)) - relieved(bill)
+    else:
+        relief = to_base(settled, Decimal(bill.exchange_rate))
+    payment.base_amount = relief
+    payment.realised_fx = relief - to_base(settled, Decimal(payment.exchange_rate))
 
 
 def _allocate(payment: BillPayment) -> Bill:
@@ -264,6 +390,7 @@ def _allocate(payment: BillPayment) -> Bill:
             "purchases.payment.before_bill",
             date=bill.date.isoformat(),
         )
+    _exchange(payment, bill, owed, settled)
     bill.amount_paid = _money(bill.amount_paid) + settled
     bill.status = bill_status(bill)
     bill.version += 1
@@ -307,7 +434,18 @@ def post_payment(
         )
         locked.journal_entry = entry
         locked.status = BillPaymentStatus.POSTED
-        locked.save(update_fields=["journal_entry", "status", "discount", "updated_at"])
+        locked.save(
+            update_fields=[
+                "journal_entry",
+                "status",
+                "discount",
+                "exchange_rate",
+                "base_amount",
+                "realised_fx",
+                "bank_amount",
+                "updated_at",
+            ]
+        )
         payment.discount = locked.discount
         payment.journal_entry, payment.status = entry, locked.status
         audit.record(
@@ -333,8 +471,10 @@ def pay_bill(
     *,
     discount: Decimal | None = None,
     method: str = PaymentMethod.BANK,
+    bank_amount: Decimal | None = None,
 ) -> BillPayment:
-    """Record and post a payment of one bill in one transaction."""
+    """Record and post a payment of one bill in one transaction (``bank_amount``: what left a
+    base-currency account paying a foreign bill, R-02-T05)."""
     with org_context(bill.organisation), transaction.atomic():
         payment = record_payment(
             bill,
@@ -345,6 +485,7 @@ def pay_bill(
             discount=discount,
             method=method,
             reference=reference,
+            bank_amount=bank_amount,
         )
         return post_payment(payment, user)
 

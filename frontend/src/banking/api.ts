@@ -28,6 +28,10 @@ export interface BankAccount {
   masked_number: string;
   ledger_account: { id: string; code: string; name: string };
   ledger_balance: string;
+  /** R-02-T06: a foreign-currency account's balance in its own currency (null: base currency). */
+  currency_balance?: string | null;
+  /** The organisation's base currency: the currency of ``ledger_balance``. */
+  ledger_currency?: string;
   statement_balance: string | null;
   statement_balance_date: string | null;
   is_reconciled_tracking: boolean;

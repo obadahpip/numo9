@@ -17,6 +17,7 @@ class CurrenciesConfig(AppConfig):
 
         SWEEP_FACTORIES["currencies.OrgCurrency"] = _sweep_org_currency
         SWEEP_FACTORIES["currencies.ExchangeRate"] = _sweep_exchange_rate
+        SWEEP_FACTORIES["currencies.FxRevaluation"] = _sweep_revaluation
 
 
 def _sweep_org_currency(organisation: Any) -> Any:
@@ -65,6 +66,59 @@ def _sweep_exchange_rate(organisation: Any) -> Any:
             to_currency="CAD",
             rate="1.3500000000",
             reason="Sweep",
+        )
+        row.save()
+        return row
+
+
+def _sweep_revaluation(organisation: Any) -> Any:
+    """A posted revaluation (R-02-T07) with its journal, for the tenant sweep."""
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.ledger.models import Account
+    from numo9.ledger.services import post_journal
+    from numo9.ledger.validation import JournalSpec, LineSpec
+    from numo9.tenancy.context import org_context
+
+    from .models import FxRevaluation
+
+    with org_context(organisation):
+        day = dt.date(2001, 1, 31) + dt.timedelta(days=FxRevaluation.objects.count())
+        accounts = []
+        for code, kind, subtype in (
+            ("1199", "asset", "current_asset"),
+            ("4599", "revenue", "other_income"),
+        ):
+            account = Account.objects.filter(code=code).first()
+            if account is None:
+                account = Account(
+                    organisation=organisation,
+                    code=code,
+                    name_i18n={"en-ca": f"Sweep {code}"},
+                    type=kind,
+                    subtype=subtype,
+                )
+                account.save()
+            accounts.append(account)
+        entry = post_journal(
+            JournalSpec(
+                date=day,
+                type="adjustment",
+                lines=(
+                    LineSpec(accounts[0], debit=Decimal("1.00")),
+                    LineSpec(accounts[1], credit=Decimal("1.00")),
+                ),
+            ),
+            organisation=organisation,
+            user=None,
+        )
+        row = FxRevaluation(
+            organisation=organisation,
+            date=day,
+            reverse_on=day + dt.timedelta(days=1),
+            total=Decimal(1),
+            journal_entry=entry,
         )
         row.save()
         return row

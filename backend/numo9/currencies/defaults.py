@@ -10,9 +10,8 @@ document is saved in:
   for a USD customer is in USD;
 - else the base currency (the contact's currency isn't turned on).
 
-Until foreign-currency posting (R-02) exists, approving a document in another currency than the
-base is refused (``assert_base_currency``): its amounts would otherwise reach the ledger
-unconverted.
+A document in another currency than the base posts converted at its rate (R-02-T03,
+``numo9.currencies.conversion``).
 """
 
 from __future__ import annotations
@@ -50,19 +49,3 @@ def document_currency(contact: Any, requested: str = "", existing: str | None = 
     if own in enabled:
         return own
     return base_currency(organisation)
-
-
-def assert_base_currency(document: Any, refuse: Any, code: str) -> None:
-    """Raise ``refuse(message, code, …)`` when ``document`` isn't in the base currency."""
-    base = base_currency(document.organisation)
-    if document.currency != base:
-        raise refuse(
-            _(
-                "%(document)s is in %(currency)s. Approving documents in a currency other than "
-                "%(base)s isn't available yet: change its currency to %(base)s to approve it now."
-            ),
-            code,
-            document=str(document),
-            currency=document.currency,
-            base=base,
-        )

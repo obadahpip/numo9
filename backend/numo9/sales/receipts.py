@@ -37,6 +37,7 @@ from typing import Any
 from django.db import transaction
 from django.utils.translation import gettext as _
 
+from numo9.currencies.conversion import fx_account, reconcile
 from numo9.ledger.models import Account, JournalType, LedgerError, SystemRole
 from numo9.ledger.renumber import acting_as
 from numo9.ledger.services import post_journal
@@ -45,6 +46,7 @@ from numo9.orgsettings.locks import assert_not_locked
 from numo9.orgsettings.models import LockModule
 from numo9.tenancy.context import org_context
 
+from . import fx
 from .allocations import CENT, ZERO, Plan, allocate, auto_allocate, open_balance
 from .current import current_number
 from .models import (
@@ -86,6 +88,8 @@ def payment_lines(
     customer credit."""
     from numo9.documents.discount_posting import SALES, discount_lines
 
+    if fx.foreign(payment):
+        return foreign_payment_lines(payment, made, left)
     ar = ar_account()
     lines = [LineSpec(payment.bank_account.gl_account, debit=Decimal(payment.amount))]
     for allocation in made:
@@ -112,6 +116,88 @@ def payment_lines(
             )
         )
     return lines
+
+
+def foreign_payment_lines(
+    payment: CustomerPayment, made: list[PaymentAllocation], left: Decimal
+) -> list[LineSpec]:
+    """R-02-T04 — a payment in a foreign currency, in CAD::
+
+    Dr bank                     amount at the payment's rate      (USD amount)
+    Dr Sales discounts given    the discounts at the payment's rate
+    Cr AR (invoice)             the CAD each allocation relieves  (USD amount + discount)
+    Cr AR (customer credit)     what is left at the payment's rate
+    Cr/Dr FX gain or loss       Σ realised gains (−) losses (+) of the allocations
+    Cr/Dr Rounding              conversion cents (R-02-T02)
+
+    R-02-T05 — a **cross-currency** payment (a USD invoice paid into a CAD account,
+    ``bank_amount`` set) debits the bank the CAD it received, through the currency's exchange
+    clearing account (``banking.fx.clearing_account``), credited and debited the same CAD and
+    USD in this journal so it nets to zero; the payment's rate is what the bank gave
+    (``bank_amount / amount``)::
+
+        Dr bank (CAD)               bank_amount
+        Cr exchange clearing        bank_amount                       (USD −amount)
+        Dr exchange clearing        bank_amount                       (USD amount)
+    """
+    from numo9.currencies.conversion import convert_each, foreign_line, rounding_account, to_base
+    from numo9.documents.discount_posting import SALES, discount_lines
+
+    rate, currency = fx.rate_of(payment), payment.currency.upper()
+    organisation = payment.organisation
+    ar = ar_account()
+    bank_line = LineSpec(payment.bank_account.gl_account, debit=Decimal(payment.amount))
+    money_in = [] if payment.bank_amount is not None else [bank_line]
+    for allocation in made:
+        money_in.extend(
+            discount_lines(allocation.invoice, Decimal(allocation.discount), SALES, payment.contact)
+        )
+    if left > ZERO:
+        money_in.append(
+            LineSpec(ar, credit=left, contact=payment.contact, description=_("Customer credit"))
+        )
+    lines = convert_each(money_in, currency=currency, rate=rate)
+    if payment.bank_amount is not None:  # R-02-T05: CAD in the bank, through clearing
+        from numo9.banking.fx import clearing_account
+
+        received = Decimal(payment.bank_amount)
+        clearing = clearing_account(organisation, currency).gl_account
+        lines[:0] = [
+            LineSpec(payment.bank_account.gl_account, debit=received),
+            foreign_line(LineSpec(clearing), -received, -Decimal(payment.amount), currency, rate),
+            foreign_line(LineSpec(clearing), received, Decimal(payment.amount), currency, rate),
+        ]
+    realised = ZERO
+    for allocation in made:
+        settled = Decimal(allocation.amount) + Decimal(allocation.discount)
+        relieved = Decimal(
+            allocation.base_amount if allocation.base_amount is not None else to_base(settled, rate)
+        )
+        lines.append(
+            foreign_line(
+                LineSpec(
+                    ar,
+                    contact=payment.contact,
+                    description=_("Invoice %(number)s")
+                    % {"number": current_number(allocation.invoice)},
+                ),
+                -relieved,
+                -settled,
+                currency,
+                fx.rate_of(allocation.invoice),
+            )
+        )
+        realised += Decimal(allocation.realised_fx)
+    if realised:
+        lines.append(
+            LineSpec(
+                fx_account(organisation),
+                debit=ZERO if realised > 0 else -realised,
+                credit=realised if realised > 0 else ZERO,
+                description=_("Realised exchange gain or loss"),
+            )
+        )
+    return reconcile(lines, rounding_account(organisation))
 
 
 def already_discounted(invoice: Invoice) -> Decimal:
@@ -183,8 +269,16 @@ def receive_payment(
     *,
     allocations: Plan | None = None,
     reference: str = "",
+    exchange_rate: Decimal | None = None,
+    currency: str = "",
+    bank_amount: Decimal | None = None,
 ) -> CustomerPayment:
-    """Record, post, allocate and keep the rest as a credit (module docstring)."""
+    """Record, post, allocate and keep the rest as a credit (module docstring). R-02-T04: the
+    payment is in its bank account's currency; a foreign one converts at ``exchange_rate`` or
+    the rate of its date, and posts the realised exchange gain or loss of its allocations.
+    R-02-T05: ``currency`` other than the bank account's (whose currency must then be the base)
+    is a cross-currency payment: ``amount`` in ``currency``, ``bank_amount`` what the bank
+    account received (by default ``amount`` at the rate of the date)."""
     person = _person(user)
     value = Decimal(amount).quantize(CENT)
     if value <= ZERO:
@@ -202,14 +296,23 @@ def receive_payment(
             bank_account=bank_account,
             date=date,
             amount=value,
-            currency=getattr(bank_account, "currency", "CAD") or "CAD",
+            currency=(currency or getattr(bank_account, "currency", "CAD") or "CAD").upper(),
             reference=" ".join((reference or "").split()),
             created_by=person,
         )
+        cross = payment.currency != (getattr(bank_account, "currency", "") or "CAD").upper()
+        # a cross-currency payment's rate is what the bank gave when its CAD is known
+        known = Decimal("1") if cross and bank_amount else None
+        payment.exchange_rate = _payment_rate(payment, exchange_rate or known)
+        _cross_currency(payment, bank_amount)
         payment.save()
         plan = discounted_plan(contact, value, date) if allocations is None else allocations
         discounts = early_discounts(plan, date)
-        made = allocate(payment, plan, person, date=date, discounts=discounts) if plan else []
+        made = (
+            allocate(payment, plan, person, date=date, discounts=discounts, post_fx=False)
+            if plan
+            else []
+        )
         left = payment.unallocated
         payment.journal_entry = post_journal(
             JournalSpec(
@@ -225,6 +328,10 @@ def receive_payment(
             module=LockModule.AR,
         )
         payment.save(update_fields=["journal_entry"])
+        for allocation in made:
+            if allocation.realised_fx:  # posted in the payment's journal (R-02-T04)
+                allocation.fx_entry = payment.journal_entry
+                allocation.save(update_fields=["fx_entry"])
         if left > ZERO:
             CustomerCredit(
                 organisation=organisation,
@@ -234,8 +341,56 @@ def receive_payment(
                 date=date,
                 amount=left,
                 currency=payment.currency,
+                exchange_rate=payment.exchange_rate,
             ).save()
         return payment
+
+
+def _cross_currency(payment: CustomerPayment, bank_amount: Decimal | None) -> None:
+    """R-02-T05: a payment in another currency than its bank account's — the bank account is
+    in the base currency; what it received is ``bank_amount`` (by default the amount at the
+    payment's rate) and the payment's rate becomes ``bank_amount / amount``."""
+    from numo9.currencies.conversion import to_base
+    from numo9.currencies.rates import base_currency, quantize_rate
+
+    held = (getattr(payment.bank_account, "currency", "") or "CAD").upper()
+    if held == payment.currency:
+        return
+    if held != base_currency(payment.organisation):
+        raise ReceiptRefused(
+            _(
+                "%(bank)s holds %(held)s: a payment in %(currency)s goes into a %(currency)s "
+                "account or one in the base currency."
+            )
+            % {"bank": payment.bank_account, "held": held, "currency": payment.currency},
+            code="sales.payment.currency_mismatch",
+        )
+    received = (
+        Decimal(bank_amount).quantize(CENT)
+        if bank_amount
+        else to_base(Decimal(payment.amount), payment.exchange_rate)
+    )
+    if received <= ZERO:
+        raise ReceiptRefused(
+            _("What the bank account received is more than zero."),
+            code="sales.payment.not_positive",
+        )
+    payment.bank_amount = received
+    payment.exchange_rate = quantize_rate(received / Decimal(payment.amount))
+
+
+def _payment_rate(payment: CustomerPayment, requested: Decimal | None) -> Decimal:
+    """The payment's rate: 1 in the base currency; the rate given; else its date's (R-01)."""
+    from numo9.currencies.rates import RateMissing, resolve_rate
+
+    if not fx.foreign(payment):
+        return Decimal("1")
+    if requested:
+        return Decimal(requested)
+    try:
+        return resolve_rate(payment.organisation, payment.currency, payment.date).rate
+    except RateMissing as error:
+        raise ReceiptRefused(" ".join(error.messages), code="currencies.rate.missing") from None
 
 
 def apply_credit(
@@ -285,6 +440,30 @@ def refund_credit(
             created_by=person,
         )
         refund.save()
+        lines = [
+            LineSpec(ar_account(), debit=value, contact=locked.contact),
+            LineSpec(bank_account.gl_account, credit=value),
+        ]
+        if fx.foreign(locked):  # R-02: at the CAD the credit carried; the difference realised
+            from numo9.currencies.conversion import refund_rate, settlement_lines
+
+            def refused(message: str, code: str) -> ReceiptRefused:
+                return ReceiptRefused(message, code=code)
+
+            lines = settlement_lines(
+                control=ar_account(),
+                contact=locked.contact,
+                money=bank_account.gl_account,
+                currency=locked.currency,
+                value=value,
+                carried_rate=fx.rate_of(locked),
+                money_rate=refund_rate(
+                    locked.organisation, locked.currency, bank_account, date, refused
+                ),
+                money_out=True,
+                organisation=locked.organisation,
+                description=_("Customer credit"),
+            )
         entry = post_journal(
             JournalSpec(
                 date=date,
@@ -292,10 +471,7 @@ def refund_credit(
                 narration=_("Refund to %(contact)s") % {"contact": locked.contact.display_name},
                 source_type=REFUND_SOURCE,
                 source_id=str(refund.public_id),
-                lines=[
-                    LineSpec(ar_account(), debit=value, contact=locked.contact),
-                    LineSpec(bank_account.gl_account, credit=value),
-                ],
+                lines=lines,
             ),
             organisation=locked.organisation,
             user=person,

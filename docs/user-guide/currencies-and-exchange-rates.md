@@ -64,15 +64,72 @@ A contact has a **currency** (on the contact's details). A new invoice for a cus
 for a supplier — whose currency is turned on starts in that currency; you can still choose another
 one that is turned on. A currency that isn't turned on falls back to the base currency.
 
-!!! note "Approving foreign-currency documents"
-    Approving (posting) invoices and bills in a currency other than the base currency arrives with
-    foreign-currency posting and exchange gains and losses. Until then Numo9 refuses to approve
-    them — it never posts foreign amounts to the ledger unconverted. Change the document's
-    currency to the base currency to approve it now.
+## Invoices, bills and credit notes in a foreign currency
+
+A document in a foreign currency keeps its own amounts (what the customer sees) and posts to your
+books **converted at its rate** — the rate of its date, or the rate you type on the document
+(**Change** on the rate line). The rate is kept with the document when it is approved.
+
+- Each line and each tax is converted at that rate; GST/HST is reported in CAD at the rate of the
+  document date.
+- The receivable (or payable) is the converted **total**; when the converted lines don't add up
+  to it by a cent, the cent goes to the **Rounding** account.
+- A document whose date has no known rate can't be approved until you enter one.
+- The PDF shows foreign amounts with their code: **USD 1,000.00**.
+
+## Payments and exchange gains or losses
+
+When a foreign invoice is paid, the money is worth a different amount of CAD than the invoice was
+booked at — the difference is a **realised exchange gain or loss**, posted with the payment to
+*Foreign exchange gain or loss*:
+
+- **Partial payments** each relieve their share at the invoice's rate; the payment that settles
+  the invoice takes whatever is left, so nothing stays on accounts receivable.
+- An **overpayment** stays as a customer credit in the same currency; applying it later, or
+  applying a credit note, realises its own difference.
+- Removing an allocation (or deleting the payment) takes its gain or loss back out.
+- **USD invoice paid into a CAD account**: the payment is recorded in USD with the CAD that
+  arrived in the account. It goes through the *USD exchange clearing* account, which is back at
+  zero right after; the payment's rate is what your bank gave you.
+- Bills work the same way on accounts payable.
+- **Revising** a paid foreign invoice keeps the gains and losses already realised; if the new
+  total is below what was paid, the excess becomes a customer credit.
+
+## Foreign-currency bank accounts
+
+A bank account can hold another currency (choose it when you add the account). Its balance shows
+in that currency with the CAD equivalent below it (*$1,368.40 CAD in the ledger*). Money spent or
+received in it is entered in its currency and converted at the rate of the day.
+
+## Revaluing at a period end
+
+Open foreign balances are booked at the rates of their documents. To show them at a period-end
+rate, choose **Revalue foreign balances** on **Settings → Currencies**:
+
+1. pick the date (the last day of the previous month is suggested);
+2. **Preview** lists every open receivable, payable and foreign bank balance: the balance in its
+   currency, what it's booked at, the rate, what it's worth that day and the **unrealised gain or
+   loss**;
+3. **Post revaluation** posts exactly that as an *adjusting* journal, which **reverses itself on
+   the first day of the next period** — the real gain or loss is recognised only when the money
+   moves. A date can be revalued once.
+
+## Showing the currency code on documents
+
+**Always show the currency code** (Settings → Currencies, *On documents*) prints every amount
+with its code, CAD included (**CAD 1,000.00**). Documents in another currency always show it.
+
+## Reports
+
+- **Foreign exchange gain or loss** — realised and unrealised gains and losses for a period,
+  journal by journal.
+- **Aged receivables / payables** — type a **Currency** (*USD*) to see that currency's documents
+  in that currency; leave it empty to see everything in CAD.
 
 ## Who can do what
 
 - **See currencies and rates** — `accounting.currencies.view` (owners, admins, accountants,
   reviewers, read-only staff…).
-- **Turn currencies on and off, enter rates, change the base currency** —
-  `accounting.currencies.manage`.
+- **Turn currencies on and off, enter rates, change the base currency, the currency-code option**
+  — `accounting.currencies.manage`.
+- **Post a revaluation** — `accounting.journals.post`.

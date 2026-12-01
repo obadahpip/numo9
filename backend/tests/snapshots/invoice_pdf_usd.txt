@@ -1,0 +1,23 @@
+NUMO9
+Numbers build a brighter tomorrow
+Maple Exports Inc.
+ON
+Invoice
+Bill to
+ON Customer Ltd
+Somewhere ON
+Invoice number INV-0001
+Invoice date 15 Jun 2026
+DESCRIPTION QUANTITY UNIT PRICE DISCOUNTTAX AMOUNT
+Line 1 1 USD 1,000.00 HST 13 % (Ontario) on sales USD 1,000.00
+Subtotal USD 1,000.00
+HST (ON) USD 130.00
+Total (USD) USD 1,130.00
+Amount due USD 1,130.00
+Payment advice — detach and return with your payment
+To Maple Exports Inc.
+Customer ON Customer Ltd
+Invoice number INV-0001
+Amount due USD 1,130.00
+Amount enclosed ______________________
+Prepared with Numo9 Page 1 of 1

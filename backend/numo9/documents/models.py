@@ -7,7 +7,8 @@ bills, purchase orders and supplier credits.
 - ``contact`` — the customer or supplier (B-01); ``date`` and ``due_date`` (required on save by
   the editors, D-01-T17; resolved from ``terms`` by ``numo9.documents.due_dates``);
 - ``terms`` — the payment term from the master list (B-01-T05);
-- ``currency`` — CAD in Phase 1 (R-01 adds the others);
+- ``currency`` — the document currency (R-01: the contact's by default) and ``exchange_rate``,
+  one unit of it in the base currency (R-02-T01; 1 for a base-currency document);
 - ``tax_mode`` — exclusive / inclusive / no tax (the same three as spend money);
 - ``ship_to_country`` / ``ship_to_province`` — the document ship-to that places the supply
   (G-02); empty → the contact's own addresses;
@@ -81,6 +82,16 @@ class DocumentBase(AuditedModel, OrgOwnedModel):
     )
     reference = models.CharField(_("reference"), max_length=255, blank=True)
     currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    #: R-02-T01: one unit of ``currency`` in the base currency (CAD), the rate on the document
+    #: date (R-01 resolver) or the one typed on the document; 1 for a base-currency document.
+    #: The ledger amounts of the posting are the document's amounts at this rate (R-02-T02).
+    exchange_rate = models.DecimalField(
+        _("exchange rate"),
+        max_digits=20,
+        decimal_places=10,
+        default=Decimal("1"),
+        db_default=Decimal("1"),
+    )
     tax_mode = models.CharField(
         _("amounts are"), max_length=16, choices=TaxMode.choices, default=TaxMode.EXCLUSIVE
     )
@@ -126,6 +137,9 @@ class DocumentBase(AuditedModel, OrgOwnedModel):
                 condition=models.Q(due_date__isnull=True)
                 | models.Q(due_date__gte=models.F("date")),
                 name=f"{prefix}_due_after_date",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(exchange_rate__gt=0), name=f"{prefix}_exchange_rate_positive"
             ),
         ]
 

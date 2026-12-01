@@ -98,6 +98,9 @@ Partition-ready: primary key `(organisation_id, id)` (C-02-T03 hash-partitions b
 | `tracking` | jsonb | no | Tracking categories (C-03) |
 | `description` | varchar(500) | no | Line description |
 | `tax_code` | varchar(60) | no | Tax code key (G-01) |
+| `currency` | varchar(3) | yes | R-02-T01: the document's currency when it isn't the base one; empty on a base-currency line. Set together with `foreign_amount` (`ledger_line_foreign_currency_pair`) |
+| `foreign_amount` | numeric(18,2) | yes | R-02-T01: the line's amount in `currency`, signed like the line (debit +, credit −; 0 for a CAD-only adjustment such as a revaluation). `debit` / `credit` stay the base-currency amount |
+| `exchange_rate` | numeric(20,10) | yes | R-02-T01: the rate the conversion used (1 `currency` in the base); > 0 (`ledger_line_exchange_rate_positive`) |
 | `created_at`, `updated_at` | timestamptz | no | Set automatically |
 
 Indexes `(organisation, account, book)` (trial balance), `(organisation, account, date, book)`
@@ -413,6 +416,32 @@ The organisation's own rate for a day (R-01-T01, T05). Business record: `OrgOwne
 
 `(organisation, date, from_currency, to_currency, source)` is unique among live rows
 (`currencies_exchangerate_one_per_day`).
+
+### `currencies_fxrevaluation` — Exchange revaluation {#currencies-fxrevaluation}
+
+An unrealised exchange revaluation (R-02-T07). `OrgOwnedModel`, row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `date` | date | no | The period end revalued |
+| `reverse_on` | date | no | Day 1 of the next month: the journal's automatic reversal; after `date` (`currencies_fxrevaluation_reverses_after`) |
+| `rows` | jsonb | no | What the preview showed and the journal posted: per account, contact and currency the foreign balance, CAD carried, rate, CAD revalued, adjustment |
+| `total` | numeric(18,2) | no | Net unrealised gain (+) or loss (−) |
+| `journal_entry_id` | bigint → `ledger_journalentry` | no | The Adjusting journal; one-to-one, `PROTECT` |
+
+### Foreign-currency columns elsewhere (R-02)
+
+- Every document on `DocumentBase` (invoices, credit notes, quotes, bills, supplier credits,
+  purchase orders): `exchange_rate` numeric(20,10), default 1, > 0 (`<prefix>_exchange_rate_positive`)
+  — 1 document currency unit in the base currency, stored at approval.
+- `sales_customerpayment`: `exchange_rate`; `bank_amount` (a cross-currency payment: what the
+  base-currency bank account received). `sales_customercredit`: `exchange_rate` (the rate its CAD
+  sits on AR at). `sales_paymentallocation` and `sales_creditapplication`: `base_amount` (CAD
+  relieved on the invoice), `realised_fx` (gain + / loss −), `fx_entry_id` (the journal that
+  posted it).
+- `purchases_billpayment`: `exchange_rate`, `base_amount`, `realised_fx`, `bank_amount`.
+- `orgsettings_organisationsettings.documents_show_currency_code` — print every amount with its
+  currency code (R-02-T09).
 
 ## Projects (`projects`) {#projects}
 

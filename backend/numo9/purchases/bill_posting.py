@@ -99,6 +99,14 @@ def bill_lines(bill: Bill, shown: Preview) -> tuple[LineSpec, ...]:
     lines = list(shown.lines)
     if held <= 0:
         return tuple(lines)
+    # R-02-T03: a foreign bill's holdback moves at the bill's rate, keeping its USD amount.
+    foreign: dict[str, Any] = {}
+    held_foreign = held
+    if shown.currency:
+        from numo9.currencies.conversion import to_base
+
+        held = to_base(held_foreign, shown.exchange_rate)
+        foreign = {"currency": shown.currency, "exchange_rate": shown.exchange_rate}
     ap = Account.objects.get(system_role=SystemRole.AP)
     for index, line in enumerate(lines):
         account_id = line.account.pk if isinstance(line.account, Account) else line.account
@@ -110,6 +118,11 @@ def bill_lines(bill: Bill, shown: Preview) -> tuple[LineSpec, ...]:
                 contact=line.contact,
                 tracking=dict(line.tracking or {}),
                 project=line.project,
+                **(
+                    {**foreign, "foreign_amount": Decimal(line.foreign_amount) + held_foreign}
+                    if foreign
+                    else {}
+                ),
             )
             lines.insert(
                 index + 1,
@@ -118,6 +131,7 @@ def bill_lines(bill: Bill, shown: Preview) -> tuple[LineSpec, ...]:
                     credit=held,
                     description=_("Holdback"),
                     contact=line.contact,
+                    **({**foreign, "foreign_amount": -held_foreign} if foreign else {}),
                 ),
             )
             return tuple(line for line in lines if line.debit or line.credit)
@@ -186,9 +200,9 @@ def approve(bill: Bill, user: Any, *, with_variance: bool = False) -> Bill:
                 bill=str(locked),
                 status=str(BillStatus(locked.status).label).lower(),
             )
-        from numo9.currencies.defaults import assert_base_currency
+        from numo9.currencies.conversion import fix_rate_or_refuse
 
-        assert_base_currency(locked, _refuse, "purchases.bill.foreign_currency")
+        fix_rate_or_refuse(locked, _refuse)  # R-02-T03: the rate of its date, stored with it
         _check_supplier_invoice(locked)
         shown = bill_preview(locked)
         if not shown.complete:

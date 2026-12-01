@@ -14,6 +14,9 @@ the books or the bank). The services are ``receipts`` (receive, apply, refund), 
   ``allocations`` (or ``null``) the payment is **auto-allocated** oldest due first; ``[]`` keeps
   it all as a credit. What no invoice takes is kept as a customer credit (an overpayment, or a
   prepayment when no invoice was paid): the answer's ``credit_created`` says how much (201);
+  R-02: ``exchange_rate?`` (a foreign payment's rate; default the rate of its date), and for a
+  cross-currency payment (USD invoices into a CAD account) ``currency`` and ``bank_amount?``
+  (what the bank account received);
 - ``GET payments-received/open-invoices?customer=&amount=`` — the customer's invoices with money
   owed, oldest due first (the allocation table), each with ``suggested`` (what auto-allocate
   gives it for ``amount``), plus ``credit_available`` (the customer's unused credits);
@@ -136,6 +139,8 @@ def payment_row(payment: CustomerPayment) -> dict[str, Any]:
         "credit": _money(_credit_left(payment)),
         "unallocated": _money(allocating.available(payment)),
         "currency": payment.currency,
+        "exchange_rate": str(payment.exchange_rate),
+        "bank_amount": None if payment.bank_amount is None else _money(payment.bank_amount),
         "reference": payment.reference,
         "url": payment_url(payment),
     }
@@ -148,6 +153,9 @@ def _allocation(row: PaymentAllocation) -> dict[str, Any]:
         "amount": _money(row.amount),
         "invoice": _invoice_ref(row.invoice),
         "removed_at": row.reversed_at.isoformat() if row.reversed_at else None,
+        # R-02-T04: the CAD it took off a foreign invoice and the realised gain (+) / loss (−)
+        "base_amount": None if row.base_amount is None else _money(row.base_amount),
+        "realised_fx": _money(row.realised_fx),
     }
 
 
@@ -380,6 +388,26 @@ class PaymentSerializer(serializers.Serializer[Any]):
     allocations = AllocationSerializer(  # type: ignore[call-arg]
         many=True, required=False, allow_null=True, default=None, max_length=500
     )
+    # R-02-T04: a foreign payment's rate; empty: the rate of its date.
+    exchange_rate = serializers.DecimalField(
+        max_digits=20,
+        decimal_places=10,
+        min_value=Decimal("0.0000000001"),
+        required=False,
+        allow_null=True,
+        default=None,
+    )
+    # R-02-T05: a cross-currency payment — the invoices' currency (empty: the bank account's)
+    # and what the base-currency bank account received.
+    currency = serializers.RegexField(r"^[A-Za-z]{3}$", required=False, default="")
+    bank_amount = serializers.DecimalField(
+        max_digits=18,
+        decimal_places=2,
+        min_value=Decimal("0.01"),
+        required=False,
+        allow_null=True,
+        default=None,
+    )
 
 
 class AllocateSerializer(serializers.Serializer[Any]):
@@ -499,6 +527,9 @@ class PaymentListView(PaymentView):
                 request.user,
                 allocations=plan,
                 reference=data["reference"],
+                exchange_rate=data.get("exchange_rate"),
+                currency=data.get("currency") or "",
+                bank_amount=data.get("bank_amount"),
             )
         except LedgerError as error:
             return _refused(error)

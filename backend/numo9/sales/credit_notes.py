@@ -26,6 +26,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from numo9.currencies.conversion import fix_rate_or_refuse, preview_rate
 from numo9.documents.posting import Preview, preview
 from numo9.ledger.models import JournalType
 from numo9.ledger.renumber import acting_as
@@ -36,6 +37,7 @@ from numo9.orgsettings.models import DocType, LockModule
 from numo9.orgsettings.numbering import allocate_number
 from numo9.tenancy.context import org_context
 
+from . import fx
 from .models import (
     CreditApplication,
     CreditNote,
@@ -74,6 +76,8 @@ def credit_note_preview(note: CreditNote) -> Preview:
             discount_type=note.discount_type,
             discount_value=note.discount_value,
             contact=note.contact,
+            currency=note.currency,
+            exchange_rate=preview_rate(note),  # R-02-T03
         )
 
 
@@ -141,6 +145,7 @@ def approve(note: CreditNote, user: Any, *, late_adjustment: bool = False) -> Cr
                 _("A credit note can credit only an approved invoice of the same customer."),
                 "sales.credit_note.invoice_mismatch",
             )
+        fix_rate_or_refuse(locked, _refuse)  # R-02-T03
         shown = credit_note_preview(locked)
         if not shown.complete:
             raise _refuse(
@@ -267,6 +272,28 @@ def refund_credit_note(
             created_by=person,
         )
         refund.save()
+        label = _("Credit note %(number)s") % {"number": locked.number}
+        lines = [
+            LineSpec(ar_account(), debit=value, contact=locked.contact, description=label),
+            LineSpec(bank_account.gl_account, credit=value),
+        ]
+        if fx.foreign(locked):  # R-02: at the CAD the note carried; the difference realised
+            from numo9.currencies.conversion import refund_rate, settlement_lines
+
+            lines = settlement_lines(
+                control=ar_account(),
+                contact=locked.contact,
+                money=bank_account.gl_account,
+                currency=locked.currency,
+                value=value,
+                carried_rate=fx.rate_of(locked),
+                money_rate=refund_rate(
+                    locked.organisation, locked.currency, bank_account, date, _refuse
+                ),
+                money_out=True,
+                organisation=locked.organisation,
+                description=label,
+            )
         refund.journal_entry = post_journal(
             JournalSpec(
                 date=date,
@@ -275,15 +302,7 @@ def refund_credit_note(
                 % {"number": locked.number, "contact": locked.contact.display_name},
                 source_type=REFUND_SOURCE,
                 source_id=str(refund.public_id),
-                lines=[
-                    LineSpec(
-                        ar_account(),
-                        debit=value,
-                        contact=locked.contact,
-                        description=_("Credit note %(number)s") % {"number": locked.number},
-                    ),
-                    LineSpec(bank_account.gl_account, credit=value),
-                ],
+                lines=lines,
             ),
             organisation=locked.organisation,
             user=person,
@@ -364,6 +383,13 @@ def apply_credit_note(
                     owed=f"{owed:.2f}",
                     amount=f"{amount:.2f}",
                 )
+            exchange: dict[str, Any] = {}
+            if fx.foreign(row):  # R-02-T04: the note's CAD against the invoice's
+                relieved = fx.relief(row, amount, closes=amount == owed)
+                exchange = {
+                    "base_amount": relieved,
+                    "realised_fx": fx.carried(amount, fx.rate_of(locked)) - relieved,
+                }
             application = CreditApplication(
                 organisation=row.organisation,
                 credit_note=locked,
@@ -371,8 +397,22 @@ def apply_credit_note(
                 amount=amount,
                 date=day,
                 created_by=person,
+                **exchange,
             )
             application.save()
+            if application.realised_fx:
+                application.fx_entry = fx.post_fx(
+                    organisation=row.organisation,
+                    contact=row.contact,
+                    date=day,
+                    realised=Decimal(application.realised_fx),
+                    currency=row.currency,
+                    narration=_("Exchange gain or loss on %(invoice)s")
+                    % {"invoice": row.number or row},
+                    source_id=str(row.public_id),
+                    person=person,
+                )
+                application.save(update_fields=["fx_entry"])
             refresh_status(row)  # Partially paid / Paid (D-05-T07)
             made.append(application)
         locked.amount_applied = _money(locked.amount_applied) + total
@@ -395,6 +435,7 @@ def unapply_credit_note(application: CreditApplication, user: Any = None) -> Cre
             return row
         locked = CreditNote._base_manager.select_for_update().get(pk=row.credit_note_id)
         invoice = Invoice._base_manager.select_for_update().get(pk=row.invoice_id)
+        fx.undo_fx(row, person=_person(user))  # R-02-T04
         row.reversed_at = timezone.now()
         row.save(update_fields=["reversed_at"])
         locked.amount_applied = max(ZERO, _money(locked.amount_applied) - _money(row.amount))

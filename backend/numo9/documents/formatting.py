@@ -4,11 +4,21 @@
 |---|---|---|
 | Date | ``26 Oct 2026`` | ``26 oct. 2026`` |
 | Money | ``$1,234.56`` | ``1 234,56 $`` |
+| Money with its code (R-02-T09) | ``USD 1,234.56`` | ``1 234,56 USD`` |
+
+A document in another currency than the base prints its amounts with the **currency code**
+(``USD 1,234.56`` — "$" alone would read as Canadian dollars); with the organisation's option
+"always show the currency code" every document does (``CAD 1,234.56``). ``money_style``
+(set by ``documents.pdf.render_html`` from the context's ``currency``, ``base_currency`` and
+``show_currency_code``) says so for the amounts of one document.
 """
 
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from decimal import ROUND_HALF_UP, Decimal
 
 from numo9.i18n.locale import DEFAULT, normalise_locale
@@ -44,8 +54,34 @@ def format_date(value: dt.date, locale: str | None = None) -> str:
     return f"{value.day} {month} {value.year}"
 
 
-def format_money(amount: Decimal | int | str, locale: str | None = None) -> str:
-    """CAD amount: ``$1,234.56`` / ``-$1,234.56`` (en-CA), ``1 234,56 $`` (fr-CA).
+#: The currency code amounts print with ("" — the base currency's "$").
+_MONEY_CODE: ContextVar[str] = ContextVar("numo9_document_money_code", default="")
+
+
+def money_code(currency: str, *, base: str = "CAD", always: bool = False) -> str:
+    """The code a document's amounts carry: its currency when it isn't the base one, or always
+    when the organisation asks for it (module docstring); "" otherwise."""
+    code = (currency or "").upper()
+    if code and (always or code != (base or "CAD").upper()):
+        return code
+    return ""
+
+
+@contextmanager
+def money_style(code: str) -> Iterator[None]:
+    """Amounts formatted inside print with ``code`` (``money_code``)."""
+    token = _MONEY_CODE.set(code)
+    try:
+        yield
+    finally:
+        _MONEY_CODE.reset(token)
+
+
+def format_money(
+    amount: Decimal | int | str, locale: str | None = None, code: str | None = None
+) -> str:
+    """CAD amount: ``$1,234.56`` / ``-$1,234.56`` (en-CA), ``1 234,56 $`` (fr-CA); with a
+    currency ``code`` (or the one of ``money_style``): ``USD 1,234.56`` / ``1 234,56 USD``.
 
     Exact decimal arithmetic, rounded half-up to cents; a negative amount that rounds to zero
     prints as zero.
@@ -56,6 +92,13 @@ def format_money(amount: Decimal | int | str, locale: str | None = None) -> str:
     negative = value < 0
     whole, cents = f"{abs(value):.2f}".split(".")
     groups = f"{int(whole):,}"
+    shown = _MONEY_CODE.get() if code is None else code
+    if shown:
+        if _locale(locale) == "fr-ca":
+            text = f"{groups.replace(',', NBSP)},{cents}{NBSP}{shown}"
+        else:
+            text = f"{shown}{NBSP}{groups}.{cents}"
+        return f"-{text}" if negative else text
     if _locale(locale) == "fr-ca":
         text = f"{groups.replace(',', NBSP)},{cents}{NBSP}$"
         return f"-{text}" if negative else text

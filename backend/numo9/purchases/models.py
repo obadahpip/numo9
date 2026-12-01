@@ -1347,6 +1347,35 @@ class BillPayment(AuditedModel, OrgOwnedModel):
         _("reason for the discount override"), max_length=500, blank=True, db_default=""
     )
     currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    #: R-02-T04 (foreign currency): the payment's rate (one unit of ``currency`` in CAD on its
+    #: date), the payable relieved in CAD (the bill's amount at its rate, or what is left of it
+    #: when this settles the bill) and the realised exchange gain (+) or loss (−).
+    exchange_rate = models.DecimalField(
+        _("exchange rate"),
+        max_digits=20,
+        decimal_places=10,
+        default=Decimal("1"),
+        db_default=Decimal("1"),
+    )
+    base_amount = models.DecimalField(
+        _("amount in base currency"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
+    realised_fx = models.DecimalField(
+        _("realised exchange gain or loss"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal("0.00"),
+        db_default=Decimal("0.00"),
+    )
+    #: R-02-T05 — a cross-currency payment (a USD document, a CAD bank account): what moved in
+    #: the bank account, in its currency; empty when the bank account is in the payment's.
+    bank_amount = models.DecimalField(
+        _("amount in the bank account's currency"),
+        max_digits=18,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
     reference = models.CharField(_("reference"), max_length=100, blank=True)
     status = models.CharField(
         _("status"),

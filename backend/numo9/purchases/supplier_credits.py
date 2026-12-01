@@ -25,6 +25,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from numo9.audit import service as audit
+from numo9.currencies.conversion import fix_rate_or_refuse, preview_rate
 from numo9.documents.posting import Preview, preview, result_for
 from numo9.ledger.models import Account, JournalType, LedgerError, SystemRole
 from numo9.ledger.renumber import acting_as
@@ -89,6 +90,8 @@ def supplier_credit_preview(credit: SupplierCredit) -> Preview:
             discount_type=credit.discount_type,
             discount_value=credit.discount_value,
             contact=credit.contact,
+            currency=credit.currency,
+            exchange_rate=preview_rate(credit),  # R-02-T03
         )
 
 
@@ -126,6 +129,7 @@ def approve(credit: SupplierCredit, user: Any) -> SupplierCredit:
                 _("A supplier credit can credit only an approved bill of the same supplier."),
                 "purchases.supplier_credit.bill_mismatch",
             )
+        fix_rate_or_refuse(locked, _refuse)  # R-02-T03
         shown = supplier_credit_preview(locked)
         if not shown.complete:
             raise _refuse(
@@ -362,6 +366,28 @@ def refund(
         )
         row.save()
         supplier = locked.contact
+        lines = [
+            LineSpec(bank_account.gl_account, debit=value),
+            LineSpec(_ap(), credit=value, contact=supplier),
+        ]
+        from numo9.currencies.conversion import document_is_foreign
+
+        if document_is_foreign(locked):  # R-02: at the CAD the credit carried
+            from numo9.currencies.conversion import refund_rate, settlement_lines
+
+            lines = settlement_lines(
+                control=_ap(),
+                contact=supplier,
+                money=bank_account.gl_account,
+                currency=locked.currency,
+                value=value,
+                carried_rate=Decimal(locked.exchange_rate),
+                money_rate=refund_rate(
+                    locked.organisation, locked.currency, bank_account, date, _refuse
+                ),
+                money_out=False,
+                organisation=locked.organisation,
+            )
         entry = post_journal(
             JournalSpec(
                 date=date,
@@ -369,10 +395,7 @@ def refund(
                 narration=_("Refund from %(contact)s") % {"contact": supplier.display_name},
                 source_type=REFUND_SOURCE,
                 source_id=str(row.public_id),
-                lines=[
-                    LineSpec(bank_account.gl_account, debit=value),
-                    LineSpec(_ap(), credit=value, contact=supplier),
-                ],
+                lines=lines,
             ),
             organisation=locked.organisation,
             user=person,

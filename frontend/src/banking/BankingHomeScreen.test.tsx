@@ -101,3 +101,24 @@ it("keeps archived accounts in their own section with Restore", async () => {
   expect(await screen.findByText("Old Savings is back in your accounts.")).toBeInTheDocument();
   expect(urls).toContain(`/api/v1/o/${ORG}/bank-accounts/a-old/restore`);
 });
+
+it("shows a foreign-currency account's balance in its currency with the CAD equivalent (R-02-T06)", async () => {
+  serve({
+    body: {
+      results: [
+        bankAccount({
+          display_name: "TD US Dollar",
+          currency: "USD",
+          currency_balance: "1000.00",
+          ledger_balance: "1368.40",
+          ledger_currency: "CAD",
+        }),
+      ],
+    },
+  });
+  const { container } = renderWithIntl(<BankingHomeScreen org={ORG} />);
+  const card = await screen.findByRole("article", { name: "TD US Dollar" });
+  expect(within(card).getByText("US$1,000.00")).toBeVisible();
+  expect(within(card).getByText("$1,368.40 CAD in the ledger")).toHaveClass("text-fg-muted");
+  await expectNoAxeViolations(container);
+});

@@ -2,7 +2,8 @@
 
 - ``currencies`` — GET: the base currency (and whether it is locked, R-01-T06), the enabled
   currencies with their latest rate, and (``?all=1``) the ISO list to choose from;
-  POST ``{"code"}``: turn a currency on (again).
+  POST ``{"code"}``: turn a currency on (again); PATCH ``{"show_currency_code"}``: the document
+  option "always show the currency code" (R-02-T09).
 - ``currencies/<currency>`` — PATCH ``{"is_enabled"}``: turn it off or on (the rates are kept).
 - ``currencies/base`` — POST ``{"code"}``: change the base currency (refused after the first
   posting, with the reason).
@@ -12,6 +13,7 @@
 - ``exchange-rates/<id>`` — DELETE ``{"reason"}``: withdraw an override.
 - ``exchange-rates/resolve`` — GET ``?currency=USD&date=2026-11-03&to=CAD``: the rate a document
   of that date uses, its source and the header label (R-01-T04, used by R-01-T10).
+- ``fx-revaluations`` (R-02-T07): ``numo9.currencies.revaluation_api``.
 
 Reads need ``accounting.currencies.view`` and the ``accounting.multi_currency.read`` feature;
 changes ``accounting.currencies.manage`` and ``accounting.multi_currency.write`` (gap-11: part of
@@ -175,10 +177,14 @@ def exchange_rate_row(row: ExchangeRate) -> dict[str, Any]:
 def _settings_payload() -> dict[str, Any]:
     organisation = current_org()
     entry = first_posting(organisation)
+    from numo9.orgsettings.service import get_settings
+
     return {
         "base_currency": base_currency(organisation),
         "base_locked": entry is not None,
         "first_posting_date": entry.date.isoformat() if entry is not None else None,
+        # R-02-T09: the document option "always show the currency code"
+        "show_currency_code": get_settings(organisation).documents_show_currency_code,
     }
 
 
@@ -197,6 +203,10 @@ class CurrencyCodeSerializer(serializers.Serializer[Any]):
 
 class CurrencyPatchSerializer(serializers.Serializer[Any]):
     is_enabled = serializers.BooleanField()
+
+
+class DocumentOptionsSerializer(serializers.Serializer[Any]):
+    show_currency_code = serializers.BooleanField()
 
 
 class CurrencyListView(APIView):
@@ -242,6 +252,25 @@ class CurrencyListView(APIView):
             return _refused(error)
         names = {c.code: c for c in Currency.objects.filter(code=code)}
         return Response(org_currency_row(row, names, _today()), status=status.HTTP_201_CREATED)
+
+    @requires_permission(CURRENCIES_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="currencies_document_options",
+        request=DocumentOptionsSerializer,
+        responses={200: dict},
+    )
+    def patch(self, request: Request, org: Any) -> Response:
+        """R-02-T09: the document option "always show the currency code" (audited by the
+        settings row's diff)."""
+        from numo9.orgsettings.service import get_settings
+
+        data = DocumentOptionsSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        settings_row = get_settings(current_org())
+        settings_row.documents_show_currency_code = data.validated_data["show_currency_code"]
+        settings_row.save()
+        return Response(_settings_payload())
 
 
 class CurrencyDetailView(APIView):

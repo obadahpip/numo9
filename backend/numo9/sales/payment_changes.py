@@ -95,13 +95,15 @@ def _allocation_meta(row: PaymentAllocation) -> dict[str, Any]:
     }
 
 
-def _remove(allocation: PaymentAllocation, person: Any, reason: str) -> PaymentAllocation:
+def _remove(
+    allocation: PaymentAllocation, person: Any, reason: str, *, voiding: Any = None
+) -> PaymentAllocation:
     row = PaymentAllocation._base_manager.select_for_update().get(pk=allocation.pk)
     if row.reversed_at is not None:
         raise PaymentChangeRefused(
             _("This allocation was already removed."), code="sales.allocation.already_removed"
         )
-    removed = unallocate(row, person)
+    removed = unallocate(row, person, voiding=voiding)
     removed = PaymentAllocation._base_manager.select_related("invoice", "payment", "credit").get(
         pk=removed.pk
     )
@@ -251,7 +253,7 @@ def delete_payment(payment: CustomerPayment, user: Any = None, *, reason: str) -
                     params={"credit": str(credit.public_id)},
                 )
         for row in locked.allocations.filter(reversed_at__isnull=True).order_by("pk"):
-            _remove(row, person, text)
+            _remove(row, person, text, voiding=locked.journal_entry)
         for credit in credits:
             credit.deleted_at = timezone.now()
             credit.save(update_fields=["deleted_at", "updated_at"])

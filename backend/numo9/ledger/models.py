@@ -1024,6 +1024,27 @@ class JournalLine(OrgOwnedModel):
         verbose_name=_("tax adjustment category"),
     )
 
+    #: Foreign currency (R-02-T01): a line of a document in another currency than the base keeps
+    #: the document's amount beside the ledger amount. ``debit`` / ``credit`` stay the **base
+    #: currency (CAD) amount** — the only figures the trial balance and every report add up;
+    #: ``currency`` is the document's currency, ``foreign_amount`` its amount in that currency,
+    #: signed like the line (debit positive, credit negative; 0 for a pure base-currency
+    #: adjustment such as a revaluation of the line's account), ``exchange_rate`` the rate the
+    #: conversion used (one unit of ``currency`` in the base currency). All three are empty on a
+    #: base-currency line (database check: currency and foreign amount together). Nullable without
+    #: a default: adding them rewrites no row of the partitioned table.
+    currency = models.CharField(_("currency"), max_length=3, null=True, blank=True)  # noqa: DJ001
+    foreign_amount = models.DecimalField(
+        _("foreign amount"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        null=True,
+        blank=True,
+    )
+    exchange_rate = models.DecimalField(
+        _("exchange rate"), max_digits=20, decimal_places=10, null=True, blank=True
+    )
+
     # Lines have no public id of their own (the entry's is used), no creator (the entry's) and are
     # never soft-deleted (posted lines are append-only; draft lines are replaced).
     public_id = None  # type: ignore[assignment]
@@ -1050,6 +1071,18 @@ class JournalLine(OrgOwnedModel):
             ),
             models.UniqueConstraint(
                 fields=("organisation", "entry", "line_no"), name="ledger_line_no_unique"
+            ),
+            # R-02-T01: a foreign amount always says its currency, and the other way round.
+            models.CheckConstraint(
+                condition=(
+                    models.Q(currency__isnull=True, foreign_amount__isnull=True)
+                    | models.Q(currency__isnull=False, foreign_amount__isnull=False)
+                ),
+                name="ledger_line_foreign_currency_pair",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(exchange_rate__isnull=True) | models.Q(exchange_rate__gt=0),
+                name="ledger_line_exchange_rate_positive",
             ),
         ]
         indexes: ClassVar[list[models.Index]] = [
@@ -1085,6 +1118,11 @@ class JournalLine(OrgOwnedModel):
     def amount(self) -> Decimal:
         """Signed amount: debit positive, credit negative."""
         return self.debit - self.credit
+
+    @property
+    def is_foreign(self) -> bool:
+        """The line keeps a foreign-currency amount (R-02-T01)."""
+        return bool(self.currency)
 
     def _entries_touched(self) -> set[int]:
         """The entry the line is in, and the one it was in before (a draft line may move)."""

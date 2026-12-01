@@ -18,6 +18,7 @@ import {
   type ComboboxOption,
   type IsoDate,
 } from "@numo9/ui";
+import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 
@@ -33,6 +34,7 @@ import {
   removeOverride,
   setCurrencyEnabled,
   setOverride,
+  setShowCurrencyCode,
   type CurrenciesPayload,
   type ExchangeRateRow,
   type FieldErrors,
@@ -69,6 +71,43 @@ const m = defineMessages({
     id: "currencies.settings.baseOpen",
     defaultMessage: "You can change it until the first journal is posted.",
     description: "Base currency status before any posting",
+  },
+  revalue: {
+    id: "currencies.settings.revalue",
+    defaultMessage: "Revalue foreign balances",
+    description: "Link to the exchange revaluation wizard (R-02-T10)",
+  },
+  revalueHelp: {
+    id: "currencies.settings.revalueHelp",
+    defaultMessage:
+      "At a period end, post the unrealised exchange gain or loss on open foreign balances.",
+    description: "Text beside the revaluation link",
+  },
+  documentsHeading: {
+    id: "currencies.settings.documentsHeading",
+    defaultMessage: "On documents",
+    description: "Section heading: how amounts print on invoices, credit notes and quotes (R-02)",
+  },
+  showCode: {
+    id: "currencies.settings.showCode",
+    defaultMessage: "Always show the currency code",
+    description: "Switch label: print every amount with its currency code",
+  },
+  showCodeHelp: {
+    id: "currencies.settings.showCodeHelp",
+    defaultMessage:
+      "Amounts print as “{base} 1,000.00”. Documents in another currency always show their code (“USD 1,000.00”).",
+    description: "Help under the switch; {base} is the base currency code",
+  },
+  showCodeSaved: {
+    id: "currencies.settings.showCodeSaved",
+    defaultMessage: "Documents will show the currency code.",
+    description: "Status after turning the option on",
+  },
+  showCodeOff: {
+    id: "currencies.settings.showCodeOff",
+    defaultMessage: "Documents will show the currency code only for other currencies.",
+    description: "Status after turning the option off",
   },
   changeBase: {
     id: "currencies.settings.changeBase",
@@ -353,6 +392,14 @@ export function CurrenciesScreen({
 
   const day = useCallback((iso: string) => formatDate(iso as IsoDate, { locale }), [locale]);
 
+  const showCode = async (on: boolean) => {
+    const answer = await setShowCurrencyCode(org, on);
+    if (answer.status === 200) {
+      setData((current) => (current ? { ...current, show_currency_code: on } : current));
+      setStatus(fm(on ? m.showCodeSaved : m.showCodeOff));
+    }
+  };
+
   if (failed) {
     return (
       <ErrorState
@@ -403,6 +450,37 @@ export function CurrenciesScreen({
             </Button>
           </div>
         ) : null}
+      </section>
+
+      <p className="flex max-w-3xl flex-wrap items-center gap-2 text-sm">
+        <Link
+          href={`/o/${org}/settings/currencies/revaluation`}
+          className="font-medium text-fg-link hover:underline"
+        >
+          {fm(m.revalue)}
+        </Link>
+        <span className="text-fg-muted">{fm(m.revalueHelp)}</span>
+      </p>
+
+      <section aria-labelledby="currencies-documents" className="flex max-w-3xl flex-col gap-2">
+        <h2 id="currencies-documents" className="text-lg font-semibold">
+          {fm(m.documentsHeading)}
+        </h2>
+        <div className="flex items-center gap-3">
+          <Switch
+            id="currencies-show-code"
+            aria-describedby="currencies-show-code-help"
+            checked={Boolean(data.show_currency_code)}
+            disabled={!canManage}
+            onCheckedChange={(on) => void showCode(on)}
+          />
+          <label htmlFor="currencies-show-code" className="font-medium">
+            {fm(m.showCode)}
+          </label>
+        </div>
+        <p id="currencies-show-code-help" className="text-sm text-fg-muted">
+          {fm(m.showCodeHelp, { base })}
+        </p>
       </section>
 
       <section aria-labelledby="currencies-list" className="flex max-w-4xl flex-col gap-4">

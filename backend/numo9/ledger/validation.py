@@ -26,6 +26,9 @@ code                               when
 ``ledger.journal.tax_category_missing`` a tax adjustment category that doesn't exist (K-07-T04)
 ``ledger.journal.tax_category_both`` a category on a line of both books: a category explains a
                                    one-book difference (K-07-T04)
+``ledger.journal.foreign_*``       a foreign-currency line (R-02-T01): currency missing, not a
+                                   code, the base currency; amount not in cents or on the other
+                                   side from the line; ``ledger.journal.exchange_rate_invalid``
 ``ledger.journal.unbalanced``      debits ≠ credits in a book the entry touches —
                                    "Debits 1,000.00 ≠ credits 999.99 in the tax book
                                    (difference 0.01)"
@@ -119,6 +122,12 @@ class LineSpec:
     tax_category: Any = None
     #: The tax the line carries, per component (G-05-T02): not compared, never stored here.
     tax_parts: tuple[TaxPart, ...] = field(default=(), compare=False, repr=False)
+    #: Foreign currency (R-02-T01): the document's currency ("" = the base currency), its amount
+    #: in that currency signed like the line (debit positive, credit negative, 0 allowed) and the
+    #: rate used. ``debit`` / ``credit`` are always the base-currency (CAD) amounts.
+    currency: str = ""
+    foreign_amount: Any = None
+    exchange_rate: Any = None
 
 
 @dataclass(frozen=True)
@@ -148,6 +157,10 @@ class ValidatedLine:
     spec: LineSpec
     #: The resolved ``TaxAdjustmentCategory`` id (K-07-T04).
     tax_category_id: int | None = None
+    #: R-02-T01: the foreign currency, amount and rate, checked (None on a base-currency line).
+    currency: str | None = None
+    foreign_amount: Decimal | None = None
+    exchange_rate: Decimal | None = None
 
 
 @dataclass(frozen=True)
@@ -346,6 +359,7 @@ def validate_journal(
                 line=line_no,
             )
         category_id = _tax_category(problems, line_no, line)
+        foreign = _foreign(problems, line_no, line, debit, credit, organisation)
         key = line.account.pk if isinstance(line.account, Account) else line.account
         account = accounts.get(key) if isinstance(key, int) else None
         if account is None:
@@ -367,7 +381,14 @@ def validate_journal(
                 )
             validated.append(
                 ValidatedLine(
-                    line_no, account, debit or ZERO, credit or ZERO, line.book, line, category_id
+                    line_no,
+                    account,
+                    debit or ZERO,
+                    credit or ZERO,
+                    line.book,
+                    line,
+                    category_id,
+                    *foreign,
                 )
             )
     # A balance message about a journal whose amounts are themselves wrong would only confuse.
@@ -390,6 +411,102 @@ def validate_journal(
     touched = set(totals)
     scope = Book.BOTH if touched == {Book.ACCOUNTING, Book.TAX} else touched.pop()
     return ValidatedJournal(spec, tuple(validated), scope, totals)
+
+
+def foreign_fields(line: Any) -> dict[str, Any]:
+    """The foreign-currency fields of a posted ``JournalLine`` as ``LineSpec`` keywords
+    (R-02-T01): a re-post of the line (recode, undo) keeps its foreign amount."""
+    if not getattr(line, "currency", None):
+        return {}
+    return {
+        "currency": line.currency,
+        "foreign_amount": line.foreign_amount,
+        "exchange_rate": line.exchange_rate,
+    }
+
+
+#: No foreign currency on the line: (currency, foreign amount, rate).
+BASE_ONLY: tuple[None, None, None] = (None, None, None)
+
+
+def _foreign(
+    problems: _Problems,
+    line_no: int,
+    line: LineSpec,
+    debit: Decimal | None,
+    credit: Decimal | None,
+    organisation: Organisation,
+) -> tuple[str | None, Decimal | None, Decimal | None]:
+    """R-02-T01: the line's foreign currency, amount and rate, checked — a 3-letter currency that
+    isn't the base currency, an exact amount in cents on the line's side (or 0), a rate above
+    zero. A line without a currency must not carry a foreign amount."""
+    code = (line.currency or "").strip().upper()
+    if not code:
+        if line.foreign_amount not in (None, ""):
+            problems.add(
+                _("Line %(line)d: a foreign amount needs its currency."),
+                "ledger.journal.foreign_currency_missing",
+                line=line_no,
+            )
+        return BASE_ONLY
+    from numo9.orgsettings.service import get_settings
+
+    if len(code) != 3 or not code.isalpha():
+        problems.add(
+            _("Line %(line)d: “%(currency)s” isn't a currency code."),
+            "ledger.journal.foreign_currency_invalid",
+            line=line_no,
+            currency=code,
+        )
+        return BASE_ONLY
+    if code == get_settings(organisation).base_currency:
+        problems.add(
+            _(
+                "Line %(line)d: %(currency)s is the base currency — the debit or credit is its "
+                "amount; a foreign amount is for other currencies."
+            ),
+            "ledger.journal.foreign_currency_base",
+            line=line_no,
+            currency=code,
+        )
+        return BASE_ONLY
+    try:
+        amount = to_amount(line.foreign_amount)
+    except (TypeError, ValueError):
+        amount = None
+    if amount is None or amount != amount.quantize(CENT) or abs(amount) > MAX_AMOUNT:
+        problems.add(
+            _("Line %(line)d: the foreign amount must be an exact amount in cents."),
+            "ledger.journal.foreign_amount_invalid",
+            line=line_no,
+        )
+        return BASE_ONLY
+    if (debit is not None and debit > 0 and amount < 0) or (
+        credit is not None and credit > 0 and amount > 0
+    ):
+        problems.add(
+            _(
+                "Line %(line)d: the foreign amount is on the other side from the line (a debit's "
+                "is positive, a credit's negative)."
+            ),
+            "ledger.journal.foreign_amount_side",
+            line=line_no,
+        )
+        return BASE_ONLY
+    rate: Decimal | None = None
+    if line.exchange_rate not in (None, ""):
+        try:
+            rate = to_amount(line.exchange_rate)
+        except (TypeError, ValueError):
+            rate = None
+        if rate is None or rate <= 0:
+            problems.add(
+                _("Line %(line)d: the exchange rate must be above zero."),
+                "ledger.journal.exchange_rate_invalid",
+                line=line_no,
+            )
+            return BASE_ONLY
+    return code, amount.quantize(CENT), rate
 
 
 def _tax_category(problems: _Problems, line_no: int, line: LineSpec) -> int | None:

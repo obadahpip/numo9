@@ -16,6 +16,12 @@ differ, and one for the organisation's total (``contact``: that customer alone);
 receivables books are consistent. Each failure is ``{"check", "contact",
 "expected", "actual"}`` (amounts as text with two decimals).
 
+**Foreign currency** (R-02-T08): the ledger is in CAD, so each foreign document counts at the CAD
+it carries on AR — an invoice its converted total less the CAD its settlements relieved
+(``numo9.sales.fx``), a customer credit / credit note what it was booked at less what its
+applications and refunds carried, an unallocated payment at its rate. Base-currency documents
+count at their own amounts (rate 1).
+
 The check reads the books as they stand now (every posted journal, every live allocation): a
 revision reverses the previous version on its own date and re-posts on the invoice date, so the
 current state is the invariant every change must keep — the property test of D-03b-T13 runs it
@@ -32,11 +38,14 @@ from typing import Any
 
 from django.db.models import Sum
 
+from numo9.currencies.conversion import to_base
+from numo9.currencies.rates import base_currency
 from numo9.ledger.models import LOCKED_STATUSES, Book, JournalLine, SystemRole
 from numo9.tenancy.context import org_context
 
 from .current import NOTES_LIVE, current_invoices
-from .models import CreditNote, CustomerCredit, CustomerPayment, PaymentStatus
+from .fx import rate_of, relieved
+from .models import CreditNote, CustomerCredit, CustomerPayment, Invoice, PaymentStatus
 
 ZERO = Decimal("0.00")
 CENT = Decimal("0.01")
@@ -77,6 +86,7 @@ def ar_control(organisation: Any, contact: Any = None) -> dict[int, ArControl]:
     def row(contact_id: int) -> ArControl:
         return rows.setdefault(contact_id, ArControl(contact_id))
 
+    base = base_currency(organisation)
     with org_context(organisation):
         ledger = (
             _posted_lines(organisation)
@@ -91,11 +101,28 @@ def ar_control(organisation: Any, contact: Any = None) -> dict[int, ArControl]:
                 row(found["contact_id"]).ledger = _money(found["debit"]) - _money(found["credit"])
             else:  # an AR line without a customer can't be matched to any document
                 row(0).ledger += _money(found["debit"]) - _money(found["credit"])
-        for item in current_invoices(organisation, contact=contact):
-            row(item.contact_id).invoices += item.balance
+        items = current_invoices(organisation, contact=contact)
+        foreign = {
+            invoice.pk: invoice
+            for invoice in Invoice._base_manager.filter(
+                pk__in=[item.invoice_id for item in items]
+            ).exclude(currency=base)
+        }
+        for item in items:
+            invoice = foreign.get(item.invoice_id)
+            if invoice is None:
+                row(item.contact_id).invoices += item.balance
+            elif item.balance > ZERO:  # R-02-T08: the CAD it still carries
+                row(item.contact_id).invoices += to_base(
+                    Decimal(invoice.total), rate_of(invoice)
+                ) - relieved(invoice)
         held: dict[int, Decimal] = defaultdict(lambda: ZERO)
         for credit in CustomerCredit._base_manager.filter(organisation=organisation, **mine):
-            row(credit.contact_id).credits += _money(credit.remaining)
+            row(credit.contact_id).credits += (
+                _money(credit.remaining)
+                if credit.currency == base
+                else _credit_carried(credit, base)
+            )
             if credit.payment_id is not None:
                 held[credit.payment_id] += _money(credit.amount)
         for payment in CustomerPayment._base_manager.filter(
@@ -103,12 +130,49 @@ def ar_control(organisation: Any, contact: Any = None) -> dict[int, ArControl]:
         ):
             loose = _money(payment.unallocated) - held[payment.pk]
             if loose > ZERO:
-                row(payment.contact_id).unallocated += loose
+                row(payment.contact_id).unallocated += (
+                    loose if payment.currency == base else to_base(loose, rate_of(payment))
+                )
         for note in CreditNote._base_manager.filter(
             organisation=organisation, status__in=NOTES_LIVE, deleted_at__isnull=True, **mine
         ):
-            row(note.contact_id).credit_notes += _money(note.remaining)
+            row(note.contact_id).credit_notes += (
+                _money(note.remaining) if note.currency == base else _note_carried(note)
+            )
     return rows
+
+
+def _credit_carried(credit: CustomerCredit, base: str) -> Decimal:
+    """A foreign customer credit's CAD on AR: what it was booked at less what its live
+    applications and its refunds carried (each at the credit's rate)."""
+    rate = rate_of(credit)
+    applied = sum(
+        (
+            to_base(Decimal(row.amount), rate)
+            for row in credit.allocations.filter(reversed_at__isnull=True)
+        ),
+        ZERO,
+    )
+    refunded = sum(
+        (to_base(Decimal(row.amount), rate) for row in credit.refunds.all()),
+        ZERO,
+    )
+    return to_base(Decimal(credit.amount), rate) - applied - refunded
+
+
+def _note_carried(note: CreditNote) -> Decimal:
+    """A foreign credit note's CAD on AR: its converted total less what its live applications
+    and its refunds carried at its rate."""
+    rate = rate_of(note)
+    applied = sum(
+        (
+            to_base(Decimal(row.amount), rate)
+            for row in note.applications.filter(reversed_at__isnull=True)
+        ),
+        ZERO,
+    )
+    refunded = sum((to_base(Decimal(row.amount), rate) for row in note.refunds.all()), ZERO)
+    return to_base(Decimal(note.total), rate) - applied - refunded
 
 
 def _fail(check: str, contact: str, expected: Decimal, actual: Decimal) -> dict[str, str]:

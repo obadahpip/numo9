@@ -19,6 +19,7 @@ from typing import Any
 
 from django.db import transaction
 
+from numo9.currencies.conversion import preview_rate
 from numo9.documents.posting import Preview, PreviewLine, preview, result_for
 from numo9.tenancy.context import org_context
 
@@ -117,6 +118,8 @@ def bill_preview(bill: Bill) -> Preview:
             discount_type=bill.discount_type,
             discount_value=bill.discount_value,
             contact=bill.contact,
+            currency=bill.currency,
+            exchange_rate=preview_rate(bill),  # R-02-T03
         )
 
 

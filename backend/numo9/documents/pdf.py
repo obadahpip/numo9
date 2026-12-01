@@ -45,8 +45,15 @@ def watermark_for(context: dict[str, Any]) -> str:
 def render_html(template_name: str, context: dict[str, Any], *, locale: str | None = None) -> str:
     """The document's HTML in ``locale`` (en-CA when not given), watermarked when a hook says
     so (in the document's language)."""
+    from .formatting import money_code, money_style
+
     language = normalise_locale(locale) or DEFAULT
-    with translation.override(language):
+    code = money_code(
+        str(context.get("currency") or ""),
+        base=str(context.get("base_currency") or "CAD"),
+        always=bool(context.get("show_currency_code")),
+    )
+    with translation.override(language), money_style(code):  # R-02-T09
         return render_to_string(
             template_name,
             {**context, "document_locale": language, "document_watermark": watermark_for(context)},

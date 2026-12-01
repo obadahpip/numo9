@@ -1,0 +1,63 @@
+# R-02-T12 — foreign exchange fixture suite. Expected figures computed by hand: amount × rate,
+# rounded to the cent half to even (R-02-T02); realised = CAD the money carried − CAD the
+# receivable / payable was booked at; unrealised = balance × period-end rate − CAD carried.
+# Balances are (CAD debit − credit, USD foreign amount); fx is the 4520 account (+ = loss).
+description: Multi-currency (USD) postings, realised and unrealised exchange, to the cent.
+rates:
+  '2026-06-15': '1.3684'
+  '2026-06-30': '1.3500'
+  '2026-07-15': '1.3500'
+  '2026-08-14': '1.3800'
+scenarios:
+- name: invoice_with_hst_at_the_document_rate
+  steps:
+  - {do: invoice, qty: '1', price: '1000.00', tax: sales.ON.standard}
+  expect: {ar: ['1546.29', '1130.00'], fx: '0.00', hst: '-177.89', sales: '-1368.40'}
+- name: line_sum_rounding_to_the_rounding_account
+  steps:
+  - {do: invoice, lines: ['10.01', '10.01', '10.01'], rate: '1.3333'}
+  expect: {ar: ['40.04', '30.03'], sales: '-40.05', rounding: '0.01'}
+- name: paid_in_full_at_a_lower_rate_loss
+  steps:
+  - {do: invoice, qty: '1', price: '1000.00', tax: sales.ON.standard}
+  - {do: pay, invoice: 0, amount: '1130.00', date: '2026-07-15'}
+  expect: {ar: ['0.00', '0.00'], fx: '20.79', bank: ['1525.50', '1130.00']}
+- name: partial_payments_at_two_rates
+  steps:
+  - {do: invoice, qty: '1', price: '1000.00', tax: sales.ON.standard}
+  - {do: pay, invoice: 0, amount: '500.00', date: '2026-07-15'}
+  - {do: pay, invoice: 0, amount: '630.00', date: '2026-08-14'}
+  expect: {ar: ['0.00', '0.00'], fx: '1.89'}
+- name: overpayment_leaves_a_usd_credit_at_the_payment_rate
+  steps:
+  - {do: invoice, qty: '1', price: '1000.00', tax: sales.ON.standard}
+  - {do: pay, invoice: 0, amount: '1200.00', allocate: '1130.00', date: '2026-07-15'}
+  expect: {ar: ['-94.50', '-70.00'], fx: '20.79'}
+- name: cross_currency_into_the_cad_account
+  steps:
+  - {do: invoice, qty: '1', price: '1000.00', tax: sales.ON.standard}
+  - {do: pay, invoice: 0, amount: '1130.00', bank: cad, bank_amount: '1520.00', date: '2026-07-15'}
+  expect: {ar: ['0.00', '0.00'], fx: '26.29', clearing: ['0.00', '0.00']}
+- name: credit_note_at_another_rate
+  steps:
+  - {do: invoice, qty: '1', price: '100.00'}
+  - {do: credit_note, price: '100.00', apply_to: 0, date: '2026-08-14'}
+  expect: {ar: ['0.00', '0.00'], fx: '-1.16'}
+- name: revaluation_then_reversal_on_day_one
+  steps:
+  - {do: invoice, qty: '1', price: '1000.00', tax: sales.ON.standard}
+  - {do: revalue, date: '2026-06-30'}
+  - {do: check, expect: {ar: ['1525.50', '1130.00'], fx: '20.79'}}
+  - {do: reverse_due, date: '2026-07-01'}
+  expect: {ar: ['1546.29', '1130.00'], fx: '0.00'}
+- name: revision_after_partial_payment_keeps_realised_fx
+  steps:
+  - {do: invoice, qty: '10', price: '100.00', tax: sales.ON.standard}
+  - {do: pay, invoice: 0, amount: '500.00', date: '2026-07-15'}
+  - {do: revise, invoice: 0, qty: '3'}
+  expect: {ar: ['-220.31', '-161.00'], fx: '9.20'}
+- name: usd_bill_paid_at_a_lower_rate_gain
+  steps:
+  - {do: bill, price: '500.00', tax: purchase.ON.standard}
+  - {do: pay_bill, bill: 0, amount: '565.00', date: '2026-07-15'}
+  expect: {ap: ['0.00', '0.00'], fx: '-10.40'}

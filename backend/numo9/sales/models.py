@@ -446,6 +446,28 @@ class CreditApplication(OrgOwnedModel):
     )
     amount = _money(_("amount"))
     date = models.DateField(_("date"))
+    #: R-02-T04 (foreign currency): the receivable relieved in the base currency (CAD) — the
+    #: invoice's amount at its rate, or what is left of it in CAD when this settles the invoice
+    #: — the realised exchange gain (+) or loss (−) against what the source carried, and the
+    #: journal that posted it (the payment's, or its own). Empty / 0 in the base currency.
+    base_amount = models.DecimalField(
+        _("amount in base currency"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
+    realised_fx = models.DecimalField(
+        _("realised exchange gain or loss"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal("0.00"),
+        db_default=Decimal("0.00"),
+    )
+    fx_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("exchange journal"),
+    )
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,
@@ -1146,6 +1168,23 @@ class CustomerPayment(AuditedModel, OrgOwnedModel):
     date = models.DateField(_("date"))
     amount = _money(_("amount"))
     currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    #: R-02-T04: one unit of ``currency`` in the base currency on its date (1 in the base).
+    exchange_rate = models.DecimalField(
+        _("exchange rate"),
+        max_digits=20,
+        decimal_places=10,
+        default=Decimal("1"),
+        db_default=Decimal("1"),
+    )
+    #: R-02-T05 — a cross-currency payment (a USD document, a CAD bank account): what moved in
+    #: the bank account, in its currency; empty when the bank account is in the payment's.
+    bank_amount = models.DecimalField(
+        _("amount in the bank account's currency"),
+        max_digits=18,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
     reference = models.CharField(_("reference"), max_length=255, blank=True)
     status = models.CharField(
         _("status"), max_length=10, choices=PaymentStatus.choices, default=PaymentStatus.POSTED
@@ -1234,6 +1273,15 @@ class CustomerCredit(AuditedModel, OrgOwnedModel):
     amount = _money(_("amount"))
     amount_refunded = _money(_("refunded"))
     currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    #: R-02-T04: one unit of ``currency`` in the base currency the rate its base-currency
+    #: amount sits on AR at (the payment's; the invoice's for a revision's excess).
+    exchange_rate = models.DecimalField(
+        _("exchange rate"),
+        max_digits=20,
+        decimal_places=10,
+        default=Decimal("1"),
+        db_default=Decimal("1"),
+    )
 
     class Meta:
         ordering = ("date", "pk")
@@ -1306,6 +1354,28 @@ class PaymentAllocation(OrgOwnedModel):
         db_default=Decimal("0.00"),
     )
     date = models.DateField(_("date"))
+    #: R-02-T04 (foreign currency): the receivable relieved in the base currency (CAD) — the
+    #: invoice's amount at its rate, or what is left of it in CAD when this settles the invoice
+    #: — the realised exchange gain (+) or loss (−) against what the source carried, and the
+    #: journal that posted it (the payment's, or its own). Empty / 0 in the base currency.
+    base_amount = models.DecimalField(
+        _("amount in base currency"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
+    realised_fx = models.DecimalField(
+        _("realised exchange gain or loss"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal("0.00"),
+        db_default=Decimal("0.00"),
+    )
+    fx_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("exchange journal"),
+    )
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,

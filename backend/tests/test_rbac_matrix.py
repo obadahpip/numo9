@@ -218,6 +218,8 @@ def path_for(declaration: Declaration, world: World) -> str:
         "project_public_id": "00000000-0000-4000-8000-000000000000",
         # Loan contract documents (FN-01-T12): an attachment that doesn't exist — its 404.
         "attachment_id": "00000000-0000-4000-8000-000000000000",
+        # A currency of the organisation (R-01-T08 currencies/<code>): one it hasn't turned on.
+        "currency": "XAU",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:

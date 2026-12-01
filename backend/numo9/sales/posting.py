@@ -24,6 +24,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from numo9.contacts.credit import assert_credit
+from numo9.currencies.conversion import fix_rate_or_refuse, preview_rate
 from numo9.documents.posting import Preview, PreviewLine, preview
 from numo9.ledger.models import LedgerError
 from numo9.ledger.renumber import acting_as
@@ -72,6 +73,8 @@ def invoice_preview(invoice: Invoice) -> Preview:
             discount_type=invoice.discount_type,
             discount_value=invoice.discount_value,
             contact=invoice.contact,
+            currency=invoice.currency,
+            exchange_rate=preview_rate(invoice),  # R-02-T03
         )
 
 
@@ -125,9 +128,7 @@ def approve(invoice: Invoice, user: Any) -> Invoice:
                 invoice=str(locked),
                 status=str(InvoiceStatus(locked.status).label).lower(),
             )
-        from numo9.currencies.defaults import assert_base_currency
-
-        assert_base_currency(locked, _refuse, "sales.invoice.foreign_currency")
+        fix_rate_or_refuse(locked, _refuse)  # R-02-T03: the rate of its date, stored with it
         shown = invoice_preview(locked)
         if not shown.complete:
             raise _refuse(

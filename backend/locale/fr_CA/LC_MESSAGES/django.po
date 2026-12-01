@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:35-0500\n"
+"POT-Creation-Date: 2026-11-30 21:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1104,6 +1104,13 @@ msgstr "Argent en transit entre des comptes : par défaut, vous êtes averti et 
 
 msgid "Give each account type once."
 msgstr "Indiquez chaque type de compte une seule fois."
+
+msgid "exchange clearing"
+msgstr "compensation de change"
+
+#, python-format
+msgid "%(currency)s exchange clearing"
+msgstr "Compensation de change %(currency)s"
 
 msgid "That statement import doesn't exist."
 msgstr "Cette importation de relevé n’existe pas."
@@ -4436,13 +4443,19 @@ msgstr "La devise de base reste %(code)s : l’écriture %(number)s a été comp
 msgid "%(code)s is turned on as a foreign currency: turn it off first."
 msgstr "%(code)s est activée comme devise étrangère : désactivez-la d’abord."
 
+msgid "Currency conversion rounding"
+msgstr "Arrondi de conversion de devises"
+
+msgid "Realised exchange gain or loss"
+msgstr "Gain ou perte de change réalisé"
+
+#, python-format
+msgid "A %(currency)s credit is refunded from a %(currency)s bank account."
+msgstr "Un crédit en %(currency)s est remboursé à partir d’un compte bancaire en %(currency)s."
+
 #, python-format
 msgid "Turn on %(code)s under Currencies before using it on a document."
 msgstr "Activez %(code)s dans Devises avant de l’utiliser sur un document."
-
-#, python-format
-msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
-msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
 
 msgid "French name"
 msgstr "nom français"
@@ -4505,6 +4518,24 @@ msgstr "Entrez un taux supérieur à zéro, par exemple 1,3684."
 msgid "A rate converts between two different currencies."
 msgstr "Un taux convertit entre deux devises différentes."
 
+msgid "revaluation date"
+msgstr "date de réévaluation"
+
+msgid "reversed on"
+msgstr "contrepassée le"
+
+msgid "rows"
+msgstr "lignes"
+
+msgid "unrealised gain or loss"
+msgstr "gain ou perte non réalisé"
+
+msgid "exchange revaluation"
+msgstr "réévaluation de change"
+
+msgid "exchange revaluations"
+msgstr "réévaluations de change"
+
 #, python-format
 msgid "Turn on %(code)s under Currencies before entering its rate."
 msgstr "Activez %(code)s dans Devises avant d’en saisir le taux."
@@ -4525,6 +4556,26 @@ msgstr "Activer et désactiver des devises, saisir des taux de change et changer
 #, python-format
 msgid "There's no exchange rate for %(from)s to %(to)s on %(date)s or the %(days)s days before. Enter the rate for that date."
 msgstr "Il n’y a aucun taux de change de %(from)s vers %(to)s le %(date)s ni dans les %(days)s jours précédents. Entrez le taux pour cette date."
+
+#, python-format
+msgid "Unrealised exchange: %(currency)s %(balance)s at %(rate)s"
+msgstr "Change non réalisé : %(balance)s %(currency)s à %(rate)s"
+
+#, python-format
+msgid "Unrealised exchange gain or loss at %(date)s"
+msgstr "Gain ou perte de change non réalisé au %(date)s"
+
+#, python-format
+msgid "The exchange revaluation of %(date)s is already posted."
+msgstr "La réévaluation de change du %(date)s est déjà comptabilisée."
+
+#, python-format
+msgid "Nothing to revalue on %(date)s: no open foreign-currency balance changed."
+msgstr "Rien à réévaluer au %(date)s : aucun solde ouvert en devises n’a changé."
+
+#, python-format
+msgid "Unrealised exchange revaluation at %(date)s"
+msgstr "Réévaluation de change non réalisée au %(date)s"
 
 #, python-format
 msgid "The dashboard layout wasn't saved: %(problem)s."
@@ -6969,9 +7020,6 @@ msgstr ""
 msgid "column headers"
 msgstr ""
 
-msgid "rows"
-msgstr "lignes"
-
 msgid "[[row number, [cell, …]], …]"
 msgstr ""
 
@@ -9127,6 +9175,9 @@ msgstr "Ajustement fiscal"
 msgid "book"
 msgstr ""
 
+msgid "foreign amount"
+msgstr "montant en devise"
+
 msgid "journal line"
 msgstr ""
 
@@ -9990,6 +10041,30 @@ msgstr ""
 msgid "Debits %(debits)s ≠ credits %(credits)s in the %(book)s (difference %(difference)s)."
 msgstr ""
 
+#, python-format
+msgid "Line %(line)d: a foreign amount needs its currency."
+msgstr "Ligne %(line)d : un montant en devise doit indiquer sa devise."
+
+#, python-format
+msgid "Line %(line)d: “%(currency)s” isn't a currency code."
+msgstr "Ligne %(line)d : « %(currency)s » n’est pas un code de devise."
+
+#, python-format
+msgid "Line %(line)d: %(currency)s is the base currency — the debit or credit is its amount; a foreign amount is for other currencies."
+msgstr "Ligne %(line)d : %(currency)s est la devise de base — le débit ou le crédit en est le montant; un montant en devise est pour les autres devises."
+
+#, python-format
+msgid "Line %(line)d: the foreign amount must be an exact amount in cents."
+msgstr "Ligne %(line)d : le montant en devise doit être un montant exact en cents."
+
+#, python-format
+msgid "Line %(line)d: the foreign amount is on the other side from the line (a debit's is positive, a credit's negative)."
+msgstr "Ligne %(line)d : le montant en devise est du côté opposé à la ligne (celui d’un débit est positif, celui d’un crédit négatif)."
+
+#, python-format
+msgid "Line %(line)d: the exchange rate must be above zero."
+msgstr "Ligne %(line)d : le taux de change doit être supérieur à zéro."
+
 #, fuzzy, python-format
 #| msgid "Line %(line)d (%(account)s): a tax adjustment can't touch a bank account."
 msgid "Line %(line)d: “%(category)s” isn't a tax adjustment category."
@@ -10537,6 +10612,12 @@ msgstr "numéro de facture"
 
 msgid "A bill can be approved only with the supplier's invoice number, which must not be on another bill from the same supplier."
 msgstr ""
+
+msgid "always show the currency code on documents"
+msgstr "toujours afficher le code de devise sur les documents"
+
+msgid "Amounts on invoices, credit notes and quotes print with their currency code (“CAD 1,000.00”), not only those in another currency (“USD 1,000.00”)."
+msgstr "Les montants des factures, notes de crédit et soumissions s’impriment avec leur code de devise (« 1 000,00 CAD »), pas seulement ceux dans une autre devise (« 1 000,00 USD »)."
 
 msgid "cash for the cash flow statement"
 msgstr ""
@@ -11435,6 +11516,10 @@ msgid "A bill payment is more than zero."
 msgstr "Le total doit être supérieur à 0,00."
 
 #, python-format
+msgid "%(bill)s is in %(currency)s: pay it from a %(currency)s account."
+msgstr "%(bill)s est en %(currency)s : payez-la à partir d’un compte en %(currency)s."
+
+#, python-format
 msgid "%(bill)s is another supplier's bill."
 msgstr "%(bill)s est la facture d’un autre fournisseur."
 
@@ -12233,6 +12318,15 @@ msgstr "rabais"
 #| msgid "reason for the amendment"
 msgid "reason for the discount override"
 msgstr "motif de la modification"
+
+msgid "amount in base currency"
+msgstr "montant en devise de base"
+
+msgid "realised exchange gain or loss"
+msgstr "gain ou perte de change réalisé"
+
+msgid "amount in the bank account's currency"
+msgstr "montant dans la devise du compte bancaire"
 
 msgid "reason for voiding"
 msgstr "motif de l’annulation du paiement"
@@ -13114,6 +13208,22 @@ msgstr "Expliqué par"
 msgid "The control account differs from the open items by %(amount)s. Journals without a contact found: %(count)s."
 msgstr ""
 
+msgid "Gain (loss)"
+msgstr "Gain (perte)"
+
+msgid "Realised gain (loss)"
+msgstr "Gain (perte) réalisé"
+
+msgid "Unrealised gain (loss)"
+msgstr "Gain (perte) non réalisé"
+
+#, python-format
+msgid "Total %(what)s"
+msgstr "Total — %(what)s"
+
+msgid "Net exchange gain (loss)"
+msgstr "Gain (perte) de change net"
+
 #, fuzzy, python-format
 #| msgid "%(start)s to %(end)s · times in %(zone)s"
 msgid "%(start)s to %(end)s"
@@ -13415,6 +13525,14 @@ msgstr "Approuver les ventes au-delà de la limite de crédit d'un client"
 msgid "%(invoice)s has %(owed)s open: %(amount)s is more than it is owed."
 msgstr ""
 
+#, python-format
+msgid "%(invoice)s is in %(currency)s: it is paid with %(currency)s money."
+msgstr "%(invoice)s est en %(currency)s : elle se paie en %(currency)s."
+
+#, python-format
+msgid "Exchange gain or loss on %(invoice)s"
+msgstr "Gain ou perte de change sur %(invoice)s"
+
 msgid "There's no invoice with this id in this organisation."
 msgstr "Il n’y a pas de facture avec cet identifiant dans cette organisation."
 
@@ -13645,6 +13763,9 @@ msgstr ""
 msgid "Add at least one email address to send the invoice to."
 msgstr ""
 
+msgid "Allocation removed: exchange gain or loss reversed"
+msgstr "Affectation retirée : gain ou perte de change contrepassé"
+
 msgid "The due date is before the invoice date."
 msgstr "La date d’échéance est antérieure à la date de la facture."
 
@@ -13804,6 +13925,9 @@ msgstr "Note de crédit"
 #| msgid "Credit note"
 msgid "credit note lines"
 msgstr "Note de crédit"
+
+msgid "exchange journal"
+msgstr "écriture de change"
 
 #, fuzzy
 #| msgid "applied at"
@@ -14474,6 +14598,13 @@ msgstr "Le total doit être supérieur à 0,00."
 #| msgid "Amount due (%(currency)s)"
 msgid "Payment from %(contact)s"
 msgstr "Montant dû (%(currency)s)"
+
+#, python-format
+msgid "%(bank)s holds %(held)s: a payment in %(currency)s goes into a %(currency)s account or one in the base currency."
+msgstr "%(bank)s est en %(held)s : un paiement en %(currency)s va dans un compte en %(currency)s ou dans la devise de base."
+
+msgid "What the bank account received is more than zero."
+msgstr "Le montant reçu dans le compte bancaire doit être supérieur à zéro."
 
 #, fuzzy, python-format
 #| msgid "Amount due (%(currency)s)"
@@ -16320,6 +16451,10 @@ msgstr ""
 #| msgid "Statement of activity"
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
+
+#, python-format
+#~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
+#~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
 
 #, python-format
 #~ msgid "%(shortfalls)s. A journal can't take a bank or cash account below zero — record the money coming in first, or ask your adviser."

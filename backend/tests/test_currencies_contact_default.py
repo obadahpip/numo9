@@ -2,8 +2,9 @@
 
 Acceptance: a new invoice for a USD customer defaults to USD (and a bill for a USD supplier) when
 the organisation has USD turned on; otherwise the base currency; a chosen currency must be turned
-on; editing keeps the document's currency; until foreign-currency posting (R-02) a document in
-another currency than the base is not approved.
+on; editing keeps the document's currency. R-02 posts foreign documents converted at their rate:
+one whose date has no known rate isn't approved (``currencies.rate.missing``) — never posted
+unconverted.
 """
 
 from __future__ import annotations
@@ -120,12 +121,12 @@ def test_chosen_currency_must_be_turned_on(sales: dict[str, Any]) -> None:
     assert "currency" in str(refused.json())
 
 
-def test_foreign_currency_invoice_is_not_approved_yet(sales: dict[str, Any]) -> None:
+def test_foreign_currency_invoice_without_a_rate_is_not_approved(sales: dict[str, Any]) -> None:
     enable(sales["org"], "USD")
     invoice = post(sales["client"], sales["base"], invoice_body(sales)).json()
     refused = post(sales["client"], f"{sales['base']}/{invoice['id']}/approve")
     assert refused.status_code in (400, 409), refused.content
-    assert "sales.invoice.foreign_currency" in str(refused.json())
+    assert "currencies.rate.missing" in str(refused.json())
 
 
 @pytest.fixture
@@ -169,4 +170,4 @@ def test_new_bill_for_usd_supplier_defaults_usd(purchases: dict[str, Any]) -> No
     assert made.status_code == 201, made.content
     assert made.json()["currency"] == "USD"
     refused = post(purchases["client"], f"{base}/{made.json()['id']}/approve")
-    assert "purchases.bill.foreign_currency" in str(refused.json())
+    assert "currencies.rate.missing" in str(refused.json())  # no USD rate known for its date

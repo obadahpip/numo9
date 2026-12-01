@@ -44,7 +44,7 @@ from .models import (
 from .recode_exclusions import MODULE_OF_TYPE, reasons
 from .recode_execute import _documents, post_repost, repoint_documents
 from .sequence import format_journal_number
-from .validation import JournalSpec, LineSpec
+from .validation import JournalSpec, LineSpec, foreign_fields
 
 UNDOABLE = (RecodeStatus.COMPLETED, RecodeStatus.FAILED)
 
@@ -217,6 +217,7 @@ def _restore(
                     tax_code=line.tax_code,
                     tax_category=line.tax_category_id,
                     project=line.project_id,
+                    **foreign_fields(line),
                 )
             )
             continue
@@ -232,6 +233,7 @@ def _restore(
                 tax_code=coding.get("tax_code") or "",
                 tax_category=line.tax_category_id,
                 project=line.project_id,
+                **foreign_fields(line),
             )
         )
     restored = post_repost(
