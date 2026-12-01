@@ -84,10 +84,10 @@ Risk: low · medium · high · critical (what misuse could do). Scope: where it 
 | `accounting.projects.manage` | Add, edit, complete and archive projects and their tasks | Ajouter, modifier, terminer et archiver les projets et leurs tâches | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
 | `accounting.projects.view` | See projects, their tasks and their profitability | Voir les projets, leurs tâches et leur rentabilité | low | organisation | Practice admin, Accountant, Reviewer, Read-only staff, Owner, Admin, Accountant delegate |
 | `accounting.recode` | Find and recode posted transactions in bulk, and undo a recode | Find and recode posted transactions in bulk, and undo a recode | high | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
-| `accounting.time.approve` | Approve, reject and unapprove other people's time | Approve, reject and unapprove other people's time | medium | organisation | Practice admin, Accountant, Reviewer, Owner, Admin, Accountant delegate |
-| `accounting.time.manage` | Enter and change time for others, and set people's rates | Enter and change time for others, and set people's rates | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
-| `accounting.time.own` | Enter, time and submit your own time on projects | Enter, time and submit your own time on projects | low | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate, Sales, Purchasing, Payroll, HR, Employee |
-| `accounting.time.view` | See everyone's time on projects | See everyone's time on projects | low | organisation | Practice admin, Accountant, Reviewer, Read-only staff, Owner, Admin, Accountant delegate |
+| `accounting.time.approve` | Approve, reject and unapprove other people's time | Approuver, rejeter et annuler l'approbation du temps d'autres personnes | medium | organisation | Practice admin, Accountant, Reviewer, Owner, Admin, Accountant delegate |
+| `accounting.time.manage` | Enter and change time for others, and set people's rates | Saisir et modifier le temps d'autres personnes, et fixer les taux des personnes | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
+| `accounting.time.own` | Enter, time and submit your own time on projects | Saisir, chronométrer et soumettre votre propre temps sur les projets | low | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate, Sales, Purchasing, Payroll, HR, Employee |
+| `accounting.time.view` | See everyone's time on projects | Voir le temps de chacun sur les projets | low | organisation | Practice admin, Accountant, Reviewer, Read-only staff, Owner, Admin, Accountant delegate |
 
 ## Tax { #tax }
 
