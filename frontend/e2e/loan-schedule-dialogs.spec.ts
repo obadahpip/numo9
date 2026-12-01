@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 import { expectAccessible, mockCsrf } from "./auth-helpers";
-import { CAR, ORG, carSchedule } from "./schedule-fixtures";
+import { CAR, ORG, carSchedule, carWhatIf } from "./schedule-fixtures";
 
 /**
  * FN-02-T17 — rate-change, extra-payment and payment-holiday dialogs on a mocked API, one test
@@ -38,6 +38,7 @@ async function mock(page: Page, kind: Kind) {
       },
     }),
   );
+  await page.route(`${API}/what-if*`, (r) => r.fulfill({ json: carWhatIf }));
   await page.route(`${API}/recalculate/preview`, (r) => {
     sent.preview.push(r.request().postDataJSON());
     return r.fulfill({ json: previews[kind] });

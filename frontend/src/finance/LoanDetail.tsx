@@ -12,9 +12,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useFormatMessage } from "@/i18n";
 
 import { LoanEditor } from "./LoanEditor";
+import { ScheduleExtras } from "./ScheduleExtras";
 import { LoanSchedule } from "./schedule/LoanSchedule";
-import { PrincipalInterestChart } from "./schedule/PrincipalInterestChart";
-import { ScheduleActions } from "./schedule/ScheduleActions";
 import { sm } from "./schedule/messages";
 
 export interface LoanDetailProps {
@@ -46,12 +45,7 @@ export function LoanDetail({ org, id }: LoanDetailProps) {
             <div className="pt-4">
               <LoanSchedule org={org} id={id}>
                 {(schedule, reload) => (
-                  <>
-                    <ScheduleActions org={org} schedule={schedule} onSaved={reload} />
-                    {schedule.lines.length ? (
-                      <PrincipalInterestChart lines={schedule.lines} currency={schedule.currency} />
-                    ) : null}
-                  </>
+                  <ScheduleExtras org={org} schedule={schedule} reload={reload} />
                 )}
               </LoanSchedule>
             </div>

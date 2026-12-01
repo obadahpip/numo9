@@ -2893,7 +2893,24 @@
       "tileYtdDetail": "Calendar {year} · fiscal year to date {fiscal}",
       "tiles": "Schedule summary",
       "title": "Amortization schedule",
-      "version": "Version {version} · {reason} · {date} · {count, plural, one {# version} other {# versions}}"
+      "version": "Version {version} · {reason} · {date} · {count, plural, one {# version} other {# versions}}",
+      "whatIf": {
+        "amount": "Extra amount",
+        "approximate": "Approximate: later changes on this loan are confirmed when you make it a plan.",
+        "intro": "Try an extra amount with every payment. Nothing is saved while you try.",
+        "keys": "Arrow keys ±$10, Page Up / Page Down ±$100.",
+        "loading": "Loading the what-if…",
+        "outflow": "New payment",
+        "payoff": "New payoff date",
+        "payoffDetail": "{count, plural, =0 {Same number of payments} one {# payment sooner} other {# payments sooner}} (was {before})",
+        "paysOff": "This pays the loan off with the next payment.",
+        "plan": "Make it a plan",
+        "reset": "Reset",
+        "saved": "Interest saved",
+        "slider": "Extra with every payment",
+        "startsAt": "The extra starts with payment {n}; posted payments don't change.",
+        "title": "What if I pay extra?"
+      }
     }
   },
   "form": {

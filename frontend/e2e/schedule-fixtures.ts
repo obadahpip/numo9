@@ -7,7 +7,10 @@ import { readFileSync } from "node:fs";
 
 const parity = JSON.parse(
   readFileSync(new URL("../src/finance/schedule/parity.json", import.meta.url), "utf-8"),
-) as { schedules: { id: string; lines: ParityLine[] }[] };
+) as {
+  schedules: { id: string; lines: ParityLine[] }[];
+  whatIf: { id: string; start: Record<string, unknown> }[];
+};
 
 export const ORG = "acme";
 export const CAR = "44444444-0000-4000-8000-000000000001";
@@ -99,4 +102,11 @@ export const carSchedule = {
   },
   lines: carLines,
   negative_amortisation: false,
+};
+
+/** The what-if answer with no extra: the state the browser projects the slider from. */
+export const carWhatIf = {
+  extra: "0.00",
+  start: parity.whatIf.find((c) => c.id === "car_loan@2027-06-15+0")!.start,
+  lines: [],
 };

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { expectAccessible, mockCsrf } from "./auth-helpers";
-import { CAR, ORG, carSchedule } from "./schedule-fixtures";
+import { CAR, ORG, carSchedule, carWhatIf } from "./schedule-fixtures";
 
 /**
  * FN-02-T15 — the loan's Schedule tab on a mocked API: the summary tiles and every table value
@@ -13,6 +13,9 @@ async function mockSchedule(page: Page, body: unknown = carSchedule) {
   await mockCsrf(page);
   await page.route(`**/api/v1/o/${ORG}/finance/loans/${CAR}/schedule*`, (r) =>
     r.fulfill({ json: body }),
+  );
+  await page.route(`**/api/v1/o/${ORG}/finance/loans/${CAR}/what-if*`, (r) =>
+    r.fulfill({ json: carWhatIf }),
   );
 }
 
@@ -77,4 +80,25 @@ test("schedule tab: export links and a draft's preview", async ({ page }) => {
     "href",
     `/api/v1/o/${ORG}/finance/loans/${CAR}/schedule/export?export=xlsx`,
   );
+});
+
+test("schedule tab: the what-if slider projects in the browser (FN-02-T18)", async ({ page }) => {
+  await mockSchedule(page);
+  let calls = 0;
+  await page.route(`**/api/v1/o/${ORG}/finance/loans/${CAR}/what-if*`, (r) => {
+    calls += 1;
+    return r.fulfill({ json: carWhatIf });
+  });
+  await page.goto(`/o/${ORG}/finance/loans/${CAR}?tab=schedule`);
+  const card = page.getByTestId("what-if");
+  await expect(card.getByTestId("what-if-payoff")).toHaveText("1 Nov 2031");
+  await card.getByLabel("Extra amount").fill("692.88");
+  await expect(card.getByTestId("what-if-payoff")).toHaveText("1 Jul 2029");
+  await expect(card).toContainText("28 payments sooner");
+  await expect(card.getByTestId("what-if-outflow")).toHaveText("$1,385.76");
+  expect(calls).toBe(1);
+  await card.getByRole("button", { name: "Make it a plan" }).click();
+  const dialog = page.getByRole("dialog", { name: "Record an extra payment" });
+  await expect(dialog.getByLabel("Amount")).toHaveValue("692.88");
+  await expect(dialog.getByRole("radio", { name: "With every payment" })).toBeChecked();
 });
