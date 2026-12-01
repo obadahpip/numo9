@@ -115,6 +115,11 @@ const labels = defineMessages({
     defaultMessage: "Stock movements",
     description: "Module name (H-04): the movement list",
   },
+  inventorySettings: {
+    id: "routes.inventorySettings",
+    defaultMessage: "Inventory settings",
+    description: "Route label: inventory settings (costing)",
+  },
   loans: {
     id: "routes.loans",
     defaultMessage: "Loans",
@@ -491,6 +496,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "inventory.items.read",
     label: labels.stockMovements,
     aliases: ["movements", "stock-movements", "inventory/history"],
+  },
+  {
+    // H-05-T13: inventory settings — the costing card (Inventory product).
+    path: "inventory/settings",
+    feature: "inventory.items.read",
+    label: labels.inventorySettings,
+    aliases: ["inventory-settings", "costing", "costing-method"],
   },
   {
     // FN-01-T13: the loan register (Finance product).

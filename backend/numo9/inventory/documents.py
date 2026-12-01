@@ -9,9 +9,10 @@ through the GL lock date; mark it Posted with who and when.
 
 ``post_transfer(transfer, user)`` — the same for a transfer: the two locations differ and are
 active; each line is a **paired transfer-out / transfer-in** movement in one transaction (the
-transfer nets to zero quantity), both at the cost of the stock leaving (the costing service's
-issue cost); no journal while both locations post to the same inventory account. The source is
-checked like an issue (on hand at the date and every later date); the destination never refuses.
+transfer nets to zero quantity), the transfer-in at exactly the cost of the transfer-out (the
+costing's issue cost, H-05); no journal while both locations post to the same inventory
+account. The source is checked like an issue (on hand at the date and every later date); the
+destination never refuses.
 """
 
 from __future__ import annotations
@@ -31,7 +32,6 @@ from numo9.orgsettings.models import LockModule
 from numo9.tenancy.context import org_context
 
 from . import sources
-from .costing import costing_service, unit_cost
 from .models import (
     InventoryError,
     MovementType,
@@ -172,7 +172,6 @@ def post_transfer(transfer: StockTransfer, user: Any = ACTING) -> StockTransfer:
             raise _refuse(_("Add at least one line to the transfer."), "inventory.transfer.empty")
         number = next_number(StockTransfer, organisation, TRANSFER_PREFIX)
         pairs: list[MovementLine] = []
-        service = costing_service()
         for line in lines:
             qty = Decimal(line.base_qty or 0)
             if qty <= 0:
@@ -181,7 +180,6 @@ def post_transfer(transfer: StockTransfer, user: Any = ACTING) -> StockTransfer:
                     % {"line": line.position + 1},
                     "inventory.transfer.quantity",
                 )
-            cost = unit_cost(service.issue_cost(line.item, source, qty, locked.date))
             text = line.description or f"{number} · {source.code} → {target.code}"
             pairs.append(
                 MovementLine(
@@ -189,7 +187,6 @@ def post_transfer(transfer: StockTransfer, user: Any = ACTING) -> StockTransfer:
                     source,
                     -qty,
                     MovementType.TRANSFER_OUT,
-                    unit_cost=cost,
                     source_line_id=str(line.public_id),
                     description=text,
                 )
@@ -200,7 +197,6 @@ def post_transfer(transfer: StockTransfer, user: Any = ACTING) -> StockTransfer:
                     target,
                     qty,
                     MovementType.TRANSFER_IN,
-                    unit_cost=cost,
                     source_line_id=str(line.public_id),
                     description=text,
                 )

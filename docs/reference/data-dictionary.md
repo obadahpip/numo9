@@ -1136,6 +1136,35 @@ is Σ `amount`.
 A credit-note line whose goods come back into stock (H-04-T10): `line_id` (one-to-one →
 `sales_creditnoteline`) and `location_id`. Approving the credit note records the return as a
 negative issue.
+
+### Costing (H-05) {#inventory-costing}
+
+Design: [ADR-0011](../adr/0011-inventory-costing-model.md); guide
+[Inventory costing](../user-guide/inventory-costing.md).
+
+- `inventory_stockmovement` gains `cost_basis` (`document` — default and every movement recorded
+  before H-05, `costing`, `reversal`, `transfer`, `correction`, `landed_cost`) and `adjusts_id`
+  (the movement a revaluation belongs to); type `revaluation` = value only (quantity 0, unit
+  cost 0 — database checks). Corrections have source `inventory.cost_correction` (source id: the
+  corrected movement), landed costs `inventory.landed_cost` (the allocation).
+- `inventory_costingsettings` — audited, dated history: `method` (`average` / `fifo`),
+  `per_location`, `effective_from` (unique per organisation); the latest row on or before a date
+  is in force (none: moving average, organisation-wide).
+- `inventory_itemcost` — cache of the cost state per item and scope (`location_id` empty =
+  organisation-wide): `method`, `regime_start`, `quantity`, `value` (the valuation), `avg_cost`,
+  `last_cost`, `backorders` (JSON). Rebuilt from movements when missing or stale.
+- `inventory_costlayer` — FIFO layers: `receipt_movement_id` (empty: opening / value-only),
+  `date`, `sequence`, `qty_in`, `qty_remaining`, `unit_cost`, `value_remaining`.
+- `inventory_landedcostallocation` — audited: `bill_line_id`, `basis` (`value` / `quantity` /
+  `weight`), `amount` (base currency), `date`, `status` (`applied` / `reversed`, one applied per
+  bill line), `journal_entry_id`, `reversal_entry_id`; lines
+  `inventory_landedcostallocationline`: `receipt_id`, `weight`, `basis_value`, `amount` =
+  `on_hand_amount` + `sold_amount` (check), `on_hand_qty`, `revaluation_id`.
+
+Posting map additions: correction Dr/Cr Inventory vs the corrected movement's contra (COGS; the
+reason's account for adjustments; none for transfers), dated on the movement's date or the first
+open date; landed cost Dr Inventory (on hand) + Dr COGS (sold) / Cr the bill line's account
+(AP lock).
 ## Finance (`finance`) {#finance}
 
 Design: [ADR-0010 loan engine](../adr/0010-loan-engine.md) (FN-01, the plan's "ADR-007"); user

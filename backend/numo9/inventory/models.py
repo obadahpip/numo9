@@ -583,6 +583,21 @@ class MovementType(models.TextChoices):
     TRANSFER_IN = "transfer_in", _("Transfer in")
     ASSEMBLY_ISSUE = "assembly_issue", _("Assembly component issue")
     ASSEMBLY_RECEIPT = "assembly_receipt", _("Assembly finished receipt")
+    #: Value without quantity (H-05, ADR-0011 §3): a cost correction of an earlier movement
+    #: (back-order filled, back-dated recalculation) or landed cost on stock on hand.
+    REVALUATION = "revaluation", _("Cost revaluation")
+
+
+class CostBasis(models.TextChoices):
+    """Where a movement's cost came from (H-05, ADR-0011 §3) — what a recalculation may
+    re-cost (``costing``, ``transfer``) and what it keeps (the rest)."""
+
+    DOCUMENT = "document", _("Document cost")
+    COSTING = "costing", _("Costing method")
+    REVERSAL = "reversal", _("Reversed movement's cost")
+    TRANSFER = "transfer", _("Transferred cost")
+    CORRECTION = "correction", _("Cost correction")
+    LANDED_COST = "landed_cost", _("Landed cost")
 
 
 class StockMovement(OrgOwnedModel):
@@ -648,6 +663,23 @@ class StockMovement(OrgOwnedModel):
         _("serial number"), max_length=64, null=True, blank=True
     )
     description = models.CharField(_("description"), max_length=300, blank=True)
+    #: H-05: where the cost came from, and for a revaluation the movement it belongs to (the
+    #: corrected movement, or the receipt a landed cost is added to).
+    cost_basis = models.CharField(
+        _("cost basis"),
+        max_length=12,
+        choices=CostBasis.choices,
+        default=CostBasis.DOCUMENT,
+        db_default=CostBasis.DOCUMENT,
+    )
+    adjusts = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="cost_adjustments",
+        verbose_name=_("adjusts"),
+    )
 
     class Meta:
         ordering = ("date", "id")
@@ -655,14 +687,24 @@ class StockMovement(OrgOwnedModel):
         verbose_name_plural = _("stock movements")
         constraints: ClassVar[list[models.BaseConstraint]] = [
             models.CheckConstraint(
-                condition=~models.Q(base_qty=0), name="inventory_movement_qty_not_zero"
+                condition=~models.Q(base_qty=0) | models.Q(type="revaluation"),
+                name="inventory_movement_qty_not_zero",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(type="revaluation") | models.Q(base_qty=0, unit_cost=0),
+                name="inventory_movement_revaluation_value_only",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(cost_basis__in=CostBasis.values),
+                name="inventory_movement_cost_basis_valid",
             ),
             models.CheckConstraint(
                 condition=models.Q(unit_cost__gte=0), name="inventory_movement_cost_not_negative"
             ),
             models.CheckConstraint(
                 condition=models.Q(base_qty__gt=0, total_cost__gte=0)
-                | models.Q(base_qty__lt=0, total_cost__lte=0),
+                | models.Q(base_qty__lt=0, total_cost__lte=0)
+                | models.Q(base_qty=0),
                 name="inventory_movement_total_sign",
             ),
             models.CheckConstraint(
@@ -1122,3 +1164,335 @@ class CreditNoteReturn(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.line_id} → {self.location_id}"
+
+
+# ---- costing (H-05) ---------------------------------------------------------------------------
+
+
+class CostingMethod(models.TextChoices):
+    """How stock is valued (H-05, ADR-0011): moving weighted average (default) or FIFO layers."""
+
+    AVERAGE = "average", _("Moving average")
+    FIFO = "fifo", _("FIFO (first in, first out)")
+
+
+class CostingSettings(AuditedModel, OrgOwnedModel):
+    """The costing setting of an organisation from a date (H-05-T03): the ``method`` (moving
+    average or FIFO) and the scope (``per_location``: one cost per item and location, else one per
+    item across the organisation). Rows are a dated history: the row with the latest
+    ``effective_from`` on or before a movement's date is in force for it; without any row the
+    organisation costs at moving average, organisation-wide. A change takes effect only on the
+    first day of a fiscal year and never on or before a date that already has stock movements
+    (``numo9.inventory.costing_settings.change_costing``); every change is audited."""
+
+    method = models.CharField(
+        _("costing method"),
+        max_length=10,
+        choices=CostingMethod.choices,
+        default=CostingMethod.AVERAGE,
+    )
+    per_location = models.BooleanField(_("cost each location separately"), default=False)
+    effective_from = models.DateField(_("effective from"))
+
+    class Meta:
+        ordering = ("effective_from",)
+        verbose_name = _("costing setting")
+        verbose_name_plural = _("costing settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                "effective_from",
+                condition=models.Q(deleted_at__isnull=True),
+                name="inventory_costing_settings_date_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(method__in=CostingMethod.values),
+                name="inventory_costing_settings_method_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        scope = " per location" if self.per_location else ""
+        return f"{self.method}{scope} from {self.effective_from}"
+
+    def audit_label(self) -> str:
+        return _("Costing from %(date)s") % {"date": self.effective_from.isoformat()}
+
+
+class ItemCost(OrgOwnedModel):
+    """The costing state of an item in a scope (H-05-T04, ADR-0011 §3): per item and location
+    under location costing, per item (``location`` empty) otherwise. A **cache** of the cost
+    machine after the item's latest movement, rebuilt from the movements whenever it is missing,
+    stale (another setting in force) or after a back-dated change — never typed.
+
+    - ``quantity`` / ``value`` — Σ base quantity and Σ effective cost of the scope's movements
+      under the setting in force (``value`` is the inventory value: the tie-out's valuation);
+    - ``avg_cost`` — value ÷ quantity (6 decimals) while quantity > 0, else the last known cost;
+    - ``last_cost`` — the cost a back-ordered issue is provisionally valued at;
+    - ``backorders`` — issues not yet covered by a receipt: ``[{"movement", "qty", "value"}]``,
+      oldest first (H-05-T10);
+    - ``method`` / ``regime_start`` — the setting the state was built under (stale when they
+      differ from the one in force).
+    """
+
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.CASCADE, related_name="+", verbose_name=_("item")
+    )
+    location = models.ForeignKey(
+        Location,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("location"),
+    )
+    method = models.CharField(
+        _("costing method"),
+        max_length=10,
+        choices=CostingMethod.choices,
+        default=CostingMethod.AVERAGE,
+    )
+    regime_start = models.DateField(_("setting in force from"), null=True, blank=True)
+    quantity = models.DecimalField(
+        _("quantity"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES, default=Decimal(0)
+    )
+    value = models.DecimalField(_("value"), max_digits=18, decimal_places=2, default=Decimal(0))
+    avg_cost = models.DecimalField(
+        _("average cost"), max_digits=COST_DIGITS, decimal_places=COST_PLACES, default=Decimal(0)
+    )
+    last_cost = models.DecimalField(
+        _("last known cost"),
+        max_digits=COST_DIGITS,
+        decimal_places=COST_PLACES,
+        default=Decimal(0),
+    )
+    backorders = models.JSONField(_("back-ordered issues"), default=list, blank=True)
+
+    class Meta:
+        verbose_name = _("item cost")
+        verbose_name_plural = _("item costs")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("item", "location"),
+                condition=models.Q(location__isnull=False),
+                name="inventory_itemcost_item_location",
+            ),
+            models.UniqueConstraint(
+                fields=("item",),
+                condition=models.Q(location__isnull=True),
+                name="inventory_itemcost_item_pooled",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(avg_cost__gte=0, last_cost__gte=0),
+                name="inventory_itemcost_costs_not_negative",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.item_id} @ {self.location_id or '*'}: {self.quantity} = {self.value}"
+
+
+class CostLayer(OrgOwnedModel):
+    """A FIFO cost layer (H-05-T05, ADR-0011 §2): the goods one receipt brought into a scope
+    (item, and location under location costing) that are not yet issued. Issues consume the
+    oldest open layer first (``date``, then ``sequence``); a layer's value is what is left of the
+    receipt's cost, so Σ layer values is the FIFO inventory value. Like ``ItemCost`` a cache of the
+    cost machine, rebuilt from movements — ``receipt_movement`` is empty for the opening layer of
+    a setting change (average → FIFO) and for value-only layers (landed cost with nothing on hand).
+    """
+
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.CASCADE, related_name="+", verbose_name=_("item")
+    )
+    location = models.ForeignKey(
+        Location,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("location"),
+    )
+    receipt_movement = models.ForeignKey(
+        StockMovement,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="cost_layers",
+        verbose_name=_("receipt"),
+    )
+    date = models.DateField(_("date"))
+    sequence = models.PositiveIntegerField(_("sequence"), default=0)
+    qty_in = models.DecimalField(
+        _("quantity received"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    qty_remaining = models.DecimalField(
+        _("quantity remaining"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    unit_cost = models.DecimalField(
+        _("unit cost"), max_digits=COST_DIGITS, decimal_places=COST_PLACES, default=Decimal(0)
+    )
+    value_remaining = models.DecimalField(
+        _("value remaining"), max_digits=18, decimal_places=2, default=Decimal(0)
+    )
+
+    class Meta:
+        ordering = ("item_id", "location_id", "date", "sequence")
+        verbose_name = _("cost layer")
+        verbose_name_plural = _("cost layers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(qty_remaining__gte=0, qty_in__gte=models.F("qty_remaining")),
+                name="inventory_costlayer_remaining_within_received",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(unit_cost__gte=0), name="inventory_costlayer_cost_not_negative"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "item", "location", "date", "sequence"),
+                name="inventory_costlayer_fifo_idx",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return (
+            f"{self.item_id} @ {self.location_id or '*'}: {self.qty_remaining} @ {self.unit_cost}"
+        )
+
+
+class LandedCostBasis(models.TextChoices):
+    """How a landed cost is spread over the receipts (H-05-T11)."""
+
+    VALUE = "value", _("By value")
+    QUANTITY = "quantity", _("By quantity")
+    WEIGHT = "weight", _("By weight")
+
+
+class LandedCostStatus(models.TextChoices):
+    APPLIED = "applied", _("Applied")
+    REVERSED = "reversed", _("Reversed")
+
+
+class LandedCostAllocation(AuditedModel, OrgOwnedModel):
+    """A bill line's landed cost (freight, duty, brokerage, insurance) allocated to the goods it
+    brought in (H-05-T11, ADR-0011 §6): ``amount`` (base currency, the line's net at the bill's
+    rate) spread over goods-receipt movements by ``basis``. The part of each receipt still on hand
+    is a landed-cost revaluation (Dr Inventory), the part already sold Dr COGS, both Cr the bill
+    line's account, in one ``journal_entry`` dated ``date``. One applied allocation per bill line;
+    a reversal (bill void, or by hand) reverses its journal and revaluations."""
+
+    bill_line = models.ForeignKey(
+        "purchases.BillLine",
+        on_delete=models.PROTECT,
+        related_name="landed_costs",
+        verbose_name=_("bill line"),
+    )
+    basis = models.CharField(
+        _("basis"), max_length=10, choices=LandedCostBasis.choices, default=LandedCostBasis.VALUE
+    )
+    amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
+    date = models.DateField(_("date"))
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=LandedCostStatus.choices,
+        default=LandedCostStatus.APPLIED,
+    )
+    journal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+    reversal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reversal journal"),
+    )
+
+    class Meta:
+        verbose_name = _("landed cost allocation")
+        verbose_name_plural = _("landed cost allocations")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("bill_line",),
+                condition=models.Q(status="applied", deleted_at__isnull=True),
+                name="inventory_landedcost_one_applied_per_line",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="inventory_landedcost_amount_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(basis__in=LandedCostBasis.values),
+                name="inventory_landedcost_basis_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.amount} {self.basis} → bill line {self.bill_line_id}"
+
+    def audit_label(self) -> str:
+        return _("Landed cost %(amount)s") % {"amount": self.amount}
+
+
+class LandedCostAllocationLine(OrgOwnedModel):
+    """One receipt's share of a landed cost (H-05-T11): the basis value it was spread by (its
+    value, quantity or the weight entered), the amount allocated (Σ = the allocation's amount,
+    penny remainder to the largest line), split into on hand (``revaluation``) and sold."""
+
+    allocation = models.ForeignKey(
+        LandedCostAllocation,
+        on_delete=models.CASCADE,
+        related_name="lines",
+        verbose_name=_("allocation"),
+    )
+    receipt = models.ForeignKey(
+        StockMovement,
+        on_delete=models.PROTECT,
+        related_name="landed_cost_shares",
+        verbose_name=_("receipt"),
+    )
+    weight = models.DecimalField(
+        _("weight"), max_digits=18, decimal_places=4, null=True, blank=True
+    )
+    basis_value = models.DecimalField(
+        _("basis value"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
+    on_hand_qty = models.DecimalField(
+        _("quantity on hand"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES, default=Decimal(0)
+    )
+    on_hand_amount = models.DecimalField(
+        _("to inventory"), max_digits=18, decimal_places=2, default=Decimal(0)
+    )
+    sold_amount = models.DecimalField(
+        _("to cost of goods sold"), max_digits=18, decimal_places=2, default=Decimal(0)
+    )
+    revaluation = models.ForeignKey(
+        StockMovement,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("revaluation"),
+    )
+
+    class Meta:
+        ordering = ("allocation_id", "pk")
+        verbose_name = _("landed cost share")
+        verbose_name_plural = _("landed cost shares")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(amount=models.F("on_hand_amount") + models.F("sold_amount")),
+                name="inventory_landedcostline_split_adds_up",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.amount} → {self.receipt_id}"

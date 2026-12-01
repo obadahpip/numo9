@@ -1716,6 +1716,7 @@ Rules fixed here (binding for J-02-T02 … T13):
 | 3 | Per-row reject | The reason is required and shown to the person |
 | 4 | Own time | Listed, never approvable by its author |
 | 5 | Recorded once | Repeated approvals change nothing; unapprove before editing |
+
 ## I-01 · Asset register (I-01-T01)
 
 Phase 2, deliverable I-01 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, I-01
@@ -1806,3 +1807,72 @@ Rules fixed here (binding for I-01-T08 … T22):
 | 5 | Out of balance | Red with ✕, the total difference and "Show what differs" |
 | 6 | By asset type | Register vs GL for cost and accumulated amortization, with the accounts |
 | 7 | Offending lines | Journal lines on the asset accounts not tied to an asset, each opening its source, with "Create asset from this line" |
+
+## H-05 · Costing (H-05-T02)
+
+Phase 2, deliverable H-05 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-05
+card; ADR-0011). Low-fidelity frames for the costing card of the inventory settings, the
+landed-cost dialog on a bill line and the "Why this cost?" popover of the stock card. Same
+conventions as above (yellow numbered markers, legend under each frame, Canadian sample data that
+continues the H-03 / H-04 frames: CH-100 Oak dining chair, Main Warehouse). Screens are built from
+`@numo9/ui` only (H-05-T13 … T15). The design is original: Xero costs inventory at average only,
+with no FIFO, landed cost or cost explainer (gap #18), and its screens were not copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the H-05 pull request.
+
+Rules fixed here (binding for H-05-T03 … T18):
+
+- **Method and scope are organisation settings** — moving average (default) or FIFO; one cost per
+  item, or per location. A change takes effect on the **first day of a fiscal year**, never on a
+  date that already has movements, and is audited; the card says what is in force and what is
+  scheduled in plain words.
+- **Landed cost is allocated from a posted bill line** to goods-receipt lines by value (default),
+  quantity or weight, **exactly to the cent** (penny to the largest line). The preview shows the
+  on-hand part (→ Inventory) and the sold part (→ COGS) before anything posts.
+- **Every cost is explainable** — the popover shows the numbers the API returns: the average
+  arithmetic before the movement, or the FIFO layers consumed, plus the corrections linked to the
+  movement (back-dated receipt, back-order filled).
+- **History never changes** — corrections appear as their own "Cost correction" rows, linked to
+  the movement they correct.
+
+### H-05.1 Costing settings card
+
+![Costing settings card](wireframes/h05-114-costing-settings.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Card | Costing card on Inventory settings; editing needs `inventory.items.write` |
+| 2 | Method | Moving average (recommended, default) or FIFO, each explained in one line |
+| 3 | Scope | Location costing on / off; off = one cost per item, transfers move quantity not value |
+| 4 | Effective from | First day of a fiscal year only; never a date that already has movements |
+| 5 | Summary | Setting in force and the scheduled one, with what happens at the change |
+| 6 | Messages | The server's refusal as sent (mid-year date, date with movements) |
+| 7 | Actions | Save, Cancel |
+| 8 | History | Dated settings with who and when; changes are in the audit log |
+
+### H-05.2 Landed-cost dialog
+
+![Landed-cost dialog](wireframes/h05-115-landed-cost-dialog.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Entry point | "Allocate to receipts" on a posted bill line (not a tracked item line) |
+| 2 | Receipts | Goods-receipt lines with quantity and value; choose one or more |
+| 3 | Basis | By value (default), by quantity, by weight (a weight entered per receipt in the dialog) |
+| 4 | Preview | Per receipt line: allocated amount, on-hand part to Inventory, sold part to COGS |
+| 5 | Exactness | Allocation sums to the line amount; penny remainder to the largest line |
+| 6 | Actions | Apply posts revaluations and one journal; Cancel leaves nothing |
+
+### H-05.3 "Why this cost?" popover
+
+![Why this cost popover](wireframes/h05-116-why-this-cost.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Trigger | On each stock-card row with a value; keyboard accessible (Enter opens, Esc closes) |
+| 2 | Title | The unit cost, the method and scope in force on the movement's date |
+| 3 | Average | Quantity and value before the movement, the division and the multiplication |
+| 4 | Corrections | Each correction of the movement with its date, amount and cause; effective cost |
+| 5 | FIFO | The layers consumed, oldest first: receipt, quantity × cost, what is left |
