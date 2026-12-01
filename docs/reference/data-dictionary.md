@@ -1048,7 +1048,10 @@ account, else the organisation's (`inventory` system account; provisioned when m
 Reason accounts (`inventory_adjustmentreason`): count, damage, expiry, write-down, other →
 *Inventory adjustments* (5040, else COGS); opening stock → *Conversion balances suspense* (2900,
 opening balances, C-05). The tie-out `manage.py tieout_inventory` and the exceptions rule
-`INVENTORY_GL_MISMATCH` check GL Inventory per account = Σ `total_cost` (H-04-T17).
+`INVENTORY_GL_MISMATCH` check GL Inventory per account = Σ `total_cost` (H-04-T17). The tie-out
+`manage.py tieout_stocklevels` checks the quantity cache: every `inventory_stocklevel.qty_on_hand`
+= Σ `base_qty` of its item × location, a missing level row with movements counting as a
+difference (H-03-T13; CI release gate with an injected-drift canary).
 
 ### `inventory_adjustmentreason` — Adjustment reason {#inventory-adjustmentreason}
 
