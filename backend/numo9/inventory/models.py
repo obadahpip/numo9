@@ -1122,3 +1122,56 @@ class CreditNoteReturn(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.line_id} → {self.location_id}"
+
+
+# ---- costing (H-05) ---------------------------------------------------------------------------
+
+
+class CostingMethod(models.TextChoices):
+    """How stock is valued (H-05, ADR-0011): moving weighted average (default) or FIFO layers."""
+
+    AVERAGE = "average", _("Moving average")
+    FIFO = "fifo", _("FIFO (first in, first out)")
+
+
+class CostingSettings(AuditedModel, OrgOwnedModel):
+    """The costing setting of an organisation from a date (H-05-T03): the ``method`` (moving
+    average or FIFO) and the scope (``per_location``: one cost per item and location, else one per
+    item across the organisation). Rows are a dated history: the row with the latest
+    ``effective_from`` on or before a movement's date is in force for it; without any row the
+    organisation costs at moving average, organisation-wide. A change takes effect only on the
+    first day of a fiscal year and never on or before a date that already has stock movements
+    (``numo9.inventory.costing_settings.change_costing``); every change is audited."""
+
+    method = models.CharField(
+        _("costing method"),
+        max_length=10,
+        choices=CostingMethod.choices,
+        default=CostingMethod.AVERAGE,
+    )
+    per_location = models.BooleanField(_("cost each location separately"), default=False)
+    effective_from = models.DateField(_("effective from"))
+
+    class Meta:
+        ordering = ("effective_from",)
+        verbose_name = _("costing setting")
+        verbose_name_plural = _("costing settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                "effective_from",
+                condition=models.Q(deleted_at__isnull=True),
+                name="inventory_costing_settings_date_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(method__in=CostingMethod.values),
+                name="inventory_costing_settings_method_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        scope = " per location" if self.per_location else ""
+        return f"{self.method}{scope} from {self.effective_from}"
+
+    def audit_label(self) -> str:
+        return _("Costing from %(date)s") % {"date": self.effective_from.isoformat()}
