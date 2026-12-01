@@ -1,0 +1,4182 @@
+{
+  "rate_change": {
+    "kept": 3,
+    "from_n": 5,
+    "diff": {
+      "changes": [
+        {
+          "n": 5,
+          "kind": "changed",
+          "fields": ["payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 5,
+            "date": "2027-04-01",
+            "payment": "692.88",
+            "interest": "192.38",
+            "principal": "500.50",
+            "closing": "32526.33",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 5,
+            "date": "2027-04-01",
+            "payment": "700.65",
+            "interest": "206.14",
+            "principal": "494.51",
+            "closing": "32532.32",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 6,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 6,
+            "date": "2027-05-01",
+            "payment": "692.88",
+            "interest": "189.47",
+            "principal": "503.41",
+            "closing": "32022.92",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 6,
+            "date": "2027-05-01",
+            "payment": "700.65",
+            "interest": "203.06",
+            "principal": "497.59",
+            "closing": "32034.73",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 7,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 7,
+            "date": "2027-06-01",
+            "payment": "692.88",
+            "interest": "186.53",
+            "principal": "506.35",
+            "closing": "31516.57",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 7,
+            "date": "2027-06-01",
+            "payment": "700.65",
+            "interest": "199.95",
+            "principal": "500.70",
+            "closing": "31534.03",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 8,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 8,
+            "date": "2027-07-01",
+            "payment": "692.88",
+            "interest": "183.58",
+            "principal": "509.30",
+            "closing": "31007.27",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 8,
+            "date": "2027-07-01",
+            "payment": "700.65",
+            "interest": "196.82",
+            "principal": "503.83",
+            "closing": "31030.20",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 9,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 9,
+            "date": "2027-08-01",
+            "payment": "692.88",
+            "interest": "180.62",
+            "principal": "512.26",
+            "closing": "30495.01",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 9,
+            "date": "2027-08-01",
+            "payment": "700.65",
+            "interest": "193.68",
+            "principal": "506.97",
+            "closing": "30523.23",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 10,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 10,
+            "date": "2027-09-01",
+            "payment": "692.88",
+            "interest": "177.63",
+            "principal": "515.25",
+            "closing": "29979.76",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 10,
+            "date": "2027-09-01",
+            "payment": "700.65",
+            "interest": "190.52",
+            "principal": "510.13",
+            "closing": "30013.10",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 11,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 11,
+            "date": "2027-10-01",
+            "payment": "692.88",
+            "interest": "174.63",
+            "principal": "518.25",
+            "closing": "29461.51",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 11,
+            "date": "2027-10-01",
+            "payment": "700.65",
+            "interest": "187.33",
+            "principal": "513.32",
+            "closing": "29499.78",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 12,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 12,
+            "date": "2027-11-01",
+            "payment": "692.88",
+            "interest": "171.61",
+            "principal": "521.27",
+            "closing": "28940.24",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 12,
+            "date": "2027-11-01",
+            "payment": "700.65",
+            "interest": "184.13",
+            "principal": "516.52",
+            "closing": "28983.26",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 13,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 13,
+            "date": "2027-12-01",
+            "payment": "692.88",
+            "interest": "168.58",
+            "principal": "524.30",
+            "closing": "28415.94",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 13,
+            "date": "2027-12-01",
+            "payment": "700.65",
+            "interest": "180.90",
+            "principal": "519.75",
+            "closing": "28463.51",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 14,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 14,
+            "date": "2028-01-01",
+            "payment": "692.88",
+            "interest": "165.52",
+            "principal": "527.36",
+            "closing": "27888.58",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 14,
+            "date": "2028-01-01",
+            "payment": "700.65",
+            "interest": "177.66",
+            "principal": "522.99",
+            "closing": "27940.52",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 15,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 15,
+            "date": "2028-02-01",
+            "payment": "692.88",
+            "interest": "162.45",
+            "principal": "530.43",
+            "closing": "27358.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 15,
+            "date": "2028-02-01",
+            "payment": "700.65",
+            "interest": "174.40",
+            "principal": "526.25",
+            "closing": "27414.27",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 16,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 16,
+            "date": "2028-03-01",
+            "payment": "692.88",
+            "interest": "159.36",
+            "principal": "533.52",
+            "closing": "26824.63",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 16,
+            "date": "2028-03-01",
+            "payment": "700.65",
+            "interest": "171.11",
+            "principal": "529.54",
+            "closing": "26884.73",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 17,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 17,
+            "date": "2028-04-01",
+            "payment": "692.88",
+            "interest": "156.25",
+            "principal": "536.63",
+            "closing": "26288.00",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 17,
+            "date": "2028-04-01",
+            "payment": "700.65",
+            "interest": "167.81",
+            "principal": "532.84",
+            "closing": "26351.89",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 18,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 18,
+            "date": "2028-05-01",
+            "payment": "692.88",
+            "interest": "153.13",
+            "principal": "539.75",
+            "closing": "25748.25",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 18,
+            "date": "2028-05-01",
+            "payment": "700.65",
+            "interest": "164.48",
+            "principal": "536.17",
+            "closing": "25815.72",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 19,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 19,
+            "date": "2028-06-01",
+            "payment": "692.88",
+            "interest": "149.98",
+            "principal": "542.90",
+            "closing": "25205.35",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 19,
+            "date": "2028-06-01",
+            "payment": "700.65",
+            "interest": "161.13",
+            "principal": "539.52",
+            "closing": "25276.20",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 20,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 20,
+            "date": "2028-07-01",
+            "payment": "692.88",
+            "interest": "146.82",
+            "principal": "546.06",
+            "closing": "24659.29",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 20,
+            "date": "2028-07-01",
+            "payment": "700.65",
+            "interest": "157.77",
+            "principal": "542.88",
+            "closing": "24733.32",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 21,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 21,
+            "date": "2028-08-01",
+            "payment": "692.88",
+            "interest": "143.64",
+            "principal": "549.24",
+            "closing": "24110.05",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 21,
+            "date": "2028-08-01",
+            "payment": "700.65",
+            "interest": "154.38",
+            "principal": "546.27",
+            "closing": "24187.05",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 22,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 22,
+            "date": "2028-09-01",
+            "payment": "692.88",
+            "interest": "140.44",
+            "principal": "552.44",
+            "closing": "23557.61",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 22,
+            "date": "2028-09-01",
+            "payment": "700.65",
+            "interest": "150.97",
+            "principal": "549.68",
+            "closing": "23637.37",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 23,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 23,
+            "date": "2028-10-01",
+            "payment": "692.88",
+            "interest": "137.22",
+            "principal": "555.66",
+            "closing": "23001.95",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 23,
+            "date": "2028-10-01",
+            "payment": "700.65",
+            "interest": "147.54",
+            "principal": "553.11",
+            "closing": "23084.26",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 24,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 24,
+            "date": "2028-11-01",
+            "payment": "692.88",
+            "interest": "133.99",
+            "principal": "558.89",
+            "closing": "22443.06",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 24,
+            "date": "2028-11-01",
+            "payment": "700.65",
+            "interest": "144.08",
+            "principal": "556.57",
+            "closing": "22527.69",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 25,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 25,
+            "date": "2028-12-01",
+            "payment": "692.88",
+            "interest": "130.73",
+            "principal": "562.15",
+            "closing": "21880.91",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 25,
+            "date": "2028-12-01",
+            "payment": "700.65",
+            "interest": "140.61",
+            "principal": "560.04",
+            "closing": "21967.65",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 26,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 26,
+            "date": "2029-01-01",
+            "payment": "692.88",
+            "interest": "127.46",
+            "principal": "565.42",
+            "closing": "21315.49",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 26,
+            "date": "2029-01-01",
+            "payment": "700.65",
+            "interest": "137.11",
+            "principal": "563.54",
+            "closing": "21404.11",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 27,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 27,
+            "date": "2029-02-01",
+            "payment": "692.88",
+            "interest": "124.16",
+            "principal": "568.72",
+            "closing": "20746.77",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 27,
+            "date": "2029-02-01",
+            "payment": "700.65",
+            "interest": "133.60",
+            "principal": "567.05",
+            "closing": "20837.06",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 28,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 28,
+            "date": "2029-03-01",
+            "payment": "692.88",
+            "interest": "120.85",
+            "principal": "572.03",
+            "closing": "20174.74",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 28,
+            "date": "2029-03-01",
+            "payment": "700.65",
+            "interest": "130.06",
+            "principal": "570.59",
+            "closing": "20266.47",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 29,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 29,
+            "date": "2029-04-01",
+            "payment": "692.88",
+            "interest": "117.52",
+            "principal": "575.36",
+            "closing": "19599.38",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 29,
+            "date": "2029-04-01",
+            "payment": "700.65",
+            "interest": "126.50",
+            "principal": "574.15",
+            "closing": "19692.32",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 30,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 30,
+            "date": "2029-05-01",
+            "payment": "692.88",
+            "interest": "114.17",
+            "principal": "578.71",
+            "closing": "19020.67",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 30,
+            "date": "2029-05-01",
+            "payment": "700.65",
+            "interest": "122.91",
+            "principal": "577.74",
+            "closing": "19114.58",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 31,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 31,
+            "date": "2029-06-01",
+            "payment": "692.88",
+            "interest": "110.80",
+            "principal": "582.08",
+            "closing": "18438.59",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 31,
+            "date": "2029-06-01",
+            "payment": "700.65",
+            "interest": "119.31",
+            "principal": "581.34",
+            "closing": "18533.24",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 32,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 32,
+            "date": "2029-07-01",
+            "payment": "692.88",
+            "interest": "107.40",
+            "principal": "585.48",
+            "closing": "17853.11",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 32,
+            "date": "2029-07-01",
+            "payment": "700.65",
+            "interest": "115.68",
+            "principal": "584.97",
+            "closing": "17948.27",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 33,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 33,
+            "date": "2029-08-01",
+            "payment": "692.88",
+            "interest": "103.99",
+            "principal": "588.89",
+            "closing": "17264.22",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 33,
+            "date": "2029-08-01",
+            "payment": "700.65",
+            "interest": "112.03",
+            "principal": "588.62",
+            "closing": "17359.65",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 34,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 34,
+            "date": "2029-09-01",
+            "payment": "692.88",
+            "interest": "100.56",
+            "principal": "592.32",
+            "closing": "16671.90",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 34,
+            "date": "2029-09-01",
+            "payment": "700.65",
+            "interest": "108.35",
+            "principal": "592.30",
+            "closing": "16767.35",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 35,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 35,
+            "date": "2029-10-01",
+            "payment": "692.88",
+            "interest": "97.11",
+            "principal": "595.77",
+            "closing": "16076.13",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 35,
+            "date": "2029-10-01",
+            "payment": "700.65",
+            "interest": "104.66",
+            "principal": "595.99",
+            "closing": "16171.36",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 36,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 36,
+            "date": "2029-11-01",
+            "payment": "692.88",
+            "interest": "93.64",
+            "principal": "599.24",
+            "closing": "15476.89",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 36,
+            "date": "2029-11-01",
+            "payment": "700.65",
+            "interest": "100.94",
+            "principal": "599.71",
+            "closing": "15571.65",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 37,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 37,
+            "date": "2029-12-01",
+            "payment": "692.88",
+            "interest": "90.15",
+            "principal": "602.73",
+            "closing": "14874.16",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 37,
+            "date": "2029-12-01",
+            "payment": "700.65",
+            "interest": "97.19",
+            "principal": "603.46",
+            "closing": "14968.19",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 38,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 38,
+            "date": "2030-01-01",
+            "payment": "692.88",
+            "interest": "86.64",
+            "principal": "606.24",
+            "closing": "14267.92",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 38,
+            "date": "2030-01-01",
+            "payment": "700.65",
+            "interest": "93.43",
+            "principal": "607.22",
+            "closing": "14360.97",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 39,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 39,
+            "date": "2030-02-01",
+            "payment": "692.88",
+            "interest": "83.11",
+            "principal": "609.77",
+            "closing": "13658.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 39,
+            "date": "2030-02-01",
+            "payment": "700.65",
+            "interest": "89.64",
+            "principal": "611.01",
+            "closing": "13749.96",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 40,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 40,
+            "date": "2030-03-01",
+            "payment": "692.88",
+            "interest": "79.56",
+            "principal": "613.32",
+            "closing": "13044.83",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 40,
+            "date": "2030-03-01",
+            "payment": "700.65",
+            "interest": "85.82",
+            "principal": "614.83",
+            "closing": "13135.13",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 41,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 41,
+            "date": "2030-04-01",
+            "payment": "692.88",
+            "interest": "75.99",
+            "principal": "616.89",
+            "closing": "12427.94",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 41,
+            "date": "2030-04-01",
+            "payment": "700.65",
+            "interest": "81.99",
+            "principal": "618.66",
+            "closing": "12516.47",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 42,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 42,
+            "date": "2030-05-01",
+            "payment": "692.88",
+            "interest": "72.39",
+            "principal": "620.49",
+            "closing": "11807.45",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 42,
+            "date": "2030-05-01",
+            "payment": "700.65",
+            "interest": "78.12",
+            "principal": "622.53",
+            "closing": "11893.94",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 43,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 43,
+            "date": "2030-06-01",
+            "payment": "692.88",
+            "interest": "68.78",
+            "principal": "624.10",
+            "closing": "11183.35",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 43,
+            "date": "2030-06-01",
+            "payment": "700.65",
+            "interest": "74.24",
+            "principal": "626.41",
+            "closing": "11267.53",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 44,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 44,
+            "date": "2030-07-01",
+            "payment": "692.88",
+            "interest": "65.14",
+            "principal": "627.74",
+            "closing": "10555.61",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 44,
+            "date": "2030-07-01",
+            "payment": "700.65",
+            "interest": "70.33",
+            "principal": "630.32",
+            "closing": "10637.21",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 45,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 45,
+            "date": "2030-08-01",
+            "payment": "692.88",
+            "interest": "61.49",
+            "principal": "631.39",
+            "closing": "9924.22",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 45,
+            "date": "2030-08-01",
+            "payment": "700.65",
+            "interest": "66.39",
+            "principal": "634.26",
+            "closing": "10002.95",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 46,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 46,
+            "date": "2030-09-01",
+            "payment": "692.88",
+            "interest": "57.81",
+            "principal": "635.07",
+            "closing": "9289.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 46,
+            "date": "2030-09-01",
+            "payment": "700.65",
+            "interest": "62.44",
+            "principal": "638.21",
+            "closing": "9364.74",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 47,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 47,
+            "date": "2030-10-01",
+            "payment": "692.88",
+            "interest": "54.11",
+            "principal": "638.77",
+            "closing": "8650.38",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 47,
+            "date": "2030-10-01",
+            "payment": "700.65",
+            "interest": "58.45",
+            "principal": "642.20",
+            "closing": "8722.54",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 48,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 48,
+            "date": "2030-11-01",
+            "payment": "692.88",
+            "interest": "50.39",
+            "principal": "642.49",
+            "closing": "8007.89",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 48,
+            "date": "2030-11-01",
+            "payment": "700.65",
+            "interest": "54.44",
+            "principal": "646.21",
+            "closing": "8076.33",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 49,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 49,
+            "date": "2030-12-01",
+            "payment": "692.88",
+            "interest": "46.65",
+            "principal": "646.23",
+            "closing": "7361.66",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 49,
+            "date": "2030-12-01",
+            "payment": "700.65",
+            "interest": "50.41",
+            "principal": "650.24",
+            "closing": "7426.09",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 50,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 50,
+            "date": "2031-01-01",
+            "payment": "692.88",
+            "interest": "42.88",
+            "principal": "650.00",
+            "closing": "6711.66",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 50,
+            "date": "2031-01-01",
+            "payment": "700.65",
+            "interest": "46.35",
+            "principal": "654.30",
+            "closing": "6771.79",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 51,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 51,
+            "date": "2031-02-01",
+            "payment": "692.88",
+            "interest": "39.10",
+            "principal": "653.78",
+            "closing": "6057.88",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 51,
+            "date": "2031-02-01",
+            "payment": "700.65",
+            "interest": "42.27",
+            "principal": "658.38",
+            "closing": "6113.41",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 52,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 52,
+            "date": "2031-03-01",
+            "payment": "692.88",
+            "interest": "35.29",
+            "principal": "657.59",
+            "closing": "5400.29",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 52,
+            "date": "2031-03-01",
+            "payment": "700.65",
+            "interest": "38.16",
+            "principal": "662.49",
+            "closing": "5450.92",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 53,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 53,
+            "date": "2031-04-01",
+            "payment": "692.88",
+            "interest": "31.46",
+            "principal": "661.42",
+            "closing": "4738.87",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 53,
+            "date": "2031-04-01",
+            "payment": "700.65",
+            "interest": "34.02",
+            "principal": "666.63",
+            "closing": "4784.29",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 54,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 54,
+            "date": "2031-05-01",
+            "payment": "692.88",
+            "interest": "27.60",
+            "principal": "665.28",
+            "closing": "4073.59",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 54,
+            "date": "2031-05-01",
+            "payment": "700.65",
+            "interest": "29.86",
+            "principal": "670.79",
+            "closing": "4113.50",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 55,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 55,
+            "date": "2031-06-01",
+            "payment": "692.88",
+            "interest": "23.73",
+            "principal": "669.15",
+            "closing": "3404.44",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 55,
+            "date": "2031-06-01",
+            "payment": "700.65",
+            "interest": "25.68",
+            "principal": "674.97",
+            "closing": "3438.53",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 56,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 56,
+            "date": "2031-07-01",
+            "payment": "692.88",
+            "interest": "19.83",
+            "principal": "673.05",
+            "closing": "2731.39",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 56,
+            "date": "2031-07-01",
+            "payment": "700.65",
+            "interest": "21.46",
+            "principal": "679.19",
+            "closing": "2759.34",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 57,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 57,
+            "date": "2031-08-01",
+            "payment": "692.88",
+            "interest": "15.91",
+            "principal": "676.97",
+            "closing": "2054.42",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 57,
+            "date": "2031-08-01",
+            "payment": "700.65",
+            "interest": "17.22",
+            "principal": "683.43",
+            "closing": "2075.91",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 58,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 58,
+            "date": "2031-09-01",
+            "payment": "692.88",
+            "interest": "11.97",
+            "principal": "680.91",
+            "closing": "1373.51",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 58,
+            "date": "2031-09-01",
+            "payment": "700.65",
+            "interest": "12.96",
+            "principal": "687.69",
+            "closing": "1388.22",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 59,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 59,
+            "date": "2031-10-01",
+            "payment": "692.88",
+            "interest": "8.00",
+            "principal": "684.88",
+            "closing": "688.63",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 59,
+            "date": "2031-10-01",
+            "payment": "700.65",
+            "interest": "8.66",
+            "principal": "691.99",
+            "closing": "696.23",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 60,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal"],
+          "before": {
+            "n": 60,
+            "date": "2031-11-01",
+            "payment": "692.64",
+            "interest": "4.01",
+            "principal": "688.63",
+            "closing": "0.00",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 60,
+            "date": "2031-11-01",
+            "payment": "700.58",
+            "interest": "4.35",
+            "principal": "696.23",
+            "closing": "0.00",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        }
+      ],
+      "first_changed": 5,
+      "before": {
+        "count": 60,
+        "total_interest": "6572.56",
+        "total_paid": "41572.56",
+        "final_payment": "692.64",
+        "payoff_date": "2031-11-01"
+      },
+      "after": {
+        "count": 60,
+        "total_interest": "7007.85",
+        "total_paid": "42007.85",
+        "final_payment": "700.58",
+        "payoff_date": "2031-11-01"
+      },
+      "delta": { "count": 0, "total_interest": "435.29", "total_paid": "435.29", "payoff_days": 0 },
+      "interest_saved": "-435.29"
+    },
+    "lines": [],
+    "version": null
+  },
+  "extra_payment": {
+    "kept": 6,
+    "from_n": 7,
+    "diff": {
+      "changes": [
+        {
+          "n": 7,
+          "kind": "changed",
+          "fields": ["payment", "principal", "closing"],
+          "before": {
+            "n": 7,
+            "date": "2027-06-01",
+            "payment": "692.88",
+            "interest": "186.53",
+            "principal": "506.35",
+            "closing": "31516.57",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 7,
+            "date": "2027-06-01",
+            "payment": "5692.88",
+            "interest": "186.53",
+            "principal": "5506.35",
+            "closing": "26516.57",
+            "extra": "5000.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 8,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 8,
+            "date": "2027-07-01",
+            "payment": "692.88",
+            "interest": "183.58",
+            "principal": "509.30",
+            "closing": "31007.27",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 8,
+            "date": "2027-07-01",
+            "payment": "692.88",
+            "interest": "154.46",
+            "principal": "538.42",
+            "closing": "25978.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 9,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 9,
+            "date": "2027-08-01",
+            "payment": "692.88",
+            "interest": "180.62",
+            "principal": "512.26",
+            "closing": "30495.01",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 9,
+            "date": "2027-08-01",
+            "payment": "692.88",
+            "interest": "151.32",
+            "principal": "541.56",
+            "closing": "25436.59",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 10,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 10,
+            "date": "2027-09-01",
+            "payment": "692.88",
+            "interest": "177.63",
+            "principal": "515.25",
+            "closing": "29979.76",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 10,
+            "date": "2027-09-01",
+            "payment": "692.88",
+            "interest": "148.17",
+            "principal": "544.71",
+            "closing": "24891.88",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 11,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 11,
+            "date": "2027-10-01",
+            "payment": "692.88",
+            "interest": "174.63",
+            "principal": "518.25",
+            "closing": "29461.51",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 11,
+            "date": "2027-10-01",
+            "payment": "692.88",
+            "interest": "145.00",
+            "principal": "547.88",
+            "closing": "24344.00",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 12,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 12,
+            "date": "2027-11-01",
+            "payment": "692.88",
+            "interest": "171.61",
+            "principal": "521.27",
+            "closing": "28940.24",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 12,
+            "date": "2027-11-01",
+            "payment": "692.88",
+            "interest": "141.80",
+            "principal": "551.08",
+            "closing": "23792.92",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 13,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 13,
+            "date": "2027-12-01",
+            "payment": "692.88",
+            "interest": "168.58",
+            "principal": "524.30",
+            "closing": "28415.94",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 13,
+            "date": "2027-12-01",
+            "payment": "692.88",
+            "interest": "138.59",
+            "principal": "554.29",
+            "closing": "23238.63",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 14,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 14,
+            "date": "2028-01-01",
+            "payment": "692.88",
+            "interest": "165.52",
+            "principal": "527.36",
+            "closing": "27888.58",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 14,
+            "date": "2028-01-01",
+            "payment": "692.88",
+            "interest": "135.37",
+            "principal": "557.51",
+            "closing": "22681.12",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 15,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 15,
+            "date": "2028-02-01",
+            "payment": "692.88",
+            "interest": "162.45",
+            "principal": "530.43",
+            "closing": "27358.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 15,
+            "date": "2028-02-01",
+            "payment": "692.88",
+            "interest": "132.12",
+            "principal": "560.76",
+            "closing": "22120.36",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 16,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 16,
+            "date": "2028-03-01",
+            "payment": "692.88",
+            "interest": "159.36",
+            "principal": "533.52",
+            "closing": "26824.63",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 16,
+            "date": "2028-03-01",
+            "payment": "692.88",
+            "interest": "128.85",
+            "principal": "564.03",
+            "closing": "21556.33",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 17,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 17,
+            "date": "2028-04-01",
+            "payment": "692.88",
+            "interest": "156.25",
+            "principal": "536.63",
+            "closing": "26288.00",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 17,
+            "date": "2028-04-01",
+            "payment": "692.88",
+            "interest": "125.57",
+            "principal": "567.31",
+            "closing": "20989.02",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 18,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 18,
+            "date": "2028-05-01",
+            "payment": "692.88",
+            "interest": "153.13",
+            "principal": "539.75",
+            "closing": "25748.25",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 18,
+            "date": "2028-05-01",
+            "payment": "692.88",
+            "interest": "122.26",
+            "principal": "570.62",
+            "closing": "20418.40",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 19,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 19,
+            "date": "2028-06-01",
+            "payment": "692.88",
+            "interest": "149.98",
+            "principal": "542.90",
+            "closing": "25205.35",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 19,
+            "date": "2028-06-01",
+            "payment": "692.88",
+            "interest": "118.94",
+            "principal": "573.94",
+            "closing": "19844.46",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 20,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 20,
+            "date": "2028-07-01",
+            "payment": "692.88",
+            "interest": "146.82",
+            "principal": "546.06",
+            "closing": "24659.29",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 20,
+            "date": "2028-07-01",
+            "payment": "692.88",
+            "interest": "115.59",
+            "principal": "577.29",
+            "closing": "19267.17",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 21,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 21,
+            "date": "2028-08-01",
+            "payment": "692.88",
+            "interest": "143.64",
+            "principal": "549.24",
+            "closing": "24110.05",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 21,
+            "date": "2028-08-01",
+            "payment": "692.88",
+            "interest": "112.23",
+            "principal": "580.65",
+            "closing": "18686.52",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 22,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 22,
+            "date": "2028-09-01",
+            "payment": "692.88",
+            "interest": "140.44",
+            "principal": "552.44",
+            "closing": "23557.61",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 22,
+            "date": "2028-09-01",
+            "payment": "692.88",
+            "interest": "108.85",
+            "principal": "584.03",
+            "closing": "18102.49",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 23,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 23,
+            "date": "2028-10-01",
+            "payment": "692.88",
+            "interest": "137.22",
+            "principal": "555.66",
+            "closing": "23001.95",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 23,
+            "date": "2028-10-01",
+            "payment": "692.88",
+            "interest": "105.45",
+            "principal": "587.43",
+            "closing": "17515.06",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 24,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 24,
+            "date": "2028-11-01",
+            "payment": "692.88",
+            "interest": "133.99",
+            "principal": "558.89",
+            "closing": "22443.06",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 24,
+            "date": "2028-11-01",
+            "payment": "692.88",
+            "interest": "102.03",
+            "principal": "590.85",
+            "closing": "16924.21",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 25,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 25,
+            "date": "2028-12-01",
+            "payment": "692.88",
+            "interest": "130.73",
+            "principal": "562.15",
+            "closing": "21880.91",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 25,
+            "date": "2028-12-01",
+            "payment": "692.88",
+            "interest": "98.58",
+            "principal": "594.30",
+            "closing": "16329.91",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 26,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 26,
+            "date": "2029-01-01",
+            "payment": "692.88",
+            "interest": "127.46",
+            "principal": "565.42",
+            "closing": "21315.49",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 26,
+            "date": "2029-01-01",
+            "payment": "692.88",
+            "interest": "95.12",
+            "principal": "597.76",
+            "closing": "15732.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 27,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 27,
+            "date": "2029-02-01",
+            "payment": "692.88",
+            "interest": "124.16",
+            "principal": "568.72",
+            "closing": "20746.77",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 27,
+            "date": "2029-02-01",
+            "payment": "692.88",
+            "interest": "91.64",
+            "principal": "601.24",
+            "closing": "15130.91",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 28,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 28,
+            "date": "2029-03-01",
+            "payment": "692.88",
+            "interest": "120.85",
+            "principal": "572.03",
+            "closing": "20174.74",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 28,
+            "date": "2029-03-01",
+            "payment": "692.88",
+            "interest": "88.14",
+            "principal": "604.74",
+            "closing": "14526.17",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 29,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 29,
+            "date": "2029-04-01",
+            "payment": "692.88",
+            "interest": "117.52",
+            "principal": "575.36",
+            "closing": "19599.38",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 29,
+            "date": "2029-04-01",
+            "payment": "692.88",
+            "interest": "84.61",
+            "principal": "608.27",
+            "closing": "13917.90",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 30,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 30,
+            "date": "2029-05-01",
+            "payment": "692.88",
+            "interest": "114.17",
+            "principal": "578.71",
+            "closing": "19020.67",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 30,
+            "date": "2029-05-01",
+            "payment": "692.88",
+            "interest": "81.07",
+            "principal": "611.81",
+            "closing": "13306.09",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 31,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 31,
+            "date": "2029-06-01",
+            "payment": "692.88",
+            "interest": "110.80",
+            "principal": "582.08",
+            "closing": "18438.59",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 31,
+            "date": "2029-06-01",
+            "payment": "692.88",
+            "interest": "77.51",
+            "principal": "615.37",
+            "closing": "12690.72",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 32,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 32,
+            "date": "2029-07-01",
+            "payment": "692.88",
+            "interest": "107.40",
+            "principal": "585.48",
+            "closing": "17853.11",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 32,
+            "date": "2029-07-01",
+            "payment": "692.88",
+            "interest": "73.92",
+            "principal": "618.96",
+            "closing": "12071.76",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 33,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 33,
+            "date": "2029-08-01",
+            "payment": "692.88",
+            "interest": "103.99",
+            "principal": "588.89",
+            "closing": "17264.22",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 33,
+            "date": "2029-08-01",
+            "payment": "692.88",
+            "interest": "70.32",
+            "principal": "622.56",
+            "closing": "11449.20",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 34,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 34,
+            "date": "2029-09-01",
+            "payment": "692.88",
+            "interest": "100.56",
+            "principal": "592.32",
+            "closing": "16671.90",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 34,
+            "date": "2029-09-01",
+            "payment": "692.88",
+            "interest": "66.69",
+            "principal": "626.19",
+            "closing": "10823.01",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 35,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 35,
+            "date": "2029-10-01",
+            "payment": "692.88",
+            "interest": "97.11",
+            "principal": "595.77",
+            "closing": "16076.13",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 35,
+            "date": "2029-10-01",
+            "payment": "692.88",
+            "interest": "63.04",
+            "principal": "629.84",
+            "closing": "10193.17",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 36,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 36,
+            "date": "2029-11-01",
+            "payment": "692.88",
+            "interest": "93.64",
+            "principal": "599.24",
+            "closing": "15476.89",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 36,
+            "date": "2029-11-01",
+            "payment": "692.88",
+            "interest": "59.38",
+            "principal": "633.50",
+            "closing": "9559.67",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 37,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 37,
+            "date": "2029-12-01",
+            "payment": "692.88",
+            "interest": "90.15",
+            "principal": "602.73",
+            "closing": "14874.16",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 37,
+            "date": "2029-12-01",
+            "payment": "692.88",
+            "interest": "55.69",
+            "principal": "637.19",
+            "closing": "8922.48",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 38,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 38,
+            "date": "2030-01-01",
+            "payment": "692.88",
+            "interest": "86.64",
+            "principal": "606.24",
+            "closing": "14267.92",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 38,
+            "date": "2030-01-01",
+            "payment": "692.88",
+            "interest": "51.97",
+            "principal": "640.91",
+            "closing": "8281.57",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 39,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 39,
+            "date": "2030-02-01",
+            "payment": "692.88",
+            "interest": "83.11",
+            "principal": "609.77",
+            "closing": "13658.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 39,
+            "date": "2030-02-01",
+            "payment": "692.88",
+            "interest": "48.24",
+            "principal": "644.64",
+            "closing": "7636.93",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 40,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 40,
+            "date": "2030-03-01",
+            "payment": "692.88",
+            "interest": "79.56",
+            "principal": "613.32",
+            "closing": "13044.83",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 40,
+            "date": "2030-03-01",
+            "payment": "692.88",
+            "interest": "44.49",
+            "principal": "648.39",
+            "closing": "6988.54",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 41,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 41,
+            "date": "2030-04-01",
+            "payment": "692.88",
+            "interest": "75.99",
+            "principal": "616.89",
+            "closing": "12427.94",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 41,
+            "date": "2030-04-01",
+            "payment": "692.88",
+            "interest": "40.71",
+            "principal": "652.17",
+            "closing": "6336.37",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 42,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 42,
+            "date": "2030-05-01",
+            "payment": "692.88",
+            "interest": "72.39",
+            "principal": "620.49",
+            "closing": "11807.45",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 42,
+            "date": "2030-05-01",
+            "payment": "692.88",
+            "interest": "36.91",
+            "principal": "655.97",
+            "closing": "5680.40",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 43,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 43,
+            "date": "2030-06-01",
+            "payment": "692.88",
+            "interest": "68.78",
+            "principal": "624.10",
+            "closing": "11183.35",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 43,
+            "date": "2030-06-01",
+            "payment": "692.88",
+            "interest": "33.09",
+            "principal": "659.79",
+            "closing": "5020.61",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 44,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 44,
+            "date": "2030-07-01",
+            "payment": "692.88",
+            "interest": "65.14",
+            "principal": "627.74",
+            "closing": "10555.61",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 44,
+            "date": "2030-07-01",
+            "payment": "692.88",
+            "interest": "29.25",
+            "principal": "663.63",
+            "closing": "4356.98",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 45,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 45,
+            "date": "2030-08-01",
+            "payment": "692.88",
+            "interest": "61.49",
+            "principal": "631.39",
+            "closing": "9924.22",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 45,
+            "date": "2030-08-01",
+            "payment": "692.88",
+            "interest": "25.38",
+            "principal": "667.50",
+            "closing": "3689.48",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 46,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 46,
+            "date": "2030-09-01",
+            "payment": "692.88",
+            "interest": "57.81",
+            "principal": "635.07",
+            "closing": "9289.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 46,
+            "date": "2030-09-01",
+            "payment": "692.88",
+            "interest": "21.49",
+            "principal": "671.39",
+            "closing": "3018.09",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 47,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 47,
+            "date": "2030-10-01",
+            "payment": "692.88",
+            "interest": "54.11",
+            "principal": "638.77",
+            "closing": "8650.38",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 47,
+            "date": "2030-10-01",
+            "payment": "692.88",
+            "interest": "17.58",
+            "principal": "675.30",
+            "closing": "2342.79",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 48,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 48,
+            "date": "2030-11-01",
+            "payment": "692.88",
+            "interest": "50.39",
+            "principal": "642.49",
+            "closing": "8007.89",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 48,
+            "date": "2030-11-01",
+            "payment": "692.88",
+            "interest": "13.65",
+            "principal": "679.23",
+            "closing": "1663.56",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 49,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 49,
+            "date": "2030-12-01",
+            "payment": "692.88",
+            "interest": "46.65",
+            "principal": "646.23",
+            "closing": "7361.66",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 49,
+            "date": "2030-12-01",
+            "payment": "692.88",
+            "interest": "9.69",
+            "principal": "683.19",
+            "closing": "980.37",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 50,
+          "kind": "changed",
+          "fields": ["opening", "interest", "principal", "closing"],
+          "before": {
+            "n": 50,
+            "date": "2031-01-01",
+            "payment": "692.88",
+            "interest": "42.88",
+            "principal": "650.00",
+            "closing": "6711.66",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 50,
+            "date": "2031-01-01",
+            "payment": "692.88",
+            "interest": "5.71",
+            "principal": "687.17",
+            "closing": "293.20",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 51,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 51,
+            "date": "2031-02-01",
+            "payment": "692.88",
+            "interest": "39.10",
+            "principal": "653.78",
+            "closing": "6057.88",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 51,
+            "date": "2031-02-01",
+            "payment": "294.91",
+            "interest": "1.71",
+            "principal": "293.20",
+            "closing": "0.00",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 52,
+          "kind": "removed",
+          "fields": [],
+          "before": {
+            "n": 52,
+            "date": "2031-03-01",
+            "payment": "692.88",
+            "interest": "35.29",
+            "principal": "657.59",
+            "closing": "5400.29",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": null
+        },
+        {
+          "n": 53,
+          "kind": "removed",
+          "fields": [],
+          "before": {
+            "n": 53,
+            "date": "2031-04-01",
+            "payment": "692.88",
+            "interest": "31.46",
+            "principal": "661.42",
+            "closing": "4738.87",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": null
+        },
+        {
+          "n": 54,
+          "kind": "removed",
+          "fields": [],
+          "before": {
+            "n": 54,
+            "date": "2031-05-01",
+            "payment": "692.88",
+            "interest": "27.60",
+            "principal": "665.28",
+            "closing": "4073.59",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": null
+        },
+        {
+          "n": 55,
+          "kind": "removed",
+          "fields": [],
+          "before": {
+            "n": 55,
+            "date": "2031-06-01",
+            "payment": "692.88",
+            "interest": "23.73",
+            "principal": "669.15",
+            "closing": "3404.44",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": null
+        },
+        {
+          "n": 56,
+          "kind": "removed",
+          "fields": [],
+          "before": {
+            "n": 56,
+            "date": "2031-07-01",
+            "payment": "692.88",
+            "interest": "19.83",
+            "principal": "673.05",
+            "closing": "2731.39",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": null
+        },
+        {
+          "n": 57,
+          "kind": "removed",
+          "fields": [],
+          "before": {
+            "n": 57,
+            "date": "2031-08-01",
+            "payment": "692.88",
+            "interest": "15.91",
+            "principal": "676.97",
+            "closing": "2054.42",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": null
+        },
+        {
+          "n": 58,
+          "kind": "removed",
+          "fields": [],
+          "before": {
+            "n": 58,
+            "date": "2031-09-01",
+            "payment": "692.88",
+            "interest": "11.97",
+            "principal": "680.91",
+            "closing": "1373.51",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": null
+        },
+        {
+          "n": 59,
+          "kind": "removed",
+          "fields": [],
+          "before": {
+            "n": 59,
+            "date": "2031-10-01",
+            "payment": "692.88",
+            "interest": "8.00",
+            "principal": "684.88",
+            "closing": "688.63",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": null
+        },
+        {
+          "n": 60,
+          "kind": "removed",
+          "fields": [],
+          "before": {
+            "n": 60,
+            "date": "2031-11-01",
+            "payment": "692.64",
+            "interest": "4.01",
+            "principal": "688.63",
+            "closing": "0.00",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": null
+        }
+      ],
+      "first_changed": 7,
+      "before": {
+        "count": 60,
+        "total_interest": "6572.56",
+        "total_paid": "41572.56",
+        "final_payment": "692.64",
+        "payoff_date": "2031-11-01"
+      },
+      "after": {
+        "count": 51,
+        "total_interest": "4938.91",
+        "total_paid": "39938.91",
+        "final_payment": "294.91",
+        "payoff_date": "2031-02-01"
+      },
+      "delta": {
+        "count": -9,
+        "total_interest": "-1633.65",
+        "total_paid": "-1633.65",
+        "payoff_days": -273
+      },
+      "interest_saved": "1633.65"
+    },
+    "lines": [],
+    "version": null
+  },
+  "payment_holiday": {
+    "kept": 3,
+    "from_n": 4,
+    "diff": {
+      "changes": [
+        {
+          "n": 4,
+          "kind": "changed",
+          "fields": ["payment", "principal", "closing", "status"],
+          "before": {
+            "n": 4,
+            "date": "2027-03-01",
+            "payment": "692.88",
+            "interest": "195.28",
+            "principal": "497.60",
+            "closing": "33026.83",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 4,
+            "date": "2027-03-01",
+            "payment": "0.00",
+            "interest": "195.28",
+            "principal": "-195.28",
+            "closing": "33719.71",
+            "extra": "0.00",
+            "status": "skipped"
+          }
+        },
+        {
+          "n": 5,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing", "status"],
+          "before": {
+            "n": 5,
+            "date": "2027-04-01",
+            "payment": "692.88",
+            "interest": "192.38",
+            "principal": "500.50",
+            "closing": "32526.33",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 5,
+            "date": "2027-04-01",
+            "payment": "0.00",
+            "interest": "196.42",
+            "principal": "-196.42",
+            "closing": "33916.13",
+            "extra": "0.00",
+            "status": "skipped"
+          }
+        },
+        {
+          "n": 6,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 6,
+            "date": "2027-05-01",
+            "payment": "692.88",
+            "interest": "189.47",
+            "principal": "503.41",
+            "closing": "32022.92",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 6,
+            "date": "2027-05-01",
+            "payment": "722.48",
+            "interest": "197.56",
+            "principal": "524.92",
+            "closing": "33391.21",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 7,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 7,
+            "date": "2027-06-01",
+            "payment": "692.88",
+            "interest": "186.53",
+            "principal": "506.35",
+            "closing": "31516.57",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 7,
+            "date": "2027-06-01",
+            "payment": "722.48",
+            "interest": "194.50",
+            "principal": "527.98",
+            "closing": "32863.23",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 8,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 8,
+            "date": "2027-07-01",
+            "payment": "692.88",
+            "interest": "183.58",
+            "principal": "509.30",
+            "closing": "31007.27",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 8,
+            "date": "2027-07-01",
+            "payment": "722.48",
+            "interest": "191.43",
+            "principal": "531.05",
+            "closing": "32332.18",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 9,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 9,
+            "date": "2027-08-01",
+            "payment": "692.88",
+            "interest": "180.62",
+            "principal": "512.26",
+            "closing": "30495.01",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 9,
+            "date": "2027-08-01",
+            "payment": "722.48",
+            "interest": "188.33",
+            "principal": "534.15",
+            "closing": "31798.03",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 10,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 10,
+            "date": "2027-09-01",
+            "payment": "692.88",
+            "interest": "177.63",
+            "principal": "515.25",
+            "closing": "29979.76",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 10,
+            "date": "2027-09-01",
+            "payment": "722.48",
+            "interest": "185.22",
+            "principal": "537.26",
+            "closing": "31260.77",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 11,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 11,
+            "date": "2027-10-01",
+            "payment": "692.88",
+            "interest": "174.63",
+            "principal": "518.25",
+            "closing": "29461.51",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 11,
+            "date": "2027-10-01",
+            "payment": "722.48",
+            "interest": "182.09",
+            "principal": "540.39",
+            "closing": "30720.38",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 12,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 12,
+            "date": "2027-11-01",
+            "payment": "692.88",
+            "interest": "171.61",
+            "principal": "521.27",
+            "closing": "28940.24",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 12,
+            "date": "2027-11-01",
+            "payment": "722.48",
+            "interest": "178.95",
+            "principal": "543.53",
+            "closing": "30176.85",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 13,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 13,
+            "date": "2027-12-01",
+            "payment": "692.88",
+            "interest": "168.58",
+            "principal": "524.30",
+            "closing": "28415.94",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 13,
+            "date": "2027-12-01",
+            "payment": "722.48",
+            "interest": "175.78",
+            "principal": "546.70",
+            "closing": "29630.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 14,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 14,
+            "date": "2028-01-01",
+            "payment": "692.88",
+            "interest": "165.52",
+            "principal": "527.36",
+            "closing": "27888.58",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 14,
+            "date": "2028-01-01",
+            "payment": "722.48",
+            "interest": "172.60",
+            "principal": "549.88",
+            "closing": "29080.27",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 15,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 15,
+            "date": "2028-02-01",
+            "payment": "692.88",
+            "interest": "162.45",
+            "principal": "530.43",
+            "closing": "27358.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 15,
+            "date": "2028-02-01",
+            "payment": "722.48",
+            "interest": "169.39",
+            "principal": "553.09",
+            "closing": "28527.18",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 16,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 16,
+            "date": "2028-03-01",
+            "payment": "692.88",
+            "interest": "159.36",
+            "principal": "533.52",
+            "closing": "26824.63",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 16,
+            "date": "2028-03-01",
+            "payment": "722.48",
+            "interest": "166.17",
+            "principal": "556.31",
+            "closing": "27970.87",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 17,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 17,
+            "date": "2028-04-01",
+            "payment": "692.88",
+            "interest": "156.25",
+            "principal": "536.63",
+            "closing": "26288.00",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 17,
+            "date": "2028-04-01",
+            "payment": "722.48",
+            "interest": "162.93",
+            "principal": "559.55",
+            "closing": "27411.32",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 18,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 18,
+            "date": "2028-05-01",
+            "payment": "692.88",
+            "interest": "153.13",
+            "principal": "539.75",
+            "closing": "25748.25",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 18,
+            "date": "2028-05-01",
+            "payment": "722.48",
+            "interest": "159.67",
+            "principal": "562.81",
+            "closing": "26848.51",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 19,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 19,
+            "date": "2028-06-01",
+            "payment": "692.88",
+            "interest": "149.98",
+            "principal": "542.90",
+            "closing": "25205.35",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 19,
+            "date": "2028-06-01",
+            "payment": "722.48",
+            "interest": "156.39",
+            "principal": "566.09",
+            "closing": "26282.42",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 20,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 20,
+            "date": "2028-07-01",
+            "payment": "692.88",
+            "interest": "146.82",
+            "principal": "546.06",
+            "closing": "24659.29",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 20,
+            "date": "2028-07-01",
+            "payment": "722.48",
+            "interest": "153.10",
+            "principal": "569.38",
+            "closing": "25713.04",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 21,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 21,
+            "date": "2028-08-01",
+            "payment": "692.88",
+            "interest": "143.64",
+            "principal": "549.24",
+            "closing": "24110.05",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 21,
+            "date": "2028-08-01",
+            "payment": "722.48",
+            "interest": "149.78",
+            "principal": "572.70",
+            "closing": "25140.34",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 22,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 22,
+            "date": "2028-09-01",
+            "payment": "692.88",
+            "interest": "140.44",
+            "principal": "552.44",
+            "closing": "23557.61",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 22,
+            "date": "2028-09-01",
+            "payment": "722.48",
+            "interest": "146.44",
+            "principal": "576.04",
+            "closing": "24564.30",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 23,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 23,
+            "date": "2028-10-01",
+            "payment": "692.88",
+            "interest": "137.22",
+            "principal": "555.66",
+            "closing": "23001.95",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 23,
+            "date": "2028-10-01",
+            "payment": "722.48",
+            "interest": "143.09",
+            "principal": "579.39",
+            "closing": "23984.91",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 24,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 24,
+            "date": "2028-11-01",
+            "payment": "692.88",
+            "interest": "133.99",
+            "principal": "558.89",
+            "closing": "22443.06",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 24,
+            "date": "2028-11-01",
+            "payment": "722.48",
+            "interest": "139.71",
+            "principal": "582.77",
+            "closing": "23402.14",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 25,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 25,
+            "date": "2028-12-01",
+            "payment": "692.88",
+            "interest": "130.73",
+            "principal": "562.15",
+            "closing": "21880.91",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 25,
+            "date": "2028-12-01",
+            "payment": "722.48",
+            "interest": "136.32",
+            "principal": "586.16",
+            "closing": "22815.98",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 26,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 26,
+            "date": "2029-01-01",
+            "payment": "692.88",
+            "interest": "127.46",
+            "principal": "565.42",
+            "closing": "21315.49",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 26,
+            "date": "2029-01-01",
+            "payment": "722.48",
+            "interest": "132.90",
+            "principal": "589.58",
+            "closing": "22226.40",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 27,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 27,
+            "date": "2029-02-01",
+            "payment": "692.88",
+            "interest": "124.16",
+            "principal": "568.72",
+            "closing": "20746.77",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 27,
+            "date": "2029-02-01",
+            "payment": "722.48",
+            "interest": "129.47",
+            "principal": "593.01",
+            "closing": "21633.39",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 28,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 28,
+            "date": "2029-03-01",
+            "payment": "692.88",
+            "interest": "120.85",
+            "principal": "572.03",
+            "closing": "20174.74",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 28,
+            "date": "2029-03-01",
+            "payment": "722.48",
+            "interest": "126.01",
+            "principal": "596.47",
+            "closing": "21036.92",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 29,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 29,
+            "date": "2029-04-01",
+            "payment": "692.88",
+            "interest": "117.52",
+            "principal": "575.36",
+            "closing": "19599.38",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 29,
+            "date": "2029-04-01",
+            "payment": "722.48",
+            "interest": "122.54",
+            "principal": "599.94",
+            "closing": "20436.98",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 30,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 30,
+            "date": "2029-05-01",
+            "payment": "692.88",
+            "interest": "114.17",
+            "principal": "578.71",
+            "closing": "19020.67",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 30,
+            "date": "2029-05-01",
+            "payment": "722.48",
+            "interest": "119.05",
+            "principal": "603.43",
+            "closing": "19833.55",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 31,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 31,
+            "date": "2029-06-01",
+            "payment": "692.88",
+            "interest": "110.80",
+            "principal": "582.08",
+            "closing": "18438.59",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 31,
+            "date": "2029-06-01",
+            "payment": "722.48",
+            "interest": "115.53",
+            "principal": "606.95",
+            "closing": "19226.60",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 32,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 32,
+            "date": "2029-07-01",
+            "payment": "692.88",
+            "interest": "107.40",
+            "principal": "585.48",
+            "closing": "17853.11",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 32,
+            "date": "2029-07-01",
+            "payment": "722.48",
+            "interest": "111.99",
+            "principal": "610.49",
+            "closing": "18616.11",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 33,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 33,
+            "date": "2029-08-01",
+            "payment": "692.88",
+            "interest": "103.99",
+            "principal": "588.89",
+            "closing": "17264.22",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 33,
+            "date": "2029-08-01",
+            "payment": "722.48",
+            "interest": "108.44",
+            "principal": "614.04",
+            "closing": "18002.07",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 34,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 34,
+            "date": "2029-09-01",
+            "payment": "692.88",
+            "interest": "100.56",
+            "principal": "592.32",
+            "closing": "16671.90",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 34,
+            "date": "2029-09-01",
+            "payment": "722.48",
+            "interest": "104.86",
+            "principal": "617.62",
+            "closing": "17384.45",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 35,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 35,
+            "date": "2029-10-01",
+            "payment": "692.88",
+            "interest": "97.11",
+            "principal": "595.77",
+            "closing": "16076.13",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 35,
+            "date": "2029-10-01",
+            "payment": "722.48",
+            "interest": "101.26",
+            "principal": "621.22",
+            "closing": "16763.23",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 36,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 36,
+            "date": "2029-11-01",
+            "payment": "692.88",
+            "interest": "93.64",
+            "principal": "599.24",
+            "closing": "15476.89",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 36,
+            "date": "2029-11-01",
+            "payment": "722.48",
+            "interest": "97.65",
+            "principal": "624.83",
+            "closing": "16138.40",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 37,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 37,
+            "date": "2029-12-01",
+            "payment": "692.88",
+            "interest": "90.15",
+            "principal": "602.73",
+            "closing": "14874.16",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 37,
+            "date": "2029-12-01",
+            "payment": "722.48",
+            "interest": "94.01",
+            "principal": "628.47",
+            "closing": "15509.93",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 38,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 38,
+            "date": "2030-01-01",
+            "payment": "692.88",
+            "interest": "86.64",
+            "principal": "606.24",
+            "closing": "14267.92",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 38,
+            "date": "2030-01-01",
+            "payment": "722.48",
+            "interest": "90.35",
+            "principal": "632.13",
+            "closing": "14877.80",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 39,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 39,
+            "date": "2030-02-01",
+            "payment": "692.88",
+            "interest": "83.11",
+            "principal": "609.77",
+            "closing": "13658.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 39,
+            "date": "2030-02-01",
+            "payment": "722.48",
+            "interest": "86.66",
+            "principal": "635.82",
+            "closing": "14241.98",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 40,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 40,
+            "date": "2030-03-01",
+            "payment": "692.88",
+            "interest": "79.56",
+            "principal": "613.32",
+            "closing": "13044.83",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 40,
+            "date": "2030-03-01",
+            "payment": "722.48",
+            "interest": "82.96",
+            "principal": "639.52",
+            "closing": "13602.46",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 41,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 41,
+            "date": "2030-04-01",
+            "payment": "692.88",
+            "interest": "75.99",
+            "principal": "616.89",
+            "closing": "12427.94",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 41,
+            "date": "2030-04-01",
+            "payment": "722.48",
+            "interest": "79.23",
+            "principal": "643.25",
+            "closing": "12959.21",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 42,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 42,
+            "date": "2030-05-01",
+            "payment": "692.88",
+            "interest": "72.39",
+            "principal": "620.49",
+            "closing": "11807.45",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 42,
+            "date": "2030-05-01",
+            "payment": "722.48",
+            "interest": "75.49",
+            "principal": "646.99",
+            "closing": "12312.22",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 43,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 43,
+            "date": "2030-06-01",
+            "payment": "692.88",
+            "interest": "68.78",
+            "principal": "624.10",
+            "closing": "11183.35",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 43,
+            "date": "2030-06-01",
+            "payment": "722.48",
+            "interest": "71.72",
+            "principal": "650.76",
+            "closing": "11661.46",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 44,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 44,
+            "date": "2030-07-01",
+            "payment": "692.88",
+            "interest": "65.14",
+            "principal": "627.74",
+            "closing": "10555.61",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 44,
+            "date": "2030-07-01",
+            "payment": "722.48",
+            "interest": "67.93",
+            "principal": "654.55",
+            "closing": "11006.91",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 45,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 45,
+            "date": "2030-08-01",
+            "payment": "692.88",
+            "interest": "61.49",
+            "principal": "631.39",
+            "closing": "9924.22",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 45,
+            "date": "2030-08-01",
+            "payment": "722.48",
+            "interest": "64.12",
+            "principal": "658.36",
+            "closing": "10348.55",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 46,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 46,
+            "date": "2030-09-01",
+            "payment": "692.88",
+            "interest": "57.81",
+            "principal": "635.07",
+            "closing": "9289.15",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 46,
+            "date": "2030-09-01",
+            "payment": "722.48",
+            "interest": "60.28",
+            "principal": "662.20",
+            "closing": "9686.35",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 47,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 47,
+            "date": "2030-10-01",
+            "payment": "692.88",
+            "interest": "54.11",
+            "principal": "638.77",
+            "closing": "8650.38",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 47,
+            "date": "2030-10-01",
+            "payment": "722.48",
+            "interest": "56.42",
+            "principal": "666.06",
+            "closing": "9020.29",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 48,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 48,
+            "date": "2030-11-01",
+            "payment": "692.88",
+            "interest": "50.39",
+            "principal": "642.49",
+            "closing": "8007.89",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 48,
+            "date": "2030-11-01",
+            "payment": "722.48",
+            "interest": "52.54",
+            "principal": "669.94",
+            "closing": "8350.35",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 49,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 49,
+            "date": "2030-12-01",
+            "payment": "692.88",
+            "interest": "46.65",
+            "principal": "646.23",
+            "closing": "7361.66",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 49,
+            "date": "2030-12-01",
+            "payment": "722.48",
+            "interest": "48.64",
+            "principal": "673.84",
+            "closing": "7676.51",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 50,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 50,
+            "date": "2031-01-01",
+            "payment": "692.88",
+            "interest": "42.88",
+            "principal": "650.00",
+            "closing": "6711.66",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 50,
+            "date": "2031-01-01",
+            "payment": "722.48",
+            "interest": "44.72",
+            "principal": "677.76",
+            "closing": "6998.75",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 51,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 51,
+            "date": "2031-02-01",
+            "payment": "692.88",
+            "interest": "39.10",
+            "principal": "653.78",
+            "closing": "6057.88",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 51,
+            "date": "2031-02-01",
+            "payment": "722.48",
+            "interest": "40.77",
+            "principal": "681.71",
+            "closing": "6317.04",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 52,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 52,
+            "date": "2031-03-01",
+            "payment": "692.88",
+            "interest": "35.29",
+            "principal": "657.59",
+            "closing": "5400.29",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 52,
+            "date": "2031-03-01",
+            "payment": "722.48",
+            "interest": "36.80",
+            "principal": "685.68",
+            "closing": "5631.36",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 53,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 53,
+            "date": "2031-04-01",
+            "payment": "692.88",
+            "interest": "31.46",
+            "principal": "661.42",
+            "closing": "4738.87",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 53,
+            "date": "2031-04-01",
+            "payment": "722.48",
+            "interest": "32.80",
+            "principal": "689.68",
+            "closing": "4941.68",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 54,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 54,
+            "date": "2031-05-01",
+            "payment": "692.88",
+            "interest": "27.60",
+            "principal": "665.28",
+            "closing": "4073.59",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 54,
+            "date": "2031-05-01",
+            "payment": "722.48",
+            "interest": "28.79",
+            "principal": "693.69",
+            "closing": "4247.99",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 55,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 55,
+            "date": "2031-06-01",
+            "payment": "692.88",
+            "interest": "23.73",
+            "principal": "669.15",
+            "closing": "3404.44",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 55,
+            "date": "2031-06-01",
+            "payment": "722.48",
+            "interest": "24.74",
+            "principal": "697.74",
+            "closing": "3550.25",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 56,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 56,
+            "date": "2031-07-01",
+            "payment": "692.88",
+            "interest": "19.83",
+            "principal": "673.05",
+            "closing": "2731.39",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 56,
+            "date": "2031-07-01",
+            "payment": "722.48",
+            "interest": "20.68",
+            "principal": "701.80",
+            "closing": "2848.45",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 57,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 57,
+            "date": "2031-08-01",
+            "payment": "692.88",
+            "interest": "15.91",
+            "principal": "676.97",
+            "closing": "2054.42",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 57,
+            "date": "2031-08-01",
+            "payment": "722.48",
+            "interest": "16.59",
+            "principal": "705.89",
+            "closing": "2142.56",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 58,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 58,
+            "date": "2031-09-01",
+            "payment": "692.88",
+            "interest": "11.97",
+            "principal": "680.91",
+            "closing": "1373.51",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 58,
+            "date": "2031-09-01",
+            "payment": "722.48",
+            "interest": "12.48",
+            "principal": "710.00",
+            "closing": "1432.56",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 59,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal", "closing"],
+          "before": {
+            "n": 59,
+            "date": "2031-10-01",
+            "payment": "692.88",
+            "interest": "8.00",
+            "principal": "684.88",
+            "closing": "688.63",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 59,
+            "date": "2031-10-01",
+            "payment": "722.48",
+            "interest": "8.34",
+            "principal": "714.14",
+            "closing": "718.42",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        },
+        {
+          "n": 60,
+          "kind": "changed",
+          "fields": ["opening", "payment", "interest", "principal"],
+          "before": {
+            "n": 60,
+            "date": "2031-11-01",
+            "payment": "692.64",
+            "interest": "4.01",
+            "principal": "688.63",
+            "closing": "0.00",
+            "extra": "0.00",
+            "status": "scheduled"
+          },
+          "after": {
+            "n": 60,
+            "date": "2031-11-01",
+            "payment": "722.60",
+            "interest": "4.18",
+            "principal": "718.42",
+            "closing": "0.00",
+            "extra": "0.00",
+            "status": "scheduled"
+          }
+        }
+      ],
+      "first_changed": 4,
+      "before": {
+        "count": 60,
+        "total_interest": "6572.56",
+        "total_paid": "41572.56",
+        "final_payment": "692.64",
+        "payoff_date": "2031-11-01"
+      },
+      "after": {
+        "count": 60,
+        "total_interest": "6815.16",
+        "total_paid": "41815.16",
+        "final_payment": "722.60",
+        "payoff_date": "2031-11-01"
+      },
+      "delta": { "count": 0, "total_interest": "242.60", "total_paid": "242.60", "payoff_days": 0 },
+      "interest_saved": "-242.60"
+    },
+    "lines": [],
+    "version": null
+  }
+}
