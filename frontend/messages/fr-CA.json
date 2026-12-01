@@ -7116,6 +7116,25 @@
       "rejected": "Rejected",
       "submitted": "Submitted"
     },
+    "timer": {
+      "adjust": "Adjust the time",
+      "adjustField": "Time to keep",
+      "choice": "How to keep the time",
+      "close": "Close",
+      "discard": "Discard",
+      "keep": "Keep {hours} h on the start day",
+      "notes": "Notes",
+      "overnightBody": "It ran past midnight or for 10 hours or more. How should the time be kept?",
+      "overnightTitle": "This timer has run {hours} h",
+      "running": "Timer on {project}: {elapsed}",
+      "split": "Split at midnight ({days})",
+      "start": "Start timer",
+      "startButton": "Start",
+      "startTitle": "Start a timer",
+      "stop": "Stop",
+      "stopTimer": "Stop timer",
+      "stopped": "{hours} h kept on {project}."
+    },
     "week": {
       "add": "Add",
       "addRow": "Add a row",

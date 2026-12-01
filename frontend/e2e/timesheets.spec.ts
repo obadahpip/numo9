@@ -97,3 +97,29 @@ test("week grid: “1:30” and “1.5” both store 90 minutes (T08)", async ({
   await expect.poll(() => cells.length).toBe(2);
   expect(cells.map((c) => (c.postDataJSON() as { minutes: number }).minutes)).toEqual([90, 90]);
 });
+
+test("timer chip: a reload keeps the running timer (T09)", async ({ page }) => {
+  await mockOptions(page);
+  const timer = {
+    id: "88888888-0000-4000-8000-000000000001",
+    started_at: "2026-11-23T14:00:00+00:00",
+    elapsed_seconds: 5050,
+    date: "2026-11-23",
+    time_zone: "America/Toronto",
+    project: RENO,
+    task: DEMO,
+    billable: true,
+    notes: "",
+    days: [{ date: "2026-11-23", minutes: 85 }],
+    overnight: false,
+  };
+  await page.route(`**/api/v1/o/${ORG}/timer`, (r) => r.fulfill({ json: { timer } }));
+  await page.route(`**/api/v1/o/${ORG}/time-entries?*`, (r) => r.fulfill({ json: page$([]) }));
+  await page.goto(`/o/${ORG}/projects/timesheets`);
+  await expect(page.getByRole("timer", { name: /Timer on RENO-24/ })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("timer", { name: /Timer on RENO-24: 1:24:/ })).toBeVisible();
+  // Another page shows the same chip: it lives in the top bar.
+  await page.goto(`/o/${ORG}/projects`);
+  await expect(page.getByRole("timer", { name: /Timer on RENO-24/ })).toBeVisible();
+});

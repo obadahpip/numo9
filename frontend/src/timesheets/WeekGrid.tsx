@@ -29,6 +29,7 @@ import {
 } from "./api";
 import { formatMinutes, parseDuration } from "./duration";
 import { statusMessages, tm } from "./messages";
+import { TIMER_EVENT } from "./TimerChip";
 import { addDays, dateOf, isoDate, mondayOf, weekDays } from "./week";
 
 interface Row {
@@ -105,6 +106,13 @@ export function WeekGrid({ org, initialWeek }: { org: string; initialWeek?: stri
   useEffect(() => {
     void load();
   }, [load, attempt]);
+
+  // The timer chip stopped or started a timer: its time joins the grid (J-02-T09).
+  useEffect(() => {
+    const refresh = () => void load();
+    window.addEventListener(TIMER_EVENT, refresh);
+    return () => window.removeEventListener(TIMER_EVENT, refresh);
+  }, [load]);
 
   useEffect(() => {
     void timeApi.options(org).then((result) => {

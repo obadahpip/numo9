@@ -181,3 +181,81 @@ export const statusMessages = defineMessages({
   },
   billed: { id: "timesheets.status.billed", defaultMessage: "Billed", description: "Status" },
 });
+
+/** Timer chip in the top bar (J-02-T09). */
+export const timerMessages = defineMessages({
+  start: {
+    id: "timesheets.timer.start",
+    defaultMessage: "Start timer",
+    description: "Top-bar chip when no timer runs: opens the start dialog",
+  },
+  startTitle: {
+    id: "timesheets.timer.startTitle",
+    defaultMessage: "Start a timer",
+    description: "Title of the start dialog",
+  },
+  startButton: {
+    id: "timesheets.timer.startButton",
+    defaultMessage: "Start",
+    description: "Button: start the timer",
+  },
+  running: {
+    id: "timesheets.timer.running",
+    defaultMessage: "Timer on {project}: {elapsed}",
+    description: "Accessible name of the running timer chip, e.g. Timer on RENO-24: 1:24:10",
+  },
+  stop: { id: "timesheets.timer.stop", defaultMessage: "Stop", description: "Button: stop" },
+  stopTimer: {
+    id: "timesheets.timer.stopTimer",
+    defaultMessage: "Stop timer",
+    description: "Button of the overnight dialog",
+  },
+  discard: {
+    id: "timesheets.timer.discard",
+    defaultMessage: "Discard",
+    description: "Button: drop the running timer without keeping its time",
+  },
+  notes: { id: "timesheets.timer.notes", defaultMessage: "Notes", description: "Field" },
+  close: { id: "timesheets.timer.close", defaultMessage: "Close", description: "Dialog ×" },
+  stopped: {
+    id: "timesheets.timer.stopped",
+    defaultMessage: "{hours} h kept on {project}.",
+    description: "Announcement after stopping the timer",
+  },
+  overnightTitle: {
+    id: "timesheets.timer.overnightTitle",
+    defaultMessage: "This timer has run {hours} h",
+    description: "Overnight dialog title",
+  },
+  overnightBody: {
+    id: "timesheets.timer.overnightBody",
+    defaultMessage: "It ran past midnight or for 10 hours or more. How should the time be kept?",
+    description: "Overnight dialog explanation",
+  },
+  split: {
+    id: "timesheets.timer.split",
+    defaultMessage: "Split at midnight ({days})",
+    description:
+      "Overnight choice: one entry per day, e.g. Split at midnight (Nov 23 5:55, Nov 24 5:25)",
+  },
+  adjust: {
+    id: "timesheets.timer.adjust",
+    defaultMessage: "Adjust the time",
+    description: "Overnight choice: type the real duration",
+  },
+  adjustField: {
+    id: "timesheets.timer.adjustField",
+    defaultMessage: "Time to keep",
+    description: "Field of the Adjust choice",
+  },
+  keep: {
+    id: "timesheets.timer.keep",
+    defaultMessage: "Keep {hours} h on the start day",
+    description: "Overnight choice: keep everything on one day (refused past 24 h a day)",
+  },
+  choice: {
+    id: "timesheets.timer.choice",
+    defaultMessage: "How to keep the time",
+    description: "Accessible name of the overnight choices",
+  },
+});

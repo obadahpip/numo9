@@ -35,6 +35,7 @@ import {
 } from "@/routing/routes";
 import { SearchSlot } from "@/search/SearchSlot";
 import { ModuleSettingsLink } from "@/settings/ModuleSettingsLink";
+import { TimerChip } from "@/timesheets/TimerChip";
 
 const messages = defineMessages({
   assuranceBadge: {
@@ -118,7 +119,7 @@ interface AppShellProps {
 /**
  * Numo9 application shell (A-10-T05): the `@numo9/ui` shell with i18n labels, the organisation's
  * primary navigation, breadcrumbs, the org switcher (A-01-T14), the job tray (A-08-T07) and the
- * notification bell + centre (A-07-T09). Inside an organisation the search slot is the command palette (A-09-T07); on practice pages
+ * notification bell + centre (A-07-T09) and the timer chip (J-02-T09). Inside an organisation the search slot is the command palette (A-09-T07); on practice pages
  * it is "Go to organisation" (V-01-T13). Practice navigation (V-01) and the
  * signed-in user (A-02) plug into the shell's slots as those deliverables land. A module with its
  * own settings section shows its gear at the end of the breadcrumb bar (A-05-T10, gap-03);
@@ -215,6 +216,10 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
       status={
         org ? (
           <>
+            {/* J-02-T09: the timer chip on every page (time on projects, Accounting). */}
+            {decide(entitlements, "accounting.project_time.write").state === "allowed" ? (
+              <TimerChip org={org} />
+            ) : null}
             <TrialChip />
             {entry?.settings ? (
               <ModuleSettingsLink org={org} module={entry} linkComponent={NextLink} />
