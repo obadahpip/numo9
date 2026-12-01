@@ -12876,10 +12876,8 @@ msgstr ""
 msgid "Partially applied"
 msgstr "Courriel reçu"
 
-#, fuzzy
-#| msgid "Applied for"
 msgid "Applied"
-msgstr "Demande présentée"
+msgstr "Appliquée"
 
 #, fuzzy
 #| msgid "invoice number"
@@ -17473,6 +17471,249 @@ msgstr "Paiements de prêts"
 
 msgid "Loan payments due this week and overdue."
 msgstr "Paiements de prêts dus cette semaine et en retard."
+
+msgid "Choose a bill line."
+msgstr "Choisissez une ligne de facture."
+
+msgid "Choose moving average or FIFO."
+msgstr "Choisissez le coût moyen pondéré ou PEPS."
+
+#, python-format
+msgid "Costing changes take effect on the first day of a fiscal year: choose %(next)s (or another fiscal-year start) instead of %(date)s."
+msgstr "Un changement de méthode de coût prend effet le premier jour d’un exercice : choisissez le %(next)s (ou un autre début d’exercice) plutôt que le %(date)s."
+
+#, python-format
+msgid "Stock movements are already dated %(latest)s, on or after %(date)s: they were costed with the current method. Choose a fiscal-year start after %(latest)s."
+msgstr "Des mouvements de stock sont déjà datés du %(latest)s, au %(date)s ou après : ils ont été évalués avec la méthode actuelle. Choisissez un début d’exercice après le %(latest)s."
+
+#, python-format
+msgid "%(date)s is in a locked period: choose a later fiscal-year start."
+msgstr "Le %(date)s est dans une période verrouillée : choisissez un début d’exercice plus tardif."
+
+#, python-format
+msgid "This is already the costing in force on %(date)s: nothing to change."
+msgstr "C’est déjà la méthode de coût en vigueur le %(date)s : rien à changer."
+
+msgid "Nothing to spread the cost over: the receipts' basis adds up to zero."
+msgstr "Rien sur quoi répartir le coût : la base des réceptions totalise zéro."
+
+msgid "Approve the bill first: only a posted bill's line can be allocated to receipts."
+msgstr "Approuvez d’abord la facture : seule la ligne d’une facture comptabilisée peut être répartie sur des réceptions."
+
+msgid "This line is stock itself: allocate a freight, duty or other cost line instead."
+msgstr "Cette ligne est elle-même du stock : répartissez plutôt une ligne de transport, de droits ou d’autres frais."
+
+msgid "Give the line an account before allocating it."
+msgstr "Attribuez un compte à la ligne avant de la répartir."
+
+msgid "This line is already allocated to receipts: reverse that allocation first."
+msgstr "Cette ligne est déjà répartie sur des réceptions : contre-passez d’abord cette répartition."
+
+msgid "Choose at least one receipt to allocate the cost to."
+msgstr "Choisissez au moins une réception sur laquelle répartir le coût."
+
+msgid "A chosen receipt doesn't exist in this organisation."
+msgstr "Une réception choisie n’existe pas dans cette organisation."
+
+#, python-format
+msgid "Only live stock receipts take a landed cost (%(item)s on %(date)s isn't one)."
+msgstr "Seules les réceptions de stock actives reçoivent des frais d’approche (%(item)s du %(date)s n’en est pas une)."
+
+msgid "Choose by value, by quantity or by weight."
+msgstr "Choisissez selon la valeur, la quantité ou le poids."
+
+msgid "Only a line with an amount above zero can be allocated."
+msgstr "Seule une ligne d’un montant supérieur à zéro peut être répartie."
+
+#, python-format
+msgid "Date the allocation on or after the last receipt (%(date)s)."
+msgstr "Datez la répartition le jour de la dernière réception (%(date)s) ou après."
+
+#, python-format
+msgid "Enter the weight of %(item)s received on %(date)s."
+msgstr "Saisissez le poids de %(item)s reçu le %(date)s."
+
+#, python-format
+msgid "Landed cost from bill %(number)s — %(line)s"
+msgstr "Frais d’approche de la facture %(number)s — %(line)s"
+
+msgid "This landed cost was already reversed."
+msgstr "Ces frais d’approche ont déjà été contre-passés."
+
+msgid "its cost under the costing method differs from the recorded cost"
+msgstr "son coût selon la méthode diffère du coût enregistré"
+
+#, python-format
+msgid "back-order of %(qty)s filled by the receipt of %(date)s at %(cost)s instead of %(was)s"
+msgstr "commande en souffrance de %(qty)s couverte par la réception du %(date)s à %(cost)s au lieu de %(was)s"
+
+#, python-format
+msgid "Cost correction of %(item)s (%(date)s): %(cause)s"
+msgstr "Correction de coût de %(item)s (%(date)s) : %(cause)s"
+
+#, python-format
+msgid "Cost correction of a stock movement dated %(date)s"
+msgstr "Correction de coût d’un mouvement de stock daté du %(date)s"
+
+msgid "Cost revaluation"
+msgstr "Réévaluation du coût"
+
+msgid "Document cost"
+msgstr "Coût du document"
+
+msgid "Costing method"
+msgstr "Méthode de coût"
+
+msgid "Reversed movement's cost"
+msgstr "Coût du mouvement contre-passé"
+
+msgid "Transferred cost"
+msgstr "Coût transféré"
+
+msgid "Cost correction"
+msgstr "Correction de coût"
+
+msgid "Landed cost"
+msgstr "Frais d’approche"
+
+msgid "cost basis"
+msgstr "origine du coût"
+
+#, fuzzy
+#| msgid "Documents"
+msgid "adjusts"
+msgstr "Documents"
+
+msgid "Moving average"
+msgstr "Coût moyen pondéré"
+
+msgid "FIFO (first in, first out)"
+msgstr "PEPS (premier entré, premier sorti)"
+
+msgid "costing method"
+msgstr "méthode de coût"
+
+msgid "cost each location separately"
+msgstr "évaluer chaque emplacement séparément"
+
+msgid "costing setting"
+msgstr "paramètre de coût"
+
+msgid "costing settings"
+msgstr "paramètres de coût"
+
+#, python-format
+msgid "Costing from %(date)s"
+msgstr "Méthode de coût à partir du %(date)s"
+
+msgid "setting in force from"
+msgstr ""
+
+msgid "average cost"
+msgstr "coût moyen"
+
+msgid "last known cost"
+msgstr "dernier coût connu"
+
+msgid "back-ordered issues"
+msgstr "sorties en souffrance"
+
+msgid "item cost"
+msgstr "coût d’article"
+
+msgid "item costs"
+msgstr "coûts d’articles"
+
+#, fuzzy
+#| msgid "sequence number"
+msgid "sequence"
+msgstr "numéro de séquence"
+
+#, fuzzy
+#| msgid "quantity precision"
+msgid "quantity remaining"
+msgstr "précision des quantités"
+
+#, fuzzy
+#| msgid "Create client organisations"
+msgid "value remaining"
+msgstr "Créer des organisations clientes"
+
+msgid "cost layer"
+msgstr "couche de coût"
+
+msgid "cost layers"
+msgstr "couches de coût"
+
+msgid "By value"
+msgstr "Selon la valeur"
+
+msgid "By quantity"
+msgstr "Selon la quantité"
+
+msgid "By weight"
+msgstr "Selon le poids"
+
+msgid "landed cost allocation"
+msgstr "répartition de frais d’approche"
+
+msgid "landed cost allocations"
+msgstr "répartitions de frais d’approche"
+
+#, python-format
+msgid "Landed cost %(amount)s"
+msgstr "Frais d’approche %(amount)s"
+
+#, fuzzy
+#| msgid "location"
+msgid "allocation"
+msgstr "emplacement"
+
+#, fuzzy
+#| msgid "Nightly"
+msgid "weight"
+msgstr "Chaque nuit"
+
+#, fuzzy
+#| msgid "discount value"
+msgid "basis value"
+msgstr "valeur de l’escompte"
+
+#, fuzzy
+#| msgid "track inventory"
+msgid "to inventory"
+msgstr "suivre l’inventaire"
+
+msgid "to cost of goods sold"
+msgstr "au coût des ventes"
+
+msgid "revaluation"
+msgstr "réévaluation"
+
+msgid "landed cost share"
+msgstr "part de frais d’approche"
+
+msgid "landed cost shares"
+msgstr "parts de frais d’approche"
+
+msgid "A cost revaluation changes value only: its quantity is zero."
+msgstr "Une réévaluation du coût ne change que la valeur : sa quantité est nulle."
+
+#, python-format
+msgid "back-dated change of %(date)s"
+msgstr "modification antidatée du %(date)s"
+
+#, python-format
+msgid "back-dated change of %(date)s — %(locked)s is locked"
+msgstr "modification antidatée du %(date)s — le %(locked)s est verrouillé"
+
+#, python-format
+msgid "Cost correction — %(source)s"
+msgstr "Correction de coût — %(source)s"
+
+#, python-format
+msgid "Landed cost — bill %(number)s"
+msgstr "Frais d’approche — facture %(number)s"
 
 #, python-format
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
