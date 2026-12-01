@@ -373,6 +373,19 @@ class Loan(AuditedModel, OrgOwnedModel):
         default=PostingMode.BANK_MATCH,
         db_default=PostingMode.BANK_MATCH,
     )
+    #: Missed payments (FN-03-T09): a scheduled payment not posted ``overdue_grace_days`` days
+    #: after its date is overdue (the accountants are told once); ``late_fee_amount`` — the
+    #: lender's late fee, added as a fee line when an overdue payment posts (empty = none).
+    overdue_grace_days = models.PositiveSmallIntegerField(
+        _("overdue after (days)"), default=5, db_default=5
+    )
+    late_fee_amount = models.DecimalField(
+        _("late fee"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        null=True,
+        blank=True,
+    )
 
     class Meta:
         ordering = ("-created_at", "pk")
@@ -433,6 +446,10 @@ class Loan(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(posting_mode__in=PostingMode.values),
                 name="finance_loan_posting_mode_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(late_fee_amount__isnull=True) | models.Q(late_fee_amount__gte=0),
+                name="finance_loan_late_fee_not_negative",
             ),
             models.CheckConstraint(
                 condition=models.Q(opening_balance__isnull=True) | models.Q(opening_balance__gt=0),

@@ -9,9 +9,9 @@ bank match or by confirmation are left to the bank line and to people.
 
 ``post_due_all(now)`` — the beat job ``numo9.finance.post_loan_payments``, **hourly** like the
 automatic reversals, also posts the month-end interest accruals (``accruals.post_accruals``,
-FN-03-T06): organisations' days start at different UTC hours, so each organisation is run
-with its local date (A-05 ``local_date``), and an organisation whose day hasn't changed finds
-nothing new.
+FN-03-T06) and marks missed payments overdue (``overdue.mark_overdue``, FN-03-T09):
+organisations' days start at different UTC hours, so each organisation is run with its local date
+(A-05 ``local_date``), and an organisation whose day hasn't changed finds nothing new.
 
 **Idempotent across workers.** Each payment posts in its own transaction under the loan's row lock
 (``post_payment``): two workers running the job at once, or a worker restarted half-way, find the
@@ -44,6 +44,7 @@ from .models import (
     PostingStatus,
     ScheduleLineStatus,
 )
+from .overdue import mark_overdue
 
 logger = logging.getLogger(__name__)
 JOB = "numo9.finance.post_loan_payments"
@@ -137,4 +138,5 @@ def post_due_all(now: dt.datetime | None = None) -> dict[str, int]:
         today = local_today(organisation, now)
         total.update(post_due(organisation, today))
         total.update(post_accruals(organisation, today))
+        total.update(mark_overdue(organisation, today))
     return dict(total)

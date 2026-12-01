@@ -43,6 +43,7 @@ from numo9.tenancy.context import org_context
 
 from .bank_match import BANK_TRANSACTION, STATEMENT_LINE, BankLine, open_line
 from .models import Loan, PostingSource, ScheduleLineStatus
+from .overdue import late_fee_of
 from .posting import (
     PostingResult,
     active_line,
@@ -177,7 +178,8 @@ def confirm_bank_match(
                     else ""
                 ),
             )
-        gap = bank_line.amount - row.payment
+        late = late_fee_of(locked, n)  # an overdue payment's late fee (FN-03-T09)
+        gap = bank_line.amount - row.payment - late
         choice = Difference(difference) if difference else None
         if gap != 0 and choice is None:
             raise refuse(
@@ -191,7 +193,7 @@ def confirm_bank_match(
                 gap=money(abs(gap)),
                 more=_("more") if gap > 0 else _("less"),
                 n=n,
-                payment=money(row.payment),
+                payment=money(row.payment + late),
             )
         if gap < 0 and choice in (Difference.EXTRA, Difference.FEE):
             raise refuse(

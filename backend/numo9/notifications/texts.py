@@ -217,9 +217,17 @@ register_text(
     ),
 )
 
-# ---- loan postings (FN-03-T04) ------------------------------------------------------------------
+# ---- loan postings (FN-03-T04, T09) -------------------------------------------------------------
 register_text(
     "notifications.finance.payment_held",
     _("Loan payment held: %(loan)s"),
     _("Payment %(n)s of %(amount)s due %(date)s is held: %(reason)s"),
+)
+register_text(
+    "notifications.finance.payment_overdue",
+    _("Loan payment overdue: %(loan)s"),
+    _(
+        "Payment %(n)s of %(amount)s was due on %(date)s and isn't recorded. Find its bank line "
+        "or post it now."
+    ),
 )

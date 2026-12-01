@@ -4,8 +4,8 @@
 and accountant delegates, and the staff of practices actively assigned to it in an accountant role
 (practice admin, accountant, reviewer — the advisers of A-05). ``alert(event, loan, params)``
 sends a registered notification event (``numo9.notifications.events``) to them with a link to the
-loan's Postings tab. Event: ``finance.loan.payment_held`` (a payment held by a lock date or a
-closed period).
+loan's Postings tab. Events: ``finance.loan.payment_held`` (a payment held by a lock date or a
+closed period, FN-03-T04) and ``finance.loan.payment_overdue`` (FN-03-T09).
 """
 
 from __future__ import annotations

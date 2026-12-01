@@ -47,6 +47,7 @@ from .models import (
     LoanStatus,
     ScheduleLineStatus,
 )
+from .overdue import expected_amount, late_fee_of
 
 ZERO = Decimal("0.00")
 TOLERANCE_PERCENT = Decimal("10")
@@ -138,10 +139,13 @@ class LoanSuggestion:
     days: int
     reasons: dict[str, int] = field(default_factory=dict)
 
+    late_fee: Decimal = ZERO
+
     @property
     def difference(self) -> Decimal:
-        """What the bank line paid above (+) or below (−) the scheduled payment."""
-        return self.bank_line.amount - self.line.payment
+        """What the bank line paid above (+) or below (−) the scheduled payment (plus the late fee
+        of an overdue payment, FN-03-T09)."""
+        return self.bank_line.amount - self.line.payment - self.late_fee
 
     def preview(self) -> list[dict[str, Any]]:
         """The journal lines confirming would post when the amounts agree (the scheduled split)."""
@@ -151,6 +155,7 @@ class LoanSuggestion:
             principal=self.line.principal - self.line.extra,
             interest=self.line.interest,
             extra=self.line.extra,
+            fee=self.late_fee,
         )
         bank = self.bank_line.bank_account.gl_account
         rows = journal_lines(self.loan, split, bank, "")
@@ -185,6 +190,7 @@ class LoanSuggestion:
                 "principal": f"{self.line.principal:.2f}",
                 "closing": f"{self.line.closing:.2f}",
                 "status": self.line.status,
+                "late_fee": f"{self.late_fee:.2f}",
             },
             "bank_line": self.bank_line.as_dict(),
             "score": self.score,
@@ -271,7 +277,7 @@ def candidates(bank_line: BankLine, loan: Loan) -> list[LoanSuggestion]:
     window = dt.timedelta(days=bank_line.window)
     found = []
     for row in _unposted(loan, bank_line.date - window, bank_line.date + window):
-        points = amount_points(bank_line.amount, row.payment)
+        points = amount_points(bank_line.amount, expected_amount(loan, row))
         if points < 0:
             continue
         days = abs((bank_line.date - row.date).days)
@@ -285,6 +291,7 @@ def candidates(bank_line: BankLine, loan: Loan) -> list[LoanSuggestion]:
                 score=min(100, sum(reasons.values())),
                 days=days,
                 reasons=reasons,
+                late_fee=late_fee_of(loan, row.n),
             )
         )
     return found

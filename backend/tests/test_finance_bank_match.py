@@ -75,6 +75,7 @@ def test_imported_payment_is_matched_to_line_14(org: Organisation) -> None:
         "principal": "527.36",
         "closing": "27888.58",
         "status": "scheduled",
+        "late_fee": "0.00",
     }
     assert [(r["account"]["code"], r["debit"], r["credit"]) for r in body["preview"]] == [
         (loan.loan_account.code, "527.36", "0.00"),

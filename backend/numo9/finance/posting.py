@@ -35,6 +35,9 @@ posting row becomes *held* with the lock's own message ("… is held: The Genera
 accountants are notified once per reason (``finance.loan.payment_held``, A-07). The next attempt —
 the daily job retries held payments — posts it once the date is open, on its own date.
 
+**Overdue payments** (FN-03-T09) carry the loan's late fee: it is added as a fee line when they
+post.
+
 Refused (``PostingRefused``, codes ``finance.posting.*``): a loan that isn't active, a line that is
 skipped (payment holiday), a loan without its loan, interest or bank account, a loan in another
 currency than the organisation's (foreign-currency loans post with R-02's revaluation, not here).
@@ -397,6 +400,8 @@ def post_payment(
             )
         version = row.version
         day = date or row.date
+        if found is not None and found.status == PostingStatus.OVERDUE:
+            fee += found.fee  # the late fee of an overdue payment (FN-03-T09)
         split = Split(
             principal=row.principal - row.extra,
             interest=row.interest,
