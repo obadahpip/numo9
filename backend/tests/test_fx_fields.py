@@ -187,7 +187,7 @@ def test_validation_refuses_bad_foreign_fields(
     }
     bad = JournalSpec(
         date=DATE,
-        lines=(LineSpec(acc["ar"], debit=Decimal("1368.40"), **values), spec.lines[1]),  # type: ignore[arg-type]
+        lines=(LineSpec(acc["ar"], debit=Decimal("1368.40"), **values), spec.lines[1]),
     )
     with pytest.raises(JournalInvalid) as raised:
         post_journal(bad)
