@@ -1,8 +1,8 @@
 """H-01-T24 — acceptance of the items catalog (Project_Phases.md, gap-18):
 
 - SKU unique in the organisation (case and spaces ignored; another organisation may reuse it);
-- services never affect stock — written now, enabled by H-04-T14 when stock movements exist
-  (skip-until marker below);
+- services never affect stock — enabled by H-04-T14: a service and an untracked good on an
+  approved invoice move no stock (the tracked line does);
 - a price list applies per contact: the customer on Wholesale gets the wholesale price, another
   customer the default list's, a customer with their own price gets that — through the API the
   document grid calls.
@@ -54,14 +54,43 @@ def test_sku_unique_per_organisation_case_ignored() -> None:
     assert make(other, "CH-100", sku="CH-100-OAK").sku == "CH-100-OAK"
 
 
-@pytest.mark.skip(reason="skip-until H-04-T14: stock movements arrive with H-04")
-def test_services_never_affect_stock() -> None:  # pragma: no cover - enabled by H-04-T14
-    from numo9.inventory.models import StockMovement
+def test_services_never_affect_stock() -> None:
+    """H-04-T14: a service (and an untracked good) on an approved invoice creates no stock
+    movement and no stock level; the tracked item on the same invoice does."""
+    from numo9.inventory.accounts import grni_account
+    from numo9.inventory.models import StockLevel, StockMovement
+    from numo9.inventory.movements import MovementLine, MovementService
+    from numo9.sales.posting import approve
+    from tests.inventory_helpers import location
+    from tests.sales_helpers import DAY, draft, sales_books
 
-    org = Organisation.objects.create(name="Maple & Pine Supply Co.")
+    books = sales_books("Maple & Pine Supply Co.")
+    org = books["org"]
+    owner = people(org)["owner"]
     service = make(org, "SV-1", type="service")
+    goods = make(org, "UG-1", type="untracked")
+    chair = make(org, "CH-100", type="tracked", purchase_price=Decimal("5"))
     with org_context(org):
-        assert not StockMovement.objects.filter(item=service).exists()
+        main = location(org, "MAIN", "Main", is_default=True)
+        MovementService.record(
+            [MovementLine(chair, main, Decimal("5"), "receipt", Decimal("5"), grni_account(org))],
+            date=DAY,
+            source_type="tests.opening",
+            source_id="1",
+            user=owner,
+        )
+    invoice = draft(books, [("3", "50.00", ""), ("2", "10.00", ""), ("1", "80.00", "")])
+    with org_context(org):
+        for line, item in zip(
+            invoice.lines.order_by("position"), (service, goods, chair), strict=True
+        ):
+            line.item = item
+            line.save()
+    approve(invoice, owner)
+    with org_context(org):
+        assert not StockMovement.objects.filter(item__in=[service, goods]).exists()
+        assert not StockLevel.objects.filter(item__in=[service, goods]).exists()
+        assert StockMovement.objects.filter(item=chair, type="issue").count() == 1
 
 
 def test_price_list_applies_per_contact() -> None:
