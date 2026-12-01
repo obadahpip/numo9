@@ -20,6 +20,11 @@ class AssetsConfig(AppConfig):
         # transactional tests): missing versions are added, existing rows are kept (I-01-T03).
         post_migrate.connect(_seed_after_migrate, sender=self)
 
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        # Rows the tenant-isolation sweep makes for the asset endpoints (I-01-T04, T06).
+        SWEEP_FACTORIES["assets.AssetType"] = _sweep_asset_type
+
 
 def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
     from django.apps import apps as global_apps
@@ -32,3 +37,39 @@ def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
     except LookupError:  # migrated back before assets 0001
         return
     seed_cca_classes(registry)
+
+
+def _sweep_account(organisation: Any, subtype: str, name: str) -> Any:
+    from numo9.ledger.models import Account
+
+    taken = Account._base_manager.filter(organisation=organisation).count()
+    account = Account(
+        organisation=organisation,
+        code=f"S{taken:04d}",
+        name_i18n={"en-ca": f"Sweep {name}"},
+        subtype=subtype,
+    )
+    account.save()
+    return account
+
+
+def _sweep_asset_type(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.tenancy.context import org_context
+
+    from .models import AssetType
+
+    with org_context(organisation):
+        row = AssetType(
+            organisation=organisation,
+            name=f"Sweep type {uuid.uuid4().hex[:8]}",
+            cost_account=_sweep_account(organisation, "fixed_asset", "equipment"),
+            accum_dep_account=_sweep_account(
+                organisation, "accumulated_amortisation", "accumulated amortization"
+            ),
+            dep_expense_account=_sweep_account(organisation, "amortisation", "amortization"),
+            default_useful_life_months=60,
+        )
+        row.save()
+        return row

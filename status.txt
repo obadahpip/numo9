@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1187   Remaining: 1600   Progress: 42.59%
+TOTAL ATOMIC TASKS: 2787   Completed: 1188   Remaining: 1599   Progress: 42.63%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1588,7 +1588,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-01-T01 — Figma wireframes: register list, asset form (book / tax columns + schedule preview), empty state, reconciliation strip
 ✅ I-01-T02 — CCAClass model (class_no, description, rate, method DB/SL, half_year_rule bool, aii_eligible, immediate_expensing_eligible, cost_cap, effective_from/to) + migration
 ✅ I-01-T03 — Seed command seed_cca_classes loading Schedule II starter set (8, 10, 10.1, 12, 13, 14.1, 43, 50, 53, 54, 55 …) as data
-❌ I-01-T04 — AssetType model (org-owned: name, cost_account, accum_dep_account, dep_expense_account, default book method/rate/life, default CCA class) with account-type validation
+✅ I-01-T04 — AssetType model (org-owned: name, cost_account, accum_dep_account, dep_expense_account, default book method/rate/life, default CCA class) with account-type validation
 ❌ I-01-T05 — Default asset types created with the Canadian CoA template (Furniture → Class 8, Computer equipment → Class 50, Vehicles → Class 10, Leasehold → Class 13, Building → Class 1)
 ❌ I-01-T06 — FixedAsset model (OrgOwnedModel): number, name, type, serial, location, purchase_date, in_service_date, cost, residual, book_method, book_rate, useful_life_months, convention, cca_class, half_year_rule, aii_flag, immediate_expensing, status, source_bill_line, opening_accum_dep
 ❌ I-01-T07 — Validation service: registration rules (cost > 0, in-service date ≥ purchase date, method fields consistent, SL needs life, DB needs rate)

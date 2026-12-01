@@ -22,6 +22,27 @@ never an edit of the old one. Seeded by ``seed_cca_classes`` (I-01-T03).
 - ``effective_from`` / ``effective_to`` — first and **last** day of acquisition the row applies
   to (``effective_to`` empty = still in force). ``CCAClass.objects.on(day)`` and
   ``class_on(class_no, day)`` answer "which version applies on this day".
+
+``AssetType`` (I-01-T04) — an organisation's kind of fixed asset (furniture and fixtures, computer
+equipment, vehicles…), the link between the register and the chart of accounts. Each type maps to
+exactly **one** account of each kind, checked against the account's chart type (gap #18):
+
+- ``cost_account`` — where the cost sits: a Fixed asset (or Intangible asset) account, e.g.
+  1620 Furniture and fixtures;
+- ``accum_dep_account`` — the contra account the book amortization accumulates in: an
+  Accumulated amortization account, e.g. 1621;
+- ``dep_expense_account`` — the expense the book amortization posts to: an Expense account,
+  e.g. 6500 Amortization of tangible assets;
+
+all three of this organisation, not archived. Then the defaults a new asset of the type starts
+with: ``default_book_method`` (straight-line or declining balance) with its
+``default_book_rate`` (declining balance, percent) or ``default_useful_life_months``
+(straight-line) — the same consistency rules as an asset's book (``check_book_settings``) — and
+``default_cca_class_no``, the CCA class **number** (``8``): a number rather than a version, so the
+asset picks the version in force on its in-service date (Class 10.1 limits change every year).
+``name`` is unique in the organisation (case ignored, among live types). ``template_key`` names
+the default type the chart template created (``furniture``…, I-01-T05), empty for the
+organisation's own; it survives renaming.
 """
 
 from __future__ import annotations
@@ -33,7 +54,11 @@ from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
+
+from numo9.audit.mixins import AuditedModel
+from numo9.tenancy.models import OrgOwnedModel
 
 #: A CCA class number: one or two digits, optionally a dot and one or two digits (``10.1``).
 CCA_CLASS_NO_PATTERN = r"^[0-9]{1,2}(\.[0-9]{1,2})?$"
@@ -249,3 +274,249 @@ def class_on(class_no: str, day: dt.date) -> CCAClass | None:
         CCAClass.objects.on(day).filter(class_no=class_no).order_by("-effective_from").first()
     )
     return found
+
+
+# ---- book settings shared by asset types and assets ---------------------------------------------
+
+#: The longest useful life accepted (100 years).
+MAX_USEFUL_LIFE_MONTHS = 1200
+
+
+def check_book_settings(
+    refuse: Any,
+    *,
+    method: str,
+    rate: Any,
+    life_months: Any,
+    prefix: str,
+    fields: tuple[str, str, str],
+) -> None:
+    """The accounting-book method rules, for an asset type's defaults and an asset (I-01-T07):
+    a known method; straight-line needs a useful life (1 … 1,200 months); declining balance needs
+    a rate (above 0 % and up to 100 %). ``fields`` names the (method, rate, life) fields the
+    errors go to; ``prefix`` starts their codes (``assets.asset_type``)."""
+    method_field, rate_field, life_field = fields
+    if method not in DepreciationMethod.values:
+        refuse(
+            method_field,
+            _("Choose straight-line or declining balance."),
+            f"{prefix}.book_method",
+        )
+        return
+    if rate is not None and not Decimal(0) < Decimal(rate) <= Decimal(100):
+        refuse(rate_field, _("Enter a rate above 0 % and up to 100 %."), f"{prefix}.book_rate")
+    if life_months is not None and not 0 < int(life_months) <= MAX_USEFUL_LIFE_MONTHS:
+        refuse(
+            life_field,
+            _("Enter a useful life between 1 and 1,200 months."),
+            f"{prefix}.useful_life",
+        )
+    if method == DepreciationMethod.STRAIGHT_LINE and life_months is None:
+        refuse(
+            life_field,
+            _("Straight-line needs a useful life: enter it in months, e.g. 60 for five years."),
+            f"{prefix}.useful_life_required",
+        )
+    if method == DepreciationMethod.DECLINING_BALANCE and rate is None:
+        refuse(
+            rate_field,
+            _("Declining balance needs a rate: enter it in percent, e.g. 20."),
+            f"{prefix}.book_rate_required",
+        )
+
+
+# ---- asset types (I-01-T04) ----------------------------------------------------------------------
+
+#: Account sub-types an asset type's cost may sit in: tangible fixed assets and amortized
+#: intangibles (software, licences).
+COST_ACCOUNT_SUBTYPES = ("fixed_asset", "intangible")
+
+
+class AssetType(AuditedModel, OrgOwnedModel):
+    """A kind of fixed asset of the organisation and its accounts (module docstring)."""
+
+    name = models.CharField(_("name"), max_length=120)
+    cost_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("cost account"),
+    )
+    accum_dep_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("accumulated amortization account"),
+    )
+    dep_expense_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("amortization expense account"),
+    )
+    default_book_method = models.CharField(
+        _("default book method"),
+        max_length=2,
+        choices=DepreciationMethod.choices,
+        default=DepreciationMethod.STRAIGHT_LINE,
+    )
+    default_book_rate = models.DecimalField(
+        _("default book rate (%)"), max_digits=5, decimal_places=2, null=True, blank=True
+    )
+    default_useful_life_months = models.PositiveIntegerField(
+        _("default useful life (months)"), null=True, blank=True
+    )
+    default_cca_class_no = models.CharField(_("default CCA class"), max_length=5, blank=True)
+    template_key = models.CharField(_("template type"), max_length=40, blank=True, editable=False)
+
+    class Meta:
+        ordering = ("name",)
+        verbose_name = _("asset type")
+        verbose_name_plural = _("asset types")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("name"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="assets_assettype_name_unique",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation", "template_key"),
+                condition=models.Q(deleted_at__isnull=True) & ~models.Q(template_key=""),
+                name="assets_assettype_template_key_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(default_book_method__in=DepreciationMethod.values),
+                name="assets_assettype_method_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(default_book_rate__isnull=True)
+                | models.Q(default_book_rate__gt=0, default_book_rate__lte=100),
+                name="assets_assettype_rate_range",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(default_useful_life_months__isnull=True)
+                | models.Q(
+                    default_useful_life_months__gt=0,
+                    default_useful_life_months__lte=MAX_USEFUL_LIFE_MONTHS,
+                ),
+                name="assets_assettype_life_range",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.name = " ".join((self.name or "").split())
+        self.default_cca_class_no = (self.default_cca_class_no or "").strip()
+        update_fields = kwargs.get("update_fields")
+        if update_fields is None or set(update_fields) - {"updated_at", "deleted_at"}:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def audit_label(self) -> str:
+        return self.name
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if not self.name:
+            refuse("name", _("Give the asset type a name."), "assets.asset_type.name_required")
+        else:
+            taken = (
+                AssetType._base_manager.filter(
+                    organisation_id=self.organisation_id,
+                    name__iexact=self.name,
+                    deleted_at__isnull=True,
+                )
+                .exclude(pk=self.pk)
+                .exists()
+            )
+            if taken:
+                refuse(
+                    "name",
+                    _("There is already an asset type called %(name)s.") % {"name": self.name},
+                    "assets.asset_type.name_taken",
+                )
+        self._clean_accounts(refuse)
+        check_book_settings(
+            refuse,
+            method=self.default_book_method,
+            rate=self.default_book_rate,
+            life_months=self.default_useful_life_months,
+            prefix="assets.asset_type",
+            fields=("default_book_method", "default_book_rate", "default_useful_life_months"),
+        )
+        if (
+            self.default_cca_class_no
+            and not CCAClass.objects.filter(class_no=self.default_cca_class_no).exists()
+        ):
+            refuse(
+                "default_cca_class_no",
+                _("There is no CCA class %(class_no)s.") % {"class_no": self.default_cca_class_no},
+                "assets.asset_type.cca_class",
+            )
+        if errors:
+            raise AssetsError(errors)
+
+    def _clean_accounts(self, refuse: Any) -> None:
+        """Each account is of this organisation, not archived, and of the kind its role needs."""
+        from numo9.ledger.models import AccountSubtype, AccountType
+
+        rules: tuple[tuple[str, Any, Any, str], ...] = (
+            (
+                "cost_account",
+                lambda a: a.subtype in COST_ACCOUNT_SUBTYPES,
+                _(
+                    "%(account)s can't hold the cost of an asset: choose a Fixed asset or "
+                    "Intangible asset account."
+                ),
+                "assets.asset_type.cost_account_type",
+            ),
+            (
+                "accum_dep_account",
+                lambda a: a.subtype == AccountSubtype.ACCUMULATED_AMORTISATION,
+                _(
+                    "%(account)s can't hold accumulated amortization: choose an Accumulated "
+                    "amortization account."
+                ),
+                "assets.asset_type.accum_dep_account_type",
+            ),
+            (
+                "dep_expense_account",
+                lambda a: a.type == AccountType.EXPENSE,
+                _(
+                    "%(account)s can't take amortization expense: choose an Expense account, "
+                    "e.g. Amortization of tangible assets."
+                ),
+                "assets.asset_type.dep_expense_account_type",
+            ),
+        )
+        for field, fits, message, code in rules:
+            if getattr(self, f"{field}_id") is None:
+                refuse(
+                    field,
+                    _("Choose the account."),
+                    f"assets.asset_type.{field}_required",
+                )
+                continue
+            account = getattr(self, field)
+            if account.organisation_id != self.organisation_id or account.deleted_at is not None:
+                refuse(
+                    field,
+                    _("Choose an account of this organisation."),
+                    f"assets.asset_type.{field}",
+                )
+            elif account.is_archived:
+                refuse(
+                    field,
+                    _("%(account)s is archived: choose an active account.")
+                    % {"account": str(account)},
+                    f"assets.asset_type.{field}_archived",
+                )
+            elif not fits(account):
+                refuse(field, message % {"account": str(account)}, code)
