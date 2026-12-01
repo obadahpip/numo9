@@ -32,6 +32,7 @@ class AssetsConfig(AppConfig):
 
         # Rows the tenant-isolation sweep makes for the asset endpoints (I-01-T04, T06).
         SWEEP_FACTORIES["assets.AssetType"] = _sweep_asset_type
+        SWEEP_FACTORIES["assets.FixedAsset"] = _sweep_fixed_asset
 
 
 def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
@@ -78,6 +79,29 @@ def _sweep_asset_type(organisation: Any) -> Any:
             ),
             dep_expense_account=_sweep_account(organisation, "amortisation", "amortization"),
             default_useful_life_months=60,
+        )
+        row.save()
+        return row
+
+
+def _sweep_fixed_asset(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import FixedAsset
+
+    asset_type = _sweep_asset_type(organisation)
+    with org_context(organisation):
+        row = FixedAsset(
+            organisation=organisation,
+            name="Sweep asset",
+            asset_type=asset_type,
+            purchase_date=dt.date(2026, 6, 1),
+            in_service_date=dt.date(2026, 6, 1),
+            cost=Decimal("1000.00"),
+            useful_life_months=60,
         )
         row.save()
         return row

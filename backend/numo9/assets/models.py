@@ -43,6 +43,30 @@ asset picks the version in force on its in-service date (Class 10.1 limits chang
 ``name`` is unique in the organisation (case ignored, among live types). ``template_key`` names
 the default type the chart template created (``furniture``…, I-01-T05), empty for the
 organisation's own; it survives renaming.
+
+``FixedAsset`` (I-01-T06) — one asset of the register (org-owned, audited, row-level security):
+
+- identity — ``number`` (``FA-0001``: unique in the organisation with case ignored among live
+  assets; given automatically when left empty), ``name``, ``asset_type`` (its accounts are the
+  asset's accounts), ``serial_number``, ``location``;
+- dates and amounts — ``purchase_date``, ``in_service_date`` (amortization and CCA start from
+  it), ``cost`` (in CAD; the bill line's amount net of recoverable tax), ``residual_value``
+  (book residual), ``opening_accum_dep`` (accumulated amortization brought in for an asset bought
+  before the organisation's conversion date — C-05);
+- accounting book — ``book_method`` (straight-line / declining balance), ``book_rate``
+  (percent, declining balance), ``useful_life_months`` (straight-line), ``convention``
+  (full month: a month counts from the in-service month; half month: an asset in service after
+  the 15th starts the next month — ``Convention``);
+- tax book — ``cca_class`` (the CCA class **version** in force on the in-service date),
+  ``half_year_rule`` (starts from the class default), ``aii_flag`` (claim the Accelerated
+  Investment Incentive), ``immediate_expensing`` (designated immediate expensing property);
+- ``status`` — Draft → Registered → Disposed (``AssetStatus``); only a draft may be incomplete;
+- ``source_bill_line`` — the bill line the asset came from (E-02), if any; ``SET_NULL`` so a
+  draft bill's lines can be rewritten — the "deleted bill while the asset is registered" rule is
+  enforced by the register action (I-01-T10/T11), not by the foreign key.
+
+The registration rules (cost > 0, in-service not before purchase, method fields consistent…)
+live in ``numo9.assets.validation`` (I-01-T07); ``clean()`` runs them.
 """
 
 from __future__ import annotations
@@ -520,3 +544,190 @@ class AssetType(AuditedModel, OrgOwnedModel):
                 )
             elif not fits(account):
                 refuse(field, message % {"account": str(account)}, code)
+
+
+# ---- fixed assets (I-01-T06) -------------------------------------------------------------------
+
+#: An asset number: a letter or digit, then letters, digits, ".", "_", "/" or "-" (20 at most).
+ASSET_NUMBER_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,19}$"
+ASSET_NUMBER_PREFIX = "FA-"
+
+
+class AssetStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    REGISTERED = "registered", _("Registered")
+    DISPOSED = "disposed", _("Disposed")
+
+
+class Convention(models.TextChoices):
+    """When amortization starts in the in-service month (accounting book)."""
+
+    FULL_MONTH = "full_month", _("Full month")
+    HALF_MONTH = "half_month", _("Half month")
+
+
+class FixedAsset(AuditedModel, OrgOwnedModel):
+    """An asset of the register with its accounting-book and tax-book settings (module
+    docstring)."""
+
+    number = models.CharField(_("number"), max_length=20, blank=True)
+    name = models.CharField(_("name"), max_length=200)
+    asset_type = models.ForeignKey(
+        AssetType, on_delete=models.PROTECT, related_name="assets", verbose_name=_("asset type")
+    )
+    serial_number = models.CharField(_("serial number"), max_length=100, blank=True)
+    location = models.CharField(_("location"), max_length=200, blank=True)
+    purchase_date = models.DateField(_("purchase date"), null=True, blank=True)
+    in_service_date = models.DateField(_("in-service date"), null=True, blank=True)
+    cost = models.DecimalField(
+        _("cost"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, default=Decimal("0.00")
+    )
+    residual_value = models.DecimalField(
+        _("residual value"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        default=Decimal("0.00"),
+    )
+    book_method = models.CharField(
+        _("book method"),
+        max_length=2,
+        choices=DepreciationMethod.choices,
+        default=DepreciationMethod.STRAIGHT_LINE,
+    )
+    book_rate = models.DecimalField(
+        _("book rate (%)"), max_digits=5, decimal_places=2, null=True, blank=True
+    )
+    useful_life_months = models.PositiveIntegerField(
+        _("useful life (months)"), null=True, blank=True
+    )
+    convention = models.CharField(
+        _("convention"), max_length=10, choices=Convention.choices, default=Convention.FULL_MONTH
+    )
+    cca_class = models.ForeignKey(
+        CCAClass,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("CCA class"),
+    )
+    half_year_rule = models.BooleanField(_("half-year rule"), default=True)
+    aii_flag = models.BooleanField(_("accelerated investment incentive"), default=False)
+    immediate_expensing = models.BooleanField(_("immediate expensing"), default=False)
+    status = models.CharField(
+        _("status"), max_length=10, choices=AssetStatus.choices, default=AssetStatus.DRAFT
+    )
+    source_bill_line = models.ForeignKey(
+        "purchases.BillLine",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="fixed_assets",
+        verbose_name=_("source bill line"),
+    )
+    opening_accum_dep = models.DecimalField(
+        _("opening accumulated amortization"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        default=Decimal("0.00"),
+    )
+
+    class Meta:
+        ordering = ("number",)
+        verbose_name = _("fixed asset")
+        verbose_name_plural = _("fixed assets")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("number"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="assets_fixedasset_number_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(number__regex=ASSET_NUMBER_PATTERN),
+                name="assets_fixedasset_number_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=AssetStatus.values),
+                name="assets_fixedasset_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(book_method__in=DepreciationMethod.values),
+                name="assets_fixedasset_method_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(convention__in=Convention.values),
+                name="assets_fixedasset_convention_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(cost__gte=0, residual_value__gte=0, opening_accum_dep__gte=0),
+                name="assets_fixedasset_amounts_not_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(book_rate__isnull=True)
+                | models.Q(book_rate__gt=0, book_rate__lte=100),
+                name="assets_fixedasset_rate_range",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(useful_life_months__isnull=True)
+                | models.Q(
+                    useful_life_months__gt=0, useful_life_months__lte=MAX_USEFUL_LIFE_MONTHS
+                ),
+                name="assets_fixedasset_life_range",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(purchase_date__isnull=True)
+                | models.Q(in_service_date__isnull=True)
+                | models.Q(in_service_date__gte=models.F("purchase_date")),
+                name="assets_fixedasset_dates_ordered",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status=AssetStatus.DRAFT) | models.Q(cost__gt=0),
+                name="assets_fixedasset_registered_cost_positive",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "status"), name="assets_fixedasset_status_idx"),
+            models.Index(fields=("organisation", "asset_type"), name="assets_fixedasset_type_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.number} · {self.name}" if self.number else self.name
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.number = (self.number or "").strip()
+        self.name = " ".join((self.name or "").split())
+        if not self.number and self.organisation_id is not None:
+            self.number = next_asset_number(self.organisation_id)
+        update_fields = kwargs.get("update_fields")
+        if update_fields is None or set(update_fields) - {"updated_at", "deleted_at"}:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def audit_label(self) -> str:
+        return str(self)
+
+    @property
+    def is_draft(self) -> bool:
+        return self.status == AssetStatus.DRAFT
+
+    def clean(self) -> None:
+        from .validation import asset_errors
+
+        errors = asset_errors(self)
+        if errors:
+            raise AssetsError(errors)
+
+
+def next_asset_number(organisation_id: int) -> str:
+    """The next free ``FA-0001``-style number of the organisation (live and deleted assets
+    count, so a number is never reused)."""
+    numbers = FixedAsset._base_manager.filter(
+        organisation_id=organisation_id, number__istartswith=ASSET_NUMBER_PREFIX
+    ).values_list("number", flat=True)
+    highest = 0
+    for number in numbers:
+        tail = number[len(ASSET_NUMBER_PREFIX) :]
+        if tail.isdigit():
+            highest = max(highest, int(tail))
+    return f"{ASSET_NUMBER_PREFIX}{highest + 1:04d}"
