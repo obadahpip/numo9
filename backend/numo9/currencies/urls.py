@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api
+from . import api, revaluation_api
 
 ORG = "o/<uuid:org>/"
 
@@ -24,5 +24,21 @@ urlpatterns = [
         f"{ORG}exchange-rates/<uuid:public_id>",
         api.ExchangeRateDetailView.as_view(),
         name="exchange-rate",
+    ),
+    # R-02-T07: unrealised exchange revaluation
+    path(
+        f"{ORG}fx-revaluations",
+        revaluation_api.RevaluationListView.as_view(),
+        name="fx-revaluations",
+    ),
+    path(
+        f"{ORG}fx-revaluations/preview",
+        revaluation_api.RevaluationPreviewView.as_view(),
+        name="fx-revaluations-preview",
+    ),
+    path(
+        f"{ORG}fx-revaluations/<uuid:public_id>",
+        revaluation_api.RevaluationDetailView.as_view(),
+        name="fx-revaluation",
     ),
 ]

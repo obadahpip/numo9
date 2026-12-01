@@ -212,3 +212,44 @@ class ExchangeRate(AuditedModel, OrgOwnedModel):
             )
         if errors:
             raise ValidationError(errors)
+
+
+class FxRevaluation(OrgOwnedModel):
+    """An unrealised exchange revaluation (R-02-T07): the open foreign-currency receivables,
+    payables and bank balances restated at the rate of ``date`` (a period end), posted as one
+    adjusting journal that reverses itself on ``reverse_on`` — day 1 of the next period (C-03
+    automatic reversal) — so the gain or loss is never realised twice.
+
+    ``rows`` keeps what the preview showed and the journal posted: per account, contact and
+    currency the foreign balance, the CAD it carried, the rate, the CAD revalued and the
+    adjustment; ``total`` is the net unrealised gain (+) or loss (−)."""
+
+    date = models.DateField(_("revaluation date"))
+    reverse_on = models.DateField(_("reversed on"))
+    rows = models.JSONField(_("rows"), default=list)
+    total = models.DecimalField(
+        _("unrealised gain or loss"), max_digits=18, decimal_places=2, default=Decimal("0.00")
+    )
+    journal_entry = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        related_name="fx_revaluation",
+        verbose_name=_("journal"),
+    )
+
+    class Meta:
+        ordering = ("-date", "-pk")
+        verbose_name = _("exchange revaluation")
+        verbose_name_plural = _("exchange revaluations")
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "date"), name="currencies_reval_date"),
+        ]
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(reverse_on__gt=models.F("date")),
+                name="currencies_fxrevaluation_reverses_after",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"FX revaluation {self.date:%Y-%m-%d}"
