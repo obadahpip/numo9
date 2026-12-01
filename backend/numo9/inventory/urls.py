@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api, documents_api
+from . import api, costing_api, documents_api
 
 ORG = "o/<uuid:org>/inventory/"
 LOCATION = f"{ORG}locations/<uuid:public_id>"
@@ -75,5 +75,39 @@ urlpatterns += [
         f"{ORG}movements/<uuid:public_id>",
         documents_api.MovementDetailView.as_view(),
         name="inventory-movement",
+    ),
+]
+
+# Costing (H-05-T12): settings, landed cost, "Why this cost?".
+urlpatterns += [
+    path(
+        f"{ORG}costing-settings",
+        costing_api.CostingSettingsView.as_view(),
+        name="inventory-costing-settings",
+    ),
+    path(
+        f"{ORG}landed-costs",
+        costing_api.LandedCostListView.as_view(),
+        name="inventory-landed-costs",
+    ),
+    path(
+        f"{ORG}landed-costs/preview",
+        costing_api.LandedCostPreviewView.as_view(),
+        name="inventory-landed-costs-preview",
+    ),
+    path(
+        f"{ORG}landed-costs/receipts",
+        costing_api.LandedCostReceiptsView.as_view(),
+        name="inventory-landed-costs-receipts",
+    ),
+    path(
+        f"{ORG}landed-costs/<uuid:public_id>/reverse",
+        costing_api.LandedCostReverseView.as_view(),
+        name="inventory-landed-costs-reverse",
+    ),
+    path(
+        f"{ORG}movements/<uuid:public_id>/cost-explain",
+        costing_api.MovementCostExplainView.as_view(),
+        name="inventory-movement-cost-explain",
     ),
 ]

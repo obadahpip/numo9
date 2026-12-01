@@ -24,6 +24,9 @@ INVOICE_REVISION = "sales.invoice_revision"
 CREDIT_NOTE = "sales.credit_note"
 ADJUSTMENT = "inventory.adjustment"
 TRANSFER = "inventory.transfer"
+#: H-05: cost corrections (source id: the corrected movement) and landed costs (the allocation).
+COST_CORRECTION = "inventory.cost_correction"
+LANDED_COST = "inventory.landed_cost"
 
 _resolvers: dict[str, Resolver] = {}
 
@@ -101,12 +104,46 @@ def _documents(kind: str) -> Resolver:
     return resolve
 
 
+def _corrections(ids: list[str]) -> dict[str, tuple[str, str]]:
+    """A cost correction names and opens the document of the movement it corrects."""
+    from .models import StockMovement
+
+    found: dict[str, tuple[str, str]] = {}
+    for target in StockMovement._base_manager.filter(public_id__in=ids):
+        resolver = _resolvers.get(target.source_type)
+        try:
+            known = resolver([target.source_id]) if resolver and target.source_id else {}
+        except (ValueError, LookupError):
+            known = {}
+        label, path = known.get(target.source_id, (str(target.get_type_display()), ""))
+        found[str(target.public_id)] = (_("Cost correction — %(source)s") % {"source": label}, path)
+    return found
+
+
+def _landed_costs(ids: list[str]) -> dict[str, tuple[str, str]]:
+    """A landed-cost revaluation opens the bill it came from."""
+    from .models import LandedCostAllocation
+
+    found: dict[str, tuple[str, str]] = {}
+    for row in LandedCostAllocation._base_manager.filter(public_id__in=ids).select_related(
+        "bill_line__document"
+    ):
+        bill = row.bill_line.document
+        found[str(row.public_id)] = (
+            _("Landed cost — bill %(number)s") % {"number": bill.number or "—"},
+            f"purchases/bills/{bill.public_id}",
+        )
+    return found
+
+
 register(GOODS_RECEIPT, _receipts)
 register(BILL, _bills)
 register(INVOICE_REVISION, _revisions)
 register(CREDIT_NOTE, _credit_notes)
 register(ADJUSTMENT, _documents("adjustments"))
 register(TRANSFER, _documents("transfers"))
+register(COST_CORRECTION, _corrections)
+register(LANDED_COST, _landed_costs)
 
 
 def describe(movements: Iterable[Any], organisation: Any) -> dict[tuple[str, str], dict[str, Any]]:

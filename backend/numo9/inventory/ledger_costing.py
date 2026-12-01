@@ -33,6 +33,7 @@ from typing import Any
 from django.db.models import Sum
 from django.utils.translation import gettext as _
 
+from . import sources
 from .cost_engine import (
     AverageState,
     CostState,
@@ -51,7 +52,7 @@ from .stock import format_qty
 ZERO = Decimal(0)
 TRANSFERS = frozenset({MovementType.TRANSFER_OUT, MovementType.TRANSFER_IN})
 #: Source type of a cost correction (its source id: the corrected movement's public id).
-COST_CORRECTION = "inventory.cost_correction"
+COST_CORRECTION = sources.COST_CORRECTION
 
 
 class Pending:

@@ -54,6 +54,8 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.StockMovement"] = _sweep_movement
         SWEEP_FACTORIES["inventory.StockAdjustment"] = _sweep_adjustment
         SWEEP_FACTORIES["inventory.StockTransfer"] = _sweep_transfer
+        SWEEP_FACTORIES["inventory.LandedCostAllocation"] = _sweep_landed_cost
+        SWEEP_FACTORIES["inventory.CostingSettings"] = _sweep_costing_settings
 
         from numo9.purchases.stock import set_sink
 
@@ -150,5 +152,42 @@ def _sweep_transfer(organisation: Any) -> Any:
         from_location=_sweep_location(organisation),
         to_location=_sweep_location(organisation),
     )
+    made.save()
+    return made
+
+
+def _sweep_landed_cost(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.purchases.apps import _sweep_supplier
+    from numo9.purchases.models import Bill, BillLine
+    from numo9.tenancy.context import org_context
+
+    from .models import LandedCostAllocation
+
+    with org_context(organisation):
+        bill = Bill(
+            organisation=organisation,
+            contact=_sweep_supplier(organisation),
+            date=dt.date(2026, 6, 15),
+            due_date=dt.date(2026, 7, 15),
+        )
+        bill.save()
+        line = BillLine(organisation=organisation, document=bill, quantity=1, unit_price=1)
+        line.save()
+        made = LandedCostAllocation(
+            organisation=organisation, bill_line=line, amount=Decimal(1), date=bill.date
+        )
+        made.save()
+        return made
+
+
+def _sweep_costing_settings(organisation: Any) -> Any:
+    import datetime as dt
+
+    from .models import CostingSettings
+
+    made = CostingSettings(organisation=organisation, effective_from=dt.date(2000, 1, 1))
     made.save()
     return made

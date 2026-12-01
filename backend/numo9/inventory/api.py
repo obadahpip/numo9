@@ -524,12 +524,20 @@ def movement_body(
         "reversed_by": str(reversed_by.public_id) if reversed_by is not None else None,
         "description": movement.description,
         "created_at": movement.created_at.isoformat(),
+        # H-05: where the cost came from; a revaluation names the movement it adjusts.
+        "cost_basis": movement.cost_basis,
+        "adjusts": str(movement.adjusts.public_id) if movement.adjusts is not None else None,
     }
 
 
 def movements_query() -> Any:
     return StockMovement.objects.select_related(
-        "item__base_unit", "location", "journal_entry__organisation", "reversal_of", "reversed_by"
+        "item__base_unit",
+        "location",
+        "journal_entry__organisation",
+        "reversal_of",
+        "reversed_by",
+        "adjusts",
     )
 
 

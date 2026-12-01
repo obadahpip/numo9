@@ -39,6 +39,7 @@ from numo9.orgsettings.locks import acting_user
 from numo9.orgsettings.models import LockModule
 from numo9.tenancy.context import org_context
 
+from . import sources
 from .accounts import cogs_account, inventory_account
 from .cost_engine import FifoState, ref_id, share
 from .models import (
@@ -56,7 +57,7 @@ from .stock import item_label
 ZERO = Decimal(0)
 CENT = Decimal("0.01")
 #: Source type of landed-cost revaluations and journals (source id: the allocation).
-LANDED_COST = "inventory.landed_cost"
+LANDED_COST = sources.LANDED_COST
 RECEIPT_TYPES = frozenset({MovementType.RECEIPT, MovementType.ASSEMBLY_RECEIPT})
 
 
