@@ -3231,6 +3231,7 @@
       "correctionLine": "{date} · {amount} · {description}",
       "correctionRow": "Cost correction",
       "corrections": "Corrections",
+      "costLine": "{description} · {amount}",
       "effective": "Effective cost {total} ({unit} each)",
       "effectiveFrom": "Effective from",
       "effectiveHelp": "Only the first day of a fiscal year, and never a date that already has stock movements.",

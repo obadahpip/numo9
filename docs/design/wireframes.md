@@ -1859,7 +1859,7 @@ Rules fixed here (binding for H-05-T03 … T18):
 |---|---|---|
 | 1 | Entry point | "Allocate to receipts" on a posted bill line (not a tracked item line) |
 | 2 | Receipts | Goods-receipt lines with quantity and value; choose one or more |
-| 3 | Basis | By value (default), by quantity, by weight (items need a weight) |
+| 3 | Basis | By value (default), by quantity, by weight (a weight entered per receipt in the dialog) |
 | 4 | Preview | Per receipt line: allocated amount, on-hand part to Inventory, sold part to COGS |
 | 5 | Exactness | Allocation sums to the line amount; penny remainder to the largest line |
 | 6 | Actions | Apply posts revaluations and one journal; Cancel leaves nothing |

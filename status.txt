@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1222   Remaining: 1565   Progress: 43.85%
+TOTAL ATOMIC TASKS: 2787   Completed: 1223   Remaining: 1564   Progress: 43.88%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1578,7 +1578,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-05-T11 — LandedCostAllocation model + service (by value/qty/weight; penny remainder to largest line; split sold vs on-hand portion)
 ✅ H-05-T12 — APIs: costing settings, landed-cost allocate preview/apply, movement cost explanation /movements/{id}/cost-explain
 ✅ H-05-T13 — Inventory settings costing card UI
-❌ H-05-T14 — Landed-cost dialog on bill lines (choose GRNs, basis, preview, apply)
+✅ H-05-T14 — Landed-cost dialog on bill lines (choose GRNs, basis, preview, apply)
 ❌ H-05-T15 — "Why this cost?" popover on stock card rows (avg arithmetic or FIFO layers)
 ❌ H-05-T16 — Fixture set tests/fixtures/inventory/costing/*.yaml (10 average, 10 FIFO, 5 landed-cost, 5 back-dated scenarios) with expected answers
 ❌ H-05-T17 — Property test: inventory value = Σ layers (FIFO) / qty × avg (average) after random sequences

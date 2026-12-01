@@ -4,11 +4,15 @@
 import { useEffect, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
+import { LandedCostPanel } from "@/inventory/LandedCostDialog";
 
 import { billsApi, type Bill, type BillPreview } from "./api";
 import { DuplicatePanel } from "./DuplicatePanel";
 import { MatchPanel } from "./MatchPanel";
 import { routing as r } from "./messages";
+
+/** A posted bill (H-05-T14): its cost lines can be allocated to stock receipts. */
+const POSTED: ReadonlySet<string> = new Set(["awaiting_payment", "partially_paid", "paid"]);
 
 export function BillPanels({
   org,
@@ -48,6 +52,15 @@ export function BillPanels({
       </section>
       <MatchPanel rows={preview.match} />
       <DuplicatePanel org={org} suspects={preview.duplicates} />
+      {POSTED.has(bill.status) ? (
+        <LandedCostPanel
+          org={org}
+          bill={bill.id}
+          lines={bill.lines
+            .filter((line) => !line.item && !line.po_line && Number(line.net) > 0)
+            .map((line) => ({ id: line.id, description: line.description, amount: line.net }))}
+        />
+      ) : null}
     </div>
   );
 }

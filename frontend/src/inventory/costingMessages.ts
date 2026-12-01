@@ -109,6 +109,11 @@ export const cm = defineMessages({
   loading: { id: "inventory.costing.loading", defaultMessage: "Loading…", description: "Status" },
   close: { id: "inventory.costing.close", defaultMessage: "Close", description: "Close button" },
   // ---- landed cost (T14) ----
+  costLine: {
+    id: "inventory.costing.costLine",
+    defaultMessage: "{description} · {amount}",
+    description: "A cost line of a bill that can be allocated",
+  },
   allocate: {
     id: "inventory.costing.allocate",
     defaultMessage: "Allocate to receipts",
