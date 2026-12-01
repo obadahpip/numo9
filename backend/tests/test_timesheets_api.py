@@ -157,8 +157,11 @@ def test_week_submit_bulk_approve_and_reject(ctx: dict[str, Any]) -> None:
     page = call(ctx["owner_c"], "get", ctx["entries"], status="submitted", page_size=50).json()
     ids = [e["id"] for e in page["results"]]
     assert len(ids) == 50 and all(e["can_approve"] for e in page["results"])
+    assert page["counts"]["submitted"] == 50 and page["count"] == 50
     approved = call(ctx["owner_c"], "post", f"{ctx['entries']}/approve", {"ids": ids})
     assert approved.status_code == 200 and approved.json()["approved"] == 50
+    chips = call(ctx["owner_c"], "get", ctx["entries"], status="submitted").json()
+    assert chips["count"] == 0 and chips["counts"]["approved"] == 50  # counts ignore the status
     with org_context(org):
         assert TimeEntry.objects.filter(status=TimeEntryStatus.APPROVED).count() == 50
     # Recorded once: approving again changes nothing.

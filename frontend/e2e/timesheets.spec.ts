@@ -123,3 +123,31 @@ test("timer chip: a reload keeps the running timer (T09)", async ({ page }) => {
   await page.goto(`/o/${ORG}/projects`);
   await expect(page.getByRole("timer", { name: /Timer on RENO-24/ })).toBeVisible();
 });
+
+test("approval inbox: 50 entries approved in one action (T10)", async ({ page }) => {
+  const rows = Array.from({ length: 50 }, (_, i) =>
+    entry(i + 1, {
+      minutes: 30,
+      duration: "0:30",
+      status: "submitted",
+      status_label: "Submitted",
+      can_edit: false,
+      can_approve: true,
+      blocked: null,
+    }),
+  );
+  await page.route(`**/api/v1/o/${ORG}/timer`, (r) => r.fulfill({ json: { timer: null } }));
+  await page.route(`**/api/v1/o/${ORG}/time-entries?*`, (r) => r.fulfill({ json: page$(rows) }));
+  const approvals: Request[] = [];
+  await page.route(`**/api/v1/o/${ORG}/time-entries/approve`, (r) => {
+    approvals.push(r.request());
+    return r.fulfill({ json: { approved: 50, minutes: 1500, entries: rows, skipped: [] } });
+  });
+  await page.goto(`/o/${ORG}/projects/time-approvals`);
+  await page.getByRole("checkbox", { name: "Select every entry on the page" }).click();
+  await expect(page.getByRole("region", { name: "50 selected · 25:00 h" })).toBeVisible();
+  await page.getByRole("button", { name: "Approve 50" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "50 entries approved." })).toBeVisible();
+  expect(approvals).toHaveLength(1);
+  expect((approvals[0]!.postDataJSON() as { ids: string[] }).ids).toHaveLength(50);
+});

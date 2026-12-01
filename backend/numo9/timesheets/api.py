@@ -12,7 +12,8 @@ entry is a 404.
 - ``GET time-entries`` — ``from`` / ``to`` (dates), ``user`` (a person's id or ``me``),
   ``project``, ``status`` (comma-separated), ``billable``, ``q`` (person, project, task, notes),
   ``page`` / ``page_size`` (50, at most 500); totals of the selection (minutes, billable minutes,
-  amount, cost) and counts per status; each entry says ``can_edit`` / ``can_approve``;
+  amount, cost) and counts per status (the other filters applied, not the status: the chips);
+  each entry says ``can_edit`` / ``can_approve``;
 - ``POST time-entries`` — ``project``, ``task``, ``date``, ``minutes`` or ``duration`` ("1:30",
   "1.5"…), ``billable``, ``notes``; ``user`` (someone else needs ``.manage``);
 - ``GET`` / ``PATCH`` / ``DELETE time-entries/<id>`` — draft and rejected entries only
@@ -385,7 +386,9 @@ LIST_PARAMETERS = [
 ]
 
 
-def filtered(request: Request) -> QuerySet[TimeEntry]:
+def filtered(request: Request, *, statuses_too: bool = True) -> QuerySet[TimeEntry]:
+    """The visible entries matching the query; ``statuses_too=False`` leaves out the status filter
+    (the counts per status of the chips)."""
     params = request.query_params
     rows = visible_entries(request.user)
     start, end = _date(params, "from"), _date(params, "to")
@@ -403,7 +406,7 @@ def filtered(request: Request) -> QuerySet[TimeEntry]:
     statuses = [s for s in (params.get("status") or "").split(",") if s]
     if any(s not in TimeEntryStatus.values for s in statuses):
         raise ValidationError({"status": [_("Unknown status.")]})
-    if statuses:
+    if statuses and statuses_too:
         rows = rows.filter(status__in=statuses)
     if (billable := params.get("billable")) in ("true", "1", "false", "0"):
         rows = rows.filter(billable=billable in ("true", "1"))
@@ -441,7 +444,10 @@ class TimeEntryListView(APIView):
         page_text = str(params.get("page") or "1")
         page = max(1, int(page_text)) if page_text.isdigit() else 1
         total = rows.count()
-        counts = dict(rows.values_list("status").annotate(n=Count("pk")).values_list("status", "n"))
+        every_status = filtered(request, statuses_too=False)
+        counts = dict(
+            every_status.values_list("status").annotate(n=Count("pk")).values_list("status", "n")
+        )
         approver = _has(request.user, TIME_APPROVE.key)
         chunk = rows.select_related("user", "project", "task", "decided_by").order_by(
             "date", "user__name", "project__code", "pk"

@@ -259,3 +259,141 @@ export const timerMessages = defineMessages({
     description: "Accessible name of the overnight choices",
   },
 });
+
+/** Time approval inbox (J-02-T10). */
+export const approvalMessages = defineMessages({
+  title: {
+    id: "timesheets.approvals.title",
+    defaultMessage: "Time approvals",
+    description: "Page title of the approval inbox",
+  },
+  statuses: {
+    id: "timesheets.approvals.statuses",
+    defaultMessage: "Show",
+    description: "Accessible name of the status chips",
+  },
+  waiting: {
+    id: "timesheets.approvals.waiting",
+    defaultMessage: "Waiting {count}",
+    description: "Chip: submitted time waiting for approval, with its count",
+  },
+  approvedChip: {
+    id: "timesheets.approvals.approvedChip",
+    defaultMessage: "Approved {count}",
+    description: "Chip with count",
+  },
+  rejectedChip: {
+    id: "timesheets.approvals.rejectedChip",
+    defaultMessage: "Rejected {count}",
+    description: "Chip with count",
+  },
+  search: {
+    id: "timesheets.approvals.search",
+    defaultMessage: "Person, project or notes",
+    description: "Search box of the inbox",
+  },
+  selectAll: {
+    id: "timesheets.approvals.selectAll",
+    defaultMessage: "Select every entry on the page",
+    description: "Header checkbox",
+  },
+  selectRow: {
+    id: "timesheets.approvals.selectRow",
+    defaultMessage: "Select {person}, {date}, {project}",
+    description: "Row checkbox",
+  },
+  selected: {
+    id: "timesheets.approvals.selected",
+    defaultMessage: "{count, plural, one {# selected} other {# selected}} · {hours} h",
+    description: "Bulk bar: how many entries are selected and their hours",
+  },
+  approveSelected: {
+    id: "timesheets.approvals.approveSelected",
+    defaultMessage: "Approve {count}",
+    description: "Bulk button: approve the selected entries in one action",
+  },
+  rejectSelected: {
+    id: "timesheets.approvals.rejectSelected",
+    defaultMessage: "Reject…",
+    description: "Bulk button: reject the selected entries with one reason",
+  },
+  person: { id: "timesheets.approvals.person", defaultMessage: "Person", description: "Column" },
+  date: { id: "timesheets.approvals.date", defaultMessage: "Date", description: "Column" },
+  notes: { id: "timesheets.approvals.notes", defaultMessage: "Notes", description: "Column" },
+  hours: { id: "timesheets.approvals.hours", defaultMessage: "Hours", description: "Column" },
+  rate: { id: "timesheets.approvals.rate", defaultMessage: "Rate", description: "Column" },
+  actions: {
+    id: "timesheets.approvals.actions",
+    defaultMessage: "Actions",
+    description: "Column of the row actions",
+  },
+  approve: { id: "timesheets.approvals.approve", defaultMessage: "Approve", description: "Button" },
+  reject: { id: "timesheets.approvals.reject", defaultMessage: "Reject", description: "Button" },
+  unapprove: {
+    id: "timesheets.approvals.unapprove",
+    defaultMessage: "Unapprove",
+    description: "Button: send approved time back to draft so it can be edited",
+  },
+  reason: {
+    id: "timesheets.approvals.reason",
+    defaultMessage: "Reason",
+    description: "Field: why the time is rejected (shown to the person)",
+  },
+  rejectEntry: {
+    id: "timesheets.approvals.rejectEntry",
+    defaultMessage: "Reject entry",
+    description: "Button: reject this row with its reason",
+  },
+  rejectTitle: {
+    id: "timesheets.approvals.rejectTitle",
+    defaultMessage: "Reject {count, plural, one {# entry} other {# entries}}",
+    description: "Title of the bulk reject dialog",
+  },
+  reasonRequired: {
+    id: "timesheets.approvals.reasonRequired",
+    defaultMessage: "Say why the time is rejected: the person sees the reason.",
+    description: "Error: the reason is empty",
+  },
+  own: {
+    id: "timesheets.approvals.own",
+    defaultMessage: "Your own time — someone else approves it",
+    description: "Row note: the approver's own time (approver ≠ submitter)",
+  },
+  done: {
+    id: "timesheets.approvals.done",
+    defaultMessage:
+      "{count, plural, one {# entry} other {# entries}} {action, select, approved {approved} rejected {rejected} other {unapproved}}.",
+    description: "Announcement after an action",
+  },
+  skipped: {
+    id: "timesheets.approvals.skipped",
+    defaultMessage:
+      "{count, plural, one {# entry was} other {# entries were}} left as they were: {reason}",
+    description: "Announcement: entries the action didn't change and why",
+  },
+  empty: {
+    id: "timesheets.approvals.empty",
+    defaultMessage: "Nothing waiting for approval",
+    description: "Empty state title",
+  },
+  emptyBody: {
+    id: "timesheets.approvals.emptyBody",
+    defaultMessage: "Submitted time appears here. Your own time is approved by someone else.",
+    description: "Empty state body",
+  },
+  failed: {
+    id: "timesheets.approvals.failed",
+    defaultMessage: "The time approvals couldn't be loaded",
+    description: "Error state title",
+  },
+  showing: {
+    id: "timesheets.approvals.showing",
+    defaultMessage: "Showing {shown} of {count}",
+    description: "Under the table",
+  },
+  more: {
+    id: "timesheets.approvals.more",
+    defaultMessage: "Next page",
+    description: "Button: the next 50 entries",
+  },
+});
