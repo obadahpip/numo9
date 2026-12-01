@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1146   Remaining: 1641   Progress: 41.12%
+TOTAL ATOMIC TASKS: 2787   Completed: 1147   Remaining: 1640   Progress: 41.16%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1512,7 +1512,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-04-T08 — Invoice approval hook: issue movements + COGS JE linked to the invoice revision
 ✅ H-04-T09 — Invoice revision hook (D-03b): reverse superseded revision's movements/COGS, issue current revision's, same transaction
 ✅ H-04-T10 — Credit-note return hook: return-to-stock option per line with location
-❌ H-04-T11 — Adjustment and transfer posting services (transfer = paired out/in in one transaction)
+✅ H-04-T11 — Adjustment and transfer posting services (transfer = paired out/in in one transaction)
 ❌ H-04-T12 — Reversal service for movements/documents (creates opposite movements and reversing JE, reason required)
 ❌ H-04-T13 — APIs /api/v1/inventory/adjustments/, /transfers/, /movements/ (read-only list with filters) + post/reverse actions; lock-date enforcement messages
 ❌ H-04-T14 — Enable H-01 "services never affect stock" acceptance test (service item on invoice creates no movement)
