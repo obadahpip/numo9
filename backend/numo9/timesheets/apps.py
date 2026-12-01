@@ -38,6 +38,9 @@ class TimesheetsConfig(AppConfig):
 
         register_time_approvals()
 
+        # The timesheet report in the K-01 engine (J-02-T12).
+        from . import report  # noqa: F401 — registers it
+
 
 def _sweep_rate(organisation: Any) -> Any:
     import uuid

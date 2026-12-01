@@ -149,6 +149,11 @@ export const tm = defineMessages({
     description: "Error state title",
   },
   retry: { id: "timesheets.retry", defaultMessage: "Try again", description: "Retry button" },
+  report: {
+    id: "timesheets.week.report",
+    defaultMessage: "Time report",
+    description: "Link to the timesheet summary report (J-02-T12)",
+  },
   approvals: {
     id: "timesheets.week.approvals",
     defaultMessage: "Time approvals",

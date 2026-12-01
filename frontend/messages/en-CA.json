@@ -5105,6 +5105,7 @@
       "banking": "Banking",
       "financial": "Financial",
       "payroll": "Payroll",
+      "projects": "Projects and time",
       "purchases": "Purchases",
       "sales": "Sales",
       "tax": "Tax"
@@ -7193,6 +7194,7 @@
       "projectTask": "Project · task",
       "range": "{from} – {to}",
       "rejectedBy": "Rejected by {name}: “{reason}” Edit the time to send it again.",
+      "report": "Time report",
       "running": "A timer is running on {project}: its time joins the grid when it stops.",
       "saving": "Saving…",
       "statusSummary": "{status} {hours} h",

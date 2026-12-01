@@ -60,6 +60,7 @@ export function WeekGrid({ org, initialWeek }: { org: string; initialWeek?: stri
   const [entries, setEntries] = useState<TimeEntry[]>([]);
   const [canManage, setCanManage] = useState(false);
   const [canApprove, setCanApprove] = useState(false);
+  const [canViewAll, setCanViewAll] = useState(false);
   const [options, setOptions] = useState<Options | null>(null);
   const [added, setAdded] = useState<Row[]>([]);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
@@ -97,6 +98,7 @@ export function WeekGrid({ org, initialWeek }: { org: string; initialWeek?: stri
       setEntries(result.body.results);
       setCanManage(result.body.can_manage);
       setCanApprove(result.body.can_approve);
+      setCanViewAll(result.body.can_view_all);
       setState("ready");
     } else {
       setState("error");
@@ -292,6 +294,14 @@ export function WeekGrid({ org, initialWeek }: { org: string; initialWeek?: stri
                   ))}
               </select>
             </label>
+          ) : null}
+          {canViewAll ? (
+            <Link
+              className="text-sm font-semibold underline"
+              href={`/o/${org}/reports/timesheet?date_from=${monday}&date_to=${sunday}`}
+            >
+              {fm(tm.report)}
+            </Link>
           ) : null}
           {canApprove ? (
             <Link

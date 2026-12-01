@@ -170,6 +170,28 @@ describe("WeekGrid (J-02-T08)", () => {
     ).toHaveValue("");
   });
 
+  it("links people who see everyone's time to the timesheet report of the week (T12)", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        serveJson((url) =>
+          url.includes("/options")
+            ? { body: options }
+            : { body: entryPage(week, { can_view_all: true, can_approve: true }) },
+        ),
+      ),
+    );
+    renderWithIntl(<WeekGrid org={ORG} initialWeek={MONDAY} />);
+    expect(await screen.findByRole("link", { name: "Time report" })).toHaveAttribute(
+      "href",
+      `/o/${ORG}/reports/timesheet?date_from=${MONDAY}&date_to=2026-11-29`,
+    );
+    expect(screen.getByRole("link", { name: "Time approvals" })).toHaveAttribute(
+      "href",
+      `/o/${ORG}/projects/time-approvals`,
+    );
+  });
+
   it("explains an empty week", async () => {
     serve([]);
     renderWithIntl(<WeekGrid org={ORG} initialWeek={MONDAY} />);

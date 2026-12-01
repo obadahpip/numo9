@@ -12,8 +12,8 @@ entry is a 404.
 - ``GET time-entries`` — ``from`` / ``to`` (dates), ``user`` (a person's id or ``me``),
   ``project``, ``status`` (comma-separated), ``billable``, ``q`` (person, project, task, notes),
   ``page`` / ``page_size`` (50, at most 500); totals of the selection (minutes, billable minutes,
-  amount, cost) and counts per status (the other filters applied, not the status: the chips);
-  each entry says ``can_edit`` / ``can_approve``;
+  amount — the billable time's value —, cost) and counts per status (the other filters applied,
+  not the status: the chips); each entry says ``can_edit`` / ``can_approve``;
 - ``POST time-entries`` — ``project``, ``task``, ``date``, ``minutes`` or ``duration`` ("1:30",
   "1.5"…), ``billable``, ``notes``; ``user`` (someone else needs ``.manage``);
 - ``GET`` / ``PATCH`` / ``DELETE time-entries/<id>`` — draft and rejected entries only
@@ -348,10 +348,12 @@ def _sums(rows: QuerySet[TimeEntry]) -> dict[str, Any]:
     )
     value = Decimal(0)
     cost = Decimal(0)
-    for minutes, rate, cost_rate in rows.values_list("minutes", "rate", "cost_rate"):
+    for minutes, rate, cost_rate, billable in rows.values_list(
+        "minutes", "rate", "cost_rate", "billable"
+    ):
         if minutes is None:
             continue
-        if rate is not None:
+        if rate is not None and billable:
             value += Decimal(rate) * Decimal(minutes) / Decimal(60)
         if cost_rate is not None:
             cost += Decimal(cost_rate) * Decimal(minutes) / Decimal(60)
