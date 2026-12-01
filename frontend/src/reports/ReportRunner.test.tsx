@@ -276,3 +276,38 @@ it("a run in the tax book is framed with the accent and labelled (K-07-T17)", as
   expect(section.className).toContain("border-s-border-accent");
   expect(screen.getByText("Tax book").closest("[data-tax-book-label]")).not.toBeNull();
 });
+
+it("an aged report takes a currency: one currency's documents in that currency (R-02-T11)", async () => {
+  const aged = summary({
+    id: "aged_receivables_summary",
+    slug: "aged-receivables-summary",
+    name: "Aged receivables summary",
+    category: "sales",
+    params: [
+      { name: "as_of", kind: "date", default: null, choices: [], required: false },
+      { name: "currency", kind: "text", default: null, choices: [], required: false },
+    ],
+  });
+  const urls: string[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      serveJson((url) => {
+        urls.push(url);
+        if (url.endsWith("/reports"))
+          return { body: { ...CATALOGUE, categories: [{ key: "sales", reports: [aged] }] } };
+        return { body: { ...BODY, report: "aged_receivables_summary" } };
+      }),
+    ),
+  );
+  const user = userEvent.setup();
+  renderWithIntl(<ReportRunner org={ORG} slug="aged-receivables-summary" />);
+  const field = await screen.findByLabelText("Currency");
+  expect(field).toHaveAttribute("placeholder", "All, in CAD");
+  await user.type(field, "usd");
+  await user.click(screen.getByRole("button", { name: "Update" }));
+  expect(urls.some((url) => url.includes("currency=USD"))).toBe(true);
+  expect(runQuery(aged, { currency: "USD", as_of: "2026-06-30" })).toMatchObject({
+    currency: "USD",
+  });
+});

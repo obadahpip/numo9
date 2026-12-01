@@ -15,6 +15,18 @@ export const am = defineMessages({
     defaultMessage: "Buckets (days)",
     description: "Param label: the last day of each aging bucket, e.g. 30, 60, 90",
   },
+  currency: {
+    id: "reports.aging.currency",
+    defaultMessage: "Currency",
+    description:
+      "Param label (R-02): show one currency's documents in that currency; empty shows all in the base currency",
+  },
+  currencyHint: {
+    id: "reports.aging.currencyHint",
+    defaultMessage: "All, in CAD",
+    description:
+      "Placeholder of the currency field: empty means every document in the base currency",
+  },
   bucketsHint: {
     id: "reports.aging.bucketsHint",
     defaultMessage: "30, 60, 90",

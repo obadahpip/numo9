@@ -436,6 +436,17 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             />
           </label>
         ) : null}
+        {names.has("currency") ? (
+          <label className="flex flex-col gap-1 text-xs font-semibold text-fg">
+            {fm(am.currency)}
+            <Input
+              value={params.currency ?? ""}
+              placeholder={fm(am.currencyHint)}
+              maxLength={3}
+              onChange={(e) => set("currency", e.target.value.toUpperCase())}
+            />
+          </label>
+        ) : null}
         {names.has("compare") ? (
           <label className="flex flex-col gap-1 text-xs font-semibold text-fg">
             {fm(runner.compare)}

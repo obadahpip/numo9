@@ -5046,6 +5046,8 @@
       "buckets": "Buckets (days)",
       "bucketsHint": "30, 60, 90",
       "contacts": "{side, select, payables {Suppliers} other {Customers}} by age",
+      "currency": "Currency",
+      "currencyHint": "All, in CAD",
       "nothingOwed": "Nothing open on this date.",
       "queued": "{count, plural, one {A statement is} other {# statements are}} queued for sending.",
       "save": "Save settings",

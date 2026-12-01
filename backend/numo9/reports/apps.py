@@ -15,6 +15,7 @@ class ReportsConfig(AppConfig):
             book_reconciliation,
             cashflow,
             control,
+            fx,
             ledger_detail,
             open_items,
             standard,

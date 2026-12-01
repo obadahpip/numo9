@@ -5046,6 +5046,8 @@
       "buckets": "Tranches (jours)",
       "bucketsHint": "30, 60, 90",
       "contacts": "{side, select, payables {Fournisseurs} other {Clients}} par ancienneté",
+      "currency": "Devise",
+      "currencyHint": "Toutes, en CAD",
       "nothingOwed": "Rien d'ouvert à cette date.",
       "queued": "{count, plural, one {Un relevé est} other {# relevés sont}} en file d'attente d'envoi.",
       "save": "Enregistrer les paramètres",
