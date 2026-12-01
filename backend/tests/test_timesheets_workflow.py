@@ -32,7 +32,8 @@ def ctx() -> dict[str, Any]:
 
 def fresh(item: TimeEntry) -> TimeEntry:
     with org_context(item.organisation):
-        return TimeEntry.objects.get(pk=item.pk)
+        found: TimeEntry = TimeEntry.objects.get(pk=item.pk)
+        return found
 
 
 def test_submit_then_approve(ctx: dict[str, Any]) -> None:
