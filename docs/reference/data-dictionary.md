@@ -1182,6 +1182,9 @@ One financing arrangement (FN-01-T03). Terms are editable only while `status` is
 | `opening_source` | varchar(12) | no | `conversion`, `posted` or `linked` (blank: not an existing loan) |
 | `opening_entry_id` | bigint → `ledger_journalentry` | yes | The posted / linked / correcting opening entry |
 | `financed_asset_ref` | uuid | yes | Placeholder for the I-01 asset's public id (refused until Fixed assets is installed; becomes a FK then) |
+| `posting_mode` | varchar(12) | no | How its payments post (FN-03-T05): `auto`, `bank_match` (default), `manual` (`finance_loan_posting_mode_valid`) — a setting, not a term |
+| `overdue_grace_days` | smallint | no | Days after a payment's date before it is overdue (FN-03-T09), default 5 |
+| `late_fee_amount` | numeric(18, 2) | yes | Late fee added to an overdue payment when it posts; ≥ 0 (`finance_loan_late_fee_not_negative`) |
 
 Indexes: `(organisation, status)`, `(organisation, reference)`. Audit actions besides the field
 diffs: `finance.loan.accounts_provisioned`, `.disbursed`, `.opened`, `.drawn`, `.repaid`,
@@ -1270,6 +1273,56 @@ payment number whenever it regenerates the lines after the kept ones.
 | `payment_type`, `payment_amount` | varchar(20), numeric(18, 2) | yes | Restructure: new payment type / the lender's payment |
 | `rate_change_id` | bigint → `finance_loanratechange` | yes | The loan timeline's rate change of a `rate_change` event |
 | `reason` | varchar(500) | no | Why; not empty (`finance_schedule_event_reason`) |
+
+### `finance_loanposting` — Loan posting {#finance-loanposting}
+
+One automatic posting of a loan and its state (FN-03-T03, ADR-0010 §6). `AuditedModel` +
+`OrgOwnedModel` (record type `finance.LoanPosting`), row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `loan_id` | bigint → `finance_loan` | no | `PROTECT` |
+| `kind` | varchar(20) | no | `payment`, `accrual`, `statement_interest` (`finance_posting_kind_valid`) |
+| `status` | varchar(10) | no | `posted`, `held` (lock date / closed period, never moved), `overdue` (`finance_posting_status_valid`) |
+| `source` | varchar(12) | no | `scheduler`, `manual`, `bank_match`, `statement` |
+| `idempotency_key` | varchar(160) | no | Unique per organisation (`finance_posting_key_unique`): `loan:<loan>:v<version>:n<n>`, `loan:<loan>:accrual:<date>`, `loan:<loan>:statement:<date>` |
+| `version_id`, `n` | bigint → `finance_loanscheduleversion`, smallint | yes | The schedule line posted; one payment row per loan and `n` (`finance_posting_one_per_payment`, payments only); a payment has `n` (`finance_posting_payment_has_n`) |
+| `date` | date | no | Posting date (the payment date, the bank line's date, the period end) |
+| `payment`, `principal`, `interest`, `extra`, `fee`, `variance` | numeric(18, 2) | no | The split; `variance` signed (+ more paid than scheduled) |
+| `variance_account_id` | bigint → `ledger_account` | yes | Where a variance went |
+| `entry_id` | bigint → `ledger_journalentry` | yes | Set exactly when posted (`finance_posting_entry_when_posted`) |
+| `hold_code`, `hold_message` | varchar(60), varchar(500) | no | A held posting's lock / period code and message |
+| `notified_at` | timestamptz | yes | When the accountants were told (held, overdue) |
+| `period_start`, `period_end`, `reverse_on` | date | yes | Accrual period end and reversal date; statement period |
+| `calculated_interest` | numeric(18, 2) | yes | Line of credit: Numo9's calculation beside the statement's amount |
+| `statement_line_id`, `bank_transaction_id` | bigint → `banking_statementline`, `banking_banktransaction` | yes | The bank line it was matched to (never suggested again) |
+
+Indexes: `(loan, kind, status)`, `(organisation, status, date)`. Audit actions on the loan:
+`finance.loan.payment_posted`, `.payment_held`, `.payment_overdue`, `.interest_accrued`,
+`.bank_match_confirmed`, `.statement_interest_posted`.
+
+### `finance_financesettings` — Finance settings {#finance-financesettings}
+
+The organisation's Finance settings (FN-03-T06), one per organisation
+(`finance_settings_one_per_org`). `AuditedModel` + `OrgOwnedModel`, row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `accrue_loan_interest` | boolean | no | Post the month-end accrual of loan interest (default on) |
+
+### `finance_lenderstatement` / `finance_lenderstatementline` — Lender statement {#finance-lenderstatement}
+
+A lender's statement of a loan and its rows (FN-03-T11, EXTRA X8), compared with the schedule; nothing
+posts from it. Both `OrgOwnedModel` with row-level security; the statement is audited.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `loan_id` | bigint → `finance_loan` | no | `PROTECT` |
+| `source` | varchar(10) | no | `csv`, `xlsx`, `manual` (`finance_lender_statement_source_valid`) |
+| `file_name`, `statement_date` | varchar(255), date | no | The file and the last row's date |
+| `reviewed_at`, `reviewed_by_id` | timestamptz, bigint → `accounts_user` | yes | Marked reviewed |
+| line: `statement_id`, `row`, `date` | bigint, integer, date | no | One per row (`finance_lender_statement_row_unique`) |
+| line: `payment`, `interest`, `principal`, `balance` | numeric(18, 2) | yes | The lender's figures (empty = not on the statement) |
 
 ## Notifications (`notifications`) {#notifications}
 

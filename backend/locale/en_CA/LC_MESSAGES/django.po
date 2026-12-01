@@ -5530,9 +5530,6 @@ msgstr ""
 msgid "Choose the account the difference of %(gap)s goes to."
 msgstr ""
 
-msgid "Choose an account of this organisation."
-msgstr ""
-
 #, python-format
 msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed once: reverse that journal first if it was wrong."
 msgstr ""
@@ -10351,6 +10348,9 @@ msgstr ""
 
 #, python-format
 msgid "It has been running for %(hours)s hours since %(started)s. Stop it, or adjust the time if you forgot it."
+msgstr ""
+
+#, python-format
 msgid "Loan payment held: %(loan)s"
 msgstr ""
 
@@ -15688,4 +15688,34 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
+msgstr ""
+
+msgid "Loan payment posted"
+msgstr ""
+
+msgid "Loan payment held"
+msgstr ""
+
+msgid "Loan payment overdue"
+msgstr ""
+
+msgid "Loan interest accrued"
+msgstr ""
+
+msgid "Bank line confirmed as a loan payment"
+msgstr ""
+
+msgid "Line of credit statement interest posted"
+msgstr ""
+
+msgid "Name one bank line: a statement line or a bank transaction."
+msgstr ""
+
+msgid "Upload a file or type the statement's rows in."
+msgstr ""
+
+msgid "Loan payments"
+msgstr ""
+
+msgid "Loan payments due this week and overdue."
 msgstr ""

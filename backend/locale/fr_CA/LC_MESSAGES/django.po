@@ -9866,20 +9866,14 @@ msgstr ""
 msgid "Bank transaction"
 msgstr "Opération bancaire"
 
-#, fuzzy
-#| msgid "Loan disbursed"
 msgid "Loan disbursement"
-msgstr "Prêt décaissé"
+msgstr "Décaissement de prêt"
 
-#, fuzzy
-#| msgid "Bank payment"
 msgid "Loan payment"
-msgstr "Paiement bancaire"
+msgstr "Paiement de prêt"
 
-#, fuzzy
-#| msgid "interest account"
 msgid "Loan interest accrual"
-msgstr "compte d’intérêts"
+msgstr "Intérêts courus du prêt"
 
 msgid "General"
 msgstr "Général"
@@ -11320,23 +11314,21 @@ msgstr "Votre minuterie sur %(project)s tourne encore"
 msgid "It has been running for %(hours)s hours since %(started)s. Stop it, or adjust the time if you forgot it."
 msgstr "Elle tourne depuis %(hours)s heures, depuis %(started)s. Arrêtez-la, ou ajustez le temps si vous l'avez oubliée."
 
-#, fuzzy, python-format
-#| msgid "Repayment — %(loan)s"
+#, python-format
 msgid "Loan payment held: %(loan)s"
-msgstr "Remboursement — %(loan)s"
+msgstr "Paiement de prêt en attente : %(loan)s"
 
 #, python-format
 msgid "Payment %(n)s of %(amount)s due %(date)s is held: %(reason)s"
-msgstr ""
+msgstr "Le paiement %(n)s de %(amount)s dû le %(date)s est en attente : %(reason)s"
 
-#, fuzzy, python-format
-#| msgid "Repayment — %(loan)s"
+#, python-format
 msgid "Loan payment overdue: %(loan)s"
-msgstr "Remboursement — %(loan)s"
+msgstr "Paiement de prêt en retard : %(loan)s"
 
 #, python-format
 msgid "Payment %(n)s of %(amount)s was due on %(date)s and isn't recorded. Find its bank line or post it now."
-msgstr ""
+msgstr "Le paiement %(n)s de %(amount)s était dû le %(date)s et n'est pas enregistré. Trouvez sa ligne bancaire ou comptabilisez-le maintenant."
 
 msgid "Journal entries not posted (draft or awaiting approval)"
 msgstr "Écritures de journal non comptabilisées (brouillon ou en attente d’approbation)"
@@ -17449,6 +17441,38 @@ msgstr ""
 #| msgid "Statement of activity"
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
+
+msgid "Loan payment posted"
+msgstr "Paiement de prêt comptabilisé"
+
+msgid "Loan payment held"
+msgstr "Paiement de prêt en attente"
+
+msgid "Loan payment overdue"
+msgstr "Paiement de prêt en retard"
+
+msgid "Loan interest accrued"
+msgstr "Intérêts du prêt courus"
+
+msgid "Bank line confirmed as a loan payment"
+msgstr "Ligne bancaire confirmée comme paiement de prêt"
+
+msgid "Line of credit statement interest posted"
+msgstr "Intérêts du relevé de la marge de crédit comptabilisés"
+
+#, fuzzy
+#| msgid "%(name)s has no statement lines. Download the statement again for a period with transactions."
+msgid "Name one bank line: a statement line or a bank transaction."
+msgstr "%(name)s ne contient aucune ligne de relevé. Téléchargez de nouveau le relevé pour une période qui comporte des opérations."
+
+msgid "Upload a file or type the statement's rows in."
+msgstr ""
+
+msgid "Loan payments"
+msgstr "Paiements de prêts"
+
+msgid "Loan payments due this week and overdue."
+msgstr "Paiements de prêts dus cette semaine et en retard."
 
 #, python-format
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."

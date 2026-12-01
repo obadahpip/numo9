@@ -132,6 +132,7 @@ nav:
       - "Timesheets and time approval": user-guide/timesheets.md
       - "Loans": user-guide/loans.md
       - "Loan schedules: how they are calculated": user-guide/loan-schedules.md
+      - "Loan postings: how loan payments reach the books": user-guide/loan-postings.md
       - "Expense claims": user-guide/expense-claims.md
       - "Changing your GST/HST filing frequency": user-guide/changing-filing-frequency.md
       - "Stopping and restarting GST/HST or QST filing": user-guide/stopping-and-restarting-filing.md
