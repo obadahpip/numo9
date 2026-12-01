@@ -1248,3 +1248,72 @@ class ItemCost(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.item_id} @ {self.location_id or '*'}: {self.quantity} = {self.value}"
+
+
+class CostLayer(OrgOwnedModel):
+    """A FIFO cost layer (H-05-T05, ADR-0011 §2): the goods one receipt brought into a scope
+    (item, and location under location costing) that are not yet issued. Issues consume the
+    oldest open layer first (``date``, then ``sequence``); a layer's value is what is left of the
+    receipt's cost, so Σ layer values is the FIFO inventory value. Like ``ItemCost`` a cache of the
+    cost machine, rebuilt from movements — ``receipt_movement`` is empty for the opening layer of
+    a setting change (average → FIFO) and for value-only layers (landed cost with nothing on hand).
+    """
+
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.CASCADE, related_name="+", verbose_name=_("item")
+    )
+    location = models.ForeignKey(
+        Location,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("location"),
+    )
+    receipt_movement = models.ForeignKey(
+        StockMovement,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="cost_layers",
+        verbose_name=_("receipt"),
+    )
+    date = models.DateField(_("date"))
+    sequence = models.PositiveIntegerField(_("sequence"), default=0)
+    qty_in = models.DecimalField(
+        _("quantity received"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    qty_remaining = models.DecimalField(
+        _("quantity remaining"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    unit_cost = models.DecimalField(
+        _("unit cost"), max_digits=COST_DIGITS, decimal_places=COST_PLACES, default=Decimal(0)
+    )
+    value_remaining = models.DecimalField(
+        _("value remaining"), max_digits=18, decimal_places=2, default=Decimal(0)
+    )
+
+    class Meta:
+        ordering = ("item_id", "location_id", "date", "sequence")
+        verbose_name = _("cost layer")
+        verbose_name_plural = _("cost layers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(qty_remaining__gte=0, qty_in__gte=models.F("qty_remaining")),
+                name="inventory_costlayer_remaining_within_received",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(unit_cost__gte=0), name="inventory_costlayer_cost_not_negative"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "item", "location", "date", "sequence"),
+                name="inventory_costlayer_fifo_idx",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return (
+            f"{self.item_id} @ {self.location_id or '*'}: {self.qty_remaining} @ {self.unit_cost}"
+        )
