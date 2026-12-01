@@ -1481,6 +1481,89 @@ Rules fixed here (binding for FN-02-T15 … T18):
 | 4 | Actions | Reset; "Make it a plan" opens the extra-payment dialog (FN-02.4) pre-filled with the recurring extra, where the server confirms the numbers |
 | 5 | States | Zero, pays off in one go, loan with posted payments (extra starts at the next unposted payment), line of credit (no slider) |
 
+## FN-03 · Automatic loan posting (FN-03-T01)
+
+Phase 2, deliverable FN-03 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, FN-03
+card, §3.1 "Preview before commit", §3.5 "Loan schedule mismatch" and "Posting into a locked
+period", EXTRA X8 and X13). Low-fidelity frames for the loan's Postings tab (posted, upcoming and
+overdue payments), the "looks like a loan payment" suggestion card on a bank statement line with its
+split preview and the difference prompt, the overdue / held / due-this-week states (loans list,
+dashboard tile, notification, late fee) and the lender-statement match screen. Same conventions as
+above (yellow numbered markers, legend under each frame, Canadian sample data). The numbers are the
+reference car loan's real schedule (35,000.00 at 6.99 % for 60 monthly payments from 1 Dec 2026 →
+692.88; payment 1 = interest 203.88 + principal 489.00; payment 14 = 165.52 + 527.36). Screens are
+built from `@numo9/ui` only (FN-03-T14, T15, T17). The design is original: Xero has no loan module
+and posts loan payments as manual journals.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the FN-03 pull request.
+
+Rules fixed here (binding for FN-03-T03 … T17):
+
+- **A schedule line posts once.** Whether the daily job, a bank match or "Post now" gets there
+  first, payment *n* of a loan has one journal; every other path shows that journal instead of
+  posting again.
+- **The split is shown before it posts.** The suggestion card lists the three lines (principal to the
+  loan account, interest to the interest account, payment from the bank) and the balance after,
+  which equals the schedule's closing balance.
+- **Differences are never silent.** A bank amount that differs from the scheduled payment opens the
+  difference prompt — extra principal (a new schedule version), a loan fee, or a variance account —
+  and nothing posts until one is chosen.
+- **Locked periods hold, never move.** A payment dated on or before a lock date is *held* with the
+  lock's own message and posts by itself once the lock moves; Numo9 never changes its date.
+- **Status is text, not colour.** Overdue, held, scheduled, posted and accrual chips carry words; the
+  lender-statement differences have a bar and a text column as well as a tint.
+
+### FN-03.1 Postings tab
+
+![Postings tab](wireframes/fn03-107-postings-tab.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Posting settings | Posts: automatically on the due date / when the bank line is matched (default) / only when someone confirms; overdue grace days; late fee; the organisation's month-end accrual setting |
+| 2 | Tie-out strip | Loan account balance in the ledger vs the schedule's closing balance after the last posted payment; red with the difference when not 0.00 (`loan_schedule_mismatch`) |
+| 3 | Overdue | Scheduled payments not posted N days after their date, with the days overdue |
+| 4 | Posted | Payments and month-end accruals with their journal, how they were posted (daily job, bank match, post now) and the accrual's automatic reversal |
+| 5 | Drill | Journal numbers open the journal entry (source `finance.loan`) |
+| 6 | Post now | Posts the line at once through the same service as the job (one journal per line); a held line shows its lock message instead |
+
+### FN-03.2 Bank line suggestion card
+
+![Bank line suggestion card](wireframes/fn03-108-bank-suggestion-card.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Suggestion | "Looks like a payment on <loan> (#n of N)" above the ordinary match suggestions of the Reconcile screen |
+| 2 | Evidence | Amount (within the tolerance), days from the due date (within the window), payee = the lender, reference — the same scoring parts as the F-05 suggestions |
+| 3 | Split preview | Principal, interest (and fee) debits, bank credit; balance after = schedule closing |
+| 4 | Confirm | Posts the loan payment instead of a single expense line and matches the statement line to it; "Not a loan payment" hides the card for this line |
+| 5 | Difference prompt | Amount above or below the payment: extra principal (FN-02 extra payment → new version), loan fee (interest expense) or a variance account; the split updates before confirming |
+
+### FN-03.3 Overdue, held and due-this-week states
+
+![Overdue and held states](wireframes/fn03-109-overdue-states.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Loans list chip | Overdue N days, Due this week, Held (with the lock) next to the status |
+| 2 | Dashboard tile | Loan payments due this week (count, amount) and overdue (count, amount); 0 state in one sentence (K-05 widget) |
+| 3 | Held posting | The lock's message (§3.5) and that it posts by itself once the lock moves |
+| 4 | Notification | Sent once per overdue payment to the organisation's owners, admins and accountants (A-07) |
+| 5 | Late fee | Optional per loan: added as a fee line when the overdue payment posts |
+
+### FN-03.4 Lender statement match
+
+![Lender statement match](wireframes/fn03-110-lender-statement-match.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Statement source | CSV or XLSX upload with column mapping, or typed in from a PDF statement |
+| 2 | Summary | Number of differences and the first one in the §3.5 wording ("The lender's statement shows a balance of …, but the schedule shows … after the … payment. Review the payment or record a rate change.") |
+| 3 | Comparison grid | Lender vs schedule per payment date: interest, principal, balance; rows that differ by more than 0.01 have a bar, a tint and a difference text |
+| 4 | Next steps | Record a rate change (FN-02 dialog), open the payment, mark reviewed; nothing posts from this screen |
+| 5 | Notes | Rows only one side has are listed separately |
+
 ## H-04 · Stock movements (H-04-T01)
 
 Phase 2, deliverable H-04 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-04

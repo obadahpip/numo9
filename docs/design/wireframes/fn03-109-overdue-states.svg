@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Overdue, held and due-this-week states">
+<title>Numo9 wireframe — Overdue, held and due-this-week states</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Finance</text>
+<rect x="716" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="1028" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1150" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1162" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Finance › Loans</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Loans</text>
+<text x="24" y="164" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Loans list</text>
+<rect x="24" y="176" width="900" height="200" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="202" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Loan</text>
+<text x="380" y="202" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Balance</text>
+<text x="500" y="202" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Next payment</text>
+<text x="700" y="202" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Status</text>
+<line x1="24" y1="212" x2="924" y2="212" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="240" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Vehicle loan — RBC Royal Bank</text>
+<text x="470" y="240" font-size="13" fill="#111111" font-weight="400" text-anchor="end">28,415.94</text>
+<text x="500" y="240" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Jan 2028 · 692.88</text>
+<rect x="700" y="225" width="130" height="20" rx="10" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="765.0" y="239" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">Overdue 9 days</text>
+<line x1="24" y1="254" x2="924" y2="254" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="276" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Equipment loan — BDC</text>
+<text x="470" y="276" font-size="13" fill="#111111" font-weight="400" text-anchor="end">61,204.10</text>
+<text x="500" y="276" font-size="13" fill="#111111" font-weight="400" text-anchor="start">15 Jan 2028 · 1,412.55</text>
+<rect x="700" y="261" width="130" height="20" rx="10" fill="#FFFAEB" stroke="#B54708" stroke-width="1"/>
+<text x="765.0" y="275" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">Due this week</text>
+<line x1="24" y1="290" x2="924" y2="290" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="312" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Line of credit — TD</text>
+<text x="470" y="312" font-size="13" fill="#111111" font-weight="400" text-anchor="end">12,000.00</text>
+<text x="500" y="312" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Statement 31 Jan</text>
+<rect x="700" y="297" width="130" height="20" rx="10" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="765.0" y="311" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<line x1="24" y1="326" x2="924" y2="326" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="348" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Shareholder loan — J. Tremblay</text>
+<text x="470" y="348" font-size="13" fill="#111111" font-weight="400" text-anchor="end">40,000.00</text>
+<text x="500" y="348" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="700" y="333" width="130" height="20" rx="10" fill="#FFFAEB" stroke="#B54708" stroke-width="1"/>
+<text x="765.0" y="347" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">Held: GL locked</text>
+<line x1="24" y1="362" x2="924" y2="362" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="940" cy="240" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="940" y="244" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="980" y="164" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Dashboard tile</text>
+<rect x="980" y="176" width="436" height="200" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1000" y="206" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Loan payments</text>
+<text x="1000" y="250" font-size="32" fill="#111111" font-weight="700" text-anchor="start">2</text>
+<text x="1040" y="248" font-size="13" fill="#344054" font-weight="400" text-anchor="start">due this week · 2,105.43</text>
+<text x="1000" y="300" font-size="32" fill="#B42318" font-weight="700" text-anchor="start">1</text>
+<text x="1040" y="298" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">overdue · 692.88 (Vehicle loan — RBC)</text>
+<text x="1000" y="350" font-size="13" fill="#175CD3" font-weight="600" text-anchor="start">Open loans →</text>
+<circle cx="1404" cy="196" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="200" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="980" y="400" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">0 state: “No loan payments due this week and none overdue.”</text>
+<text x="24" y="450" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Held posting (locked period)</text>
+<rect x="24" y="462" width="1392" height="110" rx="8" fill="#FFFAEB" stroke="#B54708" stroke-width="1"/>
+<text x="44" y="494" font-size="14" fill="#B54708" font-weight="700" text-anchor="start">Payment #8 of Shareholder loan — J. Tremblay (31 Dec 2027 · 1,000.00) is held.</text>
+<text x="44" y="522" font-size="13" fill="#344054" font-weight="400" text-anchor="start">The General ledger lock date is 2027-12-31 (everyone): changes dated on or before it are refused.</text>
+<text x="44" y="546" font-size="13" fill="#344054" font-weight="400" text-anchor="start">It posts by itself once the lock date moves; Numo9 never moves it to another date. Ask an adviser to change the lock date.</text>
+<circle cx="1400" cy="480" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="484" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="24" y="620" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Notification (in-app and email, accountants and owners)</text>
+<rect x="24" y="632" width="680" height="96" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="664" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Loan payment overdue: Vehicle loan — RBC Royal Bank</text>
+<text x="44" y="690" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Payment #14 of 692.88 was due on 2028-01-01 and isn't recorded.</text>
+<text x="44" y="712" font-size="13" fill="#175CD3" font-weight="600" text-anchor="start">Find its bank line or post it now.</text>
+<circle cx="716" cy="650" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="716" y="654" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="760" y="620" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Late fee (optional, per loan)</text>
+<rect x="760" y="632" width="656" height="96" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="780" y="664" font-size="14" fill="#111111" font-weight="600" text-anchor="start">Late fee 25.00 added to payment #14 when it posts</text>
+<text x="780" y="690" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Dr 8710 Interest and bank charges 25.00 · Cr 1010 included in 717.88</text>
+<text x="780" y="712" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Set on the loan's Postings tab; empty = no fee line.</text>
+<circle cx="1404" cy="650" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="654" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="24" y="780" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Overdue = a scheduled payment not posted N days (the loan's grace days, 5 by default) after its date.</text>
+<text x="24" y="802" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Chips carry text, never colour alone.</text>
+</svg>

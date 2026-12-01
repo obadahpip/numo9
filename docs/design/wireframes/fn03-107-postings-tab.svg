@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="930" viewBox="0 0 1440 930" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Loan postings tab (posted, upcoming, overdue)">
+<title>Numo9 wireframe — Loan postings tab (posted, upcoming, overdue)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Finance</text>
+<rect x="716" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="1028" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1150" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1162" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Finance › Loans › VL-2026-0418</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Vehicle loan — RBC Royal Bank</text>
+<rect x="373.5" y="108" width="64" height="20" rx="10" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="405.5" y="122" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<text x="1416" y="124" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">VL-2026-0418 · 2701 Vehicle loan — RBC</text>
+<text x="24" y="166" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Terms</text>
+<text x="144" y="166" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Schedule</text>
+<text x="264" y="166" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Postings</text>
+<rect x="264" y="174" width="72" height="3" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="384" y="166" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Documents</text>
+<line x1="0" y1="178" x2="1440" y2="178" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="196" width="1392" height="52" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="227" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Posts</text>
+<rect x="84" y="210" width="220" height="26" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="96" y="228" font-size="12" fill="#111111" font-weight="400" text-anchor="start">When the bank line is matched  ▾</text>
+<text x="330" y="227" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Overdue after 5 days</text>
+<text x="500" y="227" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Month-end interest accrual: on (organisation setting)</text>
+<text x="870" y="227" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Late fee: none</text>
+<circle cx="1400" cy="222" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="226" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="260" width="1392" height="40" rx="8" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="40" y="285" font-size="13" fill="#067647" font-weight="600" text-anchor="start">Ledger 2701 after #13: 28,415.94 · Schedule closing after #13: 28,415.94 · Difference 0.00 ✓</text>
+<circle cx="1400" cy="280" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="284" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="24" y="330" font-size="15" fill="#B42318" font-weight="700" text-anchor="start">Overdue (1)</text>
+<circle cx="150" cy="325" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="150" y="329" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="64" y="358" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">#</text>
+<text x="90" y="358" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Date</text>
+<text x="330" y="358" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Payment</text>
+<text x="450" y="358" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Interest</text>
+<text x="570" y="358" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Principal</text>
+<text x="690" y="358" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Fee</text>
+<text x="720" y="358" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Status</text>
+<text x="900" y="358" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Journal / reason</text>
+<line x1="24" y1="366" x2="1416" y2="366" stroke="#D0D5DD" stroke-width="1"/>
+<text x="64" y="388" font-size="13" fill="#111111" font-weight="400" text-anchor="end">14</text>
+<text x="90" y="388" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Jan 2028</text>
+<text x="330" y="388" font-size="13" fill="#111111" font-weight="400" text-anchor="end">692.88</text>
+<text x="450" y="388" font-size="13" fill="#111111" font-weight="400" text-anchor="end">165.52</text>
+<text x="570" y="388" font-size="13" fill="#111111" font-weight="400" text-anchor="end">527.36</text>
+<text x="690" y="388" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<rect x="720" y="373" width="120" height="20" rx="10" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="780.0" y="387" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">Overdue 9 days</text>
+<text x="900" y="388" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">No bank line yet · lender: RBC Royal Bank</text>
+<rect x="1190" y="367" width="124" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1252.0" y="388" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Find bank line</text>
+<rect x="1320" y="367" width="84" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1362.0" y="388" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Post now</text>
+<circle cx="1428" cy="383" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="387" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<line x1="24" y1="402" x2="1416" y2="402" stroke="#EAECF0" stroke-width="1"/>
+<text x="24" y="460" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Upcoming (next 3 of 46)</text>
+<text x="64" y="488" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">#</text>
+<text x="90" y="488" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Date</text>
+<text x="330" y="488" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Payment</text>
+<text x="450" y="488" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Interest</text>
+<text x="570" y="488" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Principal</text>
+<text x="690" y="488" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Fee</text>
+<text x="720" y="488" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Status</text>
+<text x="900" y="488" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Journal / reason</text>
+<line x1="24" y1="496" x2="1416" y2="496" stroke="#D0D5DD" stroke-width="1"/>
+<text x="64" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">15</text>
+<text x="90" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Feb 2028</text>
+<text x="330" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">692.88</text>
+<text x="450" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">162.45</text>
+<text x="570" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">530.43</text>
+<text x="690" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<rect x="720" y="503" width="84" height="20" rx="10" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="762.0" y="517" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Scheduled</text>
+<text x="900" y="518" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Posts when its bank line is matched</text>
+<line x1="24" y1="532" x2="1416" y2="532" stroke="#EAECF0" stroke-width="1"/>
+<text x="64" y="552" font-size="13" fill="#111111" font-weight="400" text-anchor="end">16</text>
+<text x="90" y="552" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Mar 2028</text>
+<text x="330" y="552" font-size="13" fill="#111111" font-weight="400" text-anchor="end">692.88</text>
+<text x="450" y="552" font-size="13" fill="#111111" font-weight="400" text-anchor="end">159.36</text>
+<text x="570" y="552" font-size="13" fill="#111111" font-weight="400" text-anchor="end">533.52</text>
+<text x="690" y="552" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<rect x="720" y="537" width="84" height="20" rx="10" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="762.0" y="551" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Scheduled</text>
+<text x="900" y="552" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Posts when its bank line is matched</text>
+<line x1="24" y1="566" x2="1416" y2="566" stroke="#EAECF0" stroke-width="1"/>
+<text x="64" y="586" font-size="13" fill="#111111" font-weight="400" text-anchor="end">17</text>
+<text x="90" y="586" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Apr 2028</text>
+<text x="330" y="586" font-size="13" fill="#111111" font-weight="400" text-anchor="end">692.88</text>
+<text x="450" y="586" font-size="13" fill="#111111" font-weight="400" text-anchor="end">156.25</text>
+<text x="570" y="586" font-size="13" fill="#111111" font-weight="400" text-anchor="end">536.63</text>
+<text x="690" y="586" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<rect x="720" y="571" width="84" height="20" rx="10" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="762.0" y="585" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Scheduled</text>
+<text x="900" y="586" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Posts when its bank line is matched</text>
+<line x1="24" y1="600" x2="1416" y2="600" stroke="#EAECF0" stroke-width="1"/>
+<text x="24" y="640" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Posted (13 payments · 1 accrual open)</text>
+<circle cx="360" cy="635" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="360" y="639" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="64" y="668" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">#</text>
+<text x="90" y="668" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Date</text>
+<text x="330" y="668" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Payment</text>
+<text x="450" y="668" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Interest</text>
+<text x="570" y="668" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Principal</text>
+<text x="690" y="668" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Fee</text>
+<text x="720" y="668" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Status</text>
+<text x="900" y="668" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Journal / reason</text>
+<line x1="24" y1="676" x2="1416" y2="676" stroke="#D0D5DD" stroke-width="1"/>
+<text x="64" y="698" font-size="13" fill="#111111" font-weight="400" text-anchor="end">A</text>
+<text x="90" y="698" font-size="13" fill="#111111" font-weight="400" text-anchor="start">31 Dec 2027</text>
+<text x="330" y="698" font-size="13" fill="#111111" font-weight="400" text-anchor="end">160.18</text>
+<text x="450" y="698" font-size="13" fill="#111111" font-weight="400" text-anchor="end">160.18</text>
+<text x="570" y="698" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<text x="690" y="698" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<rect x="720" y="683" width="84" height="20" rx="10" fill="#EFF8FF" stroke="#175CD3" stroke-width="1"/>
+<text x="762.0" y="697" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Accrual</text>
+<text x="900" y="698" font-size="12" fill="#175CD3" font-weight="500" text-anchor="start">JE-000431 · reverses 1 Jan 2028 (JE-000437)</text>
+<line x1="24" y1="712" x2="1416" y2="712" stroke="#EAECF0" stroke-width="1"/>
+<text x="64" y="732" font-size="13" fill="#111111" font-weight="400" text-anchor="end">13</text>
+<text x="90" y="732" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Dec 2027</text>
+<text x="330" y="732" font-size="13" fill="#111111" font-weight="400" text-anchor="end">692.88</text>
+<text x="450" y="732" font-size="13" fill="#111111" font-weight="400" text-anchor="end">168.58</text>
+<text x="570" y="732" font-size="13" fill="#111111" font-weight="400" text-anchor="end">524.30</text>
+<text x="690" y="732" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<rect x="720" y="717" width="84" height="20" rx="10" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="762.0" y="731" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Posted</text>
+<text x="900" y="732" font-size="12" fill="#175CD3" font-weight="500" text-anchor="start">JE-000412 · bank match · RBC LOAN PMT 0418</text>
+<line x1="24" y1="746" x2="1416" y2="746" stroke="#EAECF0" stroke-width="1"/>
+<text x="64" y="766" font-size="13" fill="#111111" font-weight="400" text-anchor="end">12</text>
+<text x="90" y="766" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Nov 2027</text>
+<text x="330" y="766" font-size="13" fill="#111111" font-weight="400" text-anchor="end">692.88</text>
+<text x="450" y="766" font-size="13" fill="#111111" font-weight="400" text-anchor="end">171.61</text>
+<text x="570" y="766" font-size="13" fill="#111111" font-weight="400" text-anchor="end">521.27</text>
+<text x="690" y="766" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<rect x="720" y="751" width="84" height="20" rx="10" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="762.0" y="765" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Posted</text>
+<text x="900" y="766" font-size="12" fill="#175CD3" font-weight="500" text-anchor="start">JE-000388 · bank match</text>
+<line x1="24" y1="780" x2="1416" y2="780" stroke="#EAECF0" stroke-width="1"/>
+<text x="720" y="800" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="middle">… 10 more posted payments …</text>
+<text x="64" y="834" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1</text>
+<text x="90" y="834" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Dec 2026</text>
+<text x="330" y="834" font-size="13" fill="#111111" font-weight="400" text-anchor="end">692.88</text>
+<text x="450" y="834" font-size="13" fill="#111111" font-weight="400" text-anchor="end">203.88</text>
+<text x="570" y="834" font-size="13" fill="#111111" font-weight="400" text-anchor="end">489.00</text>
+<text x="690" y="834" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<rect x="720" y="819" width="84" height="20" rx="10" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="762.0" y="833" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Posted</text>
+<text x="900" y="834" font-size="12" fill="#175CD3" font-weight="500" text-anchor="start">JE-000118 · posted by the daily job</text>
+<line x1="24" y1="848" x2="1416" y2="848" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="1428" cy="715" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="719" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="24" y="900" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Drill: every journal number opens the journal entry; the row's schedule line links back from the journal (source: finance.loan).</text>
+</svg>

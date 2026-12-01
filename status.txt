@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1191   Remaining: 1596   Progress: 42.73%
+TOTAL ATOMIC TASKS: 2787   Completed: 1192   Remaining: 1595   Progress: 42.77%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1530,7 +1530,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-03-T13 — Reconciliation command manage.py tieout_stocklevels (StockLevel vs Σ movements) + Hypothesis property test
 
 [FN-03]
-❌ FN-03-T01 — Wireframes: postings tab, bank suggestion card with split preview, overdue states, lender-statement match
+✅ FN-03-T01 — Wireframes: postings tab, bank suggestion card with split preview, overdue states, lender-statement match
 ❌ FN-03-T02 — Journal types loan_payment, loan_accrual, loan_disbursement registered in C-03 catalogue
 ❌ FN-03-T03 — LoanPostingService.post_line(line) — builds principal/interest/bank lines, idempotency key, links JE to line, marks line posted
 ❌ FN-03-T04 — Lock-date handling: hold with reason when date locked; notify accountant

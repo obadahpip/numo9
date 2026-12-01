@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Lender statement match with difference highlighting">
+<title>Numo9 wireframe — Lender statement match with difference highlighting</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Finance</text>
+<rect x="716" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="1028" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1150" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1162" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Finance › Loans › VL-2026-0418 › Lender statement</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Match lender statement — Vehicle loan — RBC Royal Bank</text>
+<rect x="24" y="150" width="1392" height="76" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="178" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Statement</text>
+<rect x="40" y="186" width="170" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="125.0" y="207" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Upload CSV or XLSX</text>
+<rect x="222" y="186" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="292.0" y="207" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Enter from PDF</text>
+<text x="380" y="207" font-size="13" fill="#344054" font-weight="400" text-anchor="start">RBC_VL-0418_2027.csv · 12 rows · columns mapped: date, payment, interest, principal, balance</text>
+<circle cx="1400" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="174" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="240" width="1392" height="54" rx="8" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="44" y="264" font-size="14" fill="#B42318" font-weight="700" text-anchor="start">2 differences.</text>
+<text x="150" y="264" font-size="13" fill="#344054" font-weight="400" text-anchor="start">The lender's statement shows a balance of $33,526.68, but the schedule shows $33,524.43 after the 1 Feb 2027 payment.</text>
+<text x="44" y="284" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Review the payment or record a rate change.</text>
+<circle cx="1400" cy="256" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="260" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="40" y="326" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Date</text>
+<text x="240" y="326" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Lender interest</text>
+<text x="380" y="326" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Schedule</text>
+<text x="520" y="326" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Lender principal</text>
+<text x="680" y="326" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Schedule</text>
+<text x="840" y="326" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Lender balance</text>
+<text x="1000" y="326" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Schedule</text>
+<text x="1100" y="326" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Difference</text>
+<line x1="24" y1="336" x2="1416" y2="336" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="366" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Dec 2026</text>
+<text x="240" y="366" font-size="13" fill="#111111" font-weight="400" text-anchor="start">203.88</text>
+<text x="380" y="366" font-size="13" fill="#111111" font-weight="400" text-anchor="start">203.88</text>
+<text x="520" y="366" font-size="13" fill="#111111" font-weight="400" text-anchor="start">489.00</text>
+<text x="680" y="366" font-size="13" fill="#111111" font-weight="400" text-anchor="start">489.00</text>
+<text x="840" y="366" font-size="13" fill="#111111" font-weight="400" text-anchor="start">34,511.00</text>
+<text x="1000" y="366" font-size="13" fill="#111111" font-weight="400" text-anchor="start">34,511.00</text>
+<text x="1100" y="366" font-size="13" fill="#111111" font-weight="600" text-anchor="start"></text>
+<line x1="24" y1="378" x2="1416" y2="378" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Jan 2027</text>
+<text x="240" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">201.03</text>
+<text x="380" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">201.03</text>
+<text x="520" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">491.85</text>
+<text x="680" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">491.85</text>
+<text x="840" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">34,019.15</text>
+<text x="1000" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">34,019.15</text>
+<text x="1100" y="402" font-size="13" fill="#111111" font-weight="600" text-anchor="start"></text>
+<line x1="24" y1="414" x2="1416" y2="414" stroke="#EAECF0" stroke-width="1"/>
+<rect x="24" y="416" width="6" height="32" rx="0" fill="#B42318" stroke="#B42318" stroke-width="1"/>
+<rect x="30" y="416" width="1386" height="32" rx="0" fill="#FEF3F2" stroke="#FEF3F2" stroke-width="1"/>
+<text x="40" y="438" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Feb 2027</text>
+<text x="240" y="438" font-size="13" fill="#111111" font-weight="400" text-anchor="start">200.41</text>
+<text x="380" y="438" font-size="13" fill="#111111" font-weight="400" text-anchor="start">198.16</text>
+<text x="520" y="438" font-size="13" fill="#111111" font-weight="400" text-anchor="start">492.47</text>
+<text x="680" y="438" font-size="13" fill="#111111" font-weight="400" text-anchor="start">494.72</text>
+<text x="840" y="438" font-size="13" fill="#111111" font-weight="400" text-anchor="start">33,526.68</text>
+<text x="1000" y="438" font-size="13" fill="#111111" font-weight="400" text-anchor="start">33,524.43</text>
+<text x="1100" y="438" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">Interest +2.25 · balance +2.25</text>
+<line x1="24" y1="450" x2="1416" y2="450" stroke="#EAECF0" stroke-width="1"/>
+<rect x="24" y="452" width="6" height="32" rx="0" fill="#B42318" stroke="#B42318" stroke-width="1"/>
+<rect x="30" y="452" width="1386" height="32" rx="0" fill="#FEF3F2" stroke="#FEF3F2" stroke-width="1"/>
+<text x="40" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Mar 2027</text>
+<text x="240" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">195.29</text>
+<text x="380" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">195.28</text>
+<text x="520" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">497.59</text>
+<text x="680" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">497.60</text>
+<text x="840" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">33,029.09</text>
+<text x="1000" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">33,026.83</text>
+<text x="1100" y="474" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">Balance +2.26</text>
+<line x1="24" y1="486" x2="1416" y2="486" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="510" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Apr 2027</text>
+<text x="240" y="510" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="380" y="510" font-size="13" fill="#111111" font-weight="400" text-anchor="start">192.38</text>
+<text x="520" y="510" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="680" y="510" font-size="13" fill="#111111" font-weight="400" text-anchor="start">500.50</text>
+<text x="840" y="510" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1000" y="510" font-size="13" fill="#111111" font-weight="400" text-anchor="start">32,526.33</text>
+<text x="1100" y="510" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Not on the statement</text>
+<line x1="24" y1="522" x2="1416" y2="522" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="1400" cy="430" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="434" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="24" y="580" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tolerance 0.01 per figure; a row only the schedule has (or only the statement has) is listed, not flagged as wrong.</text>
+<text x="24" y="620" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Next steps</text>
+<rect x="24" y="636" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="114.0" y="657" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Record a rate change</text>
+<rect x="216" y="636" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="316.0" y="657" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Open payment 1 Feb 2027</text>
+<rect x="428" y="636" width="140" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="498.0" y="657" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Mark reviewed</text>
+<circle cx="584" cy="652" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="584" y="656" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="24" y="720" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Manual entry from a PDF statement: the same grid with empty rows to type the lender's figures; nothing posts from this screen.</text>
+<text x="24" y="742" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Each difference names the date and both numbers (§3.5); differences never change the books by themselves.</text>
+<circle cx="1400" cy="730" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="734" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+</svg>
