@@ -1716,6 +1716,7 @@ Rules fixed here (binding for J-02-T02 … T13):
 | 3 | Per-row reject | The reason is required and shown to the person |
 | 4 | Own time | Listed, never approvable by its author |
 | 5 | Recorded once | Repeated approvals change nothing; unapprove before editing |
+
 ## I-01 · Asset register (I-01-T01)
 
 Phase 2, deliverable I-01 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, I-01
