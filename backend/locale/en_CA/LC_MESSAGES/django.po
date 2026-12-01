@@ -8,9 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 07:49-0500\n"
-"POT-Creation-Date: 2026-12-01 07:23-0500\n"
-"POT-Creation-Date: 2026-12-01 08:26-0500\n"
+"POT-Creation-Date: 2026-12-01 10:14-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1321,6 +1319,24 @@ msgid "Loan archived"
 msgstr ""
 
 msgid "Loan brought back"
+msgstr ""
+
+msgid "Loan payment posted"
+msgstr ""
+
+msgid "Loan payment held"
+msgstr ""
+
+msgid "Loan payment overdue"
+msgstr ""
+
+msgid "Loan interest accrued"
+msgstr ""
+
+msgid "Bank line confirmed as a loan payment"
+msgstr ""
+
+msgid "Line of credit statement interest posted"
 msgstr ""
 
 #, python-format
@@ -6222,6 +6238,15 @@ msgstr ""
 msgid "Payment %(n)s of %(count)s — %(loan)s"
 msgstr ""
 
+msgid "Enter a date as YYYY-MM-DD."
+msgstr ""
+
+msgid "Name one bank line: a statement line or a bank transaction."
+msgstr ""
+
+msgid "Upload a file or type the statement's rows in."
+msgstr ""
+
 msgid "Lines of credit"
 msgstr ""
 
@@ -6285,9 +6310,6 @@ msgstr ""
 
 #, python-format
 msgid "%(loan)s: %(account)s shows %(ledger)s owed in the general ledger but the schedule shows %(schedule)s after the payments posted (difference %(difference)s). Look for a payment posted by hand to the loan account or a loan journal reversed without recalculating; post the payment from the loan's Postings tab or record the change on the schedule."
-msgstr ""
-
-msgid "Enter a date as YYYY-MM-DD."
 msgstr ""
 
 msgid "Enter the new annual rate."
@@ -6562,6 +6584,12 @@ msgid "Name the fee (for example Documentation fee)."
 msgstr ""
 
 msgid "Enter the fee's amount, above zero."
+msgstr ""
+
+msgid "Loan payments"
+msgstr ""
+
+msgid "Loan payments due this week and overdue."
 msgstr ""
 
 msgid "No founding slot with this number."
@@ -7379,6 +7407,28 @@ msgstr ""
 msgid "A line isn't on this credit note."
 msgstr ""
 
+msgid "Choose a bill line."
+msgstr ""
+
+msgid "Choose moving average or FIFO."
+msgstr ""
+
+#, python-format
+msgid "Costing changes take effect on the first day of a fiscal year: choose %(next)s (or another fiscal-year start) instead of %(date)s."
+msgstr ""
+
+#, python-format
+msgid "Stock movements are already dated %(latest)s, on or after %(date)s: they were costed with the current method. Choose a fiscal-year start after %(latest)s."
+msgstr ""
+
+#, python-format
+msgid "%(date)s is in a locked period: choose a later fiscal-year start."
+msgstr ""
+
+#, python-format
+msgid "This is already the costing in force on %(date)s: nothing to change."
+msgstr ""
+
 #, python-format
 msgid "%(document)s is already %(status)s."
 msgstr ""
@@ -7475,6 +7525,67 @@ msgstr ""
 
 #, python-format
 msgid "Bill %(number)s voided"
+msgstr ""
+
+msgid "Nothing to spread the cost over: the receipts' basis adds up to zero."
+msgstr ""
+
+msgid "Approve the bill first: only a posted bill's line can be allocated to receipts."
+msgstr ""
+
+msgid "This line is stock itself: allocate a freight, duty or other cost line instead."
+msgstr ""
+
+msgid "Give the line an account before allocating it."
+msgstr ""
+
+msgid "This line is already allocated to receipts: reverse that allocation first."
+msgstr ""
+
+msgid "Choose at least one receipt to allocate the cost to."
+msgstr ""
+
+msgid "A chosen receipt doesn't exist in this organisation."
+msgstr ""
+
+#, python-format
+msgid "Only live stock receipts take a landed cost (%(item)s on %(date)s isn't one)."
+msgstr ""
+
+msgid "Choose by value, by quantity or by weight."
+msgstr ""
+
+msgid "Only a line with an amount above zero can be allocated."
+msgstr ""
+
+#, python-format
+msgid "Date the allocation on or after the last receipt (%(date)s)."
+msgstr ""
+
+#, python-format
+msgid "Enter the weight of %(item)s received on %(date)s."
+msgstr ""
+
+#, python-format
+msgid "Landed cost from bill %(number)s — %(line)s"
+msgstr ""
+
+msgid "This landed cost was already reversed."
+msgstr ""
+
+msgid "its cost under the costing method differs from the recorded cost"
+msgstr ""
+
+#, python-format
+msgid "back-order of %(qty)s filled by the receipt of %(date)s at %(cost)s instead of %(was)s"
+msgstr ""
+
+#, python-format
+msgid "Cost correction of %(item)s (%(date)s): %(cause)s"
+msgstr ""
+
+#, python-format
+msgid "Cost correction of a stock movement dated %(date)s"
 msgstr ""
 
 msgid "This organisation has no default location. Make one of its locations the default."
@@ -7600,6 +7711,27 @@ msgstr ""
 msgid "Assembly finished receipt"
 msgstr ""
 
+msgid "Cost revaluation"
+msgstr ""
+
+msgid "Document cost"
+msgstr ""
+
+msgid "Costing method"
+msgstr ""
+
+msgid "Reversed movement's cost"
+msgstr ""
+
+msgid "Transferred cost"
+msgstr ""
+
+msgid "Cost correction"
+msgstr ""
+
+msgid "Landed cost"
+msgstr ""
+
 msgid "quantity (base unit)"
 msgstr ""
 
@@ -7622,6 +7754,12 @@ msgid "reverses"
 msgstr ""
 
 msgid "batch"
+msgstr ""
+
+msgid "cost basis"
+msgstr ""
+
+msgid "adjusts"
 msgstr ""
 
 msgid "stock movement"
@@ -7744,6 +7882,119 @@ msgstr ""
 msgid "credit note returns"
 msgstr ""
 
+msgid "Moving average"
+msgstr ""
+
+msgid "FIFO (first in, first out)"
+msgstr ""
+
+msgid "costing method"
+msgstr ""
+
+msgid "cost each location separately"
+msgstr ""
+
+msgid "costing setting"
+msgstr ""
+
+msgid "costing settings"
+msgstr ""
+
+#, python-format
+msgid "Costing from %(date)s"
+msgstr ""
+
+msgid "setting in force from"
+msgstr ""
+
+msgid "average cost"
+msgstr ""
+
+msgid "last known cost"
+msgstr ""
+
+msgid "back-ordered issues"
+msgstr ""
+
+msgid "item cost"
+msgstr ""
+
+msgid "item costs"
+msgstr ""
+
+msgid "receipt"
+msgstr ""
+
+msgid "sequence"
+msgstr ""
+
+msgid "quantity received"
+msgstr ""
+
+msgid "quantity remaining"
+msgstr ""
+
+msgid "value remaining"
+msgstr ""
+
+msgid "cost layer"
+msgstr ""
+
+msgid "cost layers"
+msgstr ""
+
+msgid "By value"
+msgstr ""
+
+msgid "By quantity"
+msgstr ""
+
+msgid "By weight"
+msgstr ""
+
+msgid "Applied"
+msgstr ""
+
+msgid "basis"
+msgstr ""
+
+msgid "landed cost allocation"
+msgstr ""
+
+msgid "landed cost allocations"
+msgstr ""
+
+#, python-format
+msgid "Landed cost %(amount)s"
+msgstr ""
+
+msgid "allocation"
+msgstr ""
+
+msgid "weight"
+msgstr ""
+
+msgid "basis value"
+msgstr ""
+
+msgid "to inventory"
+msgstr ""
+
+msgid "to cost of goods sold"
+msgstr ""
+
+msgid "revaluation"
+msgstr ""
+
+msgid "landed cost share"
+msgstr ""
+
+msgid "landed cost shares"
+msgstr ""
+
+msgid "A cost revaluation changes value only: its quantity is zero."
+msgstr ""
+
 #, python-format
 msgid "Use at most %(places)s decimals for a stock quantity."
 msgstr ""
@@ -7773,6 +8024,14 @@ msgid "Add and edit locations, and draft stock adjustments and transfers"
 msgstr ""
 
 msgid "Post and reverse stock adjustments and transfers (they post journals)"
+msgstr ""
+
+#, python-format
+msgid "back-dated change of %(date)s"
+msgstr ""
+
+#, python-format
+msgid "back-dated change of %(date)s — %(locked)s is locked"
 msgstr ""
 
 msgid "Inventory GL differs from the stock valuation"
@@ -7844,6 +8103,14 @@ msgstr ""
 
 #, python-format
 msgid "Credit note %(number)s"
+msgstr ""
+
+#, python-format
+msgid "Cost correction — %(source)s"
+msgstr ""
+
+#, python-format
+msgid "Landed cost — bill %(number)s"
 msgstr ""
 
 #, python-format
@@ -11672,12 +11939,6 @@ msgstr ""
 msgid "goods receipts"
 msgstr ""
 
-msgid "receipt"
-msgstr ""
-
-msgid "quantity received"
-msgstr ""
-
 msgid "goods receipt line"
 msgstr ""
 
@@ -11754,9 +12015,6 @@ msgid "approval routing rules"
 msgstr ""
 
 msgid "Partially applied"
-msgstr ""
-
-msgid "Applied"
 msgstr ""
 
 msgid "supplier's credit note number"
@@ -14711,9 +14969,6 @@ msgstr ""
 msgid "tax point"
 msgstr ""
 
-msgid "basis"
-msgstr ""
-
 msgid "recoverable"
 msgstr ""
 
@@ -15688,261 +15943,4 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
-msgstr ""
-
-msgid "Loan payment posted"
-msgstr ""
-
-msgid "Loan payment held"
-msgstr ""
-
-msgid "Loan payment overdue"
-msgstr ""
-
-msgid "Loan interest accrued"
-msgstr ""
-
-msgid "Bank line confirmed as a loan payment"
-msgstr ""
-
-msgid "Line of credit statement interest posted"
-msgstr ""
-
-msgid "Name one bank line: a statement line or a bank transaction."
-msgstr ""
-
-msgid "Upload a file or type the statement's rows in."
-msgstr ""
-
-msgid "Loan payments"
-msgstr ""
-
-msgid "Loan payments due this week and overdue."
-msgstr ""
-
-msgid "Choose a bill line."
-msgstr ""
-
-msgid "Choose moving average or FIFO."
-msgstr ""
-
-#, python-format
-msgid "Costing changes take effect on the first day of a fiscal year: choose %(next)s (or another fiscal-year start) instead of %(date)s."
-msgstr ""
-
-#, python-format
-msgid "Stock movements are already dated %(latest)s, on or after %(date)s: they were costed with the current method. Choose a fiscal-year start after %(latest)s."
-msgstr ""
-
-#, python-format
-msgid "%(date)s is in a locked period: choose a later fiscal-year start."
-msgstr ""
-
-#, python-format
-msgid "This is already the costing in force on %(date)s: nothing to change."
-msgstr ""
-
-msgid "Nothing to spread the cost over: the receipts' basis adds up to zero."
-msgstr ""
-
-msgid "Approve the bill first: only a posted bill's line can be allocated to receipts."
-msgstr ""
-
-msgid "This line is stock itself: allocate a freight, duty or other cost line instead."
-msgstr ""
-
-msgid "Give the line an account before allocating it."
-msgstr ""
-
-msgid "This line is already allocated to receipts: reverse that allocation first."
-msgstr ""
-
-msgid "Choose at least one receipt to allocate the cost to."
-msgstr ""
-
-msgid "A chosen receipt doesn't exist in this organisation."
-msgstr ""
-
-#, python-format
-msgid "Only live stock receipts take a landed cost (%(item)s on %(date)s isn't one)."
-msgstr ""
-
-msgid "Choose by value, by quantity or by weight."
-msgstr ""
-
-msgid "Only a line with an amount above zero can be allocated."
-msgstr ""
-
-#, python-format
-msgid "Date the allocation on or after the last receipt (%(date)s)."
-msgstr ""
-
-#, python-format
-msgid "Enter the weight of %(item)s received on %(date)s."
-msgstr ""
-
-#, python-format
-msgid "Landed cost from bill %(number)s — %(line)s"
-msgstr ""
-
-msgid "This landed cost was already reversed."
-msgstr ""
-
-msgid "its cost under the costing method differs from the recorded cost"
-msgstr ""
-
-#, python-format
-msgid "back-order of %(qty)s filled by the receipt of %(date)s at %(cost)s instead of %(was)s"
-msgstr ""
-
-#, python-format
-msgid "Cost correction of %(item)s (%(date)s): %(cause)s"
-msgstr ""
-
-#, python-format
-msgid "Cost correction of a stock movement dated %(date)s"
-msgstr ""
-
-msgid "Cost revaluation"
-msgstr ""
-
-msgid "Document cost"
-msgstr ""
-
-msgid "Costing method"
-msgstr ""
-
-msgid "Reversed movement's cost"
-msgstr ""
-
-msgid "Transferred cost"
-msgstr ""
-
-msgid "Cost correction"
-msgstr ""
-
-msgid "Landed cost"
-msgstr ""
-
-msgid "cost basis"
-msgstr ""
-
-msgid "adjusts"
-msgstr ""
-
-msgid "Moving average"
-msgstr ""
-
-msgid "FIFO (first in, first out)"
-msgstr ""
-
-msgid "costing method"
-msgstr ""
-
-msgid "cost each location separately"
-msgstr ""
-
-msgid "costing setting"
-msgstr ""
-
-msgid "costing settings"
-msgstr ""
-
-#, python-format
-msgid "Costing from %(date)s"
-msgstr ""
-
-msgid "setting in force from"
-msgstr ""
-
-msgid "average cost"
-msgstr ""
-
-msgid "last known cost"
-msgstr ""
-
-msgid "back-ordered issues"
-msgstr ""
-
-msgid "item cost"
-msgstr ""
-
-msgid "item costs"
-msgstr ""
-
-msgid "sequence"
-msgstr ""
-
-msgid "quantity remaining"
-msgstr ""
-
-msgid "value remaining"
-msgstr ""
-
-msgid "cost layer"
-msgstr ""
-
-msgid "cost layers"
-msgstr ""
-
-msgid "By value"
-msgstr ""
-
-msgid "By quantity"
-msgstr ""
-
-msgid "By weight"
-msgstr ""
-
-msgid "landed cost allocation"
-msgstr ""
-
-msgid "landed cost allocations"
-msgstr ""
-
-#, python-format
-msgid "Landed cost %(amount)s"
-msgstr ""
-
-msgid "allocation"
-msgstr ""
-
-msgid "weight"
-msgstr ""
-
-msgid "basis value"
-msgstr ""
-
-msgid "to inventory"
-msgstr ""
-
-msgid "to cost of goods sold"
-msgstr ""
-
-msgid "revaluation"
-msgstr ""
-
-msgid "landed cost share"
-msgstr ""
-
-msgid "landed cost shares"
-msgstr ""
-
-msgid "A cost revaluation changes value only: its quantity is zero."
-msgstr ""
-
-#, python-format
-msgid "back-dated change of %(date)s"
-msgstr ""
-
-#, python-format
-msgid "back-dated change of %(date)s — %(locked)s is locked"
-msgstr ""
-
-#, python-format
-msgid "Cost correction — %(source)s"
-msgstr ""
-
-#, python-format
-msgid "Landed cost — bill %(number)s"
 msgstr ""
