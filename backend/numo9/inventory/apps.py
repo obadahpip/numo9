@@ -69,6 +69,12 @@ class InventoryConfig(AppConfig):
         # The back-dated stock check reads the movement history (H-03-T06).
         set_as_of_provider(MovementLedgerProvider())
 
+        from .costing import set_costing_service
+        from .ledger_costing import LedgerCostingService
+
+        # Moving average / FIFO replace H-04's fixed-cost stub (H-05-T08).
+        set_costing_service(LedgerCostingService())
+
 
 def _seed_reasons(organisation: Any) -> None:
     from .reasons import ensure_reasons

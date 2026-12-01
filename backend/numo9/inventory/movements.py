@@ -12,9 +12,13 @@ In **one transaction** (the caller's, when there is one):
    decimals); the **lock dates** of ``module`` (and closed periods) for the date, even when
    nothing posts to the ledger (a transfer);
 2. **cost** — each line's unit cost: its own (a goods receipt at the PO price, a bill line, a
-   typed adjustment cost, a reversal at the reversed movement's cost), else the costing service
-   (``numo9.inventory.costing``: H-05; a fixed-cost stub until then); total = qty × unit cost to
-   the cent;
+   typed adjustment cost, a reversal at the reversed movement's cost), else the costing service.
+   Since H-05-T08 that is ``numo9.inventory.ledger_costing.LedgerCostingService``: a costing
+   session costs the lines one after the other through the moving average / FIFO machine of the
+   setting in force (item rows locked first), records the cost basis, and once the movements are
+   saved stores the cost state and posts the corrections (back-orders filled, reversals of
+   corrected movements) as quantity-0 revaluation movements with their journal. A costing
+   service without sessions (the H-04 stub, a test's) is asked for one quote per line;
 3. **stock** — ``StockLevelService.apply_many`` (row locks in item/location order, the negative
    and back-dated checks: ``InsufficientStock``);
 4. **journal** — per line with a value and a ``contra_account``: in (qty > 0) **Dr Inventory /
@@ -48,7 +52,14 @@ from numo9.tenancy.context import org_context
 
 from .accounts import inventory_account
 from .costing import costing_service, total_cost, unit_cost
-from .models import QTY_PLACES, InventoryError, Location, MovementType, StockMovement
+from .models import (
+    QTY_PLACES,
+    CostBasis,
+    InventoryError,
+    Location,
+    MovementType,
+    StockMovement,
+)
 from .stock import StockChange, StockLevelService, item_label
 
 ZERO = Decimal(0)
@@ -73,6 +84,10 @@ class MovementLine:
     contact: Any = None
     batch_ref: str | None = None
     serial_ref: str | None = None
+    #: H-05: a revaluation's value (quantity 0), the movement it belongs to and its cost basis.
+    total: Decimal | None = None
+    adjusts: StockMovement | None = None
+    cost_basis: str | None = None
 
 
 @dataclass
@@ -82,8 +97,15 @@ class Recorded:
     journal_entries: list[Any] = field(default_factory=list)
 
 
-def _quantity(value: Any) -> Decimal:
+def _quantity(value: Any, kind: str = "") -> Decimal:
     qty = Decimal(value)
+    if kind == MovementType.REVALUATION:
+        if qty != 0:
+            raise InventoryError(
+                _("A cost revaluation changes value only: its quantity is zero."),
+                code="inventory.movement.revaluation_qty",
+            )
+        return qty
     if qty != qty.quantize(_QUANTUM):
         raise InventoryError(
             _("Use at most %(places)s decimals for a stock quantity.") % {"places": QTY_PLACES},
@@ -108,6 +130,97 @@ def _cost(line: MovementLine, qty: Decimal, date: dt.date) -> Decimal:
     return unit_cost(service.issue_cost(line.item, line.location, abs(qty), date))
 
 
+def _given_total(line: MovementLine, qty: Decimal) -> Decimal | None:
+    """The cost a line brings (its document's, or the reversed movement's), else None."""
+    if line.unit_cost is not None:
+        return total_cost(qty, unit_cost(line.unit_cost))
+    if line.reversal_of is not None:
+        reversed_qty = Decimal(line.reversal_of.base_qty)
+        if reversed_qty == -qty:
+            return -Decimal(line.reversal_of.total_cost)
+        return total_cost(qty, unit_cost(line.reversal_of.unit_cost))
+    return None
+
+
+@dataclass
+class _Costs:
+    units: list[Decimal]
+    totals: list[Decimal]
+    bases: list[str]
+
+
+def _legacy_costs(
+    lines: Sequence[MovementLine], quantities: list[Decimal], date: dt.date
+) -> _Costs:
+    """A costing service without sessions (the H-04 stub, a test's): one quote per line; a
+    transfer-in without a cost takes its transfer-out's."""
+    costs = _Costs([], [], [])
+    outs: dict[tuple[int, str], tuple[Decimal, Decimal]] = {}
+    for line, qty in zip(lines, quantities, strict=True):
+        if line.type == MovementType.REVALUATION:
+            costs.units.append(ZERO)
+            costs.totals.append(Decimal(line.total or 0).quantize(Decimal("0.01")))
+            costs.bases.append(line.cost_basis or CostBasis.CORRECTION)
+            continue
+        key = (line.item.pk, str(line.source_line_id or ""))
+        if line.type == MovementType.TRANSFER_IN and line.unit_cost is None and key in outs:
+            unit, out_total = outs[key]
+            costs.units.append(unit)
+            costs.totals.append(-out_total)
+            costs.bases.append(CostBasis.TRANSFER)
+            continue
+        cost = _cost(line, qty, date)
+        total = total_cost(qty, cost)
+        if line.type == MovementType.TRANSFER_OUT:
+            outs[key] = (cost, total)
+        costs.units.append(cost)
+        costs.totals.append(total)
+        costs.bases.append(
+            CostBasis.REVERSAL
+            if line.reversal_of is not None
+            else CostBasis.DOCUMENT
+            if line.unit_cost is not None
+            else CostBasis.COSTING
+        )
+    return costs
+
+
+def _session_costs(
+    session: Any, lines: Sequence[MovementLine], quantities: list[Decimal], date: dt.date
+) -> _Costs:
+    costs = _Costs([], [], [])
+    for line, qty in zip(lines, quantities, strict=True):
+        if line.type == MovementType.REVALUATION:
+            given = Decimal(line.total or 0).quantize(Decimal("0.01"))
+            if line.cost_basis != CostBasis.CORRECTION:
+                session.cost(line, qty, date, given)
+            costs.units.append(ZERO)
+            costs.totals.append(given)
+            costs.bases.append(line.cost_basis or CostBasis.CORRECTION)
+            continue
+        costed = session.cost(line, qty, date, _given_total(line, qty))
+        costs.units.append(unit_cost(costed.unit_cost))
+        costs.totals.append(costed.total)
+        costs.bases.append(costed.basis)
+    return costs
+
+
+def _session(organisation: Any, costing: bool) -> Any:
+    service = costing_service()
+    if not costing or not hasattr(service, "session"):
+        return None
+    return service.session(organisation)
+
+
+def _lock_items(lines: Sequence[MovementLine]) -> None:
+    """Costing reads and writes an item's cost state: one costing of an item at a time (item
+    rows locked in id order, before the stock levels — the same order everywhere)."""
+    from numo9.items.models import Item
+
+    ids = sorted({int(line.item.pk) for line in lines})
+    list(Item._base_manager.select_for_update().filter(pk__in=ids).order_by("pk").values("pk"))
+
+
 def _journal_lines(
     lines: Sequence[MovementLine], quantities: list[Decimal], totals: list[Decimal]
 ) -> list[LineSpec]:
@@ -124,7 +237,7 @@ def _journal_lines(
         )
         debit, credit = (
             (inventory, line.contra_account)
-            if qty > 0
+            if qty > 0 or (qty == 0 and total > 0)
             else (
                 line.contra_account,
                 inventory,
@@ -150,7 +263,10 @@ class MovementService:
         module: str = LockModule.GL,
         user: Any = ACTING,
         journal_entry: Any = None,
+        costing: bool = True,
     ) -> Recorded:
+        """Record ``lines`` (module docstring); ``costing=False`` for a cost correction posted
+        by the costing itself (its state already counts it)."""
         if not lines:
             return Recorded()
         organisations = {line.item.organisation_id for line in lines} | {
@@ -166,12 +282,18 @@ class MovementService:
 
         with org_context(organisation), transaction.atomic():
             assert_can_post(organisation, date, person, module)
-            quantities = [_quantity(line.qty) for line in lines]
-            costs = [_cost(line, qty, date) for line, qty in zip(lines, quantities, strict=True)]
-            totals = [total_cost(q, c) for q, c in zip(quantities, costs, strict=True)]
+            quantities = [_quantity(line.qty, line.type) for line in lines]
+            session = _session(organisation, costing)
+            if session is not None:
+                _lock_items(lines)
+                priced = _session_costs(session, lines, quantities, date)
+            else:
+                priced = _legacy_costs(lines, quantities, date)
+            costs, totals = priced.units, priced.totals
             StockLevelService.apply_many(
                 StockChange(line.item, line.location, qty, date)
                 for line, qty in zip(lines, quantities, strict=True)
+                if qty != 0
             )
             entry = journal_entry
             if entry is None:
@@ -210,10 +332,16 @@ class MovementService:
                     serial_ref=line.serial_ref,
                     description=(line.description or "")[:300],
                     created_by=creator,
+                    cost_basis=basis,
+                    adjusts=line.adjusts,
                 )
-                for line, qty, cost, total in zip(lines, quantities, costs, totals, strict=True)
+                for line, qty, cost, total, basis in zip(
+                    lines, quantities, costs, totals, priced.bases, strict=True
+                )
             ]
             StockMovement._base_manager.bulk_create(rows)
+            if session is not None:
+                session.finish(rows, person, module)
             return Recorded(rows, entry, [entry] if entry is not None else [])
 
     @staticmethod
@@ -263,8 +391,27 @@ class MovementService:
                         code="inventory.movement.reversed",
                     )
             assert_can_post(organisation, date, person, module)
+            session = _session(organisation, True)
+            if session is not None:
+                _lock_items([MovementLine(m.item, m.location, ZERO, m.type) for m in locked])
+                for m in locked:
+                    session.cost(
+                        MovementLine(
+                            m.item,
+                            m.location,
+                            -Decimal(m.base_qty),
+                            m.type,
+                            reversal_of=m,
+                            source_line_id=m.source_line_id,
+                        ),
+                        -Decimal(m.base_qty),
+                        date,
+                        -Decimal(m.total_cost),
+                    )
             StockLevelService.apply_many(
-                StockChange(m.item, m.location, -Decimal(m.base_qty), date) for m in locked
+                StockChange(m.item, m.location, -Decimal(m.base_qty), date)
+                for m in locked
+                if Decimal(m.base_qty) != 0
             )
             reversals: dict[int, Any] = {}
             for entry_id in sorted({m.journal_entry_id for m in locked if m.journal_entry_id}):
@@ -302,9 +449,12 @@ class MovementService:
                     serial_ref=m.serial_ref,
                     description=reason[:300],
                     created_by=creator,
+                    cost_basis=CostBasis.REVERSAL,
                 )
                 for m in locked
             ]
             StockMovement._base_manager.bulk_create(rows)
+            if session is not None:
+                session.finish(rows, person, module)
             entries = list(reversals.values())
             return Recorded(rows, entries[0] if entries else None, entries)

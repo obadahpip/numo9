@@ -583,6 +583,21 @@ class MovementType(models.TextChoices):
     TRANSFER_IN = "transfer_in", _("Transfer in")
     ASSEMBLY_ISSUE = "assembly_issue", _("Assembly component issue")
     ASSEMBLY_RECEIPT = "assembly_receipt", _("Assembly finished receipt")
+    #: Value without quantity (H-05, ADR-0011 §3): a cost correction of an earlier movement
+    #: (back-order filled, back-dated recalculation) or landed cost on stock on hand.
+    REVALUATION = "revaluation", _("Cost revaluation")
+
+
+class CostBasis(models.TextChoices):
+    """Where a movement's cost came from (H-05, ADR-0011 §3) — what a recalculation may
+    re-cost (``costing``, ``transfer``) and what it keeps (the rest)."""
+
+    DOCUMENT = "document", _("Document cost")
+    COSTING = "costing", _("Costing method")
+    REVERSAL = "reversal", _("Reversed movement's cost")
+    TRANSFER = "transfer", _("Transferred cost")
+    CORRECTION = "correction", _("Cost correction")
+    LANDED_COST = "landed_cost", _("Landed cost")
 
 
 class StockMovement(OrgOwnedModel):
@@ -648,6 +663,23 @@ class StockMovement(OrgOwnedModel):
         _("serial number"), max_length=64, null=True, blank=True
     )
     description = models.CharField(_("description"), max_length=300, blank=True)
+    #: H-05: where the cost came from, and for a revaluation the movement it belongs to (the
+    #: corrected movement, or the receipt a landed cost is added to).
+    cost_basis = models.CharField(
+        _("cost basis"),
+        max_length=12,
+        choices=CostBasis.choices,
+        default=CostBasis.DOCUMENT,
+        db_default=CostBasis.DOCUMENT,
+    )
+    adjusts = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="cost_adjustments",
+        verbose_name=_("adjusts"),
+    )
 
     class Meta:
         ordering = ("date", "id")
@@ -655,14 +687,24 @@ class StockMovement(OrgOwnedModel):
         verbose_name_plural = _("stock movements")
         constraints: ClassVar[list[models.BaseConstraint]] = [
             models.CheckConstraint(
-                condition=~models.Q(base_qty=0), name="inventory_movement_qty_not_zero"
+                condition=~models.Q(base_qty=0) | models.Q(type="revaluation"),
+                name="inventory_movement_qty_not_zero",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(type="revaluation") | models.Q(base_qty=0, unit_cost=0),
+                name="inventory_movement_revaluation_value_only",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(cost_basis__in=CostBasis.values),
+                name="inventory_movement_cost_basis_valid",
             ),
             models.CheckConstraint(
                 condition=models.Q(unit_cost__gte=0), name="inventory_movement_cost_not_negative"
             ),
             models.CheckConstraint(
                 condition=models.Q(base_qty__gt=0, total_cost__gte=0)
-                | models.Q(base_qty__lt=0, total_cost__lte=0),
+                | models.Q(base_qty__lt=0, total_cost__lte=0)
+                | models.Q(base_qty=0),
                 name="inventory_movement_total_sign",
             ),
             models.CheckConstraint(

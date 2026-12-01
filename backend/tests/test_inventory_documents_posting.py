@@ -108,7 +108,8 @@ def test_opening_then_damage_adjustments_post_against_their_reasons(books: dict[
     assert on_hand(books) == 38
     expense = books["reasons"]["damage"].account
     assert expense.code == "5040"
-    assert balance(expense, damage.journal_entry) == D("10.00")  # 2 × 5.00 (item cost)
+    # 2 × 6.00: the moving average of the 40 @ 6.00 on hand (H-05; the H-04 stub said 5.00).
+    assert balance(expense, damage.journal_entry) == D("12.00")
     with org_context(books["org"]):
         movement = StockMovement.objects.get(source_id=str(damage.public_id))
     assert (movement.type, movement.base_qty, movement.location_id) == (
