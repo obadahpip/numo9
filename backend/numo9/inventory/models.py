@@ -1175,3 +1175,76 @@ class CostingSettings(AuditedModel, OrgOwnedModel):
 
     def audit_label(self) -> str:
         return _("Costing from %(date)s") % {"date": self.effective_from.isoformat()}
+
+
+class ItemCost(OrgOwnedModel):
+    """The costing state of an item in a scope (H-05-T04, ADR-0011 §3): per item and location
+    under location costing, per item (``location`` empty) otherwise. A **cache** of the cost
+    machine after the item's latest movement, rebuilt from the movements whenever it is missing,
+    stale (another setting in force) or after a back-dated change — never typed.
+
+    - ``quantity`` / ``value`` — Σ base quantity and Σ effective cost of the scope's movements
+      under the setting in force (``value`` is the inventory value: the tie-out's valuation);
+    - ``avg_cost`` — value ÷ quantity (6 decimals) while quantity > 0, else the last known cost;
+    - ``last_cost`` — the cost a back-ordered issue is provisionally valued at;
+    - ``backorders`` — issues not yet covered by a receipt: ``[{"movement", "qty", "value"}]``,
+      oldest first (H-05-T10);
+    - ``method`` / ``regime_start`` — the setting the state was built under (stale when they
+      differ from the one in force).
+    """
+
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.CASCADE, related_name="+", verbose_name=_("item")
+    )
+    location = models.ForeignKey(
+        Location,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("location"),
+    )
+    method = models.CharField(
+        _("costing method"),
+        max_length=10,
+        choices=CostingMethod.choices,
+        default=CostingMethod.AVERAGE,
+    )
+    regime_start = models.DateField(_("setting in force from"), null=True, blank=True)
+    quantity = models.DecimalField(
+        _("quantity"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES, default=Decimal(0)
+    )
+    value = models.DecimalField(_("value"), max_digits=18, decimal_places=2, default=Decimal(0))
+    avg_cost = models.DecimalField(
+        _("average cost"), max_digits=COST_DIGITS, decimal_places=COST_PLACES, default=Decimal(0)
+    )
+    last_cost = models.DecimalField(
+        _("last known cost"),
+        max_digits=COST_DIGITS,
+        decimal_places=COST_PLACES,
+        default=Decimal(0),
+    )
+    backorders = models.JSONField(_("back-ordered issues"), default=list, blank=True)
+
+    class Meta:
+        verbose_name = _("item cost")
+        verbose_name_plural = _("item costs")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("item", "location"),
+                condition=models.Q(location__isnull=False),
+                name="inventory_itemcost_item_location",
+            ),
+            models.UniqueConstraint(
+                fields=("item",),
+                condition=models.Q(location__isnull=True),
+                name="inventory_itemcost_item_pooled",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(avg_cost__gte=0, last_cost__gte=0),
+                name="inventory_itemcost_costs_not_negative",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.item_id} @ {self.location_id or '*'}: {self.quantity} = {self.value}"
