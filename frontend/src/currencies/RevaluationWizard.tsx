@@ -70,7 +70,7 @@ const m = defineMessages({
   },
   stepPreview: {
     id: "currencies.revaluation.stepPreview",
-    defaultMessage: "2. Check the preview",
+    defaultMessage: "2. Review the preview",
     description: "Wizard step heading",
   },
   tableLabel: {

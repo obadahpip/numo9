@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1169   Remaining: 1618   Progress: 41.94%
+TOTAL ATOMIC TASKS: 2787   Completed: 1170   Remaining: 1617   Progress: 41.98%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1489,7 +1489,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ R-02-T10 — Revaluation wizard UI
 ✅ R-02-T11 — Reports: FX gain/loss, foreign AR/AP aging in document currency
 ✅ R-02-T12 — FX fixture suite
-❌ R-02-T13 — i18n + guide
+✅ R-02-T13 — i18n + guide
 
 [H-04]
 ✅ H-04-T01 — Wireframes: adjustment editor, transfer editor, movement list, drill links

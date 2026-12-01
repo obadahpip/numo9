@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:35-0500\n"
+"POT-Creation-Date: 2026-11-30 21:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1094,6 +1094,13 @@ msgid "Money in transit between accounts: by default you are warned and give a r
 msgstr ""
 
 msgid "Give each account type once."
+msgstr ""
+
+msgid "exchange clearing"
+msgstr ""
+
+#, python-format
+msgid "%(currency)s exchange clearing"
 msgstr ""
 
 msgid "That statement import doesn't exist."
@@ -4247,12 +4254,18 @@ msgstr ""
 msgid "%(code)s is turned on as a foreign currency: turn it off first."
 msgstr ""
 
-#, python-format
-msgid "Turn on %(code)s under Currencies before using it on a document."
+msgid "Currency conversion rounding"
+msgstr ""
+
+msgid "Realised exchange gain or loss"
 msgstr ""
 
 #, python-format
-msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
+msgid "A %(currency)s credit is refunded from a %(currency)s bank account."
+msgstr ""
+
+#, python-format
+msgid "Turn on %(code)s under Currencies before using it on a document."
 msgstr ""
 
 msgid "French name"
@@ -4316,6 +4329,24 @@ msgstr ""
 msgid "A rate converts between two different currencies."
 msgstr ""
 
+msgid "revaluation date"
+msgstr ""
+
+msgid "reversed on"
+msgstr ""
+
+msgid "rows"
+msgstr ""
+
+msgid "unrealised gain or loss"
+msgstr ""
+
+msgid "exchange revaluation"
+msgstr ""
+
+msgid "exchange revaluations"
+msgstr ""
+
 #, python-format
 msgid "Turn on %(code)s under Currencies before entering its rate."
 msgstr ""
@@ -4335,6 +4366,26 @@ msgstr ""
 
 #, python-format
 msgid "There's no exchange rate for %(from)s to %(to)s on %(date)s or the %(days)s days before. Enter the rate for that date."
+msgstr ""
+
+#, python-format
+msgid "Unrealised exchange: %(currency)s %(balance)s at %(rate)s"
+msgstr ""
+
+#, python-format
+msgid "Unrealised exchange gain or loss at %(date)s"
+msgstr ""
+
+#, python-format
+msgid "The exchange revaluation of %(date)s is already posted."
+msgstr ""
+
+#, python-format
+msgid "Nothing to revalue on %(date)s: no open foreign-currency balance changed."
+msgstr ""
+
+#, python-format
+msgid "Unrealised exchange revaluation at %(date)s"
 msgstr ""
 
 #, python-format
@@ -6604,9 +6655,6 @@ msgstr ""
 msgid "column headers"
 msgstr ""
 
-msgid "rows"
-msgstr ""
-
 msgid "[[row number, [cell, …]], …]"
 msgstr ""
 
@@ -8457,6 +8505,9 @@ msgstr ""
 msgid "book"
 msgstr ""
 
+msgid "foreign amount"
+msgstr ""
+
 msgid "journal line"
 msgstr ""
 
@@ -9235,6 +9286,30 @@ msgid "Debits %(debits)s ≠ credits %(credits)s in the %(book)s (difference %(d
 msgstr ""
 
 #, python-format
+msgid "Line %(line)d: a foreign amount needs its currency."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: “%(currency)s” isn't a currency code."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: %(currency)s is the base currency — the debit or credit is its amount; a foreign amount is for other currencies."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: the foreign amount must be an exact amount in cents."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: the foreign amount is on the other side from the line (a debit's is positive, a credit's negative)."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)d: the exchange rate must be above zero."
+msgstr ""
+
+#, python-format
 msgid "Line %(line)d: “%(category)s” isn't a tax adjustment category."
 msgstr ""
 
@@ -9752,6 +9827,12 @@ msgid "bills need the supplier's invoice number"
 msgstr ""
 
 msgid "A bill can be approved only with the supplier's invoice number, which must not be on another bill from the same supplier."
+msgstr ""
+
+msgid "always show the currency code on documents"
+msgstr ""
+
+msgid "Amounts on invoices, credit notes and quotes print with their currency code (“CAD 1,000.00”), not only those in another currency (“USD 1,000.00”)."
 msgstr ""
 
 msgid "cash for the cash flow statement"
@@ -10594,6 +10675,10 @@ msgid "A bill payment is more than zero."
 msgstr ""
 
 #, python-format
+msgid "%(bill)s is in %(currency)s: pay it from a %(currency)s account."
+msgstr ""
+
+#, python-format
 msgid "%(bill)s is another supplier's bill."
 msgstr ""
 
@@ -11260,6 +11345,15 @@ msgid "discount set by"
 msgstr ""
 
 msgid "reason for the discount override"
+msgstr ""
+
+msgid "amount in base currency"
+msgstr ""
+
+msgid "realised exchange gain or loss"
+msgstr ""
+
+msgid "amount in the bank account's currency"
 msgstr ""
 
 msgid "reason for voiding"
@@ -12048,6 +12142,22 @@ msgstr ""
 msgid "The control account differs from the open items by %(amount)s. Journals without a contact found: %(count)s."
 msgstr ""
 
+msgid "Gain (loss)"
+msgstr ""
+
+msgid "Realised gain (loss)"
+msgstr ""
+
+msgid "Unrealised gain (loss)"
+msgstr ""
+
+#, python-format
+msgid "Total %(what)s"
+msgstr ""
+
+msgid "Net exchange gain (loss)"
+msgstr ""
+
 #, python-format
 msgid "%(start)s to %(end)s"
 msgstr ""
@@ -12275,6 +12385,14 @@ msgstr ""
 msgid "%(invoice)s has %(owed)s open: %(amount)s is more than it is owed."
 msgstr ""
 
+#, python-format
+msgid "%(invoice)s is in %(currency)s: it is paid with %(currency)s money."
+msgstr ""
+
+#, python-format
+msgid "Exchange gain or loss on %(invoice)s"
+msgstr ""
+
 msgid "There's no invoice with this id in this organisation."
 msgstr ""
 
@@ -12467,6 +12585,9 @@ msgstr ""
 msgid "Add at least one email address to send the invoice to."
 msgstr ""
 
+msgid "Allocation removed: exchange gain or loss reversed"
+msgstr ""
+
 msgid "The due date is before the invoice date."
 msgstr ""
 
@@ -12587,6 +12708,9 @@ msgid "Draft credit note"
 msgstr ""
 
 msgid "credit note lines"
+msgstr ""
+
+msgid "exchange journal"
 msgstr ""
 
 msgid "applied by"
@@ -13158,6 +13282,13 @@ msgstr ""
 
 #, python-format
 msgid "Payment from %(contact)s"
+msgstr ""
+
+#, python-format
+msgid "%(bank)s holds %(held)s: a payment in %(currency)s goes into a %(currency)s account or one in the base currency."
+msgstr ""
+
+msgid "What the bank account received is more than zero."
 msgstr ""
 
 #, python-format

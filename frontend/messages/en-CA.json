@@ -2052,7 +2052,7 @@
       "statusPosted": "Reverses on {date}",
       "statusReversed": "Reversed on {date}",
       "stepDate": "1. Choose the date",
-      "stepPreview": "2. Check the preview",
+      "stepPreview": "2. Review the preview",
       "tableLabel": "Revaluation at {date}",
       "title": "Revalue foreign balances",
       "total": "Net unrealised gain or loss"
