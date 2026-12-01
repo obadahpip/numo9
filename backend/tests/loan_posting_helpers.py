@@ -66,3 +66,41 @@ def loan_entries(loan: Loan, kind: str = "loan_payment") -> list[JournalEntry]:
                 source_type="finance.loan", source_id=str(loan.public_id), type=kind
             ).order_by("date", "number")
         )
+
+
+def chequing(org: Organisation) -> Any:
+    """The template's 1010 Chequing as a reconciled bank account (F-01, F-05)."""
+    from numo9.banking.models import BankAccount
+    from numo9.banking.services import attach_bank_account
+    from tests.finance_helpers import account
+
+    with org_context(org):
+        found = BankAccount.objects.filter(gl_account__code="1010").first()
+        if found is not None:
+            return found
+    bank = attach_bank_account(account(org, "1010"), type="chequing", display_name="RBC Chequing")
+    with org_context(org):
+        bank.is_reconciled_tracking = True
+        bank.save()
+    return bank
+
+
+def import_lines(org: Organisation, bank: Any, rows: list[tuple[str, str, str]]) -> list[Any]:
+    """Import a generic CSV statement (date, description, amount) into ``bank`` through the F-02
+    commit service; the new statement lines, oldest first."""
+    from numo9.banking.models import StatementImport, StatementLine
+    from numo9.banking.statements.mappings import builtin, ensure_builtin_mappings
+    from numo9.banking.statements.service import commit_import
+    from numo9.banking.statements.source import FileStatementSource
+
+    body = "Date,Description,Amount\n" + "".join(
+        f"{d},{text},{amount}\n" for d, text, amount in rows
+    )
+    with org_context(org):
+        generic = builtin(ensure_builtin_mappings(org), "generic")
+        assert generic is not None
+        batch = StatementImport.objects.create(
+            organisation=org, bank_account=bank, file_name="rbc.csv"
+        )
+        commit_import(batch, FileStatementSource(body.encode(), "rbc.csv", generic.layout()))
+        return list(StatementLine.objects.filter(statement_import=batch).order_by("date", "pk"))
