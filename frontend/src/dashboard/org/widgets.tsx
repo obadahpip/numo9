@@ -18,6 +18,7 @@ import {
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { LoanPaymentsBody, type LoanPaymentsData } from "@/finance/postings/LoanPaymentsWidget";
 import type { useFormatMessage } from "@/i18n";
 
 import type { WidgetData } from "./api";
@@ -263,6 +264,14 @@ export function WidgetBody(props: BodyProps): ReactNode {
       return <Approvals {...props} />;
     case "deadlines":
       return <Deadlines {...props} />;
+    case "loan_payments": // FN-03-T17
+      return (
+        <LoanPaymentsBody
+          data={props.data as LoanPaymentsData}
+          locale={props.locale}
+          fm={props.fm}
+        />
+      );
     default:
       return null;
   }

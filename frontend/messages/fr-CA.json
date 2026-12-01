@@ -2835,6 +2835,15 @@
       "where": "Where does the {gap} go? Nothing posts until you choose.",
       "willPost": "It will post"
     },
+    "loanWidget": {
+      "dueList": "Due this week",
+      "dueWeek": "{count} due this week · {amount}",
+      "empty": "No loan payments due this week and none overdue.",
+      "item": "{loan} · payment {n} · {date} · {amount}",
+      "openLoans": "Open loans",
+      "overdue": "{count} overdue · {amount}",
+      "overdueList": "Overdue"
+    },
     "postings": {
       "accrual": "{on, select, true {Month-end interest accrual: on (organisation setting)} other {Month-end interest accrual: off (organisation setting)}}",
       "addRow": "Add a row",

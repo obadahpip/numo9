@@ -39,6 +39,11 @@ class FinanceConfig(AppConfig):
         # The loan register's history in the audit viewer: ``?scope=finance`` (FN-01-T16).
         register_scope("finance", FINANCE_AUDIT_TYPES)
 
+        # The dashboard tile "Loan payments" (FN-03-T17, K-05 widget library).
+        from .widget import register as register_widget
+
+        register_widget()
+
         # The exceptions-engine rule LOAN_SCHEDULE_MISMATCH (FN-03-T12, K-09 registry).
         from . import rules  # noqa: F401
         from .search import register as register_search
