@@ -235,6 +235,25 @@ the user guide [Loan schedules](../user-guide/loan-schedules.md) explains them t
 - **Browser preview** — the TypeScript port (`frontend/src/finance/schedule/engine.ts`) uses exact
   `bigint` ratios; `parity.json`, written by the Python engine, keeps both identical (FN-02-T13).
 
+### Implementation notes (FN-03)
+
+How FN-03 applies §6 (the user guide [Loan postings](../user-guide/loan-postings.md) is the
+posting map for accountants):
+
+- **Journal types** — `loan_disbursement`, `loan_payment`, `loan_accrual` in the C-03 catalogue
+  (`JournalType`); accruals are category *Adjusting*.
+- **Once per line** — a `LoanPosting` row per posting with an idempotency key (loan, version,
+  payment number) and one payment row per loan and payment number; every path (daily job, bank
+  match, post now) posts under a row lock on the loan.
+- **Accrual reversal** — the plan's "reversed on the first day of the next period" (C-03
+  `auto_reverse_on` = month end + 1 day) is used rather than "reversed on the payment date": the
+  automatic reversal job does it with no link to the payment, and a schedule recalculated after an
+  accrual needs no correction.
+- **Locks** — a payment dated in a locked or closed period is *held* with the lock's message and
+  posts on its own date once the date is open; it is never moved.
+- **Foreign-currency loans** still don't post automatically (their payments are refused with
+  `finance.posting.foreign_currency`): the revaluation of R-02 is the way for now.
+
 ## Pros and cons of the options
 
 ### Option 1 — stored conventions, effective periodic rate, versioned schedules

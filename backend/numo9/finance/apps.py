@@ -11,6 +11,9 @@ FINANCE_AUDIT_TYPES = (
     "finance.LoanEvent",
     "finance.LoanScheduleVersion",
     "finance.LoanScheduleEvent",
+    "finance.LoanPosting",
+    "finance.FinanceSettings",
+    "finance.LenderStatement",
 )
 
 
@@ -36,6 +39,13 @@ class FinanceConfig(AppConfig):
         # The loan register's history in the audit viewer: ``?scope=finance`` (FN-01-T16).
         register_scope("finance", FINANCE_AUDIT_TYPES)
 
+        # The dashboard tile "Loan payments" (FN-03-T17, K-05 widget library).
+        from .widget import register as register_widget
+
+        register_widget()
+
+        # The exceptions-engine rule LOAN_SCHEDULE_MISMATCH (FN-03-T12, K-09 registry).
+        from . import rules  # noqa: F401
         from .search import register as register_search
 
         # Loans in the global search: lender, reference, type (FN-01-T15).
@@ -49,6 +59,10 @@ class FinanceConfig(AppConfig):
         # ...and for the schedule endpoints (FN-02-T03, T14).
         SWEEP_FACTORIES["finance.LoanScheduleVersion"] = _sweep_schedule_version
         SWEEP_FACTORIES["finance.LoanScheduleLine"] = _sweep_schedule_line
+        # ...and for the posting endpoints (FN-03-T03, T13).
+        SWEEP_FACTORIES["finance.LoanPosting"] = _sweep_posting
+        SWEEP_FACTORIES["finance.LenderStatement"] = _sweep_lender_statement
+        SWEEP_FACTORIES["finance.FinanceSettings"] = _sweep_settings
 
 
 def _sweep_loan(organisation: Any) -> Any:
@@ -162,3 +176,50 @@ def _sweep_schedule_line(organisation: Any) -> Any:
     version = _sweep_schedule_version(organisation)
     with org_context(organisation):
         return version.lines.order_by("n").first()
+
+
+def _sweep_posting(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import LoanPosting, PostingKind, PostingStatus
+
+    loan = _sweep_loan(organisation)
+    with org_context(organisation):
+        row = LoanPosting(
+            organisation=organisation,
+            loan=loan,
+            kind=PostingKind.PAYMENT,
+            status=PostingStatus.OVERDUE,
+            idempotency_key=f"loan:{loan.public_id}:v1:n1",
+            n=1,
+            date=dt.date(2026, 12, 1),
+        )
+        row.save()
+        return row
+
+
+def _sweep_lender_statement(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import LenderStatement
+
+    loan = _sweep_loan(organisation)
+    with org_context(organisation):
+        row = LenderStatement(
+            organisation=organisation,
+            loan=loan,
+            source="manual",
+            statement_date=dt.date(2027, 1, 1),
+        )
+        row.save()
+        return row
+
+
+def _sweep_settings(organisation: Any) -> Any:
+    from .accruals import finance_settings
+
+    return finance_settings(organisation)

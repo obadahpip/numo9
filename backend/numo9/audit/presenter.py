@@ -98,6 +98,12 @@ ACTION_LABELS: dict[str, Promise] = {
     "finance.loan.status_changed": _("Loan status changed"),
     "finance.loan.archived": _("Loan archived"),
     "finance.loan.restored": _("Loan brought back"),
+    "finance.loan.payment_posted": _("Loan payment posted"),
+    "finance.loan.payment_held": _("Loan payment held"),
+    "finance.loan.payment_overdue": _("Loan payment overdue"),
+    "finance.loan.interest_accrued": _("Loan interest accrued"),
+    "finance.loan.bank_match_confirmed": _("Bank line confirmed as a loan payment"),
+    "finance.loan.statement_interest_posted": _("Line of credit statement interest posted"),
 }
 
 TYPE_LABELS: dict[str, Promise] = {

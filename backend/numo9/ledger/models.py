@@ -628,6 +628,11 @@ class JournalType(models.TextChoices):
     REVERSAL = "reversal", _("Reversal")
     BANK = "bank", _("Bank transaction")
     TRANSFER = "transfer", _("Transfer")
+    # Finance module (FN-03-T02): loan postings, each journal linked to its loan (source
+    # ``finance.loan``) and, for a payment, to the schedule line it posted.
+    LOAN_DISBURSEMENT = "loan_disbursement", _("Loan disbursement")
+    LOAN_PAYMENT = "loan_payment", _("Loan payment")
+    LOAN_ACCRUAL = "loan_accrual", _("Loan interest accrual")
 
 
 class JournalCategory(models.TextChoices):

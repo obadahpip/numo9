@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Bank line suggestion card: loan payment with split preview">
+<title>Numo9 wireframe — Bank line suggestion card: loan payment with split preview</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="820" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Banking</text>
+<rect x="820" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="1028" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1150" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1162" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Banking › RBC Chequing › Reconcile</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Reconcile — RBC Chequing</text>
+<rect x="24" y="150" width="520" height="720" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="178" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Statement lines (12 to match)</text>
+<rect x="32" y="192" width="504" height="44" rx="6" fill="#FFF8D6" stroke="#111111" stroke-width="2"/>
+<text x="44" y="214" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2 Jan 2028</text>
+<text x="150" y="214" font-size="13" fill="#111111" font-weight="600" text-anchor="start">RBC LOAN PMT 0418</text>
+<text x="524" y="214" font-size="13" fill="#111111" font-weight="600" text-anchor="end">−692.88</text>
+<line x1="32" y1="236" x2="536" y2="236" stroke="#EAECF0" stroke-width="1"/>
+<text x="44" y="262" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2 Jan 2028</text>
+<text x="150" y="262" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HYDRO ONE</text>
+<text x="524" y="262" font-size="13" fill="#111111" font-weight="600" text-anchor="end">−214.10</text>
+<line x1="32" y1="284" x2="536" y2="284" stroke="#EAECF0" stroke-width="1"/>
+<text x="44" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3 Jan 2028</text>
+<text x="150" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">E-TRANSFER DEPOSIT</text>
+<text x="524" y="310" font-size="13" fill="#111111" font-weight="600" text-anchor="end">2,260.00</text>
+<line x1="32" y1="332" x2="536" y2="332" stroke="#EAECF0" stroke-width="1"/>
+<text x="44" y="358" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Feb 2028</text>
+<text x="150" y="358" font-size="13" fill="#111111" font-weight="400" text-anchor="start">RBC LOAN PMT 0418</text>
+<text x="524" y="358" font-size="13" fill="#111111" font-weight="600" text-anchor="end">−742.88</text>
+<line x1="32" y1="380" x2="536" y2="380" stroke="#EAECF0" stroke-width="1"/>
+<text x="576" y="178" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Match</text>
+<rect x="576" y="186" width="48" height="3" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="660" y="178" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Create</text>
+<text x="756" y="178" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Find &amp; match</text>
+<rect x="576" y="206" width="840" height="380" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<circle cx="1428" cy="220" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="224" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="600" y="240" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Looks like a payment on Vehicle loan — RBC Royal Bank (#14 of 60)</text>
+<text x="600" y="266" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Due 1 Jan 2028 · 692.88 · the line is 1 day after the due date</text>
+<rect x="600" y="282" width="112" height="20" rx="10" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="656.0" y="296" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Amount equal</text>
+<rect x="720" y="282" width="168" height="20" rx="10" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="804.0" y="296" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">1 day from due date</text>
+<rect x="896" y="282" width="176" height="20" rx="10" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="984.0" y="296" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Payee RBC Royal Bank</text>
+<rect x="1080" y="282" width="128" height="20" rx="10" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="1144.0" y="296" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Reference 0418</text>
+<circle cx="1428" cy="292" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="296" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="600" y="336" font-size="13" fill="#5B6472" font-weight="600" text-anchor="start">It will post</text>
+<line x1="600" y1="346" x2="1392" y2="346" stroke="#D0D5DD" stroke-width="1"/>
+<text x="600" y="368" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Account</text>
+<text x="1180" y="368" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Debit</text>
+<text x="1300" y="368" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Credit</text>
+<text x="600" y="396" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2701 Vehicle loan — RBC (principal)</text>
+<text x="1180" y="396" font-size="13" fill="#111111" font-weight="400" text-anchor="end">527.36</text>
+<text x="1300" y="396" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<line x1="600" y1="406" x2="1392" y2="406" stroke="#EAECF0" stroke-width="1"/>
+<text x="600" y="426" font-size="13" fill="#111111" font-weight="400" text-anchor="start">8710 Interest and bank charges (interest)</text>
+<text x="1180" y="426" font-size="13" fill="#111111" font-weight="400" text-anchor="end">165.52</text>
+<text x="1300" y="426" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<line x1="600" y1="436" x2="1392" y2="436" stroke="#EAECF0" stroke-width="1"/>
+<text x="600" y="456" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1010 RBC Chequing (payment)</text>
+<text x="1180" y="456" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1300" y="456" font-size="13" fill="#111111" font-weight="400" text-anchor="end">692.88</text>
+<line x1="600" y1="466" x2="1392" y2="466" stroke="#EAECF0" stroke-width="1"/>
+<text x="600" y="492" font-size="12" fill="#067647" font-weight="600" text-anchor="start">Balance after: 27,888.58 = schedule closing after #14 ✓</text>
+<circle cx="1428" cy="410" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="414" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="600" y="530" width="190" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="695.0" y="551" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Confirm loan payment</text>
+<rect x="806" y="530" width="170" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="891.0" y="551" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Not a loan payment</text>
+<text x="992" y="551" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Enter confirms · the line is matched to the new journal</text>
+<circle cx="1428" cy="546" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="550" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="576" y="606" width="840" height="264" rx="8" fill="#FFFFFF" stroke="#B54708" stroke-width="1.5"/>
+<text x="600" y="636" font-size="14" fill="#B54708" font-weight="700" text-anchor="start">1 Feb 2028 · −742.88 — 50.00 more than payment #15 (692.88)</text>
+<text x="600" y="660" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Where does the 50.00 go? Nothing posts until you choose.</text>
+<circle cx="610" cy="688" r="7" fill="#111111" stroke="#111111" stroke-width="1.5"/>
+<text x="626" y="692" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Extra principal — creates schedule version 2 (extra payment) and the payoff moves earlier</text>
+<circle cx="610" cy="718" r="7" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="626" y="722" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Loan fee — Dr 8710 Interest and bank charges</text>
+<circle cx="610" cy="748" r="7" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="626" y="752" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Variance — Dr an account you choose</text>
+<text x="600" y="790" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Split: 2701 580.43 (530.43 + 50.00 extra) · 8710 162.45 · Cr 1010 742.88</text>
+<rect x="600" y="806" width="230" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="715.0" y="827" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Confirm with extra principal</text>
+<circle cx="1428" cy="640" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="644" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+</svg>

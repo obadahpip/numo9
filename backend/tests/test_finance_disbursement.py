@@ -1,10 +1,10 @@
 """FN-01-T07 — disbursement service: Dr bank (or clearing) / Cr loan liability through
 ``post_journal()``, or a link to an existing posted entry; never posted twice.
 
-Acceptance: disbursing posts one balanced journal (type bank, source finance.loan) and a second
-attempt is refused naming it; linking an existing entry posts nothing new; the duplicate
-detector stops a disbursement already in the books unless confirmed; lent loans mirror; refusals
-for missing accounts, closed loans and foreign currency.
+Acceptance: disbursing posts one balanced journal (type loan_disbursement — FN-03-T02 — source
+finance.loan) and a second attempt is refused naming it; linking an existing entry posts nothing
+new; the duplicate detector stops a disbursement already in the books unless confirmed; lent loans
+mirror; refusals for missing accounts, closed loans and foreign currency.
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ def test_disbursement_posts_once(org: Organisation) -> None:
             .values_list("account__code", "debit", "credit")
         )
         assert (entry.type, entry.source_type, entry.source_id, entry.date) == (
-            "bank",
+            "loan_disbursement",
             "finance.loan",
             str(loan.public_id),
             dt.date(2026, 11, 15),

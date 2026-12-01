@@ -168,6 +168,16 @@ CLOSED_STATUSES: frozenset[str] = frozenset(
 )
 
 
+class PostingMode(models.TextChoices):
+    """How a loan's scheduled payments post (FN-03-T05): by the daily job on the payment date,
+    when the bank line is matched (the default: the bank decides the date and the amount), or only
+    when someone confirms ("Post now")."""
+
+    AUTO = "auto", _("Automatically on the payment date")
+    BANK_MATCH = "bank_match", _("When the bank line is matched")
+    MANUAL = "manual", _("Only when someone confirms")
+
+
 class OpeningSource(models.TextChoices):
     """How an existing loan's opening balance entered the books (FN-01-T08)."""
 
@@ -354,6 +364,28 @@ class Loan(AuditedModel, OrgOwnedModel):
         related_name="+",
         verbose_name=_("opening entry"),
     )
+    #: Automatic posting (FN-03-T05): how its scheduled payments post (``PostingMode``) — a
+    #: setting, not a term: it may change while the loan is active.
+    posting_mode = models.CharField(
+        _("payments post"),
+        max_length=12,
+        choices=PostingMode.choices,
+        default=PostingMode.BANK_MATCH,
+        db_default=PostingMode.BANK_MATCH,
+    )
+    #: Missed payments (FN-03-T09): a scheduled payment not posted ``overdue_grace_days`` days
+    #: after its date is overdue (the accountants are told once); ``late_fee_amount`` — the
+    #: lender's late fee, added as a fee line when an overdue payment posts (empty = none).
+    overdue_grace_days = models.PositiveSmallIntegerField(
+        _("overdue after (days)"), default=5, db_default=5
+    )
+    late_fee_amount = models.DecimalField(
+        _("late fee"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        null=True,
+        blank=True,
+    )
 
     class Meta:
         ordering = ("-created_at", "pk")
@@ -410,6 +442,14 @@ class Loan(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(opening_source__in=["", *OpeningSource.values]),
                 name="finance_loan_opening_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(posting_mode__in=PostingMode.values),
+                name="finance_loan_posting_mode_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(late_fee_amount__isnull=True) | models.Q(late_fee_amount__gte=0),
+                name="finance_loan_late_fee_not_negative",
             ),
             models.CheckConstraint(
                 condition=models.Q(opening_balance__isnull=True) | models.Q(opening_balance__gt=0),
@@ -964,3 +1004,308 @@ class LoanScheduleEvent(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.get_kind_display()} · {self.date.isoformat()} (from payment {self.from_n})"
+
+
+# ---- automatic loan posting (FN-03) ---------------------------------------------------------
+
+
+class PostingKind(models.TextChoices):
+    PAYMENT = "payment", _("Payment")
+    ACCRUAL = "accrual", _("Interest accrual")
+    STATEMENT_INTEREST = "statement_interest", _("Statement interest")
+
+
+class PostingStatus(models.TextChoices):
+    """``posted`` — the journal is in the books; ``held`` — it couldn't post on its date (a lock
+    date or a closed period, FN-03-T04) and waits, never moved to another date; ``overdue`` — a
+    payment not posted N days after its date (FN-03-T09)."""
+
+    POSTED = "posted", _("Posted")
+    HELD = "held", _("Held")
+    OVERDUE = "overdue", _("Overdue")
+
+
+class PostingSource(models.TextChoices):
+    SCHEDULER = "scheduler", _("Daily job")
+    MANUAL = "manual", _("Posted by a person")
+    BANK_MATCH = "bank_match", _("Bank match")
+    STATEMENT = "statement", _("Lender statement")
+
+
+class LoanPosting(AuditedModel, OrgOwnedModel):
+    """One automatic posting of a loan (FN-03, ADR-0010 §6) and its state.
+
+    - ``kind`` payment — a schedule line posted (``n``, the ``version`` it was posted from):
+      Dr the loan account (principal + extra) + Dr interest (interest) [+ Dr fee] [+ Dr variance]
+      · Cr bank (what left the bank) for a borrowed loan, the mirror for a lent one; accrual —
+      month-end accrued interest (``period_end``), reversed on ``reverse_on``; statement interest —
+      a line of credit's interest from the bank statement (``calculated_interest`` beside it);
+    - ``idempotency_key`` — unique per organisation: ``loan:<loan>:v<version>:n<n>`` for a payment
+      (``payment_key``), ``loan:<loan>:accrual:<period end>`` … A second attempt finds the row and
+      posts nothing; besides, one payment row per loan and payment number
+      (``finance_posting_one_per_payment``) whatever the version, so the daily job, a bank match
+      and "post now" can never post the same payment twice;
+    - ``status`` posted (``entry`` set), held (``hold_code`` / ``hold_message``: the lock's own
+      message) or overdue; ``source`` who posted it (daily job, a person, a bank match, a
+      statement);
+    - ``statement_line`` / ``bank_transaction`` — the bank line it was matched to (FN-03-T08).
+    """
+
+    loan = models.ForeignKey(
+        Loan, on_delete=models.PROTECT, related_name="postings", verbose_name=_("loan")
+    )
+    kind = models.CharField(_("kind"), max_length=20, choices=PostingKind.choices)
+    status = models.CharField(_("status"), max_length=10, choices=PostingStatus.choices)
+    source = models.CharField(
+        _("posted by"),
+        max_length=12,
+        choices=PostingSource.choices,
+        default=PostingSource.MANUAL,
+    )
+    idempotency_key = models.CharField(_("idempotency key"), max_length=160)
+    version = models.ForeignKey(
+        LoanScheduleVersion,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="postings",
+        verbose_name=_("schedule version"),
+    )
+    n = models.PositiveSmallIntegerField(_("payment number"), null=True, blank=True)
+    date = models.DateField(_("date"))
+    payment = models.DecimalField(
+        _("amount"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, default=ZERO
+    )
+    principal = models.DecimalField(
+        _("principal"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, default=ZERO
+    )
+    interest = models.DecimalField(
+        _("interest"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, default=ZERO
+    )
+    extra = models.DecimalField(
+        _("extra principal"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, default=ZERO
+    )
+    fee = models.DecimalField(
+        _("fee"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, default=ZERO
+    )
+    variance = models.DecimalField(
+        _("variance"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, default=ZERO
+    )
+    variance_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("variance account"),
+    )
+    entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal entry"),
+    )
+    hold_code = models.CharField(_("reason code"), max_length=60, blank=True)
+    hold_message = models.CharField(_("reason"), max_length=500, blank=True)
+    notified_at = models.DateTimeField(_("notified at"), null=True, blank=True)
+    #: Accruals (FN-03-T06): the period end the interest is accrued to and the reversal date.
+    period_end = models.DateField(_("period end"), null=True, blank=True)
+    reverse_on = models.DateField(_("reversed on"), null=True, blank=True)
+    #: Line-of-credit statement interest (FN-03-T10): the interest Numo9 calculated for the
+    #: statement period (the posted amount is the statement's) and the period's first day.
+    calculated_interest = models.DecimalField(
+        _("calculated interest"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        null=True,
+        blank=True,
+    )
+    period_start = models.DateField(_("period start"), null=True, blank=True)
+    statement_line = models.ForeignKey(
+        "banking.StatementLine",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("statement line"),
+    )
+    bank_transaction = models.ForeignKey(
+        "banking.BankTransaction",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("bank transaction"),
+    )
+
+    class Meta:
+        ordering = ("loan", "-date", "-pk")
+        verbose_name = _("loan posting")
+        verbose_name_plural = _("loan postings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "idempotency_key"), name="finance_posting_key_unique"
+            ),
+            models.UniqueConstraint(
+                fields=("loan", "n"),
+                condition=models.Q(kind="payment", deleted_at__isnull=True),
+                name="finance_posting_one_per_payment",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=PostingKind.values), name="finance_posting_kind_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=PostingStatus.values),
+                name="finance_posting_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source__in=PostingSource.values),
+                name="finance_posting_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(status=PostingStatus.POSTED, entry__isnull=False)
+                    | (~models.Q(status=PostingStatus.POSTED) & models.Q(entry__isnull=True))
+                ),
+                name="finance_posting_entry_when_posted",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(kind="payment") | models.Q(n__isnull=False),
+                name="finance_posting_payment_has_n",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(idempotency_key=""), name="finance_posting_key_required"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("loan", "kind", "status"), name="finance_posting_loan_idx"),
+            models.Index(
+                fields=("organisation", "status", "date"), name="finance_posting_status_idx"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        label = f"#{self.n}" if self.n else self.get_kind_display()
+        return f"{self.loan} · {label} · {self.date.isoformat()}"
+
+    @property
+    def is_posted(self) -> bool:
+        return self.status == PostingStatus.POSTED
+
+
+def payment_key(loan: Loan, version: int, n: int) -> str:
+    """The idempotency key of payment ``n`` posted from schedule ``version`` of ``loan``."""
+    return f"loan:{loan.public_id}:v{version}:n{n}"
+
+
+class FinanceSettings(AuditedModel, OrgOwnedModel):
+    """The organisation's Finance settings (FN-03-T06), one row per organisation, created with its
+    defaults the first time they are read (``numo9.finance.accruals.finance_settings``).
+
+    ``accrue_loan_interest`` — post the month-end accrual of loan interest (from the last payment
+    date to the month end, reversed on the first day of the next month). On by default: Numo9's
+    books are accrual-basis (the GST/HST cash basis of G-06 is a tax-reporting choice, not the
+    books' basis)."""
+
+    accrue_loan_interest = models.BooleanField(
+        _("accrue loan interest at month end"), default=True, db_default=True
+    )
+
+    class Meta:
+        verbose_name = _("finance settings")
+        verbose_name_plural = _("finance settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="finance_settings_one_per_org",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return str(_("Finance settings"))
+
+
+# ---- lender statements (FN-03-T11, EXTRA X8) ------------------------------------------------
+
+
+class StatementSource(models.TextChoices):
+    CSV = "csv", _("CSV file")
+    XLSX = "xlsx", _("Excel file")
+    MANUAL = "manual", _("Typed in from a PDF or paper statement")
+
+
+class LenderStatement(AuditedModel, OrgOwnedModel):
+    """A statement the lender sent for a loan (FN-03-T11): its rows are compared with the schedule
+    and the differences listed (``numo9.finance.lender_statements``). Nothing posts from it."""
+
+    loan = models.ForeignKey(
+        Loan, on_delete=models.PROTECT, related_name="lender_statements", verbose_name=_("loan")
+    )
+    source = models.CharField(_("source"), max_length=10, choices=StatementSource.choices)
+    file_name = models.CharField(_("file name"), max_length=255, blank=True)
+    statement_date = models.DateField(_("statement date"))
+    reviewed_at = models.DateTimeField(_("reviewed at"), null=True, blank=True)
+    reviewed_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reviewed by"),
+    )
+
+    class Meta:
+        ordering = ("loan", "-statement_date", "-pk")
+        verbose_name = _("lender statement")
+        verbose_name_plural = _("lender statements")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(source__in=StatementSource.values),
+                name="finance_lender_statement_source_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.loan} · {self.statement_date.isoformat()}"
+
+
+class LenderStatementLine(OrgOwnedModel):
+    """One row of a lender statement: a payment date and whichever of payment, interest,
+    principal and balance the lender shows (empty = not on the statement)."""
+
+    statement = models.ForeignKey(
+        LenderStatement,
+        on_delete=models.CASCADE,
+        related_name="lines",
+        verbose_name=_("lender statement"),
+    )
+    row = models.PositiveIntegerField(_("row"))
+    date = models.DateField(_("date"))
+    payment = models.DecimalField(
+        _("payment"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, null=True, blank=True
+    )
+    interest = models.DecimalField(
+        _("interest"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, null=True, blank=True
+    )
+    principal = models.DecimalField(
+        _("principal"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, null=True, blank=True
+    )
+    balance = models.DecimalField(
+        _("balance"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, null=True, blank=True
+    )
+
+    class Meta:
+        ordering = ("statement", "date", "row")
+        verbose_name = _("lender statement line")
+        verbose_name_plural = _("lender statement lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("statement", "row"), name="finance_lender_statement_row_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.date.isoformat()} {self.balance}"

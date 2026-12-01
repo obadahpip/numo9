@@ -6,7 +6,7 @@ A loan's disbursement is recorded in one of two ways (ADR-0010 §6):
   ``post_journal()``: locks, closed periods, every journal rule) — borrowed: Dr the bank (or the
   dealer / clearing account the lender paid) / Cr the loan's liability account; lent: Dr the
   loan's receivable account / Cr the bank — for the principal, dated the disbursement date,
-  source ``finance.loan``;
+  journal type ``loan_disbursement`` (FN-03-T02), source ``finance.loan``;
 - ``link_disbursement(loan, entry, user=…)`` **links** a posted entry that already holds it (the
   bank transaction recorded when the money arrived, recoded to the loan account) and posts
   nothing.
@@ -233,7 +233,7 @@ def disburse(
         entry = post_journal(
             JournalSpec(
                 date=date,
-                type=JournalType.BANK,
+                type=JournalType.LOAN_DISBURSEMENT,
                 narration=_("Disbursement — %(loan)s") % {"loan": locked.label},
                 source_type=SOURCE_TYPE,
                 source_id=str(locked.public_id),

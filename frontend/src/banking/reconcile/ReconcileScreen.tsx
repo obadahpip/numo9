@@ -36,6 +36,7 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { LineLoanSuggestion } from "@/finance/postings/LoanSuggestionCard";
 import { useFormatMessage } from "@/i18n";
 
 import { bankingApi, type BankAccount } from "../api";
@@ -272,6 +273,28 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
       }
     },
     [busy, reconciled, fm, locale, currency],
+  );
+
+  // FN-03-T15: a statement line confirmed as a loan payment is matched to the loan's journal.
+  const loanConfirmed = useCallback(
+    (lineId: string, title: string) => {
+      setLoaded((current) => {
+        if (current.state !== "ready") return current;
+        const left = current.lines.filter((l) => l.id !== lineId);
+        const moved = current.lines.length - left.length;
+        return {
+          ...current,
+          lines: left,
+          counts: {
+            ...current.counts,
+            reconciled: current.counts.reconciled + moved,
+            unreconciled: Math.max(current.counts.unreconciled - moved, 0),
+          },
+        };
+      });
+      toast({ title, tone: "success" });
+    },
+    [toast],
   );
 
   const matchTargets = useCallback(
@@ -558,16 +581,24 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
                   value: "match",
                   label: fm(rc.tabMatch),
                   content: (
-                    <MatchPanel
-                      choices={choices}
-                      chosen={Math.min(chosen, Math.max(choices.length - 1, 0))}
-                      onChoose={setChosen}
-                      loading={lineSuggestions === undefined}
-                      money={money}
-                      locale={locale}
-                      busy={busy}
-                      onConfirm={confirm}
-                    />
+                    <div className="flex flex-col gap-3">
+                      <LineLoanSuggestion
+                        key={line.id}
+                        org={org}
+                        statementLine={line.id}
+                        onConfirmed={(_done, message) => loanConfirmed(line.id, message)}
+                      />
+                      <MatchPanel
+                        choices={choices}
+                        chosen={Math.min(chosen, Math.max(choices.length - 1, 0))}
+                        onChoose={setChosen}
+                        loading={lineSuggestions === undefined}
+                        money={money}
+                        locale={locale}
+                        busy={busy}
+                        onConfirm={confirm}
+                      />
+                    </div>
                   ),
                 },
                 {
