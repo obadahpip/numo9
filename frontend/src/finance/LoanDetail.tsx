@@ -1,10 +1,11 @@
 "use client";
 
 /**
- * A loan's detail page (FN-01-T14 shell, FN-02-T15): tabs **Terms** (the loan editor) and
- * **Schedule** (summary tiles, the principal vs interest chart, the amortisation table,
- * recalculation and what-if — FN-02).
- * `?tab=schedule` opens the schedule; the choice is kept in the URL so it can be shared.
+ * A loan's detail page (FN-01-T14 shell, FN-02-T15, FN-03-T14): tabs **Terms** (the loan
+ * editor), **Schedule** (summary tiles, the principal vs interest chart, the amortisation table,
+ * recalculation and what-if — FN-02) and **Postings** (overdue / held / upcoming / posted
+ * payments, post now, the lender statement match — FN-03).
+ * `?tab=schedule` / `?tab=postings` open them; the choice is kept in the URL so it can be shared.
  */
 import { Tabs } from "@numo9/ui";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -13,6 +14,9 @@ import { useFormatMessage } from "@/i18n";
 
 import { LoanEditor } from "./LoanEditor";
 import { ScheduleExtras } from "./ScheduleExtras";
+import { LenderStatementMatch } from "./postings/LenderStatementMatch";
+import { LoanPostings } from "./postings/LoanPostings";
+import { pm } from "./postings/messages";
 import { LoanSchedule } from "./schedule/LoanSchedule";
 import { sm } from "./schedule/messages";
 
@@ -26,13 +30,14 @@ export function LoanDetail({ org, id }: LoanDetailProps) {
   const router = useRouter();
   const pathname = usePathname();
   const query = useSearchParams();
-  const tab = query.get("tab") === "schedule" ? "schedule" : "terms";
+  const asked = query.get("tab");
+  const tab = asked === "schedule" || asked === "postings" ? asked : "terms";
   return (
     <Tabs
       label={fm(sm.tabs)}
       value={tab}
       onValueChange={(value) =>
-        router.replace(value === "schedule" ? `${pathname}?tab=schedule` : pathname, {
+        router.replace(value === "terms" ? pathname : `${pathname}?tab=${value}`, {
           scroll: false,
         })
       }
@@ -48,6 +53,17 @@ export function LoanDetail({ org, id }: LoanDetailProps) {
                   <ScheduleExtras org={org} schedule={schedule} reload={reload} />
                 )}
               </LoanSchedule>
+            </div>
+          ),
+        },
+        {
+          value: "postings",
+          label: fm(pm.tab),
+          content: (
+            <div className="pt-4">
+              <LoanPostings org={org} id={id}>
+                {() => <LenderStatementMatch org={org} id={id} />}
+              </LoanPostings>
             </div>
           ),
         },
