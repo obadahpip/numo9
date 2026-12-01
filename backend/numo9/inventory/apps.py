@@ -47,6 +47,8 @@ class InventoryConfig(AppConfig):
         # Goods receipts of tracked items move stock and post Dr Inventory / Cr GRNI (H-04-T06).
         set_sink(InventorySink())
 
+        # The exceptions-engine rule INVENTORY_GL_MISMATCH (H-04-T17, K-09 registry).
+        from . import rules  # noqa: F401
         from .asof import MovementLedgerProvider
         from .stock import set_as_of_provider
 
