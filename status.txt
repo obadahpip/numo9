@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1198   Remaining: 1589   Progress: 42.99%
+TOTAL ATOMIC TASKS: 2787   Completed: 1199   Remaining: 1588   Progress: 43.02%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1537,7 +1537,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ FN-03-T05 — Scheduler job (daily, per org timezone) posting due lines for loans with auto-post setting; idempotent across workers
 ✅ FN-03-T06 — Period-end accrual job + auto-reversal on next period's first day; skip when setting off
 ✅ FN-03-T07 — Bank-match matcher (amount tolerance, date window, payee/lender contact, reference) producing suggestions for bank lines (F-02 import and spend money)
-❌ FN-03-T08 — Confirm-from-bank flow: post split instead of single expense; difference handling (extra principal → recalculation event via FN-02; fee → expense; variance → account)
+✅ FN-03-T08 — Confirm-from-bank flow: post split instead of single expense; difference handling (extra principal → recalculation event via FN-02; fee → expense; variance → account)
 ❌ FN-03-T09 — Missed-payment detector (overdue after N days), notification (A-07), optional late-fee line
 ❌ FN-03-T10 — LOC statement-interest posting and variance vs calculated interest
 ❌ FN-03-T11 — Lender-statement import (CSV/XLSX/PDF manual entry) and match vs schedule with difference list (X8)
