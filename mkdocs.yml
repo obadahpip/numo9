@@ -73,6 +73,7 @@ nav:
       - "ADR-0008 — Two-book model": adr/0008-two-book-model.md
       - "ADR-0009 — Unit conversion precision and rounding": adr/0009-unit-conversion-precision-and-rounding.md
       - "ADR-0010 — Loan engine": adr/0010-loan-engine.md
+      - "ADR-0011 — Inventory costing model": adr/0011-inventory-costing-model.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
