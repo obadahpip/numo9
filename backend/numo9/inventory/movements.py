@@ -17,8 +17,9 @@ In **one transaction** (the caller's, when there is one):
    session costs the lines one after the other through the moving average / FIFO machine of the
    setting in force (item rows locked first), records the cost basis, and once the movements are
    saved stores the cost state and posts the corrections (back-orders filled, reversals of
-   corrected movements) as quantity-0 revaluation movements with their journal. A costing
-   service without sessions (the H-04 stub, a test's) is asked for one quote per line;
+   corrected movements) as quantity-0 revaluation movements with their journal; a back-dated
+   movement then recalculates the later costs of its item (``numo9.inventory.recalc``, H-05-T09).
+   A costing service without sessions (the H-04 stub, a test's) is asked for one quote per line;
 3. **stock** — ``StockLevelService.apply_many`` (row locks in item/location order, the negative
    and back-dated checks: ``InsufficientStock``);
 4. **journal** — per line with a value and a ``contra_account``: in (qty > 0) **Dr Inventory /
@@ -212,6 +213,14 @@ def _session(organisation: Any, costing: bool) -> Any:
     return service.session(organisation)
 
 
+def _recalculate(organisation: Any, session: Any, person: Any) -> None:
+    """Back-dated movements: recalculate the later costs of their items (H-05-T09)."""
+    if session.backdated:
+        from .recalc import after_backdated
+
+        after_backdated(organisation, dict(session.backdated), person)
+
+
 def _lock_items(lines: Sequence[MovementLine]) -> None:
     """Costing reads and writes an item's cost state: one costing of an item at a time (item
     rows locked in id order, before the stock levels — the same order everywhere)."""
@@ -342,6 +351,7 @@ class MovementService:
             StockMovement._base_manager.bulk_create(rows)
             if session is not None:
                 session.finish(rows, person, module)
+                _recalculate(organisation, session, person)
             return Recorded(rows, entry, [entry] if entry is not None else [])
 
     @staticmethod
@@ -456,5 +466,6 @@ class MovementService:
             StockMovement._base_manager.bulk_create(rows)
             if session is not None:
                 session.finish(rows, person, module)
+                _recalculate(organisation, session, person)
             entries = list(reversals.values())
             return Recorded(rows, entries[0] if entries else None, entries)
