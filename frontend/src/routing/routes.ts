@@ -90,6 +90,21 @@ const labels = defineMessages({
     defaultMessage: "Stock on hand",
     description: "Module name (H-03): the on-hand pivot",
   },
+  stockAdjustments: {
+    id: "routes.stockAdjustments",
+    defaultMessage: "Stock adjustments",
+    description: "Module name (H-04): stock adjustments",
+  },
+  stockTransfers: {
+    id: "routes.stockTransfers",
+    defaultMessage: "Stock transfers",
+    description: "Module name (H-04): stock transfers",
+  },
+  stockMovements: {
+    id: "routes.stockMovements",
+    defaultMessage: "Stock movements",
+    description: "Module name (H-04): the movement list",
+  },
   loans: {
     id: "routes.loans",
     defaultMessage: "Loans",
@@ -432,6 +447,26 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "inventory.items.read",
     label: labels.stockOnHand,
     aliases: ["stock", "on-hand", "stock-on-hand", "inventory/on-hand"],
+  },
+  {
+    // H-04-T15: stock adjustments and transfers (Inventory product).
+    path: "inventory/adjustments",
+    feature: "inventory.items.read",
+    label: labels.stockAdjustments,
+    aliases: ["adjustments", "stock-adjustments", "inventory/adjustment"],
+  },
+  {
+    path: "inventory/transfers",
+    feature: "inventory.items.read",
+    label: labels.stockTransfers,
+    aliases: ["stock-transfer", "stock-transfers", "inventory/transfer"],
+  },
+  {
+    // H-04-T16: the stock movement list (Inventory product).
+    path: "inventory/movements",
+    feature: "inventory.items.read",
+    label: labels.stockMovements,
+    aliases: ["movements", "stock-movements", "inventory/history"],
   },
   {
     // FN-01-T13: the loan register (Finance product).

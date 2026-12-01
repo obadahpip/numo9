@@ -209,3 +209,150 @@ export function refusal(body: unknown): string {
   }
   return "";
 }
+
+// ---- adjustments, transfers, movements (H-04-T13) -----------------------------------------------
+
+export type DocumentStatus = "draft" | "posted" | "reversed";
+export type DocumentKind = "adjustments" | "transfers";
+
+export interface ReasonRow {
+  id: string;
+  code: string;
+  label: string;
+  is_system: boolean;
+  account: { id: string; code: string; name: string } | null;
+}
+
+export interface DocumentLineRow {
+  id: string;
+  position: number;
+  item: StockItemRef;
+  unit: { id: string; code: string } | null;
+  quantity: string;
+  base_qty: string | null;
+  unit_cost: string | null;
+  description: string;
+  on_hand: string;
+}
+
+export interface StockDocument {
+  id: string;
+  kind: "adjustment" | "transfer";
+  number: string;
+  status: DocumentStatus;
+  date: string;
+  reference: string;
+  notes: string;
+  version: number;
+  posted_at: string | null;
+  posted_by: string | null;
+  reversed_at: string | null;
+  reversed_by: string | null;
+  reversal_reason: string;
+  reversal_date: string | null;
+  lines: DocumentLineRow[];
+  movements_url: string;
+  location?: { id: string; code: string; name: string };
+  reason?: ReasonRow | null;
+  journal?: JournalRef | null;
+  reversal_journal?: JournalRef | null;
+  value?: string;
+  from_location?: { id: string; code: string; name: string };
+  to_location?: { id: string; code: string; name: string };
+}
+
+export interface DocumentLineInput {
+  item: string;
+  unit?: string | null;
+  quantity: string;
+  unit_cost?: string | null;
+  description?: string;
+}
+
+export interface DocumentInput {
+  date?: string;
+  reference?: string;
+  notes?: string;
+  version?: number;
+  lines?: DocumentLineInput[];
+  location?: string;
+  reason?: string | null;
+  from_location?: string;
+  to_location?: string;
+}
+
+export interface MovementQuery {
+  type?: string;
+  location?: string;
+  item?: string;
+  from?: string;
+  to?: string;
+  sourceType?: string;
+  sourceId?: string;
+  journal?: string;
+  q?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export interface MovementPage {
+  results: MovementRow[];
+  count: number;
+  counts: Record<string, number>;
+  next_offset: number | null;
+}
+
+export const documentsApi = {
+  reasons: (org: string): Promise<ApiResult<{ results: ReasonRow[] }>> =>
+    apiRequest(`${inv(org)}/adjustment-reasons`),
+  list: (
+    org: string,
+    kind: DocumentKind,
+    status = "",
+  ): Promise<ApiResult<{ results: StockDocument[]; counts: Record<DocumentStatus, number> }>> =>
+    apiRequest(`${inv(org)}/${kind}${params({ status })}`),
+  get: (org: string, kind: DocumentKind, id: string): Promise<ApiResult<StockDocument>> =>
+    apiRequest(`${inv(org)}/${kind}/${enc(id)}`),
+  create: (
+    org: string,
+    kind: DocumentKind,
+    body: DocumentInput,
+  ): Promise<ApiResult<StockDocument & StockRefusal>> =>
+    apiRequest(`${inv(org)}/${kind}`, { method: "POST", body }),
+  update: (
+    org: string,
+    kind: DocumentKind,
+    id: string,
+    body: DocumentInput,
+  ): Promise<ApiResult<StockDocument & StockRefusal>> =>
+    apiRequest(`${inv(org)}/${kind}/${enc(id)}`, { method: "PATCH", body }),
+  post: (
+    org: string,
+    kind: DocumentKind,
+    id: string,
+  ): Promise<ApiResult<StockDocument & StockRefusal>> =>
+    apiRequest(`${inv(org)}/${kind}/${enc(id)}/post`, { method: "POST", body: {} }),
+  reverse: (
+    org: string,
+    kind: DocumentKind,
+    id: string,
+    body: { reason: string; date?: string },
+  ): Promise<ApiResult<StockDocument & StockRefusal>> =>
+    apiRequest(`${inv(org)}/${kind}/${enc(id)}/reverse`, { method: "POST", body }),
+  movements: (org: string, query: MovementQuery = {}): Promise<ApiResult<MovementPage>> =>
+    apiRequest(
+      `${inv(org)}/movements${params({
+        type: query.type,
+        location: query.location,
+        item: query.item,
+        from: query.from,
+        to: query.to,
+        source_type: query.sourceType,
+        source_id: query.sourceId,
+        journal: query.journal,
+        q: query.q,
+        limit: query.limit ? String(query.limit) : undefined,
+        offset: query.offset ? String(query.offset) : undefined,
+      })}`,
+    ),
+};
