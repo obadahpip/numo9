@@ -116,6 +116,9 @@ export function ProjectList({ org }: { org: string }) {
               </Button>
             ))}
           </div>
+          <Link className="text-sm font-semibold underline" href={`/o/${org}/projects/timesheets`}>
+            {fm(pm.timesheet)}
+          </Link>
           <Button onClick={() => setCreating(true)}>{fm(pm.newProject)}</Button>
         </div>
       </div>

@@ -4298,6 +4298,7 @@
       "statusChip": "{status} {count}",
       "statuses": "Status",
       "table": "Table",
+      "timesheet": "Timesheet",
       "title": "Projects",
       "view": "View"
     },
@@ -5306,6 +5307,8 @@
     "stockMovements": "Stock movements",
     "stockOnHand": "Stock on hand",
     "stockTransfers": "Stock transfers",
+    "timeApprovals": "Time approvals",
+    "timesheets": "Timesheet",
     "units": "Units of measure"
   },
   "sales": {
@@ -7097,5 +7100,56 @@
     "periodOption": "{period, select, current {Current filing period} last_filed {Last filed period} other {Dates above}}",
     "ties": "✓ Ties to GL",
     "tiesBody": "Every tax control account's movement equals the tax reports' total."
+  },
+  "timesheets": {
+    "field": {
+      "chooseProject": "Choose a project",
+      "project": "Project",
+      "projectLabel": "{code} · {name}",
+      "task": "Task"
+    },
+    "retry": "Try again",
+    "status": {
+      "approved": "Approved",
+      "billed": "Billed",
+      "draft": "Draft",
+      "rejected": "Rejected",
+      "submitted": "Submitted"
+    },
+    "week": {
+      "add": "Add",
+      "addRow": "Add a row",
+      "addRowHelp": "Pick a project, then its task. Completed and archived projects aren't offered.",
+      "approvals": "Time approvals",
+      "badDuration": "Enter a time like 1:30 or 1.5 (hours), or 90m.",
+      "billable": "Billable",
+      "cancel": "Cancel",
+      "cell": "{row}, {day}",
+      "cellHelp": "Type a time like 1:30 or 1.5. Tab moves across the days, Enter moves down, Esc restores the cell.",
+      "dayTotal": "Day total",
+      "empty": "No time this week",
+      "emptyBody": "Add a row for a project and type the hours in the days, or start the timer in the top bar.",
+      "failed": "The timesheet couldn't be loaded",
+      "nav": "Week",
+      "next": "Next week",
+      "no": "No",
+      "noTask": "No task",
+      "nothingToSubmit": "Nothing to submit: this week has no draft or rejected time.",
+      "person": "Person",
+      "previous": "Previous week",
+      "projectTask": "Project · task",
+      "range": "{from} – {to}",
+      "rejectedBy": "Rejected by {name}: “{reason}” Edit the time to send it again.",
+      "running": "A timer is running on {project}: its time joins the grid when it stops.",
+      "saving": "Saving…",
+      "statusSummary": "{status} {hours} h",
+      "submit": "Submit week ({hours} h)",
+      "submitted": "{hours} h sent for approval.",
+      "thisWeek": "This week",
+      "title": "Timesheet",
+      "titleFor": "Timesheet — {name}",
+      "total": "Total",
+      "yes": "Yes"
+    }
   }
 }

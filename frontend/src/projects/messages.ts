@@ -25,6 +25,11 @@ export const pm = defineMessages({
   },
   cards: { id: "projects.list.cards", defaultMessage: "Cards", description: "View toggle" },
   table: { id: "projects.list.table", defaultMessage: "Table", description: "View toggle" },
+  timesheet: {
+    id: "projects.list.timesheet",
+    defaultMessage: "Timesheet",
+    description: "Link from the projects list to the weekly timesheet (J-02)",
+  },
   newProject: {
     id: "projects.list.new",
     defaultMessage: "New project",
