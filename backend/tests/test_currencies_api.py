@@ -145,5 +145,5 @@ def test_in_openapi_schema(ctx: dict[str, Any]) -> None:
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.currencies_sweep_urls")
-    assert len(results) == 6
+    assert len(results) == 9  # R-01 routes + fx-revaluations list, preview, detail (R-02-T07)
     assert [r.problems for r in results if not r.ok] == []
