@@ -1,9 +1,9 @@
-"""Finance routes, under /api/v1/: the loan register (FN-01-T11) and its amortisation schedule
-(FN-02-T14)."""
+"""Finance routes, under /api/v1/: the loan register (FN-01-T11), its amortisation schedule
+(FN-02-T14) and automatic posting (FN-03-T13)."""
 
 from django.urls import path
 
-from . import api, schedule_api
+from . import api, posting_api, schedule_api
 
 ORG = "o/<uuid:org>/finance/"
 LOAN = f"{ORG}loans/<uuid:public_id>"
@@ -60,4 +60,40 @@ urlpatterns = [
         name="finance-loan-recalculate",
     ),
     path(f"{LOAN}/what-if", schedule_api.LoanWhatIfView.as_view(), name="finance-loan-what-if"),
+    # Automatic loan posting (FN-03-T13).
+    path(f"{LOAN}/postings", posting_api.LoanPostingsView.as_view(), name="finance-loan-postings"),
+    path(
+        f"{LOAN}/posting-settings",
+        posting_api.LoanPostingSettingsView.as_view(),
+        name="finance-loan-posting-settings",
+    ),
+    path(
+        f"{LOAN}/post-line", posting_api.LoanPostLineView.as_view(), name="finance-loan-post-line"
+    ),
+    path(
+        f"{LOAN}/bank-suggestions",
+        posting_api.LoanBankSuggestionsView.as_view(),
+        name="finance-loan-bank-suggestions",
+    ),
+    path(
+        f"{LOAN}/confirm-bank-match",
+        posting_api.LoanConfirmBankMatchView.as_view(),
+        name="finance-loan-confirm-bank-match",
+    ),
+    path(
+        f"{LOAN}/statement-match",
+        posting_api.LoanStatementMatchView.as_view(),
+        name="finance-loan-statement-match",
+    ),
+    path(
+        f"{LOAN}/statement-interest",
+        posting_api.LoanStatementInterestView.as_view(),
+        name="finance-loan-statement-interest",
+    ),
+    path(
+        f"{ORG}bank-suggestions",
+        posting_api.BankLineSuggestionsView.as_view(),
+        name="finance-bank-suggestions",
+    ),
+    path(f"{ORG}settings", posting_api.FinanceSettingsView.as_view(), name="finance-settings"),
 ]

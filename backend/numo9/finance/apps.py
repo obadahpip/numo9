@@ -57,6 +57,7 @@ class FinanceConfig(AppConfig):
         # ...and for the posting endpoints (FN-03-T03, T13).
         SWEEP_FACTORIES["finance.LoanPosting"] = _sweep_posting
         SWEEP_FACTORIES["finance.LenderStatement"] = _sweep_lender_statement
+        SWEEP_FACTORIES["finance.FinanceSettings"] = _sweep_settings
 
 
 def _sweep_loan(organisation: Any) -> Any:
@@ -211,3 +212,9 @@ def _sweep_lender_statement(organisation: Any) -> Any:
         )
         row.save()
         return row
+
+
+def _sweep_settings(organisation: Any) -> Any:
+    from .accruals import finance_settings
+
+    return finance_settings(organisation)
