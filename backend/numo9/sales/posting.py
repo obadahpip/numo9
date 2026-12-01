@@ -243,6 +243,9 @@ def void(invoice: Invoice, user: Any, *, date: Any = None, reason: str = "") -> 
             user=person,
             module=LockModule.AR,
         )
+        from numo9.inventory.sales_hooks import invoice_voided
+
+        invoice_voided(locked, person, date or locked.date)  # H-04: the stock comes back
         previous = locked.status
         locked.status = InvoiceStatus.VOID
         locked.void_entry = reversal

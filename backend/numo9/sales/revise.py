@@ -224,6 +224,9 @@ def revise(invoice: Invoice, draft: Any, user: Any = None, *, late_adjustment: b
         locked.journal_entry = entry
         locked.version += 1
         locked.save(update_fields=["current_revision", "journal_entry", "version"])
+        from numo9.inventory.sales_hooks import invoice_revised
+
+        invoice_revised(locked, previous, revision, person)  # H-04: reverse old stock, issue new
         record_revision_event(
             revision,
             before=before,
