@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Timesheet week grid with keyboard entry">
+<title>Numo9 wireframe — Timesheet week grid with keyboard entry</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Projects</text>
+<rect x="588" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="948" y="14" width="172" height="28" rx="14" fill="#2A2F36" stroke="#FFD100" stroke-width="1"/>
+<text x="964" y="33" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="start">● RENO-24 · 1:24:10  ■</text>
+<rect x="1130" y="14" width="220" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1142" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Projects › Timesheet</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Timesheet — Dana Lee</text>
+<rect x="560" y="102" width="36" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="578.0" y="123.0" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">‹</text>
+<text x="700" y="124" font-size="15" fill="#111111" font-weight="700" text-anchor="middle">Nov 23 – Nov 29, 2026</text>
+<rect x="806" y="102" width="36" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="824.0" y="123.0" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">›</text>
+<rect x="852" y="102" width="96" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="900.0" y="123.0" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">This week</text>
+<circle cx="548" cy="96" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="548" y="100" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="1000" y="106" width="110" height="26" rx="13" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1055.0" y="123" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Draft 27:00 h</text>
+<rect x="1118" y="106" width="120" height="26" rx="13" fill="#EFF8FF" stroke="#0B5CAD" stroke-width="1"/>
+<text x="1178.0" y="123" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Submitted 2:00 h</text>
+<rect x="1250" y="102" width="166" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1333.0" y="123.0" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Submit week (29:30 h)</text>
+<circle cx="1428" cy="96" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="100" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="24" y="160" width="1392" height="350" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="160" width="1392" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="38" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Project · task</text>
+<text x="414" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Billable</text>
+<text x="504" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Mon 23</text>
+<text x="604" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Tue 24</text>
+<text x="704" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Wed 25</text>
+<text x="804" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Thu 26</text>
+<text x="904" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Fri 27</text>
+<text x="1004" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Sat 28</text>
+<text x="1104" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Sun 29</text>
+<text x="1204" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Total</text>
+<text x="1314" y="183" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start"></text>
+<line x1="24" y1="196" x2="1416" y2="196" stroke="#D0D5DD"/>
+<text x="38" y="218" font-size="13" fill="#111111" font-weight="600" text-anchor="start">RENO-24 · Kitchen renovation</text>
+<text x="38" y="236" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Demolition</text>
+<rect x="414" y="208" width="52" height="26" rx="13" fill="#ECFDF3" stroke="#D0D5DD" stroke-width="1"/>
+<text x="440.0" y="225" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Yes</text>
+<rect x="498" y="206" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="572" y="227" font-size="13" fill="#111111" font-weight="400" text-anchor="end">7:30</text>
+<rect x="598" y="206" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="672" y="227" font-size="13" fill="#111111" font-weight="400" text-anchor="end">6:00</text>
+<rect x="698" y="206" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="772" y="227" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="798" y="206" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="872" y="227" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="898" y="206" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="972" y="227" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="998" y="206" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1072" y="227" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="1098" y="206" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1172" y="227" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1260" y="227" font-size="13" fill="#111111" font-weight="700" text-anchor="end">13:30</text>
+<line x1="24" y1="252" x2="1416" y2="252" stroke="#D0D5DD"/>
+<text x="38" y="274" font-size="13" fill="#111111" font-weight="600" text-anchor="start">RENO-24 · Kitchen renovation</text>
+<text x="38" y="292" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Cabinet install</text>
+<rect x="414" y="264" width="52" height="26" rx="13" fill="#ECFDF3" stroke="#D0D5DD" stroke-width="1"/>
+<text x="440.0" y="281" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Yes</text>
+<rect x="498" y="262" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="572" y="283" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="598" y="262" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="672" y="283" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1:30</text>
+<rect x="698" y="262" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="772" y="283" font-size="13" fill="#111111" font-weight="400" text-anchor="end">8:00</text>
+<rect x="798" y="262" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="872" y="283" font-size="13" fill="#111111" font-weight="400" text-anchor="end">4:00</text>
+<rect x="898" y="262" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="972" y="283" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="998" y="262" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1072" y="283" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="1098" y="262" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1172" y="283" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1260" y="283" font-size="13" fill="#111111" font-weight="700" text-anchor="end">13:30</text>
+<line x1="24" y1="308" x2="1416" y2="308" stroke="#D0D5DD"/>
+<text x="38" y="330" font-size="13" fill="#111111" font-weight="600" text-anchor="start">FIT-07 · Store fit-out</text>
+<text x="38" y="348" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Site visit</text>
+<rect x="414" y="320" width="52" height="26" rx="13" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="440.0" y="337" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">No</text>
+<rect x="498" y="318" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="572" y="339" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0:30</text>
+<rect x="598" y="318" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="672" y="339" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="698" y="318" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="772" y="339" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="798" y="318" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="872" y="339" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2:00</text>
+<rect x="898" y="318" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="972" y="339" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="998" y="318" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1072" y="339" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="1098" y="318" width="84" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1172" y="339" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1260" y="339" font-size="13" fill="#111111" font-weight="700" text-anchor="end">2:30</text>
+<rect x="1310" y="320" width="80" height="26" rx="13" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="1350.0" y="337" font-size="12" fill="#B42318" font-weight="600" text-anchor="middle">Rejected</text>
+<line x1="24" y1="392" x2="1416" y2="392" stroke="#D0D5DD"/>
+<text x="38" y="414" font-size="13" fill="#111111" font-weight="600" text-anchor="start">INT · Internal</text>
+<text x="38" y="432" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Admin</text>
+<rect x="414" y="404" width="52" height="26" rx="13" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="440.0" y="421" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">No</text>
+<rect x="498" y="402" width="84" height="32" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="572" y="423" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="598" y="402" width="84" height="32" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="672" y="423" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="698" y="402" width="84" height="32" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="772" y="423" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="798" y="402" width="84" height="32" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="872" y="423" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="898" y="402" width="84" height="32" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="972" y="423" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2:00</text>
+<rect x="998" y="402" width="84" height="32" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1072" y="423" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="1098" y="402" width="84" height="32" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1172" y="423" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1260" y="423" font-size="13" fill="#111111" font-weight="700" text-anchor="end">2:00</text>
+<rect x="1310" y="404" width="86" height="26" rx="13" fill="#EFF8FF" stroke="#0B5CAD" stroke-width="1"/>
+<text x="1353.0" y="421" font-size="12" fill="#0B5CAD" font-weight="600" text-anchor="middle">Submitted</text>
+<circle cx="400" cy="278" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="400" y="282" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="870" cy="262" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="870" y="266" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="704" y="314" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">typed “1.5” → 1:30</text>
+<rect x="38" y="358" width="760" height="22" rx="4" fill="#FEF3F2" stroke="#FEF3F2" stroke-width="1"/>
+<text x="48" y="373" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">Rejected by Sam Patel: “Site visit was on the 26th — move it.” Edit to send it again.</text>
+<circle cx="820" cy="369" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="820" y="373" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<line x1="24" y1="448" x2="1416" y2="448" stroke="#111111"/>
+<text x="38" y="472" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Day total</text>
+<text x="572" y="472" font-size="13" fill="#111111" font-weight="700" text-anchor="end">8:00</text>
+<text x="672" y="472" font-size="13" fill="#111111" font-weight="700" text-anchor="end">7:30</text>
+<text x="772" y="472" font-size="13" fill="#111111" font-weight="700" text-anchor="end">8:00</text>
+<text x="872" y="472" font-size="13" fill="#111111" font-weight="700" text-anchor="end">6:00</text>
+<text x="972" y="472" font-size="13" fill="#111111" font-weight="700" text-anchor="end">2:00</text>
+<text x="1072" y="472" font-size="13" fill="#111111" font-weight="700" text-anchor="end">0:00</text>
+<text x="1172" y="472" font-size="13" fill="#111111" font-weight="700" text-anchor="end">0:00</text>
+<text x="1260" y="472" font-size="13" fill="#111111" font-weight="800" text-anchor="end">31:30</text>
+<circle cx="1300" cy="466" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1300" y="470" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="524" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="94.0" y="545.0" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">+ Add a row</text>
+<text x="180" y="545" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Pick a project, then its task. Completed and archived projects aren't offered.</text>
+<circle cx="14" cy="518" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="14" y="522" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="580" width="1392" height="120" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="606" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Keyboard</text>
+<text x="40" y="628" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tab / Shift+Tab move across the days, Enter moves down, Esc restores the cell. “1:30”, “1.5”, “1h30” and “90m” all store 90 minutes.</text>
+<text x="40" y="650" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">A day over 24 h is refused on the cell (“Tuesday would reach 25:00 — a day has 24 hours.”). Days on or before a lock date are read-only with the lock named.</text>
+<text x="40" y="672" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Submitted and approved cells are read-only; an approved entry is changed only after an approver unapproves it.</text>
+<text x="24" y="724" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="36" cy="746" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="750" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="56" y="750" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Week navigation — previous, next, this week; the week starts on Monday</text>
+<circle cx="36" cy="768" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="772" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="56" y="772" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Row — project and task; the billable flag is per row, the rate is resolved task → project → person</text>
+<circle cx="36" cy="790" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="794" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="56" y="794" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Cell — duration typed freely; saving the cell creates, changes or (at 0) removes the draft entry</text>
+<circle cx="36" cy="812" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="816" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="56" y="816" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Rejected row — the approver's reason is shown until the row is edited and sent again</text>
+<circle cx="36" cy="834" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="838" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="56" y="838" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Totals — per row, per day and for the week; a day never passes 24:00</text>
+<circle cx="36" cy="856" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="860" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="56" y="860" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Add a row — only open projects are offered</text>
+<circle cx="36" cy="878" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="882" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="56" y="882" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Submit week — sends every draft and rejected entry of the week; nothing is sent twice</text>
+</svg>
