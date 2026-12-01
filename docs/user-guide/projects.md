@@ -22,7 +22,9 @@ Go to **Projects** and choose **New project**:
   should make. The margin colour compares the actual margin with it.
 
 On the project page, **Tasks** lists the work with an **estimate in hours** and an **hourly
-rate**; the estimate value is hours × rate. Timesheets (coming next) record time against tasks.
+rate**; the estimate value is hours × rate. [Timesheets](timesheets.md) record time against tasks:
+time on a task is billed at the task's rate, else at the project's **hourly rate**, else at the
+person's rate.
 
 ## Choosing a project on a line
 
@@ -56,8 +58,9 @@ actual** for the period you choose (this month by default):
 
 - **Revenue** — invoice and credit-note lines (and journal lines) on revenue accounts;
 - **Direct costs** — bill, expense-claim and journal lines on expense accounts;
-- **Time at cost** — approved time at its cost rate. It arrives with timesheets; until then it is
-  *0.00*;
+- **Time at cost** — approved time at its cost rate (see
+  [Timesheets and time approval](timesheets.md)): hours × the person's cost rate, each approved
+  entry counted once;
 - **Margin** — revenue − direct costs − time at cost.
 
 Only posted lines count: drafts don't, and a reversed journal cancels itself out. Lines on

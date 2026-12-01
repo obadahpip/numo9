@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:07-0500\n"
+"POT-Creation-Date: 2026-12-01 07:49-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2848,6 +2848,15 @@ msgstr ""
 
 msgid "Create projects and track time and costs against them"
 msgstr ""
+
+msgid "See timesheets and time reports"
+msgstr "Voir les feuilles de temps et les rapports de temps"
+
+msgid "Enter time on projects, run timers and submit timesheets"
+msgstr "Saisir le temps sur les projets, lancer des minuteries et soumettre les feuilles de temps"
+
+msgid "Approve and reject time on projects"
+msgstr "Approuver et rejeter le temps sur les projets"
 
 msgid "See amounts in foreign currencies and exchange gains and losses"
 msgstr ""
@@ -10515,6 +10524,14 @@ msgstr "Déclaration %(registration)s en retard"
 msgid "The return for %(period)s was due on %(due_date)s and isn't filed."
 msgstr "La déclaration de la période %(period)s devait être produite le %(due_date)s et ne l'est pas encore."
 
+#, python-format
+msgid "Your timer on %(project)s is still running"
+msgstr "Votre minuterie sur %(project)s tourne encore"
+
+#, python-format
+msgid "It has been running for %(hours)s hours since %(started)s. Stop it, or adjust the time if you forgot it."
+msgstr "Elle tourne depuis %(hours)s heures, depuis %(started)s. Arrêtez-la, ou ajustez le temps si vous l'avez oubliée."
+
 msgid "Journal entries not posted (draft or awaiting approval)"
 msgstr "Écritures de journal non comptabilisées (brouillon ou en attente d’approbation)"
 
@@ -11208,6 +11225,9 @@ msgstr "coûts prévus"
 msgid "target margin %"
 msgstr "marge visée (%)"
 
+msgid "hourly rate"
+msgstr "taux horaire"
+
 msgid "projects"
 msgstr "projets"
 
@@ -11227,6 +11247,9 @@ msgstr "Choisissez un statut : actif, en attente, terminé ou archivé."
 msgid "Enter a budget of zero or more."
 msgstr "Saisissez un budget de zéro ou plus."
 
+msgid "Enter a rate of zero or more."
+msgstr "Saisissez un taux de zéro ou plus."
+
 msgid "Enter a target margin between -100 % and 100 %."
 msgstr "Saisissez une marge visée entre -100 % et 100 %."
 
@@ -11236,9 +11259,6 @@ msgstr "%(name)s n’est pas un client. Ajoutez le rôle Client au contact ou ch
 
 msgid "estimate (hours)"
 msgstr "estimation (heures)"
-
-msgid "hourly rate"
-msgstr "taux horaire"
 
 msgid "project task"
 msgstr "tâche de projet"
@@ -11255,9 +11275,6 @@ msgstr "Le projet a déjà une tâche nommée %(name)s."
 
 msgid "Enter an estimate of zero hours or more."
 msgstr "Saisissez une estimation de zéro heure ou plus."
-
-msgid "Enter a rate of zero or more."
-msgstr "Saisissez un taux de zéro ou plus."
 
 msgid "See projects, their tasks and their profitability"
 msgstr "Voir les projets, leurs tâches et leur rentabilité"
@@ -16187,6 +16204,208 @@ msgstr "Inviter le propriétaire d’une organisation cliente"
 
 msgid "change the practice's security settings"
 msgstr "modifier les paramètres de sécurité du cabinet"
+
+msgid "There's no such time entry."
+msgstr "Cette saisie de temps n'existe pas."
+
+msgid "Enter a time like 1:30 or 1.5 (hours), or 90m."
+msgstr "Saisissez un temps comme 1:30 ou 1,5 (heures), ou 90m."
+
+msgid "That project doesn't exist."
+msgstr "Ce projet n'existe pas."
+
+#, python-format
+msgid "Choose a task of %(project)s."
+msgstr "Choisissez une tâche de %(project)s."
+
+msgid "You can enter your own time only."
+msgstr "Vous ne pouvez saisir que votre propre temps."
+
+msgid "Choose the project first."
+msgstr "Choisissez d'abord le projet."
+
+msgid "You can change your own time only."
+msgstr "Vous ne pouvez modifier que votre propre temps."
+
+msgid "Enter the time, e.g. 1:30 or 1.5."
+msgstr "Saisissez le temps, p. ex. 1:30 ou 1,5."
+
+msgid "Choose the entries, or a week."
+msgstr "Choisissez les saisies, ou une semaine."
+
+msgid "Choose the entries."
+msgstr "Choisissez les saisies."
+
+msgid "No timer is running."
+msgstr "Aucune minuterie ne tourne."
+
+#, python-format
+msgid "Week of %(week)s · %(hours)s h"
+msgstr "Semaine du %(week)s · %(hours)s h"
+
+msgid "Timesheets"
+msgstr "Feuilles de temps"
+
+msgid "This time is approved, so it can't be changed. Ask an approver to unapprove it first."
+msgstr "Ce temps est approuvé, il ne peut donc pas être modifié. Demandez d'abord à un approbateur d'annuler l'approbation."
+
+msgid "This time is waiting for approval, so it can't be changed now."
+msgstr "Ce temps attend l'approbation, il ne peut donc pas être modifié pour l'instant."
+
+msgid "The timer is running: stop it to set its time."
+msgstr "La minuterie tourne : arrêtez-la pour fixer son temps."
+
+msgid "Enter a time of zero or more."
+msgstr "Saisissez un temps de zéro ou plus."
+
+#, python-format
+msgid "%(fixed)s of this day is submitted or approved and can't be taken away here."
+msgstr "%(fixed)s de cette journée est soumis ou approuvé et ne peut pas être retiré ici."
+
+msgid "Submitted"
+msgstr "Soumis"
+
+msgid "Task rate"
+msgstr "Taux de la tâche"
+
+msgid "Project rate"
+msgstr "Taux du projet"
+
+msgid "Person's rate"
+msgstr "Taux de la personne"
+
+msgid "No rate"
+msgstr "Aucun taux"
+
+msgid "task"
+msgstr "tâche"
+
+msgid "minutes"
+msgstr "minutes"
+
+msgid "billable"
+msgstr "facturable"
+
+msgid "hourly cost rate"
+msgstr "coût horaire"
+
+msgid "rate from"
+msgstr "provenance du taux"
+
+msgid "timer started at"
+msgstr "minuterie lancée le"
+
+msgid "timer time zone"
+msgstr "fuseau horaire de la minuterie"
+
+msgid "timer reminder sent at"
+msgstr "rappel de minuterie envoyé le"
+
+msgid "rejection reason"
+msgstr "motif du rejet"
+
+msgid "time entry"
+msgstr "saisie de temps"
+
+msgid "time entries"
+msgstr "saisies de temps"
+
+msgid "Enter a time above zero. To remove the time, delete the entry."
+msgstr "Saisissez un temps supérieur à zéro. Pour retirer le temps, supprimez la saisie."
+
+msgid "An entry can't be longer than a day (24:00)."
+msgstr "Une saisie ne peut pas dépasser une journée (24:00)."
+
+msgid "person's rate"
+msgstr "taux de la personne"
+
+msgid "people's rates"
+msgstr "taux des personnes"
+
+msgid "Enter, time and submit your own time on projects"
+msgstr "Saisir, chronométrer et soumettre votre propre temps sur les projets"
+
+msgid "See everyone's time on projects"
+msgstr "Voir le temps de chacun sur les projets"
+
+msgid "Enter and change time for others, and set people's rates"
+msgstr "Saisir et modifier le temps d'autres personnes, et fixer les taux des personnes"
+
+msgid "Approve, reject and unapprove other people's time"
+msgstr "Approuver, rejeter et annuler l'approbation du temps d'autres personnes"
+
+msgid "Timesheet summary"
+msgstr "Sommaire des feuilles de temps"
+
+msgid "Hours by person, project or billable, with the billable value and the cost of the time."
+msgstr "Heures par personne, par projet ou facturables, avec la valeur facturable et le coût du temps."
+
+msgid "timesheets"
+msgstr "feuilles de temps"
+
+msgid "hours"
+msgstr "heures"
+
+msgid "billable hours"
+msgstr "heures facturables"
+
+msgid "utilisation"
+msgstr "utilisation"
+
+msgid "Hours"
+msgstr "Heures"
+
+msgid "Billable hours"
+msgstr "Heures facturables"
+
+msgid "Non-billable hours"
+msgstr "Heures non facturables"
+
+msgid "Billable value"
+msgstr "Valeur facturable"
+
+msgid "Cost"
+msgstr "Coût"
+
+msgid "Billable"
+msgstr "Facturable"
+
+msgid "Non-billable"
+msgstr "Non facturable"
+
+#, python-format
+msgid "%(day)s would reach %(total)s — a day has 24 hours. %(free)s is left on that day."
+msgstr "%(day)s atteindrait %(total)s — une journée compte 24 heures. Il reste %(free)s ce jour-là."
+
+msgid "Enter a time above zero, or discard the timer."
+msgstr "Saisissez un temps supérieur à zéro, ou abandonnez la minuterie."
+
+msgid "Stop the timer before submitting its time."
+msgstr "Arrêtez la minuterie avant de soumettre son temps."
+
+msgid "This time has already been submitted."
+msgstr "Ce temps a déjà été soumis."
+
+msgid "You don't have permission to approve time."
+msgstr "Vous n'avez pas la permission d'approuver le temps."
+
+msgid "This is your own time: someone else must approve it."
+msgstr "C'est votre propre temps : une autre personne doit l'approuver."
+
+msgid "This time is already billed."
+msgstr "Ce temps est déjà facturé."
+
+msgid "This time isn't approved."
+msgstr "Ce temps n'est pas approuvé."
+
+msgid "This time is already approved."
+msgstr "Ce temps est déjà approuvé."
+
+msgid "This time isn't waiting for approval."
+msgstr "Ce temps n'attend pas d'approbation."
+
+msgid "Say why the time is rejected: the person sees the reason."
+msgstr "Indiquez pourquoi le temps est rejeté : la personne voit le motif."
 
 msgid "Give the group a name."
 msgstr "Donnez un nom au groupe."

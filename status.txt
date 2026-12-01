@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1183   Remaining: 1604   Progress: 42.45%
+TOTAL ATOMIC TASKS: 2787   Completed: 1184   Remaining: 1603   Progress: 42.48%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1562,7 +1562,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ J-02-T10 — Approval inbox with bulk approve/reject reason
 ✅ J-02-T11 — Overnight timer guard (beat job notifies after 10 h running)
 ✅ J-02-T12 — Timesheet report (by user/project/billable)
-❌ J-02-T13 — i18n + guide
+✅ J-02-T13 — i18n + guide
 
 [H-05]
 ❌ H-05-T01 — ADR-005 costing model (average vs FIFO, location costing, recalculation policy, lock interaction)

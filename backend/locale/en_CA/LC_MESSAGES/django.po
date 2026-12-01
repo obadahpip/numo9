@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:07-0500\n"
+"POT-Creation-Date: 2026-12-01 07:49-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2814,6 +2814,15 @@ msgid "See projects and their profitability"
 msgstr ""
 
 msgid "Create projects and track time and costs against them"
+msgstr ""
+
+msgid "See timesheets and time reports"
+msgstr ""
+
+msgid "Enter time on projects, run timers and submit timesheets"
+msgstr ""
+
+msgid "Approve and reject time on projects"
 msgstr ""
 
 msgid "See amounts in foreign currencies and exchange gains and losses"
@@ -9735,6 +9744,14 @@ msgstr ""
 msgid "The return for %(period)s was due on %(due_date)s and isn't filed."
 msgstr ""
 
+#, python-format
+msgid "Your timer on %(project)s is still running"
+msgstr ""
+
+#, python-format
+msgid "It has been running for %(hours)s hours since %(started)s. Stop it, or adjust the time if you forgot it."
+msgstr ""
+
 msgid "Journal entries not posted (draft or awaiting approval)"
 msgstr ""
 
@@ -10421,6 +10438,9 @@ msgstr ""
 msgid "target margin %"
 msgstr ""
 
+msgid "hourly rate"
+msgstr ""
+
 msgid "projects"
 msgstr ""
 
@@ -10440,6 +10460,9 @@ msgstr ""
 msgid "Enter a budget of zero or more."
 msgstr ""
 
+msgid "Enter a rate of zero or more."
+msgstr ""
+
 msgid "Enter a target margin between -100 % and 100 %."
 msgstr ""
 
@@ -10448,9 +10471,6 @@ msgid "%(name)s isn't a customer. Add the Customer role to the contact, or choos
 msgstr ""
 
 msgid "estimate (hours)"
-msgstr ""
-
-msgid "hourly rate"
 msgstr ""
 
 msgid "project task"
@@ -10467,9 +10487,6 @@ msgid "The project already has a task called %(name)s."
 msgstr ""
 
 msgid "Enter an estimate of zero hours or more."
-msgstr ""
-
-msgid "Enter a rate of zero or more."
 msgstr ""
 
 msgid "See projects, their tasks and their profitability"
@@ -14632,6 +14649,208 @@ msgid "Invite a client organisation's owner"
 msgstr ""
 
 msgid "change the practice's security settings"
+msgstr ""
+
+msgid "There's no such time entry."
+msgstr ""
+
+msgid "Enter a time like 1:30 or 1.5 (hours), or 90m."
+msgstr ""
+
+msgid "That project doesn't exist."
+msgstr ""
+
+#, python-format
+msgid "Choose a task of %(project)s."
+msgstr ""
+
+msgid "You can enter your own time only."
+msgstr ""
+
+msgid "Choose the project first."
+msgstr ""
+
+msgid "You can change your own time only."
+msgstr ""
+
+msgid "Enter the time, e.g. 1:30 or 1.5."
+msgstr ""
+
+msgid "Choose the entries, or a week."
+msgstr ""
+
+msgid "Choose the entries."
+msgstr ""
+
+msgid "No timer is running."
+msgstr ""
+
+#, python-format
+msgid "Week of %(week)s · %(hours)s h"
+msgstr ""
+
+msgid "Timesheets"
+msgstr ""
+
+msgid "This time is approved, so it can't be changed. Ask an approver to unapprove it first."
+msgstr ""
+
+msgid "This time is waiting for approval, so it can't be changed now."
+msgstr ""
+
+msgid "The timer is running: stop it to set its time."
+msgstr ""
+
+msgid "Enter a time of zero or more."
+msgstr ""
+
+#, python-format
+msgid "%(fixed)s of this day is submitted or approved and can't be taken away here."
+msgstr ""
+
+msgid "Submitted"
+msgstr ""
+
+msgid "Task rate"
+msgstr ""
+
+msgid "Project rate"
+msgstr ""
+
+msgid "Person's rate"
+msgstr ""
+
+msgid "No rate"
+msgstr ""
+
+msgid "task"
+msgstr ""
+
+msgid "minutes"
+msgstr ""
+
+msgid "billable"
+msgstr ""
+
+msgid "hourly cost rate"
+msgstr ""
+
+msgid "rate from"
+msgstr ""
+
+msgid "timer started at"
+msgstr ""
+
+msgid "timer time zone"
+msgstr ""
+
+msgid "timer reminder sent at"
+msgstr ""
+
+msgid "rejection reason"
+msgstr ""
+
+msgid "time entry"
+msgstr ""
+
+msgid "time entries"
+msgstr ""
+
+msgid "Enter a time above zero. To remove the time, delete the entry."
+msgstr ""
+
+msgid "An entry can't be longer than a day (24:00)."
+msgstr ""
+
+msgid "person's rate"
+msgstr ""
+
+msgid "people's rates"
+msgstr ""
+
+msgid "Enter, time and submit your own time on projects"
+msgstr ""
+
+msgid "See everyone's time on projects"
+msgstr ""
+
+msgid "Enter and change time for others, and set people's rates"
+msgstr ""
+
+msgid "Approve, reject and unapprove other people's time"
+msgstr ""
+
+msgid "Timesheet summary"
+msgstr ""
+
+msgid "Hours by person, project or billable, with the billable value and the cost of the time."
+msgstr ""
+
+msgid "timesheets"
+msgstr ""
+
+msgid "hours"
+msgstr ""
+
+msgid "billable hours"
+msgstr ""
+
+msgid "utilisation"
+msgstr ""
+
+msgid "Hours"
+msgstr ""
+
+msgid "Billable hours"
+msgstr ""
+
+msgid "Non-billable hours"
+msgstr ""
+
+msgid "Billable value"
+msgstr ""
+
+msgid "Cost"
+msgstr ""
+
+msgid "Billable"
+msgstr ""
+
+msgid "Non-billable"
+msgstr ""
+
+#, python-format
+msgid "%(day)s would reach %(total)s — a day has 24 hours. %(free)s is left on that day."
+msgstr ""
+
+msgid "Enter a time above zero, or discard the timer."
+msgstr ""
+
+msgid "Stop the timer before submitting its time."
+msgstr ""
+
+msgid "This time has already been submitted."
+msgstr ""
+
+msgid "You don't have permission to approve time."
+msgstr ""
+
+msgid "This is your own time: someone else must approve it."
+msgstr ""
+
+msgid "This time is already billed."
+msgstr ""
+
+msgid "This time isn't approved."
+msgstr ""
+
+msgid "This time is already approved."
+msgstr ""
+
+msgid "This time isn't waiting for approval."
+msgstr ""
+
+msgid "Say why the time is rejected: the person sees the reason."
 msgstr ""
 
 msgid "Give the group a name."
