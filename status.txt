@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1174   Remaining: 1613   Progress: 42.12%
+TOTAL ATOMIC TASKS: 2787   Completed: 1175   Remaining: 1612   Progress: 42.16%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1553,7 +1553,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ J-02-T01 — Wireframes: week grid, timer chip, approval inbox
 ✅ J-02-T02 — TimeEntry model (user, project, task, date, minutes, billable, rate, cost_rate, status Draft/Submitted/Approved/Rejected/Billed, timer_started_at)
 ✅ J-02-T03 — Rate resolution service (task → project → user default)
-❌ J-02-T04 — Timer start/stop service (one running per user; stop creates entry)
+✅ J-02-T04 — Timer start/stop service (one running per user; stop creates entry)
 ❌ J-02-T05 — Daily 24 h cap + lock-date checks
 ❌ J-02-T06 — Submit/approve/reject state machine; approver ≠ submitter
 ❌ J-02-T07 — API /api/v1/time-entries/ + /timer/; feature key projects.time
