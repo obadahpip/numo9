@@ -1070,11 +1070,38 @@ refuses `UPDATE` / `DELETE` of a posted row; scheduled → posted is allowed.
 | `due` | date | no | Contractual payment date |
 | `date` | date | no | Payment date: `due` rolled forward to a business day when the loan says so; never before `due` (`finance_schedule_line_date_on_or_after_due`) |
 | `opening`, `payment`, `interest`, `principal`, `closing`, `cumulative_interest` | numeric(18, 2) | no | The engine's amounts, half-up to the cent per line; payment and interest ≥ 0 (`finance_schedule_line_amounts_not_negative`) |
+| `extra` | numeric(18, 2) | no | The extra / early repayment paid with this payment (part of `payment`, all principal); 0 for a regular payment (FN-02-T14, default 0) |
 | `status` | varchar(10) | no | `scheduled`, `posted`, `skipped` (`finance_schedule_line_status_valid`) |
 | `posted_journal_id` | bigint → `ledger_journalentry` | yes | The journal the payment posted as (FN-03); set exactly when `status` is `posted` (`finance_schedule_line_journal_when_posted`); `PROTECT` |
 
 Partial index `(organisation, posted_journal)` where a journal is set
 (`finance_schedule_line_jnl_idx`).
+
+A recalculation (FN-02-T10, `numo9.finance.schedules.commit`) copies the lines of the active
+version dated before the event and every posted line — every column, status and journal included
+— into the new version, and regenerates only the later lines.
+
+### `finance_loanscheduleevent` — Loan schedule event {#finance-loanscheduleevent}
+
+A recalculation event (FN-02-T10, ADR-0010 §4–§5): what changed, from which payment and the
+version it created. `AuditedModel` + `OrgOwnedModel` (record type `finance.LoanScheduleEvent`),
+row-level security. The engine replays every event of a loan, in date order, at its recorded
+payment number whenever it regenerates the lines after the kept ones.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `loan_id` | bigint → `finance_loan` | no | `PROTECT` |
+| `version_id` | bigint → `finance_loanscheduleversion` | no | The version the event created; `PROTECT` |
+| `kind` | varchar(20) | no | `rate_change`, `extra_payment`, `payment_holiday`, `restructure` (`finance_schedule_event_kind_valid`) |
+| `date` | date | no | When it takes effect |
+| `from_n` | smallint ≥ 1 | no | The first payment it changes, fixed when recorded — never a kept (posted or earlier) payment (`finance_schedule_event_from_positive`) |
+| `amount` | numeric(18, 2) | yes | Extra payment amount, > 0 (`finance_schedule_event_amount_positive`) |
+| `recurring`, `until` | boolean, date | no / yes | Extra paid with every payment from `from_n`, optionally up to `until` |
+| `payments` | smallint | yes | Payments skipped (holiday) or remaining payments (restructure) |
+| `new_rate` | numeric(7, 4) | yes | New nominal annual rate in % (rate change, restructure) |
+| `payment_type`, `payment_amount` | varchar(20), numeric(18, 2) | yes | Restructure: new payment type / the lender's payment |
+| `rate_change_id` | bigint → `finance_loanratechange` | yes | The loan timeline's rate change of a `rate_change` event |
+| `reason` | varchar(500) | no | Why; not empty (`finance_schedule_event_reason`) |
 
 ## Notifications (`notifications`) {#notifications}
 

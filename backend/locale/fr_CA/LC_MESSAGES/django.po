@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:30-0500\n"
+"POT-Creation-Date: 2026-11-30 19:19-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5731,6 +5731,11 @@ msgid "cumulative interest"
 msgstr "intérêts cumulés"
 
 #, fuzzy
+#| msgid "first payment"
+msgid "extra payment"
+msgstr "premier paiement"
+
+#, fuzzy
 #| msgid "journal"
 msgid "posted journal"
 msgstr "écriture"
@@ -5740,6 +5745,59 @@ msgstr "ligne du calendrier de prêt"
 
 msgid "loan schedule lines"
 msgstr "lignes du calendrier de prêt"
+
+#, fuzzy
+#| msgid "loan rate change"
+msgid "Rate change"
+msgstr "changement de taux du prêt"
+
+#, fuzzy
+#| msgid "Bank payment"
+msgid "Extra payment"
+msgstr "Paiement bancaire"
+
+#, fuzzy
+#| msgid "payment method"
+msgid "Payment holiday"
+msgstr "mode de paiement"
+
+#, fuzzy
+#| msgid "business structure"
+msgid "Restructure"
+msgstr "structure de l’entreprise"
+
+#, fuzzy
+#| msgid "first payment"
+msgid "from payment"
+msgstr "premier paiement"
+
+#, fuzzy
+#| msgid "recurring bill"
+msgid "recurring"
+msgstr "facture fournisseur récurrente"
+
+msgid "until"
+msgstr "jusqu’au"
+
+#, fuzzy
+#| msgid "arguments"
+msgid "payments"
+msgstr "arguments"
+
+#, fuzzy
+#| msgid "loan rate change"
+msgid "rate change"
+msgstr "changement de taux du prêt"
+
+#, fuzzy
+#| msgid "loan schedule version"
+msgid "loan schedule event"
+msgstr "version du calendrier de prêt"
+
+#, fuzzy
+#| msgid "loan schedule versions"
+msgid "loan schedule events"
+msgstr "versions du calendrier de prêt"
 
 #, python-format
 msgid "%(loan)s is %(status)s: it can't be opened."
@@ -5855,6 +5913,168 @@ msgstr "Prélèvement — %(loan)s"
 msgid "Repayment — %(loan)s"
 msgstr "Remboursement — %(loan)s"
 
+msgid "Enter a date as YYYY-MM-DD."
+msgstr "Entrez une date au format AAAA-MM-JJ."
+
+#, fuzzy
+#| msgid "new annual rate (%)"
+msgid "Enter the new annual rate."
+msgstr "nouveau taux annuel (%)"
+
+#, fuzzy
+#| msgid "Enter an amount above zero."
+msgid "Enter an extra amount above zero."
+msgstr "Entrez un montant supérieur à zéro."
+
+#, fuzzy
+#| msgid "The start date must be on or before the end date."
+msgid "The last extra payment can't be before the first."
+msgstr "La date de début doit être égale ou antérieure à la date de fin."
+
+msgid "Say what the restructure changes: the rate, the number of payments left, the payment type or the payment."
+msgstr ""
+
+#, fuzzy
+#| msgid "Enter the English name."
+msgid "Enter the lender's payment."
+msgstr "Entrez le nom anglais."
+
+#, fuzzy
+#| msgid "Enter a percentage from 1 to 100."
+msgid "Enter a rate from 0 % to 100 %."
+msgstr "Entrez un pourcentage de 1 à 100."
+
+#, fuzzy
+#| msgid "Enter the number."
+msgid "Enter a version number."
+msgstr "Entrez le numéro."
+
+#, fuzzy
+#| msgid "Enter an amount (0 or more)."
+msgid "Enter an amount, for example 100."
+msgstr "Saisissez un montant (0 ou plus)."
+
+#, fuzzy
+#| msgid "Enter a rate of zero or more."
+msgid "Enter an amount of zero or more."
+msgstr "Saisissez un taux de zéro ou plus."
+
+#, fuzzy
+#| msgid "Use csv or xlsx."
+msgid "Use pdf or xlsx."
+msgstr "Utilisez csv ou xlsx."
+
+#, fuzzy
+#| msgid "No"
+msgid "No."
+msgstr "Non"
+
+#, fuzzy
+#| msgid "payment date"
+msgid "Payment date"
+msgstr "date de paiement"
+
+msgid "Extra"
+msgstr ""
+
+#, fuzzy
+#| msgid "interest"
+msgid "Interest"
+msgstr "intérêts"
+
+#, fuzzy
+#| msgid "principal"
+msgid "Principal"
+msgstr "capital"
+
+#, fuzzy
+#| msgid "Opening balance"
+msgid "Closing balance"
+msgstr "Solde d’ouverture"
+
+#, fuzzy
+#| msgid "cumulative interest"
+msgid "Cumulative interest"
+msgstr "intérêts cumulés"
+
+#, fuzzy
+#| msgid "Annual"
+msgid "Annual rate"
+msgstr "Annuel"
+
+#, fuzzy
+#| msgid "schedule version"
+msgid "Schedule version"
+msgstr "version du calendrier"
+
+#, fuzzy
+#| msgid "Number of months"
+msgid "Number of payments"
+msgstr "Nombre de mois"
+
+#, fuzzy
+#| msgid "Late interest"
+msgid "Total interest"
+msgstr "Intérêts de retard"
+
+#, fuzzy
+#| msgid "Total tax"
+msgid "Total cost"
+msgstr "Total des taxes"
+
+msgid "Interest this year (calendar)"
+msgstr ""
+
+#, fuzzy
+#| msgid "fiscal year end day"
+msgid "Interest this fiscal year"
+msgstr "jour de fin d’exercice"
+
+#, fuzzy
+#| msgid "Create client organisations"
+msgid "Interest remaining"
+msgstr "Créer des organisations clientes"
+
+#, fuzzy
+#| msgid "payment date"
+msgid "Payoff date"
+msgstr "date de paiement"
+
+msgid "As of"
+msgstr ""
+
+#, fuzzy
+#| msgid "Scheduled"
+msgid "Schedule"
+msgstr "Prévu"
+
+msgid "A revolving line of credit has no payment schedule: its interest is worked out on each statement from the draws and repayments."
+msgstr ""
+
+#, fuzzy
+#| msgid "Enter the disbursement date and the first payment date before activating %(loan)s: the schedule starts from them."
+msgid "Enter the amount, the term and the first payment date to see the schedule."
+msgstr "Entrez la date de décaissement et la date du premier versement avant d’activer %(loan)s : le calendrier part de ces dates."
+
+msgid "A draft loan's terms are edited directly; recalculation events are for active loans."
+msgstr ""
+
+#, fuzzy
+#| msgid "Say why the rate changes (the lender's notice, a prime rate change…)."
+msgid "Say why the schedule changes (the lender's notice, an extra payment…)."
+msgstr "Indiquez pourquoi le taux change (avis du prêteur, variation du taux préférentiel…)."
+
+#, fuzzy
+#| msgid "Enter a rate of zero or more."
+msgid "Enter an extra amount of zero or more."
+msgstr "Saisissez un taux de zéro ou plus."
+
+msgid "Every payment of this loan is made; there is nothing left to pay early."
+msgstr ""
+
+msgid "The loan is paid off."
+msgstr ""
+
 #, python-format
 msgid "%(loan)s is %(status)s, so its terms are fixed (%(fields)s). Record a rate change or a restructure instead."
 msgstr "%(loan)s est %(status)s : ses conditions sont donc figées (%(fields)s). Enregistrez plutôt un changement de taux ou une restructuration."
@@ -5895,6 +6115,16 @@ msgstr "%(loan)s est actif. Remboursez-le, refinancez-le ou radiez-le avant de l
 #, python-format
 msgid "%(loan)s still has a balance: a loan is archived only when nothing is owed."
 msgstr "%(loan)s a encore un solde : un prêt s’archive seulement lorsque plus rien n’est dû."
+
+#, fuzzy
+#| msgid "organisation"
+msgid "Amortization schedule"
+msgstr "organisation"
+
+#, fuzzy
+#| msgid "This comparison applies to amounts only."
+msgid "This loan has no payments yet."
+msgstr "Cette comparaison s’applique aux montants seulement."
 
 msgid "Enter the yearly interest rate from the contract, 0 or more (for example 6.99)."
 msgstr "Entrez le taux d’intérêt annuel du contrat, 0 ou plus (par exemple 6,99)."
@@ -9529,9 +9759,6 @@ msgstr "enregistrement du domaine d’envoi"
 msgid "sending domain records"
 msgstr "enregistrements du domaine d’envoi"
 
-msgid "until"
-msgstr "jusqu’au"
-
 msgid "detail"
 msgstr "détail"
 
@@ -11025,9 +11252,6 @@ msgstr "Seule une note de frais en brouillon peut être supprimée."
 msgid "You can submit your own expense claims only."
 msgstr "Vous ne pouvez soumettre que vos propres notes de frais."
 
-msgid "Enter a date as YYYY-MM-DD."
-msgstr "Entrez une date au format AAAA-MM-JJ."
-
 msgid "Add at least one receipt or trip with an amount before submitting."
 msgstr ""
 
@@ -12452,11 +12676,6 @@ msgstr ""
 
 msgid "Accounting and tax books, side by side"
 msgstr ""
-
-#, fuzzy
-#| msgid "Opening balance"
-msgid "Closing balance"
-msgstr "Solde d’ouverture"
 
 #, fuzzy, python-format
 #| msgid "There's no %(side)s tax code %(code)s."

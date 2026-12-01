@@ -29,8 +29,9 @@ a receivable, GIFI 2360 or 1300; interest goes to revenue).
    number as the reference — the global search finds the loan by it.
 2. Enter the five numbers from the lender's paper: **amount**, **annual rate** (6.99, 6.99 % or
    0.0699 all mean 6.99 %), **term** in months, **payment frequency** and **first payment** date.
-3. The schedule card shows the number of payments; the payment, total interest and payoff date
-   appear there with the schedule.
+3. The schedule card shows the number of payments. Once the loan is saved, its **Schedule** tab
+   shows every payment split into principal and interest — see
+   [Loan schedules: how they are calculated](loan-schedules.md).
 4. The **accounts** card shows what the loan will use: its own liability sub-account named after
    the loan (for example *2701 Vehicle loan — RBC Royal Bank*), the interest expense account and
    the accrued interest account — existing ones, or new ones with their GIFI codes. Nothing is

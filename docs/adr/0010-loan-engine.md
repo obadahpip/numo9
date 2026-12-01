@@ -214,6 +214,27 @@ book reports (FN-05) but post the same lines.
 - The posted-prefix property test (FN-02-T10) and the disbursement single-posting acceptance test
   (FN-01-T17) run in CI; `lint-imports` keeps journal-line writes inside the ledger services.
 
+### Implementation notes (FN-02)
+
+Conventions the FN-02 engine (`numo9.finance.schedule`) fixes where this record leaves a choice;
+the user guide [Loan schedules](../user-guide/loan-schedules.md) explains them to accountants.
+
+- **Payment number of an event** — an event applies from a payment number (`from_n`) worked out
+  when it is recorded: a rate change from the first period starting on or after its date, the
+  other events from the first payment due on or after it, but never from a kept (posted or
+  earlier) payment. It is stored with the event, so later recalculations replay it identically.
+- **Payment holiday** — the skipped lines pay nothing (status *skipped*), their interest is
+  capitalised, and the balance is re-amortised over the remaining payments (the term does not
+  move). The last payment can't be skipped.
+- **Restructure** — from its payment: any of a new rate, a new number of remaining payments (the
+  term moves), a new payment type or the lender's payment; then re-amortised.
+- **Rate change** keeps the term (re-amortised payment); keeping the payment and moving the
+  payoff date instead is a restructure with the lender's payment.
+- **Daily-basis term loans** — interest runs actual/365 from the previous actual payment date (the
+  disbursement date for the first) to the actual payment date.
+- **Browser preview** — the TypeScript port (`frontend/src/finance/schedule/engine.ts`) uses exact
+  `bigint` ratios; `parity.json`, written by the Python engine, keeps both identical (FN-02-T13).
+
 ## Pros and cons of the options
 
 ### Option 1 — stored conventions, effective periodic rate, versioned schedules
