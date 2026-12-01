@@ -683,6 +683,11 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.billing.apply_changes",
         "schedule": crontab(minute="9,24,39,54"),
     },
+    # Overnight timer guard (J-02-T11): a timer running 10 hours is reminded once (its stamp).
+    "numo9.timesheets.timer_reminders": {
+        "task": "numo9.timesheets.timer_reminders",
+        "schedule": crontab(minute="2,17,32,47"),
+    },
 }
 
 # ---- File storage and documents inbox (A-06, docs/architecture/files.md) ------------------------
