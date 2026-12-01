@@ -16,7 +16,9 @@ a store fit-out, an audit engagement. Projects are part of the Accounting produc
 - ``start_date`` / ``end_date`` — optional; the end is not before the start (database check);
 - ``budget_revenue`` / ``budget_cost`` — the budget, 2 decimals, never negative;
 - ``target_margin_pct`` — the margin the project should make (−100 … 100, optional): the margin
-  health colour compares the actual margin with it.
+  health colour compares the actual margin with it;
+- ``hourly_rate`` — the project's billing rate per hour for time (optional, never negative): a time
+  entry takes its task's rate, else this one, else the person's (J-02-T03).
 
 ``ProjectTask`` — a task of a project (demolition, cabinet install): ``name`` (unique in its project
 with case ignored among live tasks), ``estimate_hours`` and the hourly ``rate`` (both optional,
@@ -93,6 +95,9 @@ class Project(AuditedModel, OrgOwnedModel):
     target_margin_pct = models.DecimalField(
         _("target margin %"), max_digits=5, decimal_places=2, null=True, blank=True
     )
+    hourly_rate = models.DecimalField(
+        _("hourly rate"), max_digits=MONEY_DIGITS, decimal_places=4, null=True, blank=True
+    )
 
     class Meta:
         ordering = ("code",)
@@ -127,6 +132,10 @@ class Project(AuditedModel, OrgOwnedModel):
                 condition=models.Q(target_margin_pct__isnull=True)
                 | models.Q(target_margin_pct__gte=-100, target_margin_pct__lte=100),
                 name="projects_project_target_margin_range",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(hourly_rate__isnull=True) | models.Q(hourly_rate__gte=0),
+                name="projects_project_rate_not_negative",
             ),
         ]
         indexes: ClassVar[list[models.Index]] = [
@@ -199,6 +208,8 @@ class Project(AuditedModel, OrgOwnedModel):
             value = getattr(self, field)
             if value is not None and Decimal(value) < 0:
                 refuse(field, _("Enter a budget of zero or more."), "projects.project.budget")
+        if self.hourly_rate is not None and Decimal(self.hourly_rate) < 0:
+            refuse("hourly_rate", _("Enter a rate of zero or more."), "projects.project.rate")
         pct = self.target_margin_pct
         if pct is not None and not Decimal(-100) <= Decimal(pct) <= Decimal(100):
             refuse(

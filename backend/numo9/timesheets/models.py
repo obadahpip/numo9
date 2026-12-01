@@ -20,6 +20,11 @@ one day:
   J-02-T11);
 - ``submitted_*`` / ``decided_*`` / ``rejection_reason`` — the approval trail.
 
+``PersonRate`` (J-02-T03) — a person's default rates in the organisation: ``rate`` (what an hour of
+their time is billed at when neither the task nor the project has a rate) and ``cost_rate`` (what an
+hour costs the organisation — the project's "time at cost"). One per person (an employee link, M-01,
+may later fill it).
+
 Every rule on the values is also a database check.
 """
 
@@ -301,4 +306,66 @@ class TimeEntry(AuditedModel, OrgOwnedModel):
             "timer_reminded_at",
         }:
             self.clean()
+        super().save(*args, **kwargs)
+
+
+class PersonRate(AuditedModel, OrgOwnedModel):
+    """A person's default billing and cost rates per hour (module docstring)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="time_rates",
+        verbose_name=_("person"),
+    )
+    rate = models.DecimalField(
+        _("hourly rate"),
+        max_digits=RATE_DIGITS,
+        decimal_places=RATE_PLACES,
+        null=True,
+        blank=True,
+    )
+    cost_rate = models.DecimalField(
+        _("hourly cost rate"),
+        max_digits=RATE_DIGITS,
+        decimal_places=RATE_PLACES,
+        null=True,
+        blank=True,
+    )
+
+    class Meta:
+        ordering = ("organisation", "user")
+        verbose_name = _("person's rate")
+        verbose_name_plural = _("people's rates")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "user"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="timesheets_personrate_one_per_person",
+            ),
+            models.CheckConstraint(
+                condition=(models.Q(rate__isnull=True) | models.Q(rate__gte=0))
+                & (models.Q(cost_rate__isnull=True) | models.Q(cost_rate__gte=0)),
+                name="timesheets_personrate_not_negative",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return str(getattr(self.user, "name", "") or self.user_id)
+
+    def audit_label(self) -> str:
+        return str(self)
+
+    def clean(self) -> None:
+        from decimal import Decimal
+
+        for field in ("rate", "cost_rate"):
+            value = getattr(self, field)
+            if value is not None and Decimal(value) < 0:
+                raise TimesheetError.on(
+                    field, _("Enter a rate of zero or more."), "timesheets.rate.negative"
+                )
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.clean()
         super().save(*args, **kwargs)

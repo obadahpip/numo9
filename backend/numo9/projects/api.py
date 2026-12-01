@@ -125,6 +125,7 @@ def project_body(project: Project, pnl: ProjectPnl | None = None) -> dict[str, A
         "target_margin_pct": None
         if project.target_margin_pct is None
         else f"{project.target_margin_pct:.2f}",
+        "hourly_rate": None if project.hourly_rate is None else f"{project.hourly_rate:.4f}",
         "url": f"/o/{project.organisation.public_id}/projects/{project.public_id}",
         "updated_at": project.updated_at,
     }
@@ -145,6 +146,9 @@ class ProjectSerializer(serializers.Serializer[Any]):
     budget_cost = serializers.DecimalField(max_digits=18, decimal_places=2, required=False)
     target_margin_pct = serializers.DecimalField(
         max_digits=5, decimal_places=2, required=False, allow_null=True
+    )
+    hourly_rate = serializers.DecimalField(
+        max_digits=18, decimal_places=4, required=False, allow_null=True
     )
 
 
@@ -178,6 +182,7 @@ def _apply(project: Project, data: dict[str, Any]) -> Project:
         "budget_revenue",
         "budget_cost",
         "target_margin_pct",
+        "hourly_rate",
     ):
         if field in data:
             setattr(project, field, data[field])
