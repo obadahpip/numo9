@@ -13,6 +13,7 @@ STOCK_AUDIT_TYPES = (
     "inventory.StockTransfer",
     "inventory.AdjustmentReason",
     "inventory.CostingSettings",
+    "inventory.LandedCostAllocation",
 )
 
 

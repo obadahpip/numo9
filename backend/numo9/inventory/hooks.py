@@ -355,8 +355,12 @@ def bill_posted(bill: Any, user: Any = ACTING) -> None:
 
 
 def bill_voided(bill: Any, user: Any = ACTING, date: dt.date | None = None) -> None:
-    """Bill void: its receipts are reversed and its GRNI clearing given back."""
+    """Bill void: its landed costs (H-05-T11) and receipts are reversed and its GRNI clearing
+    given back."""
+    from .landed_cost import reverse_for_bill
+
     day = date or bill.date
+    reverse_for_bill(bill, user, day, _("Bill %(number)s voided") % {"number": bill.number})
     received = list(
         StockMovement._base_manager.filter(
             organisation_id=bill.organisation_id,

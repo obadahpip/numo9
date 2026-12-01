@@ -386,7 +386,7 @@ class MovementService:
             locked = list(
                 StockMovement._base_manager.select_for_update(of=("self",))
                 .filter(pk__in=ids)
-                .select_related("item", "location", "journal_entry")
+                .select_related("item", "location", "journal_entry", "adjusts")
                 .order_by("pk")
             )
             for movement in locked:
@@ -413,6 +413,7 @@ class MovementService:
                             m.type,
                             reversal_of=m,
                             source_line_id=m.source_line_id,
+                            adjusts=m.adjusts,
                         ),
                         -Decimal(m.base_qty),
                         date,
@@ -460,6 +461,7 @@ class MovementService:
                     description=reason[:300],
                     created_by=creator,
                     cost_basis=CostBasis.REVERSAL,
+                    adjusts=m.adjusts,
                 )
                 for m in locked
             ]

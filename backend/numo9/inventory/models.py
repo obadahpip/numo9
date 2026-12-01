@@ -1359,3 +1359,140 @@ class CostLayer(OrgOwnedModel):
         return (
             f"{self.item_id} @ {self.location_id or '*'}: {self.qty_remaining} @ {self.unit_cost}"
         )
+
+
+class LandedCostBasis(models.TextChoices):
+    """How a landed cost is spread over the receipts (H-05-T11)."""
+
+    VALUE = "value", _("By value")
+    QUANTITY = "quantity", _("By quantity")
+    WEIGHT = "weight", _("By weight")
+
+
+class LandedCostStatus(models.TextChoices):
+    APPLIED = "applied", _("Applied")
+    REVERSED = "reversed", _("Reversed")
+
+
+class LandedCostAllocation(AuditedModel, OrgOwnedModel):
+    """A bill line's landed cost (freight, duty, brokerage, insurance) allocated to the goods it
+    brought in (H-05-T11, ADR-0011 §6): ``amount`` (base currency, the line's net at the bill's
+    rate) spread over goods-receipt movements by ``basis``. The part of each receipt still on hand
+    is a landed-cost revaluation (Dr Inventory), the part already sold Dr COGS, both Cr the bill
+    line's account, in one ``journal_entry`` dated ``date``. One applied allocation per bill line;
+    a reversal (bill void, or by hand) reverses its journal and revaluations."""
+
+    bill_line = models.ForeignKey(
+        "purchases.BillLine",
+        on_delete=models.PROTECT,
+        related_name="landed_costs",
+        verbose_name=_("bill line"),
+    )
+    basis = models.CharField(
+        _("basis"), max_length=10, choices=LandedCostBasis.choices, default=LandedCostBasis.VALUE
+    )
+    amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
+    date = models.DateField(_("date"))
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=LandedCostStatus.choices,
+        default=LandedCostStatus.APPLIED,
+    )
+    journal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+    reversal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reversal journal"),
+    )
+
+    class Meta:
+        verbose_name = _("landed cost allocation")
+        verbose_name_plural = _("landed cost allocations")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("bill_line",),
+                condition=models.Q(status="applied", deleted_at__isnull=True),
+                name="inventory_landedcost_one_applied_per_line",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="inventory_landedcost_amount_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(basis__in=LandedCostBasis.values),
+                name="inventory_landedcost_basis_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.amount} {self.basis} → bill line {self.bill_line_id}"
+
+    def audit_label(self) -> str:
+        return _("Landed cost %(amount)s") % {"amount": self.amount}
+
+
+class LandedCostAllocationLine(OrgOwnedModel):
+    """One receipt's share of a landed cost (H-05-T11): the basis value it was spread by (its
+    value, quantity or the weight entered), the amount allocated (Σ = the allocation's amount,
+    penny remainder to the largest line), split into on hand (``revaluation``) and sold."""
+
+    allocation = models.ForeignKey(
+        LandedCostAllocation,
+        on_delete=models.CASCADE,
+        related_name="lines",
+        verbose_name=_("allocation"),
+    )
+    receipt = models.ForeignKey(
+        StockMovement,
+        on_delete=models.PROTECT,
+        related_name="landed_cost_shares",
+        verbose_name=_("receipt"),
+    )
+    weight = models.DecimalField(
+        _("weight"), max_digits=18, decimal_places=4, null=True, blank=True
+    )
+    basis_value = models.DecimalField(
+        _("basis value"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
+    on_hand_qty = models.DecimalField(
+        _("quantity on hand"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES, default=Decimal(0)
+    )
+    on_hand_amount = models.DecimalField(
+        _("to inventory"), max_digits=18, decimal_places=2, default=Decimal(0)
+    )
+    sold_amount = models.DecimalField(
+        _("to cost of goods sold"), max_digits=18, decimal_places=2, default=Decimal(0)
+    )
+    revaluation = models.ForeignKey(
+        StockMovement,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("revaluation"),
+    )
+
+    class Meta:
+        ordering = ("allocation_id", "pk")
+        verbose_name = _("landed cost share")
+        verbose_name_plural = _("landed cost shares")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(amount=models.F("on_hand_amount") + models.F("sold_amount")),
+                name="inventory_landedcostline_split_adds_up",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.amount} → {self.receipt_id}"
