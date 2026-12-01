@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1153   Remaining: 1634   Progress: 41.37%
+TOTAL ATOMIC TASKS: 2787   Completed: 1154   Remaining: 1633   Progress: 41.41%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1519,7 +1519,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-04-T15 — Adjustment editor and transfer editor UI (DocumentGrid, reason picker, location pickers, post/draft)
 ✅ H-04-T16 — Movement list screen + drill links (movement ↔ JE ↔ source document)
 ✅ H-04-T17 — manage.py tieout_inventory (GL Inventory per account vs valuation) + exceptions-engine rule inventory_gl_mismatch (K-09 registry)
-❌ H-04-T18 — Hypothesis property test: random sequence of receipts/issues/adjustments/transfers/revisions → GL inventory = valuation and on-hand = Σ movements
+✅ H-04-T18 — Hypothesis property test: random sequence of receipts/issues/adjustments/transfers/revisions → GL inventory = valuation and on-hand = Σ movements
 ❌ H-04-T19 — i18n keys, audit hooks, search registration for adjustments/transfers
 ❌ H-04-T20 — Docs: posting map table (movement type → JE lines) in data dictionary
 
