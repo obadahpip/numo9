@@ -112,7 +112,7 @@ def install_default_asset_types(organisation: Any, *, actor: Any = None) -> Inst
         with audit_batch(
             "Default asset types created",
             organisation=organisation,
-            meta={"template": TEMPLATE, "types": [d.key for d in missing]},
+            meta={"chart_template": TEMPLATE, "asset_types": [d.key for d in missing]},
         ):
             for default in missing:
                 cost, accum, expense = (

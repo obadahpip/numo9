@@ -151,3 +151,24 @@ def test_a_new_depreciable_account_without_a_type_is_reported() -> None:
         )
         tools.save()
     assert [a.code for a in unmapped_fixed_asset_accounts(org)] == ["1670"]
+
+
+def test_demo_copies_and_wipes_the_types_with_the_chart() -> None:
+    from numo9.demo.seeders import seed_models
+    from numo9.ledger.models import Account as LedgerAccount
+
+    tables = seed_models()
+    assert tables.index(AssetType) == tables.index(LedgerAccount) + 1  # parents first
+
+
+def test_the_install_is_its_own_audit_batch_after_the_chart() -> None:
+    from numo9.audit.batch import SUMMARY_ACTION
+    from numo9.audit.models import AuditEvent
+
+    org = org_with_chart()
+    with org_context(org):
+        summaries = AuditEvent.objects.filter(organisation=org, action=SUMMARY_ACTION)
+        chart = summaries.get(meta__template="ca_v1")  # the chart's own batch stays unique
+        types = summaries.get(meta__chart_template="ca_v1")
+    assert types.meta["asset_types"] == [d.key for d in DEFAULT_TYPES]
+    assert chart.batch_id != types.batch_id
