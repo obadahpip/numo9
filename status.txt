@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1210   Remaining: 1577   Progress: 43.42%
+TOTAL ATOMIC TASKS: 2787   Completed: 1211   Remaining: 1576   Progress: 43.45%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1566,7 +1566,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 
 [H-05]
 ✅ H-05-T01 — ADR-005 costing model (average vs FIFO, location costing, recalculation policy, lock interaction)
-❌ H-05-T02 — Wireframes: costing settings card, landed-cost dialog, "Why this cost?" popover
+✅ H-05-T02 — Wireframes: costing settings card, landed-cost dialog, "Why this cost?" popover
 ❌ H-05-T03 — CostingSettings (org: method, per_location, effective_from) + change-guard (fiscal-year start only, audited)
 ❌ H-05-T04 — ItemCost state (item, location nullable, avg_cost, qty) for average method
 ❌ H-05-T05 — CostLayer model (item, location, receipt movement FK, qty_in, qty_remaining, unit_cost) for FIFO
