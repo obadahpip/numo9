@@ -74,6 +74,22 @@ def base_cost(line: Any) -> Decimal:
     return Decimal(line.unit_price or 0) / base_ratio(line)
 
 
+def base_rate(organisation: Any, document: Any, day: dt.date) -> Decimal:
+    """Base currency per unit of ``document``'s currency on ``day`` (H-05 edge case: currency
+    receipts are costed at the R-02 rate of the receipt's date): 1 for a base-currency
+    document; else the R-01 resolver's rate for the day, falling back to the document's own rate
+    when no rate is known."""
+    from numo9.currencies.rates import RateMissing, base_currency, resolve_rate
+
+    currency = (getattr(document, "currency", "") or "").upper()
+    if not currency or currency == base_currency(organisation).upper():
+        return Decimal(1)
+    try:
+        return Decimal(resolve_rate(organisation, currency, day).rate)
+    except RateMissing:
+        return Decimal(getattr(document, "exchange_rate", None) or 1)
+
+
 def _base(qty: Decimal) -> Decimal:
     return Decimal(qty).quantize(_QTY, rounding=ROUND_HALF_UP)
 
@@ -100,6 +116,7 @@ class InventorySink:
             location = default_location(organisation)
             lines: list[MovementLine] = []
             po_lines = []
+            rate = base_rate(organisation, receipt.purchase_order, receipt.date)
             for movement in movements:
                 po_line = PurchaseOrderLine._base_manager.select_related("item").get(
                     pk=movement.po_line_id
@@ -114,7 +131,7 @@ class InventorySink:
                         location,
                         _base(Decimal(movement.quantity) * base_ratio(po_line)),
                         MovementType.RECEIPT,
-                        unit_cost=base_cost(po_line),
+                        unit_cost=base_cost(po_line) * rate,
                         contra_account=grni,
                         source_line_id=str(po_line.public_id),
                         contact=receipt.purchase_order.contact,
@@ -311,7 +328,8 @@ def bill_posted(bill: Any, user: Any = ACTING) -> None:
                     location,
                     _base(Decimal(line.base_qty if line.base_qty is not None else line.quantity)),
                     MovementType.RECEIPT,
-                    unit_cost=base_cost(line),
+                    # In base currency at the bill's rate: what the bill debited (R-02).
+                    unit_cost=base_cost(line) * Decimal(bill.exchange_rate or 1),
                     # The bill debited the line's account; the receipt moves it to Inventory.
                     contra_account=line.account,
                     source_line_id=str(line.public_id),
