@@ -4,7 +4,7 @@
   FN-02-T19 — amortisation schedule (PDF): Letter, one-inch margins (documents/base.html), headed
   by the organisation's printed name; the summary, then one row per payment.
 {% endcomment %}
-{% block title %}{% translate "Amortisation schedule" %} — {{ loan_label }}{% endblock %}
+{% block title %}{% translate "Amortization schedule" %} — {{ loan_label }}{% endblock %}
 {% block style %}
   .summary { width: auto; margin-block-end: 12pt; }
   .summary th { text-transform: none; font-size: 8pt; padding-inline-end: 12pt; border: 0; }
@@ -15,7 +15,7 @@
   .schedule tr.muted td { color: #5B6472; }
 {% endblock %}
 {% block content %}
-  <h1>{% translate "Amortisation schedule" %}</h1>
+  <h1>{% translate "Amortization schedule" %}</h1>
   <table class="summary">
     <tbody>
       {% for label, value in summary %}
