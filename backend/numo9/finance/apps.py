@@ -13,6 +13,7 @@ FINANCE_AUDIT_TYPES = (
     "finance.LoanScheduleEvent",
     "finance.LoanPosting",
     "finance.FinanceSettings",
+    "finance.LenderStatement",
 )
 
 
@@ -53,6 +54,7 @@ class FinanceConfig(AppConfig):
         SWEEP_FACTORIES["finance.LoanScheduleLine"] = _sweep_schedule_line
         # ...and for the posting endpoints (FN-03-T03, T13).
         SWEEP_FACTORIES["finance.LoanPosting"] = _sweep_posting
+        SWEEP_FACTORIES["finance.LenderStatement"] = _sweep_lender_statement
 
 
 def _sweep_loan(organisation: Any) -> Any:
@@ -185,6 +187,25 @@ def _sweep_posting(organisation: Any) -> Any:
             idempotency_key=f"loan:{loan.public_id}:v1:n1",
             n=1,
             date=dt.date(2026, 12, 1),
+        )
+        row.save()
+        return row
+
+
+def _sweep_lender_statement(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import LenderStatement
+
+    loan = _sweep_loan(organisation)
+    with org_context(organisation):
+        row = LenderStatement(
+            organisation=organisation,
+            loan=loan,
+            source="manual",
+            statement_date=dt.date(2027, 1, 1),
         )
         row.save()
         return row

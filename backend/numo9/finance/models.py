@@ -1226,3 +1226,86 @@ class FinanceSettings(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return str(_("Finance settings"))
+
+
+# ---- lender statements (FN-03-T11, EXTRA X8) ------------------------------------------------
+
+
+class StatementSource(models.TextChoices):
+    CSV = "csv", _("CSV file")
+    XLSX = "xlsx", _("Excel file")
+    MANUAL = "manual", _("Typed in from a PDF or paper statement")
+
+
+class LenderStatement(AuditedModel, OrgOwnedModel):
+    """A statement the lender sent for a loan (FN-03-T11): its rows are compared with the schedule
+    and the differences listed (``numo9.finance.lender_statements``). Nothing posts from it."""
+
+    loan = models.ForeignKey(
+        Loan, on_delete=models.PROTECT, related_name="lender_statements", verbose_name=_("loan")
+    )
+    source = models.CharField(_("source"), max_length=10, choices=StatementSource.choices)
+    file_name = models.CharField(_("file name"), max_length=255, blank=True)
+    statement_date = models.DateField(_("statement date"))
+    reviewed_at = models.DateTimeField(_("reviewed at"), null=True, blank=True)
+    reviewed_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reviewed by"),
+    )
+
+    class Meta:
+        ordering = ("loan", "-statement_date", "-pk")
+        verbose_name = _("lender statement")
+        verbose_name_plural = _("lender statements")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(source__in=StatementSource.values),
+                name="finance_lender_statement_source_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.loan} · {self.statement_date.isoformat()}"
+
+
+class LenderStatementLine(OrgOwnedModel):
+    """One row of a lender statement: a payment date and whichever of payment, interest,
+    principal and balance the lender shows (empty = not on the statement)."""
+
+    statement = models.ForeignKey(
+        LenderStatement,
+        on_delete=models.CASCADE,
+        related_name="lines",
+        verbose_name=_("lender statement"),
+    )
+    row = models.PositiveIntegerField(_("row"))
+    date = models.DateField(_("date"))
+    payment = models.DecimalField(
+        _("payment"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, null=True, blank=True
+    )
+    interest = models.DecimalField(
+        _("interest"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, null=True, blank=True
+    )
+    principal = models.DecimalField(
+        _("principal"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, null=True, blank=True
+    )
+    balance = models.DecimalField(
+        _("balance"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES, null=True, blank=True
+    )
+
+    class Meta:
+        ordering = ("statement", "date", "row")
+        verbose_name = _("lender statement line")
+        verbose_name_plural = _("lender statement lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("statement", "row"), name="finance_lender_statement_row_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.date.isoformat()} {self.balance}"
