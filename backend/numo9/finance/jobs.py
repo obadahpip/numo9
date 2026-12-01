@@ -8,7 +8,8 @@ it, FN-03-T04) is tried again — it posts on its own date once the date is open
 bank match or by confirmation are left to the bank line and to people.
 
 ``post_due_all(now)`` — the beat job ``numo9.finance.post_loan_payments``, **hourly** like the
-automatic reversals: organisations' days start at different UTC hours, so each organisation is run
+automatic reversals, also posts the month-end interest accruals (``accruals.post_accruals``,
+FN-03-T06): organisations' days start at different UTC hours, so each organisation is run
 with its local date (A-05 ``local_date``), and an organisation whose day hasn't changed finds
 nothing new.
 
@@ -31,6 +32,7 @@ from django.utils import timezone
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
 
+from .accruals import post_accruals
 from .models import (
     Loan,
     LoanPosting,
@@ -132,5 +134,7 @@ def post_due_all(now: dt.datetime | None = None) -> dict[str, int]:
         )
     ).order_by("pk")
     for organisation in organisations:
-        total.update(post_due(organisation, local_today(organisation, now)))
+        today = local_today(organisation, now)
+        total.update(post_due(organisation, today))
+        total.update(post_accruals(organisation, today))
     return dict(total)

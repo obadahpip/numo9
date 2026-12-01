@@ -12,6 +12,7 @@ FINANCE_AUDIT_TYPES = (
     "finance.LoanScheduleVersion",
     "finance.LoanScheduleEvent",
     "finance.LoanPosting",
+    "finance.FinanceSettings",
 )
 
 

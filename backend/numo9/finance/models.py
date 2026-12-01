@@ -1181,3 +1181,31 @@ class LoanPosting(AuditedModel, OrgOwnedModel):
 def payment_key(loan: Loan, version: int, n: int) -> str:
     """The idempotency key of payment ``n`` posted from schedule ``version`` of ``loan``."""
     return f"loan:{loan.public_id}:v{version}:n{n}"
+
+
+class FinanceSettings(AuditedModel, OrgOwnedModel):
+    """The organisation's Finance settings (FN-03-T06), one row per organisation, created with its
+    defaults the first time they are read (``numo9.finance.accruals.finance_settings``).
+
+    ``accrue_loan_interest`` — post the month-end accrual of loan interest (from the last payment
+    date to the month end, reversed on the first day of the next month). On by default: Numo9's
+    books are accrual-basis (the GST/HST cash basis of G-06 is a tax-reporting choice, not the
+    books' basis)."""
+
+    accrue_loan_interest = models.BooleanField(
+        _("accrue loan interest at month end"), default=True, db_default=True
+    )
+
+    class Meta:
+        verbose_name = _("finance settings")
+        verbose_name_plural = _("finance settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="finance_settings_one_per_org",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return str(_("Finance settings"))
