@@ -38,6 +38,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
+from numo9.orgsettings.locks import LockGuardMixin
 from numo9.tenancy.models import OrgOwnedModel
 
 #: A day has 24 hours (the cap of an entry, and of a person's day — J-02-T05).
@@ -90,8 +91,13 @@ CONTENT_FIELDS = (
 )
 
 
-class TimeEntry(AuditedModel, OrgOwnedModel):
-    """A person's time on a project for one day (module docstring)."""
+class TimeEntry(LockGuardMixin, AuditedModel, OrgOwnedModel):
+    """A person's time on a project for one day (module docstring). The J-02-T05 rules
+    (``numo9.timesheets.rules``: 24 h a day, lock dates, closed projects) run on every save."""
+
+    # Lock dates (A-05): the general-ledger lock, on a change of the time (``lock_applies``).
+    lock_module = "gl"
+    lock_date_field = "date"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -228,6 +234,14 @@ class TimeEntry(AuditedModel, OrgOwnedModel):
             return "—"
         return f"{self.minutes // 60}:{self.minutes % 60:02d}"
 
+    def lock_applies(self, stored: dict[str, Any] | None) -> bool:
+        """Creating, deleting or changing the time — not a status change alone."""
+        if stored is None:
+            return True
+        if stored.get("deleted_at") != self.deleted_at:
+            return True
+        return any(stored.get(field) != getattr(self, field) for field in CONTENT_FIELDS)
+
     def _stored(self) -> dict[str, Any] | None:
         if self.pk is None:
             return None
@@ -306,7 +320,13 @@ class TimeEntry(AuditedModel, OrgOwnedModel):
             "timer_reminded_at",
         }:
             self.clean()
-        super().save(*args, **kwargs)
+        from django.db import transaction
+
+        from .rules import check_entry
+
+        with transaction.atomic():
+            check_entry(self, self._stored())
+            super().save(*args, **kwargs)
 
 
 class PersonRate(AuditedModel, OrgOwnedModel):
