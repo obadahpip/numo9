@@ -10,6 +10,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-01 07:49-0500\n"
 "POT-Creation-Date: 2026-12-01 07:23-0500\n"
+"POT-Creation-Date: 2026-12-01 08:26-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5411,6 +5412,18 @@ msgid "%(name)s, added to %(organisation)s, contains a virus (%(signature)s). It
 msgstr ""
 
 #, python-format
+msgid "%(loan)s has no interest or accrued interest account, so its interest can't be accrued. Confirm its accounts first."
+msgstr ""
+
+#, python-format
+msgid "Interest accrued on %(loan)s from %(start)s to %(end)s"
+msgstr ""
+
+#, python-format
+msgid "The interest accrual of %(loan)s at %(date)s (%(amount)s) is held: %(reason)s"
+msgstr ""
+
+#, python-format
 msgid "Enter the rate as a number, for example 6.99, 6.99% or 0.0699."
 msgstr ""
 
@@ -5456,6 +5469,68 @@ msgid "Fixed assets isn't set up yet, so a loan can't be linked to an asset. Not
 msgstr ""
 
 msgid "This asset doesn't exist in this organisation."
+msgstr ""
+
+#, python-format
+msgid "The spend of %(amount)s on %(date)s is already reconciled. Unreconcile it first, then confirm it as the loan payment."
+msgstr ""
+
+#, python-format
+msgid "Payment %(n)s isn't in the schedule."
+msgstr ""
+
+#, python-format
+msgid "Extra payment of %(amount)s with payment %(n)s (bank line of %(date)s)"
+msgstr ""
+
+#, python-format
+msgid "With the extra payment, payment %(n)s would be %(payment)s, not the bank's %(amount)s. Choose a fee or a variance account for the difference instead."
+msgstr ""
+
+msgid "Choose a bank line of this organisation."
+msgstr ""
+
+#, python-format
+msgid "The bank line of %(date)s (%(amount)s) is already matched, coded or used by a loan payment."
+msgstr ""
+
+#, python-format
+msgid "Money %(direction)s can't be a payment of %(loan)s: a borrowed loan is paid out of the bank, a lent loan is paid into it."
+msgstr ""
+
+msgid "in"
+msgstr ""
+
+msgid "out"
+msgstr ""
+
+#, python-format
+msgid "Payment %(n)s of %(loan)s isn't waiting to be posted%(posted)s."
+msgstr ""
+
+#, python-format
+msgid " (it is posted by journal %(journal)s)"
+msgstr ""
+
+#, python-format
+msgid "The bank line is %(amount)s, %(gap)s %(more)s than payment %(n)s (%(payment)s). Choose where the difference goes: extra principal, a loan fee or a variance account."
+msgstr ""
+
+msgid "more"
+msgstr ""
+
+msgid "less"
+msgstr ""
+
+#, python-format
+msgid "The bank line is %(gap)s less than payment %(n)s: only a variance account can take a shortfall."
+msgstr ""
+
+#, python-format
+msgid "Choose the account the difference of %(gap)s goes to."
+msgstr ""
+
+msgid "Choose an account of this organisation."
 msgstr ""
 
 #, python-format
@@ -5512,6 +5587,64 @@ msgstr ""
 
 #, python-format
 msgid "Journal %(journal)s is already the disbursement of another loan."
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s: “%(value)s” in %(column)s isn't an amount. Enter it like 1,234.56."
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s has no date. Every row needs the payment date."
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s: “%(value)s” isn't a date. Enter it like 2027-02-01 or 1 Feb 2027."
+msgstr ""
+
+msgid "The file has no date column. Name the columns Date, Payment, Interest, Principal and Balance (any of them but the date may be missing)."
+msgstr ""
+
+msgid "The file has no payment, interest, principal or balance column."
+msgstr ""
+
+#, python-format
+msgid "%(name)s can't be read as an Excel workbook."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a CSV or Excel file. For a PDF statement, type its rows in instead."
+msgstr ""
+
+msgid "The file is empty."
+msgstr ""
+
+msgid "The file has no rows with figures."
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s has no figures. Enter at least the balance or the payment."
+msgstr ""
+
+msgid "Enter at least one row."
+msgstr ""
+
+msgid "The lender's statement agrees with the schedule."
+msgstr ""
+
+#, python-format
+msgid "The lender's statement shows a balance of %(lender)s, but the schedule shows %(schedule)s after the %(date)s payment. Review the payment or record a rate change."
+msgstr ""
+
+#, python-format
+msgid "The lender's statement shows interest of %(lender)s on the %(date)s payment, but the schedule shows %(schedule)s. Review the payment or record a rate change."
+msgstr ""
+
+#, python-format
+msgid "The lender's statement shows principal of %(lender)s on the %(date)s payment, but the schedule shows %(schedule)s. Review the payment or record a rate change."
+msgstr ""
+
+#, python-format
+msgid "The lender's statement shows a payment of %(lender)s on %(date)s, but the schedule shows %(schedule)s. Review the payment or record a rate change."
 msgstr ""
 
 msgid "Vehicle loan"
@@ -5599,6 +5732,15 @@ msgid "Refinanced"
 msgstr ""
 
 msgid "Written off"
+msgstr ""
+
+msgid "Automatically on the payment date"
+msgstr ""
+
+msgid "When the bank line is matched"
+msgstr ""
+
+msgid "Only when someone confirms"
 msgstr ""
 
 msgid "Conversion balances"
@@ -5736,6 +5878,15 @@ msgstr ""
 msgid "opening entry"
 msgstr ""
 
+msgid "payments post"
+msgstr ""
+
+msgid "overdue after (days)"
+msgstr ""
+
+msgid "late fee"
+msgstr ""
+
 msgid "loan"
 msgstr ""
 
@@ -5869,6 +6020,105 @@ msgstr ""
 msgid "loan schedule events"
 msgstr ""
 
+msgid "Interest accrual"
+msgstr ""
+
+msgid "Statement interest"
+msgstr ""
+
+msgid "Held"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "Daily job"
+msgstr ""
+
+msgid "Posted by a person"
+msgstr ""
+
+msgid "Bank match"
+msgstr ""
+
+msgid "Lender statement"
+msgstr ""
+
+msgid "posted by"
+msgstr ""
+
+msgid "idempotency key"
+msgstr ""
+
+msgid "extra principal"
+msgstr ""
+
+msgid "fee"
+msgstr ""
+
+msgid "variance"
+msgstr ""
+
+msgid "variance account"
+msgstr ""
+
+msgid "notified at"
+msgstr ""
+
+msgid "period end"
+msgstr ""
+
+msgid "calculated interest"
+msgstr ""
+
+msgid "loan posting"
+msgstr ""
+
+msgid "loan postings"
+msgstr ""
+
+msgid "accrue loan interest at month end"
+msgstr ""
+
+msgid "finance settings"
+msgstr ""
+
+msgid "Finance settings"
+msgstr ""
+
+msgid "CSV file"
+msgstr ""
+
+msgid "Excel file"
+msgstr ""
+
+msgid "Typed in from a PDF or paper statement"
+msgstr ""
+
+msgid "reviewed at"
+msgstr ""
+
+msgid "reviewed by"
+msgstr ""
+
+msgid "lender statement"
+msgstr ""
+
+msgid "lender statements"
+msgstr ""
+
+msgid "row"
+msgstr ""
+
+msgid "balance"
+msgstr ""
+
+msgid "lender statement line"
+msgstr ""
+
+msgid "lender statement lines"
+msgstr ""
+
 #, python-format
 msgid "%(loan)s is %(status)s: it can't be opened."
 msgstr ""
@@ -5928,6 +6178,53 @@ msgstr ""
 msgid "Add and edit loans, create their accounts, record disbursements, draws, repayments, rate changes and fees, and change their status"
 msgstr ""
 
+#, python-format
+msgid "%(loan)s is %(status)s: only an active loan's payments are posted."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has no %(accounts)s. Confirm its accounts first, then post the payment."
+msgstr ""
+
+msgid " and "
+msgstr ""
+
+#, python-format
+msgid "%(loan)s is in %(currency)s: its payments are posted in %(currency)s with the foreign-currency revaluation (R-02), not automatically."
+msgstr ""
+
+#, python-format
+msgid "Choose the account the difference of %(amount)s goes to."
+msgstr ""
+
+#, python-format
+msgid "The payment is %(amount)s: there is nothing to post."
+msgstr ""
+
+#, python-format
+msgid "Payment %(n)s of %(loan)s (%(date)s, %(amount)s) is held: %(reason)s It posts by itself once that date is open again; Numo9 never moves it to another date."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has no payment %(n)s in its schedule."
+msgstr ""
+
+#, python-format
+msgid "Payment %(n)s of %(loan)s is already posted by journal %(journal)s."
+msgstr ""
+
+#, python-format
+msgid "Payment %(n)s of %(loan)s is skipped (a payment holiday): nothing to post."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has no bank account. Choose the account its payments come from."
+msgstr ""
+
+#, python-format
+msgid "Payment %(n)s of %(count)s — %(loan)s"
+msgstr ""
+
 msgid "Lines of credit"
 msgstr ""
 
@@ -5981,6 +6278,16 @@ msgstr ""
 
 #, python-format
 msgid "Repayment — %(loan)s"
+msgstr ""
+
+msgid "Loan balance differs from its schedule"
+msgstr ""
+
+msgid "A loan account's balance in the general ledger isn't what the loan's schedule says is owed after the payments posted."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s: %(account)s shows %(ledger)s owed in the general ledger but the schedule shows %(schedule)s after the payments posted (difference %(difference)s). Look for a payment posted by hand to the loan account or a loan journal reversed without recalculating; post the payment from the loan's Postings tab or record the change on the schedule."
 msgstr ""
 
 msgid "Enter a date as YYYY-MM-DD."
@@ -6089,6 +6396,33 @@ msgid "Every payment of this loan is made; there is nothing left to pay early."
 msgstr ""
 
 msgid "The loan is paid off."
+msgstr ""
+
+#, python-format
+msgid "The statement date %(end)s is before the period start %(start)s."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has no draws yet: there is no interest to post."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s isn't a line of credit: its interest posts with its scheduled payments."
+msgstr ""
+
+msgid "Enter the interest the statement charged, above zero."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s has no bank account. Choose the account the interest was taken from."
+msgstr ""
+
+#, python-format
+msgid "Interest on the %(date)s statement — %(loan)s"
+msgstr ""
+
+#, python-format
+msgid "The interest of the %(date)s statement (%(amount)s) is held: %(reason)s"
 msgstr ""
 
 #, python-format
@@ -6962,9 +7296,6 @@ msgstr ""
 msgid "imports"
 msgstr ""
 
-msgid "row"
-msgstr ""
-
 msgid "match key"
 msgstr ""
 
@@ -6979,9 +7310,6 @@ msgstr ""
 
 #, python-format
 msgid "The file is larger than %(max)d MB. Split it into smaller files."
-msgstr ""
-
-msgid "The file is empty."
 msgstr ""
 
 #, python-format
@@ -7312,9 +7640,6 @@ msgid "Reversed"
 msgstr ""
 
 msgid "posted"
-msgstr ""
-
-msgid "posted by"
 msgstr ""
 
 msgid "reversed"
@@ -8198,9 +8523,6 @@ msgstr ""
 msgid "error detail"
 msgstr ""
 
-msgid "idempotency key"
-msgstr ""
-
 msgid "maximum retries"
 msgstr ""
 
@@ -8714,6 +9036,15 @@ msgstr ""
 msgid "Bank transaction"
 msgstr ""
 
+msgid "Loan disbursement"
+msgstr ""
+
+msgid "Loan payment"
+msgstr ""
+
+msgid "Loan interest accrual"
+msgstr ""
+
 msgid "General"
 msgstr ""
 
@@ -8891,9 +9222,6 @@ msgid "Year-end close"
 msgstr ""
 
 msgid "module"
-msgstr ""
-
-msgid "period end"
 msgstr ""
 
 msgid "closed by"
@@ -10023,6 +10351,19 @@ msgstr ""
 
 #, python-format
 msgid "It has been running for %(hours)s hours since %(started)s. Stop it, or adjust the time if you forgot it."
+msgid "Loan payment held: %(loan)s"
+msgstr ""
+
+#, python-format
+msgid "Payment %(n)s of %(amount)s due %(date)s is held: %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "Loan payment overdue: %(loan)s"
+msgstr ""
+
+#, python-format
+msgid "Payment %(n)s of %(amount)s was due on %(date)s and isn't recorded. Find its bank line or post it now."
 msgstr ""
 
 msgid "Journal entries not posted (draft or awaiting approval)"
@@ -11733,9 +12074,6 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-msgid "Overdue"
-msgstr ""
-
 msgid "1–30 days"
 msgstr ""
 
@@ -13313,9 +13651,6 @@ msgstr ""
 msgid "rate (% a year)"
 msgstr ""
 
-msgid "fee"
-msgstr ""
-
 msgid "fee invoice"
 msgstr ""
 
@@ -14329,12 +14664,6 @@ msgid "prepared by"
 msgstr ""
 
 msgid "prepared at"
-msgstr ""
-
-msgid "reviewed by"
-msgstr ""
-
-msgid "reviewed at"
 msgstr ""
 
 msgid "filed by"

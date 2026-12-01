@@ -39,6 +39,8 @@ class FinanceConfig(AppConfig):
         # The loan register's history in the audit viewer: ``?scope=finance`` (FN-01-T16).
         register_scope("finance", FINANCE_AUDIT_TYPES)
 
+        # The exceptions-engine rule LOAN_SCHEDULE_MISMATCH (FN-03-T12, K-09 registry).
+        from . import rules  # noqa: F401
         from .search import register as register_search
 
         # Loans in the global search: lender, reference, type (FN-01-T15).
