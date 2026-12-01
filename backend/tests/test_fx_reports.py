@@ -111,8 +111,8 @@ def test_fx_gain_loss_report_splits_realised_and_unrealised(books: dict[str, Any
         org, {"date_from": "2026-06-01", "date_to": "2026-07-31"}
     )
     rows = {row.key: row for row in run.rows}
-    realised = Decimal(rows["realised-total"].values[0])
-    unrealised = Decimal(rows["unrealised-total"].values[0])
+    realised = Decimal(rows["realised-total"].values[0] or 0)
+    unrealised = Decimal(rows["unrealised-total"].values[0] or 0)
     # A: 300 × 1.35 = 405.00 vs 410.52 booked (−5.52); B: 337.50 vs 342.10 (−4.60)
     assert realised == D("-10.12")
     assert unrealised == D("0.00")  # the revaluation and its reversal on 1 Jul
