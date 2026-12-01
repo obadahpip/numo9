@@ -11,6 +11,7 @@ passes and the permission catalogue lists the new permissions.
 
 from __future__ import annotations
 
+import datetime as dt
 from io import StringIO
 from typing import Any
 
@@ -171,6 +172,10 @@ def test_patch_rename_statement_and_currency(org: Organisation, owner: Client) -
         "1200.50",
     )
     assert body["currency"] == "USD"
+    # R-02-T06: a USD account's transactions post at the rate of their date.
+    from tests.fx_helpers import rate
+
+    rate(dt.date(2026, 6, 1), "1.3684")
     _fund(owner, org, bank["id"])
     fixed = send(
         owner, url(org, f"bank-accounts/{bank['id']}"), {"currency": "CAD"}, method="patch"

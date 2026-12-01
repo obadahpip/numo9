@@ -375,7 +375,7 @@ def _post(
     entry = post_journal(
         JournalSpec(
             date=spec.date,
-            lines=journal_lines(spec, lines, total),
+            lines=_in_base_currency(spec, journal_lines(spec, lines, total)),
             type=JournalType.BANK,
             narration=f"{label}: {txn.reference}" if txn.reference else str(label),
             source_type=SOURCE_TYPE,
@@ -390,6 +390,31 @@ def _post(
     txn.journal_entry = entry
     txn.status = BankTransactionStatus.POSTED
     txn.save(update_fields=["journal_entry", "status", "updated_at"])
+
+
+def _in_base_currency(spec: MoneySpec, lines: list[LineSpec]) -> list[LineSpec]:
+    """R-02-T06: a spend / receive on a foreign-currency bank account is entered in the
+    account's currency; it posts converted at the rate of its date (R-01), every line keeping
+    its foreign amount, the bank line (last) the converted total and the cent difference on
+    Rounding (R-02-T02)."""
+    from numo9.currencies.conversion import convert_lines, is_foreign, rounding_account
+    from numo9.currencies.rates import RateMissing, base_currency, resolve_rate
+
+    organisation = spec.bank_account.organisation
+    currency = (spec.bank_account.currency or "").upper()
+    if not is_foreign(currency, base_currency(organisation)):
+        return lines
+    try:
+        rate = resolve_rate(organisation, currency, spec.date).rate
+    except RateMissing as error:
+        raise LedgerError(" ".join(error.messages), code="currencies.rate.missing") from None
+    return convert_lines(
+        lines,
+        currency=currency,
+        rate=rate,
+        rounding_account=rounding_account(organisation),
+        total=len(lines) - 1,
+    )
 
 
 def stored_spec(txn: BankTransaction) -> MoneySpec:

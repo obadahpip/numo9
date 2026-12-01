@@ -26,6 +26,12 @@ export const m = defineMessages({
     defaultMessage: "Balance in Numo9",
     description: "Card label: the ledger balance of the account",
   },
+  ledgerEquivalent: {
+    id: "banking.ledgerEquivalent",
+    defaultMessage: "{amount} {currency} in the ledger",
+    description:
+      "Muted line under a foreign-currency account's balance: its equivalent in the base currency (R-02)",
+  },
   owed: {
     id: "banking.owed",
     defaultMessage: "{amount} owed",

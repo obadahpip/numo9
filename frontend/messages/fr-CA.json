@@ -852,6 +852,7 @@
     "intro": "Bank, credit card and cash accounts work the moment you add them — no feed, import or reconciliation needed.",
     "lastActivity": "Last activity {date}",
     "ledgerBalance": "Balance in Numo9",
+    "ledgerEquivalent": "{amount} {currency} dans le grand livre",
     "lines": {
       "actions": "Actions",
       "actionsFor": "Actions pour {date} {description}",

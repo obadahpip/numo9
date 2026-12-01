@@ -43,7 +43,7 @@ import {
   type RegisterRow,
 } from "./api";
 import { spendUrl } from "./BankingHome";
-import { balanceLabel } from "./BankingHomeScreen";
+import { balanceLabel, LedgerEquivalent } from "./BankingHomeScreen";
 import { m, reg, typeLabels } from "./messages";
 import { ReconcileSettingsAction } from "./reconcile/ReconcileSettingsAction";
 import { imp } from "./statements/messages";
@@ -241,6 +241,7 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
             <p className="text-2xl font-bold tabular-nums" data-ledger-balance="">
               {balanceLabel(account, locale, (amount) => fm(m.owed, { amount }))}
             </p>
+            <LedgerEquivalent account={account} />
             <p className="text-xs text-fg-muted">
               {account.statement_balance !== null && account.statement_balance_date
                 ? fm(m.statementBalance, {

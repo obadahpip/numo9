@@ -207,18 +207,45 @@ export function BankingHomeScreen({
   );
 }
 
-/** Ledger balance as shown: a liability's credit balance reads "$1,200.00 owed". */
+/** Ledger balance as shown: a liability's credit balance reads "$1,200.00 owed". A
+ * foreign-currency account (R-02-T06) shows its balance in its own currency. */
 export function balanceLabel(
-  account: Pick<BankAccount, "ledger_balance" | "is_liability" | "currency">,
+  account: Pick<BankAccount, "ledger_balance" | "is_liability" | "currency" | "currency_balance">,
   locale: AppLocale,
   owed: (amount: string) => string,
 ): string {
-  const value = account.ledger_balance;
+  const value = account.currency_balance ?? account.ledger_balance;
   if (account.is_liability) {
     const flipped = value.startsWith("-") ? value.slice(1) : value === "0.00" ? value : `-${value}`;
     return owed(formatMoney(flipped, { locale, currency: account.currency }));
   }
   return formatMoney(value, { locale, currency: account.currency });
+}
+
+/** The muted base-currency line under a foreign-currency account's balance (R-02-T06). */
+export function LedgerEquivalent({ account }: { account: BankAccount }) {
+  const fm = useFormatMessage();
+  const locale = useLocale() as AppLocale;
+  const text = ledgerEquivalent(account, locale, (amount, currency) =>
+    fm(m.ledgerEquivalent, { amount, currency }),
+  );
+  return text ? (
+    <p className="text-xs text-fg-muted tabular-nums" data-ledger-equivalent="">
+      {text}
+    </p>
+  ) : null;
+}
+
+/** R-02-T06: the ledger (base currency) equivalent of a foreign-currency account's balance,
+ * e.g. "$1,368.40 CAD in the ledger"; null for a base-currency account. */
+export function ledgerEquivalent(
+  account: Pick<BankAccount, "ledger_balance" | "currency_balance" | "ledger_currency">,
+  locale: AppLocale,
+  label: (amount: string, currency: string) => string,
+): string | null {
+  if (account.currency_balance === undefined || account.currency_balance === null) return null;
+  const currency = account.ledger_currency ?? "CAD";
+  return label(formatMoney(account.ledger_balance, { locale, currency }), currency);
 }
 
 function AccountCard({ org, account }: { org: string; account: BankAccount }) {
@@ -258,6 +285,7 @@ function AccountCard({ org, account }: { org: string; account: BankAccount }) {
         >
           {balanceLabel(account, locale, (amount) => fm(m.owed, { amount }))}
         </p>
+        <LedgerEquivalent account={account} />
         <p className="text-xs text-fg-muted">
           {account.statement_balance !== null && account.statement_balance_date
             ? fm(m.statementBalance, {

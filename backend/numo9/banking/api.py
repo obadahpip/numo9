@@ -4,7 +4,9 @@ Bank accounts:
 
 - ``GET bank-accounts`` ``?status=active|archived|all`` — every account with its **ledger
   balance** (F-01-T06; ``as_of`` optional), optional statement balance and date, type, masked
-  number, ledger account (code, name), transaction count and last activity date.
+  number, ledger account (code, name), transaction count and last activity date; a
+  foreign-currency account (R-02-T06) also has ``currency_balance`` — its balance in its own
+  currency, the ledger balance being the CAD equivalent.
 - ``POST bank-accounts`` ``{type, display_name, institution, currency, account_last4,
   loan_current}`` — creates the account and its ledger account (F-01-T03). 201.
 - ``GET bank-accounts/<id>/register`` — the transactions with their running balance and filters
@@ -20,7 +22,9 @@ Bank transactions (spend money / receive money, F-01-T05):
 - ``GET bank-transactions`` ``?bank_account=&kind=&status=&from=&to=`` — newest first.
 - ``POST bank-transactions`` ``{kind, bank_account, date, contact, reference, tax_mode, lines:
   [{account, amount, description, tax_code, taxes: [{role, amount, recoverable}], tracking}],
-  attachments, override_reason}`` — posts it (201 with the transaction and its journal).
+  attachments, override_reason}`` — posts it (201 with the transaction and its journal). On a
+  foreign-currency account the amounts are in its currency and post converted at the rate of
+  the date (R-02-T06).
 - ``GET bank-transactions/tax-default`` ``?kind=&date=&account=&contact=&amount=&tax_mode=`` —
   the line's default tax code (G-02-T09: spend → account default, then the supplier's province;
   receive → the sales place-of-supply table), why, and its portions. A posted line with
@@ -146,6 +150,10 @@ def account_row(
         "masked_number": bank.masked_number,
         "ledger_account": {"id": str(ledger.public_id), "code": ledger.code, "name": ledger.name},
         "ledger_balance": _money(ledger_balance(bank, as_of)),
+        # R-02-T06: a foreign-currency account's balance in its own currency (the ledger
+        # balance above is its CAD equivalent); null for a base-currency account.
+        "currency_balance": _currency_balance(bank, as_of),
+        "ledger_currency": _ledger_currency(bank),
         "statement_balance": _money(bank.statement_balance),
         "statement_balance_date": bank.statement_balance_date,
         "is_reconciled_tracking": bank.is_reconciled_tracking,
@@ -154,6 +162,23 @@ def account_row(
         "transaction_count": seen.get("count", 0),
         "last_activity": seen.get("last"),
     }
+
+
+def _currency_balance(bank: BankAccount, as_of: dt.date | None) -> str | None:
+    from numo9.currencies.conversion import is_foreign
+    from numo9.currencies.rates import base_currency
+
+    from .fx import foreign_balance
+
+    if not is_foreign(bank.currency or "", base_currency(bank.organisation)):
+        return None
+    return _money(foreign_balance(bank, as_of))
+
+
+def _ledger_currency(bank: BankAccount) -> str:
+    from numo9.currencies.rates import base_currency
+
+    return base_currency(bank.organisation)
 
 
 def _bank(public_id: Any) -> BankAccount:
