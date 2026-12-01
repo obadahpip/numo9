@@ -67,7 +67,7 @@ Design: [Posting engine](../architecture/posting-engine.md).
 | `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
 | `number` | bigint ≥ 0 | yes | Journal number, given when posted from the organisation's `JournalSequence`; unique per organisation (`ledger_journal_number_unique_per_org`) |
 | `date` | date | no | Accounting date of every line |
-| `type` | varchar(32) | no | `manual`, `sales`, `purchase`, `payment`, `payroll`, `opening`, `adjustment`, `reversal` (modules add types); not empty (`ledger_journal_type_required`) |
+| `type` | varchar(32) | no | `manual`, `sales`, `purchase`, `payment`, `payroll`, `opening`, `adjustment`, `reversal`, `bank`, `transfer`, `loan_disbursement`, `loan_payment`, `loan_accrual` (modules add types); not empty (`ledger_journal_type_required`) |
 | `status` | varchar(20) | no | `draft`, `awaiting_approval`, `posted`, `reversed` (`ledger_journal_status_valid`); posted/reversed have `number` and `posted_at`, the others no number (`ledger_journal_number_when_posted`) |
 | `source_type`, `source_id` | varchar(60), varchar(64) | no | The document that posted it (`sales.Invoice` + public id); empty for manual journals; index `(organisation, source_type, source_id)` |
 | `narration` | text | no | What the entry is for |
