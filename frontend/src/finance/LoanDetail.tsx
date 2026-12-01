@@ -15,6 +15,7 @@ import { useFormatMessage } from "@/i18n";
 import { LoanEditor } from "./LoanEditor";
 import { ScheduleExtras } from "./ScheduleExtras";
 import { LenderStatementMatch } from "./postings/LenderStatementMatch";
+import { LoanBankLines } from "./postings/LoanSuggestionCard";
 import { LoanPostings } from "./postings/LoanPostings";
 import { pm } from "./postings/messages";
 import { LoanSchedule } from "./schedule/LoanSchedule";
@@ -62,7 +63,12 @@ export function LoanDetail({ org, id }: LoanDetailProps) {
           content: (
             <div className="pt-4">
               <LoanPostings org={org} id={id}>
-                {() => <LenderStatementMatch org={org} id={id} />}
+                {(_postings, reload) => (
+                  <>
+                    <LoanBankLines org={org} id={id} onConfirmed={reload} />
+                    <LenderStatementMatch org={org} id={id} />
+                  </>
+                )}
               </LoanPostings>
             </div>
           ),
