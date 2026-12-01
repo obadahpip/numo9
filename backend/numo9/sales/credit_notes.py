@@ -272,6 +272,28 @@ def refund_credit_note(
             created_by=person,
         )
         refund.save()
+        label = _("Credit note %(number)s") % {"number": locked.number}
+        lines = [
+            LineSpec(ar_account(), debit=value, contact=locked.contact, description=label),
+            LineSpec(bank_account.gl_account, credit=value),
+        ]
+        if fx.foreign(locked):  # R-02: at the CAD the note carried; the difference realised
+            from numo9.currencies.conversion import refund_rate, settlement_lines
+
+            lines = settlement_lines(
+                control=ar_account(),
+                contact=locked.contact,
+                money=bank_account.gl_account,
+                currency=locked.currency,
+                value=value,
+                carried_rate=fx.rate_of(locked),
+                money_rate=refund_rate(
+                    locked.organisation, locked.currency, bank_account, date, _refuse
+                ),
+                money_out=True,
+                organisation=locked.organisation,
+                description=label,
+            )
         refund.journal_entry = post_journal(
             JournalSpec(
                 date=date,
@@ -280,15 +302,7 @@ def refund_credit_note(
                 % {"number": locked.number, "contact": locked.contact.display_name},
                 source_type=REFUND_SOURCE,
                 source_id=str(refund.public_id),
-                lines=[
-                    LineSpec(
-                        ar_account(),
-                        debit=value,
-                        contact=locked.contact,
-                        description=_("Credit note %(number)s") % {"number": locked.number},
-                    ),
-                    LineSpec(bank_account.gl_account, credit=value),
-                ],
+                lines=lines,
             ),
             organisation=locked.organisation,
             user=person,

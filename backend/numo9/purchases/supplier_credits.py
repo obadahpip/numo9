@@ -366,6 +366,28 @@ def refund(
         )
         row.save()
         supplier = locked.contact
+        lines = [
+            LineSpec(bank_account.gl_account, debit=value),
+            LineSpec(_ap(), credit=value, contact=supplier),
+        ]
+        from numo9.currencies.conversion import document_is_foreign
+
+        if document_is_foreign(locked):  # R-02: at the CAD the credit carried
+            from numo9.currencies.conversion import refund_rate, settlement_lines
+
+            lines = settlement_lines(
+                control=_ap(),
+                contact=supplier,
+                money=bank_account.gl_account,
+                currency=locked.currency,
+                value=value,
+                carried_rate=Decimal(locked.exchange_rate),
+                money_rate=refund_rate(
+                    locked.organisation, locked.currency, bank_account, date, _refuse
+                ),
+                money_out=False,
+                organisation=locked.organisation,
+            )
         entry = post_journal(
             JournalSpec(
                 date=date,
@@ -373,10 +395,7 @@ def refund(
                 narration=_("Refund from %(contact)s") % {"contact": supplier.display_name},
                 source_type=REFUND_SOURCE,
                 source_id=str(row.public_id),
-                lines=[
-                    LineSpec(bank_account.gl_account, debit=value),
-                    LineSpec(_ap(), credit=value, contact=supplier),
-                ],
+                lines=lines,
             ),
             organisation=locked.organisation,
             user=person,

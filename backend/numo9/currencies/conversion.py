@@ -262,3 +262,71 @@ def set_document_rate(document: Any, requested: Any = None, *, changed: bool = T
             document.exchange_rate = document_rate(document)
         except RateMissing:
             document.exchange_rate = ONE
+
+
+def settlement_lines(
+    *,
+    control: Account,
+    contact: Any,
+    money: Account,
+    currency: str,
+    value: Decimal,
+    carried_rate: Decimal,
+    money_rate: Decimal,
+    money_out: bool,
+    organisation: Any,
+    description: str = "",
+) -> list[LineSpec]:
+    """R-02 — a foreign credit refunded (money out: a customer credit or credit note paid back;
+    money in: a supplier paying a credit back): the AR / AP side at the CAD the credit carried,
+    the bank at the rate of the refund, the difference realised on the FX gain or loss account.
+    Every line but the FX one keeps the document amount."""
+    carried = to_base(value, carried_rate)
+    paid = to_base(value, money_rate)
+    sign = 1 if money_out else -1
+    lines = [
+        foreign_line(
+            LineSpec(control, contact=contact, description=description),
+            sign * carried,
+            sign * value,
+            currency,
+            carried_rate,
+        ),
+        foreign_line(
+            LineSpec(money, description=description),
+            -sign * paid,
+            -sign * value,
+            currency,
+            money_rate,
+        ),
+    ]
+    gain = sign * (carried - paid)  # paid back less CAD than it carried / received more
+    if gain:
+        lines.append(
+            LineSpec(
+                fx_account(organisation),
+                **_side(-gain),
+                description=_("Realised exchange gain or loss"),
+            )
+        )
+    return lines
+
+
+def refund_rate(
+    organisation: Any, currency: str, bank_account: Any, date: Any, refuse: Any
+) -> Decimal:
+    """The rate of a foreign refund: the bank account must hold the credit's currency; the
+    rate of the date (R-01); ``refuse(message, code)`` otherwise."""
+    from .rates import RateMissing, resolve_rate
+
+    held = (getattr(bank_account, "currency", "") or "").upper()
+    if held != currency.upper():
+        raise refuse(
+            _("A %(currency)s credit is refunded from a %(currency)s bank account.")
+            % {"currency": currency.upper()},
+            "currencies.refund.currency",
+        )
+    try:
+        return resolve_rate(organisation, currency, date).rate
+    except RateMissing as error:
+        raise refuse(" ".join(error.messages), "currencies.rate.missing") from None

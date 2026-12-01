@@ -440,6 +440,30 @@ def refund_credit(
             created_by=person,
         )
         refund.save()
+        lines = [
+            LineSpec(ar_account(), debit=value, contact=locked.contact),
+            LineSpec(bank_account.gl_account, credit=value),
+        ]
+        if fx.foreign(locked):  # R-02: at the CAD the credit carried; the difference realised
+            from numo9.currencies.conversion import refund_rate, settlement_lines
+
+            def refused(message: str, code: str) -> ReceiptRefused:
+                return ReceiptRefused(message, code=code)
+
+            lines = settlement_lines(
+                control=ar_account(),
+                contact=locked.contact,
+                money=bank_account.gl_account,
+                currency=locked.currency,
+                value=value,
+                carried_rate=fx.rate_of(locked),
+                money_rate=refund_rate(
+                    locked.organisation, locked.currency, bank_account, date, refused
+                ),
+                money_out=True,
+                organisation=locked.organisation,
+                description=_("Customer credit"),
+            )
         entry = post_journal(
             JournalSpec(
                 date=date,
@@ -447,10 +471,7 @@ def refund_credit(
                 narration=_("Refund to %(contact)s") % {"contact": locked.contact.display_name},
                 source_type=REFUND_SOURCE,
                 source_id=str(refund.public_id),
-                lines=[
-                    LineSpec(ar_account(), debit=value, contact=locked.contact),
-                    LineSpec(bank_account.gl_account, credit=value),
-                ],
+                lines=lines,
             ),
             organisation=locked.organisation,
             user=person,

@@ -267,10 +267,13 @@ def release_excess(locked: Invoice, revision: Any, person: Any = None) -> Decima
     transaction with the invoice row locked. Returns the amount released."""
     from django.utils import timezone
 
+    from numo9.currencies.conversion import to_base
+    from numo9.currencies.rates import quantize_rate
     from numo9.orgsettings.locks import local_date
 
     from .allocations import CENT, ZERO, credited
     from .credit_notes import refresh_note_status
+    from .fx import rate_of
     from .models import (
         CreditApplication,
         CreditNote,
@@ -291,14 +294,26 @@ def release_excess(locked: Invoice, revision: Any, person: Any = None) -> Decima
         .filter(invoice_id=locked.pk, reversed_at__isnull=True)
         .order_by("-date", "-pk")
     )
+    last: tuple[Any, Any, Decimal, Decimal | None] | None = None
     for allocation in allocations:
         if excess <= ZERO:
             break
         take = min(excess, Decimal(allocation.amount))
         allocation.reversed_at = now
         allocation.save(update_fields=["reversed_at"])
+        # R-02-T08: a foreign invoice — the released part leaves at the invoice's rate; what
+        # stays keeps the rest of the CAD relieved and the realised gain or loss already posted
+        # (the payment's journal is untouched: realised FX stays intact).
+        released_base: Decimal | None = None
+        if allocation.base_amount is not None:
+            released_base = (
+                Decimal(allocation.base_amount)
+                if take == Decimal(allocation.amount)
+                else to_base(take, rate_of(locked))
+            )
+        kept: Any = None
         if allocation.amount > take:
-            PaymentAllocation(
+            kept = PaymentAllocation(
                 organisation=allocation.organisation,
                 payment=allocation.payment,
                 credit=allocation.credit,
@@ -306,9 +321,16 @@ def release_excess(locked: Invoice, revision: Any, person: Any = None) -> Decima
                 amount=Decimal(allocation.amount) - take,
                 date=allocation.date,
                 created_by=allocation.created_by,
-            ).save()
+                base_amount=None
+                if released_base is None
+                else Decimal(allocation.base_amount or 0) - released_base,
+                realised_fx=allocation.realised_fx,
+                fx_entry=allocation.fx_entry,
+            )
+            kept.save()
+        moved: Any = None
         if allocation.payment_id is not None:
-            CustomerCredit(
+            moved = CustomerCredit(
                 organisation=locked.organisation,
                 contact_id=locked.contact_id,
                 source=CreditSource.REVISION,
@@ -317,10 +339,18 @@ def release_excess(locked: Invoice, revision: Any, person: Any = None) -> Decima
                 date=max(today, allocation.date),
                 amount=take,
                 currency=locked.currency,
-            ).save()
+                # R-02-T08: it sits on AR at the CAD it relieved (the invoice's rate)
+                exchange_rate=rate_of(locked)
+                if released_base is None
+                else quantize_rate(released_base / take),
+            )
+            moved.save()
         locked.amount_paid = Decimal(locked.amount_paid) - take
         excess -= take
+        last = (kept, moved, take, released_base)
     locked.save(update_fields=["amount_paid"])
+    if excess <= ZERO and last is not None:
+        _true_up(locked, *last)
     applications = (
         CreditApplication._base_manager.select_for_update()
         .filter(invoice_id=locked.pk, reversed_at__isnull=True)
@@ -347,6 +377,27 @@ def release_excess(locked: Invoice, revision: Any, person: Any = None) -> Decima
         refresh_note_status(note)
         excess -= take
     return released
+
+
+def _true_up(locked: Invoice, kept: Any, moved: Any, take: Decimal, released: Any) -> None:
+    """R-02-T08: the excess is released and the invoice is covered exactly — it must carry no
+    CAD either. The cents its released part rounded away move from what stays allocated to the
+    customer credit (the CAD on AR doesn't change: it was only split between the two)."""
+    if released is None or kept is None:
+        return
+    from numo9.currencies.conversion import to_base
+    from numo9.currencies.rates import quantize_rate
+
+    from .fx import rate_of, relieved
+
+    diff = relieved(locked) - to_base(Decimal(locked.total), rate_of(locked))
+    if not diff:
+        return
+    kept.base_amount = Decimal(kept.base_amount) - diff
+    kept.save(update_fields=["base_amount"])
+    if moved is not None:
+        moved.exchange_rate = quantize_rate((Decimal(released) + diff) / take)
+        moved.save(update_fields=["exchange_rate", "updated_at"])
 
 
 #: The public event of a saved revision (W-01 webhooks, the mobile app).
