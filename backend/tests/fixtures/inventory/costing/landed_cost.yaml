@@ -1,0 +1,46 @@
+# H-05-T16 — landed-cost fixtures (hand-calculated): a freight bill line allocated to receipts.
+# op landed: amount, receipts (step indices), basis, weights ({step: kg});
+# expect.landed = {amounts: [...], to_inventory, to_cogs}.
+review: pending — accountant sign-off with the H-05 pull request
+scenarios:
+  - name: L1 freight 100 by value over three receipts
+    steps:
+      - {op: receive, qty: "20", cost: "57.95", day: 1}
+      - {op: receive, qty: "4", cost: "171.00", day: 1, item: table}
+      - {op: receive, qty: "10", cost: "57.95", day: 2}
+      - {op: landed, amount: "100.00", receipts: [0, 1, 2], basis: value, day: 3}
+    expect:
+      landed: {amounts: ["47.84", "28.24", "23.92"], to_inventory: "100.00", to_cogs: "0.00"}
+      qty: "30"
+      value: "1810.26"
+  - name: L2 by quantity, the penny to the largest line
+    steps:
+      - {op: receive, qty: "1", cost: "10.00", day: 1}
+      - {op: receive, qty: "1", cost: "10.00", day: 1}
+      - {op: receive, qty: "1", cost: "10.00", day: 1}
+      - {op: landed, amount: "100.00", receipts: [0, 1, 2], basis: quantity, day: 2}
+    expect: {landed: {amounts: ["33.34", "33.33", "33.33"], to_inventory: "100.00"}, value: "130.00"}
+  - name: L3 by weight
+    steps:
+      - {op: receive, qty: "20", cost: "57.95", day: 1}
+      - {op: receive, qty: "4", cost: "171.00", day: 1, item: table}
+      - {op: landed, amount: "50.00", receipts: [0, 1], basis: weight, weights: {0: "30", 1: "10"}, day: 2}
+    expect: {landed: {amounts: ["37.50", "12.50"], to_inventory: "50.00", to_cogs: "0.00"}}
+  - name: L4 FIFO — the sold part of the receipt goes to COGS
+    method: fifo
+    steps:
+      - {op: receive, qty: "20", cost: "50.00", day: 1}
+      - {op: issue, qty: "8", day: 2}
+      - {op: landed, amount: "40.00", receipts: [0], basis: value, day: 3}
+      - {op: issue, qty: "12", day: 4}
+    expect:
+      landed: {amounts: ["40.00"], to_inventory: "24.00", to_cogs: "16.00"}
+      totals: {3: "-624.00"}
+      value: "0.00"
+      cogs: "1040.00"
+  - name: L5 everything already sold — all to COGS, no revaluation
+    steps:
+      - {op: receive, qty: "5", cost: "50.00", day: 1}
+      - {op: issue, qty: "5", day: 2}
+      - {op: landed, amount: "30.00", receipts: [0], basis: value, day: 3}
+    expect: {landed: {amounts: ["30.00"], to_inventory: "0.00", to_cogs: "30.00"}, value: "0.00", cogs: "280.00"}

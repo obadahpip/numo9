@@ -1,0 +1,66 @@
+# H-05-T16 — back-dated recalculation fixtures (hand-calculated). A step dated before later
+# movements replays the item; corrections post on the corrected movement's date (or the first open
+# date after a lock). ops: lock {day} (GL lock date), receive {stub: true} (recorded with the H-04
+# stub: no recalculation), recalculate {day}.
+review: pending — accountant sign-off with the H-05 pull request
+scenarios:
+  - name: B1 back-dated receipt before two issues (average)
+    steps:
+      - {op: receive, qty: "10", cost: "5.00", day: 1}
+      - {op: issue, qty: "4", day: 5}
+      - {op: issue, qty: "4", day: 10}
+      - {op: receive, qty: "10", cost: "8.00", day: 3}
+    expect:
+      effective: {1: "-26.00", 2: "-26.00"}
+      corrections: [{step: 1, day: 5, amount: "-6.00"}, {step: 2, day: 10, amount: "-6.00"}]
+      qty: "12"
+      value: "78.00"
+      average: "6.500000"
+      cogs: "52.00"
+  - name: B2 back-dated older receipt is consumed first (FIFO)
+    method: fifo
+    steps:
+      - {op: receive, qty: "10", cost: "5.00", day: 2}
+      - {op: issue, qty: "4", day: 5}
+      - {op: receive, qty: "10", cost: "8.00", day: 1}
+    expect:
+      effective: {1: "-32.00"}
+      qty: "16"
+      value: "98.00"
+      layers: [["6", "48.00"], ["10", "50.00"]]
+      cogs: "32.00"
+  - name: B3 back-dated issue before a dearer receipt (average)
+    steps:
+      - {op: receive, qty: "10", cost: "5.00", day: 1}
+      - {op: receive, qty: "10", cost: "7.00", day: 5}
+      - {op: issue, qty: "5", day: 3}
+    expect:
+      totals: {2: "-30.00"}
+      effective: {2: "-25.00"}
+      corrections: [{step: 2, day: 3, amount: "5.00"}]
+      qty: "15"
+      value: "95.00"
+      cogs: "25.00"
+  - name: B4 back-dated receipt before a filled back-order
+    backorder: true
+    steps:
+      - {op: issue, qty: "2", day: 5}
+      - {op: receive, qty: "10", cost: "6.00", day: 10}
+      - {op: receive, qty: "10", cost: "4.00", day: 1}
+    expect:
+      effective: {0: "-8.00"}
+      qty: "18"
+      value: "92.00"
+      cogs: "8.00"
+  - name: B5 a locked issue is corrected on the first open date
+    steps:
+      - {op: receive, qty: "10", cost: "5.00", day: 1}
+      - {op: issue, qty: "4", day: 5}
+      - {op: issue, qty: "4", day: 10}
+      - {op: receive, qty: "10", cost: "8.00", day: 3, stub: true}
+      - {op: lock, day: 6}
+      - {op: recalculate, day: 3}
+    expect:
+      corrections: [{step: 1, day: 7, amount: "-6.00"}, {step: 2, day: 10, amount: "-6.00"}]
+      cogs: "52.00"
+      value: "78.00"
