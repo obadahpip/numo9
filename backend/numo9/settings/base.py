@@ -80,6 +80,7 @@ INSTALLED_APPS = [
     "numo9.projects",  # J-01 projects / engagements
     "numo9.inventory",  # H-03 locations and stock levels; H-04 stock movements
     "numo9.finance",  # FN-01 loan register (Finance module)
+    "numo9.timesheets",  # J-02 timesheets
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -681,6 +682,11 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.billing.apply_changes": {
         "task": "numo9.billing.apply_changes",
         "schedule": crontab(minute="9,24,39,54"),
+    },
+    # Overnight timer guard (J-02-T11): a timer running 10 hours is reminded once (its stamp).
+    "numo9.timesheets.timer_reminders": {
+        "task": "numo9.timesheets.timer_reminders",
+        "schedule": crontab(minute="2,17,32,47"),
     },
 }
 

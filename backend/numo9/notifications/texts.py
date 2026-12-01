@@ -208,3 +208,11 @@ register_text(
     _("%(registration)s return overdue"),
     _("The return for %(period)s was due on %(due_date)s and isn't filed."),
 )
+register_text(
+    "notifications.timesheets.timer.long_running",
+    _("Your timer on %(project)s is still running"),
+    _(
+        "It has been running for %(hours)s hours since %(started)s. Stop it, or adjust the time "
+        "if you forgot it."
+    ),
+)

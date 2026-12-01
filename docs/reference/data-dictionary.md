@@ -461,6 +461,7 @@ archived instead).
 | `start_date`, `end_date` | date | yes | End not before start (`projects_project_dates_ordered`) |
 | `budget_revenue`, `budget_cost` | numeric(18, 2) | no | Never negative (`projects_project_budget_not_negative`) |
 | `target_margin_pct` | numeric(5, 2) | yes | −100 to 100 (`projects_project_target_margin_range`) |
+| `hourly_rate` | numeric(18, 4) | yes | The project's billing rate for time (J-02-T03); not negative (`projects_project_rate_not_negative`) |
 
 ### `projects_projecttask` — Project task {#projects-projecttask}
 
@@ -477,6 +478,42 @@ The project dimension (J-01-T03): `project_id` (nullable, → `projects_project`
 where a project is set), on every sales and purchase document line table and on
 `purchases_expenseclaimline`. `ledger_account.require_project` (boolean, default false) refuses
 a posted line without a project on the account (J-01-T04).
+
+## Timesheets (`timesheets`) {#timesheets}
+
+User guide: [Timesheets and time approval](../user-guide/timesheets.md) (J-02). Both tables are
+organisation-owned with row-level security; rows are soft-deleted. Every change is audited
+(`?scope=timesheets`).
+
+### `timesheets_timeentry` — Time entry {#timesheets-timeentry}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `user_id` | bigint → `accounts_user` | no | Whose time it is |
+| `project_id` | bigint → `projects_project` | no | A completed or archived project takes no new time |
+| `task_id` | bigint → `projects_projecttask` | yes | A task of the entry's project |
+| `date` | date | no | The person's day (a timer's start in its time zone); refused on or before the GL lock date |
+| `minutes` | integer | yes | Above zero (`timesheets_entry_minutes_positive`), at most 1,440 (`timesheets_entry_minutes_at_most_a_day`); empty only for a running timer (`timesheets_entry_minutes_or_running_timer`); a person's day totals at most 24 h |
+| `billable` | boolean | no | |
+| `notes` | text | no | |
+| `rate`, `cost_rate` | numeric(18, 4) | yes | Per hour; resolved task → project → person (`rate_source`: `task`, `project`, `person`, `none`); not negative (`timesheets_entry_rates_not_negative`) |
+| `status` | varchar(10) | no | `draft`, `submitted`, `approved`, `rejected`, `billed` (`timesheets_entry_status_valid`); approved and billed content can't change |
+| `timer_started_at` | timestamptz | yes | Set while the entry is a running timer; one per person and organisation (`timesheets_entry_one_running_timer`) |
+| `timer_time_zone` | varchar(64) | no | The person's time zone when the timer started (empty: the organisation's) |
+| `timer_reminded_at` | timestamptz | yes | When the 10-hour reminder was sent (once) |
+| `submitted_at`, `submitted_by_id` | timestamptz, bigint → `accounts_user` | yes | |
+| `decided_at`, `decided_by_id` | timestamptz, bigint → `accounts_user` | yes | Approved or rejected; never by the entry's person, submitter or creator |
+| `rejection_reason` | text | no | Required on reject; cleared when submitted again |
+
+Indexes: `(organisation, user, date)`, `(organisation, project, date)`, `(organisation, status)`.
+
+### `timesheets_personrate` — Person's rate {#timesheets-personrate}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `user_id` | bigint → `accounts_user` | no | One live row per person (`timesheets_personrate_one_per_person`) |
+| `rate` | numeric(18, 4) | yes | Default billing rate per hour; not negative |
+| `cost_rate` | numeric(18, 4) | yes | What an hour costs (the project's time at cost); not negative |
 
 ## Organisation settings (`orgsettings`)
 

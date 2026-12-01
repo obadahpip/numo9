@@ -173,3 +173,10 @@ register_event(
 # ---- filing periods (G-03a-T17) ---------------------------------------------------------------
 register_event("tax.filing.due_soon", C.REMINDERS, title_key="notifications.tax.filing.due_soon")
 register_event("tax.filing.overdue", C.REMINDERS, title_key="notifications.tax.filing.overdue")
+
+# ---- timesheets (J-02-T11): a timer left running 10 hours, once per timer ----------------------
+register_event(
+    "timesheets.timer.long_running",
+    C.REMINDERS,
+    title_key="notifications.timesheets.timer.long_running",
+)

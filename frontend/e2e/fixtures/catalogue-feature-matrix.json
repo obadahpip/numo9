@@ -10,7 +10,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 10,
-      "feature_count": 44
+      "feature_count": 47
     },
     {
       "code": "tax",
@@ -503,6 +503,39 @@
       "description_i18n_key": "catalogue.feature.accounting.projects.write",
       "area": "projects",
       "action": "write",
+      "is_read_only": false,
+      "product": "accounting",
+      "product_name": "Accounting",
+      "packages": []
+    },
+    {
+      "key": "accounting.project_time.read",
+      "description": "See timesheets and time reports",
+      "description_i18n_key": "catalogue.feature.accounting.project_time.read",
+      "area": "project_time",
+      "action": "read",
+      "is_read_only": true,
+      "product": "accounting",
+      "product_name": "Accounting",
+      "packages": []
+    },
+    {
+      "key": "accounting.project_time.write",
+      "description": "Enter time on projects, run timers and submit timesheets",
+      "description_i18n_key": "catalogue.feature.accounting.project_time.write",
+      "area": "project_time",
+      "action": "write",
+      "is_read_only": false,
+      "product": "accounting",
+      "product_name": "Accounting",
+      "packages": []
+    },
+    {
+      "key": "accounting.project_time.approve",
+      "description": "Approve and reject time on projects",
+      "description_i18n_key": "catalogue.feature.accounting.project_time.approve",
+      "area": "project_time",
+      "action": "approve",
       "is_read_only": false,
       "product": "accounting",
       "product_name": "Accounting",

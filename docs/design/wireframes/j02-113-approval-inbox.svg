@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Time approval inbox with bulk approve and per-row reject reason">
+<title>Numo9 wireframe — Time approval inbox with bulk approve and per-row reject reason</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Projects</text>
+<rect x="588" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1130" y="14" width="220" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1142" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Projects › Time approvals</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Time approvals</text>
+<rect x="24" y="142" width="130" height="26" rx="13" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="89.0" y="159" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Waiting  54</text>
+<rect x="162" y="142" width="110" height="26" rx="13" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="217.0" y="159" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Approved</text>
+<rect x="280" y="142" width="110" height="26" rx="13" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="335.0" y="159" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Rejected</text>
+<rect x="420" y="140" width="260" height="30" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="432" y="160" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Person, project or note…</text>
+<circle cx="700" cy="154" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="700" y="158" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="184" width="1392" height="44" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="211" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">50 selected · 212:30 h</text>
+<rect x="1120" y="192" width="140" height="28" rx="4" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1190" y="211" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Approve 50</text>
+<rect x="1270" y="192" width="130" height="28" rx="4" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1335" y="211" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Reject…</text>
+<circle cx="1428" cy="206" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="210" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="240" width="1392" height="360" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="240" width="1392" height="34" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="249" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="70" y="262" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Person</text>
+<text x="270" y="262" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Date</text>
+<text x="390" y="262" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Project · task</text>
+<text x="710" y="262" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Notes</text>
+<text x="970" y="262" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Billable</text>
+<text x="1060" y="262" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Hours</text>
+<text x="1150" y="262" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Rate</text>
+<text x="1250" y="262" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start"></text>
+<line x1="24" y1="274" x2="1416" y2="274" stroke="#D0D5DD"/>
+<rect x="36" y="288" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="70" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Alex Morin</text>
+<text x="270" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon Nov 23</text>
+<text x="390" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">RENO-24 · Demolition</text>
+<text x="710" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Tear-out, haul</text>
+<text x="970" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Yes</text>
+<text x="1060" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">7:30</text>
+<text x="1150" y="301" font-size="13" fill="#111111" font-weight="400" text-anchor="start">95.00</text>
+<text x="1250" y="301" font-size="12" fill="#0B5CAD" font-weight="600" text-anchor="start">Approve · Reject</text>
+<line x1="24" y1="318" x2="1416" y2="318" stroke="#D0D5DD"/>
+<rect x="36" y="332" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="70" y="345" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Alex Morin</text>
+<text x="270" y="345" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Tue Nov 24</text>
+<text x="390" y="345" font-size="13" fill="#111111" font-weight="400" text-anchor="start">RENO-24 · Demolition</text>
+<text x="710" y="345" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="970" y="345" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Yes</text>
+<text x="1060" y="345" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6:00</text>
+<text x="1150" y="345" font-size="13" fill="#111111" font-weight="400" text-anchor="start">95.00</text>
+<text x="1250" y="345" font-size="12" fill="#0B5CAD" font-weight="600" text-anchor="start">Approve · Reject</text>
+<line x1="24" y1="362" x2="1416" y2="362" stroke="#D0D5DD"/>
+<rect x="36" y="376" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="70" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Jo Tremblay</text>
+<text x="270" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Tue Nov 24</text>
+<text x="390" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">FIT-07 · Site visit</text>
+<text x="710" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Measure</text>
+<text x="970" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">No</text>
+<text x="1060" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0:30</text>
+<text x="1150" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">80.00</text>
+<text x="1250" y="389" font-size="12" fill="#0B5CAD" font-weight="600" text-anchor="start">Approve · Reject</text>
+<rect x="390" y="402" width="560" height="28" rx="4" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="400" y="421" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Reason: Site visit was on the 26th — move it.</text>
+<rect x="960" y="400" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1020.0" y="421.0" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Reject entry</text>
+<circle cx="1100" cy="416" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1100" y="420" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<line x1="24" y1="438" x2="1416" y2="438" stroke="#D0D5DD"/>
+<text x="70" y="465" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Dana Lee</text>
+<text x="270" y="465" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Wed Nov 25</text>
+<text x="390" y="465" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">INT · Admin</text>
+<text x="710" y="465" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="970" y="465" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">No</text>
+<text x="1060" y="465" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">2:00</text>
+<text x="1150" y="465" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">—</text>
+<text x="1250" y="465" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Your own time</text>
+<circle cx="1360" cy="460" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1360" y="464" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="40" y="512" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Showing 4 of 54 · grouped by person and week on wide screens</text>
+<rect x="24" y="630" width="1392" height="70" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="656" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Approved time is recorded once: approving an entry twice (two tabs, a double click) changes nothing the second time.</text>
+<text x="40" y="678" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">An approved entry is edited only after Unapprove (approve permission); billed entries can't be unapproved.</text>
+<circle cx="14" cy="650" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="14" y="654" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="24" y="724" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="36" cy="746" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="750" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="56" y="750" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Filters — waiting (default), approved, rejected; search on person, project and notes</text>
+<circle cx="36" cy="768" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="772" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="56" y="772" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Bulk bar — select all on the page (50) and approve in one action; reject asks one reason for all</text>
+<circle cx="36" cy="790" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="794" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="56" y="794" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Per-row reject — the reason is required and shown to the person on their timesheet</text>
+<circle cx="36" cy="812" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="816" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="56" y="816" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Own time — listed but never approvable by its author (approver ≠ submitter)</text>
+<circle cx="36" cy="834" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="838" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="56" y="838" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Recorded once — repeated approvals are no-ops; unapprove before editing</text>
+</svg>

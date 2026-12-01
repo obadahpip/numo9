@@ -129,6 +129,7 @@ nav:
       - "Locations and stock on hand": user-guide/locations-and-stock-on-hand.md
       - "Currencies and exchange rates": user-guide/currencies-and-exchange-rates.md
       - "Projects and project profitability": user-guide/projects.md
+      - "Timesheets and time approval": user-guide/timesheets.md
       - "Loans": user-guide/loans.md
       - "Loan schedules: how they are calculated": user-guide/loan-schedules.md
       - "Expense claims": user-guide/expense-claims.md

@@ -70,6 +70,16 @@ const labels = defineMessages({
     defaultMessage: "Projects",
     description: "Module name (J-01): projects and their profitability",
   },
+  timesheets: {
+    id: "routes.timesheets",
+    defaultMessage: "Timesheet",
+    description: "Module name (J-02): the weekly timesheet",
+  },
+  timeApprovals: {
+    id: "routes.timeApprovals",
+    defaultMessage: "Time approvals",
+    description: "Module name (J-02): the time approval inbox",
+  },
   priceLists: {
     id: "routes.priceLists",
     defaultMessage: "Price lists",
@@ -419,6 +429,20 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "accounting.projects.read",
     label: labels.projects,
     aliases: ["project", "jobs", "engagements", "projects/list", "projects/projects.aspx"],
+  },
+  {
+    // J-02-T08: the weekly timesheet (time on projects, part of Accounting).
+    path: "projects/timesheets",
+    feature: "accounting.project_time.read",
+    label: labels.timesheets,
+    aliases: ["timesheets", "timesheet", "time", "time-entries", "projects/time"],
+  },
+  {
+    // J-02-T10: the time approval inbox.
+    path: "projects/time-approvals",
+    feature: "accounting.project_time.approve",
+    label: labels.timeApprovals,
+    aliases: ["time-approvals", "approve-time", "timesheets/approvals"],
   },
   {
     // H-01-T19: price lists and customer prices.

@@ -35,6 +35,7 @@ NO_BOOK = {
     "itc_detail",
     "tax_tie_out",
     "book_reconciliation",
+    "timesheet",  # J-02-T12: time entries, not ledger lines
 }
 
 

@@ -82,7 +82,7 @@ custom role for anything else).
 | organisation | Purchasing (`purchasing`) | purchases and contacts (not critical); read-only inventory, reports, documents |
 | organisation | Payroll (`payroll`) | payroll (not critical); read-only reports and documents; their own expense claims |
 | organisation | HR (`hr`) | HR (not critical); read-only documents; their own expense claims |
-| organisation | Employee (`employee`) | the organisation's details; their own expense claims (`purchases.expenses.own`, E-04); pay stubs and leave come with Phase 3 |
+| organisation | Employee (`employee`) | the organisation's details; their own expense claims (`purchases.expenses.own`, E-04) and their own time on projects (`accounting.time.own`, J-02 — every functional role has it); pay stubs and leave come with Phase 3 |
 
 Every practice and organisation role includes `organisation.profile.view`. "Critical" and
 "read-only" come from the catalogue (`risk`, actions `view`/`export`). Today the functional roles

@@ -1562,3 +1562,74 @@ Rules fixed here (binding for H-04-T02 … T20):
 | 3 | Journal | The journal viewer lists the movements it posted and opens them |
 | 4 | Revisions | Saving a revision reverses the superseded revision's movements and COGS and issues the current one's, in one transaction |
 | 5 | Rules | Transfers have no journal link; append-only; permission-aware links |
+
+## J-02 · Timesheets (J-02-T01)
+
+Phase 2, deliverable J-02 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, J-02
+card, §3.1, §3.5, §3.6). Low-fidelity frames for the weekly timesheet grid with keyboard entry, the
+timer chip in the top bar (start popover, running state, overnight prompt) and the time approval
+inbox with bulk approve and per-row reject reason. Same conventions as above (yellow numbered
+markers, legend under each frame, Canadian sample data). Screens are built from `@numo9/ui` only
+(J-02-T08 … T10). Timesheets are part of the Accounting product with projects (gap #51). The design
+is original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the J-02 pull request.
+
+Rules fixed here (binding for J-02-T02 … T13):
+
+- **Durations are typed freely.** "1:30", "1.5", "1h30" and "90m" all store 90 minutes; the grid
+  shows hours:minutes. A cell holds the person's time for one project, task and day.
+- **A day has 24 hours.** An entry that would take a person's day past 24:00 is refused on the cell,
+  naming the day; days on or before a lock date are read-only and the lock is named.
+- **One running timer per person** (in the organisation), started from the chip on every page; a
+  second start stops the first. The chip reads the start time from the server, so a reload keeps the
+  timer. A timer that crosses midnight or runs 10 hours asks to split at midnight, adjust or keep;
+  the 10-hour reminder is sent once.
+- **Approver ≠ submitter.** A person's own time is listed in the inbox but never approvable by them.
+  Rejecting needs a reason, shown on the timesheet until the entry is edited and sent again.
+- **Approved time is recorded once.** Approving again changes nothing; an approved entry is edited
+  only after an approver unapproves it; billed time can't be unapproved.
+- **Rates** are resolved task → project → person and kept on the entry; the cost rate is the
+  person's. Approved time at cost is the project's "time at cost".
+
+### J-02.1 Week grid
+
+![Timesheet week grid](wireframes/j02-111-week-grid.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Week navigation | Previous, next and this week; weeks start on Monday |
+| 2 | Row | Project and task with the billable flag; the rate is resolved task → project → person |
+| 3 | Cell | Free duration entry; saving creates, changes or (at 0) removes the draft entry |
+| 4 | Rejected row | The approver's reason stays visible until the row is edited and sent again |
+| 5 | Totals | Per row, per day and for the week; a day never passes 24:00 |
+| 6 | Add a row | Only active and on-hold projects are offered |
+| 7 | Submit week | Sends every draft and rejected entry of the week once; submitted cells become read-only |
+
+### J-02.2 Timer chip and overnight prompt
+
+![Timer chip](wireframes/j02-112-timer-chip.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Timer chip | In the top bar of every organisation page |
+| 2 | Idle | Start timer opens the popover |
+| 3 | Start popover | Project, task, notes, billable |
+| 4 | Running | Elapsed time from the server's start time; a reload keeps it |
+| 5 | One timer | A second start stops the first and keeps its time as a draft entry |
+| 6 | Overnight prompt | Split at midnight, adjust the time or keep it (refused past 24 h a day) |
+| 7 | 10-hour reminder | One notification per timer (in-app, email by preference) |
+
+### J-02.3 Time approval inbox
+
+![Time approval inbox](wireframes/j02-113-approval-inbox.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Filters | Waiting (default), approved, rejected; search on person, project and notes |
+| 2 | Bulk bar | Select the page (50) and approve in one action; Reject asks one reason for all |
+| 3 | Per-row reject | The reason is required and shown to the person |
+| 4 | Own time | Listed, never approvable by its author |
+| 5 | Recorded once | Repeated approvals change nothing; unapprove before editing |

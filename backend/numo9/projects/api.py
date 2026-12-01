@@ -46,7 +46,15 @@ from numo9.tenancy.context import current_org
 
 from .models import Project, ProjectStatus, ProjectTask
 from .permissions import PROJECTS_MANAGE, PROJECTS_VIEW
-from .pnl import KINDS, ProjectPnl, health, project_lines, project_pnl, project_pnls
+from .pnl import (
+    KINDS,
+    TIME_COST_SOURCES,
+    ProjectPnl,
+    health,
+    project_lines,
+    project_pnl,
+    project_pnls,
+)
 
 READ = "accounting.projects.read"
 WRITE = "accounting.projects.write"
@@ -125,6 +133,7 @@ def project_body(project: Project, pnl: ProjectPnl | None = None) -> dict[str, A
         "target_margin_pct": None
         if project.target_margin_pct is None
         else f"{project.target_margin_pct:.2f}",
+        "hourly_rate": None if project.hourly_rate is None else f"{project.hourly_rate:.4f}",
         "url": f"/o/{project.organisation.public_id}/projects/{project.public_id}",
         "updated_at": project.updated_at,
     }
@@ -145,6 +154,9 @@ class ProjectSerializer(serializers.Serializer[Any]):
     budget_cost = serializers.DecimalField(max_digits=18, decimal_places=2, required=False)
     target_margin_pct = serializers.DecimalField(
         max_digits=5, decimal_places=2, required=False, allow_null=True
+    )
+    hourly_rate = serializers.DecimalField(
+        max_digits=18, decimal_places=4, required=False, allow_null=True
     )
 
 
@@ -178,6 +190,7 @@ def _apply(project: Project, data: dict[str, Any]) -> Project:
         "budget_revenue",
         "budget_cost",
         "target_margin_pct",
+        "hourly_rate",
     ):
         if field in data:
             setattr(project, field, data[field])
@@ -372,7 +385,7 @@ class ProjectPnlView(APIView):
                 "target_margin_pct": None
                 if project.target_margin_pct is None
                 else f"{project.target_margin_pct:.2f}",
-                "time_cost_available": False,  # J-02 timesheets plug in their source
+                "time_cost_available": bool(TIME_COST_SOURCES),  # J-02 registers its source
             }
         )
 

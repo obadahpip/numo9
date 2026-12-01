@@ -122,6 +122,11 @@ export const categoryLabels: Record<string, MessageDescriptor> = defineMessages(
     defaultMessage: "Payroll",
     description: "Report category",
   },
+  projects: {
+    id: "reports.category.projects",
+    defaultMessage: "Projects and time",
+    description: "Report category (J-02): the timesheet summary",
+  },
 });
 
 /** Report runner (K-01-T13). */
