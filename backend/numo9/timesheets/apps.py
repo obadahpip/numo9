@@ -23,6 +23,37 @@ class TimesheetsConfig(AppConfig):
         register_scope("timesheets", TIMESHEET_AUDIT_TYPES)
 
         SWEEP_FACTORIES["timesheets.TimeEntry"] = _sweep_entry
+        SWEEP_FACTORIES["timesheets.PersonRate"] = _sweep_rate
+
+        # Approved time at cost in the project P&L (J-01-T05's pluggable source).
+        from numo9.projects.pnl import TIME_COST_SOURCES
+
+        from .costs import approved_time_cost
+
+        if approved_time_cost not in TIME_COST_SOURCES:
+            TIME_COST_SOURCES.append(approved_time_cost)
+
+        # Submitted weeks in the approvals inbox (C-04-T08).
+        from .approvables import register_time_approvals
+
+        register_time_approvals()
+
+
+def _sweep_rate(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.accounts.models import User
+    from numo9.tenancy.context import org_context
+    from numo9.tenancy.models import OrganisationMember
+
+    from .models import PersonRate
+
+    with org_context(organisation):
+        person = User.objects.create_user(f"sweep-{uuid.uuid4().hex[:8]}@example.com", name="S")
+        OrganisationMember.objects.create(organisation=organisation, user=person, role="employee")
+        rate = PersonRate(organisation=organisation, user=person)
+        rate.save()
+        return rate
 
 
 def _sweep_entry(organisation: Any) -> Any:

@@ -148,7 +148,7 @@ def test_pnl_and_drill_down_of_the_fixture() -> None:
     assert body["pnl"]["revenue"] == "3750.00" and body["pnl"]["direct_cost"] == "1200.00"
     assert body["pnl"]["margin"] == "2550.00" and body["pnl"]["margin_pct"] == "68.0"
     assert body["life"]["cost"] == "1275.00" and body["pnl"]["health"] == "good"
-    assert body["budget"]["revenue"] == "0.00" and body["time_cost_available"] is False
+    assert body["budget"]["revenue"] == "0.00" and body["time_cost_available"] is True  # J-02
     for kind, figure in (("revenue", "3750.00"), ("cost", "1200.00")):
         lines = client.get(
             f"{url}/lines", {"kind": kind, "from": "2026-11-01", "to": "2026-11-30"}

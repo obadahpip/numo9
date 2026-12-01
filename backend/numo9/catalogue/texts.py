@@ -103,6 +103,12 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.accounting.projects.write": _(
         "Create projects and track time and costs against them"
     ),
+    # J-02 timesheets (catalogue 0006): time on projects, part of Accounting (gap 51).
+    "catalogue.feature.accounting.project_time.read": _("See timesheets and time reports"),
+    "catalogue.feature.accounting.project_time.write": _(
+        "Enter time on projects, run timers and submit timesheets"
+    ),
+    "catalogue.feature.accounting.project_time.approve": _("Approve and reject time on projects"),
     "catalogue.feature.accounting.multi_currency.read": _(
         "See amounts in foreign currencies and exchange gains and losses"
     ),

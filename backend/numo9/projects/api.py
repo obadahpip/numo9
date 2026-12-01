@@ -46,7 +46,15 @@ from numo9.tenancy.context import current_org
 
 from .models import Project, ProjectStatus, ProjectTask
 from .permissions import PROJECTS_MANAGE, PROJECTS_VIEW
-from .pnl import KINDS, ProjectPnl, health, project_lines, project_pnl, project_pnls
+from .pnl import (
+    KINDS,
+    TIME_COST_SOURCES,
+    ProjectPnl,
+    health,
+    project_lines,
+    project_pnl,
+    project_pnls,
+)
 
 READ = "accounting.projects.read"
 WRITE = "accounting.projects.write"
@@ -377,7 +385,7 @@ class ProjectPnlView(APIView):
                 "target_margin_pct": None
                 if project.target_margin_pct is None
                 else f"{project.target_margin_pct:.2f}",
-                "time_cost_available": False,  # J-02 timesheets plug in their source
+                "time_cost_available": bool(TIME_COST_SOURCES),  # J-02 registers its source
             }
         )
 

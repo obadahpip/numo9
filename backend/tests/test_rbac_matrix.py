@@ -220,6 +220,8 @@ def path_for(declaration: Declaration, world: World) -> str:
         "attachment_id": "00000000-0000-4000-8000-000000000000",
         # A currency of the organisation (R-01-T08 currencies/<code>): one it hasn't turned on.
         "currency": "XAU",
+        # People's time rates (J-02-T07): a person who isn't a member — allowed members get its 404.
+        "user_public_id": "00000000-0000-4000-8000-000000000000",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:
