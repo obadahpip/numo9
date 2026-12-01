@@ -314,10 +314,12 @@ def check_book_settings(
     life_months: Any,
     prefix: str,
     fields: tuple[str, str, str],
+    complete: bool = True,
 ) -> None:
     """The accounting-book method rules, for an asset type's defaults and an asset (I-01-T07):
-    a known method; straight-line needs a useful life (1 … 1,200 months); declining balance needs
-    a rate (above 0 % and up to 100 %). ``fields`` names the (method, rate, life) fields the
+    a known method; a rate above 0 % and up to 100 %; a useful life of 1 … 1,200 months; and,
+    when ``complete`` (an asset type, an asset being registered), straight-line needs a useful
+    life and declining balance a rate. ``fields`` names the (method, rate, life) fields the
     errors go to; ``prefix`` starts their codes (``assets.asset_type``)."""
     method_field, rate_field, life_field = fields
     if method not in DepreciationMethod.values:
@@ -335,6 +337,8 @@ def check_book_settings(
             _("Enter a useful life between 1 and 1,200 months."),
             f"{prefix}.useful_life",
         )
+    if not complete:
+        return
     if method == DepreciationMethod.STRAIGHT_LINE and life_months is None:
         refuse(
             life_field,
