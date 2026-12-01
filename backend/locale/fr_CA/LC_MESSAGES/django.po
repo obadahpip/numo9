@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 19:19-0500\n"
+"POT-Creation-Date: 2026-11-30 20:35-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -996,6 +996,18 @@ msgstr "Emplacement réactivé"
 
 msgid "Made the default location"
 msgstr "Défini comme emplacement par défaut"
+
+msgid "Stock adjustment posted"
+msgstr "Ajustement de stock comptabilisé"
+
+msgid "Stock adjustment reversed"
+msgstr "Ajustement de stock contrepassé"
+
+msgid "Stock transfer posted"
+msgstr "Transfert de stock comptabilisé"
+
+msgid "Stock transfer reversed"
+msgstr "Transfert de stock contrepassé"
 
 msgid "Loan accounts created"
 msgstr "Comptes du prêt créés"
@@ -6018,9 +6030,9 @@ msgid "Total interest"
 msgstr "Intérêts de retard"
 
 #, fuzzy
-#| msgid "Total tax"
+#| msgid "totals"
 msgid "Total cost"
-msgstr "Total des taxes"
+msgstr "totaux"
 
 msgid "Interest this year (calendar)"
 msgstr ""
@@ -7046,6 +7058,175 @@ msgstr ""
 msgid "Column"
 msgstr "colonnes"
 
+msgid "Add a Goods received not invoiced account (current liability) to the chart of accounts to receive tracked stock."
+msgstr ""
+
+#, fuzzy
+#| msgid "Use a date like 2026-03-31."
+msgid "Use a date like 2026-11-30."
+msgstr "Utilisez une date comme 2026-03-31."
+
+#, fuzzy
+#| msgid "That category doesn't exist."
+msgid "This location doesn't exist."
+msgstr "Cette catégorie n’existe pas."
+
+#, fuzzy, python-format
+#| msgid "%(parent)s is archived: choose an active location, or restore it first."
+msgid "%(name)s is archived: choose an active location."
+msgstr "%(parent)s est archivé : choisissez un emplacement actif, ou restaurez-le d’abord."
+
+msgid "Use active, archived or all."
+msgstr ""
+
+msgid "This item doesn't exist."
+msgstr "Cet article n’existe pas."
+
+#, fuzzy
+#| msgid "Unknown document type %(kind)s."
+msgid "Unknown movement type."
+msgstr "Type de document inconnu : %(kind)s."
+
+#, fuzzy
+#| msgid "That line isn't on this purchase order."
+msgid "A line isn't on this credit note."
+msgstr "Cette ligne ne fait pas partie de ce bon de commande."
+
+#, fuzzy, python-format
+#| msgid "This override request is already %(status)s."
+msgid "%(document)s is already %(status)s."
+msgstr "Cette demande de dérogation est déjà au statut « %(status)s »."
+
+msgid "Choose why the stock is adjusted (count, damage, expiry…)."
+msgstr "Choisissez le motif de l'ajustement (inventaire, dommages, péremption…)."
+
+#, fuzzy
+#| msgid "Add at least one allocation line."
+msgid "Add at least one line to the adjustment."
+msgstr "Ajoutez au moins une ligne de ventilation."
+
+#, fuzzy, python-format
+#| msgid "Line %(line)d: the tax is more than the amount."
+msgid "Line %(line)s: enter a quantity other than zero (+ in, − out)."
+msgstr "Ligne %(line)d : la taxe dépasse le montant."
+
+#, fuzzy, python-format
+#| msgid "%(customer)s declined quote %(number)s: %(reason)s"
+msgid "Stock adjustment %(number)s — %(reason)s"
+msgstr "%(customer)s a refusé la soumission %(number)s : %(reason)s"
+
+#, fuzzy
+#| msgid "The start date must be on or before the end date."
+msgid "Choose a destination other than the source."
+msgstr "La date de début doit être égale ou antérieure à la date de fin."
+
+#, fuzzy
+#| msgid "Add at least one allocation line."
+msgid "Add at least one line to the transfer."
+msgstr "Ajoutez au moins une ligne de ventilation."
+
+#, fuzzy, python-format
+#| msgid "Line %(line)d: enter an amount."
+msgid "Line %(line)s: transfer a quantity above zero."
+msgstr "Ligne %(line)d : entrez un montant."
+
+#, fuzzy, python-format
+#| msgid "Number"
+msgid "Stock transfer %(number)s"
+msgstr "Numéro"
+
+#, fuzzy, python-format
+#| msgid "Only an approved purchase order can be received: %(order)s is %(status)s."
+msgid "Only a posted document can be reversed: %(document)s is %(status)s."
+msgstr "Seul un bon de commande approuvé peut être reçu : %(order)s a le statut « %(status)s »."
+
+#, fuzzy
+#| msgid "Enter the number."
+msgid "Enter a number."
+msgstr "Entrez le numéro."
+
+#, fuzzy
+#| msgid "Choose an account of the chart for every line."
+msgid "Choose a tracked stock item for every line."
+msgstr "Choisissez un compte du plan comptable pour chaque ligne."
+
+msgid "This unit doesn't exist."
+msgstr "Cette unité n’existe pas."
+
+#, fuzzy
+#| msgid "That rule doesn't exist."
+msgid "This reason doesn't exist."
+msgstr "Cette règle n’existe pas."
+
+#, fuzzy
+#| msgid "Someone else saved this invoice: reload it to see their changes."
+msgid "Someone else changed this document since you opened it: reload it."
+msgstr "Une autre personne a enregistré cette facture : rechargez-la pour voir ses modifications."
+
+#, fuzzy
+#| msgid "Use active or archived."
+msgid "Use draft, posted or reversed."
+msgstr "Utilisez actif ou archivé."
+
+#, fuzzy
+#| msgid "Choose the unit to convert from."
+msgid "Choose where the stock goes from and to."
+msgstr "Choisissez l’unité de départ."
+
+#, fuzzy
+#| msgid "A component can't end before it starts."
+msgid "A posted document can't be edited: reverse it instead."
+msgstr "Une composante ne peut pas se terminer avant de commencer."
+
+#, fuzzy
+#| msgid "Only a draft purchase order can be deleted: cancel it instead."
+msgid "A posted document can't be deleted: reverse it instead."
+msgstr "Seul un bon de commande en brouillon peut être supprimé : annulez-le plutôt."
+
+#, fuzzy
+#| msgid "Not a valid ID."
+msgid "Not a valid id."
+msgstr "ID non valide."
+
+#, fuzzy, python-format
+#| msgid "Receive money"
+msgid "Received on %(order)s"
+msgstr "Recevoir de l'argent"
+
+#, fuzzy, python-format
+#| msgid "Reversal of %(number)s"
+msgid "Reversal of receipt on %(order)s"
+msgstr "Contrepassation de %(number)s"
+
+#, fuzzy, python-format
+#| msgid "A line isn't on %(order)s."
+msgid "Receipt on %(order)s"
+msgstr "Une ligne ne fait pas partie de %(order)s."
+
+#, fuzzy, python-format
+#| msgid "Cheque %(number)s was already used on %(account)s."
+msgid "Receipt reversed: %(reason)s"
+msgstr "Le chèque %(number)s a déjà été utilisé sur %(account)s."
+
+#, python-format
+msgid "GRNI cleared — %(order)s, %(item)s"
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "invoice number"
+msgid "Received on bill %(number)s"
+msgstr "numéro de facture"
+
+#, fuzzy, python-format
+#| msgid "Invite users to the organisation"
+msgid "Stock received on bill %(number)s — %(contact)s"
+msgstr "Inviter des utilisateurs dans l’organisation"
+
+#, fuzzy, python-format
+#| msgid "invoice number"
+msgid "Bill %(number)s voided"
+msgstr "numéro de facture"
+
 msgid "This organisation has no default location. Make one of its locations the default."
 msgstr "Cette organisation n’a pas d’emplacement par défaut. Faites de l’un de ses emplacements l’emplacement par défaut."
 
@@ -7153,6 +7334,355 @@ msgstr "niveaux de stock"
 msgid "Choose an item of this organisation."
 msgstr "Choisissez un rôle utilisé dans cette organisation."
 
+msgid "Receipt"
+msgstr "Réception"
+
+msgid "Issue"
+msgstr "Sortie"
+
+msgid "Adjustment"
+msgstr "Ajustement"
+
+msgid "Transfer out"
+msgstr "Transfert sortant"
+
+msgid "Transfer in"
+msgstr "Transfert entrant"
+
+msgid "Assembly component issue"
+msgstr "Sortie de composant d'assemblage"
+
+msgid "Assembly finished receipt"
+msgstr "Réception de produit assemblé"
+
+#, fuzzy
+#| msgid "base unit"
+msgid "quantity (base unit)"
+msgstr "unité de base"
+
+#, fuzzy
+#| msgid "unit conversion"
+msgid "unit cost"
+msgstr "conversion d’unités"
+
+#, fuzzy
+#| msgid "totals"
+msgid "total cost"
+msgstr "totaux"
+
+msgid "source document type"
+msgstr ""
+
+#, fuzzy
+#| msgid "Documents"
+msgid "source document"
+msgstr "Documents"
+
+#, fuzzy
+#| msgid "invoice number"
+msgid "source line"
+msgstr "numéro de facture"
+
+#, fuzzy
+#| msgid "Forever"
+msgid "reverses"
+msgstr "Pour toujours"
+
+msgid "batch"
+msgstr ""
+
+#, fuzzy
+#| msgid "Number"
+msgid "serial number"
+msgstr "Numéro"
+
+msgid "stock movement"
+msgstr "mouvement de stock"
+
+msgid "stock movements"
+msgstr "mouvements de stock"
+
+msgid "A stock movement can't be changed: reverse it instead."
+msgstr "Un mouvement de stock ne peut pas être modifié : contrepassez-le plutôt."
+
+msgid "Reversed"
+msgstr ""
+
+#, fuzzy
+#| msgid "started at"
+msgid "posted"
+msgstr "commencée le"
+
+msgid "posted by"
+msgstr ""
+
+#, fuzzy
+#| msgid "Forever"
+msgid "reversed"
+msgstr "Pour toujours"
+
+#, fuzzy
+#| msgid "Forever"
+msgid "reversed by"
+msgstr "Pour toujours"
+
+#, fuzzy
+#| msgid "reason for the amendment"
+msgid "reason for the reversal"
+msgstr "motif de la modification"
+
+#, fuzzy
+#| msgid "released at"
+msgid "reversal date"
+msgstr "libérée le"
+
+msgid "Stock count"
+msgstr "Inventaire physique"
+
+msgid "Damage"
+msgstr "Dommages"
+
+msgid "Expiry"
+msgstr "Péremption"
+
+msgid "Write-down"
+msgstr "Dépréciation"
+
+msgid "Opening stock"
+msgstr "Stock d'ouverture"
+
+msgid "Other"
+msgstr "Autre"
+
+#, fuzzy
+#| msgid "release reason"
+msgid "system reason"
+msgstr "motif de libération"
+
+msgid "adjustment reason"
+msgstr "motif d'ajustement"
+
+msgid "adjustment reasons"
+msgstr "motifs d'ajustement"
+
+#, fuzzy
+#| msgid "release reason"
+msgid "reversal journal"
+msgstr "motif de libération"
+
+msgid "stock adjustment"
+msgstr "ajustement de stock"
+
+msgid "stock adjustments"
+msgstr "ajustements de stock"
+
+#, fuzzy
+#| msgid "Documents"
+msgid "adjustment"
+msgstr "Documents"
+
+#, fuzzy
+#| msgid "statement line"
+msgid "stock adjustment line"
+msgstr "ligne de relevé"
+
+#, fuzzy
+#| msgid "statement lines"
+msgid "stock adjustment lines"
+msgstr "lignes de relevé"
+
+msgid "from"
+msgstr "de"
+
+msgid "stock transfer"
+msgstr "transfert de stock"
+
+msgid "stock transfers"
+msgstr "transferts de stock"
+
+#, fuzzy
+#| msgid "Transfer"
+msgid "transfer"
+msgstr "Virement"
+
+#, fuzzy
+#| msgid "bank transfer"
+msgid "stock transfer line"
+msgstr "virement bancaire"
+
+#, fuzzy
+#| msgid "bank transfers"
+msgid "stock transfer lines"
+msgstr "virements bancaires"
+
+#, fuzzy
+#| msgid "Declined"
+msgid "PO line"
+msgstr "Refusée"
+
+#, fuzzy
+#| msgid "bills"
+msgid "bill line"
+msgstr "factures fournisseurs"
+
+#, fuzzy
+#| msgid "Loan accounts created"
+msgid "account cleared to"
+msgstr "Comptes du prêt créés"
+
+#, fuzzy
+#| msgid "quantity reserved"
+msgid "quantity cleared"
+msgstr "quantité réservée"
+
+#, fuzzy
+#| msgid "amounts are"
+msgid "amount cleared"
+msgstr "les montants sont"
+
+#, fuzzy
+#| msgid "Clearing"
+msgid "GRNI clearing"
+msgstr "Compte d'attente"
+
+#, fuzzy
+#| msgid "Clearing"
+msgid "GRNI clearings"
+msgstr "Compte d'attente"
+
+#, fuzzy
+#| msgid "Credit note"
+msgid "credit note line"
+msgstr "Note de crédit"
+
+#, fuzzy
+#| msgid "credit note refund"
+msgid "credit note return"
+msgstr "remboursement de note de crédit"
+
+#, fuzzy
+#| msgid "credit note refunds"
+msgid "credit note returns"
+msgstr "remboursements de notes de crédit"
+
+#, python-format
+msgid "Use at most %(places)s decimals for a stock quantity."
+msgstr "Utilisez au plus %(places)s décimales pour une quantité en stock."
+
+msgid "A stock movement needs a quantity other than zero."
+msgstr ""
+
+msgid "A stock change belongs to one organisation."
+msgstr "Une modification de stock appartient à une seule organisation."
+
+msgid "Say why the stock is reversed."
+msgstr "Indiquez pourquoi le stock est contrepassé."
+
+#, fuzzy
+#| msgid "It is closed: record a new loan instead."
+msgid "A reversal can't be reversed: record a new movement instead."
+msgstr "Il est clos : enregistrez plutôt un nouveau prêt."
+
+#, fuzzy
+#| msgid "%(name)s is already uploaded."
+msgid "This stock movement was already reversed."
+msgstr "%(name)s est déjà téléversé."
+
+msgid "Reverse every stock movement of the journal together."
+msgstr ""
+
+msgid "See locations, stock on hand, stock cards, movements, adjustments and transfers"
+msgstr "Voir les emplacements, les stocks disponibles, les fiches de stock, les mouvements, les ajustements et les transferts"
+
+msgid "Add and edit locations, and draft stock adjustments and transfers"
+msgstr "Ajouter et modifier des emplacements, et préparer des ajustements et des transferts de stock"
+
+msgid "Post and reverse stock adjustments and transfers (they post journals)"
+msgstr "Comptabiliser et contrepasser des ajustements et des transferts de stock (ils passent des écritures)"
+
+msgid "Inventory GL differs from the stock valuation"
+msgstr "Le stock au grand livre diffère de la valeur des stocks"
+
+msgid "An inventory account's balance in the general ledger isn't the value of the stock that posts to it."
+msgstr "Le solde d'un compte de stock au grand livre ne correspond pas à la valeur des stocks qui y sont comptabilisés."
+
+#, python-format
+msgid "%(account)s has %(gl)s in the general ledger but the stock posting to it is valued at %(valuation)s (difference %(difference)s). Look for a manual journal to the inventory account or a stock journal reversed by hand, and correct it with a stock adjustment or a journal."
+msgstr "%(account)s présente %(gl)s au grand livre, mais les stocks qui y sont comptabilisés valent %(valuation)s (écart %(difference)s). Cherchez une écriture manuelle au compte de stock ou une écriture de stock contrepassée à la main, et corrigez-la par un ajustement de stock ou une écriture."
+
+#, fuzzy, python-format
+#| msgid "invoice number"
+msgid "Sold on invoice %(number)s"
+msgstr "numéro de facture"
+
+#, fuzzy, python-format
+#| msgid "invoice number"
+msgid "Cost of goods sold — invoice %(number)s"
+msgstr "numéro de facture"
+
+#, fuzzy, python-format
+#| msgid "Invite users to the organisation"
+msgid "Invoice %(number)s revised as %(revision)s"
+msgstr "Inviter des utilisateurs dans l’organisation"
+
+#, fuzzy, python-format
+#| msgid "Invoice %(number)s"
+msgid "Invoice %(number)s voided"
+msgstr "Facture %(number)s"
+
+msgid "Returns to stock are set before the credit note is approved."
+msgstr ""
+
+#, fuzzy
+#| msgid "Only an accepted quote can be turned into an invoice."
+msgid "Only lines of tracked items can return to stock."
+msgstr "Seule une soumission acceptée peut être convertie en facture."
+
+#, fuzzy
+#| msgid "Choose a location of this organisation."
+msgid "Choose an active location of this organisation."
+msgstr "Choisissez un emplacement de cette organisation."
+
+#, fuzzy, python-format
+#| msgid "Credit note %(number)s"
+msgid "Returned on credit note %(number)s"
+msgstr "Note de crédit %(number)s"
+
+#, fuzzy, python-format
+#| msgid "Credit note %(number)s"
+msgid "Stock returned — credit note %(number)s"
+msgstr "Note de crédit %(number)s"
+
+msgid "Stock adjustment"
+msgstr "Ajustement de stock"
+
+msgid "Draft stock adjustment"
+msgstr "Ajustement de stock (brouillon)"
+
+msgid "Stock transfer"
+msgstr "Transfert de stock"
+
+msgid "Draft stock transfer"
+msgstr "Transfert de stock (brouillon)"
+
+#, fuzzy, python-format
+#| msgid "A line isn't on %(order)s."
+msgid "Receipt %(order)s"
+msgstr "Une ligne ne fait pas partie de %(order)s."
+
+#, fuzzy, python-format
+#| msgid "invoice number"
+msgid "Bill %(number)s"
+msgstr "numéro de facture"
+
+#, python-format
+msgid "Invoice %(number)s"
+msgstr "Facture %(number)s"
+
+#, python-format
+msgid "Credit note %(number)s"
+msgstr "Note de crédit %(number)s"
+
 #, python-format
 msgid "SKU %(sku)s"
 msgstr "SKU %(sku)s"
@@ -7173,19 +7703,12 @@ msgid "Enter a quantity as a number."
 msgstr "Saisissez une quantité sous forme de nombre."
 
 #, python-format
-msgid "Use at most %(places)s decimals for a stock quantity."
-msgstr "Utilisez au plus %(places)s décimales pour une quantité en stock."
-
-#, python-format
 msgid "%(item)s isn't tracked stock: services and untracked items never change stock."
 msgstr "%(item)s n’est pas un article stocké : les services et les articles non suivis ne modifient jamais le stock."
 
 #, python-format
 msgid "%(location)s is archived: choose an active location, or restore it first."
 msgstr "%(location)s est archivé : choisissez un emplacement actif, ou restaurez-le d’abord."
-
-msgid "A stock change belongs to one organisation."
-msgstr "Une modification de stock appartient à une seule organisation."
 
 #, fuzzy
 #| msgid "Use sales or purchase."
@@ -7199,9 +7722,6 @@ msgstr ""
 #| msgid "That category doesn't exist."
 msgid "This category doesn't exist."
 msgstr "Cette catégorie n’existe pas."
-
-msgid "Use active, archived or all."
-msgstr ""
 
 msgid "Order by code, name, sales_price or updated_at."
 msgstr ""
@@ -7220,9 +7740,6 @@ msgstr "Ce code de taxe n'existe pas."
 #| msgid "That rule doesn't exist."
 msgid "This file doesn't exist."
 msgstr "Cette règle n’existe pas."
-
-msgid "This unit doesn't exist."
-msgstr "Cette unité n’existe pas."
 
 msgid "A tracked item needs an Inventory account and a Cost of goods sold account. Numo9 will create the accounts shown: confirm to continue."
 msgstr ""
@@ -7266,9 +7783,6 @@ msgstr "Choisissez ce qu’il faut changer."
 
 msgid "Items bulk edit"
 msgstr ""
-
-msgid "This item doesn't exist."
-msgstr "Cet article n’existe pas."
 
 msgid "Nothing to change."
 msgstr "Rien à changer."
@@ -7872,11 +8386,6 @@ msgstr "Utilisez ventes ou achats."
 #| msgid "Use a date like 2026-03-31."
 msgid "Use a date like 2026-11-07."
 msgstr "Utilisez une date comme 2026-03-31."
-
-#, fuzzy
-#| msgid "Enter the number."
-msgid "Enter a number."
-msgstr "Entrez le numéro."
 
 #, fuzzy
 #| msgid "last seen"
@@ -8500,9 +9009,6 @@ msgstr ""
 msgid "Awaiting approval"
 msgstr ""
 
-msgid "Reversed"
-msgstr ""
-
 msgid "Both books"
 msgstr ""
 
@@ -8516,11 +9022,6 @@ msgstr ""
 
 msgid "Purchases"
 msgstr "Achats"
-
-#, fuzzy
-#| msgid "Documents"
-msgid "Adjustment"
-msgstr "Documents"
 
 msgid "Reversal"
 msgstr ""
@@ -8560,28 +9061,12 @@ msgstr "Numéro"
 msgid "journal type"
 msgstr "type de tâche"
 
-msgid "source document type"
-msgstr ""
-
-#, fuzzy
-#| msgid "Documents"
-msgid "source document"
-msgstr "Documents"
-
 #, fuzzy
 #| msgid "duration"
 msgid "narration"
 msgstr "durée"
 
 msgid "books"
-msgstr ""
-
-#, fuzzy
-#| msgid "Forever"
-msgid "reverses"
-msgstr "Pour toujours"
-
-msgid "posted by"
 msgstr ""
 
 #, fuzzy
@@ -8827,9 +9312,6 @@ msgid "recode batch"
 msgstr ""
 
 msgid "recode batches"
-msgstr ""
-
-msgid "batch"
 msgstr ""
 
 msgid "reversal"
@@ -9633,9 +10115,6 @@ msgstr "Signalé comme pourriel"
 msgid "message type"
 msgstr "type de message"
 
-msgid "from"
-msgstr "de"
-
 msgid "reply to"
 msgstr "répondre à"
 
@@ -9988,9 +10467,6 @@ msgstr "Coopérative"
 
 msgid "Trust"
 msgstr "Fiducie"
-
-msgid "Other"
-msgstr "Autre"
 
 msgid "days after the document date"
 msgstr "jours après la date du document"
@@ -10958,11 +11434,6 @@ msgstr "L’organisation n’a aucun compte de comptes fournisseurs : ajoutez-le
 msgid "A bill payment is more than zero."
 msgstr "Le total doit être supérieur à 0,00."
 
-#, fuzzy, python-format
-#| msgid "invoice number"
-msgid "Bill %(number)s"
-msgstr "numéro de facture"
-
 #, python-format
 msgid "%(bill)s is another supplier's bill."
 msgstr "%(bill)s est la facture d’un autre fournisseur."
@@ -11388,11 +11859,6 @@ msgid "reversed at"
 msgstr "libérée le"
 
 #, fuzzy
-#| msgid "Forever"
-msgid "reversed by"
-msgstr "Pour toujours"
-
-#, fuzzy
 #| msgid "release reason"
 msgid "reversal reason"
 msgstr "motif de libération"
@@ -11411,11 +11877,6 @@ msgstr "reçu envoyé le"
 #| msgid "receipt sent at"
 msgid "receipt"
 msgstr "reçu envoyé le"
-
-#, fuzzy
-#| msgid "Declined"
-msgid "PO line"
-msgstr "Refusée"
 
 #, fuzzy
 #| msgid "Email received"
@@ -11494,11 +11955,6 @@ msgstr "factures fournisseurs"
 #| msgid "Created"
 msgid "Draft bill"
 msgstr "Créé"
-
-#, fuzzy
-#| msgid "bills"
-msgid "bill line"
-msgstr "factures fournisseurs"
 
 #, fuzzy
 #| msgid "Declined"
@@ -11624,9 +12080,6 @@ msgstr "exécutions de factures fournisseurs récurrentes"
 
 msgid "Reimbursed"
 msgstr "Remboursée"
-
-msgid "Receipt"
-msgstr "Reçu"
 
 msgid "Mileage"
 msgstr "Kilométrage"
@@ -13121,10 +13574,6 @@ msgid "Refund of credit note %(number)s to %(contact)s"
 msgstr "Remboursement de la note de crédit %(number)s à %(contact)s"
 
 #, python-format
-msgid "Credit note %(number)s"
-msgstr "Note de crédit %(number)s"
-
-#, python-format
 msgid "That applies %(total)s, but %(note)s has only %(left)s left."
 msgstr "Cela applique %(total)s, mais il ne reste que %(left)s sur %(note)s."
 
@@ -13299,11 +13748,6 @@ msgid "snapshot"
 msgstr ""
 
 #, fuzzy
-#| msgid "release reason"
-msgid "reversal journal"
-msgstr "motif de libération"
-
-#, fuzzy
 #| msgid "suspended at"
 msgid "superseded at"
 msgstr "suspendu le"
@@ -13354,11 +13798,6 @@ msgstr "Note de crédit"
 #, fuzzy
 #| msgid "Credit note"
 msgid "Draft credit note"
-msgstr "Note de crédit"
-
-#, fuzzy
-#| msgid "Credit note"
-msgid "credit note line"
 msgstr "Note de crédit"
 
 #, fuzzy
@@ -14022,10 +14461,6 @@ msgstr "Cette soumission ne peut plus être refusée."
 #| msgid "The organisation has no %(role)s account: add it to the chart of accounts."
 msgid "The organisation has no accounts receivable account: add it to the chart."
 msgstr "L'organisation n'a pas de compte %(role)s : ajoutez-le au plan comptable."
-
-#, python-format
-msgid "Invoice %(number)s"
-msgstr "Facture %(number)s"
 
 msgid "Customer credit"
 msgstr "Crédit client"

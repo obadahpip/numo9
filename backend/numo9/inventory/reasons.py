@@ -89,17 +89,22 @@ def ensure_reasons(organisation: Any) -> list[AdjustmentReason]:
             organisation_id=organisation.pk, deleted_at__isnull=True
         )
         have = set(rows.values_list("code", flat=True))
-        for position, code in enumerate(SYSTEM_REASONS):
-            if code in have:
-                continue
-            AdjustmentReason._base_manager.create(
-                organisation=organisation,
-                code=code,
-                name=_NAMES[code],
-                account=default_account(organisation, code),
-                is_system=True,
-                position=position,
-            )
+        # A platform insert (not audited, like the default location): part of turning Inventory
+        # on, not someone's change.
+        AdjustmentReason._base_manager.bulk_create(
+            [
+                AdjustmentReason(
+                    organisation=organisation,
+                    code=code,
+                    name=_NAMES[code],
+                    account=default_account(organisation, code),
+                    is_system=True,
+                    position=position,
+                )
+                for position, code in enumerate(SYSTEM_REASONS)
+                if code not in have
+            ]
+        )
         return list(rows.order_by("position", "code"))
 
 

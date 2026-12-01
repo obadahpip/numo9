@@ -7,6 +7,12 @@ from django.utils.translation import gettext_lazy as _
 INVENTORY_PRODUCT = "inventory"
 #: The record types of the stock locations' audit history (H-03-T14).
 LOCATION_AUDIT_TYPES = ("inventory.Location",)
+#: The record types of the stock documents' audit history (H-04-T19).
+STOCK_AUDIT_TYPES = (
+    "inventory.StockAdjustment",
+    "inventory.StockTransfer",
+    "inventory.AdjustmentReason",
+)
 
 
 class InventoryConfig(AppConfig):
@@ -31,6 +37,13 @@ class InventoryConfig(AppConfig):
 
         # The locations' history in the audit viewer: ``?scope=locations`` (H-03-T14).
         register_scope("locations", LOCATION_AUDIT_TYPES)
+        # Adjustments, transfers and reasons: ``?scope=stock`` (H-04-T19).
+        register_scope("stock", STOCK_AUDIT_TYPES)
+
+        from .search import register as register_search
+
+        # Adjustments and transfers in the global search (H-04-T19).
+        register_search()
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 

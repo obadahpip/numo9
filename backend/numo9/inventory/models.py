@@ -769,6 +769,27 @@ class StockDocument(AuditedModel, OrgOwnedModel):
     def audit_label(self) -> str:
         return str(self)
 
+    def audit_action(self, verb: str) -> str:
+        """Posting and reversing read as their own actions in the audit log (H-04-T19):
+        ``inventory.stockadjustment.posted`` / ``.reversed``."""
+        return super().audit_action(getattr(self, "_audit_verb", None) or verb)
+
+    def _audit_write(
+        self, adding: bool, before: dict[str, Any] | None, after: dict[str, Any]
+    ) -> None:
+        verb = None
+        if not adding and before is not None and before.get("status") != after.get("status"):
+            verbs: dict[Any, str] = {
+                StockDocumentStatus.POSTED: "posted",
+                StockDocumentStatus.REVERSED: "reversed",
+            }
+            verb = verbs.get(after.get("status"))
+        self._audit_verb = verb
+        try:
+            super()._audit_write(adding, before, after)
+        finally:
+            self._audit_verb = None
+
     @property
     def is_draft(self) -> bool:
         return self.status == StockDocumentStatus.DRAFT
