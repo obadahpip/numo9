@@ -1633,3 +1633,93 @@ Rules fixed here (binding for J-02-T02 … T13):
 | 3 | Per-row reject | The reason is required and shown to the person |
 | 4 | Own time | Listed, never approvable by its author |
 | 5 | Recorded once | Repeated approvals change nothing; unapprove before editing |
+## I-01 · Asset register (I-01-T01)
+
+Phase 2, deliverable I-01 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, I-01
+card, §3.1 "Explain every number" and "Preview before commit", §3.5). Low-fidelity frames for the
+fixed-asset register list with its reconciliation strip, the asset form with the Accounting book and
+Tax book (CCA) columns and the live five-year schedule preview, the empty / loading / error / gated /
+read-only states, and the register ↔ GL reconciliation strip in every state with its drill-down.
+Same conventions as above (yellow numbered markers, legend under each frame, Canadian sample data:
+the Ontario organisation Maple & Pine Supply Co., accounts of the `ca_v1` chart template — 1620 /
+1621 Furniture and fixtures, 1630 / 1631 Computer equipment, 1640 / 1641 Vehicles, 6500
+Amortization of tangible assets). The schedule preview figures are the I-01-T09 fixture: Class 8,
+10,000.00, in service mid-year → CCA 1,000.00 in year 1 and 1,800.00 in year 2. Screens are built
+from `@numo9/ui` only (I-01-T16 … T19). The design is original: Xero's fixed-asset screens (behind
+a "start date" wall, gap #34) were not copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the I-01 pull request.
+
+Rules fixed here (binding for I-01-T08 … T22):
+
+- **No set-up wall.** The register opens on a fresh organisation; the default start date is the
+  conversion date (C-05). `/fixed-assets` and legacy-style URLs redirect to the register, never 404.
+- **Two books side by side.** Every asset has an accounting book (straight-line or declining
+  balance, life or rate, residual, full-month / half-month convention) and a tax book (CCA class
+  from the effective-dated Schedule II table, half-year rule, AII, immediate expensing). Canadian
+  terms: *amortization* for the book, *CCA* for tax.
+- **Tied to the chart.** An asset type names one cost, one accumulated-amortization and one
+  amortization-expense account; the reconciliation strip compares the register with those
+  accounts by asset type every time the list opens.
+- **Preview before commit.** The schedule preview recalculates as you type (debounced, < 300 ms)
+  and posts nothing; registering posts nothing either (the cost is already in the GL).
+- **Never a silent rewrite.** Edits to a registered asset with posted amortization are audited and
+  end with a "Recalculate from period …" prompt.
+- **Every state drawn.** Empty (one sentence, three buttons), loading skeleton, error with Retry,
+  gated (product named, API 402), read-only (changing actions not rendered).
+
+### I-01.1 Register list
+
+![Register list](wireframes/i01-117-asset-register-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Reconciliation strip | "Register · GL · Difference" with ✓ when 0.00, red ✕ and a drill-down otherwise (frame I-01.4) |
+| 2 | Tabs | Draft, Registered, Disposed, All — each count equals the rows its tab lists |
+| 3 | Search | Number, name, serial or location |
+| 4 | Filters, saved views, columns | Asset type and CCA class filters; saved views remember tab, filters and columns; the column chooser adds serial, location, purchase date, residual, method |
+| 5 | Amounts | Cost, accumulated amortization, book value, right-aligned; totals row for the tab |
+| 6 | Source | Opens the bill line, journal line or import the asset came from |
+| 7 | Actions | Add asset, Create from a bill, Import register (hidden for read-only roles) |
+
+### I-01.2 Asset form with accounting and tax books
+
+![Asset form](wireframes/i01-118-asset-form.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Asset type | Picker of the organisation's asset types; shows the cost, accumulated-amortization and expense accounts and fills the book and tax defaults |
+| 2 | Header | Number (auto, editable), name, serial, location, purchase and in-service dates, cost, source link |
+| 3 | Accounting book | Method straight-line / declining balance; useful life (months) for SL, rate for DB (the other is disabled); residual; convention; opening accumulated amortization only for assets bought before the conversion date |
+| 4 | Tax book (CCA) | CCA class picker with number, description, rate and method badge, filtered to classes in force on the in-service date; half-year rule (class default), AII, immediate expensing; cost-cap notice for capped classes (10.1) |
+| 5 | Schedule preview | Five years of amortization, book value, CCA, UCC and their difference; formula notes; recalculates as you type |
+| 6 | Preview states | Loading skeleton; "can't calculate" names the missing input |
+| 7 | Field errors and actions | Each rule answers with its own named field error under the field; Save draft, Register asset, Cancel |
+
+### I-01.3 Empty, loading, error, gated and read-only states
+
+![Register states](wireframes/i01-119-asset-register-empty-states.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | First run | One sentence, three buttons (Add asset, Import register, Create from a bill); start date = conversion date |
+| 2 | Loading | Skeleton strip, tabs and rows; "Loading fixed assets" in the live region |
+| 3 | Error | Message, Retry and a support reference; the page frame stays |
+| 4 | Gated | Package without the feature key `assets.register`: card names the product, "See packages"; the API answers 402 with the product name |
+| 5 | Read-only | Explanation banner; add / import / register / row actions not rendered; rows open read-only forms |
+
+### I-01.4 Reconciliation strip
+
+![Reconciliation strip](wireframes/i01-120-reconciliation-strip.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Balanced | Green with ✓ and the date checked; "By asset type" opens the breakdown |
+| 2 | Checking | Skeleton while the GL balances load; the list is usable meanwhile |
+| 3 | Failed | Amber message with Retry; only the strip is affected |
+| 4 | No access to balances | Register total only, GL figures hidden for roles without balance access |
+| 5 | Out of balance | Red with ✕, the total difference and "Show what differs" |
+| 6 | By asset type | Register vs GL for cost and accumulated amortization, with the accounts |
+| 7 | Offending lines | Journal lines on the asset accounts not tied to an asset, each opening its source, with "Create asset from this line" |
