@@ -130,6 +130,7 @@ def test_functional_roles_start_small() -> None:
                 "sales.payments.delete",
                 "reports.reports.view",
                 "purchases.expenses.own",  # self-service (E-04-T08)
+                "accounting.time.own",  # their own time on projects (J-02)
                 "inventory.items.view",  # picks items on quotes and invoices (H-01-T10)
                 "inventory.stock.view",  # sees stock on hand and stock cards (H-03-T08)
             },
@@ -149,6 +150,7 @@ def test_functional_roles_start_small() -> None:
                 "purchases.expenses.write",
                 "purchases.expenses.approve",
                 "purchases.expenses.own",
+                "accounting.time.own",  # their own time on projects (J-02)
                 "reports.reports.view",
                 "inventory.items.view",  # inventory read-only (H-01-T10)
                 "inventory.stock.view",  # stock read-only: receipts move it (H-03-T08)
@@ -167,16 +169,19 @@ def test_functional_roles_start_small() -> None:
         "documents.file.view",
         "reports.reports.view",
         "purchases.expenses.own",
+        "accounting.time.own",
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",
         "documents.file.view",
         "purchases.expenses.own",
+        "accounting.time.own",
     }
-    # Employees: their own expense claims (self-service, E-04-T08).
+    # Employees: their own expense claims (self-service, E-04-T08) and time (J-02).
     assert grants("organisation", "employee") == {
         "organisation.profile.view",
         "purchases.expenses.own",
+        "accounting.time.own",
     }
 
 
@@ -234,6 +239,7 @@ def test_sync_grants_permissions_declared_later_and_removes_dropped_ones(
     assert grants("organisation", "employee") == {
         "organisation.profile.view",
         "purchases.expenses.own",
+        "accounting.time.own",
     }
 
     for key in ("sales.invoice.view", "sales.invoice.approve", "sales.invoice.void"):
@@ -257,4 +263,5 @@ def test_sync_is_idempotent_and_restores_a_deleted_role() -> None:
         "organisation.profile.view",
         "documents.file.view",
         "purchases.expenses.own",
+        "accounting.time.own",
     }

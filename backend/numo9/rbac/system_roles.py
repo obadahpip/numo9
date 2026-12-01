@@ -88,9 +88,11 @@ def _books(p: Permission) -> bool:
 
 
 _profile = _keys(PROFILE_VIEW)
-#: Self-service every person in the organisation has: their own expense claims (E-04-T08).
+#: Self-service every person in the organisation has: their own expense claims (E-04-T08) and
+#: their own time on projects (J-02).
 EXPENSES_OWN = "purchases.expenses.own"
-_self_service = _keys(PROFILE_VIEW, EXPENSES_OWN)
+TIME_OWN = "accounting.time.own"
+_self_service = _keys(PROFILE_VIEW, EXPENSES_OWN, TIME_OWN)
 
 PLATFORM = Scope.PLATFORM
 PRACTICE = Scope.PRACTICE
@@ -208,6 +210,7 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
         _("Purchase orders, bills and suppliers."),
         _any(
             _profile,
+            _keys(TIME_OWN),  # their own time on projects (J-02)
             _org_modules(
                 {"purchases", "contacts"}, read_only={"inventory", "reports", "documents"}
             ),
