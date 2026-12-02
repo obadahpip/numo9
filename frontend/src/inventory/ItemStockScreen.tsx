@@ -1,13 +1,15 @@
 "use client";
 
 /** The item's Stock tab (H-03-T12), `/o/:org/inventory/items/:id/stock`: heading, the
- * Details | Stock tabs and the stock card (H-03-T11), opened at `?location=` from the pivot. */
+ * Details | Stock tabs, the reorder card (H-07-T12) and the stock card (H-03-T11), opened at
+ * `?location=` from the pivot. */
 import { useEffect, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
 import { itemsApi, type Item } from "@/items/api";
 import { iem } from "@/items/editorMessages";
 
+import { ReorderCard } from "./ReorderCard";
 import { ItemTabs, StockCard } from "./StockCard";
 
 export function ItemStockScreen({
@@ -33,6 +35,8 @@ export function ItemStockScreen({
         current="stock"
         tracking={(item?.tracking_mode ?? "none") !== "none"}
       />
+      {/* H-07-T12: reorder points per location, with the low-stock chips. */}
+      <ReorderCard org={org} item={id} />
       <StockCard org={org} item={id} initialLocation={location} />
     </div>
   );

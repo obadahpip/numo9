@@ -38,6 +38,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { GatedPanel, decisionFromError } from "@/catalogue/Gated";
 import { lm } from "@/contacts/listMessages";
 import { useFormatMessage } from "@/i18n";
+import { rm } from "@/inventory/reorderMessages";
 import { SavedViewChips } from "@/sales/invoices/SavedViewChips";
 import type { ListView } from "@/sales/invoices/savedViews";
 
@@ -92,11 +93,31 @@ function useLabels(): DataGridLabels {
   };
 }
 
-export function StockBadge({ row }: { row: Pick<ItemRow, "type" | "on_hand"> }) {
+export function StockBadge({
+  row,
+}: {
+  row: Pick<ItemRow, "type" | "on_hand"> & { low_stock?: number | null };
+}) {
   const fm = useFormatMessage();
   if (row.type !== "tracked") return <Badge tone="neutral">{fm(itm.notStocked)}</Badge>;
   if (row.on_hand === null) return <Badge tone="info">{fm(itm.stockPending)}</Badge>;
-  return <Badge tone="success">{fm(itm.stockOnHand, { qty: row.on_hand })}</Badge>;
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1">
+      <Badge tone="success">{fm(itm.stockOnHand, { qty: row.on_hand })}</Badge>
+      <LowStockBadge count={row.low_stock ?? 0} />
+    </span>
+  );
+}
+
+/** H-07-T12: red badge when locations are below their reorder point (open low-stock alerts). */
+export function LowStockBadge({ count }: { count: number }) {
+  const fm = useFormatMessage();
+  if (!count) return null;
+  return (
+    <Badge tone="danger" dot data-low-stock={count} title={fm(rm.lowBadgeTitle, { count })}>
+      {fm(rm.lowBadge, { count })}
+    </Badge>
+  );
 }
 
 export function MarginBadge({ pct }: { pct: string | null }) {

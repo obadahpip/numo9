@@ -7,7 +7,8 @@
   and purchase pickers), ``ordering`` (``code``, ``name``, ``sales_price``, ``updated_at``, with
   ``-``); pages of ``limit`` (1–200, 50) from ``offset``. Each row carries the stock and margin
   badges (``on_hand`` of tracked stock over every location, H-03-T12, null otherwise;
-  ``margin_pct`` from the base price and cost).
+  ``low_stock``: how many locations are below their reorder point, H-07-T12; ``margin_pct``
+  from the base price and cost).
 - ``POST inventory/items`` — add an item. A **tracked** item without inventory / COGS accounts
   takes the organisation's (``numo9.items.provisioning``); when one would have to be created the
   answer is 400 ``inventory.item.accounts_needed`` with the preview, and the client confirms with
@@ -153,6 +154,18 @@ def stock_on_hand(item: Item) -> str | None:
     return f"{Decimal(total or 0).normalize():f}"
 
 
+def low_stock(item: Item) -> int | None:
+    """Tracked stock: how many locations are below their reorder point (open low-stock alerts,
+    H-07-T12); None otherwise."""
+    if item.type != ItemType.TRACKED:
+        return None
+    if hasattr(item, "low_stock_count"):
+        return int(item.low_stock_count or 0)
+    from numo9.inventory.models import AlertStatus, LowStockAlert
+
+    return int(LowStockAlert._base_manager.filter(item_id=item.pk, status=AlertStatus.OPEN).count())
+
+
 def summary(item: Item) -> dict[str, Any]:
     return {
         "id": str(item.public_id),
@@ -171,6 +184,8 @@ def summary(item: Item) -> dict[str, Any]:
         "archived": item.is_archived,
         # Badges: on hand over every location for tracked stock (H-03-T12); the base margin.
         "on_hand": stock_on_hand(item),
+        # H-07-T12: locations below their reorder point (the low-stock badge).
+        "low_stock": low_stock(item),
         "margin_pct": margin_pct(item),
         "image": str(item.image.public_id) if item.image is not None else None,
         "thumbnail": _thumbnail(item),
@@ -230,9 +245,9 @@ def detail(item: Item) -> dict[str, Any]:
 
 
 def _queryset() -> QuerySet[Item]:
-    from django.db.models import OuterRef, Subquery, Sum
+    from django.db.models import Count, IntegerField, OuterRef, Subquery, Sum
 
-    from numo9.inventory.models import StockLevel
+    from numo9.inventory.models import AlertStatus, LowStockAlert, StockLevel
 
     # The stock badge (H-03-T12): on hand over every location, from the cached levels.
     on_hand = (
@@ -245,6 +260,15 @@ def _queryset() -> QuerySet[Item]:
         Item.objects.filter(deleted_at__isnull=True)
         .select_related("category", "image", "base_unit", "purchase_unit", "sales_unit")
         .annotate(stock_on_hand=Subquery(on_hand))
+        .annotate(
+            low_stock_count=Subquery(
+                LowStockAlert._base_manager.filter(item_id=OuterRef("pk"), status=AlertStatus.OPEN)
+                .values("item_id")
+                .annotate(n=Count("pk"))
+                .values("n"),
+                output_field=IntegerField(),
+            )
+        )
     )
     return rows
 
