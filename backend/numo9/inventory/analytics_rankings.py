@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
-from django.db import connection
+from django.db import connection, transaction
 
 from numo9.tenancy.context import org_context
 
@@ -158,11 +158,12 @@ def _totals_cte(
     where = _filters(query, params)
     return (
         f"{name} AS ("  # noqa: S608 — fixed fragments; every value is a parameter
-        "SELECT f.item_id, i.code, i.name, i.type, SUM(f.qty_base) AS qty,"
-        " SUM(f.revenue_base) AS revenue, SUM(f.cogs_base) AS cogs"
+        "SELECT t.item_id, i.code, i.name, i.type, t.qty, t.revenue, t.cogs FROM ("
+        " SELECT f.item_id, SUM(f.qty_base) AS qty, SUM(f.revenue_base) AS revenue,"
+        "  SUM(f.cogs_base) AS cogs"
         " FROM inventory_salesitemfact f JOIN items_item i ON i.id = f.item_id"
         " WHERE f.organisation_id = %s AND f.date BETWEEN %s AND %s" + where +
-        " GROUP BY f.item_id, i.code, i.name, i.type)"
+        " GROUP BY f.item_id) t JOIN items_item i ON i.id = t.item_id)"
     )  # fmt: skip
 
 
@@ -217,7 +218,10 @@ def _pct(margin: Decimal, revenue: Decimal) -> Decimal | None:
 def rankings(organisation: Any, query: RankingQuery) -> RankingResult:
     """Rank the organisation's items for ``query`` (module docstring)."""
     sql, params = _sql(organisation.pk, query)
-    with org_context(organisation), connection.cursor() as cursor:
+    with org_context(organisation), transaction.atomic(), connection.cursor() as cursor:
+        # A short, index-only aggregate: JIT compilation costs more than it saves (≈ 1 s of a
+        # 1.2 s run on the 100,000-line fixture, H-09-T12).
+        cursor.execute("SET LOCAL jit = off")
         cursor.execute(sql, params)
         fetched = cursor.fetchall()
     rows: list[RankRow] = []
