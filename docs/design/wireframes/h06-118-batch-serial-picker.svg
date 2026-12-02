@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Batch/serial — picker in the line grid">
+<title>Numo9 wireframe — Batch/serial — picker in the line grid</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Adjustments › New</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">New stock adjustment</text>
+<rect x="24" y="150" width="1392" height="190" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="48" y="180" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Item</text>
+<text x="420" y="180" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Quantity</text>
+<text x="560" y="180" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Unit</text>
+<text x="700" y="180" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Unit cost</text>
+<text x="880" y="180" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Batches / serials</text>
+<text x="1180" y="180" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">On hand</text>
+<line x1="48" y1="192" x2="1392" y2="192" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="222" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SAW-9 Mitre saw</text>
+<text x="420" y="222" font-size="13" fill="#111111" font-weight="400" text-anchor="start">100</text>
+<text x="560" y="222" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea</text>
+<text x="700" y="222" font-size="13" fill="#111111" font-weight="400" text-anchor="start">410.00</text>
+<rect x="880" y="204" width="260" height="28" rx="6" fill="#F2F4F7" stroke="#111111" stroke-width="1"/>
+<text x="892" y="223" font-size="13" fill="#111111" font-weight="600" text-anchor="start">100 serials  ·  Ctrl+B</text>
+<circle cx="1160" cy="218" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1160" y="222" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="1180" y="222" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="48" y="262" font-size="13" fill="#111111" font-weight="400" text-anchor="start">PT-500 Wood stain 500 mL</text>
+<text x="420" y="262" font-size="13" fill="#111111" font-weight="400" text-anchor="start">−30</text>
+<text x="560" y="262" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea</text>
+<rect x="880" y="244" width="260" height="28" rx="6" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="892" y="263" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">Pick batches (0 of 30)</text>
+<text x="1180" y="262" font-size="13" fill="#111111" font-weight="400" text-anchor="start">96</text>
+<text x="48" y="310" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Lines of batch or serial items show the picker cell; Ctrl+B opens it from any cell of the line.</text>
+<rect x="24" y="360" width="690" height="470" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="48" y="394" font-size="17" fill="#111111" font-weight="700" text-anchor="start">Serial numbers — SAW-9 Mitre saw</text>
+<text x="690" y="394" font-size="15" fill="#027A48" font-weight="700" text-anchor="end">100 of 100</text>
+<circle cx="600" cy="389" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="600" y="393" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="48" y="428" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Paste many (one per line, or separated by commas or spaces)</text>
+<rect x="48" y="438" width="642" height="90" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="460" font-size="12" fill="#344054" font-weight="400" text-anchor="start">SN-001</text>
+<text x="60" y="478" font-size="12" fill="#344054" font-weight="400" text-anchor="start">SN-002</text>
+<text x="60" y="496" font-size="12" fill="#344054" font-weight="400" text-anchor="start">…</text>
+<circle cx="670" cy="458" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="670" y="462" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="48" y="556" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Range</text>
+<rect x="48" y="566" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="58" y="587" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SN-</text>
+<rect x="180" y="566" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="190" y="587" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<rect x="282" y="566" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="292" y="587" font-size="13" fill="#111111" font-weight="400" text-anchor="start">100</text>
+<rect x="384" y="566" width="70" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="394" y="587" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3</text>
+<text x="48" y="614" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Prefix</text>
+<text x="180" y="614" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">From</text>
+<text x="282" y="614" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">To</text>
+<text x="384" y="614" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Digits</text>
+<rect x="470" y="566" width="110" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="525.0" y="588" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Add range</text>
+<circle cx="600" cy="583" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="600" y="587" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="48" y="632" width="110" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="103.0" y="654" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Scan</text>
+<text x="170" y="654" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Camera reads one code at a time; each scan adds a serial</text>
+<circle cx="620" cy="649" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="620" y="653" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="48" y="696" font-size="13" fill="#344054" font-weight="400" text-anchor="start">SN-001 ×   SN-002 ×   SN-003 ×   …   SN-100 ×</text>
+<text x="48" y="722" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Duplicates are dropped and named; the count must equal the line quantity.</text>
+<rect x="470" y="774" width="100" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="520.0" y="796" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="582" y="774" width="110" height="34" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="637.0" y="796" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Done</text>
+<rect x="736" y="360" width="680" height="470" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="760" y="394" font-size="17" fill="#111111" font-weight="700" text-anchor="start">Batches — PT-500 Wood stain 500 mL</text>
+<text x="1392" y="394" font-size="15" fill="#027A48" font-weight="700" text-anchor="end">30 of 30</text>
+<rect x="760" y="414" width="180" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="850.0" y="436" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Suggest (FEFO)</text>
+<circle cx="956" cy="431" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="956" y="435" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="760" y="478" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Batch</text>
+<text x="900" y="478" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Expiry</text>
+<text x="1100" y="478" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">At Main</text>
+<text x="1250" y="478" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Take</text>
+<line x1="760" y1="488" x2="1392" y2="488" stroke="#D0D5DD" stroke-width="1"/>
+<text x="760" y="516" font-size="13" fill="#111111" font-weight="400" text-anchor="start">L-2310</text>
+<rect x="900" y="501" width="140" height="22" rx="11" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="970.0" y="516" font-size="12" fill="#B42318" font-weight="600" text-anchor="middle">Expired 2026-11-30</text>
+<text x="1100" y="516" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6</text>
+<rect x="1250" y="498" width="80" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1260" y="516" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0</text>
+<text x="760" y="556" font-size="13" fill="#111111" font-weight="400" text-anchor="start">L-2311</text>
+<rect x="900" y="541" width="154" height="22" rx="11" fill="#FEF0C7" stroke="#FEF0C7" stroke-width="1"/>
+<text x="977.0" y="556" font-size="12" fill="#B54708" font-weight="600" text-anchor="middle">2026-12-20 · 18 days</text>
+<text x="1100" y="556" font-size="13" fill="#111111" font-weight="400" text-anchor="start">20</text>
+<rect x="1250" y="538" width="80" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1260" y="556" font-size="13" fill="#111111" font-weight="400" text-anchor="start">20</text>
+<text x="760" y="596" font-size="13" fill="#111111" font-weight="400" text-anchor="start">L-2402</text>
+<rect x="900" y="581" width="84" height="22" rx="11" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="942.0" y="596" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">2027-03-01</text>
+<text x="1100" y="596" font-size="13" fill="#111111" font-weight="400" text-anchor="start">70</text>
+<rect x="1250" y="578" width="80" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1260" y="596" font-size="13" fill="#111111" font-weight="400" text-anchor="start">10</text>
+<circle cx="1360" cy="512" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1360" y="516" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="760" y="640" width="632" height="50" rx="6" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="776" y="662" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">L-2310 expired on 2026-11-30: the suggestion skips it. Issuing it warns</text>
+<text x="776" y="680" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">(or is refused when the organisation blocks expired batches).</text>
+<text x="760" y="720" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Receipts: type a new batch with manufacture and expiry dates, or pick an existing one.</text>
+<rect x="1170" y="774" width="100" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1220.0" y="796" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1282" y="774" width="110" height="34" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1337.0" y="796" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Done</text>
+<line x1="24" y1="850" x2="1416" y2="850" stroke="#D0D5DD" stroke-width="1"/>
+<text x="24" y="874" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="36" cy="898" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="902" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="56" y="902" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Picker cell on lines of batch / serial items; Ctrl+B opens it; count vs quantity shown</text>
+<circle cx="736" cy="898" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="736" y="902" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="756" y="902" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Serial dialog: running count against the line quantity (must match to post)</text>
+<circle cx="36" cy="924" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="928" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="56" y="928" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Paste many: newline, comma, tab or space separated; 100 pasted at once</text>
+<circle cx="736" cy="924" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="736" y="928" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="756" y="928" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Range generator: prefix + from / to + digits → SN-001 … SN-100</text>
+<circle cx="36" cy="950" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="954" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="56" y="954" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Scan: the item barcode scanner (camera) adds one serial per read</text>
+<circle cx="736" cy="950" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="736" y="954" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="756" y="954" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Batch dialog: Suggest fills first-expiry-first-out from the location's batch stock</text>
+<circle cx="36" cy="976" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="980" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="56" y="980" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Expiry chips: amber ≤ 30 days, red expired; expired batch warns or blocks</text>
+</svg>
