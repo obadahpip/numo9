@@ -57,6 +57,11 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.LandedCostAllocation"] = _sweep_landed_cost
         SWEEP_FACTORIES["inventory.CostingSettings"] = _sweep_costing_settings
 
+        from numo9.items.guards import TRACKING_PROBES
+
+        # An item with stock movements keeps its batch / serial tracking mode (H-06-T02).
+        TRACKING_PROBES.append(_has_stock_movements)
+
         from numo9.purchases.stock import set_sink
 
         from .hooks import InventorySink
@@ -77,6 +82,12 @@ class InventoryConfig(AppConfig):
 
         # Moving average / FIFO replace H-04's fixed-cost stub (H-05-T08).
         set_costing_service(LedgerCostingService())
+
+
+def _has_stock_movements(item: Any) -> bool:
+    from .models import StockMovement
+
+    return bool(StockMovement._base_manager.filter(item_id=item.pk).exists())
 
 
 def _seed_reasons(organisation: Any) -> None:

@@ -256,6 +256,15 @@ class ItemType(models.TextChoices):
     SERVICE = "service", _("Service")
 
 
+class TrackingMode(models.TextChoices):
+    """How the units of a tracked item are identified in stock (H-06-T02): quantities only, by
+    batch / lot (number, manufacture and expiry dates) or by serial number (one unit each)."""
+
+    NONE = "none", _("None")
+    BATCH = "batch", _("Batch / lot")
+    SERIAL = "serial", _("Serial number")
+
+
 class ItemStatus(models.TextChoices):
     ACTIVE = "active", _("Active")
     ARCHIVED = "archived", _("Archived")
@@ -428,6 +437,16 @@ class Item(AuditedModel, OrgOwnedModel):
         ),
     )
 
+    #: H-06-T02: batch / serial tracking of tracked stock; locked once the item has stock
+    #: movements (``guards.check_tracking_change``: 409 ``inventory.item.tracking_locked``).
+    tracking_mode = models.CharField(
+        _("tracking"),
+        max_length=8,
+        choices=TrackingMode.choices,
+        default=TrackingMode.NONE,
+        db_default=TrackingMode.NONE,
+    )
+
     audit_exclude: ClassVar[frozenset[str]] = frozenset({"is_tracked"})
 
     class Meta:
@@ -449,6 +468,12 @@ class Item(AuditedModel, OrgOwnedModel):
             ),
             models.CheckConstraint(
                 condition=models.Q(status__in=ItemStatus.values), name="items_item_status_valid"
+            ),
+            # H-06-T02: only tracked stock is batch- or serial-tracked.
+            models.CheckConstraint(
+                condition=models.Q(tracking_mode=TrackingMode.NONE)
+                | models.Q(tracking_mode__in=TrackingMode.values, type=ItemType.TRACKED),
+                name="items_item_tracking_mode_valid",
             ),
             models.CheckConstraint(condition=~models.Q(code=""), name="items_item_code_not_blank"),
             models.CheckConstraint(
@@ -635,6 +660,24 @@ class Item(AuditedModel, OrgOwnedModel):
             check_type_change(self, self.type)
         except ItemTypeLocked as locked:
             refuse("type", locked.message, locked.code)
+        if self.tracking_mode not in TrackingMode.values:
+            refuse(
+                "tracking_mode",
+                _("Choose no tracking, batch / lot or serial number."),
+                "inventory.item.tracking_mode",
+            )
+        elif self.tracking_mode != TrackingMode.NONE and self.type != ItemType.TRACKED:
+            refuse(
+                "tracking_mode",
+                _("Only tracked stock can be tracked by batch or serial number."),
+                "inventory.item.tracking_untracked",
+            )
+        from .guards import TrackingLocked, check_tracking_change
+
+        try:
+            check_tracking_change(self)
+        except TrackingLocked as locked:
+            refuse("tracking_mode", locked.message, locked.code)
         from .guards import BaseUnitLocked, check_base_unit_change
 
         try:
