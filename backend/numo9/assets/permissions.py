@@ -7,6 +7,11 @@
 
 - ``assets.depreciate`` (I-02-T11) — preview, post and roll back depreciation runs and set the
   monthly auto-run: they post journals, so viewing the register is not enough.
+
+- ``assets.templates`` (I-04-T08) — import, publish and apply client depreciation templates;
+  ``Risk.CRITICAL`` so the system roles give it to Owner, Admin and Practice admin only (the plan:
+  Practice Admin / Org Admin). A **practice** template also needs ``practice.settings.manage`` in
+  the acting practice. Reading templates needs ``assets.view``.
 """
 
 from __future__ import annotations
@@ -45,5 +50,19 @@ ASSETS_DEPRECIATE = register(
         ),
         "accounting",
         Risk.MEDIUM,
+    )
+)
+
+ASSETS_TEMPLATES = register(
+    Permission(
+        "assets.templates",
+        _(
+            "Import, publish and apply depreciation templates: the default methods of every new "
+            "asset (practice admins and organisation admins)"
+        ),
+        "accounting",
+        # Critical: changes the methods every new asset starts with and, applied, existing
+        # assets' — the system roles give it to owners, admins and practice admins only.
+        Risk.CRITICAL,
     )
 )
