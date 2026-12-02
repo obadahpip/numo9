@@ -17618,3 +17618,195 @@ msgstr ""
 
 msgid "Remaining budget"
 msgstr ""
+
+#, python-format
+msgid "The %(what)s must be a tracked stock item."
+msgstr ""
+
+msgid "Choose an active account of this organisation."
+msgstr ""
+
+msgid "Choose a component of this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(item)s can't be a component of its own bill of materials."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is already a component: change its quantity instead."
+msgstr ""
+
+msgid "Enter the quantity of each component."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)s: enter a quantity above zero."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)s: use at most %(places)s decimals."
+msgstr ""
+
+msgid "Enter the scrap percentage as a number."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)s: enter a scrap percentage from 0 to 99.99."
+msgstr ""
+
+#, python-format
+msgid "This would make %(item)s part of itself (%(path)s). Assemblies are single level: remove the component that leads back to it."
+msgstr ""
+
+msgid "assembled item"
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s is %(status)s and can't be changed: create a new version instead."
+msgstr ""
+
+msgid "Enter the labour / overhead as an amount."
+msgstr ""
+
+msgid "Labour / overhead can't be negative."
+msgstr ""
+
+msgid "Choose the account the labour / overhead is absorbed into."
+msgstr ""
+
+msgid "Add at least one component before activating the bill."
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s is already in force from %(date)s: archive it or choose another date."
+msgstr ""
+
+#, python-format
+msgid "Another version is already in force from %(date)s."
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s is already archived."
+msgstr ""
+
+msgid "Use draft, active or archived."
+msgstr ""
+
+msgid "Choose the assembled item."
+msgstr ""
+
+msgid "Choose the assembled item and the quantity."
+msgstr ""
+
+msgid "This bill of materials doesn't exist."
+msgstr ""
+
+msgid "A posted build can't be deleted: unbuild it instead."
+msgstr ""
+
+#, python-format
+msgid "%(item)s: %(on_hand)s on hand, %(needed)s needed"
+msgstr ""
+
+#, python-format
+msgid "Not enough components at %(location)s — %(list)s. Reduce the quantity, receive the components first, or allow back-orders for them."
+msgstr ""
+
+msgid "Build a quantity above zero."
+msgstr ""
+
+#, python-format
+msgid "Build at most %(places)s decimals of %(item)s."
+msgstr ""
+
+msgid "Only a tracked stock item can be built."
+msgstr ""
+
+#, python-format
+msgid "Choose an active bill of materials of %(item)s."
+msgstr ""
+
+#, python-format
+msgid "%(item)s has no active bill of materials on %(date)s."
+msgstr ""
+
+msgid "The bill of materials has no components."
+msgstr ""
+
+msgid "Enter the labour / overhead as an amount of zero or more, to the cent."
+msgstr ""
+
+msgid "The build has no components to issue."
+msgstr ""
+
+#, python-format
+msgid "Assembly build %(number)s — %(item)s × %(qty)s"
+msgstr ""
+
+#, python-format
+msgid "Labour / overhead absorbed — %(build)s"
+msgstr ""
+
+#, python-format
+msgid "Rounding of %(build)s"
+msgstr ""
+
+#, python-format
+msgid "Only a posted build can be unbuilt: %(build)s is %(status)s."
+msgstr ""
+
+msgid "labour / overhead per unit"
+msgstr ""
+
+msgid "labour / overhead absorption account"
+msgstr ""
+
+msgid "bill of materials"
+msgstr ""
+
+msgid "bills of materials"
+msgstr ""
+
+msgid "quantity per unit (component base unit)"
+msgstr ""
+
+msgid "scrap %"
+msgstr ""
+
+msgid "bill of materials line"
+msgstr ""
+
+msgid "bill of materials lines"
+msgstr ""
+
+msgid "labour / overhead"
+msgstr ""
+
+msgid "components cost"
+msgstr ""
+
+msgid "labour / overhead journal"
+msgstr ""
+
+msgid "assembly build"
+msgstr ""
+
+msgid "assembly builds"
+msgstr ""
+
+msgid "build"
+msgstr ""
+
+msgid "needed quantity"
+msgstr ""
+
+msgid "assembly build line"
+msgstr ""
+
+msgid "assembly build lines"
+msgstr ""
+
+#, python-format
+msgid "Build %(number)s"
+msgstr ""
