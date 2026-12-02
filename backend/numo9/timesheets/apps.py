@@ -38,8 +38,9 @@ class TimesheetsConfig(AppConfig):
 
         register_time_approvals()
 
-        # The timesheet report in the K-01 engine (J-02-T12).
-        from . import report  # noqa: F401 — registers it
+        # The timesheet report (J-02-T12) and the unbilled WIP report (J-03-T09) in the K-01
+        # engine.
+        from . import report, wip_report  # noqa: F401 — registers them
 
 
 def _sweep_rate(organisation: Any) -> Any:
