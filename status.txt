@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1227   Remaining: 1560   Progress: 44.03%
+TOTAL ATOMIC TASKS: 2787   Completed: 1228   Remaining: 1559   Progress: 44.06%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1592,7 +1592,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-01-T05 — Default asset types created with the Canadian CoA template (Furniture → Class 8, Computer equipment → Class 50, Vehicles → Class 10, Leasehold → Class 13, Building → Class 1)
 ✅ I-01-T06 — FixedAsset model (OrgOwnedModel): number, name, type, serial, location, purchase_date, in_service_date, cost, residual, book_method, book_rate, useful_life_months, convention, cca_class, half_year_rule, aii_flag, immediate_expensing, status, source_bill_line, opening_accum_dep
 ✅ I-01-T07 — Validation service: registration rules (cost > 0, in-service date ≥ purchase date, method fields consistent, SL needs life, DB needs rate)
-❌ I-01-T08 — Default start date = conversion date from C-05; no blocking setup screen
+✅ I-01-T08 — Default start date = conversion date from C-05; no blocking setup screen
 ❌ I-01-T09 — Schedule preview service (pure function: asset → list of periods with book dep and CCA) used by form preview
 ❌ I-01-T10 — Register action "Register asset" posting nothing (cost already in GL) but linking asset to bill line / journal line; status → Registered
 ❌ I-01-T11 — "Create asset from bill line" service + split one line into N assets with cost totals checked
