@@ -299,3 +299,286 @@ export const rsm = defineMessages({
     description: "Button",
   },
 });
+
+/** Stock-take screens (H-07-T14, wireframe H-07.3): list, counting (375 px), variance review. */
+export const stm = defineMessages({
+  listTitle: {
+    id: "inventory.stockTake.listTitle",
+    defaultMessage: "Stock takes",
+    description: "Page heading",
+  },
+  newTitle: {
+    id: "inventory.stockTake.newTitle",
+    defaultMessage: "New stock take",
+    description: "Button / dialog title",
+  },
+  location: {
+    id: "inventory.stockTake.location",
+    defaultMessage: "Location",
+    description: "Field",
+  },
+  chooseLocation: {
+    id: "inventory.stockTake.chooseLocation",
+    defaultMessage: "Choose a location",
+    description: "Placeholder",
+  },
+  blind: {
+    id: "inventory.stockTake.blind",
+    defaultMessage: "Blind count (hide the system quantities until the count is submitted)",
+    description: "Switch",
+  },
+  create: { id: "inventory.stockTake.create", defaultMessage: "Create", description: "Button" },
+  cancelDialog: {
+    id: "inventory.stockTake.cancelDialog",
+    defaultMessage: "Cancel",
+    description: "Button: close the dialog",
+  },
+  number: { id: "inventory.stockTake.number", defaultMessage: "Number", description: "Column" },
+  status: { id: "inventory.stockTake.status", defaultMessage: "Status", description: "Column" },
+  started: { id: "inventory.stockTake.started", defaultMessage: "Started", description: "Column" },
+  draftName: {
+    id: "inventory.stockTake.draftName",
+    defaultMessage: "Draft stock take",
+    description: "A stock take not started yet (no number)",
+  },
+  statusLabel: {
+    id: "inventory.stockTake.statusLabel",
+    defaultMessage:
+      "{status, select, draft {Draft} counting {Counting} submitted {Submitted} approved {Approved} cancelled {Cancelled} other {{status}}}",
+    description: "Stock-take status",
+  },
+  empty: {
+    id: "inventory.stockTake.empty",
+    defaultMessage: "No stock takes yet",
+    description: "Empty state title",
+  },
+  emptyBody: {
+    id: "inventory.stockTake.emptyBody",
+    defaultMessage:
+      "Count a location: Numo9 takes a snapshot when you start, keeps selling meanwhile, and posts the differences as a stock-count adjustment when approved.",
+    description: "Empty state body",
+  },
+  heading: {
+    id: "inventory.stockTake.heading",
+    defaultMessage: "{name} · {location}",
+    description: "Stock take heading: number and location",
+  },
+  meta: {
+    id: "inventory.stockTake.meta",
+    defaultMessage: "Started {date} by {person} · {lines, plural, one {# line} other {# lines}}",
+    description: "Under the heading",
+  },
+  blindOn: {
+    id: "inventory.stockTake.blindOn",
+    defaultMessage: "Blind count",
+    description: "Badge: the snapshot is hidden",
+  },
+  start: {
+    id: "inventory.stockTake.start",
+    defaultMessage: "Start count",
+    description: "Button: take the snapshot",
+  },
+  startHelp: {
+    id: "inventory.stockTake.startHelp",
+    defaultMessage:
+      "Starting takes a snapshot of what the system holds at this location. Sales and receipts continue during the count.",
+    description: "Help on a draft",
+  },
+  progress: {
+    id: "inventory.stockTake.progress",
+    defaultMessage: "{counted} of {lines} counted",
+    description: "Counting progress",
+  },
+  scan: {
+    id: "inventory.stockTake.scan",
+    defaultMessage: "Scan or type item, SKU, barcode, batch or serial",
+    description: "Find field",
+  },
+  scanCamera: {
+    id: "inventory.stockTake.scanCamera",
+    defaultMessage: "Scan with camera",
+    description: "Button",
+  },
+  stopCamera: {
+    id: "inventory.stockTake.stopCamera",
+    defaultMessage: "Stop camera",
+    description: "Button",
+  },
+  camera: {
+    id: "inventory.stockTake.camera",
+    defaultMessage: "Camera preview",
+    description: "Accessible name of the camera preview",
+  },
+  noCamera: {
+    id: "inventory.stockTake.noCamera",
+    defaultMessage: "We couldn't open the camera. Type or use a scanner instead.",
+    description: "Camera error",
+  },
+  notFound: {
+    id: "inventory.stockTake.notFound",
+    defaultMessage: "{code} isn't on this count. Add it as a found item if it's here.",
+    description: "Scan of an unknown code",
+  },
+  found: {
+    id: "inventory.stockTake.found",
+    defaultMessage: "{item}: {qty}",
+    description: "Scan result: the line and its new count",
+  },
+  minus: {
+    id: "inventory.stockTake.minus",
+    defaultMessage: "One less {item}",
+    description: "Accessible name of the − button",
+  },
+  plus: {
+    id: "inventory.stockTake.plus",
+    defaultMessage: "One more {item}",
+    description: "Accessible name of the + button",
+  },
+  minusSign: {
+    id: "inventory.stockTake.minusSign",
+    defaultMessage: "−",
+    description: "Visible text of the one-less stepper button",
+  },
+  plusSign: {
+    id: "inventory.stockTake.plusSign",
+    defaultMessage: "+",
+    description: "Visible text of the one-more stepper button",
+  },
+  countLabel: {
+    id: "inventory.stockTake.countLabel",
+    defaultMessage: "Counted {item}",
+    description: "Accessible name of a count field",
+  },
+  lineName: {
+    id: "inventory.stockTake.lineName",
+    defaultMessage: "{code} {name}",
+    description: "A line: item code and name",
+  },
+  lineBatch: {
+    id: "inventory.stockTake.lineBatch",
+    defaultMessage: "{code} {name} · batch {number}",
+    description: "A batch line: item code, name and batch number",
+  },
+  lineSerial: {
+    id: "inventory.stockTake.lineSerial",
+    defaultMessage: "{code} {name} · serial {number}",
+    description: "A serial line: item code, name and serial number",
+  },
+  system: {
+    id: "inventory.stockTake.system",
+    defaultMessage: "System {qty}",
+    description: "The snapshot quantity (not blind)",
+  },
+  save: { id: "inventory.stockTake.save", defaultMessage: "Save counts", description: "Button" },
+  savedCounts: {
+    id: "inventory.stockTake.savedCounts",
+    defaultMessage: "Counts saved.",
+    description: "Confirmation",
+  },
+  addFound: {
+    id: "inventory.stockTake.addFound",
+    defaultMessage: "Add a found item",
+    description: "Section / button",
+  },
+  itemCode: {
+    id: "inventory.stockTake.itemCode",
+    defaultMessage: "Item code or SKU",
+    description: "Field",
+  },
+  batchOrSerial: {
+    id: "inventory.stockTake.batchOrSerial",
+    defaultMessage: "Batch or serial (if tracked)",
+    description: "Field",
+  },
+  qty: { id: "inventory.stockTake.qty", defaultMessage: "Quantity", description: "Field" },
+  add: { id: "inventory.stockTake.add", defaultMessage: "Add", description: "Button" },
+  unknownItem: {
+    id: "inventory.stockTake.unknownItem",
+    defaultMessage: "No item has the code or SKU {code}.",
+    description: "Error",
+  },
+  zeroRest: {
+    id: "inventory.stockTake.zeroRest",
+    defaultMessage: "Count the rest as zero",
+    description: "Checkbox on submit",
+  },
+  submit: {
+    id: "inventory.stockTake.submit",
+    defaultMessage: "Submit count",
+    description: "Button",
+  },
+  reopen: {
+    id: "inventory.stockTake.reopen",
+    defaultMessage: "Back to counting",
+    description: "Button",
+  },
+  approve: {
+    id: "inventory.stockTake.approve",
+    defaultMessage: "Approve — post count adjustment",
+    description: "Button",
+  },
+  approveHelp: {
+    id: "inventory.stockTake.approveHelp",
+    defaultMessage:
+      "Approving posts one adjustment with reason Stock count for the variances. Expected = snapshot + movements since the start.",
+    description: "Help on the review",
+  },
+  sodBlocked: {
+    id: "inventory.stockTake.sodBlocked",
+    defaultMessage: "You counted this stock take, so someone else has to approve it.",
+    description: "Segregation of duties note",
+  },
+  cancel: {
+    id: "inventory.stockTake.cancel",
+    defaultMessage: "Cancel stock take",
+    description: "Button",
+  },
+  item: { id: "inventory.stockTake.item", defaultMessage: "Item", description: "Column" },
+  snapshot: {
+    id: "inventory.stockTake.snapshot",
+    defaultMessage: "Snapshot",
+    description: "Column",
+  },
+  moved: {
+    id: "inventory.stockTake.moved",
+    defaultMessage: "Moved since",
+    description: "Column: movements since the start",
+  },
+  expected: {
+    id: "inventory.stockTake.expected",
+    defaultMessage: "Expected",
+    description: "Column",
+  },
+  counted: { id: "inventory.stockTake.counted", defaultMessage: "Counted", description: "Column" },
+  variance: {
+    id: "inventory.stockTake.variance",
+    defaultMessage: "Variance",
+    description: "Column",
+  },
+  adjustment: {
+    id: "inventory.stockTake.adjustment",
+    defaultMessage: "Count adjustment {number}",
+    description: "Link to the posted adjustment",
+  },
+  noVariance: {
+    id: "inventory.stockTake.noVariance",
+    defaultMessage: "No differences: nothing was posted.",
+    description: "Approved without variances",
+  },
+  printSheet: {
+    id: "inventory.stockTake.printSheet",
+    defaultMessage: "Print count sheet (PDF)",
+    description: "Link",
+  },
+  back: {
+    id: "inventory.stockTake.back",
+    defaultMessage: "All stock takes",
+    description: "Link back to the list",
+  },
+  loadFailed: {
+    id: "inventory.stockTake.loadFailed",
+    defaultMessage: "We couldn't load the stock take.",
+    description: "Error state",
+  },
+  retry: { id: "inventory.stockTake.retry", defaultMessage: "Try again", description: "Button" },
+});

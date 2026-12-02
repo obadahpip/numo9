@@ -125,6 +125,11 @@ const labels = defineMessages({
     defaultMessage: "Reorder suggestions",
     description: "Route label (H-07): reorder suggestions and draft POs",
   },
+  stockTakes: {
+    id: "routes.stockTakes",
+    defaultMessage: "Stock takes",
+    description: "Route label (H-07): stock counts",
+  },
   inventorySettings: {
     id: "routes.inventorySettings",
     defaultMessage: "Inventory settings",
@@ -552,6 +557,20 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "inventory.items.read",
     label: labels.reorderSuggestions,
     aliases: ["reorder", "reorder-suggestions", "low-stock", "replenish"],
+  },
+  {
+    // H-07-T14: stock takes — count a location, approve the variances (Inventory product).
+    path: "inventory/stock-takes",
+    feature: "inventory.items.read",
+    label: labels.stockTakes,
+    aliases: [
+      "stock-take",
+      "stocktake",
+      "stock-count",
+      "count",
+      "physical-count",
+      "inventory-count",
+    ],
   },
   {
     // H-05-T13: inventory settings — the costing card (Inventory product).
