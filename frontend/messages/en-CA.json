@@ -4494,6 +4494,24 @@
         "viewNotSaved": "The view couldn't be saved. Try another name."
       }
     },
+    "itemAnalytics": {
+      "last90": "Last 90 days ({from} – {to}) · class {abc}",
+      "last90NoClass": "Last 90 days ({from} – {to})",
+      "loadError": "The item's analytics couldn't be loaded.",
+      "month": "Month",
+      "noSales": "This item hasn't been sold in the last 12 months.",
+      "notRanked": "Not sold",
+      "openBestSellers": "Open best sellers",
+      "rankMargin": "Rank by margin",
+      "rankOf": "#{rank} of {of}",
+      "rankQty": "Rank by quantity",
+      "rankRevenue": "Rank by revenue",
+      "showChart": "Show as chart",
+      "showTable": "Show as table",
+      "tab": "Analytics",
+      "trendLast": "{month}: {amount}",
+      "trendTitle": "Revenue per month, last 12 months"
+    },
     "location": {
       "active": "Active {count}",
       "add": "Add location",

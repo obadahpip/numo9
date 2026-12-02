@@ -18,6 +18,7 @@ import { stockApi, type LocationRow, type MovementType, type StockCard as Card }
 import { am } from "./assemblyMessages";
 import { cm } from "./costingMessages";
 import { sm } from "./stockMessages";
+import { aim } from "./itemAnalyticsMessages";
 import { tm } from "./trackingMessages";
 import { WhyThisCost } from "./WhyThisCost";
 
@@ -224,19 +225,26 @@ export function StockCard({
   );
 }
 
-/** Details | Stock | Batches/Serials | Bill of materials tabs of a tracked item (H-03-T12,
- * H-06-T12, H-08-T08). */
+/** Details | Stock tabs of a tracked item (H-03-T12); Batches/Serials (H-06-T12); Bill of
+ * materials (H-08-T08, tracked items only); Analytics (H-09-T10) when the organisation has
+ * inventory analytics — on every item type. */
 export function ItemTabs({
   org,
   item,
   current,
   tracking = false,
+  stock = true,
+  analytics = false,
 }: Readonly<{
   org: string;
   item: string;
-  current: "details" | "stock" | "tracking" | "bom";
+  current: "details" | "stock" | "tracking" | "bom" | "analytics";
   /** H-06-T12: the Batches/Serials tab of a batch- or serial-tracked item. */
   tracking?: boolean;
+  /** The Stock tab: tracked items only. */
+  stock?: boolean;
+  /** H-09-T10: the Analytics tab (feature inventory.analytics.read). */
+  analytics?: boolean;
 }>) {
   const fm = useFormatMessage();
   const tab = (on: boolean) =>
@@ -250,13 +258,15 @@ export function ItemTabs({
       >
         {fm(sm.tabDetails)}
       </Link>
-      <Link
-        href={`/o/${org}/inventory/items/${item}/stock`}
-        className={tab(current === "stock")}
-        aria-current={current === "stock" ? "page" : undefined}
-      >
-        {fm(sm.tabStock)}
-      </Link>
+      {stock ? (
+        <Link
+          href={`/o/${org}/inventory/items/${item}/stock`}
+          className={tab(current === "stock")}
+          aria-current={current === "stock" ? "page" : undefined}
+        >
+          {fm(sm.tabStock)}
+        </Link>
+      ) : null}
       {tracking ? (
         <Link
           href={`/o/${org}/inventory/items/${item}/tracking`}
@@ -266,13 +276,24 @@ export function ItemTabs({
           {fm(tm.tab)}
         </Link>
       ) : null}
-      <Link
-        href={`/o/${org}/inventory/items/${item}/bom`}
-        className={tab(current === "bom")}
-        aria-current={current === "bom" ? "page" : undefined}
-      >
-        {fm(am.tab)}
-      </Link>
+      {stock ? (
+        <Link
+          href={`/o/${org}/inventory/items/${item}/bom`}
+          className={tab(current === "bom")}
+          aria-current={current === "bom" ? "page" : undefined}
+        >
+          {fm(am.tab)}
+        </Link>
+      ) : null}
+      {analytics || current === "analytics" ? (
+        <Link
+          href={`/o/${org}/inventory/items/${item}/analytics`}
+          className={tab(current === "analytics")}
+          aria-current={current === "analytics" ? "page" : undefined}
+        >
+          {fm(aim.tab)}
+        </Link>
+      ) : null}
     </nav>
   );
 }

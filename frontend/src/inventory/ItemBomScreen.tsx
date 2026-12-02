@@ -31,6 +31,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { accountsApi } from "@/accounts/api";
 import { pickerAccount } from "@/accounts/picker";
+import { useFeatureAllowed } from "@/catalogue/Gated";
 import { useDocumentLinesLabels } from "@/documents/labels";
 import { useFormatMessage } from "@/i18n";
 import { itemsApi, type Item } from "@/items/api";
@@ -120,6 +121,7 @@ export function ItemBomScreen({
   today = todayIso(),
 }: Readonly<{ org: string; id: string; today?: string }>) {
   const fm = useFormatMessage();
+  const analytics = useFeatureAllowed("inventory.analytics.read"); // H-09-T10: Analytics tab
   const statusLabel = useStatusLabel();
   const lineLabels = useDocumentLinesLabels("purchase");
   const [item, setItem] = useState<Item | null>(null);
@@ -434,6 +436,7 @@ export function ItemBomScreen({
         item={id}
         current="bom"
         tracking={(item?.tracking_mode ?? "none") !== "none"}
+        analytics={analytics}
       />
       {failed ? (
         <p role="alert" className="text-sm text-fg-danger">

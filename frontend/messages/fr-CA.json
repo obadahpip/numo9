@@ -4494,6 +4494,24 @@
         "viewNotSaved": "The view couldn't be saved. Try another name."
       }
     },
+    "itemAnalytics": {
+      "last90": "90 derniers jours ({from} – {to}) · classe {abc}",
+      "last90NoClass": "90 derniers jours ({from} – {to})",
+      "loadError": "Impossible de charger les analyses de l’article.",
+      "month": "Mois",
+      "noSales": "Cet article n’a pas été vendu au cours des 12 derniers mois.",
+      "notRanked": "Non vendu",
+      "openBestSellers": "Ouvrir les meilleurs vendeurs",
+      "rankMargin": "Rang selon la marge",
+      "rankOf": "nº {rank} sur {of}",
+      "rankQty": "Rang selon la quantité",
+      "rankRevenue": "Rang selon les produits",
+      "showChart": "Afficher sous forme de graphique",
+      "showTable": "Afficher sous forme de tableau",
+      "tab": "Analyses",
+      "trendLast": "{month} : {amount}",
+      "trendTitle": "Produits par mois, 12 derniers mois"
+    },
     "location": {
       "active": "Active {count}",
       "add": "Add location",

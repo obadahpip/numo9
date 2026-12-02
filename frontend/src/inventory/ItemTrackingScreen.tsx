@@ -12,6 +12,7 @@ import { Badge } from "@numo9/ui";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { useFeatureAllowed } from "@/catalogue/Gated";
 import { useFormatMessage } from "@/i18n";
 import { itemsApi, type Item } from "@/items/api";
 import { iem } from "@/items/editorMessages";
@@ -40,6 +41,7 @@ export function ItemTrackingScreen({
   today = todayIso(),
 }: Readonly<{ org: string; id: string; today?: string }>) {
   const fm = useFormatMessage();
+  const analytics = useFeatureAllowed("inventory.analytics.read"); // H-09-T10
   const [item, setItem] = useState<Item | null>(null);
   const [inStock, setInStock] = useState(true);
   const [batches, setBatches] = useState<BatchRow[] | null>(null);
@@ -82,7 +84,7 @@ export function ItemTrackingScreen({
       <h1 className="text-2xl font-semibold text-fg">
         {item ? fm(iem.title, { code: item.code, name: item.name }) : null}
       </h1>
-      <ItemTabs org={org} item={id} current="tracking" tracking />
+      <ItemTabs org={org} item={id} current="tracking" tracking analytics={analytics} />
       {failed ? (
         <p role="alert" className="text-sm text-fg-danger">
           {fm(tm.loadFailed)}
