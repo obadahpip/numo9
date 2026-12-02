@@ -93,7 +93,7 @@ def actions_for(document: Document) -> list[dict[str, Any]]:
     return out
 
 
-# ---- Phase 0: the actions planned for Phases 1 and 2, greyed with their reason --------------
+# ---- the actions of Phases 1 and 2 (greyed with their reason until their module is built) ----
 
 register_file_action(
     FileAction(
@@ -123,7 +123,10 @@ register_file_action(
         label=_("Create a fixed asset"),
         module="accounting",
         deliverable="I-01",
-        unavailable_reason=_("The fixed asset register arrives in Phase 2."),
+        # I-01-T12: the asset form opens beside the document; saving attaches the file
+        # (numo9.assets.from_document).
+        available=True,
+        url="/o/{org}/accounting/fixed-assets/new?document={document}",
         mimes=READABLE,
     )
 )
