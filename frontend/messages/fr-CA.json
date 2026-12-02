@@ -1337,6 +1337,61 @@
       "savings": "Savings"
     }
   },
+  "billable": {
+    "badge": {
+      "billed": "Billed",
+      "billedChip": "Billed {count}",
+      "billedOn": "Billed on {invoice}",
+      "lines": "{lines, plural, one {# line carries} other {# lines carry}} billed time or expenses. Removing a line puts its entries back to Approved."
+    },
+    "picker": {
+      "add": "{lines, plural, one {Add # line} other {Add # lines}}",
+      "added": "{lines, plural, one {# line added} other {# lines added}} from billable items.",
+      "adding": "Adding…",
+      "allProjects": "All projects",
+      "alreadyBilled": "Some of these items were just billed on another invoice. The list is reloaded: choose again.",
+      "calculating": "Calculating…",
+      "cancel": "Cancel",
+      "chooseCustomer": "Choose the customer first: billable items are listed per customer.",
+      "close": "Close",
+      "empty": "Nothing to bill for this customer: approved billable time and billable expenses appear here until they are invoiced.",
+      "expenses": "Expenses",
+      "failed": "The items couldn't be added.",
+      "groupDay": "One line per day",
+      "groupEntry": "One line per entry",
+      "groupSummary": "One summary line",
+      "groupTask": "One line per task",
+      "grouping": "Group lines",
+      "intro": "Approved billable time and expenses not yet invoiced, for this customer, in {currency}.",
+      "kinds": "Show",
+      "kindsBoth": "Time and expenses",
+      "kindsExpenses": "Expenses only",
+      "kindsTime": "Time only",
+      "loadFailed": "The billable items couldn't be loaded.",
+      "markup": "Mark-up on expenses (%)",
+      "noTask": "No task",
+      "open": "Add billable items",
+      "project": "Project",
+      "projectLabel": "{code} {name}",
+      "retry": "Try again",
+      "runningTotal": "Running total {amount} (before tax)",
+      "selectAll": "Select all ({count})",
+      "selectItem": "Select {what} on {date}",
+      "selectProject": "Select all of {project}",
+      "summary": "{count, plural, one {# item} other {# items}} · {hours} h · {lines, plural, one {# line} other {# lines}}",
+      "title": "Add billable items — {customer}",
+      "until": "Up to"
+    },
+    "project": {
+      "expenses": "Unbilled expenses",
+      "invoice": "Invoice unbilled",
+      "noCustomer": "Set the project's customer to invoice its time and expenses.",
+      "time": "Unbilled time",
+      "timeValue": "{hours} h · {amount}",
+      "title": "Unbilled work",
+      "wipReport": "Unbilled WIP report"
+    }
+  },
   "billing": {
     "annual": "Annuel",
     "cancel": "Annuler l’abonnement",

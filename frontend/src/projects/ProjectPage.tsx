@@ -15,6 +15,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { GatedPanel, decisionFromError } from "@/catalogue/Gated";
 import { useFormatMessage } from "@/i18n";
+import { ProjectUnbilled } from "@/timesheets/billable/ProjectUnbilled";
 
 import {
   PROJECT_STATUSES,
@@ -212,6 +213,9 @@ export function ProjectPage({
           <span className="text-xs">{healthLabel(life.health)}</span>
         </div>
       </div>
+
+      {/* J-03-T08: unbilled time and expenses, and "Invoice unbilled". */}
+      <ProjectUnbilled org={org} project={id} />
 
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start">
         <section className="flex flex-1 flex-col gap-3" aria-labelledby="bva-title">

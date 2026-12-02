@@ -194,6 +194,28 @@ def entry_body(entry: TimeEntry, user: Any, approver: bool | None = None) -> dic
         "can_edit": may_edit(entry, user),
         "can_approve": why is None,
         "blocked": why,
+        # J-03-T08: the invoice a billed entry is on (the billed badge's link).
+        "billed_on": billed_on(entry) if entry.status == TimeEntryStatus.BILLED else None,
+    }
+
+
+def billed_on(entry: TimeEntry) -> dict[str, str] | None:
+    """``{id, number, url}`` of the invoice carrying the billed entry (its active link)."""
+    from .models import BillableLink, BillableLinkStatus
+
+    link = (
+        BillableLink.objects.filter(time_entry=entry, status=BillableLinkStatus.ACTIVE)
+        .select_related("invoice", "invoice__current_revision", "invoice__organisation")
+        .first()
+    )
+    if link is None:
+        return None
+    invoice = link.invoice
+    revision = invoice.current_revision if invoice.current_revision_id else None
+    return {
+        "id": str(invoice.public_id),
+        "number": (revision.number_display if revision else "") or invoice.number or str(invoice),
+        "url": f"/o/{invoice.organisation.public_id}/sales/invoices/{invoice.public_id}",
     }
 
 

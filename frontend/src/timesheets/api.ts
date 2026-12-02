@@ -45,6 +45,8 @@ export interface TimeEntry {
   can_edit: boolean;
   can_approve: boolean;
   blocked: "status" | "self" | "permission" | null;
+  /** J-03-T08: the invoice a billed entry is on; absent from older payloads. */
+  billed_on?: { id: string; number: string; url: string } | null;
 }
 
 export interface EntryPage {
