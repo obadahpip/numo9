@@ -144,14 +144,4 @@ export const continuityMessages = defineMessages({
     defaultMessage: "Depreciation runs",
     description: "Link back to the depreciation runs",
   },
-  exporting: {
-    id: "depreciation.continuity.exporting",
-    defaultMessage: "Preparing the {format} file…",
-    description: "Live text while an export is prepared",
-  },
-  exportFailed: {
-    id: "depreciation.continuity.exportFailed",
-    defaultMessage: "The {format} file couldn't be prepared. Try again.",
-    description: "Export error",
-  },
 });

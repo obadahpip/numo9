@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 21:56-0500\n"
+"POT-Creation-Date: 2026-12-01 21:57-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -231,6 +231,7 @@ msgstr "La catégorie %(n)s n'est pas offerte pour un bien mis en service le %(d
 msgid "Choose the asset type."
 msgstr "Choisissez le contact à attribuer."
 
+#
 msgid "Use a date like 2026-12-31."
 msgstr "Utilisez une date comme 2026-12-31."
 
@@ -257,6 +258,66 @@ msgstr "Ce document n'existe pas."
 #| msgid "financed asset"
 msgid "Fixed assets"
 msgstr "bien financé"
+
+#
+msgid "Fixed asset continuity"
+msgstr "Continuité des immobilisations"
+
+msgid "Cost and accumulated amortization rolled forward by asset type or asset, tied to the GL."
+msgstr "Coût et amortissement cumulé reportés par type d’immobilisation ou par immobilisation, rapprochés du grand livre."
+
+#
+msgid "continuity schedule"
+msgstr "tableau de continuité"
+
+#
+msgid "fixed asset roll-forward"
+msgstr "report des immobilisations"
+
+#
+msgid "amortization"
+msgstr "amortissement"
+
+#
+msgid "Opening cost"
+msgstr "Coût d’ouverture"
+
+#
+msgid "Additions"
+msgstr "Acquisitions"
+
+#
+msgid "Disposals (cost)"
+msgstr "Cessions (coût)"
+
+#
+msgid "Closing cost"
+msgstr "Coût de clôture"
+
+#
+msgid "Opening accumulated amortization"
+msgstr "Amortissement cumulé d’ouverture"
+
+#
+msgid "Amortization"
+msgstr "Amortissement"
+
+msgid "Disposals (accumulated)"
+msgstr "Cessions (amortissement cumulé)"
+
+#
+msgid "Closing accumulated amortization"
+msgstr "Amortissement cumulé de clôture"
+
+msgid "Net book value"
+msgstr "Valeur comptable nette"
+
+msgid "Total"
+msgstr "Total"
+
+#, python-format
+msgid "The closing columns differ from the GL: cost %(cost)s vs %(gl_cost)s, accumulated amortization %(accum)s vs %(gl_accum)s."
+msgstr "Les colonnes de clôture diffèrent du grand livre : coût %(cost)s contre %(gl_cost)s, amortissement cumulé %(accum)s contre %(gl_accum)s."
 
 #, python-format
 msgid "Asset from bill %(number)s"
@@ -681,10 +742,9 @@ msgstr "statut"
 msgid "source bill line"
 msgstr "numéro de facture"
 
-#, fuzzy
-#| msgid "organisation"
+#
 msgid "opening accumulated amortization"
-msgstr "organisation"
+msgstr "amortissement cumulé d’ouverture"
 
 msgid "source journal"
 msgstr "écriture d'origine"
@@ -714,9 +774,202 @@ msgstr "Voir les immobilisations, leurs types, les tableaux et le rapprochement 
 msgid "Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types"
 msgstr "Ajouter, importer, modifier et enregistrer des immobilisations, les créer à partir de factures et de documents, et configurer leurs types"
 
+msgid "Preview, post and roll back depreciation runs, and set the monthly automatic run (posts journals to the accounting book)"
+msgstr "Prévisualiser, comptabiliser et annuler les calculs d’amortissement, et régler le calcul mensuel automatique (comptabilise des écritures dans les livres comptables)"
+
 #, python-format
 msgid "%(asset)s is already %(status)s: only a draft is registered."
 msgstr "%(asset)s est déjà %(status)s : seul un brouillon peut être enregistré."
+
+msgid "Preview"
+msgstr "Aperçu"
+
+msgid "Posted"
+msgstr "Comptabilisée"
+
+#
+msgid "Rolled back"
+msgstr "Annulée"
+
+#
+msgid "Person"
+msgstr "Personne"
+
+#
+msgid "Monthly auto-run"
+msgstr "Exécution mensuelle automatique"
+
+msgid "period end"
+msgstr "fin de période"
+
+#
+msgid "first day charged"
+msgstr "premier jour amorti"
+
+msgid "source"
+msgstr ""
+
+msgid "idempotency key"
+msgstr "clé d’idempotence"
+
+msgid "journal"
+msgstr "écriture"
+
+#
+msgid "reversal journal"
+msgstr "écriture de contrepassation"
+
+msgid "total"
+msgstr "total"
+
+#, fuzzy
+#| msgid "rate type"
+msgid "assets"
+msgstr "type de taux"
+
+#
+msgid "posted at"
+msgstr "comptabilisée le"
+
+msgid "posted by"
+msgstr "comptabilisée par"
+
+#
+msgid "rolled back at"
+msgstr "annulée le"
+
+#
+msgid "rolled back by"
+msgstr "annulée par"
+
+#
+msgid "rollback reason"
+msgstr "motif de l’annulation"
+
+#
+msgid "depreciation run"
+msgstr "calcul d’amortissement"
+
+#
+msgid "depreciation runs"
+msgstr "calculs d’amortissement"
+
+#, python-format
+msgid "Depreciation run to %(date)s"
+msgstr "Calcul d’amortissement au %(date)s"
+
+#
+msgid "run"
+msgstr "calcul"
+
+#, fuzzy
+#| msgid "rate type"
+msgid "asset"
+msgstr "type de taux"
+
+msgid "book"
+msgstr ""
+
+#
+msgid "last day charged"
+msgstr "dernier jour amorti"
+
+msgid "months"
+msgstr "mois"
+
+msgid "amount"
+msgstr "montant"
+
+#
+msgid "closing accumulated amortization"
+msgstr "amortissement cumulé de clôture"
+
+#
+msgid "closing book value"
+msgstr "valeur comptable de clôture"
+
+#
+msgid "accumulated amortization at the start of the fiscal year"
+msgstr "amortissement cumulé au début de l’exercice"
+
+#
+msgid "depreciation line"
+msgstr "ligne d’amortissement"
+
+#
+msgid "depreciation lines"
+msgstr "lignes d’amortissement"
+
+#
+msgid "run depreciation automatically each month"
+msgstr "calculer l’amortissement automatiquement chaque mois"
+
+#
+msgid "fixed-asset settings"
+msgstr "paramètres des immobilisations"
+
+#
+msgid "Fixed-asset settings"
+msgstr "Paramètres des immobilisations"
+
+#, python-format
+msgid "%(module)s locked to %(lock)s: depreciation dated %(date)s can't be posted or rolled back. Choose a later period end, or ask someone who manages lock dates."
+msgstr "%(module)s verrouillé au %(lock)s : l’amortissement daté du %(date)s ne peut être ni comptabilisé ni annulé. Choisissez une fin de période ultérieure ou adressez-vous à une personne qui gère les dates de verrouillage."
+
+#, python-format
+msgid "Depreciation dated %(date)s can't be posted: %(reason)s"
+msgstr "L’amortissement daté du %(date)s ne peut pas être comptabilisé : %(reason)s"
+
+#, python-format
+msgid "Run depreciation to a month end, e.g. %(example)s."
+msgstr "Calculez l’amortissement à une fin de mois, par exemple %(example)s."
+
+#, python-format
+msgid "%(date)s is in the future: run depreciation to %(latest)s at the latest."
+msgstr "Le %(date)s est dans le futur : calculez l’amortissement au plus tard au %(latest)s."
+
+#, python-format
+msgid "Depreciation to %(date)s is already posted (journal %(journal)s). Choose a later month end, or roll back that run first."
+msgstr "L’amortissement au %(date)s est déjà comptabilisé (écriture %(journal)s). Choisissez une fin de mois ultérieure ou annulez d’abord ce calcul."
+
+#, python-format
+msgid "Depreciation is already posted to %(last)s: run it to a later month end. To change an earlier period, roll back the later runs first."
+msgstr "L’amortissement est déjà comptabilisé jusqu’au %(last)s : calculez-le à une fin de mois ultérieure. Pour modifier une période antérieure, annulez d’abord les calculs plus récents."
+
+#, python-format
+msgid "Amortization — %(type)s (%(count)s assets)"
+msgstr "Amortissement — %(type)s (%(count)s immobilisations)"
+
+#, python-format
+msgid "Depreciation to %(date)s"
+msgstr "Amortissement au %(date)s"
+
+#, python-format
+msgid "There is nothing to depreciate to %(date)s: no registered asset has a charge."
+msgstr "Rien à amortir au %(date)s : aucune immobilisation enregistrée n’a de dotation."
+
+#, python-format
+msgid "Say why the run is rolled back (%(min)s characters at least)."
+msgstr "Indiquez pourquoi le calcul est annulé (au moins %(min)s caractères)."
+
+#, python-format
+msgid "The run to %(date)s is %(status)s: only a posted run can be rolled back."
+msgstr "Le calcul au %(date)s est %(status)s : seul un calcul comptabilisé peut être annulé."
+
+#, python-format
+msgid "Only the latest run can be rolled back: roll back the run to %(latest)s first."
+msgstr "Seul le dernier calcul peut être annulé : annulez d’abord le calcul au %(latest)s."
+
+#, python-format
+msgid "Rollback of depreciation to %(date)s — %(reason)s"
+msgstr "Annulation de l’amortissement au %(date)s — %(reason)s"
+
+#
+msgid "That depreciation run doesn't exist."
+msgstr "Ce calcul d’amortissement n’existe pas."
+
+msgid "The end date is before the start date."
+msgstr "La date de fin est antérieure à la date de début."
 
 msgid "That account doesn't exist."
 msgstr "Ce compte n'existe pas."
@@ -925,9 +1178,6 @@ msgstr "objet"
 
 msgid "subject label"
 msgstr "libellé du sujet"
-
-msgid "amount"
-msgstr "montant"
 
 msgid "details"
 msgstr "détails"
@@ -1659,6 +1909,14 @@ msgstr "Intérêts du relevé de la marge de crédit comptabilisés"
 msgid "Asset registered"
 msgstr "Immobilisation enregistrée"
 
+#
+msgid "Depreciation run posted"
+msgstr "Calcul d’amortissement comptabilisé"
+
+#
+msgid "Depreciation run rolled back"
+msgstr "Calcul d’amortissement annulé"
+
 #, python-format
 msgid "%(start)s to %(end)s · times in %(zone)s"
 msgstr "Du %(start)s au %(end)s · heures en %(zone)s"
@@ -1837,9 +2095,6 @@ msgstr ""
 msgid "No tax"
 msgstr ""
 
-msgid "Posted"
-msgstr ""
-
 msgid "Voided"
 msgstr "Annulée"
 
@@ -1865,12 +2120,6 @@ msgstr "sous-total"
 
 msgid "tax"
 msgstr "taxes"
-
-msgid "total"
-msgstr "total"
-
-msgid "journal"
-msgstr "écriture"
 
 msgid "voided at"
 msgstr "annulée le"
@@ -1919,9 +2168,6 @@ msgid "file"
 msgstr "fichier"
 
 msgid "file name"
-msgstr ""
-
-msgid "source"
 msgstr ""
 
 msgid "format"
@@ -3068,9 +3314,6 @@ msgstr "Envoyer un message"
 
 msgid "Export the list"
 msgstr "Exporter la liste"
-
-msgid "Preview"
-msgstr "Aperçu"
 
 msgid "Waiting to start"
 msgstr "En attente de démarrage"
@@ -5462,9 +5705,6 @@ msgstr "Voir les soumissions, factures et notes de crédit et le calcul de leurs
 msgid "See bills, purchase orders and supplier credits and how their amounts are worked out"
 msgstr "Voir les factures fournisseurs, bons de commande et crédits fournisseurs et le calcul de leurs montants"
 
-msgid "The end date is before the start date."
-msgstr "La date de fin est antérieure à la date de début."
-
 msgid "The template was paused on this date."
 msgstr "Le modèle était suspendu à cette date."
 
@@ -6687,12 +6927,6 @@ msgstr "Banque et encaisse"
 msgid "Lender statement"
 msgstr "événements du journal d’audit"
 
-msgid "posted by"
-msgstr ""
-
-msgid "idempotency key"
-msgstr "clé d’idempotence"
-
 #, fuzzy
 #| msgid "principal"
 msgid "extra principal"
@@ -6715,9 +6949,6 @@ msgstr "compte de virement"
 #| msgid "finished at"
 msgid "notified at"
 msgstr "terminée le"
-
-msgid "period end"
-msgstr ""
 
 #, fuzzy
 #| msgid "cumulative interest"
@@ -8676,11 +8907,6 @@ msgstr "motif d'ajustement"
 msgid "adjustment reasons"
 msgstr "motifs d'ajustement"
 
-#, fuzzy
-#| msgid "release reason"
-msgid "reversal journal"
-msgstr "motif de libération"
-
 msgid "stock adjustment"
 msgstr "ajustement de stock"
 
@@ -10422,11 +10648,6 @@ msgstr ""
 msgid "Operating expense"
 msgstr ""
 
-#, fuzzy
-#| msgid "organisation"
-msgid "Amortization"
-msgstr "organisation"
-
 msgid "Income tax"
 msgstr ""
 
@@ -10718,11 +10939,6 @@ msgstr "durée"
 msgid "books"
 msgstr ""
 
-#, fuzzy
-#| msgid "started at"
-msgid "posted at"
-msgstr "commencée le"
-
 msgid "reverse automatically on"
 msgstr "contrepasser automatiquement le"
 
@@ -10772,9 +10988,6 @@ msgstr "Ajustement fiscal"
 #| msgid "Tax adjustment"
 msgid "tax adjustment categories"
 msgstr "Ajustement fiscal"
-
-msgid "book"
-msgstr ""
 
 msgid "foreign amount"
 msgstr "montant en devise"
@@ -12661,9 +12874,6 @@ msgstr "montant du rabais (cents)"
 msgid "duration"
 msgstr "durée"
 
-msgid "months"
-msgstr "mois"
-
 msgid "maximum uses"
 msgstr "utilisations maximales"
 
@@ -12900,9 +13110,6 @@ msgstr "Marge"
 
 msgid "Margin %"
 msgstr "Marge (%)"
-
-msgid "Total"
-msgstr "Total"
 
 #, python-format
 msgid "Line %(line)d: "
@@ -18378,48 +18585,6 @@ msgstr ""
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
 
-#~ msgid "Asset number"
-#~ msgstr "Numéro d'immobilisation"
-
-#~ msgid "Name"
-#~ msgstr "Nom"
-
-#~ msgid "Asset type"
-#~ msgstr "Type d'immobilisation"
-
-#~ msgid "Location"
-#~ msgstr "Emplacement"
-
-#~ msgid "Purchase date"
-#~ msgstr "Date d'achat"
-
-#~ msgid "In-service date"
-#~ msgstr "Date de mise en service"
-
-#~ msgid "Residual value"
-#~ msgstr "Valeur résiduelle"
-
-#~ msgid "Book method"
-#~ msgstr "Méthode comptable"
-
-#~ msgid "Book rate (%)"
-#~ msgstr "Taux comptable (%)"
-
-#~ msgid "Useful life (months)"
-#~ msgstr "Durée de vie utile (mois)"
-
-#~ msgid "Convention"
-#~ msgstr "Convention"
-
-#~ msgid "Half-year rule"
-#~ msgstr "Règle de la demi-année"
-
-#~ msgid "Opening accumulated amortization"
-#~ msgstr "Amortissement cumulé d'ouverture"
-
-#~ msgid "Class"
-#~ msgstr "Catégorie"
-
 #, python-format
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
 #~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
@@ -18536,3 +18701,42 @@ msgstr "Relevé des opérations"
 
 #~ msgid "retained earnings"
 #~ msgstr "bénéfices non répartis"
+
+#~ msgid "Asset number"
+#~ msgstr "Numéro d'immobilisation"
+
+#~ msgid "Name"
+#~ msgstr "Nom"
+
+#~ msgid "Asset type"
+#~ msgstr "Type d'immobilisation"
+
+#~ msgid "Location"
+#~ msgstr "Emplacement"
+
+#~ msgid "Purchase date"
+#~ msgstr "Date d'achat"
+
+#~ msgid "In-service date"
+#~ msgstr "Date de mise en service"
+
+#~ msgid "Residual value"
+#~ msgstr "Valeur résiduelle"
+
+#~ msgid "Book method"
+#~ msgstr "Méthode comptable"
+
+#~ msgid "Book rate (%)"
+#~ msgstr "Taux comptable (%)"
+
+#~ msgid "Useful life (months)"
+#~ msgstr "Durée de vie utile (mois)"
+
+#~ msgid "Convention"
+#~ msgstr "Convention"
+
+#~ msgid "Half-year rule"
+#~ msgstr "Règle de la demi-année"
+
+#~ msgid "Class"
+#~ msgstr "Catégorie"

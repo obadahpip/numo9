@@ -2479,8 +2479,6 @@
       "disposals": "Disposals",
       "empty": "No registered asset by {date}.",
       "expand": "Show the assets of {type}",
-      "exportFailed": "The {format} file couldn't be prepared. Try again.",
-      "exporting": "Preparing the {format} file…",
       "failed": "The continuity report couldn't be loaded.",
       "from": "From",
       "loading": "Loading the continuity report",
