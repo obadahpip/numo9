@@ -174,6 +174,10 @@ class SystemRole(models.TextChoices):
     HOLDBACK_PAYABLE = "holdback_payable", _("Holdbacks payable")
     SALES_DISCOUNTS = "sales_discounts", _("Sales discounts given")
     PURCHASE_DISCOUNTS = "purchase_discounts", _("Purchase discounts received")
+    # The CCA claim (I-03-T14): the tax book's CCA expense and accumulated CCA, created on the
+    # first posted claim (``numo9.assets.cca_posting.cca_accounts``).
+    CCA_EXPENSE = "cca_expense", _("Capital cost allowance (tax book)")
+    ACCUMULATED_CCA = "accumulated_cca", _("Accumulated CCA (tax book)")
 
 
 R = SystemRole
@@ -207,6 +211,9 @@ ROLE_SUBTYPES: dict[str, frozenset[str]] = {
     # Early-payment discounts (E-07-T03): a contra-revenue and a contra-purchases account.
     R.SALES_DISCOUNTS: frozenset({S.REVENUE, S.OTHER_INCOME}),
     R.PURCHASE_DISCOUNTS: frozenset({S.COST_OF_SALES, S.OTHER_INCOME}),
+    # CCA claim (I-03-T14): an amortization expense and a contra-asset, tax book only.
+    R.CCA_EXPENSE: frozenset({S.AMORTISATION}),
+    R.ACCUMULATED_CCA: frozenset({S.ACCUMULATED_AMORTISATION}),
 }
 
 

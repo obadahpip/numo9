@@ -274,6 +274,15 @@
    "tax": "none"
   },
   {
+   "code": "1790",
+   "name": "Accumulated CCA (tax book)",
+   "subtype": "accumulated_amortisation",
+   "gifi": "1901",
+   "tax": "none",
+   "system_role": "accumulated_cca",
+   "note": "Tax book only: the CCA claimed (I-03), so tax-book assets show at UCC. Zero in the accounting book."
+  },
+  {
    "code": "1800",
    "name": "Long-term investments",
    "subtype": "non_current_asset",
@@ -916,6 +925,15 @@
    "subtype": "amortisation",
    "gifi": "8570",
    "tax": "none"
+  },
+  {
+   "code": "6520",
+   "name": "Capital cost allowance (tax book)",
+   "subtype": "amortisation",
+   "gifi": "8670",
+   "tax": "none",
+   "system_role": "cca_expense",
+   "note": "Tax book only: the CCA claim posted by the CCA schedule (I-03) instead of book amortization."
   },
   {
    "code": "6900",

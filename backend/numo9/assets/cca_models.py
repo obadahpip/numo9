@@ -200,7 +200,8 @@ class CCAClaimSet(AuditedModel, OrgOwnedModel):
     - ``claim_max_even_if_loss`` — the accountant's "claim maximum even if it creates or increases
       a loss" choice;
     - ``journal`` (PROTECT: a claim's journal is never deleted under it), ``posted_at`` /
-      ``posted_by``.
+      ``posted_by``; with the posting (I-03-T14) ``claim_total``, ``amortization_reversed``,
+      ``ni_before_cca`` and ``ni_after_cca`` as posted.
     """
 
     tax_year = models.PositiveSmallIntegerField(_("tax year"))
@@ -229,6 +230,12 @@ class CCAClaimSet(AuditedModel, OrgOwnedModel):
         related_name="+",
         verbose_name=_("posted by"),
     )
+    # What the posting booked (I-03-T14): the claim, the book amortization it took out of the tax
+    # book and net income for tax before and after — the figures G-07 / G-08 read.
+    claim_total = money_field(_("CCA claimed"))
+    amortization_reversed = signed_money(_("book amortization reversed in the tax book"))
+    ni_before_cca = signed_money(_("net income for tax before CCA"))
+    ni_after_cca = signed_money(_("net income for tax after CCA"))
 
     class Meta:
         ordering = ("-tax_year",)
