@@ -106,7 +106,7 @@ def run(job: ExtractionJob, *, final_try: bool = True) -> ExtractionJob:
     proposal = analyse(result, job.organisation)
     with transaction.atomic():
         store(job, result, proposal)
-        job.raw_result = result.as_json()
+        job.raw_result = {**result.as_json(), "checks": proposal.extra.get("checks", {})}
         job.status = JobStatus.DONE
         job.finished_at = timezone.now()
         job.duration_ms = int((time.monotonic() - started) * 1000)

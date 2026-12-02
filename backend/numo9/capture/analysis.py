@@ -8,6 +8,8 @@ notes. The steps, in order:
 2. the Numo9 parsers (T06) read the printed lines for every field the provider didn't name —
    supplier name, BN, invoice number, date, currency, subtotal, GST / HST / QST / PST, total —
    and the item lines; the tax total is the sum of the tax amounts;
+3. confidence per field (T07, ``scoring``): source quality × parser certainty, then the
+   subtotal + tax = total cross-check;
 """
 
 from __future__ import annotations
@@ -16,7 +18,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
-from . import parsers
+from . import parsers, scoring
 from .providers.base import Candidate, ExtractionResult, Line
 
 #: The fields of a capture item, in the order of the review form.
@@ -118,4 +120,5 @@ def analyse(result: ExtractionResult, organisation: Any = None) -> Proposal:
     proposal.lines = extra["lines"]
     proposal.notes += extra["signals"]
     proposal.extra.update(extra)
+    scoring.score(proposal, result)
     return proposal
