@@ -643,6 +643,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.finance.post_loan_payments",
         "schedule": crontab(minute=33),
     },
+    # Depreciation auto-run (I-02-T09): hourly — organisations that turned it on get last month's
+    # run once their own date reaches the new month; one run per organisation and period.
+    "numo9.assets.depreciation_auto_runs": {
+        "task": "numo9.assets.depreciation_auto_runs",
+        "schedule": crontab(minute=39),
+    },
     # Quote expiry (D-02-T05): hourly — each organisation's local midnight; idempotent.
     "numo9.sales.expire_quotes": {
         "task": "numo9.sales.expire_quotes",

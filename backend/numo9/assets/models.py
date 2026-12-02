@@ -776,10 +776,11 @@ def next_asset_number(organisation_id: int) -> str:
 # ---- depreciation runs (I-02-T04): defined in their own module, registered here ------------------
 
 from .run_models import (  # noqa: E402
+    AssetSettings,
     DepreciationLine,
     DepreciationRun,
     RunSource,
     RunStatus,
 )
 
-__all__ = ["DepreciationLine", "DepreciationRun", "RunSource", "RunStatus"]
+__all__ = ["AssetSettings", "DepreciationLine", "DepreciationRun", "RunSource", "RunStatus"]

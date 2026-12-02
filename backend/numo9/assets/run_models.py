@@ -227,3 +227,30 @@ class DepreciationLine(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.run_id}:{self.asset_id}"
+
+
+class AssetSettings(AuditedModel, OrgOwnedModel):
+    """The organisation's fixed-asset settings (I-02-T09), one row per organisation, created with
+    its defaults the first time they are read (``numo9.assets.jobs.asset_settings``).
+
+    ``auto_run_depreciation`` — post the month's depreciation run by itself after each month end
+    (the monthly auto-run: Celery beat, I-02-T09). **Off by default**: an accountant usually
+    reviews the preview before posting."""
+
+    auto_run_depreciation = models.BooleanField(
+        _("run depreciation automatically each month"), default=False, db_default=False
+    )
+
+    class Meta:
+        verbose_name = _("fixed-asset settings")
+        verbose_name_plural = _("fixed-asset settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="assets_settings_one_per_org",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return str(_("Fixed-asset settings"))
