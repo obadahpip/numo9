@@ -5112,7 +5112,7 @@ msgid "Two-letter code (ON, QC…) for a Canadian address."
 msgstr "Code à deux lettres (ON, QC…) pour une adresse canadienne."
 
 msgid "region"
-msgstr ""
+msgstr "zone"
 
 msgid "Region or county of an address outside Canada."
 msgstr ""
@@ -11874,7 +11874,7 @@ msgid "Prepayment"
 msgstr ""
 
 msgid "Fixed asset"
-msgstr ""
+msgstr "Immobilisation"
 
 msgid "Accumulated amortization"
 msgstr ""
@@ -13859,7 +13859,7 @@ msgid "Purchase order"
 msgstr "Bon de commande"
 
 msgid "Expense claim"
-msgstr ""
+msgstr "Note de frais"
 
 msgid "Minimum digits of the number, padded with zeros (4: 0001)."
 msgstr "Nombre minimal de chiffres, complété par des zéros (4 : 0001)."
@@ -19866,6 +19866,280 @@ msgstr ""
 #| msgid "Statement of activity"
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
+
+#, fuzzy
+#| msgid "There's no credit note with this id in this organisation."
+msgid "There's no capture item with this id in this organisation."
+msgstr "Il n’y a aucune note de crédit avec cet identifiant dans cette organisation."
+
+msgid "Reading the file took too long. Fill in the form yourself or try again."
+msgstr "La lecture du fichier a pris trop de temps. Remplissez le formulaire vous-même ou réessayez."
+
+msgid "This PDF is locked with a password. Ask the sender for an unlocked copy."
+msgstr "Ce PDF est protégé par un mot de passe. Demandez à l'expéditeur une copie non verrouillée."
+
+#, fuzzy
+#| msgid "The file has no lines."
+msgid "This file can't be read as a receipt or a bill."
+msgstr "Le fichier ne contient aucune ligne."
+
+#, fuzzy
+#| msgid "File storage isn't answering right now. Try again in a minute."
+msgid "The reader isn't available right now. Try again later."
+msgstr "Le stockage des fichiers ne répond pas pour le moment. Réessayez dans une minute."
+
+msgid "The file couldn't be read. Fill in the form yourself."
+msgstr "Le fichier n'a pas pu être lu. Remplissez le formulaire vous-même."
+
+msgid "The picture was turned upright before reading."
+msgstr "L'image a été redressée à l'endroit avant la lecture."
+
+msgid "The picture was straightened before reading."
+msgstr "L'image a été remise droite avant la lecture."
+
+msgid "This looks like a credit note: check it isn't a supplier credit."
+msgstr "Ce document ressemble à une note de crédit : vérifiez qu'il ne s'agit pas d'un crédit fournisseur."
+
+msgid "This file seems to hold several invoices: split it before confirming."
+msgstr "Ce fichier semble contenir plusieurs factures : séparez-les avant de confirmer."
+
+#, python-format
+msgid "%(subtotal)s + %(tax)s ≠ %(total)s: check the amounts."
+msgstr "%(subtotal)s + %(tax)s ≠ %(total)s : vérifiez les montants."
+
+#, fuzzy
+#| msgid "The amounts have no tax: remove the tax code."
+msgid "The tax printed doesn't match a tax code: check the tax code."
+msgstr "Les montants sont sans taxes : retirez le code de taxe."
+
+msgid "Read on Numo9's servers: the paid reader's region isn't allowed for this organisation."
+msgstr "Lu sur les serveurs de Numo9 : la région du lecteur payant n'est pas autorisée pour cette organisation."
+
+msgid "Read on Numo9's servers: the paid reader isn't set up."
+msgstr "Lu sur les serveurs de Numo9 : le lecteur payant n'est pas configuré."
+
+#, fuzzy, python-format
+#| msgid "There's no %(tab)s tab on the bills list."
+msgid "There's no %(tab)s tab in the capture inbox."
+msgstr "La liste des factures fournisseurs n’a pas d’onglet %(tab)s."
+
+#, fuzzy
+#| msgid "This time is already billed."
+msgid "This item was already handled."
+msgstr "Ce temps est déjà facturé."
+
+#, fuzzy
+#| msgid "Only a draft supplier credit can be edited."
+msgid "Only an item whose reading failed can be read again."
+msgstr "Seul un crédit fournisseur en brouillon peut être modifié."
+
+msgid "Receipt and bill capture"
+msgstr "Saisie des reçus et factures"
+
+#, fuzzy
+#| msgid "Waiting to send"
+msgid "Waiting to be read"
+msgstr "En attente d’envoi"
+
+#, fuzzy
+#| msgid "Sending"
+msgid "Reading"
+msgstr "Envoi en cours"
+
+#, fuzzy
+#| msgid "Read-only"
+msgid "Read"
+msgstr "Lecture seule"
+
+msgid "Read failed — enter manually"
+msgstr "Lecture échouée — saisissez à la main"
+
+#, fuzzy
+#| msgid "Preview"
+msgid "To review"
+msgstr "Aperçu"
+
+msgid "Dismissed"
+msgstr "Écarté"
+
+#, fuzzy
+#| msgid "text"
+msgid "PDF text"
+msgstr "texte"
+
+#, fuzzy
+#| msgid "Created from the line"
+msgid "Read from the image"
+msgstr "Créée à partir de la ligne"
+
+#, fuzzy
+#| msgid "reason code"
+msgid "Extraction provider"
+msgstr "code de motif"
+
+#, fuzzy
+#| msgid "Created from the line"
+msgid "Worked out from other fields"
+msgstr "Créée à partir de la ligne"
+
+msgid "Learned from earlier bills"
+msgstr "Appris des factures précédentes"
+
+#, fuzzy
+#| msgid "sending domain record"
+msgid "Matched to a record"
+msgstr "enregistrement du domaine d’envoi"
+
+#, fuzzy
+#| msgid "Preview"
+msgid "review"
+msgstr "Aperçu"
+
+#, fuzzy
+#| msgid "result"
+msgid "raw result"
+msgstr "résultat"
+
+#, fuzzy
+#| msgid "duration"
+msgid "duration (ms)"
+msgstr "durée"
+
+#, fuzzy
+#| msgid "does not contain"
+msgid "lowest confidence"
+msgstr "ne contient pas"
+
+#, fuzzy
+#| msgid "supplier"
+msgid "matched supplier"
+msgstr "fournisseur"
+
+#, fuzzy
+#| msgid "supplier"
+msgid "supplier match"
+msgstr "fournisseur"
+
+#, fuzzy
+#| msgid "created at"
+msgid "created as"
+msgstr "créé le"
+
+#, fuzzy
+#| msgid "created by"
+msgid "created record"
+msgstr "créé par"
+
+#, fuzzy
+#| msgid "confirmed at"
+msgid "confirmed by"
+msgstr "confirmé le"
+
+#, fuzzy
+#| msgid "computed at"
+msgid "capture item"
+msgstr "calculé le"
+
+#, fuzzy
+#| msgid "computed at"
+msgid "capture items"
+msgstr "calculé le"
+
+#, fuzzy
+#| msgid "lines read"
+msgid "text read"
+msgstr "lignes lues"
+
+msgid "confidence"
+msgstr "confiance"
+
+#, fuzzy
+#| msgid "confirmed at"
+msgid "confirmed value"
+msgstr "confirmé le"
+
+msgid "corrected"
+msgstr "corrigé"
+
+msgid "True when the person changed the proposed value before confirming."
+msgstr "Vrai lorsque la personne a modifié la valeur proposée avant de confirmer."
+
+#, fuzzy
+#| msgid "Any text field"
+msgid "extracted field"
+msgstr "N’importe quel champ texte"
+
+#, fuzzy
+#| msgid "user acted as"
+msgid "extracted fields"
+msgstr "utilisateur incarné"
+
+#, fuzzy
+#| msgid "confirmation number"
+msgid "confirmations in a row"
+msgstr "numéro de confirmation"
+
+#, fuzzy
+#| msgid "confirmation number"
+msgid "confirmations"
+msgstr "numéro de confirmation"
+
+#, fuzzy
+#| msgid "confirmed at"
+msgid "last confirmed at"
+msgstr "confirmé le"
+
+#, fuzzy
+#| msgid "supplier"
+msgid "supplier hint"
+msgstr "fournisseur"
+
+#, fuzzy
+#| msgid "supplier"
+msgid "supplier hints"
+msgstr "fournisseur"
+
+msgid "See the capture inbox: receipts and bills read from documents, with their confidence"
+msgstr "Voir la boîte de saisie : reçus et factures lus dans les documents, avec leur niveau de confiance"
+
+msgid "Confirm, dismiss or re-read captured receipts and bills (makes drafts only)"
+msgstr "Confirmer, écarter ou relire les reçus et factures saisis (crée seulement des brouillons)"
+
+#, fuzzy, python-format
+#| msgid "This override request is already %(status)s."
+msgid "Invoice %(number)s from %(supplier)s is already on %(bill)s (%(date)s)."
+msgstr "Cette demande de dérogation est déjà au statut « %(status)s »."
+
+msgid "This looks like a bill already entered. Open it, or confirm it's a different bill."
+msgstr "Cela ressemble à une facture déjà saisie. Ouvrez-la ou confirmez qu'il s'agit d'une autre facture."
+
+#, fuzzy, python-format
+#| msgid "This override request is already %(status)s."
+msgid "This item was already %(status)s."
+msgstr "Cette demande de dérogation est déjà au statut « %(status)s »."
+
+#, fuzzy
+#| msgid "File storage isn't answering right now. Try again in a minute."
+msgid "The document is still being read. Try again in a moment."
+msgstr "Le stockage des fichiers ne répond pas pour le moment. Réessayez dans une minute."
+
+msgid "The file isn't available: it was removed or quarantined."
+msgstr "Le fichier n'est pas disponible : il a été supprimé ou mis en quarantaine."
+
+#, fuzzy, python-format
+#| msgid "A credit can't be applied before its own date (%(date)s)."
+msgid "The bill can't be made from these values: %(errors)s"
+msgstr "Un crédit ne peut pas être appliqué avant sa propre date (%(date)s)."
+
+msgid "Sign in to make an expense claim."
+msgstr "Connectez-vous pour créer une note de frais."
+
+#, python-format
+msgid "The expense claim can't be made from these values: %(errors)s"
+msgstr "La note de frais ne peut pas être créée avec ces valeurs : %(errors)s"
+
+msgid "Choose what to create: a bill, an expense claim or a fixed asset."
+msgstr "Choisissez ce qu'il faut créer : une facture fournisseur, une note de frais ou une immobilisation."
 
 #, python-format
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."

@@ -18073,3 +18073,201 @@ msgstr ""
 
 msgid "statement of financial position"
 msgstr ""
+
+msgid "There's no capture item with this id in this organisation."
+msgstr ""
+
+msgid "Reading the file took too long. Fill in the form yourself or try again."
+msgstr ""
+
+msgid "This PDF is locked with a password. Ask the sender for an unlocked copy."
+msgstr ""
+
+msgid "This file can't be read as a receipt or a bill."
+msgstr ""
+
+msgid "The reader isn't available right now. Try again later."
+msgstr ""
+
+msgid "The file couldn't be read. Fill in the form yourself."
+msgstr ""
+
+msgid "The picture was turned upright before reading."
+msgstr ""
+
+msgid "The picture was straightened before reading."
+msgstr ""
+
+msgid "This looks like a credit note: check it isn't a supplier credit."
+msgstr ""
+
+msgid "This file seems to hold several invoices: split it before confirming."
+msgstr ""
+
+#, python-format
+msgid "%(subtotal)s + %(tax)s ≠ %(total)s: check the amounts."
+msgstr ""
+
+msgid "The tax printed doesn't match a tax code: check the tax code."
+msgstr ""
+
+msgid "Read on Numo9's servers: the paid reader's region isn't allowed for this organisation."
+msgstr ""
+
+msgid "Read on Numo9's servers: the paid reader isn't set up."
+msgstr ""
+
+#, python-format
+msgid "There's no %(tab)s tab in the capture inbox."
+msgstr ""
+
+msgid "This item was already handled."
+msgstr ""
+
+msgid "Only an item whose reading failed can be read again."
+msgstr ""
+
+msgid "Receipt and bill capture"
+msgstr ""
+
+msgid "Waiting to be read"
+msgstr ""
+
+msgid "Reading"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Read failed — enter manually"
+msgstr ""
+
+msgid "To review"
+msgstr ""
+
+msgid "Dismissed"
+msgstr ""
+
+msgid "PDF text"
+msgstr ""
+
+msgid "Read from the image"
+msgstr ""
+
+msgid "Extraction provider"
+msgstr ""
+
+msgid "Worked out from other fields"
+msgstr ""
+
+msgid "Learned from earlier bills"
+msgstr ""
+
+msgid "Matched to a record"
+msgstr ""
+
+msgid "review"
+msgstr ""
+
+msgid "raw result"
+msgstr ""
+
+msgid "duration (ms)"
+msgstr ""
+
+msgid "lowest confidence"
+msgstr ""
+
+msgid "matched supplier"
+msgstr ""
+
+msgid "supplier match"
+msgstr ""
+
+msgid "created as"
+msgstr ""
+
+msgid "created record"
+msgstr ""
+
+msgid "confirmed by"
+msgstr ""
+
+msgid "capture item"
+msgstr ""
+
+msgid "capture items"
+msgstr ""
+
+msgid "text read"
+msgstr ""
+
+msgid "confidence"
+msgstr ""
+
+msgid "confirmed value"
+msgstr ""
+
+msgid "corrected"
+msgstr ""
+
+msgid "True when the person changed the proposed value before confirming."
+msgstr ""
+
+msgid "extracted field"
+msgstr ""
+
+msgid "extracted fields"
+msgstr ""
+
+msgid "confirmations in a row"
+msgstr ""
+
+msgid "confirmations"
+msgstr ""
+
+msgid "last confirmed at"
+msgstr ""
+
+msgid "supplier hint"
+msgstr ""
+
+msgid "supplier hints"
+msgstr ""
+
+msgid "See the capture inbox: receipts and bills read from documents, with their confidence"
+msgstr ""
+
+msgid "Confirm, dismiss or re-read captured receipts and bills (makes drafts only)"
+msgstr ""
+
+#, python-format
+msgid "Invoice %(number)s from %(supplier)s is already on %(bill)s (%(date)s)."
+msgstr ""
+
+msgid "This looks like a bill already entered. Open it, or confirm it's a different bill."
+msgstr ""
+
+#, python-format
+msgid "This item was already %(status)s."
+msgstr ""
+
+msgid "The document is still being read. Try again in a moment."
+msgstr ""
+
+msgid "The file isn't available: it was removed or quarantined."
+msgstr ""
+
+#, python-format
+msgid "The bill can't be made from these values: %(errors)s"
+msgstr ""
+
+msgid "Sign in to make an expense claim."
+msgstr ""
+
+#, python-format
+msgid "The expense claim can't be made from these values: %(errors)s"
+msgstr ""
+
+msgid "Choose what to create: a bill, an expense claim or a fixed asset."
+msgstr ""

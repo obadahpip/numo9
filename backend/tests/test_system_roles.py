@@ -160,6 +160,7 @@ def test_functional_roles_start_small() -> None:
         assert grants("organisation", key) == {
             "organisation.profile.view",
             "documents.file.view",
+            "documents.capture.view",  # capture items of the inbox, read-only (E-05-T14)
             "contacts.contacts.view",
             "contacts.contacts.manage",
             *own,
@@ -167,6 +168,7 @@ def test_functional_roles_start_small() -> None:
     assert grants("organisation", "payroll") == {
         "organisation.profile.view",
         "documents.file.view",
+        "documents.capture.view",
         "reports.reports.view",
         "purchases.expenses.own",
         "accounting.time.own",
@@ -174,6 +176,7 @@ def test_functional_roles_start_small() -> None:
     assert grants("organisation", "hr") == {
         "organisation.profile.view",
         "documents.file.view",
+        "documents.capture.view",
         "purchases.expenses.own",
         "accounting.time.own",
     }
@@ -262,6 +265,7 @@ def test_sync_is_idempotent_and_restores_a_deleted_role() -> None:
     assert grants("organisation", "hr") == {
         "organisation.profile.view",
         "documents.file.view",
+        "documents.capture.view",
         "purchases.expenses.own",
         "accounting.time.own",
     }

@@ -227,6 +227,69 @@ def create_bill(job: ExtractionJob, values: dict[str, Any], user: Any) -> Any:
     return bill
 
 
+def create_expense(job: ExtractionJob, values: dict[str, Any], user: Any) -> Any:
+    """A draft expense claim of the person confirming, one receipt line with the document as its
+    receipt (E-04 rules: the claim API's serializer and line resolution)."""
+    from rest_framework.exceptions import ValidationError as DRFValidationError
+
+    from numo9.purchases.expense_api import ClaimSerializer, _resolve_lines
+    from numo9.purchases.expense_api import _save as save_claim
+    from numo9.purchases.models import ExpenseClaim
+
+    if not getattr(user, "is_authenticated", False):
+        raise CaptureError(_("Sign in to make an expense claim."), code="capture.expense.claimant")
+    merchant = str(values.get("supplier_name") or "")[:200]
+    amount = _money(values.get("total")) or Decimal("0")
+    payload = {
+        "title": (merchant or str(values.get("description") or "") or _("Receipt"))[:200],
+        "notes": "",
+        "lines": [
+            {
+                "kind": "receipt",
+                "date": values["date"],
+                "description": str(values.get("description") or merchant)[:500],
+                "account": values.get("account"),
+                "amount": str(amount),
+                "merchant": merchant,
+                "tax_code": values.get("tax_code"),
+                "receipt": job.document.public_id,
+            }
+        ],
+    }
+    incoming = ClaimSerializer(data=payload)
+    if not incoming.is_valid():
+        raise CaptureError(
+            _("The expense claim can't be made from these values: %(errors)s")
+            % {"errors": "; ".join(f"{k}: {v}" for k, v in incoming.errors.items())},
+            code="capture.expense.invalid",
+        )
+    data = dict(incoming.validated_data)
+    try:
+        lines = _resolve_lines(data["lines"], user)
+    except DRFValidationError as error:
+        raise CaptureError(str(error.detail), code="capture.expense.invalid") from None
+    draft = ExpenseClaim(organisation=job.organisation, claimant=user, created_by=user)
+    return save_claim(draft, data, lines)
+
+
+def create_asset(job: ExtractionJob, values: dict[str, Any], user: Any) -> Any:
+    """A draft fixed asset from the document (I-01-T12 create_from_document): name, purchase date
+    and cost (the subtotal, else the total) from the confirmed values."""
+    from numo9.assets.from_document import create_from_document
+
+    cost = _money(values.get("subtotal")) or _money(values.get("total"))
+    typed: dict[str, Any] = {"purchase_date": values["date"]}
+    if cost is not None:
+        typed["cost"] = cost
+    name = str(values.get("description") or "").strip()
+    if name:
+        typed["name"] = name[:200]
+    try:
+        return create_from_document(job.document, user, typed)
+    except ValidationError as error:
+        raise CaptureError(" ".join(error.messages), code="capture.asset.invalid") from None
+
+
 def learn_from(supplier: Any, values: dict[str, Any]) -> None:
     """The supplier's hint learns the account and tax code the person kept (T12)."""
     from numo9.ledger.models import Account
@@ -294,6 +357,10 @@ def confirm(
             )
             created = create_bill(job, values, user)
             learn_from(supplier, values)
+        elif kind == CreatedKind.EXPENSE:
+            created = create_expense(job, values, user)
+        elif kind == CreatedKind.ASSET:
+            created = create_asset(job, values, user)
         else:
             raise CaptureError(
                 _("Choose what to create: a bill, an expense claim or a fixed asset."),
@@ -321,3 +388,26 @@ def confirm(
         extra={"capture": job.as_log(), "kind": kind, "corrected": len(changed)},
     )
     return job, created
+
+
+def asset_prefill(document: Any) -> dict[str, Any]:
+    """I-01-T12 hook: what the document's capture item read — purchase date and cost (the
+    subtotal, else the total) — prefills the asset form beside it."""
+    from numo9.tenancy.context import org_context
+
+    with org_context(document.organisation):
+        job = (
+            ExtractionJob.objects.filter(document=document, deleted_at__isnull=True)
+            .exclude(status=JobStatus.FAILED)
+            .first()
+        )
+        if job is None:
+            return {}
+        fields = {f.name: f.value for f in job.fields.all()}
+    out: dict[str, Any] = {}
+    if job.document_date is not None:
+        out["purchase_date"] = job.document_date
+    cost = _money(fields.get("subtotal")) or _money(fields.get("total"))
+    if cost is not None:
+        out["cost"] = cost
+    return out
