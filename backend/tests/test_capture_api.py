@@ -281,7 +281,7 @@ def test_without_accounting_the_402_names_accounting(ctx: dict[str, Any]) -> Non
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.capture_sweep_urls")
-    assert len(results) == 6
+    assert len(results) == 7
     assert [r.problems for r in results if not r.ok] == []
 
 
@@ -304,3 +304,19 @@ def test_the_asset_form_beside_a_document_is_prefilled_from_its_item(ctx: dict[s
     item = read_item(ctx["org"], *receipt())
     values = prefill(item.document)
     assert values["purchase_date"] == DAY and values["cost"] == 100
+
+
+def test_a_page_of_the_document_as_an_image(ctx: dict[str, Any]) -> None:
+    from pathlib import Path
+
+    from numo9.capture import pipeline
+    from tests.capture_helpers import document
+
+    data = (Path(__file__).parent / "fixtures" / "capture" / "01-invoice-en.pdf").read_bytes()
+    item = document(ctx["org"], "invoice.pdf", data, store=True)
+    with org_context(ctx["org"]):
+        job = pipeline.run(pipeline.job_for(item))
+    page = ctx["client"].get(f"{ctx['base']}/{job.public_id}/pages/1")
+    assert page.status_code == 200 and page["Content-Type"] == "image/jpeg"
+    assert page.content[:3] == b"\xff\xd8\xff"
+    assert ctx["client"].get(f"{ctx['base']}/{job.public_id}/pages/2").status_code == 404

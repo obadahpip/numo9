@@ -1758,6 +1758,135 @@
     },
     "willChange": "{count, plural, one {# will change} other {# will change}}"
   },
+  "capture": {
+    "band": {
+      "high": "High",
+      "low": "Low",
+      "medium": "Medium",
+      "missing": "Not found"
+    },
+    "batch": {
+      "confirm": "{count, plural, one {Confirm # high-confidence item} other {Confirm # high-confidence items}}",
+      "done": "{count, plural, one {# draft bill created — nothing posted.} other {# draft bills created — nothing posted.}}",
+      "skipped": "{count, plural, one {# item left to review.} other {# items left to review.}}"
+    },
+    "col": {
+      "confidence": "Confidence",
+      "date": "Date",
+      "file": "File",
+      "select": "Select {name}",
+      "status": "Status",
+      "supplier": "Supplier",
+      "total": "Total"
+    },
+    "confidence": {
+      "label": "Confidence: {band} ({score})"
+    },
+    "duplicate": {
+      "blocked": "Duplicate — not created",
+      "different": "It's a different bill — confirm",
+      "draft": "the draft bill",
+      "open": "Open {bill}",
+      "similar": "Looks like a bill already entered"
+    },
+    "empty": {
+      "address": "Your inbox address",
+      "body": "Forward receipts and bills to your inbox address — we read them and prefill a draft for you. Nothing is created or posted until you confirm each item.",
+      "copied": "Address copied.",
+      "copy": "Copy",
+      "documents": "Upload in the documents inbox",
+      "residency": "PDF, JPG, PNG, HEIC and TIFF up to 25 MB. Files are read on Numo9's own servers unless your organisation turned on a paid reader.",
+      "title": "Nothing to review"
+    },
+    "failed": {
+      "retry": "Read again",
+      "title": "Read failed — enter manually"
+    },
+    "field": {
+      "account": "Account",
+      "currency": "Currency",
+      "date": "Date",
+      "gst": "GST",
+      "hst": "HST",
+      "invoiceNumber": "Supplier invoice no.",
+      "pst": "PST",
+      "qst": "QST",
+      "subtotal": "Subtotal",
+      "supplier": "Supplier",
+      "supplierName": "Name on the document",
+      "taxCode": "Tax code",
+      "taxTotal": "Tax",
+      "total": "Total"
+    },
+    "form": {
+      "chooseSupplier": "Choose a supplier",
+      "confirmAsset": "Confirm draft fixed asset",
+      "confirmBill": "Confirm draft bill",
+      "confirmExpense": "Confirm draft expense claim",
+      "confirmed": "Draft created.",
+      "createAs": "Create as",
+      "createSupplier": "Create supplier “{name}”",
+      "dismiss": "Not a bill",
+      "leaveEmpty": "Choose later on the draft",
+      "matchedBn": "Matched by Business Number",
+      "matchedName": "Matched by name",
+      "openCreated": "Open the draft",
+      "period": "Period {period} · tax year {year}",
+      "refused": "The draft couldn't be created: {detail}",
+      "rule": "Nothing is created until you confirm. Confirm makes a draft with this file attached — never posted.",
+      "skip": "Skip",
+      "totalsMismatch": "{subtotal} + {tax} ≠ {total}: check the amounts.",
+      "totalsOk": "Subtotal + tax = total ✓"
+    },
+    "inbox": {
+      "title": "Capture inbox"
+    },
+    "keys": {
+      "batch": "J next · K previous · Enter open · X select · Shift+A select all high · Shift+Enter confirm selected",
+      "review": "Tab visits low-confidence fields first · Enter confirm · Esc leave a field · J next · K previous",
+      "title": "Keyboard"
+    },
+    "kind": {
+      "asset": "Fixed asset",
+      "bill": "Bill",
+      "expense": "Expense claim"
+    },
+    "loadFailed": "The capture inbox couldn't be loaded.",
+    "reading": "Reading the document…",
+    "retry": "Try again",
+    "review": {
+      "back": "Capture inbox",
+      "counter": "{position} of {total} to review",
+      "loadFailed": "This item couldn't be loaded.",
+      "next": "Next",
+      "previous": "Previous",
+      "title": "Review receipt"
+    },
+    "status": {
+      "check": "{count, plural, one {Review # field} other {Review # fields}}",
+      "ready": "Ready"
+    },
+    "tab": {
+      "confirmed": "Done",
+      "count": "{label} ({count})",
+      "dismissed": "Dismissed",
+      "failed": "Read failed",
+      "reading": "Reading",
+      "review": "To review"
+    },
+    "viewer": {
+      "highlight": "Where {field} was read",
+      "nextPage": "Next page",
+      "page": "Page {page} of {name}",
+      "pageOf": "Page {page} of {pages}",
+      "previousPage": "Previous page",
+      "rotate": "Rotate",
+      "title": "Document",
+      "zoom": "{percent} %",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    }
+  },
   "catalogue": {
     "gated": {
       "askOwner": "Ask the owner",
@@ -6462,6 +6591,7 @@
     "banking": "Banking",
     "bills": "Bills",
     "budgets": "Budgets",
+    "capture": "Capture inbox",
     "ccaSchedule": "Annexe de DPA",
     "chartOfAccounts": "Chart of accounts",
     "contacts": "Contacts",

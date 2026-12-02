@@ -20,6 +20,11 @@ urlpatterns = [
         name="capture-item-confirm",
     ),
     path(
+        f"{ORG}items/<uuid:public_id>/pages/<int:number>",
+        api.CaptureItemPageView.as_view(),
+        name="capture-item-page",
+    ),
+    path(
         f"{ORG}items/<uuid:public_id>/dismiss",
         api.CaptureItemDismissView.as_view(),
         name="capture-item-dismiss",

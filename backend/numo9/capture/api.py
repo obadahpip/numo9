@@ -33,6 +33,7 @@ from typing import Any
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Count, Q, QuerySet
+from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
@@ -420,6 +421,38 @@ class CaptureItemConfirmView(APIView):
             {"item": item_detail(get_item(item.public_id)), "created": created_link(item)},
             status=status.HTTP_201_CREATED,
         )
+
+
+class CaptureItemPageView(APIView):
+    """A page of the item's document as a JPEG (E-05-T15): the viewer draws the field regions on
+    it. The page as the viewer shows it — a PDF page rendered by PDFium, an image upright from its
+    EXIF orientation — so the normalised boxes of the fields land on the right words."""
+
+    queryset = ExtractionJob._base_manager.none()
+
+    @requires_permission(CAPTURE_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="capture_items_page",
+        summary="One page of the item's document as an image (for the review viewer)",
+        responses={(200, "image/jpeg"): OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any, public_id: Any, number: int) -> HttpResponse:
+        from numo9.files import storage
+        from numo9.files.models import DocumentStatus
+
+        from .pages import page_image
+
+        item = get_item(public_id)
+        document = item.document
+        if document.status != DocumentStatus.CLEAN:
+            raise NotFound(_("The file isn't available."))
+        image = page_image(storage.open_object(document.file_key).read(), document.mime, number)
+        if image is None:
+            raise NotFound(_("This page doesn't exist."))
+        response = HttpResponse(image, content_type="image/jpeg")
+        response["Cache-Control"] = "private, max-age=300"
+        return response
 
 
 class CaptureItemDismissView(APIView):
