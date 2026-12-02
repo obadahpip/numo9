@@ -1876,3 +1876,66 @@ Rules fixed here (binding for H-05-T03 … T18):
 | 3 | Average | Quantity and value before the movement, the division and the multiplication |
 | 4 | Corrections | Each correction of the movement with its date, amount and cause; effective cost |
 | 5 | FIFO | The layers consumed, oldest first: receipt, quantity × cost, what is left |
+
+## J-03 · Time & expense to invoice (J-03-T01)
+
+Phase 2, deliverable J-03 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, J-03
+card, §3.1, §3.5, §3.6). Low-fidelity frames for the billable-items picker drawer inside the invoice
+editor (grouped list, select all, grouping options, mark-up on expenses, running total) and for the
+project page's "Invoice unbilled" action with the unbilled work-in-progress report and the billed
+badge in the time list. Same conventions as above (yellow numbered markers, legend under each frame,
+Canadian sample data). Screens are built from `@numo9/ui` only (J-03-T08, T09). The design is
+original: Xero's "Assign expenses to a customer" and its project invoicing screens were not copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the J-03 pull request.
+
+Rules fixed here (binding for J-03-T02 … T11):
+
+- **What can be billed.** Approved billable time (J-02) and billable expenses — a posted bill's line
+  or an approved expense claim's line flagged billable with the customer and project (J-03-T03) —
+  that are on no invoice. Only the invoice customer's entries are offered: time through its
+  project's customer, expenses through the customer on the line.
+- **Billed at most once.** Each entry has at most one active link to an invoice line (a database
+  rule). Two people pulling the same entry at the same time: the first wins, the second is told it
+  is already billed and nothing of theirs is added.
+- **One currency.** Time is valued in the organisation's base currency; an expense in its document's
+  currency. An entry in another currency than the invoice's is listed with the reason and can't be
+  added (invoice it in that currency).
+- **Grouping** makes the lines: one per entry, per task (expenses: per project), per day, or one
+  summary line — time and expenses on separate lines. A group at one rate is "hours × rate"; a group
+  mixing rates is one line of 1 × the sum. **Mark-up %** applies to expenses only (cost × (1 +
+  mark-up)).
+- **Running total** is the server's figure for the lines the selection would add (before tax): it
+  equals the lines added.
+- **Release and re-link.** Deleting a billed line on a draft, removing it in a revision (D-03b),
+  deleting the draft or voiding the invoice puts its entries back to Approved; lines kept in a
+  revision stay linked to the new revision. A credit note that credits the invoice in full releases
+  its entries; voiding that credit note bills them again when nobody else has.
+
+### J-03.1 Billable items picker drawer
+
+![Billable items picker](wireframes/j03-121-billable-items-picker.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Add billable items | On a draft invoice once the customer is chosen; the editor is saved first |
+| 2 | Filters | Project, entries up to a date, time and/or expenses |
+| 3 | Grouped list | Project › task › entries with select all (whole list or a project); time shows person, notes and hours, expenses the supplier or claim |
+| 4 | Not addable | Another currency, named with the way out; entries on another invoice are never listed |
+| 5 | Grouping and mark-up | Per entry / task / day / summary; mark-up % on expenses |
+| 6 | Running total | Entries, hours, lines and the total the lines add (server figure) |
+| 7 | Billed badge | Lines carrying entries are marked; removing one releases its entries |
+
+### J-03.2 Invoice unbilled, unbilled WIP and the billed badge
+
+![Invoice unbilled and WIP](wireframes/j03-122-invoice-unbilled-wip.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Invoice unbilled | Opens a new draft invoice for the project's customer with the picker on the project |
+| 2 | Unbilled figures | Unbilled time (hours, value) and expenses of the project — the WIP report's numbers |
+| 3 | Billed badge | A billed entry links to its invoice; billed time can't be unapproved |
+| 4 | Unbilled WIP report | K-01 report as at a date, grouped by project or customer |
+| 5 | Totals | Equal the unbilled entries; mark-up isn't applied (expenses at cost) |
