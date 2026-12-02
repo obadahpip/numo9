@@ -1911,8 +1911,8 @@ Rules fixed here (binding for J-03-T02 … T11):
   equals the lines added.
 - **Release and re-link.** Deleting a billed line on a draft, removing it in a revision (D-03b),
   deleting the draft or voiding the invoice puts its entries back to Approved; lines kept in a
-  revision stay linked to the new revision. A credit note that credits the invoice in full releases
-  its entries; voiding that credit note bills them again when nobody else has.
+  revision stay linked to the new revision. Credit notes that credit the invoice in full release
+  its entries; a partial credit note leaves them billed (credit notes have no void).
 
 ### J-03.1 Billable items picker drawer
 
