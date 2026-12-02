@@ -120,6 +120,11 @@ const labels = defineMessages({
     defaultMessage: "Traceability",
     description: "Route label (H-06): batch / serial traceability report",
   },
+  reorderSuggestions: {
+    id: "routes.reorderSuggestions",
+    defaultMessage: "Reorder suggestions",
+    description: "Route label (H-07): reorder suggestions and draft POs",
+  },
   inventorySettings: {
     id: "routes.inventorySettings",
     defaultMessage: "Inventory settings",
@@ -540,6 +545,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "inventory.items.read",
     label: labels.traceability,
     aliases: ["trace", "traceability", "recall", "lots", "batches", "serials"],
+  },
+  {
+    // H-07-T13: reorder suggestions → draft purchase orders (Inventory product).
+    path: "inventory/reorder",
+    feature: "inventory.items.read",
+    label: labels.reorderSuggestions,
+    aliases: ["reorder", "reorder-suggestions", "low-stock", "replenish"],
   },
   {
     // H-05-T13: inventory settings — the costing card (Inventory product).

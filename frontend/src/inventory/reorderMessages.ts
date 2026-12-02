@@ -118,3 +118,184 @@ export const rm = defineMessages({
     description: "Field error",
   },
 });
+
+/** Reorder suggestions screen (H-07-T13, wireframe H-07.2). */
+export const rsm = defineMessages({
+  title: {
+    id: "inventory.reorder.suggestions.title",
+    defaultMessage: "Reorder suggestions",
+    description: "Page heading",
+  },
+  countBadge: {
+    id: "inventory.reorder.suggestions.countBadge",
+    defaultMessage: "{count, plural, one {# to reorder} other {# to reorder}}",
+    description: "Badge beside the heading: rows to order",
+  },
+  allLocations: {
+    id: "inventory.reorder.suggestions.allLocations",
+    defaultMessage: "All locations",
+    description: "Location filter option",
+  },
+  locationFilter: {
+    id: "inventory.reorder.suggestions.locationFilter",
+    defaultMessage: "Location",
+    description: "Filter label",
+  },
+  show: { id: "inventory.reorder.suggestions.show", defaultMessage: "Show", description: "Filter" },
+  belowOnly: {
+    id: "inventory.reorder.suggestions.belowOnly",
+    defaultMessage: "Below reorder point",
+    description: "Filter option",
+  },
+  everyRule: {
+    id: "inventory.reorder.suggestions.everyRule",
+    defaultMessage: "Every reorder rule",
+    description: "Filter option",
+  },
+  create: {
+    id: "inventory.reorder.suggestions.create",
+    defaultMessage:
+      "{count, plural, one {Create draft PO (# line)} other {Create draft POs (# lines)}}",
+    description: "Button: create draft purchase orders from the selected rows",
+  },
+  shortcuts: {
+    id: "inventory.reorder.suggestions.shortcuts",
+    defaultMessage: "Space selects a row · p creates the draft POs",
+    description: "Keyboard hint",
+  },
+  groupHeading: {
+    id: "inventory.reorder.suggestions.groupHeading",
+    defaultMessage: "{supplier} · {count, plural, one {# line} other {# lines}} · est. {total}",
+    description: "Heading of a supplier group",
+  },
+  noSupplier: {
+    id: "inventory.reorder.suggestions.noSupplier",
+    defaultMessage: "No preferred supplier",
+    description: "Heading of the group without a supplier",
+  },
+  chooseSupplier: {
+    id: "inventory.reorder.suggestions.chooseSupplier",
+    defaultMessage: "Choose supplier",
+    description: "Supplier picker of a row without one",
+  },
+  select: {
+    id: "inventory.reorder.suggestions.select",
+    defaultMessage: "Select {item} at {location}",
+    description: "Accessible name of a row checkbox",
+  },
+  qtyLabel: {
+    id: "inventory.reorder.suggestions.qtyLabel",
+    defaultMessage: "Quantity to order of {item} at {location}",
+    description: "Accessible name of a row's quantity",
+  },
+  item: { id: "inventory.reorder.suggestions.item", defaultMessage: "Item", description: "Column" },
+  onHand: {
+    id: "inventory.reorder.suggestions.onHand",
+    defaultMessage: "On hand",
+    description: "Column",
+  },
+  onOrder: {
+    id: "inventory.reorder.suggestions.onOrder",
+    defaultMessage: "On order",
+    description: "Column",
+  },
+  point: {
+    id: "inventory.reorder.suggestions.point",
+    defaultMessage: "Reorder point",
+    description: "Column",
+  },
+  reorderQty: {
+    id: "inventory.reorder.suggestions.reorderQty",
+    defaultMessage: "Reorder qty / EOQ",
+    description: "Column",
+  },
+  suggested: {
+    id: "inventory.reorder.suggestions.suggested",
+    defaultMessage: "Suggested qty",
+    description: "Column",
+  },
+  unitCost: {
+    id: "inventory.reorder.suggestions.unitCost",
+    defaultMessage: "Unit cost",
+    description: "Column",
+  },
+  supplier: {
+    id: "inventory.reorder.suggestions.supplier",
+    defaultMessage: "Supplier",
+    description: "Column",
+  },
+  moq: {
+    id: "inventory.reorder.suggestions.moq",
+    defaultMessage: "{base} → {qty} (min. order {moq})",
+    description: "Suggested qty rounded up to the supplier's minimum order quantity",
+  },
+  covered: {
+    id: "inventory.reorder.suggestions.covered",
+    defaultMessage: "Covered by on order",
+    description: "The open POs already reach the reorder point",
+  },
+  eoqUnavailable: {
+    id: "inventory.reorder.suggestions.eoqUnavailable",
+    defaultMessage: "EOQ not available yet — reorder qty used",
+    description: "Explainer: the EOQ engine isn't built",
+  },
+  eoqUsed: {
+    id: "inventory.reorder.suggestions.eoqUsed",
+    defaultMessage: "EOQ {eoq}",
+    description: "Explainer: the EOQ used",
+  },
+  explain: {
+    id: "inventory.reorder.suggestions.explain",
+    defaultMessage:
+      "Suggested = max(reorder qty or EOQ, max level − (on hand + on order)), rounded up to the supplier's minimum order.",
+    description: "How the suggested quantity is computed",
+  },
+  empty: {
+    id: "inventory.reorder.suggestions.empty",
+    defaultMessage: "Every item is above its reorder point.",
+    description: "Empty state title",
+  },
+  emptyBody: {
+    id: "inventory.reorder.suggestions.emptyBody",
+    defaultMessage:
+      "Set reorder points on an item's Stock tab; items that fall below them show here.",
+    description: "Empty state body",
+  },
+  reviewTitle: {
+    id: "inventory.reorder.suggestions.reviewTitle",
+    defaultMessage: "{count, plural, one {# draft PO created} other {# draft POs created}}",
+    description: "Review drawer title",
+  },
+  reviewRow: {
+    id: "inventory.reorder.suggestions.reviewRow",
+    defaultMessage:
+      "Draft PO · {supplier} · {lines, plural, one {# line} other {# lines}} · {total}",
+    description: "A draft PO in the review drawer",
+  },
+  open: { id: "inventory.reorder.suggestions.open", defaultMessage: "Open", description: "Link" },
+  submitAll: {
+    id: "inventory.reorder.suggestions.submitAll",
+    defaultMessage: "Submit for approval",
+    description: "Button: submit the drafts",
+  },
+  submitted: {
+    id: "inventory.reorder.suggestions.submitted",
+    defaultMessage: "Submitted for approval.",
+    description: "Confirmation",
+  },
+  close: {
+    id: "inventory.reorder.suggestions.close",
+    defaultMessage: "Close",
+    description: "Button",
+  },
+  loadFailed: {
+    id: "inventory.reorder.suggestions.loadFailed",
+    defaultMessage: "We couldn't load the suggestions.",
+    description: "Error state",
+  },
+  retry: {
+    id: "inventory.reorder.suggestions.retry",
+    defaultMessage: "Try again",
+    description: "Button",
+  },
+});

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1305   Remaining: 1482   Progress: 46.82%
+TOTAL ATOMIC TASKS: 2787   Completed: 1306   Remaining: 1481   Progress: 46.86%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1680,7 +1680,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-07-T10 — Stock-take service: start (snapshot), count, submit, approve → adjustment with reason "count"; SoD check
 ✅ H-07-T11 — APIs: reorder rules, alerts, suggestions, create POs, stock-takes, report endpoints
 ✅ H-07-T12 — Item stock tab reorder fields + low-stock badges in list
-❌ H-07-T13 — Reorder suggestions screen (grouped, select, create POs, review drawer)
+✅ H-07-T13 — Reorder suggestions screen (grouped, select, create POs, review drawer)
 ❌ H-07-T14 — Stock-take screens (desktop + mobile, blind count toggle, scan, variance review, approve)
 ❌ H-07-T15 — Report screens wired to shared runner with export PDF/XLSX/CSV
 ❌ H-07-T16 — Stock-take printable sheet PDF (WeasyPrint, Letter)
