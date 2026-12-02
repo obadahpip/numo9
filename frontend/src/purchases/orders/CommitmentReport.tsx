@@ -3,8 +3,10 @@
 /**
  * Commitment report (E-01-T14): open PO value — ordered on approved purchase orders and not
  * billed yet, before tax — grouped by account, supplier or month of the PO date, with a date
- * range, the number of open POs and lines per row, the total, and a budget column kept empty
- * until budgets (K-04). **Export CSV / Excel** download the same query from the server, so the
+ * range, the number of open POs and lines per row, the total and — grouped by account — the
+ * **remaining budget** (K-04-T08): the approved budget's amount for the year, the posted actual
+ * to date and budget − spent − open value, a negative remaining said as "over budget" in words.
+ * **Export CSV / Excel** download the same query from the server, so the
  * file has the screen's rows, in the screen's order, and its total (E-01-T08 query).
  */
 import { ErrorState, Input, SkeletonTable, formatMoney, type AppLocale } from "@numo9/ui";
@@ -108,7 +110,7 @@ export function CommitmentReport({ org }: { org: string }) {
           onRetry={() => setAttempt((n) => n + 1)}
         />
       ) : !report ? (
-        <SkeletonTable rows={4} columns={5} />
+        <SkeletonTable rows={4} columns={7} />
       ) : report.rows.length === 0 ? (
         <p className="p-6 text-center text-sm text-fg-muted">{fm(m.empty)}</p>
       ) : (
@@ -134,6 +136,12 @@ export function CommitmentReport({ org }: { org: string }) {
                 <th scope="col" className={head}>
                   {fm(m.budget)}
                 </th>
+                <th scope="col" className={head}>
+                  {fm(m.spent)}
+                </th>
+                <th scope="col" className={head}>
+                  {fm(m.remaining)}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -147,6 +155,18 @@ export function CommitmentReport({ org }: { org: string }) {
                   <td className={cell}>{formatMoney(row.amount, { locale })}</td>
                   <td className={cell}>
                     {row.budget === null ? "" : formatMoney(row.budget, { locale })}
+                  </td>
+                  <td className={cell}>
+                    {row.spent == null ? "" : formatMoney(row.spent, { locale })}
+                  </td>
+                  <td className={cell} data-remaining={row.remaining ?? undefined}>
+                    {row.remaining == null
+                      ? ""
+                      : row.remaining.startsWith("-")
+                        ? fm(m.overBudget, {
+                            amount: formatMoney(row.remaining.slice(1), { locale }),
+                          })
+                        : formatMoney(row.remaining, { locale })}
                   </td>
                 </tr>
               ))}
@@ -162,12 +182,20 @@ export function CommitmentReport({ org }: { org: string }) {
                   {formatMoney(report.total, { locale })}
                 </td>
                 <td className={cell} />
+                <td className={cell} />
+                <td className={cell} />
               </tr>
             </tfoot>
           </table>
         </div>
       )}
-      <p className="text-xs text-fg-muted">{fm(m.budgetLater)}</p>
+      {report && report.by === "account" ? (
+        <p className="text-xs text-fg-muted" data-budget-note="">
+          {report.budget
+            ? fm(m.budgetUsed, { name: report.budget.name, year: report.budget.fiscal_year })
+            : fm(m.noBudget)}
+        </p>
+      ) : null}
     </section>
   );
 }

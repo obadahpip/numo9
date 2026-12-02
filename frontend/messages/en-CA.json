@@ -1564,6 +1564,89 @@
       "label": "Tax book"
     }
   },
+  "budgets": {
+    "book": {
+      "accounting": "Accounting book",
+      "tax": "Tax book"
+    },
+    "cancel": "Cancel",
+    "close": "Close",
+    "codeName": "{code} · {name}",
+    "create": "Create",
+    "field": {
+      "book": "Book",
+      "copyFrom": "Start from",
+      "copyNone": "An empty budget",
+      "fiscalYear": "Fiscal year",
+      "fiscalYearValue": "FY{year}",
+      "name": "Name",
+      "status": "Status",
+      "total": "Total",
+      "version": "Version"
+    },
+    "fill": {
+      "copy": "Copy last year's actuals",
+      "even": "Spread evenly",
+      "nothing": "Select rows first (the checkbox in each row).",
+      "percent": "Change by %",
+      "percentValue": "Change in %",
+      "preview": "{rows, plural, one {# row} other {# rows}} filled — not saved until you save.",
+      "seasonal": "Spread by last year's pattern",
+      "title": "Fill selected rows",
+      "total": "Annual amount (empty: the row's total)"
+    },
+    "grid": {
+      "account": "Account",
+      "add": "Add",
+      "addRows": "Add rows",
+      "addRowsAccounts": "Revenue and expense accounts",
+      "addRowsProject": "For project",
+      "addRowsTitle": "Add rows",
+      "approve": "Approve",
+      "archive": "Archive",
+      "back": "Budgets",
+      "cell": "{column}, row {line}",
+      "export": "Export XLSX",
+      "import": "Import XLSX or CSV",
+      "importApply": "Import and replace",
+      "importChecked": "{rows} rows, {lines} amounts, total {total}. Import replaces the grid.",
+      "importProblem": "File row {row}: {message}",
+      "keyboardHint": "Tab moves to the next month, Enter and ↓ to the next row, ↑ back. Amounts like 1,000 or 1 000,50 are read.",
+      "label": "Budget amounts by account and month",
+      "locked": "This budget is {status}: set it back to draft to change its amounts.",
+      "net": "Net (revenue − expenses)",
+      "noProject": "All projects",
+      "noRows": "No rows yet. Add the accounts you plan, then type the amounts.",
+      "problems": "Nothing was saved. Fix these rows:",
+      "project": "Project",
+      "reopen": "Back to draft",
+      "report": "Budget vs actual",
+      "save": "Save",
+      "saved": "Saved",
+      "select": "Select {row}",
+      "totals": "Totals",
+      "unsaved": "Unsaved changes"
+    },
+    "list": {
+      "empty": "No budgets yet",
+      "emptyBody": "Plan revenue and expenses by month, then compare them with actuals in the Budget vs actual report.",
+      "loadFailed": "The budgets couldn't be loaded.",
+      "new": "New budget",
+      "showArchived": "Show archived",
+      "title": "Budgets"
+    },
+    "retry": "Try again",
+    "saveFailed": "It couldn't be saved. Try again.",
+    "status": {
+      "approved": "Approved",
+      "archived": "Archived",
+      "draft": "Draft"
+    },
+    "version": {
+      "original": "Original",
+      "revised": "Revised"
+    }
+  },
   "bulk": {
     "action": {
       "export": "Export",
@@ -5521,7 +5604,7 @@
         "amount": "Open value",
         "back": "Purchase orders",
         "budget": "Budget",
-        "budgetLater": "Budgets come with budgeting (K-04).",
+        "budgetUsed": "Budget: {name} (FY{year}). Remaining = budget − spent to date − open value. Grouped by account only.",
         "by": "Group by",
         "byAccount": "Account",
         "byMonth": "Month",
@@ -5534,8 +5617,12 @@
         "lines": "Open lines",
         "loadFailed": "The commitment report couldn't be loaded",
         "noAccount": "No account",
+        "noBudget": "No approved budget covers these dates: approve one under Accounting › Budgets to see the remaining budget.",
         "orders": "Open POs",
+        "overBudget": "{amount} over budget",
+        "remaining": "Remaining budget",
         "retry": "Try again",
+        "spent": "Spent to date",
         "title": "Commitments",
         "to": "PO date to",
         "total": "Total"
@@ -5944,6 +6031,24 @@
       "summary": "From accounting net income to tax net income",
       "taxNi": "Tax NI"
     },
+    "budgets": {
+      "amount": "Amount",
+      "budget": "Budget",
+      "budgetOption": "{name} · {status}",
+      "byProject": "Rows by project",
+      "close": "Close",
+      "defaultBudget": "The approved budget of the year",
+      "failed": "The budget lines couldn't be loaded.",
+      "linesSummary": "{budget} · {count, plural, one {# line} other {# lines}} · total {total}",
+      "linesTitle": "Budget lines · {account}",
+      "month": "Month",
+      "noProject": "All projects",
+      "openGrid": "Open the budget grid",
+      "project": "Project",
+      "projectHint": "All projects",
+      "retry": "Try again",
+      "rule": "Variance = actual − budget. Revenue above budget and expenses below budget are favourable; the word is always shown, the colour only repeats it."
+    },
     "category": {
       "banking": "Banking",
       "financial": "Financial",
@@ -6134,6 +6239,7 @@
     "assurance": "Assurance",
     "banking": "Banking",
     "bills": "Bills",
+    "budgets": "Budgets",
     "chartOfAccounts": "Chart of accounts",
     "contacts": "Contacts",
     "conversion": "Conversion balances",

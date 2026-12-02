@@ -487,6 +487,38 @@ Billable expenses (J-03-T03): `purchases_billline` and `purchases_expenseclaimli
 the customer the expense is billed on to; a billable line has its customer and its project
 (`purchases_billline_billable_customer_project`, `purchases_expenseline_billable_customer_project`).
 
+## Budgets (`budgets`) {#budgets}
+
+User guide: [Budgets and budget vs actual](../user-guide/budgets.md) (K-04). Both tables are
+organisation-owned with row-level security; budgets are soft-deleted, budget lines are replaced
+when the grid is saved (a zero month is no line).
+
+### `budgets_budget` — Budget {#budgets-budget}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `name` | varchar(200) | no | Unique in the organisation with case ignored among live rows (`budgets_budget_name_unique`) |
+| `fiscal_year` | smallint | no | The calendar year the fiscal year ends in; 1900–2999 (`budgets_budget_fiscal_year_range`) |
+| `version` | varchar(10) | no | `original`, `revised` (`budgets_budget_version_valid`) |
+| `book` | varchar(10) | no | `accounting` (default), `tax` — the book actuals are read from (`budgets_budget_book_valid`) |
+| `status` | varchar(10) | no | `draft`, `approved`, `archived` (`budgets_budget_status_valid`); one approved budget per organisation, fiscal year, book and version among live rows (`budgets_budget_one_approved`) |
+| `start_date`, `end_date` | date | no | The fiscal year's dates when the budget was made; end after start (`budgets_budget_dates_order`) |
+| `notes` | text | no | |
+
+### `budgets_budgetline` — Budget line {#budgets-budgetline}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `budget_id` | bigint → `budgets_budget` | no | |
+| `account_id` | bigint → `ledger_account` | no | A revenue or expense account |
+| `project_id` | bigint → `projects_project` | yes | The tracking dimension; empty = the whole account |
+| `period` | date | no | First day of a month of the budget's year (`budgets_line_period_month_start`) |
+| `amount` | numeric(18, 2) | no | Natural sign (revenue and expenses positive) |
+
+Unique (budget, account, project, period) with an empty project counting as one value
+(`budgets_line_unique_cell`, `NULLS NOT DISTINCT`); index `budgets_line_acct_idx` on
+`(organisation, account, period)`.
+
 ## Timesheets (`timesheets`) {#timesheets}
 
 User guide: [Timesheets and time approval](../user-guide/timesheets.md) (J-02). The tables are

@@ -47,6 +47,7 @@ import {
   type ReportSummary,
 } from "./api";
 import { AGING_SUMMARIES, AgingBars } from "./aging/AgingBars";
+import { BVA_REPORT, BudgetParams, VarianceRule } from "./budgets/BudgetPanel";
 import { BookSwitch } from "./BookSwitch";
 import { BOOK_RECONCILIATION, BookReconciliationPanel } from "./books/BookReconciliationPanel";
 import { AGING_REPORTS, AgingSettingsPanel } from "./aging/AgingSettingsPanel";
@@ -145,6 +146,20 @@ export function withoutCode(label: string): string {
   return at > 0 ? label.slice(at + 3) : label;
 }
 
+/** K-04-T07: a row's assessment (Budget vs actual) as a labelled chip — the word, never colour
+ * alone. */
+const ASSESSMENT_TONES = {
+  favourable: "success",
+  unfavourable: "danger",
+  on_budget: "neutral",
+} as const;
+
+function badgeOf(row: ReportRowData): ReportTableRow["badge"] {
+  const drill = row.drill as { assessment?: string; assessment_label?: string } | null;
+  const tone = ASSESSMENT_TONES[drill?.assessment as keyof typeof ASSESSMENT_TONES];
+  return tone && drill?.assessment_label ? { label: drill.assessment_label, tone } : undefined;
+}
+
 export function toTableRows(body: ReportBody, { codes = true } = {}): ReportTableRow[] {
   return [...body.rows, ...body.totals].map((row) => {
     // Side by side (K-07-T16): a figure without a drill column (an adjustment) has no ⤢.
@@ -161,6 +176,7 @@ export function toTableRows(body: ReportBody, { codes = true } = {}): ReportTabl
       drillable: row.drill !== null,
       noDrill: noDrill?.length ? noDrill : undefined,
       notes: row.notes,
+      badge: badgeOf(row),
     };
   });
 }
@@ -179,7 +195,8 @@ export function toTableColumns(
 ): ReportTableColumn[] {
   return body.columns.map((column) => {
     const part = SIDE_PARTS.find((p) => column.key.endsWith(`:${p}`));
-    if (!part) return column;
+    // K-04-T07: a percentage column (variance %, margin %) prints as a percentage.
+    if (!part) return column.key.endsWith("_pct") ? { ...column, format: "percent" } : column;
     const at = column.label.lastIndexOf(" · ");
     return {
       key: column.key,
@@ -454,6 +471,7 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             />
           </label>
         ) : null}
+        {names.has("budget") ? <BudgetParams org={org} params={params} set={set} /> : null}
         {names.has("compare") ? (
           <label className="flex flex-col gap-1 text-xs font-semibold text-fg">
             {fm(runner.compare)}
@@ -716,6 +734,7 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             }
           />
           {report.category === "tax" ? <TaxRowsPanel body={body} /> : null}
+          {report.id === BVA_REPORT ? <VarianceRule /> : null}
           {AGING_SUMMARIES.has(report.id) ? (
             <AgingBars org={org} reportId={report.id} body={body} />
           ) : null}

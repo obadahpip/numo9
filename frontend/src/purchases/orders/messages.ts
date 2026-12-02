@@ -444,10 +444,32 @@ export const commitments = defineMessages({
     defaultMessage: "Budget",
     description: "Column",
   },
-  budgetLater: {
-    id: "purchases.po.commitments.budgetLater",
-    defaultMessage: "Budgets come with budgeting (K-04).",
-    description: "Note under the table: the budget column is empty for now",
+  spent: {
+    id: "purchases.po.commitments.spent",
+    defaultMessage: "Spent to date",
+    description: "Column (K-04-T08): posted actual of the fiscal year to date",
+  },
+  remaining: {
+    id: "purchases.po.commitments.remaining",
+    defaultMessage: "Remaining budget",
+    description: "Column (K-04-T08): budget − spent − open value",
+  },
+  overBudget: {
+    id: "purchases.po.commitments.overBudget",
+    defaultMessage: "{amount} over budget",
+    description: "A negative remaining budget, said in words",
+  },
+  budgetUsed: {
+    id: "purchases.po.commitments.budgetUsed",
+    defaultMessage:
+      "Budget: {name} (FY{year}). Remaining = budget − spent to date − open value. Grouped by account only.",
+    description: "Note under the table naming the approved budget used",
+  },
+  noBudget: {
+    id: "purchases.po.commitments.noBudget",
+    defaultMessage:
+      "No approved budget covers these dates: approve one under Accounting › Budgets to see the remaining budget.",
+    description: "Note under the table when no approved budget is found",
   },
   noAccount: {
     id: "purchases.po.commitments.noAccount",

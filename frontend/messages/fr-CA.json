@@ -1564,6 +1564,89 @@
       "label": "Tax book"
     }
   },
+  "budgets": {
+    "book": {
+      "accounting": "Livre comptable",
+      "tax": "Livre fiscal"
+    },
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "codeName": "{code} · {name}",
+    "create": "Créer",
+    "field": {
+      "book": "Livre",
+      "copyFrom": "Partir de",
+      "copyNone": "Un budget vide",
+      "fiscalYear": "Exercice",
+      "fiscalYearValue": "Exercice {year}",
+      "name": "Nom",
+      "status": "Statut",
+      "total": "Total",
+      "version": "Version"
+    },
+    "fill": {
+      "copy": "Copier le réel de l’exercice précédent",
+      "even": "Répartir également",
+      "nothing": "Sélectionnez d’abord des lignes (la case à cocher de chaque ligne).",
+      "percent": "Varier de %",
+      "percentValue": "Variation en %",
+      "preview": "{rows, plural, one {# ligne remplie} other {# lignes remplies}} — rien n’est enregistré avant que vous n’enregistriez.",
+      "seasonal": "Répartir selon le profil de l’exercice précédent",
+      "title": "Remplir les lignes sélectionnées",
+      "total": "Montant annuel (vide : le total de la ligne)"
+    },
+    "grid": {
+      "account": "Compte",
+      "add": "Ajouter",
+      "addRows": "Ajouter des lignes",
+      "addRowsAccounts": "Comptes de produits et de charges",
+      "addRowsProject": "Pour le projet",
+      "addRowsTitle": "Ajouter des lignes",
+      "approve": "Approuver",
+      "archive": "Archiver",
+      "back": "Budgets",
+      "cell": "{column}, ligne {line}",
+      "export": "Exporter en XLSX",
+      "import": "Importer un fichier XLSX ou CSV",
+      "importApply": "Importer et remplacer",
+      "importChecked": "{rows} lignes, {lines} montants, total {total}. L’importation remplace la grille.",
+      "importProblem": "Ligne {row} du fichier : {message}",
+      "keyboardHint": "Tab passe au mois suivant, Entrée et ↓ à la ligne suivante, ↑ revient en arrière. Les montants comme 1,000 ou 1 000,50 sont lus.",
+      "label": "Montants du budget par compte et par mois",
+      "locked": "Ce budget est à l’état « {status} » : remettez-le à l’état de brouillon pour modifier ses montants.",
+      "net": "Net (produits − charges)",
+      "noProject": "Tous les projets",
+      "noRows": "Aucune ligne pour l’instant. Ajoutez les comptes à planifier, puis saisissez les montants.",
+      "problems": "Rien n’a été enregistré. Corrigez ces lignes :",
+      "project": "Projet",
+      "reopen": "Remettre à l’état de brouillon",
+      "report": "Budget par rapport au réel",
+      "save": "Enregistrer",
+      "saved": "Enregistré",
+      "select": "Sélectionner {row}",
+      "totals": "Totaux",
+      "unsaved": "Modifications non enregistrées"
+    },
+    "list": {
+      "empty": "Aucun budget pour l’instant",
+      "emptyBody": "Planifiez les produits et les charges par mois, puis comparez-les au réel dans le rapport Budget par rapport au réel.",
+      "loadFailed": "Les budgets n’ont pas pu être chargés.",
+      "new": "Nouveau budget",
+      "showArchived": "Afficher les budgets archivés",
+      "title": "Budgets"
+    },
+    "retry": "Réessayer",
+    "saveFailed": "L’enregistrement a échoué. Réessayez.",
+    "status": {
+      "approved": "Approuvé",
+      "archived": "Archivé",
+      "draft": "Brouillon"
+    },
+    "version": {
+      "original": "Initial",
+      "revised": "Révisé"
+    }
+  },
   "bulk": {
     "action": {
       "export": "Export",
@@ -5521,7 +5604,7 @@
         "amount": "Valeur ouverte",
         "back": "Bons de commande",
         "budget": "Budget",
-        "budgetLater": "Les budgets arrivent avec la budgétisation (K-04).",
+        "budgetUsed": "Budget : {name} (exercice {year}). Restant = budget − dépensé à ce jour − valeur ouverte. Regroupement par compte seulement.",
         "by": "Regrouper par",
         "byAccount": "Compte",
         "byMonth": "Mois",
@@ -5534,8 +5617,12 @@
         "lines": "Lignes ouvertes",
         "loadFailed": "Le rapport des engagements n'a pas pu être chargé",
         "noAccount": "Aucun compte",
+        "noBudget": "Aucun budget approuvé ne couvre ces dates : approuvez-en un dans Comptabilité › Budgets pour voir le budget restant.",
         "orders": "Bons ouverts",
+        "overBudget": "{amount} au-delà du budget",
+        "remaining": "Budget restant",
         "retry": "Réessayer",
+        "spent": "Dépensé à ce jour",
         "title": "Engagements",
         "to": "Date du bon de commande au",
         "total": "Total"
@@ -5944,6 +6031,24 @@
       "summary": "From accounting net income to tax net income",
       "taxNi": "Tax NI"
     },
+    "budgets": {
+      "amount": "Montant",
+      "budget": "Budget",
+      "budgetOption": "{name} · {status}",
+      "byProject": "Lignes par projet",
+      "close": "Fermer",
+      "defaultBudget": "Le budget approuvé de l’exercice",
+      "failed": "Les lignes du budget n’ont pas pu être chargées.",
+      "linesSummary": "{budget} · {count, plural, one {# ligne} other {# lignes}} · total {total}",
+      "linesTitle": "Lignes du budget · {account}",
+      "month": "Mois",
+      "noProject": "Tous les projets",
+      "openGrid": "Ouvrir la grille du budget",
+      "project": "Projet",
+      "projectHint": "Tous les projets",
+      "retry": "Réessayer",
+      "rule": "Écart = réel − budget. Des produits supérieurs au budget et des charges inférieures au budget sont favorables; le mot est toujours affiché, la couleur ne fait que le répéter."
+    },
     "category": {
       "banking": "Banking",
       "financial": "Financial",
@@ -6134,6 +6239,7 @@
     "assurance": "Assurance",
     "banking": "Banking",
     "bills": "Bills",
+    "budgets": "Budgets",
     "chartOfAccounts": "Chart of accounts",
     "contacts": "Contacts",
     "conversion": "Soldes de conversion",

@@ -56,6 +56,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | K-05 | Organisation dashboard | K-05-T01 | Role default layouts, widget library, empty/gated/error states, edit mode, mobile, chart rules — [K-05 dashboard wireframes](wireframes/K-05-dashboard.md) |
 | H-01 | Items catalog — list, editor (all sections), account auto-create preview, empty states, bulk edit | H-01-T01 | Category tree, chips, saved views and column chooser; progressive editor with type chooser; account preview with no CoA set-up first; teaching empty state; bulk edit with preview — **sign-off pending: review with project lead** |
 | K-07 | Two books — book switch, side-by-side layout, book reconciliation report, adjustment category picker | K-07-T02 | Persistent book switch with a tax-book accent; Accounting · Adjustments · Tax columns; summary card with difference 0.00 ✓ and drill-down to journals; Schedule 1 grouping; category picker with descriptions — **sign-off pending: review with project lead** |
+| K-04 | Budgets — budget grid with fill helpers, Budget vs actual report | K-04-T01 | Constrained LineGrid (account × project × 12 months), fill helpers with preview, XLSX import/export, approve; variance = actual − budget with Favourable / Unfavourable words; drill to ledger and budget lines — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -2168,3 +2169,62 @@ Rules fixed here (binding for H-07-T02 … T17):
 | 3 | Tie-out footer | Total stock value, GL inventory balance, difference (green 0.00 or a warning) |
 | 4 | Other reports | Movement summary / detail; aging buckets by receipt date |
 | 5 | Export | PDF / XLSX / CSV through the shared runner — same rows as the screen |
+
+## K-04 · Budgets (K-04-T01)
+
+Phase 2, deliverable K-04 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, K-04
+card). Low-fidelity frames for the budget grid with its fill helpers and for the Budget vs actual
+report in the K-01 report engine. Same conventions as above (yellow numbered markers, legend under
+each frame, Canadian sample data: Maple & Pine Supply Co., `ca_v1` accounts). The grid lives under
+Accounting (`/accounting/budgets/<id>`) and reuses the LineGrid of `@numo9/ui` in **constrained
+mode** (fixed rows, no add / delete / reorder); the report runs in the K-01 runner
+(`/reports/budget-vs-actual`). The design is original; Xero's budget manager was not copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the K-04 pull request.
+
+Rules fixed here (binding for K-04-T02 … T09):
+
+- **One row per account × project** (the project is the tracking dimension, J-01; "—" = no
+  project), one column per month of the budget's fiscal year, a row total. A cell is unique per
+  (budget, account, project, month).
+- **Budgets per book.** A budget belongs to the Accounting book by default, or the Tax book (K-07);
+  its actuals come from that book only.
+- **Versions.** Several budgets per fiscal year: Original and Revised; a Draft is editable, an
+  Approved budget is read-only (it feeds the report default and the commitment report), Archived is
+  kept for history. One approved budget per fiscal year, book and version.
+- **Fill helpers** act on the selected rows: copy last year's actuals (same months a year earlier),
+  change by ± %, spread an annual amount evenly (12,000 → 1,000 a month; cents left over go to the
+  last month so the total is exact) or by last year's monthly pattern (even when last year had no
+  activity). Nothing is saved until Save.
+- **Variance = actual − budget**, both in the account's natural sign (revenue and expenses shown
+  positive). Revenue above budget and expenses below budget are **Favourable**, the opposite
+  **Unfavourable**, zero **On budget** — always as words with an icon, colour only repeats them.
+- **Drill-down.** An actual figure opens the K-01 drill drawer (ledger lines → source document); a
+  budget figure opens the budget lines behind it; a variance has no drill.
+
+### K-04.1 Budget grid with fill helpers
+
+![Budget grid](wireframes/k04-124-budget-grid.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Name, version chip (Original / Revised), status chip (Draft / Approved / Archived, text), book |
+| 2 | Actions | Import / export XLSX (the export re-imports to the same budget: round-trip equal); Approve makes it read-only |
+| 3 | Fill helpers | Act on the selected rows; copy actuals, ± %, spread even, spread by last year's pattern |
+| 4 | Grid | LineGrid, constrained: fixed rows, 12 money columns, row total, month totals in the footer |
+| 5 | Keyboard | Tab / Shift+Tab across months, Enter and ↓ to the next row, ↑ back; forgiving amounts |
+| 6 | Save | Sends the grid; refused rows are named with the reason; Add rows picks accounts and projects |
+
+### K-04.2 Budget vs actual report
+
+![Budget vs actual](wireframes/k04-125-budget-vs-actual.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Parameters | Budget (the approved Revised, else Original, by default), period presets, comparison (prior year actuals optional), project, book |
+| 2 | Assessment | Favourable / Unfavourable / On budget per row and on net income, as words |
+| 3 | Drill | Actual → ledger lines; budget → budget lines; variance none |
+| 4 | Rule | "Variance = actual − budget" in plain words under the table |
+| 5 | Drawer | The K-01 drill drawer; its total equals the figure |

@@ -11,6 +11,7 @@ msgstr ""
 "POT-Creation-Date: 2026-12-02 02:57-0500\n"
 "POT-Creation-Date: 2026-12-02 03:31-0500\n"
 "POT-Creation-Date: 2026-12-02 03:11-0500\n"
+"POT-Creation-Date: 2026-12-02 02:34-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3349,6 +3350,195 @@ msgstr ""
 msgid "Subscribe, change the package or payment method, cancel the subscription"
 msgstr ""
 
+msgid "There's no such budget."
+msgstr ""
+
+msgid "Some rows can't be saved; nothing was changed."
+msgstr ""
+
+msgid "Use a year like 2026."
+msgstr ""
+
+msgid "Choose the fiscal year."
+msgstr ""
+
+#, python-format
+msgid "Set the budget back to draft to change its %(field)s."
+msgstr ""
+
+msgid "A budget with amounts keeps its fiscal year."
+msgstr ""
+
+#, python-format
+msgid "%(budget)s is approved. Archive it, or set it back to draft, first."
+msgstr ""
+
+#, python-format
+msgid "Rows %(rows)s name no account or project."
+msgstr ""
+
+msgid "An amount isn't a number."
+msgstr ""
+
+msgid "A budget file is 5 MB at most."
+msgstr ""
+
+#, python-format
+msgid "%(budget)s isn't a draft, so it can't be imported into."
+msgstr ""
+
+msgid "Use a date like 2026-03-31."
+msgstr ""
+
+msgid "There's no such account."
+msgstr ""
+
+msgid "There's no such project."
+msgstr ""
+
+msgid "Budgets"
+msgstr ""
+
+msgid "A change can't be below −100 %."
+msgstr ""
+
+#, python-format
+msgid "Choose one of: %(helpers)s."
+msgstr ""
+
+msgid "Give the change in %."
+msgstr ""
+
+msgid "Original"
+msgstr ""
+
+msgid "Revised"
+msgstr ""
+
+msgid "Approved"
+msgstr ""
+
+msgid "Accounting book"
+msgstr ""
+
+msgid "Tax book"
+msgstr ""
+
+msgid "fiscal year"
+msgstr ""
+
+msgid "start date"
+msgstr ""
+
+msgid "end date"
+msgstr ""
+
+msgid "notes"
+msgstr ""
+
+msgid "budget"
+msgstr ""
+
+msgid "budgets"
+msgstr ""
+
+msgid "Give the budget a name."
+msgstr ""
+
+#, python-format
+msgid "The name %(name)s is already used by another budget."
+msgstr ""
+
+#, python-format
+msgid "%(other)s is already the approved %(version)s budget of FY%(year)s. Archive it or set it back to draft first."
+msgstr ""
+
+msgid "project"
+msgstr ""
+
+msgid "month"
+msgstr ""
+
+msgid "budget line"
+msgstr ""
+
+msgid "budget lines"
+msgstr ""
+
+#, python-format
+msgid "%(budget)s is %(status)s, so its amounts can't change. Set it back to draft."
+msgstr ""
+
+#, python-format
+msgid "%(month)s isn't a month of FY%(year)s."
+msgstr ""
+
+#, python-format
+msgid "%(account)s isn't a revenue or expense account; budgets plan the income statement."
+msgstr ""
+
+msgid "See budgets and compare them with actuals"
+msgstr ""
+
+msgid "Create, fill, import, approve and archive budgets"
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s: there's no account %(account)s."
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s: %(account)s isn't a revenue or expense account."
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s: there's no project %(project)s."
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s: the budget has %(months)s months, not %(given)s."
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s, %(month)s: %(value)s isn't an amount (2 decimals at most)."
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s repeats row %(first)s (%(account)s%(project)s)."
+msgstr ""
+
+#, python-format
+msgid "A %(current)s budget can't become %(status)s."
+msgstr ""
+
+msgid "Account code"
+msgstr ""
+
+msgid "Account name"
+msgstr ""
+
+msgid "Project"
+msgstr ""
+
+msgid "Budget"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "The file needs an \"Account code\" column."
+msgstr ""
+
+#, python-format
+msgid "Column %(column)s isn't a month of FY%(year)s."
+msgstr ""
+
+msgid "The file has no month columns (2026-01, 2026-02…)."
+msgstr ""
+
 msgid "Choose whether to add, move or remove."
 msgstr ""
 
@@ -3798,6 +3988,12 @@ msgstr ""
 msgid "Approve and reject time on projects"
 msgstr ""
 
+msgid "See budgets and the budget vs actual report"
+msgstr ""
+
+msgid "Create, fill, import and approve budgets"
+msgstr ""
+
 msgid "See the fixed-asset register, schedules and its reconciliation to the ledger"
 msgstr ""
 
@@ -3902,9 +4098,6 @@ msgstr ""
 
 #, python-format
 msgid "%(kind)s as at %(date)s sent to %(to)s"
-msgstr ""
-
-msgid "Use a date like 2026-03-31."
 msgstr ""
 
 msgid "Choose outstanding or activity."
@@ -4573,9 +4766,6 @@ msgstr ""
 msgid "Leave empty when the certificate has no expiry date."
 msgstr ""
 
-msgid "notes"
-msgstr ""
-
 msgid "reminder sent"
 msgstr ""
 
@@ -4606,9 +4796,6 @@ msgid "%(name)s is quarantined (virus found): upload a clean copy."
 msgstr ""
 
 msgid "Waiting for approval"
-msgstr ""
-
-msgid "Approved"
 msgstr ""
 
 msgid "Declined"
@@ -5592,9 +5779,6 @@ msgid "tax changed from the default"
 msgstr ""
 
 msgid "tracking"
-msgstr ""
-
-msgid "project"
 msgstr ""
 
 msgid "unit"
@@ -10536,12 +10720,6 @@ msgstr ""
 msgid "Both books"
 msgstr ""
 
-msgid "Accounting book"
-msgstr ""
-
-msgid "Tax book"
-msgstr ""
-
 msgid "Purchases"
 msgstr ""
 
@@ -10692,12 +10870,6 @@ msgid "schedule"
 msgstr ""
 
 msgid "An RFC 5545 recurrence rule, e.g. FREQ=MONTHLY;INTERVAL=1."
-msgstr ""
-
-msgid "start date"
-msgstr ""
-
-msgid "end date"
 msgstr ""
 
 msgid "next run"
@@ -11079,9 +11251,6 @@ msgid "Condition %(condition)s isn't a search we can run."
 msgstr ""
 
 msgid "Line"
-msgstr ""
-
-msgid "Book"
 msgstr ""
 
 msgid "Changed"
@@ -12503,9 +12672,6 @@ msgstr ""
 msgid "feature flags"
 msgstr ""
 
-msgid "There's no such project."
-msgstr ""
-
 msgid "That customer doesn't exist."
 msgstr ""
 
@@ -12982,9 +13148,6 @@ msgid "Open lines"
 msgstr ""
 
 msgid "Open value"
-msgstr ""
-
-msgid "Budget"
 msgstr ""
 
 msgid "commitments"
@@ -15609,9 +15772,6 @@ msgstr ""
 msgid "organisation profile"
 msgstr ""
 
-msgid "fiscal year"
-msgstr ""
-
 msgid "fiscal year end"
 msgstr ""
 
@@ -17399,4 +17559,62 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
+msgstr ""
+
+msgid "Favourable"
+msgstr ""
+
+msgid "Unfavourable"
+msgstr ""
+
+msgid "On budget"
+msgstr ""
+
+msgid "Budget vs actual"
+msgstr ""
+
+msgid "Budget, actual and variance by account for a period, with favourable and unfavourable variances labelled."
+msgstr ""
+
+msgid "budget variance"
+msgstr ""
+
+msgid "BvA"
+msgstr ""
+
+msgid "Actual"
+msgstr ""
+
+msgid "Variance"
+msgstr ""
+
+msgid "Variance %"
+msgstr ""
+
+msgid "Prior year actual"
+msgstr ""
+
+msgid "Previous period actual"
+msgstr ""
+
+msgid "Total revenue"
+msgstr ""
+
+msgid "Total expenses"
+msgstr ""
+
+msgid "No project"
+msgstr ""
+
+msgid "There's no budget yet: create one under Accounting › Budgets."
+msgstr ""
+
+#, python-format
+msgid "The period is outside FY%(year)s of %(budget)s: the budget column is zero."
+msgstr ""
+
+msgid "Spent to date"
+msgstr ""
+
+msgid "Remaining budget"
 msgstr ""

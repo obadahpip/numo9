@@ -1,11 +1,13 @@
 "use client";
 
 /** One report's page (K-01-T13…T15): the runner, with the drill drawer and the layout editor.
- * A tax report's figure (G-05-T10) opens the tax detail for its code, or its document. */
+ * A tax report's figure (G-05-T10) opens the tax detail for its code, or its document; a
+ * Budget vs actual budget figure (K-04-T07) opens the budget lines behind it. */
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-import { DrillDrawer } from "./DrillDrawer";
+import { BudgetLinesDrawer, budgetDrill } from "./budgets/BudgetPanel";
+import { DrillDrawer, drillQuery } from "./DrillDrawer";
 import { LayoutEditor } from "./LayoutEditor";
 import { ReportRunner } from "./ReportRunner";
 import { taxDrillHref } from "./tax/TaxPanel";
@@ -26,6 +28,16 @@ export function ReportScreen({ org, slug }: { org: string; slug: string }) {
       slug={slug}
       renderDrill={(target, body, close) => {
         const tax = taxDrillHref(org, target.row);
+        const budget = budgetDrill(drillQuery(target));
+        if (budget)
+          return (
+            <BudgetLinesDrawer
+              org={org}
+              budget={budget.budget}
+              params={budget.params}
+              onClose={close}
+            />
+          );
         return tax ? (
           <Navigate href={tax} onDone={close} />
         ) : (

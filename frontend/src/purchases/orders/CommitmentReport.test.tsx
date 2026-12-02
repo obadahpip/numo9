@@ -60,3 +60,56 @@ it("says when nothing is committed", async () => {
   renderWithIntl(<CommitmentReport org={ORG} />);
   expect(await screen.findByText("Nothing is committed for these dates.")).toBeVisible();
 });
+
+it("grouped by account, shows the remaining budget of the approved budget (K-04-T08)", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      serveJson(() => ({
+        body: {
+          ...COMMITMENTS,
+          by: "account",
+          rows: [
+            {
+              key: "a1",
+              label: "5000 · Purchases",
+              amount: "250.00",
+              lines: 1,
+              orders: 1,
+              budget: "12000.00",
+              spent: "2000.00",
+              remaining: "9750.00",
+            },
+            {
+              key: "a2",
+              label: "5100 · Freight",
+              amount: "400.00",
+              lines: 1,
+              orders: 1,
+              budget: "0.00",
+              spent: "0.00",
+              remaining: "-400.00",
+            },
+          ],
+          total: "650.00",
+          budget: {
+            id: "b",
+            name: "FY2026 operating",
+            fiscal_year: 2026,
+            version: "original",
+            url: "/x",
+          },
+        },
+      })),
+    ),
+  );
+  renderWithIntl(<CommitmentReport org={ORG} />);
+  expect(await screen.findByRole("columnheader", { name: "Remaining budget" })).toBeVisible();
+  expect(screen.getByRole("row", { name: /5000 · Purchases/ })).toHaveTextContent(
+    "$12,000.00$2,000.00$9,750.00",
+  );
+  expect(screen.getByRole("row", { name: /5100 · Freight/ })).toHaveTextContent(
+    "$400.00 over budget",
+  );
+  expect(screen.getByText(/Budget: FY2026 operating \(FY2026\)/)).toBeVisible();
+});

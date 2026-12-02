@@ -8,8 +8,17 @@ nor do drafts or POs waiting for approval.
 ``commitments(organisation, by="account" | "supplier" | "month", date_from=…, date_to=…)``
 → ``Commitments(by, rows, total)``: one row per account (code and name), supplier, or month of the
 PO date (``2026-06``), largest first (months in order), with the open value, the number of open
-lines and POs, and ``budget`` — empty until budgets (K-04). ``total`` is the sum of every open
-line, whatever the grouping: the report total equals the open PO lines.
+lines and POs. ``total`` is the sum of every open line, whatever the grouping: the report total
+equals the open PO lines.
+
+**Remaining budget** (K-04-T08): grouped by account, each row also carries ``budget`` (the
+account's amount for the whole fiscal year in the organisation's budget), ``spent`` (the posted
+actual of the year up to ``date_to`` or today) and ``remaining`` = budget − spent − the row's open
+commitments — what can still be ordered. The figures come from the **budget feeds**
+(``BUDGET_FEEDS``): purchases never imports the budgets app; ``numo9.budgets`` registers its feed
+(``numo9.budgets.feed.remaining_budget``) when it loads. Without a feed or an approved budget for
+the year the columns stay empty (``None``) and ``Commitments.budget`` is ``None``; otherwise it
+names the budget used. Supplier and month groupings have no budget figures.
 
 ``export_commitments(result, "csv" | "xlsx")`` — the same rows and total as a download (E-01-T14).
 """
@@ -17,6 +26,7 @@ line, whatever the grouping: the report total equals the open PO lines.
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
@@ -29,6 +39,19 @@ CENT = Decimal("0.01")
 GROUPINGS = ("account", "supplier", "month")
 
 
+@dataclass(frozen=True)
+class BudgetFigures:
+    """What a budget feed answers: the budget used and, per account id, (budget, spent)."""
+
+    budget: dict[str, Any]
+    accounts: dict[int, tuple[Decimal, Decimal]]
+
+
+#: Budget feeds (K-04-T08): ``feed(organisation, account_ids, as_of) → BudgetFigures | None``.
+#: The first feed with an answer is used.
+BUDGET_FEEDS: list[Callable[[Any, list[int], dt.date], BudgetFigures | None]] = []
+
+
 @dataclass
 class CommitmentRow:
     key: str
@@ -37,15 +60,23 @@ class CommitmentRow:
     lines: int = 0
     orders: set[int] = field(default_factory=set)
     budget: Decimal | None = None
+    spent: Decimal | None = None
+    remaining: Decimal | None = None
+    account_id: int | None = None
 
     def as_dict(self) -> dict[str, Any]:
+        def money(value: Decimal | None) -> str | None:
+            return None if value is None else f"{value:.2f}"
+
         return {
             "key": self.key,
             "label": self.label,
             "amount": f"{self.amount:.2f}",
             "lines": self.lines,
             "orders": len(self.orders),
-            "budget": None if self.budget is None else f"{self.budget:.2f}",
+            "budget": money(self.budget),
+            "spent": money(self.spent),
+            "remaining": money(self.remaining),
         }
 
 
@@ -54,12 +85,16 @@ class Commitments:
     by: str
     rows: list[CommitmentRow]
     total: Decimal
+    #: The budget the remaining figures come from (K-04-T08): ``{id, name, fiscal_year,
+    #: version}``, or ``None``.
+    budget: dict[str, Any] | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
             "by": self.by,
             "rows": [row.as_dict() for row in self.rows],
             "total": f"{self.total:.2f}",
+            "budget": self.budget,
         }
 
 
@@ -111,7 +146,7 @@ def commitments(
             if value == 0:
                 continue
             key, label = _key(line, by)
-            row = rows.setdefault(key, CommitmentRow(key, label))
+            row = rows.setdefault(key, CommitmentRow(key, label, account_id=line.account_id))
             row.amount += value
             row.lines += 1
             row.orders.add(line.document_id)
@@ -121,14 +156,46 @@ def commitments(
         if by == "month"
         else sorted(rows.values(), key=lambda r: (-r.amount, r.label))
     )
-    return Commitments(by, ordered, total)
+    used = _remaining(organisation, ordered, date_to) if by == "account" else None
+    return Commitments(by, ordered, total, used)
+
+
+def _remaining(
+    organisation: Any, rows: list[CommitmentRow], date_to: dt.date | None
+) -> dict[str, Any] | None:
+    """Fill each account row's budget, spent and remaining from the first feed that answers."""
+    from django.utils import timezone
+
+    ids = sorted({row.account_id for row in rows if row.account_id is not None})
+    if not ids:
+        return None
+    as_of = date_to or timezone.localdate()
+    for feed in BUDGET_FEEDS:
+        found = feed(organisation, ids, as_of)
+        if found is None:
+            continue
+        for row in rows:
+            figures = found.accounts.get(row.account_id) if row.account_id else None
+            if figures is not None:
+                row.budget, row.spent = figures
+                row.remaining = row.budget - row.spent - row.amount
+        return found.budget
+    return None
 
 
 def _headers(by: str) -> list[str]:
     from django.utils.translation import gettext as _
 
     first = {"account": _("Account"), "supplier": _("Supplier"), "month": _("Month")}[by]
-    return [first, _("Open POs"), _("Open lines"), _("Open value"), _("Budget")]
+    return [
+        first,
+        _("Open POs"),
+        _("Open lines"),
+        _("Open value"),
+        _("Budget"),
+        _("Spent to date"),
+        _("Remaining budget"),
+    ]
 
 
 def export_commitments(
@@ -147,8 +214,11 @@ def export_commitments(
         total_label = _("Total")
         stem = _("commitments")
         name = f"{stem}-{result.by}-{dt.date.today().isoformat()}"
-    rows = [[row.label, len(row.orders), row.lines, row.amount, row.budget] for row in result.rows]
-    total: list[Any] = [total_label, "", "", result.total, ""]
+    rows = [
+        [row.label, len(row.orders), row.lines, row.amount, row.budget, row.spent, row.remaining]
+        for row in result.rows
+    ]
+    total: list[Any] = [total_label, "", "", result.total, "", "", ""]
     table: list[list[Any]] = [*rows, total]
     if fmt == "xlsx":
         from openpyxl import Workbook

@@ -10,7 +10,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 10,
-      "feature_count": 49
+      "feature_count": 51
     },
     {
       "code": "tax",
@@ -502,6 +502,28 @@
       "description": "Create projects and track time and costs against them",
       "description_i18n_key": "catalogue.feature.accounting.projects.write",
       "area": "projects",
+      "action": "write",
+      "is_read_only": false,
+      "product": "accounting",
+      "product_name": "Accounting",
+      "packages": []
+    },
+    {
+      "key": "accounting.budgets.read",
+      "description": "See budgets and the budget vs actual report",
+      "description_i18n_key": "catalogue.feature.accounting.budgets.read",
+      "area": "budgets",
+      "action": "read",
+      "is_read_only": true,
+      "product": "accounting",
+      "product_name": "Accounting",
+      "packages": []
+    },
+    {
+      "key": "accounting.budgets.write",
+      "description": "Create, fill, import and approve budgets",
+      "description_i18n_key": "catalogue.feature.accounting.budgets.write",
+      "area": "budgets",
       "action": "write",
       "is_read_only": false,
       "product": "accounting",

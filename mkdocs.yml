@@ -134,6 +134,7 @@ nav:
       - "Currencies and exchange rates": user-guide/currencies-and-exchange-rates.md
       - "Projects and project profitability": user-guide/projects.md
       - "Timesheets and time approval": user-guide/timesheets.md
+      - "Budgets and budget vs actual": user-guide/budgets.md
       - "Fixed assets: the asset register": user-guide/fixed-assets.md
       - "Invoicing time and expenses": user-guide/time-and-expense-invoicing.md
       - "Loans": user-guide/loans.md

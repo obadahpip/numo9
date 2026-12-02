@@ -4,9 +4,10 @@ document.
 ``drill(organisation, account=…, date_from=…, date_to=…, book=…, tracking=…, page=1)`` →
 ``Drill(account, total, count, page, pages, lines)``: the posted (and reversed) lines of one
 account in the range and book — the same filter as the aggregation (K-01-T04) — oldest first,
-50 a page. ``total`` is the sum of **every** line (debits − credits), so it equals the figure the
-report showed, whatever page is read. Without ``date_from`` the lines start at the beginning of
-the books (a balance-sheet figure).
+50 a page; ``project`` (a project code, or ``none`` for lines without one — K-04-T07, the
+Budget vs actual rows per project) narrows them. ``total`` is the sum of **every** line (debits −
+credits), so it equals the figure the report showed, whatever page is read. Without
+``date_from`` the lines start at the beginning of the books (a balance-sheet figure).
 
 Each line links to the document that posted it (``source_link``): a source type registers how its
 URL is built (``register_source``); a journal without a registered source (manual journals,
@@ -98,6 +99,7 @@ def drill(
     book: str = "accounting",
     tracking: dict[str, list[str]] | None = None,
     page: int = 1,
+    project: str | None = None,
 ) -> Drill:
     from numo9.ledger.balances import posted_lines
     from numo9.ledger.models import Account
@@ -116,6 +118,10 @@ def drill(
         )
         if date_from is not None:
             rows = rows.filter(date__gte=date_from)
+        if project == "none":
+            rows = rows.filter(project__isnull=True)
+        elif project:
+            rows = rows.filter(project__code__iexact=project)
         summary = rows.aggregate(
             total=Coalesce(Sum(F("debit") - F("credit")), ZERO), count=Coalesce(Sum(1), 0)
         )
