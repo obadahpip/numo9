@@ -5,6 +5,8 @@
  */
 import { apiRequest, type ApiResult } from "@/auth/client";
 
+import type { TrackingValue } from "./trackingApi";
+
 const enc = encodeURIComponent;
 const inv = (org: string) => `/api/v1/o/${enc(org)}/inventory`;
 
@@ -230,13 +232,15 @@ export interface ReasonRow {
 export interface DocumentLineRow {
   id: string;
   position: number;
-  item: StockItemRef;
+  item: StockItemRef & { tracking_mode?: "none" | "batch" | "serial" };
   unit: { id: string; code: string } | null;
   quantity: string;
   base_qty: string | null;
   unit_cost: string | null;
   description: string;
   on_hand: string;
+  /** Batches / serial numbers of a batch- or serial-tracked item (H-06). */
+  tracking?: TrackingValue;
 }
 
 export interface StockDocument {
@@ -271,6 +275,7 @@ export interface DocumentLineInput {
   quantity: string;
   unit_cost?: string | null;
   description?: string;
+  tracking?: TrackingValue;
 }
 
 export interface DocumentInput {

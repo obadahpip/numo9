@@ -158,6 +158,12 @@ export interface LineGridProps {
    * windows). The grid keeps its roles, so screen readers still hear rows and cells.
    */
   stacked?: boolean;
+  /**
+   * Line shortcuts: Ctrl (⌘) + a letter in any cell of a line calls the handler with the line
+   * and its index (e.g. `{ b: openPicker }` — the batch / serial picker, H-06-T11). Letters only;
+   * they take precedence over the browser's own use of the combination in the grid.
+   */
+  shortcuts?: Readonly<Record<string, (line: DocumentLine, index: number) => void>>;
 }
 
 /** Spreadsheet clipboard text → rows of cells (tabs, CRLF/LF; a trailing line break ignored). */
@@ -174,7 +180,8 @@ export function parseTsv(text: string): string[][] {
  * Enter moves down and, on the last line, adds a line; Alt+Shift+↑/↓ moves the line (also
  * Alt+↑/↓ on the line's drag handle); the drag handle reorders with the mouse. Alt+↓ in a cell
  * opens its list (account) or calendar. Ctrl+D duplicates the line (when `labels.duplicated` is
- * given) and Ctrl+Backspace deletes it — `onLineRemoved` offers Undo (D-01-T11). Money cells accept forgiving amounts and are summed exactly in the
+ * given) and Ctrl+Backspace deletes it — `onLineRemoved` offers Undo (D-01-T11); `shortcuts` adds
+ * Ctrl+letter line actions (H-06-T11: Ctrl+B batch / serial picker). Money cells accept forgiving amounts and are summed exactly in the
  * totals footer. Optional columns are chosen in the column chooser.
  */
 export function LineGrid({
@@ -196,6 +203,7 @@ export function LineGrid({
   onPasteRows,
   invalidCells = {},
   stacked = false,
+  shortcuts,
 }: LineGridProps) {
   const baseId = useId();
   const table = useRef<HTMLTableElement>(null);
@@ -306,6 +314,13 @@ export function LineGrid({
       return;
     }
     const command = event.ctrlKey || event.metaKey;
+    const shortcut = command && !event.altKey ? shortcuts?.[event.key.toLowerCase()] : undefined;
+    if (shortcut && !event.shiftKey) {
+      event.preventDefault();
+      const line = lines[index];
+      if (line) shortcut(line, index);
+      return;
+    }
     if (command && !event.altKey && !event.shiftKey && !readOnly) {
       if (event.key === "d" || event.key === "D") {
         if (labels.duplicated) {
