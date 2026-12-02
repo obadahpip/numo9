@@ -1496,3 +1496,105 @@ class LandedCostAllocationLine(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.amount} → {self.receipt_id}"
+
+
+# ---- batches and serial numbers (H-06) --------------------------------------------------------
+
+
+class Batch(OrgOwnedModel):
+    """A batch / lot of a batch-tracked item (H-06-T03): its number (unique per item; the same
+    number on two items is two batches), manufacture date and expiry date. Created by the first
+    receipt that names it (``numo9.inventory.tracking``); its quantity per location is
+    ``BatchLevel``. Issues pick batches first-expiry-first-out (H-06-T07)."""
+
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="batches", verbose_name=_("item")
+    )
+    number = models.CharField(_("batch number"), max_length=64)
+    mfg_date = models.DateField(_("manufacture date"), null=True, blank=True)
+    expiry_date = models.DateField(_("expiry date"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("item_id", "expiry_date", "number")
+        verbose_name = _("batch")
+        verbose_name_plural = _("batches")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "item", "number"), name="inventory_batch_item_number"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(number=""), name="inventory_batch_number_not_blank"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(mfg_date__isnull=True)
+                | models.Q(expiry_date__isnull=True)
+                | models.Q(expiry_date__gte=models.F("mfg_date")),
+                name="inventory_batch_expiry_after_mfg",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # First-expiry-first-out and the expiry alerts read batches by item and expiry.
+            models.Index(
+                fields=("organisation", "item", "expiry_date"), name="inventory_batch_expiry_idx"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.number
+
+    def expiry_state(self, today: Any) -> str:
+        """``expired`` (expiry date before ``today``), ``soon`` (within 30 days), else ``ok``
+        — the chips: red / amber / none (H-06 UI notes)."""
+        if self.expiry_date is None:
+            return "ok"
+        if self.expiry_date < today:
+            return "expired"
+        return "soon" if (self.expiry_date - today).days <= EXPIRY_SOON_DAYS else "ok"
+
+
+#: An expiry chip turns amber this many days before the expiry date (H-06 UI notes).
+EXPIRY_SOON_DAYS = 30
+
+
+class BatchLevel(OrgOwnedModel):
+    """The quantity of a batch at a location (H-06-T03), in the item's base unit: the sum of the
+    batch's movement links there, changed only with the movement (``numo9.inventory.tracking``)
+    under a row lock. Never negative (database check: batch quantity per location ≥ 0)."""
+
+    batch = models.ForeignKey(
+        Batch, on_delete=models.PROTECT, related_name="levels", verbose_name=_("batch")
+    )
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="+", verbose_name=_("item")
+    )
+    location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="+", verbose_name=_("location")
+    )
+    qty = models.DecimalField(
+        _("quantity"),
+        max_digits=QTY_DIGITS,
+        decimal_places=QTY_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+
+    class Meta:
+        ordering = ("batch_id", "location_id")
+        verbose_name = _("batch level")
+        verbose_name_plural = _("batch levels")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("batch", "location"), name="inventory_batchlevel_batch_location"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(qty__gte=0), name="inventory_batchlevel_qty_not_negative"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "item", "location"), name="inventory_batchlevel_item_idx"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.batch_id} @ {self.location_id}: {self.qty}"
