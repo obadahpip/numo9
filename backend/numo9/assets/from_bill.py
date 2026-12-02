@@ -173,37 +173,58 @@ def create_from_bill_line(
             _("Split a line into 1 to 500 assets."),
             "assets.asset.split_count",
         )
+    from numo9.audit.batch import audit_batch
+
     person = user if getattr(user, "is_authenticated", False) else None
     with org_context(line.organisation), transaction.atomic():
         from numo9.purchases.models import BillLine
 
         locked = BillLine._base_manager.select_for_update().get(pk=line.pk)
-        kind = _check_line(locked, asset_type)
-        costs = _costs(remaining_cost(locked), splits, count)
         bill = locked.document
-        base_name = _line_name(locked)
-        created = []
-        for index, cost in enumerate(costs):
-            split = splits[index] if index < len(splits) else Split()
-            name = split.name.strip() or (
-                base_name
-                if len(costs) == 1
-                else _("%(name)s (%(n)s of %(count)s)")
-                % {"name": base_name, "n": index + 1, "count": len(costs)}
-            )
-            asset = FixedAsset(
-                organisation=line.organisation,
-                asset_type=kind,
-                name=name,
-                serial_number=split.serial_number.strip(),
-                location=split.location.strip(),
-                purchase_date=bill.date,
-                in_service_date=bill.date,
-                cost=cost,
-                source_bill_line=locked,
-                created_by=person,
-            )
-            apply_type_defaults(asset)
-            asset.save()
-            created.append(register_asset(asset, person) if register else asset)
-        return created
+        # I-01-T15: the assets of one line are one audit batch, each with its field diff.
+        batch = audit_batch(
+            _("Assets created from bill %(number)s") % {"number": bill.number or "—"},
+            organisation=line.organisation,
+            meta={"bill": str(bill.public_id), "bill_line": str(locked.public_id)},
+        )
+        with batch:
+            return _create(locked, person, splits, count, asset_type, register)
+
+
+def _create(
+    locked: Any,
+    person: Any,
+    splits: list[Split],
+    count: int,
+    asset_type: AssetType | None,
+    register: bool,
+) -> list[FixedAsset]:
+    kind = _check_line(locked, asset_type)
+    costs = _costs(remaining_cost(locked), splits, count)
+    bill = locked.document
+    base_name = _line_name(locked)
+    created = []
+    for index, cost in enumerate(costs):
+        split = splits[index] if index < len(splits) else Split()
+        name = split.name.strip() or (
+            base_name
+            if len(costs) == 1
+            else _("%(name)s (%(n)s of %(count)s)")
+            % {"name": base_name, "n": index + 1, "count": len(costs)}
+        )
+        asset = FixedAsset(
+            organisation=locked.organisation,
+            asset_type=kind,
+            name=name,
+            serial_number=split.serial_number.strip(),
+            location=split.location.strip(),
+            purchase_date=bill.date,
+            in_service_date=bill.date,
+            cost=cost,
+            source_bill_line=locked,
+            created_by=person,
+        )
+        apply_type_defaults(asset)
+        asset.save()
+        created.append(register_asset(asset, person) if register else asset)
+    return created

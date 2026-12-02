@@ -104,6 +104,7 @@ ACTION_LABELS: dict[str, Promise] = {
     "finance.loan.interest_accrued": _("Loan interest accrued"),
     "finance.loan.bank_match_confirmed": _("Bank line confirmed as a loan payment"),
     "finance.loan.statement_interest_posted": _("Line of credit statement interest posted"),
+    "assets.fixed_asset.registered": _("Asset registered"),
 }
 
 TYPE_LABELS: dict[str, Promise] = {
