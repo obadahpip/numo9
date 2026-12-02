@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { expectAccessible, mockCsrf } from "./auth-helpers";
+import { BILL, mockBillEditor, savedBill } from "./bills-fixtures";
 
 /**
  * I-01 fixed-asset screens on a mocked API: the register (T16 — reconciliation strip 0.00 on the
@@ -205,4 +206,61 @@ test("asset form: changing the rate updates the preview in under 300 ms", async 
   await expect(firstYear).toHaveText("$1,500.00", { timeout: 300 });
   expect(Date.now() - started).toBeLessThan(300);
   await expectAccessible(page);
+});
+
+test("bill: Create asset appears only on lines coded to a fixed-asset account", async ({
+  page,
+}) => {
+  await mockBillEditor(page);
+  const base = savedBill().lines[0]!;
+  const posted = savedBill({
+    number: "BILL-0007",
+    status: "awaiting_payment",
+    status_label: "Awaiting payment",
+    lines: [
+      base,
+      {
+        ...base,
+        id: "l2",
+        position: 1,
+        description: "Boardroom table",
+        account: { id: "fa", code: "1620", name: "Furniture and fixtures" },
+        net: "2400.00",
+        amount: "2400.00",
+      },
+    ],
+  });
+  await page.route(`**/api/v1/o/${ORG}/bills/${BILL}`, (r) => r.fulfill({ json: posted }));
+  await page.route(`**/api/v1/o/${ORG}/assets/bill-links*`, (r) =>
+    r.fulfill({
+      json: {
+        bill: BILL,
+        posted: true,
+        lines: [
+          {
+            line: "l1",
+            position: 0,
+            asset_account: false,
+            asset_type: null,
+            remaining: null,
+            assets: [],
+          },
+          {
+            line: "l2",
+            position: 1,
+            asset_account: true,
+            asset_type: { id: FURNITURE, name: "Furniture and fixtures" },
+            remaining: "2400.00",
+            assets: [],
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto(`/o/${ORG}/purchases/bills/${BILL}`);
+  const panel = page.getByRole("region", { name: "Fixed assets on this bill" });
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole("button", { name: /^Create asset/ })).toHaveCount(1);
+  await expect(panel.getByRole("button", { name: "Create asset from line 2" })).toBeEnabled();
+  await expect(panel.getByText(/Tiles/)).toHaveCount(0);
 });

@@ -108,6 +108,21 @@
     "yourLimit": "Your limit {amount}"
   },
   "assets": {
+    "bill": {
+      "allocated": "The line's cost is in the register.",
+      "approveFirst": "Approve the bill to create its assets.",
+      "asset": "{number} · {name} · {status}",
+      "count": "Assets",
+      "countFor": "Number of assets from line {position}",
+      "create": "Create asset",
+      "createFor": "Create asset from line {position}",
+      "created": "{count, plural, one {# asset created} other {# assets created}} as drafts.",
+      "failed": "No asset was created: {reason}",
+      "line": "Line {position}: {description} · {amount} · {type}",
+      "noDescription": "no description",
+      "remaining": "{amount} left to put in the register (net of tax claimed back)",
+      "title": "Fixed assets on this bill"
+    },
     "ccaPicker": {
       "chosen": "{label}",
       "costCap": "{rateLabel} · cost limit {cap}",
