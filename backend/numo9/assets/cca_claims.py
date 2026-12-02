@@ -30,6 +30,14 @@ posted. Returns the year's pools in class order.
 NI 500.00 with a full claim of 1,800.00 → NI after (1,300.00), loss created 1,300.00, carried
 forward 1,300.00.
 
+**Optimal to zero tax** (I-03-T13) — ``optimal_claims(ni_before_cca, pools, order=None)``: claim
+the least that brings net income for tax to 0, class by class in ``order`` (default: class order,
+the grid's) — each class claims ``min(max CCA, what is left of NI before CCA)``, so NI 500.00 with
+Class 8 (max 1,000.00) and Class 10 (max 800.00) claims 500.00 + 0.00 and NI after is 0.00; with
+no income (NI ≤ 0) every claim is 0. ``optimal_for_class`` is a row's quick button: that class
+claims what the other classes' current claims leave. ``optimal(organisation, tax_year, …)`` reads
+NI before CCA and the pools (nothing is saved).
+
 The pools' other figures are **stored** (``numo9.assets.cca_models``): this module reads them; the
 additions / dispositions aggregation (I-03-T05) and the half-year, AII, max CCA, recapture /
 terminal loss and UCC carry-forward calculations (I-03-T07 … T10, T16) write them later.
@@ -257,6 +265,56 @@ def impact(organisation: Any, tax_year: int, claims: Mapping[str, Decimal] | Non
     )
 
 
+# ---- optimal to zero tax (I-03-T13) --------------------------------------------------------------
+
+
+def ordered(pools: list[CCAPool], order: list[str] | None) -> list[CCAPool]:
+    """``pools`` in ``order`` (class numbers; classes it doesn't name follow in class order)."""
+    if not order:
+        return list(pools)
+    rank = {class_no: index for index, class_no in enumerate(order)}
+    return sorted(pools, key=lambda pool: (rank.get(pool.class_no, len(rank)), pool.sort_key))
+
+
+def optimal_claims(
+    ni_before_cca: Decimal, pools: list[CCAPool], order: list[str] | None = None
+) -> dict[str, Decimal]:
+    """Each class's claim that brings NI for tax to 0 (module docstring)."""
+    left = max(ZERO, money(ni_before_cca))
+    claims: dict[str, Decimal] = {}
+    for pool in ordered(pools, order):
+        claim = min(money(pool.max_cca), left)
+        claims[pool.class_no] = claim
+        left -= claim
+    return claims
+
+
+def optimal_for_class(
+    ni_before_cca: Decimal,
+    pools: list[CCAPool],
+    class_no: str,
+    claims: Mapping[str, Decimal] | None = None,
+) -> Decimal:
+    """One class's optimal claim given the other classes' current claims."""
+    others = sum(
+        (
+            money(Decimal((claims or {}).get(pool.class_no, pool.claim)))
+            for pool in pools
+            if pool.class_no != class_no
+        ),
+        ZERO,
+    )
+    target = next(pool for pool in pools if pool.class_no == class_no)
+    return min(money(target.max_cca), max(ZERO, money(ni_before_cca) - others))
+
+
+def optimal(organisation: Any, tax_year: int, order: list[str] | None = None) -> dict[str, Decimal]:
+    """The optimal claims of the year's pools (nothing saved)."""
+    return optimal_claims(
+        impact(organisation, tax_year).ni_before_cca, year_pools(organisation, tax_year), order
+    )
+
+
 __all__ = [
     "SOURCE_TYPE",
     "Impact",
@@ -264,6 +322,9 @@ __all__ = [
     "enter_opening",
     "impact",
     "impact_of",
+    "optimal",
+    "optimal_claims",
+    "optimal_for_class",
     "roll_forward",
     "year_pools",
 ]
