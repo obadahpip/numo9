@@ -4,8 +4,11 @@
  * Split-view review of a captured receipt or bill (E-05-T15, T16), `/o/:org/purchases/capture/:id`.
  *
  * Left: the document viewer (zoom, rotate, pages) with the **region of the focused field**
- * highlighted. Right: the prefilled form — create as bill / expense claim / fixed asset. Confirm
- * makes a **draft** only: a supplier invoice number already used
+ * highlighted. Right: the prefilled form — create as bill / expense claim / fixed asset, each
+ * field with its confidence dot and word. Keyboard (T16): the form's fields are in **lowest
+ * confidence first** order (Low, then Medium, then High) and the lowest gets the focus when the
+ * item opens; Enter confirms; Esc leaves a field; J / K open the next / previous item when no
+ * field is being typed in. Confirm makes a **draft** only: a supplier invoice number already used
  * is blocked with a link to the bill; a look-alike asks "It's a different bill — confirm". After a
  * confirmation the next item opens (or the inbox when none is left).
  */
@@ -23,8 +26,9 @@ import {
   type ConfirmBody,
   type CreateKind,
 } from "./api";
+import { ConfidenceDot } from "./ConfidenceDot";
 import { DocumentViewer } from "./DocumentViewer";
-import { AMOUNT_FIELDS, formRows, initialValue, type FormField } from "./fields";
+import { AMOUNT_FIELDS, formRows, initialValue, tabOrder, type FormField } from "./fields";
 import { cm } from "./messages";
 
 const LABELS: Record<FormField, MessageDescriptor> = {
@@ -58,6 +62,13 @@ const WIDE: ReadonlySet<FormField> = new Set([
   "account",
   "tax_code",
 ]);
+
+/** A key press that is a shortcut, not typing (T16). */
+export function isTyping(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+}
 
 export function captureUrl(org: string, id?: string | null): string {
   return id ? `/o/${org}/purchases/capture/${id}` : `/o/${org}/purchases/capture`;
@@ -104,11 +115,45 @@ export function CaptureReview({ org, id }: { org: string; id: string }) {
   }, [org, id, attempt]);
 
   const rows = useMemo(() => (item ? formRows(item) : []), [item]);
+  const ordered = useMemo(() => tabOrder(rows), [rows]);
+
+  // The lowest-confidence field has the focus when the item opens (T16).
+  useEffect(() => {
+    if (state !== "ready" || !ordered.length) return;
+    const first = ordered[0];
+    if (!first) return;
+    const input = formRef.current?.querySelector<HTMLElement>(`[name="${first.name}"]`);
+    input?.focus();
+  }, [state, ordered]);
 
   const go = useCallback(
     (target: string | null | undefined) => router.push(captureUrl(org, target)),
     [org, router],
   );
+
+  // J / K between items, Esc leaves a field (T16).
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "Escape" && isTyping(event.target)) {
+        (event.target as HTMLElement).blur();
+        return;
+      }
+      if (isTyping(event.target) || !item) return;
+      if (event.key === "j" || event.key === "J") {
+        event.preventDefault();
+        if (item.queue.next) go(item.queue.next);
+      } else if (event.key === "k" || event.key === "K") {
+        event.preventDefault();
+        if (item.queue.previous) go(item.queue.previous);
+      } else if (event.key === "Enter" && !(event.target instanceof HTMLButtonElement)) {
+        event.preventDefault();
+        formRef.current?.requestSubmit();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [item, go]);
 
   if (state === "error")
     return (
@@ -204,6 +249,7 @@ export function CaptureReview({ org, id }: { org: string; id: string }) {
       id: `capture-${name}`,
       name,
       onFocus: () => setFocused(name),
+      "aria-describedby": `capture-${name}-confidence`,
       disabled: !pending,
     };
     if (name === "supplier") {
@@ -281,6 +327,7 @@ export function CaptureReview({ org, id }: { org: string; id: string }) {
           size="sm"
           disabled={!item.queue.previous}
           onClick={() => go(item.queue.previous)}
+          aria-keyshortcuts="K"
         >
           {fm(cm.previous)}
         </Button>
@@ -289,6 +336,7 @@ export function CaptureReview({ org, id }: { org: string; id: string }) {
           size="sm"
           disabled={!item.queue.next}
           onClick={() => go(item.queue.next)}
+          aria-keyshortcuts="J"
         >
           {fm(cm.next)}
         </Button>
@@ -351,8 +399,11 @@ export function CaptureReview({ org, id }: { org: string; id: string }) {
             ))}
           </fieldset>
 
+          {/* DOM (keyboard) order = lowest confidence first; CSS order keeps the form's layout. */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-6" data-testid="capture-fields">
-            {rows.map((row) => {
+            {ordered.map((row) => {
+              const field = row.field;
+              const missing = !field?.value;
               const wide = WIDE.has(row.name);
               return (
                 <div
@@ -360,11 +411,19 @@ export function CaptureReview({ org, id }: { org: string; id: string }) {
                   style={{ order: row.position }}
                   className={wide ? "col-span-2 sm:col-span-3" : "col-span-1 sm:col-span-2"}
                   data-field={row.name}
+                  data-band={missing ? "missing" : row.band}
                 >
                   <div className="mb-1 flex items-center justify-between gap-2">
                     <label htmlFor={`capture-${row.name}`} className="text-xs font-semibold">
                       {fm(LABELS[row.name])}
                     </label>
+                    <span id={`capture-${row.name}-confidence`}>
+                      <ConfidenceDot
+                        band={row.band}
+                        score={field?.confidence ?? null}
+                        missing={missing}
+                      />
+                    </span>
                   </div>
                   {control(row.name)}
                   {row.name === "supplier" && item.supplier_match?.match ? (
@@ -431,7 +490,7 @@ export function CaptureReview({ org, id }: { org: string; id: string }) {
 
           <p className="text-xs text-fg-muted">{fm(cm.rule)}</p>
           <div className="flex flex-wrap gap-2">
-            <Button type="submit" loading={busy} disabled={!pending}>
+            <Button type="submit" loading={busy} disabled={!pending} aria-keyshortcuts="Enter">
               {fm(submitLabel)}
             </Button>
             <Button
@@ -445,6 +504,9 @@ export function CaptureReview({ org, id }: { org: string; id: string }) {
               {fm(cm.skip)}
             </Button>
           </div>
+          <p className="rounded-md bg-surface-muted p-2 text-xs" aria-label={fm(cm.keyboardTitle)}>
+            {fm(cm.keyboardReview)}
+          </p>
         </form>
       </div>
     </section>
