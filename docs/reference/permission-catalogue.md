@@ -88,8 +88,8 @@ Risk: low · medium · high · critical (what misuse could do). Scope: where it 
 | `accounting.time.manage` | Enter and change time for others, and set people's rates | Saisir et modifier le temps d'autres personnes, et fixer les taux des personnes | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
 | `accounting.time.own` | Enter, time and submit your own time on projects | Saisir, chronométrer et soumettre votre propre temps sur les projets | low | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate, Sales, Purchasing, Payroll, HR, Employee |
 | `accounting.time.view` | See everyone's time on projects | Voir le temps de chacun sur les projets | low | organisation | Practice admin, Accountant, Reviewer, Read-only staff, Owner, Admin, Accountant delegate |
-| `assets.manage` | Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types | Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
-| `assets.view` | See fixed assets, asset types, schedules and the register's reconciliation | See fixed assets, asset types, schedules and the register's reconciliation | low | organisation | Practice admin, Accountant, Reviewer, Read-only staff, Owner, Admin, Accountant delegate |
+| `assets.manage` | Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types | Ajouter, importer, modifier et enregistrer des immobilisations, les créer à partir de factures et de documents, et configurer leurs types | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
+| `assets.view` | See fixed assets, asset types, schedules and the register's reconciliation | Voir les immobilisations, leurs types, les tableaux et le rapprochement du registre | low | organisation | Practice admin, Accountant, Reviewer, Read-only staff, Owner, Admin, Accountant delegate |
 
 ## Tax { #tax }
 
