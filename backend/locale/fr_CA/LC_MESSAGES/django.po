@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 10:14-0500\n"
+"POT-Creation-Date: 2026-12-01 20:44-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12773,6 +12773,12 @@ msgstr ""
 msgid "Void of bill %(number)s"
 msgstr "numéro de facture"
 
+msgid "A billable expense needs the project it is for."
+msgstr "Une dépense refacturable a besoin du projet auquel elle se rapporte."
+
+msgid "A billable expense needs the customer it is billed to."
+msgstr "Une dépense refacturable a besoin du client à qui elle est refacturée."
+
 #, python-format
 msgid "Enter the transit (5 digits), institution (3 digits) and account numbers of %(account)s to print its cheques."
 msgstr "Entrez les numéros de domiciliation (5 chiffres), d’institution (3 chiffres) et de compte de %(account)s pour imprimer ses chèques."
@@ -12895,6 +12901,9 @@ msgstr "Cette catégorie n’existe pas."
 
 msgid "That receipt file doesn't exist."
 msgstr "Ce fichier de reçu n’existe pas."
+
+msgid "That project doesn't exist."
+msgstr "Ce projet n'existe pas."
 
 msgid "Only your own draft or rejected claims can be edited."
 msgstr "Seules vos propres notes de frais en brouillon ou refusées peuvent être modifiées."
@@ -13127,6 +13136,12 @@ msgstr "factures fournisseurs"
 #| msgid "Created"
 msgid "Draft bill"
 msgstr "Créé"
+
+msgid "billable to a customer"
+msgstr "refacturable à un client"
+
+msgid "billable to"
+msgstr "refacturable à"
 
 #, fuzzy
 #| msgid "Declined"
@@ -14923,6 +14938,9 @@ msgstr ""
 
 msgid "current revision"
 msgstr ""
+
+msgid "billable items key"
+msgstr "clé des éléments facturables"
 
 #, fuzzy
 #| msgid "invoice number"
@@ -17253,9 +17271,6 @@ msgstr "Cette saisie de temps n'existe pas."
 msgid "Enter a time like 1:30 or 1.5 (hours), or 90m."
 msgstr "Saisissez un temps comme 1:30 ou 1,5 (heures), ou 90m."
 
-msgid "That project doesn't exist."
-msgstr "Ce projet n'existe pas."
-
 #, python-format
 msgid "Choose a task of %(project)s."
 msgstr "Choisissez une tâche de %(project)s."
@@ -17287,6 +17302,88 @@ msgstr "Semaine du %(week)s · %(hours)s h"
 
 msgid "Timesheets"
 msgstr "Feuilles de temps"
+
+#, python-format
+msgid "In %(currency)s: it can't go on a %(invoice)s invoice — invoice it in %(currency)s."
+msgstr "En %(currency)s : impossible de l’ajouter à une facture en %(invoice)s — facturez-le en %(currency)s."
+
+#, python-format
+msgid "%(from)s to %(to)s"
+msgstr "du %(from)s au %(to)s"
+
+#, python-format
+msgid "%(project)s · %(task)s — %(person)s, %(date)s"
+msgstr "%(project)s · %(task)s — %(person)s, %(date)s"
+
+#, python-format
+msgid "%(project)s · %(task)s — %(hours)s h"
+msgstr "%(project)s · %(task)s — %(hours)s h"
+
+#, python-format
+msgid "%(project)s — time on %(date)s (%(hours)s h)"
+msgstr "%(project)s — temps du %(date)s (%(hours)s h)"
+
+#, python-format
+msgid "%(project)s — time, %(range)s (%(hours)s h)"
+msgstr "%(project)s — temps, %(range)s (%(hours)s h)"
+
+#, python-format
+msgid " (+%(markup)s %%)"
+msgstr " (+%(markup)s %%)"
+
+#, python-format
+msgid "%(project)s — %(what)s"
+msgstr "%(project)s — %(what)s"
+
+#, python-format
+msgid "%(project)s — expenses on %(date)s"
+msgstr "%(project)s — dépenses du %(date)s"
+
+#, python-format
+msgid "%(project)s — expenses"
+msgstr "%(project)s — dépenses"
+
+msgid "Choose how to group the lines: per entry, per task, per day or one summary line."
+msgstr "Choisissez comment regrouper les lignes : par entrée, par tâche, par jour ou en une ligne récapitulative."
+
+msgid "Enter a mark-up of zero or more."
+msgstr "Saisissez une majoration de zéro ou plus."
+
+#, python-format
+msgid "%(key)s isn't a billable item."
+msgstr "%(key)s n’est pas un élément facturable."
+
+msgid "Some of the items chosen don't exist in this organisation."
+msgstr "Certains des éléments choisis n’existent pas dans cette organisation."
+
+#, python-format
+msgid "Already billed: %(count)d of the items chosen are on an invoice now (someone may have just added them). Reload the list and choose again."
+msgstr "Déjà facturé : %(count)d des éléments choisis figurent maintenant sur une facture (quelqu’un vient peut-être de les ajouter). Rechargez la liste et choisissez de nouveau."
+
+#, python-format
+msgid "%(count)d of the items chosen can't be billed: only approved billable time and billable expenses of posted bills or approved claims can."
+msgstr "%(count)d des éléments choisis ne peuvent pas être facturés : seuls le temps facturable approuvé et les dépenses refacturables de factures fournisseurs comptabilisées ou de notes de frais approuvées peuvent l’être."
+
+#, python-format
+msgid "%(count)d of the items chosen are for another customer than %(customer)s."
+msgstr "%(count)d des éléments choisis sont pour un autre client que %(customer)s."
+
+#, python-format
+msgid "%(count)d of the items chosen are in another currency than the invoice (%(currency)s): invoice them in their own currency."
+msgstr "%(count)d des éléments choisis sont dans une autre devise que la facture (%(currency)s) : facturez-les dans leur propre devise."
+
+#, python-format
+msgid "Billable items are added to a draft invoice. To bill more on %(invoice)s, start a new invoice."
+msgstr "Les éléments facturables s’ajoutent à une facture brouillon. Pour facturer davantage que %(invoice)s, créez une nouvelle facture."
+
+msgid "Choose at least one item to bill."
+msgstr "Choisissez au moins un élément à facturer."
+
+msgid "Already billed: one of the items chosen is on an invoice now. Reload the list and choose again."
+msgstr "Déjà facturé : un des éléments choisis figure maintenant sur une facture. Rechargez la liste et choisissez de nouveau."
+
+msgid "Choose a revenue account."
+msgstr "Choisissez un compte de produits."
 
 msgid "This time is approved, so it can't be changed. Ask an approver to unapprove it first."
 msgstr "Ce temps est approuvé, il ne peut donc pas être modifié. Demandez d'abord à un approbateur d'annuler l'approbation."
@@ -17364,6 +17461,48 @@ msgstr "taux de la personne"
 msgid "people's rates"
 msgstr "taux des personnes"
 
+msgid "Bill expense"
+msgstr "Dépense de facture fournisseur"
+
+msgid "Expense claim expense"
+msgstr "Dépense de note de frais"
+
+msgid "Released"
+msgstr "Libéré"
+
+msgid "Line removed from the invoice"
+msgstr "Ligne retirée de la facture"
+
+msgid "Invoice voided"
+msgstr "Facture annulée"
+
+msgid "Draft invoice deleted"
+msgstr "Facture brouillon supprimée"
+
+msgid "Invoice credited in full"
+msgstr "Facture entièrement créditée"
+
+msgid "invoice line key"
+msgstr "clé de la ligne de facture"
+
+msgid "mark-up %"
+msgstr "majoration %"
+
+msgid "amount billed"
+msgstr "montant facturé"
+
+msgid "why released"
+msgstr "motif de la libération"
+
+msgid "released by credit note"
+msgstr "libéré par la note de crédit"
+
+msgid "billable item link"
+msgstr "lien d’élément facturable"
+
+msgid "billable item links"
+msgstr "liens d’éléments facturables"
+
 msgid "Enter, time and submit your own time on projects"
 msgstr "Saisir, chronométrer et soumettre votre propre temps sur les projets"
 
@@ -17421,6 +17560,33 @@ msgstr "%(day)s atteindrait %(total)s — une journée compte 24 heures. Il rest
 
 msgid "Enter a time above zero, or discard the timer."
 msgstr "Saisissez un temps supérieur à zéro, ou abandonnez la minuterie."
+
+msgid "Unbilled work in progress"
+msgstr "Travaux en cours non facturés"
+
+msgid "Approved billable time and billable expenses not invoiced yet, by project or customer."
+msgstr "Temps facturable approuvé et dépenses refacturables pas encore facturés, par projet ou par client."
+
+msgid "WIP"
+msgstr "TEC"
+
+msgid "unbilled"
+msgstr "non facturé"
+
+msgid "billable time"
+msgstr "temps facturable"
+
+msgid "work in progress"
+msgstr "travaux en cours"
+
+msgid "Expenses"
+msgstr "Dépenses"
+
+msgid "Total unbilled"
+msgstr "Total non facturé"
+
+msgid "No customer"
+msgstr "Aucun client"
 
 msgid "Stop the timer before submitting its time."
 msgstr "Arrêtez la minuterie avant de soumettre son temps."

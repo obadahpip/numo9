@@ -288,7 +288,10 @@ ship-to, discount, totals, version). `OrgOwnedModel` and `AuditedModel`.
 
 ### `sales_invoiceline` — Invoice line {#sales-invoiceline}
 
-`DocumentLineBase` (D-01) with `document_id` → `sales_invoice` (`CASCADE`).
+`DocumentLineBase` (D-01) with `document_id` → `sales_invoice` (`CASCADE`), plus `billable_key`
+(uuid, nullable, J-03-T02): set on a line carrying billed time or expenses — the
+`timesheets_billablelink.line_key` of its links. Lines are replaced on every save; the key travels
+with the line (API, revision snapshots) so its links follow it (J-03-T06).
 
 ### `sales_invoicerevision` — Invoice revision {#sales-invoicerevision}
 
@@ -479,9 +482,14 @@ where a project is set), on every sales and purchase document line table and on
 `purchases_expenseclaimline`. `ledger_account.require_project` (boolean, default false) refuses
 a posted line without a project on the account (J-01-T04).
 
+Billable expenses (J-03-T03): `purchases_billline` and `purchases_expenseclaimline` have
+`billable` (boolean, default false) and `billable_customer_id` (nullable, → `contacts_contact`) —
+the customer the expense is billed on to; a billable line has its customer and its project
+(`purchases_billline_billable_customer_project`, `purchases_expenseline_billable_customer_project`).
+
 ## Timesheets (`timesheets`) {#timesheets}
 
-User guide: [Timesheets and time approval](../user-guide/timesheets.md) (J-02). Both tables are
+User guide: [Timesheets and time approval](../user-guide/timesheets.md) (J-02). The tables are
 organisation-owned with row-level security; rows are soft-deleted. Every change is audited
 (`?scope=timesheets`).
 
@@ -579,6 +587,32 @@ Six default types are created with the Canadian chart template (C-01), tied to i
 
 Amounts are never negative (`assets_fixedasset_amounts_not_negative`). Indexes:
 `(organisation, status)`, `(organisation, asset_type)`.
+### `timesheets_billablelink` — Billable item link {#timesheets-billablelink}
+
+One billable entry on one invoice line (J-03-T02; user guide: [Invoicing time and
+expenses](../user-guide/time-and-expense-invoicing.md)). Organisation-owned, audited, row-level
+security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `kind` | varchar(12) | no | `time`, `bill_line` or `claim_line` (`timesheets_billable_kind_valid`) |
+| `time_entry_id` / `bill_line_id` / `claim_line_id` | bigint → `timesheets_timeentry` / `purchases_billline` / `purchases_expenseclaimline` | yes | Exactly the one of its kind (`timesheets_billable_one_entry`); `PROTECT` |
+| `invoice_id` | bigint → `sales_invoice` | no | The invoice it is billed on (`PROTECT`) |
+| `invoice_line_id` | bigint → `sales_invoiceline` | yes | The line carrying it now (`SET_NULL`: lines are replaced on save) |
+| `line_key` | uuid | no | The line's `billable_key` |
+| `revision_id` | bigint → `sales_invoicerevision` | yes | The revision carrying it (empty while the invoice is a draft) |
+| `quantity` | numeric(18, 4) | no | Hours (time) or 1 (an expense); above zero |
+| `cost` | numeric(18, 2) | no | Time at its rate, or the expense at cost; not negative |
+| `markup_pct` | numeric(7, 2) | no | Mark-up on an expense (0 for time); not negative |
+| `amount` | numeric(18, 2) | no | What it adds to the invoice; not negative (`timesheets_billable_amounts_valid`) |
+| `currency` | varchar(3) | no | The entry's currency |
+| `status` | varchar(10) | no | `active` (billed) or `released` (`timesheets_billable_status_valid`) |
+| `released_at`, `release_reason` | — | yes / no | When and why released: `line_removed`, `invoice_voided`, `invoice_deleted`, `credited` — set iff released (`timesheets_billable_release_iff_released`) |
+| `credit_note_id` | bigint → `sales_creditnote` | yes | The credit note that released it |
+
+Each entry is billed at most once: partial unique indexes `timesheets_billable_time_once`,
+`timesheets_billable_bill_line_once` and `timesheets_billable_claim_line_once` on the entry where
+`status = 'active'`. Indexes: `(invoice, status)`, `(line_key)`.
 
 ## Organisation settings (`orgsettings`)
 

@@ -5,7 +5,8 @@ record time on projects, run timers and approve time — there is no add-on to b
 
 Time is recorded **per person, per project (and task), per day**. Approved time counts as the
 project's **time at cost** on the project page and in the Project profit and loss report, and it is
-what Numo9 invoices when you bill a customer for time.
+what Numo9 invoices when you bill a customer for time
+([Invoicing time and expenses](time-and-expense-invoicing.md)).
 
 ## Who can do what
 
