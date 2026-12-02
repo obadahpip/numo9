@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Budget vs actual report">
+<title>Numo9 wireframe — Budget vs actual report</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="1028" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Reports</text>
+<rect x="1028" y="52" width="80" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1150" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1162" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reports › Budget vs actual</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Budget vs actual</text>
+<text x="24" y="152" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Budget</text>
+<rect x="24" y="160" width="260" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="182" font-size="13" fill="#111111" font-weight="400" text-anchor="start">FY2026 operating · Revised  ▾</text>
+<text x="300" y="152" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Period</text>
+<rect x="300" y="160" width="200" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="312" y="182" font-size="13" fill="#111111" font-weight="400" text-anchor="start">This financial year  ▾</text>
+<text x="516" y="152" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Compare</text>
+<rect x="516" y="160" width="200" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="528" y="182" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Budget, actual, variance ▾</text>
+<text x="732" y="152" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Project</text>
+<rect x="732" y="160" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="744" y="182" font-size="13" fill="#111111" font-weight="400" text-anchor="start">All projects  ▾</text>
+<text x="908" y="152" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Book</text>
+<rect x="908" y="160" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="920" y="182" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Accounting  ▾</text>
+<circle cx="1084" cy="176" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1084" y="180" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="1180" y="158" width="110" height="36" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1235.0" y="181" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">PDF</text>
+<rect x="1306" y="158" width="110" height="36" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1361.0" y="181" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">XLSX</text>
+<rect x="24" y="220" width="1392" height="560" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="250" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Account</text>
+<text x="640" y="250" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Budget</text>
+<text x="800" y="250" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Actual</text>
+<text x="960" y="250" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Variance</text>
+<text x="1100" y="250" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Variance %</text>
+<text x="1300" y="250" font-size="12" fill="#5B6472" font-weight="700" text-anchor="middle">Assessment</text>
+<text x="40" y="284" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Revenue</text>
+<text x="56" y="316" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4000 · Sales</text>
+<text x="640" y="316" font-size="13" fill="#111111" font-weight="400" text-anchor="end">128,000.00</text>
+<text x="800" y="316" font-size="13" fill="#111111" font-weight="400" text-anchor="end">131,450.25  ⤢</text>
+<text x="960" y="316" font-size="13" fill="#111111" font-weight="400" text-anchor="end">3,450.25</text>
+<text x="1100" y="316" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2.7 %</text>
+<rect x="1240" y="300" width="120" height="22" rx="11" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="1300" y="315" font-size="12" fill="#067647" font-weight="700" text-anchor="middle">▲ Favourable</text>
+<text x="56" y="350" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4100 · Service revenue</text>
+<text x="640" y="350" font-size="13" fill="#111111" font-weight="400" text-anchor="end">24,000.00</text>
+<text x="800" y="350" font-size="13" fill="#111111" font-weight="400" text-anchor="end">21,980.00  ⤢</text>
+<text x="960" y="350" font-size="13" fill="#111111" font-weight="400" text-anchor="end">-2,020.00</text>
+<text x="1100" y="350" font-size="13" fill="#111111" font-weight="400" text-anchor="end">-8.4 %</text>
+<rect x="1240" y="334" width="120" height="22" rx="11" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="1300" y="349" font-size="12" fill="#B42318" font-weight="700" text-anchor="middle">▼ Unfavourable</text>
+<text x="40" y="384" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Expenses</text>
+<text x="56" y="416" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5100 · Job materials</text>
+<text x="640" y="416" font-size="13" fill="#111111" font-weight="400" text-anchor="end">12,000.00</text>
+<text x="800" y="416" font-size="13" fill="#111111" font-weight="400" text-anchor="end">11,240.10  ⤢</text>
+<text x="960" y="416" font-size="13" fill="#111111" font-weight="400" text-anchor="end">-759.90</text>
+<text x="1100" y="416" font-size="13" fill="#111111" font-weight="400" text-anchor="end">-6.3 %</text>
+<rect x="1240" y="400" width="120" height="22" rx="11" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="1300" y="415" font-size="12" fill="#067647" font-weight="700" text-anchor="middle">▲ Favourable</text>
+<text x="56" y="450" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6100 · Rent</text>
+<text x="640" y="450" font-size="13" fill="#111111" font-weight="400" text-anchor="end">30,000.00</text>
+<text x="800" y="450" font-size="13" fill="#111111" font-weight="400" text-anchor="end">30,000.00  ⤢</text>
+<text x="960" y="450" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="1100" y="450" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.0 %</text>
+<rect x="1240" y="434" width="120" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1300" y="449" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">On budget</text>
+<text x="56" y="484" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6200 · Advertising</text>
+<text x="640" y="484" font-size="13" fill="#111111" font-weight="400" text-anchor="end">7,600.00</text>
+<text x="800" y="484" font-size="13" fill="#111111" font-weight="400" text-anchor="end">9,015.40  ⤢</text>
+<text x="960" y="484" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,415.40</text>
+<text x="1100" y="484" font-size="13" fill="#111111" font-weight="400" text-anchor="end">18.6 %</text>
+<rect x="1240" y="468" width="120" height="22" rx="11" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="1300" y="483" font-size="12" fill="#B42318" font-weight="700" text-anchor="middle">▼ Unfavourable</text>
+<text x="56" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6300 · Telephone</text>
+<text x="640" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,800.00</text>
+<text x="800" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,712.33  ⤢</text>
+<text x="960" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">-87.67</text>
+<text x="1100" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">-4.9 %</text>
+<rect x="1240" y="502" width="120" height="22" rx="11" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="1300" y="517" font-size="12" fill="#067647" font-weight="700" text-anchor="middle">▲ Favourable</text>
+<circle cx="1380" cy="320" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1380" y="324" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="820" cy="320" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="820" y="324" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="32" y="560" width="1376" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="590" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Net income</text>
+<text x="640" y="590" font-size="13" fill="#111111" font-weight="700" text-anchor="end">100,600.00</text>
+<text x="800" y="590" font-size="13" fill="#111111" font-weight="700" text-anchor="end">101,462.42</text>
+<text x="960" y="590" font-size="13" fill="#111111" font-weight="700" text-anchor="end">862.42</text>
+<text x="1100" y="590" font-size="13" fill="#111111" font-weight="700" text-anchor="end">0.9 %</text>
+<rect x="1240" y="574" width="120" height="22" rx="11" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="1300" y="589" font-size="12" fill="#067647" font-weight="700" text-anchor="middle">▲ Favourable</text>
+<circle cx="40" cy="630" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="40" y="634" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="60" y="634" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Variance = actual − budget. Revenue above budget and expenses below budget are favourable; the word is always shown, colour only repeats it.</text>
+<rect x="960" y="650" width="440" height="120" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="976" y="674" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Drill-down</text>
+<text x="976" y="698" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Budget figure → the budget lines (month, project, amount)</text>
+<text x="976" y="718" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Actual figure → the posted ledger lines → source document</text>
+<text x="976" y="738" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Variance has no drill (it is a difference)</text>
+<circle cx="1400" cy="660" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="664" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="812" width="1392" height="76" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="834" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">1 Parameter bar: budget (approved first), period presets, comparison, project, book</text>
+<text x="40" y="854" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">2 Assessment: Favourable / Unfavourable / On budget as words (not colour only)</text>
+<text x="40" y="874" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">3 Actual drills to ledger lines, budget drills to budget lines</text>
+<text x="500" y="834" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">4 Rule shown in plain words under the table</text>
+<text x="500" y="854" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">5 Drill drawer — same as the K-01 drawer; totals equal the figure</text>
+</svg>
