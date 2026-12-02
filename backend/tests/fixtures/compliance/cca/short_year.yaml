@@ -1,0 +1,23 @@
+# I-03-T23 — short first tax year 1 Jul – 31 Dec 2026 (184 days): CCA pro-rated by 184/365.
+name: short_year
+tax_year: 2026
+fye: [12, 31]
+first_day: '2026-07-01'
+ni_before_cca: '2000.00'
+assets:
+- {class_no: '8', addition: '10000.00', in_service: '2026-07-15'}
+# Worked: base 10,000 − 5,000 (half-year) = 5,000 × 20 % = 1,000.00 × 184 / 365 = 504.109… →
+# 504.11 max; full claim; closing 10,000 − 504.11 = 9,495.89.
+pools:
+- {class_no: '8', opening_ucc: '0.00', additions: '10000.00', dispositions: '0.00',
+   adjustments: '-5000.00', max_cca: '504.11', claim: '504.11', closing_ucc: '9495.89',
+   recapture: '0.00', terminal_loss: '0.00'}
+expected:
+  days: 184
+  fraction: [184, 365]
+  claim_total: '504.11'
+  ni_after_cca: '1495.89'
+  carry_forward: '0.00'
+  loss_effect: none
+  optimal: {'8': '504.11'}
+  next_year_opening: {'8': '9495.89'}

@@ -1,0 +1,22 @@
+# I-03-T23 — recapture: the class goes negative at the year end.
+name: recapture
+tax_year: 2026
+fye: [12, 31]
+ni_before_cca: '1000.00'
+assets:
+- {class_no: '10', disposition_proceeds: '7000.00', capital_cost: '8000.00', class_empty: false}
+# Worked: opening 5,000; disposition = lesser of proceeds 7,000 and capital cost 8,000 = 7,000;
+# UCC 5,000 − 7,000 = −2,000 → recapture 2,000.00 (income), no CCA, closing 0.00.
+pools:
+- {class_no: '10', opening_ucc: '5000.00', opening_source: entered, additions: '0.00',
+   dispositions: '7000.00', adjustments: '0.00', max_cca: '0.00', claim: '0.00',
+   closing_ucc: '0.00', recapture: '2000.00', terminal_loss: '0.00'}
+expected:
+  claim_total: '0.00'
+  ni_after_cca: '1000.00'   # recapture is added as income by G-08 (Schedule 1), not by the claim
+  carry_forward: '0.00'
+  loss_effect: none
+  posts: false              # nothing to claim → nothing to post
+  recapture_total: '2000.00'
+  terminal_loss_total: '0.00'
+  next_year_opening: {}     # closing 0.00: no pool carried

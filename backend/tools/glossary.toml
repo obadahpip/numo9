@@ -120,6 +120,22 @@ pattern = '\bQu[eé]bec Revenue\b|\bRevenue Qu[eé]bec\b'
 use = "Revenu Québec"
 gap = "gap-31"
 
+# ---- I-03-T24: CCA terminology (Income Tax Act / CRA) ---------------------------------------
+
+[[banned]]
+term = "capital allowance"
+# UK / Australian tax term; in Canada the tax depreciation is capital cost allowance (CCA).
+pattern = '\bcapital allowances?\b'
+use = "capital cost allowance (CCA)"
+gap = "gap-31"
+
+[[banned]]
+term = "written-down value"
+# UK term for the tax balance of a pool; in Canada it is undepreciated capital cost (UCC).
+pattern = '\b(?:tax )?written[- ]down values?\b|\bWDV\b'
+use = "undepreciated capital cost (UCC)"
+gap = "gap-31"
+
 # ---- Preferred en-CA terms (A-10-T15) ------------------------------------------------------
 # The words to use; each banned entry above points to one of these. `check_glossary.py --terms`
 # prints this list for docs/design (the glossary the French reviewer extends in Phase 6).
@@ -173,3 +189,13 @@ instead_of = "QST ITC, QST input tax credit"
 term = "Revenu Québec"
 meaning = "The Quebec tax authority (QST return FPZ-500; also the GST/HST of most Quebec registrants)"
 instead_of = "Quebec Revenue, Revenue Québec"
+
+[[preferred]]
+term = "capital cost allowance (CCA)"
+meaning = "The tax deduction for depreciable property, claimed by CCA class on Schedule 8 (DPA, déduction pour amortissement, in French); book amortization is its accounting counterpart"
+instead_of = "capital allowance, tax depreciation"
+
+[[preferred]]
+term = "undepreciated capital cost (UCC)"
+meaning = "A CCA class's balance for tax: opening UCC + additions − dispositions − CCA claimed (FNACC, fraction non amortie du coût en capital, in French)"
+instead_of = "written-down value, WDV, tax book value"

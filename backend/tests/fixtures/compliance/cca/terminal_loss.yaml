@@ -1,0 +1,22 @@
+# I-03-T23 — terminal loss: the last asset of the class is disposed of with UCC left.
+name: terminal_loss
+tax_year: 2026
+fye: [12, 31]
+ni_before_cca: '3000.00'
+assets:
+- {class_no: '50', disposition_proceeds: '300.00', capital_cost: '2000.00', class_empty: true}
+# Worked: opening 1,200; disposition = lesser of 300 and 2,000 = 300; UCC 900 with no property
+# left → terminal loss 900.00 (deduction), no CCA, closing 0.00.
+pools:
+- {class_no: '50', opening_ucc: '1200.00', opening_source: entered, additions: '0.00',
+   dispositions: '300.00', adjustments: '0.00', max_cca: '0.00', claim: '0.00',
+   closing_ucc: '0.00', recapture: '0.00', terminal_loss: '900.00'}
+expected:
+  claim_total: '0.00'
+  ni_after_cca: '3000.00'   # the terminal loss is deducted by G-08 (Schedule 1)
+  carry_forward: '0.00'
+  loss_effect: none
+  posts: false
+  recapture_total: '0.00'
+  terminal_loss_total: '900.00'
+  next_year_opening: {}

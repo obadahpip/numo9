@@ -1,0 +1,21 @@
+# I-03-T23 — Accelerated Investment Incentive: Class 50 property available for use in 2023.
+name: aii
+tax_year: 2023
+fye: [12, 31]
+ni_before_cca: '10000.00'
+assets:
+- {class_no: '50', addition: '4000.00', in_service: '2023-05-01', aii: true}
+# Worked (AII, available for use 2019–2023): instead of the half-year rule, 1.5 × net additions
+# → adjustment +½ × 4,000 = +2,000; base 6,000 × 55 % = 3,300.00 max; full claim; closing
+# 4,000 − 3,300 = 700.00. (From 2024 to 2027 the factor is 1.0 — I-03-T08 holds it as data.)
+pools:
+- {class_no: '50', opening_ucc: '0.00', additions: '4000.00', dispositions: '0.00',
+   adjustments: '2000.00', max_cca: '3300.00', claim: '3300.00', closing_ucc: '700.00',
+   recapture: '0.00', terminal_loss: '0.00'}
+expected:
+  claim_total: '3300.00'
+  ni_after_cca: '6700.00'
+  carry_forward: '0.00'
+  loss_effect: none
+  optimal: {'50': '3300.00'}
+  next_year_opening: {'50': '700.00'}

@@ -164,6 +164,12 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.tax.returns.write": _("Prepare GST/HST and QST returns"),
     "catalogue.feature.tax.returns.approve": _("Review and mark returns as filed"),
     "catalogue.feature.tax.reports.read": _("Run tax reports"),
+    "catalogue.feature.tax.cca.read": _(
+        "See the CCA schedule (Schedule 8) and its effect on net income for tax"
+    ),
+    "catalogue.feature.tax.cca.write": _(
+        "Choose CCA claims, post them to the tax book and reopen them"
+    ),
     "catalogue.feature.practice.directory.read": _("See the practice's organisation directory"),
     "catalogue.feature.practice.groups.read": _("See groups and tags of organisations"),
     "catalogue.feature.practice.groups.write": _(

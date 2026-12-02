@@ -18,6 +18,8 @@ frontend and backend catalogues and the design system's stories and sample data.
 | QST | Québec sales tax (TVQ in French), filed with Revenu Québec on its own frequency | PST (for Québec), provincial sales tax (for Québec) |
 | input tax refund (ITR) | The QST recovered on purchases (RTI in French); ITC is the GST/HST counterpart | QST ITC, QST input tax credit |
 | Revenu Québec | The Quebec tax authority (QST return FPZ-500; also the GST/HST of most Quebec registrants) | Quebec Revenue, Revenue Québec |
+| capital cost allowance (CCA) | The tax deduction for depreciable property, claimed by CCA class on Schedule 8 (DPA, déduction pour amortissement, in French); book amortization is its accounting counterpart | capital allowance, tax depreciation |
+| undepreciated capital cost (UCC) | A CCA class's balance for tax: opening UCC + additions − dispositions − CCA claimed (FNACC, fraction non amortie du coût en capital, in French) | written-down value, WDV, tax book value |
 
 | Banned | Use | Gap |
 |---|---|---|
@@ -37,3 +39,5 @@ frontend and backend catalogues and the design system's stories and sample data.
 | check (payment method) | cheque (pay by cheque, cheque payable to) | gap-26 |
 | QST ITC | QST input tax refund (ITR) | gap-31 |
 | Quebec Revenue | Revenu Québec | gap-31 |
+| capital allowance | capital cost allowance (CCA) | gap-31 |
+| written-down value | undepreciated capital cost (UCC) | gap-31 |

@@ -12,6 +12,10 @@
   ``Risk.CRITICAL`` so the system roles give it to Owner, Admin and Practice admin only (the plan:
   Practice Admin / Org Admin). A **practice** template also needs ``practice.settings.manage`` in
   the acting practice. Reading templates needs ``assets.view``.
+
+- ``tax.cca.view`` (I-03-T19) — see the CCA schedule, its impact and the Schedule 8 export;
+- ``tax.cca.claim`` — save claims, post the claim to the tax book and reopen it (posts and
+  reverses tax-adjustment journals: an accountant's action).
 """
 
 from __future__ import annotations
@@ -64,5 +68,26 @@ ASSETS_TEMPLATES = register(
         # Critical: changes the methods every new asset starts with and, applied, existing
         # assets' — the system roles give it to owners, admins and practice admins only.
         Risk.CRITICAL,
+    )
+)
+
+CCA_VIEW = register(
+    Permission(
+        "tax.cca.view",
+        _("See the CCA schedule, its effect on net income for tax and the Schedule 8 export"),
+        "tax",
+        Risk.LOW,
+    )
+)
+
+CCA_CLAIM = register(
+    Permission(
+        "tax.cca.claim",
+        _(
+            "Choose CCA claims, post them to the tax book and reopen them (posts tax-adjustment "
+            "journals)"
+        ),
+        "tax",
+        Risk.HIGH,
     )
 )

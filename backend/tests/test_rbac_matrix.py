@@ -222,6 +222,8 @@ def path_for(declaration: Declaration, world: World) -> str:
         "currency": "XAU",
         # People's time rates (J-02-T07): a person who isn't a member — allowed members get its 404.
         "user_public_id": "00000000-0000-4000-8000-000000000000",
+        # The CCA schedule (I-03-T19): a tax year with nothing in it — allowed members get its 404.
+        "tax_year": "2099",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:

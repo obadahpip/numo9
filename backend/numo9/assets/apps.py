@@ -4,8 +4,16 @@ from django.apps import AppConfig
 from django.db.models.signals import post_migrate
 from django.utils.translation import gettext_lazy as _
 
-#: The record types of the register's audit history (I-01-T15; depreciation runs, I-02-T08).
-ASSET_AUDIT_TYPES = ("assets.FixedAsset", "assets.AssetType", "assets.DepreciationRun")
+#: The record types of the register's audit history (I-01-T15; depreciation runs, I-02-T08; the
+#: CCA claim, I-03-T19).
+ASSET_AUDIT_TYPES = (
+    "assets.FixedAsset",
+    "assets.AssetType",
+    "assets.DepreciationRun",
+    "assets.CCAPool",
+    "assets.CCAClaimSet",
+    "assets.LossCarryForward",
+)
 
 
 class AssetsConfig(AppConfig):
@@ -57,7 +65,10 @@ class AssetsConfig(AppConfig):
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
-        from . import continuity_report  # noqa: F401 — registers the K-01 report (I-02-T13)
+        from . import (
+            cca_report,  # noqa: F401 — the Schedule 8 export (I-03-T22)
+            continuity_report,  # noqa: F401 — registers the K-01 report (I-02-T13)
+        )
         from .continuity import run_accumulated
         from .reconciliation import register_accumulated_source
 
@@ -68,6 +79,7 @@ class AssetsConfig(AppConfig):
         SWEEP_FACTORIES["assets.AssetType"] = _sweep_asset_type
         SWEEP_FACTORIES["assets.FixedAsset"] = _sweep_fixed_asset
         SWEEP_FACTORIES["assets.DepreciationRun"] = _sweep_depreciation_run  # I-02-T11
+        SWEEP_FACTORIES["assets.CCAClaimSet"] = _sweep_cca_claim_set  # I-03-T19
 
 
 def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
@@ -151,5 +163,29 @@ def _sweep_depreciation_run(organisation: Any) -> Any:
 
     with org_context(organisation):
         row = DepreciationRun(organisation=organisation, period_end=dt.date(2026, 6, 30))
+        row.save()
+        return row
+
+
+def _sweep_cca_claim_set(organisation: Any) -> Any:
+    """A draft claim set whose tax year differs between the sweep's two organisations (the URL
+    names the year, not the row), so Org 1's year is unknown to Org 2."""
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .cca_models import CCAClaimSet
+
+    year = 2000 + organisation.pk % 900
+    with org_context(organisation):
+        existing = CCAClaimSet.objects.filter(tax_year=year).first()
+        if existing is not None:  # one per year: the sweep asks once per endpoint
+            return existing
+        row = CCAClaimSet(
+            organisation=organisation,
+            tax_year=year,
+            year_start=dt.date(year, 1, 1),
+            year_end=dt.date(year, 12, 31),
+        )
         row.save()
         return row
