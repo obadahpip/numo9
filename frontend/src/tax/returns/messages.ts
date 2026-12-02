@@ -200,6 +200,7 @@ export const retm = defineMessages({
   },
   exportPdf: { id: "tax.returns.exportPdf", defaultMessage: "PDF", description: "Download" },
   exportCsv: { id: "tax.returns.exportCsv", defaultMessage: "CSV", description: "Download" },
+  exportXlsx: { id: "tax.returns.exportXlsx", defaultMessage: "XLSX", description: "Download" },
   backToList: {
     id: "tax.returns.backToList",
     defaultMessage: "All returns",

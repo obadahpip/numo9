@@ -211,6 +211,7 @@ export const returnsApi = {
     apiRequest(`${base(org)}/combined?year=${year}`),
   pdfUrl: (org: string, id: string) => `${one(org, id)}/pdf`,
   csvUrl: (org: string, id: string) => `${one(org, id)}/csv`,
+  xlsxUrl: (org: string, id: string) => `${one(org, id)}/xlsx`,
 };
 
 /** The step a return is at on the stepper: prepare → review → file. */

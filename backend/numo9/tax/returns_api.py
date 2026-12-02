@@ -12,7 +12,7 @@
 - ``POST …/review``, ``…/send-back`` ``{reason}``, ``…/file`` ``{confirmation_no, filed_on?}``,
   ``…/amend`` ``{reason}`` — the workflow (G-03-T06 – T09; the reviewer isn't the preparer);
 - ``GET …/drill?line=101`` — the documents behind a line (G-03-T05);
-- ``GET …/pdf`` and ``…/csv`` — the worksheet (G-03-T13);
+- ``GET …/pdf``, ``…/csv`` and ``…/xlsx`` — the worksheet (G-03-T13; XLSX G-04-T10);
 - ``GET …/checklist`` — the "Ready to file" checklist (G-04-T06); ``GET …/tie-out`` — the
   tie-out to the control accounts (G-04-T04).
 
@@ -528,6 +528,8 @@ class TaxReturnFileExportView(ReturnView):
         locale = (getattr(request, "LANGUAGE_CODE", None) or "en-ca").lower()
         if self.fmt == "pdf":
             body, content_type = return_export.render_pdf(tax_return, locale), "application/pdf"
+        elif self.fmt == "xlsx":
+            body, content_type = return_export.render_xlsx(tax_return, locale), return_export.XLSX
         else:
             body, content_type = return_export.render_csv(tax_return, locale), "text/csv"
         response = HttpResponse(body, content_type=content_type)
@@ -552,5 +554,15 @@ class TaxReturnCsvView(TaxReturnFileExportView):
     @requires_permission(RETURNS_VIEW.key)
     @requires_feature(READ)
     @extend_schema(operation_id="tax_return_csv", responses={200: bytes})
+    def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse:
+        return super().get(request, org, public_id)
+
+
+class TaxReturnXlsxView(TaxReturnFileExportView):
+    fmt = "xlsx"
+
+    @requires_permission(RETURNS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="tax_return_xlsx", responses={200: bytes})
     def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse:
         return super().get(request, org, public_id)

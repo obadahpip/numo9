@@ -7589,6 +7589,7 @@
       "entryLabel": "Montant de la ligne {line}",
       "exportCsv": "CSV",
       "exportPdf": "PDF",
+      "exportXlsx": "XLSX",
       "fileIntro": "Produisez la déclaration auprès de l’ARC, puis inscrivez ici le numéro de confirmation. La période est alors verrouillée pour la taxe : les changements qui touchent sa taxe de vente vont à la prochaine période ouverte comme redressements tardifs.",
       "fileIntroQst": "Produisez la déclaration auprès de Revenu Québec, puis inscrivez ici le numéro de confirmation. La période de TVQ est alors verrouillée : les modifications qui touchent sa TVQ vont à la prochaine période de TVQ ouverte comme redressements tardifs.",
       "fileTitle": "Marquer la déclaration comme produite",

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 02:27-0500\n"
+"POT-Creation-Date: 2026-12-02 02:57-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16714,10 +16714,8 @@ msgstr ""
 msgid "GST/HST number"
 msgstr "Périodicité TPS/TVH"
 
-#, fuzzy
-#| msgid "Number"
 msgid "QST number"
-msgstr "Numéro"
+msgstr "Numéro d’inscription à la TVQ"
 
 #, fuzzy
 #| msgid "lock dates"
@@ -17669,6 +17667,24 @@ msgstr "Lignes modifiées dans les livres depuis le calcul de la déclaration"
 msgid "Earlier periods of this registration not filed"
 msgstr "Périodes antérieures de cette inscription non produites"
 
+msgid "QST return"
+msgstr "Déclaration de TVQ"
+
+msgid "GST/HST return"
+msgstr "Déclaration de TPS/TVH"
+
+msgid "Business number"
+msgstr "Numéro d’entreprise"
+
+msgid "Reporting period"
+msgstr "Période de déclaration"
+
+msgid "Method"
+msgstr "Méthode"
+
+msgid "Confirmation number"
+msgstr "Numéro de confirmation"
+
 #, python-format
 msgid "No return form is in force for %(period)s."
 msgstr "Aucun formulaire de déclaration n’est en vigueur pour %(period)s."
@@ -17832,8 +17848,13 @@ msgstr ""
 msgid "Registered again from must be after the last day registered (%(day)s)."
 msgstr ""
 
-msgid "GST/HST return"
-msgstr "Déclaration de TPS/TVH"
+#, python-format
+msgid "QST number: %(number)s"
+msgstr "Numéro d’inscription à la TVQ : %(number)s"
+
+#, python-format
+msgid "Revenu Québec form %(form)s"
+msgstr "Formulaire de Revenu Québec %(form)s"
 
 #, python-format
 msgid "Business number: %(number)s"

@@ -63,6 +63,16 @@ it("lays out the QST lines from the answer, with their totals and typed lines", 
   expect(screen.getByTestId("return-form")).toHaveTextContent(
     "Form FPZ-500 (FPZ-500-V) · edition not confirmed yet",
   );
+  for (const [name, tail] of [
+    ["PDF", "pdf"],
+    ["CSV", "csv"],
+    ["XLSX", "xlsx"],
+  ]) {
+    expect(screen.getByRole("link", { name })).toHaveAttribute(
+      "href",
+      `/api/v1/o/acme/tax/returns/${QST_RETURN_ID}/${tail}`,
+    );
+  }
   expect(screen.getByRole("link", { name: "All returns" })).toHaveAttribute(
     "href",
     "/o/acme/tax/returns/qst",

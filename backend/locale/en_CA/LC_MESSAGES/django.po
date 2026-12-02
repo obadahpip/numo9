@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 02:27-0500\n"
+"POT-Creation-Date: 2026-12-02 02:57-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15856,6 +15856,24 @@ msgstr ""
 msgid "Earlier periods of this registration not filed"
 msgstr ""
 
+msgid "QST return"
+msgstr ""
+
+msgid "GST/HST return"
+msgstr ""
+
+msgid "Business number"
+msgstr ""
+
+msgid "Reporting period"
+msgstr ""
+
+msgid "Method"
+msgstr ""
+
+msgid "Confirmation number"
+msgstr ""
+
 #, python-format
 msgid "No return form is in force for %(period)s."
 msgstr ""
@@ -16016,7 +16034,12 @@ msgstr ""
 msgid "Registered again from must be after the last day registered (%(day)s)."
 msgstr ""
 
-msgid "GST/HST return"
+#, python-format
+msgid "QST number: %(number)s"
+msgstr ""
+
+#, python-format
+msgid "Revenu Québec form %(form)s"
 msgstr ""
 
 #, python-format

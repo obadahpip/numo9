@@ -2,8 +2,9 @@
 {% load i18n %}
 {% comment %}
   G-03-T13 — GST/HST return worksheet (PDF): the lines of the GST34 as on the screen.
+  G-04-T10 — the QST return (FPZ-500, QST part) on the same template.
 {% endcomment %}
-{% block title %}{% translate "GST/HST return" %}{% endblock %}
+{% block title %}{% if kind == "qst" %}{% translate "QST return" %}{% else %}{% translate "GST/HST return" %}{% endif %}{% endblock %}
 {% block style %}
   .return th { text-align: start; font-size: 8pt; padding: 0 6pt 3pt 0; }
   .return th.amount { text-align: right; }
@@ -13,9 +14,10 @@
   .return tr.total td { font-weight: 700; border-block-start: 1pt solid #111111; }
 {% endblock %}
 {% block content %}
-  <h1>{% translate "GST/HST return" %}</h1>
+  <h1>{% if kind == "qst" %}{% translate "QST return" %}{% else %}{% translate "GST/HST return" %}{% endif %}</h1>
   <p class="muted">
-    {% blocktranslate with number=number %}Business number: {{ number }}{% endblocktranslate %}<br>
+    {% if kind == "qst" %}{% blocktranslate with number=number %}QST number: {{ number }}{% endblocktranslate %}<br>
+    {% blocktranslate with form=form %}Revenu Québec form {{ form }}{% endblocktranslate %}<br>{% else %}{% blocktranslate with number=number %}Business number: {{ number }}{% endblocktranslate %}<br>{% endif %}
     {% blocktranslate with start=start end=end %}Reporting period: {{ start }} to {{ end }}{% endblocktranslate %}<br>
     {% blocktranslate with due=due %}Due: {{ due }}{% endblocktranslate %}<br>
     {% blocktranslate with method=method status=status version=version %}{{ method }} · {{ status }} · version {{ version }}{% endblocktranslate %}

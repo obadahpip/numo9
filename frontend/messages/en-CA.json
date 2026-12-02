@@ -7589,6 +7589,7 @@
       "entryLabel": "Amount for line {line}",
       "exportCsv": "CSV",
       "exportPdf": "PDF",
+      "exportXlsx": "XLSX",
       "fileIntro": "File the return with the CRA, then record the confirmation number here. The period is then locked for tax: changes that touch its sales tax go to the next open period as late adjustments.",
       "fileIntroQst": "File the return with Revenu Québec, then record the confirmation number here. The QST period is then locked: changes that touch its QST go to the next open QST period as late adjustments.",
       "fileTitle": "Mark the return as filed",

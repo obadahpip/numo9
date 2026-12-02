@@ -94,6 +94,7 @@ urlpatterns = [
     path(f"{RET}/drill", returns_api.TaxReturnDrillView.as_view(), name="tax-return-drill"),
     path(f"{RET}/pdf", returns_api.TaxReturnPdfView.as_view(), name="tax-return-pdf"),
     path(f"{RET}/csv", returns_api.TaxReturnCsvView.as_view(), name="tax-return-csv"),
+    path(f"{RET}/xlsx", returns_api.TaxReturnXlsxView.as_view(), name="tax-return-xlsx"),
     path(
         f"{RET}/checklist",
         returns_api.TaxReturnChecklistView.as_view(),

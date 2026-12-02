@@ -154,6 +154,9 @@ export function ReturnWorksheet({ org, id }: ReturnWorksheetProps) {
           <a className="text-sm" href={returnsApi.csvUrl(org, id)} download>
             {fm(retm.exportCsv)}
           </a>
+          <a className="text-sm" href={returnsApi.xlsxUrl(org, id)} download>
+            {fm(retm.exportXlsx)}
+          </a>
         </div>
       </div>
 
