@@ -24,6 +24,21 @@ type's expense and accumulated-amortization accounts — the journal's lines (I-
 
 The period is checked first (``check_period``): a month end, not after the current month, after
 the latest posted run (equal → "already run", naming its journal).
+
+**Post** (I-02-T06) — ``post_run(organisation, period_end, user=…)`` turns the preview into **one
+balanced journal** through the ledger's posting service (C-02 ``post_journal``: the only code that
+writes journal lines — import-linter contract): dated the period end, journal type
+``depreciation`` (``JournalCategory.DEPRECIATION``, posted by its own process, caller
+``depreciation``), every line in the **accounting book**, per asset type one debit to its
+amortization expense account and one credit to its accumulated amortization account for the type's
+total (descriptions name the type), source ``assets.depreciation_run`` + the run's public id. The
+run (status Posted, its lines, journal, total, who and when) and the journal commit together or not
+at all, in **one transaction** holding a PostgreSQL **advisory lock** per organisation
+(``pg_advisory_xact_lock(7302, organisation)``): two people — or a person and the monthly auto-run
+— posting at once are serialised, and the second finds the period posted ("already posted", a
+conflict) instead of posting twice; the database's one-posted-run-per-period constraint backs it
+up. The scheduler asks for the existing run instead (``if_posted="return"``, I-02-T09). An event
+``assets.depreciation_run.posted`` records the period, journal and total.
 """
 
 from __future__ import annotations
@@ -44,7 +59,7 @@ from numo9.tenancy.context import org_context
 from .book import ZERO, BookSettings, IncompleteSettings, Period, year_of
 from .book import schedule as book_schedule
 from .models import AssetStatus, FixedAsset
-from .run_models import DepreciationLine, DepreciationRun, RunStatus
+from .run_models import DepreciationLine, DepreciationRun, RunSource, RunStatus
 
 #: Refusals answered with HTTP 409 by the API (the state of the books, not the input).
 CONFLICT_CODES = frozenset(
@@ -410,9 +425,185 @@ def preview(
     )
 
 
+# ---- post (I-02-T06) -----------------------------------------------------------------------------
+
+#: ``pg_advisory_xact_lock(namespace, organisation)``: one run of an organisation at a time.
+LOCK_NAMESPACE = 7302  # "I-02"
+SOURCE_TYPE = "assets.depreciation_run"
+#: The process the ledger lets post journals of type ``depreciation`` (C-03 ``SYSTEM_CALLERS``).
+CALLER = "depreciation"
+
+
+@dataclass(frozen=True)
+class PostResult:
+    """What ``post_run`` did: the posted run and whether this call posted it."""
+
+    run: DepreciationRun
+    created: bool
+
+    @property
+    def journal(self) -> Any:
+        return self.run.journal
+
+
+def serialise_runs(organisation: Any) -> None:
+    """Hold the organisation's run lock until the transaction ends (module docstring)."""
+    from django.db import connection
+
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", [LOCK_NAMESPACE, organisation.pk])
+
+
+def person_of(user: Any) -> Any:
+    return user if getattr(user, "is_authenticated", False) else None
+
+
+def journal_spec(run: DepreciationRun, result: RunPreview) -> Any:
+    """The run's journal (module docstring): per asset type Dr expense / Cr accumulated."""
+    from numo9.ledger.models import Book, JournalCategory, JournalType
+    from numo9.ledger.validation import JournalSpec, LineSpec
+
+    lines: list[Any] = []
+    for total in result.by_type:
+        if total.amount <= 0:
+            continue
+        description = _("Amortization — %(type)s (%(count)s assets)") % {
+            "type": total.name,
+            "count": total.assets,
+        }
+        lines.append(
+            LineSpec(
+                account=total.expense_account,
+                debit=total.amount,
+                book=Book.ACCOUNTING,
+                description=description,
+            )
+        )
+        lines.append(
+            LineSpec(
+                account=total.accum_account,
+                credit=total.amount,
+                book=Book.ACCOUNTING,
+                description=description,
+            )
+        )
+    return JournalSpec(
+        date=result.period_end,
+        type=JournalType.ADJUSTMENT,
+        journal_type=JournalCategory.DEPRECIATION,
+        narration=_("Depreciation to %(date)s") % {"date": human_date(result.period_end)},
+        source_type=SOURCE_TYPE,
+        source_id=str(run.public_id),
+        lines=tuple(lines),
+    )
+
+
+def run_key(organisation: Any, period_end: dt.date) -> str:
+    """The idempotency key of the organisation's run to ``period_end``."""
+    return f"depreciation:{organisation.public_id}:{period_end.isoformat()}"
+
+
+def post_run(
+    organisation: Any,
+    period_end: dt.date,
+    *,
+    user: Any = None,
+    source: str = RunSource.MANUAL,
+    today: dt.date | None = None,
+    if_posted: str = "refuse",
+) -> PostResult:
+    """Post the run to ``period_end`` once (module docstring). ``if_posted="return"`` returns the
+    run already posted for the period instead of refusing (the scheduler)."""
+    from django.db import transaction
+    from django.utils import timezone
+
+    from numo9.audit import service as audit
+    from numo9.ledger.renumber import acting_as
+    from numo9.ledger.services import post_journal
+
+    person = person_of(user)
+    with org_context(organisation), transaction.atomic(), acting_as(person):
+        serialise_runs(organisation)
+        if if_posted == "return":
+            existing = (
+                DepreciationRun.objects.filter(status=RunStatus.POSTED, period_end=period_end)
+                .select_related("journal")
+                .first()
+            )
+            if existing is not None:
+                return PostResult(existing, False)
+        check_period(organisation, period_end, today)
+        result = preview(organisation, period_end, check=False)
+        if result.total <= 0:
+            raise refuse(
+                _("There is nothing to depreciate to %(date)s: no registered asset has a charge."),
+                "assets.depreciation.nothing_to_post",
+                date=human_date(period_end),
+            )
+        run = DepreciationRun(
+            organisation=organisation,
+            period_end=period_end,
+            period_start=result.period_start,
+            status=RunStatus.PREVIEW,
+            source=source,
+            idempotency_key=run_key(organisation, period_end),
+            created_by=person,
+        )
+        run.save()
+        DepreciationLine.objects.bulk_create(
+            [
+                DepreciationLine(
+                    organisation=organisation,
+                    run=run,
+                    asset_id=line.asset_id,
+                    asset_type_id=line.asset_type_id,
+                    method=line.method,
+                    period_start=line.period_start,
+                    period_end=line.period_end,
+                    months=line.months,
+                    opening_accumulated=line.opening_accumulated,
+                    amount=line.amount,
+                    closing_accumulated=line.closing_accumulated,
+                    closing_nbv=line.closing_nbv,
+                    year_opening_accumulated=line.year_opening_accumulated,
+                )
+                for line in result.lines
+            ],
+            batch_size=1000,
+        )
+        entry = post_journal(
+            journal_spec(run, result),
+            organisation=organisation,
+            user=person,
+            caller=CALLER,
+        )
+        run.status = RunStatus.POSTED
+        run.journal = entry
+        run.total = result.total
+        run.asset_count = len(result.lines)
+        run.posted_at = timezone.now()
+        run.posted_by = person
+        run.save()
+        audit.record(
+            "assets.depreciation_run.posted",
+            obj=run,
+            meta={
+                "period_end": period_end.isoformat(),
+                "journal": journal_label(entry),
+                "total": f"{result.total:.2f}",
+                "assets": len(result.lines),
+                "catch_up_assets": result.catch_up_count,
+                "source": source,
+            },
+            actor=person,
+        )
+        return PostResult(run, True)
+
+
 __all__ = [
     "CONFLICT_CODES",
     "DepreciationRefused",
+    "PostResult",
     "PreviewLine",
     "RunPreview",
     "TypeTotal",
@@ -420,5 +611,7 @@ __all__ = [
     "last_month_end",
     "latest_posted",
     "month_end",
+    "post_run",
     "preview",
+    "run_key",
 ]
