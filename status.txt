@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1339   Remaining: 1448   Progress: 48.04%
+TOTAL ATOMIC TASKS: 2787   Completed: 1343   Remaining: 1444   Progress: 48.19%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1722,10 +1722,10 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-08-T05 — AssemblyBuild document + build service (issues, receipt, optional labour/overhead line, single transaction)
 ✅ H-08-T06 — Unbuild service (reverse)
 ✅ H-08-T07 — APIs: BOMs, builds, roll-up, max-buildable
-❌ H-08-T08 — BOM tab UI with component grid and roll-up
-❌ H-08-T09 — Build dialog UI with availability, batch/serial pickers for tracked components
-❌ H-08-T10 — Property test: build/unbuild sequences keep GL inventory = valuation
-❌ H-08-T11 — Acceptance tests, i18n keys, docs
+✅ H-08-T08 — BOM tab UI with component grid and roll-up
+✅ H-08-T09 — Build dialog UI with availability, batch/serial pickers for tracked components
+✅ H-08-T10 — Property test: build/unbuild sequences keep GL inventory = valuation
+✅ H-08-T11 — Acceptance tests, i18n keys, docs
 
 [I-03]
 ❌ I-03-T01 — Wireframes: CCA schedule grid, impact panel, loss toggle, posting confirmation

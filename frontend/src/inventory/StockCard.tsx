@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import { useFormatMessage } from "@/i18n";
 
 import { stockApi, type LocationRow, type MovementType, type StockCard as Card } from "./api";
+import { am } from "./assemblyMessages";
 import { cm } from "./costingMessages";
 import { sm } from "./stockMessages";
 import { tm } from "./trackingMessages";
@@ -223,7 +224,8 @@ export function StockCard({
   );
 }
 
-/** Details | Stock tabs of a tracked item (H-03-T12). */
+/** Details | Stock | Batches/Serials | Bill of materials tabs of a tracked item (H-03-T12,
+ * H-06-T12, H-08-T08). */
 export function ItemTabs({
   org,
   item,
@@ -232,7 +234,7 @@ export function ItemTabs({
 }: Readonly<{
   org: string;
   item: string;
-  current: "details" | "stock" | "tracking";
+  current: "details" | "stock" | "tracking" | "bom";
   /** H-06-T12: the Batches/Serials tab of a batch- or serial-tracked item. */
   tracking?: boolean;
 }>) {
@@ -264,6 +266,13 @@ export function ItemTabs({
           {fm(tm.tab)}
         </Link>
       ) : null}
+      <Link
+        href={`/o/${org}/inventory/items/${item}/bom`}
+        className={tab(current === "bom")}
+        aria-current={current === "bom" ? "page" : undefined}
+      >
+        {fm(am.tab)}
+      </Link>
     </nav>
   );
 }
