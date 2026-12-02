@@ -18,7 +18,8 @@ tax book, ADR-0008 §1), dated the tax year end, source ``assets.cca_claim`` + t
 - every line is in the tax book (``book = tax``): **the accounting book is never touched**.
 
 The journal, the claim set (Posted, journal, who, when, claim / amortization reversed / NI before
-and after — what G-07 / G-08 read) and the audit event ``assets.cca_claim.posted`` commit in
+and after — what G-07 / G-08 read), the year's **loss carry-forward** (``LossCarryForward``: the
+loss NI after CCA creates, I-03-T15) and the audit event ``assets.cca_claim.posted`` commit in
 **one transaction** holding a PostgreSQL advisory lock per organisation (two posts of the same
 year are serialised; the second finds it posted: ``tax.cca.already_posted``). The claim set is
 created as a draft when the year has none (``ensure_claim_set``).
@@ -316,6 +317,7 @@ def post_claims(organisation: Any, tax_year: int, *, user: Any = None) -> CCACla
         claims.ni_before_cca = effect.ni_before_cca
         claims.ni_after_cca = effect.ni_after_cca
         claims.save()
+        carried = record_carry_forward(claims, effect.carry_forward)
         audit.record(
             "assets.cca_claim.posted",
             obj=claims,
@@ -326,10 +328,31 @@ def post_claims(organisation: Any, tax_year: int, *, user: Any = None) -> CCACla
                 "amortization_reversed": f"{reversed_total:.2f}",
                 "ni_before_cca": f"{effect.ni_before_cca:.2f}",
                 "ni_after_cca": f"{effect.ni_after_cca:.2f}",
+                "carry_forward": f"{carried:.2f}",
             },
             actor=person,
         )
         return claims
+
+
+def record_carry_forward(claims: CCAClaimSet, amount: Decimal) -> Decimal:
+    """Write the year's non-capital loss carried forward from the posted claim (I-03-T15): the
+    row of the loss year holds ``amount`` created (none when the year has no loss). Runs inside
+    the posting's transaction."""
+    from .cca_models import LossCarryForward
+
+    row: LossCarryForward | None = LossCarryForward.objects.filter(tax_year=claims.tax_year).first()
+    if amount <= 0:
+        if row is not None:
+            row.delete()
+        return ZERO
+    if row is None:
+        row = LossCarryForward(organisation=claims.organisation, tax_year=claims.tax_year)
+    row.claim_set = claims
+    row.amount_created = amount
+    row.applied = min(Decimal(row.applied), amount)
+    row.save()
+    return amount
 
 
 def journal_label(entry: Any) -> str:
@@ -346,4 +369,5 @@ __all__ = [
     "ensure_claim_set",
     "lock_refusal",
     "post_claims",
+    "record_carry_forward",
 ]

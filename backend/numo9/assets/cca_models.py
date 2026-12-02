@@ -317,4 +317,71 @@ class CCAClaimSet(AuditedModel, OrgOwnedModel):
         return self.status != ClaimStatus.POSTED
 
 
-__all__ = ["TRANSITIONS", "CCAClaimSet", "CCAPool", "ClaimStatus", "OpeningSource"]
+class LossCarryForward(AuditedModel, OrgOwnedModel):
+    """A non-capital loss carried forward from a tax year (I-03-T15).
+
+    One live row per organisation and loss year (``assets_losscf_one_per_year``):
+    ``amount_created`` — the year's non-capital loss (net income for tax after CCA below zero,
+    the impact's ``carry_forward``); ``applied`` — what later years have used (G-08 applies losses
+    oldest first, G-08-T06); ``remaining`` = created − applied (a database rule). ``claim_set`` is
+    the posted CCA claim that recorded it: posting writes the row (``record_carry_forward``),
+    reopening removes it (I-03-T17).
+    """
+
+    tax_year = models.PositiveSmallIntegerField(_("loss year"))
+    claim_set = models.ForeignKey(
+        CCAClaimSet,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="carry_forwards",
+        verbose_name=_("CCA claim"),
+    )
+    amount_created = money_field(_("loss created"))
+    applied = money_field(_("applied"))
+    remaining = money_field(_("remaining"))
+
+    class Meta:
+        ordering = ("tax_year",)
+        verbose_name = _("loss carry-forward")
+        verbose_name_plural = _("loss carry-forwards")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "tax_year"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="assets_losscf_one_per_year",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    amount_created__gte=0,
+                    applied__gte=0,
+                    applied__lte=models.F("amount_created"),
+                    remaining=models.F("amount_created") - models.F("applied"),
+                ),
+                name="assets_losscf_amounts",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(tax_year__gte=1900, tax_year__lte=2999),
+                name="assets_losscf_tax_year_range",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.audit_label()
+
+    def audit_label(self) -> str:
+        return str(_("Non-capital loss of the tax year %(year)s") % {"year": self.tax_year})
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.remaining = Decimal(self.amount_created) - Decimal(self.applied)
+        super().save(*args, **kwargs)
+
+
+__all__ = [
+    "TRANSITIONS",
+    "CCAClaimSet",
+    "CCAPool",
+    "ClaimStatus",
+    "LossCarryForward",
+    "OpeningSource",
+]
