@@ -10,7 +10,7 @@
   ``{item, qty, batch?, serial?}`` (found, not in the snapshot) · ``/submit``
   ``{zero_uncounted}`` · ``/reopen`` · ``/approve`` · ``/cancel`` — ``POST`` (H-07-T10); each
   answers the stock take;
-- ``stock-takes/<id>/sheet`` — ``GET`` the printable count sheet (PDF, H-07-T16).
+- ``stock-takes/<id>/sheet`` — ``GET`` the printable count sheet (PDF, Letter, H-07-T16).
 
 Features ``inventory.items.read`` / ``.write``; permissions ``inventory.stock.view`` (read),
 ``inventory.stock.manage`` (create, start, count, submit, reopen, cancel) and
@@ -24,6 +24,8 @@ from __future__ import annotations
 from typing import Any
 
 from django.db.models import Count
+from django.http import HttpResponse
+from django.utils import translation
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -435,3 +437,24 @@ class StockTakeCancelView(_StepView):
 
     def step(self, take: StockTake, request: Request) -> Any:
         return service.cancel(take, request.user)
+
+
+class StockTakeSheetView(APIView):
+    queryset = StockTake._base_manager.none()
+
+    @requires_permission(STOCK_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="inventory_stock_take_sheet",
+        summary="Printable count sheet (PDF, Letter)",
+        responses={(200, "application/pdf"): bytes},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse:
+        from .stocktake_pdf import render_sheet, sheet_filename
+
+        take = _take(public_id)
+        language = (translation.get_language() or "en-ca").lower()
+        response = HttpResponse(render_sheet(take, language), content_type="application/pdf")
+        response["Content-Disposition"] = f'inline; filename="{sheet_filename(take)}"'
+        response["Cache-Control"] = "private, no-store"
+        return response

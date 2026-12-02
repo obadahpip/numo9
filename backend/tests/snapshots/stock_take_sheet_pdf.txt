@@ -1,0 +1,14 @@
+NUMO9
+Numbers build a brighter tomorrow
+Maple & Pine Supply Co.
+Stock take ST-0001
+Maple & Pine Supply Co.
+Location: MAIN · Main
+Counting · started <started>
+Blind count: system quantities are not printed.
+# ITEM BATCH / SERIAL UNIT COUNTED
+1 CH-100 · Oak dining chair ea
+2 PT-500 · Wood stain 500 mL Batch L-2311 ea
+3 SAW-9 · Mitre saw Serial SN-042 ea
+Counted by Date Checked by
+Prepared with Numo9 Page 1 of 1

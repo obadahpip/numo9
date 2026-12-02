@@ -194,6 +194,11 @@ urlpatterns += [
         f"{ORG}stock-takes", stocktake_api.StockTakeListView.as_view(), name="inventory-stock-takes"
     ),
     path(TAKE, stocktake_api.StockTakeDetailView.as_view(), name="inventory-stock-take"),
+    path(
+        f"{TAKE}/sheet",
+        stocktake_api.StockTakeSheetView.as_view(),
+        name="inventory-stock-take-sheet",
+    ),
     *(
         path(f"{TAKE}/{step}", view.as_view(), name=f"inventory-stock-take-{step}")
         for step, view in (

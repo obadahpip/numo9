@@ -174,6 +174,10 @@ test("counting: blind, find field adds one, steppers, save and submit", async ()
   renderWithIntl(<StockTakeScreen org={ORG} id={ID} />);
   expect(await screen.findByText("ST-0004 · Main Warehouse")).toBeInTheDocument();
   expect(screen.getByText("Blind count")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Print count sheet (PDF)" })).toHaveAttribute(
+    "href",
+    `/api/v1/o/${ORG}/inventory/stock-takes/${ID}/sheet`,
+  );
   expect(screen.queryByText(/^System /)).toBeNull();
   const find = screen.getByLabelText("Scan or type item, SKU, barcode, batch or serial");
   await user.type(find, "0628233456789{Enter}");

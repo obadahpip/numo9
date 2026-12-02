@@ -46,6 +46,17 @@ from .models import CostingMethod, Location, StockMovement
 FEATURE = "inventory.items.read"
 PERMISSION = "inventory.stock.view"
 CATEGORY = "inventory"
+
+
+class StockReport(ReportDefinition):
+    """A stock report: category inventory, gated by the Inventory product, not book-specific."""
+
+    category = CATEGORY
+    feature = FEATURE
+    permission = PERMISSION
+    book_specific = False
+
+
 ZERO = Decimal("0.00")
 QTY_ZERO = Decimal(0)
 GROUPS = ("item", "category", "location")
@@ -130,16 +141,13 @@ class Valuation:
 
 
 @register
-class InventoryValuationReport(ReportDefinition):
+class InventoryValuationReport(StockReport):
     id = "inventory_valuation"
     slug = "inventory-valuation"
     name = gettext_lazy("Inventory valuation")
     description = gettext_lazy(
         "Stock quantity and value as at a date by item, category or location, tied to the GL."
     )
-    category = CATEGORY
-    feature = FEATURE
-    permission = PERMISSION
     keywords = (gettext_lazy("stock valuation"), gettext_lazy("inventory value"))
     params = (
         ParamSpec("as_of", "date"),
@@ -276,7 +284,7 @@ def period(organisation: Any, params: dict[str, Any]) -> tuple[dt.date, dt.date]
 
 
 @register
-class StockMovementSummaryReport(ReportDefinition):
+class StockMovementSummaryReport(StockReport):
     """Per item (category, location): opening quantity, the period's receipts, issues,
     adjustments, transfers (in − out) and assemblies, the closing quantity and value — closing =
     opening + the period's columns (every movement counted once)."""
@@ -287,9 +295,6 @@ class StockMovementSummaryReport(ReportDefinition):
     description = gettext_lazy(
         "Opening, receipts, issues, adjustments, transfers and closing stock for a period."
     )
-    category = CATEGORY
-    feature = FEATURE
-    permission = PERMISSION
     keywords = (gettext_lazy("stock movements"), gettext_lazy("inventory roll-forward"))
     params = (
         *PERIOD_PARAMS,
@@ -366,7 +371,7 @@ class StockMovementSummaryReport(ReportDefinition):
 
 
 @register
-class StockMovementDetailReport(ReportDefinition):
+class StockMovementDetailReport(StockReport):
     """Every movement of the period, per item: date, type, location, source document and
     description in the label; quantity, unit cost and value. Each item has a section heading and
     a total row; the grand total is Σ movements."""
@@ -375,9 +380,6 @@ class StockMovementDetailReport(ReportDefinition):
     slug = "stock-movement-detail"
     name = gettext_lazy("Stock movement detail")
     description = gettext_lazy("Every stock movement of a period, by item, with its cost.")
-    category = CATEGORY
-    feature = FEATURE
-    permission = PERMISSION
     keywords = (gettext_lazy("stock card"), gettext_lazy("inventory transactions"))
     params = (*PERIOD_PARAMS, ParamSpec("location", "text"), ParamSpec("item", "text"))
 
@@ -515,7 +517,7 @@ def split_value(value: Decimal, quantities: Sequence[Decimal]) -> list[Decimal]:
 
 
 @register
-class StockAgingReport(ReportDefinition):
+class StockAgingReport(StockReport):
     """Stock on hand as at ``as_of`` by age: 0–30, 31–90, 91–180, 181–365 and over 365 days since
     it arrived. Under **FIFO** (organisation-wide pools, today) the open **cost layers** give the
     dates and values (``CostLayer``: receipt date, value remaining). Otherwise — moving average,
@@ -531,9 +533,6 @@ class StockAgingReport(ReportDefinition):
     description = gettext_lazy(
         "Stock on hand by age since it arrived: 0–30, 31–90, 91–180, 181–365 and over 365 days."
     )
-    category = CATEGORY
-    feature = FEATURE
-    permission = PERMISSION
     keywords = (gettext_lazy("slow-moving stock"), gettext_lazy("inventory age"))
     params = (
         ParamSpec("as_of", "date"),

@@ -301,6 +301,18 @@ export function StockTakeScreen({
         </h1>
         <StatusBadge status={take.status} />
         {take.blind ? <Badge tone="neutral">{fm(stm.blindOn)}</Badge> : null}
+        {take.status !== "draft" && take.status !== "cancelled" ? (
+          // H-07-T16: the printable count sheet (Letter PDF).
+          <a
+            href={stockTakeApi.sheetUrl(org, take.id)}
+            target="_blank"
+            rel="noreferrer"
+            className="ms-auto text-sm font-semibold underline underline-offset-2"
+            data-print-sheet=""
+          >
+            {fm(stm.printSheet)}
+          </a>
+        ) : null}
       </div>
       {take.started_at ? (
         <p className="text-xs text-fg-muted">
