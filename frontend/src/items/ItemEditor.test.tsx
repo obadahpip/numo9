@@ -145,3 +145,21 @@ it("maps values, input and refusals", () => {
     sku: "SKU ch-100 is already used by CH-100.",
   });
 });
+
+it("H-06: the tracking mode is sent for tracked stock only and its lock is a field error", () => {
+  const values = {
+    ...valuesOf(item()),
+    type: "tracked" as const,
+    tracking_mode: "serial" as const,
+  };
+  expect(inputOf(values)).toMatchObject({ tracking_mode: "serial" });
+  expect(inputOf({ ...values, type: "service" })).toMatchObject({ tracking_mode: "none" });
+  expect(
+    fieldErrors({
+      code: "inventory.item.tracking_locked",
+      detail: "CH-100 Oak dining chair has stock movements, so its tracking can't change.",
+    }),
+  ).toEqual({
+    tracking_mode: "CH-100 Oak dining chair has stock movements, so its tracking can't change.",
+  });
+});

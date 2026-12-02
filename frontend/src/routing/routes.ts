@@ -115,6 +115,11 @@ const labels = defineMessages({
     defaultMessage: "Stock movements",
     description: "Module name (H-04): the movement list",
   },
+  traceability: {
+    id: "routes.traceability",
+    defaultMessage: "Traceability",
+    description: "Route label (H-06): batch / serial traceability report",
+  },
   inventorySettings: {
     id: "routes.inventorySettings",
     defaultMessage: "Inventory settings",
@@ -518,6 +523,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "inventory.items.read",
     label: labels.stockMovements,
     aliases: ["movements", "stock-movements", "inventory/history"],
+  },
+  {
+    // H-06-T12: batch / serial traceability (Inventory product).
+    path: "inventory/trace",
+    feature: "inventory.items.read",
+    label: labels.traceability,
+    aliases: ["trace", "traceability", "recall", "lots", "batches", "serials"],
   },
   {
     // H-05-T13: inventory settings — the costing card (Inventory product).

@@ -17,6 +17,7 @@ import { useFormatMessage } from "@/i18n";
 import { stockApi, type LocationRow, type MovementType, type StockCard as Card } from "./api";
 import { cm } from "./costingMessages";
 import { sm } from "./stockMessages";
+import { tm } from "./trackingMessages";
 import { WhyThisCost } from "./WhyThisCost";
 
 const TYPES: readonly MovementType[] = [
@@ -227,7 +228,14 @@ export function ItemTabs({
   org,
   item,
   current,
-}: Readonly<{ org: string; item: string; current: "details" | "stock" }>) {
+  tracking = false,
+}: Readonly<{
+  org: string;
+  item: string;
+  current: "details" | "stock" | "tracking";
+  /** H-06-T12: the Batches/Serials tab of a batch- or serial-tracked item. */
+  tracking?: boolean;
+}>) {
   const fm = useFormatMessage();
   const tab = (on: boolean) =>
     `border-b-2 px-3 py-2 text-sm ${on ? "border-border-strong font-semibold text-fg" : "border-transparent text-fg-muted"}`;
@@ -247,6 +255,15 @@ export function ItemTabs({
       >
         {fm(sm.tabStock)}
       </Link>
+      {tracking ? (
+        <Link
+          href={`/o/${org}/inventory/items/${item}/tracking`}
+          className={tab(current === "tracking")}
+          aria-current={current === "tracking" ? "page" : undefined}
+        >
+          {fm(tm.tab)}
+        </Link>
+      ) : null}
     </nav>
   );
 }
