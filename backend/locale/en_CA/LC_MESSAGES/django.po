@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 21:57-0500\n"
+"POT-Creation-Date: 2026-12-01 22:00-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15604,6 +15604,60 @@ msgid "posted tax line"
 msgstr ""
 
 msgid "posted tax lines"
+msgstr ""
+
+msgid "From the books"
+msgstr ""
+
+msgid "Entered on the return"
+msgstr ""
+
+msgid "Calculated"
+msgstr ""
+
+msgid "form"
+msgstr ""
+
+msgid "registration type"
+msgstr ""
+
+msgid "edition"
+msgstr ""
+
+msgid "title (English)"
+msgstr ""
+
+msgid "title (French)"
+msgstr ""
+
+msgid "edition confirmed"
+msgstr ""
+
+msgid "return form edition"
+msgstr ""
+
+msgid "return form editions"
+msgstr ""
+
+msgid "calculator"
+msgstr ""
+
+msgid "formula"
+msgstr ""
+
+msgid "accepts an amount entered on the return"
+msgstr ""
+
+msgid "lists its documents"
+msgstr ""
+
+msgid "label (English)"
+msgstr ""
+
+msgid "label (French)"
+msgstr ""
+
+msgid "return lines"
 msgstr ""
 
 #, python-format
