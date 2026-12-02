@@ -7572,6 +7572,10 @@
       "checklistTitle": "Prête à produire",
       "checklistWarning": "Avertissement",
       "close": "Fermer",
+      "combinedEmpty": "Aucune période de déclaration cette année.",
+      "combinedIntro": "Les inscrits du Québec produisent deux déclarations auprès de Revenu Québec, chacune selon sa propre fréquence de déclaration. Les voici côte à côte pour l’année.",
+      "combinedLink": "TPS/TVH et TVQ côte à côte",
+      "combinedTitle": "Déclarations de TPS/TVH et de TVQ",
       "confirmationNo": "Numéro de confirmation",
       "contact": "Contact",
       "date": "Date",
@@ -7604,6 +7608,8 @@
       "markFiled": "Marquer comme produite",
       "meta": "Version {version} · {method, select, quick {Méthode rapide} other {Méthode normale}} · {status, select, draft {Brouillon} reviewed {Révisée} filed {Produite} amended {Modifiée} other {Brouillon}}",
       "method": "{method, select, quick {Méthode rapide} other {Méthode normale}}",
+      "netTax": "Taxe nette",
+      "noAmount": "—",
       "noPeriods": "Cette inscription n’a pas encore de périodes de déclaration.",
       "noRegistration": "Ajoutez une inscription à la TPS/TVH dans les paramètres de taxe pour préparer des déclarations.",
       "noRegistrationQst": "Ajoutez une inscription à la TVQ dans les paramètres de taxe pour préparer les déclarations de TVQ.",
@@ -7619,6 +7625,7 @@
       "recalculate": "Recalculer",
       "recalculated": "Déclaration recalculée à partir des livres.",
       "registration": "Inscription",
+      "registrationHeading": "{kind, select, qst {TVQ} other {TPS/TVH}} · {frequency, select, monthly {mensuelle} quarterly {trimestrielle} annual {annuelle} other {sans fréquence}}",
       "required": "Obligatoire",
       "retry": "Réessayer",
       "review": "Marquer comme révisée",
@@ -7640,7 +7647,8 @@
       "version": "Version {version}",
       "versions": "Versions",
       "worksheetTitle": "Déclaration de TPS/TVH {period}",
-      "worksheetTitleQst": "Déclaration de TVQ {period}"
+      "worksheetTitleQst": "Déclaration de TVQ {period}",
+      "year": "Année"
     },
     "settings": {
       "basis": {

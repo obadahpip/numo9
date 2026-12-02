@@ -74,6 +74,11 @@ urlpatterns = [
     path(f"{REG}events", filing_api.FilingEventListView.as_view(), name="tax-filing-events"),
     path(f"{ORG}tax/returns", returns_api.TaxReturnListView.as_view(), name="tax-returns"),
     path(f"{ORG}tax/returns/qst", returns_api.QstReturnListView.as_view(), name="tax-returns-qst"),
+    path(
+        f"{ORG}tax/returns/combined",
+        returns_api.CombinedReturnsView.as_view(),
+        name="tax-returns-combined",
+    ),
     path(RET, returns_api.TaxReturnDetailView.as_view(), name="tax-return"),
     path(
         f"{RET}/recalculate",

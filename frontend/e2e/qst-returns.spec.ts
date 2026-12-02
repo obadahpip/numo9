@@ -6,7 +6,9 @@ import { expectAccessible, jsonBody, mockCsrf } from "./auth-helpers";
  * G-04-T08 — the QST return on the shared return screens: the QST returns list (a monthly QST
  * registration of a Quebec registrant) prepares the June return on the QST route and opens the
  * shared worksheet with the FPZ-500 lines; a line click lists its documents in the drawer; the
- * ready-to-file checklist lists the blockers. Server side: backend/tests/test_tax_qst_returns_api.py.
+ * ready-to-file checklist lists the blockers. G-04-T09 — the combined view shows the GST/HST
+ * and QST registrations side by side, each with its own frequency. Server side:
+ * backend/tests/test_tax_qst_returns_api.py, test_tax_returns_combined.py.
  */
 const ORG = "acme";
 const RT = "11111111-1111-4111-8111-111111111111";
@@ -107,6 +109,52 @@ async function mockQst(page: Page) {
       state.current = qstReturn();
       return r.fulfill({ status: path === "/qst" ? 201 : 200, json: state.current });
     }
+    if (path === "/combined") {
+      const months = Array.from({ length: 12 }, (_, i) => {
+        const m = String(i + 1).padStart(2, "0");
+        const end = new Date(Date.UTC(2026, i + 1, 0)).toISOString().slice(0, 10);
+        return {
+          ...period(),
+          id: `q-${m}`,
+          start: `2026-${m}-01`,
+          end,
+          label: "",
+          locked: false,
+          return: null,
+        };
+      });
+      const quarters = ["01", "04", "07", "10"].map((m, i) => ({
+        ...period(),
+        id: `g-${m}`,
+        start: `2026-${m}-01`,
+        end: ["2026-03-31", "2026-06-30", "2026-09-30", "2026-12-31"][i],
+        frequency: "quarterly",
+        label: "",
+        locked: false,
+        return: null,
+      }));
+      return r.fulfill({
+        json: {
+          year: 2026,
+          registrations: [
+            {
+              id: RT,
+              type: "rt",
+              number: "123456782RT0001",
+              frequency: "quarterly",
+              periods: quarters,
+            },
+            {
+              id: QST,
+              type: "qst",
+              number: "1234567890TQ0001",
+              frequency: "monthly",
+              periods: months,
+            },
+          ],
+        },
+      });
+    }
     if (path.endsWith("/checklist")) {
       return r.fulfill({
         json: {
@@ -178,5 +226,17 @@ test("prepare a QST return and drill a line to its documents", async ({ page }) 
     "href",
     `/o/${ORG}/sales/invoices/i-1`,
   );
+  await expectAccessible(page);
+});
+
+test("the combined view shows GST/HST and QST with their own frequencies", async ({ page }) => {
+  await mockQst(page);
+  await page.goto(`/o/${ORG}/tax/returns/qst`);
+  await page.getByTestId("returns-combined").click();
+  await expect(page).toHaveURL(new RegExp(`/o/${ORG}/tax/returns/combined$`));
+  const gst = page.getByRole("region", { name: "GST/HST · quarterly" });
+  const qst = page.getByRole("region", { name: "QST · monthly" });
+  await expect(gst.locator("tbody tr")).toHaveCount(4);
+  await expect(qst.locator("tbody tr")).toHaveCount(12);
   await expectAccessible(page);
 });

@@ -25,7 +25,14 @@ import type { Registration } from "@/settings/general/registrations";
 import { useFormatMessage } from "@/i18n";
 import { filingApi, type FilingPeriod } from "@/tax/filing/api";
 
-import { returnUrl, returnsListUrl, returnsApi, type ReturnKind, type TaxReturn } from "./api";
+import {
+  combinedUrl,
+  returnUrl,
+  returnsListUrl,
+  returnsApi,
+  type ReturnKind,
+  type TaxReturn,
+} from "./api";
 import { retm } from "./messages";
 import { returnRegistrations } from "./registrations";
 
@@ -116,13 +123,14 @@ export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
           </p>
         </div>
         {hasOther ? (
-          <Link
-            href={returnsListUrl(org, other)}
-            className="text-sm"
-            data-testid="returns-other-kind"
-          >
-            {fm(other === "qst" ? retm.qstLink : retm.gstLink)}
-          </Link>
+          <div className="flex flex-col items-end gap-1 text-sm">
+            <Link href={returnsListUrl(org, other)} data-testid="returns-other-kind">
+              {fm(other === "qst" ? retm.qstLink : retm.gstLink)}
+            </Link>
+            <Link href={combinedUrl(org)} data-testid="returns-combined">
+              {fm(retm.combinedLink)}
+            </Link>
+          </div>
         ) : null}
       </div>
       {registrations === null ? (

@@ -7572,6 +7572,10 @@
       "checklistTitle": "Ready to file",
       "checklistWarning": "Warning",
       "close": "Close",
+      "combinedEmpty": "No filing period in this year.",
+      "combinedIntro": "Quebec registrants file two returns with Revenu Québec, each on its own filing frequency. Here are both, side by side, for the year.",
+      "combinedLink": "GST/HST and QST side by side",
+      "combinedTitle": "GST/HST and QST returns",
       "confirmationNo": "Confirmation number",
       "contact": "Contact",
       "date": "Date",
@@ -7604,6 +7608,8 @@
       "markFiled": "Mark as filed",
       "meta": "Version {version} · {method, select, quick {Quick method} other {Regular method}} · {status, select, draft {Draft} reviewed {Reviewed} filed {Filed} amended {Amended} other {Draft}}",
       "method": "{method, select, quick {Quick method} other {Regular method}}",
+      "netTax": "Net tax",
+      "noAmount": "—",
       "noPeriods": "This registration has no filing periods yet.",
       "noRegistration": "Add a GST/HST registration in the tax settings to prepare returns.",
       "noRegistrationQst": "Add a QST registration in the tax settings to prepare QST returns.",
@@ -7619,6 +7625,7 @@
       "recalculate": "Recalculate",
       "recalculated": "Return recalculated from the books.",
       "registration": "Registration",
+      "registrationHeading": "{kind, select, qst {QST} other {GST/HST}} · {frequency, select, monthly {monthly} quarterly {quarterly} annual {annual} other {no frequency}}",
       "required": "Required",
       "retry": "Try again",
       "review": "Mark as reviewed",
@@ -7640,7 +7647,8 @@
       "version": "Version {version}",
       "versions": "Versions",
       "worksheetTitle": "GST/HST return {period}",
-      "worksheetTitleQst": "QST return {period}"
+      "worksheetTitleQst": "QST return {period}",
+      "year": "Year"
     },
     "settings": {
       "basis": {

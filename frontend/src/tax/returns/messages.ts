@@ -395,4 +395,43 @@ export const retm = defineMessages({
     defaultMessage: "Review",
     description: "Link to where a checklist item is fixed",
   },
+  // ---- combined GST/HST + QST view (G-04-T09)
+  combinedTitle: {
+    id: "tax.returns.combinedTitle",
+    defaultMessage: "GST/HST and QST returns",
+    description: "Heading of the combined view of the two Quebec returns",
+  },
+  combinedIntro: {
+    id: "tax.returns.combinedIntro",
+    defaultMessage:
+      "Quebec registrants file two returns with Revenu Québec, each on its own filing frequency. Here are both, side by side, for the year.",
+    description: "Text under the combined view heading",
+  },
+  combinedLink: {
+    id: "tax.returns.combinedLink",
+    defaultMessage: "GST/HST and QST side by side",
+    description: "Link to the combined view",
+  },
+  year: { id: "tax.returns.year", defaultMessage: "Year", description: "Year choice label" },
+  registrationHeading: {
+    id: "tax.returns.registrationHeading",
+    defaultMessage:
+      "{kind, select, qst {QST} other {GST/HST}} · {frequency, select, monthly {monthly} quarterly {quarterly} annual {annual} other {no frequency}}",
+    description: "Heading of one registration's column: its tax and its own filing frequency",
+  },
+  netTax: {
+    id: "tax.returns.netTax",
+    defaultMessage: "Net tax",
+    description: "Column heading: the return's net tax",
+  },
+  combinedEmpty: {
+    id: "tax.returns.combinedEmpty",
+    defaultMessage: "No filing period in this year.",
+    description: "Empty state of a registration column",
+  },
+  noAmount: {
+    id: "tax.returns.noAmount",
+    defaultMessage: "—",
+    description: "Shown instead of an amount when the period has no return yet",
+  },
 });

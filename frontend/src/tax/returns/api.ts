@@ -129,6 +129,28 @@ export interface QstRegistration {
   effective_to: string | null;
 }
 
+/** A period of the combined GST/HST + QST view (G-04-T09), with its current return. */
+export interface CombinedPeriod extends ReturnPeriod {
+  kind: string;
+  frequency: string;
+  return: {
+    id: string;
+    status: ReturnStatus;
+    version: number;
+    net_tax: string;
+    payment: string;
+    refund: string;
+  } | null;
+}
+
+export interface CombinedRegistration {
+  id: string;
+  type: ReturnKind;
+  number: string;
+  frequency: string | null;
+  periods: CombinedPeriod[];
+}
+
 export interface ReturnRefusal {
   code?: string;
   detail?: string;
@@ -182,6 +204,11 @@ export const returnsApi = {
     ),
   qstGenerate: (org: string, period: string): Result<TaxReturn> =>
     apiRequest(`${base(org)}/qst`, { method: "POST", body: { period } }),
+  combined: (
+    org: string,
+    year: number,
+  ): Result<{ year: number; registrations: CombinedRegistration[] }> =>
+    apiRequest(`${base(org)}/combined?year=${year}`),
   pdfUrl: (org: string, id: string) => `${one(org, id)}/pdf`,
   csvUrl: (org: string, id: string) => `${one(org, id)}/csv`,
 };
@@ -201,6 +228,9 @@ export const returnUrl = (org: string, id: string) =>
 /** The returns list of a registration kind: GST/HST, or QST (G-04-T08). */
 export const returnsListUrl = (org: string, kind: ReturnKind = "rt") =>
   `/o/${encodeURIComponent(org)}/tax/returns${kind === "qst" ? "/qst" : ""}`;
+
+/** The combined GST/HST + QST period view (G-04-T09). */
+export const combinedUrl = (org: string) => `/o/${encodeURIComponent(org)}/tax/returns/combined`;
 
 /** The kind of a return (GST/HST when the answer predates QST returns). */
 export const kindOf = (data: Pick<TaxReturn, "registration_type">): ReturnKind =>

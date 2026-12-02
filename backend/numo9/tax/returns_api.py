@@ -23,6 +23,12 @@ of another registration is refused, ``tax.return.not_qst``). Every other action 
 ``tax/returns/<id>/…`` above: a return's lines, entries and drill lines follow its
 registration's form (the GST34 or the FPZ-500 edition in force, ``return_lines.layout``).
 
+**Combined period view (G-04-T09)** — ``GET tax/returns/combined?year=2026``: for a Quebec
+registrant, the GST/HST and the QST registrations side by side, each with **its own** filing
+periods (frequency, due date, status) overlapping the year and each period's current return
+(status, version, net tax and the balance to pay or refund) — a monthly QST next to a quarterly
+GST/HST. Without a QST registration it lists the GST/HST one alone.
+
 A refusal is a ``422`` ``{"code", "detail"}``; self-review is the ``403`` of A-03-T08.
 """
 
@@ -435,6 +441,80 @@ class QstReturnListView(ReturnView):
         except TaxError as error:
             return _refused(error)
         return Response(return_row(made, detail=True), status=status.HTTP_201_CREATED)
+
+
+#: Per registration type: (net tax line, payment line, refund line) of its return.
+NET_LINES = {"rt": ("109", "115", "114"), "qst": ("209", "215", "214")}
+
+
+class CombinedReturnsView(ReturnView):
+    """GST/HST and QST periods side by side, each with its own frequency (G-04-T09)."""
+
+    @requires_permission(RETURNS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="tax_returns_combined", responses={200: dict})
+    def get(self, request: Request, org: Any) -> Response:
+        import datetime as dt
+
+        from django.utils import timezone
+
+        from numo9.orgsettings.models import TaxRegistration
+
+        try:
+            year = int(request.query_params.get("year") or timezone.localdate().year)
+            start, end = dt.date(year, 1, 1), dt.date(year, 12, 31)
+        except ValueError as error:
+            raise serializers.ValidationError({"year": ["Enter a year."]}) from error
+        registrations = (
+            TaxRegistration.objects.filter(type__in=tuple(NET_LINES), deleted_at__isnull=True)
+            .exclude(effective_from__isnull=True)
+            .filter(effective_from__lte=end)
+            .order_by("type", "-effective_from")
+        )
+        out = []
+        for registration in sorted(registrations, key=lambda r: (r.type != "rt", r.type)):
+            periods = list(
+                FilingPeriod.objects.filter(
+                    registration=registration, start__lte=end, end__gte=start
+                ).order_by("start")
+            )
+            current: dict[int, TaxReturn] = {}
+            for row in TaxReturn.objects.filter(
+                period__in=periods, deleted_at__isnull=True
+            ).order_by("period_id", "version"):
+                current[row.period_id] = row  # the latest version wins
+            net, pay, refund = NET_LINES[registration.type]
+            rows = []
+            for period in periods:
+                found = current.get(period.pk)
+                values = (found.lines or {}) if found else {}
+                rows.append(
+                    {
+                        **period_row(period),
+                        "kind": period.kind,
+                        "frequency": period.frequency,
+                        "return": (
+                            {
+                                "id": str(found.public_id),
+                                "status": found.status,
+                                "version": found.version,
+                                "net_tax": str(values.get(net, "0.00")),
+                                "payment": str(values.get(pay, "0.00")),
+                                "refund": str(values.get(refund, "0.00")),
+                            }
+                            if found
+                            else None
+                        ),
+                    }
+                )
+            out.append(
+                {
+                    **registration_row(registration),
+                    "frequency": periods[-1].frequency if periods else None,
+                    "periods": rows,
+                }
+            )
+        return Response({"year": year, "registrations": out})
 
 
 class TaxReturnFileExportView(ReturnView):
