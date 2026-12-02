@@ -4,7 +4,8 @@
   label, the account each posts against.
 - ``adjustments`` — ``GET`` the list (``?status=`` draft / posted / reversed, ``?q=`` number or
   reference), ``POST`` a draft ``{date, location, reason, reference, notes, lines: [{item, unit,
-  quantity (+/−), unit_cost, description}]}``. ``adjustments/<id>`` — ``GET``, ``PATCH`` a draft
+  quantity (+/−), unit_cost, description, tracking}]}`` (``tracking``: the batches / serial numbers
+  of a batch- or serial-tracked item, H-06). ``adjustments/<id>`` — ``GET``, ``PATCH`` a draft
   (lines, when given, replace the draft's; ``version`` checked when sent: 409 on a stale edit),
   ``DELETE`` a draft. ``adjustments/<id>/post`` and ``/reverse`` (``{reason, date}``) — ``POST``.
 - ``transfers`` — the same with ``from_location`` / ``to_location`` and positive lines.
@@ -77,6 +78,7 @@ from .models import (
 )
 from .permissions import STOCK_MANAGE, STOCK_POST, STOCK_VIEW
 from .reasons import ensure_reasons, reason_account
+from .tracking import Tracking
 
 MAX_LIMIT = 500
 
@@ -151,7 +153,7 @@ def document_body(document: StockAdjustment | StockTransfer) -> dict[str, Any]:
             {
                 "id": str(line.public_id),
                 "position": line.position,
-                "item": item_ref(line.item),
+                "item": {**item_ref(line.item), "tracking_mode": line.item.tracking_mode},
                 "unit": {"id": str(line.entered_unit.public_id), "code": line.entered_unit.code}
                 if line.entered_unit is not None
                 else None,
@@ -161,6 +163,7 @@ def document_body(document: StockAdjustment | StockTransfer) -> dict[str, Any]:
                 if isinstance(line, StockAdjustmentLine) and line.unit_cost is not None
                 else None,
                 "description": line.description,
+                "tracking": line.tracking or {},
                 "on_hand": num(held.get(line.item_id, Decimal(0))),
             }
             for line in lines
@@ -201,6 +204,8 @@ class LineSerializer(serializers.Serializer[Any]):
     quantity = serializers.CharField()
     unit_cost = serializers.CharField(allow_null=True, allow_blank=True, required=False)
     description = serializers.CharField(max_length=300, allow_blank=True, required=False)
+    #: H-06: batches / serial numbers of a batch- or serial-tracked item (``Tracking`` shape).
+    tracking = serializers.JSONField(required=False)
 
 
 class DocumentSerializer(serializers.Serializer[Any]):
@@ -259,6 +264,12 @@ def _reason(ref: Any) -> AdjustmentReason | None:
     return found
 
 
+def _tracking(value: Any) -> dict[str, Any]:
+    """A line's batches / serial numbers, checked and tidied (H-06); {} when none."""
+    parsed = Tracking.parse(value)
+    return parsed.as_json() if parsed is not None else {}
+
+
 def _write_lines(document: Any, rows: list[dict[str, Any]]) -> None:
     adjustment = isinstance(document, StockAdjustment)
     document.lines.all().delete()
@@ -270,6 +281,7 @@ def _write_lines(document: Any, rows: list[dict[str, Any]]) -> None:
             "entered_unit": _unit(row.get("unit")),
             "quantity": _decimal(row["quantity"], "quantity"),
             "description": row.get("description", ""),
+            "tracking": _tracking(row.get("tracking")),
         }
         if adjustment:
             cost = row.get("unit_cost")
