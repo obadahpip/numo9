@@ -99,3 +99,64 @@ def test_untied_gl_shows_the_difference(books: dict[str, Any]) -> None:
     (row,) = report.rows
     assert row.cost_difference == D("10000.00") and not report.ties
     assert default_from(org, dt.date(2026, 11, 30)) == dt.date(2026, 1, 1)
+
+
+# ---- I-02-T13: the K-01 report and its exports ---------------------------------------------------
+
+
+def test_report_and_exports_show_the_screen_totals(books: dict[str, Any]) -> None:
+    import io
+    import re
+
+    import pypdf
+    from openpyxl import load_workbook
+    from rest_framework.test import APIClient
+
+    org = books["org"]
+    bought(books, "12000.00", dt.date(2026, 3, 10), "INV-5")
+    bought(books, "6000.00", dt.date(2026, 8, 5), "INV-6")
+    post_run(org, dt.date(2026, 10, 31), today=TODAY)
+    screen = continuity_json(continuity(org, dt.date(2026, 1, 1), dt.date(2026, 10, 31)))
+    client = APIClient()
+    client.force_authenticate(books["owner"])
+    url = f"/api/v1/o/{org.public_id}/reports/fixed-asset-continuity"
+    params = {"date_from": "2026-01-01", "date_to": "2026-10-31"}
+    ran = client.get(f"{url}/run", params)
+    assert ran.status_code == 200, ran.data
+    body = ran.data
+    totals = body["totals"][0]["values"]
+    keys = [c["key"] for c in body["columns"]]
+    assert dict(zip(keys, totals, strict=True)) == {k: screen["totals"][k] for k in keys}
+    assert body["alerts"] == [] and body["header"]["period_label"]
+    by_asset = client.get(f"{url}/run", {**params, "by": "asset"}).data
+    assert len(by_asset["rows"]) == 2 and by_asset["totals"][0]["values"] == totals
+    xlsx = client.get(f"{url}/export", {**params, "file": "xlsx"})
+    assert xlsx.status_code == 200
+    sheet = load_workbook(io.BytesIO(xlsx.content)).active
+    rows = list(sheet.iter_rows(values_only=True))
+    heading = next(i for i, r in enumerate(rows) if r[0] == "Furniture and fixtures")
+    assert [D(str(v)).quantize(D("0.01")) for v in rows[heading][1:10]] == [
+        D(v) for v in body["rows"][0]["values"]
+    ]
+    total = next(r for r in rows if r[0] == "Total")
+    assert str(total[4]).startswith("=SUM(")  # closing cost: a formula over the rows
+    pdf = client.get(f"{url}/export", {**params, "file": "pdf"})
+    assert pdf.status_code == 200 and pdf["Content-Type"] == "application/pdf"
+    text = "".join(page.extract_text() for page in pypdf.PdfReader(io.BytesIO(pdf.content)).pages)
+    flat = re.sub(r"\s+", "", text)
+    assert "Fixedassetcontinuity" in flat
+    # The total row prints the screen's totals.
+    assert screen["totals"]["closing_cost"] == "18000.00"
+    assert screen["totals"]["closing_accum"] == "950.00"
+    assert "Total$0.00$18,000.00$0.00$18,000.00$0.00$950.00$0.00$950.00$17,050.00" in flat
+
+
+def test_report_warns_when_the_gl_differs(books: dict[str, Any]) -> None:
+    from numo9.reports.engine import registry
+
+    org = books["org"]
+    registered_asset(org, purchase_date=dt.date(2026, 7, 1))
+    result = registry.get("fixed_asset_continuity").run(
+        org, {"date_from": "2026-01-01", "date_to": "2026-11-30"}
+    )
+    assert [a["code"] for a in result.alerts] == ["assets.continuity.gl_difference"]
