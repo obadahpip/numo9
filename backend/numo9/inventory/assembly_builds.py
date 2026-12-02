@@ -34,6 +34,13 @@ serial numbers to issue) are kept on the build and its lines. ``update_build`` c
 
 The GL inventory accounts therefore move by exactly the movements' values (components out,
 finished goods in, labour absorbed): GL inventory = valuation (H-04-T17 tie-out).
+
+``unbuild(build, user, reason=…, date=None)`` (H-08-T06) — disassembly of a posted build: every
+movement of the build is reversed at its own cost (``MovementService.reverse``: the components
+come back to the location with their batches / serial numbers, the finished goods go out — they
+must still be on hand there, else 409 — and the build's journals are reversed), on ``date`` (the
+build's by default) through the GL lock dates, in one transaction; the build becomes Reversed with
+who, when, why. A reason is required; a build is unbuilt once, whole.
 """
 
 from __future__ import annotations
@@ -45,6 +52,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 from django.db import transaction
+from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from numo9.ledger.models import JournalType
@@ -66,7 +74,7 @@ from .assembly_models import (
 )
 from .assembly_rollup import needed, on_hand_at
 from .documents import _check_draft, _mark_posted, next_number
-from .models import QTY_PLACES, CostBasis, InventoryError, MovementType
+from .models import QTY_PLACES, CostBasis, InventoryError, MovementType, StockDocumentStatus
 from .movements import MovementLine, MovementService
 from .stock import format_qty, item_label
 from .tracking import Tracking
@@ -473,4 +481,41 @@ def post_build(build: AssemblyBuild, user: Any = ACTING) -> AssemblyBuild:
         locked.unit_cost = (target / quantity).quantize(COST_QUANTUM, rounding=ROUND_HALF_UP)
         locked.labour_entry = labour_entry
         _mark_posted(locked, number, person, issued.journal_entry)
+        return locked
+
+
+def unbuild(
+    build: AssemblyBuild, user: Any = ACTING, *, reason: str, date: dt.date | None = None
+) -> AssemblyBuild:
+    """Reverse a posted build (module docstring)."""
+    from .sales_hooks import movements_of
+
+    person = acting_user() if user is ACTING else user
+    organisation = build.organisation
+    with org_context(organisation), transaction.atomic():
+        locked: AssemblyBuild = AssemblyBuild._base_manager.select_for_update().get(pk=build.pk)
+        if locked.status != StockDocumentStatus.POSTED:
+            raise _refuse(
+                _("Only a posted build can be unbuilt: %(build)s is %(status)s.")
+                % {
+                    "build": str(locked),
+                    "status": str(StockDocumentStatus(locked.status).label).lower(),
+                },
+                "inventory.document.not_reversible",
+            )
+        day = date or locked.date
+        MovementService.reverse(
+            movements_of(sources.ASSEMBLY_BUILD, str(locked.public_id), organisation),
+            date=day,
+            reason=reason,
+            module=LockModule.GL,
+            user=person,
+        )
+        locked.status = StockDocumentStatus.REVERSED
+        locked.reversed_at = timezone.now()
+        locked.reversed_by = person if getattr(person, "is_authenticated", False) else None
+        locked.reversal_reason = " ".join(reason.split())
+        locked.reversal_date = day
+        locked.version += 1
+        locked.save()
         return locked

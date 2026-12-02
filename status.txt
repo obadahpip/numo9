@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1337   Remaining: 1450   Progress: 47.97%
+TOTAL ATOMIC TASKS: 2787   Completed: 1338   Remaining: 1449   Progress: 48.01%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1720,7 +1720,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-08-T03 — Cycle and self-reference validation across BOMs
 ✅ H-08-T04 — Cost roll-up service (current costs × qty × (1+scrap)) and max-buildable calculation
 ✅ H-08-T05 — AssemblyBuild document + build service (issues, receipt, optional labour/overhead line, single transaction)
-❌ H-08-T06 — Unbuild service (reverse)
+✅ H-08-T06 — Unbuild service (reverse)
 ❌ H-08-T07 — APIs: BOMs, builds, roll-up, max-buildable
 ❌ H-08-T08 — BOM tab UI with component grid and roll-up
 ❌ H-08-T09 — Build dialog UI with availability, batch/serial pickers for tracked components
