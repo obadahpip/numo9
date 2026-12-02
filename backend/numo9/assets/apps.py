@@ -31,6 +31,11 @@ class AssetsConfig(AppConfig):
             # The default asset types come with the Canadian chart template (I-01-T05).
             CHART_LOADED.append(on_chart_loaded)
 
+        from numo9.workspace.saved_views import register_list
+
+        # Saved views of the asset register (I-01-T16).
+        register_list("assets.register", _("Fixed assets"))
+
         from numo9.audit.query import register_scope
 
         # The register's history in the audit viewer: ``?scope=assets`` (I-01-T15).
