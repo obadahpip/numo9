@@ -1,0 +1,7 @@
+Asset category,Description,Method,Rate %,Life (months),Convention,Residual %,CCA class,Half-year rule
+Furniture and fixtures,"Office furniture, fixtures and shop fittings",Declining balance,20,,Full month,0,8,Yes
+Computer equipment,Computers and system software,Declining balance,55,,Full month,0,50,Yes
+Vehicles,Cars and light trucks,Declining balance,30,,Full month,0,10,Yes
+Machinery and equipment,General equipment,Declining balance,20,,Full month,0,8,Yes
+Leasehold improvements,Over the five-year lease,Straight-line,,60,Full month,0,13,No
+Buildings,Non-residential buildings,Declining balance,4,,Full month,0,1,Yes
