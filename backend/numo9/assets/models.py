@@ -784,3 +784,21 @@ from .run_models import (  # noqa: E402
 )
 
 __all__ = ["AssetSettings", "DepreciationLine", "DepreciationRun", "RunSource", "RunStatus"]
+
+# ---- client depreciation templates (I-04-T02): their own module, registered here ----------------
+
+from .template_models import (  # noqa: E402
+    DepreciationTemplate,
+    TemplateRow,
+    TemplateScope,
+    TemplateStatus,
+    TemplateVersion,
+)
+
+__all__ += [
+    "DepreciationTemplate",
+    "TemplateRow",
+    "TemplateScope",
+    "TemplateStatus",
+    "TemplateVersion",
+]
