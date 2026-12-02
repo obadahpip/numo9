@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
-from django.db.models import Sum
+from django.db.models import Q, Sum
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
@@ -244,4 +244,222 @@ class InventoryValuationReport(ReportDefinition):
                 )
                 % {"value": f"{total:.2f}", "gl": f"{gl:.2f}"},
             }
+        ]
+
+
+# ---- movement summary and detail (H-07-T07) ------------------------------------------------
+
+#: Movement types → the summary column they add to (revaluations carry value only).
+TYPE_COLUMNS = {
+    "receipt": 1,
+    "issue": 2,
+    "adjustment": 3,
+    "transfer_in": 4,
+    "transfer_out": 4,
+    "assembly_issue": 5,
+    "assembly_receipt": 5,
+}
+PERIOD_PARAMS = (ParamSpec("date_from", "date"), ParamSpec("date_to", "date"))
+
+
+def period(organisation: Any, params: dict[str, Any]) -> tuple[dt.date, dt.date]:
+    """``date_from`` … ``date_to`` (default: this month to date); refused when reversed."""
+    from numo9.orgsettings.locks import local_date
+
+    today = local_date(organisation, timezone.now())
+    start = params.get("date_from") or today.replace(day=1)
+    end = params.get("date_to") or today
+    if end < start:
+        raise ReportError("date_to is before date_from.", code="reports.param.invalid")
+    params["date_from"], params["date_to"] = start, end
+    return start, end
+
+
+@register
+class StockMovementSummaryReport(ReportDefinition):
+    """Per item (category, location): opening quantity, the period's receipts, issues,
+    adjustments, transfers (in − out) and assemblies, the closing quantity and value — closing =
+    opening + the period's columns (every movement counted once)."""
+
+    id = "stock_movement_summary"
+    slug = "stock-movement-summary"
+    name = gettext_lazy("Stock movement summary")
+    description = gettext_lazy(
+        "Opening, receipts, issues, adjustments, transfers and closing stock for a period."
+    )
+    category = CATEGORY
+    feature = FEATURE
+    permission = PERMISSION
+    keywords = (gettext_lazy("stock movements"), gettext_lazy("inventory roll-forward"))
+    params = (
+        *PERIOD_PARAMS,
+        ParamSpec("group_by", "choice", "item", GROUPS),
+        ParamSpec("location", "text"),
+    )
+
+    def columns(self, params: dict[str, Any]) -> list[Column]:
+        return [
+            Column("opening", _("Opening")),
+            Column("receipts", _("Receipts")),
+            Column("issues", _("Issues")),
+            Column("adjustments", _("Adjustments")),
+            Column("transfers", _("Transfers")),
+            Column("assemblies", _("Assemblies")),
+            Column("closing", _("Closing")),
+            Column("closing_value", _("Closing value")),
+        ]
+
+    def query(self, organisation: Any, params: dict[str, Any]) -> dict[str, Any]:
+        start, end = period(organisation, params)
+        location = location_filter(organisation, params.get("location"))
+        rows = _movements(organisation, location).filter(date__lte=end)
+        opening = list(
+            rows.filter(date__lt=start)
+            .values("item_id", "location_id")
+            .annotate(qty=Sum("base_qty"), value=Sum("total_cost"))
+            .order_by()
+        )
+        moved = list(
+            rows.filter(date__gte=start)
+            .values("item_id", "location_id", "type")
+            .annotate(qty=Sum("base_qty"), value=Sum("total_cost"))
+            .order_by()
+        )
+        items, locations = _maps(
+            organisation,
+            {r["item_id"] for r in [*opening, *moved]},
+            {r["location_id"] for r in [*opening, *moved]},
+        )
+        groups: dict[str, list[Any]] = {}
+
+        def bucket(row: dict[str, Any]) -> list[Any]:
+            key, label = group_key(
+                params["group_by"], items[row["item_id"]], locations[row["location_id"]]
+            )
+            return groups.setdefault(key, [label, [QTY_ZERO] * 7, ZERO])
+
+        for row in opening:
+            found = bucket(row)
+            found[1][0] += Decimal(row["qty"] or 0)
+            found[1][6] += Decimal(row["qty"] or 0)
+            found[2] += Decimal(row["value"] or 0)
+        for row in moved:
+            found = bucket(row)
+            qty = Decimal(row["qty"] or 0)
+            column = TYPE_COLUMNS.get(row["type"])
+            if column is not None:
+                found[1][column] += qty
+            found[1][6] += qty
+            found[2] += Decimal(row["value"] or 0)
+        return groups
+
+    def rows(self, data: dict[str, Any], params: dict[str, Any]) -> list[ReportRow]:
+        return [
+            ReportRow(key=key, label=label, values=[*qty, value])
+            for key, (label, qty, value) in sorted(data.items(), key=lambda kv: kv[1][0])
+            if any(qty) or value
+        ]
+
+    def totals(self, rows: Sequence[ReportRow], params: dict[str, Any]) -> list[ReportRow]:
+        sums: list[Decimal | None] = [_sum(rows, i) for i in range(8)]
+        return [ReportRow(key="total", label=_("Total"), kind="total", values=sums)]
+
+
+@register
+class StockMovementDetailReport(ReportDefinition):
+    """Every movement of the period, per item: date, type, location, source document and
+    description in the label; quantity, unit cost and value. Each item has a section heading and
+    a total row; the grand total is Σ movements."""
+
+    id = "stock_movement_detail"
+    slug = "stock-movement-detail"
+    name = gettext_lazy("Stock movement detail")
+    description = gettext_lazy("Every stock movement of a period, by item, with its cost.")
+    category = CATEGORY
+    feature = FEATURE
+    permission = PERMISSION
+    keywords = (gettext_lazy("stock card"), gettext_lazy("inventory transactions"))
+    params = (*PERIOD_PARAMS, ParamSpec("location", "text"), ParamSpec("item", "text"))
+
+    def columns(self, params: dict[str, Any]) -> list[Column]:
+        return [
+            Column("quantity", _("Quantity")),
+            Column("unit_cost", _("Unit cost")),
+            Column("value", _("Value")),
+        ]
+
+    def query(self, organisation: Any, params: dict[str, Any]) -> list[StockMovement]:
+        start, end = period(organisation, params)
+        location = location_filter(organisation, params.get("location"))
+        rows = (
+            _movements(organisation, location)
+            .filter(date__gte=start, date__lte=end)
+            .select_related("item", "location")
+            .order_by("item__code", "date", "pk")
+        )
+        ref = params.get("item")
+        if ref:
+            rows = rows.filter(Q(item__code__iexact=ref) | Q(item__sku__iexact=ref))
+        return list(rows)
+
+    def rows(self, data: list[StockMovement], params: dict[str, Any]) -> list[ReportRow]:
+        from .models import MovementType
+
+        rows: list[ReportRow] = []
+        current: Any = None
+        subtotal = [QTY_ZERO, ZERO]
+
+        def close() -> None:
+            if current is not None:
+                rows.append(
+                    ReportRow(
+                        key=f"item:{current.public_id}:total",
+                        label=_("Total %(item)s") % {"item": current.code},
+                        kind="total",
+                        level=1,
+                        values=[subtotal[0], None, subtotal[1]],
+                    )
+                )
+
+        for movement in data:
+            if current is None or movement.item_id != current.pk:
+                close()
+                current, subtotal = movement.item, [QTY_ZERO, ZERO]
+                rows.append(
+                    ReportRow(
+                        key=f"item:{current.public_id}", label=item_name(current), kind="section"
+                    )
+                )
+            qty, value = Decimal(movement.base_qty), Decimal(movement.total_cost)
+            subtotal = [subtotal[0] + qty, subtotal[1] + value]
+            source = movement.description or movement.source_type
+            label = " · ".join(
+                part
+                for part in (
+                    movement.date.isoformat(),
+                    str(MovementType(movement.type).label),
+                    movement.location.code,
+                    source,
+                )
+                if part
+            )
+            rows.append(
+                ReportRow(
+                    key=f"movement:{movement.public_id}",
+                    label=label,
+                    level=1,
+                    values=[qty, Decimal(movement.unit_cost) if qty else None, value],
+                )
+            )
+        close()
+        return rows
+
+    def totals(self, rows: Sequence[ReportRow], params: dict[str, Any]) -> list[ReportRow]:
+        return [
+            ReportRow(
+                key="total",
+                label=_("Total"),
+                kind="total",
+                values=[_sum(rows, 0), None, _sum(rows, 2)],
+            )
         ]

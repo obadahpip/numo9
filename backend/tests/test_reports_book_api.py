@@ -40,6 +40,8 @@ NO_BOOK = {
     "fixed_asset_continuity",  # I-02-T13: the register rolled forward (accounting book only)
     # H-07: stock reports read the stock movements; inventory isn't book-specific.
     "inventory_valuation",
+    "stock_movement_summary",
+    "stock_movement_detail",
 }
 
 
