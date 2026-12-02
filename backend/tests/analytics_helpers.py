@@ -174,3 +174,51 @@ def credit(
             if tracked:
                 set_returns(note, dict.fromkeys(tracked, books["main"]))
     return approve_note(note, books["owner"])
+
+
+NOV = (dt.date(2026, 11, 1), dt.date(2026, 11, 30))
+
+
+def ranking_books(**kwargs: Any) -> dict[str, Any]:
+    """The ranking fixture (H-09-T06): October (the comparison period of November) and November.
+
+    October: chair 10 × 20, table 1 × 150, lamp 10 × 30, install 1 × 50.
+    November: ON — chair 20 × 20, table 2 × 150, install 4 × 50; BC (Wholesale price list) —
+    lamp 3 × 30, chair 5 × 20, stain 10 × 10; a credit note returns 1 table (− 150).
+
+    November by revenue: chair 500, install 200, table 150, stain 100, lamp 90 (total 1,040);
+    COGS chair 125, table 40, lamp 36."""
+    from numo9.items.models import ContactPriceList, PriceList
+
+    books = analytics_books(**kwargs)
+    org = books["org"]
+    with org_context(org):
+        wholesale = PriceList(organisation=org, name="Wholesale")
+        wholesale.save()
+        ContactPriceList(
+            organisation=org, contact=books["customers"]["BC"], price_list=wholesale
+        ).save()
+        books["wholesale"] = wholesale
+    sell(
+        books,
+        [
+            ("chair", "10", "20"),
+            ("table", "1", "150"),
+            ("lamp", "10", "30"),
+            ("install", "1", "50"),
+        ],
+        dt.date(2026, 10, 10),
+    )
+    books["nov_on"] = sell(
+        books,
+        [("chair", "20", "20"), ("table", "2", "150"), ("install", "4", "50")],
+        dt.date(2026, 11, 5),
+    )
+    books["nov_bc"] = sell(
+        books,
+        [("lamp", "3", "30"), ("chair", "5", "20"), ("stain", "10", "10")],
+        dt.date(2026, 11, 12),
+        customer="BC",
+    )
+    credit(books, [("table", "1", "150")], dt.date(2026, 11, 20), invoice=books["nov_on"])
+    return books
