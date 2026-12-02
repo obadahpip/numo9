@@ -14,7 +14,10 @@
 each on no invoice yet (no active ``BillableLink``). An item in another currency than the
 invoice's is listed but not addable (``billable.currency_mismatch``).
 
-**Pull** (``pull``, J-03-T04) — selected items into a **draft** invoice: the items are checked
+**Pull** (``pull``, J-03-T04) — selected items into a **draft** invoice: the invoice row and then
+the items' rows are locked (J-03-T05: two pulls of the same entry are serialised — the second is
+refused ``billable.already_billed``; the partial unique index on active links backs it up), the
+items are checked
 (this organisation, unbilled, the invoice's customer, the invoice's currency), grouped into lines
 (``GROUPINGS``) — time and expenses on separate lines, never two projects on one line:
 
@@ -42,7 +45,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 from django.core.exceptions import ValidationError
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.utils.translation import gettext as _
 
 from numo9.documents.formatting import format_date
@@ -508,24 +511,37 @@ def _valid_uuid(values: list[str]) -> list[str]:
 
 
 def _load(invoice: Any, selection: Selection) -> list[Item]:
-    """The selected items, read now (missing ones refused)."""
+    """The selected items, read now **under a row lock** (J-03-T05): ``SELECT … FOR UPDATE`` on
+    each entry row, in primary-key order per table (time, bill lines, claim lines — always the
+    same order, so two pulls never deadlock). A concurrent pull of the same entry waits here until
+    the first commits, then reads the entry as billed and is refused (``billable.already_billed``).
+    Missing items are refused."""
     from numo9.currencies.rates import base_currency
     from numo9.purchases.models import BillLine, ExpenseClaimLine
 
     ids = selection.ids()
     items: list[Item] = []
-    times = TimeEntry.objects.filter(
-        public_id__in=_valid_uuid(ids[BillableKind.TIME]), deleted_at__isnull=True
-    ).select_related("project", "task", "user")
+    times = (
+        TimeEntry.objects.select_for_update(of=("self",))
+        .filter(public_id__in=_valid_uuid(ids[BillableKind.TIME]), deleted_at__isnull=True)
+        .select_related("project", "task", "user")
+        .order_by("pk")
+    )
     base = base_currency(invoice.organisation)
     items += [time_item(entry, base) for entry in times]
-    bills = BillLine.objects.filter(
-        public_id__in=_valid_uuid(ids[BillableKind.BILL_LINE])
-    ).select_related("document", "document__contact", "project")
+    bills = (
+        BillLine.objects.select_for_update(of=("self",))
+        .filter(public_id__in=_valid_uuid(ids[BillableKind.BILL_LINE]))
+        .select_related("document", "document__contact", "project")
+        .order_by("pk")
+    )
     items += [bill_item(line) for line in bills]
-    claims = ExpenseClaimLine.objects.filter(
-        public_id__in=_valid_uuid(ids[BillableKind.CLAIM_LINE])
-    ).select_related("claim", "claim__claimant", "project", "tax_code", "account")
+    claims = (
+        ExpenseClaimLine.objects.select_for_update(of=("self",))
+        .filter(public_id__in=_valid_uuid(ids[BillableKind.CLAIM_LINE]))
+        .select_related("claim", "claim__claimant", "project", "tax_code", "account")
+        .order_by("pk")
+    )
     items += [claim_item(line) for line in claims]
     found = {item.key for item in items}
     missing = [key for key in selection.keys if key not in found]
@@ -710,7 +726,18 @@ def pull(
                     created_by=person,
                     **{_entry_field(item.kind): item.entry},
                 )
-                link.save()
+                try:
+                    with transaction.atomic():  # a savepoint: the unique index is the last word
+                        link.save()
+                except IntegrityError:
+                    raise BillingRefused(
+                        _(
+                            "Already billed: one of the items chosen is on an invoice now. Reload "
+                            "the list and choose again."
+                        ),
+                        code="billable.already_billed",
+                        params={"items": [item.key]},
+                    ) from None
                 links.append(link)
                 if item.is_time:
                     item.entry.status = TimeEntryStatus.BILLED
