@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Reorder — suggestions grouped by preferred supplier">
+<title>Numo9 wireframe — Reorder — suggestions grouped by preferred supplier</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Reorder</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Reorder suggestions</text>
+<rect x="290" y="106" width="110" height="22" rx="11" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="345.0" y="121" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">7 to reorder</text>
+<rect x="24" y="140" width="1392" height="56" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="48" y="146" font-size="12" fill="#344054" font-weight="600" text-anchor="start"></text>
+<rect x="48" y="152" width="200" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="58" y="174.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">All locations ▾</text>
+<text x="260" y="146" font-size="12" fill="#344054" font-weight="600" text-anchor="start"></text>
+<rect x="260" y="152" width="220" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="270" y="174.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Below reorder point ▾</text>
+<rect x="1180" y="151" width="212" height="34" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1286.0" y="173.0" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Create draft POs (5 lines)</text>
+<circle cx="1404" cy="168" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="500" cy="168" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="500" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="220" width="1392" height="34" rx="0" fill="#EEF2F6" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="242" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Cedar Supply Co.  ·  3 lines  ·  est. $1,284.00</text>
+<rect x="24" y="254" width="1392" height="34" rx="0" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="276" font-size="12" fill="#344054" font-weight="700" text-anchor="start"></text>
+<text x="84" y="276" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Item</text>
+<text x="414" y="276" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Location</text>
+<text x="524" y="276" font-size="12" fill="#344054" font-weight="700" text-anchor="start">On hand</text>
+<text x="634" y="276" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Reorder point</text>
+<text x="764" y="276" font-size="12" fill="#344054" font-weight="700" text-anchor="start">On order</text>
+<text x="874" y="276" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Reorder qty</text>
+<text x="1004" y="276" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Suggested qty</text>
+<text x="1264" y="276" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Unit cost</text>
+<rect x="24" y="288" width="1392" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">☑</text>
+<text x="84" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="414" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Main</text>
+<text x="524" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">14</text>
+<text x="634" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">20</text>
+<text x="764" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6</text>
+<text x="874" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">48</text>
+<text x="1004" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">56 → 56</text>
+<text x="1264" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$18.50</text>
+<rect x="24" y="322" width="1392" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="344" font-size="13" fill="#111111" font-weight="400" text-anchor="start">☑</text>
+<text x="84" y="344" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TB-200 Maple table</text>
+<text x="414" y="344" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Main</text>
+<text x="524" y="344" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3</text>
+<text x="634" y="344" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="764" y="344" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0</text>
+<text x="874" y="344" font-size="13" fill="#111111" font-weight="400" text-anchor="start">10</text>
+<text x="1004" y="344" font-size="13" fill="#111111" font-weight="400" text-anchor="start">117 → 120 (MOQ 12)</text>
+<text x="1264" y="344" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$64.00</text>
+<rect x="24" y="356" width="1392" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="378" font-size="13" fill="#111111" font-weight="400" text-anchor="start">☑</text>
+<text x="84" y="378" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SH-010 Shelf bracket</text>
+<text x="414" y="378" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Main</text>
+<text x="524" y="378" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0</text>
+<text x="634" y="378" font-size="13" fill="#111111" font-weight="400" text-anchor="start">50</text>
+<text x="764" y="378" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0</text>
+<text x="874" y="378" font-size="13" fill="#111111" font-weight="400" text-anchor="start">100</text>
+<text x="1004" y="378" font-size="13" fill="#111111" font-weight="400" text-anchor="start">100</text>
+<text x="1264" y="378" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$1.20</text>
+<rect x="24" y="402" width="1392" height="34" rx="0" fill="#EEF2F6" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="424" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Maple Hardware Ltd  ·  2 lines</text>
+<rect x="24" y="436" width="1392" height="34" rx="0" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="458" font-size="12" fill="#344054" font-weight="700" text-anchor="start"></text>
+<text x="84" y="458" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Item</text>
+<text x="414" y="458" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Location</text>
+<text x="524" y="458" font-size="12" fill="#344054" font-weight="700" text-anchor="start">On hand</text>
+<text x="634" y="458" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Reorder point</text>
+<text x="764" y="458" font-size="12" fill="#344054" font-weight="700" text-anchor="start">On order</text>
+<text x="874" y="458" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Reorder qty</text>
+<text x="1004" y="458" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Suggested qty</text>
+<text x="1264" y="458" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Unit cost</text>
+<rect x="24" y="470" width="1392" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="492" font-size="13" fill="#111111" font-weight="400" text-anchor="start">☑</text>
+<text x="84" y="492" font-size="13" fill="#111111" font-weight="400" text-anchor="start">PT-500 Wood stain 500 mL</text>
+<text x="414" y="492" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Main</text>
+<text x="524" y="492" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2</text>
+<text x="634" y="492" font-size="13" fill="#111111" font-weight="400" text-anchor="start">12</text>
+<text x="764" y="492" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0</text>
+<text x="874" y="492" font-size="13" fill="#111111" font-weight="400" text-anchor="start">24</text>
+<text x="1004" y="492" font-size="13" fill="#111111" font-weight="400" text-anchor="start">24</text>
+<text x="1264" y="492" font-size="13" fill="#111111" font-weight="400" text-anchor="start">$7.80</text>
+<rect x="24" y="504" width="1392" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="526" font-size="13" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="84" y="526" font-size="13" fill="#111111" font-weight="400" text-anchor="start">PT-510 Varnish 1 L</text>
+<text x="414" y="526" font-size="13" fill="#111111" font-weight="400" text-anchor="start">MTL</text>
+<text x="524" y="526" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="634" y="526" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="764" y="526" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="874" y="526" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6</text>
+<text x="1004" y="526" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—  covered by on order</text>
+<rect x="24" y="550" width="1392" height="34" rx="0" fill="#EEF2F6" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="572" font-size="13" fill="#111111" font-weight="700" text-anchor="start">No preferred supplier</text>
+<rect x="24" y="584" width="1392" height="34" rx="0" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="606" font-size="12" fill="#344054" font-weight="700" text-anchor="start"></text>
+<text x="84" y="606" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Item</text>
+<text x="414" y="606" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Location</text>
+<text x="524" y="606" font-size="12" fill="#344054" font-weight="700" text-anchor="start">On hand</text>
+<text x="634" y="606" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Reorder point</text>
+<text x="764" y="606" font-size="12" fill="#344054" font-weight="700" text-anchor="start">On order</text>
+<text x="874" y="606" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Reorder qty</text>
+<text x="1004" y="606" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Suggested qty</text>
+<text x="1264" y="606" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Unit cost</text>
+<rect x="24" y="618" width="1392" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="640" font-size="13" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="84" y="640" font-size="13" fill="#111111" font-weight="400" text-anchor="start">GL-100 Wood glue</text>
+<text x="414" y="640" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Main</text>
+<text x="524" y="640" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0</text>
+<text x="634" y="640" font-size="13" fill="#111111" font-weight="400" text-anchor="start">10</text>
+<text x="764" y="640" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0</text>
+<text x="874" y="640" font-size="13" fill="#111111" font-weight="400" text-anchor="start">20</text>
+<text x="1004" y="640" font-size="13" fill="#111111" font-weight="400" text-anchor="start">20</text>
+<text x="1264" y="640" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Choose supplier ▾</text>
+<circle cx="1180" cy="290" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1180" y="294" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="300" cy="634" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="300" y="638" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="1010" y="640" width="406" height="140" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1030" y="668" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Review drawer — 2 draft POs created</text>
+<circle cx="1390" cy="662" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1390" y="666" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="1030" y="696" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Draft PO · Cedar Supply Co. · 3 lines · $1,284.00   Open</text>
+<text x="1030" y="720" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Draft PO · Maple Hardware Ltd · 1 line · $187.20   Open</text>
+<rect x="1030" y="736" width="200" height="34" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1130.0" y="758.0" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Submit for approval</text>
+<line x1="24" y1="812" x2="1416" y2="812" stroke="#D0D5DD" stroke-width="1"/>
+<text x="24" y="836" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="36" cy="860" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="864" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="56" y="864" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Filters: location; only rows below the reorder point (default) or every rule</text>
+<circle cx="748" cy="860" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="748" y="864" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="768" y="864" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Suggested = max(reorder qty or EOQ, max level − (on hand + on order)), rounded up to the supplier's minimum</text>
+<circle cx="36" cy="886" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="890" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="56" y="890" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Rows without a preferred supplier: pick one before creating the PO</text>
+<circle cx="748" cy="886" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="748" y="890" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="768" y="890" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Space selects a row, p creates the draft POs — one per supplier, lines at supplier's last cost</text>
+<circle cx="36" cy="912" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="916" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="56" y="916" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Review drawer lists the drafts (link to the PO editor) and submits them for approval</text>
+<circle cx="748" cy="912" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="748" y="916" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="768" y="916" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Empty state: “Every item is above its reorder point.”</text>
+</svg>

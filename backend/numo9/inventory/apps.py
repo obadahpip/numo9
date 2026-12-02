@@ -15,6 +15,8 @@ STOCK_AUDIT_TYPES = (
     "inventory.CostingSettings",
     "inventory.LandedCostAllocation",
     "inventory.TrackingSettings",
+    "inventory.ReorderRule",
+    "inventory.StockTake",
 )
 
 
@@ -61,6 +63,9 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.SerialNumber"] = _sweep_serial
         SWEEP_FACTORIES["inventory.TrackingSettings"] = _sweep_tracking_settings
         SWEEP_FACTORIES["inventory.LineTracking"] = _sweep_line_tracking
+        SWEEP_FACTORIES["inventory.ReorderRule"] = _sweep_reorder_rule
+        SWEEP_FACTORIES["inventory.LowStockAlert"] = _sweep_low_stock_alert
+        SWEEP_FACTORIES["inventory.StockTake"] = _sweep_stock_take
 
         from numo9.items.guards import TRACKING_PROBES
 
@@ -87,6 +92,13 @@ class InventoryConfig(AppConfig):
 
         # Moving average / FIFO replace H-04's fixed-cost stub (H-05-T08).
         set_costing_service(LedgerCostingService())
+
+        from . import stock_reports  # noqa: F401 — registers the stock reports (H-07-T06 … T08)
+        from .reorder import on_level_change
+        from .stock import add_level_observer
+
+        # Low-stock alerts are evaluated once every stock change commits (H-07-T03).
+        add_level_observer(on_level_change)
 
 
 def _has_stock_movements(item: Any) -> bool:
@@ -267,5 +279,40 @@ def _sweep_line_tracking(organisation: Any) -> Any:
         source_line_id=str(uuid.uuid4()),
         tracking={"serials": ["SW-1"]},
     )
+    made.save()
+    return made
+
+
+def _sweep_reorder_rule(organisation: Any) -> Any:
+    from decimal import Decimal
+
+    from .models import ReorderRule
+
+    made = ReorderRule(
+        organisation=organisation,
+        item=_sweep_tracked_item(organisation, "none"),
+        location=_sweep_location(organisation),
+        reorder_point=Decimal(1),
+    )
+    made.save()
+    return made
+
+
+def _sweep_low_stock_alert(organisation: Any) -> Any:
+    from .models import LowStockAlert
+
+    made = LowStockAlert(
+        organisation=organisation,
+        item=_sweep_tracked_item(organisation, "none"),
+        location=_sweep_location(organisation),
+    )
+    made.save()
+    return made
+
+
+def _sweep_stock_take(organisation: Any) -> Any:
+    from .models import StockTake
+
+    made = StockTake(organisation=organisation, location=_sweep_location(organisation))
     made.save()
     return made

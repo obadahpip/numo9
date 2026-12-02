@@ -18,6 +18,7 @@ Labels are in the report's language (the person's, or the document language of a
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 from dataclasses import asdict, dataclass
 from typing import Any
@@ -105,6 +106,22 @@ def header_for(
     takes ``date_from``/``date_to``, a balance date (``as_of``, today when empty) otherwise."""
     book = params.get("book") or "accounting"
     basis = params.get("basis")
+    if not getattr(report, "book_specific", True):
+        # H-07-T15: stock reports are the same in every book and basis — the header names neither.
+        made = _period_or_date_header(organisation, report, params, today, language, book, basis)
+        return dataclasses.replace(made, basis_label="", book_label="")
+    return _period_or_date_header(organisation, report, params, today, language, book, basis)
+
+
+def _period_or_date_header(
+    organisation: Any,
+    report: Any,
+    params: dict[str, Any],
+    today: dt.date,
+    language: str | None,
+    book: str,
+    basis: str | None,
+) -> ReportHeader:
     if params.get("date_from") and params.get("date_to"):
         return report_header(
             organisation,

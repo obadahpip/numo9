@@ -179,6 +179,9 @@ class ReportDefinition:
     #: Takes ``book=side_by_side`` (K-07-T14, T16): every value column becomes Accounting ·
     #: Adjustments · Tax, from one run per book.
     side_by_side: ClassVar[bool] = False
+    #: Figures that don't depend on a book or a basis (stock reports, H-07-T15): the header then
+    #: names neither (no "Accounting book", no "Basis: Accrual").
+    book_specific: ClassVar[bool] = True
 
     def clean_params(self, raw: Mapping[str, Any] | None) -> dict[str, Any]:
         raw = dict(raw or {})

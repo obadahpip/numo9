@@ -122,6 +122,11 @@ export const categoryLabels: Record<string, MessageDescriptor> = defineMessages(
     defaultMessage: "Payroll",
     description: "Report category",
   },
+  inventory: {
+    id: "reports.category.inventory",
+    defaultMessage: "Inventory",
+    description: "Report category (H-07): stock valuation, movements, aging",
+  },
   projects: {
     id: "reports.category.projects",
     defaultMessage: "Projects and time",

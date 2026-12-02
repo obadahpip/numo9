@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1293   Remaining: 1494   Progress: 46.39%
+TOTAL ATOMIC TASKS: 2787   Completed: 1310   Remaining: 1477   Progress: 47.00%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1668,23 +1668,23 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ G-04-T12 — i18n (CRA/RQ terminology keys) + guide
 
 [H-07]
-❌ H-07-T01 — Wireframes: reorder fields, suggestions, stock-take (desktop + 375 px), report layouts
-❌ H-07-T02 — ReorderRule model (item, location, reorder_point, reorder_qty, max_level, use_eoq flag)
-❌ H-07-T03 — LowStockAlert model + evaluator on movement commit (on_commit hook) and nightly job
-❌ H-07-T04 — Suggestion service: qty = max(reorder_qty or EOQ, max_level − (on_hand + on_order)), grouped by preferred supplier, MOQ rounding
-❌ H-07-T05 — "Create draft POs" service (one PO per supplier, lines from suggestions, supplier price/last cost) via E-01
-❌ H-07-T06 — Valuation report definition in K-01 (as-at, grouping, method column, totals tie to GL with tie-out footer)
-❌ H-07-T07 — Movement summary/detail report definitions
-❌ H-07-T08 — Stock aging report (buckets 0–30/31–90/91–180/181–365/>365 by layer or average receipt date)
-❌ H-07-T09 — StockTake model (location, status draft/counting/submitted/approved, snapshot) + lines (item, batch/serial, counted qty, system qty, variance)
-❌ H-07-T10 — Stock-take service: start (snapshot), count, submit, approve → adjustment with reason "count"; SoD check
-❌ H-07-T11 — APIs: reorder rules, alerts, suggestions, create POs, stock-takes, report endpoints
-❌ H-07-T12 — Item stock tab reorder fields + low-stock badges in list
-❌ H-07-T13 — Reorder suggestions screen (grouped, select, create POs, review drawer)
-❌ H-07-T14 — Stock-take screens (desktop + mobile, blind count toggle, scan, variance review, approve)
-❌ H-07-T15 — Report screens wired to shared runner with export PDF/XLSX/CSV
-❌ H-07-T16 — Stock-take printable sheet PDF (WeasyPrint, Letter)
-❌ H-07-T17 — Acceptance tests, i18n keys, docs
+✅ H-07-T01 — Wireframes: reorder fields, suggestions, stock-take (desktop + 375 px), report layouts
+✅ H-07-T02 — ReorderRule model (item, location, reorder_point, reorder_qty, max_level, use_eoq flag)
+✅ H-07-T03 — LowStockAlert model + evaluator on movement commit (on_commit hook) and nightly job
+✅ H-07-T04 — Suggestion service: qty = max(reorder_qty or EOQ, max_level − (on_hand + on_order)), grouped by preferred supplier, MOQ rounding
+✅ H-07-T05 — "Create draft POs" service (one PO per supplier, lines from suggestions, supplier price/last cost) via E-01
+✅ H-07-T06 — Valuation report definition in K-01 (as-at, grouping, method column, totals tie to GL with tie-out footer)
+✅ H-07-T07 — Movement summary/detail report definitions
+✅ H-07-T08 — Stock aging report (buckets 0–30/31–90/91–180/181–365/>365 by layer or average receipt date)
+✅ H-07-T09 — StockTake model (location, status draft/counting/submitted/approved, snapshot) + lines (item, batch/serial, counted qty, system qty, variance)
+✅ H-07-T10 — Stock-take service: start (snapshot), count, submit, approve → adjustment with reason "count"; SoD check
+✅ H-07-T11 — APIs: reorder rules, alerts, suggestions, create POs, stock-takes, report endpoints
+✅ H-07-T12 — Item stock tab reorder fields + low-stock badges in list
+✅ H-07-T13 — Reorder suggestions screen (grouped, select, create POs, review drawer)
+✅ H-07-T14 — Stock-take screens (desktop + mobile, blind count toggle, scan, variance review, approve)
+✅ H-07-T15 — Report screens wired to shared runner with export PDF/XLSX/CSV
+✅ H-07-T16 — Stock-take printable sheet PDF (WeasyPrint, Letter)
+✅ H-07-T17 — Acceptance tests, i18n keys, docs
 
 [I-04]
 ❌ I-04-T01 — Analyse client templates; write template schema spec (columns, types, allowed values) in docs/

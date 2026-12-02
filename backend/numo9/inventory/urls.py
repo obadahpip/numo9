@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api, costing_api, documents_api, tracking_api
+from . import api, costing_api, documents_api, reorder_api, stocktake_api, tracking_api
 
 ORG = "o/<uuid:org>/inventory/"
 LOCATION = f"{ORG}locations/<uuid:public_id>"
@@ -150,5 +150,65 @@ urlpatterns += [
         f"{ORG}line-tracking",
         tracking_api.LineTrackingView.as_view(),
         name="inventory-line-tracking",
+    ),
+]
+
+# Reorder rules, low-stock alerts, suggestions and draft POs (H-07-T11).
+urlpatterns += [
+    path(
+        f"{ORG}reorder-rules",
+        reorder_api.ReorderRuleListView.as_view(),
+        name="inventory-reorder-rules",
+    ),
+    path(
+        f"{ORG}items/<uuid:public_id>/reorder-rules",
+        reorder_api.ItemReorderRulesView.as_view(),
+        name="inventory-item-reorder-rules",
+    ),
+    path(
+        f"{ORG}low-stock-alerts",
+        reorder_api.LowStockAlertListView.as_view(),
+        name="inventory-low-stock-alerts",
+    ),
+    path(
+        f"{ORG}reorder/suggestions",
+        reorder_api.SuggestionListView.as_view(),
+        name="inventory-reorder-suggestions",
+    ),
+    path(
+        f"{ORG}reorder/purchase-orders",
+        reorder_api.CreatePurchaseOrdersView.as_view(),
+        name="inventory-reorder-purchase-orders",
+    ),
+    path(
+        f"{ORG}stock-take-settings",
+        reorder_api.StockTakeSettingsView.as_view(),
+        name="inventory-stock-take-settings",
+    ),
+]
+
+# Stock takes (H-07-T11): list, detail and the workflow steps.
+TAKE = f"{ORG}stock-takes/<uuid:public_id>"
+urlpatterns += [
+    path(
+        f"{ORG}stock-takes", stocktake_api.StockTakeListView.as_view(), name="inventory-stock-takes"
+    ),
+    path(TAKE, stocktake_api.StockTakeDetailView.as_view(), name="inventory-stock-take"),
+    path(
+        f"{TAKE}/sheet",
+        stocktake_api.StockTakeSheetView.as_view(),
+        name="inventory-stock-take-sheet",
+    ),
+    *(
+        path(f"{TAKE}/{step}", view.as_view(), name=f"inventory-stock-take-{step}")
+        for step, view in (
+            ("start", stocktake_api.StockTakeStartView),
+            ("count", stocktake_api.StockTakeCountView),
+            ("lines", stocktake_api.StockTakeAddLineView),
+            ("submit", stocktake_api.StockTakeSubmitView),
+            ("reopen", stocktake_api.StockTakeReopenView),
+            ("approve", stocktake_api.StockTakeApproveView),
+            ("cancel", stocktake_api.StockTakeCancelView),
+        )
     ),
 ]

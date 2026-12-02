@@ -2080,3 +2080,91 @@ Rules fixed here (binding for I-02-T02 … T15):
 | 3 | Roll-forward | Cost (opening, additions, disposals, closing) and accumulated amortization (opening, charge, disposals, closing), NBV; totals row |
 | 4 | Ties to the GL | Closing cost and accumulated equal the GL balances of the types' accounts at the To date (✓, or the difference in red with the reconciliation drill-down) |
 | 5 | Drill-down | Asset type → its assets; amounts → the journals behind them |
+
+## H-07 · Reorder & stock reports (H-07-T01)
+
+Phase 2, deliverable H-07 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-07
+card; gap #18 reorder, EXTRA X3 mobile stock-take, X4 grouped suggestions). Low-fidelity frames for
+the reorder fields on the item's Stock tab with the items list's low-stock badges, the reorder
+suggestions screen, the stock take (desktop variance review and the 375 px counting layout) and
+the stock report layouts. Same conventions as above (yellow numbered markers, legend under each
+frame, Canadian sample data continuing the H-03 … H-06 frames). Screens are built from `@numo9/ui`
+only (H-07-T12 … T15). The design is original: Xero has no reorder level, no suggestions, no
+stock take and only basic item reports (gap #18), so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the H-07 pull request.
+
+Rules fixed here (binding for H-07-T02 … T17):
+
+- **One reorder rule per item × location** — reorder point, reorder quantity, optional max level,
+  "use EOQ" (H-11; until the EOQ engine exists the reorder quantity is used and the row says so)
+  and what the alert compares: on hand (default) or available (on hand − reserved). A reorder
+  point of 0 means no alerts.
+- **Low-stock alert** when the compared quantity is **below** the reorder point, evaluated after
+  every stock change (on commit) and nightly; **one open alert per item × location**, resolved when
+  stock is back at or above the point. The nightly job sends one digest of new alerts.
+- **Suggested quantity** = max(reorder qty or EOQ, max level − (on hand + on order)), rounded up to
+  the preferred supplier's minimum order quantity; rows are grouped by preferred supplier; an item
+  without one shows "Choose supplier". "Create draft POs" makes one draft PO per supplier at the
+  supplier's last cost (else the item's purchase price).
+- **Stock take** — draft → counting (snapshot of the system quantity at the start; nothing is
+  frozen) → submitted → approved. Expected = snapshot + movements since the start; variance =
+  counted − expected; approval posts one adjustment with reason **Stock count**. With "separate
+  approver" on (default) the person who counted can't approve. Blind count hides the snapshot
+  until the count is submitted.
+- **Stock reports** in the K-01 engine: valuation (as at, by item / category / location, the
+  costing method shown, total tied to the GL inventory balance in a tie-out footer), movement
+  summary and detail, stock aging (0–30 / 31–90 / 91–180 / 181–365 / > 365 days by receipt date).
+  No book selector: inventory isn't book-specific. Exports PDF / XLSX / CSV are the screen.
+
+### H-07.1 Reorder fields and low-stock badges
+
+![Reorder fields](wireframes/h07-124-reorder-fields.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Reorder card | On the item's Stock tab (tracked items); editing needs `inventory.items.write` |
+| 2 | Rule row | Location, reorder point, reorder qty, max level; reorder point 0 = no alerts |
+| 3 | Use EOQ / alert on | EOQ from H-11 (fallback: reorder qty, flagged); compare on hand or available |
+| 4 | Low-stock chip | Red chip per location below its point; open since; resolves itself |
+| 5 | Items list | "Low stock" badge with the number of locations below their point |
+
+### H-07.2 Reorder suggestions
+
+![Reorder suggestions](wireframes/h07-125-reorder-suggestions.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Filters | Location; below the reorder point (default) or every rule |
+| 2 | Suggested qty | max(reorder qty or EOQ, max level − (on hand + on order)), MOQ rounding shown |
+| 3 | No supplier | "Choose supplier" picker; the row can't go on a PO until one is chosen |
+| 4 | Create draft POs | `Space` selects, `p` creates — one draft PO per supplier |
+| 5 | Review drawer | The drafts with links to the PO editor; submit for approval |
+| 6 | Empty state | "Every item is above its reorder point." |
+
+### H-07.3 Stock take (desktop and 375 px)
+
+![Stock take](wireframes/h07-126-stock-take.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Location, status, snapshot time, blind count flag |
+| 2 | Expected | Snapshot + movements since the start (sales continue during the count) |
+| 3 | Variance | Counted − expected; batch / serial lines name their batch or serial |
+| 4 | Approve | Posts the count adjustment; refused for the counter when "separate approver" is on |
+| 5 | Scan | Camera or wedge scanner, or type an item code / SKU / barcode |
+| 6 | Mobile card | 44 px targets, +/− steppers, numeric keypad |
+
+### H-07.4 Stock reports
+
+![Stock reports](wireframes/h07-127-stock-reports.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Parameters | As at (valuation, aging) or period (movements); group by; location |
+| 2 | Header | Costing method named; no book selector |
+| 3 | Tie-out footer | Total stock value, GL inventory balance, difference (green 0.00 or a warning) |
+| 4 | Other reports | Movement summary / detail; aging buckets by receipt date |
+| 5 | Export | PDF / XLSX / CSV through the shared runner — same rows as the screen |

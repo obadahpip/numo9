@@ -1300,6 +1300,46 @@ Organisation-owned tables with row-level security; written with the stock moveme
 - `inventory_trackingsettings` — audited, one per organisation: `expired_policy` (`warn` default
   / `block`: issuing an expired batch), `expiry_alert_days` (default 30, at most 365).
 
+### Reorder, low-stock alerts and stock takes (H-07) {#inventory-reorder}
+
+Guide: [Reorder points, suggestions and stock takes](../user-guide/reorder-and-stock-takes.md).
+Assumptions (EOQ fallback, MOQ multiples, on order at the default location, SoD default):
+`docs/specs/inventory-reorder.md`. Organisation-owned tables with row-level security.
+
+- `inventory_reorderrule` — audited: `item_id` (tracked items only), `location_id`,
+  `reorder_point`, `reorder_qty`, `max_level` (nullable), `use_eoq`, `alert_on` (`on_hand`
+  default / `available` = on hand − reserved); quantities in the base unit, Decimal(24, 6). One
+  live rule per item × location (`inventory_reorderrule_item_location`, soft-deleted rules don't
+  count); quantities ≥ 0 and the max level not below the reorder point (database checks). A
+  reorder point of 0 means no alerts and no suggestions.
+- `inventory_lowstockalert` — system rows: `item_id`, `location_id`, `rule_id`, `status`
+  (`open` / `resolved`, `resolved_at` in step), `qty` and `reorder_point` when opened, `basis`,
+  `opened_at`, `notified_at` (named by the nightly digest). **One open alert per item × location**
+  (`inventory_lowstock_one_open`). Opened / resolved by `numo9.inventory.reorder.evaluate` once each
+  stock change commits (stock-level observer, `transaction.on_commit`) and nightly
+  (`numo9.inventory.low_stock_alerts`, 07:37 UTC: re-evaluation + one digest notification
+  `inventory.stock.low` per organisation).
+- `inventory_trackingsettings.stock_take_separate_approver` — default true: the person who
+  submitted a stock take or counted a line can't approve it (403 `inventory.stocktake.same_person`).
+- `inventory_stocktake` — audited: `number` (`ST-0001` from the start, unique per organisation),
+  `location_id`, `status` (`draft` → `counting` → `submitted` → `approved`, or `cancelled`),
+  `blind` (default true: system quantities hidden until submitted), `notes`, `started_at` / `_by`
+  (the snapshot), `submitted_at` / `_by`, `approved_at` / `_by`, `cancelled_at`,
+  `adjustment_id` (the posted "count" `inventory_stockadjustment`, none without variances),
+  `version`. Checks: started ⇒ numbered and dated; approved ⇒ approval time.
+- `inventory_stocktakeline` — `stock_take_id`, `position`, `item_id`, `batch_id` or `serial_id`
+  (never both), `snapshot_qty` (system quantity at the start), `counted_qty` (≥ 0) /
+  `counted_by_id` / `counted_at`, and from submission `moved_qty` (movements at the location
+  created after the start), `expected_qty` (= snapshot + moved), `variance` (= counted −
+  expected). One per stock take × item × batch × serial (`NULLS NOT DISTINCT`).
+
+Reports (K-01, category `inventory`, feature `inventory.items.read`, not book-specific — the
+header names no book or basis): `inventory_valuation` (as at; group by item / category / location;
+total, **GL inventory balance** and **difference** footer — an `error` alert when not 0.00),
+`stock_movement_summary`, `stock_movement_detail`, `stock_aging` (0–30 / 31–90 / 91–180 /
+181–365 / > 365 days, FIFO layers or receipt dates). The items API's `low_stock` is the number of
+open alerts of the item.
+
 ## Finance (`finance`) {#finance}
 
 Design: [ADR-0010 loan engine](../adr/0010-loan-engine.md) (FN-01, the plan's "ADR-007"); user

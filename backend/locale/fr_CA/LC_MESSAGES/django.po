@@ -9,6 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 02:57-0500\n"
+"POT-Creation-Date: 2026-12-02 03:31-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -9195,6 +9196,9 @@ msgstr ""
 msgid "expiry alert (days before)"
 msgstr ""
 
+msgid "a different person approves stock takes"
+msgstr "une autre personne approuve les inventaires physiques"
+
 #, fuzzy
 #| msgid "trial settings"
 msgid "batch settings"
@@ -9244,12 +9248,112 @@ msgid "Post and reverse stock adjustments and transfers (they post journals)"
 msgstr "Comptabiliser et contrepasser des ajustements et des transferts de stock (ils passent des écritures)"
 
 #, python-format
+msgid "%(name)s isn't a supplier of this organisation: add the supplier role first."
+msgstr "%(name)s n’est pas un fournisseur de cette organisation : ajoutez d’abord le rôle de fournisseur."
+
+msgid "Choose at least one suggestion to order."
+msgstr "Choisissez au moins une suggestion à commander."
+
+msgid "That reorder rule no longer exists: refresh the suggestions."
+msgstr "Cette règle de réapprovisionnement n’existe plus : actualisez les suggestions."
+
+#, python-format
+msgid "Choose a supplier for %(item)s first: it has no preferred supplier."
+msgstr "Choisissez d’abord un fournisseur pour %(item)s : il n’a pas de fournisseur préféré."
+
+#, python-format
+msgid "Enter a quantity above zero to order %(item)s."
+msgstr "Entrez une quantité supérieure à zéro pour commander %(item)s."
+
+msgid "Reorder suggestions"
+msgstr "Suggestions de réapprovisionnement"
+
+#, python-format
 msgid "back-dated change of %(date)s"
 msgstr "modification antidatée du %(date)s"
 
 #, python-format
 msgid "back-dated change of %(date)s — %(locked)s is locked"
 msgstr "modification antidatée du %(date)s — le %(locked)s est verrouillé"
+
+#, python-format
+msgid "%(count)s items are below their reorder point"
+msgstr "%(count)s articles sont sous leur point de commande"
+
+#, python-format
+msgid "Since the last check %(count)s items went below their reorder point (%(items)s). Review the reorder suggestions to order them."
+msgstr "Depuis la dernière vérification, %(count)s articles sont passés sous leur point de commande (%(items)s). Consultez les suggestions de réapprovisionnement pour les commander."
+
+msgid "This id isn't valid."
+msgstr "Cet identifiant n’est pas valide."
+
+msgid "Each location can have one rule only."
+msgstr "Chaque emplacement ne peut avoir qu’une seule règle."
+
+msgid "That reorder rule doesn't exist."
+msgstr "Cette règle de réapprovisionnement n’existe pas."
+
+msgid "That supplier doesn't exist."
+msgstr "Ce fournisseur n’existe pas."
+
+msgid "On hand"
+msgstr "En stock"
+
+msgid "Available (on hand − reserved)"
+msgstr "Disponible (en stock − réservé)"
+
+msgid "reorder point"
+msgstr "point de commande"
+
+msgid "reorder quantity"
+msgstr "quantité à commander"
+
+msgid "max level"
+msgstr "niveau maximal"
+
+msgid "use EOQ"
+msgstr "utiliser la QEC"
+
+msgid "alert on"
+msgstr "alerte sur"
+
+msgid "reorder rule"
+msgstr "règle de réapprovisionnement"
+
+msgid "reorder rules"
+msgstr "règles de réapprovisionnement"
+
+#, python-format
+msgid "%(item)s isn't tracked stock: only tracked items have reorder points."
+msgstr "%(item)s n’est pas un article stocké suivi : seuls les articles suivis ont un point de commande."
+
+msgid "Enter zero or more."
+msgstr "Entrez zéro ou plus."
+
+#, python-format
+msgid "The max level can't be below the reorder point (%(point)s)."
+msgstr "Le niveau maximal ne peut pas être inférieur au point de commande (%(point)s)."
+
+msgid "quantity when opened"
+msgstr "quantité à l’ouverture"
+
+msgid "reorder point when opened"
+msgstr "point de commande à l’ouverture"
+
+msgid "opened"
+msgstr "ouverte"
+
+msgid "resolved"
+msgstr "résolue"
+
+msgid "notified"
+msgstr "notifiée"
+
+msgid "low-stock alert"
+msgstr "alerte de stock bas"
+
+msgid "low-stock alerts"
+msgstr "alertes de stock bas"
 
 msgid "Inventory GL differs from the stock valuation"
 msgstr "Le stock au grand livre diffère de la valeur des stocks"
@@ -9368,6 +9472,293 @@ msgstr "%(item)s n’est pas un article stocké : les services et les articles n
 #, python-format
 msgid "%(location)s is archived: choose an active location, or restore it first."
 msgstr "%(location)s est archivé : choisissez un emplacement actif, ou restaurez-le d’abord."
+
+msgid "Uncategorised"
+msgstr "Sans catégorie"
+
+msgid "FIFO"
+msgstr "PEPS"
+
+#, python-format
+msgid "%(method)s, per location"
+msgstr "%(method)s, par emplacement"
+
+msgid "Inventory valuation"
+msgstr "Évaluation des stocks"
+
+msgid "Stock quantity and value as at a date by item, category or location, tied to the GL."
+msgstr "Quantité et valeur du stock à une date, par article, catégorie ou emplacement, rapprochées du grand livre."
+
+msgid "stock valuation"
+msgstr "évaluation du stock"
+
+msgid "inventory value"
+msgstr "valeur des stocks"
+
+msgid "Unit cost"
+msgstr "Coût unitaire"
+
+msgid "Value"
+msgstr "Valeur"
+
+#, python-format
+msgid "Costing method: %(method)s"
+msgstr "Méthode d’établissement du coût : %(method)s"
+
+msgid "Total stock value"
+msgstr "Valeur totale du stock"
+
+msgid "GL inventory balance"
+msgstr "Solde des stocks au grand livre"
+
+msgid "Difference (stock value − GL)"
+msgstr "Écart (valeur du stock − grand livre)"
+
+#, python-format
+msgid "The stock value (%(value)s) differs from the GL inventory balance (%(gl)s). Look for a manual journal to an inventory account or a stock journal reversed by hand."
+msgstr "La valeur du stock (%(value)s) diffère du solde des stocks au grand livre (%(gl)s). Cherchez une écriture manuelle dans un compte de stocks ou une écriture de stock contrepassée à la main."
+
+msgid "Stock movement summary"
+msgstr "Sommaire des mouvements de stock"
+
+msgid "Opening, receipts, issues, adjustments, transfers and closing stock for a period."
+msgstr "Stock d’ouverture, réceptions, sorties, ajustements, transferts et stock de clôture d’une période."
+
+msgid "inventory roll-forward"
+msgstr "continuité des stocks"
+
+msgid "Opening"
+msgstr "Ouverture"
+
+msgid "Receipts"
+msgstr "Réceptions"
+
+msgid "Issues"
+msgstr "Sorties"
+
+msgid "Adjustments"
+msgstr "Ajustements"
+
+msgid "Transfers"
+msgstr "Transferts"
+
+msgid "Assemblies"
+msgstr "Assemblages"
+
+msgid "Closing"
+msgstr "Clôture"
+
+msgid "Closing value"
+msgstr "Valeur de clôture"
+
+msgid "Stock movement detail"
+msgstr "Détail des mouvements de stock"
+
+msgid "Every stock movement of a period, by item, with its cost."
+msgstr "Chaque mouvement de stock d’une période, par article, avec son coût."
+
+msgid "stock card"
+msgstr "fiche de stock"
+
+msgid "inventory transactions"
+msgstr "opérations de stock"
+
+#, python-format
+msgid "Total %(item)s"
+msgstr "Total %(item)s"
+
+msgid "Stock aging"
+msgstr "Ancienneté des stocks"
+
+msgid "Stock on hand by age since it arrived: 0–30, 31–90, 91–180, 181–365 and over 365 days."
+msgstr "Stock en main selon son ancienneté depuis l’arrivée : 0–30, 31–90, 91–180, 181–365 et plus de 365 jours."
+
+msgid "slow-moving stock"
+msgstr "stock à rotation lente"
+
+msgid "inventory age"
+msgstr "ancienneté des stocks"
+
+msgid "0–30 days"
+msgstr "0–30 jours"
+
+msgid "31–90 days"
+msgstr "31–90 jours"
+
+msgid "91–180 days"
+msgstr "91–180 jours"
+
+msgid "181–365 days"
+msgstr "181–365 jours"
+
+msgid "Over 365 days"
+msgstr "Plus de 365 jours"
+
+msgid "All locations (organisation-wide costing)"
+msgstr "Tous les emplacements (coût établi pour toute l’organisation)"
+
+#, python-format
+msgid "%(take)s is %(status)s: that step isn't possible now."
+msgstr "%(take)s est à l’état %(status)s : cette étape n’est pas possible maintenant."
+
+msgid "Enter the quantity counted: zero or more."
+msgstr "Entrez la quantité comptée : zéro ou plus."
+
+#, python-format
+msgid "%(location)s is archived: choose an active location."
+msgstr "%(location)s est archivé : choisissez un emplacement actif."
+
+#, python-format
+msgid "%(location)s is archived: restore it before counting."
+msgstr "%(location)s est archivé : rétablissez-le avant de compter."
+
+msgid "That line isn't on this stock take."
+msgstr "Cette ligne ne fait pas partie de cet inventaire physique."
+
+#, python-format
+msgid "%(item)s isn't tracked stock: only tracked items are counted."
+msgstr "%(item)s n’est pas un article stocké suivi : seuls les articles suivis sont comptés."
+
+#, python-format
+msgid "%(item)s is batch-tracked: enter the batch number."
+msgstr "%(item)s est suivi par lot : entrez le numéro de lot."
+
+#, python-format
+msgid "Serial %(serial)s of %(item)s isn't known: receive it first."
+msgstr "Le numéro de série %(serial)s de %(item)s est inconnu : recevez-le d’abord."
+
+#, python-format
+msgid "%(item)s is already on this stock take: change its count instead."
+msgstr "%(item)s fait déjà partie de cet inventaire physique : modifiez plutôt son compte."
+
+#, python-format
+msgid "%(count)s lines aren't counted yet. Count them, or submit with “count the rest as zero”."
+msgstr "%(count)s lignes ne sont pas encore comptées. Comptez-les ou soumettez avec « compter le reste à zéro »."
+
+#, python-format
+msgid "You counted %(take)s, so someone else has to approve it."
+msgstr "Vous avez compté %(take)s : quelqu’un d’autre doit l’approuver."
+
+#, python-format
+msgid "Variances of stock take %(number)s"
+msgstr "Écarts de l’inventaire physique %(number)s"
+
+#, python-format
+msgid "Count %(number)s"
+msgstr "Compte %(number)s"
+
+msgid "Blind count is chosen before the count starts."
+msgstr "Le comptage à l’aveugle se choisit avant le début du compte."
+
+msgid "That item doesn't exist."
+msgstr "Cet article n’existe pas."
+
+msgid "Counting"
+msgstr "Comptage"
+
+msgid "Submitted"
+msgstr "Soumis"
+
+msgid "blind count"
+msgstr "comptage à l’aveugle"
+
+msgid "started"
+msgstr "commencée"
+
+msgid "submitted"
+msgstr "soumis"
+
+msgid "submitted by"
+msgstr "soumise par"
+
+msgid "approved"
+msgstr "approuvée"
+
+msgid "approved by"
+msgstr "approuvé par"
+
+msgid "cancelled"
+msgstr "annulé"
+
+msgid "count adjustment"
+msgstr "ajustement de compte"
+
+msgid "stock take"
+msgstr "inventaire physique"
+
+msgid "stock takes"
+msgstr "inventaires physiques"
+
+msgid "Draft stock take"
+msgstr "Inventaire physique (brouillon)"
+
+msgid "system quantity at the start"
+msgstr "quantité du système au départ"
+
+msgid "counted quantity"
+msgstr "quantité comptée"
+
+msgid "counted by"
+msgstr "compté par"
+
+msgid "counted"
+msgstr "compté"
+
+msgid "moved since the start"
+msgstr "mouvements depuis le départ"
+
+msgid "expected quantity"
+msgstr "quantité attendue"
+
+msgid "stock take line"
+msgstr "ligne d’inventaire physique"
+
+msgid "stock take lines"
+msgstr "lignes d’inventaire physique"
+
+#, python-format
+msgid "Batch %(number)s"
+msgstr "Lot %(number)s"
+
+#, python-format
+msgid "Serial %(number)s"
+msgstr "Série %(number)s"
+
+#, python-format
+msgid "Stock take %(number)s"
+msgstr "Inventaire physique %(number)s"
+
+#, python-format
+msgid "Location: %(code)s · %(name)s"
+msgstr "Emplacement : %(code)s · %(name)s"
+
+#, python-format
+msgid "%(status)s · started %(date)s"
+msgstr "%(status)s · commencé le %(date)s"
+
+msgid "Blind count: system quantities are not printed."
+msgstr "Comptage à l’aveugle : les quantités du système ne sont pas imprimées."
+
+msgid "Item"
+msgstr "Article"
+
+msgid "Batch / serial"
+msgstr "Lot / série"
+
+msgid "Unit"
+msgstr "Unité"
+
+msgid "Counted"
+msgstr "Compté"
+
+msgid "Nothing to count at this location."
+msgstr "Rien à compter à cet emplacement."
+
+msgid "Counted by"
+msgstr "Compté par"
+
+msgid "Checked by"
+msgstr "Vérifié par"
 
 #, fuzzy
 #| msgid "Limits must be a list of named values."
@@ -9961,11 +10352,6 @@ msgstr "fournisseur"
 #| msgid "supplier"
 msgid "item suppliers"
 msgstr "fournisseur"
-
-#, fuzzy, python-format
-#| msgid "This user isn't a member of this organisation. Choose one of its users."
-msgid "%(name)s isn't a supplier of this organisation: add the supplier role first."
-msgstr "Cet utilisateur n’est pas membre de cette organisation. Choisissez l’un de ses utilisateurs."
 
 #, fuzzy
 #| msgid "Use the two-letter country code, e.g. CA."
@@ -10874,9 +11260,6 @@ msgstr "Reclassement"
 msgid "Tax adjustment"
 msgstr "Ajustement fiscal"
 
-msgid "Closing"
-msgstr "Clôture"
-
 msgid "Depreciation"
 msgstr "Amortissement"
 
@@ -10991,9 +11374,6 @@ msgstr "Refusée"
 
 msgid "Withdrawn"
 msgstr "Retirée"
-
-msgid "submitted by"
-msgstr "soumise par"
 
 msgid "submitted at"
 msgstr "soumise le"
@@ -12920,9 +13300,6 @@ msgstr "membre du personnel de la plateforme"
 msgid "user acted as"
 msgstr "utilisateur incarné"
 
-msgid "started"
-msgstr "commencée"
-
 msgid "expires"
 msgstr "expire"
 
@@ -13102,11 +13479,6 @@ msgstr ""
 #| msgid "There's no journal with this id in this organisation."
 msgid "There's no bill with this id in this organisation."
 msgstr "Aucune écriture de journal ne porte cet identifiant dans cette organisation."
-
-#, fuzzy
-#| msgid "That document doesn't exist."
-msgid "That supplier doesn't exist."
-msgstr "Ce document n'existe pas."
 
 msgid "Those payment terms don't exist."
 msgstr "Ces conditions de paiement n’existent pas."
@@ -13667,11 +14039,6 @@ msgstr "événement de livraison le"
 #| msgid "delivery event at"
 msgid "delivery instructions"
 msgstr "événement de livraison le"
-
-#, fuzzy
-#| msgid "Approved"
-msgid "approved by"
-msgstr "Approuvée"
 
 #, fuzzy
 #| msgid "applied at"
@@ -14281,9 +14648,6 @@ msgstr "Saisir, soumettre et consulter vos propres notes de frais"
 msgid "There's no purchase order with this id in this organisation."
 msgstr "Aucun bon de commande ne porte cet identifiant dans cette organisation."
 
-msgid "That item doesn't exist."
-msgstr "Cet article n’existe pas."
-
 msgid "The delivery date is before the order date."
 msgstr "La date de livraison est antérieure à la date de commande."
 
@@ -14890,11 +15254,6 @@ msgstr "Solde"
 #| msgid "net income"
 msgid "Accounting net income"
 msgstr "résultat net"
-
-#, fuzzy
-#| msgid "Documents"
-msgid "Adjustments"
-msgstr "Documents"
 
 #, fuzzy
 #| msgid "error code"
@@ -16200,9 +16559,6 @@ msgstr ""
 #| msgid "Preview"
 msgid "revised"
 msgstr "Aperçu"
-
-msgid "approved"
-msgstr "approuvée"
 
 msgid "voided"
 msgstr "annulée"
@@ -18186,9 +18542,6 @@ msgstr "Saisissez un temps de zéro ou plus."
 msgid "%(fixed)s of this day is submitted or approved and can't be taken away here."
 msgstr "%(fixed)s de cette journée est soumis ou approuvé et ne peut pas être retiré ici."
 
-msgid "Submitted"
-msgstr "Soumis"
-
 msgid "Task rate"
 msgstr "Taux de la tâche"
 
@@ -18780,9 +19133,6 @@ msgstr "Relevé des opérations"
 
 #~ msgid "retained earnings"
 #~ msgstr "bénéfices non répartis"
-
-#~ msgid "Asset number"
-#~ msgstr "Numéro d'immobilisation"
 
 #~ msgid "Name"
 #~ msgstr "Nom"

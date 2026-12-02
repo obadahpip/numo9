@@ -42,6 +42,8 @@ export interface ItemRow {
   archived: boolean;
   /** Stock badge: null until locations & stock on hand (H-03). */
   on_hand: string | null;
+  /** H-07-T12: locations below their reorder point (tracked stock), else null. */
+  low_stock?: number | null;
   /** Base margin in % (1 dp), null when the price or the cost is missing. */
   margin_pct: string | null;
   image: string | null;

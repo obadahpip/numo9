@@ -12,7 +12,8 @@
  * Tax reports (G-05-T10) add the tax period presets (current, last filed), the tie-out card and
  * the flags and document links of their rows (`tax/TaxPanel.tsx`). The aged receivables and
  * payables reports (K-03) add the age-by and bucket fields and the organisation's aging settings
- * (`aging/`).
+ * (`aging/`). Stock reports (H-07-T15, category inventory) add group by, location, measure and
+ * item, the GL tie-out card of the valuation, and show no book or basis label.
  */
 import {
   Badge,
@@ -50,6 +51,12 @@ import { BookSwitch } from "./BookSwitch";
 import { BOOK_RECONCILIATION, BookReconciliationPanel } from "./books/BookReconciliationPanel";
 import { AGING_REPORTS, AgingSettingsPanel } from "./aging/AgingSettingsPanel";
 import { CONTROL_REPORTS, ControlCard } from "./aging/ControlCard";
+import {
+  INVENTORY_CATEGORY,
+  InventoryParams,
+  StockTieOutCard,
+} from "./inventory/InventoryReportPanel";
+import { ivm } from "./inventory/messages";
 import { am } from "./aging/messages";
 import { TAX_PERIODS, TaxRowsPanel, TieOutCard, TIE_REPORT } from "./tax/TaxPanel";
 import { tm } from "./tax/messages";
@@ -516,6 +523,10 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             />
           </label>
         ) : null}
+        {report.category === INVENTORY_CATEGORY ? (
+          // H-07-T15: group by, location, measure, item of the stock reports.
+          <InventoryParams org={org} report={report} params={params} set={set} />
+        ) : null}
         {names.has("tracking") ? (
           <label className="flex flex-col gap-1 text-xs font-semibold text-fg">
             {fm(runner.tracking)}
@@ -574,7 +585,7 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
               <p className="text-sm font-semibold text-fg">{header.status_label}</p>
             ) : null}
             <div className="mt-1 flex flex-wrap gap-2">
-              {header.basis_label ? (
+              {header.basis_label && report.category !== INVENTORY_CATEGORY ? (
                 <Link
                   href={taxSettingsUrl(org, "tax-basis")}
                   data-tax-settings-link="tax-basis"
@@ -583,13 +594,20 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
                   <Badge tone="neutral">{header.basis_label}</Badge>
                 </Link>
               ) : null}
-              {/* K-07-T17: the tax book's label carries the accent, as its frame does. */}
-              <Badge
-                tone={taxBook ? "accent" : "neutral"}
-                data-tax-book-label={taxBook ? "" : undefined}
-              >
-                {header.book_label}
-              </Badge>
+              {report.category === INVENTORY_CATEGORY ? (
+                // H-07-T15: inventory isn't book-specific — no book label (and no book switch).
+                <span className="text-xs text-fg-muted" data-not-book-specific="">
+                  {fm(ivm.notBookSpecific)}
+                </span>
+              ) : (
+                /* K-07-T17: the tax book's label carries the accent, as its frame does. */
+                <Badge
+                  tone={taxBook ? "accent" : "neutral"}
+                  data-tax-book-label={taxBook ? "" : undefined}
+                >
+                  {header.book_label}
+                </Badge>
+              )}
             </div>
             {(body.alerts ?? [])
               .filter(
@@ -635,6 +653,7 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             <BookReconciliationPanel org={org} body={body} />
           ) : null}
           {CONTROL_REPORTS.has(report.id) ? <ControlCard org={org} body={body} /> : null}
+          {report.category === INVENTORY_CATEGORY ? <StockTieOutCard body={body} /> : null}
           {AGING_REPORTS.has(report.id) ? (
             <AgingSettingsPanel
               org={org}

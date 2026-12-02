@@ -1,0 +1,56 @@
+{% extends "documents/base.html" %}
+{% load i18n %}
+{% comment %}H-07-T16 — the printable stock-take count sheet (Letter, 1 in margins): one row per line
+of the count with a box for the counted quantity; the system quantity only when the count isn't
+blind (or once it is submitted). Lines in the screen's order.{% endcomment %}
+{% block title %}{{ title }}{% endblock %}
+{% block style %}
+  .sheet-head { margin-block-end: 12pt; }
+  .sheet-head .line { font-size: 9pt; color: #5B6472; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th.num, td.num { text-align: end; }
+  td.box { border: 1pt solid #111111; width: 64pt; height: 16pt; }
+  .signatures { margin-block-start: 24pt; display: flex; gap: 24pt; font-size: 9pt; }
+  .signatures div { flex: 1; border-block-start: 1pt solid #111111; padding-block-start: 4pt; }
+{% endblock %}
+{% block content %}
+  <div class="sheet-head">
+    <h1>{{ title }}</h1>
+    <div><strong>{{ organisation }}</strong></div>
+    <div class="line">{{ location_line }}</div>
+    <div class="line">{{ status_line }}</div>
+    {% if blind %}<div class="line">{% translate "Blind count: system quantities are not printed." %}</div>{% endif %}
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>{% translate "Item" %}</th>
+        <th>{% translate "Batch / serial" %}</th>
+        <th>{% translate "Unit" %}</th>
+        {% if show_system %}<th class="num">{% translate "System" %}</th>{% endif %}
+        <th>{% translate "Counted" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ row.number }}</td>
+          <td>{{ row.item }}</td>
+          <td>{{ row.tracking }}</td>
+          <td>{{ row.unit }}</td>
+          {% if show_system %}<td class="num">{{ row.system }}</td>{% endif %}
+          <td class="box">{{ row.counted }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="muted">{% translate "Nothing to count at this location." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="signatures">
+    <div>{% translate "Counted by" %}</div>
+    <div>{% translate "Date" %}</div>
+    <div>{% translate "Checked by" %}</div>
+  </div>
+{% endblock %}

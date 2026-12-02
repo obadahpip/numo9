@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Reorder — item Stock tab reorder fields and low-stock badges">
+<title>Numo9 wireframe — Reorder — item Stock tab reorder fields and low-stock badges</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Items › CH-100 Oak dining chair</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">CH-100 · Oak dining chair</text>
+<rect x="24" y="140" width="300" height="36" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="24" y="164" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Details</text>
+<text x="104" y="164" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Stock</text>
+<rect x="104" y="172" width="44" height="3" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="176" y="164" font-size="14" fill="#5B6472" font-weight="500" text-anchor="start">Batches/Serials</text>
+<rect x="24" y="196" width="900" height="360" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="48" y="228" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Reorder</text>
+<circle cx="130" cy="223" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="130" y="227" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="48" y="252" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Numo9 alerts you when stock at a location falls below its reorder point and suggests a purchase order.</text>
+<rect x="48" y="272" width="810" height="34" rx="0" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+<text x="58" y="294" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Location</text>
+<text x="238" y="294" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Reorder point</text>
+<text x="358" y="294" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Reorder qty</text>
+<text x="478" y="294" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Max level</text>
+<text x="598" y="294" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Use EOQ</text>
+<text x="718" y="294" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Alert on</text>
+<rect x="48" y="306" width="810" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="58" y="328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Main warehouse</text>
+<text x="238" y="328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">20</text>
+<text x="358" y="328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">48</text>
+<text x="478" y="328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">120</text>
+<text x="598" y="328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="718" y="328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">On hand</text>
+<rect x="48" y="340" width="810" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="58" y="362" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Montréal store</text>
+<text x="238" y="362" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6</text>
+<text x="358" y="362" font-size="13" fill="#111111" font-weight="400" text-anchor="start">12</text>
+<text x="478" y="362" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="598" y="362" font-size="13" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="718" y="362" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Available</text>
+<rect x="48" y="374" width="810" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="58" y="396" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Calgary depot</text>
+<text x="238" y="396" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0  (no alerts)</text>
+<circle cx="560" cy="290" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="560" y="294" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="700" cy="290" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="700" y="294" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="48" y="424" width="140" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="118.0" y="446.0" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">+ Add location</text>
+<rect x="760" y="424" width="140" height="34" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="830.0" y="446.0" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Save rules</text>
+<text x="48" y="484" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reorder point 0 = no alerts. Max level: order up to it (minus on hand and on order). EOQ comes from the EOQ engine (H-11) when on.</text>
+<rect x="948" y="196" width="468" height="360" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="972" y="228" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Stock now</text>
+<text x="972" y="262" font-size="13" fill="#344054" font-weight="600" text-anchor="start">Main warehouse</text>
+<text x="1300" y="262" font-size="13" fill="#111111" font-weight="400" text-anchor="start">14 on hand</text>
+<rect x="972" y="272" width="156" height="22" rx="11" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="1050.0" y="287" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle">Low stock · below 20</text>
+<circle cx="1180" cy="283" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1180" y="287" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="972" y="322" font-size="13" fill="#344054" font-weight="600" text-anchor="start">Montréal store</text>
+<text x="1300" y="322" font-size="13" fill="#111111" font-weight="400" text-anchor="start">9 on hand</text>
+<text x="972" y="362" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Open alert since 28 Nov 2026 · resolved when stock is back at or above 20</text>
+<rect x="972" y="384" width="220" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1082.0" y="406.0" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">See reorder suggestions →</text>
+<text x="24" y="600" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Items list (excerpt)</text>
+<circle cx="200" cy="595" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="200" y="599" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="616" width="1060" height="34" rx="0" fill="#F2F4F7" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="638" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Code</text>
+<text x="174" y="638" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Name</text>
+<text x="534" y="638" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Type</text>
+<text x="694" y="638" font-size="12" fill="#344054" font-weight="700" text-anchor="start">On hand</text>
+<text x="894" y="638" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Status</text>
+<rect x="24" y="650" width="1060" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="672" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100</text>
+<text x="174" y="672" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Oak dining chair</text>
+<text x="534" y="672" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Tracked</text>
+<text x="694" y="672" font-size="13" fill="#111111" font-weight="400" text-anchor="start">23</text>
+<rect x="24" y="684" width="1060" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="706" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TB-200</text>
+<text x="174" y="706" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Maple table</text>
+<text x="534" y="706" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Tracked</text>
+<text x="694" y="706" font-size="13" fill="#111111" font-weight="400" text-anchor="start">41</text>
+<rect x="24" y="718" width="1060" height="34" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="34" y="740" font-size="13" fill="#111111" font-weight="400" text-anchor="start">PT-500</text>
+<text x="174" y="740" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Wood stain 500 mL</text>
+<text x="534" y="740" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Tracked</text>
+<text x="694" y="740" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0</text>
+<rect x="828" y="657" width="79" height="22" rx="11" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="867.5" y="672" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle">Low stock</text>
+<rect x="828" y="725" width="107" height="22" rx="11" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="881.5" y="740" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle">Low stock · 2</text>
+<line x1="24" y1="800" x2="1416" y2="800" stroke="#D0D5DD" stroke-width="1"/>
+<text x="24" y="824" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="36" cy="848" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="852" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="56" y="852" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Reorder card on the Stock tab (tracked items; editing needs inventory.items.write)</text>
+<circle cx="748" cy="848" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="748" y="852" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="768" y="852" font-size="12" fill="#344054" font-weight="400" text-anchor="start">One rule per item × location: reorder point, reorder qty, max level</text>
+<circle cx="36" cy="874" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="878" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="56" y="878" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Use EOQ (H-11) — until the EOQ engine exists, the reorder qty is used (flagged)</text>
+<circle cx="748" cy="874" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="748" y="878" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="768" y="878" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Low-stock chip: on hand (or available) below the reorder point; one open alert per location</text>
+<circle cx="36" cy="900" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="904" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="56" y="904" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Items list: red Low stock badge with the number of locations below their point</text>
+</svg>

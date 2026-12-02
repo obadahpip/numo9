@@ -1821,6 +1821,11 @@ class TrackingSettings(AuditedModel, OrgOwnedModel):
         default=EXPIRY_SOON_DAYS,
         db_default=EXPIRY_SOON_DAYS,
     )
+    #: H-07-T10: segregation of duties on stock takes — the person who counted (or submitted) a
+    #: stock take can't approve it. On by default.
+    stock_take_separate_approver = models.BooleanField(
+        _("a different person approves stock takes"), default=True, db_default=True
+    )
 
     class Meta:
         verbose_name = _("batch settings")
@@ -1846,3 +1851,14 @@ class TrackingSettings(AuditedModel, OrgOwnedModel):
 
     def audit_label(self) -> str:
         return str(_("Batch settings"))
+
+
+# ---- reorder rules, low-stock alerts and stock takes (H-07) ----------------------------------
+# Defined in their own modules (kept apart from the H-03 … H-06 models) and registered here.
+from .reorder_models import AlertBasis as AlertBasis  # noqa: E402
+from .reorder_models import AlertStatus as AlertStatus  # noqa: E402
+from .reorder_models import LowStockAlert as LowStockAlert  # noqa: E402
+from .reorder_models import ReorderRule as ReorderRule  # noqa: E402
+from .stocktake_models import StockTake as StockTake  # noqa: E402
+from .stocktake_models import StockTakeLine as StockTakeLine  # noqa: E402
+from .stocktake_models import StockTakeStatus as StockTakeStatus  # noqa: E402
