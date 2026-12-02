@@ -1,0 +1,424 @@
+"""Book depreciation runs (I-02): preview, post and roll back "Run depreciation to <period end>".
+
+**Preview** (I-02-T05) — ``preview(organisation, period_end)`` works out, without writing
+anything, every **registered** asset's accounting-book charge up to ``period_end`` (a month end):
+
+- an asset already charged by a posted run continues from the month after that run's period end,
+  with the accumulated amortization the run left (``DepreciationLine.closing_accumulated``) — and,
+  for declining balance, the accumulated amortization at the start of the fiscal year, so the year
+  continues on its opening value;
+- an asset never charged starts from its first month (in-service date and convention) — or, when it
+  was bought before the register's start date (I-01-T08, the conversion date), from that date with
+  its opening accumulated amortization;
+- so **catch-up periods** come by themselves: an asset registered late (in service in August, first
+  run in November) is charged August…November in the November run (``PreviewLine.catch_up``), and a
+  run after a gap of several months charges every month of the gap.
+
+Each asset's months are run through the shared calculators (``numo9.assets.book.schedule``,
+monthly periods inside the organisation's fiscal years — the same functions as the schedule
+preview), so the run's total is the sum of the per-asset schedules by construction. Assets whose
+books can't be calculated (a registered asset always can — the registration rules require the
+fields) are listed in ``skipped`` with what is missing; assets with nothing to charge (fully
+amortized, not yet in service) give no line. Lines are grouped by asset type (``by_type``) with the
+type's expense and accumulated-amortization accounts — the journal's lines (I-02-T06).
+
+The period is checked first (``check_period``): a month end, not after the current month, after
+the latest posted run (equal → "already run", naming its journal).
+"""
+
+from __future__ import annotations
+
+import calendar
+import datetime as dt
+from collections import defaultdict
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+from decimal import Decimal
+from typing import Any
+
+from django.core.exceptions import ValidationError
+from django.utils.translation import gettext as _
+
+from numo9.tenancy.context import org_context
+
+from .book import ZERO, BookSettings, IncompleteSettings, Period, year_of
+from .book import schedule as book_schedule
+from .models import AssetStatus, FixedAsset
+from .run_models import DepreciationLine, DepreciationRun, RunStatus
+
+#: Refusals answered with HTTP 409 by the API (the state of the books, not the input).
+CONFLICT_CODES = frozenset(
+    {
+        "assets.depreciation.already_run",
+        "assets.depreciation.before_last_run",
+        "assets.depreciation.locked",
+        "assets.depreciation.in_progress",
+        "assets.depreciation.not_latest",
+        "assets.depreciation.not_posted",
+    }
+)
+
+
+class DepreciationRefused(ValidationError):
+    """A run can't be previewed, posted or rolled back (code ``assets.depreciation.…``)."""
+
+
+def refuse(message: str, code: str, **params: Any) -> DepreciationRefused:
+    return DepreciationRefused(message % params if params else message, code=code)
+
+
+def month_end(day: dt.date) -> dt.date:
+    return day.replace(day=calendar.monthrange(day.year, day.month)[1])
+
+
+def last_month_end(today: dt.date) -> dt.date:
+    """The wizard's default period end: the end of the month before ``today``'s."""
+    return today.replace(day=1) - dt.timedelta(days=1)
+
+
+def human_date(day: dt.date) -> str:
+    """``30 Jun 2026`` — the date as the run's messages write it."""
+    from django.utils import translation
+
+    from numo9.documents.formatting import format_date
+
+    return format_date(day, translation.get_language())
+
+
+def latest_posted(organisation: Any) -> DepreciationRun | None:
+    """The organisation's posted run with the latest period end (None before the first run)."""
+    with org_context(organisation):
+        found: DepreciationRun | None = (
+            DepreciationRun.objects.filter(status=RunStatus.POSTED)
+            .select_related("journal")
+            .order_by("-period_end")
+            .first()
+        )
+        return found
+
+
+def journal_label(entry: Any) -> str:
+    if entry is None:
+        return ""
+    from numo9.ledger.sequence import format_journal_number
+
+    return format_journal_number(entry.organisation, entry.number) or str(entry.public_id)
+
+
+def check_period(organisation: Any, period_end: dt.date, today: dt.date | None = None) -> None:
+    """Refuse a period end the organisation can't run (module docstring)."""
+    if period_end != month_end(period_end):
+        raise refuse(
+            _("Run depreciation to a month end, e.g. %(example)s."),
+            "assets.depreciation.period_end",
+            example=human_date(month_end(period_end)),
+        )
+    if today is None:
+        from django.utils import timezone
+
+        from numo9.orgsettings.locks import local_date
+
+        today = local_date(organisation, timezone.now())
+    if period_end > month_end(today):
+        raise refuse(
+            _("%(date)s is in the future: run depreciation to %(latest)s at the latest."),
+            "assets.depreciation.future",
+            date=human_date(period_end),
+            latest=human_date(month_end(today)),
+        )
+    last = latest_posted(organisation)
+    if last is None:
+        return
+    if last.period_end == period_end:
+        raise refuse(
+            _(
+                "Depreciation to %(date)s is already posted (journal %(journal)s). Choose a later "
+                "month end, or roll back that run first."
+            ),
+            "assets.depreciation.already_run",
+            date=human_date(period_end),
+            journal=journal_label(last.journal),
+        )
+    if period_end < last.period_end:
+        raise refuse(
+            _(
+                "Depreciation is already posted to %(last)s: run it to a later month end. To "
+                "change an earlier period, roll back the later runs first."
+            ),
+            "assets.depreciation.before_last_run",
+            last=human_date(last.period_end),
+        )
+
+
+@dataclass(frozen=True)
+class PreviewLine:
+    """One asset's charge in the run."""
+
+    asset_id: int
+    asset_public_id: str
+    number: str
+    name: str
+    asset_type_id: int
+    method: str
+    cost: Decimal
+    period_start: dt.date
+    period_end: dt.date
+    months: int
+    opening_accumulated: Decimal
+    amount: Decimal
+    closing_accumulated: Decimal
+    closing_nbv: Decimal
+    year_opening_accumulated: Decimal | None
+    catch_up: bool
+
+
+@dataclass(frozen=True)
+class TypeTotal:
+    """The run's total for one asset type, with the journal's accounts."""
+
+    asset_type_id: int
+    asset_type_public_id: str
+    name: str
+    expense_account: Any
+    accum_account: Any
+    assets: int
+    amount: Decimal
+    opening_accumulated: Decimal
+    closing_accumulated: Decimal
+    closing_nbv: Decimal
+
+
+@dataclass(frozen=True)
+class RunPreview:
+    period_end: dt.date
+    lines: tuple[PreviewLine, ...]
+    by_type: tuple[TypeTotal, ...]
+    skipped: tuple[tuple[str, tuple[str, ...]], ...] = ()
+    last_run: DepreciationRun | None = None
+    asset_types: dict[int, Any] = field(default_factory=dict)
+
+    @property
+    def total(self) -> Decimal:
+        return sum((line.amount for line in self.lines), ZERO)
+
+    @property
+    def period_start(self) -> dt.date | None:
+        return min((line.period_start for line in self.lines), default=None)
+
+    @property
+    def catch_up_count(self) -> int:
+        return sum(1 for line in self.lines if line.catch_up)
+
+
+class FiscalYears:
+    """The organisation's fiscal years, worked out once per run."""
+
+    def __init__(self, organisation: Any) -> None:
+        self.organisation = organisation
+        self._years: list[Period] = []
+
+    def covering(self, first: dt.date, last: dt.date) -> list[Period]:
+        from numo9.ledger.period_close import fiscal_year_of
+
+        if not self._years or first < self._years[0].start:
+            start, end = fiscal_year_of(self.organisation, first)
+            self._years = [Period(start, end)] + [y for y in self._years if y.start > end]
+        while self._years[-1].end < last:
+            start, end = fiscal_year_of(self.organisation, self._years[-1].end + dt.timedelta(1))
+            self._years.append(Period(start, end))
+        return [y for y in self._years if y.end >= first and y.start <= last]
+
+
+def month_periods(first: dt.date, last: dt.date) -> list[Period]:
+    """Monthly periods from ``first`` (any day: the first period starts there) to ``last`` (a
+    month end)."""
+    periods: list[Period] = []
+    start = first
+    while start <= last:
+        end = month_end(start)
+        periods.append(Period(start, end))
+        start = end + dt.timedelta(days=1)
+    return periods
+
+
+@dataclass(frozen=True)
+class Position:
+    """Where an asset's amortization stands before the run."""
+
+    start: dt.date
+    accumulated: Decimal
+    year_opening: Decimal | None = None
+    last_end: dt.date | None = None
+
+
+def positions(organisation: Any, assets: Iterable[FixedAsset]) -> dict[int, Position]:
+    """Each asset's starting point (module docstring): after its last posted line, else from the
+    register start or its first month."""
+    from .book import first_month
+    from .start import bought_before_start, register_start
+
+    start = register_start(organisation)
+    last: dict[int, dict[str, Any]] = {}
+    with org_context(organisation):
+        rows = (
+            DepreciationLine.objects.filter(run__status=RunStatus.POSTED, deleted_at__isnull=True)
+            .order_by("asset_id", "-period_end")
+            .distinct("asset_id")
+            .values("asset_id", "period_end", "closing_accumulated", "year_opening_accumulated")
+        )
+        for values in rows:
+            last[values["asset_id"]] = values
+    found: dict[int, Position] = {}
+    for asset in assets:
+        row = last.get(asset.pk)
+        if row is not None:
+            found[asset.pk] = Position(
+                start=row["period_end"] + dt.timedelta(days=1),
+                accumulated=Decimal(row["closing_accumulated"]),
+                year_opening=row["year_opening_accumulated"],
+                last_end=row["period_end"],
+            )
+        elif bought_before_start(asset, start):
+            found[asset.pk] = Position(start.date, Decimal(asset.opening_accum_dep or 0))
+        else:
+            assert asset.in_service_date is not None  # noqa: S101 — registered
+            first = first_month(
+                asset.in_service_date,
+                "half_month" if asset.convention == "half_month" else "full_month",
+            )
+            found[asset.pk] = Position(max(first, start.date), ZERO)
+    return found
+
+
+def registered_assets(organisation: Any) -> list[FixedAsset]:
+    with org_context(organisation):
+        return list(
+            FixedAsset.objects.filter(status=AssetStatus.REGISTERED, deleted_at__isnull=True)
+            .select_related(
+                "asset_type", "asset_type__dep_expense_account", "asset_type__accum_dep_account"
+            )
+            .order_by("asset_type__name", "number", "pk")
+        )
+
+
+def asset_line(
+    asset: FixedAsset,
+    settings: BookSettings,
+    position: Position,
+    period_end: dt.date,
+    years: FiscalYears,
+) -> PreviewLine | None:
+    """The asset's charge from its position to ``period_end`` (None when nothing is charged)."""
+    if position.start > period_end:
+        return None
+    months = month_periods(position.start, period_end)
+    covering = years.covering(position.start, period_end)
+    year_opening = None
+    if (
+        position.year_opening is not None
+        and position.last_end is not None
+        and year_of(covering, months[0]).start <= position.last_end
+    ):
+        year_opening = Decimal(position.year_opening)
+    rows = book_schedule(
+        settings,
+        months,
+        position.accumulated,
+        years=covering,
+        year_opening_accumulated=year_opening,
+    )
+    charged = [row for row in rows if row.charge > 0]
+    if not charged:
+        return None
+    amount = sum((row.charge for row in rows), ZERO)
+    first_charged = charged[0].period.start
+    closing = position.accumulated + amount
+    return PreviewLine(
+        asset_id=asset.pk,
+        asset_public_id=str(asset.public_id),
+        number=asset.number,
+        name=asset.name,
+        asset_type_id=asset.asset_type_id,
+        method=settings.method,
+        cost=Decimal(asset.cost),
+        period_start=first_charged,
+        period_end=period_end,
+        months=sum(row.months for row in rows),
+        opening_accumulated=position.accumulated,
+        amount=amount,
+        closing_accumulated=closing,
+        closing_nbv=Decimal(asset.cost) - closing,
+        year_opening_accumulated=rows[-1].year_opening_accumulated,
+        catch_up=first_charged < period_end.replace(day=1),
+    )
+
+
+def by_type(lines: Iterable[PreviewLine], types: dict[int, Any]) -> tuple[TypeTotal, ...]:
+    grouped: dict[int, list[PreviewLine]] = defaultdict(list)
+    for line in lines:
+        grouped[line.asset_type_id].append(line)
+    totals = []
+    for type_id, rows in grouped.items():
+        asset_type = types[type_id]
+        totals.append(
+            TypeTotal(
+                asset_type_id=type_id,
+                asset_type_public_id=str(asset_type.public_id),
+                name=asset_type.name,
+                expense_account=asset_type.dep_expense_account,
+                accum_account=asset_type.accum_dep_account,
+                assets=len(rows),
+                amount=sum((r.amount for r in rows), ZERO),
+                opening_accumulated=sum((r.opening_accumulated for r in rows), ZERO),
+                closing_accumulated=sum((r.closing_accumulated for r in rows), ZERO),
+                closing_nbv=sum((r.closing_nbv for r in rows), ZERO),
+            )
+        )
+    return tuple(sorted(totals, key=lambda t: t.name.lower()))
+
+
+def preview(
+    organisation: Any, period_end: dt.date, *, today: dt.date | None = None, check: bool = True
+) -> RunPreview:
+    """Every registered asset's charge to ``period_end`` (module docstring); nothing is written."""
+    if check:
+        check_period(organisation, period_end, today)
+    assets = registered_assets(organisation)
+    start_at = positions(organisation, assets)
+    years = FiscalYears(organisation)
+    lines: list[PreviewLine] = []
+    skipped: list[tuple[str, tuple[str, ...]]] = []
+    types: dict[int, Any] = {}
+    with org_context(organisation):
+        for asset in assets:
+            try:
+                settings = BookSettings.of(asset)
+            except IncompleteSettings as missing:
+                skipped.append((asset.number, missing.fields))
+                continue
+            line = asset_line(asset, settings, start_at[asset.pk], period_end, years)
+            if line is not None:
+                lines.append(line)
+                types[asset.asset_type_id] = asset.asset_type
+    return RunPreview(
+        period_end=period_end,
+        lines=tuple(lines),
+        by_type=by_type(lines, types),
+        skipped=tuple(skipped),
+        last_run=latest_posted(organisation),
+        asset_types=types,
+    )
+
+
+__all__ = [
+    "CONFLICT_CODES",
+    "DepreciationRefused",
+    "PreviewLine",
+    "RunPreview",
+    "TypeTotal",
+    "check_period",
+    "last_month_end",
+    "latest_posted",
+    "month_end",
+    "preview",
+]
