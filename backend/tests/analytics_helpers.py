@@ -57,6 +57,13 @@ def analytics_books(
     org = books["org"]
     if with_people:
         books.update(people(org))
+    else:  # several organisations in one test: an owner of its own (people() has fixed e-mails)
+        from numo9.accounts.models import User
+        from numo9.tenancy.models import OrganisationMember
+
+        owner = User.objects.create_user(f"owner-{org.pk}@example.com", name="Owner")
+        OrganisationMember.objects.create(organisation=org, user=owner, role="owner")
+        books["owner"] = owner
     with org_context(org):
         furniture = ItemCategory(organisation=org, name="Furniture")
         furniture.save()
