@@ -109,6 +109,9 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
         "Enter time on projects, run timers and submit timesheets"
     ),
     "catalogue.feature.accounting.project_time.approve": _("Approve and reject time on projects"),
+    # K-04 budgets (catalogue 0008): part of Accounting.
+    "catalogue.feature.accounting.budgets.read": _("See budgets and the budget vs actual report"),
+    "catalogue.feature.accounting.budgets.write": _("Create, fill, import and approve budgets"),
     # I-01 fixed assets (catalogue 0007): the register, part of Accounting.
     "catalogue.feature.accounting.fixed_assets.read": _(
         "See the fixed-asset register, schedules and its reconciliation to the ledger"

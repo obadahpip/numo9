@@ -11,6 +11,7 @@ msgstr ""
 "POT-Creation-Date: 2026-12-02 02:57-0500\n"
 "POT-Creation-Date: 2026-12-02 03:31-0500\n"
 "POT-Creation-Date: 2026-12-02 03:11-0500\n"
+"POT-Creation-Date: 2026-12-02 02:34-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3454,6 +3455,195 @@ msgstr "Voir l’abonnement, le mode de paiement et les factures de Numo9"
 msgid "Subscribe, change the package or payment method, cancel the subscription"
 msgstr "S’abonner, changer de forfait ou de mode de paiement, annuler l’abonnement"
 
+msgid "There's no such budget."
+msgstr "Ce budget n’existe pas."
+
+msgid "Some rows can't be saved; nothing was changed."
+msgstr "Certaines lignes ne peuvent pas être enregistrées : rien n’a été modifié."
+
+msgid "Use a year like 2026."
+msgstr "Utilisez une année comme 2026."
+
+msgid "Choose the fiscal year."
+msgstr "Choisissez l’exercice."
+
+#, python-format
+msgid "Set the budget back to draft to change its %(field)s."
+msgstr "Remettez le budget à l’état de brouillon pour modifier son champ %(field)s."
+
+msgid "A budget with amounts keeps its fiscal year."
+msgstr "Un budget qui contient des montants garde son exercice."
+
+#, python-format
+msgid "%(budget)s is approved. Archive it, or set it back to draft, first."
+msgstr "%(budget)s est approuvé. Archivez-le ou remettez-le à l’état de brouillon d’abord."
+
+#, python-format
+msgid "Rows %(rows)s name no account or project."
+msgstr "Les lignes %(rows)s ne désignent aucun compte ou projet."
+
+msgid "An amount isn't a number."
+msgstr "Un montant n’est pas un nombre."
+
+msgid "A budget file is 5 MB at most."
+msgstr "Un fichier de budget fait 5 Mo au maximum."
+
+#, python-format
+msgid "%(budget)s isn't a draft, so it can't be imported into."
+msgstr "%(budget)s n’est pas un brouillon : on ne peut pas y importer de données."
+
+msgid "Use a date like 2026-03-31."
+msgstr "Utilisez une date comme 2026-03-31."
+
+msgid "There's no such account."
+msgstr "Ce compte n’existe pas."
+
+msgid "There's no such project."
+msgstr "Ce projet n’existe pas."
+
+msgid "Budgets"
+msgstr "Budgets"
+
+msgid "A change can't be below −100 %."
+msgstr "Une variation ne peut pas être inférieure à −100 %."
+
+#, python-format
+msgid "Choose one of: %(helpers)s."
+msgstr "Choisissez parmi : %(helpers)s."
+
+msgid "Give the change in %."
+msgstr "Indiquez la variation en %."
+
+msgid "Original"
+msgstr "Initial"
+
+msgid "Revised"
+msgstr "Révisé"
+
+msgid "Approved"
+msgstr "Approuvée"
+
+msgid "Accounting book"
+msgstr "Livre comptable"
+
+msgid "Tax book"
+msgstr "Livre fiscal"
+
+msgid "fiscal year"
+msgstr "exercice"
+
+msgid "start date"
+msgstr "date de début"
+
+msgid "end date"
+msgstr "date de fin"
+
+msgid "notes"
+msgstr "notes"
+
+msgid "budget"
+msgstr "budget"
+
+msgid "budgets"
+msgstr "budgets"
+
+msgid "Give the budget a name."
+msgstr "Donnez un nom au budget."
+
+#, python-format
+msgid "The name %(name)s is already used by another budget."
+msgstr "Le nom %(name)s est déjà utilisé par un autre budget."
+
+#, python-format
+msgid "%(other)s is already the approved %(version)s budget of FY%(year)s. Archive it or set it back to draft first."
+msgstr "%(other)s est déjà le budget %(version)s approuvé de l’exercice %(year)s. Archivez-le ou remettez-le à l’état de brouillon d’abord."
+
+msgid "project"
+msgstr "projet"
+
+msgid "month"
+msgstr "mois"
+
+msgid "budget line"
+msgstr "ligne de budget"
+
+msgid "budget lines"
+msgstr "lignes de budget"
+
+#, python-format
+msgid "%(budget)s is %(status)s, so its amounts can't change. Set it back to draft."
+msgstr "%(budget)s est à l’état « %(status)s » : ses montants ne peuvent pas changer. Remettez-le à l’état de brouillon."
+
+#, python-format
+msgid "%(month)s isn't a month of FY%(year)s."
+msgstr "%(month)s n’est pas un mois de l’exercice %(year)s."
+
+#, python-format
+msgid "%(account)s isn't a revenue or expense account; budgets plan the income statement."
+msgstr "%(account)s n’est pas un compte de produits ou de charges : les budgets portent sur l’état des résultats."
+
+msgid "See budgets and compare them with actuals"
+msgstr "Voir les budgets et les comparer aux résultats réels"
+
+msgid "Create, fill, import, approve and archive budgets"
+msgstr "Créer, remplir, importer, approuver et archiver des budgets"
+
+#, python-format
+msgid "Row %(row)s: there's no account %(account)s."
+msgstr "Ligne %(row)s : le compte %(account)s n’existe pas."
+
+#, python-format
+msgid "Row %(row)s: %(account)s isn't a revenue or expense account."
+msgstr "Ligne %(row)s : %(account)s n’est pas un compte de produits ou de charges."
+
+#, python-format
+msgid "Row %(row)s: there's no project %(project)s."
+msgstr "Ligne %(row)s : le projet %(project)s n’existe pas."
+
+#, python-format
+msgid "Row %(row)s: the budget has %(months)s months, not %(given)s."
+msgstr "Ligne %(row)s : le budget compte %(months)s mois, pas %(given)s."
+
+#, python-format
+msgid "Row %(row)s, %(month)s: %(value)s isn't an amount (2 decimals at most)."
+msgstr "Ligne %(row)s, %(month)s : %(value)s n’est pas un montant (2 décimales au maximum)."
+
+#, python-format
+msgid "Row %(row)s repeats row %(first)s (%(account)s%(project)s)."
+msgstr "La ligne %(row)s reprend la ligne %(first)s (%(account)s%(project)s)."
+
+#, python-format
+msgid "A %(current)s budget can't become %(status)s."
+msgstr "Un budget à l’état « %(current)s » ne peut pas passer à l’état « %(status)s »."
+
+msgid "Account code"
+msgstr "Code du compte"
+
+msgid "Account name"
+msgstr "Nom du compte"
+
+msgid "Project"
+msgstr "Projet"
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Book"
+msgstr ""
+
+msgid "The file needs an \"Account code\" column."
+msgstr "Le fichier doit avoir une colonne « Code du compte » (Account code)."
+
+#, python-format
+msgid "Column %(column)s isn't a month of FY%(year)s."
+msgstr "La colonne %(column)s n’est pas un mois de l’exercice %(year)s."
+
+msgid "The file has no month columns (2026-01, 2026-02…)."
+msgstr "Le fichier n’a aucune colonne de mois (2026-01, 2026-02…)."
+
 msgid "Choose whether to add, move or remove."
 msgstr "Choisissez d’ajouter, de déplacer ou de retirer."
 
@@ -3917,6 +4107,12 @@ msgstr "Saisir le temps sur les projets, lancer des minuteries et soumettre les 
 msgid "Approve and reject time on projects"
 msgstr "Approuver et rejeter le temps sur les projets"
 
+msgid "See budgets and the budget vs actual report"
+msgstr "Voir les budgets et le rapport budget par rapport au réel"
+
+msgid "Create, fill, import and approve budgets"
+msgstr "Créer, remplir, importer et approuver des budgets"
+
 msgid "See the fixed-asset register, schedules and its reconciliation to the ledger"
 msgstr "Voir le registre des immobilisations, les tableaux et son rapprochement avec le grand livre"
 
@@ -4034,9 +4230,6 @@ msgstr "Relevé"
 #, python-format
 msgid "%(kind)s as at %(date)s sent to %(to)s"
 msgstr ""
-
-msgid "Use a date like 2026-03-31."
-msgstr "Utilisez une date comme 2026-03-31."
 
 msgid "Choose outstanding or activity."
 msgstr ""
@@ -4787,11 +4980,6 @@ msgstr ""
 msgid "Leave empty when the certificate has no expiry date."
 msgstr ""
 
-#, fuzzy
-#| msgid "note"
-msgid "notes"
-msgstr "note"
-
 msgid "reminder sent"
 msgstr ""
 
@@ -4830,9 +5018,6 @@ msgstr "%(name)s a été mis en quarantaine (virus détecté) et ne peut être n
 
 msgid "Waiting for approval"
 msgstr "En attente d'approbation"
-
-msgid "Approved"
-msgstr "Approuvée"
 
 msgid "Declined"
 msgstr "Refusée"
@@ -5882,9 +6067,6 @@ msgstr "taxe modifiée par rapport à la valeur par défaut"
 #| msgid "Banking"
 msgid "tracking"
 msgstr "Banque"
-
-msgid "project"
-msgstr "projet"
 
 msgid "unit"
 msgstr "unité"
@@ -11444,14 +11626,6 @@ msgstr ""
 msgid "Both books"
 msgstr ""
 
-#, fuzzy
-#| msgid "Accounting"
-msgid "Accounting book"
-msgstr "Comptabilité"
-
-msgid "Tax book"
-msgstr ""
-
 msgid "Purchases"
 msgstr "Achats"
 
@@ -11628,16 +11802,6 @@ msgstr ""
 
 msgid "An RFC 5545 recurrence rule, e.g. FREQ=MONTHLY;INTERVAL=1."
 msgstr ""
-
-#, fuzzy
-#| msgid "started at"
-msgid "start date"
-msgstr "commencée le"
-
-#, fuzzy
-#| msgid "Due date"
-msgid "end date"
-msgstr "Date d’échéance"
 
 #, fuzzy
 #| msgid "next try at"
@@ -12041,9 +12205,6 @@ msgstr ""
 
 msgid "Line"
 msgstr "Ligne"
-
-msgid "Book"
-msgstr ""
 
 #, fuzzy
 #| msgid "Changes"
@@ -13549,9 +13710,6 @@ msgstr "indicateur de fonctionnalité"
 msgid "feature flags"
 msgstr "indicateurs de fonctionnalité"
 
-msgid "There's no such project."
-msgstr "Ce projet n’existe pas."
-
 msgid "That customer doesn't exist."
 msgstr "Ce client n’existe pas."
 
@@ -14109,9 +14267,6 @@ msgstr "Lignes ouvertes"
 
 msgid "Open value"
 msgstr "Valeur ouverte"
-
-msgid "Budget"
-msgstr "Budget"
 
 msgid "commitments"
 msgstr "engagements"
@@ -17233,11 +17388,6 @@ msgstr "paramètres de l’essai"
 #| msgid "organisation group"
 msgid "organisation profile"
 msgstr "groupe d’organisations"
-
-#, fuzzy
-#| msgid "fiscal year end day"
-msgid "fiscal year"
-msgstr "jour de fin d’exercice"
 
 #, fuzzy
 #| msgid "fiscal year end day"

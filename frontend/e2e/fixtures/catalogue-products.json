@@ -10,7 +10,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 10,
-      "feature_count": 49,
+      "feature_count": 51,
       "features": [
         {
           "key": "accounting.contacts.read",
@@ -289,6 +289,22 @@
           "description": "Create projects and track time and costs against them",
           "description_i18n_key": "catalogue.feature.accounting.projects.write",
           "area": "projects",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "accounting.budgets.read",
+          "description": "See budgets and the budget vs actual report",
+          "description_i18n_key": "catalogue.feature.accounting.budgets.read",
+          "area": "budgets",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "accounting.budgets.write",
+          "description": "Create, fill, import and approve budgets",
+          "description_i18n_key": "catalogue.feature.accounting.budgets.write",
+          "area": "budgets",
           "action": "write",
           "is_read_only": false
         },
