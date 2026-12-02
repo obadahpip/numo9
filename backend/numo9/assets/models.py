@@ -802,3 +802,9 @@ __all__ += [
     "TemplateStatus",
     "TemplateVersion",
 ]
+
+# ---- the CCA claim (I-03): UCC pools and claim sets, their own module, registered here ----------
+
+from .cca_models import CCAPool, OpeningSource  # noqa: E402
+
+__all__ += ["CCAPool", "OpeningSource"]
