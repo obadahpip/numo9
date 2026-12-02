@@ -1,0 +1,25 @@
+NUMO9
+Numbers build a brighter tomorrow
+Boulangerie Laval Inc.
+QST return
+QST number: 1234567890TQ0001
+Revenu Québec form FPZ-500 (FPZ-500-V)
+Reporting period: 1 Jun 2026 to 30 Jun 2026
+Due: 31 Jul 2026
+Regular method · Draft · version 1
+LINE DESCRIPTION AMOUNT
+101 Total supplies $1,200.00
+203 QST collected or collectible $99.75
+204 Adjustments to be added to the net QST $0.00
+205 Total QST and adjustments $99.75
+206 Input tax refunds (ITRs) $44.89
+207 Adjustments to be deducted $0.00
+208 Total ITRs and adjustments $44.89
+209 Net QST $54.86
+210 Instalments $20.00
+211 Rebates $0.00
+212 Total other credits $20.00
+213 Balance (line 209 minus line 212) $34.86
+214 Refund claimed $0.00
+215 Payment $34.86
+Prepared with Numo9 Page 1 of 1

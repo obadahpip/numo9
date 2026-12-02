@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1283   Remaining: 1504   Progress: 46.04%
+TOTAL ATOMIC TASKS: 2787   Completed: 1293   Remaining: 1494   Progress: 46.39%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1656,16 +1656,16 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 [G-04]
 ✅ G-04-T01 — Map FPZ-500 edition lines to data definitions (ReturnForm, ReturnLine with formula refs) — client confirms edition
 ✅ G-04-T02 — QST registration on filing-cycle engine (G-03a reuse, registration type QST)
-❌ G-04-T03 — Line calculators (supplies, QST collectible, adjustments, ITR incl. partial %, net)
-❌ G-04-T04 — Tie-out to QST payable / QST ITR control accounts
-❌ G-04-T05 — Mark filed / lock / late-adjustment into next open period (reuse G-03 services)
-❌ G-04-T06 — Ready-to-file checklist service
-❌ G-04-T07 — API /api/v1/tax/returns/qst/
-❌ G-04-T08 — Worksheet UI (shared return component with G-03) + drill-down
-❌ G-04-T09 — Combined GST/HST + QST period view for Quebec registrants
-❌ G-04-T10 — Worksheet PDF/XLSX export
-❌ G-04-T11 — Compliance fixtures: monthly QST + quarterly GST, stub period, late adjustment, revision into filed period
-❌ G-04-T12 — i18n (CRA/RQ terminology keys) + guide
+✅ G-04-T03 — Line calculators (supplies, QST collectible, adjustments, ITR incl. partial %, net)
+✅ G-04-T04 — Tie-out to QST payable / QST ITR control accounts
+✅ G-04-T05 — Mark filed / lock / late-adjustment into next open period (reuse G-03 services)
+✅ G-04-T06 — Ready-to-file checklist service
+✅ G-04-T07 — API /api/v1/tax/returns/qst/
+✅ G-04-T08 — Worksheet UI (shared return component with G-03) + drill-down
+✅ G-04-T09 — Combined GST/HST + QST period view for Quebec registrants
+✅ G-04-T10 — Worksheet PDF/XLSX export
+✅ G-04-T11 — Compliance fixtures: monthly QST + quarterly GST, stub period, late adjustment, revision into filed period
+✅ G-04-T12 — i18n (CRA/RQ terminology keys) + guide
 
 [H-07]
 ❌ H-07-T01 — Wireframes: reorder fields, suggestions, stock-take (desktop + 375 px), report layouts

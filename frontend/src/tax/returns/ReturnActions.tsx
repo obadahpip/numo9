@@ -13,7 +13,7 @@ import { useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
 
-import { returnUrl, returnsApi, type TaxReturn } from "./api";
+import { kindOf, returnUrl, returnsApi, type TaxReturn } from "./api";
 import { retm } from "./messages";
 
 export interface ReturnActionsProps {
@@ -100,7 +100,7 @@ export function ReturnActions({ org, data, onChange }: ReturnActionsProps) {
         open={filing}
         onOpenChange={setFiling}
         title={fm(retm.fileTitle)}
-        description={fm(retm.fileIntro)}
+        description={fm(kindOf(data) === "qst" ? retm.fileIntroQst : retm.fileIntro)}
         closeLabel={fm(retm.close)}
         footer={
           <>

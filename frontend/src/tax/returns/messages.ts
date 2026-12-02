@@ -1,6 +1,6 @@
 import { defineMessages } from "@/i18n";
 
-/** The GST/HST return worksheet and list (G-03-T11, T12). */
+/** The sales-tax return worksheet and list: GST/HST (G-03-T11, T12) and QST (G-04-T08, T09). */
 export const retm = defineMessages({
   listTitle: {
     id: "tax.returns.listTitle",
@@ -200,6 +200,7 @@ export const retm = defineMessages({
   },
   exportPdf: { id: "tax.returns.exportPdf", defaultMessage: "PDF", description: "Download" },
   exportCsv: { id: "tax.returns.exportCsv", defaultMessage: "CSV", description: "Download" },
+  exportXlsx: { id: "tax.returns.exportXlsx", defaultMessage: "XLSX", description: "Download" },
   backToList: {
     id: "tax.returns.backToList",
     defaultMessage: "All returns",
@@ -314,5 +315,124 @@ export const retm = defineMessages({
     id: "tax.returns.required",
     defaultMessage: "Required",
     description: "Field error",
+  },
+  // ---- QST returns (G-04-T08): Revenu Québec terminology
+  listTitleQst: {
+    id: "tax.returns.listTitleQst",
+    defaultMessage: "QST returns",
+    description: "Heading of the QST returns page (Quebec sales tax, Revenu Québec)",
+  },
+  listIntroQst: {
+    id: "tax.returns.listIntroQst",
+    defaultMessage:
+      "Prepare the QST return from the books for each QST filing period, have someone else review it, then mark it as filed with the confirmation number Revenu Québec gave you. The QST has its own filing frequency.",
+    description: "Text under the QST returns heading",
+  },
+  noRegistrationQst: {
+    id: "tax.returns.noRegistrationQst",
+    defaultMessage: "Add a QST registration in the tax settings to prepare QST returns.",
+    description: "Empty state when the organisation has no QST registration",
+  },
+  worksheetTitleQst: {
+    id: "tax.returns.worksheetTitleQst",
+    defaultMessage: "QST return {period}",
+    description: "Heading of the QST worksheet",
+  },
+  fileIntroQst: {
+    id: "tax.returns.fileIntroQst",
+    defaultMessage:
+      "File the return with Revenu Québec, then record the confirmation number here. The QST period is then locked: changes that touch its QST go to the next open QST period as late adjustments.",
+    description: "Text in the mark-as-filed dialog of a QST return",
+  },
+  qstLink: {
+    id: "tax.returns.qstLink",
+    defaultMessage: "QST returns",
+    description: "Link from the GST/HST returns to the QST returns (Quebec registrants)",
+  },
+  gstLink: {
+    id: "tax.returns.gstLink",
+    defaultMessage: "GST/HST returns",
+    description: "Link from the QST returns to the GST/HST returns",
+  },
+  formEdition: {
+    id: "tax.returns.formEdition",
+    defaultMessage:
+      "Form {code} ({edition}){confirmed, select, false { · edition not confirmed yet} other {}}",
+    description: "The return form edition shown on the worksheet",
+  },
+  // ---- ready to file (G-04-T06)
+  checklistTitle: {
+    id: "tax.returns.checklistTitle",
+    defaultMessage: "Ready to file",
+    description: "Heading of the ready-to-file checklist",
+  },
+  checklistReady: {
+    id: "tax.returns.checklistReady",
+    defaultMessage: "Nothing blocks filing this return.",
+    description: "The checklist has no blocker",
+  },
+  checklistBlocked: {
+    id: "tax.returns.checklistBlocked",
+    defaultMessage: "Fix these before filing:",
+    description: "The checklist has blockers",
+  },
+  checklistItem: {
+    id: "tax.returns.checklistItem",
+    defaultMessage: "{label}: {count}",
+    description: "A checklist item with its count",
+  },
+  checklistBlocker: {
+    id: "tax.returns.checklistBlocker",
+    defaultMessage: "Blocker",
+    description: "Severity of a checklist item that stops filing",
+  },
+  checklistWarning: {
+    id: "tax.returns.checklistWarning",
+    defaultMessage: "Warning",
+    description: "Severity of a checklist item that doesn't stop filing",
+  },
+  checklistFix: {
+    id: "tax.returns.checklistFix",
+    defaultMessage: "Review",
+    description: "Link to where a checklist item is fixed",
+  },
+  // ---- combined GST/HST + QST view (G-04-T09)
+  combinedTitle: {
+    id: "tax.returns.combinedTitle",
+    defaultMessage: "GST/HST and QST returns",
+    description: "Heading of the combined view of the two Quebec returns",
+  },
+  combinedIntro: {
+    id: "tax.returns.combinedIntro",
+    defaultMessage:
+      "Quebec registrants file two returns with Revenu Québec, each on its own filing frequency. Here are both, side by side, for the year.",
+    description: "Text under the combined view heading",
+  },
+  combinedLink: {
+    id: "tax.returns.combinedLink",
+    defaultMessage: "GST/HST and QST side by side",
+    description: "Link to the combined view",
+  },
+  year: { id: "tax.returns.year", defaultMessage: "Year", description: "Year choice label" },
+  registrationHeading: {
+    id: "tax.returns.registrationHeading",
+    defaultMessage:
+      "{kind, select, qst {QST} other {GST/HST}} · {frequency, select, monthly {monthly} quarterly {quarterly} annual {annual} other {no frequency}}",
+    description: "Heading of one registration's column: its tax and its own filing frequency",
+  },
+  netTax: {
+    id: "tax.returns.netTax",
+    defaultMessage: "Net tax",
+    description: "Column heading: the return's net tax",
+  },
+  combinedEmpty: {
+    id: "tax.returns.combinedEmpty",
+    defaultMessage: "No filing period in this year.",
+    description: "Empty state of a registration column",
+  },
+  noAmount: {
+    id: "tax.returns.noAmount",
+    defaultMessage: "—",
+    description: "Shown instead of an amount when the period has no return yet",
   },
 });

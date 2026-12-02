@@ -1,11 +1,14 @@
 "use client";
 
 /**
- * The GST/HST return worksheet (G-03-T11), `/o/:org/tax/returns/:id`: the GST34 lines in the
- * CRA's layout, each line that comes from the books opening the documents behind it in a drawer;
+ * The sales-tax return worksheet (G-03-T11; QST G-04-T08), `/o/:org/tax/returns/:id`: one
+ * component for the GST/HST return (the CRA's GST34) and the QST return (Revenu Québec's
+ * FPZ-500, QST part) — the lines, labels, totals, typed and drillable lines come from the
+ * return's form (the API's `lines`). The lines in the form's layout, each line that comes from the books opening the documents behind it in a drawer;
  * the typed lines (104, 107, 110, 111, 113B) as fields on a draft; the status stepper (prepare →
  * review → file); and, on a draft, the "books changed since" banner with Recalculate. Review and
- * send back here; mark as filed and amend in `ReturnActions` (G-03-T12).
+ * send back here; mark as filed and amend in `ReturnActions` (G-03-T12); the "Ready to file"
+ * checklist (G-04-T06) on a return not filed yet.
  */
 import {
   Button,
@@ -22,14 +25,23 @@ import { useCallback, useEffect, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
 
-import { returnUrl, returnsApi, type ReturnLine, type TaxReturn } from "./api";
+import {
+  kindOf,
+  returnUrl,
+  returnsListUrl,
+  returnsApi,
+  type ReturnLine,
+  type TaxReturn,
+} from "./api";
 import { LineDrillDrawer } from "./LineDrillDrawer";
 import { retm } from "./messages";
 import { ReturnActions } from "./ReturnActions";
+import { ReturnChecklist } from "./ReturnChecklist";
 import { ReturnStepper } from "./ReturnStepper";
 
-/** Lines shown as totals (bold, ruled above). */
+/** GST34 lines shown as totals when the answer doesn't say (bold, ruled above). */
 const TOTALS = new Set(["105", "108", "109", "112", "113A", "113C"]);
+const isTotal = (line: ReturnLine) => line.total ?? TOTALS.has(line.line);
 
 export interface ReturnWorksheetProps {
   org: string;
@@ -100,18 +112,30 @@ export function ReturnWorksheet({ org, id }: ReturnWorksheetProps) {
     end: formatDate(data.period.end, { locale }),
   });
   const changed = data.changed ?? [];
+  const kind = kindOf(data);
 
   return (
     <div className="flex flex-col gap-4" data-testid="return-worksheet">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <Link href={`/o/${encodeURIComponent(org)}/tax/returns`} className="text-sm">
+          <Link href={returnsListUrl(org, kind)} className="text-sm">
             {fm(retm.backToList)}
           </Link>
-          <h1 className="text-xl font-semibold">{fm(retm.worksheetTitle, { period })}</h1>
+          <h1 className="text-xl font-semibold">
+            {fm(kind === "qst" ? retm.worksheetTitleQst : retm.worksheetTitle, { period })}
+          </h1>
           <p className="text-sm text-fg-muted">
             {fm(retm.meta, { version: data.version, method: data.method, status: data.status })}
           </p>
+          {data.form ? (
+            <p className="text-sm text-fg-muted" data-testid="return-form">
+              {fm(retm.formEdition, {
+                code: data.form.code,
+                edition: data.form.edition,
+                confirmed: String(data.form.confirmed),
+              })}
+            </p>
+          ) : null}
           {data.prepared_by ? (
             <p className="text-sm text-fg-muted">
               {data.reviewed_by
@@ -129,6 +153,9 @@ export function ReturnWorksheet({ org, id }: ReturnWorksheetProps) {
           </a>
           <a className="text-sm" href={returnsApi.csvUrl(org, id)} download>
             {fm(retm.exportCsv)}
+          </a>
+          <a className="text-sm" href={returnsApi.xlsxUrl(org, id)} download>
+            {fm(retm.exportXlsx)}
           </a>
         </div>
       </div>
@@ -193,7 +220,7 @@ export function ReturnWorksheet({ org, id }: ReturnWorksheetProps) {
             <tr
               key={line.line}
               data-line={line.line}
-              className={TOTALS.has(line.line) ? "border-t border-border font-semibold" : ""}
+              className={isTotal(line) ? "border-t border-border font-semibold" : ""}
             >
               <td className="py-1 tabular-nums">{line.line}</td>
               <td className="py-1">{line.label}</td>
@@ -223,6 +250,14 @@ export function ReturnWorksheet({ org, id }: ReturnWorksheetProps) {
           ))}
         </tbody>
       </table>
+
+      {data.is_current && (data.status === "draft" || data.status === "reviewed") ? (
+        <ReturnChecklist
+          org={org}
+          returnId={id}
+          version={`${data.status}:${data.lines.map((l) => l.amount).join(",")}`}
+        />
+      ) : null}
 
       <div className="flex flex-wrap items-center gap-3">
         {draft ? (

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 22:00-0500\n"
+"POT-Creation-Date: 2026-12-02 02:57-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15832,6 +15832,56 @@ msgstr ""
 msgid "%(code)s is archived: restore it or pick another code."
 msgstr ""
 
+msgid "Bank statement lines in the period not coded"
+msgstr ""
+
+msgid "Draft or unapproved invoices dated in the period"
+msgstr ""
+
+msgid "Draft or unapproved bills dated in the period"
+msgstr ""
+
+msgid "Open critical exceptions"
+msgstr ""
+
+msgid "The return doesn't tie to its control accounts"
+msgstr ""
+
+msgid "Open exception warnings"
+msgstr ""
+
+msgid "Lines changed in the books since the return was calculated"
+msgstr ""
+
+msgid "Earlier periods of this registration not filed"
+msgstr ""
+
+msgid "QST return"
+msgstr ""
+
+msgid "GST/HST return"
+msgstr ""
+
+msgid "Business number"
+msgstr ""
+
+msgid "Reporting period"
+msgstr ""
+
+msgid "Method"
+msgstr ""
+
+msgid "Confirmation number"
+msgstr ""
+
+#, python-format
+msgid "No return form is in force for %(period)s."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)s names an unknown calculator %(source)s."
+msgstr ""
+
 msgid "Sales and other revenue"
 msgstr ""
 
@@ -15880,11 +15930,17 @@ msgstr ""
 msgid "Payment enclosed"
 msgstr ""
 
+msgid "Late adjustments carried into the period"
+msgstr ""
+
 msgid "No return is prepared for this period."
 msgstr ""
 
 #, python-format
 msgid "The return for %(period)s is filed. Amend it to change it."
+msgstr ""
+
+msgid "The QST return is prepared with the regular method."
 msgstr ""
 
 msgid "Only a draft return is recalculated."
@@ -15923,6 +15979,9 @@ msgstr ""
 
 #, python-format
 msgid "No open period after %(period)s can carry the adjustment."
+msgstr ""
+
+msgid "That period isn't a QST filing period."
 msgstr ""
 
 #, python-format
@@ -15975,7 +16034,12 @@ msgstr ""
 msgid "Registered again from must be after the last day registered (%(day)s)."
 msgstr ""
 
-msgid "GST/HST return"
+#, python-format
+msgid "QST number: %(number)s"
+msgstr ""
+
+#, python-format
+msgid "Revenu Québec form %(form)s"
 msgstr ""
 
 #, python-format
