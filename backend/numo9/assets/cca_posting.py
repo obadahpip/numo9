@@ -29,6 +29,16 @@ created as a draft when the year has none (``ensure_claim_set``).
 "Sales tax locked to 31 Dec 2026: …" (``tax.cca.locked``, a conflict); a lock or closed period
 met by the posting service itself is answered the same way. Nothing to post (no claim and no
 amortization to take out) is refused (``tax.cca.nothing_to_post``).
+
+**Reopen** (I-03-T17) — ``reopen_claims(organisation, tax_year, reason=…, user=…)``: only a posted
+claim (``tax.cca.not_posted``), only with a reason of 10 characters at least
+(``tax.cca.reason_required``), only while the year end is after the Sales tax / GL lock (the
+same named refusal). The journal is **reversed** through the ledger (``ledger.services.reverse``,
+the mirror entry dated the year end, never edited or deleted), so the tax book is back where it
+was before the posting; the year's loss carry-forward is removed (refused while a later year has
+applied part of it, ``tax.cca.loss_applied``); the claim set becomes *Reopened* (editable) with
+the reversal, who, when and why; G-08 is marked out of date (``cca_feed.mark_changed``, also on
+posting) and the event ``assets.cca_claim.reopened`` keeps the reason and both journals.
 """
 
 from __future__ import annotations
@@ -43,6 +53,7 @@ from django.utils.translation import gettext as _
 from numo9.tenancy.context import org_context
 
 from .cca_claims import SOURCE_TYPE, ZERO, claim_set_of, impact, year_pools
+from .cca_feed import mark_changed
 from .cca_models import CCAClaimSet, ClaimStatus
 
 #: The process the ledger lets post tax-only lines (ADR-0008 §1, ``TAX_BOOK_CALLERS``).
@@ -59,6 +70,7 @@ CONFLICT_CODES = frozenset(
         "tax.cca.not_posted",
         "tax.cca.posted",
         "tax.cca.conflict",
+        "tax.cca.loss_applied",
     }
 )
 
@@ -318,6 +330,7 @@ def post_claims(organisation: Any, tax_year: int, *, user: Any = None) -> CCACla
         claims.ni_after_cca = effect.ni_after_cca
         claims.save()
         carried = record_carry_forward(claims, effect.carry_forward)
+        mark_changed(claims, "posted")
         audit.record(
             "assets.cca_claim.posted",
             obj=claims,
@@ -355,6 +368,102 @@ def record_carry_forward(claims: CCAClaimSet, amount: Decimal) -> Decimal:
     return amount
 
 
+# ---- reopen (I-03-T17) ---------------------------------------------------------------------------
+
+#: The shortest reason accepted for reopening a posted claim.
+MIN_REASON = 10
+
+
+def reopen_claims(
+    organisation: Any, tax_year: int, *, reason: str, user: Any = None
+) -> CCAClaimSet:
+    """Reopen the year's posted claim (module docstring, "Reopen")."""
+    from django.db import transaction
+    from django.utils import timezone
+
+    from numo9.audit import service as audit
+    from numo9.ledger.periods import PeriodClosed
+    from numo9.ledger.renumber import acting_as
+    from numo9.ledger.services import reverse
+    from numo9.orgsettings.locks import LockedPeriod
+    from numo9.orgsettings.models import LockModule
+
+    from .cca_models import LossCarryForward
+
+    person = person_of(user)
+    reason = " ".join((reason or "").split())
+    if len(reason) < MIN_REASON:
+        raise refuse(
+            _("Say why the CCA claim is reopened (%(min)s characters at least)."),
+            "tax.cca.reason_required",
+            min=MIN_REASON,
+        )
+    with org_context(organisation), transaction.atomic(), acting_as(person):
+        serialise(organisation)
+        claims: CCAClaimSet | None = (
+            CCAClaimSet.objects.select_for_update().filter(tax_year=tax_year).first()
+        )
+        if claims is None or claims.status != ClaimStatus.POSTED:
+            raise refuse(
+                _(
+                    "The CCA claim for the tax year %(year)s isn't posted: there is nothing to "
+                    "reopen."
+                ),
+                "tax.cca.not_posted",
+                year=tax_year,
+            )
+        locked = lock_refusal(organisation, claims.year_end, person)
+        if locked is not None:
+            raise locked
+        carried: LossCarryForward | None = LossCarryForward.objects.filter(
+            tax_year=tax_year
+        ).first()
+        if carried is not None and carried.applied > 0:
+            raise refuse(
+                _(
+                    "%(applied)s of the tax year %(year)s's loss has been applied in a later year: "
+                    "undo that first."
+                ),
+                "tax.cca.loss_applied",
+                applied=f"{carried.applied:,.2f}",
+                year=tax_year,
+            )
+        assert claims.journal is not None  # noqa: S101 — posted ⇒ journal (database rule)
+        try:
+            reversal = reverse(
+                claims.journal,
+                date=claims.year_end,
+                narration=_("Reopened CCA claim, tax year %(year)s — %(reason)s")
+                % {"year": tax_year, "reason": reason},
+                user=person,
+                module=LockModule.TAX,
+            )
+        except (LockedPeriod, PeriodClosed) as error:
+            raise posting_refusal(error, claims.year_end) from error
+        if carried is not None:
+            carried.delete()
+        claims.status = ClaimStatus.REOPENED
+        claims.reversal_journal = reversal
+        claims.reopened_at = timezone.now()
+        claims.reopened_by = person
+        claims.reopen_reason = reason[:500]
+        claims.save()
+        mark_changed(claims, "reopened")
+        audit.record(
+            "assets.cca_claim.reopened",
+            obj=claims,
+            meta={
+                "tax_year": tax_year,
+                "journal": journal_label(claims.journal),
+                "reversal": journal_label(reversal),
+                "claim": f"{claims.claim_total:.2f}",
+                "reason": reason[:500],
+            },
+            actor=person,
+        )
+        return claims
+
+
 def journal_label(entry: Any) -> str:
     from .runs import journal_label as label
 
@@ -370,4 +479,5 @@ __all__ = [
     "lock_refusal",
     "post_claims",
     "record_carry_forward",
+    "reopen_claims",
 ]

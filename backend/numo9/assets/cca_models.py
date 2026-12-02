@@ -201,8 +201,13 @@ class CCAClaimSet(AuditedModel, OrgOwnedModel):
       a loss" choice;
     - ``journal`` (PROTECT: a claim's journal is never deleted under it), ``posted_at`` /
       ``posted_by``; with the posting (I-03-T14) ``claim_total``, ``amortization_reversed``,
-      ``ni_before_cca`` and ``ni_after_cca`` as posted.
+      ``ni_before_cca`` and ``ni_after_cca`` as posted;
+    - reopen (I-03-T17): ``reversal_journal``, ``reopened_at`` / ``reopened_by`` and the required
+      ``reopen_reason`` (a reopened set has both — database rule);
+    - ``feed_version`` / ``changed_at`` — the stale hook G-08 reads (``numo9.assets.cca_feed``).
     """
+
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"feed_version", "changed_at"})
 
     tax_year = models.PositiveSmallIntegerField(_("tax year"))
     year_start = models.DateField(_("first day of the tax year"))
@@ -236,6 +241,30 @@ class CCAClaimSet(AuditedModel, OrgOwnedModel):
     amortization_reversed = signed_money(_("book amortization reversed in the tax book"))
     ni_before_cca = signed_money(_("net income for tax before CCA"))
     ni_after_cca = signed_money(_("net income for tax after CCA"))
+    # Reopen (I-03-T17): the reversal of the posted journal, who, when and why.
+    reversal_journal = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reversal journal"),
+    )
+    reopened_at = models.DateTimeField(_("reopened at"), null=True, blank=True)
+    reopened_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reopened by"),
+    )
+    reopen_reason = models.CharField(_("reason for reopening"), max_length=500, blank=True)
+    # The G-08 stale hook (I-03-T17): bumped whenever what the corporate tax computation reads
+    # changes (claims saved, posted, reopened). G-08 keeps the version it computed with and is
+    # out of date while it is lower (``numo9.assets.cca_feed``).
+    feed_version = models.PositiveIntegerField(_("data version"), default=0, db_default=0)
+    changed_at = models.DateTimeField(_("changed at"), null=True, blank=True)
 
     class Meta:
         ordering = ("-tax_year",)
@@ -258,6 +287,11 @@ class CCAClaimSet(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(year_start__lte=models.F("year_end")),
                 name="assets_ccaclaimset_dates_ordered",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status=ClaimStatus.REOPENED)
+                | (models.Q(reversal_journal__isnull=False) & ~models.Q(reopen_reason="")),
+                name="assets_ccaclaimset_reopened_has_reversal_and_reason",
             ),
             models.CheckConstraint(
                 condition=models.Q(tax_year__gte=1900, tax_year__lte=2999),

@@ -42,7 +42,7 @@ def test_allowed_moves_draft_posted_reopened_posted(org: Any) -> None:
     assert (row.year_start, row.year_end) == (dt.date(2026, 1, 1), dt.date(2026, 12, 31))
     move(row, ClaimStatus.POSTED, journal=journal(org))
     assert not row.editable
-    move(row, ClaimStatus.REOPENED)
+    move(row, ClaimStatus.REOPENED, reversal_journal=journal(org), reopen_reason="Client asked")
     assert row.editable
     move(row, ClaimStatus.POSTED, journal=journal(org))
     with org_context(org):
@@ -61,7 +61,7 @@ def test_other_moves_are_refused(org: Any, path: tuple[str, ...], refused: str) 
     row = claim_set(org)
     entry = journal(org)
     for status in path:
-        move(row, status, journal=entry)
+        move(row, status, journal=entry, reversal_journal=entry, reopen_reason="Client asked")
     with pytest.raises(AssetsError) as error:
         move(row, refused)
     assert error.value.error_dict["status"][0].code == "tax.cca.status_transition"
@@ -83,6 +83,10 @@ def test_one_per_year_and_posted_has_journal(org: Any) -> None:
     row = claim_set(org, 2025)
     with pytest.raises(IntegrityError), transaction.atomic():
         move(row, ClaimStatus.POSTED)  # no journal
+    row = claim_set(org, 2024)
+    move(row, ClaimStatus.POSTED, journal=journal(org))
+    with pytest.raises(IntegrityError), transaction.atomic():
+        move(row, ClaimStatus.REOPENED)  # no reversal, no reason
 
 
 def test_short_first_year_and_year_end_rule(org: Any) -> None:
