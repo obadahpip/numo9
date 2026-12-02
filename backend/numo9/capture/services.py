@@ -300,6 +300,11 @@ def confirm(
                 code="capture.kind.invalid",
             )
         changed = log_corrections(job, values.get("fields", {}))
+        if values.get("date"):
+            from .periods import tag
+
+            job.document_date = values["date"]
+            tag(job.document, values["date"], force=True)
         job.review_status = ReviewStatus.CONFIRMED
         job.created_kind = kind
         job.created_object_id = created.public_id

@@ -13,6 +13,7 @@ Logs carry ids, statuses, durations and counts only (ADR-0012 rule 5).
 
 from __future__ import annotations
 
+import datetime as dt
 import logging
 import time
 from decimal import Decimal
@@ -27,6 +28,7 @@ from numo9.files.models import Document
 from . import providers
 from .analysis import FIELDS, Proposal, analyse
 from .models import ExtractedField, ExtractionJob, FieldSource, JobStatus
+from .periods import tag
 from .providers.base import ExtractionError, ExtractionResult
 
 logger = logging.getLogger("numo9.capture")
@@ -42,6 +44,13 @@ def job_for(document: Document, *, user: Any = None) -> ExtractionJob:
         job = ExtractionJob(organisation=document.organisation, document=document, created_by=user)
         job.save()
     return job
+
+
+def _day(text: str) -> dt.date | None:
+    try:
+        return dt.date.fromisoformat(text) if text else None
+    except ValueError:
+        return None
 
 
 def _confidence(value: float) -> Decimal:
@@ -109,6 +118,9 @@ def run(job: ExtractionJob, *, final_try: bool = True) -> ExtractionJob:
     proposal = analyse(result, job.organisation)
     with transaction.atomic():
         store(job, result, proposal)
+        job.document_date = _day(proposal.value("date"))
+        job.currency = proposal.value("currency")[:3]
+        tag(job.document, job.document_date)
         job.raw_result = {
             **result.as_json(),
             "checks": proposal.extra.get("checks", {}),
