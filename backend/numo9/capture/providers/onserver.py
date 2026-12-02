@@ -326,9 +326,15 @@ class OnServerProvider:
         pillow_heif.register_heif_opener()
         try:
             image = Image.open(io.BytesIO(data))
+            if image.width * image.height > (Image.MAX_IMAGE_PIXELS or 0) > 0:
+                raise UnsupportedDocument(code="capture.read.too_large")
             image.seek(0)
             upright = ImageOps.exif_transpose(image) or image
             upright.load()
+        except Image.DecompressionBombError as error:
+            raise UnsupportedDocument(code="capture.read.too_large") from error
+        except UnsupportedDocument:
+            raise
         except Exception as error:
             raise UnsupportedDocument(type(error).__name__) from error
         words, quality, notes = ocr_words(upright, 1)

@@ -6,7 +6,7 @@ A document is answered, in order, by:
 1. ``prepare(data, result)`` — a result registered for exactly these bytes (by SHA-256);
 2. the document itself when it is a JSON description (``{"words": [[text, page, x0, y0, x1, y1,
    confidence]…], "fields": {name: {value, confidence, box}}, "quality": 0.9}`` — the raw-result
-   format), so a test can upload a ``.json``-described receipt;
+   format), after an optional ``%PDF-1.4`` first line (so the file passes the PDF type check);
 3. otherwise an empty result (nothing found: every field Low).
 
 ``fail(data, error)`` makes the provider raise ``error`` for those bytes (a timeout, a password).
@@ -51,8 +51,9 @@ class FixtureProvider:
             raise self.failures[key]
         if key in self.prepared:
             return self.prepared[key]
+        text = data[9:] if data.startswith(b"%PDF-1.4\n") else data
         try:
-            described = json.loads(data.decode("utf-8"))
+            described = json.loads(text.decode("utf-8"))
         except (UnicodeDecodeError, ValueError):
             described = None
         if isinstance(described, dict) and ("words" in described or "fields" in described):

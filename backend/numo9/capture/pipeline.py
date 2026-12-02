@@ -30,6 +30,7 @@ from .analysis import FIELDS, Proposal, analyse
 from .models import ExtractedField, ExtractionJob, FieldSource, JobStatus
 from .periods import tag
 from .providers.base import ExtractionError, ExtractionResult
+from .security import check_bytes, check_document
 
 logger = logging.getLogger("numo9.capture")
 
@@ -101,7 +102,9 @@ def run(job: ExtractionJob, *, final_try: bool = True) -> ExtractionJob:
     job.save(update_fields=["provider", "status", "attempts", "started_at", "error_code"])
     started = time.monotonic()
     try:
+        check_document(document)
         data = storage.open_object(document.file_key).read()
+        check_bytes(document, data)
         result = provider.extract(data, document.mime, name=document.name)
     except ExtractionError as error:
         job.duration_ms = int((time.monotonic() - started) * 1000)

@@ -100,9 +100,12 @@ def test_the_fixture_provider_drives_the_full_flow(
 def test_a_json_described_document_is_read_as_written(
     org: Organisation, s3: str, fixture_provider: FixtureProvider
 ) -> None:
-    data = json.dumps(
-        {"fields": {"total": {"value": "12.00", "confidence": 0.5, "box": None}}}
-    ).encode()
+    data = (
+        b"%PDF-1.4\n"
+        + json.dumps(
+            {"fields": {"total": {"value": "12.00", "confidence": 0.5, "box": None}}}
+        ).encode()
+    )
     item = document(org, "r.pdf", data, store=True)
     with org_context(org):
         job = pipeline.run(pipeline.job_for(item))
@@ -112,7 +115,7 @@ def test_a_json_described_document_is_read_as_written(
 def test_nothing_found_is_an_empty_done_item(
     org: Organisation, s3: str, fixture_provider: FixtureProvider
 ) -> None:
-    item = document(org, "blank.pdf", b"%PDF blank", store=True)
+    item = document(org, "blank.pdf", b"%PDF-1.4 blank", store=True)
     with org_context(org):
         job = pipeline.run(pipeline.job_for(item))
         assert job.status == JobStatus.DONE and job.fields.count() == 0
@@ -122,7 +125,7 @@ def test_nothing_found_is_an_empty_done_item(
 def test_a_provider_error_ends_read_failed(
     org: Organisation, s3: str, fixture_provider: FixtureProvider
 ) -> None:
-    data = b"%PDF locked"
+    data = b"%PDF-1.4 locked"
     fixture_provider.fail(data, PasswordProtected())
     item = document(org, "locked.pdf", data, store=True)
     with org_context(org):
@@ -134,7 +137,7 @@ def test_a_provider_error_ends_read_failed(
 def test_a_retryable_error_is_raised_while_tries_remain(
     org: Organisation, s3: str, fixture_provider: FixtureProvider
 ) -> None:
-    data = b"%PDF slow"
+    data = b"%PDF-1.4 slow"
     fixture_provider.fail(data, ProviderTimeout())
     item = document(org, "slow.pdf", data, store=True)
     with org_context(org):

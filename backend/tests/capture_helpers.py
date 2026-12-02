@@ -73,7 +73,7 @@ def read_item(org: Organisation, *texts: str, name: str = "receipt.pdf") -> Any:
 
     provider = providers.get("fixture")
     assert isinstance(provider, FixtureProvider)
-    data = ("\n".join(texts) + name).encode()
+    data = ("%PDF-1.4\n" + "\n".join(texts) + name).encode()
     provider.prepare(data, result_of(*texts))
     item = document(org, name, data, store=True)
     with org_context(org):

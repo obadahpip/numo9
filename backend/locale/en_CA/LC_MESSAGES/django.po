@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 09:31-0500\n"
+"POT-Creation-Date: 2026-12-02 10:17-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4069,6 +4069,261 @@ msgstr ""
 msgid "Already as asked: nothing to change."
 msgstr ""
 
+msgid "There's no capture item with this id in this organisation."
+msgstr ""
+
+msgid "Reading the file took too long. Fill in the form yourself or try again."
+msgstr ""
+
+msgid "This PDF is locked with a password. Ask the sender for an unlocked copy."
+msgstr ""
+
+msgid "This file can't be read as a receipt or a bill."
+msgstr ""
+
+msgid "The reader isn't available right now. Try again later."
+msgstr ""
+
+msgid "The file couldn't be read. Fill in the form yourself."
+msgstr ""
+
+msgid "This file isn't a PDF or an image a bill can be read from: it wasn't read."
+msgstr ""
+
+msgid "This file is too large to read. Fill in the form yourself."
+msgstr ""
+
+msgid "The file isn't available: it was removed or quarantined."
+msgstr ""
+
+msgid "The picture was turned upright before reading."
+msgstr ""
+
+msgid "The picture was straightened before reading."
+msgstr ""
+
+msgid "This looks like a credit note: check it isn't a supplier credit."
+msgstr ""
+
+msgid "This file seems to hold several invoices: split it before confirming."
+msgstr ""
+
+#, python-format
+msgid "%(subtotal)s + %(tax)s ≠ %(total)s: check the amounts."
+msgstr ""
+
+msgid "The tax printed doesn't match a tax code: check the tax code."
+msgstr ""
+
+msgid "Read on Numo9's servers: the paid reader's region isn't allowed for this organisation."
+msgstr ""
+
+msgid "Read on Numo9's servers: the paid reader isn't set up."
+msgstr ""
+
+#, python-format
+msgid "There's no %(tab)s tab in the capture inbox."
+msgstr ""
+
+msgid "That supplier doesn't exist."
+msgstr ""
+
+msgid "The file isn't available."
+msgstr ""
+
+msgid "This page doesn't exist."
+msgstr ""
+
+msgid "This item was already handled."
+msgstr ""
+
+msgid "Only an item whose reading failed can be read again."
+msgstr ""
+
+msgid "Receipt and bill capture"
+msgstr ""
+
+msgid "Waiting to be read"
+msgstr ""
+
+msgid "Reading"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Read failed — enter manually"
+msgstr ""
+
+msgid "To review"
+msgstr ""
+
+msgid "Confirmed"
+msgstr ""
+
+msgid "Dismissed"
+msgstr ""
+
+msgid "Bill"
+msgstr ""
+
+msgid "Expense claim"
+msgstr ""
+
+msgid "Fixed asset"
+msgstr ""
+
+msgid "PDF text"
+msgstr ""
+
+msgid "Read from the image"
+msgstr ""
+
+msgid "Extraction provider"
+msgstr ""
+
+msgid "Worked out from other fields"
+msgstr ""
+
+msgid "Learned from earlier bills"
+msgstr ""
+
+msgid "Matched to a record"
+msgstr ""
+
+msgid "document"
+msgstr ""
+
+msgid "provider"
+msgstr ""
+
+msgid "review"
+msgstr ""
+
+msgid "raw result"
+msgstr ""
+
+msgid "duration (ms)"
+msgstr ""
+
+msgid "error code"
+msgstr ""
+
+msgid "document date"
+msgstr ""
+
+msgid "lowest confidence"
+msgstr ""
+
+msgid "matched supplier"
+msgstr ""
+
+msgid "supplier match"
+msgstr ""
+
+msgid "lines"
+msgstr ""
+
+msgid "created as"
+msgstr ""
+
+msgid "created record"
+msgstr ""
+
+msgid "confirmed by"
+msgstr ""
+
+msgid "capture item"
+msgstr ""
+
+msgid "capture items"
+msgstr ""
+
+msgid "text read"
+msgstr ""
+
+msgid "confidence"
+msgstr ""
+
+msgid "region"
+msgstr ""
+
+msgid "confirmed value"
+msgstr ""
+
+msgid "corrected"
+msgstr ""
+
+msgid "True when the person changed the proposed value before confirming."
+msgstr ""
+
+msgid "extracted field"
+msgstr ""
+
+msgid "extracted fields"
+msgstr ""
+
+msgid "supplier"
+msgstr ""
+
+msgid "confirmations in a row"
+msgstr ""
+
+msgid "confirmations"
+msgstr ""
+
+msgid "last confirmed at"
+msgstr ""
+
+msgid "supplier hint"
+msgstr ""
+
+msgid "supplier hints"
+msgstr ""
+
+msgid "See the capture inbox: receipts and bills read from documents, with their confidence"
+msgstr ""
+
+msgid "Confirm, dismiss or re-read captured receipts and bills (makes drafts only)"
+msgstr ""
+
+#, python-format
+msgid "Invoice %(number)s from %(supplier)s is already on %(bill)s (%(date)s)."
+msgstr ""
+
+msgid "a draft bill"
+msgstr ""
+
+msgid "This looks like a bill already entered. Open it, or confirm it's a different bill."
+msgstr ""
+
+#, python-format
+msgid "This item was already %(status)s."
+msgstr ""
+
+msgid "The document is still being read. Try again in a moment."
+msgstr ""
+
+#, python-format
+msgid "The bill can't be made from these values: %(errors)s"
+msgstr ""
+
+msgid "Sign in to make an expense claim."
+msgstr ""
+
+msgid "Receipt"
+msgstr ""
+
+#, python-format
+msgid "The expense claim can't be made from these values: %(errors)s"
+msgstr ""
+
+msgid "Choose the supplier."
+msgstr ""
+
+msgid "Choose what to create: a bill, an expense claim or a fixed asset."
+msgstr ""
+
 msgid "Product"
 msgstr ""
 
@@ -4913,9 +5168,6 @@ msgstr ""
 msgid "Two-letter code (ON, QC…) for a Canadian address."
 msgstr ""
 
-msgid "region"
-msgstr ""
-
 msgid "Region or county of an address outside Canada."
 msgstr ""
 
@@ -5140,9 +5392,6 @@ msgstr ""
 msgid "document type"
 msgstr ""
 
-msgid "document"
-msgstr ""
-
 msgid "decided by"
 msgstr ""
 
@@ -5194,9 +5443,6 @@ msgstr ""
 msgid "Typed in"
 msgstr ""
 
-msgid "supplier"
-msgstr ""
-
 msgid "statement date"
 msgstr ""
 
@@ -5228,9 +5474,6 @@ msgid "Invoice"
 msgstr ""
 
 msgid "Credit note"
-msgstr ""
-
-msgid "Bill"
 msgstr ""
 
 msgid "Payment"
@@ -5790,9 +6033,6 @@ msgstr ""
 
 #, python-format
 msgid "%(code)s is the organisation's base currency: it is always available."
-msgstr ""
-
-msgid "provider"
 msgstr ""
 
 msgid "rate"
@@ -9069,9 +9309,6 @@ msgstr ""
 msgid "Choose an item of this organisation."
 msgstr ""
 
-msgid "Receipt"
-msgstr ""
-
 msgid "Issue"
 msgstr ""
 
@@ -9512,9 +9749,6 @@ msgid "Each location can have one rule only."
 msgstr ""
 
 msgid "That reorder rule doesn't exist."
-msgstr ""
-
-msgid "That supplier doesn't exist."
 msgstr ""
 
 msgid "On hand"
@@ -10175,9 +10409,6 @@ msgstr ""
 msgid "%(name)s still has items or sub-categories. Move them to another category first."
 msgstr ""
 
-msgid "Choose the supplier."
-msgstr ""
-
 #, python-format
 msgid "Customers buy from %(name)s. Assign them another list first, then delete it."
 msgstr ""
@@ -10744,9 +10975,6 @@ msgstr ""
 msgid "result link"
 msgstr ""
 
-msgid "error code"
-msgstr ""
-
 msgid "error detail"
 msgstr ""
 
@@ -10983,9 +11211,6 @@ msgid "Bank"
 msgstr ""
 
 msgid "Prepayment"
-msgstr ""
-
-msgid "Fixed asset"
 msgstr ""
 
 msgid "Accumulated amortization"
@@ -11389,9 +11614,6 @@ msgid "Save as a draft"
 msgstr ""
 
 msgid "Post"
-msgstr ""
-
-msgid "lines"
 msgstr ""
 
 msgid "schedule"
@@ -12821,9 +13043,6 @@ msgstr ""
 msgid "Purchase order"
 msgstr ""
 
-msgid "Expense claim"
-msgstr ""
-
 msgid "Minimum digits of the number, padded with zeros (4: 0001)."
 msgstr ""
 
@@ -13319,9 +13538,6 @@ msgid "%(project)s is completed, so it doesn't take new costs or time. Reopen th
 msgstr ""
 
 msgid "A line's project isn't in this organisation."
-msgstr ""
-
-msgid "a draft bill"
 msgstr ""
 
 #, python-format
@@ -14088,9 +14304,6 @@ msgid "File ready"
 msgstr ""
 
 msgid "Sent to the bank"
-msgstr ""
-
-msgid "Confirmed"
 msgstr ""
 
 msgid "file creation number"
@@ -16820,9 +17033,6 @@ msgstr ""
 msgid "The period belongs to another registration."
 msgstr ""
 
-msgid "document date"
-msgstr ""
-
 msgid "filed period"
 msgstr ""
 
@@ -18072,202 +18282,4 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
-msgstr ""
-
-msgid "There's no capture item with this id in this organisation."
-msgstr ""
-
-msgid "Reading the file took too long. Fill in the form yourself or try again."
-msgstr ""
-
-msgid "This PDF is locked with a password. Ask the sender for an unlocked copy."
-msgstr ""
-
-msgid "This file can't be read as a receipt or a bill."
-msgstr ""
-
-msgid "The reader isn't available right now. Try again later."
-msgstr ""
-
-msgid "The file couldn't be read. Fill in the form yourself."
-msgstr ""
-
-msgid "The picture was turned upright before reading."
-msgstr ""
-
-msgid "The picture was straightened before reading."
-msgstr ""
-
-msgid "This looks like a credit note: check it isn't a supplier credit."
-msgstr ""
-
-msgid "This file seems to hold several invoices: split it before confirming."
-msgstr ""
-
-#, python-format
-msgid "%(subtotal)s + %(tax)s ≠ %(total)s: check the amounts."
-msgstr ""
-
-msgid "The tax printed doesn't match a tax code: check the tax code."
-msgstr ""
-
-msgid "Read on Numo9's servers: the paid reader's region isn't allowed for this organisation."
-msgstr ""
-
-msgid "Read on Numo9's servers: the paid reader isn't set up."
-msgstr ""
-
-#, python-format
-msgid "There's no %(tab)s tab in the capture inbox."
-msgstr ""
-
-msgid "This item was already handled."
-msgstr ""
-
-msgid "Only an item whose reading failed can be read again."
-msgstr ""
-
-msgid "Receipt and bill capture"
-msgstr ""
-
-msgid "Waiting to be read"
-msgstr ""
-
-msgid "Reading"
-msgstr ""
-
-msgid "Read"
-msgstr ""
-
-msgid "Read failed — enter manually"
-msgstr ""
-
-msgid "To review"
-msgstr ""
-
-msgid "Dismissed"
-msgstr ""
-
-msgid "PDF text"
-msgstr ""
-
-msgid "Read from the image"
-msgstr ""
-
-msgid "Extraction provider"
-msgstr ""
-
-msgid "Worked out from other fields"
-msgstr ""
-
-msgid "Learned from earlier bills"
-msgstr ""
-
-msgid "Matched to a record"
-msgstr ""
-
-msgid "review"
-msgstr ""
-
-msgid "raw result"
-msgstr ""
-
-msgid "duration (ms)"
-msgstr ""
-
-msgid "lowest confidence"
-msgstr ""
-
-msgid "matched supplier"
-msgstr ""
-
-msgid "supplier match"
-msgstr ""
-
-msgid "created as"
-msgstr ""
-
-msgid "created record"
-msgstr ""
-
-msgid "confirmed by"
-msgstr ""
-
-msgid "capture item"
-msgstr ""
-
-msgid "capture items"
-msgstr ""
-
-msgid "text read"
-msgstr ""
-
-msgid "confidence"
-msgstr ""
-
-msgid "confirmed value"
-msgstr ""
-
-msgid "corrected"
-msgstr ""
-
-msgid "True when the person changed the proposed value before confirming."
-msgstr ""
-
-msgid "extracted field"
-msgstr ""
-
-msgid "extracted fields"
-msgstr ""
-
-msgid "confirmations in a row"
-msgstr ""
-
-msgid "confirmations"
-msgstr ""
-
-msgid "last confirmed at"
-msgstr ""
-
-msgid "supplier hint"
-msgstr ""
-
-msgid "supplier hints"
-msgstr ""
-
-msgid "See the capture inbox: receipts and bills read from documents, with their confidence"
-msgstr ""
-
-msgid "Confirm, dismiss or re-read captured receipts and bills (makes drafts only)"
-msgstr ""
-
-#, python-format
-msgid "Invoice %(number)s from %(supplier)s is already on %(bill)s (%(date)s)."
-msgstr ""
-
-msgid "This looks like a bill already entered. Open it, or confirm it's a different bill."
-msgstr ""
-
-#, python-format
-msgid "This item was already %(status)s."
-msgstr ""
-
-msgid "The document is still being read. Try again in a moment."
-msgstr ""
-
-msgid "The file isn't available: it was removed or quarantined."
-msgstr ""
-
-#, python-format
-msgid "The bill can't be made from these values: %(errors)s"
-msgstr ""
-
-msgid "Sign in to make an expense claim."
-msgstr ""
-
-#, python-format
-msgid "The expense claim can't be made from these values: %(errors)s"
-msgstr ""
-
-msgid "Choose what to create: a bill, an expense claim or a fixed asset."
 msgstr ""

@@ -110,7 +110,7 @@ def test_the_item_keeps_scores_and_the_check(s3: str, settings: Any) -> None:
     settings.NUMO9_CAPTURE_PROVIDER = "fixture"
     provider = providers.get("fixture")
     assert isinstance(provider, FixtureProvider)
-    data = b"%PDF mismatch"
+    data = b"%PDF-1.4 mismatch"
     provider.prepare(data, result_of(*HEAD, "Subtotal $50.00", "HST 13% $6.50", "TOTAL $57.50"))
     org = Organisation.objects.create(name="Maple & Pine Supply Co.")
     item = document(org, "m.pdf", data, store=True)

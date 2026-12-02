@@ -110,6 +110,11 @@ def error_message(code: str) -> str:
         "capture.read.unsupported": _("This file can't be read as a receipt or a bill."),
         "capture.read.unavailable": _("The reader isn't available right now. Try again later."),
         "capture.read.failed": _("The file couldn't be read. Fill in the form yourself."),
+        "capture.read.mime": _(
+            "This file isn't a PDF or an image a bill can be read from: it wasn't read."
+        ),
+        "capture.read.too_large": _("This file is too large to read. Fill in the form yourself."),
+        "capture.read.not_clean": _("The file isn't available: it was removed or quarantined."),
     }.get(code, _("The file couldn't be read. Fill in the form yourself.") if code else "")
 
 

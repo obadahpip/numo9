@@ -161,7 +161,7 @@ def test_the_item_keeps_the_match(
     settings.NUMO9_CAPTURE_PROVIDER = "fixture"
     provider = providers.get("fixture")
     assert isinstance(provider, FixtureProvider)
-    data = b"%PDF staples"
+    data = b"%PDF-1.4 staples"
     provider.prepare(data, result_of("STAPLES", f"HST # {BN} RT0001", "TOTAL $5.00"))
     item = document(org, "s.pdf", data, store=True)
     with org_context(org):
