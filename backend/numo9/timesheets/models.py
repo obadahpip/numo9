@@ -30,6 +30,7 @@ Every rule on the values is also a database check.
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import Any, ClassVar
 
 from django.conf import settings
@@ -389,3 +390,216 @@ class PersonRate(AuditedModel, OrgOwnedModel):
     def save(self, *args: Any, **kwargs: Any) -> None:
         self.clean()
         super().save(*args, **kwargs)
+
+
+# ---- billable items on invoices (J-03) ---------------------------------------------------------
+
+
+class BillableKind(models.TextChoices):
+    TIME = "time", _("Time")
+    BILL_LINE = "bill_line", _("Bill expense")
+    CLAIM_LINE = "claim_line", _("Expense claim expense")
+
+
+#: The entry field of each kind (exactly one is set, database check).
+ENTRY_FIELDS = {
+    BillableKind.TIME: "time_entry",
+    BillableKind.BILL_LINE: "bill_line",
+    BillableKind.CLAIM_LINE: "claim_line",
+}
+
+
+class BillableLinkStatus(models.TextChoices):
+    ACTIVE = "active", _("Billed")
+    RELEASED = "released", _("Released")
+
+
+class ReleaseReason(models.TextChoices):
+    LINE_REMOVED = "line_removed", _("Line removed from the invoice")
+    INVOICE_VOIDED = "invoice_voided", _("Invoice voided")
+    INVOICE_DELETED = "invoice_deleted", _("Draft invoice deleted")
+    CREDITED = "credited", _("Invoice credited in full")
+
+
+class BillableLink(AuditedModel, OrgOwnedModel):
+    """One billable entry on one invoice line (J-03-T02): approved billable **time**
+    (``time_entry``) or a billable **expense** — a posted bill's line (``bill_line``) or an
+    approved expense claim's line (``claim_line``), J-03-T03 — pulled into an invoice.
+
+    - ``kind`` says which entry field is set (exactly one, database check);
+    - ``invoice`` / ``invoice_line`` — where it is billed; the line's ``billable_key`` equals
+      ``line_key``. The editors and revisions (D-03b) replace an invoice's lines on every save, so
+      the link follows the key: re-linked to the new line, or released when no line has it;
+    - ``revision`` — the invoice revision that carries it (empty while the invoice is a draft);
+    - ``quantity`` (hours, or 1 for an expense), ``cost`` (time at its rate, an expense at cost)
+      and ``amount`` (what it adds to the invoice: an expense's cost with ``markup_pct``) in
+      ``currency``;
+    - ``status`` — **active** (the entry is billed) or **released** (``released_at``,
+      ``release_reason``; ``credit_note`` when a credit note released it) — kept for the history.
+
+    **Each entry is billed at most once**: one *active* link per entry — partial unique indexes
+    per entry field — so a second pull of the same entry fails at the database even if two
+    requests race (J-03-T05 adds the row lock and the friendly refusal)."""
+
+    kind = models.CharField(_("type"), max_length=12, choices=BillableKind.choices)
+    time_entry = models.ForeignKey(
+        TimeEntry,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="billable_links",
+        verbose_name=_("time entry"),
+    )
+    bill_line = models.ForeignKey(
+        "purchases.BillLine",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="billable_links",
+        verbose_name=_("bill line"),
+    )
+    claim_line = models.ForeignKey(
+        "purchases.ExpenseClaimLine",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="billable_links",
+        verbose_name=_("expense claim line"),
+    )
+    invoice = models.ForeignKey(
+        "sales.Invoice",
+        on_delete=models.PROTECT,
+        related_name="billable_links",
+        verbose_name=_("invoice"),
+    )
+    invoice_line = models.ForeignKey(
+        "sales.InvoiceLine",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="billable_links",
+        verbose_name=_("invoice line"),
+    )
+    line_key = models.UUIDField(_("invoice line key"))
+    revision = models.ForeignKey(
+        "sales.InvoiceRevision",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("invoice revision"),
+    )
+    quantity = models.DecimalField(
+        _("quantity"), max_digits=18, decimal_places=4, default=Decimal("1")
+    )
+    cost = models.DecimalField(_("cost"), max_digits=18, decimal_places=2, default=Decimal("0"))
+    markup_pct = models.DecimalField(
+        _("mark-up %"), max_digits=7, decimal_places=2, default=Decimal("0")
+    )
+    amount = models.DecimalField(
+        _("amount billed"), max_digits=18, decimal_places=2, default=Decimal("0")
+    )
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=BillableLinkStatus.choices,
+        default=BillableLinkStatus.ACTIVE,
+    )
+    released_at = models.DateTimeField(_("released at"), null=True, blank=True)
+    release_reason = models.CharField(
+        _("why released"), max_length=20, choices=ReleaseReason.choices, blank=True
+    )
+    credit_note = models.ForeignKey(
+        "sales.CreditNote",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("released by credit note"),
+    )
+
+    class Meta:
+        ordering = ("invoice", "pk")
+        verbose_name = _("billable item link")
+        verbose_name_plural = _("billable item links")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(kind__in=BillableKind.values),
+                name="timesheets_billable_kind_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=BillableLinkStatus.values),
+                name="timesheets_billable_status_valid",
+            ),
+            # Exactly the entry of its kind.
+            models.CheckConstraint(
+                condition=models.Q(
+                    kind=BillableKind.TIME,
+                    time_entry__isnull=False,
+                    bill_line__isnull=True,
+                    claim_line__isnull=True,
+                )
+                | models.Q(
+                    kind=BillableKind.BILL_LINE,
+                    time_entry__isnull=True,
+                    bill_line__isnull=False,
+                    claim_line__isnull=True,
+                )
+                | models.Q(
+                    kind=BillableKind.CLAIM_LINE,
+                    time_entry__isnull=True,
+                    bill_line__isnull=True,
+                    claim_line__isnull=False,
+                ),
+                name="timesheets_billable_one_entry",
+            ),
+            # A released link says when; an active one has no release.
+            models.CheckConstraint(
+                condition=models.Q(
+                    status=BillableLinkStatus.ACTIVE, released_at__isnull=True, release_reason=""
+                )
+                | models.Q(status=BillableLinkStatus.RELEASED, released_at__isnull=False),
+                name="timesheets_billable_release_iff_released",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(quantity__gt=0, cost__gte=0, amount__gte=0)
+                & models.Q(markup_pct__gte=0),
+                name="timesheets_billable_amounts_valid",
+            ),
+            # Each entry is billed at most once: one active link per entry.
+            models.UniqueConstraint(
+                fields=("time_entry",),
+                condition=models.Q(status=BillableLinkStatus.ACTIVE),
+                name="timesheets_billable_time_once",
+            ),
+            models.UniqueConstraint(
+                fields=("bill_line",),
+                condition=models.Q(status=BillableLinkStatus.ACTIVE),
+                name="timesheets_billable_bill_line_once",
+            ),
+            models.UniqueConstraint(
+                fields=("claim_line",),
+                condition=models.Q(status=BillableLinkStatus.ACTIVE),
+                name="timesheets_billable_claim_line_once",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("invoice", "status"), name="timesheets_billlink_inv_idx"),
+            models.Index(fields=("line_key",), name="timesheets_billlink_key_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.get_kind_display()} → {self.invoice}"
+
+    def audit_label(self) -> str:
+        return str(self)
+
+    @property
+    def entry(self) -> Any:
+        """The billed entry (a time entry, a bill line or an expense claim line)."""
+        return getattr(self, ENTRY_FIELDS[BillableKind(self.kind)])
+
+    @property
+    def is_active(self) -> bool:
+        return self.status == BillableLinkStatus.ACTIVE

@@ -273,7 +273,7 @@ DOCUMENT_FIELDS = (
 DOCUMENT_LINE_FIELDS = (
     "position", "item_id", "description", "quantity", "unit_price", "discount_type",
     "discount_value", "account_id", "tax_code_id", "tax_overridden", "tracking",
-    "entered_unit_id", "project_id",
+    "entered_unit_id", "project_id", "billable_key",
 )  # fmt: skip
 TOTAL_FIELDS = ("subtotal", "discount_total", "tax_total", "total")
 
@@ -341,7 +341,8 @@ def backfill_revision_zero(apps: Any) -> int:
                 {
                     "header": {name: getattr(invoice, name) for name in DOCUMENT_FIELDS},
                     "lines": [
-                        {name: getattr(line, name) for name in DOCUMENT_LINE_FIELDS}
+                        # getattr default: a historical model may predate a field (J-03 key)
+                        {name: getattr(line, name, None) for name in DOCUMENT_LINE_FIELDS}
                         for line in lines
                     ],
                     "totals": {name: getattr(invoice, name) for name in TOTAL_FIELDS},

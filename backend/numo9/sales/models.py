@@ -195,6 +195,11 @@ class InvoiceLine(DocumentLineBase):
     document = models.ForeignKey(
         Invoice, on_delete=models.CASCADE, related_name="lines", verbose_name=_("invoice")
     )
+    #: J-03: the line's key when it carries billable time or expenses (``BillableLink.line_key``).
+    #: The editors and revisions replace an invoice's lines on every save; the key travels with
+    #: the line (API, revision snapshots) so its entries follow it — a line saved without its key
+    #: releases them (``numo9.timesheets.billing.sync_invoice``).
+    billable_key = models.UUIDField(_("billable items key"), null=True, blank=True)
 
     class Meta(DocumentLineBase.Meta):
         abstract = False

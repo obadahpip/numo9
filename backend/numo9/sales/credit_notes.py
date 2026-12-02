@@ -181,6 +181,9 @@ def approve(note: CreditNote, user: Any, *, late_adjustment: bool = False) -> Cr
         locked.approved_at = timezone.now()
         locked.version += 1
         locked.save()
+        from numo9.timesheets.billing_sync import credit_note_approved
+
+        credit_note_approved(locked)  # J-03-T06: credited in full → the entries are released
         return locked
 
 
@@ -486,6 +489,7 @@ def credit_invoice(
         note.save()
         for position, line in enumerate(document.get("lines") or []):
             values = {name: line[name] for name in DOCUMENT_LINE_FIELDS if name in line}
+            values.pop("billable_key", None)  # J-03: the key stays with the invoice's line
             values["position"] = position
             values["tracking"] = dict(values.get("tracking") or {})
             CreditNoteLine(organisation=row.organisation, document=note, **values).save()

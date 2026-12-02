@@ -53,6 +53,8 @@ export interface InvoiceLine {
   base_unit?: { id: string; code: string; name: string } | null;
   base_unit_price?: string | null;
   unit_warning?: string | null;
+  /** J-03: set on a line carrying billed time or expenses (its entries follow the key). */
+  billable_key?: string | null;
 }
 
 export interface Invoice {
@@ -112,6 +114,8 @@ export interface InvoiceLineInput {
   tax_overridden?: boolean;
   /** The unit entered (H-02-T13); left out: the item's sales unit. */
   unit?: string | null;
+  /** J-03: the key of a line carrying billed time or expenses — sent back so they stay billed. */
+  billable_key?: string;
 }
 
 export interface InvoiceInput {

@@ -8,13 +8,31 @@ interface Params {
   org: string;
 }
 
-/** New invoice, `/o/:org/sales/invoices/new` — where quick-create N I lands (D-03a-T13, T17). */
-export default async function NewInvoicePage({ params }: { params: Promise<Params> }) {
+const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const one = (value: string | string[] | undefined) =>
+  typeof value === "string" && ID.test(value) ? value : undefined;
+
+/** New invoice, `/o/:org/sales/invoices/new` — where quick-create N I lands (D-03a-T13, T17);
+ * `?customer=<id>&billable=<project id>` is "Invoice unbilled" from a project (J-03-T08): the
+ * customer chosen and the billable items picker opened on the project. */
+export default async function NewInvoicePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<Params>;
+  searchParams: Promise<{ customer?: string | string[]; billable?: string | string[] }>;
+}) {
   const { org } = await params;
   if (!ORG_SLUG.test(org)) notFound();
+  const query = await searchParams;
   return (
     <AppShell org={org}>
-      <InvoiceScreen org={org} />
+      <InvoiceScreen
+        org={org}
+        customer={one(query.customer)}
+        billableProject={one(query.billable)}
+      />
     </AppShell>
   );
 }

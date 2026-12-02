@@ -57,6 +57,9 @@ import {
 } from "./api";
 import { im, statusLabels } from "./messages";
 import { RevisedBadge } from "./revisions/RevisedBadge";
+import { BillableItemsDrawer } from "@/timesheets/billable/BillableItemsDrawer";
+import { BilledNote } from "@/timesheets/billable/BilledNote";
+import { bm } from "@/timesheets/billable/messages";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -90,6 +93,7 @@ export function gridLine(
 export function invoiceLines(
   lines: readonly DocumentGridLine[],
   overridden: (id: string) => boolean = () => false,
+  billableKeys: Readonly<Record<string, string>> = {},
 ) {
   return lines
     .filter((line) => line.description || Number(line.unitPrice) > 0)
@@ -110,6 +114,8 @@ export function invoiceLines(
         ...(line.unit ? { unit: line.unit } : {}),
         // J-01-T08: the project picked in the optional Project column.
         ...(line.project ? { project: line.project } : {}),
+        // J-03: a line carrying billed entries keeps its key (removing the line releases them).
+        ...(billableKeys[line.id] ? { billable_key: billableKeys[line.id] } : {}),
       };
     });
 }
@@ -156,6 +162,10 @@ export interface InvoiceEditorProps {
   banners?: (invoice: Invoice | null, refresh: number) => ReactNode;
   /** Revision mode (D-03b-T18): the posted invoice's form is editable. */
   revising?: boolean;
+  /** A new invoice's customer (J-03-T08: "Invoice unbilled" from a project). */
+  initialCustomer?: string;
+  /** J-03-T08: open the billable items picker on this project (a new invoice is saved first). */
+  billableProject?: string;
 }
 
 export function InvoiceEditor({
@@ -166,6 +176,8 @@ export function InvoiceEditor({
   ribbon,
   banners,
   revising = false,
+  initialCustomer = "",
+  billableProject,
 }: Readonly<InvoiceEditorProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -180,7 +192,7 @@ export function InvoiceEditor({
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [codes, setCodes] = useState<TaxCode[]>([]);
 
-  const [customer, setCustomer] = useState("");
+  const [customer, setCustomer] = useState(initialCustomer);
   const [date, setDate] = useState(today);
   const [dueDate, setDueDate] = useState("");
   const [reference, setReference] = useState("");
@@ -193,6 +205,10 @@ export function InvoiceEditor({
   const [notice, setNotice] = useState("");
   const [refusal, setRefusal] = useState<Refusal | null>(null);
   const [refresh, setRefresh] = useState(0);
+  // J-03: lines carrying billed entries (grid line id → billable key) and the picker.
+  const [billableKeys, setBillableKeys] = useState<Record<string, string>>({});
+  const [picking, setPicking] = useState(false);
+  const [pickerAsked, setPickerAsked] = useState(false);
 
   const fill = useCallback((loaded: Invoice) => {
     setInvoice(loaded);
@@ -204,6 +220,11 @@ export function InvoiceEditor({
     setNotes(loaded.notes);
     setFiles(loaded.attachments);
     setLines(loaded.lines.length ? loaded.lines.map(gridLine) : [newDocumentLine()]);
+    setBillableKeys(
+      Object.fromEntries(
+        loaded.lines.flatMap((line) => (line.billable_key ? [[line.id, line.billable_key]] : [])),
+      ),
+    );
   }, []);
 
   useEffect(() => {
@@ -307,7 +328,7 @@ export function InvoiceEditor({
     reference,
     tax_mode: taxMode,
     notes,
-    lines: invoiceLines(lines, (line) => Boolean(taxDefaults.taxOverridden?.[line])),
+    lines: invoiceLines(lines, (line) => Boolean(taxDefaults.taxOverridden?.[line]), billableKeys),
     ...(invoice ? { version: invoice.version } : { attachments: files.map((f) => f.id) }),
   });
 
@@ -338,6 +359,30 @@ export function InvoiceEditor({
     setRefusal(result.body && typeof result.body === "object" ? result.body : {});
     return null;
   };
+
+  // J-03-T08: the picker works on a saved draft — save the form first (a new one stays here).
+  const openPicker = async () => {
+    if (busy || !customer || revising) return;
+    setBusy(true);
+    setNotice("");
+    const saved = await save(true);
+    setBusy(false);
+    if (saved) setPicking(true);
+  };
+
+  const added = (loaded: Invoice, count: number) => {
+    const isNew = !invoice;
+    show(loaded, fm(bm.added, { lines: count }));
+    if (isNew) open(loaded);
+  };
+
+  // "Invoice unbilled" (project page): open the picker on the project once the customer is set.
+  useEffect(() => {
+    if (!billableProject || pickerAsked || !customer || loading || (id && !invoice)) return;
+    setPickerAsked(true);
+    void openPicker();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when ready
+  }, [billableProject, pickerAsked, customer, loading, id, invoice]);
 
   const saveDraft = async () => {
     if (busy || !customer) return;
@@ -499,6 +544,31 @@ export function InvoiceEditor({
         itemHints={itemLines.itemHints}
         projects={projectLines.projects}
         defaultHiddenColumns={itemLines.items.length ? ["discount"] : ["item", "discount"]}
+      />
+
+      {editable && !revising ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            type="button"
+            disabled={busy || !customer}
+            onClick={() => void openPicker()}
+            data-billable-open=""
+          >
+            {fm(bm.open)}
+          </Button>
+          {!customer ? (
+            <span className="text-xs text-fg-muted">{fm(bm.chooseCustomer)}</span>
+          ) : null}
+        </div>
+      ) : null}
+      <BilledNote invoice={invoice} />
+      <BillableItemsDrawer
+        org={org}
+        invoiceId={invoice?.id ?? null}
+        open={picking}
+        onOpenChange={setPicking}
+        onAdded={added}
+        project={billableProject}
       />
 
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">

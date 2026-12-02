@@ -12,6 +12,7 @@
  * approved time is recorded once.
  */
 import {
+  Badge,
   Button,
   Checkbox,
   Dialog,
@@ -21,6 +22,7 @@ import {
   type FeatureDecision,
 } from "@numo9/ui";
 import { useLocale } from "next-intl";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 import { GatedPanel, decisionFromError } from "@/catalogue/Gated";
@@ -30,11 +32,14 @@ import { refusalMessage, timeApi, type EntryPage, type EntryStatus, type Outcome
 import { formatMinutes } from "./duration";
 import { approvalMessages as am, tm, timerMessages } from "./messages";
 import { addDays, dateOf } from "./week";
+import { bm } from "./billable/messages";
 
 const CHIPS: { status: EntryStatus; label: typeof am.waiting }[] = [
   { status: "submitted", label: am.waiting },
   { status: "approved", label: am.approvedChip },
   { status: "rejected", label: am.rejectedChip },
+  // J-03-T08: billed time, each entry linking to its invoice.
+  { status: "billed", label: bm.billedChip },
 ];
 
 export function ApprovalInbox({ org, user, week }: { org: string; user?: string; week?: string }) {
@@ -245,7 +250,9 @@ export function ApprovalInbox({ org, user, week }: { org: string; user?: string;
                 <th scope="col" className="p-2">
                   <Checkbox
                     aria-label={fm(am.selectAll)}
-                    disabled={selectable.length === 0 || status === "rejected"}
+                    disabled={
+                      selectable.length === 0 || status === "rejected" || status === "billed"
+                    }
                     checked={allChosen}
                     onCheckedChange={(checked) =>
                       setSelected(new Set(checked === true ? selectable.map((e) => e.id) : []))
@@ -288,7 +295,7 @@ export function ApprovalInbox({ org, user, week }: { org: string; user?: string;
                 return (
                   <tr key={entry.id} className="border-t align-top">
                     <td className="p-2">
-                      {own || status === "rejected" ? null : (
+                      {own || status === "rejected" || status === "billed" ? null : (
                         <Checkbox
                           aria-label={fm(am.selectRow, {
                             person: entry.user.name,
@@ -361,6 +368,15 @@ export function ApprovalInbox({ org, user, week }: { org: string; user?: string;
                         >
                           {fm(am.unapprove)}
                         </Button>
+                      ) : entry.status === "billed" ? (
+                        <span className="flex flex-wrap items-center gap-2" data-billed-entry="">
+                          <Badge tone="success">{fm(bm.billed)}</Badge>
+                          {entry.billed_on ? (
+                            <Link href={entry.billed_on.url} className="text-fg-link underline">
+                              {fm(bm.billedOn, { invoice: entry.billed_on.number })}
+                            </Link>
+                          ) : null}
+                        </span>
                       ) : (
                         <span className="text-fg-subtle">{entry.rejection_reason}</span>
                       )}

@@ -31,11 +31,17 @@ export function InvoiceScreen({
   org,
   id,
   revision: initial,
+  customer,
+  billableProject,
 }: {
   org: string;
   id?: string;
   /** A revision to open (`?revision=n`); the current one when it is. */
   revision?: number;
+  /** A new invoice's customer (`?customer=`, J-03-T08). */
+  customer?: string;
+  /** Open the billable items picker on a project (`?billable=`, "Invoice unbilled", J-03-T08). */
+  billableProject?: string;
 }) {
   const router = useRouter();
   const navigate = (href: string) => router.replace(href);
@@ -77,6 +83,8 @@ export function InvoiceScreen({
       id={id}
       navigate={navigate}
       revising={revision.revising}
+      initialCustomer={customer}
+      billableProject={billableProject}
       ribbon={(invoice, _date, refresh) => (
         <>
           {revision.revising ? null : (

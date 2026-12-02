@@ -224,6 +224,9 @@ def revise(invoice: Invoice, draft: Any, user: Any = None, *, late_adjustment: b
         locked.journal_entry = entry
         locked.version += 1
         locked.save(update_fields=["current_revision", "journal_entry", "version"])
+        from numo9.timesheets.billing_sync import sync_invoice
+
+        sync_invoice(locked)  # J-03-T06: kept lines re-linked to this revision, removed released
         from numo9.inventory.sales_hooks import invoice_revised
 
         invoice_revised(locked, previous, revision, person)  # H-04: reverse old stock, issue new

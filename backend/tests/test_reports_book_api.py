@@ -36,6 +36,7 @@ NO_BOOK = {
     "tax_tie_out",
     "book_reconciliation",
     "timesheet",  # J-02-T12: time entries, not ledger lines
+    "unbilled-wip",  # J-03-T09: billable entries not invoiced, not ledger lines
 }
 
 

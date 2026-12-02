@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Billable items picker drawer in the invoice editor">
+<title>Numo9 wireframe — Billable items picker drawer in the invoice editor</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Sales</text>
+<rect x="396" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Projects</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1130" y="14" width="220" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1142" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Sales › Invoices › Draft invoice</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Draft invoice</text>
+<rect x="190" y="106" width="60" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="220.0" y="121" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Draft</text>
+<rect x="24" y="142" width="640" height="60" rx="4" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="166" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Customer</text>
+<text x="40" y="188" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Birchwood Homes</text>
+<text x="260" y="166" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Date</text>
+<text x="260" y="188" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2026-11-30</text>
+<text x="420" y="166" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Currency</text>
+<text x="420" y="188" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CAD</text>
+<rect x="24" y="216" width="190" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="119.0" y="237" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">+ Add billable items</text>
+<circle cx="228" cy="232" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="228" y="236" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="260" width="640" height="300" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="260" width="640" height="32" rx="4" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="281" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Description</text>
+<text x="360" y="281" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Qty</text>
+<text x="430" y="281" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Unit price</text>
+<text x="540" y="281" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Amount</text>
+<text x="40" y="316" font-size="13" fill="#111111" font-weight="400" text-anchor="start">RENO-24 · Demolition — 7:30 h</text>
+<text x="360" y="316" font-size="13" fill="#111111" font-weight="400" text-anchor="start">7.50</text>
+<text x="430" y="316" font-size="13" fill="#111111" font-weight="400" text-anchor="start">95.00</text>
+<text x="540" y="316" font-size="13" fill="#111111" font-weight="400" text-anchor="start">712.50</text>
+<rect x="604" y="301" width="52" height="22" rx="11" fill="#ECFDF3" stroke="#D0D5DD" stroke-width="1"/>
+<text x="630.0" y="316" font-size="11" fill="#027A48" font-weight="600" text-anchor="middle">Billed</text>
+<line x1="24" y1="330" x2="664" y2="330" stroke="#D0D5DD"/>
+<text x="40" y="352" font-size="13" fill="#111111" font-weight="400" text-anchor="start">RENO-24 · Cabinet install — 6:00 h</text>
+<text x="360" y="352" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6.00</text>
+<text x="430" y="352" font-size="13" fill="#111111" font-weight="400" text-anchor="start">110.00</text>
+<text x="540" y="352" font-size="13" fill="#111111" font-weight="400" text-anchor="start">660.00</text>
+<rect x="604" y="337" width="52" height="22" rx="11" fill="#ECFDF3" stroke="#D0D5DD" stroke-width="1"/>
+<text x="630.0" y="352" font-size="11" fill="#027A48" font-weight="600" text-anchor="middle">Billed</text>
+<line x1="24" y1="366" x2="664" y2="366" stroke="#D0D5DD"/>
+<text x="40" y="388" font-size="13" fill="#111111" font-weight="400" text-anchor="start">RENO-24 — Expenses (+10 %)</text>
+<text x="360" y="388" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="430" y="388" font-size="13" fill="#111111" font-weight="400" text-anchor="start">189.20</text>
+<text x="540" y="388" font-size="13" fill="#111111" font-weight="400" text-anchor="start">189.20</text>
+<rect x="604" y="373" width="52" height="22" rx="11" fill="#ECFDF3" stroke="#D0D5DD" stroke-width="1"/>
+<text x="630.0" y="388" font-size="11" fill="#027A48" font-weight="600" text-anchor="middle">Billed</text>
+<line x1="24" y1="402" x2="664" y2="402" stroke="#D0D5DD"/>
+<text x="40" y="424" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Site cleanup (typed line)</text>
+<text x="360" y="424" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="430" y="424" font-size="13" fill="#111111" font-weight="400" text-anchor="start">150.00</text>
+<text x="540" y="424" font-size="13" fill="#111111" font-weight="400" text-anchor="start">150.00</text>
+<line x1="24" y1="438" x2="664" y2="438" stroke="#D0D5DD"/>
+<circle cx="676" cy="330" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="676" y="334" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="40" y="540" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Removing a billed line (here or in a revision) puts its entries back to Approved.</text>
+<rect x="700" y="56" width="740" height="904" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="724" y="92" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Add billable items — Birchwood Homes</text>
+<text x="1408" y="92" font-size="16" fill="#111111" font-weight="700" text-anchor="end">✕</text>
+<text x="724" y="116" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Approved billable time and expenses not yet invoiced, for this customer, in CAD.</text>
+<rect x="724" y="130" width="200" height="30" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="736" y="150" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Project: All (2)</text>
+<rect x="934" y="130" width="220" height="30" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="946" y="150" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Up to 2026-11-30</text>
+<rect x="1164" y="130" width="240" height="30" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1176" y="150" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Time and expenses</text>
+<circle cx="1420" cy="145" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1420" y="149" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="724" y="172" width="692" height="30" rx="4" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="736" y="179" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="762" y="192" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Select all (9)</text>
+<text x="980" y="192" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Date</text>
+<text x="1080" y="192" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Who · what</text>
+<text x="1290" y="192" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Hours</text>
+<text x="1404" y="192" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Amount</text>
+<circle cx="706" cy="187" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="706" y="191" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="724" y="206" width="692" height="24" rx="0" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<rect x="736" y="210" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="762" y="223" font-size="12" fill="#111111" font-weight="700" text-anchor="start">RENO-24 Kitchen renovation</text>
+<text x="762" y="248" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Demolition</text>
+<rect x="762" y="258" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="980" y="270" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Nov 23</text>
+<text x="1080" y="270" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Alex Morin — tear-out</text>
+<text x="1290" y="270" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4:00</text>
+<text x="1404" y="270" font-size="12" fill="#111111" font-weight="400" text-anchor="end">380.00</text>
+<rect x="762" y="282" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="980" y="294" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Nov 24</text>
+<text x="1080" y="294" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Alex Morin — haul</text>
+<text x="1290" y="294" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3:30</text>
+<text x="1404" y="294" font-size="12" fill="#111111" font-weight="400" text-anchor="end">332.50</text>
+<text x="762" y="318" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Cabinet install</text>
+<rect x="762" y="328" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="980" y="340" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Nov 25</text>
+<text x="1080" y="340" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Jo Tremblay</text>
+<text x="1290" y="340" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6:00</text>
+<text x="1404" y="340" font-size="12" fill="#111111" font-weight="400" text-anchor="end">660.00</text>
+<text x="762" y="364" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Expenses</text>
+<rect x="762" y="374" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="980" y="386" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Nov 20</text>
+<text x="1080" y="386" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Home Depot — lumber (bill B-0042)</text>
+<text x="1290" y="386" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1404" y="386" font-size="12" fill="#111111" font-weight="400" text-anchor="end">172.00</text>
+<rect x="724" y="400" width="692" height="24" rx="0" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<rect x="736" y="404" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="762" y="417" font-size="12" fill="#111111" font-weight="700" text-anchor="start">FIT-07 Store fit-out</text>
+<text x="762" y="442" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Site visit</text>
+<rect x="762" y="452" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="980" y="464" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Nov 26</text>
+<text x="1080" y="464" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Alex Morin — measure</text>
+<text x="1290" y="464" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1:30</text>
+<text x="1404" y="464" font-size="12" fill="#111111" font-weight="400" text-anchor="end">120.00</text>
+<rect x="724" y="480" width="692" height="50" rx="4" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="740" y="498" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">1 expense in USD (bill B-0051, 240.00 USD) can't go on a CAD invoice — invoice it in USD.</text>
+<text x="740" y="518" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Entries already on another invoice are not listed; another person's pull first wins.</text>
+<circle cx="706" cy="502" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="706" y="506" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="724" y="558" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Group lines</text>
+<circle cx="732" cy="580" r="7" fill="#FFFFFF" stroke="#111111"/>
+<text x="746" y="584" font-size="12" fill="#111111" font-weight="400" text-anchor="start">One line per entry</text>
+<circle cx="904" cy="580" r="7" fill="#111111" stroke="#111111"/>
+<text x="918" y="584" font-size="12" fill="#111111" font-weight="400" text-anchor="start">One line per task</text>
+<circle cx="1076" cy="580" r="7" fill="#FFFFFF" stroke="#111111"/>
+<text x="1090" y="584" font-size="12" fill="#111111" font-weight="400" text-anchor="start">One line per day</text>
+<circle cx="1248" cy="580" r="7" fill="#FFFFFF" stroke="#111111"/>
+<text x="1262" y="584" font-size="12" fill="#111111" font-weight="400" text-anchor="start">One summary line</text>
+<circle cx="1420" cy="578" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1420" y="582" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="724" y="606" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Mark-up on expenses</text>
+<rect x="880" y="588" width="80" height="28" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="948" y="607" font-size="13" fill="#111111" font-weight="400" text-anchor="end">10 %</text>
+<text x="972" y="606" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Expenses: 172.00 cost → 189.20 billed</text>
+<rect x="700" y="860" width="740" height="100" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="724" y="892" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">3 time entries · 13:30 h · 1 expense</text>
+<text x="724" y="918" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Running total 1,561.70 (before tax) — 3 lines</text>
+<circle cx="1000" cy="940" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1000" y="944" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="1150" y="878" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1210.0" y="899" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1280" y="878" width="136" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1348.0" y="899" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Add 3 lines</text>
+<text x="24" y="590" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="36" cy="612" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="616" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="56" y="616" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Add billable items — on a draft invoice (customer chosen); revise a posted invoice to add more</text>
+<circle cx="36" cy="634" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="638" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="56" y="638" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Filters — project, entries up to a date, time and/or expenses; only this customer's approved billable entries</text>
+<circle cx="36" cy="656" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="660" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="56" y="660" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Grouped list — project › task › date with select all per group; time by person and notes, expenses by supplier</text>
+<circle cx="36" cy="678" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="682" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="56" y="682" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Not addable — another currency (named, with the way out); entries billed elsewhere never listed</text>
+<circle cx="36" cy="700" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="704" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="56" y="704" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Grouping — one line per entry, per task, per day, or one summary line (time and expenses each)</text>
+<circle cx="36" cy="722" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="726" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="56" y="726" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Running total — the server's figure for the lines the selection makes: equals the lines added</text>
+<circle cx="36" cy="744" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="748" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="56" y="748" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Billed badge — the line's entries are Billed; deleting the line or voiding the invoice releases them</text>
+</svg>

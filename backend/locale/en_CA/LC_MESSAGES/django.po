@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 10:14-0500\n"
+"POT-Creation-Date: 2026-12-01 20:44-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -11700,6 +11700,12 @@ msgstr ""
 msgid "Void of bill %(number)s"
 msgstr ""
 
+msgid "A billable expense needs the project it is for."
+msgstr ""
+
+msgid "A billable expense needs the customer it is billed to."
+msgstr ""
+
 #, python-format
 msgid "Enter the transit (5 digits), institution (3 digits) and account numbers of %(account)s to print its cheques."
 msgstr ""
@@ -11816,6 +11822,9 @@ msgid "That category doesn't exist."
 msgstr ""
 
 msgid "That receipt file doesn't exist."
+msgstr ""
+
+msgid "That project doesn't exist."
 msgstr ""
 
 msgid "Only your own draft or rejected claims can be edited."
@@ -11994,6 +12003,12 @@ msgid "bills"
 msgstr ""
 
 msgid "Draft bill"
+msgstr ""
+
+msgid "billable to a customer"
+msgstr ""
+
+msgid "billable to"
 msgstr ""
 
 msgid "bill lines"
@@ -13534,6 +13549,9 @@ msgid "No reminder is sent for this invoice until reminders are resumed."
 msgstr ""
 
 msgid "current revision"
+msgstr ""
+
+msgid "billable items key"
 msgstr ""
 
 msgid "invoice line"
@@ -15499,9 +15517,6 @@ msgstr ""
 msgid "Enter a time like 1:30 or 1.5 (hours), or 90m."
 msgstr ""
 
-msgid "That project doesn't exist."
-msgstr ""
-
 #, python-format
 msgid "Choose a task of %(project)s."
 msgstr ""
@@ -15532,6 +15547,88 @@ msgid "Week of %(week)s · %(hours)s h"
 msgstr ""
 
 msgid "Timesheets"
+msgstr ""
+
+#, python-format
+msgid "In %(currency)s: it can't go on a %(invoice)s invoice — invoice it in %(currency)s."
+msgstr ""
+
+#, python-format
+msgid "%(from)s to %(to)s"
+msgstr ""
+
+#, python-format
+msgid "%(project)s · %(task)s — %(person)s, %(date)s"
+msgstr ""
+
+#, python-format
+msgid "%(project)s · %(task)s — %(hours)s h"
+msgstr ""
+
+#, python-format
+msgid "%(project)s — time on %(date)s (%(hours)s h)"
+msgstr ""
+
+#, python-format
+msgid "%(project)s — time, %(range)s (%(hours)s h)"
+msgstr ""
+
+#, python-format
+msgid " (+%(markup)s %%)"
+msgstr ""
+
+#, python-format
+msgid "%(project)s — %(what)s"
+msgstr ""
+
+#, python-format
+msgid "%(project)s — expenses on %(date)s"
+msgstr ""
+
+#, python-format
+msgid "%(project)s — expenses"
+msgstr ""
+
+msgid "Choose how to group the lines: per entry, per task, per day or one summary line."
+msgstr ""
+
+msgid "Enter a mark-up of zero or more."
+msgstr ""
+
+#, python-format
+msgid "%(key)s isn't a billable item."
+msgstr ""
+
+msgid "Some of the items chosen don't exist in this organisation."
+msgstr ""
+
+#, python-format
+msgid "Already billed: %(count)d of the items chosen are on an invoice now (someone may have just added them). Reload the list and choose again."
+msgstr ""
+
+#, python-format
+msgid "%(count)d of the items chosen can't be billed: only approved billable time and billable expenses of posted bills or approved claims can."
+msgstr ""
+
+#, python-format
+msgid "%(count)d of the items chosen are for another customer than %(customer)s."
+msgstr ""
+
+#, python-format
+msgid "%(count)d of the items chosen are in another currency than the invoice (%(currency)s): invoice them in their own currency."
+msgstr ""
+
+#, python-format
+msgid "Billable items are added to a draft invoice. To bill more on %(invoice)s, start a new invoice."
+msgstr ""
+
+msgid "Choose at least one item to bill."
+msgstr ""
+
+msgid "Already billed: one of the items chosen is on an invoice now. Reload the list and choose again."
+msgstr ""
+
+msgid "Choose a revenue account."
 msgstr ""
 
 msgid "This time is approved, so it can't be changed. Ask an approver to unapprove it first."
@@ -15610,6 +15707,48 @@ msgstr ""
 msgid "people's rates"
 msgstr ""
 
+msgid "Bill expense"
+msgstr ""
+
+msgid "Expense claim expense"
+msgstr ""
+
+msgid "Released"
+msgstr ""
+
+msgid "Line removed from the invoice"
+msgstr ""
+
+msgid "Invoice voided"
+msgstr ""
+
+msgid "Draft invoice deleted"
+msgstr ""
+
+msgid "Invoice credited in full"
+msgstr ""
+
+msgid "invoice line key"
+msgstr ""
+
+msgid "mark-up %"
+msgstr ""
+
+msgid "amount billed"
+msgstr ""
+
+msgid "why released"
+msgstr ""
+
+msgid "released by credit note"
+msgstr ""
+
+msgid "billable item link"
+msgstr ""
+
+msgid "billable item links"
+msgstr ""
+
 msgid "Enter, time and submit your own time on projects"
 msgstr ""
 
@@ -15666,6 +15805,33 @@ msgid "%(day)s would reach %(total)s — a day has 24 hours. %(free)s is left on
 msgstr ""
 
 msgid "Enter a time above zero, or discard the timer."
+msgstr ""
+
+msgid "Unbilled work in progress"
+msgstr ""
+
+msgid "Approved billable time and billable expenses not invoiced yet, by project or customer."
+msgstr ""
+
+msgid "WIP"
+msgstr ""
+
+msgid "unbilled"
+msgstr ""
+
+msgid "billable time"
+msgstr ""
+
+msgid "work in progress"
+msgstr ""
+
+msgid "Expenses"
+msgstr ""
+
+msgid "Total unbilled"
+msgstr ""
+
+msgid "No customer"
 msgstr ""
 
 msgid "Stop the timer before submitting its time."
