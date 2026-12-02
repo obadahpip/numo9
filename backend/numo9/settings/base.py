@@ -81,6 +81,7 @@ INSTALLED_APPS = [
     "numo9.inventory",  # H-03 locations and stock levels; H-04 stock movements
     "numo9.finance",  # FN-01 loan register (Finance module)
     "numo9.timesheets",  # J-02 timesheets
+    "numo9.budgets",  # K-04 budgets
     "numo9.assets",  # I-01 fixed-asset register (Fixed assets & CCA)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
