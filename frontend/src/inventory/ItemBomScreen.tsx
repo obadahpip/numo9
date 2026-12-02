@@ -15,7 +15,8 @@
  * - **Labour / overhead** per unit and the absorption account it is credited to (build default).
  * - **Cost roll-up preview** at a location and quantity, current costs (the build posts at the
  *   costs on its own date).
- * - **Max-buildable** of the version in force, with the limiting component.
+ * - **Max-buildable** of the version in force, with the limiting component, and Build… (the
+ *   build dialog, H-08-T09); the item's **builds** with Unbuild… on a posted one.
  */
 import {
   AccountPicker,
@@ -40,6 +41,7 @@ import {
   assemblyApi,
   type Bom,
   type BomStatus,
+  type Build,
   type MaxBuildable,
   type RollUp,
   type TrackingMode,
@@ -48,10 +50,13 @@ import {
   gridProblems,
   grossQty,
   trimDecimal,
+  versionInForce,
   type GridProblem,
   type GridRow,
 } from "./assemblyMath";
 import { am } from "./assemblyMessages";
+import { BuildDialog, UnbuildDialog } from "./BuildDialog";
+import { BuildsCard } from "./BuildsCard";
 import { todayIso } from "./ExpiryChip";
 import { MaxBuildableIndicator } from "./MaxBuildableIndicator";
 import { ItemTabs } from "./StockCard";
@@ -97,19 +102,6 @@ const same = (a: Draft, b: Draft) =>
 
 const refLabel = (ref: { code: string; name: string }) => `${ref.code} ${ref.name}`;
 
-/** The active version with the latest effective date on or before `day` (the one in force). */
-export function versionInForce(boms: readonly Bom[], day: string): Bom | null {
-  let found: Bom | null = null;
-  for (const bom of boms)
-    if (
-      bom.status === "active" &&
-      bom.effective_from <= day &&
-      (!found || bom.effective_from > found.effective_from)
-    )
-      found = bom;
-  return found;
-}
-
 export function useStatusLabel(): (status: BomStatus) => string {
   const fm = useFormatMessage();
   return (status) =>
@@ -148,6 +140,10 @@ export function ItemBomScreen({
   const [notice, setNotice] = useState<{ tone: "success" | "danger"; text: string } | null>(null);
   const [problems, setProblems] = useState<GridProblem[]>([]);
   const [busy, setBusy] = useState(false);
+  const [builds, setBuilds] = useState<Build[]>([]);
+  const [building, setBuilding] = useState(false);
+  const [unbuilding, setUnbuilding] = useState<Build | null>(null);
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     void itemsApi.get(org, id).then((r) => {
@@ -271,7 +267,13 @@ export function ItemBomScreen({
     return () => {
       live = false;
     };
-  }, [org, inForce, location]);
+  }, [org, inForce, location, tick]);
+
+  useEffect(() => {
+    void assemblyApi.builds(org, { item: id }).then((r) => {
+      if (r.status === 200) setBuilds(r.body.results);
+    });
+  }, [org, id, tick]);
 
   const editable = bom?.status === "draft";
   const dirty = Boolean(draft && baseline && !same(draft, baseline));
@@ -807,8 +809,62 @@ export function ItemBomScreen({
       ) : null}
 
       {item?.type === "tracked" && boms && boms.length > 0 ? (
-        <MaxBuildableIndicator max={inForce ? max : null} wanted={quantityOk ? quantity : "1"} />
+        <MaxBuildableIndicator max={inForce ? max : null} wanted={quantityOk ? quantity : "1"}>
+          {inForce ? (
+            <Button variant="primary" onClick={() => setBuilding(true)} data-open-build="">
+              {fm(am.build)}
+            </Button>
+          ) : null}
+        </MaxBuildableIndicator>
       ) : null}
+      {item?.type === "tracked" && boms && boms.length > 0 ? (
+        <BuildsCard org={org} builds={builds} onUnbuild={setUnbuilding} />
+      ) : null}
+      {item && boms ? (
+        <BuildDialog
+          org={org}
+          open={building}
+          item={{
+            id: item.id,
+            code: item.code,
+            name: item.name,
+            tracking_mode: item.tracking_mode ?? "none",
+          }}
+          boms={boms}
+          locations={locations}
+          location={location}
+          today={today}
+          onClose={() => setBuilding(false)}
+          onBuilt={(build) => {
+            setBuilding(false);
+            setNotice({
+              tone: "success",
+              text: fm(am.built, {
+                number: build.number,
+                quantity: trimDecimal(build.quantity),
+                item: itemLabel,
+                unit: trimDecimal(build.unit_cost),
+              }),
+            });
+            setTick((t) => t + 1);
+            void loadBoms();
+          }}
+        />
+      ) : null}
+      <UnbuildDialog
+        org={org}
+        build={unbuilding}
+        onClose={() => setUnbuilding(null)}
+        onDone={(build) => {
+          setUnbuilding(null);
+          setNotice({
+            tone: "success",
+            text: fm(am.unbuilt, { number: build.number, location: build.location.name }),
+          });
+          setTick((t) => t + 1);
+          void loadBoms();
+        }}
+      />
     </div>
   );
 }

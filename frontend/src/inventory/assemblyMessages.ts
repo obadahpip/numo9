@@ -1,8 +1,9 @@
 import { defineMessages } from "@/i18n";
 
 /**
- * Simple assemblies (H-08-T08): the item's Bill of materials tab — versions, the component
- * grid, the cost roll-up preview and the max-buildable indicator.
+ * Simple assemblies (H-08-T08, T09): the item's Bill of materials tab — versions, the component
+ * grid, the cost roll-up preview and the max-buildable indicator — the build dialog, the item's
+ * builds and the unbuild dialog.
  */
 export const am = defineMessages({
   tab: {
@@ -385,5 +386,299 @@ export const am = defineMessages({
     id: "inventory.assembly.maxTitle",
     defaultMessage: "Max buildable",
     description: "Accessible name of the indicator",
+  },
+  // ---- build dialog, builds, unbuild (H-08-T09) ----
+  build: {
+    id: "inventory.assembly.build",
+    defaultMessage: "Build…",
+    description: "Button opening the build dialog",
+  },
+  buildTitle: {
+    id: "inventory.assembly.buildTitle",
+    defaultMessage: "Build {item}",
+    description: "Title of the build dialog",
+  },
+  buildIntro: {
+    id: "inventory.assembly.buildIntro",
+    defaultMessage:
+      "Posts in one transaction: the components are issued at their cost and the finished goods received at Σ component cost plus labour / overhead.",
+    description: "Description of the build dialog",
+  },
+  assembly: {
+    id: "inventory.assembly.assembly",
+    defaultMessage: "Assembly",
+    description: "Field of the build dialog",
+  },
+  assemblyVersion: {
+    id: "inventory.assembly.assemblyVersion",
+    defaultMessage: "{item} · BOM v{version}",
+    description: "The assembled item and the version in force on the build date",
+  },
+  noBillOn: {
+    id: "inventory.assembly.noBillOn",
+    defaultMessage: "No active bill of materials on {date}: choose another date.",
+    description: "No version in force on the build date",
+  },
+  date: {
+    id: "inventory.assembly.date",
+    defaultMessage: "Date",
+    description: "Field of the build dialog",
+  },
+  reference: {
+    id: "inventory.assembly.reference",
+    defaultMessage: "Reference",
+    description: "Field of the build dialog",
+  },
+  componentsTable: {
+    id: "inventory.assembly.componentsTable",
+    defaultMessage: "Components needed",
+    description: "Accessible name of the availability table",
+  },
+  colNeeded: {
+    id: "inventory.assembly.colNeeded",
+    defaultMessage: "Needed",
+    description: "Column: quantity × gross qty per unit, rounded up",
+  },
+  colOnHand: {
+    id: "inventory.assembly.colOnHand",
+    defaultMessage: "On hand",
+    description: "Column",
+  },
+  colCost: {
+    id: "inventory.assembly.colCost",
+    defaultMessage: "Cost",
+    description: "Column",
+  },
+  colTracking: {
+    id: "inventory.assembly.colTracking",
+    defaultMessage: "Batches / serials",
+    description: "Column",
+  },
+  colStatus: {
+    id: "inventory.assembly.colStatus",
+    defaultMessage: "Status",
+    description: "Column",
+  },
+  statusOk: {
+    id: "inventory.assembly.statusOk",
+    defaultMessage: "OK",
+    description: "Availability: enough on hand",
+  },
+  statusShort: {
+    id: "inventory.assembly.statusShort",
+    defaultMessage: "Short {qty}",
+    description: "Availability: not enough and no back-order (blocks the build)",
+  },
+  statusBackorder: {
+    id: "inventory.assembly.statusBackorder",
+    defaultMessage: "Back-order {qty}",
+    description: "Availability: not enough, back-order allowed (doesn't block)",
+  },
+  limitingMark: {
+    id: "inventory.assembly.limitingMark",
+    defaultMessage: "Limiting",
+    description: "Badge on the limiting component",
+  },
+  trackingFor: {
+    id: "inventory.assembly.trackingFor",
+    defaultMessage: "Batches / serials of {component}",
+    description: "Accessible name of a component's picker cell",
+  },
+  madeTracking: {
+    id: "inventory.assembly.madeTracking",
+    defaultMessage: "Batch / serials of the units made",
+    description: "Picker of a batch- or serial-tracked assembly",
+  },
+  fefoNote: {
+    id: "inventory.assembly.fefoNote",
+    defaultMessage:
+      "Batches left unpicked are taken first-expiry-first-out when the build posts; serial numbers must be picked.",
+    description: "Note under the availability table",
+  },
+  labourAmount: {
+    id: "inventory.assembly.labourAmount",
+    defaultMessage: "Labour / overhead (optional)",
+    description: "Field: amount added to the finished goods",
+  },
+  labourNeedsAccount: {
+    id: "inventory.assembly.labourNeedsAccount",
+    defaultMessage: "Choose the account the labour / overhead is absorbed into.",
+    description: "Client check",
+  },
+  componentsAtCost: {
+    id: "inventory.assembly.componentsAtCost",
+    defaultMessage: "Components at cost",
+    description: "Preview line",
+  },
+  finishedGoods: {
+    id: "inventory.assembly.finishedGoods",
+    defaultMessage: "Finished goods ({quantity} × {unit})",
+    description: "Preview line: total cost of the units made",
+  },
+  invalidQuantity: {
+    id: "inventory.assembly.invalidQuantity",
+    defaultMessage: "Enter a quantity above zero.",
+    description: "Client check",
+  },
+  invalidLabour: {
+    id: "inventory.assembly.invalidLabour",
+    defaultMessage: "Enter an amount of zero or more.",
+    description: "Client check",
+  },
+  buildN: {
+    id: "inventory.assembly.buildN",
+    defaultMessage: "Build {quantity}",
+    description: "Primary button of the build dialog",
+  },
+  cancel: {
+    id: "inventory.assembly.cancel",
+    defaultMessage: "Cancel",
+    description: "Button",
+  },
+  close: {
+    id: "inventory.assembly.close",
+    defaultMessage: "Close",
+    description: "Dialog close button",
+  },
+  shortTitle: {
+    id: "inventory.assembly.shortTitle",
+    defaultMessage: "Not enough stock to build",
+    description: "Heading of the 409 refusal",
+  },
+  shortLine: {
+    id: "inventory.assembly.shortLine",
+    defaultMessage: "{component}: {onHand} on hand, {needed} needed",
+    description: "A short component of the 409 refusal",
+  },
+  shortHint: {
+    id: "inventory.assembly.shortHint",
+    defaultMessage: "Reduce the quantity or receive more.",
+    description: "Hint under the shortages",
+  },
+  built: {
+    id: "inventory.assembly.built",
+    defaultMessage: "Built {number}: {quantity} × {item} at {unit} each.",
+    description: "Notice after posting a build",
+  },
+  buildsTitle: {
+    id: "inventory.assembly.buildsTitle",
+    defaultMessage: "Builds",
+    description: "Section heading: the item's builds",
+  },
+  noBuilds: {
+    id: "inventory.assembly.noBuilds",
+    defaultMessage: "No builds yet.",
+    description: "Empty builds list",
+  },
+  colNumber: {
+    id: "inventory.assembly.colNumber",
+    defaultMessage: "Number",
+    description: "Column",
+  },
+  colDate: {
+    id: "inventory.assembly.colDate",
+    defaultMessage: "Date",
+    description: "Column",
+  },
+  colQuantity: {
+    id: "inventory.assembly.colQuantity",
+    defaultMessage: "Qty",
+    description: "Column",
+  },
+  colLocation: {
+    id: "inventory.assembly.colLocation",
+    defaultMessage: "Location",
+    description: "Column",
+  },
+  colVersion: {
+    id: "inventory.assembly.colVersion",
+    defaultMessage: "BOM",
+    description: "Column: the version used",
+  },
+  colTotal: {
+    id: "inventory.assembly.colTotal",
+    defaultMessage: "Total cost",
+    description: "Column",
+  },
+  colActions: {
+    id: "inventory.assembly.colActions",
+    defaultMessage: "Actions",
+    description: "Column",
+  },
+  versionShort: {
+    id: "inventory.assembly.versionShort",
+    defaultMessage: "v{version}",
+    description: "A version number",
+  },
+  draftNumber: {
+    id: "inventory.assembly.draftNumber",
+    defaultMessage: "Draft",
+    description: "Number of an unposted build",
+  },
+  buildPosted: {
+    id: "inventory.assembly.buildPosted",
+    defaultMessage: "Posted",
+    description: "Build status",
+  },
+  buildReversed: {
+    id: "inventory.assembly.buildReversed",
+    defaultMessage: "Unbuilt",
+    description: "Build status: reversed",
+  },
+  buildDraft: {
+    id: "inventory.assembly.buildDraft",
+    defaultMessage: "Draft",
+    description: "Build status",
+  },
+  movementsLink: {
+    id: "inventory.assembly.movementsLink",
+    defaultMessage: "Movements of {number}",
+    description: "Link to the build's stock movements",
+  },
+  unbuild: {
+    id: "inventory.assembly.unbuild",
+    defaultMessage: "Unbuild…",
+    description: "Button opening the unbuild dialog",
+  },
+  unbuildTitle: {
+    id: "inventory.assembly.unbuildTitle",
+    defaultMessage: "Unbuild {number}",
+    description: "Title of the unbuild dialog",
+  },
+  unbuildIntro: {
+    id: "inventory.assembly.unbuildIntro",
+    defaultMessage:
+      "Reverses every movement of the build at the same costs: the components go back to {location}, {quantity} × {item} out, the labour journal reversed. The finished goods must still be on hand.",
+    description: "Description of the unbuild dialog",
+  },
+  reason: {
+    id: "inventory.assembly.reason",
+    defaultMessage: "Reason",
+    description: "Field: why the build is reversed",
+  },
+  reasonNeeded: {
+    id: "inventory.assembly.reasonNeeded",
+    defaultMessage: "Give the reason for the unbuild.",
+    description: "Client check",
+  },
+  unbuildConfirm: {
+    id: "inventory.assembly.unbuildConfirm",
+    defaultMessage: "Unbuild",
+    description: "Primary button of the unbuild dialog",
+  },
+  unbuilt: {
+    id: "inventory.assembly.unbuilt",
+    defaultMessage: "{number} unbuilt: the components are back at {location}.",
+    description: "Notice after an unbuild",
+  },
+  reversedBecause: {
+    id: "inventory.assembly.reversedBecause",
+    defaultMessage: "Unbuilt on {date}: {reason}",
+    description: "Detail of a reversed build",
+  },
+  failed: {
+    id: "inventory.assembly.failed",
+    defaultMessage: "That didn't work. Try again.",
+    description: "Generic failure",
   },
 });

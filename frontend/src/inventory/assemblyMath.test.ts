@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { MaxBuildable } from "./assemblyApi";
 import {
   addMoney,
+  availability,
   divideCost,
   gridProblems,
   grossQty,
@@ -69,5 +70,12 @@ describe("assembly math (H-08-T08, T09)", () => {
     expect(indicatorState(max("0"), "1")).toBe("none");
     expect(indicatorState(max(null), "1")).toBe("unlimited");
     expect(indicatorState(null, "1")).toBe("noBill");
+  });
+
+  it("availability on a build: OK, short (blocks), back-order (doesn't)", () => {
+    expect(availability("20", "26", false)).toEqual({ state: "ok", missing: "0" });
+    expect(availability("10", "9", false)).toEqual({ state: "short", missing: "1" });
+    expect(availability("5.25", "3", true)).toEqual({ state: "backorder", missing: "2.25" });
+    expect(availability("1.275", "-2", true)).toEqual({ state: "backorder", missing: "1.275" });
   });
 });

@@ -203,4 +203,46 @@ export async function mockBoms(page: Page, boms: () => Record<string, unknown>[]
   );
   await page.route(`${API}/boms/*/roll-up?*`, (r) => r.fulfill({ json: rollUp(quantityOf(r)) }));
   await page.route(`${API}/boms/*/max-buildable?*`, (r) => r.fulfill({ json: MAX }));
+  await page.route(`${API}/builds?*`, (r) =>
+    r.fulfill({ json: { results: [], counts: { draft: 0, posted: 0, reversed: 0 } } }),
+  );
+}
+
+/** A build of `quantity` dining sets in the H-08 wireframe's numbers (5 sets: 2,376.56). */
+export function buildBody(
+  quantity: string,
+  status: "draft" | "posted" | "reversed",
+  extra: Record<string, unknown> = {},
+) {
+  const r = rollUp(quantity);
+  return {
+    id: "build-1",
+    number: status === "draft" ? "" : "BLD-0001",
+    status,
+    date: "2026-12-02",
+    reference: "",
+    notes: "",
+    version: 1,
+    item: SET,
+    bom: { id: V1, version: 1 },
+    location: MAIN,
+    quantity,
+    tracking: {},
+    labour_amount: r.labour,
+    absorption_account: ACCOUNT,
+    components_cost: status === "draft" ? "0.00" : r.components,
+    total_cost: status === "draft" ? "0.00" : r.total,
+    unit_cost: status === "draft" ? "0" : r.unit_cost,
+    journal: null,
+    labour_journal: null,
+    posted_at: null,
+    posted_by: null,
+    reversed_at: null,
+    reversed_by: null,
+    reversal_reason: "",
+    reversal_date: null,
+    lines: [],
+    movements_url: "movements?source_type=inventory.assembly_build&source_id=build-1",
+    ...extra,
+  };
 }

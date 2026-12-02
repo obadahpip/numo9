@@ -4,7 +4,9 @@
  * what the screens show before it answers (gross quantity of an edited line, labour default,
  * indicator state, the client checks of the component grid).
  */
-import type { MaxBuildable } from "./assemblyApi";
+import { subtractDecimals } from "@numo9/ui";
+
+import type { Bom, MaxBuildable } from "./assemblyApi";
 
 const DECIMAL = /^\d+(\.\d+)?$/;
 
@@ -139,4 +141,29 @@ export function gridProblems(rows: readonly GridRow[]): GridProblem[] {
     if (!validScrap(row.scrap)) out.push({ kind: "scrap", line });
   });
   return out;
+}
+
+/** The active version with the latest effective date on or before `day` (the one in force). */
+export function versionInForce(boms: readonly Bom[], day: string): Bom | null {
+  let found: Bom | null = null;
+  for (const bom of boms)
+    if (
+      bom.status === "active" &&
+      bom.effective_from <= day &&
+      (!found || bom.effective_from > found.effective_from)
+    )
+      found = bom;
+  return found;
+}
+
+/** A component's availability on the build: OK, short (blocks) or back-order (doesn't). */
+export function availability(
+  needed: string,
+  onHand: string,
+  backorder: boolean,
+): { state: "ok" | "short" | "backorder"; missing: string } {
+  const held = onHand.startsWith("-") ? "0" : onHand;
+  if (!lessThan(held, needed)) return { state: "ok", missing: "0" };
+  const missing = trimDecimal(subtractDecimals(needed, held, 6));
+  return { state: backorder ? "backorder" : "short", missing };
 }
