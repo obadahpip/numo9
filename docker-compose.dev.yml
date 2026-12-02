@@ -147,6 +147,8 @@ services:
         condition: service_healthy
       worker:
         condition: service_healthy
+    healthcheck:
+      disable: true
 
   frontend:
     build:
