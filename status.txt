@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1371   Remaining: 1416   Progress: 49.19%
+TOTAL ATOMIC TASKS: 2787   Completed: 1372   Remaining: 1415   Progress: 49.23%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1758,7 +1758,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ E-05-T09 — Tax mapping to G-01 codes via place of supply (G-02) and amount check
 ✅ E-05-T10 — Duplicate check before create (E-02 rules)
 ✅ E-05-T11 — Celery pipeline on file arrival (A-06 inbound) with timeout/retry and failure state
-❌ E-05-T12 — Supplier hint learning (default account/tax from confirmed corrections)
+✅ E-05-T12 — Supplier hint learning (default account/tax from confirmed corrections)
 ❌ E-05-T13 — Period/tax-year tagging from document date
 ❌ E-05-T14 — API /api/v1/capture/items/ list/get/confirm (→ bill/expense/asset draft)
 ❌ E-05-T15 — Split-view review UI with document viewer and field-region highlight

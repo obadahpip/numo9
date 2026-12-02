@@ -244,3 +244,45 @@ class ExtractedField(OrgOwnedModel):
     @property
     def band(self) -> str:
         return band(self.confidence if self.value else None)
+
+
+class SupplierHint(OrgOwnedModel):
+    """What a supplier's confirmed documents taught (E-05-T12): the expense account and tax code
+    the person kept, proposed first on the supplier's next document. One per supplier; each
+    confirmation overwrites it and counts (two or more in a row with the same values → High)."""
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.CASCADE,
+        related_name="+",
+        verbose_name=_("supplier"),
+    )
+    account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("account"),
+    )
+    #: The tax code's stable key (``purchase.ON.standard``): its version is chosen by date.
+    tax_code_key = models.CharField(_("tax code"), max_length=60, blank=True)
+    #: Confirmations in a row that kept the same account and tax code.
+    streak = models.PositiveIntegerField(_("confirmations in a row"), default=0)
+    confirmations = models.PositiveIntegerField(_("confirmations"), default=0)
+    last_confirmed_at = models.DateTimeField(_("last confirmed at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("organisation", "contact")
+        verbose_name = _("supplier hint")
+        verbose_name_plural = _("supplier hints")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "contact"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="capture_hint_one_per_supplier",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"hint:{self.contact_id}"

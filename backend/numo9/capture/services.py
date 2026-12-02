@@ -227,6 +227,26 @@ def create_bill(job: ExtractionJob, values: dict[str, Any], user: Any) -> Any:
     return bill
 
 
+def learn_from(supplier: Any, values: dict[str, Any]) -> None:
+    """The supplier's hint learns the account and tax code the person kept (T12)."""
+    from numo9.ledger.models import Account
+    from numo9.tax.models import TaxCode
+
+    from .hints import learn
+
+    account = (
+        Account.objects.filter(public_id=values["account"]).first()
+        if values.get("account")
+        else None
+    )
+    tax_code = (
+        TaxCode.objects.filter(public_id=values["tax_code"]).first()
+        if values.get("tax_code")
+        else None
+    )
+    learn(supplier, account, tax_code)
+
+
 def log_corrections(job: ExtractionJob, values: dict[str, Any]) -> list[str]:
     """Mark the proposed fields the person changed (T07/T18 accuracy log; T12 hints): ``values``
     is the value the person kept for each field name of the form."""
@@ -273,6 +293,7 @@ def confirm(
                 acknowledge_similar=acknowledge_similar,
             )
             created = create_bill(job, values, user)
+            learn_from(supplier, values)
         else:
             raise CaptureError(
                 _("Choose what to create: a bill, an expense claim or a fixed asset."),

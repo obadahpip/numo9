@@ -72,9 +72,13 @@ def place_code(
     *,
     supplier: Any = None,
     account: Any = None,
+    hint: str = "",
 ) -> tuple[Any, TaxCode | None]:
-    """The place-of-supply resolution and the code version (step 1)."""
-    context = build_context(PURCHASE, day, organisation, contact=supplier, account=account)
+    """The place-of-supply resolution and the code version (step 1); ``hint`` — the supplier's
+    learned tax code (T12) — is the contact default the resolver starts from."""
+    context = build_context(
+        PURCHASE, day, organisation, contact=supplier, account=account, contact_default=hint
+    )
     province = getattr(proposal.extra.get("province"), "value", "") or ""
     supplier_placed = any(a is not None and a.known for a in (context.ship_to, context.billing))
     if not supplier_placed and province in PROVINCES:
@@ -103,10 +107,17 @@ def fitting_code(
 
 
 def map_tax(
-    proposal: Proposal, organisation: Any, *, supplier: Any = None, account: Any = None
+    proposal: Proposal,
+    organisation: Any,
+    *,
+    supplier: Any = None,
+    account: Any = None,
+    hint: str = "",
 ) -> dict[str, Any]:
     day = document_day(proposal)
-    resolution, code = place_code(proposal, organisation, day, supplier=supplier, account=account)
+    resolution, code = place_code(
+        proposal, organisation, day, supplier=supplier, account=account, hint=hint
+    )
     subtotal, tax = proposal.amount("subtotal"), printed_tax(proposal)
     check = UNCHECKED
     if code is not None and subtotal is not None and tax is not None and subtotal:

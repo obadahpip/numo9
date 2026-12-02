@@ -12,8 +12,10 @@ notes. The steps, in order:
    subtotal + tax = total cross-check;
 4. supplier matching (T08, ``suppliers``): BN exact, else name similarity, else a create-supplier
    suggestion — needs the organisation's context (skipped without an organisation);
-5. tax mapping (T09, ``taxmap``): the G-01 purchase code from the G-02 place of supply, checked
-   against the printed amounts;
+5. supplier hints (T12, ``hints``): the account (and tax code) the supplier's confirmed documents
+   taught;
+6. tax mapping (T09, ``taxmap``): the G-01 purchase code from the G-02 place of supply — starting
+   from the supplier's hint — checked against the printed amounts;
 """
 
 from __future__ import annotations
@@ -40,6 +42,7 @@ FIELDS: tuple[str, ...] = (
     "pst",
     "tax_total",
     "total",
+    "account",
     "tax_code",
 )
 TAX_FIELDS: tuple[str, ...] = ("gst", "hst", "qst", "pst")
@@ -131,7 +134,14 @@ def analyse(result: ExtractionResult, organisation: Any = None) -> Proposal:
         from . import suppliers
 
         found = suppliers.match(proposal)
-        from . import taxmap
+        from . import hints, taxmap
 
-        taxmap.map_tax(proposal, organisation, supplier=found.contact)
+        account = hints.apply(proposal, found.contact)
+        taxmap.map_tax(
+            proposal,
+            organisation,
+            supplier=found.contact,
+            account=account,
+            hint=hints.tax_key_for(found.contact),
+        )
     return proposal

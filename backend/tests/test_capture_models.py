@@ -46,7 +46,7 @@ def test_the_migration_is_applied() -> None:
     executor = MigrationExecutor(connection)
     applied = executor.loader.applied_migrations
     assert ("capture", "0001_capture_jobs") in applied
-    assert executor.migration_plan([("capture", "0001_capture_jobs")]) == []
+    assert executor.migration_plan(executor.loader.graph.leaf_nodes("capture")) == []
 
 
 def test_defaults(org: Organisation) -> None:
