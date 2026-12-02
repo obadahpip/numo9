@@ -114,6 +114,7 @@ def run(job: ExtractionJob, *, final_try: bool = True) -> ExtractionJob:
             "checks": proposal.extra.get("checks", {}),
             "supplier": proposal.extra.get("supplier", {}),
             "language": proposal.extra.get("language", ""),
+            "tax": proposal.extra.get("tax", {}),
         }
         job.status = JobStatus.DONE
         job.finished_at = timezone.now()

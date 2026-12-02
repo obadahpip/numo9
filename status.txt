@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1368   Remaining: 1419   Progress: 49.09%
+TOTAL ATOMIC TASKS: 2787   Completed: 1369   Remaining: 1418   Progress: 49.12%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1755,7 +1755,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ E-05-T06 — Field parsers: date (en-CA/fr-CA formats), totals, GST/HST/QST/PST amounts, BN/GST number regex, invoice number
 ✅ E-05-T07 — Confidence scoring per field (source quality + parser certainty + cross-check subtotal+tax=total)
 ✅ E-05-T08 — Supplier matching (BN/GST no. → exact; name fuzzy) + create-supplier suggestion
-❌ E-05-T09 — Tax mapping to G-01 codes via place of supply (G-02) and amount check
+✅ E-05-T09 — Tax mapping to G-01 codes via place of supply (G-02) and amount check
 ❌ E-05-T10 — Duplicate check before create (E-02 rules)
 ❌ E-05-T11 — Celery pipeline on file arrival (A-06 inbound) with timeout/retry and failure state
 ❌ E-05-T12 — Supplier hint learning (default account/tax from confirmed corrections)
