@@ -33,7 +33,11 @@ interface Sent {
 }
 
 function serve(
-  handlers: { save?: (sent: Sent) => { status?: number; body: unknown }; asset?: unknown } = {},
+  handlers: {
+    save?: (sent: Sent) => { status?: number; body: unknown };
+    asset?: unknown;
+    types?: unknown[];
+  } = {},
 ) {
   const sent: Sent[] = [];
   vi.stubGlobal(
@@ -43,7 +47,9 @@ function serve(
         const url = new URL(raw, "http://x");
         const method = init?.method ?? "GET";
         const body = init?.body ? (JSON.parse(String(init.body)) as Sent["body"]) : {};
-        if (url.pathname.endsWith("/asset-types")) return { body: { results: TYPES } };
+        if (url.pathname.endsWith("/asset-types")) {
+          return { body: { results: handlers.types ?? TYPES } };
+        }
         if (url.pathname.endsWith("/assets/overview")) return { body: overview() };
         if (url.pathname.endsWith("/cca-classes")) return { body: { results: CLASSES } };
         if (url.pathname.endsWith("/schedule-preview")) {
@@ -103,6 +109,37 @@ it("takes the type's defaults and previews both books", async () => {
     }),
   );
   await expectNoAxeViolations();
+});
+
+it("starts from the published depreciation template for the type (I-04)", async () => {
+  serve({
+    types: TYPES.map((t) =>
+      t.id === FURNITURE
+        ? {
+            ...t,
+            starting: {
+              book_method: "db",
+              book_rate: "20.00",
+              useful_life_months: null,
+              convention: "full_month",
+              residual_pct: "0.00",
+              cca_class_no: "8",
+              half_year_rule: true,
+              template: { id: "v1", level: "organisation", tax_year: 2026, number: 1 },
+            },
+          }
+        : t,
+    ),
+  });
+  renderWithIntl(<AssetForm org={ORG} />);
+  await userEvent.selectOptions(await screen.findByLabelText("Asset type"), FURNITURE);
+  expect(screen.getByLabelText("Amortization method")).toHaveValue("db");
+  expect(screen.getByLabelText(/^Rate \(%\)/)).toHaveValue("20.00");
+  await waitFor(() =>
+    expect(screen.getByRole("combobox", { name: "CCA class" })).toHaveValue(
+      "Class 8 — furniture, fixtures, most equipment",
+    ),
+  );
 });
 
 it("updates the preview within 300 ms of changing the rate", async () => {

@@ -262,3 +262,188 @@ export const tim = defineMessages({
     description: "Hint when the review shows errors",
   },
 });
+
+/** Messages of the template versions screen (I-04-T10; French in I-04-T12). */
+export const tvm = defineMessages({
+  title: {
+    id: "assets.templates.versions.title",
+    defaultMessage: "Depreciation templates",
+    description: "Heading of the template versions screen (Fixed assets, I-04)",
+  },
+  intro: {
+    id: "assets.templates.versions.intro",
+    defaultMessage:
+      "New assets start from the published template for their tax year: this organisation's first, then your practice's, otherwise the asset type's defaults.",
+    description: "One sentence under the heading",
+  },
+  import: {
+    id: "assets.templates.versions.import",
+    defaultMessage: "Import a template",
+    description: "Link to the importer",
+  },
+  back: {
+    id: "assets.templates.versions.back",
+    defaultMessage: "Fixed assets",
+    description: "Link back to the register",
+  },
+  activeHeading: {
+    id: "assets.templates.versions.activeHeading",
+    defaultMessage: "Active by tax year",
+    description: "Heading of the active-version summary",
+  },
+  activeLine: {
+    id: "assets.templates.versions.activeLine",
+    defaultMessage: "{year}: organisation {organisation} · practice {practice}",
+    description: "Which version is active at each level for a tax year",
+  },
+  none: { id: "assets.templates.versions.none", defaultMessage: "—", description: "No version" },
+  empty: {
+    id: "assets.templates.versions.empty",
+    defaultMessage: "No template yet: new assets start from their asset type's defaults.",
+    description: "Empty state",
+  },
+  caption: {
+    id: "assets.templates.versions.caption",
+    defaultMessage: "Template versions",
+    description: "Caption of the versions table",
+  },
+  version: {
+    id: "assets.templates.versions.version",
+    defaultMessage: "Version",
+    description: "Column",
+  },
+  level: { id: "assets.templates.versions.level", defaultMessage: "Level", description: "Column" },
+  taxYear: {
+    id: "assets.templates.versions.taxYear",
+    defaultMessage: "Tax year",
+    description: "Column",
+  },
+  status: {
+    id: "assets.templates.versions.status",
+    defaultMessage: "Status",
+    description: "Column",
+  },
+  selfTest: {
+    id: "assets.templates.versions.selfTest",
+    defaultMessage: "Worked example",
+    description: "Column: self-test result",
+  },
+  actions: {
+    id: "assets.templates.versions.actions",
+    defaultMessage: "Actions",
+    description: "Column",
+  },
+  levelOwner: {
+    id: "assets.templates.versions.levelOwner",
+    defaultMessage: "{level} · {owner}",
+    description: "Level and owner of a version",
+  },
+  activeBadge: {
+    id: "assets.templates.versions.activeBadge",
+    defaultMessage: "Active",
+    description: "Badge: the version that applies for its tax year",
+  },
+  passed: {
+    id: "assets.templates.versions.passed",
+    defaultMessage: "Reproduced",
+    description: "Self-test passed",
+  },
+  notPassed: {
+    id: "assets.templates.versions.notPassed",
+    defaultMessage: "Not reproduced",
+    description: "Self-test failed or missing",
+  },
+  selectFor: {
+    id: "assets.templates.versions.selectFor",
+    defaultMessage: "Compare {label}",
+    description: "Accessible name of the compare checkbox",
+  },
+  compare: {
+    id: "assets.templates.versions.compare",
+    defaultMessage: "Compare the two versions",
+    description: "Button: compare the two checked versions",
+  },
+  compareHint: {
+    id: "assets.templates.versions.compareHint",
+    defaultMessage: "Tick two versions to compare them.",
+    description: "Hint under the table",
+  },
+  compareCaption: {
+    id: "assets.templates.versions.compareCaption",
+    defaultMessage: "{left} compared with {right}",
+    description: "Caption of the comparison table",
+  },
+  category: {
+    id: "assets.templates.versions.category",
+    defaultMessage: "Category",
+    description: "Column",
+  },
+  rowSame: { id: "assets.templates.versions.rowSame", defaultMessage: "Same", description: "Row" },
+  rowChanged: {
+    id: "assets.templates.versions.rowChanged",
+    defaultMessage: "Changed",
+    description: "Row status",
+  },
+  rowAdded: {
+    id: "assets.templates.versions.rowAdded",
+    defaultMessage: "Added",
+    description: "Row status",
+  },
+  rowRemoved: {
+    id: "assets.templates.versions.rowRemoved",
+    defaultMessage: "Removed",
+    description: "Row status",
+  },
+  publish: {
+    id: "assets.templates.versions.publish",
+    defaultMessage: "Publish",
+    description: "Button: publish a draft",
+  },
+  published: {
+    id: "assets.templates.versions.published",
+    defaultMessage: "Published {label}.",
+    description: "Status after publishing",
+  },
+  apply: {
+    id: "assets.templates.versions.apply",
+    defaultMessage: "Apply to existing assets…",
+    description: "Button: open the apply preview",
+  },
+  applyTitle: {
+    id: "assets.templates.versions.applyTitle",
+    defaultMessage: "Apply {label} to existing assets",
+    description: "Dialog title",
+  },
+  applyIntro: {
+    id: "assets.templates.versions.applyIntro",
+    defaultMessage:
+      "These assets would change their accounting-book method. Nothing changes until you confirm; each change is recorded in the audit history. Posted depreciation stays as it is.",
+    description: "Dialog text",
+  },
+  applyNone: {
+    id: "assets.templates.versions.applyNone",
+    defaultMessage: "Every asset already follows this template.",
+    description: "Dialog text when nothing would change",
+  },
+  applyLine: {
+    id: "assets.templates.versions.applyLine",
+    defaultMessage: "{number} · {name}: {before} → {after}",
+    description: "An asset in the apply preview",
+  },
+  applyConfirm: {
+    id: "assets.templates.versions.applyConfirm",
+    defaultMessage: "{count, plural, one {Apply to # asset} other {Apply to # assets}}",
+    description: "Button: confirm",
+  },
+  applyStarted: {
+    id: "assets.templates.versions.applyStarted",
+    defaultMessage: "Applying in the background: follow it in the job tray.",
+    description: "Status after confirming",
+  },
+  close: { id: "assets.templates.versions.close", defaultMessage: "Close", description: "Button" },
+  failed: {
+    id: "assets.templates.versions.failed",
+    defaultMessage: "That didn't work: {reason}",
+    description: "Error line",
+  },
+});
