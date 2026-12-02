@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1266   Remaining: 1521   Progress: 45.43%
+TOTAL ATOMIC TASKS: 2787   Completed: 1267   Remaining: 1520   Progress: 45.46%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1635,7 +1635,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-06-T10 — APIs: batches, serials, trace, FEFO suggestion
 ✅ H-06-T11 — Grid batch/serial picker (inline, Ctrl+B, paste-many, range generator, scan)
 ✅ H-06-T12 — Traceability report screen and item "Batches/Serials" tab with expiry chips
-❌ H-06-T13 — Acceptance tests + i18n keys + docs
+✅ H-06-T13 — Acceptance tests + i18n keys + docs
 
 [I-02]
 ❌ I-02-T01 — Wireframes: run wizard (period, preview, post), rollback dialog, continuity report

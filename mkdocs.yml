@@ -129,6 +129,7 @@ nav:
       - "Units of measure": user-guide/units-of-measure.md
       - "Locations and stock on hand": user-guide/locations-and-stock-on-hand.md
       - "Inventory costing: average, FIFO, landed cost": user-guide/inventory-costing.md
+      - "Batches, serial numbers and expiry": user-guide/batches-and-serial-numbers.md
       - "Currencies and exchange rates": user-guide/currencies-and-exchange-rates.md
       - "Projects and project profitability": user-guide/projects.md
       - "Timesheets and time approval": user-guide/timesheets.md

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 20:44-0500\n"
+"POT-Creation-Date: 2026-12-01 21:56-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -203,10 +203,200 @@ msgstr "Ce mot de passe est apparu dans une fuite de données : les attaquants l
 msgid "Your password can't be one that has appeared in a known data breach."
 msgstr "Votre mot de passe ne peut pas être un mot de passe apparu dans une fuite de données connue."
 
+msgid "Use a whole number."
+msgstr "Utilisez un nombre entier."
+
+msgid "Use draft, registered or disposed."
+msgstr "Utilisez brouillon, enregistré ou aliéné."
+
+msgid "Order by number, name, cost, purchase_date or in_service_date."
+msgstr "Triez par number, name, cost, purchase_date ou in_service_date."
+
+msgid "Use an id from the list."
+msgstr "Utilisez un identifiant de la liste."
+
+msgid "This asset type doesn't exist."
+msgstr "Ce type d'immobilisation n'existe pas."
+
+#, python-format
+msgid "There is no CCA class %(n)s."
+msgstr "Il n'y a pas de catégorie de DPA %(n)s."
+
+#, python-format
+msgid "Class %(n)s isn't available for property put in service on %(day)s."
+msgstr "La catégorie %(n)s n'est pas offerte pour un bien mis en service le %(day)s."
+
+#, fuzzy
+#| msgid "Choose the contact to set."
+msgid "Choose the asset type."
+msgstr "Choisissez le contact à attribuer."
+
+msgid "Use a date like 2026-12-31."
+msgstr "Utilisez une date comme 2026-12-31."
+
+#, python-format
+msgid "%(asset)s is disposed: its record is read-only."
+msgstr "%(asset)s est aliéné : sa fiche est en lecture seule."
+
+#, python-format
+msgid "%(asset)s is in the register: only a draft is deleted."
+msgstr "%(asset)s est au registre : seul un brouillon peut être supprimé."
+
+#, fuzzy
+#| msgid "That bill doesn't exist."
+msgid "That bill line doesn't exist."
+msgstr "Cette facture fournisseur n’existe pas."
+
+msgid "That journal doesn't exist."
+msgstr "Cette écriture de journal n'existe pas."
+
+msgid "That document doesn't exist."
+msgstr "Ce document n'existe pas."
+
 #, fuzzy
 #| msgid "financed asset"
 msgid "Fixed assets"
 msgstr "bien financé"
+
+#, python-format
+msgid "Asset from bill %(number)s"
+msgstr "Immobilisation de la facture %(number)s"
+
+msgid "Approve the bill first: assets are created from a posted bill."
+msgstr "Approuvez d'abord la facture : les immobilisations sont créées à partir d'une facture comptabilisée."
+
+msgid "Code the line to a fixed-asset account first."
+msgstr "Imputez d'abord la ligne à un compte d'immobilisations."
+
+#, python-format
+msgid "No asset type uses %(account)s as its cost account: add an asset type for it, or recode the line."
+msgstr "Aucun type d'immobilisation n'utilise %(account)s comme compte de coût : ajoutez-en un, ou réimputez la ligne."
+
+#, python-format
+msgid "%(type)s keeps its cost in %(account)s, not in the line's account."
+msgstr "%(type)s inscrit son coût dans %(account)s, pas dans le compte de la ligne."
+
+msgid "The line's cost is already in the register."
+msgstr "Le coût de la ligne est déjà au registre."
+
+msgid "Give every asset a cost, or none to split the line evenly."
+msgstr "Donnez un coût à chaque immobilisation, ou à aucune pour répartir la ligne également."
+
+msgid "Every asset of a split costs more than zero."
+msgstr "Chaque immobilisation d'une répartition coûte plus de zéro."
+
+#, python-format
+msgid "The assets add up to %(total)s but the line's cost net of recoverable tax is %(line)s: the split must equal it (difference %(difference)s)."
+msgstr "Les immobilisations totalisent %(total)s, mais le coût de la ligne, net des taxes récupérables, est de %(line)s : la répartition doit l'égaler (écart de %(difference)s)."
+
+msgid "Split a line into 1 to 500 assets."
+msgstr "Répartissez une ligne en 1 à 500 immobilisations."
+
+#, python-format
+msgid "Assets created from bill %(number)s"
+msgstr "Immobilisations créées à partir de la facture %(number)s"
+
+#, python-format
+msgid "%(name)s (%(n)s of %(count)s)"
+msgstr "%(name)s (%(n)s sur %(count)s)"
+
+msgid "Wait until the file has been checked for viruses."
+msgstr ""
+
+msgid "Add an asset type first: it says where the asset's cost is kept."
+msgstr "Ajoutez d'abord un type d'immobilisation : il indique où le coût est inscrit."
+
+msgid "Choose a CSV or Excel file."
+msgstr "Choisissez un fichier CSV ou Excel."
+
+#, python-format
+msgid "Import at most %(max)d assets at a time."
+msgstr "Importez au plus %(max)d immobilisations à la fois."
+
+msgid "The mapping isn't readable."
+msgstr "La correspondance des colonnes est illisible."
+
+#, python-format
+msgid "%(value)s isn't an amount."
+msgstr "%(value)s n’est pas un montant."
+
+#, python-format
+msgid "%(value)s isn't a date: use 2026-07-01."
+msgstr "%(value)s n'est pas une date : utilisez 2026-07-01."
+
+#, python-format
+msgid "%(value)s isn't a rate."
+msgstr "%(value)s n'est pas un taux."
+
+msgid "Enter the useful life as whole months."
+msgstr "Indiquez la durée de vie utile en mois entiers."
+
+#, python-format
+msgid "Use straight-line or declining balance, not %(value)s."
+msgstr "Utilisez linéaire ou dégressif, pas %(value)s."
+
+msgid "Use full month or half month."
+msgstr "Utilisez mois complet ou demi-mois."
+
+msgid "Use yes or no."
+msgstr "Utilisez oui ou non."
+
+msgid "Use draft or registered."
+msgstr "Utilisez brouillon ou enregistré."
+
+#, python-format
+msgid "No asset type is called %(name)s."
+msgstr "Aucun type d'immobilisation ne s'appelle %(name)s."
+
+msgid "A new asset needs a name and an asset type."
+msgstr "Une nouvelle immobilisation a besoin d'un nom et d'un type."
+
+#, python-format
+msgid "%(asset)s is registered: it can't go back to draft."
+msgstr "%(asset)s est enregistré : il ne peut pas redevenir un brouillon."
+
+#, python-format
+msgid "Fixed assets import: %(file)s"
+msgstr "Importation d'immobilisations : %(file)s"
+
+#, python-format
+msgid "Row %(row)s already has this asset number."
+msgstr "La ligne %(row)s a déjà ce numéro d'immobilisation."
+
+msgid "Approve the bill first: an asset is registered against a posted bill."
+msgstr "Approuvez d'abord la facture : une immobilisation est enregistrée à partir d'une facture comptabilisée."
+
+#, python-format
+msgid "The bill line is coded to %(line)s, not to %(account)s, the cost account of %(type)s: recode the line or choose another asset type."
+msgstr "La ligne de facture est imputée à %(line)s, pas à %(account)s, le compte de coût de %(type)s : réimputez la ligne ou choisissez un autre type."
+
+msgid "no account"
+msgstr "aucun compte"
+
+msgid "That journal line doesn't exist."
+msgstr "Cette ligne de journal n'existe pas."
+
+msgid "Post the journal first: an asset is registered against a posted journal."
+msgstr "Comptabilisez d'abord l'écriture : une immobilisation est enregistrée à partir d'une écriture comptabilisée."
+
+#, python-format
+msgid "The journal line is coded to %(line)s, not to %(account)s."
+msgstr "La ligne de journal est imputée à %(line)s, pas à %(account)s."
+
+msgid "Choose the journal line that debits the asset's cost."
+msgstr "Choisissez la ligne de journal qui débite le coût de l'immobilisation."
+
+#, python-format
+msgid "The line put %(available)s on the account and its other assets already cost %(used)s: this asset can cost %(left)s at most."
+msgstr "La ligne a inscrit %(available)s au compte et ses autres immobilisations coûtent déjà %(used)s : celle-ci peut coûter au plus %(left)s."
+
+#, python-format
+msgid "%(bill)s can't be voided: %(why)s"
+msgstr ""
+
+#, python-format
+msgid "fixed assets are registered from it (%(assets)s) — remove them from the register first."
+msgstr "des immobilisations en sont enregistrées (%(assets)s) — retirez-les d'abord du registre."
 
 #, fuzzy
 #| msgid "opening balance"
@@ -496,6 +686,18 @@ msgstr "numéro de facture"
 msgid "opening accumulated amortization"
 msgstr "organisation"
 
+msgid "source journal"
+msgstr "écriture d'origine"
+
+msgid "source journal line ID"
+msgstr "ID de la ligne de journal d'origine"
+
+msgid "registered at"
+msgstr "enregistrée le"
+
+msgid "registered by"
+msgstr "enregistrée par"
+
 #, fuzzy
 #| msgid "financed asset"
 msgid "fixed asset"
@@ -505,6 +707,26 @@ msgstr "bien financé"
 #| msgid "financed asset"
 msgid "fixed assets"
 msgstr "bien financé"
+
+msgid "See fixed assets, asset types, schedules and the register's reconciliation"
+msgstr "Voir les immobilisations, leurs types, les tableaux et le rapprochement du registre"
+
+msgid "Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types"
+msgstr "Ajouter, importer, modifier et enregistrer des immobilisations, les créer à partir de factures et de documents, et configurer leurs types"
+
+#, python-format
+msgid "%(asset)s is already %(status)s: only a draft is registered."
+msgstr "%(asset)s est déjà %(status)s : seul un brouillon peut être enregistré."
+
+msgid "That account doesn't exist."
+msgstr "Ce compte n'existe pas."
+
+#, python-format
+msgid "%(type)s has assets: move them to another type first."
+msgstr "%(type)s a des immobilisations : déplacez-les d'abord vers un autre type."
+
+msgid "Use a date like 2026-07-01."
+msgstr "Utilisez une date comme 2026-07-01."
 
 #, fuzzy
 #| msgid "Use a short code without spaces that starts with a letter or a digit, e.g. RENO-24 (20 characters at most)."
@@ -527,19 +749,9 @@ msgid "Choose draft, registered or disposed."
 msgstr "Utilisez actif ou archivé."
 
 #, fuzzy
-#| msgid "Choose the contact to set."
-msgid "Choose the asset type."
-msgstr "Choisissez le contact à attribuer."
-
-#, fuzzy
 #| msgid "Choose a role used in this organisation."
 msgid "Choose an asset type of this organisation."
 msgstr "Choisissez un rôle utilisé dans cette organisation."
-
-#, fuzzy
-#| msgid "That bill doesn't exist."
-msgid "That bill line doesn't exist."
-msgstr "Cette facture fournisseur n’existe pas."
 
 #, fuzzy
 #| msgid "Enter a rate of zero or more."
@@ -1444,6 +1656,9 @@ msgstr "Ligne bancaire confirmée comme paiement de prêt"
 msgid "Line of credit statement interest posted"
 msgstr "Intérêts du relevé de la marge de crédit comptabilisés"
 
+msgid "Asset registered"
+msgstr "Immobilisation enregistrée"
+
 #, python-format
 msgid "%(start)s to %(end)s · times in %(zone)s"
 msgstr "Du %(start)s au %(end)s · heures en %(zone)s"
@@ -1471,14 +1686,8 @@ msgstr "Un compte s'appelle déjà « %(name)s ». Choisissez un autre nom."
 msgid "That bank transaction doesn't exist."
 msgstr "Cette opération bancaire n'existe pas."
 
-msgid "That account doesn't exist."
-msgstr "Ce compte n'existe pas."
-
 msgid "That contact doesn't exist."
 msgstr "Ce contact n'existe pas."
-
-msgid "That document doesn't exist."
-msgstr "Ce document n'existe pas."
 
 msgid "This transaction is already voided."
 msgstr "Cette opération est déjà annulée."
@@ -2092,9 +2301,6 @@ msgstr "Dérapprocher des lignes de relevé datées d’une période bancaire ve
 
 msgid "Use a date as YYYY-MM-DD."
 msgstr "Indiquez une date au format AAAA-MM-JJ."
-
-msgid "Use a whole number."
-msgstr "Utilisez un nombre entier."
 
 #, python-format
 msgid "These statement lines aren't on this account: %s"
@@ -3256,6 +3462,12 @@ msgstr "Saisir le temps sur les projets, lancer des minuteries et soumettre les 
 
 msgid "Approve and reject time on projects"
 msgstr "Approuver et rejeter le temps sur les projets"
+
+msgid "See the fixed-asset register, schedules and its reconciliation to the ledger"
+msgstr "Voir le registre des immobilisations, les tableaux et son rapprochement avec le grand livre"
+
+msgid "Add, import and register fixed assets and set up asset types"
+msgstr "Ajouter, importer et enregistrer des immobilisations et configurer leurs types"
 
 msgid "See amounts in foreign currencies and exchange gains and losses"
 msgstr ""
@@ -5568,9 +5780,6 @@ msgstr "Un essai gratuit a déjà été utilisé avec ce numéro d’entreprise.
 msgid "A free trial was already used with this email address. Choose a package to start using Numo9 with this organisation."
 msgstr "Un essai gratuit a déjà été utilisé avec cette adresse courriel. Choisissez un forfait pour commencer à utiliser Numo9 avec cette organisation."
 
-msgid "Wait until the file has been checked for viruses."
-msgstr ""
-
 msgid "This action reads PDF files and images only."
 msgstr ""
 
@@ -5586,9 +5795,6 @@ msgid "Expense claims arrive with Purchases in Phase 1."
 msgstr ""
 
 msgid "Create a fixed asset"
-msgstr ""
-
-msgid "The fixed asset register arrives in Phase 2."
 msgstr ""
 
 msgid "Uploading"
@@ -8092,6 +8298,24 @@ msgid "Not a valid id."
 msgstr "ID non valide."
 
 #, fuzzy, python-format
+#| msgid "Enter the weight of %(item)s received on %(date)s."
+msgid "Batch %(batch)s of %(item)s expires %(date)s"
+msgstr "Saisissez le poids de %(item)s reçu le %(date)s."
+
+#, python-format
+msgid "%(qty)s in stock expire on %(date)s (in %(days)s days). Sell or use them first."
+msgstr ""
+
+#, python-format
+msgid "Batch %(batch)s of %(item)s has expired"
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "This invitation expired on %(date)s. Ask the person who sent it to resend it."
+msgid "%(qty)s in stock expired on %(date)s. Write them off or move them to quarantine."
+msgstr "Cette invitation a expiré le %(date)s. Demandez à la personne qui l’a envoyée de la renvoyer."
+
+#, fuzzy, python-format
 #| msgid "Receive money"
 msgid "Received on %(order)s"
 msgstr "Recevoir de l'argent"
@@ -8418,6 +8642,11 @@ msgstr "motif de la modification"
 msgid "reversal date"
 msgstr "libérée le"
 
+#, fuzzy
+#| msgid "Number"
+msgid "batches and serial numbers"
+msgstr "Numéro"
+
 msgid "Stock count"
 msgstr "Inventaire physique"
 
@@ -8677,6 +8906,116 @@ msgstr "part de frais d’approche"
 msgid "landed cost shares"
 msgstr "parts de frais d’approche"
 
+#, fuzzy
+#| msgid "Number"
+msgid "batch number"
+msgstr "Numéro"
+
+#, fuzzy
+#| msgid "Quote date"
+msgid "manufacture date"
+msgstr "Date de la soumission"
+
+msgid "expiry date"
+msgstr "date d’expiration"
+
+#, fuzzy
+#| msgid "expiry date"
+msgid "expiry alert sent"
+msgstr "date d’expiration"
+
+#, fuzzy
+#| msgid "expiry date"
+msgid "expiry alert for"
+msgstr "date d’expiration"
+
+#, fuzzy
+#| msgid "Matched"
+msgid "batches"
+msgstr "Rapprochée"
+
+#, fuzzy
+#| msgid "stock level"
+msgid "batch level"
+msgstr "niveau de stock"
+
+#, fuzzy
+#| msgid "stock levels"
+msgid "batch levels"
+msgstr "niveaux de stock"
+
+#, fuzzy
+#| msgid "Opening stock"
+msgid "In stock"
+msgstr "Stock d'ouverture"
+
+msgid "Issued"
+msgstr "Émis"
+
+#, fuzzy
+#| msgid "Skipped"
+msgid "Scrapped"
+msgstr "Ignoré"
+
+#, fuzzy
+#| msgid "stock movement"
+msgid "last movement"
+msgstr "mouvement de stock"
+
+#, fuzzy
+#| msgid "Number"
+msgid "serial numbers"
+msgstr "Numéro"
+
+#, fuzzy
+#| msgid "Documents"
+msgid "movement"
+msgstr "Documents"
+
+#, fuzzy
+#| msgid "payment batch"
+msgid "movement batch"
+msgstr "lot de paiements"
+
+#, fuzzy
+#| msgid "payment batches"
+msgid "movement batches"
+msgstr "lots de paiements"
+
+#, fuzzy
+#| msgid "Number"
+msgid "movement serial number"
+msgstr "Numéro"
+
+#, fuzzy
+#| msgid "Number"
+msgid "movement serial numbers"
+msgstr "Numéro"
+
+#, fuzzy
+#| msgid "Banking"
+msgid "line tracking"
+msgstr "Banque"
+
+msgid "Warn and allow"
+msgstr ""
+
+msgid "issuing an expired batch"
+msgstr ""
+
+msgid "expiry alert (days before)"
+msgstr ""
+
+#, fuzzy
+#| msgid "trial settings"
+msgid "batch settings"
+msgstr "paramètres de l’essai"
+
+#, fuzzy
+#| msgid "trial settings"
+msgid "Batch settings"
+msgstr "paramètres de l’essai"
+
 msgid "A cost revaluation changes value only: its quantity is zero."
 msgstr "Une réévaluation du coût ne change que la valeur : sa quantité est nulle."
 
@@ -8842,6 +9181,171 @@ msgid "%(location)s is archived: choose an active location, or restore it first.
 msgstr "%(location)s est archivé : choisissez un emplacement actif, ou restaurez-le d’abord."
 
 #, fuzzy
+#| msgid "Limits must be a list of named values."
+msgid "Batches and serial numbers must be a set of named values."
+msgstr "Les limites doivent être une liste de valeurs nommées."
+
+msgid "Serial numbers must be a list."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Enter 0 to %(max)s days."
+msgid "Enter the %(what)s."
+msgstr "Entrez de 0 à %(max)s jours."
+
+#, fuzzy, python-format
+#| msgid "A pattern has at most %(max)d characters."
+msgid "A %(what)s has at most %(max)s characters: %(value)s"
+msgstr "Un motif compte au plus %(max)d caractères."
+
+msgid "Enter dates as YYYY-MM-DD."
+msgstr "Entrez les dates au format AAAA-MM-JJ."
+
+msgid "Each batch needs a number and a quantity."
+msgstr ""
+
+#, fuzzy
+#| msgid "Enter a quantity as a number."
+msgid "Enter the quantity of each batch."
+msgstr "Saisissez une quantité sous forme de nombre."
+
+#, fuzzy
+#| msgid "Enter a time above zero, or discard the timer."
+msgid "Enter a quantity above zero for each batch."
+msgstr "Saisissez un temps supérieur à zéro, ou abandonnez la minuterie."
+
+#, fuzzy, python-format
+#| msgid "%(item)s isn't tracked stock: services and untracked items never change stock."
+msgid "%(item)s isn't tracked by batch or serial number: clear them."
+msgstr "%(item)s n’est pas un article stocké : les services et les articles non suivis ne modifient jamais le stock."
+
+#, python-format
+msgid "%(item)s is tracked by batch: enter batches, not serial numbers."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is tracked by serial number: enter serial numbers, not batches."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is tracked by serial number: enter its %(count)s serial numbers."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is tracked by batch: enter the batches of the %(count)s moved."
+msgstr ""
+
+#, python-format
+msgid "%(item)s: only %(available)s in unexpired batches at %(location)s, %(qty)s needed. Pick the batches."
+msgstr ""
+
+#, python-format
+msgid "%(item)s: the batches add up to %(total)s, the line moves %(qty)s."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Add at least one line."
+msgid "%(item)s: each batch once per line."
+msgstr "Ajoutez au moins une ligne."
+
+#, fuzzy, python-format
+#| msgid "The expiry date is before the quote date."
+msgid "Batch %(batch)s: the expiry date is before the manufacture date."
+msgstr "La date d’expiration est antérieure à la date de la soumission."
+
+#, python-format
+msgid "Batch %(batch)s of %(item)s already has the %(what)s %(known)s: use that date, or another batch number."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "%(rule)s has no parameter %(param)s."
+msgid "%(item)s has no batch %(batch)s."
+msgstr "%(rule)s n'a pas de paramètre %(param)s."
+
+#, python-format
+msgid "Batch %(batch)s of %(item)s: %(available)s at %(location)s, %(qty)s needed."
+msgstr ""
+
+#, python-format
+msgid "Batch %(batch)s of %(item)s expired on %(date)s: the organisation doesn't issue expired batches. Choose another batch."
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Enter the weight of %(item)s received on %(date)s."
+msgid "Batch %(batch)s of %(item)s expired on %(date)s."
+msgstr "Saisissez le poids de %(item)s reçu le %(date)s."
+
+#, python-format
+msgid "%(item)s is tracked by serial number: move whole units."
+msgstr ""
+
+#, python-format
+msgid "%(item)s: serial numbers entered twice: %(numbers)s"
+msgstr ""
+
+#, python-format
+msgid "%(item)s: %(given)s serial numbers for a quantity of %(qty)s."
+msgstr ""
+
+#, python-format
+msgid "Serial %(serial)s of %(item)s is already in stock at %(location)s."
+msgstr ""
+
+#, fuzzy
+#| msgid "last known cost"
+msgid "isn't known"
+msgstr "dernier coût connu"
+
+msgid "was already issued"
+msgstr ""
+
+msgid "was scrapped"
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "%(loan)s is %(status)s: it can't be opened."
+msgid "Serial %(serial)s of %(item)s %(state)s: it can't go out again."
+msgstr "%(loan)s est %(status)s : son solde d’ouverture ne peut pas être enregistré."
+
+#, python-format
+msgid "Serial %(serial)s of %(item)s is at %(where)s, not at %(location)s."
+msgstr ""
+
+#, python-format
+msgid "Batch %(batch)s would go below zero at this location."
+msgstr ""
+
+#, fuzzy
+#| msgid "That match doesn't exist."
+msgid "This batch doesn't exist."
+msgstr "Ce rapprochement n’existe pas."
+
+#, fuzzy
+#| msgid "Enter an amount above zero."
+msgid "Enter a quantity above zero."
+msgstr "Entrez un montant supérieur à zéro."
+
+#, fuzzy
+#| msgid "Use active or archived."
+msgid "Choose in_stock, issued or scrapped."
+msgstr "Utilisez actif ou archivé."
+
+#, fuzzy
+#| msgid "That rule doesn't exist."
+msgid "This serial number doesn't exist."
+msgstr "Cette règle n’existe pas."
+
+#, fuzzy
+#| msgid "Give the tag a name."
+msgid "Give the source document type and line."
+msgstr "Donnez un nom à l’étiquette."
+
+#, fuzzy
+#| msgid "Choose at least one tag to add or remove."
+msgid "Choose at least one batch or serial number."
+msgstr "Choisissez au moins une étiquette à ajouter ou à retirer."
+
+#, fuzzy
 #| msgid "Use sales or purchase."
 msgid "Use true or false."
 msgstr "Utilisez ventes ou achats."
@@ -8960,6 +9464,10 @@ msgid "%(item)s has stock movements, so it stays tracked stock: Numo9 needs them
 msgstr ""
 
 #, python-format
+msgid "%(item)s has stock movements, so its tracking can't change: the movements say which batches or serial numbers moved. Archive it instead, and add a new item with the tracking you need."
+msgstr ""
+
+#, python-format
 msgid "%(item)s has stock movements, so its base unit is locked: changing it would restate past quantities. Add a conversion instead, or archive the item and add a new one."
 msgstr "%(item)s a des mouvements de stock : son unité de base est verrouillée, car la changer modifierait les quantités passées. Ajoutez plutôt une conversion, ou archivez l’article et créez-en un nouveau."
 
@@ -8983,29 +9491,16 @@ msgstr ""
 msgid "%(name)s is still being checked. Try again in a moment."
 msgstr ""
 
-msgid "Choose a CSV or Excel file."
-msgstr "Choisissez un fichier CSV ou Excel."
-
 #, python-format
 msgid "Import at most %(max)d items at a time."
 msgstr "Importez au plus %(max)d articles à la fois."
-
-msgid "The mapping isn't readable."
-msgstr "La correspondance des colonnes est illisible."
 
 msgid "Use csv or xlsx."
 msgstr "Utilisez csv ou xlsx."
 
 #, python-format
-msgid "%(value)s isn't an amount."
-msgstr "%(value)s n’est pas un montant."
-
-#, python-format
 msgid "Use tracked, untracked or service, not %(value)s."
 msgstr ""
-
-msgid "Use yes or no."
-msgstr "Utilisez oui ou non."
 
 msgid "Use active or archived."
 msgstr "Utilisez actif ou archivé."
@@ -9080,6 +9575,15 @@ msgstr ""
 #| msgid "device"
 msgid "Service"
 msgstr "appareil"
+
+msgid "None"
+msgstr ""
+
+msgid "Batch / lot"
+msgstr ""
+
+msgid "Serial number"
+msgstr "Numéro de série"
 
 msgid "SKU"
 msgstr ""
@@ -9180,6 +9684,14 @@ msgstr "Les limites doivent être une liste de valeurs nommées."
 #| msgid "Choose a role used in this organisation."
 msgid "Choose one of this organisation's records."
 msgstr "Choisissez un rôle utilisé dans cette organisation."
+
+#, fuzzy
+#| msgid "Choose an account of the chart for every line."
+msgid "Choose no tracking, batch / lot or serial number."
+msgstr "Choisissez un compte du plan comptable pour chaque ligne."
+
+msgid "Only tracked stock can be tracked by batch or serial number."
+msgstr ""
 
 #, fuzzy
 #| msgid "Enter an amount (0 or more)."
@@ -12749,10 +13261,6 @@ msgstr "Inviter des utilisateurs dans l’organisation"
 msgid "Holdback released"
 msgstr "Comptable"
 
-#, python-format
-msgid "%(bill)s can't be voided: %(why)s"
-msgstr ""
-
 msgid "it's an opening balance of the conversion — correct it with a correcting opening journal."
 msgstr "c’est un solde d’ouverture de la conversion — corrigez-le au moyen d’une écriture d’ouverture de correction."
 
@@ -13434,9 +13942,6 @@ msgstr "chèque"
 msgid "bill payment"
 msgstr "paiement de facture fournisseur"
 
-msgid "Issued"
-msgstr "Émis"
-
 msgid "Printed"
 msgstr "Imprimé"
 
@@ -13642,9 +14147,6 @@ msgstr "Une ligne ne fait pas partie de %(order)s."
 
 msgid "Group by account, supplier or month."
 msgstr "Regroupez par compte, fournisseur ou mois."
-
-msgid "Enter dates as YYYY-MM-DD."
-msgstr "Entrez les dates au format AAAA-MM-JJ."
 
 msgid "Generic CSV (with headers)"
 msgstr "CSV générique (avec en-têtes)"
@@ -15074,9 +15576,6 @@ msgstr "Pourcentage"
 
 msgid "summary"
 msgstr "résumé"
-
-msgid "expiry date"
-msgstr "date d’expiration"
 
 msgid "deposit"
 msgstr "acompte"
@@ -17879,244 +18378,49 @@ msgstr ""
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
 
-#, python-format
-msgid "Use draft, registered or disposed."
-msgstr "Utilisez brouillon, enregistré ou aliéné."
+#~ msgid "Asset number"
+#~ msgstr "Numéro d'immobilisation"
 
-msgid "Order by number, name, cost, purchase_date or in_service_date."
-msgstr "Triez par number, name, cost, purchase_date ou in_service_date."
+#~ msgid "Name"
+#~ msgstr "Nom"
 
-msgid "Use an id from the list."
-msgstr "Utilisez un identifiant de la liste."
+#~ msgid "Asset type"
+#~ msgstr "Type d'immobilisation"
 
-msgid "This asset type doesn't exist."
-msgstr "Ce type d'immobilisation n'existe pas."
+#~ msgid "Location"
+#~ msgstr "Emplacement"
 
-#, python-format
-msgid "There is no CCA class %(n)s."
-msgstr "Il n'y a pas de catégorie de DPA %(n)s."
+#~ msgid "Purchase date"
+#~ msgstr "Date d'achat"
 
-#, python-format
-msgid "Class %(n)s isn't available for property put in service on %(day)s."
-msgstr "La catégorie %(n)s n'est pas offerte pour un bien mis en service le %(day)s."
+#~ msgid "In-service date"
+#~ msgstr "Date de mise en service"
 
-msgid "Use a date like 2026-12-31."
-msgstr "Utilisez une date comme 2026-12-31."
+#~ msgid "Residual value"
+#~ msgstr "Valeur résiduelle"
 
-#, python-format
-msgid "%(asset)s is disposed: its record is read-only."
-msgstr "%(asset)s est aliéné : sa fiche est en lecture seule."
+#~ msgid "Book method"
+#~ msgstr "Méthode comptable"
 
-#, python-format
-msgid "%(asset)s is in the register: only a draft is deleted."
-msgstr "%(asset)s est au registre : seul un brouillon peut être supprimé."
+#~ msgid "Book rate (%)"
+#~ msgstr "Taux comptable (%)"
 
-msgid "That journal doesn't exist."
-msgstr "Cette écriture de journal n'existe pas."
+#~ msgid "Useful life (months)"
+#~ msgstr "Durée de vie utile (mois)"
 
-#, python-format
-msgid "Asset from bill %(number)s"
-msgstr "Immobilisation de la facture %(number)s"
+#~ msgid "Convention"
+#~ msgstr "Convention"
 
-msgid "Approve the bill first: assets are created from a posted bill."
-msgstr "Approuvez d'abord la facture : les immobilisations sont créées à partir d'une facture comptabilisée."
+#~ msgid "Half-year rule"
+#~ msgstr "Règle de la demi-année"
 
-msgid "Code the line to a fixed-asset account first."
-msgstr "Imputez d'abord la ligne à un compte d'immobilisations."
+#~ msgid "Opening accumulated amortization"
+#~ msgstr "Amortissement cumulé d'ouverture"
+
+#~ msgid "Class"
+#~ msgstr "Catégorie"
 
 #, python-format
-msgid "No asset type uses %(account)s as its cost account: add an asset type for it, or recode the line."
-msgstr "Aucun type d'immobilisation n'utilise %(account)s comme compte de coût : ajoutez-en un, ou réimputez la ligne."
-
-#, python-format
-msgid "%(type)s keeps its cost in %(account)s, not in the line's account."
-msgstr "%(type)s inscrit son coût dans %(account)s, pas dans le compte de la ligne."
-
-msgid "The line's cost is already in the register."
-msgstr "Le coût de la ligne est déjà au registre."
-
-msgid "Give every asset a cost, or none to split the line evenly."
-msgstr "Donnez un coût à chaque immobilisation, ou à aucune pour répartir la ligne également."
-
-msgid "Every asset of a split costs more than zero."
-msgstr "Chaque immobilisation d'une répartition coûte plus de zéro."
-
-#, python-format
-msgid "The assets add up to %(total)s but the line's cost net of recoverable tax is %(line)s: the split must equal it (difference %(difference)s)."
-msgstr "Les immobilisations totalisent %(total)s, mais le coût de la ligne, net des taxes récupérables, est de %(line)s : la répartition doit l'égaler (écart de %(difference)s)."
-
-msgid "Split a line into 1 to 500 assets."
-msgstr "Répartissez une ligne en 1 à 500 immobilisations."
-
-#, python-format
-msgid "Assets created from bill %(number)s"
-msgstr "Immobilisations créées à partir de la facture %(number)s"
-
-#, python-format
-msgid "%(name)s (%(n)s of %(count)s)"
-msgstr "%(name)s (%(n)s sur %(count)s)"
-
-msgid "Add an asset type first: it says where the asset's cost is kept."
-msgstr "Ajoutez d'abord un type d'immobilisation : il indique où le coût est inscrit."
-
-#, python-format
-msgid "Import at most %(max)d assets at a time."
-msgstr "Importez au plus %(max)d immobilisations à la fois."
-
-msgid "Asset number"
-msgstr "Numéro d'immobilisation"
-
-msgid "Name"
-msgstr "Nom"
-
-msgid "Asset type"
-msgstr "Type d'immobilisation"
-
-msgid "Serial number"
-msgstr "Numéro de série"
-
-msgid "Location"
-msgstr "Emplacement"
-
-msgid "Purchase date"
-msgstr "Date d'achat"
-
-msgid "In-service date"
-msgstr "Date de mise en service"
-
-msgid "Residual value"
-msgstr "Valeur résiduelle"
-
-msgid "Book method"
-msgstr "Méthode comptable"
-
-msgid "Book rate (%)"
-msgstr "Taux comptable (%)"
-
-msgid "Useful life (months)"
-msgstr "Durée de vie utile (mois)"
-
-msgid "Convention"
-msgstr "Convention"
-
-msgid "Half-year rule"
-msgstr "Règle de la demi-année"
-
-msgid "Opening accumulated amortization"
-msgstr "Amortissement cumulé d'ouverture"
-
-#, python-format
-msgid "%(value)s isn't a date: use 2026-07-01."
-msgstr "%(value)s n'est pas une date : utilisez 2026-07-01."
-
-#, python-format
-msgid "%(value)s isn't a rate."
-msgstr "%(value)s n'est pas un taux."
-
-msgid "Enter the useful life as whole months."
-msgstr "Indiquez la durée de vie utile en mois entiers."
-
-#, python-format
-msgid "Use straight-line or declining balance, not %(value)s."
-msgstr "Utilisez linéaire ou dégressif, pas %(value)s."
-
-msgid "Use full month or half month."
-msgstr "Utilisez mois complet ou demi-mois."
-
-msgid "Use draft or registered."
-msgstr "Utilisez brouillon ou enregistré."
-
-#, python-format
-msgid "No asset type is called %(name)s."
-msgstr "Aucun type d'immobilisation ne s'appelle %(name)s."
-
-msgid "A new asset needs a name and an asset type."
-msgstr "Une nouvelle immobilisation a besoin d'un nom et d'un type."
-
-#, python-format
-msgid "%(asset)s is registered: it can't go back to draft."
-msgstr "%(asset)s est enregistré : il ne peut pas redevenir un brouillon."
-
-#, python-format
-msgid "Fixed assets import: %(file)s"
-msgstr "Importation d'immobilisations : %(file)s"
-
-#, python-format
-msgid "Row %(row)s already has this asset number."
-msgstr "La ligne %(row)s a déjà ce numéro d'immobilisation."
-
-msgid "Approve the bill first: an asset is registered against a posted bill."
-msgstr "Approuvez d'abord la facture : une immobilisation est enregistrée à partir d'une facture comptabilisée."
-
-#, python-format
-msgid "The bill line is coded to %(line)s, not to %(account)s, the cost account of %(type)s: recode the line or choose another asset type."
-msgstr "La ligne de facture est imputée à %(line)s, pas à %(account)s, le compte de coût de %(type)s : réimputez la ligne ou choisissez un autre type."
-
-msgid "no account"
-msgstr "aucun compte"
-
-msgid "That journal line doesn't exist."
-msgstr "Cette ligne de journal n'existe pas."
-
-msgid "Post the journal first: an asset is registered against a posted journal."
-msgstr "Comptabilisez d'abord l'écriture : une immobilisation est enregistrée à partir d'une écriture comptabilisée."
-
-#, python-format
-msgid "The journal line is coded to %(line)s, not to %(account)s."
-msgstr "La ligne de journal est imputée à %(line)s, pas à %(account)s."
-
-msgid "Choose the journal line that debits the asset's cost."
-msgstr "Choisissez la ligne de journal qui débite le coût de l'immobilisation."
-
-#, python-format
-msgid "The line put %(available)s on the account and its other assets already cost %(used)s: this asset can cost %(left)s at most."
-msgstr "La ligne a inscrit %(available)s au compte et ses autres immobilisations coûtent déjà %(used)s : celle-ci peut coûter au plus %(left)s."
-
-#, python-format
-msgid "fixed assets are registered from it (%(assets)s) — remove them from the register first."
-msgstr "des immobilisations en sont enregistrées (%(assets)s) — retirez-les d'abord du registre."
-
-msgid "Class"
-msgstr "Catégorie"
-
-msgid "source journal"
-msgstr "écriture d'origine"
-
-msgid "source journal line ID"
-msgstr "ID de la ligne de journal d'origine"
-
-msgid "registered at"
-msgstr "enregistrée le"
-
-msgid "registered by"
-msgstr "enregistrée par"
-
-msgid "See fixed assets, asset types, schedules and the register's reconciliation"
-msgstr "Voir les immobilisations, leurs types, les tableaux et le rapprochement du registre"
-
-msgid "Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types"
-msgstr "Ajouter, importer, modifier et enregistrer des immobilisations, les créer à partir de factures et de documents, et configurer leurs types"
-
-#, python-format
-msgid "%(asset)s is already %(status)s: only a draft is registered."
-msgstr "%(asset)s est déjà %(status)s : seul un brouillon peut être enregistré."
-
-#, python-format
-msgid "%(type)s has assets: move them to another type first."
-msgstr "%(type)s a des immobilisations : déplacez-les d'abord vers un autre type."
-
-msgid "Use a date like 2026-07-01."
-msgstr "Utilisez une date comme 2026-07-01."
-
-msgid "See the fixed-asset register, schedules and its reconciliation to the ledger"
-msgstr "Voir le registre des immobilisations, les tableaux et son rapprochement avec le grand livre"
-
-msgid "Add, import and register fixed assets and set up asset types"
-msgstr "Ajouter, importer et enregistrer des immobilisations et configurer leurs types"
-
-msgid "Asset registered"
-msgstr "Immobilisation enregistrée"
-
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
 #~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
 

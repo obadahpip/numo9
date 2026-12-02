@@ -490,7 +490,7 @@ export const tm = defineMessages({
   },
   failed: {
     id: "inventory.tracking.failed",
-    defaultMessage: "That didn't work. Check the values and try again.",
+    defaultMessage: "That didn't work. Review the values and try again.",
     description: "Error",
   },
 });

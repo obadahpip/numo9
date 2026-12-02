@@ -3979,7 +3979,7 @@
       "expiredPolicyWarn": "Issuing an expired batch is allowed with a warning.",
       "expiredSkipped": "Expired, skipped by the suggestion: {numbers}",
       "expiryDate": "Expiry",
-      "failed": "That didn't work. Check the values and try again.",
+      "failed": "That didn't work. Review the values and try again.",
       "find": "Find",
       "forward": "Where it went",
       "from": "From",
