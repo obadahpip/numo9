@@ -16,7 +16,13 @@ const COLUMNS: LineColumn[] = [
   { id: "amount", header: "Amount", kind: "money", total: true },
 ];
 
-function Lines({ initial }: { initial: DocumentLine[] }) {
+function Lines({
+  initial,
+  constrained = false,
+}: {
+  initial: DocumentLine[];
+  constrained?: boolean;
+}) {
   const [lines, setLines] = useState(initial);
   return (
     <>
@@ -28,6 +34,7 @@ function Lines({ initial }: { initial: DocumentLine[] }) {
         labels={journalLabels}
         locale="en-CA"
         defaultHiddenColumns={["note"]}
+        constrained={constrained}
       />
       <output data-testid="state">
         {JSON.stringify(lines.map((l) => [l.id, l.item, l.amount]))}
@@ -231,6 +238,46 @@ describe("JournalLines — the journal uses LineGrid (A-10-T11)", () => {
 
   it("has no axe violations", async () => {
     render(<Journal />);
+    await expectNoAxeViolations();
+  });
+});
+
+describe("LineGrid constrained mode (K-04-T06)", () => {
+  it("keeps the rows fixed: no add, delete, drag or duplicate; Enter stops on the last row", async () => {
+    const user = userEvent.setup();
+    render(<Lines initial={THREE} constrained />);
+    expect(screen.queryByRole("button", { name: /Add a line/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Delete line/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Move line/i })).toBeNull();
+    const last = screen.getByRole("textbox", { name: "Item, line 3" });
+    last.focus();
+    await user.keyboard("{Enter}");
+    expect(last).toHaveFocus();
+    await user.keyboard("{Control>}d{/Control}{Control>}{Backspace}{/Control}");
+    await user.keyboard("{Alt>}{Shift>}{ArrowUp}{/Shift}{/Alt}");
+    expect(state().map(([id]) => id)).toEqual(["a", "b", "c"]);
+  });
+
+  it("takes keyboard entry: type an amount, Enter moves down, the totals follow", async () => {
+    const user = userEvent.setup();
+    render(<Lines initial={THREE} constrained />);
+    const first = screen.getByRole("textbox", { name: "Amount, line 1" });
+    await user.clear(first);
+    await user.type(first, "1,000{Enter}");
+    expect(screen.getByRole("textbox", { name: "Amount, line 2" })).toHaveFocus();
+    await user.keyboard("{ArrowDown}");
+    await user.type(screen.getByRole("textbox", { name: "Amount, line 3" }), "25{Tab}");
+    expect(state()).toEqual([
+      ["a", "Desk", "1000.00"],
+      ["b", "Chair", "50.25"],
+      ["c", "Lamp", "25.00"],
+    ]);
+    const totals = document.querySelector("tr[data-totals]") as HTMLElement;
+    expect(within(totals).getByText("$1,075.25")).toBeInTheDocument();
+  });
+
+  it("has no axe violations", async () => {
+    render(<Lines initial={THREE} constrained />);
     await expectNoAxeViolations();
   });
 });

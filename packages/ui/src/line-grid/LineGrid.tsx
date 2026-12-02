@@ -164,6 +164,13 @@ export interface LineGridProps {
    * they take precedence over the browser's own use of the combination in the grid.
    */
   shortcuts?: Readonly<Record<string, (line: DocumentLine, index: number) => void>>;
+  /**
+   * Constrained mode (K-04-T06, the budget grid): the lines are fixed — no Add line, no delete,
+   * no drag or Alt+Shift reorder, no Ctrl+D / Ctrl+Backspace, and Enter on the last line stays
+   * there. Cells keep the whole keyboard map otherwise (Tab, ↑/↓, Enter moves down), so the grid
+   * is a spreadsheet of fixed rows. The first column shows the row number only.
+   */
+  constrained?: boolean;
 }
 
 /** Spreadsheet clipboard text → rows of cells (tabs, CRLF/LF; a trailing line break ignored). */
@@ -204,7 +211,10 @@ export function LineGrid({
   invalidCells = {},
   stacked = false,
   shortcuts,
+  constrained = false,
 }: LineGridProps) {
+  // Constrained: rows can't be added, removed or moved (cells stay editable unless readOnly).
+  const fixedRows = readOnly || constrained;
   const baseId = useId();
   const table = useRef<HTMLTableElement>(null);
   const [hidden, setHiddenState] = useState<string[]>(defaultHiddenColumns);
@@ -310,7 +320,7 @@ export function LineGrid({
     };
     if (event.altKey && event.shiftKey && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
       event.preventDefault();
-      if (!readOnly) move(index, index + (event.key === "ArrowUp" ? -1 : 1), columnId);
+      if (!fixedRows) move(index, index + (event.key === "ArrowUp" ? -1 : 1), columnId);
       return;
     }
     const command = event.ctrlKey || event.metaKey;
@@ -321,7 +331,7 @@ export function LineGrid({
       if (line) shortcut(line, index);
       return;
     }
-    if (command && !event.altKey && !event.shiftKey && !readOnly) {
+    if (command && !event.altKey && !event.shiftKey && !fixedRows) {
       if (event.key === "d" || event.key === "D") {
         if (labels.duplicated) {
           event.preventDefault();
@@ -346,7 +356,7 @@ export function LineGrid({
     } else if (event.key === "Enter") {
       event.preventDefault();
       if (index === latest.current.length - 1) {
-        if (!readOnly) addLine(columnId);
+        if (!fixedRows) addLine(columnId);
       } else focusCell(index + 1);
     }
   };
@@ -477,42 +487,51 @@ export function LineGrid({
                     stacked && "max-[1025px]:col-span-full max-[1025px]:border-0",
                   )}
                 >
-                  <button
-                    type="button"
-                    draggable={!readOnly}
-                    disabled={readOnly}
-                    aria-label={labels.moveLine(index + 1)}
-                    onDragStart={(event) => {
-                      setDragging(index);
-                      event.dataTransfer.effectAllowed = "move";
-                      event.dataTransfer.setData("text/plain", line.id);
-                    }}
-                    onDragEnd={() => {
-                      setDragging(null);
-                      setDropAt(null);
-                    }}
-                    onKeyDown={(event) => {
-                      if (
-                        (event.altKey || event.shiftKey) &&
-                        (event.key === "ArrowUp" || event.key === "ArrowDown")
-                      ) {
-                        event.preventDefault();
-                        const to = index + (event.key === "ArrowUp" ? -1 : 1);
-                        move(index, to);
-                        requestAnimationFrame(() =>
-                          table.current
-                            ?.querySelector<HTMLElement>(
-                              `tr[data-line="${to + 1}"] button[draggable]`,
-                            )
-                            ?.focus(),
-                        );
-                      }
-                    }}
-                    className="inline-flex h-touch-target w-9 cursor-grab items-center justify-center gap-1 rounded-md text-xs text-fg-muted tabular-nums hover:bg-surface-muted active:cursor-grabbing"
-                  >
-                    <span aria-hidden="true">⋮⋮</span>
-                    <span aria-hidden="true">{index + 1}</span>
-                  </button>
+                  {constrained ? (
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-touch-target w-9 items-center justify-center text-xs text-fg-muted tabular-nums"
+                    >
+                      {index + 1}
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      draggable={!readOnly}
+                      disabled={readOnly}
+                      aria-label={labels.moveLine(index + 1)}
+                      onDragStart={(event) => {
+                        setDragging(index);
+                        event.dataTransfer.effectAllowed = "move";
+                        event.dataTransfer.setData("text/plain", line.id);
+                      }}
+                      onDragEnd={() => {
+                        setDragging(null);
+                        setDropAt(null);
+                      }}
+                      onKeyDown={(event) => {
+                        if (
+                          (event.altKey || event.shiftKey) &&
+                          (event.key === "ArrowUp" || event.key === "ArrowDown")
+                        ) {
+                          event.preventDefault();
+                          const to = index + (event.key === "ArrowUp" ? -1 : 1);
+                          move(index, to);
+                          requestAnimationFrame(() =>
+                            table.current
+                              ?.querySelector<HTMLElement>(
+                                `tr[data-line="${to + 1}"] button[draggable]`,
+                              )
+                              ?.focus(),
+                          );
+                        }
+                      }}
+                      className="inline-flex h-touch-target w-9 cursor-grab items-center justify-center gap-1 rounded-md text-xs text-fg-muted tabular-nums hover:bg-surface-muted active:cursor-grabbing"
+                    >
+                      <span aria-hidden="true">⋮⋮</span>
+                      <span aria-hidden="true">{index + 1}</span>
+                    </button>
+                  )}
                 </td>
                 {visible.map((column) => {
                   const id = cellId(line.id, column.id);
@@ -616,7 +635,7 @@ export function LineGrid({
                       "max-[1025px]:col-span-full max-[1025px]:flex max-[1025px]:justify-end max-[1025px]:border-0",
                   )}
                 >
-                  {readOnly ? null : (
+                  {fixedRows ? null : (
                     <IconButton
                       label={labels.removeLine(index + 1)}
                       icon={<CloseIcon />}
@@ -679,7 +698,7 @@ export function LineGrid({
         </table>
       </div>
       <div className="flex flex-wrap items-center gap-3 p-2">
-        {readOnly ? null : (
+        {fixedRows ? null : (
           <button
             type="button"
             onClick={() => addLine()}

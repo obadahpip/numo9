@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1328   Remaining: 1459   Progress: 47.65%
+TOTAL ATOMIC TASKS: 2787   Completed: 1329   Remaining: 1458   Progress: 47.69%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1709,7 +1709,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ K-04-T03 — Fill helpers service (copy actuals, % change, spread even/seasonal)
 ✅ K-04-T04 — Budget vs actual query with variance and favourable flag by account type
 ✅ K-04-T05 — API /api/v1/budgets/ + import/export XLSX
-❌ K-04-T06 — Budget grid UI (L-01 component, constrained)
+✅ K-04-T06 — Budget grid UI (L-01 component, constrained)
 ❌ K-04-T07 — BvA report in report engine with comparison and drill-down
 ❌ K-04-T08 — Feed for E-01 commitment report
 ❌ K-04-T09 — i18n + guide

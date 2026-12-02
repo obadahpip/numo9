@@ -65,6 +65,11 @@ const labels = defineMessages({
     defaultMessage: "Items",
     description: "Module name (H-01): the items catalog",
   },
+  budgets: {
+    id: "routes.budgets",
+    defaultMessage: "Budgets",
+    description: "Module name (K-04): budgets and the budget grid",
+  },
   projects: {
     id: "routes.projects",
     defaultMessage: "Projects",
@@ -421,6 +426,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
       "fixed-assets/register",
       "fixedassets/default.aspx",
     ],
+  },
+  {
+    // K-04-T06: budgets by account and project per month (Accounting product).
+    path: "accounting/budgets",
+    feature: "accounting.budgets.read",
+    label: labels.budgets,
+    aliases: ["budgets", "budget", "budget-manager", "budgets/list", "reports/budgetmanager"],
   },
   {
     path: "banking",
