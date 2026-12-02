@@ -165,6 +165,8 @@ nav:
       - "Data dictionary": reference/data-dictionary.md
       - "Assurance rules reference": reference/assurance-rules.md
       - "Capture field accuracy (generated)": reference/capture-accuracy.md
+  - Analytics:
+      - "Metric definitions": analytics/metrics.md
   - Design:
       - "Brand tokens": design/brand-tokens.md
       - "Phase 0 wireframes": design/wireframes.md
