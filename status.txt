@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1390   Remaining: 1397   Progress: 49.87%
+TOTAL ATOMIC TASKS: 2787   Completed: 1391   Remaining: 1396   Progress: 49.91%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1779,7 +1779,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-09-T06 — Ranking query service (by qty/revenue/margin, filters, previous-period compare, rank delta) using SQL window functions
 ✅ H-09-T07 — ABC classification service with configurable thresholds
 ✅ H-09-T08 — API /api/v1/inventory/analytics/rankings (+ export CSV/XLSX of underlying rows) feature key inventory.analytics
-❌ H-09-T09 — Best-sellers screen (segmented metric, period picker, bar chart + table, ABC chips, drill to lines)
+✅ H-09-T09 — Best-sellers screen (segmented metric, period picker, bar chart + table, ABC chips, drill to lines)
 ❌ H-09-T10 — Item detail "Analytics" tab (rank, trend sparkline)
 ❌ H-09-T11 — Dashboard widget "Top 5 SKUs by margin" for K-05 widget registry
 ❌ H-09-T12 — Performance test: 500 SKUs × 2 years × 100k lines → ranking < 1.5 s p95
