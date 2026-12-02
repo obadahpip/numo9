@@ -329,6 +329,7 @@ def post_claims(organisation: Any, tax_year: int, *, user: Any = None) -> CCACla
         claims.ni_before_cca = effect.ni_before_cca
         claims.ni_after_cca = effect.ni_after_cca
         claims.save()
+        take_version(claims, None, person)
         carried = record_carry_forward(claims, effect.carry_forward)
         mark_changed(claims, "posted")
         audit.record(
@@ -366,6 +367,110 @@ def record_carry_forward(claims: CCAClaimSet, amount: Decimal) -> Decimal:
     row.applied = min(Decimal(row.applied), amount)
     row.save()
     return amount
+
+
+# ---- saving claims with optimistic locking (I-03-T18) --------------------------------------------
+
+
+class ClaimsInvalid(ValidationError):
+    """Claims the rules refuse: ``error_dict`` maps each class number to its errors."""
+
+
+def take_version(claims: CCAClaimSet, expected: int | None, person: Any) -> int:
+    """Move the claim set to its next version if it is still at ``expected`` (``None`` = any):
+    one conditional UPDATE, so of two saves made from the same version exactly one wins and the
+    other is refused (``tax.cca.conflict``) — no lost update."""
+    from django.db.models import F
+
+    rows = CCAClaimSet._base_manager.filter(pk=claims.pk)
+    if expected is not None:
+        rows = rows.filter(version=expected)
+    if not rows.update(version=F("version") + 1, changed_by=person):
+        current = CCAClaimSet._base_manager.filter(pk=claims.pk).select_related("changed_by").get()
+        who = current.changed_by
+        raise refuse(
+            _(
+                "Someone else saved this CCA claim since you opened it (now version "
+                "%(version)s, by %(who)s): nothing was saved. Reload to see their changes."
+            ),
+            "tax.cca.conflict",
+            version=current.version,
+            who=(who.name or who.email) if who is not None else _("Numo9"),
+        )
+    version = int(
+        CCAClaimSet._base_manager.filter(pk=claims.pk).values_list("version", flat=True).get()
+    )
+    claims.version, claims.changed_by = version, person
+    return version
+
+
+def save_claims(
+    organisation: Any,
+    tax_year: int,
+    claims: dict[str, Decimal],
+    *,
+    version: int | None,
+    claim_max_even_if_loss: bool | None = None,
+    user: Any = None,
+) -> CCAClaimSet:
+    """Save the claims typed on the schedule (``{class_no: amount}``) and the loss toggle, made
+    from ``version`` of the claim set (I-03-T18): refused when the set is posted
+    (``tax.cca.posted``) or moved on (``tax.cca.conflict``); every class's claim within 0 … its
+    maximum CCA (``ClaimsInvalid``, nothing saved). Marks G-08 out of date.
+
+    The "claim maximum even if it creates or increases a loss" rule (all claims = max) and the
+    property tests of the claim bounds are I-03-T11; here the flag is stored as given."""
+    from django.db import transaction
+
+    from numo9.ledger.renumber import acting_as
+
+    from .cca_models import CCAPool
+
+    person = person_of(user)
+    with org_context(organisation), transaction.atomic(), acting_as(person):
+        found = ensure_claim_set(organisation, tax_year, user=person)
+        current: CCAClaimSet = CCAClaimSet.objects.select_for_update().get(pk=found.pk)
+        if not current.editable:
+            raise refuse(
+                _(
+                    "The CCA claim for the tax year %(year)s is posted: reopen it before changing "
+                    "the claims."
+                ),
+                "tax.cca.posted",
+                year=tax_year,
+            )
+        take_version(current, version, person)
+        pools = {pool.class_no: pool for pool in year_pools(organisation, tax_year)}
+        errors: dict[str, list[ValidationError]] = {}
+        changed: list[CCAPool] = []
+        for class_no, amount in claims.items():
+            pool = pools.get(str(class_no))
+            if pool is None:
+                errors[str(class_no)] = [
+                    ValidationError(
+                        _("There is no Class %(class_no)s pool in the tax year %(year)s.")
+                        % {"class_no": class_no, "year": tax_year},
+                        code="tax.cca.unknown_class",
+                    )
+                ]
+                continue
+            pool.claim = Decimal(amount).quantize(Decimal("0.01"))
+            try:
+                pool.clean()
+            except ValidationError as error:
+                problems: list[ValidationError] = getattr(error, "error_dict", {}).get("claim", [])
+                errors[pool.class_no] = problems or [error]
+                continue
+            changed.append(pool)
+        if errors:
+            raise ClaimsInvalid(errors)
+        for pool in changed:
+            pool.save()
+        if claim_max_even_if_loss is not None:
+            current.claim_max_even_if_loss = claim_max_even_if_loss
+            current.save(update_fields=["claim_max_even_if_loss", "updated_at"])
+        mark_changed(current, "claims_saved")
+        return current
 
 
 # ---- reopen (I-03-T17) ---------------------------------------------------------------------------
@@ -448,6 +553,7 @@ def reopen_claims(
         claims.reopened_by = person
         claims.reopen_reason = reason[:500]
         claims.save()
+        take_version(claims, None, person)
         mark_changed(claims, "reopened")
         audit.record(
             "assets.cca_claim.reopened",
@@ -474,10 +580,12 @@ __all__ = [
     "CALLER",
     "CONFLICT_CODES",
     "CCARefused",
+    "ClaimsInvalid",
     "cca_accounts",
     "ensure_claim_set",
     "lock_refusal",
     "post_claims",
     "record_carry_forward",
     "reopen_claims",
+    "save_claims",
 ]

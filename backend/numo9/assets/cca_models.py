@@ -204,10 +204,13 @@ class CCAClaimSet(AuditedModel, OrgOwnedModel):
       ``ni_before_cca`` and ``ni_after_cca`` as posted;
     - reopen (I-03-T17): ``reversal_journal``, ``reopened_at`` / ``reopened_by`` and the required
       ``reopen_reason`` (a reopened set has both — database rule);
-    - ``feed_version`` / ``changed_at`` — the stale hook G-08 reads (``numo9.assets.cca_feed``).
+    - ``feed_version`` / ``changed_at`` — the stale hook G-08 reads (``numo9.assets.cca_feed``);
+    - ``version`` / ``changed_by`` — optimistic locking (I-03-T18, ``cca_posting.save_claims``).
     """
 
-    audit_exclude: ClassVar[frozenset[str]] = frozenset({"feed_version", "changed_at"})
+    audit_exclude: ClassVar[frozenset[str]] = frozenset(
+        {"feed_version", "changed_at", "version", "changed_by"}
+    )
 
     tax_year = models.PositiveSmallIntegerField(_("tax year"))
     year_start = models.DateField(_("first day of the tax year"))
@@ -265,6 +268,17 @@ class CCAClaimSet(AuditedModel, OrgOwnedModel):
     # out of date while it is lower (``numo9.assets.cca_feed``).
     feed_version = models.PositiveIntegerField(_("data version"), default=0, db_default=0)
     changed_at = models.DateTimeField(_("changed at"), null=True, blank=True)
+    # Optimistic locking (I-03-T18): bumped by every saved change of the claims, posting and
+    # reopening; a save names the version it was made from and is refused when it moved on.
+    version = models.PositiveIntegerField(_("version"), default=1, db_default=1)
+    changed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("last changed by"),
+    )
 
     class Meta:
         ordering = ("-tax_year",)

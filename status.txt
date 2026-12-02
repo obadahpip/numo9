@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1353   Remaining: 1434   Progress: 48.55%
+TOTAL ATOMIC TASKS: 2787   Completed: 1354   Remaining: 1433   Progress: 48.58%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1738,7 +1738,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-03-T14 — Posting service: tax-adjustment JE (book tax) booking CCA and reversing book depreciation in tax book; one transaction; refuses if Tax lock
 ✅ I-03-T15 — LossCarryForward model + entry from claim set (year, amount created, applied, remaining)
 ✅ I-03-T17 — Reopen with reason (reverses tax-adjustment JE, marks G-08 stale)
-❌ I-03-T18 — Optimistic locking on claim set (version field)
+✅ I-03-T18 — Optimistic locking on claim set (version field)
 ❌ I-03-T19 — API /api/v1/tax/cca/{tax_year}/ get/update claims/post/reopen; feature key tax.cca
 ❌ I-03-T20 — CCA schedule screen (grid with editable Claim, per-row quick buttons, totals)
 ❌ I-03-T21 — Impact panel + loss toggle with consequence sentence
