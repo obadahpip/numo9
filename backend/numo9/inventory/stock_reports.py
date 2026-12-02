@@ -463,3 +463,170 @@ class StockMovementDetailReport(ReportDefinition):
                 values=[_sum(rows, 0), None, _sum(rows, 2)],
             )
         ]
+
+
+# ---- stock aging (H-07-T08) ----------------------------------------------------------------
+
+#: Upper bound (days, inclusive) of each bucket; the last is open-ended.
+BUCKETS: tuple[int | None, ...] = (30, 90, 180, 365, None)
+BUCKET_KEYS = ("d0_30", "d31_90", "d91_180", "d181_365", "d365_plus")
+MEASURES = ("value", "quantity")
+
+
+def bucket_of(age: int) -> int:
+    """0–30 → 0, 31–90 → 1, 91–180 → 2, 181–365 → 3, over 365 → 4 (a future date counts as 0)."""
+    for index, limit in enumerate(BUCKETS):
+        if limit is None or age <= limit:
+            return index
+    return len(BUCKETS) - 1
+
+
+def allocate(
+    on_hand: Decimal, arrivals: Sequence[tuple[dt.date, Decimal]]
+) -> list[tuple[dt.date, Decimal]]:
+    """The quantity on hand dated by the arrivals it came from, **newest first** (what is still
+    on hand is what arrived last — the physical FIFO assumption); anything not covered by an
+    arrival takes the oldest arrival's date."""
+    left = on_hand
+    found: list[tuple[dt.date, Decimal]] = []
+    for day, qty in sorted(arrivals, key=lambda a: a[0], reverse=True):
+        if left <= 0:
+            break
+        take = min(qty, left)
+        found.append((day, take))
+        left -= take
+    if left > 0 and arrivals:
+        found.append((min(a[0] for a in arrivals), left))
+    return found
+
+
+def split_value(value: Decimal, quantities: Sequence[Decimal]) -> list[Decimal]:
+    """``value`` shared in proportion to ``quantities``, to the cent; the remainder goes to the
+    largest share, so the parts always add up to ``value``."""
+    total = sum(quantities, QTY_ZERO)
+    if not total:
+        return [ZERO for _q in quantities]
+    parts = [(value * q / total).quantize(Decimal("0.01")) for q in quantities]
+    remainder = value - sum(parts, ZERO)
+    if remainder and parts:
+        biggest = max(range(len(parts)), key=lambda i: quantities[i])
+        parts[biggest] += remainder
+    return parts
+
+
+@register
+class StockAgingReport(ReportDefinition):
+    """Stock on hand as at ``as_of`` by age: 0–30, 31–90, 91–180, 181–365 and over 365 days since
+    it arrived. Under **FIFO** (organisation-wide pools, today) the open **cost layers** give the
+    dates and values (``CostLayer``: receipt date, value remaining). Otherwise — moving average,
+    a past date, location costing filtered by location — the quantity on hand at each item ×
+    location is dated by its **arrivals** (receipts, positive adjustments, transfers in, assembly
+    receipts), newest first, and the value on hand there (= the valuation) is shared across the
+    buckets in proportion. ``measure`` = value (default) or quantity; the total column is the
+    valuation's value (or quantity), so the report ties to the valuation report."""
+
+    id = "stock_aging"
+    slug = "stock-aging"
+    name = gettext_lazy("Stock aging")
+    description = gettext_lazy(
+        "Stock on hand by age since it arrived: 0–30, 31–90, 91–180, 181–365 and over 365 days."
+    )
+    category = CATEGORY
+    feature = FEATURE
+    permission = PERMISSION
+    keywords = (gettext_lazy("slow-moving stock"), gettext_lazy("inventory age"))
+    params = (
+        ParamSpec("as_of", "date"),
+        ParamSpec("group_by", "choice", "item", GROUPS),
+        ParamSpec("location", "text"),
+        ParamSpec("measure", "choice", "value", MEASURES),
+    )
+
+    def columns(self, params: dict[str, Any]) -> list[Column]:
+        labels = (_("0–30 days"), _("31–90 days"), _("91–180 days"), _("181–365 days"))
+        return [
+            *(Column(k, str(label)) for k, label in zip(BUCKET_KEYS, labels, strict=False)),
+            Column(BUCKET_KEYS[4], _("Over 365 days")),
+            Column("total", _("Total")),
+        ]
+
+    def query(self, organisation: Any, params: dict[str, Any]) -> dict[str, Any]:
+        from numo9.orgsettings.locks import local_date
+
+        from .costing_settings import regime_on
+        from .models import CostLayer, MovementType
+
+        today = local_date(organisation, timezone.now())
+        as_of = params.get("as_of") or today
+        params["as_of"] = as_of
+        location = location_filter(organisation, params.get("location"))
+        regime = regime_on(organisation, as_of)
+        # (item id, location id) → list of (date, qty, value) pieces on hand.
+        pieces: dict[tuple[int, int | None], list[tuple[dt.date, Decimal, Decimal]]] = {}
+        # Organisation-wide FIFO pools can't be split by location: a location filter then dates
+        # the location's on hand by its arrivals instead.
+        use_layers = regime.is_fifo and as_of >= today and (location is None or regime.per_location)
+        if use_layers:
+            layers = CostLayer._base_manager.filter(
+                organisation_id=organisation.pk, qty_remaining__gt=0
+            )
+            if location is not None:
+                layers = layers.filter(location_id=location.pk)
+            for layer in layers.order_by("item_id", "location_id", "date", "sequence"):
+                pieces.setdefault((int(layer.item_id), layer.location_id), []).append(
+                    (layer.date, Decimal(layer.qty_remaining), Decimal(layer.value_remaining))
+                )
+        if not use_layers:
+            rows = _movements(organisation, location).filter(date__lte=as_of)
+            held = {
+                (int(r["item_id"]), int(r["location_id"])): (
+                    Decimal(r["qty"] or 0),
+                    Decimal(r["value"] or 0),
+                )
+                for r in rows.values("item_id", "location_id")
+                .annotate(qty=Sum("base_qty"), value=Sum("total_cost"))
+                .order_by()
+            }
+            arrivals: dict[tuple[int, int], list[tuple[dt.date, Decimal]]] = {}
+            for item_id, location_id, day, qty in (
+                rows.filter(base_qty__gt=0)
+                .exclude(type=MovementType.REVALUATION)
+                .values_list("item_id", "location_id", "date", "base_qty")
+            ):
+                arrivals.setdefault((int(item_id), int(location_id)), []).append(
+                    (day, Decimal(qty))
+                )
+            for pair, (qty, value) in held.items():
+                if qty <= 0:
+                    continue
+                dated = allocate(qty, arrivals.get(pair, [(as_of, qty)]))
+                values = split_value(value, [q for _d, q in dated])
+                pieces[pair] = [(d, q, v) for (d, q), v in zip(dated, values, strict=True)]
+        items, locations = _maps(
+            organisation,
+            {k[0] for k in pieces},
+            {k[1] for k in pieces if k[1] is not None},
+        )
+        groups: dict[str, list[Any]] = {}
+        quantity = params["measure"] == "quantity"
+        for (item_id, location_id), parts in pieces.items():
+            item = items[item_id]
+            where = locations.get(location_id) if location_id is not None else None
+            if where is None and params["group_by"] == "location":
+                group, label = "location:all", _("All locations (organisation-wide costing)")
+            else:
+                group, label = group_key(params["group_by"], item, where)
+            found = groups.setdefault(group, [label, [ZERO] * 5])
+            for day, qty, value in parts:
+                found[1][bucket_of((as_of - day).days)] += qty if quantity else value
+        return groups
+
+    def rows(self, data: dict[str, Any], params: dict[str, Any]) -> list[ReportRow]:
+        return [
+            ReportRow(key=key, label=label, values=[*buckets, sum(buckets, ZERO)])
+            for key, (label, buckets) in sorted(data.items(), key=lambda kv: kv[1][0])
+        ]
+
+    def totals(self, rows: Sequence[ReportRow], params: dict[str, Any]) -> list[ReportRow]:
+        sums: list[Decimal | None] = [_sum(rows, i) for i in range(6)]
+        return [ReportRow(key="total", label=_("Total"), kind="total", values=sums)]

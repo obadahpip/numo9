@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1300   Remaining: 1487   Progress: 46.65%
+TOTAL ATOMIC TASKS: 2787   Completed: 1301   Remaining: 1486   Progress: 46.68%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1675,7 +1675,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-07-T05 — "Create draft POs" service (one PO per supplier, lines from suggestions, supplier price/last cost) via E-01
 ✅ H-07-T06 — Valuation report definition in K-01 (as-at, grouping, method column, totals tie to GL with tie-out footer)
 ✅ H-07-T07 — Movement summary/detail report definitions
-❌ H-07-T08 — Stock aging report (buckets 0–30/31–90/91–180/181–365/>365 by layer or average receipt date)
+✅ H-07-T08 — Stock aging report (buckets 0–30/31–90/91–180/181–365/>365 by layer or average receipt date)
 ❌ H-07-T09 — StockTake model (location, status draft/counting/submitted/approved, snapshot) + lines (item, batch/serial, counted qty, system qty, variance)
 ❌ H-07-T10 — Stock-take service: start (snapshot), count, submit, approve → adjustment with reason "count"; SoD check
 ❌ H-07-T11 — APIs: reorder rules, alerts, suggestions, create POs, stock-takes, report endpoints

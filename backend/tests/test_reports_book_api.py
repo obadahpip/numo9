@@ -42,6 +42,7 @@ NO_BOOK = {
     "inventory_valuation",
     "stock_movement_summary",
     "stock_movement_detail",
+    "stock_aging",
 }
 
 
