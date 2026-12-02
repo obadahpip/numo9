@@ -38,6 +38,8 @@ NO_BOOK = {
     "timesheet",  # J-02-T12: time entries, not ledger lines
     "unbilled-wip",  # J-03-T09: billable entries not invoiced, not ledger lines
     "fixed_asset_continuity",  # I-02-T13: the register rolled forward (accounting book only)
+    # H-07: stock reports read the stock movements; inventory isn't book-specific.
+    "inventory_valuation",
 }
 
 

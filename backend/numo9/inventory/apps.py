@@ -89,6 +89,7 @@ class InventoryConfig(AppConfig):
         # Moving average / FIFO replace H-04's fixed-cost stub (H-05-T08).
         set_costing_service(LedgerCostingService())
 
+        from . import stock_reports  # noqa: F401 — registers the stock reports (H-07-T06 … T08)
         from .reorder import on_level_change
         from .stock import add_level_observer
 
