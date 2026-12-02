@@ -16,6 +16,21 @@ optional **scrap %** (0 ≤ scrap < 100) — the build consumes ``qty × (1 + sc
 A component appears once per version (unique). Single level: a component may itself be an
 assembly built separately, but no chain of bills may lead back to the assembly
 (``numo9.inventory.assemblies.check_cycles``, H-08-T03).
+
+``AssemblyBuild`` (H-08-T05) — a stock document (number ``BLD-0001`` given when posted, date,
+status draft / posted / reversed like adjustments and transfers): build ``quantity`` units of the
+assembled item at a location from the bill version in force (``bom``), with an optional labour /
+overhead amount (``labour_amount``, for the whole build) credited to ``absorption_account`` and,
+for a batch- or serial-tracked assembly, the batches / serial numbers of the units made
+(``tracking``). Posting (``numo9.inventory.assembly_builds.post_build``) fills the costs: the
+components' total, the total (components + labour) and the unit cost of the finished goods, and
+links the journals (``journal_entry``: finished-goods inventory against component inventory when
+their accounts differ; ``labour_entry``: the labour / overhead absorption).
+
+``AssemblyBuildLine`` — one component of a build, copied from the bill when the draft is made
+(quantity per unit and scrap % as they were: the bill may change later), the **needed quantity**
+(``numo9.inventory.assembly_rollup.needed``: rounded up), the batches / serial numbers to issue
+and, once posted, the unit and total cost the issue took.
 """
 
 from __future__ import annotations
@@ -29,7 +44,7 @@ from django.utils.translation import gettext_lazy as _
 from numo9.audit.mixins import AuditedModel
 from numo9.tenancy.models import OrgOwnedModel
 
-from .models import COST_DIGITS, COST_PLACES, QTY_DIGITS, QTY_PLACES
+from .models import COST_DIGITS, COST_PLACES, QTY_DIGITS, QTY_PLACES, Location, StockDocument
 
 #: Scrap percentages: 0 ≤ scrap < 100, two decimals.
 SCRAP_DIGITS = 5
@@ -181,3 +196,160 @@ class BomLine(OrgOwnedModel):
     def gross_qty(self) -> Decimal:
         """Quantity consumed per assembled unit, scrap included: qty × (1 + scrap %)."""
         return Decimal(self.qty) * (1 + Decimal(self.scrap_pct) / 100)
+
+
+class AssemblyBuild(StockDocument):
+    """A build of assembled items (module docstring)."""
+
+    bom = models.ForeignKey(
+        BillOfMaterials,
+        on_delete=models.PROTECT,
+        related_name="builds",
+        verbose_name=_("bill of materials"),
+    )
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="+", verbose_name=_("assembled item")
+    )
+    location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="+", verbose_name=_("location")
+    )
+    quantity = models.DecimalField(
+        _("quantity (base unit)"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    labour_amount = models.DecimalField(
+        _("labour / overhead"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    absorption_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("labour / overhead absorption account"),
+    )
+    #: The batches / serial numbers of the units made (batch- or serial-tracked assembly).
+    tracking = models.JSONField(
+        _("batches and serial numbers"),
+        default=dict,
+        blank=True,
+        db_default=models.Value({}, models.JSONField()),
+    )
+    components_cost = models.DecimalField(
+        _("components cost"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    total_cost = models.DecimalField(
+        _("total cost"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    unit_cost = models.DecimalField(
+        _("unit cost"),
+        max_digits=COST_DIGITS,
+        decimal_places=COST_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    journal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+    labour_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("labour / overhead journal"),
+    )
+
+    class Meta:
+        ordering = ("-date", "-id")
+        verbose_name = _("assembly build")
+        verbose_name_plural = _("assembly builds")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            *StockDocument.document_constraints("inventory_build"),
+            models.CheckConstraint(
+                condition=models.Q(quantity__gt=0), name="inventory_build_quantity_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(labour_amount__gte=0),
+                name="inventory_build_labour_not_negative",
+            ),
+        ]
+
+
+class AssemblyBuildLine(OrgOwnedModel):
+    """A component of a build (module docstring)."""
+
+    build = models.ForeignKey(
+        AssemblyBuild, on_delete=models.CASCADE, related_name="lines", verbose_name=_("build")
+    )
+    position = models.PositiveIntegerField(_("position"), default=0)
+    component = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="+", verbose_name=_("component")
+    )
+    qty_per_unit = models.DecimalField(
+        _("quantity per unit (component base unit)"),
+        max_digits=QTY_DIGITS,
+        decimal_places=QTY_PLACES,
+    )
+    scrap_pct = models.DecimalField(
+        _("scrap %"),
+        max_digits=SCRAP_DIGITS,
+        decimal_places=SCRAP_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    needed_qty = models.DecimalField(
+        _("needed quantity"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    tracking = models.JSONField(
+        _("batches and serial numbers"),
+        default=dict,
+        blank=True,
+        db_default=models.Value({}, models.JSONField()),
+    )
+    unit_cost = models.DecimalField(
+        _("unit cost"),
+        max_digits=COST_DIGITS,
+        decimal_places=COST_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+    total_cost = models.DecimalField(
+        _("total cost"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+
+    class Meta:
+        ordering = ("position", "id")
+        verbose_name = _("assembly build line")
+        verbose_name_plural = _("assembly build lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "build", "component", name="inventory_buildline_component_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(needed_qty__gt=0), name="inventory_buildline_needed_positive"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.component_id} × {self.needed_qty}"
