@@ -241,3 +241,52 @@ export const afm = defineMessages({
     description: "Note on a registered asset",
   },
 });
+
+/** The CCA class picker (I-01-T18). */
+export const ccm = defineMessages({
+  placeholder: {
+    id: "assets.ccaPicker.placeholder",
+    defaultMessage: "Search by number or description, e.g. 8 or furniture",
+    description: "Placeholder of the CCA class picker",
+  },
+  empty: {
+    id: "assets.ccaPicker.empty",
+    defaultMessage: "No class in force on that date matches.",
+    description: "The picker found nothing",
+  },
+  loading: {
+    id: "assets.ccaPicker.loading",
+    defaultMessage: "Loading the CCA classes…",
+    description: "The picker while the classes load",
+  },
+  option: {
+    id: "assets.ccaPicker.option",
+    defaultMessage: "Class {classNo} — {description}",
+    description: "A class in the list, e.g. Class 8 — furniture, fixtures, most equipment",
+  },
+  rateBadge: {
+    id: "assets.ccaPicker.rateBadge",
+    defaultMessage: "{rate} %",
+    description: "The class's rate badge, e.g. 20 %",
+  },
+  slBadge: {
+    id: "assets.ccaPicker.slBadge",
+    defaultMessage: "Over the term",
+    description: "Badge of a straight-line class (Class 13: over the lease term)",
+  },
+  costCap: {
+    id: "assets.ccaPicker.costCap",
+    defaultMessage: "{rateLabel} · cost limit {cap}",
+    description: "Second line of a class with a prescribed cost limit (Class 10.1)",
+  },
+  onDate: {
+    id: "assets.ccaPicker.onDate",
+    defaultMessage: "Classes in force on {date}.",
+    description: "Hint: the classes offered are the ones in force on the in-service date",
+  },
+  chosen: {
+    id: "assets.ccaPicker.chosen",
+    defaultMessage: "{label}",
+    description: "The chosen class's full label under the picker",
+  },
+});

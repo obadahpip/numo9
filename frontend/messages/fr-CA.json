@@ -108,6 +108,17 @@
     "yourLimit": "Your limit {amount}"
   },
   "assets": {
+    "ccaPicker": {
+      "chosen": "{label}",
+      "costCap": "{rateLabel} · cost limit {cap}",
+      "empty": "No class in force on that date matches.",
+      "loading": "Loading the CCA classes…",
+      "onDate": "Classes in force on {date}.",
+      "option": "Class {classNo} — {description}",
+      "placeholder": "Search by number or description, e.g. 8 or furniture",
+      "rateBadge": "{rate} %",
+      "slBadge": "Over the term"
+    },
     "form": {
       "accounts": "Cost {cost} · Accumulated {accumulated} · Expense {expense}",
       "aii": "Accelerated Investment Incentive",

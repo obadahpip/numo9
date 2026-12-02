@@ -80,7 +80,11 @@ it("takes the type's defaults and previews both books", async () => {
   renderWithIntl(<AssetForm org={ORG} />);
   await userEvent.selectOptions(await screen.findByLabelText("Asset type"), FURNITURE);
   expect(screen.getByLabelText(/^Useful life \(months\)/)).toHaveValue("120");
-  await waitFor(() => expect(screen.getByLabelText("CCA class")).toHaveValue("8"));
+  await waitFor(() =>
+    expect(screen.getByRole("combobox", { name: "CCA class" })).toHaveValue(
+      "Class 8 — furniture, fixtures, most equipment",
+    ),
+  );
   expect(screen.getByText("Cost 1620 · Accumulated 1621 · Expense 6500")).toBeInTheDocument();
   await userEvent.type(screen.getByLabelText(/^Cost/), "10000");
   await userEvent.type(screen.getByLabelText("In-service date"), "2026-07-01");
@@ -122,7 +126,10 @@ it("names what the preview still needs", async () => {
   serve();
   renderWithIntl(<AssetForm org={ORG} />);
   await userEvent.selectOptions(await screen.findByLabelText("Asset type"), FURNITURE);
-  await userEvent.selectOptions(screen.getByLabelText("CCA class"), "");
+  const picker = screen.getByRole("combobox", { name: "CCA class" });
+  await waitFor(() => expect(picker).not.toHaveValue(""));
+  picker.focus();
+  await userEvent.keyboard("{Escape}{Escape}");
   expect(await screen.findByText("Can't calculate yet: the CCA class.")).toBeInTheDocument();
 });
 

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1237   Remaining: 1550   Progress: 44.38%
+TOTAL ATOMIC TASKS: 2787   Completed: 1238   Remaining: 1549   Progress: 44.42%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1602,7 +1602,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-01-T15 — Audit-log hooks on asset create/edit/register with field diffs
 ✅ I-01-T16 — Register list screen (tabs, search, column chooser, saved views, reconciliation strip)
 ✅ I-01-T17 — Asset form with Accounting / Tax columns and live schedule preview (debounced)
-❌ I-01-T18 — CCA class picker component (search by number/description, rate badge, effective-date filter)
+✅ I-01-T18 — CCA class picker component (search by number/description, rate badge, effective-date filter)
 ❌ I-01-T19 — "Create asset" action on bill editor lines coded to fixed-asset accounts
 ❌ I-01-T20 — Asset import (CSV/XLSX, column mapping, dry-run, opening accumulated depreciation)
 ❌ I-01-T21 — i18n keys (en-CA, fr-CA placeholders) for all asset strings; Canadian terms (amortization/CCA)
