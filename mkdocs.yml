@@ -131,6 +131,7 @@ nav:
       - "Inventory costing: average, FIFO, landed cost": user-guide/inventory-costing.md
       - "Batches, serial numbers and expiry": user-guide/batches-and-serial-numbers.md
       - "Reorder points, suggestions and stock takes": user-guide/reorder-and-stock-takes.md
+      - "Assemblies and bills of materials": user-guide/assemblies-and-bills-of-materials.md
       - "Currencies and exchange rates": user-guide/currencies-and-exchange-rates.md
       - "Projects and project profitability": user-guide/projects.md
       - "Timesheets and time approval": user-guide/timesheets.md
