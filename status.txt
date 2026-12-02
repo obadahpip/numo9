@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1310   Remaining: 1477   Progress: 47.00%
+TOTAL ATOMIC TASKS: 2787   Completed: 1322   Remaining: 1465   Progress: 47.43%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1687,18 +1687,18 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-07-T17 — Acceptance tests, i18n keys, docs
 
 [I-04]
-❌ I-04-T01 — Analyse client templates; write template schema spec (columns, types, allowed values) in docs/
-❌ I-04-T02 — DepreciationTemplate + TemplateRow + TemplateVersion models (scope practice/org, tax_year, status Draft/Published)
-❌ I-04-T03 — Parser for XLSX/CSV (openpyxl/csv) into staging rows
-❌ I-04-T04 — Validator (known CCA class, rate range, method fields, duplicates) producing row-level report
-❌ I-04-T05 — Worked-example self-test: compute schedule for the template's example and compare to supplied figures
-❌ I-04-T06 — Publish service + resolution order (org version → practice version → seed) by tax year
-❌ I-04-T07 — "Apply to existing assets" bulk action with preview and audit per asset (A-08 job)
-❌ I-04-T08 — API /api/v1/assets/templates/ upload/validate/publish; permission assets.templates (Practice Admin / Org Admin)
-❌ I-04-T09 — Importer UI (Upload · Map · Review) reusing shared importer component
-❌ I-04-T10 — Template versions screen (list, compare two versions, which is active for which tax year)
-❌ I-04-T11 — Fixtures from client templates committed to compliance suite
-❌ I-04-T12 — i18n keys + guide
+✅ I-04-T01 — Analyse client templates; write template schema spec (columns, types, allowed values) in docs/
+✅ I-04-T02 — DepreciationTemplate + TemplateRow + TemplateVersion models (scope practice/org, tax_year, status Draft/Published)
+✅ I-04-T03 — Parser for XLSX/CSV (openpyxl/csv) into staging rows
+✅ I-04-T04 — Validator (known CCA class, rate range, method fields, duplicates) producing row-level report
+✅ I-04-T05 — Worked-example self-test: compute schedule for the template's example and compare to supplied figures
+✅ I-04-T06 — Publish service + resolution order (org version → practice version → seed) by tax year
+✅ I-04-T07 — "Apply to existing assets" bulk action with preview and audit per asset (A-08 job)
+✅ I-04-T08 — API /api/v1/assets/templates/ upload/validate/publish; permission assets.templates (Practice Admin / Org Admin)
+✅ I-04-T09 — Importer UI (Upload · Map · Review) reusing shared importer component
+✅ I-04-T10 — Template versions screen (list, compare two versions, which is active for which tax year)
+✅ I-04-T11 — Fixtures from client templates committed to compliance suite
+✅ I-04-T12 — i18n keys + guide
 
 [I-02]
 ❌ I-02-T14 — Client SL/DB template fixtures in tests/fixtures/compliance/depreciation/

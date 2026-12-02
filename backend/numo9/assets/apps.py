@@ -50,6 +50,11 @@ class AssetsConfig(AppConfig):
         register_entity(ASSET_IMPORT)
         register_runner(ASSET_IMPORT.key, import_assets)
 
+        from .template_parser import register as register_template_entities
+
+        # Client depreciation template files (I-04-T03): header suggestions and mapping checks.
+        register_template_entities()
+
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         from . import continuity_report  # noqa: F401 — registers the K-01 report (I-02-T13)

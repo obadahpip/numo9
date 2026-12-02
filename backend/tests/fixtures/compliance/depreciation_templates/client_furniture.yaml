@@ -1,0 +1,33 @@
+# I-04-T11 — client depreciation template fixture (compliance suite).
+#
+# ASSUMPTION (confirmed: false): the client's own template files (Agreement 9.1(b)) are not in the
+# repository. These files are the representative "client furniture" template of
+# docs/specs/depreciation-templates.md §5. When the client's files arrive, add them next to these
+# (classes + worked example) with an entry below; the expectations are the client's own figures.
+#
+# For each template: the files, the tax year it is published for, the defaults a NEW asset of each
+# category must start with once it is published, and the worked example the system must
+# reproduce — through the import self-test AND through posted-style depreciation runs (I-02) on a
+# new asset built from the template's defaults (year-end previews chained year after year).
+templates:
+- name: client_furniture
+  confirmed: false
+  classes: client_furniture_classes.csv
+  example: client_furniture_example.csv
+  tax_year: 2026
+  rows: 6
+  defaults:
+    furniture: {book_method: db, book_rate: '20.00', useful_life_months: null, cca_class: '8', half_year_rule: true}
+    computer: {book_method: db, book_rate: '55.00', useful_life_months: null, cca_class: '50', half_year_rule: true}
+    vehicles: {book_method: db, book_rate: '30.00', useful_life_months: null, cca_class: '10', half_year_rule: true}
+    machinery: {book_method: db, book_rate: '20.00', useful_life_months: null, cca_class: '8', half_year_rule: true}
+    leasehold: {book_method: sl, book_rate: null, useful_life_months: 60, cca_class: '13', half_year_rule: false}
+    building: {book_method: db, book_rate: '4.00', useful_life_months: null, cca_class: '1', half_year_rule: true}
+  worked_example:
+    category: furniture
+    cost: '10000.00'
+    in_service_date: '2026-07-01'
+    years:
+    - {year: 2026, charge: '1000.00', closing_nbv: '9000.00'}
+    - {year: 2027, charge: '1800.00', closing_nbv: '7200.00'}
+    - {year: 2028, charge: '1440.00', closing_nbv: '5760.00'}

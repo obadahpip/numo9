@@ -83,6 +83,14 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # CCA classes (I-01-T02): Schedule II of the Income Tax Regulations, effective-dated, the
         # same for everyone; an organisation's asset types and assets are OrgOwned.
         "assets.CCAClass",
+        # Client depreciation templates (I-04-T02): a method set (categories, rates, CCA class
+        # numbers) of one organisation or one practice — a practice's belongs to no organisation,
+        # so they can't be OrgOwned; no business records. Read and written only through
+        # numo9.assets.templates, limited to the request's organisation and the practices serving
+        # it (tests/test_assets_template_api.py).
+        "assets.DepreciationTemplate",
+        "assets.TemplateVersion",
+        "assets.TemplateRow",
         # Return form editions (G-04-T01): the CRA GST34 and Revenu Québec FPZ-500 line
         # definitions, effective-dated, the same for everyone; returns themselves are OrgOwned.
         "tax.ReturnForm",

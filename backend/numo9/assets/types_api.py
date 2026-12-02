@@ -1,8 +1,9 @@
 """Asset types and CCA classes API (I-01-T14), under ``/api/v1/o/<org>/``.
 
 - ``GET asset-types`` — the organisation's asset types with their three accounts, book and CCA
-  defaults and how many live assets use each; ``POST asset-types`` — add one (account-type
-  rules of I-01-T04 as named field errors).
+  defaults, how many live assets use each and ``starting`` — the published depreciation
+  template's row a new asset of the type starts from today (I-04-T06), or null;
+  ``POST asset-types`` — add one (account-type rules of I-01-T04 as named field errors).
 - ``GET`` / ``PATCH`` / ``DELETE asset-types/<id>`` — a type with assets can't be deleted
   (409 ``assets.asset_type.in_use``).
 - ``GET cca-classes`` — the Schedule II classes (platform data): by default the versions in
@@ -61,6 +62,33 @@ def type_json(kind: AssetType, in_use: int | None = None) -> dict[str, Any]:
         "default_cca_class_no": kind.default_cca_class_no,
         "template_key": kind.template_key,
         "assets": in_use,
+    }
+
+
+def starting_json(kind: AssetType, on: dt.date) -> dict[str, Any] | None:
+    """The published depreciation template's row a new asset of the type starts from today
+    (I-04-T06; organisation, then practice) — the new-asset form prefills it — or None when the
+    type's own defaults apply."""
+    from .templates import resolve
+
+    found = resolve(current_org(), kind, on)
+    if found is None:
+        return None
+    row = found.row
+    return {
+        "book_method": row.book_method,
+        "book_rate": f"{row.rate:.2f}" if row.rate is not None else None,
+        "useful_life_months": row.life_months,
+        "convention": row.convention,
+        "residual_pct": f"{row.residual_pct:.2f}",
+        "cca_class_no": row.cca_class_no,
+        "half_year_rule": row.half_year_rule,
+        "template": {
+            "id": str(found.version.public_id),
+            "level": found.level,
+            "tax_year": found.version.tax_year,
+            "number": found.version.number,
+        },
     }
 
 
@@ -125,7 +153,15 @@ class AssetTypeListView(APIView):
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any) -> Response:
-        return Response({"results": [type_json(kind) for kind in _types().order_by("name")]})
+        on = timezone.localdate()
+        return Response(
+            {
+                "results": [
+                    {**type_json(kind), "starting": starting_json(kind, on)}
+                    for kind in _types().order_by("name")
+                ]
+            }
+        )
 
     @requires_permission(ASSETS_MANAGE.key)
     @requires_feature(WRITE)

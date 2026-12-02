@@ -243,12 +243,17 @@ export function AssetForm({
     setValues((current) => {
       const next = { ...current, asset_type: typeId };
       if (chosen && (!asset || asset.status === "draft")) {
-        next.book_method = chosen.default_book_method;
-        next.useful_life_months = chosen.default_useful_life_months
-          ? String(chosen.default_useful_life_months)
-          : "";
-        next.book_rate = chosen.default_book_rate ?? "";
-        next.cca_class_no = chosen.default_cca_class_no;
+        // The published depreciation template for the type wins over its defaults (I-04-T06).
+        const start = chosen.starting;
+        const life = start ? start.useful_life_months : chosen.default_useful_life_months;
+        next.book_method = start ? start.book_method : chosen.default_book_method;
+        next.useful_life_months = life ? String(life) : "";
+        next.book_rate = (start ? start.book_rate : chosen.default_book_rate) ?? "";
+        next.cca_class_no = start ? start.cca_class_no : chosen.default_cca_class_no;
+        if (start) {
+          next.convention = start.convention;
+          if (start.half_year_rule !== null) next.half_year_rule = start.half_year_rule;
+        }
       }
       return next;
     });

@@ -145,6 +145,11 @@ const labels = defineMessages({
     defaultMessage: "Depreciation runs",
     description: "Module name (Fixed assets, I-02): run, post and roll back depreciation",
   },
+  depreciationTemplates: {
+    id: "routes.depreciationTemplates",
+    defaultMessage: "Depreciation templates",
+    description: "Module name (Fixed assets, I-04): the client's depreciation template versions",
+  },
   assetContinuity: {
     id: "routes.assetContinuity",
     defaultMessage: "Fixed asset continuity",
@@ -591,6 +596,18 @@ export const ORG_MODULES: readonly OrgModule[] = [
       "assets/depreciation",
       "assets/depreciation-runs",
       "fixed-assets/depreciation-runs",
+    ],
+  },
+  {
+    // I-04-T10: the client's depreciation templates (versions, compare, apply) and the importer.
+    path: "accounting/fixed-assets/templates",
+    feature: "accounting.fixed_assets.read",
+    label: labels.depreciationTemplates,
+    aliases: [
+      "depreciation-templates",
+      "asset-templates",
+      "fixed-assets/templates",
+      "assets/templates",
     ],
   },
   {

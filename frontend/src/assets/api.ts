@@ -212,6 +212,20 @@ export interface AssetType {
   default_cca_class_no: string;
   template_key: string;
   assets: number;
+  /** The published depreciation template's row a new asset of the type starts from today
+   * (I-04-T06), or null when the type's own defaults apply (list endpoint only). */
+  starting?: StartingDefaults | null;
+}
+
+export interface StartingDefaults {
+  book_method: BookMethod;
+  book_rate: string | null;
+  useful_life_months: number | null;
+  convention: Convention;
+  residual_pct: string;
+  cca_class_no: string;
+  half_year_rule: boolean | null;
+  template: { id: string; level: "organisation" | "practice"; tax_year: number; number: number };
 }
 
 export interface BillLink {

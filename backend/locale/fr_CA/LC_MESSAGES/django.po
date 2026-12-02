@@ -10,6 +10,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 02:57-0500\n"
 "POT-Creation-Date: 2026-12-02 03:31-0500\n"
+"POT-Creation-Date: 2026-12-02 03:11-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -473,10 +474,8 @@ msgstr ""
 msgid "method"
 msgstr "méthode"
 
-#, fuzzy
-#| msgid "applied rule"
 msgid "half-year rule"
-msgstr "règle appliquée"
+msgstr "règle de la demi-année"
 
 msgid "AII eligible"
 msgstr ""
@@ -501,10 +500,8 @@ msgstr "en vigueur jusqu’au"
 msgid "order"
 msgstr ""
 
-#, fuzzy
-#| msgid "Reclass"
 msgid "CCA class"
-msgstr "Reclassement"
+msgstr "catégorie de DPA"
 
 msgid "CCA classes"
 msgstr ""
@@ -523,10 +520,8 @@ msgstr ""
 msgid "Choose declining balance or straight-line."
 msgstr ""
 
-#, fuzzy
-#| msgid "Enter a percentage from 1 to 100."
 msgid "Enter a rate above 0 % and up to 100 %."
-msgstr "Entrez un pourcentage de 1 à 100."
+msgstr "Indiquez un taux supérieur à 0 % et d'au plus 100 %."
 
 msgid "A declining-balance class needs a rate."
 msgstr ""
@@ -697,25 +692,19 @@ msgstr "conversion d’unités"
 msgid "residual value"
 msgstr ""
 
-#, fuzzy
-#| msgid "method"
 msgid "book method"
-msgstr "méthode"
+msgstr "méthode comptable"
 
 #, fuzzy
 #| msgid "rate (%)"
 msgid "book rate (%)"
 msgstr "taux (%)"
 
-#, fuzzy
-#| msgid "Number of months"
 msgid "useful life (months)"
-msgstr "Nombre de mois"
+msgstr "durée de vie utile (mois)"
 
-#, fuzzy
-#| msgid "sign convention"
 msgid "convention"
-msgstr "convention de signe"
+msgstr "convention"
 
 msgid "accelerated investment incentive"
 msgstr ""
@@ -764,6 +753,9 @@ msgstr "Ajouter, importer, modifier et enregistrer des immobilisations, les cré
 
 msgid "Preview, post and roll back depreciation runs, and set the monthly automatic run (posts journals to the accounting book)"
 msgstr "Prévisualiser, comptabiliser et annuler les calculs d’amortissement, et régler le calcul mensuel automatique (comptabilise des écritures dans les livres comptables)"
+
+msgid "Import, publish and apply depreciation templates: the default methods of every new asset (practice admins and organisation admins)"
+msgstr "Importer, publier et appliquer les modèles d'amortissement : les méthodes par défaut de chaque nouvelle immobilisation (administrateurs du cabinet et de l'organisation)"
 
 #, python-format
 msgid "%(asset)s is already %(status)s: only a draft is registered."
@@ -936,6 +928,288 @@ msgstr "Ce calcul d’amortissement n’existe pas."
 
 msgid "The end date is before the start date."
 msgstr "La date de fin est antérieure à la date de début."
+
+msgid "That depreciation template doesn't exist."
+msgstr "Ce modèle d'amortissement n'existe pas."
+
+msgid "manage the practice's depreciation templates"
+msgstr "gérer les modèles d'amortissement du cabinet"
+
+msgid "Work through your practice to manage its depreciation templates."
+msgstr "Passez par votre cabinet pour gérer ses modèles d'amortissement."
+
+#, python-format
+msgid "A template has at most %(max)d classes."
+msgstr "Un modèle compte au plus %(max)d catégories."
+
+msgid "Choose a version to compare with."
+msgstr "Choisissez une version à comparer."
+
+msgid "Only a published template can be applied to existing assets."
+msgstr "Seul un modèle publié peut être appliqué aux immobilisations existantes."
+
+msgid "This template doesn't apply to the organisation."
+msgstr "Ce modèle ne s'applique pas à l'organisation."
+
+msgid "No asset to change: every chosen asset already follows the template."
+msgstr "Aucune immobilisation à modifier : chaque immobilisation choisie suit déjà le modèle."
+
+msgid "A published template can't be changed: import a new version for the tax year."
+msgstr "Un modèle publié ne peut pas être modifié : importez une nouvelle version pour l'année d'imposition."
+
+msgid "Organisation"
+msgstr "Organisation"
+
+msgid "Practice"
+msgstr "Cabinet"
+
+msgid "Published"
+msgstr "Publiée"
+
+msgid "Superseded"
+msgstr "Remplacée"
+
+msgid "level"
+msgstr "niveau"
+
+msgid "organisation"
+msgstr "organisation"
+
+msgid "practice"
+msgstr "cabinet"
+
+msgid "created by"
+msgstr "créé par"
+
+msgid "created at"
+msgstr "créé le"
+
+msgid "updated at"
+msgstr "mis à jour le"
+
+msgid "depreciation template"
+msgstr "modèle d'amortissement"
+
+msgid "depreciation templates"
+msgstr "modèles d'amortissement"
+
+msgid "template"
+msgstr "modèle"
+
+msgid "version"
+msgstr "version"
+
+msgid "tax year"
+msgstr "année d'imposition"
+
+msgid "file"
+msgstr "fichier"
+
+msgid "column mapping"
+msgstr "correspondance des colonnes"
+
+msgid "worked example"
+msgstr "exemple de calcul"
+
+msgid "{\"category\", \"cost\", \"in_service_date\", \"fiscal_year_end\", \"years\": [{\"year\", \"charge\", \"closing_nbv\"}]}"
+msgstr "{\"category\", \"cost\", \"in_service_date\", \"fiscal_year_end\", \"years\": [{\"year\", \"charge\", \"closing_nbv\"}]}"
+
+msgid "self-test result"
+msgstr "résultat de l'autovérification"
+
+msgid "published at"
+msgstr "publiée le"
+
+msgid "published by"
+msgstr "publiée par"
+
+msgid "superseded at"
+msgstr "remplacée le"
+
+msgid "depreciation template version"
+msgstr "version de modèle d'amortissement"
+
+msgid "depreciation template versions"
+msgstr "versions de modèle d'amortissement"
+
+msgid "row in the file"
+msgstr "ligne dans le fichier"
+
+msgid "category"
+msgstr "catégorie"
+
+msgid "residual (%)"
+msgstr "valeur résiduelle (%)"
+
+msgid "depreciation template row"
+msgstr "ligne de modèle d'amortissement"
+
+msgid "depreciation template rows"
+msgstr "lignes de modèle d'amortissement"
+
+#, python-format
+msgid "%(method)s %(months)s months"
+msgstr "%(method)s %(months)s mois"
+
+msgid "Depreciation template"
+msgstr "Modèle d'amortissement"
+
+msgid "Category"
+msgstr "Type d'immobilisation"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Book method"
+msgstr "Méthode comptable"
+
+msgid "Rate (%)"
+msgstr "Taux (%)"
+
+msgid "Useful life (months)"
+msgstr "Durée de vie utile (mois)"
+
+msgid "Convention"
+msgstr "Convention"
+
+msgid "Residual (%)"
+msgstr "Valeur résiduelle (%)"
+
+msgid "Half-year rule"
+msgstr "Règle de la demi-année"
+
+msgid "Depreciation template worked example"
+msgstr "Exemple de calcul du modèle d'amortissement"
+
+msgid "Cost"
+msgstr "Coût"
+
+msgid "In-service date"
+msgstr "Date de mise en service"
+
+msgid "Fiscal year end"
+msgstr "Fin d'exercice"
+
+msgid "Fiscal year"
+msgstr "Exercice"
+
+msgid "Closing NBV"
+msgstr "Valeur comptable nette de clôture"
+
+msgid "The file has no classes."
+msgstr "Le fichier ne contient aucune catégorie."
+
+msgid "Worked example reproduced to the cent."
+msgstr "Exemple de calcul reproduit au cent près."
+
+msgid "The template has no worked example: add a Worked example sheet (or file) so it can be checked before publishing."
+msgstr "Le modèle n'a pas d'exemple de calcul : ajoutez une feuille (ou un fichier) Exemple de calcul pour qu'il soit vérifié avant la publication."
+
+#, python-format
+msgid "The worked example's category %(category)s has no valid row."
+msgstr "Le type d'immobilisation %(category)s de l'exemple de calcul n'a aucune ligne valide."
+
+#, python-format
+msgid "The worked example doesn't match the computed schedule in %(years)s: correct the template or the example."
+msgstr "L'exemple de calcul ne correspond pas au tableau calculé en %(years)s : corrigez le modèle ou l'exemple."
+
+msgid "Errors"
+msgstr "Erreurs"
+
+msgid "Sheet"
+msgstr "Feuille"
+
+msgid "Row"
+msgstr "Ligne"
+
+msgid "Column"
+msgstr "Colonne"
+
+msgid "Value"
+msgstr "Valeur"
+
+msgid "Reason"
+msgstr "Motif"
+
+msgid "Classes"
+msgstr "Catégories"
+
+msgid "Worked example"
+msgstr "Exemple de calcul"
+
+msgid "Enter the asset category."
+msgstr "Indiquez le type d'immobilisation."
+
+msgid "Keep the category to 120 characters."
+msgstr "Limitez le type d'immobilisation à 120 caractères."
+
+#, python-format
+msgid "Use declining balance or straight-line, not %(value)s."
+msgstr "Utilisez l'amortissement dégressif ou linéaire, et non %(value)s."
+
+msgid "Enter the useful life as 1 to 1,200 whole months."
+msgstr "Indiquez la durée de vie utile en mois entiers, de 1 à 1 200."
+
+msgid "Declining balance needs a rate, e.g. 20."
+msgstr "L'amortissement dégressif exige un taux, p. ex. 20."
+
+msgid "Declining balance uses a rate, not a useful life: leave the life empty."
+msgstr "L'amortissement dégressif utilise un taux, pas une durée de vie utile : laissez la durée vide."
+
+msgid "Straight-line needs a useful life in months, e.g. 60."
+msgstr "L'amortissement linéaire exige une durée de vie utile en mois, p. ex. 60."
+
+msgid "Straight-line uses a useful life, not a rate: leave the rate empty."
+msgstr "L'amortissement linéaire utilise une durée de vie utile, pas un taux : laissez le taux vide."
+
+msgid "Enter a residual from 0 % to less than 100 %."
+msgstr "Indiquez une valeur résiduelle de 0 % à moins de 100 %."
+
+msgid "Enter the CCA class, e.g. 8."
+msgstr "Indiquez la catégorie de DPA, p. ex. 8."
+
+#, python-format
+msgid "There is no CCA class %(class_no)s in force in %(year)s."
+msgstr "Il n'y a pas de catégorie de DPA %(class_no)s en vigueur en %(year)s."
+
+msgid "Name the example's category."
+msgstr "Indiquez le type d'immobilisation de l'exemple."
+
+#, python-format
+msgid "%(category)s isn't a category of the template."
+msgstr "%(category)s n'est pas un type d'immobilisation du modèle."
+
+msgid "Enter the example's cost, above zero."
+msgstr "Indiquez le coût de l'exemple, supérieur à zéro."
+
+msgid "Enter the in-service date like 2026-07-01."
+msgstr "Indiquez la date de mise en service, p. ex. 2026-07-01."
+
+msgid "Enter the fiscal year end like 12-31."
+msgstr "Indiquez la fin d'exercice, p. ex. 12-31."
+
+msgid "Enter the fiscal year, e.g. 2026."
+msgstr "Indiquez l'exercice, p. ex. 2026."
+
+msgid "List the fiscal years one after the other."
+msgstr "Indiquez les exercices l'un après l'autre."
+
+msgid "Enter the year's amortization."
+msgstr "Indiquez l'amortissement de l'exercice."
+
+msgid "Enter the net book value at year end."
+msgstr "Indiquez la valeur comptable nette à la fin de l'exercice."
+
+#, python-format
+msgid "%(category)s is already on row %(row)s: keep one row per category."
+msgstr "%(category)s figure déjà à la ligne %(row)s : gardez une ligne par type d'immobilisation."
+
+msgid "Correct the errors in the file before saving the template."
+msgstr "Corrigez les erreurs du fichier avant d'enregistrer le modèle."
+
+#, python-format
+msgid "Version %(version)s is already published: import a new version to change it."
+msgstr "La version %(version)s est déjà publiée : importez une nouvelle version pour la modifier."
 
 msgid "That account doesn't exist."
 msgstr "Ce compte n'existe pas."
@@ -1579,12 +1853,6 @@ msgstr "numéro de séquence"
 msgid "date and time"
 msgstr "date et heure"
 
-msgid "organisation"
-msgstr "organisation"
-
-msgid "practice"
-msgstr "cabinet"
-
 msgid "actor kind"
 msgstr "type d’auteur"
 
@@ -2128,9 +2396,6 @@ msgstr "Importé"
 msgid "Undone"
 msgstr ""
 
-msgid "file"
-msgstr "fichier"
-
 msgid "file name"
 msgstr ""
 
@@ -2292,9 +2557,6 @@ msgstr "règle bancaire"
 
 msgid "Payee"
 msgstr "Bénéficiaire"
-
-msgid "Description"
-msgstr "Description"
 
 msgid "Reference"
 msgstr "Référence"
@@ -3228,9 +3490,6 @@ msgstr "Choisissez l’une des actions groupées."
 msgid "see the practice's bulk actions"
 msgstr "voir les actions groupées du cabinet"
 
-msgid "Organisation"
-msgstr "Organisation"
-
 msgid "Business Number"
 msgstr "Numéro d’entreprise"
 
@@ -3248,9 +3507,6 @@ msgstr "Organisations"
 
 msgid "Outcome"
 msgstr "Résultat"
-
-msgid "Reason"
-msgstr ""
 
 msgid "Message"
 msgstr "Message"
@@ -3311,9 +3567,6 @@ msgstr "tâche en arrière-plan"
 
 msgid "result file"
 msgstr "fichier de résultats"
-
-msgid "created at"
-msgstr ""
 
 msgid "confirmed at"
 msgstr "confirmé le"
@@ -3465,9 +3718,6 @@ msgstr ""
 msgid "sort order"
 msgstr ""
 
-msgid "updated at"
-msgstr "mis à jour le"
-
 msgid "product"
 msgstr ""
 
@@ -3532,9 +3782,6 @@ msgstr "Stocks"
 
 msgid "Finance"
 msgstr ""
-
-msgid "Practice"
-msgstr "Cabinet"
 
 msgid "Client portal"
 msgstr ""
@@ -4662,9 +4909,6 @@ msgstr "date du relevé"
 msgid "their balance"
 msgstr "leur solde"
 
-msgid "column mapping"
-msgstr "correspondance des colonnes"
-
 msgid "File header → line field."
 msgstr "En-tête du fichier → champ de la ligne."
 
@@ -5616,9 +5860,6 @@ msgstr "rabais"
 msgid "discount value"
 msgstr "valeur de l’escompte"
 
-msgid "version"
-msgstr "version"
-
 msgid "item"
 msgstr "article"
 
@@ -6068,11 +6309,6 @@ msgstr ""
 
 msgid "Month the document belongs to, YYYY-MM."
 msgstr ""
-
-#, fuzzy
-#| msgid "tax behaviour"
-msgid "tax year"
-msgstr "traitement des taxes"
 
 msgid "tags"
 msgstr "étiquettes"
@@ -8332,14 +8568,6 @@ msgstr ""
 msgid "Columns %(first)s and %(second)s in %(sheet)s are both named “%(header)s”. Give each column its own name."
 msgstr ""
 
-msgid "Row"
-msgstr ""
-
-#, fuzzy
-#| msgid "columns"
-msgid "Column"
-msgstr "colonnes"
-
 msgid "Add a Goods received not invoiced account (current liability) to the chart of accounts to receive tracked stock."
 msgstr ""
 
@@ -9498,9 +9726,6 @@ msgstr "valeur des stocks"
 msgid "Unit cost"
 msgstr "Coût unitaire"
 
-msgid "Value"
-msgstr "Valeur"
-
 #, python-format
 msgid "Costing method: %(method)s"
 msgstr "Méthode d’établissement du coût : %(method)s"
@@ -10172,9 +10397,6 @@ msgstr ""
 #| msgid "code"
 msgid "barcode"
 msgstr "code"
-
-msgid "category"
-msgstr ""
 
 #, fuzzy
 #| msgid "sale price"
@@ -12933,9 +13155,6 @@ msgstr "Tout le monde sauf les conseillers"
 msgid "Everyone"
 msgstr "Tout le monde"
 
-msgid "level"
-msgstr "niveau"
-
 msgid "lock date"
 msgstr "date de verrouillage"
 
@@ -15370,9 +15589,6 @@ msgstr ""
 msgid "There's no account %(code)s."
 msgstr "Il n'y a pas de code de taxe %(code)s (%(side)s)."
 
-msgid "Published"
-msgstr ""
-
 #, fuzzy
 #| msgid "Stripe customer"
 msgid "Custom"
@@ -15396,16 +15612,6 @@ msgstr "note"
 
 msgid "published snapshot"
 msgstr ""
-
-#, fuzzy
-#| msgid "used at"
-msgid "published at"
-msgstr "utilisée le"
-
-#, fuzzy
-#| msgid "submitted by"
-msgid "published by"
-msgstr "soumise par"
 
 msgid "report layout"
 msgstr ""
@@ -15997,11 +16203,6 @@ msgid "snapshot"
 msgstr ""
 
 #, fuzzy
-#| msgid "suspended at"
-msgid "superseded at"
-msgstr "suspendu le"
-
-#, fuzzy
 #| msgid "Quotes, invoices and customers."
 msgid "invoice revision"
 msgstr "Soumissions, factures et clients."
@@ -16154,9 +16355,6 @@ msgstr "ligne de soumission"
 msgid "quote lines"
 msgstr "lignes de soumission"
 
-msgid "created by"
-msgstr ""
-
 msgid "revoked at"
 msgstr "date de retrait"
 
@@ -16283,11 +16481,6 @@ msgstr "jours après la date du document"
 
 msgid "Negative before the due date, 0 on the day, positive after it."
 msgstr ""
-
-#, fuzzy
-#| msgid "version"
-msgid "template"
-msgstr "version"
 
 #, fuzzy
 #| msgid "changes"
@@ -16832,9 +17025,6 @@ msgstr ""
 #| msgid "Invite users to the organisation"
 msgid "Reversal of invoice %(number)s, revised as %(revision)s"
 msgstr "Inviter des utilisateurs dans l’organisation"
-
-msgid "Superseded"
-msgstr "Remplacée"
 
 #, python-format
 msgid "Revision %(n)d of invoice %(number)s"
@@ -18683,9 +18873,6 @@ msgstr "Heures non facturables"
 msgid "Billable value"
 msgstr "Valeur facturable"
 
-msgid "Cost"
-msgstr "Coût"
-
 msgid "Billable"
 msgstr "Facturable"
 
@@ -19146,26 +19333,5 @@ msgstr "Relevé des opérations"
 #~ msgid "Purchase date"
 #~ msgstr "Date d'achat"
 
-#~ msgid "In-service date"
-#~ msgstr "Date de mise en service"
-
-#~ msgid "Residual value"
-#~ msgstr "Valeur résiduelle"
-
-#~ msgid "Book method"
-#~ msgstr "Méthode comptable"
-
 #~ msgid "Book rate (%)"
 #~ msgstr "Taux comptable (%)"
-
-#~ msgid "Useful life (months)"
-#~ msgstr "Durée de vie utile (mois)"
-
-#~ msgid "Convention"
-#~ msgstr "Convention"
-
-#~ msgid "Half-year rule"
-#~ msgstr "Règle de la demi-année"
-
-#~ msgid "Class"
-#~ msgstr "Catégorie"

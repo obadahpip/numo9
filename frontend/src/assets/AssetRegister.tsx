@@ -430,6 +430,13 @@ export function AssetRegister({
         {canManage && !gated ? (
           <div className="flex flex-wrap items-center gap-2">
             <Link
+              href={`/o/${encodeURIComponent(org)}/accounting/fixed-assets/templates`}
+              className="rounded-md px-3 py-2 text-sm text-fg-link underline"
+              data-asset-templates=""
+            >
+              {fm(alm.templates)}
+            </Link>
+            <Link
               href={importUrl(org)}
               className="rounded-md px-3 py-2 text-sm text-fg-link underline"
             >

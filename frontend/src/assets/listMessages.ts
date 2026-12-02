@@ -8,6 +8,11 @@ export const alm = defineMessages({
     defaultMessage: "Add asset",
     description: "Link to a new asset (keyboard: N)",
   },
+  templates: {
+    id: "assets.list.templates",
+    defaultMessage: "Depreciation templates",
+    description: "Link to the depreciation template versions (I-04-T10)",
+  },
   importRegister: {
     id: "assets.list.importRegister",
     defaultMessage: "Import register",
