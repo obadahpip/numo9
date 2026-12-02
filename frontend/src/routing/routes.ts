@@ -155,6 +155,11 @@ const labels = defineMessages({
     defaultMessage: "Depreciation templates",
     description: "Module name (Fixed assets, I-04): the client's depreciation template versions",
   },
+  ccaSchedule: {
+    id: "routes.ccaSchedule",
+    defaultMessage: "CCA schedule",
+    description: "Module name (Tax, I-03): the capital cost allowance schedule and claim",
+  },
   assetContinuity: {
     id: "routes.assetContinuity",
     defaultMessage: "Fixed asset continuity",
@@ -640,6 +645,20 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "finance.loans.read",
     label: labels.loans,
     aliases: ["finance", "loans", "loan", "financing", "finance/loans/list"],
+  },
+  {
+    // I-03-T20: the CCA schedule (Schedule 8) per tax year, in the tax book (Tax product).
+    path: "tax/cca",
+    feature: "tax.cca.read",
+    label: labels.ccaSchedule,
+    aliases: [
+      "cca",
+      "capital-cost-allowance",
+      "schedule-8",
+      "schedule8",
+      "ucc",
+      "tax/capital-cost-allowance",
+    ],
   },
   {
     // K-01: the report home lists every report, gated ones too (named, never hidden), so the
