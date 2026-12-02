@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 21:57-0500\n"
+"POT-Creation-Date: 2026-12-01 22:00-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -231,7 +231,6 @@ msgstr "La catégorie %(n)s n'est pas offerte pour un bien mis en service le %(d
 msgid "Choose the asset type."
 msgstr "Choisissez le contact à attribuer."
 
-#
 msgid "Use a date like 2026-12-31."
 msgstr "Utilisez une date comme 2026-12-31."
 
@@ -259,53 +258,42 @@ msgstr "Ce document n'existe pas."
 msgid "Fixed assets"
 msgstr "bien financé"
 
-#
 msgid "Fixed asset continuity"
 msgstr "Continuité des immobilisations"
 
 msgid "Cost and accumulated amortization rolled forward by asset type or asset, tied to the GL."
 msgstr "Coût et amortissement cumulé reportés par type d’immobilisation ou par immobilisation, rapprochés du grand livre."
 
-#
 msgid "continuity schedule"
 msgstr "tableau de continuité"
 
-#
 msgid "fixed asset roll-forward"
 msgstr "report des immobilisations"
 
-#
 msgid "amortization"
 msgstr "amortissement"
 
-#
 msgid "Opening cost"
 msgstr "Coût d’ouverture"
 
-#
 msgid "Additions"
 msgstr "Acquisitions"
 
-#
 msgid "Disposals (cost)"
 msgstr "Cessions (coût)"
 
-#
 msgid "Closing cost"
 msgstr "Coût de clôture"
 
-#
 msgid "Opening accumulated amortization"
 msgstr "Amortissement cumulé d’ouverture"
 
-#
 msgid "Amortization"
 msgstr "Amortissement"
 
 msgid "Disposals (accumulated)"
 msgstr "Cessions (amortissement cumulé)"
 
-#
 msgid "Closing accumulated amortization"
 msgstr "Amortissement cumulé de clôture"
 
@@ -742,7 +730,6 @@ msgstr "statut"
 msgid "source bill line"
 msgstr "numéro de facture"
 
-#
 msgid "opening accumulated amortization"
 msgstr "amortissement cumulé d’ouverture"
 
@@ -787,22 +774,18 @@ msgstr "Aperçu"
 msgid "Posted"
 msgstr "Comptabilisée"
 
-#
 msgid "Rolled back"
 msgstr "Annulée"
 
-#
 msgid "Person"
 msgstr "Personne"
 
-#
 msgid "Monthly auto-run"
 msgstr "Exécution mensuelle automatique"
 
 msgid "period end"
 msgstr "fin de période"
 
-#
 msgid "first day charged"
 msgstr "premier jour amorti"
 
@@ -815,7 +798,6 @@ msgstr "clé d’idempotence"
 msgid "journal"
 msgstr "écriture"
 
-#
 msgid "reversal journal"
 msgstr "écriture de contrepassation"
 
@@ -827,30 +809,24 @@ msgstr "total"
 msgid "assets"
 msgstr "type de taux"
 
-#
 msgid "posted at"
 msgstr "comptabilisée le"
 
 msgid "posted by"
 msgstr "comptabilisée par"
 
-#
 msgid "rolled back at"
 msgstr "annulée le"
 
-#
 msgid "rolled back by"
 msgstr "annulée par"
 
-#
 msgid "rollback reason"
 msgstr "motif de l’annulation"
 
-#
 msgid "depreciation run"
 msgstr "calcul d’amortissement"
 
-#
 msgid "depreciation runs"
 msgstr "calculs d’amortissement"
 
@@ -858,7 +834,6 @@ msgstr "calculs d’amortissement"
 msgid "Depreciation run to %(date)s"
 msgstr "Calcul d’amortissement au %(date)s"
 
-#
 msgid "run"
 msgstr "calcul"
 
@@ -870,7 +845,6 @@ msgstr "type de taux"
 msgid "book"
 msgstr ""
 
-#
 msgid "last day charged"
 msgstr "dernier jour amorti"
 
@@ -880,35 +854,27 @@ msgstr "mois"
 msgid "amount"
 msgstr "montant"
 
-#
 msgid "closing accumulated amortization"
 msgstr "amortissement cumulé de clôture"
 
-#
 msgid "closing book value"
 msgstr "valeur comptable de clôture"
 
-#
 msgid "accumulated amortization at the start of the fiscal year"
 msgstr "amortissement cumulé au début de l’exercice"
 
-#
 msgid "depreciation line"
 msgstr "ligne d’amortissement"
 
-#
 msgid "depreciation lines"
 msgstr "lignes d’amortissement"
 
-#
 msgid "run depreciation automatically each month"
 msgstr "calculer l’amortissement automatiquement chaque mois"
 
-#
 msgid "fixed-asset settings"
 msgstr "paramètres des immobilisations"
 
-#
 msgid "Fixed-asset settings"
 msgstr "Paramètres des immobilisations"
 
@@ -964,7 +930,6 @@ msgstr "Seul le dernier calcul peut être annulé : annulez d’abord le calcul 
 msgid "Rollback of depreciation to %(date)s — %(reason)s"
 msgstr "Annulation de l’amortissement au %(date)s — %(reason)s"
 
-#
 msgid "That depreciation run doesn't exist."
 msgstr "Ce calcul d’amortissement n’existe pas."
 
@@ -1909,11 +1874,9 @@ msgstr "Intérêts du relevé de la marge de crédit comptabilisés"
 msgid "Asset registered"
 msgstr "Immobilisation enregistrée"
 
-#
 msgid "Depreciation run posted"
 msgstr "Calcul d’amortissement comptabilisé"
 
-#
 msgid "Depreciation run rolled back"
 msgstr "Calcul d’amortissement annulé"
 
@@ -17411,6 +17374,60 @@ msgstr "commencée le"
 #| msgid "version"
 msgid "posted tax lines"
 msgstr "version"
+
+msgid "From the books"
+msgstr "Tiré des livres"
+
+msgid "Entered on the return"
+msgstr "Saisi dans la déclaration"
+
+msgid "Calculated"
+msgstr "Calculé"
+
+msgid "form"
+msgstr "formulaire"
+
+msgid "registration type"
+msgstr "type d’inscription"
+
+msgid "edition"
+msgstr "édition"
+
+msgid "title (English)"
+msgstr "titre (anglais)"
+
+msgid "title (French)"
+msgstr "titre (français)"
+
+msgid "edition confirmed"
+msgstr "édition confirmée"
+
+msgid "return form edition"
+msgstr "édition du formulaire de déclaration"
+
+msgid "return form editions"
+msgstr "éditions du formulaire de déclaration"
+
+msgid "calculator"
+msgstr "calculateur"
+
+msgid "formula"
+msgstr "formule"
+
+msgid "accepts an amount entered on the return"
+msgstr "accepte un montant saisi dans la déclaration"
+
+msgid "lists its documents"
+msgstr "liste ses documents"
+
+msgid "label (English)"
+msgstr "libellé (anglais)"
+
+msgid "label (French)"
+msgstr "libellé (français)"
+
+msgid "return lines"
+msgstr "lignes de déclaration"
 
 #, python-format
 msgid "%(message)s Example: %(example)s."

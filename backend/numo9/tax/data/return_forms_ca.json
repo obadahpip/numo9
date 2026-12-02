@@ -1,0 +1,69 @@
+{
+  "version": "2026-12",
+  "title": "Sales-tax return forms — line definitions per edition",
+  "source": "CRA GST34 (lines 101–115, docs/specs/gst-hst-return-line-mapping.md, G-03-T01) and Revenu Québec FPZ-500-V, GST/HST and QST return, QST part (lines 2xx, docs/specs/qst-return-line-mapping.md, G-04-T01).",
+  "notes": [
+    "An edition is effective-dated: the edition in force on a period's last day is the one its return uses. A new edition is a new entry here (end the open one the day before with effective_to), never a code change.",
+    "kind: amount = a figure from the books, read by the calculator named in source; entry = typed on the return by the preparer; total = computed from other lines by formula ({line} references, + - *, parentheses, max(), min()).",
+    "An edition with confirmed=false is a draft: re-seeding replaces its lines from this file. Once confirmed=true its lines are frozen (filed returns refer to them); a correction is then a new edition.",
+    "FPZ-500: the client has not confirmed the edition. The QST part is recorded as the current FPZ-500-V line set (QST lines mirror the GST/HST lines: 2xx for 1xx), effective from 2013-01-01 (QST harmonisation); see docs/specs/qst-return-line-mapping.md."
+  ],
+  "forms": [
+    {
+      "code": "GST34",
+      "registration_type": "rt",
+      "authority": "CRA",
+      "edition": "GST34-2",
+      "title_en": "Goods and Services Tax/Harmonized Sales Tax (GST/HST) Return for Registrants",
+      "title_fr": "Déclaration de la taxe sur les produits et services et de la taxe de vente harmonisée (TPS/TVH) pour les inscrits",
+      "effective_from": "2014-01-01",
+      "effective_to": null,
+      "confirmed": false,
+      "lines": [
+        {"line": "101", "kind": "amount", "source": "gst_hst.supplies", "drill": true, "label_en": "Sales and other revenue", "label_fr": "Ventes et autres recettes"},
+        {"line": "103", "kind": "amount", "source": "gst_hst.collected", "drill": true, "label_en": "GST/HST collected or collectible", "label_fr": "TPS/TVH perçue ou à percevoir"},
+        {"line": "104", "kind": "amount", "source": "gst_hst.adjustments_added", "entry": true, "drill": true, "label_en": "Adjustments to be added to the net tax", "label_fr": "Redressements à ajouter à la taxe nette"},
+        {"line": "105", "kind": "total", "formula": "{103} + {104}", "label_en": "Total GST/HST and adjustments for period", "label_fr": "Total de la TPS/TVH et des redressements pour la période"},
+        {"line": "106", "kind": "amount", "source": "gst_hst.itc", "drill": true, "label_en": "Input tax credits (ITCs) for the current period", "label_fr": "Crédits de taxe sur les intrants (CTI) de la période en cours"},
+        {"line": "107", "kind": "amount", "source": "gst_hst.adjustments_deducted", "entry": true, "drill": true, "label_en": "Adjustments to be deducted", "label_fr": "Redressements à déduire"},
+        {"line": "108", "kind": "total", "formula": "{106} + {107}", "label_en": "Total ITCs and adjustments", "label_fr": "Total des CTI et des redressements"},
+        {"line": "109", "kind": "total", "formula": "{105} - {108}", "label_en": "Net tax", "label_fr": "Taxe nette"},
+        {"line": "110", "kind": "entry", "label_en": "Instalments and other annual filer payments", "label_fr": "Acomptes provisionnels et autres paiements des déclarants annuels"},
+        {"line": "111", "kind": "entry", "label_en": "Rebates", "label_fr": "Remboursements"},
+        {"line": "112", "kind": "total", "formula": "{110} + {111}", "label_en": "Total other credits", "label_fr": "Total des autres crédits"},
+        {"line": "113A", "kind": "total", "formula": "{109} - {112}", "label_en": "Balance (line 109 minus line 112)", "label_fr": "Solde (ligne 109 moins ligne 112)"},
+        {"line": "113B", "kind": "entry", "label_en": "Other debits", "label_fr": "Autres débits"},
+        {"line": "113C", "kind": "total", "formula": "{113A} + {113B}", "label_en": "Balance (line 113 A plus line 113 B)", "label_fr": "Solde (ligne 113 A plus ligne 113 B)"},
+        {"line": "114", "kind": "total", "formula": "max(0, -{113C})", "label_en": "Refund claimed", "label_fr": "Remboursement demandé"},
+        {"line": "115", "kind": "total", "formula": "max(0, {113C})", "label_en": "Payment enclosed", "label_fr": "Paiement joint"}
+      ]
+    },
+    {
+      "code": "FPZ-500",
+      "registration_type": "qst",
+      "authority": "RQ",
+      "edition": "FPZ-500-V",
+      "title_en": "Goods and Services Tax/Harmonized Sales Tax (GST/HST) and Québec Sales Tax (QST) Return — QST part",
+      "title_fr": "Déclaration de la taxe sur les produits et services/taxe de vente harmonisée (TPS/TVH) et de la taxe de vente du Québec (TVQ) — partie TVQ",
+      "effective_from": "2013-01-01",
+      "effective_to": null,
+      "confirmed": false,
+      "lines": [
+        {"line": "101", "kind": "amount", "source": "qst.supplies", "drill": true, "label_en": "Total supplies", "label_fr": "Total des fournitures"},
+        {"line": "203", "kind": "amount", "source": "qst.collected", "drill": true, "label_en": "QST collected or collectible", "label_fr": "TVQ perçue ou à percevoir"},
+        {"line": "204", "kind": "amount", "source": "qst.adjustments_added", "entry": true, "drill": true, "label_en": "Adjustments to be added to the net QST", "label_fr": "Redressements à ajouter à la TVQ nette"},
+        {"line": "205", "kind": "total", "formula": "{203} + {204}", "label_en": "Total QST and adjustments", "label_fr": "Total de la TVQ et des redressements"},
+        {"line": "206", "kind": "amount", "source": "qst.itr", "drill": true, "label_en": "Input tax refunds (ITRs)", "label_fr": "Remboursements de la taxe sur les intrants (RTI)"},
+        {"line": "207", "kind": "amount", "source": "qst.adjustments_deducted", "entry": true, "drill": true, "label_en": "Adjustments to be deducted", "label_fr": "Redressements à déduire"},
+        {"line": "208", "kind": "total", "formula": "{206} + {207}", "label_en": "Total ITRs and adjustments", "label_fr": "Total des RTI et des redressements"},
+        {"line": "209", "kind": "total", "formula": "{205} - {208}", "label_en": "Net QST", "label_fr": "Taxe nette (TVQ)"},
+        {"line": "210", "kind": "entry", "label_en": "Instalments", "label_fr": "Acomptes provisionnels"},
+        {"line": "211", "kind": "entry", "label_en": "Rebates", "label_fr": "Remboursements"},
+        {"line": "212", "kind": "total", "formula": "{210} + {211}", "label_en": "Total other credits", "label_fr": "Total des autres crédits"},
+        {"line": "213", "kind": "total", "formula": "{209} - {212}", "label_en": "Balance (line 209 minus line 212)", "label_fr": "Solde (ligne 209 moins ligne 212)"},
+        {"line": "214", "kind": "total", "formula": "max(0, -{213})", "label_en": "Refund claimed", "label_fr": "Remboursement demandé"},
+        {"line": "215", "kind": "total", "formula": "max(0, {213})", "label_en": "Payment", "label_fr": "Paiement"}
+      ]
+    }
+  ]
+}
