@@ -84,6 +84,6 @@ def test_groupings(books: dict[str, Any]) -> None:
     by_account = commitments(org, by="account")
     assert [r.amount for r in by_account.rows] == [Decimal("400.00"), Decimal("310.00")]
     assert by_account.rows[0].label.startswith(books["second"].code)
-    assert all(row.budget is None for row in by_account.rows)  # budgets arrive with K-04
+    assert all(row.budget is None for row in by_account.rows)  # no approved budget (K-04)
     june_only = commitments(org, by="month", date_to=dt.date(2026, 6, 30))
     assert june_only.total == Decimal("650.00")

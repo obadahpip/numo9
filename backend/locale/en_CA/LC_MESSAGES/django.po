@@ -17612,3 +17612,9 @@ msgstr ""
 #, python-format
 msgid "The period is outside FY%(year)s of %(budget)s: the budget column is zero."
 msgstr ""
+
+msgid "Spent to date"
+msgstr ""
+
+msgid "Remaining budget"
+msgstr ""

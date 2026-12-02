@@ -19406,6 +19406,12 @@ msgstr "Il n’y a pas encore de budget : créez-en un dans Comptabilité › Bu
 msgid "The period is outside FY%(year)s of %(budget)s: the budget column is zero."
 msgstr "La période est hors de l’exercice %(year)s de %(budget)s : la colonne du budget est à zéro."
 
+msgid "Spent to date"
+msgstr "Dépensé à ce jour"
+
+msgid "Remaining budget"
+msgstr "Budget restant"
+
 #, python-format
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
 #~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."

@@ -205,10 +205,15 @@ export interface CommitmentReport {
     lines: number;
     orders: number;
     budget: string | null;
+    /** K-04-T08: posted actual of the year to date and budget − spent − open value. */
+    spent?: string | null;
+    remaining?: string | null;
   }[];
   total: string;
   from: string | null;
   to: string | null;
+  /** The approved budget the remaining figures come from (K-04-T08); null without one. */
+  budget?: { id: string; name: string; fiscal_year: number; version: string; url: string } | null;
 }
 
 export interface CommitmentQuery {

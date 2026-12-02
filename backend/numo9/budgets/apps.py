@@ -23,6 +23,14 @@ class BudgetsConfig(AppConfig):
         register_scope("budgets", BUDGET_AUDIT_TYPES)
         SWEEP_FACTORIES["budgets.Budget"] = _sweep_budget
 
+        # The remaining budget of the E-01 commitment report (K-04-T08).
+        from numo9.purchases.commitments import BUDGET_FEEDS
+
+        from .feed import remaining_budget
+
+        if remaining_budget not in BUDGET_FEEDS:
+            BUDGET_FEEDS.append(remaining_budget)
+
         # The Budget vs actual report in the K-01 engine (K-04-T07).
         from . import report  # noqa: F401 — registers it
 
