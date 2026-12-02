@@ -515,6 +515,71 @@ Indexes: `(organisation, user, date)`, `(organisation, project, date)`, `(organi
 | `rate` | numeric(18, 4) | yes | Default billing rate per hour; not negative |
 | `cost_rate` | numeric(18, 4) | yes | What an hour costs (the project's time at cost); not negative |
 
+## Fixed assets (`assets`) {#assets}
+
+User guide: [Fixed assets: the asset register](../user-guide/fixed-assets.md) (I-01). Asset types
+and fixed assets are organisation-owned with row-level security, soft-deleted and audited
+(`?scope=assets`); CCA classes are platform data (the same rows for every organisation).
+
+### `assets_ccaclass` — CCA class (Schedule II) {#assets-ccaclass}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `class_no` | varchar(5) | no | As the CRA writes it: `8`, `10.1` (`assets_ccaclass_class_no_format`); unique with `effective_from` (`assets_ccaclass_unique_start`) |
+| `description` | varchar(300) | no | What the class holds (the picker's example text) |
+| `rate` | numeric(5, 2) | yes | Percent, 0 < rate ≤ 100 (`assets_ccaclass_rate_range`); required for declining balance (`assets_ccaclass_db_needs_rate`), empty for a straight-line class over a term (Class 13) |
+| `method` | varchar(2) | no | `db` declining balance, `sl` straight-line (`assets_ccaclass_method_valid`) |
+| `half_year_rule` | boolean | no | The class's default; the asset may override it |
+| `aii_eligible`, `immediate_expensing_eligible` | boolean | no | Whether the class's property can get the Accelerated Investment Incentive / be designated immediate expensing property |
+| `cost_cap` | numeric(18, 2) | yes | Prescribed cost limit (Class 10.1, 54); above zero (`assets_ccaclass_cost_cap_positive`) |
+| `effective_from`, `effective_to` | date | no / yes | First and last day of acquisition the version applies to (empty = in force); ordered (`assets_ccaclass_dates_ordered`); versions of a class never overlap (model rule) |
+| `sort_key` | integer | no | Numeric order (8 < 10 < 10.1 < 14.1), computed |
+
+Seeded from `numo9/assets/data/cca_classes_ca.json` by `manage.py seed_cca_classes` and after
+every migrate (idempotent: a re-run adds 0 rows).
+
+### `assets_assettype` — Asset type {#assets-assettype}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `name` | varchar(120) | no | Unique in the organisation with case ignored among live types (`assets_assettype_name_unique`) |
+| `cost_account_id` | bigint → `ledger_account` | no | A Fixed asset or Intangible asset account of the organisation, not archived (PROTECT) |
+| `accum_dep_account_id` | bigint → `ledger_account` | no | An Accumulated amortization account (PROTECT) |
+| `dep_expense_account_id` | bigint → `ledger_account` | no | An Expense account (PROTECT) |
+| `default_book_method` | varchar(2) | no | `sl` / `db` (`assets_assettype_method_valid`) |
+| `default_book_rate` | numeric(5, 2) | yes | Declining balance, 0 < rate ≤ 100 (`assets_assettype_rate_range`) |
+| `default_useful_life_months` | integer | yes | Straight-line, 1–1,200 (`assets_assettype_life_range`) |
+| `default_cca_class_no` | varchar(5) | no | A class **number**: the asset takes the version in force on its in-service date |
+| `template_key` | varchar(40) | no | The chart template's default type (`furniture`, `computer`…), empty for the organisation's own; unique per organisation when set (`assets_assettype_template_key_unique`) |
+
+Six default types are created with the Canadian chart template (C-01), tied to its accounts.
+
+### `assets_fixedasset` — Fixed asset {#assets-fixedasset}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `number` | varchar(20) | no | `FA-0001` given when empty, never reused; format `assets_fixedasset_number_format`; unique in the organisation with case ignored among live assets (`assets_fixedasset_number_unique`) |
+| `name` | varchar(200) | no | |
+| `asset_type_id` | bigint → `assets_assettype` | no | Its accounts are the asset's accounts (PROTECT) |
+| `serial_number`, `location` | varchar | no | |
+| `purchase_date`, `in_service_date` | date | yes | In service not before purchase (`assets_fixedasset_dates_ordered`); amortization and CCA start on the in-service date |
+| `cost` | numeric(18, 2) | no | In CAD, net of recoverable tax; above zero once registered (`assets_fixedasset_registered_cost_positive`) |
+| `residual_value` | numeric(18, 2) | no | Not above the cost |
+| `book_method` | varchar(2) | no | `sl` (needs `useful_life_months`) / `db` (needs `book_rate`) (`assets_fixedasset_method_valid`) |
+| `book_rate` | numeric(5, 2) | yes | 0 < rate ≤ 100 (`assets_fixedasset_rate_range`) |
+| `useful_life_months` | integer | yes | 1–1,200 (`assets_fixedasset_life_range`) |
+| `convention` | varchar(10) | no | `full_month` / `half_month` (`assets_fixedasset_convention_valid`) |
+| `cca_class_id` | bigint → `assets_ccaclass` | yes | The version in force on the in-service date (PROTECT); required to register |
+| `half_year_rule`, `aii_flag`, `immediate_expensing` | boolean | no | AII and immediate expensing only where the class allows them, never both |
+| `status` | varchar(10) | no | `draft` → `registered` → `disposed` (`assets_fixedasset_status_valid`) |
+| `source_bill_line_id` | bigint → `purchases_billline` | yes | The bill line that posted the cost (SET_NULL; a bill with registered assets can't be voided) |
+| `source_entry_id`, `source_line_id` | bigint → `ledger_journalentry`, bigint | yes | The journal line that posted the cost (journal lines have a composite key); both or neither (`assets_fixedasset_source_line_pair`); never with a bill line (`assets_fixedasset_one_source`) |
+| `opening_accum_dep` | numeric(18, 2) | no | Amortization taken before the register's start date (the conversion date); not above cost − residual |
+| `registered_at`, `registered_by_id` | timestamptz, bigint → `accounts_user` | yes | Set by "Register asset" (which posts nothing) |
+
+Amounts are never negative (`assets_fixedasset_amounts_not_negative`). Indexes:
+`(organisation, status)`, `(organisation, asset_type)`.
+
 ## Organisation settings (`orgsettings`)
 
 Design: [Organisation settings and lock dates](../architecture/organisation-settings.md).
