@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 08:37-0500\n"
+"POT-Creation-Date: 2026-12-02 09:31-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -495,6 +495,58 @@ msgstr "%(applied)s de la perte de l'année d'imposition %(year)s a été appliq
 msgid "Reopened CCA claim, tax year %(year)s — %(reason)s"
 msgstr "Demande de DPA rouverte, année d'imposition %(year)s — %(reason)s"
 
+#, python-format
+msgid "Class %(class_no)s"
+msgstr "Catégorie %(class_no)s"
+
+msgid "CCA schedule (Schedule 8)"
+msgstr "Annexe de DPA (annexe 8)"
+
+msgid "Undepreciated capital cost, maximum CCA and the CCA claimed by class for a tax year, in the tax book."
+msgstr "Fraction non amortie du coût en capital, DPA maximale et DPA demandée par catégorie pour une année d'imposition, dans le livre fiscal."
+
+msgid "capital cost allowance"
+msgstr "déduction pour amortissement"
+
+msgid "UCC"
+msgstr "FNACC"
+
+msgid "Schedule 8"
+msgstr "Annexe 8"
+
+msgid "CCA"
+msgstr "DPA"
+
+msgid "Opening UCC"
+msgstr "FNACC d'ouverture"
+
+msgid "Additions"
+msgstr "Acquisitions"
+
+msgid "Dispositions"
+msgstr "Dispositions"
+
+msgid "Half-year / AII adjustment"
+msgstr "Redressement demi-année / ACCII"
+
+msgid "UCC before CCA"
+msgstr "FNACC avant DPA"
+
+msgid "Maximum CCA"
+msgstr "DPA maximale"
+
+msgid "Closing UCC"
+msgstr "FNACC de clôture"
+
+msgid "Recapture"
+msgstr "Récupération"
+
+msgid "Terminal loss"
+msgstr "Perte finale"
+
+msgid "Total"
+msgstr "Total"
+
 msgid "Fixed asset continuity"
 msgstr "Continuité des immobilisations"
 
@@ -512,9 +564,6 @@ msgstr "amortissement"
 
 msgid "Opening cost"
 msgstr "Coût d’ouverture"
-
-msgid "Additions"
-msgstr "Acquisitions"
 
 msgid "Disposals (cost)"
 msgstr "Cessions (coût)"
@@ -536,9 +585,6 @@ msgstr "Amortissement cumulé de clôture"
 
 msgid "Net book value"
 msgstr "Valeur comptable nette"
-
-msgid "Total"
-msgstr "Total"
 
 #, python-format
 msgid "The closing columns differ from the GL: cost %(cost)s vs %(gl_cost)s, accumulated amortization %(accum)s vs %(gl_accum)s."

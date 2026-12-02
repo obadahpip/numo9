@@ -117,6 +117,15 @@ def roll_forward(organisation: Any, tax_year: int) -> list[CCAPool]:
     return year_pools(organisation, tax_year)
 
 
+def schedule_pools(organisation: Any, tax_year: int) -> list[CCAPool]:
+    """The pools the schedule shows: rolled forward first while the year is open (the screen, the
+    Schedule 8 export and the G-07 / G-08 feed read the same pools — I-03-T22)."""
+    claims = claim_set_of(organisation, tax_year)
+    if claims is None or claims.status != ClaimStatus.POSTED:
+        return roll_forward(organisation, tax_year)
+    return year_pools(organisation, tax_year)
+
+
 def enter_opening(organisation: Any, tax_year: int, class_no: str, amount: Decimal) -> CCAPool:
     """The opening UCC of a class entered at conversion (the first year Numo9 keeps): never
     replaced by a roll-forward."""
@@ -326,5 +335,6 @@ __all__ = [
     "optimal_claims",
     "optimal_for_class",
     "roll_forward",
+    "schedule_pools",
     "year_pools",
 ]

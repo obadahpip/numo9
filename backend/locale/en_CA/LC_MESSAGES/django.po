@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 08:37-0500\n"
+"POT-Creation-Date: 2026-12-02 09:31-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -485,6 +485,58 @@ msgstr ""
 msgid "Reopened CCA claim, tax year %(year)s — %(reason)s"
 msgstr ""
 
+#, python-format
+msgid "Class %(class_no)s"
+msgstr ""
+
+msgid "CCA schedule (Schedule 8)"
+msgstr ""
+
+msgid "Undepreciated capital cost, maximum CCA and the CCA claimed by class for a tax year, in the tax book."
+msgstr ""
+
+msgid "capital cost allowance"
+msgstr ""
+
+msgid "UCC"
+msgstr ""
+
+msgid "Schedule 8"
+msgstr ""
+
+msgid "CCA"
+msgstr ""
+
+msgid "Opening UCC"
+msgstr ""
+
+msgid "Additions"
+msgstr ""
+
+msgid "Dispositions"
+msgstr ""
+
+msgid "Half-year / AII adjustment"
+msgstr ""
+
+msgid "UCC before CCA"
+msgstr ""
+
+msgid "Maximum CCA"
+msgstr ""
+
+msgid "Closing UCC"
+msgstr ""
+
+msgid "Recapture"
+msgstr ""
+
+msgid "Terminal loss"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
 msgid "Fixed asset continuity"
 msgstr ""
 
@@ -501,9 +553,6 @@ msgid "amortization"
 msgstr ""
 
 msgid "Opening cost"
-msgstr ""
-
-msgid "Additions"
 msgstr ""
 
 msgid "Disposals (cost)"
@@ -525,9 +574,6 @@ msgid "Closing accumulated amortization"
 msgstr ""
 
 msgid "Net book value"
-msgstr ""
-
-msgid "Total"
 msgstr ""
 
 #, python-format

@@ -65,7 +65,10 @@ class AssetsConfig(AppConfig):
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
-        from . import continuity_report  # noqa: F401 — registers the K-01 report (I-02-T13)
+        from . import (
+            cca_report,  # noqa: F401 — the Schedule 8 export (I-03-T22)
+            continuity_report,  # noqa: F401 — registers the K-01 report (I-02-T13)
+        )
         from .continuity import run_accumulated
         from .reconciliation import register_accumulated_source
 

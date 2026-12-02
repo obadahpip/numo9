@@ -45,7 +45,7 @@ from numo9.tenancy.context import current_org as _current_org
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
 
-from .cca_claims import claim_set_of, impact, optimal_claims, roll_forward, year_pools
+from .cca_claims import claim_set_of, impact, optimal_claims, schedule_pools
 from .cca_models import CCAClaimSet, CCAPool, ClaimStatus, LossCarryForward
 from .cca_posting import (
     CONFLICT_CODES,
@@ -153,9 +153,7 @@ def schedule_json(organisation: Organisation, tax_year: int) -> dict[str, Any]:
     from .tax_year import tax_year_for
 
     claims = claim_set_of(organisation, tax_year)
-    if claims is None or claims.status != ClaimStatus.POSTED:
-        roll_forward(organisation, tax_year)
-    pools = year_pools(organisation, tax_year)
+    pools = schedule_pools(organisation, tax_year)
     effect = impact(organisation, tax_year)
     start, end = effect.year_start, effect.year_end
     with org_context(organisation):

@@ -23,6 +23,16 @@ export const ccaMessages = defineMessages({
     defaultMessage: "Short tax year: the maximum CCA is pro-rated by {fraction}.",
     description: "Note on a short (first) tax year; fraction like 184/365",
   },
+  exportPdf: {
+    id: "cca.schedule.exportPdf",
+    defaultMessage: "Export PDF",
+    description: "Link: download the Schedule 8 as PDF",
+  },
+  exportXlsx: {
+    id: "cca.schedule.exportXlsx",
+    defaultMessage: "Export XLSX",
+    description: "Link: download the Schedule 8 as an Excel workbook",
+  },
   previousYear: {
     id: "cca.schedule.previousYear",
     defaultMessage: "Previous tax year",

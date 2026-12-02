@@ -1872,6 +1872,8 @@
       "colRate": "Rate",
       "conflict": "Reload",
       "empty": "No CCA classes for this tax year yet. Classes appear when assets are registered or opening UCC is entered at conversion.",
+      "exportPdf": "Export PDF",
+      "exportXlsx": "Export XLSX",
       "failed": "The CCA schedule couldn't be loaded.",
       "gridCaption": "CCA by class",
       "intro": "Choose how much capital cost allowance to claim for each class, from 0 to the maximum. The claim posts to the tax book only.",

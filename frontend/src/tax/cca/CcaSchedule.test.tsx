@@ -215,3 +215,17 @@ it("a loss year: the sentence says the loss increases", async () => {
   );
   expect(screen.getByTestId("cca-loss-increased")).toHaveTextContent("$1,800.00");
 });
+
+it("links the Schedule 8 exports of the year (I-03-T22)", async () => {
+  serve();
+  renderWithIntl(<CcaSchedule org={ORG} year={YEAR} />);
+  const pdf = await screen.findByRole("link", { name: "Export PDF" });
+  expect(pdf).toHaveAttribute(
+    "href",
+    `/api/v1/o/${ORG}/reports/cca-schedule/export?tax_year=2026&file=pdf`,
+  );
+  expect(screen.getByRole("link", { name: "Export XLSX" })).toHaveAttribute(
+    "href",
+    `/api/v1/o/${ORG}/reports/cca-schedule/export?tax_year=2026&file=xlsx`,
+  );
+});

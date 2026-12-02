@@ -14,6 +14,9 @@
  * accounting book is unchanged; a posted year is read-only with Reopen… (reason required). A 402
  * shows the gated panel (Tax), a 404 says the year has no schedule.
  *
+ * Export PDF / XLSX (I-03-T22) download the Schedule 8 from the K-01 report engine
+ * (`cca-schedule`), whose totals are the screen's.
+ *
  * I-03-T21 (wireframe I-03.2, i03-131): the panel also shows the loss the claim **creates** or
  * **increases**, and the toggle "Claim maximum even if it creates or increases a loss" — on, every
  * claim becomes its class maximum; off, the claims typed before come back — with its consequence
@@ -45,12 +48,19 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 import { GatedPanel, decisionFromError } from "@/catalogue/Gated";
 import { TaxBookFrame } from "@/components/TaxBook";
 import { useFormatMessage } from "@/i18n";
+import { exportUrl } from "@/reports/api";
 
 import { ccaApi, journalUrl, refusalMessage, type CcaRow, type CcaSchedule } from "./api";
 import { claimInRange, liveImpact, optimalClaims, optimalForRow, type LiveImpact } from "./impact";
 import { ccaMessages as m } from "./messages";
 
 export const MIN_REASON = 10;
+/** The Schedule 8 export is the K-01 report `cca-schedule` (I-03-T22): same pools as the screen. */
+export const CCA_REPORT = "cca-schedule";
+
+export function ccaExportUrl(org: string, year: number, file: "pdf" | "xlsx"): string {
+  return exportUrl(org, CCA_REPORT, { tax_year: String(year) }, file);
+}
 
 export function useMoney(): (amount: string) => string {
   const locale = useLocale() as AppLocale;
@@ -739,6 +749,12 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
             <span className="text-sm text-fg-muted">
               {fm(m.version, { version: data.version })}
             </span>
+            <a className="underline" href={ccaExportUrl(org, year, "pdf")} download>
+              {fm(m.exportPdf)}
+            </a>
+            <a className="underline" href={ccaExportUrl(org, year, "xlsx")} download>
+              {fm(m.exportXlsx)}
+            </a>
             <Link className="underline" href={`/o/${org}/tax/cca/${year - 1}`}>
               {fm(m.previousYear)}
             </Link>
