@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 22:00-0500\n"
+"POT-Creation-Date: 2026-12-02 02:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15832,6 +15832,14 @@ msgstr ""
 msgid "%(code)s is archived: restore it or pick another code."
 msgstr ""
 
+#, python-format
+msgid "No return form is in force for %(period)s."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)s names an unknown calculator %(source)s."
+msgstr ""
+
 msgid "Sales and other revenue"
 msgstr ""
 
@@ -15880,11 +15888,17 @@ msgstr ""
 msgid "Payment enclosed"
 msgstr ""
 
+msgid "Late adjustments carried into the period"
+msgstr ""
+
 msgid "No return is prepared for this period."
 msgstr ""
 
 #, python-format
 msgid "The return for %(period)s is filed. Amend it to change it."
+msgstr ""
+
+msgid "The QST return is prepared with the regular method."
 msgstr ""
 
 msgid "Only a draft return is recalculated."

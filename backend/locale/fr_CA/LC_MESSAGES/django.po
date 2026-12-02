@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 22:00-0500\n"
+"POT-Creation-Date: 2026-12-02 02:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17645,6 +17645,14 @@ msgstr "%(code)s (%(name)s) est en vigueur %(range)s, pas le %(date)s : choisiss
 msgid "%(code)s is archived: restore it or pick another code."
 msgstr "%(code)s est archivé : restaurez-le ou choisissez un autre code."
 
+#, python-format
+msgid "No return form is in force for %(period)s."
+msgstr "Aucun formulaire de déclaration n’est en vigueur pour %(period)s."
+
+#, python-format
+msgid "Line %(line)s names an unknown calculator %(source)s."
+msgstr "La ligne %(line)s désigne un calcul inconnu : %(source)s."
+
 msgid "Sales and other revenue"
 msgstr "Ventes et autres recettes"
 
@@ -17693,12 +17701,18 @@ msgstr "Remboursement demandé"
 msgid "Payment enclosed"
 msgstr "Paiement joint"
 
+msgid "Late adjustments carried into the period"
+msgstr "Redressements tardifs reportés dans la période"
+
 msgid "No return is prepared for this period."
 msgstr "Aucune déclaration n’est préparée pour cette période."
 
 #, python-format
 msgid "The return for %(period)s is filed. Amend it to change it."
 msgstr "La déclaration de la période %(period)s est produite. Modifiez-la pour la changer."
+
+msgid "The QST return is prepared with the regular method."
+msgstr "La déclaration de TVQ est préparée selon la méthode normale."
 
 msgid "Only a draft return is recalculated."
 msgstr "Seule une déclaration en brouillon est recalculée."
