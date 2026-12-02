@@ -5845,6 +5845,7 @@
     "category": {
       "banking": "Banking",
       "financial": "Financial",
+      "inventory": "Inventory",
       "payroll": "Payroll",
       "projects": "Projects and time",
       "purchases": "Purchases",
@@ -5915,6 +5916,20 @@
       "tabs": "Report views",
       "title": "Reports",
       "unstar": "Remove {name} from favourites"
+    },
+    "inventory": {
+      "allLocations": "All locations",
+      "differsTitle": "Differs from the GL by {difference}",
+      "groupBy": "Group by",
+      "groupOption": "{group, select, item {Item} category {Category} location {Location} other {{group}}}",
+      "item": "Item code or SKU",
+      "location": "Location",
+      "locationOption": "{code} · {name}",
+      "measure": "Show",
+      "measureOption": "{measure, select, value {Value} quantity {Quantity} other {{measure}}}",
+      "notBookSpecific": "Inventory isn't book-specific: the same figures in the accounting and tax books.",
+      "tieLine": "Stock value {value} · GL inventory balance {gl}",
+      "tiesTitle": "Ties to the GL"
     },
     "layout": {
       "addText": "Add text after {row}",
