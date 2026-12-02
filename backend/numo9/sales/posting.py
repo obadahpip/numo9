@@ -178,6 +178,9 @@ def approve(invoice: Invoice, user: Any) -> Invoice:
         from .revisions import start_revisions
 
         revision = start_revisions(locked, entry, person)
+        from numo9.timesheets.billing_sync import sync_invoice
+
+        sync_invoice(locked)  # J-03-T06: billed entries now carried by revision 0
         from numo9.inventory.sales_hooks import invoice_posted
 
         invoice_posted(locked, revision, person)  # H-04: issue tracked stock, post its COGS
@@ -247,6 +250,10 @@ def void(invoice: Invoice, user: Any, *, date: Any = None, reason: str = "") -> 
         from numo9.inventory.sales_hooks import invoice_voided
 
         invoice_voided(locked, person, date or locked.date)  # H-04: the stock comes back
+        from numo9.timesheets.billing_sync import release_invoice
+        from numo9.timesheets.models import ReleaseReason
+
+        release_invoice(locked, ReleaseReason.INVOICE_VOIDED)  # J-03-T06: entries billable again
         previous = locked.status
         locked.status = InvoiceStatus.VOID
         locked.void_entry = reversal

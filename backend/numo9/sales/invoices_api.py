@@ -120,6 +120,8 @@ def line_row(line: InvoiceLine | RecurringInvoiceLine) -> dict[str, Any]:
         "tax_amount": _money(line.tax_amount),
         "amount": _money(line.amount),
         **unit_row(line),
+        # J-03: a line carrying billed time or expenses (send it back to keep them billed).
+        "billable_key": str(key) if (key := getattr(line, "billable_key", None)) else None,
     }
 
 
@@ -251,6 +253,8 @@ class InvoiceLineSerializer(serializers.Serializer[Any]):
     unit = serializers.UUIDField(required=False, allow_null=True, default=None)
     #: The line's project (J-01-T08): the grid's optional Project column.
     project = serializers.UUIDField(required=False, allow_null=True, default=None)
+    #: J-03: the key of a line carrying billed entries, as read (left out: they are released).
+    billable_key = serializers.UUIDField(required=False, allow_null=True, default=None)
 
 
 class InvoiceSerializer(serializers.Serializer[Any]):
@@ -397,7 +401,11 @@ def _save(invoice: Invoice, values: dict[str, Any], records: dict[str, Any]) -> 
             tax_overridden=line["tax_overridden"],
             tracking=dict(line["tracking"] or {}),
             project=line["project"],
+            billable_key=line.get("billable_key"),
         ).save()
+    from numo9.timesheets.billing_sync import sync_invoice
+
+    sync_invoice(invoice)  # J-03-T06: billed entries follow their line, or are released
     return recalculate(invoice)
 
 
@@ -659,7 +667,12 @@ class InvoiceDetailView(InvoiceView):
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        invoice.soft_delete()
+        from numo9.timesheets.billing_sync import release_invoice
+        from numo9.timesheets.models import ReleaseReason
+
+        with transaction.atomic():
+            invoice.soft_delete()
+            release_invoice(invoice, ReleaseReason.INVOICE_DELETED)  # J-03-T06
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
