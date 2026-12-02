@@ -771,3 +771,15 @@ def next_asset_number(organisation_id: int) -> str:
         if tail.isdigit():
             highest = max(highest, int(tail))
     return f"{ASSET_NUMBER_PREFIX}{highest + 1:04d}"
+
+
+# ---- depreciation runs (I-02-T04): defined in their own module, registered here ------------------
+
+from .run_models import (  # noqa: E402
+    DepreciationLine,
+    DepreciationRun,
+    RunSource,
+    RunStatus,
+)
+
+__all__ = ["DepreciationLine", "DepreciationRun", "RunSource", "RunStatus"]

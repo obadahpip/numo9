@@ -1,0 +1,38 @@
+"""Helpers for the depreciation-run tests (I-02): registered assets with complete books."""
+
+from __future__ import annotations
+
+import datetime as dt
+from decimal import Decimal
+from typing import Any
+
+from numo9.tenancy.models import Organisation
+
+from .asset_helpers import fixed_asset
+
+
+def registered_asset(org: Organisation, type_: Any = None, **values: Any) -> Any:
+    """A registered asset (default: Furniture, 10,000.00 straight-line over 84 months from
+    1 Jul 2026, CCA class 8)."""
+    from numo9.assets.models import class_on
+
+    in_service = values.get("in_service_date", dt.date(2026, 7, 1))
+    fields: dict[str, Any] = {
+        "status": "registered",
+        "cca_class": class_on(values.pop("cca_class_no", "8"), in_service),
+        "purchase_date": values.get("purchase_date", in_service),
+        **values,
+    }
+    return fixed_asset(org, type_, **fields)
+
+
+def db_asset(org: Organisation, type_: Any = None, **values: Any) -> Any:
+    """A registered declining-balance asset (20 %, 10,000.00 from 1 Jul 2026)."""
+    fields: dict[str, Any] = {
+        "name": "Delivery van",
+        "book_method": "db",
+        "book_rate": Decimal("20"),
+        "useful_life_months": None,
+        **values,
+    }
+    return registered_asset(org, type_, **fields)
