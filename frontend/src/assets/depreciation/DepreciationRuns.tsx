@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Depreciation runs (I-02-T12), `/o/:org/assets/depreciation-runs` — wireframes I-02.1 / I-02.2.
+ * Depreciation runs (I-02-T12), `/o/:org/accounting/fixed-assets/depreciation-runs` — wireframes I-02.1 / I-02.2.
  *
  * The wizard: 1) choose the period end (a month end, defaults to the last one), 2) preview — the
  * totals by asset type (with the journal's two accounts) and every asset's charge in a

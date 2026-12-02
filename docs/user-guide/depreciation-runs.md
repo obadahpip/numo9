@@ -3,8 +3,8 @@
 A **depreciation run** posts the amortization of every registered fixed asset up to a month end as
 **one journal in the accounting book**. The **continuity report** then rolls cost and accumulated
 amortization forward and shows that the register ties to the general ledger. Open them from
-**Fixed assets → Depreciation runs** (`/o/<org>/assets/depreciation-runs`) and **Fixed assets →
-Continuity report** (`/o/<org>/assets/continuity`). The register itself — assets, asset types and
+**Fixed assets → Depreciation runs** (`/o/<org>/accounting/fixed-assets/depreciation-runs`) and **Fixed assets →
+Continuity report** (`/o/<org>/accounting/fixed-assets/continuity`). The register itself — assets, asset types and
 their accounts — is described in the asset register guide (I-01). The CCA claim (tax book) is a
 separate step (I-03): a run never touches the tax book.
 

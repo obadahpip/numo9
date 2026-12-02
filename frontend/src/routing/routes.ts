@@ -550,16 +550,29 @@ export const ORG_MODULES: readonly OrgModule[] = [
   },
   {
     // I-02-T12/T13: depreciation runs and the continuity report, beside the register (I-01).
-    path: "assets/depreciation-runs",
+    path: "accounting/fixed-assets/depreciation-runs",
     feature: "accounting.fixed_assets.read",
     label: labels.depreciationRuns,
-    aliases: ["depreciation", "depreciation-runs", "run-depreciation", "assets/depreciation"],
+    aliases: [
+      "depreciation",
+      "depreciation-runs",
+      "run-depreciation",
+      "assets/depreciation",
+      "assets/depreciation-runs",
+      "fixed-assets/depreciation-runs",
+    ],
   },
   {
-    path: "assets/continuity",
+    path: "accounting/fixed-assets/continuity",
     feature: "accounting.fixed_assets.read",
     label: labels.assetContinuity,
-    aliases: ["asset-continuity", "continuity", "fixed-asset-continuity"],
+    aliases: [
+      "asset-continuity",
+      "continuity",
+      "fixed-asset-continuity",
+      "assets/continuity",
+      "fixed-assets/continuity",
+    ],
   },
   {
     // FN-01-T13: the loan register (Finance product).

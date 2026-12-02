@@ -36,7 +36,7 @@ test("continuity: by type, assets on expand, ties to the GL, exports the same fi
       body: csv,
     });
   });
-  await page.goto(`/o/${ORG}/assets/continuity`);
+  await page.goto(`/o/${ORG}/accounting/fixed-assets/continuity`);
   await expect(
     page.getByRole("heading", { level: 1, name: "Fixed asset continuity" }),
   ).toBeVisible();

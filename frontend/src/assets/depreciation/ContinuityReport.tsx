@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Fixed asset continuity (I-02-T13), `/o/:org/assets/continuity` — wireframe I-02.3.
+ * Fixed asset continuity (I-02-T13), `/o/:org/accounting/fixed-assets/continuity` — wireframe I-02.3.
  *
  * From / To dates (defaults from the API: the fiscal year start → the last month end), the cost
  * roll-forward (opening, additions, disposals, closing) and the accumulated-amortization

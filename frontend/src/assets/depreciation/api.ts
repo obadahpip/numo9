@@ -171,6 +171,7 @@ export function refusalMessage(body: Refusal | undefined): string | null {
   return null;
 }
 
-export const depreciationRunsUrl = (org: string) => `/o/${org}/assets/depreciation-runs`;
-export const continuityUrl = (org: string) => `/o/${org}/assets/continuity`;
+export const depreciationRunsUrl = (org: string) =>
+  `/o/${org}/accounting/fixed-assets/depreciation-runs`;
+export const continuityUrl = (org: string) => `/o/${org}/accounting/fixed-assets/continuity`;
 export const journalUrl = (org: string, id: string) => `/o/${org}/accounting/journals/${id}`;

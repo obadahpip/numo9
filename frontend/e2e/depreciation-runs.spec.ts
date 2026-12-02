@@ -42,7 +42,7 @@ test("wizard: preview, post once, link the journal", async ({ page }) => {
     swap(runList({ results: [posted, run({ can_roll_back: false })], last_run: posted }));
     await r.fulfill({ status: 201, json: posted });
   });
-  await page.goto(`/o/${ORG}/assets/depreciation-runs`);
+  await page.goto(`/o/${ORG}/accounting/fixed-assets/depreciation-runs`);
   await expect(page.getByRole("heading", { level: 1, name: "Depreciation runs" })).toBeVisible();
   await expect(page.getByTestId("dep-last-run")).toHaveText("Last run: 31 Oct 2026 · JNL-0412");
   await expect(page.getByLabel("Run depreciation to")).toHaveValue("2026-11-30");
@@ -74,7 +74,7 @@ test("the GL lock refusal names the lock and nothing posts", async ({ page }) =>
     posts += 1;
     return r.fulfill({ status: 500, json: {} });
   });
-  await page.goto(`/o/${ORG}/assets/depreciation-runs`);
+  await page.goto(`/o/${ORG}/accounting/fixed-assets/depreciation-runs`);
   await page.getByLabel("Run depreciation to").fill("2026-06-30");
   await page.getByRole("button", { name: "Preview" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "GL locked" })).toContainText(
@@ -101,7 +101,7 @@ test("rollback: latest run only, reason required", async ({ page }) => {
     swap(runList({ results: [rolled], last_run: null }));
     await r.fulfill({ json: rolled });
   });
-  await page.goto(`/o/${ORG}/assets/depreciation-runs`);
+  await page.goto(`/o/${ORG}/accounting/fixed-assets/depreciation-runs`);
   const history = page.getByTestId("dep-history");
   await expect(history.getByRole("button", { name: "Roll back…" })).toHaveCount(1);
   await history.getByRole("button", { name: "Roll back…" }).click();
@@ -121,7 +121,7 @@ test("perf: a 5,000-asset preview renders in under 2 s, virtualised", async ({ p
   await mockRuns(page);
   const big = bigPreview(5000);
   await page.route(`${RUNS}/preview`, (r) => r.fulfill({ json: big }));
-  await page.goto(`/o/${ORG}/assets/depreciation-runs`);
+  await page.goto(`/o/${ORG}/accounting/fixed-assets/depreciation-runs`);
   await expect(page.getByRole("button", { name: "Preview" })).toBeEnabled();
   const started = Date.now();
   await page.getByRole("button", { name: "Preview" }).click();
