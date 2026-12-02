@@ -2228,3 +2228,86 @@ Rules fixed here (binding for K-04-T02 … T09):
 | 3 | Drill | Actual → ledger lines; budget → budget lines; variance none |
 | 4 | Rule | "Variance = actual − budget" in plain words under the table |
 | 5 | Drawer | The K-01 drill drawer; its total equals the figure |
+
+## H-08 · Simple assemblies (BOM) (H-08-T01)
+
+Phase 2, deliverable H-08 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-08
+card; gap #18 BOM). Low-fidelity frames for the bill-of-materials tab on an assembled item (with
+the cost roll-up preview), the build dialog and the max-buildable indicator with a posted build
+and its unbuild dialog. Same conventions as above (yellow numbered markers, legend under each
+frame, Canadian sample data continuing the H-03 … H-06 frames: SET-5 Oak dining set built from
+TB-200 Oak table, 4 × CH-100 Oak dining chair, PT-500 Wood stain (batch-tracked) and HW-12
+Hardware kit). Screens are built from `@numo9/ui` only (H-08-T08, T09). The design is original:
+Xero has no bills of materials or assemblies (gap #18), so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the H-08 pull request.
+
+Rules fixed here (binding for H-08-T02 … T11):
+
+- **Single level, versioned.** An assembled item (tracked stock) has bills of materials numbered
+  v1, v2…, each with an **effective-from date** and a status: draft (editable), active (in force
+  from its date until the next active version's) or archived. The version in force on a date is
+  the active one with the latest effective date on or before it. An active version is never
+  edited: changes are a new version, so the builds made with the old one keep their history.
+- **Components** are tracked stock items, each once per version, with a quantity per assembled
+  unit in the **component's base unit** and an optional scrap % (0 ≤ scrap < 100). The assembly
+  can't be its own component, and no chain of bills may lead back to it (A → B → A is refused
+  with the path).
+- **Roll-up** = Σ current cost (the costing method's, at the location) × quantity × (1 + scrap %),
+  plus the optional labour / overhead per unit; shown as a preview — the build posts at the costs
+  on its own date.
+- **Needed quantity** of a component for a build of N = N × quantity × (1 + scrap %), **rounded up**
+  to the component's quantity precision (whole units for serial-tracked components).
+- **Max-buildable** at a location = the lowest, over the components, of on hand ÷ gross quantity
+  per unit (whole assembled units), with the **limiting component** named. Components that allow
+  back-orders are flagged but don't limit, and don't block a build.
+- **Build** = one transaction: component issues at their cost, finished-goods receipt at Σ component
+  cost + labour / overhead (credited to an absorption account), numbered `BLD-0001`. A component
+  short at the location blocks the build (409) unless back-ordering is allowed for it.
+  Batch / serial components carry their picks (H-06); a batch- / serial-tracked assembly names its
+  new batch / serials.
+- **Unbuild** reverses a posted build at the same costs (reason required, the finished goods must
+  still be on hand); the build becomes Reversed.
+
+### H-08.1 Bill of materials tab with cost roll-up
+
+![BOM tab](wireframes/h08-124-bom-tab.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tab | Bill of materials tab on tracked items; reading needs `inventory.stock.view`, editing `inventory.stock.manage` |
+| 2 | Versions | Version picker with effective date and status; New version copies the lines into a draft; Activate checks the rules |
+| 3 | Grid | Component, quantity per assembled unit (component base unit), scrap %, gross quantity, unit cost, line cost |
+| 4 | Add | Tracked stock items only, each once; editable on a draft version only |
+| 5 | Cycle | Self-reference and cycles across bills refused (`inventory.bom.cycle`) naming the path |
+| 6 | Roll-up | Current costs at the chosen location, scrap included, labour / overhead, cost per unit |
+| 7 | Max-buildable | "Can build up to N" with the limiting component; Build… opens the build dialog |
+
+### H-08.2 Build dialog
+
+![Build dialog](wireframes/h08-125-build-dialog.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Assembly (version in force on the date), quantity, location, date |
+| 2 | Indicator | Max-buildable at the location, refreshed when quantity or location changes |
+| 3 | Picker | Batch / serial picker (H-06) for tracked components; FEFO suggestion for batches |
+| 4 | Needed | Quantity × gross quantity per unit, rounded up; back-order shown, not blocking |
+| 5 | Labour | Optional labour / overhead amount and the absorption account it credits |
+| 6 | Preview | Components at current cost + labour = finished-goods cost and unit cost |
+| 7 | Refusal | A short component (no back-order) blocks the build: 409 naming on hand and needed |
+
+### H-08.3 Max-buildable indicator, posted build and unbuild
+
+![Max-buildable and unbuild](wireframes/h08-126-max-buildable-unbuild.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | States | Green (enough for the quantity), amber (fewer), red (none), grey (no active bill) |
+| 2 | Tooltip | How N is computed; back-order components flagged, not limiting |
+| 3 | Movements | Assembly issues at cost, assembly receipt at Σ cost ÷ quantity; drill to the stock card |
+| 4 | Journal | Dr finished-goods inventory / Cr component inventory when the accounts differ (nothing when they are the same) and Dr inventory / Cr absorption for labour |
+| 5 | Unbuild | On a posted build (`inventory.stock.post`); the build becomes Reversed |
+| 6 | Reason and date | Reason required; date defaults to the build's; lock dates apply (423) |

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Assemblies — BOM tab on the item">
+<title>Numo9 wireframe — Assemblies — BOM tab on the item</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1100" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1112" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Items › SET-5</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">SET-5 Oak dining set</text>
+<text x="24" y="160" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Details</text>
+<text x="174" y="160" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Stock</text>
+<text x="324" y="160" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Batches/Serials</text>
+<text x="474" y="160" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Bill of materials</text>
+<rect x="474" y="168" width="120" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="624" y="160" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">History</text>
+<circle cx="740" cy="156" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="740" y="160" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<line x1="24" y1="172" x2="1416" y2="172" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="190" width="1392" height="56" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="44" y="223" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Version</text>
+<rect x="104" y="205" width="210" height="28" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="116" y="224" font-size="13" fill="#111111" font-weight="400" text-anchor="start">v3 · from 2026-11-01 · Active ▾</text>
+<rect x="330" y="208" width="70" height="22" rx="11" fill="#D1FADF" stroke="#D1FADF" stroke-width="1"/>
+<text x="365.0" y="223" font-size="12" fill="#027A48" font-weight="600" text-anchor="middle">Active</text>
+<text x="420" y="223" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">v2 2026-06-01 → 2026-10-31 (used by 14 builds, kept)  ·  v4 Draft</text>
+<circle cx="1000" cy="218" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1000" y="222" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="1080" y="201" width="150" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1155.0" y="223" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">New version</text>
+<rect x="1244" y="201" width="150" height="34" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1319.0" y="223" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Activate draft</text>
+<rect x="24" y="262" width="900" height="400" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="48" y="292" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Component</text>
+<text x="348" y="292" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Qty per set</text>
+<text x="458" y="292" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Unit</text>
+<text x="528" y="292" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Scrap %</text>
+<text x="618" y="292" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Gross qty</text>
+<text x="728" y="292" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Unit cost</text>
+<text x="838" y="292" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Line cost</text>
+<line x1="48" y1="304" x2="908" y2="304" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="334" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TB-200 Oak table</text>
+<text x="348" y="334" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="458" y="334" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea</text>
+<text x="528" y="334" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0</text>
+<text x="618" y="334" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="728" y="334" font-size="13" fill="#111111" font-weight="400" text-anchor="start">212.40</text>
+<text x="838" y="334" font-size="13" fill="#111111" font-weight="400" text-anchor="start">212.40</text>
+<text x="48" y="374" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="348" y="374" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="458" y="374" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea</text>
+<text x="528" y="374" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0</text>
+<text x="618" y="374" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="728" y="374" font-size="13" fill="#111111" font-weight="400" text-anchor="start">57.95</text>
+<text x="838" y="374" font-size="13" fill="#111111" font-weight="400" text-anchor="start">231.80</text>
+<text x="48" y="414" font-size="13" fill="#111111" font-weight="400" text-anchor="start">PT-500 Wood stain 500 mL  (batch)</text>
+<text x="348" y="414" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0.25</text>
+<text x="458" y="414" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea</text>
+<text x="528" y="414" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2</text>
+<text x="618" y="414" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0.255</text>
+<text x="728" y="414" font-size="13" fill="#111111" font-weight="400" text-anchor="start">11.20</text>
+<text x="838" y="414" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2.86</text>
+<text x="48" y="454" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HW-12 Hardware kit</text>
+<text x="348" y="454" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="458" y="454" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ea</text>
+<text x="528" y="454" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5</text>
+<text x="618" y="454" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1.05</text>
+<text x="728" y="454" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3.10</text>
+<text x="838" y="454" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3.26</text>
+<circle cx="900" cy="330" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="900" y="334" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="48" y="476" width="300" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="496" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">+ Add component (tracked stock items)</text>
+<circle cx="370" cy="491" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="370" y="495" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="48" y="524" width="852" height="50" rx="6" fill="#FEF3F2" stroke="#FDA29B" stroke-width="1"/>
+<text x="64" y="546" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">SET-5 can't be a component of its own bill, and a component whose bill uses SET-5</text>
+<text x="64" y="564" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">(SET-5 → TB-200 → SET-5) is refused: assemblies are single level, no cycles.</text>
+<circle cx="880" cy="549" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="880" y="553" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="944" y="262" width="472" height="400" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="968" y="296" font-size="17" fill="#111111" font-weight="700" text-anchor="start">Cost roll-up preview</text>
+<circle cx="1390" cy="291" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1390" y="295" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="968" y="326" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">At Main Warehouse · current costs (moving average)</text>
+<text x="968" y="366" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Components</text>
+<text x="1392" y="366" font-size="13" fill="#111111" font-weight="400" text-anchor="end">450.32</text>
+<text x="968" y="396" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Scrap included</text>
+<text x="1392" y="396" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.21</text>
+<text x="968" y="426" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Labour / overhead per set</text>
+<text x="1392" y="426" font-size="13" fill="#111111" font-weight="400" text-anchor="end">25.00</text>
+<line x1="968" y1="446" x2="1392" y2="446" stroke="#D0D5DD" stroke-width="1"/>
+<text x="968" y="474" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Cost per set</text>
+<text x="1392" y="474" font-size="15" fill="#111111" font-weight="700" text-anchor="end">475.32</text>
+<text x="968" y="510" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Roll-up = Σ current cost × qty × (1 + scrap %).</text>
+<text x="968" y="530" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">The build posts at the costs on its date.</text>
+<rect x="968" y="560" width="424" height="70" rx="6" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="984" y="584" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Can build up to 6 at Main Warehouse</text>
+<text x="984" y="606" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">Limited by CH-100 Oak dining chair (26 on hand)</text>
+<circle cx="1370" cy="595" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1370" y="599" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="24" y="690" width="150" height="34" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="99.0" y="712" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Build…</text>
+<text x="190" y="712" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Opens the build dialog with this version and Main Warehouse.</text>
+<line x1="24" y1="850" x2="1416" y2="850" stroke="#D0D5DD" stroke-width="1"/>
+<text x="24" y="874" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="36" cy="898" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="902" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="56" y="902" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Bill of materials tab on tracked items; read needs inventory.stock.view, edit .manage</text>
+<circle cx="736" cy="898" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="736" y="902" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="756" y="902" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Versions with effective date; active one in force; used versions kept, never edited</text>
+<circle cx="36" cy="924" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="928" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="56" y="928" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Component grid: qty per assembly in the component's base unit, scrap %, gross qty</text>
+<circle cx="736" cy="924" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="736" y="928" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="756" y="928" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Components: tracked stock items, once each; editing only on a draft version</text>
+<circle cx="36" cy="950" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="954" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="56" y="954" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Self-reference and cycles across bills refused (inventory.bom.cycle) with the path</text>
+<circle cx="736" cy="950" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="736" y="954" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="756" y="954" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Roll-up preview: current costs at the chosen location, labour line, cost per unit</text>
+<circle cx="36" cy="976" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="36" y="980" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="56" y="980" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Max-buildable with the limiting component (amber); opens the build dialog</text>
+</svg>
