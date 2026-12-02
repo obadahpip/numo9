@@ -19413,6 +19413,198 @@ msgid "Remaining budget"
 msgstr "Budget restant"
 
 #, python-format
+msgid "The %(what)s must be a tracked stock item."
+msgstr "L’élément « %(what)s » doit être un article stocké suivi."
+
+msgid "Choose an active account of this organisation."
+msgstr "Choisissez un compte actif de cette organisation."
+
+msgid "Choose a component of this organisation."
+msgstr "Choisissez un composant de cette organisation."
+
+#, python-format
+msgid "%(item)s can't be a component of its own bill of materials."
+msgstr "%(item)s ne peut pas être un composant de sa propre nomenclature."
+
+#, python-format
+msgid "%(item)s is already a component: change its quantity instead."
+msgstr "%(item)s est déjà un composant : modifiez plutôt sa quantité."
+
+msgid "Enter the quantity of each component."
+msgstr "Saisissez la quantité de chaque composant."
+
+#, python-format
+msgid "Line %(line)s: enter a quantity above zero."
+msgstr "Ligne %(line)s : saisissez une quantité supérieure à zéro."
+
+#, python-format
+msgid "Line %(line)s: use at most %(places)s decimals."
+msgstr "Ligne %(line)s : utilisez au plus %(places)s décimales."
+
+msgid "Enter the scrap percentage as a number."
+msgstr "Saisissez le pourcentage de rebut sous forme de nombre."
+
+#, python-format
+msgid "Line %(line)s: enter a scrap percentage from 0 to 99.99."
+msgstr "Ligne %(line)s : saisissez un pourcentage de rebut de 0 à 99,99."
+
+#, python-format
+msgid "This would make %(item)s part of itself (%(path)s). Assemblies are single level: remove the component that leads back to it."
+msgstr "%(item)s ferait alors partie de lui-même (%(path)s). Les assemblages n’ont qu’un niveau : retirez le composant qui y ramène."
+
+msgid "assembled item"
+msgstr "article assemblé"
+
+#, python-format
+msgid "Version %(version)s is %(status)s and can't be changed: create a new version instead."
+msgstr "La version %(version)s a le statut « %(status)s » et ne peut pas être modifiée : créez plutôt une nouvelle version."
+
+msgid "Enter the labour / overhead as an amount."
+msgstr "Saisissez la main-d’œuvre et les frais généraux sous forme de montant."
+
+msgid "Labour / overhead can't be negative."
+msgstr "La main-d’œuvre et les frais généraux ne peuvent pas être négatifs."
+
+msgid "Choose the account the labour / overhead is absorbed into."
+msgstr "Choisissez le compte qui absorbe la main-d’œuvre et les frais généraux."
+
+msgid "Add at least one component before activating the bill."
+msgstr "Ajoutez au moins un composant avant d’activer la nomenclature."
+
+#, python-format
+msgid "Version %(version)s is already in force from %(date)s: archive it or choose another date."
+msgstr "La version %(version)s est déjà en vigueur à partir du %(date)s : archivez-la ou choisissez une autre date."
+
+#, python-format
+msgid "Another version is already in force from %(date)s."
+msgstr "Une autre version est déjà en vigueur à partir du %(date)s."
+
+#, python-format
+msgid "Version %(version)s is already archived."
+msgstr "La version %(version)s est déjà archivée."
+
+msgid "Use draft, active or archived."
+msgstr "Utilisez brouillon, actif ou archivé."
+
+msgid "Choose the assembled item."
+msgstr "Choisissez l’article assemblé."
+
+msgid "Choose the assembled item and the quantity."
+msgstr "Choisissez l’article assemblé et la quantité."
+
+msgid "This bill of materials doesn't exist."
+msgstr "Cette nomenclature n’existe pas."
+
+msgid "A posted build can't be deleted: unbuild it instead."
+msgstr "Un assemblage comptabilisé ne peut pas être supprimé : désassemblez-le plutôt."
+
+#, python-format
+msgid "%(item)s: %(on_hand)s on hand, %(needed)s needed"
+msgstr "%(item)s : %(on_hand)s en stock, %(needed)s nécessaires"
+
+#, python-format
+msgid "Not enough components at %(location)s — %(list)s. Reduce the quantity, receive the components first, or allow back-orders for them."
+msgstr "Composants insuffisants à %(location)s — %(list)s. Réduisez la quantité, recevez d’abord les composants ou autorisez les commandes en souffrance pour eux."
+
+msgid "Build a quantity above zero."
+msgstr "Assemblez une quantité supérieure à zéro."
+
+#, python-format
+msgid "Build at most %(places)s decimals of %(item)s."
+msgstr "Assemblez au plus %(places)s décimales de %(item)s."
+
+msgid "Only a tracked stock item can be built."
+msgstr "Seul un article stocké suivi peut être assemblé."
+
+#, python-format
+msgid "Choose an active bill of materials of %(item)s."
+msgstr "Choisissez une nomenclature active de %(item)s."
+
+#, python-format
+msgid "%(item)s has no active bill of materials on %(date)s."
+msgstr "%(item)s n’a pas de nomenclature active le %(date)s."
+
+msgid "The bill of materials has no components."
+msgstr "La nomenclature n’a aucun composant."
+
+msgid "Enter the labour / overhead as an amount of zero or more, to the cent."
+msgstr "Saisissez la main-d’œuvre et les frais généraux sous forme de montant de zéro ou plus, au cent près."
+
+msgid "The build has no components to issue."
+msgstr "L’assemblage n’a aucun composant à sortir."
+
+#, python-format
+msgid "Assembly build %(number)s — %(item)s × %(qty)s"
+msgstr "Assemblage %(number)s — %(item)s × %(qty)s"
+
+#, python-format
+msgid "Labour / overhead absorbed — %(build)s"
+msgstr "Main-d’œuvre et frais généraux absorbés — %(build)s"
+
+#, python-format
+msgid "Rounding of %(build)s"
+msgstr "Arrondi de %(build)s"
+
+#, python-format
+msgid "Only a posted build can be unbuilt: %(build)s is %(status)s."
+msgstr "Seul un assemblage comptabilisé peut être désassemblé : %(build)s a le statut « %(status)s »."
+
+msgid "labour / overhead per unit"
+msgstr "main-d’œuvre et frais généraux par unité"
+
+msgid "labour / overhead absorption account"
+msgstr "compte d’absorption de la main-d’œuvre et des frais généraux"
+
+msgid "bill of materials"
+msgstr "nomenclature"
+
+msgid "bills of materials"
+msgstr "nomenclatures"
+
+msgid "quantity per unit (component base unit)"
+msgstr "quantité par unité (unité de base du composant)"
+
+msgid "scrap %"
+msgstr "% de rebut"
+
+msgid "bill of materials line"
+msgstr "ligne de nomenclature"
+
+msgid "bill of materials lines"
+msgstr "lignes de nomenclature"
+
+msgid "labour / overhead"
+msgstr "main-d’œuvre et frais généraux"
+
+msgid "components cost"
+msgstr "coût des composants"
+
+msgid "labour / overhead journal"
+msgstr "écriture de main-d’œuvre et frais généraux"
+
+msgid "assembly build"
+msgstr "assemblage"
+
+msgid "assembly builds"
+msgstr "assemblages"
+
+msgid "build"
+msgstr "assemblage"
+
+msgid "needed quantity"
+msgstr "quantité nécessaire"
+
+msgid "assembly build line"
+msgstr "ligne d’assemblage"
+
+msgid "assembly build lines"
+msgstr "lignes d’assemblage"
+
+#, python-format
+msgid "Build %(number)s"
+msgstr "Assemblage %(number)s"
+
+#, python-format
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
 #~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
 

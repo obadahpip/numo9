@@ -17,6 +17,8 @@ STOCK_AUDIT_TYPES = (
     "inventory.TrackingSettings",
     "inventory.ReorderRule",
     "inventory.StockTake",
+    "inventory.BillOfMaterials",
+    "inventory.AssemblyBuild",
 )
 
 
@@ -66,6 +68,8 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.ReorderRule"] = _sweep_reorder_rule
         SWEEP_FACTORIES["inventory.LowStockAlert"] = _sweep_low_stock_alert
         SWEEP_FACTORIES["inventory.StockTake"] = _sweep_stock_take
+        SWEEP_FACTORIES["inventory.BillOfMaterials"] = _sweep_bom
+        SWEEP_FACTORIES["inventory.AssemblyBuild"] = _sweep_build
 
         from numo9.items.guards import TRACKING_PROBES
 
@@ -314,5 +318,38 @@ def _sweep_stock_take(organisation: Any) -> Any:
     from .models import StockTake
 
     made = StockTake(organisation=organisation, location=_sweep_location(organisation))
+    made.save()
+    return made
+
+
+def _sweep_bom(organisation: Any) -> Any:
+    import datetime as dt
+
+    from .assembly_models import BillOfMaterials
+
+    made = BillOfMaterials(
+        organisation=organisation,
+        item=_sweep_tracked_item(organisation, "none"),
+        effective_from=dt.date(2026, 1, 1),
+    )
+    made.save()
+    return made
+
+
+def _sweep_build(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from .assembly_models import AssemblyBuild
+
+    bom = _sweep_bom(organisation)
+    made = AssemblyBuild(
+        organisation=organisation,
+        bom=bom,
+        item=bom.item,
+        location=_sweep_location(organisation),
+        date=dt.date(2026, 1, 1),
+        quantity=Decimal(1),
+    )
     made.save()
     return made

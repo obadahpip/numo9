@@ -27,6 +27,8 @@ TRANSFER = "inventory.transfer"
 #: H-05: cost corrections (source id: the corrected movement) and landed costs (the allocation).
 COST_CORRECTION = "inventory.cost_correction"
 LANDED_COST = "inventory.landed_cost"
+#: H-08: an assembly build (component issues, finished-goods receipt; source id: the build).
+ASSEMBLY_BUILD = "inventory.assembly_build"
 
 _resolvers: dict[str, Resolver] = {}
 
@@ -136,6 +138,17 @@ def _landed_costs(ids: list[str]) -> dict[str, tuple[str, str]]:
     return found
 
 
+def _builds(ids: list[str]) -> dict[str, tuple[str, str]]:
+    from .assembly_models import AssemblyBuild
+
+    return _by_public_id(
+        AssemblyBuild,
+        ids,
+        lambda b: _("Build %(number)s") % {"number": b.number or _("Draft")},
+        "inventory/builds/{row.public_id}",
+    )
+
+
 register(GOODS_RECEIPT, _receipts)
 register(BILL, _bills)
 register(INVOICE_REVISION, _revisions)
@@ -144,6 +157,7 @@ register(ADJUSTMENT, _documents("adjustments"))
 register(TRANSFER, _documents("transfers"))
 register(COST_CORRECTION, _corrections)
 register(LANDED_COST, _landed_costs)
+register(ASSEMBLY_BUILD, _builds)
 
 
 def describe(movements: Iterable[Any], organisation: Any) -> dict[tuple[str, str], dict[str, Any]]:

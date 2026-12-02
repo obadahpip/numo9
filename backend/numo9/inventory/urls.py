@@ -2,7 +2,15 @@
 
 from django.urls import path
 
-from . import api, costing_api, documents_api, reorder_api, stocktake_api, tracking_api
+from . import (
+    api,
+    assembly_api,
+    costing_api,
+    documents_api,
+    reorder_api,
+    stocktake_api,
+    tracking_api,
+)
 
 ORG = "o/<uuid:org>/inventory/"
 LOCATION = f"{ORG}locations/<uuid:public_id>"
@@ -210,5 +218,32 @@ urlpatterns += [
             ("approve", stocktake_api.StockTakeApproveView),
             ("cancel", stocktake_api.StockTakeCancelView),
         )
+    ),
+]
+
+# Simple assemblies (H-08-T07): bills of materials, roll-up, max-buildable, builds.
+BOM = f"{ORG}boms/<uuid:public_id>"
+BUILD = f"{ORG}builds/<uuid:public_id>"
+urlpatterns += [
+    path(f"{ORG}boms", assembly_api.BomListView.as_view(), name="inventory-boms"),
+    path(BOM, assembly_api.BomDetailView.as_view(), name="inventory-bom"),
+    path(f"{BOM}/activate", assembly_api.BomActivateView.as_view(), name="inventory-bom-activate"),
+    path(f"{BOM}/archive", assembly_api.BomArchiveView.as_view(), name="inventory-bom-archive"),
+    path(
+        f"{BOM}/new-version",
+        assembly_api.BomNewVersionView.as_view(),
+        name="inventory-bom-new-version",
+    ),
+    path(f"{BOM}/roll-up", assembly_api.BomRollUpView.as_view(), name="inventory-bom-roll-up"),
+    path(
+        f"{BOM}/max-buildable",
+        assembly_api.BomMaxBuildableView.as_view(),
+        name="inventory-bom-max-buildable",
+    ),
+    path(f"{ORG}builds", assembly_api.BuildListView.as_view(), name="inventory-builds"),
+    path(BUILD, assembly_api.BuildDetailView.as_view(), name="inventory-build"),
+    path(f"{BUILD}/post", assembly_api.BuildPostView.as_view(), name="inventory-build-post"),
+    path(
+        f"{BUILD}/unbuild", assembly_api.BuildUnbuildView.as_view(), name="inventory-build-unbuild"
     ),
 ]
