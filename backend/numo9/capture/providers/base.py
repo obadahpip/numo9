@@ -256,6 +256,8 @@ class ExtractionProvider(Protocol):
     ``onserver`` for Numo9's own servers, else a region code (``eu``, ``ca``…)."""
 
     key: str
-    region: str
+
+    @property
+    def region(self) -> str: ...
 
     def extract(self, data: bytes, mime: str, *, name: str = "") -> ExtractionResult: ...

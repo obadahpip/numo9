@@ -100,7 +100,7 @@ signed**; the Client contracts and pays each of them directly (Agreement §8.6).
 | SP-06 | **Anti-spam service** — Cloudflare Turnstile or hCaptcha | Bot check on public forms | IP address, browser signals (no form content) | Provider's global network | Planned (Q-02-T03) | Client |
 | SP-07 | **Expo Push Service → Apple APNs / Google FCM** | Mobile push notifications | D-22 | United States (provider infrastructure) | Planned (Phase 7) | Client (developer accounts) |
 | SP-08 | **SMS / WhatsApp provider** (e.g., Twilio, Meta) | Payment reminders | Phone number, reminder text | To be decided | **Hooks only — not enabled** (A-07-T12, D-07-T02) | Client |
-| SP-09 | **Paid OCR / extraction provider** | Bill and receipt extraction | Uploaded documents (D-08) | To be decided | **Not used** — default is on-server Tesseract in `hel1` (E-05); added only if the Client elects it | Client |
+| SP-09 | **Paid OCR / extraction provider** — Microsoft Azure AI Document Intelligence (prebuilt invoice model), adapter `numo9.capture.providers.azure` (E-05-T20) | Bill and receipt extraction | The document's bytes only (D-08) — no organisation, user or contact data | The Azure resource's region, which must be in `NUMO9_CAPTURE_ALLOWED_REGIONS` (default `eu`, per ADR-0002; ADR-0012 rule 3) — any other region is never called | **Not used** — default is the on-server engine (pdfplumber + Tesseract) in `hel1` (E-05, ADR-0012); used only for organisations with the platform flag `capture.paid_provider` once the Client elects it, configures the resource and this row names its region | Client |
 
 ### Third parties that receive no personal data
 
@@ -121,3 +121,4 @@ Listed so the register is complete; none of them receives Client or user persona
 | Date | Change | By |
 |---|---|---|
 | 2026-11-09 | First version (S-02-T09), per ADR-0002 | GMA |
+| 2026-12-02 | SP-09 named: the optional paid extraction adapter (Azure AI Document Intelligence) behind the `capture.paid_provider` flag and the region allow-list; default stays on-server (E-05-T20, ADR-0012) | GMA |
