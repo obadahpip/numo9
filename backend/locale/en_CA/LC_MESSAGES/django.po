@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 20:44-0500\n"
+"POT-Creation-Date: 2026-12-01 21:56-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -199,7 +199,193 @@ msgstr ""
 msgid "Your password can't be one that has appeared in a known data breach."
 msgstr ""
 
+msgid "Use a whole number."
+msgstr ""
+
+msgid "Use draft, registered or disposed."
+msgstr ""
+
+msgid "Order by number, name, cost, purchase_date or in_service_date."
+msgstr ""
+
+msgid "Use an id from the list."
+msgstr ""
+
+msgid "This asset type doesn't exist."
+msgstr ""
+
+#, python-format
+msgid "There is no CCA class %(n)s."
+msgstr ""
+
+#, python-format
+msgid "Class %(n)s isn't available for property put in service on %(day)s."
+msgstr ""
+
+msgid "Choose the asset type."
+msgstr ""
+
+msgid "Use a date like 2026-12-31."
+msgstr ""
+
+#, python-format
+msgid "%(asset)s is disposed: its record is read-only."
+msgstr ""
+
+#, python-format
+msgid "%(asset)s is in the register: only a draft is deleted."
+msgstr ""
+
+msgid "That bill line doesn't exist."
+msgstr ""
+
+msgid "That journal doesn't exist."
+msgstr ""
+
+msgid "That document doesn't exist."
+msgstr ""
+
 msgid "Fixed assets"
+msgstr ""
+
+#, python-format
+msgid "Asset from bill %(number)s"
+msgstr ""
+
+msgid "Approve the bill first: assets are created from a posted bill."
+msgstr ""
+
+msgid "Code the line to a fixed-asset account first."
+msgstr ""
+
+#, python-format
+msgid "No asset type uses %(account)s as its cost account: add an asset type for it, or recode the line."
+msgstr ""
+
+#, python-format
+msgid "%(type)s keeps its cost in %(account)s, not in the line's account."
+msgstr ""
+
+msgid "The line's cost is already in the register."
+msgstr ""
+
+msgid "Give every asset a cost, or none to split the line evenly."
+msgstr ""
+
+msgid "Every asset of a split costs more than zero."
+msgstr ""
+
+#, python-format
+msgid "The assets add up to %(total)s but the line's cost net of recoverable tax is %(line)s: the split must equal it (difference %(difference)s)."
+msgstr ""
+
+msgid "Split a line into 1 to 500 assets."
+msgstr ""
+
+#, python-format
+msgid "Assets created from bill %(number)s"
+msgstr ""
+
+#, python-format
+msgid "%(name)s (%(n)s of %(count)s)"
+msgstr ""
+
+msgid "Wait until the file has been checked for viruses."
+msgstr ""
+
+msgid "Add an asset type first: it says where the asset's cost is kept."
+msgstr ""
+
+msgid "Choose a CSV or Excel file."
+msgstr ""
+
+#, python-format
+msgid "Import at most %(max)d assets at a time."
+msgstr ""
+
+msgid "The mapping isn't readable."
+msgstr ""
+
+#, python-format
+msgid "%(value)s isn't an amount."
+msgstr ""
+
+#, python-format
+msgid "%(value)s isn't a date: use 2026-07-01."
+msgstr ""
+
+#, python-format
+msgid "%(value)s isn't a rate."
+msgstr ""
+
+msgid "Enter the useful life as whole months."
+msgstr ""
+
+#, python-format
+msgid "Use straight-line or declining balance, not %(value)s."
+msgstr ""
+
+msgid "Use full month or half month."
+msgstr ""
+
+msgid "Use yes or no."
+msgstr ""
+
+msgid "Use draft or registered."
+msgstr ""
+
+#, python-format
+msgid "No asset type is called %(name)s."
+msgstr ""
+
+msgid "A new asset needs a name and an asset type."
+msgstr ""
+
+#, python-format
+msgid "%(asset)s is registered: it can't go back to draft."
+msgstr ""
+
+#, python-format
+msgid "Fixed assets import: %(file)s"
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s already has this asset number."
+msgstr ""
+
+msgid "Approve the bill first: an asset is registered against a posted bill."
+msgstr ""
+
+#, python-format
+msgid "The bill line is coded to %(line)s, not to %(account)s, the cost account of %(type)s: recode the line or choose another asset type."
+msgstr ""
+
+msgid "no account"
+msgstr ""
+
+msgid "That journal line doesn't exist."
+msgstr ""
+
+msgid "Post the journal first: an asset is registered against a posted journal."
+msgstr ""
+
+#, python-format
+msgid "The journal line is coded to %(line)s, not to %(account)s."
+msgstr ""
+
+msgid "Choose the journal line that debits the asset's cost."
+msgstr ""
+
+#, python-format
+msgid "The line put %(available)s on the account and its other assets already cost %(used)s: this asset can cost %(left)s at most."
+msgstr ""
+
+#, python-format
+msgid "%(bill)s can't be voided: %(why)s"
+msgstr ""
+
+#, python-format
+msgid "fixed assets are registered from it (%(assets)s) — remove them from the register first."
 msgstr ""
 
 msgid "Declining balance"
@@ -420,10 +606,42 @@ msgstr ""
 msgid "opening accumulated amortization"
 msgstr ""
 
+msgid "source journal"
+msgstr ""
+
+msgid "source journal line ID"
+msgstr ""
+
+msgid "registered at"
+msgstr ""
+
+msgid "registered by"
+msgstr ""
+
 msgid "fixed asset"
 msgstr ""
 
 msgid "fixed assets"
+msgstr ""
+
+msgid "See fixed assets, asset types, schedules and the register's reconciliation"
+msgstr ""
+
+msgid "Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types"
+msgstr ""
+
+#, python-format
+msgid "%(asset)s is already %(status)s: only a draft is registered."
+msgstr ""
+
+msgid "That account doesn't exist."
+msgstr ""
+
+#, python-format
+msgid "%(type)s has assets: move them to another type first."
+msgstr ""
+
+msgid "Use a date like 2026-07-01."
 msgstr ""
 
 msgid "Use a short number without spaces that starts with a letter or a digit, e.g. FA-0012 (20 characters at most)."
@@ -439,13 +657,7 @@ msgstr ""
 msgid "Choose draft, registered or disposed."
 msgstr ""
 
-msgid "Choose the asset type."
-msgstr ""
-
 msgid "Choose an asset type of this organisation."
-msgstr ""
-
-msgid "That bill line doesn't exist."
 msgstr ""
 
 msgid "Enter a cost of zero or more."
@@ -1339,6 +1551,9 @@ msgstr ""
 msgid "Line of credit statement interest posted"
 msgstr ""
 
+msgid "Asset registered"
+msgstr ""
+
 #, python-format
 msgid "%(start)s to %(end)s · times in %(zone)s"
 msgstr ""
@@ -1366,13 +1581,7 @@ msgstr ""
 msgid "That bank transaction doesn't exist."
 msgstr ""
 
-msgid "That account doesn't exist."
-msgstr ""
-
 msgid "That contact doesn't exist."
-msgstr ""
-
-msgid "That document doesn't exist."
 msgstr ""
 
 msgid "This transaction is already voided."
@@ -1978,9 +2187,6 @@ msgid "Unreconcile statement lines dated in a locked Bank period"
 msgstr ""
 
 msgid "Use a date as YYYY-MM-DD."
-msgstr ""
-
-msgid "Use a whole number."
 msgstr ""
 
 #, python-format
@@ -3126,6 +3332,12 @@ msgid "Enter time on projects, run timers and submit timesheets"
 msgstr ""
 
 msgid "Approve and reject time on projects"
+msgstr ""
+
+msgid "See the fixed-asset register, schedules and its reconciliation to the ledger"
+msgstr ""
+
+msgid "Add, import and register fixed assets and set up asset types"
 msgstr ""
 
 msgid "See amounts in foreign currencies and exchange gains and losses"
@@ -5242,9 +5454,6 @@ msgstr ""
 msgid "A free trial was already used with this email address. Choose a package to start using Numo9 with this organisation."
 msgstr ""
 
-msgid "Wait until the file has been checked for viruses."
-msgstr ""
-
 msgid "This action reads PDF files and images only."
 msgstr ""
 
@@ -5258,9 +5467,6 @@ msgid "Expense claims arrive with Purchases in Phase 1."
 msgstr ""
 
 msgid "Create a fixed asset"
-msgstr ""
-
-msgid "The fixed asset register arrives in Phase 2."
 msgstr ""
 
 msgid "Uploading"
@@ -7496,6 +7702,22 @@ msgid "Not a valid id."
 msgstr ""
 
 #, python-format
+msgid "Batch %(batch)s of %(item)s expires %(date)s"
+msgstr ""
+
+#, python-format
+msgid "%(qty)s in stock expire on %(date)s (in %(days)s days). Sell or use them first."
+msgstr ""
+
+#, python-format
+msgid "Batch %(batch)s of %(item)s has expired"
+msgstr ""
+
+#, python-format
+msgid "%(qty)s in stock expired on %(date)s. Write them off or move them to quarantine."
+msgstr ""
+
+#, python-format
 msgid "Received on %(order)s"
 msgstr ""
 
@@ -7789,6 +8011,9 @@ msgstr ""
 msgid "reversal date"
 msgstr ""
 
+msgid "batches and serial numbers"
+msgstr ""
+
 msgid "Stock count"
 msgstr ""
 
@@ -7992,6 +8217,78 @@ msgstr ""
 msgid "landed cost shares"
 msgstr ""
 
+msgid "batch number"
+msgstr ""
+
+msgid "manufacture date"
+msgstr ""
+
+msgid "expiry date"
+msgstr ""
+
+msgid "expiry alert sent"
+msgstr ""
+
+msgid "expiry alert for"
+msgstr ""
+
+msgid "batches"
+msgstr ""
+
+msgid "batch level"
+msgstr ""
+
+msgid "batch levels"
+msgstr ""
+
+msgid "In stock"
+msgstr ""
+
+msgid "Issued"
+msgstr ""
+
+msgid "Scrapped"
+msgstr ""
+
+msgid "last movement"
+msgstr ""
+
+msgid "serial numbers"
+msgstr ""
+
+msgid "movement"
+msgstr ""
+
+msgid "movement batch"
+msgstr ""
+
+msgid "movement batches"
+msgstr ""
+
+msgid "movement serial number"
+msgstr ""
+
+msgid "movement serial numbers"
+msgstr ""
+
+msgid "line tracking"
+msgstr ""
+
+msgid "Warn and allow"
+msgstr ""
+
+msgid "issuing an expired batch"
+msgstr ""
+
+msgid "expiry alert (days before)"
+msgstr ""
+
+msgid "batch settings"
+msgstr ""
+
+msgid "Batch settings"
+msgstr ""
+
 msgid "A cost revaluation changes value only: its quantity is zero."
 msgstr ""
 
@@ -8140,6 +8437,143 @@ msgstr ""
 msgid "%(location)s is archived: choose an active location, or restore it first."
 msgstr ""
 
+msgid "Batches and serial numbers must be a set of named values."
+msgstr ""
+
+msgid "Serial numbers must be a list."
+msgstr ""
+
+#, python-format
+msgid "Enter the %(what)s."
+msgstr ""
+
+#, python-format
+msgid "A %(what)s has at most %(max)s characters: %(value)s"
+msgstr ""
+
+msgid "Enter dates as YYYY-MM-DD."
+msgstr ""
+
+msgid "Each batch needs a number and a quantity."
+msgstr ""
+
+msgid "Enter the quantity of each batch."
+msgstr ""
+
+msgid "Enter a quantity above zero for each batch."
+msgstr ""
+
+#, python-format
+msgid "%(item)s isn't tracked by batch or serial number: clear them."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is tracked by batch: enter batches, not serial numbers."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is tracked by serial number: enter serial numbers, not batches."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is tracked by serial number: enter its %(count)s serial numbers."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is tracked by batch: enter the batches of the %(count)s moved."
+msgstr ""
+
+#, python-format
+msgid "%(item)s: only %(available)s in unexpired batches at %(location)s, %(qty)s needed. Pick the batches."
+msgstr ""
+
+#, python-format
+msgid "%(item)s: the batches add up to %(total)s, the line moves %(qty)s."
+msgstr ""
+
+#, python-format
+msgid "%(item)s: each batch once per line."
+msgstr ""
+
+#, python-format
+msgid "Batch %(batch)s: the expiry date is before the manufacture date."
+msgstr ""
+
+#, python-format
+msgid "Batch %(batch)s of %(item)s already has the %(what)s %(known)s: use that date, or another batch number."
+msgstr ""
+
+#, python-format
+msgid "%(item)s has no batch %(batch)s."
+msgstr ""
+
+#, python-format
+msgid "Batch %(batch)s of %(item)s: %(available)s at %(location)s, %(qty)s needed."
+msgstr ""
+
+#, python-format
+msgid "Batch %(batch)s of %(item)s expired on %(date)s: the organisation doesn't issue expired batches. Choose another batch."
+msgstr ""
+
+#, python-format
+msgid "Batch %(batch)s of %(item)s expired on %(date)s."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is tracked by serial number: move whole units."
+msgstr ""
+
+#, python-format
+msgid "%(item)s: serial numbers entered twice: %(numbers)s"
+msgstr ""
+
+#, python-format
+msgid "%(item)s: %(given)s serial numbers for a quantity of %(qty)s."
+msgstr ""
+
+#, python-format
+msgid "Serial %(serial)s of %(item)s is already in stock at %(location)s."
+msgstr ""
+
+msgid "isn't known"
+msgstr ""
+
+msgid "was already issued"
+msgstr ""
+
+msgid "was scrapped"
+msgstr ""
+
+#, python-format
+msgid "Serial %(serial)s of %(item)s %(state)s: it can't go out again."
+msgstr ""
+
+#, python-format
+msgid "Serial %(serial)s of %(item)s is at %(where)s, not at %(location)s."
+msgstr ""
+
+#, python-format
+msgid "Batch %(batch)s would go below zero at this location."
+msgstr ""
+
+msgid "This batch doesn't exist."
+msgstr ""
+
+msgid "Enter a quantity above zero."
+msgstr ""
+
+msgid "Choose in_stock, issued or scrapped."
+msgstr ""
+
+msgid "This serial number doesn't exist."
+msgstr ""
+
+msgid "Give the source document type and line."
+msgstr ""
+
+msgid "Choose at least one batch or serial number."
+msgstr ""
+
 msgid "Use true or false."
 msgstr ""
 
@@ -8232,6 +8666,10 @@ msgid "%(item)s has stock movements, so it stays tracked stock: Numo9 needs them
 msgstr ""
 
 #, python-format
+msgid "%(item)s has stock movements, so its tracking can't change: the movements say which batches or serial numbers moved. Archive it instead, and add a new item with the tracking you need."
+msgstr ""
+
+#, python-format
 msgid "%(item)s has stock movements, so its base unit is locked: changing it would restate past quantities. Add a conversion instead, or archive the item and add a new one."
 msgstr ""
 
@@ -8255,28 +8693,15 @@ msgstr ""
 msgid "%(name)s is still being checked. Try again in a moment."
 msgstr ""
 
-msgid "Choose a CSV or Excel file."
-msgstr ""
-
 #, python-format
 msgid "Import at most %(max)d items at a time."
-msgstr ""
-
-msgid "The mapping isn't readable."
 msgstr ""
 
 msgid "Use csv or xlsx."
 msgstr ""
 
 #, python-format
-msgid "%(value)s isn't an amount."
-msgstr ""
-
-#, python-format
 msgid "Use tracked, untracked or service, not %(value)s."
-msgstr ""
-
-msgid "Use yes or no."
 msgstr ""
 
 msgid "Use active or archived."
@@ -8342,6 +8767,15 @@ msgid "Untracked goods"
 msgstr ""
 
 msgid "Service"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Batch / lot"
+msgstr ""
+
+msgid "Serial number"
 msgstr ""
 
 msgid "SKU"
@@ -8426,6 +8860,12 @@ msgid "Custom fields must be a set of named values."
 msgstr ""
 
 msgid "Choose one of this organisation's records."
+msgstr ""
+
+msgid "Choose no tracking, batch / lot or serial number."
+msgstr ""
+
+msgid "Only tracked stock can be tracked by batch or serial number."
 msgstr ""
 
 msgid "Enter a price of zero or more."
@@ -11677,10 +12117,6 @@ msgstr ""
 msgid "Holdback released"
 msgstr ""
 
-#, python-format
-msgid "%(bill)s can't be voided: %(why)s"
-msgstr ""
-
 msgid "it's an opening balance of the conversion — correct it with a correcting opening journal."
 msgstr ""
 
@@ -12260,9 +12696,6 @@ msgstr ""
 msgid "bill payment"
 msgstr ""
 
-msgid "Issued"
-msgstr ""
-
 msgid "Printed"
 msgstr ""
 
@@ -12438,9 +12871,6 @@ msgid "A line isn't on %(order)s."
 msgstr ""
 
 msgid "Group by account, supplier or month."
-msgstr ""
-
-msgid "Enter dates as YYYY-MM-DD."
 msgstr ""
 
 msgid "Generic CSV (with headers)"
@@ -13645,9 +14075,6 @@ msgid "Percentage"
 msgstr ""
 
 msgid "summary"
-msgstr ""
-
-msgid "expiry date"
 msgstr ""
 
 msgid "deposit"
@@ -16109,241 +16536,4 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
-msgstr ""
-
-msgid "Use draft, registered or disposed."
-msgstr ""
-
-msgid "Order by number, name, cost, purchase_date or in_service_date."
-msgstr ""
-
-msgid "Use an id from the list."
-msgstr ""
-
-msgid "This asset type doesn't exist."
-msgstr ""
-
-#, python-format
-msgid "There is no CCA class %(n)s."
-msgstr ""
-
-#, python-format
-msgid "Class %(n)s isn't available for property put in service on %(day)s."
-msgstr ""
-
-msgid "Use a date like 2026-12-31."
-msgstr ""
-
-#, python-format
-msgid "%(asset)s is disposed: its record is read-only."
-msgstr ""
-
-#, python-format
-msgid "%(asset)s is in the register: only a draft is deleted."
-msgstr ""
-
-msgid "That journal doesn't exist."
-msgstr ""
-
-#, python-format
-msgid "Asset from bill %(number)s"
-msgstr ""
-
-msgid "Approve the bill first: assets are created from a posted bill."
-msgstr ""
-
-msgid "Code the line to a fixed-asset account first."
-msgstr ""
-
-#, python-format
-msgid "No asset type uses %(account)s as its cost account: add an asset type for it, or recode the line."
-msgstr ""
-
-#, python-format
-msgid "%(type)s keeps its cost in %(account)s, not in the line's account."
-msgstr ""
-
-msgid "The line's cost is already in the register."
-msgstr ""
-
-msgid "Give every asset a cost, or none to split the line evenly."
-msgstr ""
-
-msgid "Every asset of a split costs more than zero."
-msgstr ""
-
-#, python-format
-msgid "The assets add up to %(total)s but the line's cost net of recoverable tax is %(line)s: the split must equal it (difference %(difference)s)."
-msgstr ""
-
-msgid "Split a line into 1 to 500 assets."
-msgstr ""
-
-#, python-format
-msgid "Assets created from bill %(number)s"
-msgstr ""
-
-#, python-format
-msgid "%(name)s (%(n)s of %(count)s)"
-msgstr ""
-
-msgid "Add an asset type first: it says where the asset's cost is kept."
-msgstr ""
-
-#, python-format
-msgid "Import at most %(max)d assets at a time."
-msgstr ""
-
-msgid "Asset number"
-msgstr ""
-
-msgid "Name"
-msgstr ""
-
-msgid "Asset type"
-msgstr ""
-
-msgid "Serial number"
-msgstr ""
-
-msgid "Location"
-msgstr ""
-
-msgid "Purchase date"
-msgstr ""
-
-msgid "In-service date"
-msgstr ""
-
-msgid "Residual value"
-msgstr ""
-
-msgid "Book method"
-msgstr ""
-
-msgid "Book rate (%)"
-msgstr ""
-
-msgid "Useful life (months)"
-msgstr ""
-
-msgid "Convention"
-msgstr ""
-
-msgid "Half-year rule"
-msgstr ""
-
-msgid "Opening accumulated amortization"
-msgstr ""
-
-#, python-format
-msgid "%(value)s isn't a date: use 2026-07-01."
-msgstr ""
-
-#, python-format
-msgid "%(value)s isn't a rate."
-msgstr ""
-
-msgid "Enter the useful life as whole months."
-msgstr ""
-
-#, python-format
-msgid "Use straight-line or declining balance, not %(value)s."
-msgstr ""
-
-msgid "Use full month or half month."
-msgstr ""
-
-msgid "Use draft or registered."
-msgstr ""
-
-#, python-format
-msgid "No asset type is called %(name)s."
-msgstr ""
-
-msgid "A new asset needs a name and an asset type."
-msgstr ""
-
-#, python-format
-msgid "%(asset)s is registered: it can't go back to draft."
-msgstr ""
-
-#, python-format
-msgid "Fixed assets import: %(file)s"
-msgstr ""
-
-#, python-format
-msgid "Row %(row)s already has this asset number."
-msgstr ""
-
-msgid "Approve the bill first: an asset is registered against a posted bill."
-msgstr ""
-
-#, python-format
-msgid "The bill line is coded to %(line)s, not to %(account)s, the cost account of %(type)s: recode the line or choose another asset type."
-msgstr ""
-
-msgid "no account"
-msgstr ""
-
-msgid "That journal line doesn't exist."
-msgstr ""
-
-msgid "Post the journal first: an asset is registered against a posted journal."
-msgstr ""
-
-#, python-format
-msgid "The journal line is coded to %(line)s, not to %(account)s."
-msgstr ""
-
-msgid "Choose the journal line that debits the asset's cost."
-msgstr ""
-
-#, python-format
-msgid "The line put %(available)s on the account and its other assets already cost %(used)s: this asset can cost %(left)s at most."
-msgstr ""
-
-#, python-format
-msgid "fixed assets are registered from it (%(assets)s) — remove them from the register first."
-msgstr ""
-
-msgid "Class"
-msgstr ""
-
-msgid "source journal"
-msgstr ""
-
-msgid "source journal line ID"
-msgstr ""
-
-msgid "registered at"
-msgstr ""
-
-msgid "registered by"
-msgstr ""
-
-msgid "See fixed assets, asset types, schedules and the register's reconciliation"
-msgstr ""
-
-msgid "Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types"
-msgstr ""
-
-#, python-format
-msgid "%(asset)s is already %(status)s: only a draft is registered."
-msgstr ""
-
-#, python-format
-msgid "%(type)s has assets: move them to another type first."
-msgstr ""
-
-msgid "Use a date like 2026-07-01."
-msgstr ""
-
-msgid "See the fixed-asset register, schedules and its reconciliation to the ledger"
-msgstr ""
-
-msgid "Add, import and register fixed assets and set up asset types"
-msgstr ""
-
-msgid "Asset registered"
 msgstr ""

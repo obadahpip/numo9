@@ -3,13 +3,15 @@ import { notFound } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { CostingSettingsCard } from "@/inventory/CostingSettingsCard";
 import { InventorySettingsHeading } from "@/inventory/InventorySettingsHeading";
+import { TrackingSettingsCard } from "@/inventory/TrackingSettingsCard";
 import { ORG_SLUG } from "@/routing/routes";
 
 interface Params {
   org: string;
 }
 
-/** Inventory settings with the costing card (H-05-T13), `/o/:org/inventory/settings`. */
+/** Inventory settings with the costing card (H-05-T13) and the batches and expiry card
+ * (H-06-T12), `/o/:org/inventory/settings`. */
 export default async function InventorySettingsPage({ params }: { params: Promise<Params> }) {
   const { org } = await params;
   if (!ORG_SLUG.test(org)) notFound();
@@ -18,6 +20,7 @@ export default async function InventorySettingsPage({ params }: { params: Promis
       <div className="flex flex-col gap-6 p-6">
         <InventorySettingsHeading />
         <CostingSettingsCard org={org} />
+        <TrackingSettingsCard org={org} />
       </div>
     </AppShell>
   );

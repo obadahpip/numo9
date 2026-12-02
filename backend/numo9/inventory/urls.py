@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api, costing_api, documents_api
+from . import api, costing_api, documents_api, tracking_api
 
 ORG = "o/<uuid:org>/inventory/"
 LOCATION = f"{ORG}locations/<uuid:public_id>"
@@ -109,5 +109,46 @@ urlpatterns += [
         f"{ORG}movements/<uuid:public_id>/cost-explain",
         costing_api.MovementCostExplainView.as_view(),
         name="inventory-movement-cost-explain",
+    ),
+]
+
+# Batches and serial numbers (H-06-T10): lists, traces, FEFO suggestion, settings, line tracking.
+urlpatterns += [
+    path(f"{ORG}batches", tracking_api.BatchListView.as_view(), name="inventory-batches"),
+    path(
+        f"{ORG}batches/suggest",
+        tracking_api.BatchSuggestView.as_view(),
+        name="inventory-batches-suggest",
+    ),
+    path(
+        f"{ORG}batches/<uuid:public_id>",
+        tracking_api.BatchDetailView.as_view(),
+        name="inventory-batch",
+    ),
+    path(
+        f"{ORG}batches/<uuid:public_id>/trace",
+        tracking_api.BatchTraceView.as_view(),
+        name="inventory-batch-trace",
+    ),
+    path(f"{ORG}serials", tracking_api.SerialListView.as_view(), name="inventory-serials"),
+    path(
+        f"{ORG}serials/<uuid:public_id>",
+        tracking_api.SerialDetailView.as_view(),
+        name="inventory-serial",
+    ),
+    path(
+        f"{ORG}serials/<uuid:public_id>/trace",
+        tracking_api.SerialTraceView.as_view(),
+        name="inventory-serial-trace",
+    ),
+    path(
+        f"{ORG}tracking-settings",
+        tracking_api.TrackingSettingsView.as_view(),
+        name="inventory-tracking-settings",
+    ),
+    path(
+        f"{ORG}line-tracking",
+        tracking_api.LineTrackingView.as_view(),
+        name="inventory-line-tracking",
     ),
 ]

@@ -22,6 +22,8 @@ export interface ItemCategoryRef {
 }
 
 /** A row of the items list (`summary` in numo9/items/api.py). */
+export type TrackingMode = "none" | "batch" | "serial";
+
 export interface ItemRow {
   id: string;
   code: string;
@@ -35,6 +37,8 @@ export interface ItemRow {
   is_sold: boolean;
   is_purchased: boolean;
   status: ItemStatus;
+  /** Batch / serial tracking of tracked stock (H-06-T02); absent on older answers. */
+  tracking_mode?: TrackingMode;
   archived: boolean;
   /** Stock badge: null until locations & stock on hand (H-03). */
   on_hand: string | null;
@@ -80,6 +84,8 @@ export interface Item extends ItemRow {
   quantity_precision?: number;
   /** Why the base unit can't change (movements or lines in it), else null. */
   base_unit_locked?: string | null;
+  /** Why the tracking mode can't change (the item has stock movements), else null (H-06-T02). */
+  tracking_locked?: string | null;
 }
 
 export interface ItemListPage {
@@ -129,6 +135,7 @@ export interface ItemInput {
   purchase_unit?: string | null;
   sales_unit?: string | null;
   quantity_precision?: number;
+  tracking_mode?: TrackingMode;
 }
 
 /** An inventory or COGS account a tracked item uses or would create (H-01-T08). */

@@ -10,6 +10,12 @@
  * posts (movements and journal); a posted document is read-only with Reverse (reason required)
  * and links to its journal and movements. The server's refusals are shown as sent: insufficient
  * stock naming the quantity and location, a locked date naming the lock (423).
+ *
+ * H-06-T11: lines of batch- or serial-tracked items get the "Batches / serials" picker cell
+ * (`TrackingCell`), opened with Ctrl+B from any cell of the line (LineGrid `shortcuts`): paste
+ * many, range generator and scan for serials, first-expiry-first-out suggestion for batches
+ * going out (adjustments: from the adjustment's location; transfers: from the source). The
+ * picker counts in the line's quantity as typed; the server checks the base quantity on posting.
  */
 import {
   Badge,
@@ -45,6 +51,15 @@ import {
   type StockDocument,
 } from "./api";
 import { dm } from "./documentMessages";
+import type { TrackingValue } from "./trackingApi";
+import { tm } from "./trackingMessages";
+import {
+  TrackingCell,
+  TrackingDialog,
+  cleanTracking,
+  lineQty,
+  type TrackedItem,
+} from "./TrackingPicker";
 
 interface Header {
   date: string;
@@ -65,6 +80,7 @@ const newLine = (): DocumentLine => ({
   unitCost: "",
   baseQty: "",
   onHand: "",
+  tracking: null,
 });
 
 export function linesOf(document: StockDocument): DocumentLine[] {
@@ -76,6 +92,7 @@ export function linesOf(document: StockDocument): DocumentLine[] {
     unitCost: line.unit_cost ?? "",
     baseQty: line.base_qty ? `${line.base_qty} ${line.item.base_unit ?? ""}`.trim() : "",
     onHand: line.on_hand,
+    tracking: line.tracking && Object.keys(line.tracking).length ? line.tracking : null,
   }));
 }
 
@@ -87,12 +104,18 @@ export function inputOf(
 ): DocumentInput {
   const rows = lines
     .filter((line) => line.item && String(line.quantity ?? "").trim())
-    .map((line) => ({
-      item: String(line.item),
-      unit: line.unit ? String(line.unit) : null,
-      quantity: String(line.quantity).replace("−", "-").trim(),
-      ...(kind === "adjustments" ? { unit_cost: String(line.unitCost ?? "").trim() || null } : {}),
-    }));
+    .map((line) => {
+      const tracking = cleanTracking(line.tracking as TrackingValue | null);
+      return {
+        item: String(line.item),
+        unit: line.unit ? String(line.unit) : null,
+        quantity: String(line.quantity).replace("−", "-").trim(),
+        ...(kind === "adjustments"
+          ? { unit_cost: String(line.unitCost ?? "").trim() || null }
+          : {}),
+        ...(tracking ? { tracking } : {}),
+      };
+    });
   const body: DocumentInput = {
     date: header.date,
     reference: header.reference,
@@ -132,6 +155,8 @@ export function StockDocumentEditor({
   });
   const [lines, setLines] = useState<DocumentLine[]>([newLine()]);
   const [items, setItems] = useState<PickerItem[]>([]);
+  const [tracked, setTracked] = useState<Record<string, TrackedItem>>({});
+  const [picking, setPicking] = useState<string | null>(null);
   const [units, setUnits] = useState<PickerUnit[]>([]);
   const [locations, setLocations] = useState<LocationRow[]>([]);
   const [reasons, setReasons] = useState<ReasonRow[]>([]);
@@ -154,11 +179,23 @@ export function StockDocumentEditor({
       notes: doc.notes,
     });
     setLines(doc.status === "draft" ? [...linesOf(doc), newLine()] : linesOf(doc));
+    setTracked((known) => {
+      const next = { ...known };
+      for (const line of doc.lines)
+        next[line.item.id] = { ...line.item, tracking_mode: line.item.tracking_mode ?? "none" };
+      return next;
+    });
   }, []);
 
   useEffect(() => {
     void itemsApi.list(org, { types: ["tracked"], limit: 200 }).then((r) => {
-      if (r.status === 200)
+      if (r.status === 200) {
+        setTracked((known) => {
+          const next = { ...known };
+          for (const i of r.body.results)
+            next[i.id] = { id: i.id, code: i.code, name: i.name, tracking_mode: i.tracking_mode };
+          return next;
+        });
         setItems(
           r.body.results.map((i) => ({
             id: i.id,
@@ -169,6 +206,7 @@ export function StockDocumentEditor({
             barcode: i.barcode,
           })),
         );
+      }
     });
     void unitsApi.list(org).then((r) => {
       if (r.status === 200) setUnits(r.body.results);
@@ -242,12 +280,36 @@ export function StockDocumentEditor({
     ];
     if (adjustment)
       cols.push({ id: "unitCost", header: fm(dm.unitCost), kind: "money", width: 170 });
+    if (Object.values(tracked).some((i) => i.tracking_mode && i.tracking_mode !== "none"))
+      cols.push({
+        id: "tracking",
+        header: fm(tm.column),
+        kind: "custom",
+        width: 190,
+        render: (cell) => (
+          <TrackingCell
+            id={cell.id}
+            label={cell.label}
+            item={cell.line.item ? tracked[String(cell.line.item)] : undefined}
+            quantity={cell.line.quantity}
+            value={(cell.value as TrackingValue | null) ?? undefined}
+            onOpen={() => setPicking(cell.line.id)}
+          />
+        ),
+      });
     cols.push(
       { id: "baseQty", header: fm(dm.baseQty), kind: "text", readOnly: true, width: 120 },
       { id: "onHand", header: fm(dm.onHand), kind: "text", readOnly: true, width: 110 },
     );
     return cols;
-  }, [fm, items, units, adjustment, readOnly]);
+  }, [fm, items, units, adjustment, readOnly, tracked]);
+
+  const pickingLine = picking ? lines.find((line) => line.id === picking) : undefined;
+  const pickingItem = pickingLine?.item ? tracked[String(pickingLine.item)] : undefined;
+  const openPicker = (line: DocumentLine) => {
+    const item = line.item ? tracked[String(line.item)] : undefined;
+    if (item?.tracking_mode && item.tracking_mode !== "none") setPicking(line.id);
+  };
 
   const save = async (): Promise<StockDocument | null> => {
     setBusy(true);
@@ -445,7 +507,29 @@ export function StockDocumentEditor({
         labels={{ ...baseLabels, grid: fm(dm.grid) }}
         locale={locale}
         readOnly={readOnly}
+        shortcuts={{ b: openPicker }}
       />
+      {pickingLine && pickingItem ? (
+        <TrackingDialog
+          org={org}
+          open
+          item={pickingItem}
+          quantity={
+            adjustment ? lineQty(pickingLine.quantity) : -Math.abs(lineQty(pickingLine.quantity))
+          }
+          location={adjustment ? header.location : header.from}
+          date={header.date}
+          value={(pickingLine.tracking as TrackingValue | null) ?? undefined}
+          readOnly={readOnly}
+          onClose={() => setPicking(null)}
+          onDone={(value) => {
+            setLines((all) =>
+              all.map((line) => (line.id === pickingLine.id ? { ...line, tracking: value } : line)),
+            );
+            setPicking(null);
+          }}
+        />
+      ) : null}
       <label className={field}>
         {fm(dm.notes)}
         <textarea

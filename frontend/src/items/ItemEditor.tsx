@@ -43,6 +43,7 @@ import { useFormLabels } from "@/components/useFormLabels";
 import { useDocumentLinesLabels } from "@/documents/labels";
 import { useFormatMessage } from "@/i18n";
 import { ItemTabs } from "@/inventory/StockCard";
+import { tm } from "@/inventory/trackingMessages";
 import { taxApi, type TaxCode } from "@/tax/api";
 
 import {
@@ -55,6 +56,7 @@ import {
   type ItemInput,
   type ItemRefusal,
   type ItemType,
+  type TrackingMode,
 } from "./api";
 import { BarcodeField } from "./BarcodeField";
 import { iem } from "./editorMessages";
@@ -85,6 +87,8 @@ export interface ItemValues {
   purchase_unit: string | null;
   sales_unit: string | null;
   quantity_precision: string;
+  /** H-06-T02 / T12: batch / serial tracking of tracked stock. */
+  tracking_mode: TrackingMode;
 }
 
 export const EMPTY_ITEM: ItemValues = {
@@ -109,6 +113,7 @@ export const EMPTY_ITEM: ItemValues = {
   purchase_unit: null,
   sales_unit: null,
   quantity_precision: "4",
+  tracking_mode: "none",
 };
 
 const money = (value: string | null) => (value === null ? "" : String(Number(value)));
@@ -136,6 +141,7 @@ export function valuesOf(item: Item): ItemValues {
     purchase_unit: item.purchase_unit?.id ?? null,
     sales_unit: item.sales_unit?.id ?? null,
     quantity_precision: String(item.quantity_precision ?? 4),
+    tracking_mode: item.tracking_mode ?? "none",
   };
 }
 
@@ -166,6 +172,7 @@ export function inputOf(values: ItemValues): ItemInput {
     purchase_unit: values.purchase_unit,
     sales_unit: values.sales_unit,
     quantity_precision: Number(values.quantity_precision),
+    tracking_mode: tracked ? values.tracking_mode : "none",
   };
 }
 
@@ -175,6 +182,8 @@ export function fieldErrors(body: ItemRefusal | null): Record<string, string> {
   const out: Record<string, string> = {};
   if (body.code === "inventory.item.type_locked" && body.detail) out.type = body.detail;
   if (body.code === "inventory.item.base_unit_locked" && body.detail) out.base_unit = body.detail;
+  if (body.code === "inventory.item.tracking_locked" && body.detail)
+    out.tracking_mode = body.detail;
   for (const [field, value] of Object.entries(body)) {
     if (Array.isArray(value) && typeof value[0] === "string") out[field] = value[0];
   }
@@ -487,7 +496,12 @@ export function ItemEditor({
         </Link>
       </div>
       {item && item.type === "tracked" ? (
-        <ItemTabs org={org} item={item.id} current="details" />
+        <ItemTabs
+          org={org}
+          item={item.id}
+          current="details"
+          tracking={(item.tracking_mode ?? "none") !== "none"}
+        />
       ) : null}
       {item?.archived ? (
         <p className="rounded-md bg-surface-muted p-3 text-sm text-fg">{fm(iem.archivedNotice)}</p>
@@ -758,6 +772,38 @@ export function ItemEditor({
           }}
         />
       </Section>
+
+      {tracked ? (
+        <Section
+          id="tracking"
+          title={fm(tm.modeLabel)}
+          open={values.tracking_mode !== "none" || Boolean(errors.tracking_mode)}
+        >
+          <FieldBox
+            label={fm(tm.modeLabel)}
+            htmlFor={fid("tracking_mode")}
+            error={errors.tracking_mode}
+            wide
+          >
+            <select
+              id={fid("tracking_mode")}
+              value={values.tracking_mode}
+              disabled={Boolean(item?.tracking_locked)}
+              onChange={(e) => set("tracking_mode", e.target.value as TrackingMode)}
+              className="min-h-10 rounded-md border border-border bg-surface px-2 text-sm text-fg"
+            >
+              <option value="none">{fm(tm.modeNone)}</option>
+              <option value="batch">{fm(tm.modeBatch)}</option>
+              <option value="serial">{fm(tm.modeSerial)}</option>
+            </select>
+          </FieldBox>
+          {item?.tracking_locked ? (
+            <p className="text-sm text-fg-warning" data-tracking-locked="">
+              {item.tracking_locked}
+            </p>
+          ) : null}
+        </Section>
+      ) : null}
 
       <Section id="description" title={fm(iem.more)} open={Boolean(values.description)}>
         <FieldBox

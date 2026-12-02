@@ -15,11 +15,14 @@
 - ``GET inventory/items/account-preview`` — that preview (the editor's card).
 - ``GET`` / ``PATCH inventory/items/<id>`` — every field, with the units (H-02: ``base_unit``,
   ``purchase_unit``, ``sales_unit`` as unit ids, ``quantity_precision``; ``base_unit_locked`` says
-  why the base unit can't change, else null); ``POST …/archive`` / ``…/restore``.
+  why the base unit can't change, else null); ``tracking_mode`` none / batch / serial (H-06-T02,
+  tracked stock only; ``tracking_locked`` says why it can't change, else null);
+  ``POST …/archive`` / ``…/restore``.
 
 Rules are the model's (H-01-T02…T09); refusals keep DRF's ``{field: [messages]}`` shape with the
 rule codes, except the type lock (H-01-T09), which answers **409** ``inventory.item.type_locked``
-with the message, and the base-unit lock (H-02-T09): **409** ``inventory.item.base_unit_locked``.
+with the message, the base-unit lock (H-02-T09): **409** ``inventory.item.base_unit_locked``, and
+the tracking lock (H-06-T02): **409** ``inventory.item.tracking_locked``.
 
 Features: ``accounting.items_basic.read`` / ``.write`` for every method (services and untracked
 goods are part of Accounting); **tracked stock** needs ``inventory.items.read`` / ``.write`` too —
@@ -52,9 +55,9 @@ from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
 from . import provisioning
-from .guards import BaseUnitLocked, ItemTypeLocked
+from .guards import BaseUnitLocked, ItemTypeLocked, TrackingLocked
 from .images import ImageRefused, clear_image, image_urls, set_image
-from .models import Item, ItemCategory, ItemStatus, ItemType
+from .models import Item, ItemCategory, ItemStatus, ItemType, TrackingMode
 from .permissions import ITEMS_MANAGE, ITEMS_VIEW
 
 READ = "accounting.items_basic.read"
@@ -76,6 +79,7 @@ ITEM_FIELDS = (
     "is_purchased",
     "custom_fields",
     "quantity_precision",
+    "tracking_mode",
 )
 #: The item's units (H-02): public ids of units of the organisation.
 UNIT_FIELDS = ("base_unit", "purchase_unit", "sales_unit")
@@ -163,6 +167,7 @@ def summary(item: Item) -> dict[str, Any]:
         "is_sold": item.is_sold,
         "is_purchased": item.is_purchased,
         "status": item.status,
+        "tracking_mode": item.tracking_mode,
         "archived": item.is_archived,
         # Badges: on hand over every location for tracked stock (H-03-T12); the base margin.
         "on_hand": stock_on_hand(item),
@@ -203,6 +208,9 @@ def detail(item: Item) -> dict[str, Any]:
     from .guards import base_unit_lock
 
     body["base_unit_locked"] = base_unit_lock(item)
+    from .guards import tracking_lock
+
+    body["tracking_locked"] = tracking_lock(item)
     body["image_urls"] = image_urls(item)
     body["archived_at"] = item.archived_at
     body["created_at"] = item.created_at
@@ -368,6 +376,7 @@ class ItemWriteSerializer(serializers.Serializer[Any]):
     purchase_unit = serializers.UUIDField(allow_null=True, required=False)
     sales_unit = serializers.UUIDField(allow_null=True, required=False)
     quantity_precision = serializers.IntegerField(min_value=0, max_value=6, required=False)
+    tracking_mode = serializers.ChoiceField(choices=TrackingMode.choices, required=False)
     #: Create the proposed inventory / COGS accounts for a tracked item (the preview's confirm).
     provision_accounts = serializers.BooleanField(required=False, default=False)
 
@@ -455,7 +464,11 @@ def _provision(item: Item, confirm: bool, user: Any) -> None:
 
 def type_locked_response(error: DjangoValidationError) -> Response | None:
     """The 409 for the type lock (H-01-T09) and the base-unit lock (H-02-T09), else None."""
-    for field, code in (("type", ItemTypeLocked.code), ("base_unit", BaseUnitLocked.code)):
+    for field, code in (
+        ("type", ItemTypeLocked.code),
+        ("base_unit", BaseUnitLocked.code),
+        ("tracking_mode", TrackingLocked.code),
+    ):
         for item in getattr(error, "error_dict", {}).get(field, []):
             if item.code == code:
                 return Response(

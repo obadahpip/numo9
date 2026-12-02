@@ -27,7 +27,12 @@ export function ItemStockScreen({
       <h1 className="text-2xl font-semibold text-fg">
         {item ? fm(iem.title, { code: item.code, name: item.name }) : null}
       </h1>
-      <ItemTabs org={org} item={id} current="stock" />
+      <ItemTabs
+        org={org}
+        item={id}
+        current="stock"
+        tracking={(item?.tracking_mode ?? "none") !== "none"}
+      />
       <StockCard org={org} item={id} initialLocation={location} />
     </div>
   );

@@ -690,6 +690,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.billing.apply_changes",
         "schedule": crontab(minute="9,24,39,54"),
     },
+    # Batch expiry alerts (H-06-T09): batches in stock expiring within the organisation's alert
+    # days (default 30), and once expired — each alert once per expiry date.
+    "numo9.inventory.expiry_alerts": {
+        "task": "numo9.inventory.expiry_alerts",
+        "schedule": crontab(minute=21, hour=11),  # 11:21 UTC = 06:21 / 07:21 Toronto
+    },
     # Overnight timer guard (J-02-T11): a timer running 10 hours is reminded once (its stamp).
     "numo9.timesheets.timer_reminders": {
         "task": "numo9.timesheets.timer_reminders",

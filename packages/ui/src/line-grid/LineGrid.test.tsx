@@ -115,6 +115,30 @@ describe("LineGrid (A-10-T11)", () => {
     expect(state().map((s) => s[0])).toEqual(["c", "a", "b"]);
   });
 
+  it("line shortcuts: Ctrl+letter in a cell calls the handler with that line", async () => {
+    const user = userEvent.setup();
+    const opened: [string, number][] = [];
+    render(
+      <LineGrid
+        lines={THREE}
+        onChange={() => undefined}
+        columns={COLUMNS}
+        newLine={blank}
+        labels={journalLabels}
+        locale="en-CA"
+        shortcuts={{ b: (line, index) => opened.push([line.id, index]) }}
+      />,
+    );
+    screen.getByRole("textbox", { name: "Item, line 2" }).focus();
+    await user.keyboard("{Control>}b{/Control}");
+    screen.getByRole("textbox", { name: "Item, line 3" }).focus();
+    await user.keyboard("{Meta>}B{/Meta}");
+    expect(opened).toEqual([
+      ["b", 1],
+      ["c", 2],
+    ]);
+  });
+
   it("column chooser shows optional columns", async () => {
     const user = userEvent.setup();
     render(<Lines initial={THREE} />);

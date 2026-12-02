@@ -13,6 +13,9 @@ transfer nets to zero quantity), the transfer-in at exactly the cost of the tran
 costing's issue cost, H-05); no journal while both locations post to the same inventory
 account. The source is checked like an issue (on hand at the date and every later date); the
 destination never refuses.
+
+Lines of batch- or serial-tracked items carry their batches / serial numbers (``tracking``,
+H-06-T05) to the movements; a transfer moves the same ones out of the source and into the target.
 """
 
 from __future__ import annotations
@@ -41,6 +44,7 @@ from .models import (
 )
 from .movements import MovementLine, MovementService
 from .reasons import ensure_reasons, reason_account
+from .tracking import Tracking
 
 ADJUSTMENT_PREFIX = "ADJ-"
 TRANSFER_PREFIX = "TRF-"
@@ -134,6 +138,7 @@ def post_adjustment(adjustment: StockAdjustment, user: Any = ACTING) -> StockAdj
                     contra_account=account,
                     source_line_id=str(line.public_id),
                     description=line.description or f"{number} · {reason.label}",
+                    tracking=Tracking.parse(line.tracking),
                 )
                 for line in lines
             ],
@@ -181,6 +186,7 @@ def post_transfer(transfer: StockTransfer, user: Any = ACTING) -> StockTransfer:
                     "inventory.transfer.quantity",
                 )
             text = line.description or f"{number} · {source.code} → {target.code}"
+            tracking = Tracking.parse(line.tracking)
             pairs.append(
                 MovementLine(
                     line.item,
@@ -189,6 +195,7 @@ def post_transfer(transfer: StockTransfer, user: Any = ACTING) -> StockTransfer:
                     MovementType.TRANSFER_OUT,
                     source_line_id=str(line.public_id),
                     description=text,
+                    tracking=tracking,
                 )
             )
             pairs.append(
@@ -199,6 +206,7 @@ def post_transfer(transfer: StockTransfer, user: Any = ACTING) -> StockTransfer:
                     MovementType.TRANSFER_IN,
                     source_line_id=str(line.public_id),
                     description=text,
+                    tracking=tracking,
                 )
             )
         MovementService.record(

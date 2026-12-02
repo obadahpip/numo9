@@ -998,8 +998,9 @@ A product or service of the organisation's catalog (D-01-T02 stub, H-01-T03 fiel
 | `image_id` | bigint | yes | Image → `files_document` |
 | `custom_fields` | jsonb | no | Custom fields |
 | `allow_backorder` | boolean | yes | May the item be issued below zero; NULL = the organisation's `inventory_allow_backorder` (H-03-T04) |
+| `tracking_mode` | varchar(8) | no | `none` (default), `batch`, `serial` — tracked stock only (`items_item_tracking_mode_valid`); locked once the item has stock movements (H-06-T02) |
 
-Constraints: `items_item_code_unique`, `items_item_sku_unique`, `items_item_barcode_unique`, `items_item_type_valid`, `items_item_status_valid`, `items_item_code_not_blank`, `items_item_sku_not_blank`, `items_item_barcode_not_blank`, `items_item_tracked_matches_type`, `items_item_status_archived_at`, `items_item_sales_tax_key_side`, `items_item_purchase_tax_key_side`.
+Constraints: `items_item_code_unique`, `items_item_sku_unique`, `items_item_barcode_unique`, `items_item_type_valid`, `items_item_status_valid`, `items_item_code_not_blank`, `items_item_sku_not_blank`, `items_item_barcode_not_blank`, `items_item_tracked_matches_type`, `items_item_tracking_mode_valid`, `items_item_status_archived_at`, `items_item_sales_tax_key_side`, `items_item_purchase_tax_key_side`.
 
 Audit actions: `items.item.created`, `.updated`, `.deleted`, `.archived`, `.reactivated`.
 
@@ -1264,6 +1265,41 @@ Posting map additions: correction Dr/Cr Inventory vs the corrected movement's co
 reason's account for adjustments; none for transfers), dated on the movement's date or the first
 open date; landed cost Dr Inventory (on hand) + Dr COGS (sold) / Cr the bill line's account
 (AP lock).
+
+### Batches and serial numbers (H-06) {#inventory-tracking}
+
+Guide: [Batches, serial numbers and expiry](../user-guide/batches-and-serial-numbers.md).
+Organisation-owned tables with row-level security; written with the stock movements by
+`numo9.inventory.tracking.TrackingSession` (in `MovementService`'s transaction).
+
+- `items_item.tracking_mode` — `none` (default), `batch`, `serial`; only tracked stock
+  (`items_item_tracking_mode_valid`); can't change once the item has stock movements
+  (409 `inventory.item.tracking_locked`).
+- `inventory_batch` — `item_id`, `number` (unique per organisation and item
+  `inventory_batch_item_number`, not blank), `mfg_date`, `expiry_date` (not before the
+  manufacture date, `inventory_batch_expiry_after_mfg`), `alerted_state` / `alerted_for` (the
+  expiry alert last sent: `expiring` / `expired` and the expiry date it was for). Index
+  `(organisation, item, expiry_date)`.
+- `inventory_batchlevel` — `batch_id`, `item_id`, `location_id`, `qty` (base unit); one per batch
+  and location; never negative (`inventory_batchlevel_qty_not_negative`).
+- `inventory_serialnumber` — `item_id`, `number` (unique per organisation and item
+  `inventory_serial_item_number` — the same number on two items is allowed), `status`
+  (`in_stock`, `issued`, `scrapped`), `location_id` (set exactly while in stock:
+  `inventory_serial_location_when_in_stock` — a serial is in one location only),
+  `last_movement_id`. Index `(organisation, item, status, location)`. Rows are read FOR UPDATE
+  before a movement checks them (no double issue).
+- `inventory_stockmovementbatch` — `movement_id`, `batch_id`, signed `qty` (unique per movement
+  and batch); `inventory_stockmovementserial` — `movement_id`, `serial_id` (unique). Both
+  append-only (database trigger), indexed by batch / serial for traceability.
+- `inventory_linetracking` — `source_type`, `source_line_id` (unique per organisation),
+  `tracking` (JSON `{"batches": [{"number", "qty", "mfg_date", "expiry_date"}], "serials":
+  [...]}`): the batches / serials chosen ahead for a goods-receipt, bill, invoice or credit-note
+  line; used once and removed when the line's movement is recorded.
+- `inventory_stockadjustmentline.tracking`, `inventory_stocktransferline.tracking` — the same
+  JSON on stock document lines.
+- `inventory_trackingsettings` — audited, one per organisation: `expired_policy` (`warn` default
+  / `block`: issuing an expired batch), `expiry_alert_days` (default 30, at most 365).
+
 ## Finance (`finance`) {#finance}
 
 Design: [ADR-0010 loan engine](../adr/0010-loan-engine.md) (FN-01, the plan's "ADR-007"); user

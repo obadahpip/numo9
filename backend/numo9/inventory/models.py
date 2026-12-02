@@ -879,6 +879,15 @@ class StockDocumentLine(OrgOwnedModel):
         _("base quantity"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES, null=True, blank=True
     )
     description = models.CharField(_("description"), max_length=300, blank=True)
+    #: H-06-T05: the batches / serial numbers of a batch- or serial-tracked item —
+    #: ``{"batches": [{"number", "qty", "mfg_date", "expiry_date"}], "serials": [...]}``
+    #: (``numo9.inventory.tracking.Tracking``); empty for other items.
+    tracking = models.JSONField(
+        _("batches and serial numbers"),
+        default=dict,
+        blank=True,
+        db_default=models.Value({}, models.JSONField()),
+    )
 
     class Meta:
         abstract = True
@@ -1496,3 +1505,344 @@ class LandedCostAllocationLine(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.amount} → {self.receipt_id}"
+
+
+# ---- batches and serial numbers (H-06) --------------------------------------------------------
+
+
+class Batch(OrgOwnedModel):
+    """A batch / lot of a batch-tracked item (H-06-T03): its number (unique per item; the same
+    number on two items is two batches), manufacture date and expiry date. Created by the first
+    receipt that names it (``numo9.inventory.tracking``); its quantity per location is
+    ``BatchLevel``. Issues pick batches first-expiry-first-out (H-06-T07)."""
+
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="batches", verbose_name=_("item")
+    )
+    number = models.CharField(_("batch number"), max_length=64)
+    mfg_date = models.DateField(_("manufacture date"), null=True, blank=True)
+    expiry_date = models.DateField(_("expiry date"), null=True, blank=True)
+    #: H-06-T09: the expiry alert last sent — ``expiring`` / ``expired`` and the expiry date it
+    #: was for (each alert once per expiry date; ``numo9.inventory.expiry``).
+    alerted_state = models.CharField(_("expiry alert sent"), max_length=10, blank=True)
+    alerted_for = models.DateField(_("expiry alert for"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("item_id", "expiry_date", "number")
+        verbose_name = _("batch")
+        verbose_name_plural = _("batches")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "item", "number"), name="inventory_batch_item_number"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(number=""), name="inventory_batch_number_not_blank"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(mfg_date__isnull=True)
+                | models.Q(expiry_date__isnull=True)
+                | models.Q(expiry_date__gte=models.F("mfg_date")),
+                name="inventory_batch_expiry_after_mfg",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # First-expiry-first-out and the expiry alerts read batches by item and expiry.
+            models.Index(
+                fields=("organisation", "item", "expiry_date"), name="inventory_batch_expiry_idx"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.number
+
+    def expiry_state(self, today: Any) -> str:
+        """``expired`` (expiry date before ``today``), ``soon`` (within 30 days), else ``ok``
+        — the chips: red / amber / none (H-06 UI notes)."""
+        if self.expiry_date is None:
+            return "ok"
+        if self.expiry_date < today:
+            return "expired"
+        return "soon" if (self.expiry_date - today).days <= EXPIRY_SOON_DAYS else "ok"
+
+
+#: An expiry chip turns amber this many days before the expiry date (H-06 UI notes).
+EXPIRY_SOON_DAYS = 30
+
+
+class BatchLevel(OrgOwnedModel):
+    """The quantity of a batch at a location (H-06-T03), in the item's base unit: the sum of the
+    batch's movement links there, changed only with the movement (``numo9.inventory.tracking``)
+    under a row lock. Never negative (database check: batch quantity per location ≥ 0)."""
+
+    batch = models.ForeignKey(
+        Batch, on_delete=models.PROTECT, related_name="levels", verbose_name=_("batch")
+    )
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="+", verbose_name=_("item")
+    )
+    location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, related_name="+", verbose_name=_("location")
+    )
+    qty = models.DecimalField(
+        _("quantity"),
+        max_digits=QTY_DIGITS,
+        decimal_places=QTY_PLACES,
+        default=Decimal(0),
+        db_default=Decimal(0),
+    )
+
+    class Meta:
+        ordering = ("batch_id", "location_id")
+        verbose_name = _("batch level")
+        verbose_name_plural = _("batch levels")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("batch", "location"), name="inventory_batchlevel_batch_location"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(qty__gte=0), name="inventory_batchlevel_qty_not_negative"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "item", "location"), name="inventory_batchlevel_item_idx"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.batch_id} @ {self.location_id}: {self.qty}"
+
+
+class SerialStatus(models.TextChoices):
+    """Where a serial number is (H-06-T04): in stock (at one location), issued (sold, used in
+    an assembly) or scrapped (written off by an adjustment)."""
+
+    IN_STOCK = "in_stock", _("In stock")
+    ISSUED = "issued", _("Issued")
+    SCRAPPED = "scrapped", _("Scrapped")
+
+
+class SerialNumber(OrgOwnedModel):
+    """One unit of a serial-tracked item (H-06-T04): its number (unique per item; the same
+    number on two items is allowed), status and — while in stock — the **one location** it is
+    at (database check: a location exactly when in stock); quantity 1 by definition.
+    ``last_movement`` is the movement that last moved it. Created by the receipt that brings it
+    in; an issue marks it issued, a negative adjustment scrapped; a return (credit note, reversal)
+    brings it back in stock (``numo9.inventory.tracking``)."""
+
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="serials", verbose_name=_("item")
+    )
+    number = models.CharField(_("serial number"), max_length=64)
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=SerialStatus.choices,
+        default=SerialStatus.IN_STOCK,
+        db_default=SerialStatus.IN_STOCK,
+    )
+    location = models.ForeignKey(
+        Location,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("location"),
+    )
+    last_movement = models.ForeignKey(
+        StockMovement,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("last movement"),
+    )
+
+    class Meta:
+        ordering = ("item_id", "number")
+        verbose_name = _("serial number")
+        verbose_name_plural = _("serial numbers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "item", "number"), name="inventory_serial_item_number"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(number=""), name="inventory_serial_number_not_blank"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=SerialStatus.values),
+                name="inventory_serial_status_valid",
+            ),
+            # A serial is in one location exactly while it is in stock, nowhere otherwise.
+            models.CheckConstraint(
+                condition=models.Q(status=SerialStatus.IN_STOCK, location__isnull=False)
+                | (~models.Q(status=SerialStatus.IN_STOCK) & models.Q(location__isnull=True)),
+                name="inventory_serial_location_when_in_stock",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # The serials picker and the stock tab: an item's serials by status and location.
+            models.Index(
+                fields=("organisation", "item", "status", "location"),
+                name="inventory_serial_status_idx",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.number
+
+
+class StockMovementBatch(OrgOwnedModel):
+    """Which batches a movement moved (H-06-T05): the batch and its signed quantity (same sign
+    as the movement's; the links of a movement add up to its quantity). Written with the movement
+    by ``numo9.inventory.tracking``; append-only like the movement (database trigger)."""
+
+    movement = models.ForeignKey(
+        StockMovement,
+        on_delete=models.PROTECT,
+        related_name="batch_links",
+        verbose_name=_("movement"),
+    )
+    batch = models.ForeignKey(
+        Batch, on_delete=models.PROTECT, related_name="movement_links", verbose_name=_("batch")
+    )
+    qty = models.DecimalField(_("quantity"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES)
+
+    class Meta:
+        ordering = ("movement_id", "id")
+        verbose_name = _("movement batch")
+        verbose_name_plural = _("movement batches")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("movement", "batch"), name="inventory_movementbatch_unique"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(qty=0), name="inventory_movementbatch_qty_not_zero"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # Traceability: every movement of a batch (H-06-T08).
+            models.Index(fields=("organisation", "batch"), name="inventory_movementbatch_idx"),
+        ]
+        triggers: ClassVar[list[Any]] = [
+            pgtrigger.Protect(name="append_only", operation=pgtrigger.Update | pgtrigger.Delete),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.movement_id}: {self.batch_id} × {self.qty}"
+
+
+class StockMovementSerial(OrgOwnedModel):
+    """Which serial numbers a movement moved (H-06-T05): one row per serial (quantity 1, the
+    direction is the movement's sign). Append-only (database trigger)."""
+
+    movement = models.ForeignKey(
+        StockMovement,
+        on_delete=models.PROTECT,
+        related_name="serial_links",
+        verbose_name=_("movement"),
+    )
+    serial = models.ForeignKey(
+        SerialNumber,
+        on_delete=models.PROTECT,
+        related_name="movement_links",
+        verbose_name=_("serial number"),
+    )
+
+    class Meta:
+        ordering = ("movement_id", "id")
+        verbose_name = _("movement serial number")
+        verbose_name_plural = _("movement serial numbers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("movement", "serial"), name="inventory_movementserial_unique"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # Traceability: every movement of a serial number (H-06-T08).
+            models.Index(fields=("organisation", "serial"), name="inventory_movementserial_idx"),
+        ]
+        triggers: ClassVar[list[Any]] = [
+            pgtrigger.Protect(name="append_only", operation=pgtrigger.Update | pgtrigger.Delete),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.movement_id}: {self.serial_id}"
+
+
+class LineTracking(OrgOwnedModel):
+    """The batches / serial numbers chosen for a document line whose movement another module
+    records (H-06-T05): a goods receipt's PO line, an invoice line, a credit-note line —
+    ``source_type`` and ``source_line_id`` as on the movement. ``MovementService`` takes it when
+    the line's movement is recorded without tracking of its own, and removes it (one use)."""
+
+    source_type = models.CharField(_("source document type"), max_length=60)
+    source_line_id = models.CharField(_("source line"), max_length=64)
+    tracking = models.JSONField(_("batches and serial numbers"), default=dict)
+
+    class Meta:
+        verbose_name = _("line tracking")
+        verbose_name_plural = _("line tracking")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "source_type", "source_line_id"),
+                name="inventory_linetracking_unique",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.source_type}:{self.source_line_id}"
+
+
+class ExpiredPolicy(models.TextChoices):
+    """What happens when an expired batch is issued (H-06-T07)."""
+
+    WARN = "warn", _("Warn and allow")
+    BLOCK = "block", _("Block")
+
+
+class TrackingSettings(AuditedModel, OrgOwnedModel):
+    """The organisation's batch settings (H-06-T07): issuing an expired batch warns (default) or
+    is blocked; the expiry alert's days before expiry (H-06-T09, default 30, at most 365). One
+    row per organisation, made on the first change (until then the defaults
+    apply: ``numo9.inventory.fefo.tracking_settings``); every change is audited."""
+
+    expired_policy = models.CharField(
+        _("issuing an expired batch"),
+        max_length=8,
+        choices=ExpiredPolicy.choices,
+        default=ExpiredPolicy.WARN,
+        db_default=ExpiredPolicy.WARN,
+    )
+    #: H-06-T09: the daily expiry alert tells the bookkeepers this many days before a batch with
+    #: stock expires (and once it has expired).
+    expiry_alert_days = models.PositiveSmallIntegerField(
+        _("expiry alert (days before)"),
+        default=EXPIRY_SOON_DAYS,
+        db_default=EXPIRY_SOON_DAYS,
+    )
+
+    class Meta:
+        verbose_name = _("batch settings")
+        verbose_name_plural = _("batch settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="inventory_trackingsettings_one_per_org",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(expired_policy__in=ExpiredPolicy.values),
+                name="inventory_trackingsettings_policy_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(expiry_alert_days__lte=365),
+                name="inventory_trackingsettings_alert_days_max",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"expired batches: {self.expired_policy}"
+
+    def audit_label(self) -> str:
+        return str(_("Batch settings"))

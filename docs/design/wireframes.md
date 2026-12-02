@@ -1939,3 +1939,76 @@ Rules fixed here (binding for J-03-T02 … T11):
 | 3 | Billed badge | A billed entry links to its invoice; billed time can't be unapproved |
 | 4 | Unbilled WIP report | K-01 report as at a date, grouped by project or customer |
 | 5 | Totals | Equal the unbilled entries; mark-up isn't applied (expenses at cost) |
+## H-06 · Batch/serial & expiry (H-06-T01)
+
+Phase 2, deliverable H-06 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-06
+card; gap #18 lot/serial). Low-fidelity frames for the tracking settings of an item (with the
+organisation's expired-batch and expiry-alert settings), the batch / serial picker of the stock
+line grid and the traceability report. Same conventions as above (yellow numbered markers, legend
+under each frame, Canadian sample data continuing the H-03 … H-05 frames). Screens are built from
+`@numo9/ui` only (H-06-T11, T12). The design is original: Xero has no lot, serial or expiry
+tracking (gap #18), so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the H-06 pull request.
+
+Rules fixed here (binding for H-06-T02 … T13):
+
+- **Tracking mode per item** — none (default), batch / lot, or serial number; only tracked stock
+  can be batch- or serial-tracked. The mode **can't change once the item has stock movements**
+  (409 with the reason).
+- **Batches** have a number (unique per item), a manufacture date and an expiry date; quantity per
+  batch and location never goes below zero. **Serials** are unique per item (the same number on
+  two items is allowed), quantity 1, in **one location at most**, issued once; a returned serial
+  re-enters stock.
+- **Every movement of a batch or serial item says which** — receipts name new or existing batches
+  (with dates) or serials; issues pick batches or serials in stock at the location. The count must
+  equal the line quantity.
+- **First-expiry-first-out suggestion** — earliest expiry with stock at the location, expired
+  batches skipped. Issuing an expired batch **warns** (default) or is **blocked** (organisation
+  setting).
+- **Expiry chips** — amber when the batch expires within 30 days, red once expired. A daily job
+  notifies the bookkeepers N days (default 30) before a batch with stock expires.
+- **Traceability both ways** — where a batch or serial came from (receipt, supplier) and where it
+  went (documents, customers, transfers, adjustments), every row linking to its document.
+
+### H-06.1 Tracking settings on the item
+
+![Tracking settings](wireframes/h06-117-item-tracking-settings.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Card | Tracking card on the item's Details tab (tracked stock only); editing needs `inventory.items.write` |
+| 2 | Mode | None / batch / serial, one line of help each |
+| 3 | Lock | Refused (409 `inventory.item.tracking_locked`) once the item has stock movements |
+| 4 | Organisation setting | Issuing an expired batch: warn and allow (default) or block |
+| 5 | Expiry alerts | Days before expiry (default 30); daily notification to owners, admins, accountants |
+| 6 | Item tab | Batches/Serials tab: batch × location (or serial) with expiry chip and Trace link |
+
+### H-06.2 Batch / serial picker in the line grid
+
+![Batch serial picker](wireframes/h06-118-batch-serial-picker.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Picker cell | On lines of batch / serial items; `Ctrl+B` from any cell of the line opens it |
+| 2 | Count | Serials chosen against the line quantity; the line can't post until they match |
+| 3 | Paste many | One per line, or comma / tab / space separated; duplicates dropped and named |
+| 4 | Range | Prefix, from, to, digits → `SN-001 … SN-100` |
+| 5 | Scan | The item barcode scanner (camera); each read adds one serial |
+| 6 | Suggest | First-expiry-first-out from the location's batch stock (API), expired skipped |
+| 7 | Batch rows | Batch, expiry chip, quantity at the location, quantity to take; new batch on receipts |
+
+### H-06.3 Traceability report
+
+![Traceability report](wireframes/h06-119-traceability-report.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Find | Batch or serial number (with its item); opened from the item tab too |
+| 2 | Header | Dates, expiry chip, received and on hand per location (serial: status and location) |
+| 3 | Backward | Receipts with the supplier and a link to the document |
+| 4 | Forward | Every movement out: document, customer or destination, quantity |
+| 5 | Customers | Who received the batch and how much — the recall list |
+| 6 | Serial chain | In date order, including a return and the re-sale |

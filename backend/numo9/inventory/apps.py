@@ -14,6 +14,7 @@ STOCK_AUDIT_TYPES = (
     "inventory.AdjustmentReason",
     "inventory.CostingSettings",
     "inventory.LandedCostAllocation",
+    "inventory.TrackingSettings",
 )
 
 
@@ -56,6 +57,15 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.StockTransfer"] = _sweep_transfer
         SWEEP_FACTORIES["inventory.LandedCostAllocation"] = _sweep_landed_cost
         SWEEP_FACTORIES["inventory.CostingSettings"] = _sweep_costing_settings
+        SWEEP_FACTORIES["inventory.Batch"] = _sweep_batch
+        SWEEP_FACTORIES["inventory.SerialNumber"] = _sweep_serial
+        SWEEP_FACTORIES["inventory.TrackingSettings"] = _sweep_tracking_settings
+        SWEEP_FACTORIES["inventory.LineTracking"] = _sweep_line_tracking
+
+        from numo9.items.guards import TRACKING_PROBES
+
+        # An item with stock movements keeps its batch / serial tracking mode (H-06-T02).
+        TRACKING_PROBES.append(_has_stock_movements)
 
         from numo9.purchases.stock import set_sink
 
@@ -77,6 +87,12 @@ class InventoryConfig(AppConfig):
 
         # Moving average / FIFO replace H-04's fixed-cost stub (H-05-T08).
         set_costing_service(LedgerCostingService())
+
+
+def _has_stock_movements(item: Any) -> bool:
+    from .models import StockMovement
+
+    return bool(StockMovement._base_manager.filter(item_id=item.pk).exists())
 
 
 def _seed_reasons(organisation: Any) -> None:
@@ -189,5 +205,67 @@ def _sweep_costing_settings(organisation: Any) -> Any:
     from .models import CostingSettings
 
     made = CostingSettings(organisation=organisation, effective_from=dt.date(2000, 1, 1))
+    made.save()
+    return made
+
+
+def _sweep_tracked_item(organisation: Any, mode: str) -> Any:
+    import uuid
+
+    from numo9.items.models import Item, ItemType
+
+    item = Item(
+        organisation=organisation,
+        code=f"SW-{uuid.uuid4().hex[:8]}",
+        name="Sweep item",
+        type=ItemType.TRACKED,
+        tracking_mode=mode,
+    )
+    item.save()
+    return item
+
+
+def _sweep_batch(organisation: Any) -> Any:
+    from .models import Batch
+
+    made = Batch(
+        organisation=organisation, item=_sweep_tracked_item(organisation, "batch"), number="SW-1"
+    )
+    made.save()
+    return made
+
+
+def _sweep_serial(organisation: Any) -> Any:
+    from .models import SerialNumber
+
+    made = SerialNumber(
+        organisation=organisation,
+        item=_sweep_tracked_item(organisation, "serial"),
+        number="SW-1",
+        location=_sweep_location(organisation),
+    )
+    made.save()
+    return made
+
+
+def _sweep_tracking_settings(organisation: Any) -> Any:
+    from .models import TrackingSettings
+
+    made = TrackingSettings(organisation=organisation)
+    made.save()
+    return made
+
+
+def _sweep_line_tracking(organisation: Any) -> Any:
+    import uuid
+
+    from .models import LineTracking
+
+    made = LineTracking(
+        organisation=organisation,
+        source_type="sales.invoice_revision",
+        source_line_id=str(uuid.uuid4()),
+        tracking={"serials": ["SW-1"]},
+    )
     made.save()
     return made

@@ -28,7 +28,10 @@ In **one transaction** (the caller's, when there is one):
    the source document as the journal's source. A line whose contra is the inventory account
    itself, or a transfer (no contra), posts nothing. ``journal_entry=`` links the movements to a
    journal posted by the caller instead (nothing more posts);
-5. **movements** — one append-only ``StockMovement`` row per line with its cost and journal.
+5. **movements** — one append-only ``StockMovement`` row per line with its cost and journal;
+6. **batches and serial numbers** (H-06-T05) — for batch- / serial-tracked items, checked and
+   planned before the stock moves and written with the movements
+   (``numo9.inventory.tracking.TrackingSession``: links, batch levels, serial status).
 
 Any failure rolls everything back: never stock without its journal, nor a journal without stock.
 """
@@ -89,6 +92,9 @@ class MovementLine:
     total: Decimal | None = None
     adjusts: StockMovement | None = None
     cost_basis: str | None = None
+    #: H-06-T05: the batches / serial numbers moved (``numo9.inventory.tracking.Tracking``) —
+    #: required for batch- and serial-tracked items unless they can be derived.
+    tracking: Any = None
 
 
 @dataclass
@@ -96,6 +102,8 @@ class Recorded:
     movements: list[StockMovement] = field(default_factory=list)
     journal_entry: Any = None
     journal_entries: list[Any] = field(default_factory=list)
+    #: H-06-T07: ``{"code", "detail"}`` warnings (an expired batch issued under "warn").
+    warnings: list[dict[str, str]] = field(default_factory=list)
 
 
 def _quantity(value: Any, kind: str = "") -> Decimal:
@@ -299,6 +307,10 @@ class MovementService:
             else:
                 priced = _legacy_costs(lines, quantities, date)
             costs, totals = priced.units, priced.totals
+            from .tracking import TrackingSession
+
+            tracker = TrackingSession(organisation, date, source_type)
+            plans = tracker.prepare(lines, quantities)
             StockLevelService.apply_many(
                 StockChange(line.item, line.location, qty, date)
                 for line, qty in zip(lines, quantities, strict=True)
@@ -337,22 +349,25 @@ class MovementService:
                     source_line_id=str(line.source_line_id or ""),
                     journal_entry=entry,
                     reversal_of=line.reversal_of,
-                    batch_ref=line.batch_ref,
-                    serial_ref=line.serial_ref,
+                    batch_ref=line.batch_ref or (plan.batch_ref if plan else None),
+                    serial_ref=line.serial_ref or (plan.serial_ref if plan else None),
                     description=(line.description or "")[:300],
                     created_by=creator,
                     cost_basis=basis,
                     adjusts=line.adjusts,
                 )
-                for line, qty, cost, total, basis in zip(
-                    lines, quantities, costs, totals, priced.bases, strict=True
+                for line, qty, cost, total, basis, plan in zip(
+                    lines, quantities, costs, totals, priced.bases, plans, strict=True
                 )
             ]
             StockMovement._base_manager.bulk_create(rows)
+            tracker.finish(rows)
             if session is not None:
                 session.finish(rows, person, module)
                 _recalculate(organisation, session, person)
-            return Recorded(rows, entry, [entry] if entry is not None else [])
+            return Recorded(
+                rows, entry, [entry] if entry is not None else [], list(tracker.warnings)
+            )
 
     @staticmethod
     def reverse(
@@ -419,6 +434,24 @@ class MovementService:
                         date,
                         -Decimal(m.total_cost),
                     )
+            from .tracking import TrackingSession
+
+            tracker = TrackingSession(organisation, date, locked[0].source_type)
+            tracker.prepare(
+                [
+                    MovementLine(
+                        m.item,
+                        m.location,
+                        -Decimal(m.base_qty),
+                        m.type,
+                        reversal_of=m,
+                        source_line_id=m.source_line_id,
+                    )
+                    for m in locked
+                ],
+                [-Decimal(m.base_qty) for m in locked],
+                outbound_first=True,
+            )
             StockLevelService.apply_many(
                 StockChange(m.item, m.location, -Decimal(m.base_qty), date)
                 for m in locked
@@ -466,8 +499,9 @@ class MovementService:
                 for m in locked
             ]
             StockMovement._base_manager.bulk_create(rows)
+            tracker.finish(rows)
             if session is not None:
                 session.finish(rows, person, module)
                 _recalculate(organisation, session, person)
             entries = list(reversals.values())
-            return Recorded(rows, entries[0] if entries else None, entries)
+            return Recorded(rows, entries[0] if entries else None, entries, list(tracker.warnings))

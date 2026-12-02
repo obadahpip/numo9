@@ -66,6 +66,49 @@ def check_type_change(item: Any, new_type: str) -> None:
         raise ItemTypeLocked(type_locked_message(item))
 
 
+# ---- tracking mode (H-06-T02) -------------------------------------------------------------------
+#
+# An item's tracking (none / batch / serial) can't change once it has stock movements: the
+# movements name batches or serial numbers (or none), and another mode would leave them wrong.
+# What counts is asked of ``TRACKING_PROBES`` — the movement probes above, and the inventory app
+# registers its ``StockMovement`` table (``numo9.inventory.apps``). Refused with
+# ``inventory.item.tracking_locked`` (HTTP 409 on the API).
+
+#: Each returns True when the item has stock movements that fix its tracking mode.
+TRACKING_PROBES: list[Callable[[Any], bool]] = [has_movements]
+
+
+class TrackingLocked(ItemTypeLocked):
+    """The item's tracking mode can't change: ``code`` and ``message`` for the API's 409."""
+
+    code = "inventory.item.tracking_locked"
+
+
+def tracking_lock(item: Any) -> str | None:
+    """Why the item's tracking mode can't change, or None when it can."""
+    if item.pk is None or not any(probe(item) for probe in TRACKING_PROBES):
+        return None
+    return _(
+        "%(item)s has stock movements, so its tracking can't change: the movements say which "
+        "batches or serial numbers moved. Archive it instead, and add a new item with the "
+        "tracking you need."
+    ) % {"item": f"{item.code} {item.name}"}
+
+
+def check_tracking_change(item: Any) -> None:
+    """Refuse a new tracking mode for an item with movements (raises ``TrackingLocked``)."""
+    from .models import Item
+
+    if item.pk is None:
+        return
+    stored = Item._base_manager.filter(pk=item.pk).values_list("tracking_mode", flat=True).first()
+    if stored is None or stored == item.tracking_mode:
+        return
+    reason = tracking_lock(item)
+    if reason:
+        raise TrackingLocked(reason)
+
+
 # ---- units of measure (H-02-T09) ----------------------------------------------------------------
 #
 # Base-unit change guard: an item's base unit can't change once quantities have been recorded in
