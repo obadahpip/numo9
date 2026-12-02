@@ -1,0 +1,51 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 260 332] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 852 >>
+stream
+BT /F1 9 Tf 14 282 Td (Tim Hortons) Tj ET
+BT /F1 9 Tf 14 268 Td (2689 Main St, Toronto ON) Tj ET
+BT /F1 9 Tf 14 254 Td (HST #: 253304232 RT 0001) Tj ET
+BT /F1 9 Tf 14 226 Td (Invoice No. INV-55625) Tj ET
+BT /F1 9 Tf 14 212 Td (Date 2026-01-15) Tj ET
+BT /F1 9 Tf 14 184 Td (Breakfast sandwich) Tj ET
+BT /F1 9 Tf 150 184 Td ($26.51) Tj ET
+BT /F1 9 Tf 14 170 Td (Catering tray) Tj ET
+BT /F1 9 Tf 150 170 Td ($395.94) Tj ET
+BT /F1 9 Tf 14 156 Td (Muffin) Tj ET
+BT /F1 9 Tf 150 156 Td ($468.51) Tj ET
+BT /F1 9 Tf 14 142 Td (Coffee, large) Tj ET
+BT /F1 9 Tf 150 142 Td ($319.42) Tj ET
+BT /F1 9 Tf 14 114 Td (Subtotal) Tj ET
+BT /F1 9 Tf 150 114 Td ($1,210.38) Tj ET
+BT /F1 9 Tf 14 100 Td (HST 13 %) Tj ET
+BT /F1 9 Tf 150 100 Td ($157.35) Tj ET
+BT /F1 9 Tf 14 86 Td (TOTAL) Tj ET
+BT /F1 9 Tf 150 86 Td ($1,367.73) Tj ET
+BT /F1 9 Tf 14 58 Td (Thank you!) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001143 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1238
+%%EOF

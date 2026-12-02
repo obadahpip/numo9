@@ -59,3 +59,7 @@ def _load_builtins() -> None:
         from .fixture import FixtureProvider
 
         register(FixtureProvider())
+    if ONSERVER not in _providers:
+        from .onserver import OnServerProvider
+
+        register(OnServerProvider())

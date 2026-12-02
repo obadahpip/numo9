@@ -739,6 +739,8 @@ NUMO9_INBOUND_WEBHOOK_SECRET = env_str("NUMO9_INBOUND_WEBHOOK_SECRET", "")
 # Receipt and bill capture (E-05, ADR-0012): the extraction provider that reads documents —
 # "onserver" (pdfplumber + Tesseract on Numo9's own servers) unless configured otherwise.
 NUMO9_CAPTURE_PROVIDER = env_str("NUMO9_CAPTURE_PROVIDER", "onserver")
+# Seconds Tesseract may spend on one page before the reading counts as timed out (retried).
+NUMO9_CAPTURE_OCR_TIMEOUT = env_int("NUMO9_CAPTURE_OCR_TIMEOUT", 60)
 
 # Audit log (A-04-T04): proxies in front of the app whose X-Forwarded-For is trusted for the
 # client IP (Caddy in staging/prod: 1). 0 = use REMOTE_ADDR.

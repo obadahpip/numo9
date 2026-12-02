@@ -1,0 +1,45 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 626 >>
+stream
+BT /F1 11 Tf 72 742 Td (Home Depot of Canada Inc.) Tj ET
+BT /F1 11 Tf 72 726 Td (8702 Main St, Calgary AB) Tj ET
+BT /F1 11 Tf 72 710 Td (HST #: 465169662 RT 0001) Tj ET
+BT /F1 11 Tf 72 678 Td (Invoice No. A24407) Tj ET
+BT /F1 11 Tf 72 662 Td (Date 2026-11-23) Tj ET
+BT /F1 11 Tf 72 630 Td (Screws, 100) Tj ET
+BT /F1 11 Tf 420 630 Td ($280.30) Tj ET
+BT /F1 11 Tf 72 598 Td (Subtotal) Tj ET
+BT /F1 11 Tf 420 598 Td ($280.30) Tj ET
+BT /F1 11 Tf 72 582 Td (GST 5 %) Tj ET
+BT /F1 11 Tf 420 582 Td ($14.02) Tj ET
+BT /F1 11 Tf 72 566 Td (TOTAL) Tj ET
+BT /F1 11 Tf 420 566 Td ($294.32) Tj ET
+BT /F1 11 Tf 72 534 Td (Thank you!) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000917 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1014
+%%EOF

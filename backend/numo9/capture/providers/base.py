@@ -98,6 +98,9 @@ class Word:
     text: str
     box: Box
     confidence: float = 1.0
+    #: The engine's own line number (OCR: Tesseract's block / paragraph / line, in reading order
+    #: of the straightened image); 0 = unknown — lines are then found from the boxes.
+    line: int = 0
 
 
 @dataclass(frozen=True)
@@ -167,6 +170,7 @@ class ExtractionResult:
                     w.box.page,
                     *(round(v, 4) for v in (w.box.x0, w.box.y0, w.box.x1, w.box.y1)),
                     round(w.confidence, 3),
+                    w.line,
                 ]
                 for w in self.words
             ],
@@ -189,6 +193,7 @@ class ExtractionResult:
                 str(w[0]),
                 Box(int(w[1]), float(w[2]), float(w[3]), float(w[4]), float(w[5])),
                 float(w[6]),
+                int(w[7]) if len(w) > 7 else 0,
             )
             for w in data.get("words", [])
         ]
@@ -214,13 +219,20 @@ class ExtractionResult:
 
 
 def group_lines(words: Iterable[Word]) -> list[Line]:
-    """Words → printed lines: per page, words whose vertical centres are within half a word height
-    of the line's join it; lines top to bottom, words left to right."""
+    """Words → printed lines. Words with an engine line number keep the engine's lines (in its
+    reading order — right for rotated photos, whose boxes are on the unrotated page); the others,
+    per page, join a line when their vertical centres are within half a word height of it; lines
+    top to bottom, words left to right."""
     by_page: dict[int, list[Word]] = {}
+    numbered: dict[int, list[Word]] = {}
     for word in words:
-        if word.text.strip():
+        if not word.text.strip():
+            continue
+        if word.line:
+            numbered.setdefault(word.line, []).append(word)
+        else:
             by_page.setdefault(word.box.page, []).append(word)
-    lines: list[Line] = []
+    lines: list[Line] = [Line(tuple(numbered[key])) for key in sorted(numbered)]
     for page in sorted(by_page):
         items = sorted(by_page[page], key=lambda w: ((w.box.y0 + w.box.y1) / 2, w.box.x0))
         height = median([w.box.y1 - w.box.y0 for w in items]) or 0.01

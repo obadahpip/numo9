@@ -1,0 +1,45 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 624 >>
+stream
+BT /F1 11 Tf 72 742 Td (SOBEYS ATLANTIC) Tj ET
+BT /F1 11 Tf 72 726 Td (2012 Main St, Moncton NB) Tj ET
+BT /F1 11 Tf 72 710 Td (GST/HST No: 675815393RT0001) Tj ET
+BT /F1 11 Tf 72 678 Td (Invoice # F-79796) Tj ET
+BT /F1 11 Tf 72 662 Td (Date: Jan 31, 2026) Tj ET
+BT /F1 11 Tf 72 630 Td (Coffee, large) Tj ET
+BT /F1 11 Tf 420 630 Td ($402.06) Tj ET
+BT /F1 11 Tf 72 598 Td (Subtotal) Tj ET
+BT /F1 11 Tf 420 598 Td ($402.06) Tj ET
+BT /F1 11 Tf 72 582 Td (HST 15 %) Tj ET
+BT /F1 11 Tf 420 582 Td ($60.31) Tj ET
+BT /F1 11 Tf 72 566 Td (TOTAL) Tj ET
+BT /F1 11 Tf 420 566 Td ($462.37) Tj ET
+BT /F1 11 Tf 72 534 Td (Thank you!) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000915 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1012
+%%EOF
