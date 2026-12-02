@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1356   Remaining: 1431   Progress: 48.65%
+TOTAL ATOMIC TASKS: 2787   Completed: 1357   Remaining: 1430   Progress: 48.69%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1741,7 +1741,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-03-T18 — Optimistic locking on claim set (version field)
 ✅ I-03-T19 — API /api/v1/tax/cca/{tax_year}/ get/update claims/post/reopen; feature key tax.cca
 ✅ I-03-T20 — CCA schedule screen (grid with editable Claim, per-row quick buttons, totals)
-❌ I-03-T21 — Impact panel + loss toggle with consequence sentence
+✅ I-03-T21 — Impact panel + loss toggle with consequence sentence
 ❌ I-03-T22 — Schedule 8 export (PDF/XLSX) and data feed for G-07/G-08
 ❌ I-03-T23 — Compliance fixture set cca/: Class 8 half-year, short year, recapture, terminal loss, AII, full-claim loss
 ❌ I-03-T24 — i18n keys, glossary terms (UCC/FNACC, CCA/DPA) + accountant guide page

@@ -195,6 +195,41 @@ export const ccaMessages = defineMessages({
     defaultMessage: "Net income after CCA",
     description: "Impact panel: net income for tax after the claim",
   },
+  lossCreated: {
+    id: "cca.impact.lossCreated",
+    defaultMessage: "Non-capital loss created",
+    description: "Impact panel: the loss the claim creates (the year had none before)",
+  },
+  lossIncreased: {
+    id: "cca.impact.lossIncreased",
+    defaultMessage: "Loss increased by",
+    description: "Impact panel: how much the claim adds to the year's loss",
+  },
+  maxEvenIfLoss: {
+    id: "cca.impact.maxEvenIfLoss",
+    defaultMessage: "Claim maximum even if it creates or increases a loss",
+    description: "Toggle: set every claim to its class maximum",
+  },
+  createsLoss: {
+    id: "cca.impact.createsLoss",
+    defaultMessage: "Creates a non-capital loss of {amount} carried forward.",
+    description: "Consequence sentence: the claim creates a loss (amount like 1,300.00)",
+  },
+  increasesLoss: {
+    id: "cca.impact.increasesLoss",
+    defaultMessage: "Increases the non-capital loss by {amount} (to {total}).",
+    description: "Consequence sentence: the year already had a loss and the claim adds to it",
+  },
+  noLossKept: {
+    id: "cca.impact.noLossKept",
+    defaultMessage: "No loss: {amount} of CCA stays in the pools for next year.",
+    description: "Consequence sentence: no loss, part of the maximum is not claimed",
+  },
+  noLoss: {
+    id: "cca.impact.noLoss",
+    defaultMessage: "No loss.",
+    description: "Consequence sentence: no loss and the whole maximum is claimed",
+  },
   carryForward: {
     id: "cca.impact.carryForward",
     defaultMessage: "Loss carried forward",

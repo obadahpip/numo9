@@ -13,6 +13,13 @@
  * the server's message and Reload); Post claim… confirms the tax-adjustment journal and says the
  * accounting book is unchanged; a posted year is read-only with Reopen… (reason required). A 402
  * shows the gated panel (Tax), a 404 says the year has no schedule.
+ *
+ * I-03-T21 (wireframe I-03.2, i03-131): the panel also shows the loss the claim **creates** or
+ * **increases**, and the toggle "Claim maximum even if it creates or increases a loss" — on, every
+ * claim becomes its class maximum; off, the claims typed before come back — with its consequence
+ * sentence in words ("Creates a non-capital loss of 1,300.00 carried forward." / "Increases the
+ * non-capital loss by … (to …)." / "No loss: … of CCA stays in the pools for next year."),
+ * announced to screen readers when it changes. The choice is saved with the claims.
  */
 import {
   Badge,
@@ -21,8 +28,11 @@ import {
   ErrorState,
   Input,
   SkeletonTable,
+  Switch,
   formatDate,
   formatMoney,
+  intlLocale,
+  isZeroDecimal,
   parseMoney,
   subtractDecimals,
   type AppLocale,
@@ -128,6 +138,22 @@ export function ImpactPanel({
           testId="cca-ni-after"
           tone={negative ? "danger" : undefined}
         />
+        {impact.effect === "creates" ? (
+          <ImpactLine
+            label={fm(m.lossCreated)}
+            value={money(impact.lossCreated)}
+            testId="cca-loss-created"
+            tone="warning"
+          />
+        ) : null}
+        {impact.effect === "increases" ? (
+          <ImpactLine
+            label={fm(m.lossIncreased)}
+            value={money(impact.lossIncreased)}
+            testId="cca-loss-increased"
+            tone="warning"
+          />
+        ) : null}
         <ImpactLine
           label={fm(m.carryForward)}
           value={money(impact.carryForward)}
@@ -148,6 +174,77 @@ export function ImpactPanel({
         </div>
       ) : null}
     </section>
+  );
+}
+
+/** `1,300.00` / `1 300,00`: the amount in the consequence sentence (no currency symbol). */
+function usePlain(): (amount: string) => string {
+  const locale = useLocale() as AppLocale;
+  return useCallback(
+    (amount: string) =>
+      new Intl.NumberFormat(intlLocale(locale), {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(amount as unknown as number),
+    [locale],
+  );
+}
+
+/** The consequence of the claims for the year's loss, in words (wireframe I-03.2). */
+export function useConsequence(): (impact: LiveImpact) => string {
+  const fm = useFormatMessage();
+  const plain = usePlain();
+  return useCallback(
+    (impact: LiveImpact) => {
+      if (impact.effect === "creates") {
+        return fm(m.createsLoss, { amount: plain(impact.lossCreated) });
+      }
+      if (impact.effect === "increases") {
+        return fm(m.increasesLoss, {
+          amount: plain(impact.lossIncreased),
+          total: plain(impact.lossAfter),
+        });
+      }
+      if (!isZeroDecimal(impact.unclaimed)) {
+        return fm(m.noLossKept, { amount: plain(impact.unclaimed) });
+      }
+      return fm(m.noLoss);
+    },
+    [fm, plain],
+  );
+}
+
+/** "Claim maximum even if it creates or increases a loss" and its consequence sentence. */
+export function LossToggle({
+  checked,
+  editable,
+  impact,
+  onChange,
+}: {
+  checked: boolean;
+  editable: boolean;
+  impact: LiveImpact;
+  onChange: (checked: boolean) => void;
+}) {
+  const fm = useFormatMessage();
+  const consequence = useConsequence();
+  const tone = impact.effect === "none" ? "text-fg-muted" : "text-fg-warning";
+  return (
+    <div className="flex flex-col gap-2 border-t border-border pt-3" data-testid="cca-loss-toggle">
+      <Switch
+        checked={checked}
+        disabled={!editable}
+        onCheckedChange={onChange}
+        label={fm(m.maxEvenIfLoss)}
+      />
+      <p
+        className={`text-sm font-semibold ${tone}`}
+        aria-live="polite"
+        data-testid="cca-consequence"
+      >
+        {consequence(impact)}
+      </p>
+    </div>
   );
 }
 
@@ -442,22 +539,7 @@ function ReopenDialog({
   );
 }
 
-/** What the impact panel shows under its lines (the loss toggle, I-03-T21). */
-export type ImpactExtra = (args: {
-  data: CcaSchedule;
-  live: LiveImpact;
-  setClaims: (claims: Record<string, string>) => void;
-}) => ReactNode;
-
-export function CcaScheduleScreen({
-  org,
-  year,
-  impactExtra,
-}: {
-  org: string;
-  year: number;
-  impactExtra?: ImpactExtra;
-}) {
+export function CcaScheduleScreen({ org, year }: { org: string; year: number }) {
   const fm = useFormatMessage();
   const money = useMoney();
   const day = useDay();
@@ -467,6 +549,9 @@ export function CcaScheduleScreen({
   const [missing, setMissing] = useState(false);
   const [gated, setGated] = useState<FeatureDecision | null>(null);
   const [drafts, setDrafts] = useState<Drafts>({});
+  /** The loss toggle as changed on screen (null = as saved) and the claims typed before it. */
+  const [maxEvenIfLoss, setMaxEvenIfLoss] = useState<boolean | null>(null);
+  const [beforeMax, setBeforeMax] = useState<Drafts>({});
   const [error, setError] = useState<string | null>(null);
   const [conflict, setConflict] = useState(false);
   const [notice, setNotice] = useState<{ text: string; journal?: string } | null>(null);
@@ -493,6 +578,7 @@ export function CcaScheduleScreen({
     }
     setData(result.body);
     setDrafts({});
+    setMaxEvenIfLoss(null);
     setConflict(false);
   }, [org, year]);
 
@@ -506,7 +592,8 @@ export function CcaScheduleScreen({
     () => (data ? liveImpact(data.impact.ni_before_cca, data.rows, claims) : null),
     [data, claims],
   );
-  const dirty = Object.keys(drafts).length > 0;
+  const dirty = Object.keys(drafts).length > 0 || maxEvenIfLoss !== null;
+  const toggled = maxEvenIfLoss ?? data?.claim_max_even_if_loss ?? false;
   const invalid =
     data?.rows.some((row) => {
       if (!(row.class_no in drafts)) return false;
@@ -523,6 +610,18 @@ export function CcaScheduleScreen({
     setNotice(null);
   }, []);
 
+  function toggleMax(on: boolean) {
+    if (!data) return;
+    if (on) {
+      setBeforeMax(drafts);
+      setDrafts(Object.fromEntries(data.rows.map((row) => [row.class_no, row.max_cca])));
+    } else {
+      setDrafts(beforeMax);
+    }
+    setMaxEvenIfLoss(on === data.claim_max_even_if_loss ? null : on);
+    setNotice(null);
+  }
+
   async function save(): Promise<CcaSchedule | null> {
     if (!data) return null;
     setSaving(true);
@@ -533,11 +632,16 @@ export function CcaScheduleScreen({
       const value = claims[row.class_no];
       if (value !== undefined && value !== null) body[row.class_no] = value;
     }
-    const result = await ccaApi.save(org, year, { version: data.version, claims: body });
+    const result = await ccaApi.save(org, year, {
+      version: data.version,
+      claims: body,
+      ...(maxEvenIfLoss !== null ? { claim_max_even_if_loss: maxEvenIfLoss } : {}),
+    });
     setSaving(false);
     if (result.status === 200) {
       setData(result.body);
       setDrafts({});
+      setMaxEvenIfLoss(null);
       setNotice({ text: fm(m.saved, { version: result.body.version }) });
       return result.body;
     }
@@ -700,9 +804,17 @@ export function CcaScheduleScreen({
             <ImpactPanel
               impact={live}
               editable={data.editable}
-              onApplyOptimal={() => setClaims(optimalClaims(live.niBefore, data.rows))}
+              onApplyOptimal={() => {
+                setMaxEvenIfLoss(data.claim_max_even_if_loss ? false : null);
+                setClaims(optimalClaims(live.niBefore, data.rows));
+              }}
             >
-              {impactExtra ? impactExtra({ data, live, setClaims }) : null}
+              <LossToggle
+                checked={toggled}
+                editable={data.editable}
+                impact={live}
+                onChange={toggleMax}
+              />
             </ImpactPanel>
           </div>
         )}

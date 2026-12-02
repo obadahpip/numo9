@@ -171,3 +171,47 @@ it("shows the gated panel on a 402 and the not-found line on a 404", async () =>
     await screen.findByText("There is no CCA schedule for the tax year 2030."),
   ).toBeInTheDocument();
 });
+
+it("loss toggle: every claim to its maximum, the consequence sentence, off restores, saved", async () => {
+  const user = userEvent.setup();
+  const calls = serve((url, init) =>
+    init?.method === "PATCH"
+      ? { body: schedule({ version: 2, claim_max_even_if_loss: true }) }
+      : undefined,
+  );
+  renderWithIntl(<CcaSchedule org={ORG} year={YEAR} />);
+  const sentence = await screen.findByTestId("cca-consequence");
+  expect(sentence).toHaveTextContent("No loss: 1,800.00 of CCA stays in the pools for next year.");
+  await user.clear(screen.getByLabelText("Claim for Class 8"));
+  await user.type(screen.getByLabelText("Claim for Class 8"), "300");
+  const toggle = screen.getByRole("switch", {
+    name: "Claim maximum even if it creates or increases a loss",
+  });
+  await user.click(toggle);
+  expect(toggle).toBeChecked();
+  expect(sentence).toHaveTextContent("Creates a non-capital loss of 1,300.00 carried forward.");
+  expect(screen.getByTestId("cca-loss-created")).toHaveTextContent("$1,300.00");
+  expect(screen.getByLabelText("Claim for Class 8")).toHaveValue("1000.00");
+  expect(screen.getByLabelText("Claim for Class 10")).toHaveValue("800.00");
+  await user.click(toggle);
+  expect(screen.getByLabelText("Claim for Class 8")).toHaveValue("300");
+  expect(sentence).toHaveTextContent("No loss: 1,500.00 of CCA stays in the pools");
+  await user.click(toggle);
+  await user.click(screen.getByRole("button", { name: "Save claims" }));
+  await screen.findByText("Claims saved (version 2).");
+  expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({
+    version: 1,
+    claims: { "8": "1000.00", "10": "800.00" },
+    claim_max_even_if_loss: true,
+  });
+});
+
+it("a loss year: the sentence says the loss increases", async () => {
+  const base = schedule();
+  serve(undefined, schedule({ impact: { ...base.impact, ni_before_cca: "-200.00" } }));
+  renderWithIntl(<CcaSchedule org={ORG} year={YEAR} />);
+  expect(await screen.findByTestId("cca-consequence")).toHaveTextContent(
+    "Increases the non-capital loss by 1,800.00 (to 2,000.00).",
+  );
+  expect(screen.getByTestId("cca-loss-increased")).toHaveTextContent("$1,800.00");
+});

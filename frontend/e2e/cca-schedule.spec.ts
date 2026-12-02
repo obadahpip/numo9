@@ -89,3 +89,24 @@ test("post: the confirmation says the accounting book is unchanged; posted is re
   );
   await expect(page.getByRole("button", { name: "Reopen…" })).toBeVisible();
 });
+
+test("I-03-T21: the loss toggle shows the consequence sentence on the fixture", async ({
+  page,
+}) => {
+  await mockSchedule(page);
+  await page.goto(`/o/${ORG}/tax/cca/${YEAR}`);
+  const sentence = page.getByTestId("cca-consequence");
+  await expect(sentence).toHaveText("No loss: 1,800.00 of CCA stays in the pools for next year.");
+  const toggle = page.getByRole("switch", {
+    name: "Claim maximum even if it creates or increases a loss",
+  });
+  await toggle.click();
+  await expect(toggle).toBeChecked();
+  await expect(sentence).toHaveText("Creates a non-capital loss of 1,300.00 carried forward.");
+  await expect(page.getByTestId("cca-loss-created")).toHaveText("$1,300.00");
+  await expect(page.getByTestId("cca-ni-after")).toHaveText("($1,300.00)");
+  await expect(page.getByTestId("cca-carry-forward")).toHaveText("$1,300.00");
+  await expectAccessible(page);
+  await toggle.click();
+  await expect(sentence).toHaveText("No loss: 1,800.00 of CCA stays in the pools for next year.");
+});
