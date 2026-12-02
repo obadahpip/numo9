@@ -20,7 +20,9 @@ numbers. ``MovementService`` opens a ``TrackingSession`` per call, in its transa
 
    A line without tracking takes, in order: the reversed movement's (a reversal moves exactly
    what the original moved), its transfer-out's (the transfer-in of the same line), the
-   ``LineTracking`` chosen for its source line (goods receipts, invoices, credit notes), and —
+   ``LineTracking`` chosen for its source line (goods receipts, invoices, credit notes), the
+   tracking of the same document line's reversed movement (an invoice revision re-issuing an
+   unchanged line), and —
    for batches going out — the first-expiry-first-out suggestion (H-06-T07, ``fefo``).
    Otherwise it is refused: a receipt of a serial item without its serial numbers is not
    recorded. An expired batch issued warns or is refused (organisation setting, ``fefo``).
@@ -271,6 +273,9 @@ class TrackingSession:
         pending = self._pending(line)
         if pending is not None:
             return pending
+        replaced = self._replaced(line, qty)
+        if replaced is not None:
+            return replaced
         if mode == "batch" and qty < 0:
             return self._suggested(line, -qty)
         count = f"{abs(qty).normalize():f}"
@@ -285,6 +290,30 @@ class TrackingSession:
             % {"item": item_label(line.item), "count": count},
             code="inventory.tracking.batches_required",
         )
+
+    def _replaced(self, line: Any, qty: Decimal) -> Tracking | None:
+        """A document line moved again after its earlier movement was reversed (an invoice
+        revision re-issues its lines, D-03b / H-04-T09): the same batches / serial numbers, when
+        the quantity is unchanged."""
+        if not line.source_line_id:
+            return None
+        earlier = (
+            StockMovement._base_manager.filter(
+                organisation_id=self.organisation.pk,
+                item_id=line.item.pk,
+                source_type=self.source_type,
+                source_line_id=str(line.source_line_id),
+                reversal_of__isnull=True,
+                reversed_by__isnull=False,
+                base_qty=qty,
+            )
+            .order_by("-pk")
+            .first()
+        )
+        if earlier is None:
+            return None
+        found = reversed_tracking(earlier)
+        return None if found.empty else found
 
     def _pending(self, line: Any) -> Tracking | None:
         if not line.source_line_id:

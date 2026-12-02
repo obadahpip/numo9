@@ -290,3 +290,33 @@ def test_stock_adjustment_carries_its_lines_tracking(books: dict[str, Any]) -> N
     assert serial(books, "SN-A").location == books["main"]
     reverse_document(posted, books["owner"], reason="Opening entered twice")
     assert serial(books, "SN-A").status != SerialStatus.IN_STOCK
+
+
+def test_a_reissued_line_takes_the_reversed_movements_serials(books: dict[str, Any]) -> None:
+    # An invoice revision reverses the old revision's movements, then issues the line again.
+    record(books, "saw", "2", serials("SN-1", "SN-2"))
+    first = record(
+        books,
+        "saw",
+        "-1",
+        serials("SN-2"),
+        source_type="sales.invoice_revision",
+        source_line_id="INV-LINE-1",
+    ).movements
+    with org_context(books["org"]):
+        MovementService.reverse(first, date=DAY, reason="Invoice revised", user=books["owner"])
+    assert serial(books, "SN-2").status == SerialStatus.IN_STOCK
+    again = record(
+        books, "saw", "-1", source_type="sales.invoice_revision", source_line_id="INV-LINE-1"
+    )
+    assert again.movements[0].serial_ref == "SN-2"
+    assert serial(books, "SN-2").status == SerialStatus.ISSUED
+    # A different quantity needs its serials chosen again.
+    refused(
+        "inventory.tracking.serials_required",
+        books,
+        "saw",
+        "-2",
+        source_type="sales.invoice_revision",
+        source_line_id="INV-LINE-1",
+    )
