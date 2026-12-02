@@ -16,6 +16,7 @@ STOCK_AUDIT_TYPES = (
     "inventory.LandedCostAllocation",
     "inventory.TrackingSettings",
     "inventory.ReorderRule",
+    "inventory.StockTake",
 )
 
 
