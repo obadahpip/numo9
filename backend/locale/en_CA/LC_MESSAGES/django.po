@@ -15944,3 +15944,240 @@ msgstr ""
 
 msgid "statement of financial position"
 msgstr ""
+
+msgid "Use draft, registered or disposed."
+msgstr ""
+
+msgid "Order by number, name, cost, purchase_date or in_service_date."
+msgstr ""
+
+msgid "Use an id from the list."
+msgstr ""
+
+msgid "This asset type doesn't exist."
+msgstr ""
+
+#, python-format
+msgid "There is no CCA class %(n)s."
+msgstr ""
+
+#, python-format
+msgid "Class %(n)s isn't available for property put in service on %(day)s."
+msgstr ""
+
+msgid "Use a date like 2026-12-31."
+msgstr ""
+
+#, python-format
+msgid "%(asset)s is disposed: its record is read-only."
+msgstr ""
+
+#, python-format
+msgid "%(asset)s is in the register: only a draft is deleted."
+msgstr ""
+
+msgid "That journal doesn't exist."
+msgstr ""
+
+#, python-format
+msgid "Asset from bill %(number)s"
+msgstr ""
+
+msgid "Approve the bill first: assets are created from a posted bill."
+msgstr ""
+
+msgid "Code the line to a fixed-asset account first."
+msgstr ""
+
+#, python-format
+msgid "No asset type uses %(account)s as its cost account: add an asset type for it, or recode the line."
+msgstr ""
+
+#, python-format
+msgid "%(type)s keeps its cost in %(account)s, not in the line's account."
+msgstr ""
+
+msgid "The line's cost is already in the register."
+msgstr ""
+
+msgid "Give every asset a cost, or none to split the line evenly."
+msgstr ""
+
+msgid "Every asset of a split costs more than zero."
+msgstr ""
+
+#, python-format
+msgid "The assets add up to %(total)s but the line's cost net of recoverable tax is %(line)s: the split must equal it (difference %(difference)s)."
+msgstr ""
+
+msgid "Split a line into 1 to 500 assets."
+msgstr ""
+
+#, python-format
+msgid "Assets created from bill %(number)s"
+msgstr ""
+
+#, python-format
+msgid "%(name)s (%(n)s of %(count)s)"
+msgstr ""
+
+msgid "Add an asset type first: it says where the asset's cost is kept."
+msgstr ""
+
+#, python-format
+msgid "Import at most %(max)d assets at a time."
+msgstr ""
+
+msgid "Asset number"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Asset type"
+msgstr ""
+
+msgid "Serial number"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Purchase date"
+msgstr ""
+
+msgid "In-service date"
+msgstr ""
+
+msgid "Residual value"
+msgstr ""
+
+msgid "Book method"
+msgstr ""
+
+msgid "Book rate (%)"
+msgstr ""
+
+msgid "Useful life (months)"
+msgstr ""
+
+msgid "Convention"
+msgstr ""
+
+msgid "Half-year rule"
+msgstr ""
+
+msgid "Opening accumulated amortization"
+msgstr ""
+
+#, python-format
+msgid "%(value)s isn't a date: use 2026-07-01."
+msgstr ""
+
+#, python-format
+msgid "%(value)s isn't a rate."
+msgstr ""
+
+msgid "Enter the useful life as whole months."
+msgstr ""
+
+#, python-format
+msgid "Use straight-line or declining balance, not %(value)s."
+msgstr ""
+
+msgid "Use full month or half month."
+msgstr ""
+
+msgid "Use draft or registered."
+msgstr ""
+
+#, python-format
+msgid "No asset type is called %(name)s."
+msgstr ""
+
+msgid "A new asset needs a name and an asset type."
+msgstr ""
+
+#, python-format
+msgid "%(asset)s is registered: it can't go back to draft."
+msgstr ""
+
+#, python-format
+msgid "Fixed assets import: %(file)s"
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s already has this asset number."
+msgstr ""
+
+msgid "Approve the bill first: an asset is registered against a posted bill."
+msgstr ""
+
+#, python-format
+msgid "The bill line is coded to %(line)s, not to %(account)s, the cost account of %(type)s: recode the line or choose another asset type."
+msgstr ""
+
+msgid "no account"
+msgstr ""
+
+msgid "That journal line doesn't exist."
+msgstr ""
+
+msgid "Post the journal first: an asset is registered against a posted journal."
+msgstr ""
+
+#, python-format
+msgid "The journal line is coded to %(line)s, not to %(account)s."
+msgstr ""
+
+msgid "Choose the journal line that debits the asset's cost."
+msgstr ""
+
+#, python-format
+msgid "The line put %(available)s on the account and its other assets already cost %(used)s: this asset can cost %(left)s at most."
+msgstr ""
+
+#, python-format
+msgid "fixed assets are registered from it (%(assets)s) — remove them from the register first."
+msgstr ""
+
+msgid "Class"
+msgstr ""
+
+msgid "source journal"
+msgstr ""
+
+msgid "source journal line ID"
+msgstr ""
+
+msgid "registered at"
+msgstr ""
+
+msgid "registered by"
+msgstr ""
+
+msgid "See fixed assets, asset types, schedules and the register's reconciliation"
+msgstr ""
+
+msgid "Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types"
+msgstr ""
+
+#, python-format
+msgid "%(asset)s is already %(status)s: only a draft is registered."
+msgstr ""
+
+#, python-format
+msgid "%(type)s has assets: move them to another type first."
+msgstr ""
+
+msgid "Use a date like 2026-07-01."
+msgstr ""
+
+msgid "See the fixed-asset register, schedules and its reconciliation to the ledger"
+msgstr ""
+
+msgid "Add, import and register fixed assets and set up asset types"
+msgstr ""
+
+msgid "Asset registered"
+msgstr ""

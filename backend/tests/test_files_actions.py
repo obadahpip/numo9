@@ -66,10 +66,14 @@ def test_planned_actions_are_listed_with_their_reason(client: Any, org: Organisa
             False,
             "Expense claims arrive with Purchases in Phase 1.",
         ),
-        ("asset", "Create a fixed asset", False, "The fixed asset register arrives in Phase 2."),
+        ("asset", "Create a fixed asset", True, ""),  # I-01-T12: the asset form beside it
     ]
     bill = listed[0]
     assert bill["url"] == f"/o/{org.public_id}/purchases/bills/new?document={pdf.public_id}"
+    asset = listed[2]
+    assert asset["url"] == (
+        f"/o/{org.public_id}/accounting/fixed-assets/new?document={pdf.public_id}"
+    )
 
 
 @pytest.fixture

@@ -4,6 +4,9 @@ from django.apps import AppConfig
 from django.db.models.signals import post_migrate
 from django.utils.translation import gettext_lazy as _
 
+#: The record types of the register's audit history (I-01-T15).
+ASSET_AUDIT_TYPES = ("assets.FixedAsset", "assets.AssetType")
+
 
 class AssetsConfig(AppConfig):
     """Fixed assets & CCA (I-01…I-05). I-01 adds the asset register: the Schedule II capital cost
@@ -27,6 +30,25 @@ class AssetsConfig(AppConfig):
         if on_chart_loaded not in CHART_LOADED:
             # The default asset types come with the Canadian chart template (I-01-T05).
             CHART_LOADED.append(on_chart_loaded)
+
+        from numo9.workspace.saved_views import register_list
+
+        # Saved views of the asset register (I-01-T16).
+        register_list("assets.register", _("Fixed assets"))
+
+        from numo9.audit.query import register_scope
+
+        # The register's history in the audit viewer: ``?scope=assets`` (I-01-T15).
+        register_scope("assets", ASSET_AUDIT_TYPES)
+
+        from numo9.imports.fields import register_entity
+        from numo9.imports.runs import register_runner
+
+        from .importing import ASSET_IMPORT, import_assets
+
+        # Fixed-asset import (I-01-T20) on the B-03 framework.
+        register_entity(ASSET_IMPORT)
+        register_runner(ASSET_IMPORT.key, import_assets)
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 

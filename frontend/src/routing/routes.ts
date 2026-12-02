@@ -120,6 +120,11 @@ const labels = defineMessages({
     defaultMessage: "Inventory settings",
     description: "Route label: inventory settings (costing)",
   },
+  fixedAssets: {
+    id: "routes.fixedAssets",
+    defaultMessage: "Fixed assets",
+    description: "Module name (I-01): the fixed-asset register (Accounting)",
+  },
   loans: {
     id: "routes.loans",
     defaultMessage: "Loans",
@@ -369,6 +374,23 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "accounting.assurance.read",
     label: labels.assurance,
     aliases: ["assurance", "exceptions", "gl-exceptions"],
+  },
+  {
+    // I-01-T16: the fixed-asset register — usable immediately (gap #34: Xero's /FixedAssets is a
+    // hard 404 and the module sits behind a start-date wall). Legacy-style URLs redirect here.
+    path: "accounting/fixed-assets",
+    feature: "accounting.fixed_assets.read",
+    label: labels.fixedAssets,
+    aliases: [
+      "fixed-assets",
+      "fixedassets",
+      "fixed-asset",
+      "assets",
+      "asset-register",
+      "fixedassets/register",
+      "fixed-assets/register",
+      "fixedassets/default.aspx",
+    ],
   },
   {
     path: "banking",

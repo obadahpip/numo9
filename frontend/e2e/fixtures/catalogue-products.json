@@ -10,7 +10,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 10,
-      "feature_count": 47,
+      "feature_count": 49,
       "features": [
         {
           "key": "accounting.contacts.read",
@@ -314,6 +314,22 @@
           "description_i18n_key": "catalogue.feature.accounting.project_time.approve",
           "area": "project_time",
           "action": "approve",
+          "is_read_only": false
+        },
+        {
+          "key": "accounting.fixed_assets.read",
+          "description": "See the fixed-asset register, schedules and its reconciliation to the ledger",
+          "description_i18n_key": "catalogue.feature.accounting.fixed_assets.read",
+          "area": "fixed_assets",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "accounting.fixed_assets.write",
+          "description": "Add, import and register fixed assets and set up asset types",
+          "description_i18n_key": "catalogue.feature.accounting.fixed_assets.write",
+          "area": "fixed_assets",
+          "action": "write",
           "is_read_only": false
         },
         {

@@ -1,8 +1,9 @@
 "use client";
 
-/** The bill editor's side panels (E-02-T12…T14), refreshed after every save. */
+/** The bill editor's side panels (E-02-T12…T14, I-01-T19), refreshed after every save. */
 import { useEffect, useState } from "react";
 
+import { BillAssetPanel } from "@/assets/BillAssetPanel";
 import { useFormatMessage } from "@/i18n";
 import { LandedCostPanel } from "@/inventory/LandedCostDialog";
 
@@ -52,6 +53,8 @@ export function BillPanels({
       </section>
       <MatchPanel rows={preview.match} />
       <DuplicatePanel org={org} suspects={preview.duplicates} />
+      {/* I-01-T19: "Create asset" on the lines coded to fixed-asset accounts. */}
+      <BillAssetPanel org={org} bill={bill} refresh={refresh} />
       {POSTED.has(bill.status) ? (
         <LandedCostPanel
           org={org}

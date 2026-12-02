@@ -109,6 +109,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
         "Enter time on projects, run timers and submit timesheets"
     ),
     "catalogue.feature.accounting.project_time.approve": _("Approve and reject time on projects"),
+    # I-01 fixed assets (catalogue 0007): the register, part of Accounting.
+    "catalogue.feature.accounting.fixed_assets.read": _(
+        "See the fixed-asset register, schedules and its reconciliation to the ledger"
+    ),
+    "catalogue.feature.accounting.fixed_assets.write": _(
+        "Add, import and register fixed assets and set up asset types"
+    ),
     "catalogue.feature.accounting.multi_currency.read": _(
         "See amounts in foreign currencies and exchange gains and losses"
     ),
