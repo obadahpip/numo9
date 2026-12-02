@@ -84,6 +84,7 @@ def test_role_defaults_differ_and_show_bank_balances() -> None:
         "exceptions",
         "approvals",
         "loan_payments",  # FN-03-T17, registered by the Finance module
+        "top_items_by_margin",  # H-09-T11, registered by the Inventory module
     }
     assert all(key in LIBRARY for keys_ in ROLE_DEFAULTS.values() for key in keys_)
     assert default_widgets("owner")[1] == {"key": "cash_in_out", "settings": {"months": 6}}

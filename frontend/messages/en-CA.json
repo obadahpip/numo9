@@ -4039,6 +4039,15 @@
       "viewLabel": "View",
       "viewTable": "Table"
     },
+    "analyticsWidget": {
+      "empty": "No sales with a cost this month yet. Margin {amount} · 0 items.",
+      "list": "Top items by margin",
+      "margin": "{margin} · {pct}",
+      "open": "View best sellers",
+      "percent": "{value} %",
+      "row": "{rank}. {code} {name}",
+      "total": "Margin this month {amount} · {count, plural, one {# item} other {# items}}"
+    },
     "assembly": {
       "absorptionAccount": "Absorption account",
       "activate": "Activate",

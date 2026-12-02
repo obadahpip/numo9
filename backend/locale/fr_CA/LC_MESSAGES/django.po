@@ -20171,6 +20171,12 @@ msgstr "fait de vente d’article"
 msgid "sales item facts"
 msgstr "faits de vente d’articles"
 
+msgid "Top 5 items by margin"
+msgstr "Les 5 articles à la plus forte marge"
+
+msgid "The items that made the most gross margin this month."
+msgstr "Les articles qui ont dégagé la plus forte marge brute ce mois-ci."
+
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
 #~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
 

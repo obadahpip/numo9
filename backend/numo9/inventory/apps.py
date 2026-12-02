@@ -52,6 +52,11 @@ class InventoryConfig(AppConfig):
         # Adjustments and transfers in the global search (H-04-T19).
         register_search()
 
+        # The dashboard tile "Top 5 items by margin" (H-09-T11, K-05 widget library).
+        from .analytics_widget import register as register_widget
+
+        register_widget()
+
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         # Rows the tenant-isolation sweep makes for the stock endpoints (H-03-T08, H-04-T13).

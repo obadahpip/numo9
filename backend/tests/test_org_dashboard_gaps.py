@@ -55,6 +55,7 @@ def test_no_advertising_and_bank_cash_on_the_default() -> None:
         "exceptions",
         "approvals",
         "loan_payments",  # FN-03-T17, registered by the Finance module
+        "top_items_by_margin",  # H-09-T11, registered by the Inventory module
     }
     for widget in LIBRARY.values():
         assert not ADS.search(f"{widget.key} {widget.name} {widget.description}"), widget.key

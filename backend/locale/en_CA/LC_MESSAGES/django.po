@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 10:17-0500\n"
+"POT-Creation-Date: 2026-12-02 10:32-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4612,6 +4612,12 @@ msgstr ""
 msgid "Add and edit tracked stock items, categories, supplier links, price lists and customer prices"
 msgstr ""
 
+msgid "See best sellers by quantity, revenue and margin, ABC classes and the lines behind them"
+msgstr ""
+
+msgid "Change the inventory analytics settings (ABC class thresholds)"
+msgstr ""
+
 msgid "See loans, their schedules' terms, accounts, balances and events"
 msgstr ""
 
@@ -8782,6 +8788,129 @@ msgstr ""
 msgid "Add a Goods received not invoiced account (current liability) to the chart of accounts to receive tracked stock."
 msgstr ""
 
+msgid "Class A must be above 0 %, class B 0 % or more, and A + B below 100 % (two decimals at most)."
+msgstr ""
+
+#, python-format
+msgid "Choose one of: %(presets)s."
+msgstr ""
+
+#, python-format
+msgid "Nothing found for %(name)s."
+msgstr ""
+
+#, python-format
+msgid "Choose one of: %(types)s."
+msgstr ""
+
+#, python-format
+msgid "Choose one of: %(metrics)s."
+msgstr ""
+
+msgid "The period ends before it starts."
+msgstr ""
+
+msgid "Choose top or bottom."
+msgstr ""
+
+#, python-format
+msgid "Show between 1 and %(max)s items."
+msgstr ""
+
+msgid "Choose csv or xlsx."
+msgstr ""
+
+#, python-format
+msgid "Best sellers %(from)s – %(to)s"
+msgstr ""
+
+msgid "Choose an item."
+msgstr ""
+
+msgid "Kind"
+msgstr ""
+
+msgid "Item code"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "COGS"
+msgstr ""
+
+msgid "Margin"
+msgstr ""
+
+msgid "Lines"
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Cost correction"
+msgstr ""
+
+msgid "fact ID"
+msgstr ""
+
+msgid "customer"
+msgstr ""
+
+msgid "price list"
+msgstr ""
+
+msgid "item type"
+msgstr ""
+
+msgid "quantity (base unit)"
+msgstr ""
+
+msgid "net revenue (base currency)"
+msgstr ""
+
+msgid "cost of goods sold (base currency)"
+msgstr ""
+
+msgid "revision"
+msgstr ""
+
+msgid "document line"
+msgstr ""
+
+msgid "sales item fact"
+msgstr ""
+
+msgid "sales item facts"
+msgstr ""
+
+msgid "sales fact state"
+msgstr ""
+
+msgid "sales fact states"
+msgstr ""
+
+msgid "class A: share of revenue (%)"
+msgstr ""
+
+msgid "class B: next share of revenue (%)"
+msgstr ""
+
+msgid "analytics settings"
+msgstr ""
+
+msgid "Analytics settings"
+msgstr ""
+
+msgid "Top 5 items by margin"
+msgstr ""
+
+msgid "The items that made the most gross margin this month."
+msgstr ""
+
 msgid "Use a date like 2026-11-30."
 msgstr ""
 
@@ -8978,9 +9107,6 @@ msgid "bill of materials line"
 msgstr ""
 
 msgid "bill of materials lines"
-msgstr ""
-
-msgid "quantity (base unit)"
 msgstr ""
 
 msgid "labour / overhead"
@@ -9342,9 +9468,6 @@ msgstr ""
 msgid "Transferred cost"
 msgstr ""
 
-msgid "Cost correction"
-msgstr ""
-
 msgid "Landed cost"
 msgstr ""
 
@@ -9703,6 +9826,9 @@ msgid "Add and edit locations, and draft stock adjustments and transfers"
 msgstr ""
 
 msgid "Post and reverse stock adjustments and transfers (they post journals)"
+msgstr ""
+
+msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 msgstr ""
 
 #, python-format
@@ -10181,9 +10307,6 @@ msgid "%(status)s · started %(date)s"
 msgstr ""
 
 msgid "Blind count: system quantities are not printed."
-msgstr ""
-
-msgid "Item"
 msgstr ""
 
 msgid "Batch / serial"
@@ -10698,9 +10821,6 @@ msgstr ""
 msgid "default price list"
 msgstr ""
 
-msgid "price list"
-msgstr ""
-
 msgid "price lists"
 msgstr ""
 
@@ -10760,9 +10880,6 @@ msgstr ""
 
 #, python-format
 msgid "%(name)s isn't a customer of this organisation: add the customer role first."
-msgstr ""
-
-msgid "customer"
 msgstr ""
 
 msgid "customer item price"
@@ -13519,9 +13636,6 @@ msgstr ""
 msgid "Time at cost"
 msgstr ""
 
-msgid "Margin"
-msgstr ""
-
 msgid "Margin %"
 msgstr ""
 
@@ -15651,9 +15765,6 @@ msgstr ""
 msgid "invoice lines"
 msgstr ""
 
-msgid "revision"
-msgstr ""
-
 msgid "number shown"
 msgstr ""
 
@@ -16706,9 +16817,6 @@ msgstr ""
 
 #, python-format
 msgid "%(date)s isn't the start of your financial year. The switch is saved with approval %(ref)s."
-msgstr ""
-
-msgid "The period ends before it starts."
 msgstr ""
 
 #, python-format
@@ -18282,106 +18390,4 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
-msgstr ""
-
-msgid "About"
-msgstr ""
-
-msgid "Analytics settings"
-msgstr ""
-
-#, python-format
-msgid "Best sellers %(from)s – %(to)s"
-msgstr ""
-
-msgid "COGS"
-msgstr ""
-
-msgid "Change the inventory analytics settings (ABC class thresholds)"
-msgstr ""
-
-msgid "Choose an item."
-msgstr ""
-
-msgid "Choose csv or xlsx."
-msgstr ""
-
-#, python-format
-msgid "Choose one of: %(metrics)s."
-msgstr ""
-
-#, python-format
-msgid "Choose one of: %(presets)s."
-msgstr ""
-
-#, python-format
-msgid "Choose one of: %(types)s."
-msgstr ""
-
-msgid "Choose top or bottom."
-msgstr ""
-
-msgid "Class A must be above 0 %, class B 0 % or more, and A + B below 100 % (two decimals at most)."
-msgstr ""
-
-msgid "Item code"
-msgstr ""
-
-msgid "Kind"
-msgstr ""
-
-msgid "Lines"
-msgstr ""
-
-msgid "Location"
-msgstr ""
-
-#, python-format
-msgid "Nothing found for %(name)s."
-msgstr ""
-
-msgid "See best sellers by quantity, revenue and margin, ABC classes and the lines behind them"
-msgstr ""
-
-msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
-msgstr ""
-
-#, python-format
-msgid "Show between 1 and %(max)s items."
-msgstr ""
-
-msgid "analytics settings"
-msgstr ""
-
-msgid "class A: share of revenue (%)"
-msgstr ""
-
-msgid "class B: next share of revenue (%)"
-msgstr ""
-
-msgid "cost of goods sold (base currency)"
-msgstr ""
-
-msgid "document line"
-msgstr ""
-
-msgid "fact ID"
-msgstr ""
-
-msgid "item type"
-msgstr ""
-
-msgid "net revenue (base currency)"
-msgstr ""
-
-msgid "sales fact state"
-msgstr ""
-
-msgid "sales fact states"
-msgstr ""
-
-msgid "sales item fact"
-msgstr ""
-
-msgid "sales item facts"
 msgstr ""

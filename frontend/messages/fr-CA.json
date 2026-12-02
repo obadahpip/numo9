@@ -4039,6 +4039,15 @@
       "viewLabel": "Affichage",
       "viewTable": "Tableau"
     },
+    "analyticsWidget": {
+      "empty": "Aucune vente avec un coût ce mois-ci. Marge {amount} · 0 article.",
+      "list": "Articles à la plus forte marge",
+      "margin": "{margin} · {pct}",
+      "open": "Voir les meilleurs vendeurs",
+      "percent": "{value} %",
+      "row": "{rank}. {code} {name}",
+      "total": "Marge du mois {amount} · {count, plural, one {# article} other {# articles}}"
+    },
     "assembly": {
       "absorptionAccount": "Compte d’absorption",
       "activate": "Activer",
