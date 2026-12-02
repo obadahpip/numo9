@@ -445,14 +445,30 @@ class BillLine(DocumentLineBase):
         related_name="bill_lines",
         verbose_name=_("PO line"),
     )
+    #: J-03-T03: a billable expense — re-invoiced to ``billable_customer`` for the line's
+    #: project (both required while ``billable``) from the invoice's billable items.
+    billable = models.BooleanField(_("billable to a customer"), default=False, db_default=False)
+    billable_customer = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("billable to"),
+    )
 
     class Meta(DocumentLineBase.Meta):
         abstract = False
         verbose_name = _("bill line")
         verbose_name_plural = _("bill lines")
-        constraints: ClassVar[list[models.BaseConstraint]] = DocumentLineBase.line_constraints(
-            "purchases_billline"
-        )
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            *DocumentLineBase.line_constraints("purchases_billline"),
+            models.CheckConstraint(
+                condition=models.Q(billable=False)
+                | models.Q(billable_customer__isnull=False, project__isnull=False),
+                name="purchases_billline_billable_customer_project",
+            ),
+        ]
 
 
 class ApprovalRoutingRule(AuditedModel, OrgOwnedModel):
@@ -1116,6 +1132,17 @@ class ExpenseClaimLine(OrgOwnedModel):
         _("distance (km)"), max_digits=9, decimal_places=1, null=True, blank=True
     )
     rate_detail = models.JSONField(_("rate applied"), default=list, blank=True)
+    #: J-03-T03: a billable expense — re-invoiced to ``billable_customer`` for the line's
+    #: project (both required while ``billable``) once the claim is approved.
+    billable = models.BooleanField(_("billable to a customer"), default=False, db_default=False)
+    billable_customer = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("billable to"),
+    )
 
     class Meta:
         ordering = ("claim", "position", "pk")
@@ -1138,6 +1165,11 @@ class ExpenseClaimLine(OrgOwnedModel):
                 )
                 | models.Q(kind=ExpenseLineKind.RECEIPT, distance_km__isnull=True),
                 name="purchases_expenseline_fields_match_kind",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(billable=False)
+                | models.Q(billable_customer__isnull=False, project__isnull=False),
+                name="purchases_expenseline_billable_customer_project",
             ),
         ]
 

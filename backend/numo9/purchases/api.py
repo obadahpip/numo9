@@ -55,6 +55,7 @@ from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
 from . import overview
+from .billable import billable_row
 from .models import Bill, BillLine, BillStatus, HoldbackType
 from .permissions import BILLS_APPROVE, BILLS_VIEW, BILLS_WRITE
 from .uniqueness import normalise, number_conflict
@@ -167,6 +168,8 @@ def line_row(line: Any) -> dict[str, Any]:
         "tax_amount": _money(line.tax_amount),
         "amount": _money(line.amount),
         **unit_row(line),
+        # J-03-T03: a bill line's billable flag and customer.
+        **(billable_row(line) if hasattr(line, "billable_customer_id") else {}),
     }
 
 
@@ -273,6 +276,9 @@ class BillLineSerializer(serializers.Serializer[Any]):
     unit = serializers.UUIDField(required=False, allow_null=True, default=None)
     #: The line's project (J-01-T08): the grid's optional Project column.
     project = serializers.UUIDField(required=False, allow_null=True, default=None)
+    #: J-03-T03: a billable expense, re-invoiced to this customer for the line's project.
+    billable = serializers.BooleanField(required=False, default=False)
+    billable_customer = serializers.UUIDField(required=False, allow_null=True, default=None)
 
 
 class BillSerializer(serializers.Serializer[Any]):
@@ -385,6 +391,12 @@ def _resolve(values: dict[str, Any]) -> dict[str, Any]:
         for line in lines
     ]
     resolve_units(resolved, "purchase")
+    from .billable import resolve_billable
+
+    billable_errors: dict[str, Any] = {}
+    resolve_billable(resolved, billable_errors)  # J-03-T03: billable needs customer + project
+    if billable_errors:
+        raise serializers.ValidationError(billable_errors)
     return {"supplier": supplier, "terms": terms, "lines": resolved}
 
 
@@ -464,6 +476,8 @@ def _save(bill: Bill, values: dict[str, Any], records: dict[str, Any]) -> Bill:
             tracking=dict(line["tracking"] or {}),
             po_line=line["po_line"],
             project=line.get("project"),
+            billable=bool(line.get("billable")),
+            billable_customer=line.get("billable_customer"),
         ).save()
     return recalculate(bill)
 

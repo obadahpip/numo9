@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1245   Remaining: 1542   Progress: 44.67%
+TOTAL ATOMIC TASKS: 2787   Completed: 1246   Remaining: 1541   Progress: 44.71%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1612,7 +1612,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 [J-03]
 ✅ J-03-T01 — Wireframe: billable-items picker drawer, grouping options
 ✅ J-03-T02 — BillableLink model (entry type time/expense, entry id, invoice line, revision) with unique active constraint
-❌ J-03-T03 — Billable-expense flag on bill/claim lines with customer + project
+✅ J-03-T03 — Billable-expense flag on bill/claim lines with customer + project
 ❌ J-03-T04 — Pull service (select entries, grouping, mark-up) building invoice lines
 ❌ J-03-T05 — Concurrency: select-for-update on entries during pull
 ❌ J-03-T06 — Release/re-link on void, revision (D-03b), credit note

@@ -59,11 +59,13 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.catalogue.drf import requires_feature
+from numo9.projects.lines import project_ref, projects_by_id
 from numo9.rbac.approvals import effective_limit
 from numo9.rbac.drf import AUTHENTICATED, requires_permission
 from numo9.rbac.models import ApprovalDocumentType
 from numo9.tenancy.context import current_org
 
+from .billable import billable_row, resolve_billable
 from .expense_tax import receipt_split
 from .models import ExpenseClaim, ExpenseClaimLine, ExpenseClaimStatus, ExpenseLineKind
 from .permissions import EXPENSES_APPROVE, EXPENSES_OWN, EXPENSES_VIEW, EXPENSES_WRITE
@@ -168,7 +170,9 @@ def claim_row(claim: ExpenseClaim) -> dict[str, Any]:
 
 def claim_detail(claim: ExpenseClaim, user: Any) -> dict[str, Any]:
     lines = []
-    for line in claim.lines.select_related("account", "tax_code", "receipt").all():
+    for line in claim.lines.select_related(
+        "account", "tax_code", "receipt", "project", "billable_customer"
+    ).all():
         row: dict[str, Any] = {
             "id": str(line.public_id),
             "kind": line.kind,
@@ -185,6 +189,9 @@ def claim_detail(claim: ExpenseClaim, user: Any) -> dict[str, Any]:
             ),
             "amount": f"{line.amount:.2f}",
             "tracking": dict(line.tracking or {}),
+            # J-03-T03: the project and whether the expense is billed on to a customer.
+            "project": project_ref(line),
+            **billable_row(line),
         }
         if line.kind == ExpenseLineKind.MILEAGE:
             row.update(
@@ -265,6 +272,10 @@ class ClaimLineSerializer(serializers.Serializer[Any]):
     distance_km = serializers.DecimalField(
         max_digits=9, decimal_places=1, min_value=Decimal("0.1"), required=False, allow_null=True
     )
+    #: J-03-T03: the project the expense is for, and whether it is billed on to a customer.
+    project = serializers.UUIDField(required=False, allow_null=True, default=None)
+    billable = serializers.BooleanField(required=False, default=False)
+    billable_customer = serializers.UUIDField(required=False, allow_null=True, default=None)
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         if attrs["kind"] == ExpenseLineKind.MILEAGE and not attrs.get("distance_km"):
@@ -320,26 +331,34 @@ def _resolve_lines(lines: list[dict[str, Any]], user: Any) -> list[dict[str, Any
     if not _has(user, "documents.file.view"):
         documents = documents.filter(created_by=user)
     receipts = {d.public_id: d for d in documents}
+    projects = projects_by_id(ids("project"))
     errors: dict[str, Any] = {}
     for number, line in enumerate(lines):
         for field, found, label in (
             ("account", accounts, _("That category doesn't exist.")),
             ("tax_code", codes, _("That tax code doesn't exist.")),
             ("receipt", receipts, _("That receipt file doesn't exist.")),
+            ("project", projects, _("That project doesn't exist.")),
         ):
             if line.get(field) and line[field] not in found:
                 errors.setdefault(str(number), {})[field] = [label]
     if errors:
         raise serializers.ValidationError({"lines": errors})
-    return [
+    resolved = [
         {
             **line,
             "account": accounts.get(line["account"]) if line.get("account") else None,
             "tax_code": codes.get(line["tax_code"]) if line.get("tax_code") else None,
             "receipt": receipts.get(line["receipt"]) if line.get("receipt") else None,
+            "project": projects.get(line["project"]) if line.get("project") else None,
         }
         for line in lines
     ]
+    billable_errors: dict[str, Any] = {}
+    resolve_billable(resolved, billable_errors)  # J-03-T03: billable needs customer + project
+    if billable_errors:
+        raise serializers.ValidationError(billable_errors)
+    return resolved
 
 
 def _save(claim: ExpenseClaim, values: dict[str, Any], lines: list[dict[str, Any]]) -> ExpenseClaim:
@@ -367,6 +386,9 @@ def _save(claim: ExpenseClaim, values: dict[str, Any], lines: list[dict[str, Any
             from_place=line["from_place"] if mileage else "",
             to_place=line["to_place"] if mileage else "",
             distance_km=line.get("distance_km") if mileage else None,
+            project=line.get("project"),
+            billable=bool(line.get("billable")),
+            billable_customer=line.get("billable_customer"),
         ).save()
     try:
         price_mileage(claim)
