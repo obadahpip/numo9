@@ -147,6 +147,6 @@ def test_openapi_and_tenant_sweep(client: Client) -> None:
     for route in ("freshness", "refresh"):
         assert f"/api/v1/o/{{org}}/inventory/analytics/{route}" in paths, route
     results = run_sweep(urlconf=__name__)
-    analytics = [r for r in results if "analytics" in r.route]
+    analytics = [r for r in results if r.route.endswith(("/freshness", "/refresh"))]
     assert len(analytics) == 2
     assert [(r.route, r.problems) for r in analytics if r.problems] == []

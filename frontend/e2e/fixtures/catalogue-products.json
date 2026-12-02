@@ -523,7 +523,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 40,
-      "feature_count": 2,
+      "feature_count": 4,
       "features": [
         {
           "key": "inventory.items.read",
@@ -538,6 +538,22 @@
           "description": "Add and edit tracked stock items, categories, supplier links, price lists and customer prices",
           "description_i18n_key": "catalogue.feature.inventory.items.write",
           "area": "items",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "inventory.analytics.read",
+          "description": "See best sellers by quantity, revenue and margin, ABC classes and the lines behind them",
+          "description_i18n_key": "catalogue.feature.inventory.analytics.read",
+          "area": "analytics",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "inventory.analytics.write",
+          "description": "Change the inventory analytics settings (ABC class thresholds)",
+          "description_i18n_key": "catalogue.feature.inventory.analytics.write",
+          "area": "analytics",
           "action": "write",
           "is_read_only": false
         }

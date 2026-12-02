@@ -45,3 +45,12 @@ ANALYTICS_VIEW = register(
         Risk.LOW,
     )
 )
+
+ANALYTICS_MANAGE = register(
+    Permission(
+        "inventory.analytics.manage",
+        _("Change the inventory analytics settings (ABC class thresholds)"),
+        "inventory",
+        Risk.MEDIUM,
+    )
+)

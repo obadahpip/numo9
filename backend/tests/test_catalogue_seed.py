@@ -81,7 +81,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "tax.returns.approve",
         "tax.cca.write",
     } <= seeded
-    assert len(seeded) == len(keys) == 74
+    assert len(seeded) == len(keys) == 76
 
 
 def test_seed_is_idempotent() -> None:
