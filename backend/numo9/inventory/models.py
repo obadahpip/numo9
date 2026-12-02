@@ -1598,3 +1598,82 @@ class BatchLevel(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.batch_id} @ {self.location_id}: {self.qty}"
+
+
+class SerialStatus(models.TextChoices):
+    """Where a serial number is (H-06-T04): in stock (at one location), issued (sold, used in
+    an assembly) or scrapped (written off by an adjustment)."""
+
+    IN_STOCK = "in_stock", _("In stock")
+    ISSUED = "issued", _("Issued")
+    SCRAPPED = "scrapped", _("Scrapped")
+
+
+class SerialNumber(OrgOwnedModel):
+    """One unit of a serial-tracked item (H-06-T04): its number (unique per item; the same
+    number on two items is allowed), status and — while in stock — the **one location** it is
+    at (database check: a location exactly when in stock); quantity 1 by definition.
+    ``last_movement`` is the movement that last moved it. Created by the receipt that brings it
+    in; an issue marks it issued, a negative adjustment scrapped; a return (credit note, reversal)
+    brings it back in stock (``numo9.inventory.tracking``)."""
+
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="serials", verbose_name=_("item")
+    )
+    number = models.CharField(_("serial number"), max_length=64)
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=SerialStatus.choices,
+        default=SerialStatus.IN_STOCK,
+        db_default=SerialStatus.IN_STOCK,
+    )
+    location = models.ForeignKey(
+        Location,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("location"),
+    )
+    last_movement = models.ForeignKey(
+        StockMovement,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("last movement"),
+    )
+
+    class Meta:
+        ordering = ("item_id", "number")
+        verbose_name = _("serial number")
+        verbose_name_plural = _("serial numbers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "item", "number"), name="inventory_serial_item_number"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(number=""), name="inventory_serial_number_not_blank"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=SerialStatus.values),
+                name="inventory_serial_status_valid",
+            ),
+            # A serial is in one location exactly while it is in stock, nowhere otherwise.
+            models.CheckConstraint(
+                condition=models.Q(status=SerialStatus.IN_STOCK, location__isnull=False)
+                | (~models.Q(status=SerialStatus.IN_STOCK) & models.Q(location__isnull=True)),
+                name="inventory_serial_location_when_in_stock",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # The serials picker and the stock tab: an item's serials by status and location.
+            models.Index(
+                fields=("organisation", "item", "status", "location"),
+                name="inventory_serial_status_idx",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.number
