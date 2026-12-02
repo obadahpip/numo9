@@ -805,6 +805,6 @@ __all__ += [
 
 # ---- the CCA claim (I-03): UCC pools and claim sets, their own module, registered here ----------
 
-from .cca_models import CCAPool, OpeningSource  # noqa: E402
+from .cca_models import CCAClaimSet, CCAPool, ClaimStatus, OpeningSource  # noqa: E402
 
-__all__ += ["CCAPool", "OpeningSource"]
+__all__ += ["CCAClaimSet", "CCAPool", "ClaimStatus", "OpeningSource"]

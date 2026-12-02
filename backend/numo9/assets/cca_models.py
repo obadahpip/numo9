@@ -33,6 +33,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -170,4 +171,143 @@ class CCAPool(AuditedModel, OrgOwnedModel):
         return Decimal(self.max_cca) - Decimal(self.claim)
 
 
-__all__ = ["CCAPool", "OpeningSource"]
+class ClaimStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    POSTED = "posted", _("Posted")
+    REOPENED = "reopened", _("Reopened")
+
+
+#: The moves a claim set may make (I-03-T04): post a draft, reopen a posted set, post it again.
+TRANSITIONS: dict[str, frozenset[str]] = {
+    ClaimStatus.DRAFT: frozenset({ClaimStatus.POSTED}),
+    ClaimStatus.POSTED: frozenset({ClaimStatus.REOPENED}),
+    ClaimStatus.REOPENED: frozenset({ClaimStatus.POSTED}),
+}
+
+
+class CCAClaimSet(AuditedModel, OrgOwnedModel):
+    """The organisation's CCA claim for one tax year (I-03-T04).
+
+    **One live claim set per organisation and tax year** (``assets_ccaclaimset_one_per_year``):
+    the claims themselves are the ``claim`` of the year's pools; the set carries the year's dates
+    (``year_start`` later than the regular start for a short first year, I-03-T02), the status
+    and the posting.
+
+    - ``status`` — *Draft* → *Posted* (the tax-adjustment journal is in the ledger, I-03-T14) →
+      *Reopened* (the journal reversed, editable again, I-03-T17) → *Posted* again. Any other move
+      is refused (``tax.cca.status_transition``), and a new set starts as a draft; a posted set
+      has its journal (database rule);
+    - ``claim_max_even_if_loss`` — the accountant's "claim maximum even if it creates or increases
+      a loss" choice;
+    - ``journal`` (PROTECT: a claim's journal is never deleted under it), ``posted_at`` /
+      ``posted_by``.
+    """
+
+    tax_year = models.PositiveSmallIntegerField(_("tax year"))
+    year_start = models.DateField(_("first day of the tax year"))
+    year_end = models.DateField(_("last day of the tax year"))
+    status = models.CharField(
+        _("status"), max_length=10, choices=ClaimStatus.choices, default=ClaimStatus.DRAFT
+    )
+    claim_max_even_if_loss = models.BooleanField(
+        _("claim maximum even if it creates or increases a loss"), default=False
+    )
+    journal = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+    posted_at = models.DateTimeField(_("posted at"), null=True, blank=True)
+    posted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("posted by"),
+    )
+
+    class Meta:
+        ordering = ("-tax_year",)
+        verbose_name = _("CCA claim set")
+        verbose_name_plural = _("CCA claim sets")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "tax_year"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="assets_ccaclaimset_one_per_year",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=ClaimStatus.values),
+                name="assets_ccaclaimset_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status=ClaimStatus.POSTED) | models.Q(journal__isnull=False),
+                name="assets_ccaclaimset_posted_has_journal",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(year_start__lte=models.F("year_end")),
+                name="assets_ccaclaimset_dates_ordered",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(tax_year__gte=1900, tax_year__lte=2999),
+                name="assets_ccaclaimset_tax_year_range",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.audit_label()
+
+    def audit_label(self) -> str:
+        return str(_("CCA claim, tax year %(year)s") % {"year": self.tax_year})
+
+    @staticmethod
+    def may_move(current: str, new: str) -> bool:
+        return current == new or new in TRANSITIONS.get(current, frozenset())
+
+    def refuse_move(self, current: str, new: str) -> AssetsError:
+        return AssetsError.on(
+            "status",
+            _("A %(current)s CCA claim can't become %(new)s.")
+            % {
+                "current": str(ClaimStatus(current).label).lower(),
+                "new": str(ClaimStatus(new).label).lower(),
+            },
+            "tax.cca.status_transition",
+        )
+
+    def check_transition(self) -> None:
+        """Refuse a status move the table doesn't allow; a new set starts as a draft."""
+        if self._state.adding or self.pk is None:
+            if self.status != ClaimStatus.DRAFT:
+                raise self.refuse_move(ClaimStatus.DRAFT, self.status)
+            return
+        stored = (
+            type(self)._base_manager.filter(pk=self.pk).values_list("status", flat=True).first()
+        )
+        if stored is not None and not self.may_move(stored, self.status):
+            raise self.refuse_move(stored, self.status)
+
+    def clean(self) -> None:
+        super().clean()
+        if self.year_end and self.year_end.year != self.tax_year:
+            raise AssetsError.on(
+                "year_end",
+                _("The tax year %(year)s ends in %(year)s.") % {"year": self.tax_year},
+                "tax.cca.year_end",
+            )
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.check_transition()
+        super().save(*args, **kwargs)
+
+    @property
+    def editable(self) -> bool:
+        """Claims can change while the set is a draft or reopened (not while posted)."""
+        return self.status != ClaimStatus.POSTED
+
+
+__all__ = ["TRANSITIONS", "CCAClaimSet", "CCAPool", "ClaimStatus", "OpeningSource"]
