@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 02:07-0500\n"
+"POT-Creation-Date: 2026-12-02 02:14-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15830,6 +15830,30 @@ msgstr ""
 
 #, python-format
 msgid "%(code)s is archived: restore it or pick another code."
+msgstr ""
+
+msgid "Bank statement lines in the period not coded"
+msgstr ""
+
+msgid "Draft or unapproved invoices dated in the period"
+msgstr ""
+
+msgid "Draft or unapproved bills dated in the period"
+msgstr ""
+
+msgid "Open critical exceptions"
+msgstr ""
+
+msgid "The return doesn't tie to its control accounts"
+msgstr ""
+
+msgid "Open exception warnings"
+msgstr ""
+
+msgid "Lines changed in the books since the return was calculated"
+msgstr ""
+
+msgid "Earlier periods of this registration not filed"
 msgstr ""
 
 #, python-format

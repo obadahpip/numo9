@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 02:07-0500\n"
+"POT-Creation-Date: 2026-12-02 02:14-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17644,6 +17644,30 @@ msgstr "%(code)s (%(name)s) est en vigueur %(range)s, pas le %(date)s : choisiss
 #, python-format
 msgid "%(code)s is archived: restore it or pick another code."
 msgstr "%(code)s est archivé : restaurez-le ou choisissez un autre code."
+
+msgid "Bank statement lines in the period not coded"
+msgstr "Lignes de relevé bancaire de la période non codées"
+
+msgid "Draft or unapproved invoices dated in the period"
+msgstr "Factures en brouillon ou non approuvées datées dans la période"
+
+msgid "Draft or unapproved bills dated in the period"
+msgstr "Factures fournisseurs en brouillon ou non approuvées datées dans la période"
+
+msgid "Open critical exceptions"
+msgstr "Exceptions critiques ouvertes"
+
+msgid "The return doesn't tie to its control accounts"
+msgstr "La déclaration ne concorde pas avec ses comptes de contrôle"
+
+msgid "Open exception warnings"
+msgstr "Avertissements d’exception ouverts"
+
+msgid "Lines changed in the books since the return was calculated"
+msgstr "Lignes modifiées dans les livres depuis le calcul de la déclaration"
+
+msgid "Earlier periods of this registration not filed"
+msgstr "Périodes antérieures de cette inscription non produites"
 
 #, python-format
 msgid "No return form is in force for %(period)s."
