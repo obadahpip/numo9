@@ -4,8 +4,8 @@ from django.apps import AppConfig
 from django.db.models.signals import post_migrate
 from django.utils.translation import gettext_lazy as _
 
-#: The record types of the register's audit history (I-01-T15).
-ASSET_AUDIT_TYPES = ("assets.FixedAsset", "assets.AssetType")
+#: The record types of the register's audit history (I-01-T15; depreciation runs, I-02-T08).
+ASSET_AUDIT_TYPES = ("assets.FixedAsset", "assets.AssetType", "assets.DepreciationRun")
 
 
 class AssetsConfig(AppConfig):
@@ -52,9 +52,17 @@ class AssetsConfig(AppConfig):
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
+        from . import continuity_report  # noqa: F401 — registers the K-01 report (I-02-T13)
+        from .continuity import run_accumulated
+        from .reconciliation import register_accumulated_source
+
+        # Posted depreciation runs explain the accumulated amortization accounts (I-02-T10).
+        register_accumulated_source(run_accumulated)
+
         # Rows the tenant-isolation sweep makes for the asset endpoints (I-01-T04, T06).
         SWEEP_FACTORIES["assets.AssetType"] = _sweep_asset_type
         SWEEP_FACTORIES["assets.FixedAsset"] = _sweep_fixed_asset
+        SWEEP_FACTORIES["assets.DepreciationRun"] = _sweep_depreciation_run  # I-02-T11
 
 
 def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
@@ -125,5 +133,18 @@ def _sweep_fixed_asset(organisation: Any) -> Any:
             cost=Decimal("1000.00"),
             useful_life_months=60,
         )
+        row.save()
+        return row
+
+
+def _sweep_depreciation_run(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .run_models import DepreciationRun
+
+    with org_context(organisation):
+        row = DepreciationRun(organisation=organisation, period_end=dt.date(2026, 6, 30))
         row.save()
         return row

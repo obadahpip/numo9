@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 21:56-0500\n"
+"POT-Creation-Date: 2026-12-01 21:57-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -246,6 +246,55 @@ msgid "That document doesn't exist."
 msgstr ""
 
 msgid "Fixed assets"
+msgstr ""
+
+msgid "Fixed asset continuity"
+msgstr ""
+
+msgid "Cost and accumulated amortization rolled forward by asset type or asset, tied to the GL."
+msgstr ""
+
+msgid "continuity schedule"
+msgstr ""
+
+msgid "fixed asset roll-forward"
+msgstr ""
+
+msgid "amortization"
+msgstr ""
+
+msgid "Opening cost"
+msgstr ""
+
+msgid "Additions"
+msgstr ""
+
+msgid "Disposals (cost)"
+msgstr ""
+
+msgid "Closing cost"
+msgstr ""
+
+msgid "Opening accumulated amortization"
+msgstr ""
+
+msgid "Amortization"
+msgstr ""
+
+msgid "Disposals (accumulated)"
+msgstr ""
+
+msgid "Closing accumulated amortization"
+msgstr ""
+
+msgid "Net book value"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+#, python-format
+msgid "The closing columns differ from the GL: cost %(cost)s vs %(gl_cost)s, accumulated amortization %(accum)s vs %(gl_accum)s."
 msgstr ""
 
 #, python-format
@@ -630,8 +679,175 @@ msgstr ""
 msgid "Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types"
 msgstr ""
 
+msgid "Preview, post and roll back depreciation runs, and set the monthly automatic run (posts journals to the accounting book)"
+msgstr ""
+
 #, python-format
 msgid "%(asset)s is already %(status)s: only a draft is registered."
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Posted"
+msgstr ""
+
+msgid "Rolled back"
+msgstr ""
+
+msgid "Person"
+msgstr ""
+
+msgid "Monthly auto-run"
+msgstr ""
+
+msgid "period end"
+msgstr ""
+
+msgid "first day charged"
+msgstr ""
+
+msgid "source"
+msgstr ""
+
+msgid "idempotency key"
+msgstr ""
+
+msgid "journal"
+msgstr ""
+
+msgid "reversal journal"
+msgstr ""
+
+msgid "total"
+msgstr ""
+
+msgid "assets"
+msgstr ""
+
+msgid "posted at"
+msgstr ""
+
+msgid "posted by"
+msgstr ""
+
+msgid "rolled back at"
+msgstr ""
+
+msgid "rolled back by"
+msgstr ""
+
+msgid "rollback reason"
+msgstr ""
+
+msgid "depreciation run"
+msgstr ""
+
+msgid "depreciation runs"
+msgstr ""
+
+#, python-format
+msgid "Depreciation run to %(date)s"
+msgstr ""
+
+msgid "run"
+msgstr ""
+
+msgid "asset"
+msgstr ""
+
+msgid "book"
+msgstr ""
+
+msgid "last day charged"
+msgstr ""
+
+msgid "months"
+msgstr ""
+
+msgid "amount"
+msgstr ""
+
+msgid "closing accumulated amortization"
+msgstr ""
+
+msgid "closing book value"
+msgstr ""
+
+msgid "accumulated amortization at the start of the fiscal year"
+msgstr ""
+
+msgid "depreciation line"
+msgstr ""
+
+msgid "depreciation lines"
+msgstr ""
+
+msgid "run depreciation automatically each month"
+msgstr ""
+
+msgid "fixed-asset settings"
+msgstr ""
+
+msgid "Fixed-asset settings"
+msgstr ""
+
+#, python-format
+msgid "%(module)s locked to %(lock)s: depreciation dated %(date)s can't be posted or rolled back. Choose a later period end, or ask someone who manages lock dates."
+msgstr ""
+
+#, python-format
+msgid "Depreciation dated %(date)s can't be posted: %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "Run depreciation to a month end, e.g. %(example)s."
+msgstr ""
+
+#, python-format
+msgid "%(date)s is in the future: run depreciation to %(latest)s at the latest."
+msgstr ""
+
+#, python-format
+msgid "Depreciation to %(date)s is already posted (journal %(journal)s). Choose a later month end, or roll back that run first."
+msgstr ""
+
+#, python-format
+msgid "Depreciation is already posted to %(last)s: run it to a later month end. To change an earlier period, roll back the later runs first."
+msgstr ""
+
+#, python-format
+msgid "Amortization — %(type)s (%(count)s assets)"
+msgstr ""
+
+#, python-format
+msgid "Depreciation to %(date)s"
+msgstr ""
+
+#, python-format
+msgid "There is nothing to depreciate to %(date)s: no registered asset has a charge."
+msgstr ""
+
+#, python-format
+msgid "Say why the run is rolled back (%(min)s characters at least)."
+msgstr ""
+
+#, python-format
+msgid "The run to %(date)s is %(status)s: only a posted run can be rolled back."
+msgstr ""
+
+#, python-format
+msgid "Only the latest run can be rolled back: roll back the run to %(latest)s first."
+msgstr ""
+
+#, python-format
+msgid "Rollback of depreciation to %(date)s — %(reason)s"
+msgstr ""
+
+msgid "That depreciation run doesn't exist."
+msgstr ""
+
+msgid "The end date is before the start date."
 msgstr ""
 
 msgid "That account doesn't exist."
@@ -824,9 +1040,6 @@ msgid "subject"
 msgstr ""
 
 msgid "subject label"
-msgstr ""
-
-msgid "amount"
 msgstr ""
 
 msgid "details"
@@ -1554,6 +1767,12 @@ msgstr ""
 msgid "Asset registered"
 msgstr ""
 
+msgid "Depreciation run posted"
+msgstr ""
+
+msgid "Depreciation run rolled back"
+msgstr ""
+
 #, python-format
 msgid "%(start)s to %(end)s · times in %(zone)s"
 msgstr ""
@@ -1732,9 +1951,6 @@ msgstr ""
 msgid "No tax"
 msgstr ""
 
-msgid "Posted"
-msgstr ""
-
 msgid "Voided"
 msgstr ""
 
@@ -1757,12 +1973,6 @@ msgid "subtotal"
 msgstr ""
 
 msgid "tax"
-msgstr ""
-
-msgid "total"
-msgstr ""
-
-msgid "journal"
 msgstr ""
 
 msgid "voided at"
@@ -1808,9 +2018,6 @@ msgid "file"
 msgstr ""
 
 msgid "file name"
-msgstr ""
-
-msgid "source"
 msgstr ""
 
 msgid "format"
@@ -2952,9 +3159,6 @@ msgid "Send a message"
 msgstr ""
 
 msgid "Export the list"
-msgstr ""
-
-msgid "Preview"
 msgstr ""
 
 msgid "Waiting to start"
@@ -5163,9 +5367,6 @@ msgstr ""
 msgid "See bills, purchase orders and supplier credits and how their amounts are worked out"
 msgstr ""
 
-msgid "The end date is before the start date."
-msgstr ""
-
 msgid "The template was paused on this date."
 msgstr ""
 
@@ -6263,12 +6464,6 @@ msgstr ""
 msgid "Lender statement"
 msgstr ""
 
-msgid "posted by"
-msgstr ""
-
-msgid "idempotency key"
-msgstr ""
-
 msgid "extra principal"
 msgstr ""
 
@@ -6282,9 +6477,6 @@ msgid "variance account"
 msgstr ""
 
 msgid "notified at"
-msgstr ""
-
-msgid "period end"
 msgstr ""
 
 msgid "calculated interest"
@@ -8041,9 +8233,6 @@ msgstr ""
 msgid "adjustment reasons"
 msgstr ""
 
-msgid "reversal journal"
-msgstr ""
-
 msgid "stock adjustment"
 msgstr ""
 
@@ -9513,9 +9702,6 @@ msgstr ""
 msgid "Operating expense"
 msgstr ""
 
-msgid "Amortization"
-msgstr ""
-
 msgid "Income tax"
 msgstr ""
 
@@ -9783,9 +9969,6 @@ msgstr ""
 msgid "books"
 msgstr ""
 
-msgid "posted at"
-msgstr ""
-
 msgid "reverse automatically on"
 msgstr ""
 
@@ -9821,9 +10004,6 @@ msgid "tax adjustment category"
 msgstr ""
 
 msgid "tax adjustment categories"
-msgstr ""
-
-msgid "book"
 msgstr ""
 
 msgid "foreign amount"
@@ -11594,9 +11774,6 @@ msgstr ""
 msgid "duration"
 msgstr ""
 
-msgid "months"
-msgstr ""
-
 msgid "maximum uses"
 msgstr ""
 
@@ -11832,9 +12009,6 @@ msgid "Margin"
 msgstr ""
 
 msgid "Margin %"
-msgstr ""
-
-msgid "Total"
 msgstr ""
 
 #, python-format

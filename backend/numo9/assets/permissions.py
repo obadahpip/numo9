@@ -5,7 +5,8 @@
 - ``assets.manage`` — add, edit, import, create from bills and documents, register and delete
   draft assets, and set up asset types (the plan's permission).
 
-I-02 adds ``assets.depreciate`` (depreciation runs) beside them.
+- ``assets.depreciate`` (I-02-T11) — preview, post and roll back depreciation runs and set the
+  monthly auto-run: they post journals, so viewing the register is not enough.
 """
 
 from __future__ import annotations
@@ -29,6 +30,18 @@ ASSETS_MANAGE = register(
         _(
             "Add, import, edit and register fixed assets, create them from bills and documents, "
             "and set up asset types"
+        ),
+        "accounting",
+        Risk.MEDIUM,
+    )
+)
+
+ASSETS_DEPRECIATE = register(
+    Permission(
+        "assets.depreciate",
+        _(
+            "Preview, post and roll back depreciation runs, and set the monthly automatic run "
+            "(posts journals to the accounting book)"
         ),
         "accounting",
         Risk.MEDIUM,

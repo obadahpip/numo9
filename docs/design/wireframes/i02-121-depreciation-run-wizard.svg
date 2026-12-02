@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Depreciation run wizard (period, preview, post)">
+<title>Numo9 wireframe — Depreciation run wizard (period, preview, post)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="924" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="924" y="52" width="80" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1028" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1150" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1162" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Accounting › Fixed assets › Depreciation runs</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Run depreciation</text>
+<rect x="1180" y="100" width="236" height="30" rx="15" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="1298" y="120" font-size="12" fill="#067647" font-weight="600" text-anchor="middle">Last run: 31 Oct 2026 · JNL-0412</text>
+<circle cx="1168" cy="115" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1168" y="119" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="144" width="204" height="34" rx="17" fill="#ECFDF3" stroke="#D0D5DD" stroke-width="1"/>
+<text x="126" y="166" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">1  Period ✓</text>
+<rect x="244" y="144" width="204" height="34" rx="17" fill="#FFF8D6" stroke="#D0D5DD" stroke-width="1"/>
+<text x="346" y="166" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">2  Preview</text>
+<rect x="464" y="144" width="204" height="34" rx="17" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="566" y="166" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">3  Post</text>
+<circle cx="20" cy="161" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="165" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="194" width="440" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="220" font-size="13" fill="#5B6472" font-weight="600" text-anchor="start">Run depreciation to</text>
+<rect x="40" y="232" width="200" height="36" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="52" y="255" font-size="13" fill="#111111" font-weight="400" text-anchor="start">30 Nov 2026   ▾</text>
+<text x="40" y="290" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Defaults to the last month end. Covers Nov 2026 for</text>
+<text x="40" y="308" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">assets already run to 31 Oct, and catch-up months</text>
+<text x="40" y="326" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">(Aug–Nov) for 2 assets registered late.</text>
+<circle cx="468" cy="210" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="468" y="214" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="480" y="194" width="936" height="70" rx="8" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="496" y="220" font-size="13" fill="#B42318" font-weight="700" text-anchor="start">✕  GL locked to 30 Jun 2026</text>
+<text x="496" y="244" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">Choose a period end after 30 Jun 2026, or ask someone who manages lock dates. Nothing was posted.</text>
+<circle cx="1416" cy="208" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="212" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="480" y="274" width="936" height="70" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="496" y="300" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Already run: 31 Oct 2026 was posted by JNL-0412 on 1 Nov 2026 by A. Nguyen.</text>
+<text x="496" y="324" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">One run per period: choose a later month end, or roll back the 31 Oct run first.</text>
+<text x="24" y="376" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Preview — 30 Nov 2026 · 1,248 assets · nothing is posted yet</text>
+<circle cx="20" cy="400" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="404" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="388" width="1392" height="330" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="414" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Asset type / asset</text>
+<text x="520" y="414" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Months</text>
+<text x="700" y="414" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Opening accum.</text>
+<text x="880" y="414" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Charge</text>
+<text x="1060" y="414" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Closing accum.</text>
+<text x="1240" y="414" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Book value</text>
+<text x="1270" y="414" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Accounts</text>
+<line x1="24" y1="424" x2="1416" y2="424" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="452" font-size="13" fill="#111111" font-weight="700" text-anchor="start">▾ Furniture and fixtures (412)</text>
+<text x="520" y="452" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="700" y="452" font-size="13" fill="#111111" font-weight="400" text-anchor="end">48,200.00</text>
+<text x="880" y="452" font-size="13" fill="#111111" font-weight="700" text-anchor="end">1,912.38</text>
+<text x="1060" y="452" font-size="13" fill="#111111" font-weight="400" text-anchor="end">50,112.38</text>
+<text x="1240" y="452" font-size="13" fill="#111111" font-weight="400" text-anchor="end">128,887.62</text>
+<text x="1270" y="452" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">6500 / 1621</text>
+<line x1="24" y1="466" x2="1416" y2="466" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="490" font-size="13" fill="#111111" font-weight="400" text-anchor="start">    FA-0001 Reception desk and shelving</text>
+<text x="520" y="490" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1</text>
+<text x="700" y="490" font-size="13" fill="#111111" font-weight="400" text-anchor="end">476.20</text>
+<text x="880" y="490" font-size="13" fill="#111111" font-weight="400" text-anchor="end">119.05</text>
+<text x="1060" y="490" font-size="13" fill="#111111" font-weight="400" text-anchor="end">595.25</text>
+<text x="1240" y="490" font-size="13" fill="#111111" font-weight="400" text-anchor="end">9,404.75</text>
+<text x="1270" y="490" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<line x1="24" y1="504" x2="1416" y2="504" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="528" font-size="13" fill="#111111" font-weight="400" text-anchor="start">    FA-0107 Boardroom table (catch-up Aug–Nov)</text>
+<text x="520" y="528" font-size="13" fill="#111111" font-weight="400" text-anchor="end">4</text>
+<text x="700" y="528" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="880" y="528" font-size="13" fill="#111111" font-weight="400" text-anchor="end">190.48</text>
+<text x="1060" y="528" font-size="13" fill="#111111" font-weight="400" text-anchor="end">190.48</text>
+<text x="1240" y="528" font-size="13" fill="#111111" font-weight="400" text-anchor="end">3,809.52</text>
+<text x="1270" y="528" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<line x1="24" y1="542" x2="1416" y2="542" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="566" font-size="13" fill="#111111" font-weight="700" text-anchor="start">▸ Computer equipment (603)</text>
+<text x="520" y="566" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="700" y="566" font-size="13" fill="#111111" font-weight="400" text-anchor="end">61,340.10</text>
+<text x="880" y="566" font-size="13" fill="#111111" font-weight="700" text-anchor="end">4,118.06</text>
+<text x="1060" y="566" font-size="13" fill="#111111" font-weight="400" text-anchor="end">65,458.16</text>
+<text x="1240" y="566" font-size="13" fill="#111111" font-weight="400" text-anchor="end">82,141.84</text>
+<text x="1270" y="566" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">6500 / 1631</text>
+<line x1="24" y1="580" x2="1416" y2="580" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="604" font-size="13" fill="#111111" font-weight="700" text-anchor="start">▸ Vehicles (18)</text>
+<text x="520" y="604" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="700" y="604" font-size="13" fill="#111111" font-weight="400" text-anchor="end">21,733.32</text>
+<text x="880" y="604" font-size="13" fill="#111111" font-weight="700" text-anchor="end">2,716.67</text>
+<text x="1060" y="604" font-size="13" fill="#111111" font-weight="400" text-anchor="end">24,449.99</text>
+<text x="1240" y="604" font-size="13" fill="#111111" font-weight="400" text-anchor="end">138,550.01</text>
+<text x="1270" y="604" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">6500 / 1641</text>
+<line x1="24" y1="618" x2="1416" y2="618" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="642" font-size="13" fill="#111111" font-weight="700" text-anchor="start">▸ Leasehold improvements (215)</text>
+<text x="520" y="642" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="700" y="642" font-size="13" fill="#111111" font-weight="400" text-anchor="end">9,812.50</text>
+<text x="880" y="642" font-size="13" fill="#111111" font-weight="700" text-anchor="end">1,062.50</text>
+<text x="1060" y="642" font-size="13" fill="#111111" font-weight="400" text-anchor="end">10,875.00</text>
+<text x="1240" y="642" font-size="13" fill="#111111" font-weight="400" text-anchor="end">116,625.00</text>
+<text x="1270" y="642" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">6510 / 1611</text>
+<line x1="24" y1="656" x2="1416" y2="656" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="686" font-size="13" fill="#111111" font-weight="800" text-anchor="start">Total</text>
+<text x="880" y="686" font-size="13" fill="#111111" font-weight="800" text-anchor="end">9,809.61</text>
+<text x="1270" y="686" font-size="12" fill="#067647" font-weight="600" text-anchor="start">= Σ per-asset schedules</text>
+<circle cx="1416" cy="452" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="456" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="40" y="700" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Rows are virtualised (5,000 assets scroll smoothly); type and asset filters; ▸ expands an asset type.</text>
+<circle cx="20" cy="748" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="20" y="752" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="24" y="734" width="120" height="36" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84.0" y="757" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Back</text>
+<rect x="1236" y="734" width="180" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1326.0" y="757" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Post 9,809.61</text>
+<text x="1220" y="757" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">One journal · type Depreciation · Accounting book</text>
+<rect x="980" y="790" width="436" height="50" rx="8" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="996" y="820" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="start">✓ Posted JNL-0419 — 9,809.61 · View journal</text>
+<circle cx="968" cy="815" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="968" y="819" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="24" y="856" width="1392" height="118" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="886" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Run rules</text>
+<text x="48" y="914" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• One posted run per organisation and period end; the journal equals the preview (Dr amortization expense / Cr accumulated amortization per asset type).</text>
+<text x="48" y="940" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• The period end must be after every lock date that applies (GL); the refusal names the lock. Catch-up months are included per asset and shown.</text>
+<text x="48" y="966" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Post is one click after the preview; a second click or a second person posting the same period gets "already run" — never two journals.</text>
+</svg>
