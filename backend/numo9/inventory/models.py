@@ -1851,4 +1851,6 @@ class TrackingSettings(AuditedModel, OrgOwnedModel):
 # ---- reorder rules, low-stock alerts and stock takes (H-07) ----------------------------------
 # Defined in their own modules (kept apart from the H-03 … H-06 models) and registered here.
 from .reorder_models import AlertBasis as AlertBasis  # noqa: E402
+from .reorder_models import AlertStatus as AlertStatus  # noqa: E402
+from .reorder_models import LowStockAlert as LowStockAlert  # noqa: E402
 from .reorder_models import ReorderRule as ReorderRule  # noqa: E402

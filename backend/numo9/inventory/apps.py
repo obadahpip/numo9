@@ -89,6 +89,12 @@ class InventoryConfig(AppConfig):
         # Moving average / FIFO replace H-04's fixed-cost stub (H-05-T08).
         set_costing_service(LedgerCostingService())
 
+        from .reorder import on_level_change
+        from .stock import add_level_observer
+
+        # Low-stock alerts are evaluated once every stock change commits (H-07-T03).
+        add_level_observer(on_level_change)
+
 
 def _has_stock_movements(item: Any) -> bool:
     from .models import StockMovement

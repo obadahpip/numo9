@@ -30,7 +30,7 @@ Rules:
 from __future__ import annotations
 
 import datetime as dt
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
@@ -243,6 +243,17 @@ def _locked_level(change: StockChange) -> StockLevel:
     return level
 
 
+#: Called with (organisation, [(item id, location id), …]) after every ``apply_many``, inside its
+#: transaction (H-07-T03: the low-stock evaluator schedules itself on commit).
+LevelObserver = Callable[[Any, list[tuple[int, int]]], None]
+_observers: list[LevelObserver] = []
+
+
+def add_level_observer(observer: LevelObserver) -> None:
+    if observer not in _observers:
+        _observers.append(observer)
+
+
 class StockLevelService:
     """See the module docstring."""
 
@@ -278,6 +289,10 @@ class StockLevelService:
         with org_context(organisation), transaction.atomic():
             for index in order:
                 results[index] = StockLevelService._apply_locked(given[index])
+            changed = sorted({c.lock_key for c in given if c.delta != 0})
+            if changed:
+                for observer in list(_observers):
+                    observer(organisation, changed)
         return [results[i] for i in range(len(given))]
 
     @staticmethod

@@ -150,3 +150,81 @@ class ReorderRule(AuditedModel, OrgOwnedModel):
         if kwargs.get("update_fields") is None:
             self.clean()
         super().save(*args, **kwargs)
+
+
+class AlertStatus(models.TextChoices):
+    OPEN = "open", _("Open")
+    RESOLVED = "resolved", _("Resolved")
+
+
+class LowStockAlert(OrgOwnedModel):
+    """An item × location below its reorder point (H-07-T03; ``numo9.inventory.reorder``).
+
+    Opened by the evaluator when the rule's compared quantity (on hand or available) is below
+    the reorder point, with that quantity and the point at the time; **one open alert per item ×
+    location** (partial unique index) until it is resolved — stock back at or above the point,
+    the point set to zero or the rule removed. ``notified_at``: when the digest named it. Made and
+    resolved only by the evaluator (system rows, not audited)."""
+
+    item = models.ForeignKey(
+        "items.Item",
+        on_delete=models.CASCADE,
+        related_name="low_stock_alerts",
+        verbose_name=_("item"),
+    )
+    location = models.ForeignKey(
+        Location,
+        on_delete=models.PROTECT,
+        related_name="low_stock_alerts",
+        verbose_name=_("location"),
+    )
+    rule = models.ForeignKey(
+        ReorderRule,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="low_stock_alerts",
+        verbose_name=_("reorder rule"),
+    )
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=AlertStatus.choices,
+        default=AlertStatus.OPEN,
+        db_default=AlertStatus.OPEN,
+    )
+    qty = _qty(_("quantity when opened"), default=Decimal(0))
+    reorder_point = _qty(_("reorder point when opened"), default=Decimal(0))
+    basis = models.CharField(
+        _("alert on"), max_length=10, choices=AlertBasis.choices, default=AlertBasis.ON_HAND
+    )
+    opened_at = models.DateTimeField(_("opened"), auto_now_add=True)
+    resolved_at = models.DateTimeField(_("resolved"), null=True, blank=True)
+    notified_at = models.DateTimeField(_("notified"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-opened_at", "-id")
+        verbose_name = _("low-stock alert")
+        verbose_name_plural = _("low-stock alerts")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("item", "location"),
+                condition=models.Q(status="open"),
+                name="inventory_lowstock_one_open",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=AlertStatus.values),
+                name="inventory_lowstock_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status="open", resolved_at__isnull=True)
+                | models.Q(status="resolved", resolved_at__isnull=False),
+                name="inventory_lowstock_resolved_in_step",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "status"), name="inventory_lowstock_status_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.item_id} @ {self.location_id}: {self.qty} < {self.reorder_point}"
