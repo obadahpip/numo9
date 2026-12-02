@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1361   Remaining: 1426   Progress: 48.83%
+TOTAL ATOMIC TASKS: 2787   Completed: 1362   Remaining: 1425   Progress: 48.87%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1748,7 +1748,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 
 [E-05]
 ✅ E-05-T01 — Wireframes: split-view review, confidence states, batch mode, empty state
-❌ E-05-T02 — ADR: extraction provider interface + default on-server engine; data-residency rules
+✅ E-05-T02 — ADR: extraction provider interface + default on-server engine; data-residency rules
 ❌ E-05-T03 — ExtractionJob model (file, provider, status Queued/Running/Done/Failed, raw result, duration) + ExtractedField (name, value, confidence, bbox)
 ❌ E-05-T04 — ExtractionProvider interface + fixture provider for tests
 ❌ E-05-T05 — Default provider: PDF text layer (pdfplumber) + OCR (Tesseract en/fr) with preprocessing (deskew, rotate)
