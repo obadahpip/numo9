@@ -46,6 +46,16 @@ scheduled run is stopped like everyone) is refused before anything is worked out
 names the lock: "GL locked to 30 Jun 2026: …" (``assets.depreciation.locked``, a conflict). The
 preview refuses it too, so the wizard says so at step 1. A closed period (C-06) or a lock set
 between the check and the posting is caught from the posting service and answered the same way.
+
+**Rollback** (I-02-T08) — ``rollback_run(run, reason=…, user=…)`` undoes the **latest** posted run
+only (an earlier one is refused naming the latest: runs are rolled back newest first), only while
+its period end is after the GL lock (the same named refusal), and only with a **reason** (10
+characters at least). The journal is reversed through the ledger (``ledger.services.reverse``:
+the mirror entry dated the period end, the original marked Reversed — never edited or deleted);
+the run becomes *Rolled back* with the reversal journal, who, when and the reason. Book values are
+restored by construction: the next preview starts from the last *posted* run's lines, so the period
+can be run again. An event ``assets.depreciation_run.rolled_back`` keeps the reason, both
+journals and the total; the run's own audit diff shows the status change.
 """
 
 from __future__ import annotations
@@ -659,6 +669,84 @@ def post_run(
         return PostResult(run, True)
 
 
+# ---- rollback (I-02-T08) -------------------------------------------------------------------------
+
+#: The shortest reason accepted for a rollback.
+MIN_REASON = 10
+
+
+def rollback_run(run: DepreciationRun, *, reason: str, user: Any = None) -> DepreciationRun:
+    """Roll back ``run`` (module docstring)."""
+    from django.db import transaction
+    from django.utils import timezone
+
+    from numo9.audit import service as audit
+    from numo9.ledger.periods import PeriodClosed
+    from numo9.ledger.renumber import acting_as
+    from numo9.ledger.services import reverse
+    from numo9.orgsettings.locks import LockedPeriod
+
+    person = person_of(user)
+    organisation = run.organisation
+    reason = " ".join((reason or "").split())
+    if len(reason) < MIN_REASON:
+        raise refuse(
+            _("Say why the run is rolled back (%(min)s characters at least)."),
+            "assets.depreciation.reason_required",
+            min=MIN_REASON,
+        )
+    with org_context(organisation), transaction.atomic(), acting_as(person):
+        serialise_runs(organisation)
+        locked: DepreciationRun = DepreciationRun.objects.select_related("journal").get(pk=run.pk)
+        if locked.status != RunStatus.POSTED:
+            raise refuse(
+                _("The run to %(date)s is %(status)s: only a posted run can be rolled back."),
+                "assets.depreciation.not_posted",
+                date=human_date(locked.period_end),
+                status=str(locked.get_status_display()).lower(),
+            )
+        latest = latest_posted(organisation)
+        if latest is not None and latest.pk != locked.pk:
+            raise refuse(
+                _("Only the latest run can be rolled back: roll back the run to %(latest)s first."),
+                "assets.depreciation.not_latest",
+                latest=human_date(latest.period_end),
+            )
+        refused = lock_refusal(organisation, locked.period_end, person)
+        if refused is not None:
+            raise refused
+        assert locked.journal is not None  # noqa: S101 — a posted run has its journal (database)
+        try:
+            reversal = reverse(
+                locked.journal,
+                date=locked.period_end,
+                narration=_("Rollback of depreciation to %(date)s — %(reason)s")
+                % {"date": human_date(locked.period_end), "reason": reason},
+                user=person,
+            )
+        except (LockedPeriod, PeriodClosed) as error:
+            raise posting_refusal(error, locked.period_end) from error
+        locked.status = RunStatus.ROLLED_BACK
+        locked.reversal_journal = reversal
+        locked.rolled_back_at = timezone.now()
+        locked.rolled_back_by = person
+        locked.rollback_reason = reason[:500]
+        locked.save()
+        audit.record(
+            "assets.depreciation_run.rolled_back",
+            obj=locked,
+            meta={
+                "period_end": locked.period_end.isoformat(),
+                "journal": journal_label(locked.journal),
+                "reversal": journal_label(reversal),
+                "total": f"{locked.total:.2f}",
+                "reason": reason[:500],
+            },
+            actor=person,
+        )
+        return locked
+
+
 __all__ = [
     "CONFLICT_CODES",
     "DepreciationRefused",
@@ -672,5 +760,6 @@ __all__ = [
     "month_end",
     "post_run",
     "preview",
+    "rollback_run",
     "run_key",
 ]
