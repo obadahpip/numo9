@@ -130,6 +130,16 @@ const labels = defineMessages({
     defaultMessage: "Fixed assets",
     description: "Module name (I-01): the fixed-asset register (Accounting)",
   },
+  depreciationRuns: {
+    id: "routes.depreciationRuns",
+    defaultMessage: "Depreciation runs",
+    description: "Module name (Fixed assets, I-02): run, post and roll back depreciation",
+  },
+  assetContinuity: {
+    id: "routes.assetContinuity",
+    defaultMessage: "Fixed asset continuity",
+    description: "Module name (Fixed assets, I-02): the continuity report",
+  },
   loans: {
     id: "routes.loans",
     defaultMessage: "Loans",
@@ -537,6 +547,19 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "inventory.items.read",
     label: labels.inventorySettings,
     aliases: ["inventory-settings", "costing", "costing-method"],
+  },
+  {
+    // I-02-T12/T13: depreciation runs and the continuity report, beside the register (I-01).
+    path: "assets/depreciation-runs",
+    feature: "accounting.fixed_assets.read",
+    label: labels.depreciationRuns,
+    aliases: ["depreciation", "depreciation-runs", "run-depreciation", "assets/depreciation"],
+  },
+  {
+    path: "assets/continuity",
+    feature: "accounting.fixed_assets.read",
+    label: labels.assetContinuity,
+    aliases: ["asset-continuity", "continuity", "fixed-asset-continuity"],
   },
   {
     // FN-01-T13: the loan register (Finance product).
