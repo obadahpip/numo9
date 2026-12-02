@@ -1,0 +1,115 @@
+# G-04-T11 — QST return (FPZ-500, QST part) compliance fixtures. Expected lines are written by
+# hand from docs/specs/qst-return-line-mapping.md and the 2026 rates (GST 5 %, QST 9.975 %, half
+# up per component; meals 50 % ITC/ITR), not produced by the engine; edit only with the
+# accountant's sign-off. Every listed line must match; the FPZ-500 arithmetic is checked too.
+description: 'A Quebec registrant filing the QST monthly and the GST/HST quarterly (each on its
+  own periods); a QST registration starting mid-month (a stub period); a late adjustment into a
+  filed QST period carried to the next open one; an invoice revision (D-03b) into a filed QST
+  period saved as a late adjustment. Steps: sell / buy (one line, an amount and a tax code;
+  late: posted as a late adjustment), file (prepare, review, file with a confirmation number),
+  revise (an invoice of the scenario, new quantity, as a late adjustment), amend (a filed
+  return, recalculated).'
+scenarios:
+- name: monthly_qst_quarterly_gst
+  registrations:
+    gst: {start: '2026-01-01', frequency: quarterly}
+    qst: {start: '2026-01-01', frequency: monthly}
+  steps:
+  - {sell: '1000.00', code: sales.QC.standard, date: '2026-04-09'}
+  - {sell: '500.00', code: sales.QC.standard, date: '2026-05-14'}
+  - {buy: '400.00', code: purchase.QC.standard, date: '2026-05-20', ref: B-1}
+  - {buy: '100.00', code: purchase.QC.standard, date: '2026-06-03', ref: B-2, account: meals}
+  - {sell: '200.00', code: sales.zero_rated, date: '2026-06-10'}
+  periods:
+    gst: {count: 4, frequency: quarterly}
+    qst: {count: 12, frequency: monthly}
+  returns:
+  - registration: qst
+    period: ['2026-04-01', '2026-04-30']
+    lines: {'101': '1000.00', '203': '99.75', '204': '0.00', '205': '99.75', '206': '0.00',
+            '207': '0.00', '208': '0.00', '209': '99.75', '210': '0.00', '211': '0.00',
+            '212': '0.00', '213': '99.75', '214': '0.00', '215': '99.75'}
+  - registration: qst
+    period: ['2026-05-01', '2026-05-31']
+    lines: {'101': '500.00', '203': '49.88', '204': '0.00', '205': '49.88', '206': '39.90',
+            '207': '0.00', '208': '39.90', '209': '9.98', '210': '0.00', '211': '0.00',
+            '212': '0.00', '213': '9.98', '214': '0.00', '215': '9.98'}
+  - registration: qst
+    period: ['2026-06-01', '2026-06-30']
+    entries: {'211': '1.00'}
+    lines: {'101': '200.00', '203': '0.00', '204': '0.00', '205': '0.00', '206': '4.99',
+            '207': '0.00', '208': '4.99', '209': '-4.99', '210': '0.00', '211': '1.00',
+            '212': '1.00', '213': '-5.99', '214': '5.99', '215': '0.00'}
+  - registration: gst
+    period: ['2026-04-01', '2026-06-30']
+    lines: {'101': '1700.00', '103': '75.00', '104': '0.00', '105': '75.00', '106': '22.50',
+            '107': '0.00', '108': '22.50', '109': '52.50', '113C': '52.50', '114': '0.00',
+            '115': '52.50'}
+- name: qst_stub_period
+  registrations:
+    gst: {start: '2026-01-01', frequency: quarterly}
+    qst: {start: '2026-03-15', frequency: monthly}
+  steps:
+  - {sell: '100.00', code: sales.QC.gst, date: '2026-03-10'}
+  - {sell: '300.00', code: sales.QC.standard, date: '2026-03-20'}
+  periods:
+    qst: {first: ['2026-03-15', '2026-03-31', stub]}
+  returns:
+  - registration: qst
+    period: ['2026-03-15', '2026-03-31']
+    lines: {'101': '300.00', '203': '29.93', '204': '0.00', '205': '29.93', '206': '0.00',
+            '207': '0.00', '208': '0.00', '209': '29.93', '212': '0.00', '213': '29.93',
+            '214': '0.00', '215': '29.93'}
+  - registration: gst
+    period: ['2026-01-01', '2026-03-31']
+    lines: {'101': '400.00', '103': '20.00', '106': '0.00', '109': '20.00', '115': '20.00'}
+- name: late_adjustment_into_filed_qst_period
+  registrations:
+    gst: {start: '2026-01-01', frequency: quarterly}
+    qst: {start: '2026-01-01', frequency: monthly}
+  steps:
+  - {sell: '1000.00', code: sales.QC.standard, date: '2026-04-09'}
+  - {file: qst, period: '2026-04-01', confirmation: RQ-2026-0430}
+  - {sell: '200.00', code: sales.QC.standard, date: '2026-04-20', refused: true}
+  - {sell: '200.00', code: sales.QC.standard, date: '2026-04-20', late: true}
+  - {buy: '100.00', code: purchase.QC.standard, date: '2026-04-25', ref: L-1, late: true}
+  - {sell: '100.00', code: sales.QC.standard, date: '2026-05-06'}
+  - {amend: qst, period: '2026-04-01', reason: Late documents of April}
+  returns:
+  - registration: qst
+    period: ['2026-04-01', '2026-04-30']
+    version: 2  # the amendment: the late documents stay on May
+    lines: {'101': '1000.00', '203': '99.75', '204': '0.00', '207': '0.00', '209': '99.75',
+            '215': '99.75'}
+  - registration: qst
+    period: ['2026-05-01', '2026-05-31']
+    lines: {'101': '100.00', '203': '9.98', '204': '19.95', '205': '29.93', '206': '0.00',
+            '207': '9.98', '208': '9.98', '209': '19.95', '212': '0.00', '213': '19.95',
+            '214': '0.00', '215': '19.95'}
+  - registration: gst  # the GST/HST quarter is open: their GST is ordinary tax there
+    period: ['2026-04-01', '2026-06-30']
+    lines: {'101': '1300.00', '103': '65.00', '104': '0.00', '106': '5.00', '107': '0.00',
+            '109': '60.00', '115': '60.00'}
+- name: revision_into_filed_qst_period
+  registrations:
+    gst: {start: '2026-01-01', frequency: quarterly}
+    qst: {start: '2026-01-01', frequency: monthly}
+  steps:
+  - {sell: '1000.00', code: sales.QC.standard, date: '2026-04-09'}
+  - {file: qst, period: '2026-04-01', confirmation: RQ-2026-0430}
+  - {revise: 0, quantity: '0.8', reason: Discount agreed after filing}
+  - {amend: qst, period: '2026-04-01', reason: Revision of April}
+  returns:
+  - registration: qst
+    period: ['2026-04-01', '2026-04-30']
+    version: 2
+    lines: {'101': '1000.00', '203': '99.75', '209': '99.75', '215': '99.75'}
+  - registration: qst  # reversal 99.75 on 207, the revised invoice's 79.80 on 204
+    period: ['2026-05-01', '2026-05-31']
+    lines: {'101': '0.00', '203': '0.00', '204': '79.80', '205': '79.80', '206': '0.00',
+            '207': '99.75', '208': '99.75', '209': '-19.95', '213': '-19.95', '214': '19.95',
+            '215': '0.00'}
+  - registration: gst
+    period: ['2026-04-01', '2026-06-30']
+    lines: {'101': '800.00', '103': '40.00', '104': '0.00', '107': '0.00', '109': '40.00',
+            '115': '40.00'}

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1291   Remaining: 1496   Progress: 46.32%
+TOTAL ATOMIC TASKS: 2787   Completed: 1292   Remaining: 1495   Progress: 46.36%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1664,7 +1664,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ G-04-T08 — Worksheet UI (shared return component with G-03) + drill-down
 ✅ G-04-T09 — Combined GST/HST + QST period view for Quebec registrants
 ✅ G-04-T10 — Worksheet PDF/XLSX export
-❌ G-04-T11 — Compliance fixtures: monthly QST + quarterly GST, stub period, late adjustment, revision into filed period
+✅ G-04-T11 — Compliance fixtures: monthly QST + quarterly GST, stub period, late adjustment, revision into filed period
 ❌ G-04-T12 — i18n (CRA/RQ terminology keys) + guide
 
 [H-07]
