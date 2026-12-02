@@ -10,6 +10,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-02 02:57-0500\n"
 "POT-Creation-Date: 2026-12-02 03:31-0500\n"
+"POT-Creation-Date: 2026-12-02 03:11-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -683,6 +684,9 @@ msgstr ""
 msgid "Preview, post and roll back depreciation runs, and set the monthly automatic run (posts journals to the accounting book)"
 msgstr ""
 
+msgid "Import, publish and apply depreciation templates: the default methods of every new asset (practice admins and organisation admins)"
+msgstr ""
+
 #, python-format
 msgid "%(asset)s is already %(status)s: only a draft is registered."
 msgstr ""
@@ -849,6 +853,288 @@ msgid "That depreciation run doesn't exist."
 msgstr ""
 
 msgid "The end date is before the start date."
+msgstr ""
+
+msgid "That depreciation template doesn't exist."
+msgstr ""
+
+msgid "manage the practice's depreciation templates"
+msgstr ""
+
+msgid "Work through your practice to manage its depreciation templates."
+msgstr ""
+
+#, python-format
+msgid "A template has at most %(max)d classes."
+msgstr ""
+
+msgid "Choose a version to compare with."
+msgstr ""
+
+msgid "Only a published template can be applied to existing assets."
+msgstr ""
+
+msgid "This template doesn't apply to the organisation."
+msgstr ""
+
+msgid "No asset to change: every chosen asset already follows the template."
+msgstr ""
+
+msgid "A published template can't be changed: import a new version for the tax year."
+msgstr ""
+
+msgid "Organisation"
+msgstr ""
+
+msgid "Practice"
+msgstr ""
+
+msgid "Published"
+msgstr ""
+
+msgid "Superseded"
+msgstr ""
+
+msgid "level"
+msgstr ""
+
+msgid "organisation"
+msgstr ""
+
+msgid "practice"
+msgstr ""
+
+msgid "created by"
+msgstr ""
+
+msgid "created at"
+msgstr ""
+
+msgid "updated at"
+msgstr ""
+
+msgid "depreciation template"
+msgstr ""
+
+msgid "depreciation templates"
+msgstr ""
+
+msgid "template"
+msgstr ""
+
+msgid "version"
+msgstr ""
+
+msgid "tax year"
+msgstr ""
+
+msgid "file"
+msgstr ""
+
+msgid "column mapping"
+msgstr ""
+
+msgid "worked example"
+msgstr ""
+
+msgid "{\"category\", \"cost\", \"in_service_date\", \"fiscal_year_end\", \"years\": [{\"year\", \"charge\", \"closing_nbv\"}]}"
+msgstr ""
+
+msgid "self-test result"
+msgstr ""
+
+msgid "published at"
+msgstr ""
+
+msgid "published by"
+msgstr ""
+
+msgid "superseded at"
+msgstr ""
+
+msgid "depreciation template version"
+msgstr ""
+
+msgid "depreciation template versions"
+msgstr ""
+
+msgid "row in the file"
+msgstr ""
+
+msgid "category"
+msgstr ""
+
+msgid "residual (%)"
+msgstr ""
+
+msgid "depreciation template row"
+msgstr ""
+
+msgid "depreciation template rows"
+msgstr ""
+
+#, python-format
+msgid "%(method)s %(months)s months"
+msgstr ""
+
+msgid "Depreciation template"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Book method"
+msgstr ""
+
+msgid "Rate (%)"
+msgstr ""
+
+msgid "Useful life (months)"
+msgstr ""
+
+msgid "Convention"
+msgstr ""
+
+msgid "Residual (%)"
+msgstr ""
+
+msgid "Half-year rule"
+msgstr ""
+
+msgid "Depreciation template worked example"
+msgstr ""
+
+msgid "Cost"
+msgstr ""
+
+msgid "In-service date"
+msgstr ""
+
+msgid "Fiscal year end"
+msgstr ""
+
+msgid "Fiscal year"
+msgstr ""
+
+msgid "Closing NBV"
+msgstr ""
+
+msgid "The file has no classes."
+msgstr ""
+
+msgid "Worked example reproduced to the cent."
+msgstr ""
+
+msgid "The template has no worked example: add a Worked example sheet (or file) so it can be checked before publishing."
+msgstr ""
+
+#, python-format
+msgid "The worked example's category %(category)s has no valid row."
+msgstr ""
+
+#, python-format
+msgid "The worked example doesn't match the computed schedule in %(years)s: correct the template or the example."
+msgstr ""
+
+msgid "Errors"
+msgstr ""
+
+msgid "Sheet"
+msgstr ""
+
+msgid "Row"
+msgstr ""
+
+msgid "Column"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Reason"
+msgstr ""
+
+msgid "Classes"
+msgstr ""
+
+msgid "Worked example"
+msgstr ""
+
+msgid "Enter the asset category."
+msgstr ""
+
+msgid "Keep the category to 120 characters."
+msgstr ""
+
+#, python-format
+msgid "Use declining balance or straight-line, not %(value)s."
+msgstr ""
+
+msgid "Enter the useful life as 1 to 1,200 whole months."
+msgstr ""
+
+msgid "Declining balance needs a rate, e.g. 20."
+msgstr ""
+
+msgid "Declining balance uses a rate, not a useful life: leave the life empty."
+msgstr ""
+
+msgid "Straight-line needs a useful life in months, e.g. 60."
+msgstr ""
+
+msgid "Straight-line uses a useful life, not a rate: leave the rate empty."
+msgstr ""
+
+msgid "Enter a residual from 0 % to less than 100 %."
+msgstr ""
+
+msgid "Enter the CCA class, e.g. 8."
+msgstr ""
+
+#, python-format
+msgid "There is no CCA class %(class_no)s in force in %(year)s."
+msgstr ""
+
+msgid "Name the example's category."
+msgstr ""
+
+#, python-format
+msgid "%(category)s isn't a category of the template."
+msgstr ""
+
+msgid "Enter the example's cost, above zero."
+msgstr ""
+
+msgid "Enter the in-service date like 2026-07-01."
+msgstr ""
+
+msgid "Enter the fiscal year end like 12-31."
+msgstr ""
+
+msgid "Enter the fiscal year, e.g. 2026."
+msgstr ""
+
+msgid "List the fiscal years one after the other."
+msgstr ""
+
+msgid "Enter the year's amortization."
+msgstr ""
+
+msgid "Enter the net book value at year end."
+msgstr ""
+
+#, python-format
+msgid "%(category)s is already on row %(row)s: keep one row per category."
+msgstr ""
+
+msgid "Correct the errors in the file before saving the template."
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s is already published: import a new version to change it."
 msgstr ""
 
 msgid "That account doesn't exist."
@@ -1474,12 +1760,6 @@ msgstr ""
 msgid "date and time"
 msgstr ""
 
-msgid "organisation"
-msgstr ""
-
-msgid "practice"
-msgstr ""
-
 msgid "actor kind"
 msgstr ""
 
@@ -2015,9 +2295,6 @@ msgstr ""
 msgid "Undone"
 msgstr ""
 
-msgid "file"
-msgstr ""
-
 msgid "file name"
 msgstr ""
 
@@ -2178,9 +2455,6 @@ msgid "bank rule"
 msgstr ""
 
 msgid "Payee"
-msgstr ""
-
-msgid "Description"
 msgstr ""
 
 msgid "Reference"
@@ -3111,9 +3385,6 @@ msgstr ""
 msgid "see the practice's bulk actions"
 msgstr ""
 
-msgid "Organisation"
-msgstr ""
-
 msgid "Business Number"
 msgstr ""
 
@@ -3130,9 +3401,6 @@ msgid "Organisations"
 msgstr ""
 
 msgid "Outcome"
-msgstr ""
-
-msgid "Reason"
 msgstr ""
 
 msgid "Message"
@@ -3193,9 +3461,6 @@ msgid "background job"
 msgstr ""
 
 msgid "result file"
-msgstr ""
-
-msgid "created at"
 msgstr ""
 
 msgid "confirmed at"
@@ -3344,9 +3609,6 @@ msgstr ""
 msgid "sort order"
 msgstr ""
 
-msgid "updated at"
-msgstr ""
-
 msgid "product"
 msgstr ""
 
@@ -3408,9 +3670,6 @@ msgid "Inventory"
 msgstr ""
 
 msgid "Finance"
-msgstr ""
-
-msgid "Practice"
 msgstr ""
 
 msgid "Client portal"
@@ -4427,9 +4686,6 @@ msgstr ""
 msgid "their balance"
 msgstr ""
 
-msgid "column mapping"
-msgstr ""
-
 msgid "File header → line field."
 msgstr ""
 
@@ -5317,9 +5573,6 @@ msgstr ""
 msgid "discount value"
 msgstr ""
 
-msgid "version"
-msgstr ""
-
 msgid "item"
 msgstr ""
 
@@ -5735,9 +5988,6 @@ msgid "period"
 msgstr ""
 
 msgid "Month the document belongs to, YYYY-MM."
-msgstr ""
-
-msgid "tax year"
 msgstr ""
 
 msgid "tags"
@@ -7775,12 +8025,6 @@ msgstr ""
 msgid "Columns %(first)s and %(second)s in %(sheet)s are both named “%(header)s”. Give each column its own name."
 msgstr ""
 
-msgid "Row"
-msgstr ""
-
-msgid "Column"
-msgstr ""
-
 msgid "Add a Goods received not invoiced account (current liability) to the chart of accounts to receive tracked stock."
 msgstr ""
 
@@ -8755,9 +8999,6 @@ msgstr ""
 msgid "Unit cost"
 msgstr ""
 
-msgid "Value"
-msgstr ""
-
 #, python-format
 msgid "Costing method: %(method)s"
 msgstr ""
@@ -9362,9 +9603,6 @@ msgid "SKU"
 msgstr ""
 
 msgid "barcode"
-msgstr ""
-
-msgid "category"
 msgstr ""
 
 msgid "base sale price"
@@ -11872,9 +12110,6 @@ msgstr ""
 msgid "Everyone"
 msgstr ""
 
-msgid "level"
-msgstr ""
-
 msgid "lock date"
 msgstr ""
 
@@ -14038,9 +14273,6 @@ msgstr ""
 msgid "There's no account %(code)s."
 msgstr ""
 
-msgid "Published"
-msgstr ""
-
 msgid "Custom"
 msgstr ""
 
@@ -14057,12 +14289,6 @@ msgid "footnotes"
 msgstr ""
 
 msgid "published snapshot"
-msgstr ""
-
-msgid "published at"
-msgstr ""
-
-msgid "published by"
 msgstr ""
 
 msgid "report layout"
@@ -14539,9 +14765,6 @@ msgstr ""
 msgid "snapshot"
 msgstr ""
 
-msgid "superseded at"
-msgstr ""
-
 msgid "invoice revision"
 msgstr ""
 
@@ -14665,9 +14888,6 @@ msgstr ""
 msgid "quote lines"
 msgstr ""
 
-msgid "created by"
-msgstr ""
-
 msgid "revoked at"
 msgstr ""
 
@@ -14777,9 +14997,6 @@ msgid "days from the due date"
 msgstr ""
 
 msgid "Negative before the due date, 0 on the day, positive after it."
-msgstr ""
-
-msgid "template"
 msgstr ""
 
 msgid "channel"
@@ -15231,9 +15448,6 @@ msgstr ""
 
 #, python-format
 msgid "Reversal of invoice %(number)s, revised as %(revision)s"
-msgstr ""
-
-msgid "Superseded"
 msgstr ""
 
 #, python-format
@@ -16868,9 +17082,6 @@ msgid "Non-billable hours"
 msgstr ""
 
 msgid "Billable value"
-msgstr ""
-
-msgid "Cost"
 msgstr ""
 
 msgid "Billable"

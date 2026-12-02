@@ -30,7 +30,7 @@ from typing import Any
 
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy as _l
+from django.utils.translation import gettext_lazy
 
 from numo9.imports.fields import ImportEntity, ImportField
 from numo9.imports.mapping import as_columns, check_mapping, suggest
@@ -38,11 +38,11 @@ from numo9.imports.parser import ParsedFile, Sheet, parse_file
 
 TEMPLATE_IMPORT = ImportEntity(
     "assets.depreciation_template",
-    _l("Depreciation template"),
+    gettext_lazy("Depreciation template"),
     (
         ImportField(
             "category",
-            _l("Category"),
+            gettext_lazy("Category"),
             ("asset category", "asset type", "class of asset", "category name"),
             ("type d'immobilisation", "catégorie d'actif", "type d'actif"),
             required=True,
@@ -50,51 +50,51 @@ TEMPLATE_IMPORT = ImportEntity(
         ),
         ImportField(
             "label",
-            _l("Description"),
+            gettext_lazy("Description"),
             ("description", "notes", "details"),
             ("description", "remarques"),
         ),
         ImportField(
             "book_method",
-            _l("Book method"),
+            gettext_lazy("Book method"),
             ("method", "depreciation method", "amortization method", "book method"),
             ("méthode", "méthode d'amortissement"),
             required=True,
         ),
         ImportField(
             "rate",
-            _l("Rate (%)"),
+            gettext_lazy("Rate (%)"),
             ("rate", "rate %", "rate (%)", "depreciation rate", "amortization rate"),
             ("taux", "taux (%)", "taux d'amortissement"),
         ),
         ImportField(
             "life_months",
-            _l("Useful life (months)"),
+            gettext_lazy("Useful life (months)"),
             ("life (months)", "useful life", "life", "months", "term (months)"),
             ("durée de vie (mois)", "durée de vie utile", "durée (mois)"),
         ),
         ImportField(
             "convention",
-            _l("Convention"),
+            gettext_lazy("Convention"),
             ("convention", "averaging", "first month"),
             ("convention",),
         ),
         ImportField(
             "residual_pct",
-            _l("Residual (%)"),
+            gettext_lazy("Residual (%)"),
             ("residual %", "residual", "salvage %", "residual value %"),
             ("valeur résiduelle (%)", "valeur résiduelle"),
         ),
         ImportField(
             "cca_class_no",
-            _l("CCA class"),
+            gettext_lazy("CCA class"),
             ("cca class", "cca", "class", "tax class", "cca class no"),
             ("catégorie dpa", "dpa", "catégorie de dpa"),
             required=True,
         ),
         ImportField(
             "half_year_rule",
-            _l("Half-year rule"),
+            gettext_lazy("Half-year rule"),
             ("half-year rule", "half year", "half-year", "half year rule"),
             ("règle de la demi-année", "demi-année"),
         ),
@@ -103,46 +103,48 @@ TEMPLATE_IMPORT = ImportEntity(
 
 EXAMPLE_IMPORT = ImportEntity(
     "assets.depreciation_template_example",
-    _l("Depreciation template worked example"),
+    gettext_lazy("Depreciation template worked example"),
     (
         ImportField(
             "category",
-            _l("Category"),
+            gettext_lazy("Category"),
             ("asset category", "asset type"),
             ("type d'immobilisation", "catégorie d'actif"),
             required=True,
         ),
-        ImportField("cost", _l("Cost"), ("capital cost", "amount"), ("coût",), required=True),
+        ImportField(
+            "cost", gettext_lazy("Cost"), ("capital cost", "amount"), ("coût",), required=True
+        ),
         ImportField(
             "in_service_date",
-            _l("In-service date"),
+            gettext_lazy("In-service date"),
             ("in service", "available for use", "date in service"),
             ("date de mise en service",),
             required=True,
         ),
         ImportField(
             "fiscal_year_end",
-            _l("Fiscal year end"),
+            gettext_lazy("Fiscal year end"),
             ("year end", "fye"),
             ("fin d'exercice",),
         ),
         ImportField(
             "year",
-            _l("Fiscal year"),
+            gettext_lazy("Fiscal year"),
             ("year", "fiscal year"),
             ("exercice", "année"),
             required=True,
         ),
         ImportField(
             "charge",
-            _l("Amortization"),
+            gettext_lazy("Amortization"),
             ("depreciation", "amortization", "charge", "expense"),
             ("amortissement",),
             required=True,
         ),
         ImportField(
             "closing_nbv",
-            _l("Closing NBV"),
+            gettext_lazy("Closing NBV"),
             ("closing nbv", "nbv", "net book value", "closing net book value"),
             ("valeur comptable nette", "vcn"),
             required=True,

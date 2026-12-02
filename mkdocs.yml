@@ -140,6 +140,7 @@ nav:
       - "Loan schedules: how they are calculated": user-guide/loan-schedules.md
       - "Loan postings: how loan payments reach the books": user-guide/loan-postings.md
       - "Depreciation runs and the continuity report": user-guide/depreciation-runs.md
+      - "Depreciation templates": user-guide/depreciation-templates.md
       - "Expense claims": user-guide/expense-claims.md
       - "Changing your GST/HST filing frequency": user-guide/changing-filing-frequency.md
       - "Stopping and restarting GST/HST or QST filing": user-guide/stopping-and-restarting-filing.md
