@@ -221,7 +221,7 @@ export const afm = defineMessages({
   },
   fixErrors: {
     id: "assets.form.fixErrors",
-    defaultMessage: "Check the fields marked below.",
+    defaultMessage: "Review the fields marked below.",
     description: "Alert when the API refused fields",
   },
   loadFailed: {

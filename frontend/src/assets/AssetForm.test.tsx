@@ -154,7 +154,7 @@ it("shows refusals under their fields and saves and registers", async () => {
   await userEvent.selectOptions(await screen.findByLabelText("Asset type"), FURNITURE);
   await userEvent.type(screen.getByLabelText(/^Name/), "Reception desk");
   await userEvent.click(screen.getByRole("button", { name: "Save and register" }));
-  expect(await screen.findByText("Check the fields marked below.")).toBeInTheDocument();
+  expect(await screen.findByText("Review the fields marked below.")).toBeInTheDocument();
   expect(screen.getByLabelText(/^Cost/)).toHaveAttribute("aria-invalid", "true");
   expect(
     screen.getByText("Enter the cost: an asset is registered with a cost above zero."),

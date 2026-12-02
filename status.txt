@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1240   Remaining: 1547   Progress: 44.49%
+TOTAL ATOMIC TASKS: 2787   Completed: 1241   Remaining: 1546   Progress: 44.53%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1605,7 +1605,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-01-T18 — CCA class picker component (search by number/description, rate badge, effective-date filter)
 ✅ I-01-T19 — "Create asset" action on bill editor lines coded to fixed-asset accounts
 ✅ I-01-T20 — Asset import (CSV/XLSX, column mapping, dry-run, opening accumulated depreciation)
-❌ I-01-T21 — i18n keys (en-CA, fr-CA placeholders) for all asset strings; Canadian terms (amortization/CCA)
+✅ I-01-T21 — i18n keys (en-CA, fr-CA placeholders) for all asset strings; Canadian terms (amortization/CCA)
 ❌ I-01-T22 — Gap-34 test: fresh org → open module → add asset without any setup; /fixed-assets and legacy-style URLs redirect
 ❌ I-01-T23 — Docs: user guide page + data dictionary entries for asset models
 

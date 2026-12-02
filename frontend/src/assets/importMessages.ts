@@ -74,7 +74,7 @@ export const aim = defineMessages({
   empty: { id: "assets.import.empty", defaultMessage: "empty", description: "No value" },
   recheck: {
     id: "assets.import.recheck",
-    defaultMessage: "Check again",
+    defaultMessage: "Review again",
     description: "Button: dry run with the changed mapping",
   },
   apply: {

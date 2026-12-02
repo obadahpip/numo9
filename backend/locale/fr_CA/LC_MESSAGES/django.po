@@ -17714,6 +17714,243 @@ msgid "statement of financial position"
 msgstr "Relevé des opérations"
 
 #, python-format
+msgid "Use draft, registered or disposed."
+msgstr "Utilisez brouillon, enregistré ou aliéné."
+
+msgid "Order by number, name, cost, purchase_date or in_service_date."
+msgstr "Triez par number, name, cost, purchase_date ou in_service_date."
+
+msgid "Use an id from the list."
+msgstr "Utilisez un identifiant de la liste."
+
+msgid "This asset type doesn't exist."
+msgstr "Ce type d'immobilisation n'existe pas."
+
+#, python-format
+msgid "There is no CCA class %(n)s."
+msgstr "Il n'y a pas de catégorie de DPA %(n)s."
+
+#, python-format
+msgid "Class %(n)s isn't available for property put in service on %(day)s."
+msgstr "La catégorie %(n)s n'est pas offerte pour un bien mis en service le %(day)s."
+
+msgid "Use a date like 2026-12-31."
+msgstr "Utilisez une date comme 2026-12-31."
+
+#, python-format
+msgid "%(asset)s is disposed: its record is read-only."
+msgstr "%(asset)s est aliéné : sa fiche est en lecture seule."
+
+#, python-format
+msgid "%(asset)s is in the register: only a draft is deleted."
+msgstr "%(asset)s est au registre : seul un brouillon peut être supprimé."
+
+msgid "That journal doesn't exist."
+msgstr "Cette écriture de journal n'existe pas."
+
+#, python-format
+msgid "Asset from bill %(number)s"
+msgstr "Immobilisation de la facture %(number)s"
+
+msgid "Approve the bill first: assets are created from a posted bill."
+msgstr "Approuvez d'abord la facture : les immobilisations sont créées à partir d'une facture comptabilisée."
+
+msgid "Code the line to a fixed-asset account first."
+msgstr "Imputez d'abord la ligne à un compte d'immobilisations."
+
+#, python-format
+msgid "No asset type uses %(account)s as its cost account: add an asset type for it, or recode the line."
+msgstr "Aucun type d'immobilisation n'utilise %(account)s comme compte de coût : ajoutez-en un, ou réimputez la ligne."
+
+#, python-format
+msgid "%(type)s keeps its cost in %(account)s, not in the line's account."
+msgstr "%(type)s inscrit son coût dans %(account)s, pas dans le compte de la ligne."
+
+msgid "The line's cost is already in the register."
+msgstr "Le coût de la ligne est déjà au registre."
+
+msgid "Give every asset a cost, or none to split the line evenly."
+msgstr "Donnez un coût à chaque immobilisation, ou à aucune pour répartir la ligne également."
+
+msgid "Every asset of a split costs more than zero."
+msgstr "Chaque immobilisation d'une répartition coûte plus de zéro."
+
+#, python-format
+msgid "The assets add up to %(total)s but the line's cost net of recoverable tax is %(line)s: the split must equal it (difference %(difference)s)."
+msgstr "Les immobilisations totalisent %(total)s, mais le coût de la ligne, net des taxes récupérables, est de %(line)s : la répartition doit l'égaler (écart de %(difference)s)."
+
+msgid "Split a line into 1 to 500 assets."
+msgstr "Répartissez une ligne en 1 à 500 immobilisations."
+
+#, python-format
+msgid "Assets created from bill %(number)s"
+msgstr "Immobilisations créées à partir de la facture %(number)s"
+
+#, python-format
+msgid "%(name)s (%(n)s of %(count)s)"
+msgstr "%(name)s (%(n)s sur %(count)s)"
+
+msgid "Add an asset type first: it says where the asset's cost is kept."
+msgstr "Ajoutez d'abord un type d'immobilisation : il indique où le coût est inscrit."
+
+#, python-format
+msgid "Import at most %(max)d assets at a time."
+msgstr "Importez au plus %(max)d immobilisations à la fois."
+
+msgid "Asset number"
+msgstr "Numéro d'immobilisation"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Asset type"
+msgstr "Type d'immobilisation"
+
+msgid "Serial number"
+msgstr "Numéro de série"
+
+msgid "Location"
+msgstr "Emplacement"
+
+msgid "Purchase date"
+msgstr "Date d'achat"
+
+msgid "In-service date"
+msgstr "Date de mise en service"
+
+msgid "Residual value"
+msgstr "Valeur résiduelle"
+
+msgid "Book method"
+msgstr "Méthode comptable"
+
+msgid "Book rate (%)"
+msgstr "Taux comptable (%)"
+
+msgid "Useful life (months)"
+msgstr "Durée de vie utile (mois)"
+
+msgid "Convention"
+msgstr "Convention"
+
+msgid "Half-year rule"
+msgstr "Règle de la demi-année"
+
+msgid "Opening accumulated amortization"
+msgstr "Amortissement cumulé d'ouverture"
+
+#, python-format
+msgid "%(value)s isn't a date: use 2026-07-01."
+msgstr "%(value)s n'est pas une date : utilisez 2026-07-01."
+
+#, python-format
+msgid "%(value)s isn't a rate."
+msgstr "%(value)s n'est pas un taux."
+
+msgid "Enter the useful life as whole months."
+msgstr "Indiquez la durée de vie utile en mois entiers."
+
+#, python-format
+msgid "Use straight-line or declining balance, not %(value)s."
+msgstr "Utilisez linéaire ou dégressif, pas %(value)s."
+
+msgid "Use full month or half month."
+msgstr "Utilisez mois complet ou demi-mois."
+
+msgid "Use draft or registered."
+msgstr "Utilisez brouillon ou enregistré."
+
+#, python-format
+msgid "No asset type is called %(name)s."
+msgstr "Aucun type d'immobilisation ne s'appelle %(name)s."
+
+msgid "A new asset needs a name and an asset type."
+msgstr "Une nouvelle immobilisation a besoin d'un nom et d'un type."
+
+#, python-format
+msgid "%(asset)s is registered: it can't go back to draft."
+msgstr "%(asset)s est enregistré : il ne peut pas redevenir un brouillon."
+
+#, python-format
+msgid "Fixed assets import: %(file)s"
+msgstr "Importation d'immobilisations : %(file)s"
+
+#, python-format
+msgid "Row %(row)s already has this asset number."
+msgstr "La ligne %(row)s a déjà ce numéro d'immobilisation."
+
+msgid "Approve the bill first: an asset is registered against a posted bill."
+msgstr "Approuvez d'abord la facture : une immobilisation est enregistrée à partir d'une facture comptabilisée."
+
+#, python-format
+msgid "The bill line is coded to %(line)s, not to %(account)s, the cost account of %(type)s: recode the line or choose another asset type."
+msgstr "La ligne de facture est imputée à %(line)s, pas à %(account)s, le compte de coût de %(type)s : réimputez la ligne ou choisissez un autre type."
+
+msgid "no account"
+msgstr "aucun compte"
+
+msgid "That journal line doesn't exist."
+msgstr "Cette ligne de journal n'existe pas."
+
+msgid "Post the journal first: an asset is registered against a posted journal."
+msgstr "Comptabilisez d'abord l'écriture : une immobilisation est enregistrée à partir d'une écriture comptabilisée."
+
+#, python-format
+msgid "The journal line is coded to %(line)s, not to %(account)s."
+msgstr "La ligne de journal est imputée à %(line)s, pas à %(account)s."
+
+msgid "Choose the journal line that debits the asset's cost."
+msgstr "Choisissez la ligne de journal qui débite le coût de l'immobilisation."
+
+#, python-format
+msgid "The line put %(available)s on the account and its other assets already cost %(used)s: this asset can cost %(left)s at most."
+msgstr "La ligne a inscrit %(available)s au compte et ses autres immobilisations coûtent déjà %(used)s : celle-ci peut coûter au plus %(left)s."
+
+#, python-format
+msgid "fixed assets are registered from it (%(assets)s) — remove them from the register first."
+msgstr "des immobilisations en sont enregistrées (%(assets)s) — retirez-les d'abord du registre."
+
+msgid "Class"
+msgstr "Catégorie"
+
+msgid "source journal"
+msgstr "écriture d'origine"
+
+msgid "source journal line ID"
+msgstr "ID de la ligne de journal d'origine"
+
+msgid "registered at"
+msgstr "enregistrée le"
+
+msgid "registered by"
+msgstr "enregistrée par"
+
+msgid "See fixed assets, asset types, schedules and the register's reconciliation"
+msgstr "Voir les immobilisations, leurs types, les tableaux et le rapprochement du registre"
+
+msgid "Add, import, edit and register fixed assets, create them from bills and documents, and set up asset types"
+msgstr "Ajouter, importer, modifier et enregistrer des immobilisations, les créer à partir de factures et de documents, et configurer leurs types"
+
+#, python-format
+msgid "%(asset)s is already %(status)s: only a draft is registered."
+msgstr "%(asset)s est déjà %(status)s : seul un brouillon peut être enregistré."
+
+#, python-format
+msgid "%(type)s has assets: move them to another type first."
+msgstr "%(type)s a des immobilisations : déplacez-les d'abord vers un autre type."
+
+msgid "Use a date like 2026-07-01."
+msgstr "Utilisez une date comme 2026-07-01."
+
+msgid "See the fixed-asset register, schedules and its reconciliation to the ledger"
+msgstr "Voir le registre des immobilisations, les tableaux et son rapprochement avec le grand livre"
+
+msgid "Add, import and register fixed assets and set up asset types"
+msgstr "Ajouter, importer et enregistrer des immobilisations et configurer leurs types"
+
+msgid "Asset registered"
+msgstr "Immobilisation enregistrée"
+
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
 #~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
 
