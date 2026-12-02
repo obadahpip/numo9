@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Inventory analytics — mobile layout, item Analytics tab and dashboard widget">
+<title>Numo9 wireframe — Inventory analytics — mobile layout, item Analytics tab and dashboard widget</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="24" y="24" width="375" height="800" rx="24" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<rect x="24" y="24" width="375" height="48" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="54" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="start">≡  Best sellers</text>
+<text x="379" y="54" font-size="11" fill="#D0D5DD" font-weight="500" text-anchor="end">As of 2:10 a.m. ⟳</text>
+<circle cx="380" cy="92" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="380" y="96" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="40" y="90" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="90" y="111" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Qty</text>
+<rect x="144" y="90" width="100" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="194" y="111" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Revenue</text>
+<rect x="248" y="90" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="298" y="111" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Margin</text>
+<rect x="40" y="132" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="50" y="152" font-size="12" fill="#111111" font-weight="400" text-anchor="start">This quarter ▾</text>
+<rect x="248" y="132" width="128" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="258" y="152" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Filters (2)</text>
+<circle cx="380" cy="148" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="380" y="152" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="40" y="180" width="336" height="64" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="202" font-size="13" fill="#111111" font-weight="600" text-anchor="start">1  CH-100 Oak dining chair</text>
+<rect x="344" y="188" width="22" height="20" rx="10" fill="#D1E9FF" stroke="#D1E9FF" stroke-width="1"/>
+<text x="355.0" y="202" font-size="11" fill="#175CD3" font-weight="700" text-anchor="middle">A</text>
+<path d="M52 214 h196.0 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-196.0 z" fill="#2370CD"/>
+<text x="364" y="226" font-size="12" fill="#111111" font-weight="500" text-anchor="end">48,210.00</text>
+<text x="52" y="240" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">▲2</text>
+<rect x="40" y="252" width="336" height="64" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="274" font-size="13" fill="#111111" font-weight="600" text-anchor="start">2  TB-200 Oak table</text>
+<rect x="344" y="260" width="22" height="20" rx="10" fill="#D1E9FF" stroke="#D1E9FF" stroke-width="1"/>
+<text x="355.0" y="274" font-size="11" fill="#175CD3" font-weight="700" text-anchor="middle">A</text>
+<path d="M52 286 h161.44285417963079 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-161.44285417963079 z" fill="#2370CD"/>
+<text x="364" y="298" font-size="12" fill="#111111" font-weight="500" text-anchor="end">39,880.00</text>
+<text x="52" y="312" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">▼1</text>
+<rect x="40" y="324" width="336" height="64" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="346" font-size="13" fill="#111111" font-weight="600" text-anchor="start">3  SET-5 Oak dining set</text>
+<rect x="344" y="332" width="22" height="20" rx="10" fill="#D1E9FF" stroke="#D1E9FF" stroke-width="1"/>
+<text x="355.0" y="346" font-size="11" fill="#175CD3" font-weight="700" text-anchor="middle">A</text>
+<path d="M52 358 h126.28624766645925 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-126.28624766645925 z" fill="#2370CD"/>
+<text x="364" y="370" font-size="12" fill="#111111" font-weight="500" text-anchor="end">31,405.50</text>
+<text x="52" y="384" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">▼1</text>
+<rect x="40" y="396" width="336" height="64" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="418" font-size="13" fill="#111111" font-weight="600" text-anchor="start">4  LMP-30 Brass floor lamp</text>
+<rect x="344" y="404" width="22" height="20" rx="10" fill="#D1E9FF" stroke="#D1E9FF" stroke-width="1"/>
+<text x="355.0" y="418" font-size="11" fill="#175CD3" font-weight="700" text-anchor="middle">A</text>
+<path d="M52 430 h74.65588052271313 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-74.65588052271313 z" fill="#2370CD"/>
+<text x="364" y="442" font-size="12" fill="#111111" font-weight="500" text-anchor="end">18,960.00</text>
+<text x="52" y="456" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">＝</text>
+<rect x="40" y="468" width="336" height="64" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="490" font-size="13" fill="#111111" font-weight="600" text-anchor="start">5  RUG-8 Wool rug 8×10</text>
+<rect x="344" y="476" width="22" height="20" rx="10" fill="#FEF0C7" stroke="#FEF0C7" stroke-width="1"/>
+<text x="355.0" y="490" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">B</text>
+<path d="M52 502 h47.02675793403858 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-47.02675793403858 z" fill="#2370CD"/>
+<text x="364" y="514" font-size="12" fill="#111111" font-weight="500" text-anchor="end">12,300.00</text>
+<text x="52" y="528" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">▲4</text>
+<rect x="40" y="540" width="336" height="64" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="562" font-size="13" fill="#111111" font-weight="600" text-anchor="start">6  SH-40 Pine bookshelf</text>
+<rect x="344" y="548" width="22" height="20" rx="10" fill="#FEF0C7" stroke="#FEF0C7" stroke-width="1"/>
+<text x="355.0" y="562" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">B</text>
+<path d="M52 574 h36.842148931756896 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-36.842148931756896 z" fill="#2370CD"/>
+<text x="364" y="586" font-size="12" fill="#111111" font-weight="500" text-anchor="end">9,845.00</text>
+<text x="52" y="600" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">▲1</text>
+<rect x="40" y="612" width="336" height="64" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="634" font-size="13" fill="#111111" font-weight="600" text-anchor="start">7  INST Assembly service</text>
+<rect x="344" y="620" width="22" height="20" rx="10" fill="#FEF0C7" stroke="#FEF0C7" stroke-width="1"/>
+<text x="355.0" y="634" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">B</text>
+<path d="M52 646 h25.869321717486 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-25.869321717486 z" fill="#2370CD"/>
+<text x="364" y="658" font-size="12" fill="#111111" font-weight="500" text-anchor="end">7,200.00</text>
+<text x="52" y="672" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">new</text>
+<rect x="40" y="684" width="336" height="64" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="706" font-size="13" fill="#111111" font-weight="600" text-anchor="start">8  PT-500 Wood stain</text>
+<rect x="344" y="692" width="22" height="20" rx="10" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="355.0" y="706" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">C</text>
+<path d="M52 718 h13.08462974486621 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-13.08462974486621 z" fill="#2370CD"/>
+<text x="364" y="730" font-size="12" fill="#111111" font-weight="500" text-anchor="end">4,118.25</text>
+<text x="52" y="744" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">▼3</text>
+<circle cx="380" cy="214" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="380" y="218" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="40" y="800" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">375 px: cards (rank, item, bar, value, ABC); chart ⇄ table hidden</text>
+<rect x="430" y="24" width="560" height="430" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="450" y="56" font-size="18" fill="#111111" font-weight="700" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="450" y="88" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Details</text>
+<text x="546" y="88" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Stock</text>
+<text x="642" y="88" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Prices</text>
+<text x="738" y="88" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Analytics</text>
+<rect x="738" y="94" width="64" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="834" y="88" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">History</text>
+<circle cx="960" cy="84" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="960" y="88" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="450" y="116" width="164" height="70" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="462" y="140" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Rank by revenue</text>
+<text x="462" y="170" font-size="17" fill="#111111" font-weight="700" text-anchor="start">#1 of 214  ▲2</text>
+<rect x="626" y="116" width="164" height="70" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="638" y="140" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Rank by quantity</text>
+<text x="638" y="170" font-size="17" fill="#111111" font-weight="700" text-anchor="start">#3 of 214</text>
+<rect x="802" y="116" width="164" height="70" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="814" y="140" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Rank by margin</text>
+<text x="814" y="170" font-size="17" fill="#111111" font-weight="700" text-anchor="start">#1 of 196</text>
+<text x="450" y="214" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Revenue per month, last 12 months</text>
+<circle cx="960" cy="210" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="960" y="214" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<line x1="460" y1="390" x2="944" y2="390" stroke="#98A2B3" stroke-width="1"/>
+<path d="M460 330 L504 315 L548 335 L592 300 L636 290 L680 305 L724 280 L768 265 L812 285 L856 250 L900 240 L944 225" stroke="#2370CD" stroke-width="2" fill="none"/>
+<circle cx="944" cy="225" r="4" fill="#2370CD"/>
+<text x="944" y="214" font-size="12" fill="#111111" font-weight="600" text-anchor="end">Nov: 16,500.00</text>
+<text x="450" y="430" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Sparkline + “Show as table”; ABC class A · Last sale 2026-12-01</text>
+<rect x="1010" y="24" width="406" height="300" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1030" y="56" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Top 5 items by margin</text>
+<text x="1396" y="56" font-size="12" fill="#5B6472" font-weight="500" text-anchor="end">This month</text>
+<circle cx="1250" cy="52" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1250" y="56" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="1030" y="96" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1  CH-100 Oak dining chair</text>
+<text x="1330" y="96" font-size="13" fill="#111111" font-weight="600" text-anchor="end">19,862.52</text>
+<text x="1396" y="96" font-size="12" fill="#5B6472" font-weight="500" text-anchor="end">41.2 %</text>
+<text x="1030" y="130" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2  TB-200 Oak table</text>
+<text x="1330" y="130" font-size="13" fill="#111111" font-weight="600" text-anchor="end">14,675.84</text>
+<text x="1396" y="130" font-size="12" fill="#5B6472" font-weight="500" text-anchor="end">36.8 %</text>
+<text x="1030" y="164" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3  SET-5 Oak dining set</text>
+<text x="1330" y="164" font-size="13" fill="#111111" font-weight="600" text-anchor="end">8,919.16</text>
+<text x="1396" y="164" font-size="12" fill="#5B6472" font-weight="500" text-anchor="end">28.4 %</text>
+<text x="1030" y="198" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4  LMP-30 Brass floor lamp</text>
+<text x="1330" y="198" font-size="13" fill="#111111" font-weight="600" text-anchor="end">8,532.00</text>
+<text x="1396" y="198" font-size="12" fill="#5B6472" font-weight="500" text-anchor="end">45.0 %</text>
+<text x="1030" y="232" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5  RUG-8 Wool rug 8×10</text>
+<text x="1330" y="232" font-size="13" fill="#111111" font-weight="600" text-anchor="end">4,071.30</text>
+<text x="1396" y="232" font-size="12" fill="#5B6472" font-weight="500" text-anchor="end">33.1 %</text>
+<text x="1030" y="284" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">As of Dec 2, 2:10 a.m. · View best sellers →</text>
+<rect x="1010" y="340" width="406" height="114" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="1030" y="370" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Top 5 items by margin</text>
+<circle cx="1396" cy="366" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1396" y="370" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="1030" y="398" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">No sales with a cost this month yet.</text>
+<text x="1030" y="420" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Margin $0.00 · 0 items</text>
+<rect x="430" y="480" width="986" height="344" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="450" y="510" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Chart specification (H-09)</text>
+<text x="450" y="538" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Form: magnitude by item → horizontal bars (long item names stay readable); one series, no legend (the title names the metric)</text>
+<text x="450" y="568" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Colour: series slot 1 = design-system blue (--color-blue-700, CHART_SERIES[0]); validated ≥ 3:1 on the light and dark surfaces</text>
+<text x="450" y="598" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Status colours are not used for bars; rank arrows use text glyphs ▲ ▼ = new with the number (colour only repeats them)</text>
+<text x="450" y="628" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Marks: bars with a 4 px rounded data end anchored at 0, 2 px gaps; negative margins go left of the zero line</text>
+<text x="450" y="658" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Axis: value axis always includes 0; CAD amounts compact on the axis, exact in tooltip and table; quantity in base units</text>
+<text x="450" y="688" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Interaction: per-bar hover tooltip (item, value, rank, previous rank, ABC); click / Enter opens the drill drawer</text>
+<text x="450" y="718" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Accessible alternative: Chart ⇄ Table toggle with the same rows; the chart is a labelled image; axe clean</text>
+<text x="450" y="748" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dark mode: blue step for the dark surface (--color-blue-700 dark token); text in text tokens, never the series colour</text>
+<text x="450" y="778" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Mobile (≤ 640 px): cards with an inline bar; filters in a sheet; the item tab sparkline is 2 px, last point marked</text>
+<rect x="24" y="840" width="1392" height="140" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="866" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 Mobile header with freshness and refresh</text>
+<text x="40" y="890" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 Segmented metric and period / filters sheet</text>
+<text x="40" y="914" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3 Cards with inline bar and ABC chip</text>
+<text x="40" y="938" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4 Item detail Analytics tab: ranks with movement</text>
+<text x="740" y="866" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5 Trend sparkline (12 months) with table toggle</text>
+<text x="740" y="890" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6 Dashboard widget “Top 5 items by margin” (K-05 library, feature inventory.analytics.read)</text>
+<text x="740" y="914" font-size="12" fill="#111111" font-weight="400" text-anchor="start">7 Widget zero state: a sentence and $0.00, never a blank tile</text>
+</svg>
