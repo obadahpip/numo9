@@ -107,6 +107,8 @@ ACTION_LABELS: dict[str, Promise] = {
     "assets.fixed_asset.registered": _("Asset registered"),
     "assets.depreciation_run.posted": _("Depreciation run posted"),
     "assets.depreciation_run.rolled_back": _("Depreciation run rolled back"),
+    "assets.cca_claim.posted": _("CCA claim posted to the tax book"),
+    "assets.cca_claim.reopened": _("CCA claim reopened"),
 }
 
 TYPE_LABELS: dict[str, Promise] = {

@@ -8,10 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 02:57-0500\n"
-"POT-Creation-Date: 2026-12-02 03:31-0500\n"
-"POT-Creation-Date: 2026-12-02 03:11-0500\n"
-"POT-Creation-Date: 2026-12-02 02:34-0500\n"
+"POT-Creation-Date: 2026-12-02 08:37-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -251,6 +248,243 @@ msgstr ""
 msgid "Fixed assets"
 msgstr ""
 
+#, python-format
+msgid "There is no CCA schedule for the tax year %(year)s."
+msgstr ""
+
+msgid "Enter an amount, e.g. 1800.00."
+msgstr ""
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s is posted: reopen it before changing its pools."
+msgstr ""
+
+msgid "Previous year's closing UCC"
+msgstr ""
+
+msgid "Entered at conversion"
+msgstr ""
+
+msgid "tax year"
+msgstr ""
+
+msgid "CCA class"
+msgstr ""
+
+msgid "sort key"
+msgstr ""
+
+msgid "opening UCC"
+msgstr ""
+
+msgid "opening UCC from"
+msgstr ""
+
+msgid "additions"
+msgstr ""
+
+msgid "dispositions"
+msgstr ""
+
+msgid "half-year / AII adjustment"
+msgstr ""
+
+msgid "maximum CCA"
+msgstr ""
+
+msgid "CCA claimed"
+msgstr ""
+
+msgid "closing UCC"
+msgstr ""
+
+msgid "recapture"
+msgstr ""
+
+msgid "terminal loss"
+msgstr ""
+
+msgid "CCA pool"
+msgstr ""
+
+msgid "CCA pools"
+msgstr ""
+
+#, python-format
+msgid "CCA class %(class_no)s, tax year %(year)s"
+msgstr ""
+
+msgid "Enter the class number as the CRA writes it, e.g. 8 or 10.1."
+msgstr ""
+
+#, python-format
+msgid "Claim between 0.00 and the class's maximum CCA, %(max)s."
+msgstr ""
+
+msgid "Draft"
+msgstr ""
+
+msgid "Posted"
+msgstr ""
+
+msgid "Reopened"
+msgstr ""
+
+msgid "first day of the tax year"
+msgstr ""
+
+msgid "last day of the tax year"
+msgstr ""
+
+msgid "status"
+msgstr ""
+
+msgid "claim maximum even if it creates or increases a loss"
+msgstr ""
+
+msgid "journal"
+msgstr ""
+
+msgid "posted at"
+msgstr ""
+
+msgid "posted by"
+msgstr ""
+
+msgid "book amortization reversed in the tax book"
+msgstr ""
+
+msgid "net income for tax before CCA"
+msgstr ""
+
+msgid "net income for tax after CCA"
+msgstr ""
+
+msgid "reversal journal"
+msgstr ""
+
+msgid "reopened at"
+msgstr ""
+
+msgid "reopened by"
+msgstr ""
+
+msgid "reason for reopening"
+msgstr ""
+
+msgid "data version"
+msgstr ""
+
+msgid "changed at"
+msgstr ""
+
+msgid "version"
+msgstr ""
+
+msgid "last changed by"
+msgstr ""
+
+msgid "CCA claim set"
+msgstr ""
+
+msgid "CCA claim sets"
+msgstr ""
+
+#, python-format
+msgid "CCA claim, tax year %(year)s"
+msgstr ""
+
+#, python-format
+msgid "A %(current)s CCA claim can't become %(new)s."
+msgstr ""
+
+#, python-format
+msgid "The tax year %(year)s ends in %(year)s."
+msgstr ""
+
+msgid "loss year"
+msgstr ""
+
+msgid "CCA claim"
+msgstr ""
+
+msgid "loss created"
+msgstr ""
+
+msgid "applied"
+msgstr ""
+
+msgid "remaining"
+msgstr ""
+
+msgid "loss carry-forward"
+msgstr ""
+
+msgid "loss carry-forwards"
+msgstr ""
+
+#, python-format
+msgid "Non-capital loss of the tax year %(year)s"
+msgstr ""
+
+#, python-format
+msgid "%(module)s locked to %(lock)s: the CCA claim for the tax year ending %(date)s can't be posted or reopened. Ask someone who manages lock dates."
+msgstr ""
+
+#, python-format
+msgid "The CCA claim dated %(date)s can't be posted: %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "CCA — Class %(class_no)s"
+msgstr ""
+
+msgid "Book amortization taken out of the tax book"
+msgstr ""
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s is already posted (journal %(journal)s)."
+msgstr ""
+
+#, python-format
+msgid "There is nothing to post for the tax year %(year)s: no class has a claim and no book amortization is in the tax book."
+msgstr ""
+
+#, python-format
+msgid "CCA claim — tax year ending %(date)s"
+msgstr ""
+
+#, python-format
+msgid "Someone else saved this CCA claim since you opened it (now version %(version)s, by %(who)s): nothing was saved. Reload to see their changes."
+msgstr ""
+
+msgid "Numo9"
+msgstr ""
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s is posted: reopen it before changing the claims."
+msgstr ""
+
+#, python-format
+msgid "There is no Class %(class_no)s pool in the tax year %(year)s."
+msgstr ""
+
+#, python-format
+msgid "Say why the CCA claim is reopened (%(min)s characters at least)."
+msgstr ""
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s isn't posted: there is nothing to reopen."
+msgstr ""
+
+#, python-format
+msgid "%(applied)s of the tax year %(year)s's loss has been applied in a later year: undo that first."
+msgstr ""
+
+#, python-format
+msgid "Reopened CCA claim, tax year %(year)s — %(reason)s"
+msgstr ""
+
 msgid "Fixed asset continuity"
 msgstr ""
 
@@ -485,17 +719,11 @@ msgstr ""
 msgid "order"
 msgstr ""
 
-msgid "CCA class"
-msgstr ""
-
 msgid "CCA classes"
 msgstr ""
 
 #, python-format
 msgid "%(method)s over the term"
-msgstr ""
-
-msgid "Enter the class number as the CRA writes it, e.g. 8 or 10.1."
 msgstr ""
 
 msgid "Describe what the class holds."
@@ -595,9 +823,6 @@ msgstr ""
 msgid "%(account)s is archived: choose an active account."
 msgstr ""
 
-msgid "Draft"
-msgstr ""
-
 msgid "Registered"
 msgstr ""
 
@@ -649,9 +874,6 @@ msgstr ""
 msgid "immediate expensing"
 msgstr ""
 
-msgid "status"
-msgstr ""
-
 msgid "source bill line"
 msgstr ""
 
@@ -688,14 +910,17 @@ msgstr ""
 msgid "Import, publish and apply depreciation templates: the default methods of every new asset (practice admins and organisation admins)"
 msgstr ""
 
+msgid "See the CCA schedule, its effect on net income for tax and the Schedule 8 export"
+msgstr ""
+
+msgid "Choose CCA claims, post them to the tax book and reopen them (posts tax-adjustment journals)"
+msgstr ""
+
 #, python-format
 msgid "%(asset)s is already %(status)s: only a draft is registered."
 msgstr ""
 
 msgid "Preview"
-msgstr ""
-
-msgid "Posted"
 msgstr ""
 
 msgid "Rolled back"
@@ -719,22 +944,10 @@ msgstr ""
 msgid "idempotency key"
 msgstr ""
 
-msgid "journal"
-msgstr ""
-
-msgid "reversal journal"
-msgstr ""
-
 msgid "total"
 msgstr ""
 
 msgid "assets"
-msgstr ""
-
-msgid "posted at"
-msgstr ""
-
-msgid "posted by"
 msgstr ""
 
 msgid "rolled back at"
@@ -856,6 +1069,10 @@ msgstr ""
 msgid "The end date is before the start date."
 msgstr ""
 
+#, python-format
+msgid "The first day of the tax year must be between %(start)s and %(end)s (the fiscal year ending %(end)s)."
+msgstr ""
+
 msgid "That depreciation template doesn't exist."
 msgstr ""
 
@@ -921,12 +1138,6 @@ msgid "depreciation templates"
 msgstr ""
 
 msgid "template"
-msgstr ""
-
-msgid "version"
-msgstr ""
-
-msgid "tax year"
 msgstr ""
 
 msgid "file"
@@ -2053,6 +2264,12 @@ msgid "Depreciation run posted"
 msgstr ""
 
 msgid "Depreciation run rolled back"
+msgstr ""
+
+msgid "CCA claim posted to the tax book"
+msgstr ""
+
+msgid "CCA claim reopened"
 msgstr ""
 
 #, python-format
@@ -3483,6 +3700,70 @@ msgstr ""
 msgid "Create, fill, import, approve and archive budgets"
 msgstr ""
 
+msgid "Favourable"
+msgstr ""
+
+msgid "Unfavourable"
+msgstr ""
+
+msgid "On budget"
+msgstr ""
+
+msgid "Budget vs actual"
+msgstr ""
+
+msgid "Budget, actual and variance by account for a period, with favourable and unfavourable variances labelled."
+msgstr ""
+
+msgid "budget variance"
+msgstr ""
+
+msgid "BvA"
+msgstr ""
+
+msgid "Budget"
+msgstr ""
+
+msgid "Actual"
+msgstr ""
+
+msgid "Variance"
+msgstr ""
+
+msgid "Variance %"
+msgstr ""
+
+msgid "Prior year actual"
+msgstr ""
+
+msgid "Previous period actual"
+msgstr ""
+
+msgid "Revenue"
+msgstr ""
+
+msgid "Total revenue"
+msgstr ""
+
+msgid "Expenses"
+msgstr ""
+
+msgid "Total expenses"
+msgstr ""
+
+msgid "No project"
+msgstr ""
+
+msgid "Net income"
+msgstr ""
+
+msgid "There's no budget yet: create one under Accounting › Budgets."
+msgstr ""
+
+#, python-format
+msgid "The period is outside FY%(year)s of %(budget)s: the budget column is zero."
+msgstr ""
+
 #, python-format
 msgid "Row %(row)s: there's no account %(account)s."
 msgstr ""
@@ -3518,9 +3799,6 @@ msgid "Account name"
 msgstr ""
 
 msgid "Project"
-msgstr ""
-
-msgid "Budget"
 msgstr ""
 
 msgid "Version"
@@ -4055,6 +4333,12 @@ msgid "Review and mark returns as filed"
 msgstr ""
 
 msgid "Run tax reports"
+msgstr ""
+
+msgid "See the CCA schedule (Schedule 8) and its effect on net income for tax"
+msgstr ""
+
+msgid "Choose CCA claims, post them to the tax book and reopen them"
 msgstr ""
 
 msgid "See the practice's organisation directory"
@@ -8234,6 +8518,221 @@ msgstr ""
 msgid "A line isn't on this credit note."
 msgstr ""
 
+#, python-format
+msgid "The %(what)s must be a tracked stock item."
+msgstr ""
+
+msgid "Choose an active account of this organisation."
+msgstr ""
+
+msgid "component"
+msgstr ""
+
+msgid "Choose a component of this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(item)s can't be a component of its own bill of materials."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is already a component: change its quantity instead."
+msgstr ""
+
+msgid "Enter the quantity of each component."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)s: enter a quantity above zero."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)s: use at most %(places)s decimals."
+msgstr ""
+
+msgid "Enter the scrap percentage as a number."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)s: enter a scrap percentage from 0 to 99.99."
+msgstr ""
+
+#, python-format
+msgid "This would make %(item)s part of itself (%(path)s). Assemblies are single level: remove the component that leads back to it."
+msgstr ""
+
+msgid "assembled item"
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s is %(status)s and can't be changed: create a new version instead."
+msgstr ""
+
+msgid "Enter the labour / overhead as an amount."
+msgstr ""
+
+msgid "Labour / overhead can't be negative."
+msgstr ""
+
+msgid "Choose the account the labour / overhead is absorbed into."
+msgstr ""
+
+msgid "Add at least one component before activating the bill."
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s is already in force from %(date)s: archive it or choose another date."
+msgstr ""
+
+#, python-format
+msgid "Another version is already in force from %(date)s."
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s is already archived."
+msgstr ""
+
+msgid "Enter a number."
+msgstr ""
+
+msgid "Use draft, active or archived."
+msgstr ""
+
+msgid "Choose the assembled item."
+msgstr ""
+
+msgid "Enter a quantity above zero."
+msgstr ""
+
+msgid "Use draft, posted or reversed."
+msgstr ""
+
+msgid "Choose the assembled item and the quantity."
+msgstr ""
+
+msgid "This bill of materials doesn't exist."
+msgstr ""
+
+msgid "A posted build can't be deleted: unbuild it instead."
+msgstr ""
+
+#, python-format
+msgid "%(item)s: %(on_hand)s on hand, %(needed)s needed"
+msgstr ""
+
+#, python-format
+msgid "Not enough components at %(location)s — %(list)s. Reduce the quantity, receive the components first, or allow back-orders for them."
+msgstr ""
+
+msgid "Build a quantity above zero."
+msgstr ""
+
+#, python-format
+msgid "Build at most %(places)s decimals of %(item)s."
+msgstr ""
+
+msgid "Only a tracked stock item can be built."
+msgstr ""
+
+#, python-format
+msgid "Choose an active bill of materials of %(item)s."
+msgstr ""
+
+#, python-format
+msgid "%(item)s has no active bill of materials on %(date)s."
+msgstr ""
+
+msgid "The bill of materials has no components."
+msgstr ""
+
+msgid "Enter the labour / overhead as an amount of zero or more, to the cent."
+msgstr ""
+
+msgid "Someone else changed this document since you opened it: reload it."
+msgstr ""
+
+msgid "The build has no components to issue."
+msgstr ""
+
+#, python-format
+msgid "Assembly build %(number)s — %(item)s × %(qty)s"
+msgstr ""
+
+#, python-format
+msgid "Labour / overhead absorbed — %(build)s"
+msgstr ""
+
+#, python-format
+msgid "Rounding of %(build)s"
+msgstr ""
+
+#, python-format
+msgid "Only a posted build can be unbuilt: %(build)s is %(status)s."
+msgstr ""
+
+msgid "labour / overhead per unit"
+msgstr ""
+
+msgid "labour / overhead absorption account"
+msgstr ""
+
+msgid "bill of materials"
+msgstr ""
+
+msgid "bills of materials"
+msgstr ""
+
+msgid "quantity per unit (component base unit)"
+msgstr ""
+
+msgid "scrap %"
+msgstr ""
+
+msgid "bill of materials line"
+msgstr ""
+
+msgid "bill of materials lines"
+msgstr ""
+
+msgid "quantity (base unit)"
+msgstr ""
+
+msgid "labour / overhead"
+msgstr ""
+
+msgid "batches and serial numbers"
+msgstr ""
+
+msgid "components cost"
+msgstr ""
+
+msgid "total cost"
+msgstr ""
+
+msgid "unit cost"
+msgstr ""
+
+msgid "labour / overhead journal"
+msgstr ""
+
+msgid "assembly build"
+msgstr ""
+
+msgid "assembly builds"
+msgstr ""
+
+msgid "build"
+msgstr ""
+
+msgid "needed quantity"
+msgstr ""
+
+msgid "assembly build line"
+msgstr ""
+
+msgid "assembly build lines"
+msgstr ""
+
 msgid "Choose a bill line."
 msgstr ""
 
@@ -8292,9 +8791,6 @@ msgstr ""
 msgid "Only a posted document can be reversed: %(document)s is %(status)s."
 msgstr ""
 
-msgid "Enter a number."
-msgstr ""
-
 msgid "Choose a tracked stock item for every line."
 msgstr ""
 
@@ -8302,12 +8798,6 @@ msgid "This unit doesn't exist."
 msgstr ""
 
 msgid "This reason doesn't exist."
-msgstr ""
-
-msgid "Someone else changed this document since you opened it: reload it."
-msgstr ""
-
-msgid "Use draft, posted or reversed."
 msgstr ""
 
 msgid "Choose where the stock goes from and to."
@@ -8575,15 +9065,6 @@ msgstr ""
 msgid "Landed cost"
 msgstr ""
 
-msgid "quantity (base unit)"
-msgstr ""
-
-msgid "unit cost"
-msgstr ""
-
-msgid "total cost"
-msgstr ""
-
 msgid "source document type"
 msgstr ""
 
@@ -8630,9 +9111,6 @@ msgid "reason for the reversal"
 msgstr ""
 
 msgid "reversal date"
-msgstr ""
-
-msgid "batches and serial numbers"
 msgstr ""
 
 msgid "Stock count"
@@ -9132,6 +9610,10 @@ msgid "Landed cost — bill %(number)s"
 msgstr ""
 
 #, python-format
+msgid "Build %(number)s"
+msgstr ""
+
+#, python-format
 msgid "SKU %(sku)s"
 msgstr ""
 
@@ -9562,9 +10044,6 @@ msgid "Batch %(batch)s would go below zero at this location."
 msgstr ""
 
 msgid "This batch doesn't exist."
-msgstr ""
-
-msgid "Enter a quantity above zero."
 msgstr ""
 
 msgid "Choose in_stock, issued or scrapped."
@@ -10448,9 +10927,6 @@ msgstr ""
 msgid "Equity"
 msgstr ""
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Expense"
 msgstr ""
 
@@ -10584,6 +11060,12 @@ msgid "Sales discounts given"
 msgstr ""
 
 msgid "Purchase discounts received"
+msgstr ""
+
+msgid "Capital cost allowance (tax book)"
+msgstr ""
+
+msgid "Accumulated CCA (tax book)"
 msgstr ""
 
 msgid "Current assets"
@@ -10903,15 +11385,6 @@ msgid "closed by"
 msgstr ""
 
 msgid "closed at"
-msgstr ""
-
-msgid "reopened by"
-msgstr ""
-
-msgid "reopened at"
-msgstr ""
-
-msgid "reason for reopening"
 msgstr ""
 
 msgid "lock dates before the close"
@@ -11302,9 +11775,6 @@ msgstr ""
 
 #, python-format
 msgid "Run by %(who)s on %(when)s"
-msgstr ""
-
-msgid "Numo9"
 msgstr ""
 
 #, python-format
@@ -13150,6 +13620,12 @@ msgstr ""
 msgid "Open value"
 msgstr ""
 
+msgid "Spent to date"
+msgstr ""
+
+msgid "Remaining budget"
+msgstr ""
+
 msgid "commitments"
 msgstr ""
 
@@ -14363,9 +14839,6 @@ msgstr ""
 
 #, python-format
 msgid "Net cash from %(section)s"
-msgstr ""
-
-msgid "Net income"
 msgstr ""
 
 msgid "Add back amortization"
@@ -16093,9 +16566,6 @@ msgstr ""
 msgid "The components of %(code)s version %(version)d can't change: create a new version from a date instead (posted lines keep this one)."
 msgstr ""
 
-msgid "component"
-msgstr ""
-
 msgid "recoverable %"
 msgstr ""
 
@@ -17275,9 +17745,6 @@ msgstr ""
 msgid "work in progress"
 msgstr ""
 
-msgid "Expenses"
-msgstr ""
-
 msgid "Total unbilled"
 msgstr ""
 
@@ -17559,254 +18026,4 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
-msgstr ""
-
-msgid "Favourable"
-msgstr ""
-
-msgid "Unfavourable"
-msgstr ""
-
-msgid "On budget"
-msgstr ""
-
-msgid "Budget vs actual"
-msgstr ""
-
-msgid "Budget, actual and variance by account for a period, with favourable and unfavourable variances labelled."
-msgstr ""
-
-msgid "budget variance"
-msgstr ""
-
-msgid "BvA"
-msgstr ""
-
-msgid "Actual"
-msgstr ""
-
-msgid "Variance"
-msgstr ""
-
-msgid "Variance %"
-msgstr ""
-
-msgid "Prior year actual"
-msgstr ""
-
-msgid "Previous period actual"
-msgstr ""
-
-msgid "Total revenue"
-msgstr ""
-
-msgid "Total expenses"
-msgstr ""
-
-msgid "No project"
-msgstr ""
-
-msgid "There's no budget yet: create one under Accounting › Budgets."
-msgstr ""
-
-#, python-format
-msgid "The period is outside FY%(year)s of %(budget)s: the budget column is zero."
-msgstr ""
-
-msgid "Spent to date"
-msgstr ""
-
-msgid "Remaining budget"
-msgstr ""
-
-#, python-format
-msgid "The %(what)s must be a tracked stock item."
-msgstr ""
-
-msgid "Choose an active account of this organisation."
-msgstr ""
-
-msgid "Choose a component of this organisation."
-msgstr ""
-
-#, python-format
-msgid "%(item)s can't be a component of its own bill of materials."
-msgstr ""
-
-#, python-format
-msgid "%(item)s is already a component: change its quantity instead."
-msgstr ""
-
-msgid "Enter the quantity of each component."
-msgstr ""
-
-#, python-format
-msgid "Line %(line)s: enter a quantity above zero."
-msgstr ""
-
-#, python-format
-msgid "Line %(line)s: use at most %(places)s decimals."
-msgstr ""
-
-msgid "Enter the scrap percentage as a number."
-msgstr ""
-
-#, python-format
-msgid "Line %(line)s: enter a scrap percentage from 0 to 99.99."
-msgstr ""
-
-#, python-format
-msgid "This would make %(item)s part of itself (%(path)s). Assemblies are single level: remove the component that leads back to it."
-msgstr ""
-
-msgid "assembled item"
-msgstr ""
-
-#, python-format
-msgid "Version %(version)s is %(status)s and can't be changed: create a new version instead."
-msgstr ""
-
-msgid "Enter the labour / overhead as an amount."
-msgstr ""
-
-msgid "Labour / overhead can't be negative."
-msgstr ""
-
-msgid "Choose the account the labour / overhead is absorbed into."
-msgstr ""
-
-msgid "Add at least one component before activating the bill."
-msgstr ""
-
-#, python-format
-msgid "Version %(version)s is already in force from %(date)s: archive it or choose another date."
-msgstr ""
-
-#, python-format
-msgid "Another version is already in force from %(date)s."
-msgstr ""
-
-#, python-format
-msgid "Version %(version)s is already archived."
-msgstr ""
-
-msgid "Use draft, active or archived."
-msgstr ""
-
-msgid "Choose the assembled item."
-msgstr ""
-
-msgid "Choose the assembled item and the quantity."
-msgstr ""
-
-msgid "This bill of materials doesn't exist."
-msgstr ""
-
-msgid "A posted build can't be deleted: unbuild it instead."
-msgstr ""
-
-#, python-format
-msgid "%(item)s: %(on_hand)s on hand, %(needed)s needed"
-msgstr ""
-
-#, python-format
-msgid "Not enough components at %(location)s — %(list)s. Reduce the quantity, receive the components first, or allow back-orders for them."
-msgstr ""
-
-msgid "Build a quantity above zero."
-msgstr ""
-
-#, python-format
-msgid "Build at most %(places)s decimals of %(item)s."
-msgstr ""
-
-msgid "Only a tracked stock item can be built."
-msgstr ""
-
-#, python-format
-msgid "Choose an active bill of materials of %(item)s."
-msgstr ""
-
-#, python-format
-msgid "%(item)s has no active bill of materials on %(date)s."
-msgstr ""
-
-msgid "The bill of materials has no components."
-msgstr ""
-
-msgid "Enter the labour / overhead as an amount of zero or more, to the cent."
-msgstr ""
-
-msgid "The build has no components to issue."
-msgstr ""
-
-#, python-format
-msgid "Assembly build %(number)s — %(item)s × %(qty)s"
-msgstr ""
-
-#, python-format
-msgid "Labour / overhead absorbed — %(build)s"
-msgstr ""
-
-#, python-format
-msgid "Rounding of %(build)s"
-msgstr ""
-
-#, python-format
-msgid "Only a posted build can be unbuilt: %(build)s is %(status)s."
-msgstr ""
-
-msgid "labour / overhead per unit"
-msgstr ""
-
-msgid "labour / overhead absorption account"
-msgstr ""
-
-msgid "bill of materials"
-msgstr ""
-
-msgid "bills of materials"
-msgstr ""
-
-msgid "quantity per unit (component base unit)"
-msgstr ""
-
-msgid "scrap %"
-msgstr ""
-
-msgid "bill of materials line"
-msgstr ""
-
-msgid "bill of materials lines"
-msgstr ""
-
-msgid "labour / overhead"
-msgstr ""
-
-msgid "components cost"
-msgstr ""
-
-msgid "labour / overhead journal"
-msgstr ""
-
-msgid "assembly build"
-msgstr ""
-
-msgid "assembly builds"
-msgstr ""
-
-msgid "build"
-msgstr ""
-
-msgid "needed quantity"
-msgstr ""
-
-msgid "assembly build line"
-msgstr ""
-
-msgid "assembly build lines"
-msgstr ""
-
-#, python-format
-msgid "Build %(number)s"
 msgstr ""

@@ -8,10 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 02:57-0500\n"
-"POT-Creation-Date: 2026-12-02 03:31-0500\n"
-"POT-Creation-Date: 2026-12-02 03:11-0500\n"
-"POT-Creation-Date: 2026-12-02 02:34-0500\n"
+"POT-Creation-Date: 2026-12-02 08:37-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -261,6 +258,243 @@ msgstr "Ce document n'existe pas."
 msgid "Fixed assets"
 msgstr "bien financé"
 
+#, python-format
+msgid "There is no CCA schedule for the tax year %(year)s."
+msgstr "Il n'y a pas d'annexe de DPA pour l'année d'imposition %(year)s."
+
+msgid "Enter an amount, e.g. 1800.00."
+msgstr "Saisissez un montant, p. ex. 1800,00."
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s is posted: reopen it before changing its pools."
+msgstr "La demande de DPA de l'année d'imposition %(year)s est comptabilisée : rouvrez-la avant de modifier ses catégories."
+
+msgid "Previous year's closing UCC"
+msgstr "FNACC de clôture de l'année précédente"
+
+msgid "Entered at conversion"
+msgstr "Saisie à la conversion"
+
+msgid "tax year"
+msgstr "année d'imposition"
+
+msgid "CCA class"
+msgstr "catégorie de DPA"
+
+msgid "sort key"
+msgstr "clé de tri"
+
+msgid "opening UCC"
+msgstr "FNACC d'ouverture"
+
+msgid "opening UCC from"
+msgstr "provenance de la FNACC d'ouverture"
+
+msgid "additions"
+msgstr "acquisitions"
+
+msgid "dispositions"
+msgstr "dispositions"
+
+msgid "half-year / AII adjustment"
+msgstr "redressement demi-année / ACCII"
+
+msgid "maximum CCA"
+msgstr "DPA maximale"
+
+msgid "CCA claimed"
+msgstr "DPA demandée"
+
+msgid "closing UCC"
+msgstr "FNACC de clôture"
+
+msgid "recapture"
+msgstr "récupération"
+
+msgid "terminal loss"
+msgstr "perte finale"
+
+msgid "CCA pool"
+msgstr "catégorie de FNACC"
+
+msgid "CCA pools"
+msgstr "catégories de FNACC"
+
+#, python-format
+msgid "CCA class %(class_no)s, tax year %(year)s"
+msgstr "Catégorie de DPA %(class_no)s, année d'imposition %(year)s"
+
+msgid "Enter the class number as the CRA writes it, e.g. 8 or 10.1."
+msgstr ""
+
+#, python-format
+msgid "Claim between 0.00 and the class's maximum CCA, %(max)s."
+msgstr "Demandez entre 0,00 et la DPA maximale de la catégorie, %(max)s."
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Posted"
+msgstr "Comptabilisée"
+
+msgid "Reopened"
+msgstr "Rouverte"
+
+msgid "first day of the tax year"
+msgstr "premier jour de l'année d'imposition"
+
+msgid "last day of the tax year"
+msgstr "dernier jour de l'année d'imposition"
+
+msgid "status"
+msgstr "statut"
+
+msgid "claim maximum even if it creates or increases a loss"
+msgstr "demander le maximum même si cela crée ou augmente une perte"
+
+msgid "journal"
+msgstr "écriture"
+
+msgid "posted at"
+msgstr "comptabilisée le"
+
+msgid "posted by"
+msgstr "comptabilisée par"
+
+msgid "book amortization reversed in the tax book"
+msgstr "amortissement comptable contrepassé dans le livre fiscal"
+
+msgid "net income for tax before CCA"
+msgstr "revenu net aux fins fiscales avant DPA"
+
+msgid "net income for tax after CCA"
+msgstr "revenu net aux fins fiscales après DPA"
+
+msgid "reversal journal"
+msgstr "écriture de contrepassation"
+
+msgid "reopened at"
+msgstr ""
+
+msgid "reopened by"
+msgstr ""
+
+msgid "reason for reopening"
+msgstr ""
+
+msgid "data version"
+msgstr "version des données"
+
+msgid "changed at"
+msgstr "modifiée le"
+
+msgid "version"
+msgstr "version"
+
+msgid "last changed by"
+msgstr "dernière modification par"
+
+msgid "CCA claim set"
+msgstr "demande de DPA"
+
+msgid "CCA claim sets"
+msgstr "demandes de DPA"
+
+#, python-format
+msgid "CCA claim, tax year %(year)s"
+msgstr "Demande de DPA, année d'imposition %(year)s"
+
+#, python-format
+msgid "A %(current)s CCA claim can't become %(new)s."
+msgstr "Une demande de DPA « %(current)s » ne peut pas devenir « %(new)s »."
+
+#, python-format
+msgid "The tax year %(year)s ends in %(year)s."
+msgstr "L'année d'imposition %(year)s se termine en %(year)s."
+
+msgid "loss year"
+msgstr "année de la perte"
+
+msgid "CCA claim"
+msgstr "demande de DPA"
+
+msgid "loss created"
+msgstr "perte créée"
+
+msgid "applied"
+msgstr "appliquée"
+
+msgid "remaining"
+msgstr "solde"
+
+msgid "loss carry-forward"
+msgstr "report de perte"
+
+msgid "loss carry-forwards"
+msgstr "reports de pertes"
+
+#, python-format
+msgid "Non-capital loss of the tax year %(year)s"
+msgstr "Perte autre qu'une perte en capital de l'année d'imposition %(year)s"
+
+#, python-format
+msgid "%(module)s locked to %(lock)s: the CCA claim for the tax year ending %(date)s can't be posted or reopened. Ask someone who manages lock dates."
+msgstr "%(module)s verrouillé au %(lock)s : la demande de DPA de l'année d'imposition se terminant le %(date)s ne peut être ni comptabilisée ni rouverte. Adressez-vous à une personne qui gère les dates de verrouillage."
+
+#, python-format
+msgid "The CCA claim dated %(date)s can't be posted: %(reason)s"
+msgstr "La demande de DPA datée du %(date)s ne peut pas être comptabilisée : %(reason)s"
+
+#, python-format
+msgid "CCA — Class %(class_no)s"
+msgstr "DPA — catégorie %(class_no)s"
+
+msgid "Book amortization taken out of the tax book"
+msgstr "Amortissement comptable retiré du livre fiscal"
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s is already posted (journal %(journal)s)."
+msgstr "La demande de DPA de l'année d'imposition %(year)s est déjà comptabilisée (écriture %(journal)s)."
+
+#, python-format
+msgid "There is nothing to post for the tax year %(year)s: no class has a claim and no book amortization is in the tax book."
+msgstr "Rien à comptabiliser pour l'année d'imposition %(year)s : aucune catégorie n'a de demande et aucun amortissement comptable n'est dans le livre fiscal."
+
+#, python-format
+msgid "CCA claim — tax year ending %(date)s"
+msgstr "Demande de DPA — année d'imposition se terminant le %(date)s"
+
+#, python-format
+msgid "Someone else saved this CCA claim since you opened it (now version %(version)s, by %(who)s): nothing was saved. Reload to see their changes."
+msgstr "Une autre personne a enregistré cette demande de DPA depuis que vous l'avez ouverte (version %(version)s, par %(who)s) : rien n'a été enregistré. Rechargez pour voir ses modifications."
+
+msgid "Numo9"
+msgstr "Numo9"
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s is posted: reopen it before changing the claims."
+msgstr "La demande de DPA de l'année d'imposition %(year)s est comptabilisée : rouvrez-la avant de modifier les montants demandés."
+
+#, python-format
+msgid "There is no Class %(class_no)s pool in the tax year %(year)s."
+msgstr "Il n'y a pas de catégorie %(class_no)s dans l'année d'imposition %(year)s."
+
+#, python-format
+msgid "Say why the CCA claim is reopened (%(min)s characters at least)."
+msgstr "Indiquez pourquoi la demande de DPA est rouverte (au moins %(min)s caractères)."
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s isn't posted: there is nothing to reopen."
+msgstr "La demande de DPA de l'année d'imposition %(year)s n'est pas comptabilisée : il n'y a rien à rouvrir."
+
+#, python-format
+msgid "%(applied)s of the tax year %(year)s's loss has been applied in a later year: undo that first."
+msgstr "%(applied)s de la perte de l'année d'imposition %(year)s a été appliqué dans une année ultérieure : annulez d'abord cette application."
+
+#, python-format
+msgid "Reopened CCA claim, tax year %(year)s — %(reason)s"
+msgstr "Demande de DPA rouverte, année d'imposition %(year)s — %(reason)s"
+
 msgid "Fixed asset continuity"
 msgstr "Continuité des immobilisations"
 
@@ -501,9 +735,6 @@ msgstr "en vigueur jusqu’au"
 msgid "order"
 msgstr ""
 
-msgid "CCA class"
-msgstr "catégorie de DPA"
-
 msgid "CCA classes"
 msgstr ""
 
@@ -511,9 +742,6 @@ msgstr ""
 #| msgid "Choose the contact to set."
 msgid "%(method)s over the term"
 msgstr "Choisissez le contact à attribuer."
-
-msgid "Enter the class number as the CRA writes it, e.g. 8 or 10.1."
-msgstr ""
 
 msgid "Describe what the class holds."
 msgstr ""
@@ -645,9 +873,6 @@ msgstr "Choisissez un compte de cette organisation."
 msgid "%(account)s is archived: choose an active account."
 msgstr ""
 
-msgid "Draft"
-msgstr "Brouillon"
-
 msgid "Registered"
 msgstr "Inscrit"
 
@@ -713,9 +938,6 @@ msgstr ""
 msgid "immediate expensing"
 msgstr ""
 
-msgid "status"
-msgstr "statut"
-
 #, fuzzy
 #| msgid "invoice number"
 msgid "source bill line"
@@ -758,15 +980,18 @@ msgstr "Prévisualiser, comptabiliser et annuler les calculs d’amortissement, 
 msgid "Import, publish and apply depreciation templates: the default methods of every new asset (practice admins and organisation admins)"
 msgstr "Importer, publier et appliquer les modèles d'amortissement : les méthodes par défaut de chaque nouvelle immobilisation (administrateurs du cabinet et de l'organisation)"
 
+msgid "See the CCA schedule, its effect on net income for tax and the Schedule 8 export"
+msgstr "Voir l'annexe de DPA, son effet sur le revenu net aux fins fiscales et l'export de l'annexe 8"
+
+msgid "Choose CCA claims, post them to the tax book and reopen them (posts tax-adjustment journals)"
+msgstr "Choisir les montants de DPA, les comptabiliser dans le livre fiscal et les rouvrir (comptabilise des écritures d'ajustement fiscal)"
+
 #, python-format
 msgid "%(asset)s is already %(status)s: only a draft is registered."
 msgstr "%(asset)s est déjà %(status)s : seul un brouillon peut être enregistré."
 
 msgid "Preview"
 msgstr "Aperçu"
-
-msgid "Posted"
-msgstr "Comptabilisée"
 
 msgid "Rolled back"
 msgstr "Annulée"
@@ -789,12 +1014,6 @@ msgstr ""
 msgid "idempotency key"
 msgstr "clé d’idempotence"
 
-msgid "journal"
-msgstr "écriture"
-
-msgid "reversal journal"
-msgstr "écriture de contrepassation"
-
 msgid "total"
 msgstr "total"
 
@@ -802,12 +1021,6 @@ msgstr "total"
 #| msgid "rate type"
 msgid "assets"
 msgstr "type de taux"
-
-msgid "posted at"
-msgstr "comptabilisée le"
-
-msgid "posted by"
-msgstr "comptabilisée par"
 
 msgid "rolled back at"
 msgstr "annulée le"
@@ -930,6 +1143,10 @@ msgstr "Ce calcul d’amortissement n’existe pas."
 msgid "The end date is before the start date."
 msgstr "La date de fin est antérieure à la date de début."
 
+#, python-format
+msgid "The first day of the tax year must be between %(start)s and %(end)s (the fiscal year ending %(end)s)."
+msgstr "Le premier jour de l'année d'imposition doit être entre le %(start)s et le %(end)s (l'exercice se terminant le %(end)s)."
+
 msgid "That depreciation template doesn't exist."
 msgstr "Ce modèle d'amortissement n'existe pas."
 
@@ -996,12 +1213,6 @@ msgstr "modèles d'amortissement"
 
 msgid "template"
 msgstr "modèle"
-
-msgid "version"
-msgstr "version"
-
-msgid "tax year"
-msgstr "année d'imposition"
 
 msgid "file"
 msgstr "fichier"
@@ -2149,6 +2360,12 @@ msgstr "Calcul d’amortissement comptabilisé"
 
 msgid "Depreciation run rolled back"
 msgstr "Calcul d’amortissement annulé"
+
+msgid "CCA claim posted to the tax book"
+msgstr "Demande de DPA comptabilisée dans le livre fiscal"
+
+msgid "CCA claim reopened"
+msgstr "Demande de DPA rouverte"
 
 #, python-format
 msgid "%(start)s to %(end)s · times in %(zone)s"
@@ -3588,6 +3805,70 @@ msgstr "Voir les budgets et les comparer aux résultats réels"
 msgid "Create, fill, import, approve and archive budgets"
 msgstr "Créer, remplir, importer, approuver et archiver des budgets"
 
+msgid "Favourable"
+msgstr "Favorable"
+
+msgid "Unfavourable"
+msgstr "Défavorable"
+
+msgid "On budget"
+msgstr "Conforme au budget"
+
+msgid "Budget vs actual"
+msgstr "Budget par rapport au réel"
+
+msgid "Budget, actual and variance by account for a period, with favourable and unfavourable variances labelled."
+msgstr "Budget, réel et écart par compte pour une période, avec les écarts favorables et défavorables indiqués."
+
+msgid "budget variance"
+msgstr "écart budgétaire"
+
+msgid "BvA"
+msgstr "BvR"
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Actual"
+msgstr "Réel"
+
+msgid "Variance"
+msgstr "Écart"
+
+msgid "Variance %"
+msgstr "Écart %"
+
+msgid "Prior year actual"
+msgstr "Réel de l’exercice précédent"
+
+msgid "Previous period actual"
+msgstr "Réel de la période précédente"
+
+msgid "Revenue"
+msgstr ""
+
+msgid "Total revenue"
+msgstr "Total des produits"
+
+msgid "Expenses"
+msgstr "Dépenses"
+
+msgid "Total expenses"
+msgstr "Total des charges"
+
+msgid "No project"
+msgstr "Aucun projet"
+
+msgid "Net income"
+msgstr ""
+
+msgid "There's no budget yet: create one under Accounting › Budgets."
+msgstr "Il n’y a pas encore de budget : créez-en un dans Comptabilité › Budgets."
+
+#, python-format
+msgid "The period is outside FY%(year)s of %(budget)s: the budget column is zero."
+msgstr "La période est hors de l’exercice %(year)s de %(budget)s : la colonne du budget est à zéro."
+
 #, python-format
 msgid "Row %(row)s: there's no account %(account)s."
 msgstr "Ligne %(row)s : le compte %(account)s n’existe pas."
@@ -3624,9 +3905,6 @@ msgstr "Nom du compte"
 
 msgid "Project"
 msgstr "Projet"
-
-msgid "Budget"
-msgstr "Budget"
 
 msgid "Version"
 msgstr "Version"
@@ -4177,6 +4455,12 @@ msgstr ""
 #| msgid "Reports"
 msgid "Run tax reports"
 msgstr "Rapports"
+
+msgid "See the CCA schedule (Schedule 8) and its effect on net income for tax"
+msgstr "Voir l'annexe de DPA (annexe 8) et son effet sur le revenu net aux fins fiscales"
+
+msgid "Choose CCA claims, post them to the tax book and reopen them"
+msgstr "Choisir les montants de DPA, les comptabiliser dans le livre fiscal et les rouvrir"
 
 #, fuzzy
 #| msgid "See the organisation's users"
@@ -8784,6 +9068,237 @@ msgstr "Type de document inconnu : %(kind)s."
 msgid "A line isn't on this credit note."
 msgstr "Cette ligne ne fait pas partie de ce bon de commande."
 
+#, python-format
+msgid "The %(what)s must be a tracked stock item."
+msgstr "L’élément « %(what)s » doit être un article stocké suivi."
+
+msgid "Choose an active account of this organisation."
+msgstr "Choisissez un compte actif de cette organisation."
+
+msgid "component"
+msgstr "composante"
+
+msgid "Choose a component of this organisation."
+msgstr "Choisissez un composant de cette organisation."
+
+#, python-format
+msgid "%(item)s can't be a component of its own bill of materials."
+msgstr "%(item)s ne peut pas être un composant de sa propre nomenclature."
+
+#, python-format
+msgid "%(item)s is already a component: change its quantity instead."
+msgstr "%(item)s est déjà un composant : modifiez plutôt sa quantité."
+
+msgid "Enter the quantity of each component."
+msgstr "Saisissez la quantité de chaque composant."
+
+#, python-format
+msgid "Line %(line)s: enter a quantity above zero."
+msgstr "Ligne %(line)s : saisissez une quantité supérieure à zéro."
+
+#, python-format
+msgid "Line %(line)s: use at most %(places)s decimals."
+msgstr "Ligne %(line)s : utilisez au plus %(places)s décimales."
+
+msgid "Enter the scrap percentage as a number."
+msgstr "Saisissez le pourcentage de rebut sous forme de nombre."
+
+#, python-format
+msgid "Line %(line)s: enter a scrap percentage from 0 to 99.99."
+msgstr "Ligne %(line)s : saisissez un pourcentage de rebut de 0 à 99,99."
+
+#, python-format
+msgid "This would make %(item)s part of itself (%(path)s). Assemblies are single level: remove the component that leads back to it."
+msgstr "%(item)s ferait alors partie de lui-même (%(path)s). Les assemblages n’ont qu’un niveau : retirez le composant qui y ramène."
+
+msgid "assembled item"
+msgstr "article assemblé"
+
+#, python-format
+msgid "Version %(version)s is %(status)s and can't be changed: create a new version instead."
+msgstr "La version %(version)s a le statut « %(status)s » et ne peut pas être modifiée : créez plutôt une nouvelle version."
+
+msgid "Enter the labour / overhead as an amount."
+msgstr "Saisissez la main-d’œuvre et les frais généraux sous forme de montant."
+
+msgid "Labour / overhead can't be negative."
+msgstr "La main-d’œuvre et les frais généraux ne peuvent pas être négatifs."
+
+msgid "Choose the account the labour / overhead is absorbed into."
+msgstr "Choisissez le compte qui absorbe la main-d’œuvre et les frais généraux."
+
+msgid "Add at least one component before activating the bill."
+msgstr "Ajoutez au moins un composant avant d’activer la nomenclature."
+
+#, python-format
+msgid "Version %(version)s is already in force from %(date)s: archive it or choose another date."
+msgstr "La version %(version)s est déjà en vigueur à partir du %(date)s : archivez-la ou choisissez une autre date."
+
+#, python-format
+msgid "Another version is already in force from %(date)s."
+msgstr "Une autre version est déjà en vigueur à partir du %(date)s."
+
+#, python-format
+msgid "Version %(version)s is already archived."
+msgstr "La version %(version)s est déjà archivée."
+
+#, fuzzy
+#| msgid "Enter the number."
+msgid "Enter a number."
+msgstr "Entrez le numéro."
+
+msgid "Use draft, active or archived."
+msgstr "Utilisez brouillon, actif ou archivé."
+
+msgid "Choose the assembled item."
+msgstr "Choisissez l’article assemblé."
+
+#, fuzzy
+#| msgid "Enter an amount above zero."
+msgid "Enter a quantity above zero."
+msgstr "Entrez un montant supérieur à zéro."
+
+#, fuzzy
+#| msgid "Use active or archived."
+msgid "Use draft, posted or reversed."
+msgstr "Utilisez actif ou archivé."
+
+msgid "Choose the assembled item and the quantity."
+msgstr "Choisissez l’article assemblé et la quantité."
+
+msgid "This bill of materials doesn't exist."
+msgstr "Cette nomenclature n’existe pas."
+
+msgid "A posted build can't be deleted: unbuild it instead."
+msgstr "Un assemblage comptabilisé ne peut pas être supprimé : désassemblez-le plutôt."
+
+#, python-format
+msgid "%(item)s: %(on_hand)s on hand, %(needed)s needed"
+msgstr "%(item)s : %(on_hand)s en stock, %(needed)s nécessaires"
+
+#, python-format
+msgid "Not enough components at %(location)s — %(list)s. Reduce the quantity, receive the components first, or allow back-orders for them."
+msgstr "Composants insuffisants à %(location)s — %(list)s. Réduisez la quantité, recevez d’abord les composants ou autorisez les commandes en souffrance pour eux."
+
+msgid "Build a quantity above zero."
+msgstr "Assemblez une quantité supérieure à zéro."
+
+#, python-format
+msgid "Build at most %(places)s decimals of %(item)s."
+msgstr "Assemblez au plus %(places)s décimales de %(item)s."
+
+msgid "Only a tracked stock item can be built."
+msgstr "Seul un article stocké suivi peut être assemblé."
+
+#, python-format
+msgid "Choose an active bill of materials of %(item)s."
+msgstr "Choisissez une nomenclature active de %(item)s."
+
+#, python-format
+msgid "%(item)s has no active bill of materials on %(date)s."
+msgstr "%(item)s n’a pas de nomenclature active le %(date)s."
+
+msgid "The bill of materials has no components."
+msgstr "La nomenclature n’a aucun composant."
+
+msgid "Enter the labour / overhead as an amount of zero or more, to the cent."
+msgstr "Saisissez la main-d’œuvre et les frais généraux sous forme de montant de zéro ou plus, au cent près."
+
+#, fuzzy
+#| msgid "Someone else saved this invoice: reload it to see their changes."
+msgid "Someone else changed this document since you opened it: reload it."
+msgstr "Une autre personne a enregistré cette facture : rechargez-la pour voir ses modifications."
+
+msgid "The build has no components to issue."
+msgstr "L’assemblage n’a aucun composant à sortir."
+
+#, python-format
+msgid "Assembly build %(number)s — %(item)s × %(qty)s"
+msgstr "Assemblage %(number)s — %(item)s × %(qty)s"
+
+#, python-format
+msgid "Labour / overhead absorbed — %(build)s"
+msgstr "Main-d’œuvre et frais généraux absorbés — %(build)s"
+
+#, python-format
+msgid "Rounding of %(build)s"
+msgstr "Arrondi de %(build)s"
+
+#, python-format
+msgid "Only a posted build can be unbuilt: %(build)s is %(status)s."
+msgstr "Seul un assemblage comptabilisé peut être désassemblé : %(build)s a le statut « %(status)s »."
+
+msgid "labour / overhead per unit"
+msgstr "main-d’œuvre et frais généraux par unité"
+
+msgid "labour / overhead absorption account"
+msgstr "compte d’absorption de la main-d’œuvre et des frais généraux"
+
+msgid "bill of materials"
+msgstr "nomenclature"
+
+msgid "bills of materials"
+msgstr "nomenclatures"
+
+msgid "quantity per unit (component base unit)"
+msgstr "quantité par unité (unité de base du composant)"
+
+msgid "scrap %"
+msgstr "% de rebut"
+
+msgid "bill of materials line"
+msgstr "ligne de nomenclature"
+
+msgid "bill of materials lines"
+msgstr "lignes de nomenclature"
+
+#, fuzzy
+#| msgid "base unit"
+msgid "quantity (base unit)"
+msgstr "unité de base"
+
+msgid "labour / overhead"
+msgstr "main-d’œuvre et frais généraux"
+
+#, fuzzy
+#| msgid "Number"
+msgid "batches and serial numbers"
+msgstr "Numéro"
+
+msgid "components cost"
+msgstr "coût des composants"
+
+#, fuzzy
+#| msgid "totals"
+msgid "total cost"
+msgstr "totaux"
+
+#, fuzzy
+#| msgid "unit conversion"
+msgid "unit cost"
+msgstr "conversion d’unités"
+
+msgid "labour / overhead journal"
+msgstr "écriture de main-d’œuvre et frais généraux"
+
+msgid "assembly build"
+msgstr "assemblage"
+
+msgid "assembly builds"
+msgstr "assemblages"
+
+msgid "build"
+msgstr "assemblage"
+
+msgid "needed quantity"
+msgstr "quantité nécessaire"
+
+msgid "assembly build line"
+msgstr "ligne d’assemblage"
+
+msgid "assembly build lines"
+msgstr "lignes d’assemblage"
+
 msgid "Choose a bill line."
 msgstr "Choisissez une ligne de facture."
 
@@ -8855,11 +9370,6 @@ msgid "Only a posted document can be reversed: %(document)s is %(status)s."
 msgstr "Seul un bon de commande approuvé peut être reçu : %(order)s a le statut « %(status)s »."
 
 #, fuzzy
-#| msgid "Enter the number."
-msgid "Enter a number."
-msgstr "Entrez le numéro."
-
-#, fuzzy
 #| msgid "Choose an account of the chart for every line."
 msgid "Choose a tracked stock item for every line."
 msgstr "Choisissez un compte du plan comptable pour chaque ligne."
@@ -8871,16 +9381,6 @@ msgstr "Cette unité n’existe pas."
 #| msgid "That rule doesn't exist."
 msgid "This reason doesn't exist."
 msgstr "Cette règle n’existe pas."
-
-#, fuzzy
-#| msgid "Someone else saved this invoice: reload it to see their changes."
-msgid "Someone else changed this document since you opened it: reload it."
-msgstr "Une autre personne a enregistré cette facture : rechargez-la pour voir ses modifications."
-
-#, fuzzy
-#| msgid "Use active or archived."
-msgid "Use draft, posted or reversed."
-msgstr "Utilisez actif ou archivé."
 
 #, fuzzy
 #| msgid "Choose the unit to convert from."
@@ -9166,21 +9666,6 @@ msgstr "Correction de coût"
 msgid "Landed cost"
 msgstr "Frais d’approche"
 
-#, fuzzy
-#| msgid "base unit"
-msgid "quantity (base unit)"
-msgstr "unité de base"
-
-#, fuzzy
-#| msgid "unit conversion"
-msgid "unit cost"
-msgstr "conversion d’unités"
-
-#, fuzzy
-#| msgid "totals"
-msgid "total cost"
-msgstr "totaux"
-
 msgid "source document type"
 msgstr ""
 
@@ -9246,11 +9731,6 @@ msgstr "motif de la modification"
 #| msgid "released at"
 msgid "reversal date"
 msgstr "libérée le"
-
-#, fuzzy
-#| msgid "Number"
-msgid "batches and serial numbers"
-msgstr "Numéro"
 
 msgid "Stock count"
 msgstr "Inventaire physique"
@@ -9857,6 +10337,10 @@ msgid "Landed cost — bill %(number)s"
 msgstr "Frais d’approche — facture %(number)s"
 
 #, python-format
+msgid "Build %(number)s"
+msgstr "Assemblage %(number)s"
+
+#, python-format
 msgid "SKU %(sku)s"
 msgstr "SKU %(sku)s"
 
@@ -10306,11 +10790,6 @@ msgstr ""
 #| msgid "That match doesn't exist."
 msgid "This batch doesn't exist."
 msgstr "Ce rapprochement n’existe pas."
-
-#, fuzzy
-#| msgid "Enter an amount above zero."
-msgid "Enter a quantity above zero."
-msgstr "Entrez un montant supérieur à zéro."
 
 #, fuzzy
 #| msgid "Use active or archived."
@@ -11336,9 +11815,6 @@ msgstr ""
 msgid "Equity"
 msgstr ""
 
-msgid "Revenue"
-msgstr ""
-
 msgid "Expense"
 msgstr ""
 
@@ -11485,6 +11961,12 @@ msgstr "valeur de l’escompte de ligne"
 #| msgid "Accountant delegate"
 msgid "Purchase discounts received"
 msgstr "Délégué comptable"
+
+msgid "Capital cost allowance (tax book)"
+msgstr "Déduction pour amortissement (livre fiscal)"
+
+msgid "Accumulated CCA (tax book)"
+msgstr "DPA cumulée (livre fiscal)"
 
 msgid "Current assets"
 msgstr ""
@@ -11845,15 +12327,6 @@ msgstr ""
 #| msgid "started at"
 msgid "closed at"
 msgstr "commencée le"
-
-msgid "reopened by"
-msgstr ""
-
-msgid "reopened at"
-msgstr ""
-
-msgid "reason for reopening"
-msgstr ""
 
 msgid "lock dates before the close"
 msgstr ""
@@ -12279,9 +12752,6 @@ msgstr "statut d’employé"
 
 #, python-format
 msgid "Run by %(who)s on %(when)s"
-msgstr ""
-
-msgid "Numo9"
 msgstr ""
 
 #, python-format
@@ -14268,6 +14738,12 @@ msgstr "Lignes ouvertes"
 msgid "Open value"
 msgstr "Valeur ouverte"
 
+msgid "Spent to date"
+msgstr "Dépensé à ce jour"
+
+msgid "Remaining budget"
+msgstr "Budget restant"
+
 msgid "commitments"
 msgstr "engagements"
 
@@ -15655,9 +16131,6 @@ msgstr ""
 #| msgid "Amount due (%(currency)s)"
 msgid "Net cash from %(section)s"
 msgstr "Montant dû (%(currency)s)"
-
-msgid "Net income"
-msgstr ""
 
 #, fuzzy
 #| msgid "organisation"
@@ -17763,9 +18236,6 @@ msgstr "%(code)s a déjà la version %(version)d en vigueur depuis le %(start)s 
 msgid "The components of %(code)s version %(version)d can't change: create a new version from a date instead (posted lines keep this one)."
 msgstr "Les composantes de la version %(version)d de %(code)s ne peuvent pas changer : créez plutôt une nouvelle version à partir d'une date (les lignes comptabilisées gardent celle-ci)."
 
-msgid "component"
-msgstr "composante"
-
 msgid "recoverable %"
 msgstr "% récupérable"
 
@@ -19054,9 +19524,6 @@ msgstr "temps facturable"
 msgid "work in progress"
 msgstr "travaux en cours"
 
-msgid "Expenses"
-msgstr "Dépenses"
-
 msgid "Total unbilled"
 msgstr "Total non facturé"
 
@@ -19353,256 +19820,6 @@ msgstr ""
 #| msgid "Statement of activity"
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
-
-msgid "Favourable"
-msgstr "Favorable"
-
-msgid "Unfavourable"
-msgstr "Défavorable"
-
-msgid "On budget"
-msgstr "Conforme au budget"
-
-msgid "Budget vs actual"
-msgstr "Budget par rapport au réel"
-
-msgid "Budget, actual and variance by account for a period, with favourable and unfavourable variances labelled."
-msgstr "Budget, réel et écart par compte pour une période, avec les écarts favorables et défavorables indiqués."
-
-msgid "budget variance"
-msgstr "écart budgétaire"
-
-msgid "BvA"
-msgstr "BvR"
-
-msgid "Actual"
-msgstr "Réel"
-
-msgid "Variance"
-msgstr "Écart"
-
-msgid "Variance %"
-msgstr "Écart %"
-
-msgid "Prior year actual"
-msgstr "Réel de l’exercice précédent"
-
-msgid "Previous period actual"
-msgstr "Réel de la période précédente"
-
-msgid "Total revenue"
-msgstr "Total des produits"
-
-msgid "Total expenses"
-msgstr "Total des charges"
-
-msgid "No project"
-msgstr "Aucun projet"
-
-msgid "There's no budget yet: create one under Accounting › Budgets."
-msgstr "Il n’y a pas encore de budget : créez-en un dans Comptabilité › Budgets."
-
-#, python-format
-msgid "The period is outside FY%(year)s of %(budget)s: the budget column is zero."
-msgstr "La période est hors de l’exercice %(year)s de %(budget)s : la colonne du budget est à zéro."
-
-msgid "Spent to date"
-msgstr "Dépensé à ce jour"
-
-msgid "Remaining budget"
-msgstr "Budget restant"
-
-#, python-format
-msgid "The %(what)s must be a tracked stock item."
-msgstr "L’élément « %(what)s » doit être un article stocké suivi."
-
-msgid "Choose an active account of this organisation."
-msgstr "Choisissez un compte actif de cette organisation."
-
-msgid "Choose a component of this organisation."
-msgstr "Choisissez un composant de cette organisation."
-
-#, python-format
-msgid "%(item)s can't be a component of its own bill of materials."
-msgstr "%(item)s ne peut pas être un composant de sa propre nomenclature."
-
-#, python-format
-msgid "%(item)s is already a component: change its quantity instead."
-msgstr "%(item)s est déjà un composant : modifiez plutôt sa quantité."
-
-msgid "Enter the quantity of each component."
-msgstr "Saisissez la quantité de chaque composant."
-
-#, python-format
-msgid "Line %(line)s: enter a quantity above zero."
-msgstr "Ligne %(line)s : saisissez une quantité supérieure à zéro."
-
-#, python-format
-msgid "Line %(line)s: use at most %(places)s decimals."
-msgstr "Ligne %(line)s : utilisez au plus %(places)s décimales."
-
-msgid "Enter the scrap percentage as a number."
-msgstr "Saisissez le pourcentage de rebut sous forme de nombre."
-
-#, python-format
-msgid "Line %(line)s: enter a scrap percentage from 0 to 99.99."
-msgstr "Ligne %(line)s : saisissez un pourcentage de rebut de 0 à 99,99."
-
-#, python-format
-msgid "This would make %(item)s part of itself (%(path)s). Assemblies are single level: remove the component that leads back to it."
-msgstr "%(item)s ferait alors partie de lui-même (%(path)s). Les assemblages n’ont qu’un niveau : retirez le composant qui y ramène."
-
-msgid "assembled item"
-msgstr "article assemblé"
-
-#, python-format
-msgid "Version %(version)s is %(status)s and can't be changed: create a new version instead."
-msgstr "La version %(version)s a le statut « %(status)s » et ne peut pas être modifiée : créez plutôt une nouvelle version."
-
-msgid "Enter the labour / overhead as an amount."
-msgstr "Saisissez la main-d’œuvre et les frais généraux sous forme de montant."
-
-msgid "Labour / overhead can't be negative."
-msgstr "La main-d’œuvre et les frais généraux ne peuvent pas être négatifs."
-
-msgid "Choose the account the labour / overhead is absorbed into."
-msgstr "Choisissez le compte qui absorbe la main-d’œuvre et les frais généraux."
-
-msgid "Add at least one component before activating the bill."
-msgstr "Ajoutez au moins un composant avant d’activer la nomenclature."
-
-#, python-format
-msgid "Version %(version)s is already in force from %(date)s: archive it or choose another date."
-msgstr "La version %(version)s est déjà en vigueur à partir du %(date)s : archivez-la ou choisissez une autre date."
-
-#, python-format
-msgid "Another version is already in force from %(date)s."
-msgstr "Une autre version est déjà en vigueur à partir du %(date)s."
-
-#, python-format
-msgid "Version %(version)s is already archived."
-msgstr "La version %(version)s est déjà archivée."
-
-msgid "Use draft, active or archived."
-msgstr "Utilisez brouillon, actif ou archivé."
-
-msgid "Choose the assembled item."
-msgstr "Choisissez l’article assemblé."
-
-msgid "Choose the assembled item and the quantity."
-msgstr "Choisissez l’article assemblé et la quantité."
-
-msgid "This bill of materials doesn't exist."
-msgstr "Cette nomenclature n’existe pas."
-
-msgid "A posted build can't be deleted: unbuild it instead."
-msgstr "Un assemblage comptabilisé ne peut pas être supprimé : désassemblez-le plutôt."
-
-#, python-format
-msgid "%(item)s: %(on_hand)s on hand, %(needed)s needed"
-msgstr "%(item)s : %(on_hand)s en stock, %(needed)s nécessaires"
-
-#, python-format
-msgid "Not enough components at %(location)s — %(list)s. Reduce the quantity, receive the components first, or allow back-orders for them."
-msgstr "Composants insuffisants à %(location)s — %(list)s. Réduisez la quantité, recevez d’abord les composants ou autorisez les commandes en souffrance pour eux."
-
-msgid "Build a quantity above zero."
-msgstr "Assemblez une quantité supérieure à zéro."
-
-#, python-format
-msgid "Build at most %(places)s decimals of %(item)s."
-msgstr "Assemblez au plus %(places)s décimales de %(item)s."
-
-msgid "Only a tracked stock item can be built."
-msgstr "Seul un article stocké suivi peut être assemblé."
-
-#, python-format
-msgid "Choose an active bill of materials of %(item)s."
-msgstr "Choisissez une nomenclature active de %(item)s."
-
-#, python-format
-msgid "%(item)s has no active bill of materials on %(date)s."
-msgstr "%(item)s n’a pas de nomenclature active le %(date)s."
-
-msgid "The bill of materials has no components."
-msgstr "La nomenclature n’a aucun composant."
-
-msgid "Enter the labour / overhead as an amount of zero or more, to the cent."
-msgstr "Saisissez la main-d’œuvre et les frais généraux sous forme de montant de zéro ou plus, au cent près."
-
-msgid "The build has no components to issue."
-msgstr "L’assemblage n’a aucun composant à sortir."
-
-#, python-format
-msgid "Assembly build %(number)s — %(item)s × %(qty)s"
-msgstr "Assemblage %(number)s — %(item)s × %(qty)s"
-
-#, python-format
-msgid "Labour / overhead absorbed — %(build)s"
-msgstr "Main-d’œuvre et frais généraux absorbés — %(build)s"
-
-#, python-format
-msgid "Rounding of %(build)s"
-msgstr "Arrondi de %(build)s"
-
-#, python-format
-msgid "Only a posted build can be unbuilt: %(build)s is %(status)s."
-msgstr "Seul un assemblage comptabilisé peut être désassemblé : %(build)s a le statut « %(status)s »."
-
-msgid "labour / overhead per unit"
-msgstr "main-d’œuvre et frais généraux par unité"
-
-msgid "labour / overhead absorption account"
-msgstr "compte d’absorption de la main-d’œuvre et des frais généraux"
-
-msgid "bill of materials"
-msgstr "nomenclature"
-
-msgid "bills of materials"
-msgstr "nomenclatures"
-
-msgid "quantity per unit (component base unit)"
-msgstr "quantité par unité (unité de base du composant)"
-
-msgid "scrap %"
-msgstr "% de rebut"
-
-msgid "bill of materials line"
-msgstr "ligne de nomenclature"
-
-msgid "bill of materials lines"
-msgstr "lignes de nomenclature"
-
-msgid "labour / overhead"
-msgstr "main-d’œuvre et frais généraux"
-
-msgid "components cost"
-msgstr "coût des composants"
-
-msgid "labour / overhead journal"
-msgstr "écriture de main-d’œuvre et frais généraux"
-
-msgid "assembly build"
-msgstr "assemblage"
-
-msgid "assembly builds"
-msgstr "assemblages"
-
-msgid "build"
-msgstr "assemblage"
-
-msgid "needed quantity"
-msgstr "quantité nécessaire"
-
-msgid "assembly build line"
-msgstr "ligne d’assemblage"
-
-msgid "assembly build lines"
-msgstr "lignes d’assemblage"
-
-#, python-format
-msgid "Build %(number)s"
-msgstr "Assemblage %(number)s"
 
 #, python-format
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."

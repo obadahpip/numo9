@@ -432,7 +432,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 20,
-      "feature_count": 6,
+      "feature_count": 8,
       "features": [
         {
           "key": "tax.codes.read",
@@ -481,6 +481,22 @@
           "area": "reports",
           "action": "read",
           "is_read_only": true
+        },
+        {
+          "key": "tax.cca.read",
+          "description": "See the CCA schedule (Schedule 8) and its effect on net income for tax",
+          "description_i18n_key": "catalogue.feature.tax.cca.read",
+          "area": "cca",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "tax.cca.write",
+          "description": "Choose CCA claims, post them to the tax book and reopen them",
+          "description_i18n_key": "catalogue.feature.tax.cca.write",
+          "area": "cca",
+          "action": "write",
+          "is_read_only": false
         }
       ]
     },
