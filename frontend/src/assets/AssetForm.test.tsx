@@ -95,8 +95,13 @@ it("takes the type's defaults and previews both books", async () => {
   expect(second?.querySelector("[data-cca]")).toHaveTextContent("$1,800.00");
   expect(screen.getByRole("group", { name: "Accounting book" })).toBeInTheDocument();
   expect(screen.getByRole("group", { name: "Tax book (CCA)" })).toBeInTheDocument();
-  const last = sent.at(-1)?.body;
-  expect(last).toMatchObject({ cost: "10000", cca_class_no: "8", useful_life_months: 120 });
+  await waitFor(() =>
+    expect(sent.at(-1)?.body).toMatchObject({
+      cost: "10000",
+      cca_class_no: "8",
+      useful_life_months: 120,
+    }),
+  );
   await expectNoAxeViolations();
 });
 

@@ -41,6 +41,15 @@ class AssetsConfig(AppConfig):
         # The register's history in the audit viewer: ``?scope=assets`` (I-01-T15).
         register_scope("assets", ASSET_AUDIT_TYPES)
 
+        from numo9.imports.fields import register_entity
+        from numo9.imports.runs import register_runner
+
+        from .importing import ASSET_IMPORT, import_assets
+
+        # Fixed-asset import (I-01-T20) on the B-03 framework.
+        register_entity(ASSET_IMPORT)
+        register_runner(ASSET_IMPORT.key, import_assets)
+
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         # Rows the tenant-isolation sweep makes for the asset endpoints (I-01-T04, T06).

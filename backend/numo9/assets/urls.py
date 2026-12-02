@@ -1,5 +1,5 @@
 """Fixed-asset routes, under /api/v1/ (I-01-T14): the register (``api``), asset types and CCA
-classes (``types_api``).
+classes (``types_api``), the import (``import_api``, I-01-T20).
 
 Every route is organisation-scoped (``o/<org>/``). The register's own routes hang off
 ``ASSETS`` (``o/<org>/assets``); fixed paths are listed before ``assets/<uuid>``, so a later
@@ -10,7 +10,7 @@ depreciation runs: ``path(f"{ASSETS}/depreciation-runs", runs_api.….as_view(),
 
 from django.urls import path
 
-from . import api, types_api
+from . import api, import_api, types_api
 
 ORG = "o/<uuid:org>/"
 ASSETS = f"{ORG}assets"
@@ -40,6 +40,7 @@ urlpatterns = [
         name="assets-from-document",
     ),
     path(f"{ASSETS}/bill-links", api.BillLinksView.as_view(), name="assets-bill-links"),
+    path(f"{ASSETS}/import", import_api.AssetImportView.as_view(), name="assets-import"),
     path(ASSET, api.AssetDetailView.as_view(), name="asset"),
     path(f"{ASSET}/register", api.AssetRegisterView.as_view(), name="asset-register"),
     path(f"{ASSET}/schedule", api.AssetScheduleView.as_view(), name="asset-schedule"),

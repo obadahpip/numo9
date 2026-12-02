@@ -301,6 +301,7 @@ def test_in_openapi_schema(ctx: dict[str, Any]) -> None:
         "assets/from-bill-line",
         "assets/from-document",
         "assets/bill-links",
+        "assets/import",
         "assets/{public_id}",
         "assets/{public_id}/register",
         "assets/{public_id}/schedule",
@@ -313,5 +314,5 @@ def test_in_openapi_schema(ctx: dict[str, Any]) -> None:
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.assets_sweep_urls")
-    assert len(results) == 13
+    assert len(results) == 14  # + assets/import (I-01-T20)
     assert [r.problems for r in results if not r.ok] == []
