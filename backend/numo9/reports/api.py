@@ -24,7 +24,8 @@
 - ``PUT reports/<report>/notes`` — a cell note (``row``, ``column``, ``text``; empty removes);
 - ``GET reports/<report>/drill`` — the lines behind a figure (K-01-T05): ``account`` (code or
   id), ``to`` (date, required), ``from`` (date; empty = from the start of the books), ``book``
-  (``accounting`` / ``tax``), ``tracking`` (``category:option`` pairs, comma-separated), ``page``.
+  (``accounting`` / ``tax``), ``tracking`` (``category:option`` pairs, comma-separated), ``page``,
+  ``project`` (a project code or ``none``, K-04-T07).
   Answers the account, ``total`` (= the figure), ``count``, the page and its lines, each with its
   source document link.
 
@@ -125,6 +126,7 @@ class ReportDrillView(APIView):
             OpenApiParameter("book", str),
             OpenApiParameter("tracking", str),
             OpenApiParameter("page", int),
+            OpenApiParameter("project", str, description="Project code, or none (K-04-T07)"),
         ],
         responses={200: dict},
     )
@@ -145,6 +147,7 @@ class ReportDrillView(APIView):
                 book=query.get("book") or "accounting",
                 tracking=_tracking(query.get("tracking")),
                 page=int(page_text),
+                project=query.get("project") or None,
             )
         except ReportError as error:
             return _refused(error)

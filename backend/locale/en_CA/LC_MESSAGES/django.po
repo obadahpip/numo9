@@ -17560,3 +17560,55 @@ msgstr ""
 
 msgid "statement of financial position"
 msgstr ""
+
+msgid "Favourable"
+msgstr ""
+
+msgid "Unfavourable"
+msgstr ""
+
+msgid "On budget"
+msgstr ""
+
+msgid "Budget vs actual"
+msgstr ""
+
+msgid "Budget, actual and variance by account for a period, with favourable and unfavourable variances labelled."
+msgstr ""
+
+msgid "budget variance"
+msgstr ""
+
+msgid "BvA"
+msgstr ""
+
+msgid "Actual"
+msgstr ""
+
+msgid "Variance"
+msgstr ""
+
+msgid "Variance %"
+msgstr ""
+
+msgid "Prior year actual"
+msgstr ""
+
+msgid "Previous period actual"
+msgstr ""
+
+msgid "Total revenue"
+msgstr ""
+
+msgid "Total expenses"
+msgstr ""
+
+msgid "No project"
+msgstr ""
+
+msgid "There's no budget yet: create one under Accounting › Budgets."
+msgstr ""
+
+#, python-format
+msgid "The period is outside FY%(year)s of %(budget)s: the budget column is zero."
+msgstr ""

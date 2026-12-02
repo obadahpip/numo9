@@ -19354,6 +19354,58 @@ msgstr ""
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
 
+msgid "Favourable"
+msgstr "Favorable"
+
+msgid "Unfavourable"
+msgstr "Défavorable"
+
+msgid "On budget"
+msgstr "Conforme au budget"
+
+msgid "Budget vs actual"
+msgstr "Budget par rapport au réel"
+
+msgid "Budget, actual and variance by account for a period, with favourable and unfavourable variances labelled."
+msgstr "Budget, réel et écart par compte pour une période, avec les écarts favorables et défavorables indiqués."
+
+msgid "budget variance"
+msgstr "écart budgétaire"
+
+msgid "BvA"
+msgstr "BvR"
+
+msgid "Actual"
+msgstr "Réel"
+
+msgid "Variance"
+msgstr "Écart"
+
+msgid "Variance %"
+msgstr "Écart %"
+
+msgid "Prior year actual"
+msgstr "Réel de l’exercice précédent"
+
+msgid "Previous period actual"
+msgstr "Réel de la période précédente"
+
+msgid "Total revenue"
+msgstr "Total des produits"
+
+msgid "Total expenses"
+msgstr "Total des charges"
+
+msgid "No project"
+msgstr "Aucun projet"
+
+msgid "There's no budget yet: create one under Accounting › Budgets."
+msgstr "Il n’y a pas encore de budget : créez-en un dans Comptabilité › Budgets."
+
+#, python-format
+msgid "The period is outside FY%(year)s of %(budget)s: the budget column is zero."
+msgstr "La période est hors de l’exercice %(year)s de %(budget)s : la colonne du budget est à zéro."
+
 #, python-format
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
 #~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
@@ -19485,3 +19537,12 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Book rate (%)"
 #~ msgstr "Taux comptable (%)"
+
+#~ msgid "Asset number"
+#~ msgstr "Numéro d'immobilisation"
+
+#~ msgid "Residual value"
+#~ msgstr "Valeur résiduelle"
+
+#~ msgid "Class"
+#~ msgstr "Catégorie"

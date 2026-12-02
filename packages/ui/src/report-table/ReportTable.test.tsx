@@ -171,3 +171,42 @@ it("side by side (K-07-T16): grouped headers, adjustment and tax columns, no dri
   expect(onDrill).toHaveBeenCalledWith(expect.objectContaining({ key: "account:6400" }), 2);
   await expectNoAxeViolations(table.closest("[data-report-table]") as HTMLElement);
 });
+
+describe("ReportTable — assessment words and percent columns (K-04-T07)", () => {
+  it("shows the row's assessment as a word and a percent column as a percentage", async () => {
+    const { container } = render(
+      <ReportTable
+        caption="Budget vs actual"
+        columns={[
+          { key: "variance", label: "Variance" },
+          { key: "variance_pct", label: "Variance %", format: "percent" },
+        ]}
+        rows={[
+          {
+            key: "account:6200",
+            label: "6200 · Advertising",
+            kind: "row",
+            values: ["1415.40", "18.6"],
+            badge: { label: "Unfavourable", tone: "danger" },
+          },
+          {
+            key: "account:6100",
+            label: "6100 · Rent",
+            kind: "row",
+            values: ["0.00", "0.0"],
+            badge: { label: "On budget", tone: "neutral" },
+          },
+        ]}
+        locale="en-CA"
+        labels={labels}
+        showZeroRows
+      />,
+    );
+    const row = container.querySelector('tr[data-row="account:6200"]') as HTMLElement;
+    expect(within(row).getByRole("rowheader")).toHaveTextContent("6200 · Advertising▼Unfavourable");
+    expect(within(row).getByText("18.6 %")).toBeInTheDocument();
+    expect(within(row).getByText("$1,415.40")).toBeInTheDocument();
+    expect(screen.getByText("On budget")).toBeInTheDocument();
+    await expectNoAxeViolations(container);
+  });
+});

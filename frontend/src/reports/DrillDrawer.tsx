@@ -28,6 +28,8 @@ import type { DrillTarget } from "./ReportRunner";
 
 const TIME_ZONE = "America/Toronto";
 
+const SKIP = new Set(["columns", "assessment", "assessment_label"]);
+
 /** The drill query of one figure: the row's drill keys, per column when the report gives them. */
 export function drillQuery(target: DrillTarget): Record<string, string> {
   const drill = (target.row.drill ?? {}) as Record<string, unknown>;
@@ -36,7 +38,9 @@ export function drillQuery(target: DrillTarget): Record<string, string> {
     : {};
   const query: Record<string, string> = {};
   for (const [key, value] of Object.entries({ ...drill, ...perColumn })) {
-    if (key !== "columns" && value !== null && value !== undefined && value !== "") {
+    // The row's own facts (K-04-T07: its assessment) aren't drill parameters.
+    if (SKIP.has(key)) continue;
+    if (value !== null && value !== undefined && value !== "") {
       query[key] = Array.isArray(value) ? value.join(",") : String(value);
     }
   }

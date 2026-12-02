@@ -23,6 +23,9 @@ class BudgetsConfig(AppConfig):
         register_scope("budgets", BUDGET_AUDIT_TYPES)
         SWEEP_FACTORIES["budgets.Budget"] = _sweep_budget
 
+        # The Budget vs actual report in the K-01 engine (K-04-T07).
+        from . import report  # noqa: F401 — registers it
+
 
 def _sweep_budget(organisation: Any) -> Any:
     import uuid

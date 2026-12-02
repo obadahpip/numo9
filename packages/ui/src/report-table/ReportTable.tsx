@@ -16,7 +16,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { formatMoney, type AppLocale } from "../format";
+import { formatMoney, formatNumber, type AppLocale } from "../format";
 import { cn } from "../primitives/cn";
 
 export type ReportRowKind = "section" | "row" | "total" | "text";
@@ -34,6 +34,17 @@ export interface ReportTableColumn {
    * a tax-book column (the tax accent border at its start).
    */
   tone?: "adjustment" | "tax";
+  /** `percent` prints the figure as `-1.6 %` (K-04-T07: variance %); money by default. */
+  format?: "money" | "percent";
+}
+
+/**
+ * A word shown after a row's label (K-04-T07: Favourable / Unfavourable / On budget): the text
+ * carries the meaning, the tone only repeats it (never colour alone).
+ */
+export interface ReportRowBadge {
+  label: string;
+  tone: "success" | "danger" | "neutral";
 }
 
 export interface ReportTableRow {
@@ -49,6 +60,7 @@ export interface ReportTableRow {
   noDrill?: readonly number[];
   /** Cell notes by column key ("" = the whole row), shown as a marker with the text. */
   notes?: Record<string, string>;
+  badge?: ReportRowBadge;
 }
 
 export interface ReportTableLabels {
@@ -63,6 +75,17 @@ export interface ReportTableLabels {
 }
 
 const ZERO = /^-?0*(\.0*)?$/;
+
+const BADGE_TONES: Record<ReportRowBadge["tone"], string> = {
+  success: "border-fg-success text-fg-success",
+  danger: "border-border-danger text-fg-danger",
+  neutral: "border-border text-fg",
+};
+const BADGE_ICONS: Record<ReportRowBadge["tone"], string> = {
+  success: "▲",
+  danger: "▼",
+  neutral: "=",
+};
 
 /** K-07-T16/T17: the look of an adjustments or a tax-book column. */
 function toneClass(tone: ReportTableColumn["tone"]): string | false {
@@ -299,6 +322,18 @@ export function ReportTable({
                     style={{ paddingInlineStart: `${0.75 + (row.level ?? 0) * 1.25}rem` }}
                   >
                     {row.label}
+                    {row.badge ? (
+                      <span
+                        className={cn(
+                          "ms-2 inline-flex items-center gap-1 rounded-full border px-2 text-xs font-semibold",
+                          BADGE_TONES[row.badge.tone],
+                        )}
+                        data-badge={row.badge.tone}
+                      >
+                        <span aria-hidden="true">{BADGE_ICONS[row.badge.tone]}</span>
+                        {row.badge.label}
+                      </span>
+                    ) : null}
                     {rowNote ? (
                       <span className="ms-2 text-xs text-fg-muted" data-note="">
                         <span className="sr-only">{labels.note} </span>
@@ -342,7 +377,11 @@ export function ReportTable({
                                 </button>
                               ) : null}
                               {value !== null ? (
-                                <span>{money(value)}</span>
+                                <span>
+                                  {column.format === "percent"
+                                    ? `${formatNumber(value, { locale, maximumFractionDigits: 1 })} %`
+                                    : money(value)}
+                                </span>
                               ) : blank ? (
                                 <span
                                   className="text-xs font-normal text-fg-muted"

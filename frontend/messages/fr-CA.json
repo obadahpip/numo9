@@ -6027,6 +6027,24 @@
       "summary": "From accounting net income to tax net income",
       "taxNi": "Tax NI"
     },
+    "budgets": {
+      "amount": "Amount",
+      "budget": "Budget",
+      "budgetOption": "{name} · {status}",
+      "byProject": "Rows by project",
+      "close": "Close",
+      "defaultBudget": "The approved budget of the year",
+      "failed": "The budget lines couldn't be loaded.",
+      "linesSummary": "{budget} · {count, plural, one {# line} other {# lines}} · total {total}",
+      "linesTitle": "Budget lines · {account}",
+      "month": "Month",
+      "noProject": "All projects",
+      "openGrid": "Open the budget grid",
+      "project": "Project",
+      "projectHint": "All projects",
+      "retry": "Try again",
+      "rule": "Variance = actual − budget. Revenue above budget and expenses below budget are favourable; the word is always shown, the colour only repeats it."
+    },
     "category": {
       "banking": "Banking",
       "financial": "Financial",
