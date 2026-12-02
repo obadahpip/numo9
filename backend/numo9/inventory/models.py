@@ -1862,3 +1862,7 @@ from .reorder_models import ReorderRule as ReorderRule  # noqa: E402
 from .stocktake_models import StockTake as StockTake  # noqa: E402
 from .stocktake_models import StockTakeLine as StockTakeLine  # noqa: E402
 from .stocktake_models import StockTakeStatus as StockTakeStatus  # noqa: E402
+
+# ---- simple assemblies (H-08) — models in their own module, registered with the app here ------
+
+from . import assembly_models  # noqa: E402, F401
