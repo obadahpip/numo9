@@ -5,14 +5,19 @@ screen shows (``FIELDS``), each with its value, confidence and region, plus the 
 notes. The steps, in order:
 
 1. the provider's own named fields (a paid reader's) are taken as candidates (T04);
+2. the Numo9 parsers (T06) read the printed lines for every field the provider didn't name —
+   supplier name, BN, invoice number, date, currency, subtotal, GST / HST / QST / PST, total —
+   and the item lines; the tax total is the sum of the tax amounts;
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from decimal import Decimal
 from typing import Any
 
-from .providers.base import Candidate, ExtractionResult
+from . import parsers
+from .providers.base import Candidate, ExtractionResult, Line
 
 #: The fields of a capture item, in the order of the review form.
 FIELDS: tuple[str, ...] = (
@@ -29,6 +34,7 @@ FIELDS: tuple[str, ...] = (
     "tax_total",
     "total",
 )
+TAX_FIELDS: tuple[str, ...] = ("gst", "hst", "qst", "pst")
 
 
 @dataclass
@@ -42,10 +48,74 @@ class Proposal:
         found = self.fields.get(name)
         return found.value if found else ""
 
+    def amount(self, name: str) -> Decimal | None:
+        text = self.value(name)
+        try:
+            return Decimal(text) if text else None
+        except ArithmeticError:
+            return None
+
+
+def _candidate(name: str, found: parsers.Found | None) -> Candidate | None:
+    if found is None or not found.value:
+        return None
+    line: Line | None = found.line
+    return Candidate(
+        name,
+        found.value,
+        found.certainty,
+        line.box if line is not None else None,
+        (found.raw or (line.text if line else ""))[:300],
+    )
+
+
+def parse(result: ExtractionResult) -> tuple[dict[str, Candidate], dict[str, Any]]:
+    """The parsers over the printed lines (T06): candidates with the parsers' certainty."""
+    lines = result.lines()
+    language = parsers.language(lines)
+    found: dict[str, parsers.Found | None] = {
+        "supplier_name": parsers.supplier_name(lines),
+        "supplier_bn": parsers.business_number(lines),
+        "invoice_number": parsers.invoice_number(lines),
+        "date": parsers.document_date(lines, language),
+        "currency": parsers.currency(lines),
+        "subtotal": parsers.subtotal(lines),
+        "total": parsers.total(lines),
+        **parsers.taxes(lines),
+    }
+    if not any(found.get(name) for name in ("subtotal", "total", "gst", "hst", "qst", "pst")):
+        found["currency"] = None  # no amount: nothing to say about the currency
+    out = {name: c for name, f in found.items() if (c := _candidate(name, f)) is not None}
+    subtotal = found["subtotal"]
+    extra = {
+        "language": language,
+        "lines": parsers.item_lines(lines, subtotal.line if subtotal else None),
+        "signals": parsers.signals(lines, found["total"]),
+        "province": parsers.province(lines),
+        "qst_number": parsers.qst_number(lines),
+        "due_date": parsers.due_date(lines, language),
+    }
+    return out, extra
+
 
 def analyse(result: ExtractionResult, organisation: Any = None) -> Proposal:
     proposal = Proposal(notes=list(result.notes))
     for name, candidate in result.fields.items():
         if name in FIELDS and candidate.value:
             proposal.fields[name] = candidate
+    parsed, extra = parse(result)
+    for name, candidate in parsed.items():
+        proposal.fields.setdefault(name, candidate)
+    taxes = [proposal.amount(name) for name in TAX_FIELDS if proposal.value(name)]
+    if "tax_total" not in proposal.fields and taxes:
+        boxes = [proposal.fields[n].box for n in TAX_FIELDS if n in proposal.fields]
+        proposal.fields["tax_total"] = Candidate(
+            "tax_total",
+            f"{sum((t for t in taxes if t is not None), Decimal('0')):.2f}",
+            min(proposal.fields[n].confidence for n in TAX_FIELDS if n in proposal.fields),
+            next((b for b in boxes if b is not None), None),
+        )
+    proposal.lines = extra["lines"]
+    proposal.notes += extra["signals"]
+    proposal.extra.update(extra)
     return proposal

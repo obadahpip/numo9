@@ -88,11 +88,11 @@ def test_the_fixture_provider_drives_the_full_flow(
         fields = job.field_map()
     assert (job.status, job.provider, job.attempts) == (JobStatus.DONE, "fixture", 1)
     assert job.duration_ms is not None and job.finished_at is not None
-    assert set(fields) == {"date", "total"}  # unknown names are not fields
+    assert set(fields) == {"date", "total", "currency"}  # unknown names are not fields
     assert fields["total"].value == "56.50" and fields["total"].confidence == Decimal("0.970")
     assert fields["total"].bbox == {"page": 1, "x0": 0.1, "y0": 0.6, "x1": 0.9, "y1": 0.62}
     assert fields["date"].position < fields["total"].position  # form order
-    assert job.min_confidence == Decimal("0.950")
+    assert job.min_confidence == Decimal("0.900")  # the currency (CAD by default)
     assert job.raw_result["words"][0][0] == "TOTAL"
     assert ExtractionResult.from_json(job.raw_result).fields["total"].value == "56.50"
 
