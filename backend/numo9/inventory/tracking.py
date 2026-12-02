@@ -20,9 +20,10 @@ numbers. ``MovementService`` opens a ``TrackingSession`` per call, in its transa
 
    A line without tracking takes, in order: the reversed movement's (a reversal moves exactly
    what the original moved), its transfer-out's (the transfer-in of the same line), the
-   ``LineTracking`` chosen for its source line (goods receipts, invoices, credit notes).
+   ``LineTracking`` chosen for its source line (goods receipts, invoices, credit notes), and —
+   for batches going out — the first-expiry-first-out suggestion (H-06-T07, ``fefo``).
    Otherwise it is refused: a receipt of a serial item without its serial numbers is not
-   recorded.
+   recorded. An expired batch issued warns or is refused (organisation setting, ``fefo``).
 
 2. ``finish(rows)`` — once the movements exist — writes the serial numbers (status, location,
    last movement), the movement links (``StockMovementBatch`` / ``StockMovementSerial``), the
@@ -203,6 +204,7 @@ class TrackingSession:
         self._batches: dict[int, Batch] = {}
         self._used: list[int] = []
         self._lines: list[Any] = []
+        self._policy: str | None = None
 
     # ---- prepare -----------------------------------------------------------------------------
 
@@ -269,6 +271,8 @@ class TrackingSession:
         pending = self._pending(line)
         if pending is not None:
             return pending
+        if mode == "batch" and qty < 0:
+            return self._suggested(line, -qty)
         count = f"{abs(qty).normalize():f}"
         if mode == "serial":
             raise InventoryError(
@@ -298,6 +302,27 @@ class TrackingSession:
             return None
         self._used.append(row.pk)
         return Tracking.parse(row.tracking) or Tracking()
+
+    def _suggested(self, line: Any, qty: Decimal) -> Tracking:
+        """Batches going out without picks: first-expiry-first-out (H-06-T07)."""
+        from .fefo import suggest
+
+        found = suggest(line.item, line.location, qty, self.date, pending=self._deltas)
+        if found.shortfall > 0:
+            raise TrackingConflict(
+                _(
+                    "%(item)s: only %(available)s in unexpired batches at %(location)s, "
+                    "%(qty)s needed. Pick the batches."
+                )
+                % {
+                    "item": item_label(line.item),
+                    "available": f"{(qty - found.shortfall).normalize():f}",
+                    "location": line.location.code,
+                    "qty": f"{qty.normalize():f}",
+                },
+                code="inventory.batch.insufficient",
+            )
+        return Tracking(tuple(BatchPick(s.batch.number, s.take) for s in found.rows if s.take))
 
     def _plan_batches(self, plan: _Plan, line: Any, qty: Decimal, tracking: Tracking) -> None:
         total = sum((pick.qty for pick in tracking.batches), ZERO)
@@ -408,8 +433,42 @@ class TrackingSession:
                 },
                 code="inventory.batch.insufficient",
             )
+        self._check_expiry(line, batch)
         self._batches[batch.pk] = batch
         return batch
+
+    def _check_expiry(self, line: Any, batch: Batch) -> None:
+        """An expired batch issued (sale, assembly): warns or is refused by the organisation's
+        setting (H-06-T07); transfers and adjustments go through."""
+        if line.type not in (MovementType.ISSUE, MovementType.ASSEMBLY_ISSUE):
+            return
+        if batch.expiry_date is None or batch.expiry_date >= self.date:
+            return
+        from .fefo import expired_policy
+        from .models import ExpiredPolicy
+
+        values = {
+            "batch": batch.number,
+            "item": item_label(line.item),
+            "date": batch.expiry_date.isoformat(),
+        }
+        if self._policy is None:
+            self._policy = expired_policy(self.organisation)
+        if self._policy == ExpiredPolicy.BLOCK:
+            raise TrackingConflict(
+                _(
+                    "Batch %(batch)s of %(item)s expired on %(date)s: the organisation doesn't "
+                    "issue expired batches. Choose another batch."
+                )
+                % values,
+                code="inventory.batch.expired",
+            )
+        self.warnings.append(
+            {
+                "code": "inventory.batch.expired",
+                "detail": _("Batch %(batch)s of %(item)s expired on %(date)s.") % values,
+            }
+        )
 
     def _load_serials(self, lines: Sequence[Any]) -> None:
         wanted: dict[int, set[str]] = defaultdict(set)

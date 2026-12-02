@@ -1788,3 +1788,45 @@ class LineTracking(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.source_type}:{self.source_line_id}"
+
+
+class ExpiredPolicy(models.TextChoices):
+    """What happens when an expired batch is issued (H-06-T07)."""
+
+    WARN = "warn", _("Warn and allow")
+    BLOCK = "block", _("Block")
+
+
+class TrackingSettings(AuditedModel, OrgOwnedModel):
+    """The organisation's batch settings (H-06-T07): issuing an expired batch warns (default) or
+    is blocked. One row per organisation, made on the first change (until then the defaults
+    apply: ``numo9.inventory.fefo.tracking_settings``); every change is audited."""
+
+    expired_policy = models.CharField(
+        _("issuing an expired batch"),
+        max_length=8,
+        choices=ExpiredPolicy.choices,
+        default=ExpiredPolicy.WARN,
+        db_default=ExpiredPolicy.WARN,
+    )
+
+    class Meta:
+        verbose_name = _("batch settings")
+        verbose_name_plural = _("batch settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="inventory_trackingsettings_one_per_org",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(expired_policy__in=ExpiredPolicy.values),
+                name="inventory_trackingsettings_policy_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"expired batches: {self.expired_policy}"
+
+    def audit_label(self) -> str:
+        return str(_("Batch settings"))

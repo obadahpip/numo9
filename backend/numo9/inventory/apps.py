@@ -14,6 +14,7 @@ STOCK_AUDIT_TYPES = (
     "inventory.AdjustmentReason",
     "inventory.CostingSettings",
     "inventory.LandedCostAllocation",
+    "inventory.TrackingSettings",
 )
 
 
