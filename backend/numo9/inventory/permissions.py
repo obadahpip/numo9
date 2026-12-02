@@ -33,3 +33,24 @@ STOCK_POST = register(
         Risk.HIGH,
     )
 )
+
+ANALYTICS_VIEW = register(
+    Permission(
+        "inventory.analytics.view",
+        _(
+            "See inventory analytics (best sellers, margins, ABC classes), export their lines and "
+            "refresh them"
+        ),
+        "inventory",
+        Risk.LOW,
+    )
+)
+
+ANALYTICS_MANAGE = register(
+    Permission(
+        "inventory.analytics.manage",
+        _("Change the inventory analytics settings (ABC class thresholds)"),
+        "inventory",
+        Risk.MEDIUM,
+    )
+)

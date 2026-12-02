@@ -5,6 +5,7 @@
  * `?location=` from the pivot. */
 import { useEffect, useState } from "react";
 
+import { useFeatureAllowed } from "@/catalogue/Gated";
 import { useFormatMessage } from "@/i18n";
 import { itemsApi, type Item } from "@/items/api";
 import { iem } from "@/items/editorMessages";
@@ -18,6 +19,7 @@ export function ItemStockScreen({
   location = "",
 }: Readonly<{ org: string; id: string; location?: string }>) {
   const fm = useFormatMessage();
+  const analytics = useFeatureAllowed("inventory.analytics.read"); // H-09-T10
   const [item, setItem] = useState<Item | null>(null);
   useEffect(() => {
     void itemsApi.get(org, id).then((r) => {
@@ -34,6 +36,7 @@ export function ItemStockScreen({
         item={id}
         current="stock"
         tracking={(item?.tracking_mode ?? "none") !== "none"}
+        analytics={analytics}
       />
       {/* H-07-T12: reorder points per location, with the low-stock chips. */}
       <ReorderCard org={org} item={id} />

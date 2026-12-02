@@ -151,6 +151,12 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
         "Add and edit tracked stock items, categories, supplier links, price lists and customer "
         "prices"
     ),
+    "catalogue.feature.inventory.analytics.read": _(
+        "See best sellers by quantity, revenue and margin, ABC classes and the lines behind them"
+    ),
+    "catalogue.feature.inventory.analytics.write": _(
+        "Change the inventory analytics settings (ABC class thresholds)"
+    ),
     "catalogue.feature.finance.loans.read": _(
         "See loans, their schedules' terms, accounts, balances and events"
     ),

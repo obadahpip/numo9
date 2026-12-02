@@ -3,6 +3,7 @@
 from django.urls import path
 
 from . import (
+    analytics_api,
     api,
     assembly_api,
     costing_api,
@@ -245,5 +246,45 @@ urlpatterns += [
     path(f"{BUILD}/post", assembly_api.BuildPostView.as_view(), name="inventory-build-post"),
     path(
         f"{BUILD}/unbuild", assembly_api.BuildUnbuildView.as_view(), name="inventory-build-unbuild"
+    ),
+]
+
+# Inventory analytics (H-09): rankings, their lines and export, ABC settings (T08), freshness
+# and refresh of the sales fact snapshot (T05), the item's Analytics tab (T10).
+urlpatterns += [
+    path(
+        f"{ORG}analytics/rankings",
+        analytics_api.RankingsView.as_view(),
+        name="inventory-analytics-rankings",
+    ),
+    path(
+        f"{ORG}analytics/rankings/export",
+        analytics_api.RankingsExportView.as_view(),
+        name="inventory-analytics-rankings-export",
+    ),
+    path(
+        f"{ORG}analytics/rankings/lines",
+        analytics_api.RankingLinesView.as_view(),
+        name="inventory-analytics-ranking-lines",
+    ),
+    path(
+        f"{ORG}analytics/settings",
+        analytics_api.AnalyticsSettingsView.as_view(),
+        name="inventory-analytics-settings",
+    ),
+    path(
+        f"{ORG}items/<uuid:public_id>/analytics",
+        analytics_api.ItemAnalyticsView.as_view(),
+        name="inventory-item-analytics",
+    ),
+    path(
+        f"{ORG}analytics/freshness",
+        analytics_api.AnalyticsFreshnessView.as_view(),
+        name="inventory-analytics-freshness",
+    ),
+    path(
+        f"{ORG}analytics/refresh",
+        analytics_api.AnalyticsRefreshView.as_view(),
+        name="inventory-analytics-refresh",
     ),
 ]

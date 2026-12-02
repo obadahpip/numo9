@@ -181,6 +181,9 @@ def approve(note: CreditNote, user: Any, *, late_adjustment: bool = False) -> Cr
         locked.approved_at = timezone.now()
         locked.version += 1
         locked.save()
+        from numo9.inventory.sales_hooks import sales_facts
+
+        sales_facts(locked)  # H-09: the credit note's rows of the analytics facts
         from numo9.timesheets.billing_sync import credit_note_approved
 
         credit_note_approved(locked)  # J-03-T06: credited in full → the entries are released

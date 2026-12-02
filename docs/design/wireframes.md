@@ -59,6 +59,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | K-04 | Budgets — budget grid with fill helpers, Budget vs actual report | K-04-T01 | Constrained LineGrid (account × project × 12 months), fill helpers with preview, XLSX import/export, approve; variance = actual − budget with Favourable / Unfavourable words; drill to ledger and budget lines — **sign-off pending: review with project lead** |
 | I-03 | Discretionary CCA — schedule grid, impact panel and loss toggle states, posting confirmation and reopen | I-03-T01 | Tax-book badge and accent border on every frame; one editable Claim column with 0 / Optimal / Maximum per class; live impact panel (NI before CCA → claim → NI after, loss created / increased, carry-forward); "Claim maximum even if it creates or increases a loss" with its consequence sentence; posting dialog showing the tax-adjustment journal and "Accounting book unchanged"; reopen with reason; G-08 out-of-date indicator — **sign-off pending: review with project lead** |
 | E-05 | Receipt & bill capture — split-view review, confidence states, batch mode, empty state | E-05-T01 | Document viewer (zoom, pages, rotate, field-region highlight) beside a prefilled draft; confidence dot + word per field (High ≥ 0.90, Medium, Low focused first); create as bill / expense claim / asset (drafts only); duplicate block with link; Read failed — enter manually; batch list with J / K, Enter, bulk confirm of all-High items; empty state with the forwarding address and Copy — **sign-off pending: review with project lead** |
+| H-09 | Best-selling SKU rankings — best-sellers screen, table view and drill-down, mobile, item Analytics tab, dashboard widget, chart spec | H-09-T01 | Segmented metric, period / compare / filters, horizontal bars with rank movement and ABC chips, table toggle, freshness stamp + Refresh, empty state, drill to lines = figure, Top 5 by margin widget with 0 state — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -2497,3 +2498,101 @@ Rules fixed here (binding for E-05-T03 … T22):
 | 1 | Forwarding address | The organisation's A-06 inbound address with a Copy button |
 | 2 | Upload | A-06 upload, and a link to the documents inbox |
 | 3 | Data residency | Read on Numo9's servers (ADR-0002) unless a paid reader is turned on; nothing created until confirmed |
+## H-09 · Best-selling SKU rankings (H-09-T01)
+
+Phase 2, deliverable H-09 [v2.1] (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`,
+H-09 card; beyond Xero, EXTRA X11). Low-fidelity frames for the best-sellers screen (chart view),
+its table view with the drill-down drawer and export, the 375 px layout, the item detail
+**Analytics** tab and the dashboard widget "Top 5 items by margin", with the chart specification.
+Same conventions as above (yellow numbered markers, legend under each frame, Canadian sample data
+continuing the H-03 … H-08 frames: Maple & Pine Supply Co., CH-100 Oak dining chair, TB-200 Oak
+table, SET-5 Oak dining set). The screen lives under Inventory (`/inventory/analytics/best-sellers`)
+and is built from `@numo9/ui` plus Recharts (the library the frontend already uses for the
+exchange-rate history chart). The design is original: Xero only has a "Sales by item" report (no
+margin ranking, no ABC, no rank movement), so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the H-09 pull request. The metric definitions the figures use are in
+`docs/analytics/metrics.md` (H-09-T02, accountant sign-off pending).
+
+Rules fixed here (binding for H-09-T02 … T14):
+
+- **Metrics.** Quantity sold in the item's **base unit**; **net revenue** (after line and document
+  discounts, before tax, in the organisation's base currency at the document rate); **COGS** from the
+  posted stock movements; **margin $** = revenue − COGS and **margin %** = margin ÷ revenue. Only the
+  **current invoice revision** counts; credit notes reduce quantity, revenue and COGS **on their own
+  date**. Items without any cost (services, untracked goods) rank by quantity and revenue but show
+  margin **"n/a"** and are left out of margin rankings.
+- **Period and comparison.** Presets (this month, last month, this quarter, last quarter, year to
+  date, last 12 months) and a custom range; the comparison period is the period of the same length
+  just before. **Rank movement** = previous rank − current rank: ▲ n up, ▼ n down, = same, "new"
+  when the item had no sales before — always a glyph and a number, colour only repeats it.
+- **Filters**: category (sub-categories included), location, customer, price list (the customer's),
+  item type; **Top N / Bottom N** (10 by default, 5 … 50).
+- **ABC classes** by share of revenue, cumulative in rank order: A up to 80 %, B the next 15 %, C
+  the rest (5 %); the thresholds are an organisation setting. Shown as a chip with the letter.
+- **Freshness.** Figures come from the `SalesItemFact` snapshot (nightly rebuild plus incremental
+  updates when documents post or are revised); the screen shows **"As of <time>"** and a
+  **Refresh** button that rebuilds the organisation's snapshot on demand.
+- **Every figure drills** to the invoice and credit-note lines behind it (their total = the
+  figure); **Export CSV / XLSX** gives the same underlying rows — their sum equals the widget.
+- **Empty state**: "No sales in this period." with a way to change the period — never a blank chart.
+
+**Chart specification** (the dataviz method; values from the design system):
+
+| Aspect | Rule |
+|---|---|
+| Form | Magnitude per item → **horizontal bar chart** (long item names stay readable), ranked; one series, no legend — the title names the metric and the period |
+| Colour | Series slot 1 of the design system: `--color-blue-700` (`CHART_SERIES[0]`, validated pair blue/amber, ≥ 3:1 on both surfaces); dark mode uses the token's dark step, never an automatic flip; status colours are never used for bars |
+| Marks | Bars with a 4 px rounded data end anchored at 0 and 2 px gaps; negative margins extend left of the zero line; value label at the bar end in a text token (never the series colour) |
+| Axis | One value axis that always includes 0; money compact on the axis (`$12.5K`), exact in tooltip and table; quantity in base units with the unit |
+| Interaction | Per-bar hover / focus tooltip (item, value, rank, previous rank, ABC class); click or Enter opens the drill drawer |
+| Accessible alternative | Chart ⇄ Table toggle with the same rows and exact amounts; the chart is a labelled image (`role="img"`); axe clean |
+| Mobile (≤ 640 px) | Cards with an inline bar, rank movement and ABC chip; filters in a sheet; the table toggle is hidden (the cards are the table) |
+| Sparkline (item tab) | 2 px line, last point marked, 12 months of revenue; "Show as table" alternative |
+
+### H-09.1 Best sellers (desktop, chart view)
+
+![Best sellers](wireframes/h09-127-best-sellers.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Metric | Segmented control Quantity · Revenue · Margin $ · Margin % (Margin % ranks only items with revenue and a cost) |
+| 2 | Period | Presets + custom range; compare to the previous period of the same length |
+| 3 | Filters | Category (with sub-categories), location, customer, price list, item type — chips under the bar |
+| 4 | View | Top / Bottom N and Chart ⇄ Table toggle |
+| 5 | Bars | Horizontal bars of one hue with the value at the end |
+| 6 | Rank | Rank and movement ▲ / ▼ / = / new with the number |
+| 7 | ABC | Class chip with the letter |
+| 8 | Freshness | "As of <time>" and Refresh (`POST …/rankings/refresh`) |
+| 9 | ABC summary | Count and share of each class, thresholds (owners change them) |
+| 10 | Drill | A bar or row opens the lines behind the figure |
+| 11 | Empty state | "No sales in this period." |
+
+### H-09.2 Table view, drill-down and export
+
+![Table view and drill-down](wireframes/h09-128-table-and-drill.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Table | Rank, movement, item, quantity, revenue, COGS, margin, margin %, ABC — the chart's rows |
+| 2 | Services | Margin "n/a" for items without cost |
+| 3 | Negative margin | Minus sign, never colour only |
+| 4 | Export | CSV / XLSX of the underlying lines (current revisions and credit notes); their sum = the widget |
+| 5 | Drawer | Lines of one item in the period with document, customer, quantity and amount; total = the figure |
+| 6 | Explanation | Revision number shown; credit notes on their own date |
+
+### H-09.3 Mobile, item Analytics tab and dashboard widget
+
+![Mobile, item tab and widget](wireframes/h09-129-mobile-item-widget.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Mobile header | Freshness and refresh |
+| 2 | Controls | Segmented metric, period, filters sheet |
+| 3 | Cards | Rank, item, inline bar, value, movement, ABC chip |
+| 4 | Item tab | Analytics tab on the item: rank by revenue / quantity / margin with movement (last 90 days) |
+| 5 | Sparkline | Revenue per month, last 12 months, with a table alternative |
+| 6 | Widget | "Top 5 items by margin" in the K-05 widget library (feature `inventory.analytics.read`), links to the screen |
+| 7 | Zero state | A sentence and $0.00 — never a blank tile |

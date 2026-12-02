@@ -130,6 +130,11 @@ const labels = defineMessages({
     defaultMessage: "Traceability",
     description: "Route label (H-06): batch / serial traceability report",
   },
+  bestSellers: {
+    id: "routes.bestSellers",
+    defaultMessage: "Best sellers",
+    description: "Inventory analytics: items ranked by quantity, revenue and margin (H-09)",
+  },
   reorderSuggestions: {
     id: "routes.reorderSuggestions",
     defaultMessage: "Reorder suggestions",
@@ -585,6 +590,20 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "inventory.items.read",
     label: labels.traceability,
     aliases: ["trace", "traceability", "recall", "lots", "batches", "serials"],
+  },
+  {
+    // H-09-T09: best-selling SKU rankings by quantity, revenue and margin (Inventory analytics).
+    path: "inventory/analytics/best-sellers",
+    feature: "inventory.analytics.read",
+    label: labels.bestSellers,
+    aliases: [
+      "best-sellers",
+      "bestsellers",
+      "top-sellers",
+      "sku-rankings",
+      "sales-by-item",
+      "inventory/analytics",
+    ],
   },
   {
     // H-07-T13: reorder suggestions → draft purchase orders (Inventory product).

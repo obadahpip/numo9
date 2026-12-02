@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1382   Remaining: 1405   Progress: 49.59%
+TOTAL ATOMIC TASKS: 2787   Completed: 1396   Remaining: 1391   Progress: 50.09%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1771,20 +1771,20 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ E-05-T22 — i18n + guide
 
 [H-09]
-❌ H-09-T01 — Wireframes + chart spec (dataviz palette, data-table alternative, mobile layout)
-❌ H-09-T02 — Metric definitions doc (net revenue, COGS, margin, quantity) signed off by accountant
-❌ H-09-T03 — SalesItemFact table (org, date, item, location, customer, category, qty_base, revenue_base, cogs_base, document refs) partitioned by org
-❌ H-09-T04 — Fact builder: from current invoice revisions + credit notes + COGS movements; incremental by changed documents (event on post/revise)
-❌ H-09-T05 — Nightly full rebuild job + on-demand refresh endpoint with freshness timestamp
-❌ H-09-T06 — Ranking query service (by qty/revenue/margin, filters, previous-period compare, rank delta) using SQL window functions
-❌ H-09-T07 — ABC classification service with configurable thresholds
-❌ H-09-T08 — API /api/v1/inventory/analytics/rankings (+ export CSV/XLSX of underlying rows) feature key inventory.analytics
-❌ H-09-T09 — Best-sellers screen (segmented metric, period picker, bar chart + table, ABC chips, drill to lines)
-❌ H-09-T10 — Item detail "Analytics" tab (rank, trend sparkline)
-❌ H-09-T11 — Dashboard widget "Top 5 SKUs by margin" for K-05 widget registry
-❌ H-09-T12 — Performance test: 500 SKUs × 2 years × 100k lines → ranking < 1.5 s p95
-❌ H-09-T13 — Revision/credit-note property test: rankings equal recomputation from current revisions
-❌ H-09-T14 — i18n keys, docs (owner guide "Which products make money?")
+✅ H-09-T01 — Wireframes + chart spec (dataviz palette, data-table alternative, mobile layout)
+✅ H-09-T02 — Metric definitions doc (net revenue, COGS, margin, quantity) signed off by accountant
+✅ H-09-T03 — SalesItemFact table (org, date, item, location, customer, category, qty_base, revenue_base, cogs_base, document refs) partitioned by org
+✅ H-09-T04 — Fact builder: from current invoice revisions + credit notes + COGS movements; incremental by changed documents (event on post/revise)
+✅ H-09-T05 — Nightly full rebuild job + on-demand refresh endpoint with freshness timestamp
+✅ H-09-T06 — Ranking query service (by qty/revenue/margin, filters, previous-period compare, rank delta) using SQL window functions
+✅ H-09-T07 — ABC classification service with configurable thresholds
+✅ H-09-T08 — API /api/v1/inventory/analytics/rankings (+ export CSV/XLSX of underlying rows) feature key inventory.analytics
+✅ H-09-T09 — Best-sellers screen (segmented metric, period picker, bar chart + table, ABC chips, drill to lines)
+✅ H-09-T10 — Item detail "Analytics" tab (rank, trend sparkline)
+✅ H-09-T11 — Dashboard widget "Top 5 SKUs by margin" for K-05 widget registry
+✅ H-09-T12 — Performance test: 500 SKUs × 2 years × 100k lines → ranking < 1.5 s p95
+✅ H-09-T13 — Revision/credit-note property test: rankings equal recomputation from current revisions
+✅ H-09-T14 — i18n keys, docs (owner guide "Which products make money?")
 
 [I-05]
 ❌ I-05-T01 — Wireframe: disposal drawer with dual-book preview

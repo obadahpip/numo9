@@ -52,6 +52,11 @@ class InventoryConfig(AppConfig):
         # Adjustments and transfers in the global search (H-04-T19).
         register_search()
 
+        # The dashboard tile "Top 5 items by margin" (H-09-T11, K-05 widget library).
+        from .analytics_widget import register as register_widget
+
+        register_widget()
+
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         # Rows the tenant-isolation sweep makes for the stock endpoints (H-03-T08, H-04-T13).
@@ -70,6 +75,9 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.StockTake"] = _sweep_stock_take
         SWEEP_FACTORIES["inventory.BillOfMaterials"] = _sweep_bom
         SWEEP_FACTORIES["inventory.AssemblyBuild"] = _sweep_build
+        SWEEP_FACTORIES["inventory.SalesFactState"] = _sweep_fact_state  # H-09 analytics
+        SWEEP_FACTORIES["inventory.SalesItemFact"] = _sweep_fact
+        SWEEP_FACTORIES["inventory.AnalyticsSettings"] = _sweep_analytics_settings
 
         from numo9.items.guards import TRACKING_PROBES
 
@@ -352,4 +360,50 @@ def _sweep_build(organisation: Any) -> Any:
         quantity=Decimal(1),
     )
     made.save()
+    return made
+
+
+def _sweep_fact_state(organisation: Any) -> Any:
+    from django.utils import timezone
+
+    from .analytics_models import SalesFactState
+
+    made, _ = SalesFactState._base_manager.get_or_create(  # one per organisation
+        organisation=organisation, defaults={"built_at": timezone.now()}
+    )
+    return made
+
+
+def _sweep_fact(organisation: Any) -> Any:
+    import datetime as dt
+    import uuid
+    from decimal import Decimal
+
+    from numo9.purchases.apps import _sweep_supplier
+
+    from .analytics_models import FactDocument, FactKind, SalesItemFact
+
+    item = _sweep_tracked_item(organisation, "none")
+    made = SalesItemFact(
+        organisation=organisation,
+        date=dt.date(2026, 1, 1),
+        kind=FactKind.INVOICE,
+        item=item,
+        customer=_sweep_supplier(organisation),
+        item_type=item.type,
+        qty_base=Decimal(1),
+        revenue_base=Decimal(10),
+        cogs_base=Decimal(5),
+        document_type=FactDocument.INVOICE,
+        document_id=uuid.uuid4(),
+        line_id=uuid.uuid4(),
+    )
+    made.save()
+    return made
+
+
+def _sweep_analytics_settings(organisation: Any) -> Any:
+    from .analytics_models import AnalyticsSettings
+
+    made, _ = AnalyticsSettings._base_manager.get_or_create(organisation=organisation)
     return made

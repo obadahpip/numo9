@@ -6,7 +6,7 @@ WAIT_TIMEOUT ?= 900
 PYTHON ?= python
 MAKEMESSAGES := python manage.py makemessages -l en_CA -l fr_CA --no-location --no-wrap
 
-.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance fixtures-phase1
+.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance perf-sku-rankings fixtures-phase1
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -85,6 +85,10 @@ perf-assurance: ## Nightly assurance run timed on 500 fixture orgs, must fit 60 
 	$(COMPOSE_DEV) exec -T backend python manage.py assurance_timing --prefix Fixture --target-orgs 500 --workers 2 --window-minutes 60 --check
 	@echo "Steady state (findings refreshed), one report worker:"
 	$(COMPOSE_DEV) exec -T backend python manage.py assurance_timing --prefix Fixture --target-orgs 500 --workers 1 --window-minutes 60 --check
+
+perf-sku-rankings: ## k6: best-sellers rankings p95 < 1.5 s over 500 SKUs × 2 years × 100,000 lines (H-09-T12; needs k6)
+	$(COMPOSE_DEV) exec -T backend python manage.py seed_sales_facts --lines 100000 --password "$${SEED_PASSWORD:?set SEED_PASSWORD}"
+	k6 run -e BASE_URL=$${BASE_URL:-http://127.0.0.1:8000} -e PASSWORD="$$SEED_PASSWORD" tools/perf/k6/sku-rankings.js
 
 fixtures-phase1: ## Load the Phase 1 fixtures: REFINED's teardown journals + negative-cash scenarios (C-03-T16)
 	$(COMPOSE_DEV) exec -T backend python manage.py load_phase1_fixtures

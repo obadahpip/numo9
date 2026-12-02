@@ -20066,6 +20066,117 @@ msgid "statement of financial position"
 msgstr "Relevé des opérations"
 
 #, python-format
+msgid "About"
+msgstr "À propos"
+
+msgid "Analytics settings"
+msgstr "Paramètres d’analyse"
+
+#, python-format
+msgid "Best sellers %(from)s – %(to)s"
+msgstr "Meilleurs vendeurs du %(from)s au %(to)s"
+
+msgid "COGS"
+msgstr "CMV"
+
+msgid "Change the inventory analytics settings (ABC class thresholds)"
+msgstr "Modifier les paramètres d’analyse des stocks (seuils des classes ABC)"
+
+msgid "Choose an item."
+msgstr "Choisissez un article."
+
+msgid "Choose csv or xlsx."
+msgstr "Choisissez csv ou xlsx."
+
+#, python-format
+msgid "Choose one of: %(metrics)s."
+msgstr "Choisissez parmi : %(metrics)s."
+
+#, python-format
+msgid "Choose one of: %(presets)s."
+msgstr "Choisissez parmi : %(presets)s."
+
+#, python-format
+msgid "Choose one of: %(types)s."
+msgstr "Choisissez parmi : %(types)s."
+
+msgid "Choose top or bottom."
+msgstr "Choisissez les premiers ou les derniers."
+
+msgid "Class A must be above 0 %, class B 0 % or more, and A + B below 100 % (two decimals at most)."
+msgstr "La classe A doit dépasser 0 %, la classe B être d’au moins 0 %, et A + B rester sous 100 % (deux décimales au plus)."
+
+msgid "Item code"
+msgstr "Code d’article"
+
+msgid "Kind"
+msgstr "Type"
+
+msgid "Lines"
+msgstr "Lignes"
+
+msgid "Location"
+msgstr "Emplacement"
+
+#, python-format
+msgid "Nothing found for %(name)s."
+msgstr "Aucun résultat pour %(name)s."
+
+msgid "See best sellers by quantity, revenue and margin, ABC classes and the lines behind them"
+msgstr "Voir les meilleurs vendeurs par quantité, produits et marge, les classes ABC et les lignes qui les composent"
+
+msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
+msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
+
+#, python-format
+msgid "Show between 1 and %(max)s items."
+msgstr "Affichez entre 1 et %(max)s articles."
+
+msgid "analytics settings"
+msgstr "paramètres d’analyse"
+
+msgid "class A: share of revenue (%)"
+msgstr "classe A : part des produits (%)"
+
+msgid "class B: next share of revenue (%)"
+msgstr "classe B : part suivante des produits (%)"
+
+msgid "cost of goods sold (base currency)"
+msgstr "coût des marchandises vendues (monnaie de base)"
+
+msgid "document line"
+msgstr "ligne du document"
+
+msgid "duration (ms)"
+msgstr "durée (ms)"
+
+msgid "fact ID"
+msgstr "ID du fait"
+
+msgid "item type"
+msgstr "type d’article"
+
+msgid "net revenue (base currency)"
+msgstr "produits nets (monnaie de base)"
+
+msgid "sales fact state"
+msgstr "état des faits de vente"
+
+msgid "sales fact states"
+msgstr "états des faits de vente"
+
+msgid "sales item fact"
+msgstr "fait de vente d’article"
+
+msgid "sales item facts"
+msgstr "faits de vente d’articles"
+
+msgid "Top 5 items by margin"
+msgstr "Les 5 articles à la plus forte marge"
+
+msgid "The items that made the most gross margin this month."
+msgstr "Les articles qui ont dégagé la plus forte marge brute ce mois-ci."
+
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
 #~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
 
@@ -20187,9 +20298,6 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Asset type"
 #~ msgstr "Type d'immobilisation"
-
-#~ msgid "Location"
-#~ msgstr "Emplacement"
 
 #~ msgid "Purchase date"
 #~ msgstr "Date d'achat"

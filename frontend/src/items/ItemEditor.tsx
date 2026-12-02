@@ -41,6 +41,7 @@ import { pickerAccount } from "@/accounts/picker";
 import { pickerTaxCode } from "@/banking/MoneyForm";
 import { useFormLabels } from "@/components/useFormLabels";
 import { useDocumentLinesLabels } from "@/documents/labels";
+import { useFeatureAllowed } from "@/catalogue/Gated";
 import { useFormatMessage } from "@/i18n";
 import { ItemTabs } from "@/inventory/StockCard";
 import { tm } from "@/inventory/trackingMessages";
@@ -296,6 +297,7 @@ export function ItemEditor({
   navigate = (href) => window.location.assign(href),
 }: Readonly<ItemEditorProps>) {
   const fm = useFormatMessage();
+  const analytics = useFeatureAllowed("inventory.analytics.read"); // H-09-T10: Analytics tab
   const ids = useId();
   const formLabels = useFormLabels();
   const lineLabels = useDocumentLinesLabels("sales");
@@ -495,12 +497,14 @@ export function ItemEditor({
           {fm(iem.backToList)}
         </Link>
       </div>
-      {item && item.type === "tracked" ? (
+      {item && (item.type === "tracked" || analytics) ? (
         <ItemTabs
           org={org}
           item={item.id}
           current="details"
           tracking={(item.tracking_mode ?? "none") !== "none"}
+          stock={item.type === "tracked"}
+          analytics={analytics}
         />
       ) : null}
       {item?.archived ? (

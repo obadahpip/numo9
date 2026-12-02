@@ -710,6 +710,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.inventory.low_stock_alerts",
         "schedule": crontab(minute=37, hour=7),  # 07:37 UTC = 02:37 / 03:37 Toronto
     },
+    # Inventory analytics (H-09-T05): every organisation's sales facts rebuilt in full (idempotent),
+    # the "as of" stamp of the best-sellers figures.
+    "numo9.inventory.rebuild_sales_facts": {
+        "task": "numo9.inventory.rebuild_sales_facts",
+        "schedule": crontab(minute=9, hour=8),  # 08:09 UTC = 03:09 / 04:09 Toronto
+    },
     # Overnight timer guard (J-02-T11): a timer running 10 hours is reminded once (its stamp).
     "numo9.timesheets.timer_reminders": {
         "task": "numo9.timesheets.timer_reminders",
