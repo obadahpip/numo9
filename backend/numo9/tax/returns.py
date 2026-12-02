@@ -7,7 +7,8 @@
   (segregation of duties, A-03-T08: ``approval.self_approval``, 403). ``send_back`` returns a
   reviewed return to draft with a reason.
 - ``file(tax_return, user, confirmation_no=, filed_on=)`` — reviewed → filed with the CRA /
-  Revenu Québec confirmation number (required). Filing (G-03-T07) also
+  Revenu Québec confirmation number (required). The same services file a GST/HST (RT) and a
+  QST return (G-04-T05). Filing (G-03-T07) also
 
   * sets the period's status to **filed** in the filing-cycle engine (G-03a: it never changes
     again), and
@@ -448,7 +449,44 @@ def tax_lock_guard(checked: Any, spec: Any, organisation: Any, person: Any) -> N
             for _kind, period, _delta in targets:
                 next_open(period)  # refuses when no period can carry it
             return
+        if _locked_by_another_registration(checked, spec.date, organisation):
+            return
     assert_not_locked(organisation, LockModule.TAX, spec.date, person)
+
+
+#: The taxes each filing registration type reports (``TaxPart.kind``).
+REGISTRATION_TAXES = {"rt": ("gst", "hst"), "qst": ("qst",)}
+
+
+def touched_registrations(checked: Any) -> set[str]:
+    """The registration types whose tax the journal carries: a line on their control accounts,
+    or a tax part of their taxes."""
+    found: set[str] = set()
+    for kind, roles in REGISTRATION_ROLES.items():
+        for line in checked.lines:
+            parts = getattr(line.spec, "tax_parts", ()) or ()
+            if line.account.system_role in roles or any(
+                getattr(p, "kind", "") in REGISTRATION_TAXES[kind] for p in parts
+            ):
+                found.add(kind)
+                break
+    return found
+
+
+def _locked_by_another_registration(checked: Any, day: dt.date, organisation: Any) -> bool:
+    """A late-flagged journal whose own registrations' periods are open on ``day``, while the
+    Tax lock covers ``day`` because **another** registration's period was filed (G-04-T05: a
+    monthly QST return filed before the quarterly GST/HST one): it isn't late for anything and
+    posts normally — an HST-only bill dated in a filed QST month goes on the open GST/HST
+    quarter. A Tax lock that no filed period explains still refuses it."""
+    touched = touched_registrations(checked)
+    if not touched or any(_filed_period(organisation, k, day) for k in touched):
+        return False
+    return any(
+        _filed_period(organisation, k, day) is not None
+        for k in REGISTRATION_ROLES
+        if k not in touched
+    )
 
 
 def next_open(period: FilingPeriod) -> FilingPeriod:
