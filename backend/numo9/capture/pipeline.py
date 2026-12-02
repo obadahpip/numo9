@@ -72,6 +72,9 @@ def store(job: ExtractionJob, result: ExtractionResult, proposal: Proposal) -> E
         ).save()
         scores.append(confidence)
     job.min_confidence = min(scores) if scores else Decimal("0")
+    found = proposal.extra.get("supplier_match")
+    job.supplier = getattr(found, "contact", None)
+    job.supplier_match = getattr(found, "by", "") or ""
     job.lines = proposal.lines
     job.notes = list(dict.fromkeys(proposal.notes))
     return job
@@ -106,7 +109,12 @@ def run(job: ExtractionJob, *, final_try: bool = True) -> ExtractionJob:
     proposal = analyse(result, job.organisation)
     with transaction.atomic():
         store(job, result, proposal)
-        job.raw_result = {**result.as_json(), "checks": proposal.extra.get("checks", {})}
+        job.raw_result = {
+            **result.as_json(),
+            "checks": proposal.extra.get("checks", {}),
+            "supplier": proposal.extra.get("supplier", {}),
+            "language": proposal.extra.get("language", ""),
+        }
         job.status = JobStatus.DONE
         job.finished_at = timezone.now()
         job.duration_ms = int((time.monotonic() - started) * 1000)

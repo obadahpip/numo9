@@ -10,6 +10,8 @@ notes. The steps, in order:
    and the item lines; the tax total is the sum of the tax amounts;
 3. confidence per field (T07, ``scoring``): source quality × parser certainty, then the
    subtotal + tax = total cross-check;
+4. supplier matching (T08, ``suppliers``): BN exact, else name similarity, else a create-supplier
+   suggestion — needs the organisation's context (skipped without an organisation);
 """
 
 from __future__ import annotations
@@ -23,6 +25,7 @@ from .providers.base import Candidate, ExtractionResult, Line
 
 #: The fields of a capture item, in the order of the review form.
 FIELDS: tuple[str, ...] = (
+    "supplier",
     "supplier_name",
     "supplier_bn",
     "invoice_number",
@@ -121,4 +124,8 @@ def analyse(result: ExtractionResult, organisation: Any = None) -> Proposal:
     proposal.notes += extra["signals"]
     proposal.extra.update(extra)
     scoring.score(proposal, result)
+    if organisation is not None:
+        from . import suppliers
+
+        suppliers.match(proposal)
     return proposal
