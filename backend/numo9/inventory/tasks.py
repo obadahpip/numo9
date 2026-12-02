@@ -1,12 +1,16 @@
 """Celery tasks of the inventory app (found by Celery's autodiscovery of ``tasks`` modules): the
-costing recalculation (H-05-T09), the daily batch expiry alerts (H-06-T09) and the nightly
-low-stock alerts (H-07-T03)."""
+costing recalculation (H-05-T09), the daily batch expiry alerts (H-06-T09), the nightly
+low-stock alerts (H-07-T03) and the nightly rebuild of the analytics facts with its on-demand
+refresh (H-09-T05)."""
 
 from __future__ import annotations
 
 from numo9.jobs.queues import DEFAULT
 from numo9.jobs.runtime import platform_job
 
+from .analytics_refresh import NIGHTLY as REBUILD_SALES_FACTS
+from .analytics_refresh import nightly as rebuild_all_sales_facts
+from .analytics_refresh import refresh_sales_facts
 from .expiry import JOB as EXPIRY_ALERTS
 from .expiry import alert_all
 from .recalc import recalculate_costs
@@ -28,4 +32,17 @@ def low_stock_alerts() -> dict[str, int]:
     return low_stock_nightly()
 
 
-__all__ = ["expiry_alerts", "low_stock_alerts", "recalculate_costs"]
+@platform_job(name=REBUILD_SALES_FACTS, queue=DEFAULT)
+def rebuild_sales_facts() -> dict[str, int]:
+    """Nightly (beat): every organisation's analytics facts rebuilt in full, idempotent
+    (``analytics_refresh.nightly``, H-09-T05)."""
+    return rebuild_all_sales_facts()
+
+
+__all__ = [
+    "expiry_alerts",
+    "low_stock_alerts",
+    "rebuild_sales_facts",
+    "recalculate_costs",
+    "refresh_sales_facts",
+]

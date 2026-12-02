@@ -133,6 +133,7 @@ def test_functional_roles_start_small() -> None:
                 "accounting.time.own",  # their own time on projects (J-02)
                 "inventory.items.view",  # picks items on quotes and invoices (H-01-T10)
                 "inventory.stock.view",  # sees stock on hand and stock cards (H-03-T08)
+                "inventory.analytics.view",  # best sellers (H-09): inventory is read-only to them
             },
         ),
         (
@@ -154,6 +155,7 @@ def test_functional_roles_start_small() -> None:
                 "reports.reports.view",
                 "inventory.items.view",  # inventory read-only (H-01-T10)
                 "inventory.stock.view",  # stock read-only: receipts move it (H-03-T08)
+                "inventory.analytics.view",  # best sellers (H-09), read-only like the rest
             },
         ),
     ):

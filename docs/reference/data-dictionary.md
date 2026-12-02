@@ -1434,6 +1434,9 @@ Inventory analytics (H-09, definitions in `docs/analytics/metrics.md`):
   `(organisation_id, id)` from `inventory_salesitemfact_id_seq`), forced RLS on the parent and
   every partition; indexes for the rankings (`organisation, date, item` including the figures),
   the item tab / drill (`organisation, item, date`) and the per-document rebuild.
+- `inventory_salesfactstate` — one per organisation (unique): `built_at` (the last full rebuild —
+  nightly job `numo9.inventory.rebuild_sales_facts` or Refresh — the "as of" stamp), `updated_at`
+  (the last incremental update by a document), `rows`, `duration_ms`. Forced RLS.
 
 ## Finance (`finance`) {#finance}
 

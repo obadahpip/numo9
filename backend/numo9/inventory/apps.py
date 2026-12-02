@@ -70,6 +70,7 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.StockTake"] = _sweep_stock_take
         SWEEP_FACTORIES["inventory.BillOfMaterials"] = _sweep_bom
         SWEEP_FACTORIES["inventory.AssemblyBuild"] = _sweep_build
+        SWEEP_FACTORIES["inventory.SalesFactState"] = _sweep_fact_state  # H-09 analytics
 
         from numo9.items.guards import TRACKING_PROBES
 
@@ -352,4 +353,15 @@ def _sweep_build(organisation: Any) -> Any:
         quantity=Decimal(1),
     )
     made.save()
+    return made
+
+
+def _sweep_fact_state(organisation: Any) -> Any:
+    from django.utils import timezone
+
+    from .analytics_models import SalesFactState
+
+    made, _ = SalesFactState._base_manager.get_or_create(  # one per organisation
+        organisation=organisation, defaults={"built_at": timezone.now()}
+    )
     return made

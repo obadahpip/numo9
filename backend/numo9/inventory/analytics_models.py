@@ -17,6 +17,9 @@ Like the journal lines (ADR-0003 §5) the table is **hash-partitioned by organis
 partitions, ``numo9.inventory.analytics_partitions``): primary key ``(organisation, id)``, ``id``
 from the sequence ``inventory_salesitemfact_id_seq``; every query is per organisation (scoped
 manager + forced RLS), so it reads one partition. No public id, creator or soft delete.
+
+``SalesFactState`` (H-09-T05) — one row per organisation: the last full rebuild (``built_at``,
+the "as of" stamp), the last incremental update (``updated_at``), rows and duration.
 """
 
 from __future__ import annotations
@@ -158,3 +161,28 @@ class SalesItemFact(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.date.isoformat()} {self.kind} {self.item_id} {self.revenue_base}"
+
+
+class SalesFactState(OrgOwnedModel):
+    """When an organisation's facts were last built (H-09-T05): ``built_at`` — the last full
+    rebuild (nightly job or Refresh), the **"as of"** stamp every analytics figure shows;
+    ``updated_at`` — the last incremental update by a document; ``rows`` and ``duration_ms`` of
+    the last full rebuild. One row per organisation, written by
+    ``numo9.inventory.analytics_facts.rebuild``."""
+
+    built_at = models.DateTimeField(_("built at"))
+    rows = models.PositiveIntegerField(_("rows"), default=0)
+    duration_ms = models.PositiveIntegerField(_("duration (ms)"), default=0)
+
+    created_by = None
+    deleted_at = None
+
+    class Meta:
+        verbose_name = _("sales fact state")
+        verbose_name_plural = _("sales fact states")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=("organisation",), name="inventory_salesfactstate_once"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.organisation_id}: {self.built_at.isoformat()}"

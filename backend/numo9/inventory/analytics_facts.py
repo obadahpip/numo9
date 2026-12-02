@@ -51,7 +51,7 @@ from numo9.currencies.conversion import to_base
 from numo9.tenancy.context import org_context
 
 from . import sources
-from .analytics_models import FactDocument, FactKind, SalesItemFact
+from .analytics_models import FactDocument, FactKind, SalesFactState, SalesItemFact
 from .models import MovementType, StockMovement
 
 ZERO = Decimal("0.00")
@@ -380,6 +380,7 @@ def refresh_invoice(invoice: Any) -> int:
         _replace_document(organisation, FactDocument.INVOICE, invoice.public_id)
         rows = _with_corrections(organisation, _invoice_rows(organisation, Q(pk=invoice.pk)))
         _insert(rows)
+        _touch(organisation)
         return len(rows)
 
 
@@ -390,7 +391,17 @@ def refresh_credit_note(note: Any) -> int:
         _replace_document(organisation, FactDocument.CREDIT_NOTE, note.public_id)
         rows = _with_corrections(organisation, _credit_rows(organisation, Q(pk=note.pk)))
         _insert(rows)
+        _touch(organisation)
         return len(rows)
+
+
+def _touch(organisation: Any) -> None:
+    """An incremental update moves ``updated_at`` of the freshness row (when there is one)."""
+    from django.utils import timezone
+
+    SalesFactState._base_manager.filter(organisation_id=organisation.pk).update(
+        updated_at=timezone.now()
+    )
 
 
 @dataclass(frozen=True)
@@ -415,6 +426,10 @@ def rebuild(organisation: Any) -> RebuildResult:
         _insert(rows)
         now = timezone.now()
         duration = int((time.monotonic() - started) * 1000)
+        SalesFactState._base_manager.update_or_create(
+            organisation=organisation,
+            defaults={"built_at": now, "rows": len(rows), "duration_ms": duration},
+        )
     return RebuildResult(len(rows), duration, now)
 
 
