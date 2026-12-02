@@ -163,6 +163,7 @@ nav:
       - "Permission catalogue (generated)": reference/permission-catalogue.md
       - "Data dictionary": reference/data-dictionary.md
       - "Assurance rules reference": reference/assurance-rules.md
+      - "Capture field accuracy (generated)": reference/capture-accuracy.md
   - Design:
       - "Brand tokens": design/brand-tokens.md
       - "Phase 0 wireframes": design/wireframes.md

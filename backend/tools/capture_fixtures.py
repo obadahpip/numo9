@@ -3,14 +3,16 @@
     python tools/capture_fixtures.py            # writes tests/fixtures/capture/
     python tools/capture_fixtures.py --check    # regenerates in memory, fails if labels differ
 
-Every document is made from a seeded random generator, so the set is reproducible: 60 documents,
+Every document is made from a seeded random generator, so the set is reproducible: 70 documents,
 half English, half French, from 14 Canadian suppliers in 7 provinces —
 
 - 14 **text PDFs** (invoice layout, Helvetica) and 10 **text PDFs** (narrow till receipt,
   Courier): pdfplumber reads their text layer;
 - 12 **scanned PDFs** (an image of a receipt, no text layer) and 12 **PNG scans** (3 of them turned
   90° or 180°): Tesseract reads them after rotation detection;
-- 12 **JPEG photos**, skewed 2°–6° with uneven lighting: Tesseract after deskew.
+- 12 **JPEG photos**, skewed 2°–6° with uneven lighting: Tesseract after deskew;
+- 10 **poor JPEG photos** (E-05-T18): three-quarter size, skewed 6°–9°, speckle noise, blur and
+  low JPEG quality — the hard cases the accuracy report keeps separately.
 
 ``labels.json`` holds, per file, the true value of every field the document prints (supplier
 name, BN, invoice number, date ISO, currency, subtotal, GST / HST / QST / PST, tax total, total) and
@@ -398,6 +400,19 @@ def photo_jpeg(image: Image.Image, rng: random.Random) -> bytes:
     return out.getvalue()
 
 
+def hard_photo_jpeg(image: Image.Image, rng: random.Random) -> bytes:
+    """A poor phone photo: smaller, stronger skew (6°–9°), blur, speckle noise, low JPEG quality."""
+    small = image.resize((image.width * 3 // 4, image.height * 3 // 4), Image.Resampling.BILINEAR)
+    angle = rng.choice([-1, 1]) * rng.uniform(6.0, 9.0)
+    tilted = small.rotate(angle, expand=True, fillcolor=225, resample=Image.Resampling.BICUBIC)
+    noise = Image.effect_noise(tilted.size, 28).point(lambda v: v - 128)
+    noisy = Image.blend(tilted, Image.merge("L", [noise]), 0.12)
+    blurred = noisy.filter(ImageFilter.GaussianBlur(1.1))
+    out = io.BytesIO()
+    blurred.save(out, "JPEG", quality=35, optimize=True)
+    return out.getvalue()
+
+
 def generate() -> tuple[dict[str, bytes], dict[str, Any]]:
     rng = random.Random(20261202)  # noqa: S311 — reproducible synthetic data, not security
     files: dict[str, bytes] = {}
@@ -408,6 +423,7 @@ def generate() -> tuple[dict[str, bytes], dict[str, Any]]:
         + [("scan", "pdf")] * 12
         + [("scan", "png")] * 12
         + [("photo", "jpg")] * 12
+        + [("hard", "jpg")] * 10
     )
     turns = {40: 90, 44: 180, 47: 270}
     for index, (kind, extension) in enumerate(plan):
@@ -420,6 +436,8 @@ def generate() -> tuple[dict[str, bytes], dict[str, Any]]:
             data = scan_pdf(receipt_image(receipt))
         elif extension == "png":
             data = scan_png(receipt_image(receipt), turns.get(index, 0))
+        elif kind == "hard":
+            data = hard_photo_jpeg(receipt_image(receipt), rng)
         else:
             data = photo_jpeg(receipt_image(receipt), rng)
         files[name] = data
