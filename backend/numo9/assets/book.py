@@ -11,18 +11,27 @@ Months. Amortization is counted in whole months. The **first month** depends on 
 - half month — an asset put in service on the 1st…15th counts from that month, after the 15th
   from the next month (in service 20 Jul → August).
 
+The **last month** mirrors it when the asset leaves service (``BookSettings.disposal_date``, set by
+I-05's disposals; I-02-T02): full month — the disposal month counts in full (disposed 10 Mar →
+March is the last month); half month — disposed on the 1st…15th the disposal month isn't
+amortized, after the 15th it is. Months after the last one are never charged.
+
 A month belongs to the period that contains its first day; periods (``Period``: first and last
 day, inclusive) are normally whole months — a month end, a fiscal year.
 
 Methods (``charge(settings, period, accumulated_before)``):
 
-- **straight-line** (``sl``) — the amount still to amortize (cost − residual − accumulated so
-  far) spread evenly over the months of useful life still left: ``remaining × months in period /
-  months of life left``. When the life ends inside the period the whole remainder is charged, so
-  rounding differences are absorbed in the last period and the total is exactly cost − residual.
-  Working from what is left (rather than cost ÷ life) makes it prospective: opening accumulated
-  amortization brought in at conversion, or a change of life, spreads over the rest of the life
-  without a catch-up.
+- **straight-line** (``sl``, I-02-T02) — cost − residual over the useful life. While the asset
+  is *on its straight-line path* (the accumulated amortization so far is exactly the straight-line
+  amount of the months elapsed, ``(cost − residual) × months elapsed / life`` to the cent) the
+  charge is the **cumulative** difference ``straight(months elapsed + months in period) −
+  accumulated so far``: each period's rounding is absorbed by the next one, so twelve monthly runs
+  equal one annual period to the cent and any split of the life adds up to the same amounts.
+  Off the path — opening accumulated amortization brought in at conversion, a change of life or
+  method (prospective only) — the amount still to amortize is spread evenly over the months of
+  life left: ``remaining × months in period / months of life left``. Either way, when the life
+  ends inside the period the whole remainder is charged, so rounding differences are absorbed in
+  the last period and the total is exactly cost − residual.
 - **declining balance** (``db``) — the period's opening net book value × annual rate × the
   period's fraction of a year (months ÷ 12), charged on the opening value (no compounding inside
   the period).
@@ -85,6 +94,8 @@ class BookSettings:
     rate: Decimal | None = None
     life_months: int | None = None
     convention: ConventionName = "full_month"
+    #: The day the asset left service (I-05 disposals): no month after its last month is charged.
+    disposal_date: dt.date | None = None
 
     def __post_init__(self) -> None:
         missing = []
@@ -128,6 +139,7 @@ class BookSettings:
             rate=Decimal(asset.book_rate) if asset.book_rate is not None else None,
             life_months=int(asset.useful_life_months) if asset.useful_life_months else None,
             convention=asset.convention or "full_month",
+            disposal_date=getattr(asset, "disposal_date", None),
         )
 
 
@@ -155,6 +167,19 @@ def first_month(in_service_date: dt.date, convention: ConventionName = "full_mon
     return month
 
 
+def stop_month(
+    disposal_date: dt.date | None, convention: ConventionName = "full_month"
+) -> dt.date | None:
+    """The first day of the first month **not** amortized after a disposal (module docstring);
+    None while the asset is in service."""
+    if disposal_date is None:
+        return None
+    month = disposal_date.replace(day=1)
+    if convention == "half_month" and disposal_date.day <= HALF_MONTH_LAST_DAY:
+        return month
+    return add_months(month, 1)
+
+
 def add_months(day: dt.date, months: int) -> dt.date:
     """The first day of the month ``months`` after ``day``'s month."""
     index = day.year * MONTHS_A_YEAR + (day.month - 1) + months
@@ -171,10 +196,30 @@ def months_before(start: dt.date, first: dt.date) -> int:
     return max(begins - _month_index(first), 0)
 
 
-def months_in(period: Period, first: dt.date) -> int:
-    """How many amortized months (from ``first``) begin inside ``period``."""
+def months_in(period: Period, first: dt.date, stop: dt.date | None = None) -> int:
+    """How many amortized months (from ``first``, before ``stop`` when the asset left service)
+    begin inside ``period``."""
     after_end = months_before(period.end + dt.timedelta(days=1), first)
-    return max(after_end - months_before(period.start, first), 0)
+    before_start = months_before(period.start, first)
+    if stop is not None:
+        cap = months_before(stop, first)
+        after_end, before_start = min(after_end, cap), min(before_start, cap)
+    return max(after_end - before_start, 0)
+
+
+def amortized_months(settings: BookSettings, period: Period) -> int:
+    """The months of ``period`` the asset is amortized for: from its first month (convention) up
+    to its last (disposal)."""
+    first = first_month(settings.in_service_date, settings.convention)
+    return months_in(period, first, stop_month(settings.disposal_date, settings.convention))
+
+
+def straight_amount(settings: BookSettings, months: int) -> Decimal:
+    """The straight-line amount of the first ``months`` of the life, to the cent:
+    ``(cost − residual) × months / life`` (all of it once the life is over)."""
+    assert settings.life_months is not None  # noqa: S101 — BookSettings checks it
+    elapsed = min(max(months, 0), settings.life_months)
+    return cents(settings.depreciable * elapsed / settings.life_months)
 
 
 def straight_line_charge(
@@ -182,14 +227,18 @@ def straight_line_charge(
 ) -> Decimal:
     """The straight-line charge of ``period`` (module docstring)."""
     assert settings.life_months is not None  # noqa: S101 — BookSettings checks it
-    remaining = settings.depreciable - Decimal(accumulated_before)
+    accumulated = Decimal(accumulated_before)
+    remaining = settings.depreciable - accumulated
     first = first_month(settings.in_service_date, settings.convention)
-    months = months_in(period, first)
+    months = amortized_months(settings, period)
     if remaining <= 0 or months == 0:
         return ZERO
-    life_left = settings.life_months - months_before(period.start, first)
+    elapsed = months_before(period.start, first)
+    life_left = settings.life_months - elapsed
     if life_left <= months:
         return cents(remaining)
+    if accumulated == straight_amount(settings, elapsed):  # on the straight-line path
+        return min(straight_amount(settings, elapsed + months) - accumulated, cents(remaining))
     return min(cents(remaining * months / life_left), cents(remaining))
 
 
@@ -200,7 +249,7 @@ def declining_balance_charge(
     assert settings.rate is not None  # noqa: S101 — BookSettings checks it
     opening = Decimal(settings.cost) - Decimal(accumulated_before)
     headroom = opening - Decimal(settings.residual)
-    months = months_in(period, first_month(settings.in_service_date, settings.convention))
+    months = amortized_months(settings, period)
     if headroom <= 0 or months == 0:
         return ZERO
     charge = cents(opening * Decimal(settings.rate) / 100 * months / MONTHS_A_YEAR)
@@ -220,7 +269,6 @@ def schedule(
     """The book amortization of consecutive ``periods``, starting with ``accumulated_before``
     already amortized (opening accumulated amortization)."""
     accumulated = Decimal(accumulated_before)
-    first = first_month(settings.in_service_date, settings.convention)
     rows = []
     for period in periods:
         opening_nbv = Decimal(settings.cost) - accumulated
@@ -229,7 +277,7 @@ def schedule(
         rows.append(
             BookCharge(
                 period=period,
-                months=months_in(period, first),
+                months=amortized_months(settings, period),
                 opening_nbv=cents(opening_nbv),
                 charge=amount,
                 closing_nbv=cents(opening_nbv - amount),
