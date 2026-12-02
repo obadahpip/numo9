@@ -52,6 +52,12 @@ class AssetsConfig(AppConfig):
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
+        from .continuity import run_accumulated
+        from .reconciliation import register_accumulated_source
+
+        # Posted depreciation runs explain the accumulated amortization accounts (I-02-T10).
+        register_accumulated_source(run_accumulated)
+
         # Rows the tenant-isolation sweep makes for the asset endpoints (I-01-T04, T06).
         SWEEP_FACTORIES["assets.AssetType"] = _sweep_asset_type
         SWEEP_FACTORIES["assets.FixedAsset"] = _sweep_fixed_asset

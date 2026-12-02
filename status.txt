@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1276   Remaining: 1511   Progress: 45.78%
+TOTAL ATOMIC TASKS: 2787   Completed: 1277   Remaining: 1510   Progress: 45.82%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1647,7 +1647,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-02-T07 — Lock-date enforcement (refuse period ≤ GL lock, message names the lock)
 ✅ I-02-T08 — Rollback service (latest run only, open period, reason required) via JE reverse()
 ✅ I-02-T09 — Scheduled monthly auto-run option (Celery beat, org setting off by default, idempotency key org+period)
-❌ I-02-T10 — Continuity report query (cost and accumulated roll-forward by type and by asset)
+✅ I-02-T10 — Continuity report query (cost and accumulated roll-forward by type and by asset)
 ❌ I-02-T11 — API /api/v1/assets/depreciation-runs/ preview/post/rollback; permission assets.depreciate
 ❌ I-02-T12 — Run wizard UI with preview grid (virtualised for 5,000 assets)
 ❌ I-02-T13 — Continuity report screen + PDF/XLSX export (K-01 engine)
