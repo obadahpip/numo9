@@ -1437,6 +1437,9 @@ Inventory analytics (H-09, definitions in `docs/analytics/metrics.md`):
 - `inventory_salesfactstate` — one per organisation (unique): `built_at` (the last full rebuild —
   nightly job `numo9.inventory.rebuild_sales_facts` or Refresh — the "as of" stamp), `updated_at`
   (the last incremental update by a document), `rows`, `duration_ms`. Forced RLS.
+- `inventory_analyticssettings` — audited, one live row per organisation (made on the first change):
+  `abc_a` (class A share of revenue, %, default 80), `abc_b` (class B, default 15); C is the rest.
+  Check: A > 0, B ≥ 0, A + B < 100. Forced RLS.
 
 ## Finance (`finance`) {#finance}
 

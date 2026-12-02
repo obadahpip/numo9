@@ -20,15 +20,21 @@ manager + forced RLS), so it reads one partition. No public id, creator or soft 
 
 ``SalesFactState`` (H-09-T05) — one row per organisation: the last full rebuild (``built_at``,
 the "as of" stamp), the last incremental update (``updated_at``), rows and duration.
+
+``AnalyticsSettings`` (H-09-T07) — the organisation's ABC thresholds: class A up to ``abc_a`` %
+of revenue (80 by default), class B the next ``abc_b`` % (15), C the rest (5). One row per
+organisation, made on the first change (the defaults apply until then); audited.
 """
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import ClassVar
 
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from numo9.audit.mixins import AuditedModel
 from numo9.tenancy.models import OrgOwnedModel
 
 from .models import QTY_DIGITS, QTY_PLACES, Location
@@ -186,3 +192,54 @@ class SalesFactState(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.organisation_id}: {self.built_at.isoformat()}"
+
+
+#: Default ABC thresholds (% of revenue): A 80, B 15, C the rest (5).
+ABC_A_DEFAULT = Decimal("80")
+ABC_B_DEFAULT = Decimal("15")
+
+
+class AnalyticsSettings(AuditedModel, OrgOwnedModel):
+    """The organisation's ABC thresholds (H-09-T07; module docstring)."""
+
+    abc_a = models.DecimalField(
+        _("class A: share of revenue (%)"),
+        max_digits=5,
+        decimal_places=2,
+        default=ABC_A_DEFAULT,
+        db_default=ABC_A_DEFAULT,
+    )
+    abc_b = models.DecimalField(
+        _("class B: next share of revenue (%)"),
+        max_digits=5,
+        decimal_places=2,
+        default=ABC_B_DEFAULT,
+        db_default=ABC_B_DEFAULT,
+    )
+
+    class Meta:
+        verbose_name = _("analytics settings")
+        verbose_name_plural = _("analytics settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="inventory_analyticssettings_one_per_org",
+            ),
+            # A > 0, B ≥ 0 and something left for C.
+            models.CheckConstraint(
+                condition=models.Q(abc_a__gt=0, abc_b__gte=0)
+                & models.Q(abc_a__lt=Decimal(100) - models.F("abc_b")),
+                name="inventory_analyticssettings_abc_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"ABC {self.abc_a} / {self.abc_b}"
+
+    @property
+    def abc_c(self) -> Decimal:
+        return Decimal(100) - Decimal(self.abc_a) - Decimal(self.abc_b)
+
+    def audit_label(self) -> str:
+        return str(_("Analytics settings"))
