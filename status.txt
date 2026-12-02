@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1229   Remaining: 1558   Progress: 44.10%
+TOTAL ATOMIC TASKS: 2787   Completed: 1230   Remaining: 1557   Progress: 44.13%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1594,7 +1594,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-01-T07 — Validation service: registration rules (cost > 0, in-service date ≥ purchase date, method fields consistent, SL needs life, DB needs rate)
 ✅ I-01-T08 — Default start date = conversion date from C-05; no blocking setup screen
 ✅ I-01-T09 — Schedule preview service (pure function: asset → list of periods with book dep and CCA) used by form preview
-❌ I-01-T10 — Register action "Register asset" posting nothing (cost already in GL) but linking asset to bill line / journal line; status → Registered
+✅ I-01-T10 — Register action "Register asset" posting nothing (cost already in GL) but linking asset to bill line / journal line; status → Registered
 ❌ I-01-T11 — "Create asset from bill line" service + split one line into N assets with cost totals checked
 ❌ I-01-T12 — "Create asset from document" hook on A-06 inbox (prefill from file metadata / E-05 extraction when available)
 ❌ I-01-T13 — Register ↔ GL reconciliation query per asset type (cost and accumulated dep vs account balances at date)

@@ -373,7 +373,8 @@ def void(bill: Bill, user: Any, *, date: Any = None, reason: str = "") -> Bill:
     is refused naming the lock, ``lock.violation``); the status becomes Void, the number is kept,
     the PO's billed quantities come back, the supplier invoice number is free again, and the void
     is audited with the reason. A bill with payments or a released holdback can't be voided
-    (remove those first); a draft is deleted, not voided."""
+    (remove those first), nor one whose lines carry registered fixed assets (I-01-T10); a draft
+    is deleted, not voided."""
     from numo9.audit import service as audit
     from numo9.ledger.services import reverse
 
@@ -413,6 +414,9 @@ def void(bill: Bill, user: Any, *, date: Any = None, reason: str = "") -> Bill:
                 bill=str(locked),
                 why=why,
             )
+        from numo9.assets.links import assert_bill_voidable
+
+        assert_bill_voidable(locked)  # I-01-T10: not while its lines carry registered assets
         assert locked.journal_entry is not None  # noqa: S101 — posted statuses have one (DB check)
         reversal = reverse(
             locked.journal_entry,

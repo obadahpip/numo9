@@ -63,7 +63,11 @@ organisation's own; it survives renaming.
 - ``status`` — Draft → Registered → Disposed (``AssetStatus``); only a draft may be incomplete;
 - ``source_bill_line`` — the bill line the asset came from (E-02), if any; ``SET_NULL`` so a
   draft bill's lines can be rewritten — the "deleted bill while the asset is registered" rule is
-  enforced by the register action (I-01-T10/T11), not by the foreign key.
+  enforced by the register action (I-01-T10/T11), not by the foreign key;
+- ``source_entry`` + ``source_line_id`` — the journal line the cost was posted by when it came
+  from a journal rather than a bill (I-01-T10; journal lines have a composite key, so the entry
+  and the line's id); an asset has one source at most; ``registered_at`` / ``registered_by`` —
+  when and by whom it was registered.
 
 The registration rules (cost > 0, in-service not before purchase, method fields consistent…)
 live in ``numo9.assets.validation`` (I-01-T07); ``clean()`` runs them.
@@ -76,6 +80,7 @@ import re
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models.functions import Lower
@@ -635,6 +640,27 @@ class FixedAsset(AuditedModel, OrgOwnedModel):
         decimal_places=MONEY_PLACES,
         default=Decimal("0.00"),
     )
+    # I-01-T10: the journal line the asset's cost was posted by when it didn't come from a bill
+    # (a manual journal, C-02/C-03). Journal lines have a composite key (partitioned table,
+    # ADR-0003), so the link is the entry plus the line's id, as for reconciled lines.
+    source_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="fixed_assets",
+        verbose_name=_("source journal"),
+    )
+    source_line_id = models.BigIntegerField(_("source journal line ID"), null=True, blank=True)
+    registered_at = models.DateTimeField(_("registered at"), null=True, blank=True)
+    registered_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("registered by"),
+    )
 
     class Meta:
         ordering = ("number",)
@@ -688,6 +714,16 @@ class FixedAsset(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(status=AssetStatus.DRAFT) | models.Q(cost__gt=0),
                 name="assets_fixedasset_registered_cost_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source_entry__isnull=True, source_line_id__isnull=True)
+                | models.Q(source_entry__isnull=False, source_line_id__isnull=False),
+                name="assets_fixedasset_source_line_pair",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source_bill_line__isnull=True)
+                | models.Q(source_entry__isnull=True),
+                name="assets_fixedasset_one_source",
             ),
         ]
         indexes: ClassVar[list[models.Index]] = [
