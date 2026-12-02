@@ -1088,3 +1088,128 @@ class TaxLine(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.date:%Y-%m-%d} {self.code} {self.component} {self.tax}"
+
+
+# ---- return forms (G-04-T01) -------------------------------------------------------------------
+
+
+class ReturnLineKind(models.TextChoices):
+    AMOUNT = "amount", _("From the books")
+    ENTRY = "entry", _("Entered on the return")
+    TOTAL = "total", _("Calculated")
+
+
+class ReturnFormQuerySet(models.QuerySet["ReturnForm"]):
+    def on(self, day: Any) -> ReturnFormQuerySet:
+        """The editions in force on ``day``."""
+        return self.filter(effective_from__lte=day).filter(
+            models.Q(effective_to__isnull=True) | models.Q(effective_to__gte=day)
+        )
+
+
+class ReturnForm(models.Model):
+    """One edition of a sales-tax return form (platform data, G-04-T01): the CRA GST34 for a
+    GST/HST (RT) registration, Revenu Québec's FPZ-500 (QST part) for a QST registration.
+
+    Editions of a form are effective-dated and never overlap (``tax_returnform_no_overlap``);
+    the edition in force on a period's last day is the one its return uses
+    (``numo9.tax.return_forms.form_for``). Its lines (``ReturnLine``) are data: a new edition of
+    the form is a new row from ``data/return_forms_ca.json``, not a code change. ``confirmed``
+    marks an edition the client's accountant has signed off; until then re-seeding may replace
+    its lines.
+    """
+
+    code = models.CharField(_("form"), max_length=20)
+    registration_type = models.CharField(_("registration type"), max_length=16)
+    authority = models.CharField(_("authority"), max_length=10)
+    edition = models.CharField(_("edition"), max_length=40)
+    title_en = models.CharField(_("title (English)"), max_length=300)
+    title_fr = models.CharField(_("title (French)"), max_length=300)
+    effective_from = models.DateField(_("effective from"))
+    effective_to = models.DateField(_("effective to"), null=True, blank=True)
+    confirmed = models.BooleanField(_("edition confirmed"), default=False)
+
+    objects: ClassVar[Any] = ReturnFormQuerySet.as_manager()
+
+    class Meta:
+        ordering = ("code", "effective_from")
+        verbose_name = _("return form edition")
+        verbose_name_plural = _("return form editions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("code", "effective_from"), name="tax_returnform_unique_start"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_to__gte=models.F("effective_from")),
+                name="tax_returnform_dates_ordered",
+            ),
+            ExclusionConstraint(
+                name="tax_returnform_no_overlap",
+                index_type="GIST",
+                expressions=[
+                    ("code", RangeOperators.EQUAL),
+                    (
+                        DateRange("effective_from", "effective_to", models.Value("[]")),
+                        RangeOperators.OVERLAPS,
+                    ),
+                ],
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.code} ({self.edition}) from {self.effective_from:%Y-%m-%d}"
+
+    @property
+    def title(self) -> str:
+        """The title in the active language (French for ``fr*``)."""
+        language = translation.get_language() or ""
+        return self.title_fr if language.startswith("fr") else self.title_en
+
+
+class ReturnLine(models.Model):
+    """One line of a return form edition (G-04-T01): its number, CRA / Revenu Québec labels,
+    and how its figure is obtained — ``amount`` (the calculator named by ``source`` reads the
+    books; ``accepts_entry`` adds an amount typed on the return), ``entry`` (typed on the
+    return) or ``total`` (``formula`` over other lines: ``{205} - {208}``, ``max(0, {213})``)."""
+
+    form = models.ForeignKey(
+        ReturnForm, on_delete=models.CASCADE, related_name="lines", verbose_name=_("form")
+    )
+    line = models.CharField(_("line"), max_length=8)
+    position = models.PositiveSmallIntegerField(_("position"))
+    kind = models.CharField(_("kind"), max_length=8, choices=ReturnLineKind.choices)
+    source = models.CharField(_("calculator"), max_length=60, blank=True)
+    formula = models.CharField(_("formula"), max_length=200, blank=True)
+    accepts_entry = models.BooleanField(_("accepts an amount entered on the return"), default=False)
+    drill = models.BooleanField(_("lists its documents"), default=False)
+    label_en = models.CharField(_("label (English)"), max_length=200)
+    label_fr = models.CharField(_("label (French)"), max_length=200)
+
+    class Meta:
+        ordering = ("form", "position")
+        verbose_name = _("return line")
+        verbose_name_plural = _("return lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=("form", "line"), name="tax_returnline_unique_line"),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=ReturnLineKind.values),
+                name="tax_returnline_kind_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(kind=ReturnLineKind.AMOUNT) | ~models.Q(source=""),
+                name="tax_returnline_amount_has_source",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(kind=ReturnLineKind.TOTAL) | ~models.Q(formula=""),
+                name="tax_returnline_total_has_formula",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.line} {self.label_en}"
+
+    @property
+    def label(self) -> str:
+        language = translation.get_language() or ""
+        return self.label_fr if language.startswith("fr") else self.label_en

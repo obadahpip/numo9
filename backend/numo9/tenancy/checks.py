@@ -83,6 +83,10 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # CCA classes (I-01-T02): Schedule II of the Income Tax Regulations, effective-dated, the
         # same for everyone; an organisation's asset types and assets are OrgOwned.
         "assets.CCAClass",
+        # Return form editions (G-04-T01): the CRA GST34 and Revenu Québec FPZ-500 line
+        # definitions, effective-dated, the same for everyone; returns themselves are OrgOwned.
+        "tax.ReturnForm",
+        "tax.ReturnLine",
         # Organisation directory (V-01-T02): a derived, cross-organisation read model of directory
         # facts per practice × organisation (name, BN, province, package, status…), rebuilt from
         # the source records; read only through numo9.workspace.search, which limits it to the

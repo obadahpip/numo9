@@ -1,6 +1,7 @@
 from typing import Any
 
 from django.apps import AppConfig
+from django.db.models.signals import post_migrate
 
 
 class TaxConfig(AppConfig):
@@ -12,6 +13,9 @@ class TaxConfig(AppConfig):
     verbose_name = "Sales tax"
 
     def ready(self) -> None:
+        # The return-form editions exist after every migrate and flush (G-04-T01).
+        post_migrate.connect(_seed_after_migrate, sender=self)
+
         from numo9.ledger.template import CHART_LOADED
 
         from .seed import on_chart_loaded
@@ -54,6 +58,19 @@ class TaxConfig(AppConfig):
         from .recode import register_recode_exclusions
 
         register_recode_exclusions()  # find & recode exclusions (C-07-T03)
+
+
+def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
+    from django.apps import apps as global_apps
+
+    from .return_forms import seed_return_forms
+
+    registry = kwargs.get("apps") or global_apps
+    try:
+        registry.get_model("tax", "ReturnLine")
+    except LookupError:  # migrated back before the return forms
+        return
+    seed_return_forms(registry)
 
 
 def _sweep_code(organisation: Any) -> Any:

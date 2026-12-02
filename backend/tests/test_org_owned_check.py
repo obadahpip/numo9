@@ -70,6 +70,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "platform.FeatureFlag",
                 # CCA classes (I-01-T02): reviewed — CRA Schedule II rates, the same for everyone.
                 "assets.CCAClass",
+                # Return form editions (G-04-T01): reviewed — GST34 / FPZ-500 line definitions.
+                "tax.ReturnForm",
+                "tax.ReturnLine",
                 "waffle.Switch",
                 "waffle.Sample",
                 # Packages (U-02-T02, T03, T06): reviewed — packages, prices, promo codes.
