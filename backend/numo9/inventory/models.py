@@ -879,6 +879,15 @@ class StockDocumentLine(OrgOwnedModel):
         _("base quantity"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES, null=True, blank=True
     )
     description = models.CharField(_("description"), max_length=300, blank=True)
+    #: H-06-T05: the batches / serial numbers of a batch- or serial-tracked item —
+    #: ``{"batches": [{"number", "qty", "mfg_date", "expiry_date"}], "serials": [...]}``
+    #: (``numo9.inventory.tracking.Tracking``); empty for other items.
+    tracking = models.JSONField(
+        _("batches and serial numbers"),
+        default=dict,
+        blank=True,
+        db_default=models.Value({}, models.JSONField()),
+    )
 
     class Meta:
         abstract = True
@@ -1677,3 +1686,105 @@ class SerialNumber(OrgOwnedModel):
 
     def __str__(self) -> str:
         return self.number
+
+
+class StockMovementBatch(OrgOwnedModel):
+    """Which batches a movement moved (H-06-T05): the batch and its signed quantity (same sign
+    as the movement's; the links of a movement add up to its quantity). Written with the movement
+    by ``numo9.inventory.tracking``; append-only like the movement (database trigger)."""
+
+    movement = models.ForeignKey(
+        StockMovement,
+        on_delete=models.PROTECT,
+        related_name="batch_links",
+        verbose_name=_("movement"),
+    )
+    batch = models.ForeignKey(
+        Batch, on_delete=models.PROTECT, related_name="movement_links", verbose_name=_("batch")
+    )
+    qty = models.DecimalField(_("quantity"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES)
+
+    class Meta:
+        ordering = ("movement_id", "id")
+        verbose_name = _("movement batch")
+        verbose_name_plural = _("movement batches")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("movement", "batch"), name="inventory_movementbatch_unique"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(qty=0), name="inventory_movementbatch_qty_not_zero"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # Traceability: every movement of a batch (H-06-T08).
+            models.Index(fields=("organisation", "batch"), name="inventory_movementbatch_idx"),
+        ]
+        triggers: ClassVar[list[Any]] = [
+            pgtrigger.Protect(name="append_only", operation=pgtrigger.Update | pgtrigger.Delete),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.movement_id}: {self.batch_id} × {self.qty}"
+
+
+class StockMovementSerial(OrgOwnedModel):
+    """Which serial numbers a movement moved (H-06-T05): one row per serial (quantity 1, the
+    direction is the movement's sign). Append-only (database trigger)."""
+
+    movement = models.ForeignKey(
+        StockMovement,
+        on_delete=models.PROTECT,
+        related_name="serial_links",
+        verbose_name=_("movement"),
+    )
+    serial = models.ForeignKey(
+        SerialNumber,
+        on_delete=models.PROTECT,
+        related_name="movement_links",
+        verbose_name=_("serial number"),
+    )
+
+    class Meta:
+        ordering = ("movement_id", "id")
+        verbose_name = _("movement serial number")
+        verbose_name_plural = _("movement serial numbers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("movement", "serial"), name="inventory_movementserial_unique"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # Traceability: every movement of a serial number (H-06-T08).
+            models.Index(fields=("organisation", "serial"), name="inventory_movementserial_idx"),
+        ]
+        triggers: ClassVar[list[Any]] = [
+            pgtrigger.Protect(name="append_only", operation=pgtrigger.Update | pgtrigger.Delete),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.movement_id}: {self.serial_id}"
+
+
+class LineTracking(OrgOwnedModel):
+    """The batches / serial numbers chosen for a document line whose movement another module
+    records (H-06-T05): a goods receipt's PO line, an invoice line, a credit-note line —
+    ``source_type`` and ``source_line_id`` as on the movement. ``MovementService`` takes it when
+    the line's movement is recorded without tracking of its own, and removes it (one use)."""
+
+    source_type = models.CharField(_("source document type"), max_length=60)
+    source_line_id = models.CharField(_("source line"), max_length=64)
+    tracking = models.JSONField(_("batches and serial numbers"), default=dict)
+
+    class Meta:
+        verbose_name = _("line tracking")
+        verbose_name_plural = _("line tracking")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "source_type", "source_line_id"),
+                name="inventory_linetracking_unique",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.source_type}:{self.source_line_id}"
