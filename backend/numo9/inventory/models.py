@@ -1522,6 +1522,10 @@ class Batch(OrgOwnedModel):
     number = models.CharField(_("batch number"), max_length=64)
     mfg_date = models.DateField(_("manufacture date"), null=True, blank=True)
     expiry_date = models.DateField(_("expiry date"), null=True, blank=True)
+    #: H-06-T09: the expiry alert last sent — ``expiring`` / ``expired`` and the expiry date it
+    #: was for (each alert once per expiry date; ``numo9.inventory.expiry``).
+    alerted_state = models.CharField(_("expiry alert sent"), max_length=10, blank=True)
+    alerted_for = models.DateField(_("expiry alert for"), null=True, blank=True)
 
     class Meta:
         ordering = ("item_id", "expiry_date", "number")
@@ -1799,7 +1803,8 @@ class ExpiredPolicy(models.TextChoices):
 
 class TrackingSettings(AuditedModel, OrgOwnedModel):
     """The organisation's batch settings (H-06-T07): issuing an expired batch warns (default) or
-    is blocked. One row per organisation, made on the first change (until then the defaults
+    is blocked; the expiry alert's days before expiry (H-06-T09, default 30, at most 365). One
+    row per organisation, made on the first change (until then the defaults
     apply: ``numo9.inventory.fefo.tracking_settings``); every change is audited."""
 
     expired_policy = models.CharField(
@@ -1808,6 +1813,13 @@ class TrackingSettings(AuditedModel, OrgOwnedModel):
         choices=ExpiredPolicy.choices,
         default=ExpiredPolicy.WARN,
         db_default=ExpiredPolicy.WARN,
+    )
+    #: H-06-T09: the daily expiry alert tells the bookkeepers this many days before a batch with
+    #: stock expires (and once it has expired).
+    expiry_alert_days = models.PositiveSmallIntegerField(
+        _("expiry alert (days before)"),
+        default=EXPIRY_SOON_DAYS,
+        db_default=EXPIRY_SOON_DAYS,
     )
 
     class Meta:
@@ -1822,6 +1834,10 @@ class TrackingSettings(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(expired_policy__in=ExpiredPolicy.values),
                 name="inventory_trackingsettings_policy_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(expiry_alert_days__lte=365),
+                name="inventory_trackingsettings_alert_days_max",
             ),
         ]
 
