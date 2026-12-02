@@ -2012,3 +2012,71 @@ Rules fixed here (binding for H-06-T02 … T13):
 | 4 | Forward | Every movement out: document, customer or destination, quantity |
 | 5 | Customers | Who received the batch and how much — the recall list |
 | 6 | Serial chain | In date order, including a return and the re-sale |
+## I-02 · Book depreciation runs (I-02-T01)
+
+Phase 2, deliverable I-02 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, I-02
+card, §3.1 "Preview before commit" and "Explain every number"). Low-fidelity frames for the
+depreciation run wizard (period → preview → post), the rollback dialog and the fixed-asset
+continuity report. Same conventions as above (yellow numbered markers, legend under each frame,
+Canadian sample data: Maple & Pine Supply Co., `ca_v1` accounts — 1621 / 1631 / 1641 accumulated
+amortization, 6500 Amortization of tangible assets). The run screens live under the register's
+area (`/assets/depreciation-runs`, `/assets/continuity`) and use `@numo9/ui` only (I-02-T12, T13).
+The design is original; Xero's "Run depreciation" screen was not copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the I-02 pull request.
+
+Rules fixed here (binding for I-02-T02 … T15):
+
+- **Preview before commit.** Choosing a period end previews every registered asset's charge
+  (catch-up months included) by asset type with per-asset expand; nothing posts until "Post".
+- **JE = preview = schedule.** The posted journal (type Depreciation, Accounting book) has one
+  debit to the amortization expense and one credit to the accumulated amortization account per
+  asset type, and its total equals the preview total and the per-asset schedules.
+- **One run per period.** A second post for the same period end — a double click, a second person,
+  the scheduled monthly run — answers "already run" with the existing journal; never two journals.
+- **Locks are named.** A period end on or before the GL lock is refused with "GL locked to
+  30 Jun 2026"; rollback of a run in a locked period is refused the same way.
+- **Rollback is explicit and reasoned.** Latest posted run only, reason required, by reversal
+  journal; book values return to what they were before the run; the reason is audited.
+- **Continuity ties to the GL.** Opening + additions − disposals = closing for cost and for
+  accumulated amortization, and the closing columns equal the GL balances at the To date.
+
+### I-02.1 Run wizard
+
+![Run wizard](wireframes/i02-121-depreciation-run-wizard.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Last run badge | Period end and journal of the latest posted run (also on the register header); none → "No run yet" |
+| 2 | Steps | Period → Preview → Post; Back keeps the chosen period |
+| 3 | Period end | Month-end picker defaulting to the last month end; explains what the run covers (the month, catch-up months) |
+| 4 | Refusals | GL lock ("GL locked to 30 Jun 2026") and "already run" (with the journal, date and person); nothing posts |
+| 5 | Preview grid | By asset type with ▸ expand per asset: months, opening accumulated, charge, closing accumulated, book value, accounts; virtualised for 5,000 assets |
+| 6 | Totals | Per type and overall; the total equals the sum of the per-asset schedules |
+| 7 | Post | One click, labelled with the amount; disabled while posting; one journal, type Depreciation, Accounting book |
+| 8 | Success toast | "Posted JNL-0419 — 9,809.61" with a link to the journal |
+
+### I-02.2 Rollback dialog
+
+![Rollback dialog](wireframes/i02-122-rollback-dialog.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Runs list | Period end, status chip (Posted / Rolled back, text not colour only), journal and its reversal, charge, who and when; "Roll back…" only on the latest posted run |
+| 2 | Reason | Required (10 characters at least); kept in the audit log |
+| 3 | Locked period | "GL locked to …" when the run's period end is on or before a lock; the action is refused |
+| 4 | Actions | Cancel / Roll back run; the run becomes Rolled back and the period can be run again |
+
+### I-02.3 Continuity report
+
+![Continuity report](wireframes/i02-123-continuity-report.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Filters | From and To dates (defaults: fiscal year start → last month end); by asset type or by asset |
+| 2 | Export | PDF and XLSX through the report engine (K-01) — same rows and totals as the screen |
+| 3 | Roll-forward | Cost (opening, additions, disposals, closing) and accumulated amortization (opening, charge, disposals, closing), NBV; totals row |
+| 4 | Ties to the GL | Closing cost and accumulated equal the GL balances of the types' accounts at the To date (✓, or the difference in red with the reconciliation drill-down) |
+| 5 | Drill-down | Asset type → its assets; amounts → the journals behind them |

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Depreciation run rollback dialog">
+<title>Numo9 wireframe — Depreciation run rollback dialog</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="924" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="924" y="52" width="80" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1028" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1150" y="14" width="240" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1162" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Accounting › Fixed assets › Depreciation runs</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Depreciation runs</text>
+<rect x="24" y="144" width="1392" height="210" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="170" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Period end</text>
+<text x="240" y="170" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Status</text>
+<text x="420" y="170" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Journal</text>
+<text x="640" y="170" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Charge</text>
+<text x="700" y="170" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Posted</text>
+<text x="1000" y="170" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start"></text>
+<line x1="24" y1="180" x2="1416" y2="180" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="208" font-size="13" fill="#111111" font-weight="400" text-anchor="start">30 Nov 2026</text>
+<rect x="240" y="192" width="100" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="250" y="208" font-size="12" fill="#067647" font-weight="600" text-anchor="start">Posted</text>
+<text x="420" y="208" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">JNL-0419</text>
+<text x="640" y="208" font-size="13" fill="#111111" font-weight="400" text-anchor="end">9,809.61</text>
+<text x="700" y="208" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">1 Dec 2026 · A. Nguyen</text>
+<text x="1400" y="208" font-size="13" fill="#B42318" font-weight="600" text-anchor="end">Roll back…</text>
+<line x1="24" y1="222" x2="1416" y2="222" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="252" font-size="13" fill="#111111" font-weight="400" text-anchor="start">31 Oct 2026</text>
+<rect x="240" y="236" width="100" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="250" y="252" font-size="12" fill="#067647" font-weight="600" text-anchor="start">Posted</text>
+<text x="420" y="252" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">JNL-0412</text>
+<text x="640" y="252" font-size="13" fill="#111111" font-weight="400" text-anchor="end">9,688.20</text>
+<text x="700" y="252" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">1 Nov 2026 · A. Nguyen</text>
+<line x1="24" y1="266" x2="1416" y2="266" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="296" font-size="13" fill="#111111" font-weight="400" text-anchor="start">30 Sep 2026</text>
+<rect x="240" y="280" width="110" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="250" y="296" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Rolled back</text>
+<text x="420" y="296" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">JNL-0398 ↺ JNL-0401</text>
+<text x="640" y="296" font-size="13" fill="#111111" font-weight="400" text-anchor="end">9,688.20</text>
+<text x="700" y="296" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">1 Oct 2026 · scheduled</text>
+<line x1="24" y1="310" x2="1416" y2="310" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="1416" cy="194" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="198" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="40" y="336" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Only the latest posted run shows "Roll back…" — earlier runs are rolled back newest first.</text>
+<rect x="300" y="380" width="840" height="340" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="324" y="414" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Roll back the 30 Nov 2026 run?</text>
+<text x="324" y="444" font-size="13" fill="#111111" font-weight="400" text-anchor="start">JNL-0419 (9,809.61) is reversed by a new journal dated 30 Nov 2026. Book values go back to 31 Oct 2026.</text>
+<text x="324" y="470" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Reason (required)</text>
+<rect x="324" y="480" width="792" height="72" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="336" y="504" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Wrong useful life on FA-0107; re-run after correcting it.</text>
+<circle cx="296" cy="516" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="296" y="520" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="324" y="574" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">The reason is kept in the audit log with your name.</text>
+<rect x="324" y="590" width="792" height="50" rx="8" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="340" y="620" font-size="13" fill="#B42318" font-weight="600" text-anchor="start">✕  GL locked to 30 Nov 2026 — this run's period is closed and can't be rolled back.</text>
+<circle cx="1128" cy="615" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1128" y="619" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="820" y="660" width="120" height="36" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="880.0" y="683" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="956" y="660" width="160" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1036.0" y="683" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Roll back run</text>
+<circle cx="1128" cy="678" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1128" y="682" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="740" width="1392" height="118" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="770" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Rollback rules</text>
+<text x="48" y="798" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Latest posted run only, and only while its period end is after every lock date; a reason of at least 10 characters is required.</text>
+<text x="48" y="824" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• The run's journal is reversed through the ledger (never edited or deleted); the run becomes Rolled back and the period can be run again.</text>
+<text x="48" y="850" font-size="13" fill="#111111" font-weight="400" text-anchor="start">• Net book values return to their values before the run; the audit row records who, when, the reversal journal and the reason.</text>
+</svg>
