@@ -39,6 +39,13 @@ at all, in **one transaction** holding a PostgreSQL **advisory lock** per organi
 conflict) instead of posting twice; the database's one-posted-run-per-period constraint backs it
 up. The scheduler asks for the existing run instead (``if_posted="return"``, I-02-T09). An event
 ``assets.depreciation_run.posted`` records the period, journal and total.
+
+**Lock dates** (I-02-T07) — a run posts into the general ledger, so a period end **on or before
+the GL lock date** that applies to the person (A-05: everyone / everyone except advisers; a
+scheduled run is stopped like everyone) is refused before anything is worked out, and the message
+names the lock: "GL locked to 30 Jun 2026: …" (``assets.depreciation.locked``, a conflict). The
+preview refuses it too, so the wizard says so at step 1. A closed period (C-06) or a lock set
+between the check and the posting is caught from the posting service and answered the same way.
 """
 
 from __future__ import annotations
@@ -120,7 +127,46 @@ def journal_label(entry: Any) -> str:
     return format_journal_number(entry.organisation, entry.number) or str(entry.public_id)
 
 
-def check_period(organisation: Any, period_end: dt.date, today: dt.date | None = None) -> None:
+#: Short names of the lock modules in the run's messages ("GL locked to 30 Jun 2026").
+LOCK_NAMES = {"gl": "GL"}
+
+
+def lock_refusal(organisation: Any, day: dt.date, user: Any = None) -> DepreciationRefused | None:
+    """The refusal naming the lock date that stops a run (or rollback) dated ``day``, if any
+    (module docstring, I-02-T07)."""
+    from numo9.orgsettings.locks import check_lock
+    from numo9.orgsettings.models import LockModule
+
+    violation = check_lock(organisation, LockModule.GL, day, person_of(user))
+    if violation is None:
+        return None
+    return refuse(
+        _(
+            "%(module)s locked to %(lock)s: depreciation dated %(date)s can't be posted or rolled "
+            "back. Choose a later period end, or ask someone who manages lock dates."
+        ),
+        "assets.depreciation.locked",
+        module=LOCK_NAMES.get(violation.module, str(LockModule(violation.module).label)),
+        lock=human_date(violation.date),
+        date=human_date(day),
+    )
+
+
+def posting_refusal(error: Any, day: dt.date) -> DepreciationRefused:
+    """A lock or closed-period refusal of the posting service, as the run's refusal."""
+    detail = getattr(error, "detail", None)
+    reason = str(detail.get("detail", "")) if isinstance(detail, dict) else str(error)
+    return refuse(
+        _("Depreciation dated %(date)s can't be posted: %(reason)s"),
+        "assets.depreciation.locked",
+        date=human_date(day),
+        reason=reason,
+    )
+
+
+def check_period(
+    organisation: Any, period_end: dt.date, today: dt.date | None = None, user: Any = None
+) -> None:
     """Refuse a period end the organisation can't run (module docstring)."""
     if period_end != month_end(period_end):
         raise refuse(
@@ -141,6 +187,9 @@ def check_period(organisation: Any, period_end: dt.date, today: dt.date | None =
             date=human_date(period_end),
             latest=human_date(month_end(today)),
         )
+    locked = lock_refusal(organisation, period_end, user)
+    if locked is not None:
+        raise locked
     last = latest_posted(organisation)
     if last is None:
         return
@@ -393,11 +442,16 @@ def by_type(lines: Iterable[PreviewLine], types: dict[int, Any]) -> tuple[TypeTo
 
 
 def preview(
-    organisation: Any, period_end: dt.date, *, today: dt.date | None = None, check: bool = True
+    organisation: Any,
+    period_end: dt.date,
+    *,
+    today: dt.date | None = None,
+    check: bool = True,
+    user: Any = None,
 ) -> RunPreview:
     """Every registered asset's charge to ``period_end`` (module docstring); nothing is written."""
     if check:
-        check_period(organisation, period_end, today)
+        check_period(organisation, period_end, today, user)
     assets = registered_assets(organisation)
     start_at = positions(organisation, assets)
     years = FiscalYears(organisation)
@@ -518,8 +572,10 @@ def post_run(
     from django.utils import timezone
 
     from numo9.audit import service as audit
+    from numo9.ledger.periods import PeriodClosed
     from numo9.ledger.renumber import acting_as
     from numo9.ledger.services import post_journal
+    from numo9.orgsettings.locks import LockedPeriod
 
     person = person_of(user)
     with org_context(organisation), transaction.atomic(), acting_as(person):
@@ -532,7 +588,7 @@ def post_run(
             )
             if existing is not None:
                 return PostResult(existing, False)
-        check_period(organisation, period_end, today)
+        check_period(organisation, period_end, today, person)
         result = preview(organisation, period_end, check=False)
         if result.total <= 0:
             raise refuse(
@@ -571,12 +627,15 @@ def post_run(
             ],
             batch_size=1000,
         )
-        entry = post_journal(
-            journal_spec(run, result),
-            organisation=organisation,
-            user=person,
-            caller=CALLER,
-        )
+        try:
+            entry = post_journal(
+                journal_spec(run, result),
+                organisation=organisation,
+                user=person,
+                caller=CALLER,
+            )
+        except (LockedPeriod, PeriodClosed) as error:
+            raise posting_refusal(error, period_end) from error
         run.status = RunStatus.POSTED
         run.journal = entry
         run.total = result.total

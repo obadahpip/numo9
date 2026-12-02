@@ -76,3 +76,14 @@ def recorded_run(org: Organisation, period_end: dt.date, preview: Any) -> Any:
             for line in preview.lines
         )
     return run
+
+
+def lock(org: Organisation, day: dt.date, module: str = "gl", level: str = "everyone") -> Any:
+    """A lock date of ``module`` at ``level`` (A-05)."""
+    from numo9.orgsettings.models import LockDate
+    from numo9.tenancy.context import org_context
+
+    with org_context(org):
+        row = LockDate(organisation=org, module=module, level=level, date=day)
+        row.save()
+        return row
