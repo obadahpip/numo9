@@ -70,6 +70,11 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "platform.FeatureFlag",
                 # CCA classes (I-01-T02): reviewed — CRA Schedule II rates, the same for everyone.
                 "assets.CCAClass",
+                # Depreciation templates (I-04-T02): reviewed — a method set of an organisation
+                # or a practice (categories, rates, CCA class numbers), no business records.
+                "assets.DepreciationTemplate",
+                "assets.TemplateVersion",
+                "assets.TemplateRow",
                 # Return form editions (G-04-T01): reviewed — GST34 / FPZ-500 line definitions.
                 "tax.ReturnForm",
                 "tax.ReturnLine",
