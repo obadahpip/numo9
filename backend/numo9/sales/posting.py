@@ -184,6 +184,9 @@ def approve(invoice: Invoice, user: Any) -> Invoice:
         from numo9.inventory.sales_hooks import invoice_posted
 
         invoice_posted(locked, revision, person)  # H-04: issue tracked stock, post its COGS
+        from numo9.inventory.sales_hooks import sales_facts
+
+        sales_facts(locked)  # H-09: the invoice's rows of the analytics facts
         locked.credit_warning = credit.message  # type: ignore[attr-defined]
         return locked
 
@@ -260,6 +263,9 @@ def void(invoice: Invoice, user: Any, *, date: Any = None, reason: str = "") -> 
         locked.voided_at = timezone.now()
         locked.version += 1
         locked.save()
+        from numo9.inventory.sales_hooks import sales_facts
+
+        sales_facts(locked)  # H-09: the void rows of the analytics facts
         audit.record(
             "sales.invoice.voided",
             obj=locked,

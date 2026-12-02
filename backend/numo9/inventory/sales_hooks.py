@@ -14,6 +14,9 @@ were.
   and the current revision's lines are issued — 10 → 8 leaves a net issue of 8 and COGS for 8.
 - ``invoice_voided(invoice, user, date)`` — a void gives the stock back (reverses the current
   revision's movements on the void date).
+- ``sales_facts(document)`` (H-09-T04) — once an invoice is approved, revised or voided, or a credit
+  note approved, and saved: its rows of the analytics fact snapshot are replaced
+  (``numo9.inventory.analytics_facts``), in the same transaction.
 - ``credit_note_posted(note, user)`` (H-04-T10) — each credit-note line marked **return to
   stock** (``CreditNoteReturn``, with the location it goes back to) is a negative issue: stock
   in, **Dr Inventory / Cr COGS** at the cost the credited invoice issued it at (else the costing
@@ -242,3 +245,18 @@ def credit_note_posted(note: Any, user: Any = ACTING) -> None:
         module=LockModule.AR,
         user=user,
     )
+
+
+# ---- analytics facts (H-09-T04) ----------------------------------------------------------------
+
+
+def sales_facts(document: Any) -> None:
+    """The incremental update of the sales fact snapshot for a saved invoice or credit note."""
+    from numo9.sales.models import CreditNote
+
+    from .analytics_facts import refresh_credit_note, refresh_invoice
+
+    if isinstance(document, CreditNote):
+        refresh_credit_note(document)
+    else:
+        refresh_invoice(document)

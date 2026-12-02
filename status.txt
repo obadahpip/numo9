@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1385   Remaining: 1402   Progress: 49.70%
+TOTAL ATOMIC TASKS: 2787   Completed: 1386   Remaining: 1401   Progress: 49.73%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1774,7 +1774,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-09-T01 — Wireframes + chart spec (dataviz palette, data-table alternative, mobile layout)
 ✅ H-09-T02 — Metric definitions doc (net revenue, COGS, margin, quantity) signed off by accountant
 ✅ H-09-T03 — SalesItemFact table (org, date, item, location, customer, category, qty_base, revenue_base, cogs_base, document refs) partitioned by org
-❌ H-09-T04 — Fact builder: from current invoice revisions + credit notes + COGS movements; incremental by changed documents (event on post/revise)
+✅ H-09-T04 — Fact builder: from current invoice revisions + credit notes + COGS movements; incremental by changed documents (event on post/revise)
 ❌ H-09-T05 — Nightly full rebuild job + on-demand refresh endpoint with freshness timestamp
 ❌ H-09-T06 — Ranking query service (by qty/revenue/margin, filters, previous-period compare, rank delta) using SQL window functions
 ❌ H-09-T07 — ABC classification service with configurable thresholds

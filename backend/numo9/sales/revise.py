@@ -230,6 +230,9 @@ def revise(invoice: Invoice, draft: Any, user: Any = None, *, late_adjustment: b
         from numo9.inventory.sales_hooks import invoice_revised
 
         invoice_revised(locked, previous, revision, person)  # H-04: reverse old stock, issue new
+        from numo9.inventory.sales_hooks import sales_facts
+
+        sales_facts(locked)  # H-09: facts follow the current revision
         record_revision_event(
             revision,
             before=before,
