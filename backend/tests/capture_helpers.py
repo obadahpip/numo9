@@ -64,3 +64,17 @@ def result_of(*texts: str, quality: float = 1.0, source: str = "text_layer") -> 
     return ExtractionResult(
         provider="fixture", source=source, quality=quality, pages=[Page(1, 612, 792)], words=words
     )
+
+
+def read_item(org: Organisation, *texts: str, name: str = "receipt.pdf") -> Any:
+    """A capture item read by the fixture provider from a document printing ``texts``."""
+    from numo9.capture import pipeline, providers
+    from numo9.capture.providers.fixture import FixtureProvider
+
+    provider = providers.get("fixture")
+    assert isinstance(provider, FixtureProvider)
+    data = ("\n".join(texts) + name).encode()
+    provider.prepare(data, result_of(*texts))
+    item = document(org, name, data, store=True)
+    with org_context(org):
+        return pipeline.run(pipeline.job_for(item))
