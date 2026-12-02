@@ -42,3 +42,65 @@ def claim_set(org: Organisation, tax_year: int = 2026, **values: Any) -> Any:
         )
         row.save()
         return row
+
+
+def journal(
+    org: Organisation,
+    lines: list[tuple[str, str, str]],
+    *,
+    book: str = "both",
+    date: Any = None,
+    **fields: Any,
+) -> Any:
+    """A posted journal of template accounts ``(code, debit, credit)`` in ``book``."""
+    import datetime as dt
+
+    from numo9.ledger.services import post_journal
+    from numo9.ledger.validation import JournalSpec, LineSpec
+
+    from .asset_helpers import account
+
+    with org_context(org):
+        spec = JournalSpec(
+            date=date or dt.date(2026, 6, 30),
+            lines=tuple(
+                LineSpec(account(org, code), debit=Decimal(dr), credit=Decimal(cr), book=book)
+                for code, dr, cr in lines
+            ),
+            narration=fields.pop("narration", "Trading"),
+            **fields,
+        )
+        return post_journal(spec, organisation=org, caller=fields.pop("caller", None))
+
+
+def ni_500(org: Organisation) -> None:
+    """Net income 500.00 in both books for 2026: sales 1,500.00, office supplies 1,000.00."""
+    journal(org, [("1010", "1500.00", "0"), ("4000", "0", "1500.00")])
+    journal(org, [("6080", "1000.00", "0"), ("1010", "0", "1000.00")])
+
+
+def full_claim_pools(org: Organisation, tax_year: int = 2026) -> list[Any]:
+    """The deliverable's fixture: Class 8 (10,000.00 added, half-year, max 1,000.00) and Class 10
+    (opening 2,666.67, max 800.00) — maximum CCA 1,800.00, both claimed in full."""
+    return [
+        pool(
+            org,
+            tax_year,
+            "8",
+            additions="10000.00",
+            adjustments="-5000.00",
+            max_cca="1000.00",
+            claim="1000.00",
+            closing_ucc="9000.00",
+        ),
+        pool(
+            org,
+            tax_year,
+            "10",
+            opening_ucc="2666.67",
+            opening_source="entered",
+            max_cca="800.00",
+            claim="800.00",
+            closing_ucc="1866.67",
+        ),
+    ]

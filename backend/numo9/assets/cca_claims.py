@@ -10,6 +10,26 @@ whose previous closing UCC is 0.00 gets no new pool (nothing to carry), but an e
 updated. A posted claim set's year is not changed (reopen it first): its pools are what was
 posted. Returns the year's pools in class order.
 
+**Impact** (I-03-T12) — ``impact(organisation, tax_year, claims=None)`` answers the screen's
+"effect on net income for tax" panel from the **tax book** (K-07: lines with book ``both`` or
+``tax``) over the tax year (``TaxYear``, the claim set's dates when it exists):
+
+- ``ni_before_cca`` — revenue − expenses of the tax year in the tax book, **without** the claim
+  set's own journals (source ``assets.cca_claim``: the posted claim and its reversals), plus the
+  book amortization that is in the tax book (amortization-subtype accounts — the posting takes it
+  out, I-03-T14; I-02 runs post to the accounting book only, so it is usually 0.00);
+- ``claim`` — the total of the pools' claims, or of ``claims`` (``{class_no: amount}``: what the
+  person is typing, nothing saved) for the classes it names;
+- ``ni_after_cca`` = before − claim; ``loss_before`` / ``loss_after`` — the non-capital loss of
+  the year before and after the claim (``max(0, −NI)``); ``loss_created`` (the year had no loss
+  and the claim makes one) or ``loss_increased`` (the year had a loss: the claim adds to it);
+  ``carry_forward`` — the loss carried forward = ``loss_after`` (the I-03-T15 entry);
+- ``max_cca``, ``unclaimed`` (max − claim) and ``ucc_carried_forward`` (the pools' stored closing
+  UCC) for the panel.
+
+NI 500.00 with a full claim of 1,800.00 → NI after (1,300.00), loss created 1,300.00, carried
+forward 1,300.00.
+
 The pools' other figures are **stored** (``numo9.assets.cca_models``): this module reads them; the
 additions / dispositions aggregation (I-03-T05) and the half-year, AII, max CCA, recapture /
 terminal loss and UCC carry-forward calculations (I-03-T07 … T10, T16) write them later.
@@ -17,6 +37,9 @@ terminal loss and UCC carry-forward calculations (I-03-T07 … T10, T16) write t
 
 from __future__ import annotations
 
+import datetime as dt
+from collections.abc import Mapping
+from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
 
@@ -101,4 +124,146 @@ def enter_opening(organisation: Any, tax_year: int, class_no: str, amount: Decim
         return pool
 
 
-__all__ = ["claim_set_of", "enter_opening", "roll_forward", "year_pools"]
+# ---- impact (I-03-T12) ---------------------------------------------------------------------------
+
+#: The ledger source of the claim's journals (the posting and, copied, its reversals).
+SOURCE_TYPE = "assets.cca_claim"
+
+
+def money(value: Decimal) -> Decimal:
+    return Decimal(value).quantize(Decimal("0.01"))
+
+
+def year_dates(organisation: Any, tax_year: int) -> tuple[dt.date, dt.date]:
+    """The tax year's first and last day: the claim set's when it exists (a short first year),
+    else from the organisation's year end."""
+    claims = claim_set_of(organisation, tax_year)
+    if claims is not None:
+        return claims.year_start, claims.year_end
+    from .tax_year import TaxYear
+
+    year = TaxYear.of(organisation, tax_year)
+    return year.start, year.end
+
+
+def tax_book_figures(organisation: Any, start: dt.date, end: dt.date) -> tuple[Decimal, Decimal]:
+    """(net income, book amortization) of ``start`` … ``end`` in the tax book, without the CCA
+    claim's own journals."""
+    from django.db.models import Case, F, Sum, Value, When
+    from django.db.models.functions import Coalesce
+
+    from numo9.ledger.balances import posted_lines
+    from numo9.ledger.models import AccountSubtype, AccountType, Book
+
+    rows = (
+        posted_lines(Book.TAX, date_from=start, date_to=end, organisation=organisation)
+        .filter(account__type__in=(AccountType.REVENUE, AccountType.EXPENSE))
+        .exclude(entry__source_type=SOURCE_TYPE)
+    )
+    found = rows.aggregate(
+        income=Coalesce(Sum(F("credit") - F("debit")), Value(ZERO)),
+        amortization=Coalesce(
+            Sum(
+                Case(
+                    When(
+                        account__subtype=AccountSubtype.AMORTISATION,
+                        then=F("debit") - F("credit"),
+                    ),
+                    default=Value(ZERO),
+                )
+            ),
+            Value(ZERO),
+        ),
+    )
+    return money(found["income"]), money(found["amortization"])
+
+
+@dataclass(frozen=True)
+class Impact:
+    """The effect of the claim on net income for tax (module docstring)."""
+
+    tax_year: int
+    year_start: dt.date
+    year_end: dt.date
+    net_income: Decimal
+    book_amortization: Decimal
+    ni_before_cca: Decimal
+    max_cca: Decimal
+    claim: Decimal
+    ni_after_cca: Decimal
+    loss_before: Decimal
+    loss_after: Decimal
+    loss_created: Decimal
+    loss_increased: Decimal
+    carry_forward: Decimal
+    unclaimed: Decimal
+    ucc_carried_forward: Decimal
+    claims: tuple[tuple[str, Decimal], ...]
+
+    @property
+    def loss_effect(self) -> str:
+        """``creates`` / ``increases`` / ``none`` — the consequence sentence's verb."""
+        if self.loss_created > 0:
+            return "creates"
+        if self.loss_increased > 0:
+            return "increases"
+        return "none"
+
+
+def loss_of(net_income: Decimal) -> Decimal:
+    return max(ZERO, -net_income)
+
+
+def impact_of(
+    ni_before_cca: Decimal, pools: list[CCAPool], claims: Mapping[str, Decimal] | None = None
+) -> dict[str, Any]:
+    """The pure part of ``impact``: the figures from NI before CCA and the pools' claims."""
+    chosen = tuple(
+        (pool.class_no, money(Decimal((claims or {}).get(pool.class_no, pool.claim))))
+        for pool in pools
+    )
+    claim = sum((amount for _class, amount in chosen), ZERO)
+    max_cca = sum((Decimal(pool.max_cca) for pool in pools), ZERO)
+    ni_after = ni_before_cca - claim
+    before, after = loss_of(ni_before_cca), loss_of(ni_after)
+    return {
+        "ni_before_cca": money(ni_before_cca),
+        "max_cca": money(max_cca),
+        "claim": money(claim),
+        "ni_after_cca": money(ni_after),
+        "loss_before": money(before),
+        "loss_after": money(after),
+        "loss_created": money(after) if before == ZERO else ZERO,
+        "loss_increased": money(after - before) if before > ZERO else ZERO,
+        "carry_forward": money(after),
+        "unclaimed": money(max_cca - claim),
+        "ucc_carried_forward": money(sum((Decimal(p.closing_ucc) for p in pools), ZERO)),
+        "claims": chosen,
+    }
+
+
+def impact(organisation: Any, tax_year: int, claims: Mapping[str, Decimal] | None = None) -> Impact:
+    """The claim's effect on net income for tax (module docstring)."""
+    start, end = year_dates(organisation, tax_year)
+    net_income, amortization = tax_book_figures(organisation, start, end)
+    figures = impact_of(net_income + amortization, year_pools(organisation, tax_year), claims)
+    return Impact(
+        tax_year=tax_year,
+        year_start=start,
+        year_end=end,
+        net_income=net_income,
+        book_amortization=amortization,
+        **figures,
+    )
+
+
+__all__ = [
+    "SOURCE_TYPE",
+    "Impact",
+    "claim_set_of",
+    "enter_opening",
+    "impact",
+    "impact_of",
+    "roll_forward",
+    "year_pools",
+]
