@@ -1760,131 +1760,131 @@
   },
   "capture": {
     "band": {
-      "high": "High",
-      "low": "Low",
-      "medium": "Medium",
-      "missing": "Not found"
+      "high": "Élevée",
+      "low": "Faible",
+      "medium": "Moyenne",
+      "missing": "Introuvable"
     },
     "batch": {
-      "confirm": "{count, plural, one {Confirm # high-confidence item} other {Confirm # high-confidence items}}",
-      "done": "{count, plural, one {# draft bill created — nothing posted.} other {# draft bills created — nothing posted.}}",
-      "skipped": "{count, plural, one {# item left to review.} other {# items left to review.}}"
+      "confirm": "{count, plural, one {Confirmer # élément à confiance élevée} other {Confirmer # éléments à confiance élevée}}",
+      "done": "{count, plural, one {# facture fournisseur en brouillon créée — rien n'est comptabilisé.} other {# factures fournisseurs en brouillon créées — rien n'est comptabilisé.}}",
+      "skipped": "{count, plural, one {# élément reste à vérifier.} other {# éléments restent à vérifier.}}"
     },
     "col": {
-      "confidence": "Confidence",
+      "confidence": "Confiance",
       "date": "Date",
-      "file": "File",
-      "select": "Select {name}",
-      "status": "Status",
-      "supplier": "Supplier",
+      "file": "Fichier",
+      "select": "Sélectionner {name}",
+      "status": "État",
+      "supplier": "Fournisseur",
       "total": "Total"
     },
     "confidence": {
-      "label": "Confidence: {band} ({score})"
+      "label": "Confiance : {band} ({score})"
     },
     "duplicate": {
-      "blocked": "Duplicate — not created",
-      "different": "It's a different bill — confirm",
-      "draft": "the draft bill",
-      "open": "Open {bill}",
-      "similar": "Looks like a bill already entered"
+      "blocked": "Doublon — non créé",
+      "different": "C'est une autre facture — confirmer",
+      "draft": "la facture fournisseur en brouillon",
+      "open": "Ouvrir {bill}",
+      "similar": "Ressemble à une facture déjà saisie"
     },
     "empty": {
-      "address": "Your inbox address",
-      "body": "Forward receipts and bills to your inbox address — we read them and prefill a draft for you. Nothing is created or posted until you confirm each item.",
-      "copied": "Address copied.",
-      "copy": "Copy",
-      "documents": "Upload in the documents inbox",
-      "residency": "PDF, JPG, PNG, HEIC and TIFF up to 25 MB. Files are read on Numo9's own servers unless your organisation turned on a paid reader.",
-      "title": "Nothing to review"
+      "address": "Adresse de votre boîte de réception",
+      "body": "Transférez vos reçus et factures à l'adresse de votre boîte de réception — nous les lisons et préparons un brouillon pour vous. Rien n'est créé ni comptabilisé avant que vous confirmiez chaque élément.",
+      "copied": "Adresse copiée.",
+      "copy": "Copier",
+      "documents": "Téléverser dans la boîte de documents",
+      "residency": "PDF, JPG, PNG, HEIC et TIFF jusqu'à 25 Mo. Les fichiers sont lus sur les serveurs de Numo9, sauf si votre organisation a activé un lecteur payant.",
+      "title": "Rien à vérifier"
     },
     "failed": {
-      "retry": "Read again",
-      "title": "Read failed — enter manually"
+      "retry": "Relire",
+      "title": "Lecture échouée — saisissez à la main"
     },
     "field": {
-      "account": "Account",
-      "currency": "Currency",
+      "account": "Compte",
+      "currency": "Devise",
       "date": "Date",
-      "gst": "GST",
-      "hst": "HST",
-      "invoiceNumber": "Supplier invoice no.",
-      "pst": "PST",
-      "qst": "QST",
-      "subtotal": "Subtotal",
-      "supplier": "Supplier",
-      "supplierName": "Name on the document",
-      "taxCode": "Tax code",
-      "taxTotal": "Tax",
+      "gst": "TPS",
+      "hst": "TVH",
+      "invoiceNumber": "N° de facture du fournisseur",
+      "pst": "TVP",
+      "qst": "TVQ",
+      "subtotal": "Sous-total",
+      "supplier": "Fournisseur",
+      "supplierName": "Nom sur le document",
+      "taxCode": "Code de taxe",
+      "taxTotal": "Taxes",
       "total": "Total"
     },
     "form": {
-      "chooseSupplier": "Choose a supplier",
-      "confirmAsset": "Confirm draft fixed asset",
-      "confirmBill": "Confirm draft bill",
-      "confirmExpense": "Confirm draft expense claim",
-      "confirmed": "Draft created.",
-      "createAs": "Create as",
-      "createSupplier": "Create supplier “{name}”",
-      "dismiss": "Not a bill",
-      "leaveEmpty": "Choose later on the draft",
-      "matchedBn": "Matched by Business Number",
-      "matchedName": "Matched by name",
-      "openCreated": "Open the draft",
-      "period": "Period {period} · tax year {year}",
-      "refused": "The draft couldn't be created: {detail}",
-      "rule": "Nothing is created until you confirm. Confirm makes a draft with this file attached — never posted.",
-      "skip": "Skip",
-      "totalsMismatch": "{subtotal} + {tax} ≠ {total}: check the amounts.",
-      "totalsOk": "Subtotal + tax = total ✓"
+      "chooseSupplier": "Choisir un fournisseur",
+      "confirmAsset": "Confirmer l'immobilisation en brouillon",
+      "confirmBill": "Confirmer la facture fournisseur en brouillon",
+      "confirmExpense": "Confirmer la note de frais en brouillon",
+      "confirmed": "Brouillon créé.",
+      "createAs": "Créer comme",
+      "createSupplier": "Créer le fournisseur « {name} »",
+      "dismiss": "Pas une facture",
+      "leaveEmpty": "Choisir plus tard sur le brouillon",
+      "matchedBn": "Associé par le numéro d'entreprise",
+      "matchedName": "Associé par le nom",
+      "openCreated": "Ouvrir le brouillon",
+      "period": "Période {period} · année d'imposition {year}",
+      "refused": "Le brouillon n'a pas pu être créé : {detail}",
+      "rule": "Rien n'est créé avant votre confirmation. Confirmer crée un brouillon avec ce fichier joint — jamais comptabilisé.",
+      "skip": "Passer",
+      "totalsMismatch": "{subtotal} + {tax} ≠ {total} : vérifiez les montants.",
+      "totalsOk": "Sous-total + taxes = total ✓"
     },
     "inbox": {
-      "title": "Capture inbox"
+      "title": "Boîte de saisie"
     },
     "keys": {
-      "batch": "J next · K previous · Enter open · X select · Shift+A select all high · Shift+Enter confirm selected",
-      "review": "Tab visits low-confidence fields first · Enter confirm · Esc leave a field · J next · K previous",
-      "title": "Keyboard"
+      "batch": "J suivant · K précédent · Entrée ouvrir · X sélectionner · Maj+A sélectionner tous les éléments à confiance élevée · Maj+Entrée confirmer la sélection",
+      "review": "Tab visite d'abord les champs à faible confiance · Entrée confirmer · Échap quitter un champ · J suivant · K précédent",
+      "title": "Clavier"
     },
     "kind": {
-      "asset": "Fixed asset",
-      "bill": "Bill",
-      "expense": "Expense claim"
+      "asset": "Immobilisation",
+      "bill": "Facture fournisseur",
+      "expense": "Note de frais"
     },
-    "loadFailed": "The capture inbox couldn't be loaded.",
-    "reading": "Reading the document…",
-    "retry": "Try again",
+    "loadFailed": "La boîte de saisie n'a pas pu être chargée.",
+    "reading": "Lecture du document…",
+    "retry": "Réessayer",
     "review": {
-      "back": "Capture inbox",
-      "counter": "{position} of {total} to review",
-      "loadFailed": "This item couldn't be loaded.",
-      "next": "Next",
-      "previous": "Previous",
-      "title": "Review receipt"
+      "back": "Boîte de saisie",
+      "counter": "{position} sur {total} à vérifier",
+      "loadFailed": "Cet élément n'a pas pu être chargé.",
+      "next": "Suivant",
+      "previous": "Précédent",
+      "title": "Vérifier le reçu"
     },
     "status": {
-      "check": "{count, plural, one {Review # field} other {Review # fields}}",
-      "ready": "Ready"
+      "check": "{count, plural, one {# champ à vérifier} other {# champs à vérifier}}",
+      "ready": "Prêt"
     },
     "tab": {
-      "confirmed": "Done",
+      "confirmed": "Terminés",
       "count": "{label} ({count})",
-      "dismissed": "Dismissed",
-      "failed": "Read failed",
-      "reading": "Reading",
-      "review": "To review"
+      "dismissed": "Écartés",
+      "failed": "Lecture échouée",
+      "reading": "En lecture",
+      "review": "À vérifier"
     },
     "viewer": {
-      "highlight": "Where {field} was read",
-      "nextPage": "Next page",
-      "page": "Page {page} of {name}",
-      "pageOf": "Page {page} of {pages}",
-      "previousPage": "Previous page",
-      "rotate": "Rotate",
+      "highlight": "Où {field} a été lu",
+      "nextPage": "Page suivante",
+      "page": "Page {page} de {name}",
+      "pageOf": "Page {page} sur {pages}",
+      "previousPage": "Page précédente",
+      "rotate": "Pivoter",
       "title": "Document",
       "zoom": "{percent} %",
-      "zoomIn": "Zoom in",
-      "zoomOut": "Zoom out"
+      "zoomIn": "Agrandir",
+      "zoomOut": "Réduire"
     }
   },
   "catalogue": {
@@ -6591,7 +6591,7 @@
     "banking": "Banking",
     "bills": "Bills",
     "budgets": "Budgets",
-    "capture": "Capture inbox",
+    "capture": "Boîte de saisie",
     "ccaSchedule": "Annexe de DPA",
     "chartOfAccounts": "Chart of accounts",
     "contacts": "Contacts",

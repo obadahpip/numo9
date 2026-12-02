@@ -146,6 +146,7 @@ nav:
       - "Depreciation templates": user-guide/depreciation-templates.md
       - "The CCA schedule and claim (tax book)": user-guide/cca-claim.md
       - "Expense claims": user-guide/expense-claims.md
+      - "Receipt and bill capture": user-guide/receipt-and-bill-capture.md
       - "Changing your GST/HST filing frequency": user-guide/changing-filing-frequency.md
       - "Stopping and restarting GST/HST or QST filing": user-guide/stopping-and-restarting-filing.md
       - "Preparing and filing your GST/HST return": user-guide/gst-hst-return.md

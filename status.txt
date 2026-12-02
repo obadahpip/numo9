@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1381   Remaining: 1406   Progress: 49.55%
+TOTAL ATOMIC TASKS: 2787   Completed: 1382   Remaining: 1405   Progress: 49.59%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1768,7 +1768,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ E-05-T19 — Security: MIME validation, password-protected PDF rejection, no PII in logs
 ✅ E-05-T20 — Optional paid provider adapter behind feature flag (client decision)
 ✅ E-05-T21 — Gap-32 test (confidence shown per field; period tag)
-❌ E-05-T22 — i18n + guide
+✅ E-05-T22 — i18n + guide
 
 [H-09]
 ❌ H-09-T01 — Wireframes + chart spec (dataviz palette, data-table alternative, mobile layout)
