@@ -22,6 +22,7 @@ import {
   type ImportRun,
   type RowAction,
 } from "./api";
+import { ImportSteps } from "./ImportSteps";
 import { m } from "./messages";
 
 type Step = 1 | 2 | 3 | 4;
@@ -127,20 +128,11 @@ export function ImportWizard({ org }: { org: string }) {
   return (
     <div className="flex max-w-4xl flex-col gap-6" data-import-wizard="">
       <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
-      <ol aria-label={fm(m.steps)} className="flex flex-wrap gap-4 text-sm">
-        {names.map((name, index) => (
-          <li
-            key={name}
-            aria-current={step === index + 1 ? "step" : undefined}
-            className={step === index + 1 ? "font-semibold text-fg" : "text-fg-muted"}
-          >
-            {fm(m.stepItem, { n: index + 1, name })}
-          </li>
-        ))}
-      </ol>
-      <h2 className="text-lg font-semibold">
-        {fm(m.step, { n: step, name: names[step - 1] ?? "" })}
-      </h2>
+      <ImportSteps
+        names={names}
+        step={step}
+        heading={fm(m.step, { n: step, name: names[step - 1] ?? "" })}
+      />
       {error ? (
         <p role="alert" className="text-sm text-fg-danger">
           {error}
