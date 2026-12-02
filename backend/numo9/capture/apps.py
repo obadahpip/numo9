@@ -10,3 +10,12 @@ class CaptureConfig(AppConfig):
     name = "numo9.capture"
     label = "capture"
     verbose_name = _("Receipt and bill capture")
+
+    def ready(self) -> None:
+        from numo9.files.scanning import ON_CLEAN
+
+        from . import tasks
+
+        # Every clean PDF or image of the inbox is read (E-05-T11).
+        if tasks.queue_reading not in ON_CLEAN:
+            ON_CLEAN.append(tasks.queue_reading)

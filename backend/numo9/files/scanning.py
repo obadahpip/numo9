@@ -13,6 +13,7 @@ is given until it is ``clean``). The job streams the object from the bucket to c
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from django.conf import settings
@@ -29,6 +30,10 @@ from .clamav import scan
 from .models import Document, DocumentStatus
 
 CHUNK = 1024 * 1024
+
+#: Called with each document once it is scanned clean, after its preview job is queued — modules
+#: that read new files register here (E-05 capture reads receipts and bills).
+ON_CLEAN: list[Callable[[Document], None]] = []
 
 
 def queue_scan(document: Document, *, user: Any = None) -> None:
@@ -64,6 +69,8 @@ def scan_document(document_id: str) -> dict[str, Any]:
         from .previews import queue_preview
 
         queue_preview(document)
+        for hook in ON_CLEAN:
+            hook(document)
         return {"status": "clean"}
     storage.move_to_quarantine(document.file_key)
     document.status = DocumentStatus.INFECTED

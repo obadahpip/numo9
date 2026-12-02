@@ -126,6 +126,27 @@ def run(job: ExtractionJob, *, final_try: bool = True) -> ExtractionJob:
     return job
 
 
+def requeue(job: ExtractionJob, code: str) -> ExtractionJob:
+    """A try failed and another will follow (A-08 retry): the item waits, ``queued``."""
+    job.status = JobStatus.QUEUED
+    job.error_code = code
+    job.save(update_fields=["status", "error_code", "duration_ms", "updated_at"])
+    logger.warning("capture.read.retry", extra={"capture": job.as_log(), "error": code})
+    return job
+
+
+def retry(job: ExtractionJob, *, user: Any = None) -> ExtractionJob:
+    """ "Try again" on a failed item: back to ``queued`` and read again in the background."""
+    from .tasks import start_reading
+
+    job.status = JobStatus.QUEUED
+    job.error_code = ""
+    job.finished_at = None
+    job.save(update_fields=["status", "error_code", "finished_at", "updated_at"])
+    start_reading(job, user=user)
+    return job
+
+
 def fail(job: ExtractionJob, code: str) -> ExtractionJob:
     """End the job "Read failed — enter manually": the item stays in the inbox, form empty."""
     job.status = JobStatus.FAILED
