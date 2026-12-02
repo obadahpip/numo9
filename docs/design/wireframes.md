@@ -57,6 +57,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | H-01 | Items catalog — list, editor (all sections), account auto-create preview, empty states, bulk edit | H-01-T01 | Category tree, chips, saved views and column chooser; progressive editor with type chooser; account preview with no CoA set-up first; teaching empty state; bulk edit with preview — **sign-off pending: review with project lead** |
 | K-07 | Two books — book switch, side-by-side layout, book reconciliation report, adjustment category picker | K-07-T02 | Persistent book switch with a tax-book accent; Accounting · Adjustments · Tax columns; summary card with difference 0.00 ✓ and drill-down to journals; Schedule 1 grouping; category picker with descriptions — **sign-off pending: review with project lead** |
 | K-04 | Budgets — budget grid with fill helpers, Budget vs actual report | K-04-T01 | Constrained LineGrid (account × project × 12 months), fill helpers with preview, XLSX import/export, approve; variance = actual − budget with Favourable / Unfavourable words; drill to ledger and budget lines — **sign-off pending: review with project lead** |
+| I-03 | Discretionary CCA — schedule grid, impact panel and loss toggle states, posting confirmation and reopen | I-03-T01 | Tax-book badge and accent border on every frame; one editable Claim column with 0 / Optimal / Maximum per class; live impact panel (NI before CCA → claim → NI after, loss created / increased, carry-forward); "Claim maximum even if it creates or increases a loss" with its consequence sentence; posting dialog showing the tax-adjustment journal and "Accounting book unchanged"; reopen with reason; G-08 out-of-date indicator — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -2311,3 +2312,91 @@ Rules fixed here (binding for H-08-T02 … T11):
 | 4 | Journal | Dr finished-goods inventory / Cr component inventory when the accounts differ (nothing when they are the same) and Dr inventory / Cr absorption for labour |
 | 5 | Unbuild | On a posted build (`inventory.stock.post`); the build becomes Reversed |
 | 6 | Reason and date | Reason required; date defaults to the build's; lock dates apply (423) |
+
+## I-03 · Discretionary CCA claim incl. full-CCA-as-loss (I-03-T01)
+
+Phase 2, deliverable I-03 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, I-03
+card, gap #34 "real CCA tax book"). Low-fidelity frames for the CCA schedule (the Schedule 8
+equivalent) with its live impact panel, the impact panel and loss-toggle states, and the posting
+confirmation and reopen dialogs. Same conventions as above (yellow numbered markers, legend under
+each frame, Canadian sample data: Maple & Pine Supply Co., `ca_v1` accounts). Like the K-07 tax-book
+frames, every I-03 frame carries the **TAX BOOK** badge and the purple tax-book accent
+(`#7A2E8E` border, `#F3E8F7` panels) so nobody mistakes it for the accounting book. The screen
+lives under Tax (`/tax/cca/<tax year>`) and uses `@numo9/ui` only (I-03-T20, T21). The design is
+original; no third-party CCA screen was copied.
+
+Worked figures used on every frame (the deliverable's acceptance fixture): net income for tax
+before CCA **500.00**; Class 8 addition 10,000.00 (half-year rule → 5,000.00, 20 % → max 1,000.00)
+and Class 10 opening UCC 2,666.67 (30 % → max 800.00): maximum CCA **1,800.00**. Claiming the
+maximum gives net income for tax **(1,300.00)** and a **1,300.00** non-capital loss carried
+forward; the optimal claim of 500.00 gives net income 0.00 and leaves 1,300.00 more UCC for next
+year.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the I-03 pull request.
+
+Rules fixed here (binding for I-03-T02 … T24):
+
+- **Tax book only.** The schedule, impact panel and posting are the tax book (K-07); the badge is on
+  every screen and the posting dialog says "Accounting book unchanged". The claim posts one
+  tax-adjustment journal (every line book `tax`): Dr Capital cost allowance (tax book) / Cr
+  Accumulated CCA (tax book), and — when book amortization of the year is in the tax book — Dr
+  accumulated amortization / Cr amortization expense to take it out.
+- **One editable column.** Only Claim is editable, 0 ≤ claim ≤ max CCA of the class; per row the
+  quick buttons 0 · Optimal (the claim that brings net income for tax to 0, classes in grid order)
+  · Maximum. Totals and the PDF/XLSX export show the same figures as the screen.
+- **Loss toggle with a consequence sentence.** "Claim maximum even if it creates or increases a
+  loss" sets every claim to its maximum; the sentence under it says what happens in words
+  ("Creates a non-capital loss of 1,300.00 carried forward", "Increases the non-capital loss by
+  …", or "No loss").
+- **One claim set per tax year:** Draft → Posted → Reopened (→ Posted again). Posting is refused on
+  or before the Sales tax or GL lock, naming it; reopening needs a reason, reverses the journal and
+  is audited.
+- **No lost updates.** The claim set has a version; a second save from a stale screen is refused
+  with who changed it and when ("reload").
+- **G-08 stays honest.** Any saved, posted or reopened claim marks the corporate tax computation
+  out of date until it is recomputed.
+
+### I-03.1 CCA schedule with impact panel
+
+![CCA schedule](wireframes/i03-130-cca-schedule.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tax-book badge | "TAX BOOK" badge and purple accent border on the whole screen (K-07 convention) |
+| 2 | Tax year and status | Tax year picker (start – end, days; a short first year shows e.g. 184 days), status chip Draft / Posted / Reopened as a word, version and last save |
+| 3 | Actions | Export PDF / XLSX (same totals as the screen); Post claim… labelled with the total claim; hidden without `tax.cca.claim` |
+| 4 | Claim | The only editable cell, forgiving amounts; above the class's max CCA or below 0 is refused inline |
+| 5 | Quick buttons | 0 · Optimal · Max per class; Optimal fills classes in grid order until net income for tax is 0 |
+| 6 | Totals | Opening UCC, additions, dispositions, ½-year / AII adjustment, max CCA, claim, closing UCC; recapture and terminal loss per class under the grid |
+| 7 | Loss toggle | "Claim maximum even if it creates or increases a loss" with the consequence sentence |
+| 8 | Impact panel | Always visible: NI before CCA, CCA claimed, NI after, loss created / increased, loss carried forward, UCC carried forward; updates live as a claim is typed |
+| 9 | Out-of-date indicator | Corporate tax (G-08) computed with an older claim set version → "out of date — recompute" |
+
+### I-03.2 Impact panel and loss toggle — states
+
+![Impact panel states](wireframes/i03-131-cca-impact-states.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Optimal | Claim 500.00 of 1,800.00 → NI 0.00, no loss, UCC 1,300.00 higher next year |
+| 2 | Maximum even if loss | Claim 1,800.00 → NI (1,300.00), "Creates a non-capital loss of 1,300.00 carried forward" |
+| 3 | Loss year already | NI before CCA (200.00) → the whole claim increases the loss: "Increases the non-capital loss by 1,800.00 (to 2,000.00)" |
+| 4 | Toggle | Off restores the previous claims; the sentence is announced to screen readers when it changes |
+| 5 | G-08 stale | Shown after a claim is saved, posted or reopened; cleared when G-08 recomputes |
+| 6 | Posted | Read-only claims, the journal and date; Reopen… with a reason |
+
+### I-03.3 Post claim and reopen
+
+![Post and reopen](wireframes/i03-132-cca-post-reopen.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Tax year, journal date (the tax year end), journal type Tax adjustment, tax-book badge |
+| 2 | Journal preview | Dr Capital cost allowance (tax book) / Cr Accumulated CCA (tax book); the book-amortization reversal lines (Dr accumulated amortization / Cr amortization expense, book tax) when amortization is in the tax book; adjustment categories CCA (403) and Amortization add-back (104) |
+| 3 | Accounting book unchanged | Stated in words; the accounting trial balance and P&L are identical before and after |
+| 4 | Refusals | Sales tax or GL lock on or after the tax year end → the action is refused naming the lock |
+| 5 | Post | One transaction: journal, claim set Posted, loss carry-forward row |
+| 6 | Reopen reason | Required (10 characters at least), kept in the audit log |
+| 7 | Reopen | Reverses the journal (never edits or deletes it), removes the year's carry-forward, claim set Reopened, G-08 marked out of date |

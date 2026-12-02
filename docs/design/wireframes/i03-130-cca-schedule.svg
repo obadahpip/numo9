@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — CCA schedule (Schedule 8) with impact panel">
+<title>Numo9 wireframe — CCA schedule (Schedule 8) with impact panel</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="1068" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Tax</text>
+<rect x="1068" y="52" width="40" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tax › Capital cost allowance</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">CCA schedule — tax year ending 31 Dec 2026</text>
+<rect x="8" y="64" width="1424" height="828" rx="0" fill="none" stroke="#7A2E8E" stroke-width="2"/>
+<rect x="620" y="102" width="104" height="26" rx="13" fill="#F3E8F7" stroke="#7A2E8E" stroke-width="1.5"/>
+<text x="672" y="120" font-size="12" fill="#7A2E8E" font-weight="800" text-anchor="middle">TAX BOOK</text>
+<circle cx="740" cy="115" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="740" y="119" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="142" width="300" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="164" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Tax year  1 Jan 2026 – 31 Dec 2026 (365 days) ▾</text>
+<rect x="336" y="148" width="70" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="371.0" y="163" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">Draft</text>
+<text x="416" y="164" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Version 4 · saved 14:02 by A. Nguyen</text>
+<circle cx="700" cy="159" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="700" y="163" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="1010" y="143" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1065.0" y="164.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Export PDF</text>
+<rect x="1128" y="143" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1183.0" y="164.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Export XLSX</text>
+<rect x="1246" y="143" width="170" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1331.0" y="164.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Post claim… 1,800.00</text>
+<circle cx="1000" cy="159" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1000" y="163" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="196" width="1000" height="34" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="218" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Class</text>
+<text x="190" y="218" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Opening UCC</text>
+<text x="280" y="218" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Additions</text>
+<text x="370" y="218" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Dispositions</text>
+<text x="460" y="218" font-size="12" fill="#344054" font-weight="700" text-anchor="end">½-year / AII</text>
+<text x="520" y="218" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Rate</text>
+<text x="610" y="218" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Max CCA</text>
+<text x="720" y="218" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Claim</text>
+<text x="800" y="218" font-size="12" fill="#344054" font-weight="700" text-anchor="start"></text>
+<text x="1012" y="218" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Closing UCC</text>
+<rect x="24" y="230" width="1000" height="44" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="257" font-size="12" fill="#111111" font-weight="400" text-anchor="start">8 · Furniture</text>
+<text x="190" y="257" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="280" y="257" font-size="12" fill="#111111" font-weight="400" text-anchor="end">10,000.00</text>
+<text x="370" y="257" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="460" y="257" font-size="12" fill="#111111" font-weight="400" text-anchor="end">(5,000.00)</text>
+<text x="520" y="257" font-size="12" fill="#111111" font-weight="400" text-anchor="end">20 %</text>
+<text x="610" y="257" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,000.00</text>
+<rect x="640" y="238" width="88" height="28" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="720" y="257" font-size="12" fill="#111111" font-weight="600" text-anchor="end">1,000.00</text>
+<rect x="742" y="240" width="28" height="24" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="756.0" y="256" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">0</text>
+<rect x="776" y="240" width="64" height="24" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="808.0" y="256" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Optimal</text>
+<rect x="846" y="240" width="44" height="24" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="868.0" y="256" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Max</text>
+<text x="1012" y="257" font-size="12" fill="#111111" font-weight="400" text-anchor="end">9,000.00</text>
+<rect x="24" y="274" width="1000" height="44" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10 · Vehicles</text>
+<text x="190" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2,666.67</text>
+<text x="280" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="370" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="460" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="520" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">30 %</text>
+<text x="610" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">800.00</text>
+<rect x="640" y="282" width="88" height="28" rx="4" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="720" y="301" font-size="12" fill="#111111" font-weight="600" text-anchor="end">800.00</text>
+<rect x="742" y="284" width="28" height="24" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="756.0" y="300" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">0</text>
+<rect x="776" y="284" width="64" height="24" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="808.0" y="300" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Optimal</text>
+<rect x="846" y="284" width="44" height="24" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="868.0" y="300" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Max</text>
+<text x="1012" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,866.67</text>
+<rect x="24" y="318" width="1000" height="44" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="345" font-size="12" fill="#111111" font-weight="400" text-anchor="start">50 · Computers</text>
+<text x="190" y="345" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="280" y="345" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="370" y="345" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="460" y="345" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="520" y="345" font-size="12" fill="#111111" font-weight="400" text-anchor="end">55 %</text>
+<text x="610" y="345" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="640" y="326" width="88" height="28" rx="4" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="720" y="345" font-size="12" fill="#111111" font-weight="600" text-anchor="end">0.00</text>
+<rect x="742" y="328" width="28" height="24" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="756.0" y="344" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">0</text>
+<rect x="776" y="328" width="64" height="24" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="808.0" y="344" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Optimal</text>
+<rect x="846" y="328" width="44" height="24" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="868.0" y="344" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Max</text>
+<text x="1012" y="345" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<circle cx="640" cy="234" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="640" y="238" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="760" cy="234" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="760" y="238" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="362" width="1000" height="40" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="387" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Total</text>
+<text x="190" y="387" font-size="12" fill="#111111" font-weight="700" text-anchor="end">2,666.67</text>
+<text x="280" y="387" font-size="12" fill="#111111" font-weight="700" text-anchor="end">10,000.00</text>
+<text x="370" y="387" font-size="12" fill="#111111" font-weight="700" text-anchor="end">0.00</text>
+<text x="460" y="387" font-size="12" fill="#111111" font-weight="700" text-anchor="end">(5,000.00)</text>
+<text x="610" y="387" font-size="12" fill="#111111" font-weight="700" text-anchor="end">1,800.00</text>
+<text x="720" y="387" font-size="12" fill="#111111" font-weight="700" text-anchor="end">1,800.00</text>
+<text x="1012" y="387" font-size="12" fill="#111111" font-weight="700" text-anchor="end">10,866.67</text>
+<circle cx="1034" cy="382" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1034" y="386" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="36" y="418" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Recapture 0.00 · Terminal loss 0.00 — computed per class at the year end (row ▸ expands the class: assets added and disposed, half-year and AII working).</text>
+<rect x="24" y="442" width="1000" height="88" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="40" y="462" width="40" height="22" rx="11" fill="#7A2E8E" stroke="#7A2E8E" stroke-width="1"/>
+<circle cx="69" cy="473" r="8" fill="#FFFFFF"/>
+<text x="92" y="478" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Claim maximum even if it creates or increases a loss</text>
+<text x="92" y="504" font-size="13" fill="#B54708" font-weight="600" text-anchor="start">Creates a non-capital loss of 1,300.00 carried forward.</text>
+<circle cx="1000" cy="472" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1000" y="476" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="1044" y="196" width="372" height="420" rx="8" fill="#F3E8F7" stroke="#7A2E8E" stroke-width="1.5"/>
+<text x="1060" y="224" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Effect on net income for tax</text>
+<text x="1060" y="244" font-size="12" fill="#7A2E8E" font-weight="600" text-anchor="start">Tax book · updates as you type</text>
+<text x="1060" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Net income before CCA</text>
+<text x="1400" y="280" font-size="13" fill="#111111" font-weight="700" text-anchor="end">500.00</text>
+<line x1="1060" y1="292" x2="1400" y2="292" stroke="#D9C2E2" stroke-width="1"/>
+<text x="1060" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CCA claimed</text>
+<text x="1400" y="320" font-size="13" fill="#111111" font-weight="700" text-anchor="end">(1,800.00)</text>
+<line x1="1060" y1="332" x2="1400" y2="332" stroke="#D9C2E2" stroke-width="1"/>
+<text x="1060" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Net income after CCA</text>
+<text x="1400" y="360" font-size="13" fill="#B42318" font-weight="700" text-anchor="end">(1,300.00)</text>
+<line x1="1060" y1="372" x2="1400" y2="372" stroke="#D9C2E2" stroke-width="1"/>
+<text x="1060" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Non-capital loss created</text>
+<text x="1400" y="400" font-size="13" fill="#B54708" font-weight="700" text-anchor="end">1,300.00</text>
+<line x1="1060" y1="412" x2="1400" y2="412" stroke="#D9C2E2" stroke-width="1"/>
+<text x="1060" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Loss carried forward</text>
+<text x="1400" y="440" font-size="13" fill="#111111" font-weight="700" text-anchor="end">1,300.00</text>
+<line x1="1060" y1="452" x2="1400" y2="452" stroke="#D9C2E2" stroke-width="1"/>
+<text x="1060" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="start">UCC carried to next year</text>
+<text x="1400" y="480" font-size="13" fill="#111111" font-weight="700" text-anchor="end">10,866.67</text>
+<line x1="1060" y1="492" x2="1400" y2="492" stroke="#D9C2E2" stroke-width="1"/>
+<text x="1060" y="526" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Optimal to zero tax: claim 500.00 → NI 0.00,</text>
+<text x="1060" y="544" font-size="12" fill="#344054" font-weight="400" text-anchor="start">UCC 1,300.00 higher next year.</text>
+<rect x="1060" y="560" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1160.0" y="581.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Apply optimal to all classes</text>
+<circle cx="1406" cy="210" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1406" y="214" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="1044" y="636" width="372" height="56" rx="8" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1"/>
+<text x="1060" y="660" font-size="13" fill="#B54708" font-weight="700" text-anchor="start">Corporate tax (G-08) is out of date</text>
+<text x="1060" y="680" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">The claim changed after the last computation — recompute.</text>
+<circle cx="1406" cy="650" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1406" y="654" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<rect x="24" y="724" width="1392" height="150" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="752" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Schedule rules</text>
+<text x="48" y="780" font-size="12" fill="#111111" font-weight="400" text-anchor="start">• One claim set per organisation and tax year: Draft → Posted → Reopened (→ Posted again). Only the Claim column is editable, 0 ≤ claim ≤ max CCA of the class.</text>
+<text x="48" y="804" font-size="12" fill="#111111" font-weight="400" text-anchor="start">• Quick buttons per row: 0 · Optimal (claim the smallest of the max and what brings net income for tax to 0, classes in grid order) · Maximum.</text>
+<text x="48" y="828" font-size="12" fill="#111111" font-weight="400" text-anchor="start">• Every amount on this screen is the tax book; the accounting book is never changed by a claim. Totals and export (PDF/XLSX) show the same figures.</text>
+<text x="48" y="852" font-size="12" fill="#111111" font-weight="400" text-anchor="start">• Two people editing: the second save is refused ("changed by A. Nguyen at 14:02 — reload"), nothing is lost silently.</text>
+</svg>

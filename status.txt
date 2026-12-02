@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1343   Remaining: 1444   Progress: 48.19%
+TOTAL ATOMIC TASKS: 2787   Completed: 1344   Remaining: 1443   Progress: 48.22%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1728,7 +1728,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-08-T11 — Acceptance tests, i18n keys, docs
 
 [I-03]
-❌ I-03-T01 — Wireframes: CCA schedule grid, impact panel, loss toggle, posting confirmation
+✅ I-03-T01 — Wireframes: CCA schedule grid, impact panel, loss toggle, posting confirmation
 ❌ I-03-T02 — TaxYear helper (start/end from FYE, short-year day fraction)
 ❌ I-03-T03 — CCAPool model (org, tax_year, class, opening_ucc, additions, dispositions, adjustments, max_cca, claim, closing_ucc, recapture, terminal_loss)
 ❌ I-03-T04 — CCAClaimSet model (tax_year, status Draft/Posted/Reopened, claim_max_even_if_loss bool, journal FK, posted_by)
