@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1261   Remaining: 1526   Progress: 45.25%
+TOTAL ATOMIC TASKS: 2787   Completed: 1262   Remaining: 1525   Progress: 45.28%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1630,7 +1630,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-06-T05 — Movement line linkage (StockMovementBatch, StockMovementSerial) and validation in MovementService
 ✅ H-06-T06 — Serial one-location / no-double-issue guard with row lock
 ✅ H-06-T07 — FEFO batch suggestion service and expired-batch warn/block setting
-❌ H-06-T08 — Traceability queries (forward: batch → documents/customers; backward: serial → receipt/supplier)
+✅ H-06-T08 — Traceability queries (forward: batch → documents/customers; backward: serial → receipt/supplier)
 ❌ H-06-T09 — Expiry alert job (daily, configurable days) → notifications (A-07)
 ❌ H-06-T10 — APIs: batches, serials, trace, FEFO suggestion
 ❌ H-06-T11 — Grid batch/serial picker (inline, Ctrl+B, paste-many, range generator, scan)
