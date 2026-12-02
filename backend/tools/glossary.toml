@@ -105,6 +105,21 @@ pattern = '\b(?:pay(?:s|ing|ment|ments)?|paid|refund(?:ed)?|settled?)\s+(?:by|wi
 use = "cheque (pay by cheque, cheque payable to)"
 gap = "gap-26"
 
+# ---- G-04-T12: Revenu Québec (QST) terminology --------------------------------------------
+
+[[banned]]
+term = "QST ITC"
+# The QST recovered on purchases is an input tax refund (ITR); ITC is the GST/HST term.
+pattern = '\bQST\s+(?:ITCs?|input tax credits?)\b'
+use = "QST input tax refund (ITR)"
+gap = "gap-31"
+
+[[banned]]
+term = "Quebec Revenue"
+pattern = '\bQu[eé]bec Revenue\b|\bRevenue Qu[eé]bec\b'
+use = "Revenu Québec"
+gap = "gap-31"
+
 # ---- Preferred en-CA terms (A-10-T15) ------------------------------------------------------
 # The words to use; each banned entry above points to one of these. `check_glossary.py --terms`
 # prints this list for docs/design (the glossary the French reviewer extends in Phase 6).
@@ -143,3 +158,18 @@ instead_of = "annual leave, holiday pay (for vacation)"
 term = "Accountant"
 meaning = "Practice role of the firm's staff"
 instead_of = "Advisor"
+
+[[preferred]]
+term = "QST"
+meaning = "Québec sales tax (TVQ in French), filed with Revenu Québec on its own frequency"
+instead_of = "PST (for Québec), provincial sales tax (for Québec)"
+
+[[preferred]]
+term = "input tax refund (ITR)"
+meaning = "The QST recovered on purchases (RTI in French); ITC is the GST/HST counterpart"
+instead_of = "QST ITC, QST input tax credit"
+
+[[preferred]]
+term = "Revenu Québec"
+meaning = "The Quebec tax authority (QST return FPZ-500; also the GST/HST of most Quebec registrants)"
+instead_of = "Quebec Revenue, Revenue Québec"

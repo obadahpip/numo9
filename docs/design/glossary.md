@@ -15,6 +15,9 @@ frontend and backend catalogues and the design system's stories and sample data.
 | GST/HST | Goods and services tax / harmonized sales tax (QST for Québec) | VAT, sales tax (for GST/HST) |
 | vacation pay | Vacation pay and vacation entitlement (payroll) | annual leave, holiday pay (for vacation) |
 | Accountant | Practice role of the firm's staff | Advisor |
+| QST | Québec sales tax (TVQ in French), filed with Revenu Québec on its own frequency | PST (for Québec), provincial sales tax (for Québec) |
+| input tax refund (ITR) | The QST recovered on purchases (RTI in French); ITC is the GST/HST counterpart | QST ITC, QST input tax credit |
+| Revenu Québec | The Quebec tax authority (QST return FPZ-500; also the GST/HST of most Quebec registrants) | Quebec Revenue, Revenue Québec |
 
 | Banned | Use | Gap |
 |---|---|---|
@@ -32,3 +35,5 @@ frontend and backend catalogues and the design system's stories and sample data.
 | check (payment, before a cheque word) | cheque (cheque number, cheque register, cheque run) | gap-26 |
 | check (payment, after a money word) | cheque (void a cheque, stale-dated cheques, deposit the cheque) | gap-26 |
 | check (payment method) | cheque (pay by cheque, cheque payable to) | gap-26 |
+| QST ITC | QST input tax refund (ITR) | gap-31 |
+| Quebec Revenue | Revenu Québec | gap-31 |
