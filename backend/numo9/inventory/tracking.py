@@ -30,7 +30,8 @@ numbers. ``MovementService`` opens a ``TrackingSession`` per call, in its transa
 
 A failure raises ``InventoryError`` (400: missing or wrong tracking) or ``TrackingConflict``
 (409: a serial not in stock, a batch without enough), and the caller's transaction rolls
-everything back.
+everything back. Serial rows are read under a row lock (H-06-T06), loaded together in id order at
+the start of ``prepare``.
 """
 
 from __future__ import annotations
@@ -424,11 +425,17 @@ class TrackingSession:
                 self._serials[(item_id, serial.number)] = serial
 
     def _serial_query(self, item_id: int, numbers: set[str]) -> list[SerialNumber]:
+        """The serials, **locked** (H-06-T06): ``SELECT … FOR UPDATE`` in id order before they
+        are checked, so two movements of one serial run one after the other — the second sees
+        the first's result (issued, in stock elsewhere) and is refused: a serial is in one
+        location only and is never issued twice. A new serial received twice at once is kept
+        apart by the (organisation, item, number) unique index."""
         return list(
             SerialNumber._base_manager.filter(
                 organisation_id=self.organisation.pk, item_id=item_id, number__in=sorted(numbers)
             )
             .select_related("location")
+            .select_for_update(of=("self",))
             .order_by("pk")
         )
 
