@@ -23,7 +23,9 @@ registrations may file at different frequencies. Only the **QST part** is mapped
   Lines 203, 204, 206 and 207 are the detail lines of the online return (Clic Revenu / the
   software-filing format); the paper form shows their totals 205 and 208.
 - Line 101 (total supplies) is shared by both parts of the form; on the QST worksheet it is the
-  supplies made in Quebec subject to QST (taxable and zero-rated).
+  supplies made in Quebec subject to QST (taxable and zero-rated). Implemented (G-04-T03) as the
+  net amount of sales lines that carry QST under a taxable code, or whose code is zero-rated;
+  an Ontario HST sale, a GST-only line and an exempt sale are not on it.
 
 **Confirming or changing the edition is a data change**, never code:
 

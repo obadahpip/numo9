@@ -142,18 +142,35 @@ def prepare(period: FilingPeriod, user: Any = None, *, method: str = "regular") 
 
 
 def computed_lines(tax_return: TaxReturn, entries: dict[str, Any] | None = None) -> dict[str, Any]:
-    """The return's lines from the books (G-03-T03 regular, T04 quick) and its entries — the
-    amounts entered by hand (104, 107, 110, 111, 113B; kept under ``entries``)."""
-    from .return_lines import ENTRY_LINES, as_text, regular_lines
+    """The return's lines from the books and its entries — the amounts entered by hand (kept
+    under ``entries``). A GST/HST return: the GST34 (G-03-T03 regular, T04 quick; entries 104,
+    107, 110, 111, 113B). A QST return: the FPZ-500 edition in force on the period's end
+    (G-04-T03; entries on its ``entry`` / ``accepts_entry`` lines: 204, 207, 210, 211). The
+    quick method is offered for the GST/HST return only."""
+    from .return_lines import ENTRY_LINES, as_text, entry_lines, form_lines, regular_lines
 
+    period = tax_return.period
     kept = (tax_return.lines or {}).get("entries") or {}
-    given = {k: v for k, v in {**kept, **(entries or {})}.items() if k in ENTRY_LINES}
-    if tax_return.method == "quick":
-        from .quick_method import quick_lines
+    if period.registration.type == "qst":
+        if tax_return.method != "regular":
+            raise TaxError(
+                _("The QST return is prepared with the regular method."),
+                code="tax.return.method",
+            )
+        from .return_lines import return_form
 
-        values = quick_lines(tax_return.period, entries=given)
+        form = return_form(period)
+        typed = entry_lines(form)
+        given = {k: v for k, v in {**kept, **(entries or {})}.items() if k in typed}
+        values = form_lines(period, entries=given, form=form)
     else:
-        values = regular_lines(tax_return.period, entries=given)
+        given = {k: v for k, v in {**kept, **(entries or {})}.items() if k in ENTRY_LINES}
+        if tax_return.method == "quick":
+            from .quick_method import quick_lines
+
+            values = quick_lines(period, entries=given)
+        else:
+            values = regular_lines(period, entries=given)
     return {
         **as_text(values),
         "entries": {k: f"{Decimal(str(v or 0)):.2f}" for k, v in given.items()},
@@ -465,9 +482,13 @@ def adjustment_lines(period: FilingPeriod) -> dict[str, str]:
 
 
 def late_adjustment_rows(period: FilingPeriod) -> list[dict[str, Any]]:
-    """The late adjustments listed on ``period``'s return, in document-date order."""
+    """The late adjustments listed on ``period``'s return, in document-date order. ``line`` is
+    how it is stored (104 more net tax / 107 less); ``return_line`` the line of the period's
+    own return it is on (104 / 107 on the GST34, 204 / 207 on the QST return)."""
     from .models import LateAdjustment
+    from .return_lines import ADJUSTMENT_LINES
 
+    where = ADJUSTMENT_LINES.get(period.registration.type, ADJUSTMENT_LINES["rt"])
     with _org(period):
         rows = LateAdjustment.objects.filter(target_period=period).select_related(
             "journal", "filed_period"
@@ -481,6 +502,7 @@ def late_adjustment_rows(period: FilingPeriod) -> list[dict[str, Any]]:
                 "document_date": row.document_date.isoformat(),
                 "filed_period": str(row.filed_period),
                 "line": row.line,
+                "return_line": where[row.line],
                 "amount": f"{row.amount:.2f}",
             }
             for row in rows
@@ -495,8 +517,12 @@ def _write_adjustments(period: FilingPeriod) -> None:
     if open_one is not None:
         if open_one.status == ReturnStatus.DRAFT:
             open_one.lines = computed_lines(open_one)
-        else:
-            open_one.lines = {**(open_one.lines or {}), **adjustment_lines(period)}
+        else:  # reviewed: only the adjustment lines move (on the registration's own lines)
+            from .return_lines import ADJUSTMENT_LINES
+
+            where = ADJUSTMENT_LINES.get(period.registration.type, ADJUSTMENT_LINES["rt"])
+            moved = {where[k]: v for k, v in adjustment_lines(period).items()}
+            open_one.lines = {**(open_one.lines or {}), **moved}
         open_one.save()
 
 
