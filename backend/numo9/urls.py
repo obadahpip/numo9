@@ -43,6 +43,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.timesheets.urls")),  # timesheets (J-02)
     path("api/v1/", include("numo9.assets.urls")),  # fixed-asset register (I-01)
     path("api/v1/", include("numo9.timesheets.billing_urls")),  # billable items (J-03)
+    path("api/v1/", include("numo9.assets.runs_urls")),  # depreciation runs (I-02)
     path("api/v1/", include("numo9.documents.urls")),  # document calculation (D-01-T09)
     path("api/v1/", include("numo9.billing.urls")),  # subscription billing (U-04)
     path("api/v1/", include("numo9.platform.urls")),  # platform console (U-06)
