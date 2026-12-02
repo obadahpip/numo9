@@ -58,7 +58,8 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     prefixes = {k.product.code for k in keys}
     # Phase 2 adds the items keys (catalogue 0004, H-01-T10): accounting.items_basic, inventory;
     # and the loan register's (catalogue 0005, FN-01-T11): finance.loans; timesheets (catalogue
-    # 0006, J-02-T07): accounting.project_time.
+    # 0006, J-02-T07): accounting.project_time; fixed assets (catalogue 0007, I-01-T14):
+    # accounting.fixed_assets.
     assert prefixes == {"accounting", "tax", "practice", "portal", "inventory", "finance"}
     for feature in keys:
         product, _area, action = split_key(feature.key)
@@ -70,13 +71,14 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     assert {
         "accounting.projects.write",
         "accounting.project_time.approve",
+        "accounting.fixed_assets.write",
         "accounting.expense_claims.write",
         "accounting.documents.write",
         "accounting.invoice_reminders.write",
         "accounting.journals.approve",
         "tax.returns.approve",
     } <= seeded
-    assert len(seeded) == len(keys) == 68
+    assert len(seeded) == len(keys) == 70
 
 
 def test_seed_is_idempotent() -> None:
