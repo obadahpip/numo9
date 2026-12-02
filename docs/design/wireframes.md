@@ -58,6 +58,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | K-07 | Two books — book switch, side-by-side layout, book reconciliation report, adjustment category picker | K-07-T02 | Persistent book switch with a tax-book accent; Accounting · Adjustments · Tax columns; summary card with difference 0.00 ✓ and drill-down to journals; Schedule 1 grouping; category picker with descriptions — **sign-off pending: review with project lead** |
 | K-04 | Budgets — budget grid with fill helpers, Budget vs actual report | K-04-T01 | Constrained LineGrid (account × project × 12 months), fill helpers with preview, XLSX import/export, approve; variance = actual − budget with Favourable / Unfavourable words; drill to ledger and budget lines — **sign-off pending: review with project lead** |
 | I-03 | Discretionary CCA — schedule grid, impact panel and loss toggle states, posting confirmation and reopen | I-03-T01 | Tax-book badge and accent border on every frame; one editable Claim column with 0 / Optimal / Maximum per class; live impact panel (NI before CCA → claim → NI after, loss created / increased, carry-forward); "Claim maximum even if it creates or increases a loss" with its consequence sentence; posting dialog showing the tax-adjustment journal and "Accounting book unchanged"; reopen with reason; G-08 out-of-date indicator — **sign-off pending: review with project lead** |
+| E-05 | Receipt & bill capture — split-view review, confidence states, batch mode, empty state | E-05-T01 | Document viewer (zoom, pages, rotate, field-region highlight) beside a prefilled draft; confidence dot + word per field (High ≥ 0.90, Medium, Low focused first); create as bill / expense claim / asset (drafts only); duplicate block with link; Read failed — enter manually; batch list with J / K, Enter, bulk confirm of all-High items; empty state with the forwarding address and Copy — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -2400,3 +2401,99 @@ Rules fixed here (binding for I-03-T02 … T24):
 | 5 | Post | One transaction: journal, claim set Posted, loss carry-forward row |
 | 6 | Reopen reason | Required (10 characters at least), kept in the audit log |
 | 7 | Reopen | Reverses the journal (never edits or deletes it), removes the year's carry-forward, claim set Reopened, G-08 marked out of date |
+## E-05 · Receipt & bill capture (E-05-T01)
+
+Phase 2, deliverable E-05 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, E-05
+card; gaps #32 per-field confidence and period tagging, #51 capture included in Accounting).
+Low-fidelity frames for the capture review: the split-view review screen, the confidence and
+failure states, batch mode and the empty state. Same conventions as above (yellow numbered
+markers, legend under each frame, Canadian sample data: Maple & Pine Supply Co., a Staples receipt
+with HST 13 %, a French "facture" from Bureau en Gros). The capture inbox lives under Purchases
+(`/purchases/capture`, review at `/purchases/capture/<item>`) and reads the A-06 documents inbox;
+screens are built from `@numo9/ui` only. The design is original: Xero's "Files" inbox and Hubdoc
+were not copied (xero_teardown gap #32: no per-field confidence, no period tag).
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the E-05 pull request.
+
+Rules fixed here (binding for E-05-T03 … T22):
+
+- **Nothing is created without confirmation.** Extraction proposes; Confirm makes a **draft** bill,
+  expense claim or fixed asset with the file attached — never posted, never approved. Skip leaves
+  the item in the inbox; "Not a bill" dismisses it (the file stays in the documents inbox).
+- **Confidence per field**, shown as a dot **and** a word (never colour alone): **High ≥ 0.90**
+  (green), **Medium 0.60–0.89** (amber), **Low < 0.60** (red, red outline). A field that wasn't
+  found is empty and counts as Low.
+- **Keyboard flow.** Focus starts on the lowest-confidence field; Tab visits Low fields, then
+  Medium, then High (lowest score first within a band). Enter confirms, J / K move to the next /
+  previous item (not while typing in a field), Escape leaves a field.
+- **Field-region highlight.** Focusing or clicking a field highlights the region of the page it
+  was read from (bounding box from the extraction), switching page when needed.
+- **Totals cross-check.** When subtotal + tax ≠ total (beyond one cent) the three amounts lose
+  confidence and a message says so.
+- **Supplier**: matched by BN / GST number first, then by name similarity; when nothing matches,
+  "Create supplier" is offered with the BN and address read from the document.
+- **Account and tax code**: the supplier's learned hint (from earlier confirmed corrections) first;
+  the tax code from the place of supply (G-02) checked against the amounts (13 % of the subtotal
+  in Ontario → HST purchase code).
+- **Duplicates** (E-02 rules): an invoice number already used by the supplier blocks Confirm with a
+  link to the existing bill; a look-alike (same supplier, ±1 % total, ±10 days) is a warning.
+- **Read failed — enter manually**: a reader error or timeout (after its retries) keeps the item in
+  the inbox with an empty form.
+- **Batch mode**: the list of items with their confidence and status; J / K move the current row,
+  Enter opens it, X selects, Shift+A selects every all-High item, Shift+Enter confirms the
+  selection. Bulk confirm takes only items whose every field is High and that pass the duplicate
+  check; the rest stay for review.
+- **Period tag**: the document date tags the file with its period (YYYY-MM) and tax year (A-06
+  tags), shown under the date.
+
+### E-05.1 Split-view review
+
+![Split-view review](wireframes/e05-133-capture-split-view.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Item counter | "3 of 12 to review"; J / K and the Previous / Next buttons move between items |
+| 2 | Viewer toolbar | Zoom out / in, rotate, page navigation for multi-page PDFs |
+| 3 | Region highlight | The focused field's region on the page (yellow outline) |
+| 4 | Create as | Bill (default), expense claim or fixed asset — each a draft |
+| 5 | Account and tax code | Supplier hint first; tax code from place of supply + amount check, with the reason under it |
+| 6 | Duplicate | Look-alike warning, or a block with a link when the invoice number is already used |
+| 7 | Actions | Confirm (Enter) creates the draft and opens the next item; Skip; Not a bill |
+
+### E-05.2 Confidence and failure states
+
+![Confidence states](wireframes/e05-134-capture-confidence-states.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Field confidence | Dot + word; High / Medium / Low / Not found; Low fields outlined in red |
+| 2 | Tab order | Low first (lowest score first), then Medium, then High |
+| 3 | Cross-check | Subtotal + tax ≠ total lowers the amounts' confidence, with the sum in words |
+| 4 | Supplier not found | Create supplier with the BN and address from the document, or pick one |
+| 5 | Read failed | "Read failed — enter manually"; Try again re-queues the reading |
+| 6 | Duplicate blocked | Names the existing bill and links to it |
+| 7 | Other states | Reading…, password-protected PDF, not a receipt, foreign currency, credit note, several invoices in one PDF |
+
+### E-05.3 Batch mode
+
+![Batch mode](wireframes/e05-135-capture-batch-mode.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Bulk confirm | Confirms the selected all-High items without a duplicate; the count is in the label |
+| 2 | Current row | J / K move it; Enter opens the split view |
+| 3 | Selection | X toggles the current row; Shift+A selects every all-High item |
+| 4 | Keyboard bar | Every action has a key: 20 receipts without the mouse |
+| 5 | Result | "N draft bills created — nothing posted"; the others stay to review |
+
+### E-05.4 Empty state
+
+![Empty state](wireframes/e05-136-capture-empty-state.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Forwarding address | The organisation's A-06 inbound address with a Copy button |
+| 2 | Upload | A-06 upload, and a link to the documents inbox |
+| 3 | Data residency | Read on Numo9's servers (ADR-0002) unless a paid reader is turned on; nothing created until confirmed |
