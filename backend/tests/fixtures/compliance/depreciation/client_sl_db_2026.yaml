@@ -1,0 +1,114 @@
+# I-02-T14 — client straight-line / declining-balance template fixtures (compliance suite).
+#
+# ASSUMPTION (confirmed: false): the client's own SL/DB templates (Agreement 9.1(b)) are not in
+# the repository. Each case takes its method from a row of the representative client template of
+# I-04 (tests/fixtures/compliance/depreciation_templates/client_furniture_classes.csv, see
+# docs/specs/depreciation-templates.md §5) by its category, with the overrides listed, and the
+# expected figures were worked out by hand from the plan's rules (I-02):
+#
+#   SL = (cost − residual) × months / life, charged cumulatively (each period = the straight-line
+#        amount to its end − what was charged before, so rounding is absorbed by the next period
+#        and the last period of the life takes the remainder);
+#   DB = opening NBV of the fiscal year × rate × amortized months of the year to the period end
+#        / 12 − what the year has charged so far (no compounding inside the year);
+#   first month: full month = the in-service month; half month = after the 15th, the next month;
+#   disposal: full month = the disposal month counts; never below the residual; amounts rounded
+#   half-up to the cent once per period.
+#
+# Periods: "years" lists fiscal years (ending on fiscal_year_end in the year named); "months"
+# lists month ends. Each period: [period, charge, closing NBV].
+template: ../depreciation_templates/client_furniture_classes.csv
+tax_year: 2026
+confirmed: false
+cases:
+- name: furniture_db20_first_half_year
+  category: furniture  # DB 20 %, full month
+  cost: '10000.00'
+  in_service: '2026-07-01'
+  years:
+  - [2026, '1000.00', '9000.00']
+  - [2027, '1800.00', '7200.00']
+  - [2028, '1440.00', '5760.00']
+- name: furniture_db20_monthly_runs_add_up_to_the_year
+  category: furniture
+  cost: '10000.00'
+  in_service: '2026-07-01'
+  months:
+  - ['2026-07-31', '166.67', '9833.33']
+  - ['2026-08-31', '166.66', '9666.67']
+  - ['2026-09-30', '166.67', '9500.00']
+  - ['2026-10-31', '166.67', '9333.33']
+  - ['2026-11-30', '166.66', '9166.67']
+  - ['2026-12-31', '166.67', '9000.00']
+- name: computer_db55_rounding
+  category: computer  # DB 55 %
+  cost: '3000.00'
+  in_service: '2026-03-10'
+  years:
+  - [2026, '1375.00', '1625.00']
+  - [2027, '893.75', '731.25']
+  - [2028, '402.19', '329.06']
+- name: vehicles_db30_half_month_after_the_15th
+  category: vehicles  # DB 30 %
+  convention: half_month
+  cost: '45000.00'
+  in_service: '2026-04-20'
+  years:
+  - [2026, '9000.00', '36000.00']
+  - [2027, '10800.00', '25200.00']
+- name: computer_db55_residual_floor
+  category: computer
+  residual_pct: '10'
+  cost: '1000.00'
+  in_service: '2026-01-01'
+  years:
+  - [2026, '550.00', '450.00']
+  - [2027, '247.50', '202.50']
+  - [2028, '102.50', '100.00']
+  - [2029, '0.00', '100.00']
+- name: building_db4_31_march_year_end
+  category: building  # DB 4 %
+  fiscal_year_end: '03-31'
+  cost: '500000.00'
+  in_service: '2026-06-01'
+  years:
+  - [2027, '16666.67', '483333.33']
+  - [2028, '19333.33', '464000.00']
+- name: leasehold_sl60_whole_life
+  category: leasehold  # SL 60 months
+  cost: '24000.00'
+  in_service: '2026-07-01'
+  years:
+  - [2026, '2400.00', '21600.00']
+  - [2027, '4800.00', '16800.00']
+  - [2028, '4800.00', '12000.00']
+  - [2029, '4800.00', '7200.00']
+  - [2030, '4800.00', '2400.00']
+  - [2031, '2400.00', '0.00']
+  - [2032, '0.00', '0.00']
+- name: leasehold_sl_monthly_rounding_absorbed
+  category: leasehold
+  life_months: 36
+  cost: '1000.00'
+  in_service: '2026-01-01'
+  months:
+  - ['2026-01-31', '27.78', '972.22']
+  - ['2026-02-28', '27.78', '944.44']
+  - ['2026-03-31', '27.77', '916.67']
+- name: leasehold_sl_residual_half_month
+  category: leasehold
+  convention: half_month
+  residual_pct: '10'
+  cost: '6000.00'
+  in_service: '2026-07-20'
+  years:
+  - [2026, '450.00', '5550.00']
+  - [2027, '1080.00', '4470.00']
+- name: leasehold_sl_disposed_mid_year
+  category: leasehold
+  cost: '6000.00'
+  in_service: '2026-01-01'
+  disposal: '2026-09-10'
+  years:
+  - [2026, '900.00', '5100.00']
+  - [2027, '0.00', '5100.00']
