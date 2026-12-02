@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 09:31-0500\n"
+"POT-Creation-Date: 2026-12-02 10:17-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2626,18 +2626,14 @@ msgstr "opération bancaire"
 msgid "line"
 msgstr ""
 
-#, fuzzy
-#| msgid "Accounting"
 msgid "account"
-msgstr "Comptabilité"
+msgstr "compte"
 
 msgid "net"
 msgstr "net"
 
-#, fuzzy
-#| msgid "error code"
 msgid "tax code"
-msgstr "code d’erreur"
+msgstr "code de taxe"
 
 msgid "tax portions"
 msgstr "parts de taxe"
@@ -4094,10 +4090,8 @@ msgstr "action groupée"
 msgid "bulk jobs"
 msgstr "actions groupées"
 
-#, fuzzy
-#| msgid "Action"
 msgid "position"
-msgstr "Action"
+msgstr "position"
 
 msgid "outcome"
 msgstr "résultat"
@@ -4175,6 +4169,261 @@ msgstr "Choisissez au moins un paramètre à modifier."
 
 msgid "Already as asked: nothing to change."
 msgstr "Déjà comme demandé : rien à modifier."
+
+msgid "There's no capture item with this id in this organisation."
+msgstr "Il n'y a aucun élément de saisie portant cet identifiant dans cette organisation."
+
+msgid "Reading the file took too long. Fill in the form yourself or try again."
+msgstr "La lecture du fichier a pris trop de temps. Remplissez le formulaire vous-même ou réessayez."
+
+msgid "This PDF is locked with a password. Ask the sender for an unlocked copy."
+msgstr "Ce PDF est protégé par un mot de passe. Demandez à l'expéditeur une copie non verrouillée."
+
+msgid "This file can't be read as a receipt or a bill."
+msgstr "Ce fichier ne peut pas être lu comme un reçu ou une facture fournisseur."
+
+msgid "The reader isn't available right now. Try again later."
+msgstr "Le lecteur n'est pas disponible pour l'instant. Réessayez plus tard."
+
+msgid "The file couldn't be read. Fill in the form yourself."
+msgstr "Le fichier n'a pas pu être lu. Remplissez le formulaire vous-même."
+
+msgid "This file isn't a PDF or an image a bill can be read from: it wasn't read."
+msgstr "Ce fichier n'est ni un PDF ni une image dont on peut lire une facture : il n'a pas été lu."
+
+msgid "This file is too large to read. Fill in the form yourself."
+msgstr "Ce fichier est trop volumineux pour être lu. Remplissez le formulaire vous-même."
+
+msgid "The file isn't available: it was removed or quarantined."
+msgstr "Le fichier n'est pas disponible : il a été supprimé ou mis en quarantaine."
+
+msgid "The picture was turned upright before reading."
+msgstr "L'image a été redressée à l'endroit avant la lecture."
+
+msgid "The picture was straightened before reading."
+msgstr "L'image a été remise droite avant la lecture."
+
+msgid "This looks like a credit note: check it isn't a supplier credit."
+msgstr "Ce document ressemble à une note de crédit : vérifiez qu'il ne s'agit pas d'un crédit fournisseur."
+
+msgid "This file seems to hold several invoices: split it before confirming."
+msgstr "Ce fichier semble contenir plusieurs factures : séparez-les avant de confirmer."
+
+#, python-format
+msgid "%(subtotal)s + %(tax)s ≠ %(total)s: check the amounts."
+msgstr "%(subtotal)s + %(tax)s ≠ %(total)s : vérifiez les montants."
+
+msgid "The tax printed doesn't match a tax code: check the tax code."
+msgstr "La taxe imprimée ne correspond à aucun code de taxe : vérifiez le code de taxe."
+
+msgid "Read on Numo9's servers: the paid reader's region isn't allowed for this organisation."
+msgstr "Lu sur les serveurs de Numo9 : la région du lecteur payant n'est pas autorisée pour cette organisation."
+
+msgid "Read on Numo9's servers: the paid reader isn't set up."
+msgstr "Lu sur les serveurs de Numo9 : le lecteur payant n'est pas configuré."
+
+#, python-format
+msgid "There's no %(tab)s tab in the capture inbox."
+msgstr "Il n'y a pas d'onglet %(tab)s dans la boîte de saisie."
+
+msgid "That supplier doesn't exist."
+msgstr "Ce fournisseur n’existe pas."
+
+msgid "The file isn't available."
+msgstr "Le fichier n'est pas disponible."
+
+msgid "This page doesn't exist."
+msgstr "Cette page n'existe pas."
+
+msgid "This item was already handled."
+msgstr "Cet élément a déjà été traité."
+
+msgid "Only an item whose reading failed can be read again."
+msgstr "Seul un élément dont la lecture a échoué peut être relu."
+
+msgid "Receipt and bill capture"
+msgstr "Saisie des reçus et factures"
+
+msgid "Waiting to be read"
+msgstr "En attente de lecture"
+
+msgid "Reading"
+msgstr "Lecture en cours"
+
+msgid "Read"
+msgstr "Lu"
+
+msgid "Read failed — enter manually"
+msgstr "Lecture échouée — saisissez à la main"
+
+msgid "To review"
+msgstr "À vérifier"
+
+msgid "Confirmed"
+msgstr "Confirmé"
+
+msgid "Dismissed"
+msgstr "Écarté"
+
+msgid "Bill"
+msgstr "Facture fournisseur"
+
+msgid "Expense claim"
+msgstr "Note de frais"
+
+msgid "Fixed asset"
+msgstr "Immobilisation"
+
+msgid "PDF text"
+msgstr "Texte du PDF"
+
+msgid "Read from the image"
+msgstr "Lu dans l'image"
+
+msgid "Extraction provider"
+msgstr "Fournisseur d'extraction"
+
+msgid "Worked out from other fields"
+msgstr "Déduit des autres champs"
+
+msgid "Learned from earlier bills"
+msgstr "Appris des factures précédentes"
+
+msgid "Matched to a record"
+msgstr "Associé à une fiche"
+
+msgid "document"
+msgstr "document"
+
+msgid "provider"
+msgstr "fournisseur"
+
+msgid "review"
+msgstr "vérification"
+
+msgid "raw result"
+msgstr "résultat brut"
+
+msgid "duration (ms)"
+msgstr "durée (ms)"
+
+msgid "error code"
+msgstr "code d’erreur"
+
+msgid "document date"
+msgstr "date du document"
+
+msgid "lowest confidence"
+msgstr "confiance la plus basse"
+
+msgid "matched supplier"
+msgstr "fournisseur associé"
+
+msgid "supplier match"
+msgstr "association du fournisseur"
+
+msgid "lines"
+msgstr "lignes"
+
+msgid "created as"
+msgstr "créé comme"
+
+msgid "created record"
+msgstr "fiche créée"
+
+msgid "confirmed by"
+msgstr "confirmé par"
+
+msgid "capture item"
+msgstr "élément de saisie"
+
+msgid "capture items"
+msgstr "éléments de saisie"
+
+msgid "text read"
+msgstr "texte lu"
+
+msgid "confidence"
+msgstr "confiance"
+
+msgid "region"
+msgstr "zone"
+
+msgid "confirmed value"
+msgstr "valeur confirmée"
+
+msgid "corrected"
+msgstr "corrigé"
+
+msgid "True when the person changed the proposed value before confirming."
+msgstr "Vrai lorsque la personne a modifié la valeur proposée avant de confirmer."
+
+msgid "extracted field"
+msgstr "champ extrait"
+
+msgid "extracted fields"
+msgstr "champs extraits"
+
+msgid "supplier"
+msgstr "fournisseur"
+
+msgid "confirmations in a row"
+msgstr "confirmations consécutives"
+
+msgid "confirmations"
+msgstr "confirmations"
+
+msgid "last confirmed at"
+msgstr "dernière confirmation le"
+
+msgid "supplier hint"
+msgstr "indice fournisseur"
+
+msgid "supplier hints"
+msgstr "indices fournisseurs"
+
+msgid "See the capture inbox: receipts and bills read from documents, with their confidence"
+msgstr "Voir la boîte de saisie : reçus et factures lus dans les documents, avec leur niveau de confiance"
+
+msgid "Confirm, dismiss or re-read captured receipts and bills (makes drafts only)"
+msgstr "Confirmer, écarter ou relire les reçus et factures saisis (crée seulement des brouillons)"
+
+#, python-format
+msgid "Invoice %(number)s from %(supplier)s is already on %(bill)s (%(date)s)."
+msgstr "La facture %(number)s de %(supplier)s figure déjà sur %(bill)s (%(date)s)."
+
+msgid "a draft bill"
+msgstr "une facture fournisseur en brouillon"
+
+msgid "This looks like a bill already entered. Open it, or confirm it's a different bill."
+msgstr "Cela ressemble à une facture déjà saisie. Ouvrez-la ou confirmez qu'il s'agit d'une autre facture."
+
+#, python-format
+msgid "This item was already %(status)s."
+msgstr "Cet élément a déjà été %(status)s."
+
+msgid "The document is still being read. Try again in a moment."
+msgstr "Le document est encore en lecture. Réessayez dans un instant."
+
+#, python-format
+msgid "The bill can't be made from these values: %(errors)s"
+msgstr "La facture fournisseur ne peut pas être créée avec ces valeurs : %(errors)s"
+
+msgid "Sign in to make an expense claim."
+msgstr "Connectez-vous pour créer une note de frais."
+
+msgid "Receipt"
+msgstr "Réception"
+
+#, python-format
+msgid "The expense claim can't be made from these values: %(errors)s"
+msgstr "La note de frais ne peut pas être créée avec ces valeurs : %(errors)s"
+
+msgid "Choose the supplier."
+msgstr "Choisissez le fournisseur."
+
+msgid "Choose what to create: a bill, an expense claim or a fixed asset."
+msgstr "Choisissez ce qu'il faut créer : une facture fournisseur, une note de frais ou une immobilisation."
 
 msgid "Product"
 msgstr ""
@@ -5111,9 +5360,6 @@ msgstr "province ou territoire"
 msgid "Two-letter code (ON, QC…) for a Canadian address."
 msgstr "Code à deux lettres (ON, QC…) pour une adresse canadienne."
 
-msgid "region"
-msgstr ""
-
 msgid "Region or county of an address outside Canada."
 msgstr ""
 
@@ -5361,9 +5607,6 @@ msgstr "solde dû à la demande"
 msgid "document type"
 msgstr "type de document"
 
-msgid "document"
-msgstr "document"
-
 msgid "decided by"
 msgstr "décision prise par"
 
@@ -5415,9 +5658,6 @@ msgstr "Fichier importé"
 msgid "Typed in"
 msgstr "Saisi"
 
-msgid "supplier"
-msgstr "fournisseur"
-
 msgid "statement date"
 msgstr "date du relevé"
 
@@ -5450,9 +5690,6 @@ msgstr "Facture"
 
 msgid "Credit note"
 msgstr "Note de crédit"
-
-msgid "Bill"
-msgstr "Facture fournisseur"
 
 #, fuzzy
 #| msgid "arguments"
@@ -6064,9 +6301,6 @@ msgstr "devises de l’organisation"
 #, python-format
 msgid "%(code)s is the organisation's base currency: it is always available."
 msgstr "%(code)s est la devise de base de l’organisation : elle est toujours offerte."
-
-msgid "provider"
-msgstr "fournisseur"
 
 msgid "rate"
 msgstr "taux"
@@ -9670,9 +9904,6 @@ msgstr "niveaux de stock"
 msgid "Choose an item of this organisation."
 msgstr "Choisissez un rôle utilisé dans cette organisation."
 
-msgid "Receipt"
-msgstr "Réception"
-
 msgid "Issue"
 msgstr "Sortie"
 
@@ -10228,9 +10459,6 @@ msgstr "Chaque emplacement ne peut avoir qu’une seule règle."
 
 msgid "That reorder rule doesn't exist."
 msgstr "Cette règle de réapprovisionnement n’existe pas."
-
-msgid "That supplier doesn't exist."
-msgstr "Ce fournisseur n’existe pas."
 
 msgid "On hand"
 msgstr "En stock"
@@ -10949,11 +11177,6 @@ msgstr "Sélectionnez au plus %(max)s articles à la fois."
 msgid "%(name)s still has items or sub-categories. Move them to another category first."
 msgstr "Un groupe ne peut pas être déplacé dans lui-même ni dans l’un de ses sous-groupes."
 
-#, fuzzy
-#| msgid "Choose one of this supplier's bills."
-msgid "Choose the supplier."
-msgstr "Choisissez une des factures de ce fournisseur."
-
 #, python-format
 msgid "Customers buy from %(name)s. Assign them another list first, then delete it."
 msgstr ""
@@ -11622,9 +11845,6 @@ msgstr "résultat"
 msgid "result link"
 msgstr "lien du résultat"
 
-msgid "error code"
-msgstr "code d’erreur"
-
 msgid "error detail"
 msgstr "détail de l’erreur"
 
@@ -11871,9 +12091,6 @@ msgid "Bank"
 msgstr "Banque"
 
 msgid "Prepayment"
-msgstr ""
-
-msgid "Fixed asset"
 msgstr ""
 
 msgid "Accumulated amortization"
@@ -12319,11 +12536,6 @@ msgstr ""
 
 msgid "Post"
 msgstr ""
-
-#, fuzzy
-#| msgid "Declined"
-msgid "lines"
-msgstr "Refusée"
 
 msgid "schedule"
 msgstr ""
@@ -13858,9 +14070,6 @@ msgstr "Soumission"
 msgid "Purchase order"
 msgstr "Bon de commande"
 
-msgid "Expense claim"
-msgstr ""
-
 msgid "Minimum digits of the number, padded with zeros (4: 0001)."
 msgstr "Nombre minimal de chiffres, complété par des zéros (4 : 0001)."
 
@@ -14358,11 +14567,6 @@ msgstr "%(project)s est terminé : il ne reçoit plus de coûts ni de temps. Rou
 
 msgid "A line's project isn't in this organisation."
 msgstr "Le projet d’une ligne n’appartient pas à cette organisation."
-
-#, fuzzy
-#| msgid "Created"
-msgid "a draft bill"
-msgstr "Créé"
 
 #, python-format
 msgid "Already used on %(bill)s (%(date)s)"
@@ -15290,9 +15494,6 @@ msgstr "Fichier prêt"
 
 msgid "Sent to the bank"
 msgstr "Envoyé à la banque"
-
-msgid "Confirmed"
-msgstr "Confirmé"
 
 msgid "file creation number"
 msgstr "numéro de création du fichier"
@@ -18533,9 +18734,6 @@ msgstr "déclarations de taxes"
 
 msgid "The period belongs to another registration."
 msgstr "La période appartient à une autre inscription."
-
-msgid "document date"
-msgstr "date du document"
 
 msgid "filed period"
 msgstr "période produite"

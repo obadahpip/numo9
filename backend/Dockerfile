@@ -15,10 +15,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 # WeasyPrint (PDF documents, A-10-T16) needs Pango/HarfBuzz and fonts: Inter (brand type),
 # DejaVu as fallback for characters Inter lacks. libmagic1: file types from content (A-06-T03).
+# Tesseract 5 with English and French: on-server OCR of receipts and bills (E-05, ADR-0012).
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-inter fonts-dejavu-core \
         libmagic1 \
+        tesseract-ocr tesseract-ocr-eng tesseract-ocr-fra \
     && rm -rf /var/lib/apt/lists/*
 
 # ---- builder: runtime dependencies into a venv --------------------------------

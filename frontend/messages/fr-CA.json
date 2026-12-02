@@ -1758,6 +1758,135 @@
     },
     "willChange": "{count, plural, one {# will change} other {# will change}}"
   },
+  "capture": {
+    "band": {
+      "high": "Élevée",
+      "low": "Faible",
+      "medium": "Moyenne",
+      "missing": "Introuvable"
+    },
+    "batch": {
+      "confirm": "{count, plural, one {Confirmer # élément à confiance élevée} other {Confirmer # éléments à confiance élevée}}",
+      "done": "{count, plural, one {# facture fournisseur en brouillon créée — rien n'est comptabilisé.} other {# factures fournisseurs en brouillon créées — rien n'est comptabilisé.}}",
+      "skipped": "{count, plural, one {# élément reste à vérifier.} other {# éléments restent à vérifier.}}"
+    },
+    "col": {
+      "confidence": "Confiance",
+      "date": "Date",
+      "file": "Fichier",
+      "select": "Sélectionner {name}",
+      "status": "État",
+      "supplier": "Fournisseur",
+      "total": "Total"
+    },
+    "confidence": {
+      "label": "Confiance : {band} ({score})"
+    },
+    "duplicate": {
+      "blocked": "Doublon — non créé",
+      "different": "C'est une autre facture — confirmer",
+      "draft": "la facture fournisseur en brouillon",
+      "open": "Ouvrir {bill}",
+      "similar": "Ressemble à une facture déjà saisie"
+    },
+    "empty": {
+      "address": "Adresse de votre boîte de réception",
+      "body": "Transférez vos reçus et factures à l'adresse de votre boîte de réception — nous les lisons et préparons un brouillon pour vous. Rien n'est créé ni comptabilisé avant que vous confirmiez chaque élément.",
+      "copied": "Adresse copiée.",
+      "copy": "Copier",
+      "documents": "Téléverser dans la boîte de documents",
+      "residency": "PDF, JPG, PNG, HEIC et TIFF jusqu'à 25 Mo. Les fichiers sont lus sur les serveurs de Numo9, sauf si votre organisation a activé un lecteur payant.",
+      "title": "Rien à vérifier"
+    },
+    "failed": {
+      "retry": "Relire",
+      "title": "Lecture échouée — saisissez à la main"
+    },
+    "field": {
+      "account": "Compte",
+      "currency": "Devise",
+      "date": "Date",
+      "gst": "TPS",
+      "hst": "TVH",
+      "invoiceNumber": "N° de facture du fournisseur",
+      "pst": "TVP",
+      "qst": "TVQ",
+      "subtotal": "Sous-total",
+      "supplier": "Fournisseur",
+      "supplierName": "Nom sur le document",
+      "taxCode": "Code de taxe",
+      "taxTotal": "Taxes",
+      "total": "Total"
+    },
+    "form": {
+      "chooseSupplier": "Choisir un fournisseur",
+      "confirmAsset": "Confirmer l'immobilisation en brouillon",
+      "confirmBill": "Confirmer la facture fournisseur en brouillon",
+      "confirmExpense": "Confirmer la note de frais en brouillon",
+      "confirmed": "Brouillon créé.",
+      "createAs": "Créer comme",
+      "createSupplier": "Créer le fournisseur « {name} »",
+      "dismiss": "Pas une facture",
+      "leaveEmpty": "Choisir plus tard sur le brouillon",
+      "matchedBn": "Associé par le numéro d'entreprise",
+      "matchedName": "Associé par le nom",
+      "openCreated": "Ouvrir le brouillon",
+      "period": "Période {period} · année d'imposition {year}",
+      "refused": "Le brouillon n'a pas pu être créé : {detail}",
+      "rule": "Rien n'est créé avant votre confirmation. Confirmer crée un brouillon avec ce fichier joint — jamais comptabilisé.",
+      "skip": "Passer",
+      "totalsMismatch": "{subtotal} + {tax} ≠ {total} : vérifiez les montants.",
+      "totalsOk": "Sous-total + taxes = total ✓"
+    },
+    "inbox": {
+      "title": "Boîte de saisie"
+    },
+    "keys": {
+      "batch": "J suivant · K précédent · Entrée ouvrir · X sélectionner · Maj+A sélectionner tous les éléments à confiance élevée · Maj+Entrée confirmer la sélection",
+      "review": "Tab visite d'abord les champs à faible confiance · Entrée confirmer · Échap quitter un champ · J suivant · K précédent",
+      "title": "Clavier"
+    },
+    "kind": {
+      "asset": "Immobilisation",
+      "bill": "Facture fournisseur",
+      "expense": "Note de frais"
+    },
+    "loadFailed": "La boîte de saisie n'a pas pu être chargée.",
+    "reading": "Lecture du document…",
+    "retry": "Réessayer",
+    "review": {
+      "back": "Boîte de saisie",
+      "counter": "{position} sur {total} à vérifier",
+      "loadFailed": "Cet élément n'a pas pu être chargé.",
+      "next": "Suivant",
+      "previous": "Précédent",
+      "title": "Vérifier le reçu"
+    },
+    "status": {
+      "check": "{count, plural, one {# champ à vérifier} other {# champs à vérifier}}",
+      "ready": "Prêt"
+    },
+    "tab": {
+      "confirmed": "Terminés",
+      "count": "{label} ({count})",
+      "dismissed": "Écartés",
+      "failed": "Lecture échouée",
+      "reading": "En lecture",
+      "review": "À vérifier"
+    },
+    "viewer": {
+      "highlight": "Où {field} a été lu",
+      "nextPage": "Page suivante",
+      "page": "Page {page} de {name}",
+      "pageOf": "Page {page} sur {pages}",
+      "previousPage": "Page précédente",
+      "rotate": "Pivoter",
+      "title": "Document",
+      "zoom": "{percent} %",
+      "zoomIn": "Agrandir",
+      "zoomOut": "Réduire"
+    }
+  },
   "catalogue": {
     "gated": {
       "askOwner": "Ask the owner",
@@ -6462,6 +6591,7 @@
     "banking": "Banking",
     "bills": "Bills",
     "budgets": "Budgets",
+    "capture": "Boîte de saisie",
     "ccaSchedule": "Annexe de DPA",
     "chartOfAccounts": "Chart of accounts",
     "contacts": "Contacts",

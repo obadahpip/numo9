@@ -40,6 +40,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.currencies.urls")),  # currencies and exchange rates (R-01)
     path("api/v1/", include("numo9.projects.urls")),  # projects (J-01)
     path("api/v1/", include("numo9.budgets.urls")),  # budgets (K-04)
+    path("api/v1/", include("numo9.capture.urls")),  # receipt and bill capture (E-05)
     path("api/v1/", include("numo9.finance.urls")),  # loan register (FN-01)
     path("api/v1/", include("numo9.timesheets.urls")),  # timesheets (J-02)
     path("api/v1/", include("numo9.assets.urls")),  # fixed-asset register (I-01)

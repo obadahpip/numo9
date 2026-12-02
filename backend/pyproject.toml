@@ -49,6 +49,11 @@ module = ["allauth", "allauth.*", "qrcode", "qrcode.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
+# pytesseract ships no type information (E-05-T05 on-server OCR).
+module = ["pytesseract", "pytesseract.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
 # django-anymail ships no type information (A-07-T03).
 module = ["anymail", "anymail.*"]
 ignore_missing_imports = true

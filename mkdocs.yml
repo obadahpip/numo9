@@ -74,6 +74,7 @@ nav:
       - "ADR-0009 — Unit conversion precision and rounding": adr/0009-unit-conversion-precision-and-rounding.md
       - "ADR-0010 — Loan engine": adr/0010-loan-engine.md
       - "ADR-0011 — Inventory costing model": adr/0011-inventory-costing-model.md
+      - "ADR-0012 — Document extraction provider": adr/0012-document-extraction-provider.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
@@ -145,6 +146,7 @@ nav:
       - "Depreciation templates": user-guide/depreciation-templates.md
       - "The CCA schedule and claim (tax book)": user-guide/cca-claim.md
       - "Expense claims": user-guide/expense-claims.md
+      - "Receipt and bill capture": user-guide/receipt-and-bill-capture.md
       - "Changing your GST/HST filing frequency": user-guide/changing-filing-frequency.md
       - "Stopping and restarting GST/HST or QST filing": user-guide/stopping-and-restarting-filing.md
       - "Preparing and filing your GST/HST return": user-guide/gst-hst-return.md
@@ -162,6 +164,7 @@ nav:
       - "Permission catalogue (generated)": reference/permission-catalogue.md
       - "Data dictionary": reference/data-dictionary.md
       - "Assurance rules reference": reference/assurance-rules.md
+      - "Capture field accuracy (generated)": reference/capture-accuracy.md
   - Design:
       - "Brand tokens": design/brand-tokens.md
       - "Phase 0 wireframes": design/wireframes.md

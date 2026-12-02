@@ -519,6 +519,54 @@ Unique (budget, account, project, period) with an empty project counting as one 
 (`budgets_line_unique_cell`, `NULLS NOT DISTINCT`); index `budgets_line_acct_idx` on
 `(organisation, account, period)`.
 
+## Receipt and bill capture (`capture`) {#capture}
+
+User guide: [Receipt and bill capture](../user-guide/receipt-and-bill-capture.md) (E-05,
+ADR-0012). The tables are organisation-owned with row-level security; rows are soft-deleted.
+Confirming and dismissing are audited on the document (`capture.item.confirmed`,
+`capture.item.dismissed`).
+
+### `capture_extractionjob` — Capture item {#capture-extractionjob}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `document_id` | bigint → `files_document` | no | One live item per document (`capture_job_one_per_document`) |
+| `provider` | varchar(40) | no | `onserver`, `azure_di`, `fixture` (tests) — the reader that read it |
+| `status` | varchar(8) | no | `queued`, `running`, `done`, `failed` ("Read failed — enter manually") (`capture_job_status_valid`) |
+| `review_status` | varchar(10) | no | `pending`, `confirmed`, `dismissed` (`capture_job_review_valid`) |
+| `raw_result` | jsonb | no | Pages, words with boxes, provider fields, totals check, supplier match, tax mapping |
+| `duration_ms`, `attempts`, `error_code` | int, smallint, varchar(80) | yes / no / no | The last reading |
+| `started_at`, `finished_at` | timestamptz | yes | |
+| `notes` | jsonb | no | Codes: `rotated`, `deskewed`, `totals_mismatch`, `tax_rate_mismatch`, `credit_note`, `several_invoices`, `provider_*` |
+| `document_date`, `currency` | date, varchar(3) | yes / no | As read (the period / tax-year tags of the file come from the date) |
+| `min_confidence` | numeric(4, 3) | yes | Lowest field confidence, 0–1 (`capture_job_min_confidence_range`) |
+| `supplier_id`, `supplier_match` | bigint → `contacts_contact`, varchar(8) | yes / no | Matched supplier and how: `bn`, `name` |
+| `lines` | jsonb | no | Proposed item lines `[{description, amount}]` |
+| `created_kind`, `created_object_id` | varchar(8), uuid | no / yes | `bill`, `expense`, `asset` and the draft's public id; required once confirmed (`capture_job_confirmed_has_record`) |
+| `confirmed_by_id`, `confirmed_at` | bigint → `accounts_user`, timestamptz | yes | |
+
+### `capture_extractedfield` — Extracted field {#capture-extractedfield}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `job_id` | bigint → `capture_extractionjob` | no | A name once per item (`capture_field_once_per_job`) |
+| `name` | varchar(40) | no | `supplier`, `supplier_name`, `supplier_bn`, `invoice_number`, `date`, `currency`, `subtotal`, `gst`, `hst`, `qst`, `pst`, `tax_total`, `total`, `account`, `tax_code` |
+| `value`, `raw_text` | text, varchar(300) | no | Normalised value; the text it was read from |
+| `confidence` | numeric(4, 3) | no | 0–1 (`capture_field_confidence_range`): High ≥ 0.90, Medium ≥ 0.60 |
+| `bbox` | jsonb | yes | `{page, x0, y0, x1, y1}` normalised to the page, top-left origin |
+| `source` | varchar(12) | no | `text_layer`, `ocr`, `provider`, `derived`, `hint`, `match` (`capture_field_source_valid`) |
+| `corrected_value`, `corrected` | text, boolean | no | What the person kept on confirmation and whether it differs (accuracy log) |
+
+### `capture_supplierhint` — Supplier hint {#capture-supplierhint}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `contact_id` | bigint → `contacts_contact` | no | One per supplier among live rows (`capture_hint_one_per_supplier`) |
+| `account_id` | bigint → `ledger_account` | yes | The account kept on the last confirmation |
+| `tax_code_key` | varchar(60) | no | The tax code key kept (`purchase.ON.standard`…) |
+| `streak`, `confirmations` | integer | no | Same values in a row (two or more: High); all confirmations |
+| `last_confirmed_at` | timestamptz | yes | |
+
 ## Timesheets (`timesheets`) {#timesheets}
 
 User guide: [Timesheets and time approval](../user-guide/timesheets.md) (J-02). The tables are

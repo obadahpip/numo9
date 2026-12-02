@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1360   Remaining: 1427   Progress: 48.80%
+TOTAL ATOMIC TASKS: 2787   Completed: 1382   Remaining: 1405   Progress: 49.59%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1747,28 +1747,28 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-03-T24 — i18n keys, glossary terms (UCC/FNACC, CCA/DPA) + accountant guide page
 
 [E-05]
-❌ E-05-T01 — Wireframes: split-view review, confidence states, batch mode, empty state
-❌ E-05-T02 — ADR: extraction provider interface + default on-server engine; data-residency rules
-❌ E-05-T03 — ExtractionJob model (file, provider, status Queued/Running/Done/Failed, raw result, duration) + ExtractedField (name, value, confidence, bbox)
-❌ E-05-T04 — ExtractionProvider interface + fixture provider for tests
-❌ E-05-T05 — Default provider: PDF text layer (pdfplumber) + OCR (Tesseract en/fr) with preprocessing (deskew, rotate)
-❌ E-05-T06 — Field parsers: date (en-CA/fr-CA formats), totals, GST/HST/QST/PST amounts, BN/GST number regex, invoice number
-❌ E-05-T07 — Confidence scoring per field (source quality + parser certainty + cross-check subtotal+tax=total)
-❌ E-05-T08 — Supplier matching (BN/GST no. → exact; name fuzzy) + create-supplier suggestion
-❌ E-05-T09 — Tax mapping to G-01 codes via place of supply (G-02) and amount check
-❌ E-05-T10 — Duplicate check before create (E-02 rules)
-❌ E-05-T11 — Celery pipeline on file arrival (A-06 inbound) with timeout/retry and failure state
-❌ E-05-T12 — Supplier hint learning (default account/tax from confirmed corrections)
-❌ E-05-T13 — Period/tax-year tagging from document date
-❌ E-05-T14 — API /api/v1/capture/items/ list/get/confirm (→ bill/expense/asset draft)
-❌ E-05-T15 — Split-view review UI with document viewer and field-region highlight
-❌ E-05-T16 — Confidence dots + low-confidence-first tab order + keyboard shortcuts
-❌ E-05-T17 — Batch mode (next/previous, bulk confirm high-confidence items)
-❌ E-05-T18 — Accuracy measurement script over labelled fixture set (≥ 50 documents EN/FR)
-❌ E-05-T19 — Security: MIME validation, password-protected PDF rejection, no PII in logs
-❌ E-05-T20 — Optional paid provider adapter behind feature flag (client decision)
-❌ E-05-T21 — Gap-32 test (confidence shown per field; period tag)
-❌ E-05-T22 — i18n + guide
+✅ E-05-T01 — Wireframes: split-view review, confidence states, batch mode, empty state
+✅ E-05-T02 — ADR: extraction provider interface + default on-server engine; data-residency rules
+✅ E-05-T03 — ExtractionJob model (file, provider, status Queued/Running/Done/Failed, raw result, duration) + ExtractedField (name, value, confidence, bbox)
+✅ E-05-T04 — ExtractionProvider interface + fixture provider for tests
+✅ E-05-T05 — Default provider: PDF text layer (pdfplumber) + OCR (Tesseract en/fr) with preprocessing (deskew, rotate)
+✅ E-05-T06 — Field parsers: date (en-CA/fr-CA formats), totals, GST/HST/QST/PST amounts, BN/GST number regex, invoice number
+✅ E-05-T07 — Confidence scoring per field (source quality + parser certainty + cross-check subtotal+tax=total)
+✅ E-05-T08 — Supplier matching (BN/GST no. → exact; name fuzzy) + create-supplier suggestion
+✅ E-05-T09 — Tax mapping to G-01 codes via place of supply (G-02) and amount check
+✅ E-05-T10 — Duplicate check before create (E-02 rules)
+✅ E-05-T11 — Celery pipeline on file arrival (A-06 inbound) with timeout/retry and failure state
+✅ E-05-T12 — Supplier hint learning (default account/tax from confirmed corrections)
+✅ E-05-T13 — Period/tax-year tagging from document date
+✅ E-05-T14 — API /api/v1/capture/items/ list/get/confirm (→ bill/expense/asset draft)
+✅ E-05-T15 — Split-view review UI with document viewer and field-region highlight
+✅ E-05-T16 — Confidence dots + low-confidence-first tab order + keyboard shortcuts
+✅ E-05-T17 — Batch mode (next/previous, bulk confirm high-confidence items)
+✅ E-05-T18 — Accuracy measurement script over labelled fixture set (≥ 50 documents EN/FR)
+✅ E-05-T19 — Security: MIME validation, password-protected PDF rejection, no PII in logs
+✅ E-05-T20 — Optional paid provider adapter behind feature flag (client decision)
+✅ E-05-T21 — Gap-32 test (confidence shown per field; period tag)
+✅ E-05-T22 — i18n + guide
 
 [H-09]
 ❌ H-09-T01 — Wireframes + chart spec (dataviz palette, data-table alternative, mobile layout)

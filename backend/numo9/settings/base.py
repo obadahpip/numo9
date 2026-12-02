@@ -83,6 +83,7 @@ INSTALLED_APPS = [
     "numo9.timesheets",  # J-02 timesheets
     "numo9.budgets",  # K-04 budgets
     "numo9.assets",  # I-01 fixed-asset register (Fixed assets & CCA)
+    "numo9.capture",  # E-05 receipt and bill capture (OCR)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -735,6 +736,20 @@ NUMO9_CLAMD_TIMEOUT = env_int("NUMO9_CLAMD_TIMEOUT", 60)
 # webhook with NUMO9_INBOUND_WEBHOOK_SECRET (HMAC-SHA256). Empty secret = inbound refused.
 NUMO9_INBOUND_DOMAIN = env_str("NUMO9_INBOUND_DOMAIN", "in.numo9.ca")
 NUMO9_INBOUND_WEBHOOK_SECRET = env_str("NUMO9_INBOUND_WEBHOOK_SECRET", "")
+# Receipt and bill capture (E-05, ADR-0012): the extraction provider that reads documents —
+# "onserver" (pdfplumber + Tesseract on Numo9's own servers) unless configured otherwise.
+NUMO9_CAPTURE_PROVIDER = env_str("NUMO9_CAPTURE_PROVIDER", "onserver")
+# Seconds Tesseract may spend on one page before the reading counts as timed out (retried).
+NUMO9_CAPTURE_OCR_TIMEOUT = env_int("NUMO9_CAPTURE_OCR_TIMEOUT", 60)
+# Where documents may be sent to be read (ADR-0012 rule 3): region codes of paid readers allowed —
+# "eu" per ADR-0002 (Hetzner Helsinki). A paid reader is used only for organisations with the
+# platform flag capture.paid_provider, once it is configured here (sub-processor SP-09).
+NUMO9_CAPTURE_ALLOWED_REGIONS = tuple(
+    r.strip() for r in env_str("NUMO9_CAPTURE_ALLOWED_REGIONS", "eu").split(",") if r.strip()
+)
+NUMO9_CAPTURE_AZURE_ENDPOINT = env_str("NUMO9_CAPTURE_AZURE_ENDPOINT", "")
+NUMO9_CAPTURE_AZURE_KEY = env_str("NUMO9_CAPTURE_AZURE_KEY", "")
+NUMO9_CAPTURE_AZURE_REGION = env_str("NUMO9_CAPTURE_AZURE_REGION", "")
 
 # Audit log (A-04-T04): proxies in front of the app whose X-Forwarded-For is trusted for the
 # client IP (Caddy in staging/prod: 1). 0 = use REMOTE_ADDR.

@@ -56,6 +56,10 @@ python-magic==0.4.27
 pillow==13.0.0
 pillow-heif==1.8.1
 pypdfium2==5.15.2
+# Receipt and bill capture (E-05, ADR-0012): PDF text layer with word boxes, Tesseract OCR (needs
+# tesseract-ocr + tesseract-ocr-eng + tesseract-ocr-fra in the image)
+pdfplumber==0.11.10
+pytesseract==0.3.13
 # Recurring journal schedules: RFC 5545 RRULE parsing and occurrences (C-04-T04, T05)
 python-dateutil==2.9.0.post0
 # Regex conditions of bank rules with a timeout guard against catastrophic backtracking (F-04-T04)

@@ -45,6 +45,11 @@ const labels = defineMessages({
   banking: { id: "routes.banking", defaultMessage: "Banking", description: "Module name" },
   reports: { id: "routes.reports", defaultMessage: "Reports", description: "Module name (K-01)" },
   bills: { id: "routes.bills", defaultMessage: "Bills", description: "Module name (E-02)" },
+  capture: {
+    id: "routes.capture",
+    defaultMessage: "Capture inbox",
+    description: "Module name (E-05): receipts and bills read from documents, to review",
+  },
   sales: {
     id: "routes.sales",
     defaultMessage: "Sales overview",
@@ -468,6 +473,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.bills,
     settings: "settings/lock-dates",
     aliases: ["bills", "bill", "payables", "accounts-payable", "accountspayable/search.aspx"],
+  },
+  {
+    // E-05-T15: receipts and bills read from the documents inbox, reviewed in a split view
+    // (capture is part of Accounting, gap #51).
+    path: "purchases/capture",
+    feature: "accounting.documents.read",
+    label: labels.capture,
+    aliases: ["capture", "receipts", "receipt-capture", "bill-capture", "files/capture"],
   },
   {
     path: "purchases/orders",
