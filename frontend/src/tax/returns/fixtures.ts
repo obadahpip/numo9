@@ -86,3 +86,90 @@ export function taxReturn(over: Partial<TaxReturn> = {}): TaxReturn {
     ...over,
   };
 }
+
+// ---- QST return (G-04-T08): the FPZ-500 QST part, the June 2026 fixture of the backend tests
+const QST_LINES: [string, string, string, string][] = [
+  // line, label, amount, flags: d = drill, e = entry, t = total
+  ["101", "Total supplies", "1200.00", "d"],
+  ["203", "QST collected or collectible", "99.75", "d"],
+  ["204", "Adjustments to be added to the net QST", "0.00", "de"],
+  ["205", "Total QST and adjustments", "99.75", "t"],
+  ["206", "Input tax refunds (ITRs)", "44.89", "d"],
+  ["207", "Adjustments to be deducted", "0.00", "de"],
+  ["208", "Total ITRs and adjustments", "44.89", "t"],
+  ["209", "Net QST", "54.86", "t"],
+  ["210", "Instalments", "0.00", "e"],
+  ["211", "Rebates", "0.00", "e"],
+  ["212", "Total other credits", "0.00", "t"],
+  ["213", "Balance (line 209 minus line 212)", "54.86", "t"],
+  ["214", "Refund claimed", "0.00", ""],
+  ["215", "Payment", "54.86", ""],
+];
+
+export const QST_RETURN_ID = "7d2b0a52-41c7-4c3e-9a55-0f6f3c7a0002";
+
+export function qstReturn(over: Partial<TaxReturn> = {}): TaxReturn {
+  return taxReturn({
+    id: QST_RETURN_ID,
+    registration: "reg-qst",
+    registration_type: "qst",
+    form: {
+      code: "FPZ-500",
+      edition: "FPZ-500-V",
+      authority: "RQ",
+      title: "QST return",
+      confirmed: false,
+    },
+    lines: QST_LINES.map(([line, label, amount, flags]) => ({
+      line,
+      label,
+      amount,
+      drill: flags.includes("d"),
+      entry: flags.includes("e"),
+      total: flags.includes("t"),
+    })),
+    versions: [
+      {
+        id: QST_RETURN_ID,
+        version: 1,
+        status: "draft",
+        current: true,
+        filed_on: null,
+        confirmation_no: "",
+        amend_reason: "",
+      },
+    ],
+    ...over,
+  });
+}
+
+export const CHECKLIST_BLOCKED = {
+  ready: false,
+  difference: "10.00",
+  items: [
+    {
+      code: "bank_uncoded",
+      severity: "blocker",
+      ok: false,
+      count: 2,
+      label: "Bank statement lines in the period not coded",
+      url: "/o/acme/banking",
+    },
+    {
+      code: "draft_invoices",
+      severity: "blocker",
+      ok: true,
+      count: 0,
+      label: "Draft or unapproved invoices dated in the period",
+      url: "/o/acme/sales/invoices?status=draft",
+    },
+    {
+      code: "earlier_unfiled",
+      severity: "warning",
+      ok: false,
+      count: 1,
+      label: "Earlier periods of this registration not filed",
+      url: "",
+    },
+  ],
+};

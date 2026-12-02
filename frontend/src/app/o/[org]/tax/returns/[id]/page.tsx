@@ -12,7 +12,7 @@ interface Params {
 
 const UUID = /^[0-9a-f-]{1,64}$/i;
 
-/** Tax → a GST/HST return worksheet (G-03-T11, T12). */
+/** Tax → a return worksheet, GST/HST (G-03-T11, T12) or QST (G-04-T08). */
 export default async function ReturnPage({ params }: { params: Promise<Params> }) {
   const { org, id } = await params;
   if (!ORG_SLUG.test(org) || !UUID.test(id)) notFound();

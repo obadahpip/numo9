@@ -1,9 +1,11 @@
 "use client";
 
 /**
- * The GST/HST returns (G-03-T11), `/o/:org/tax/returns`: a registration's filing periods, each
- * with its return (status, version) or "Prepare return"; preparing opens the worksheet. A filed
- * period shows the lock (G-03-T12).
+ * The returns of one kind of registration, one screen for both: GST/HST (G-03-T11),
+ * `/o/:org/tax/returns`, and QST (G-04-T08), `/o/:org/tax/returns/qst` — a registration's filing
+ * periods (each with its own frequency), each with its return (status, version) or "Prepare
+ * return"; preparing opens the shared worksheet. A filed period shows the lock (G-03-T12). The
+ * GST/HST screen links to the QST returns only for a Quebec registrant (hidden, not gated).
  */
 import {
   Button,
@@ -23,11 +25,17 @@ import type { Registration } from "@/settings/general/registrations";
 import { useFormatMessage } from "@/i18n";
 import { filingApi, type FilingPeriod } from "@/tax/filing/api";
 
-import { returnUrl, returnsApi, type TaxReturn } from "./api";
+import { returnUrl, returnsListUrl, returnsApi, type ReturnKind, type TaxReturn } from "./api";
 import { retm } from "./messages";
 import { returnRegistrations } from "./registrations";
 
-export function ReturnsScreen({ org }: { org: string }) {
+export interface ReturnsScreenProps {
+  org: string;
+  /** GST/HST (default) or QST returns. */
+  kind?: ReturnKind;
+}
+
+export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const router = useRouter();
@@ -38,15 +46,18 @@ export function ReturnsScreen({ org }: { org: string }) {
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
+  const [hasOther, setHasOther] = useState(false);
+  const other: ReturnKind = kind === "qst" ? "rt" : "qst";
 
   const loadRegistrations = useCallback(async () => {
     setFailed(false);
     const answer = await returnRegistrations(org);
     if (answer.status !== 200 || !answer.body) return setFailed(true);
-    const filing = answer.body.filter((r) => r.type === "rt");
+    const filing = answer.body.filter((r) => r.type === kind);
+    setHasOther(answer.body.some((r) => r.type === other));
     setRegistrations(filing);
     setChosen((current) => current || filing[0]?.id || "");
-  }, [org]);
+  }, [org, kind, other]);
 
   useEffect(() => {
     void loadRegistrations();
@@ -71,7 +82,10 @@ export function ReturnsScreen({ org }: { org: string }) {
   async function prepare(period: string) {
     setBusy(period);
     setError("");
-    const answer = await returnsApi.generate(org, period);
+    const answer =
+      kind === "qst"
+        ? await returnsApi.qstGenerate(org, period)
+        : await returnsApi.generate(org, period);
     setBusy("");
     if (answer.status === 201) router.push(returnUrl(org, answer.body.id));
     else setError(answer.body?.detail ?? fm(retm.loadFailed));
@@ -91,15 +105,33 @@ export function ReturnsScreen({ org }: { org: string }) {
     returns.filter((r) => r.period.id === period).sort((a, b) => b.version - a.version)[0];
 
   return (
-    <div className="flex flex-col gap-4" data-testid="returns-screen">
-      <div>
-        <h1 className="text-xl font-semibold">{fm(retm.listTitle)}</h1>
-        <p className="text-sm text-fg-muted">{fm(retm.listIntro)}</p>
+    <div className="flex flex-col gap-4" data-testid="returns-screen" data-kind={kind}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-semibold">
+            {fm(kind === "qst" ? retm.listTitleQst : retm.listTitle)}
+          </h1>
+          <p className="text-sm text-fg-muted">
+            {fm(kind === "qst" ? retm.listIntroQst : retm.listIntro)}
+          </p>
+        </div>
+        {hasOther ? (
+          <Link
+            href={returnsListUrl(org, other)}
+            className="text-sm"
+            data-testid="returns-other-kind"
+          >
+            {fm(other === "qst" ? retm.qstLink : retm.gstLink)}
+          </Link>
+        ) : null}
       </div>
       {registrations === null ? (
         <SkeletonText lines={4} />
       ) : registrations.length === 0 ? (
-        <EmptyState title={fm(retm.noRegistration)} compact />
+        <EmptyState
+          title={fm(kind === "qst" ? retm.noRegistrationQst : retm.noRegistration)}
+          compact
+        />
       ) : (
         <>
           {registrations.length > 1 ? (
