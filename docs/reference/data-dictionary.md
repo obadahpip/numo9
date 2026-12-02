@@ -1420,6 +1420,21 @@ total, **GL inventory balance** and **difference** footer — an `error` alert w
 181–365 / > 365 days, FIFO layers or receipt dates). The items API's `low_stock` is the number of
 open alerts of the item.
 
+Inventory analytics (H-09, definitions in `docs/analytics/metrics.md`):
+
+- `inventory_salesitemfact` — derived rows written only by `numo9.inventory.analytics_facts`
+  (never edited by people): `date`, `kind` (`invoice` — a line of the current invoice revision;
+  `void` — the same negated on the void date; `credit_note` — negative; `cost_adjustment` — a cost
+  correction of a sales movement, COGS only: quantity and revenue 0, checked), `item_id`,
+  `location_id` (tracked items), `customer_id`, `category_id`, `price_list_id` (the customer's),
+  `item_type` (at build time), `qty_base` (base unit, 6 dp), `revenue_base` and `cogs_base`
+  (base currency, 2 dp), `document_type` (`sales.invoice` / `sales.credit_note`), `document_id`,
+  `revision_id`, `line_id` (public ids) and `document_number`. **Hash-partitioned by
+  organisation** (16 partitions `inventory_salesitemfact_p00` … `p15`, primary key
+  `(organisation_id, id)` from `inventory_salesitemfact_id_seq`), forced RLS on the parent and
+  every partition; indexes for the rankings (`organisation, date, item` including the figures),
+  the item tab / drill (`organisation, item, date`) and the per-document rebuild.
+
 ## Finance (`finance`) {#finance}
 
 Design: [ADR-0010 loan engine](../adr/0010-loan-engine.md) (FN-01, the plan's "ADR-007"); user
