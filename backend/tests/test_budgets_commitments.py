@@ -109,6 +109,7 @@ def test_revised_wins_and_drafts_or_tax_budgets_are_not_used(books: dict[str, An
     revised = budget(org, "FY2026 revised", version="revised")
     line(revised, books["expense"], 1, "5000")
     draft_only = commitments(org, by="account", date_to=JUNE)
+    assert draft_only.budget is not None
     assert draft_only.budget["name"] == "FY2026 operating"  # the revised one is still a draft
     tax = budget(org, "Tax plan", book="tax")
     line(tax, books["expense"], 1, "1")
@@ -118,6 +119,7 @@ def test_revised_wins_and_drafts_or_tax_budgets_are_not_used(books: dict[str, An
         revised.status = "approved"
         revised.save()
     result = commitments(org, by="account", date_to=JUNE)
+    assert result.budget is not None
     assert result.budget["name"] == "FY2026 revised"
     assert _rows(result)[books["expense"].code].budget == D("5000")
 

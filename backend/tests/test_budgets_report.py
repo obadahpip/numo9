@@ -44,7 +44,8 @@ def ctx() -> dict[str, Any]:
 def _run(ctx: dict[str, Any], **params: Any) -> dict[str, Any]:
     response = ctx["client"].get(ctx["run"], {**Q1, **params})
     assert response.status_code == 200, response.content
-    return response.json()
+    body: dict[str, Any] = response.json()
+    return body
 
 
 def _rows(body: dict[str, Any]) -> dict[str, dict[str, Any]]:

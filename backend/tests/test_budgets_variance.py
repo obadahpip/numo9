@@ -21,7 +21,7 @@ from tests.budget_helpers import budget, bva_books
 
 pytestmark = pytest.mark.django_db
 D = Decimal
-Q1 = {"date_from": dt.date(2026, 1, 1), "date_to": dt.date(2026, 3, 31)}
+Q1: dict[str, Any] = {"date_from": dt.date(2026, 1, 1), "date_to": dt.date(2026, 3, 31)}
 
 
 @pytest.fixture

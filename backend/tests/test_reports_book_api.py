@@ -43,6 +43,7 @@ NO_BOOK = {
     "stock_movement_summary",
     "stock_movement_detail",
     "stock_aging",
+    "budget_vs_actual",  # K-04-T07: actuals come from the budget's own book (Budget.book)
 }
 
 

@@ -204,7 +204,7 @@ def test_fill_preview_saves_nothing(ctx: dict[str, Any]) -> None:
 
 
 def _export(c: Client, base: str, made: Budget) -> bytes:
-    response = c.get(f"{base}/{made.public_id}/export")
+    response: Any = c.get(f"{base}/{made.public_id}/export")
     assert response.status_code == 200
     assert response["Content-Type"].startswith("application/vnd.openxmlformats")
     assert "attachment;" in response["Content-Disposition"]
