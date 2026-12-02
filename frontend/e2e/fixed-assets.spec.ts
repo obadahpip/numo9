@@ -138,3 +138,71 @@ test("register: the strip shows 0.00 on the fixture and tab counts equal their l
   }
   await expectAccessible(page);
 });
+
+async function mockForm(page: Page) {
+  await mockRegister(page);
+  await page.route("**/api/v1/o/acme/cca-classes*", (r) =>
+    r.fulfill({
+      json: {
+        results: [
+          {
+            id: 3,
+            class_no: "8",
+            description: "furniture, fixtures, most equipment",
+            rate: "20.00",
+            method: "db",
+            rate_label: "20 % declining balance",
+            label: "Class 8 — furniture, fixtures, most equipment · 20 % declining balance",
+            half_year_rule: true,
+            aii_eligible: true,
+            immediate_expensing_eligible: true,
+            cost_cap: null,
+            effective_from: "1990-01-01",
+            effective_to: null,
+          },
+        ],
+      },
+    }),
+  );
+  await page.route("**/api/v1/o/acme/assets/schedule-preview", async (r) => {
+    const body = r.request().postDataJSON() as { book_rate?: string | null };
+    const rate = Number(body.book_rate ?? 0);
+    const years = ["2026", "2027", "2028", "2029", "2030"];
+    await r.fulfill({
+      json: {
+        rows: years.map((year, index) => ({
+          start: `${year}-01-01`,
+          end: `${year}-12-31`,
+          book_opening_nbv: null,
+          book_charge: index === 0 ? (10000 * rate * 0.005).toFixed(2) : "0.00",
+          book_closing_nbv: null,
+          ucc_opening: null,
+          cca: ["1000.00", "1800.00", "1440.00", "1152.00", "921.60"][index],
+          ucc_closing: null,
+        })),
+        totals: { book_charge: "0.00", cca: "6313.60" },
+        problems: {},
+      },
+    });
+  });
+}
+
+test("asset form: changing the rate updates the preview in under 300 ms", async ({ page }) => {
+  await mockForm(page);
+  await page.goto(`/o/${ORG}/accounting/fixed-assets/new`);
+  await page.getByLabel("Asset type").selectOption(FURNITURE);
+  await page.getByLabel("Amortization method").selectOption("db");
+  const rate = page.getByLabel("Rate (%)");
+  await rate.fill("20");
+  const preview = page.getByRole("region", { name: "Five-year schedule" });
+  const firstYear = preview.locator("[data-preview-row='2026-12-31'] [data-book]");
+  await expect(firstYear).toHaveText("$1,000.00");
+  await expect(preview.locator("[data-preview-row='2027-12-31'] [data-cca]")).toHaveText(
+    "$1,800.00",
+  );
+  const started = Date.now();
+  await rate.fill("30");
+  await expect(firstYear).toHaveText("$1,500.00", { timeout: 300 });
+  expect(Date.now() - started).toBeLessThan(300);
+  await expectAccessible(page);
+});
