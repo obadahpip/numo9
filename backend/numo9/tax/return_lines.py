@@ -327,6 +327,39 @@ def as_text(lines: dict[str, Decimal]) -> dict[str, str]:
 
 #: The lines whose figure is a sum of documents (G-03-T05); the others are sums of lines.
 DRILL_LINES = ("101", "103", "104", "106", "107")
+#: The GST34 lines shown as totals (bold, ruled above) on the worksheet and its exports.
+TOTAL_LINES = frozenset({"105", "108", "109", "112", "113A", "113C"})
+
+
+def layout(period: Any) -> list[dict[str, Any]]:
+    """The worksheet's lines for a period's return, in form order, with their labels in the
+    active language: ``{"line", "label", "drill", "entry", "total"}`` — one layout for the
+    GST/HST and the QST return (G-04-T08). The QST lines come from the FPZ-500 edition in
+    force (data); a ``total`` line shown bold is a sum (``max``/``min`` lines — refund,
+    payment — are not)."""
+    if period.registration.type == "qst":
+        form = return_form(period)
+        return [
+            {
+                "line": row.line,
+                "label": row.label,
+                "drill": row.drill,
+                "entry": row.kind == "entry" or row.accepts_entry,
+                "total": row.kind == "total" and not row.formula.startswith(("max(", "min(")),
+            }
+            for row in form.lines.order_by("position")
+        ]
+    labels = line_labels()
+    return [
+        {
+            "line": line,
+            "label": labels[line],
+            "drill": line in DRILL_LINES,
+            "entry": line in ENTRY_LINES,
+            "total": line in TOTAL_LINES,
+        }
+        for line in LINES
+    ]
 
 
 def drill_source(period: Any, line: str) -> str | None:

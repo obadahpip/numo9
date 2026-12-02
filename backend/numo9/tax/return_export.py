@@ -18,10 +18,9 @@ from django.utils.translation import gettext as _
 
 from numo9.documents.formatting import format_date, format_money
 
-from .return_lines import LINES, line_labels
+from .return_lines import LINES, TOTAL_LINES, line_labels
 
-#: The lines shown as totals (bold, ruled above) — as on the worksheet screen.
-TOTAL_LINES = frozenset({"105", "108", "109", "112", "113A", "113C"})
+__all__ = ["LINES", "TOTAL_LINES", "filename", "render_csv", "render_pdf", "rows"]
 
 
 def rows(tax_return: Any, locale: str = "en-ca") -> list[tuple[str, str, str]]:

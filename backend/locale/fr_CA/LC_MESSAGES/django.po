@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 02:14-0500\n"
+"POT-Creation-Date: 2026-12-02 02:27-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17775,6 +17775,9 @@ msgstr "Une modification de cette déclaration est déjà en cours."
 #, python-format
 msgid "No open period after %(period)s can carry the adjustment."
 msgstr "Aucune période ouverte après %(period)s ne peut recevoir le redressement."
+
+msgid "That period isn't a QST filing period."
+msgstr "Cette période n’est pas une période de déclaration de la TVQ."
 
 #, python-format
 msgid "The fiscal year started on %(start)s: changing to the %(basis)s basis during the year leaves the returns already filed on the %(current)s basis."

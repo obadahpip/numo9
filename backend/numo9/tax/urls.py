@@ -73,6 +73,7 @@ urlpatterns = [
     path(f"{REG}restart", filing_api.FilingRestartView.as_view(), name="tax-filing-restart"),
     path(f"{REG}events", filing_api.FilingEventListView.as_view(), name="tax-filing-events"),
     path(f"{ORG}tax/returns", returns_api.TaxReturnListView.as_view(), name="tax-returns"),
+    path(f"{ORG}tax/returns/qst", returns_api.QstReturnListView.as_view(), name="tax-returns-qst"),
     path(RET, returns_api.TaxReturnDetailView.as_view(), name="tax-return"),
     path(
         f"{RET}/recalculate",
@@ -88,4 +89,10 @@ urlpatterns = [
     path(f"{RET}/drill", returns_api.TaxReturnDrillView.as_view(), name="tax-return-drill"),
     path(f"{RET}/pdf", returns_api.TaxReturnPdfView.as_view(), name="tax-return-pdf"),
     path(f"{RET}/csv", returns_api.TaxReturnCsvView.as_view(), name="tax-return-csv"),
+    path(
+        f"{RET}/checklist",
+        returns_api.TaxReturnChecklistView.as_view(),
+        name="tax-return-checklist",
+    ),
+    path(f"{RET}/tie-out", returns_api.TaxReturnTieOutView.as_view(), name="tax-return-tie-out"),
 ]
