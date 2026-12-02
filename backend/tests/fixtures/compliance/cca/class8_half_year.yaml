@@ -1,0 +1,20 @@
+# I-03-T23 — Class 8 addition in the year: half-year rule. Plan: "Class 8 10,000 → 1,000 yr 1".
+name: class8_half_year
+tax_year: 2026
+fye: [12, 31]
+ni_before_cca: '5000.00'
+assets:
+- {class_no: '8', addition: '10000.00', in_service: '2026-07-01'}
+# Worked: UCC before CCA 0 + 10,000 = 10,000; half-year −½ × 10,000 = −5,000; base 5,000 × 20 %
+# = 1,000.00 max; full claim; closing 10,000 − 1,000 = 9,000.00.
+pools:
+- {class_no: '8', opening_ucc: '0.00', additions: '10000.00', dispositions: '0.00',
+   adjustments: '-5000.00', max_cca: '1000.00', claim: '1000.00', closing_ucc: '9000.00',
+   recapture: '0.00', terminal_loss: '0.00'}
+expected:
+  claim_total: '1000.00'
+  ni_after_cca: '4000.00'
+  carry_forward: '0.00'
+  loss_effect: none
+  optimal: {'8': '1000.00'}
+  next_year_opening: {'8': '9000.00'}
