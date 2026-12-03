@@ -189,7 +189,9 @@ def test_lines_behind_one_figure(ctx: dict[str, Any]) -> None:
 @pytest.mark.urls(__name__)
 def test_abc_settings_and_permissions(ctx: dict[str, Any]) -> None:
     url = f"{ctx['base']}/analytics/settings"
-    assert ok(ctx["client"].get(url)) == {"abc_a": "80.00", "abc_b": "15.00", "abc_c": "5.00"}
+    abc = ("abc_a", "abc_b", "abc_c")  # H-10 adds the movement thresholds to the same body
+    assert {k: v for k, v in ok(ctx["client"].get(url)).items() if k in abc} == {
+        "abc_a": "80.00", "abc_b": "15.00", "abc_c": "5.00"}  # fmt: skip
     bad = ctx["client"].put(url, {"abc_a": "90", "abc_b": "10"}, content_type="application/json")
     assert bad.status_code == 400 and bad.json()["code"] == "inventory.analytics.abc_thresholds"
     clerk = User.objects.create_user("clerk@maple.ca", name="Pat Clerk")
@@ -200,7 +202,8 @@ def test_abc_settings_and_permissions(ctx: dict[str, Any]) -> None:
     change = {"abc_a": "70", "abc_b": "20"}
     assert browser.put(url, change, content_type="application/json").status_code == 403
     done = ctx["client"].put(url, change, content_type="application/json")
-    assert ok(done) == {"abc_a": "70.00", "abc_b": "20.00", "abc_c": "10.00"}
+    assert {k: v for k, v in ok(done).items() if k in abc} == {
+        "abc_a": "70.00", "abc_b": "20.00", "abc_c": "10.00"}  # fmt: skip
     body = ok(get(ctx, "analytics/rankings"))
     assert [r["abc"] for r in body["rows"]] == ["A", "A", "A", "B", "C"]  # 67.3 % before table
     payroll = User.objects.create_user("payroll@maple.ca", name="Lee Payroll")
@@ -246,6 +249,6 @@ def test_openapi_and_tenant_sweep(ctx: dict[str, Any]) -> None:
     for route in routes:
         assert f"/api/v1/o/{{org}}/inventory/{route}" in paths, route
     results = run_sweep(urlconf=__name__)
-    mine = [r for r in results if "analytics" in r.route]
+    mine = [r for r in results if "analytics" in r.route and "analytics/movement" not in r.route]
     assert len(mine) == len(routes)
     assert [(r.route, r.problems) for r in mine if r.problems] == []

@@ -38,8 +38,8 @@ ANALYTICS_VIEW = register(
     Permission(
         "inventory.analytics.view",
         _(
-            "See inventory analytics (best sellers, margins, ABC classes), export their lines and "
-            "refresh them"
+            "See inventory analytics (best sellers, margins, ABC classes, stock movement and "
+            "cover), export their lines and refresh them"
         ),
         "inventory",
         Risk.LOW,
@@ -49,7 +49,7 @@ ANALYTICS_VIEW = register(
 ANALYTICS_MANAGE = register(
     Permission(
         "inventory.analytics.manage",
-        _("Change the inventory analytics settings (ABC class thresholds)"),
+        _("Change the inventory analytics settings (ABC and movement class thresholds)"),
         "inventory",
         Risk.MEDIUM,
     )

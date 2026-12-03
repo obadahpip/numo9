@@ -14,7 +14,9 @@
   the rows, so the export sums to the widget.
 - ``rankings/lines`` — ``GET`` the same parameters + ``item``: the lines behind one item's figures
   (the drill-down; their total = the figure).
-- ``settings`` — ``GET`` / ``PUT`` ``{abc_a, abc_b}``: the ABC thresholds (H-09-T07).
+- ``settings`` — ``GET`` / ``PUT`` ``{abc_a, abc_b}``: the ABC thresholds (H-09-T07); H-10 adds
+  ``dead_days``, ``slow_cover_days``, ``fast_cover_days``, ``window`` and ``exclude_stockouts``
+  (a ``PUT`` may send either group; audited).
 - ``freshness`` / ``refresh`` — H-09-T05.
 - ``…/inventory/items/<id>/analytics`` — ``GET`` the item's Analytics tab (H-09-T10): its rank by
   revenue, quantity and margin over the last 90 days with movement and ABC class, and its revenue,
@@ -49,7 +51,7 @@ from numo9.items.models import Item
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
-from .analytics_abc import apply, set_thresholds, summary, thresholds
+from .analytics_abc import apply, set_thresholds, settings_for, summary, thresholds
 from .analytics_export import CSV_TYPE, XLSX_TYPE, fact_lines, to_csv, to_xlsx
 from .analytics_models import AnalyticsSettings, SalesFactState, SalesItemFact
 from .analytics_rankings import (
@@ -411,13 +413,64 @@ class RankingLinesView(APIView):
 
 
 class ThresholdsSerializer(serializers.Serializer[Any]):
-    abc_a = serializers.DecimalField(max_digits=5, decimal_places=2)
-    abc_b = serializers.DecimalField(max_digits=5, decimal_places=2)
+    """ABC thresholds (H-09) and, optionally, the movement thresholds and defaults (H-10-T09);
+    either group may be sent alone (both ABC values together)."""
+
+    abc_a = serializers.DecimalField(max_digits=5, decimal_places=2, required=False)
+    abc_b = serializers.DecimalField(max_digits=5, decimal_places=2, required=False)
+    dead_days = serializers.IntegerField(required=False)
+    slow_cover_days = serializers.IntegerField(required=False)
+    fast_cover_days = serializers.IntegerField(required=False)
+    window = serializers.IntegerField(required=False)
+    exclude_stockouts = serializers.BooleanField(required=False)
 
 
-def _settings_body(organisation: Any) -> dict[str, str]:
+MOVEMENT_FIELDS = ("dead_days", "slow_cover_days", "fast_cover_days", "window", "exclude_stockouts")
+
+
+def _settings_body(organisation: Any) -> dict[str, Any]:
+    from .analytics_classes import thresholds as movement_thresholds
+
     a, b = thresholds(organisation)
-    return {"abc_a": f"{a:.2f}", "abc_b": f"{b:.2f}", "abc_c": f"{100 - a - b:.2f}"}
+    limits = movement_thresholds(organisation)
+    row = settings_for(organisation)
+    return {
+        # The settings row's public id (its audit history, H-10-T09); None until the first change.
+        "id": None if row._state.adding else str(row.public_id),
+        "abc_a": f"{a:.2f}",
+        "abc_b": f"{b:.2f}",
+        "abc_c": f"{100 - a - b:.2f}",
+        "dead_days": limits.dead_days,
+        "slow_cover_days": limits.slow_cover_days,
+        "fast_cover_days": limits.fast_cover_days,
+        "window": limits.window,
+        "exclude_stockouts": limits.exclude_stockouts,
+    }
+
+
+def change_settings(organisation: Any, data: dict[str, Any], user: Any) -> None:
+    """Apply the groups present in ``data`` in one transaction (one audited save each)."""
+    from dataclasses import replace
+
+    from django.db import transaction
+
+    from .analytics_classes import set_thresholds as set_movement
+    from .analytics_classes import thresholds as movement_thresholds
+
+    has_abc = "abc_a" in data or "abc_b" in data
+    moving = {k: data[k] for k in MOVEMENT_FIELDS if k in data}
+    if not has_abc and not moving:
+        raise _refuse("abc_a", _("Send the thresholds to change."))
+    with transaction.atomic():
+        if has_abc:
+            if "abc_a" not in data or "abc_b" not in data:
+                raise _refuse(
+                    "abc_b" if "abc_a" in data else "abc_a",
+                    _("Send both ABC thresholds."),
+                )
+            set_thresholds(organisation, data["abc_a"], data["abc_b"], user)
+        if moving:
+            set_movement(organisation, replace(movement_thresholds(organisation), **moving), user)
 
 
 class AnalyticsSettingsView(APIView):
@@ -427,7 +480,7 @@ class AnalyticsSettingsView(APIView):
     @requires_feature(READ)
     @extend_schema(
         operation_id="inventory_analytics_settings_get",
-        summary="The ABC thresholds",
+        summary="The ABC thresholds and the movement-class thresholds and defaults",
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any) -> Response:
@@ -437,7 +490,7 @@ class AnalyticsSettingsView(APIView):
     @requires_feature(WRITE)
     @extend_schema(
         operation_id="inventory_analytics_settings_put",
-        summary="Change the ABC thresholds",
+        summary="Change the ABC thresholds and / or the movement thresholds and defaults",
         request=ThresholdsSerializer,
         responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT},
     )
@@ -447,10 +500,7 @@ class AnalyticsSettingsView(APIView):
         organisation = current_org()
 
         def change() -> Response:
-            set_thresholds(
-                organisation, given.validated_data["abc_a"], given.validated_data["abc_b"],
-                request.user,
-            )  # fmt: skip
+            change_settings(organisation, dict(given.validated_data), request.user)
             return Response(_settings_body(organisation))
 
         return _guard(change)

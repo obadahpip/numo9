@@ -9651,6 +9651,38 @@ msgstr ""
 msgid "Class A must be above 0 %, class B 0 % or more, and A + B below 100 % (two decimals at most)."
 msgstr "La classe A doit dépasser 0 %, la classe B être d’au moins 0 %, et A + B rester sous 100 % (deux décimales au plus)."
 
+msgid "The Write-down adjustment reason is inactive: turn it back on first."
+msgstr "Le motif d’ajustement Dépréciation est inactif : réactivez-le d’abord."
+
+msgid "Choose at least one item."
+msgstr "Choisissez au moins un article."
+
+#, python-format
+msgid "Choose at most %(max)s items at a time."
+msgstr "Choisissez au plus %(max)s articles à la fois."
+
+msgid "Nothing found for one of the items."
+msgstr "Aucun résultat pour l’un des articles."
+
+#, python-format
+msgid "Write down between 0 and the %(held)s on hand of %(item)s."
+msgstr "Radiez une quantité entre 0 et les %(held)s en main de %(item)s."
+
+msgid "None of the chosen items has stock on hand to write down."
+msgstr "Aucun des articles choisis n’a de stock en main à radier."
+
+msgid "Write-down from movement analysis"
+msgstr "Dépréciation depuis l’analyse de rotation"
+
+msgid "Drafted from Movement & cover (slow and dead stock); review and post."
+msgstr "Préparé depuis Rotation et couverture (stock lent et dormant); vérifiez-le, puis comptabilisez-le."
+
+msgid "Write-down: slow or dead stock"
+msgstr "Dépréciation : stock lent ou dormant"
+
+msgid "Markdown scenarios arrive with price scenarios, which aren't available yet. Nothing was created."
+msgstr "Les scénarios de démarque arriveront avec les scénarios de prix, qui ne sont pas encore offerts. Rien n’a été créé."
+
 #, python-format
 msgid "Choose one of: %(presets)s."
 msgstr "Choisissez parmi : %(presets)s."
@@ -9689,6 +9721,23 @@ msgstr "Meilleurs vendeurs du %(from)s au %(to)s"
 msgid "Choose an item."
 msgstr "Choisissez un article."
 
+msgid "Send the thresholds to change."
+msgstr "Envoyez les seuils à modifier."
+
+msgid "Send both ABC thresholds."
+msgstr "Envoyez les deux seuils ABC."
+
+#, python-format
+msgid "Enter a number of days from 1 to %(max)s."
+msgstr "Entrez un nombre de jours de 1 à %(max)s."
+
+#, python-format
+msgid "Fast (%(fast)s days) must be below Slow (%(slow)s days)."
+msgstr "Rapide (%(fast)s jours) doit être inférieur à Lent (%(slow)s jours)."
+
+msgid "Choose 30, 90, 180 or 365 days."
+msgstr "Choisissez 30, 90, 180 ou 365 jours."
+
 msgid "Kind"
 msgstr "Type"
 
@@ -9712,6 +9761,60 @@ msgstr "Lignes"
 
 msgid "About"
 msgstr "À propos"
+
+msgid "On hand"
+msgstr "En stock"
+
+msgid "Velocity per day"
+msgstr "Ventes moyennes par jour"
+
+msgid "Standard deviation"
+msgstr "Écart type"
+
+msgid "Days counted"
+msgstr "Jours comptés"
+
+msgid "Cover (days)"
+msgstr "Couverture (jours)"
+
+msgid "Last sale"
+msgstr "Dernière vente"
+
+msgid "Last receipt"
+msgstr "Dernière réception"
+
+msgid "Sell-through %"
+msgstr "Taux d’écoulement %"
+
+msgid "Turnover"
+msgstr "Rotation des stocks"
+
+msgid "DIO (days)"
+msgstr "DSI (jours)"
+
+msgid "Class"
+msgstr "Catégorie"
+
+msgid "Insufficient history"
+msgstr "Historique insuffisant"
+
+msgid "Fast"
+msgstr "Rapide"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Slow"
+msgstr "Lent"
+
+msgid "Dead"
+msgstr "Dormant"
+
+msgid "No recent sales"
+msgstr "Aucune vente récente"
+
+msgid "Movement"
+msgstr "Rotation"
 
 msgid "Cost correction"
 msgstr "Correction de coût"
@@ -9769,11 +9872,85 @@ msgstr "classe A : part des produits (%)"
 msgid "class B: next share of revenue (%)"
 msgstr "classe B : part suivante des produits (%)"
 
+msgid "dead: days without a sale"
+msgstr "dormant : jours sans vente"
+
+msgid "slow: cover above (days)"
+msgstr "lent : couverture de plus de (jours)"
+
+msgid "fast: cover at most (days)"
+msgstr "rapide : couverture d’au plus (jours)"
+
+msgid "default analysis window (days)"
+msgstr "période d’analyse par défaut (jours)"
+
+msgid "exclude stock-out days by default"
+msgstr "exclure par défaut les jours de rupture de stock"
+
 msgid "analytics settings"
 msgstr "paramètres d’analyse"
 
 msgid "Analytics settings"
 msgstr "Paramètres d’analyse"
+
+msgid "quantity on hand (base unit)"
+msgstr "quantité en main (unité de base)"
+
+msgid "value (base currency)"
+msgstr "valeur (monnaie de base)"
+
+msgid "stock daily snapshot"
+msgstr "instantané quotidien du stock"
+
+msgid "stock daily snapshots"
+msgstr "instantanés quotidiens du stock"
+
+msgid "complete from"
+msgstr "complet à partir du"
+
+msgid "complete through"
+msgstr "complet jusqu’au"
+
+msgid "changed from"
+msgstr "modifié à partir du"
+
+msgid "rows written by the last build"
+msgstr "lignes écrites par la dernière génération"
+
+msgid "stock snapshot state"
+msgstr "état des instantanés de stock"
+
+msgid "stock snapshot states"
+msgstr "états des instantanés de stock"
+
+#, fuzzy
+#| msgid "Use sales or purchase."
+msgid "Use true or false."
+msgstr "Utilisez ventes ou achats."
+
+#, python-format
+msgid "Enter a number from %(low)s to %(high)s."
+msgstr "Entrez un nombre de %(low)s à %(high)s."
+
+msgid "Choose today or an earlier date."
+msgstr "Choisissez aujourd’hui ou une date antérieure."
+
+msgid "Nothing found for location."
+msgstr "Aucun résultat pour l’emplacement."
+
+msgid "Choose fast, normal, slow or dead."
+msgstr "Choisissez fast, normal, slow ou dead."
+
+#, python-format
+msgid "Choose one of: %(sorts)s."
+msgstr "Choisissez parmi : %(sorts)s."
+
+msgid "Choose asc or desc."
+msgstr "Choisissez asc ou desc."
+
+#, python-format
+msgid "Movement & cover, %(days)s days to %(date)s"
+msgstr "Rotation et couverture, %(days)s jours jusqu’au %(date)s"
 
 msgid "Top 5 items by margin"
 msgstr "Les 5 articles à la plus forte marge"
@@ -10864,6 +11041,11 @@ msgstr "Comptabiliser et contrepasser des ajustements et des transferts de stock
 
 msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
+msgid "See inventory analytics (best sellers, margins, ABC classes, stock movement and cover), export their lines and refresh them"
+msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC, rotation et couverture), exporter leurs lignes et les actualiser"
+
+msgid "Change the inventory analytics settings (ABC and movement class thresholds)"
+msgstr "Modifier les paramètres d’analyse des stocks (seuils des classes ABC et de rotation)"
 
 #, python-format
 msgid "%(name)s isn't a supplier of this organisation: add the supplier role first."
@@ -10910,9 +11092,6 @@ msgstr "Chaque emplacement ne peut avoir qu’une seule règle."
 
 msgid "That reorder rule doesn't exist."
 msgstr "Cette règle de réapprovisionnement n’existe pas."
-
-msgid "On hand"
-msgstr "En stock"
 
 msgid "Available (on hand − reserved)"
 msgstr "Disponible (en stock − réservé)"
@@ -11528,11 +11707,6 @@ msgstr "Donnez un nom à l’étiquette."
 #| msgid "Choose at least one tag to add or remove."
 msgid "Choose at least one batch or serial number."
 msgstr "Choisissez au moins une étiquette à ajouter ou à retirer."
-
-#, fuzzy
-#| msgid "Use sales or purchase."
-msgid "Use true or false."
-msgstr "Utilisez ventes ou achats."
 
 msgid "Use tracked, untracked or service."
 msgstr ""
@@ -20698,9 +20872,6 @@ msgstr "Relevé des opérations"
 #~ msgid "ledger detail"
 #~ msgstr "détail du grand livre"
 
-#~ msgid "account history"
-#~ msgstr "historique du compte"
-
 #~ msgid "running balance"
 #~ msgstr "solde cumulatif"
 
@@ -20757,6 +20928,3 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
-
-#~ msgid "Class"
-#~ msgstr "Catégorie"

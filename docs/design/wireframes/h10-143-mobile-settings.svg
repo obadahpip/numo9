@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Inventory analytics — Movement cards (375 px) and analytics settings">
+<title>Numo9 wireframe — Inventory analytics — Movement cards (375 px) and analytics settings</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="24" y="24" width="375" height="800" rx="24" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<rect x="24" y="24" width="375" height="48" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="54" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="start">≡  Movement &amp; cover</text>
+<text x="379" y="54" font-size="11" fill="#D0D5DD" font-weight="500" text-anchor="end">As of Dec 2</text>
+<rect x="40" y="88" width="150" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="108" font-size="12" fill="#111111" font-weight="400" text-anchor="start">90 days ▾</text>
+<rect x="198" y="88" width="150" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="210" y="108" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Filters (1)</text>
+<circle cx="380" cy="103" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="380" y="107" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="40" y="130" width="37" height="24" rx="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="58.5" y="144" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">All</text>
+<rect x="83" y="130" width="44" height="24" rx="10" fill="#D1E9FF" stroke="#D1E9FF" stroke-width="1"/>
+<text x="105.0" y="144" font-size="11" fill="#175CD3" font-weight="700" text-anchor="middle">Fast</text>
+<rect x="133" y="130" width="58" height="24" rx="10" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="162.0" y="144" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Normal</text>
+<rect x="197" y="130" width="44" height="24" rx="10" fill="#FEF0C7" stroke="#FEF0C7" stroke-width="1"/>
+<text x="219.0" y="144" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">Slow</text>
+<rect x="247" y="130" width="44" height="24" rx="10" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="269.0" y="144" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle">Dead</text>
+<circle cx="380" cy="142" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="380" y="146" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="40" y="168" width="336" height="108" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="192" font-size="13" fill="#111111" font-weight="600" text-anchor="start">☐ TB-200 Oak table</text>
+<text x="364" y="192" font-size="16" fill="#111111" font-weight="700" text-anchor="end">⋯</text>
+<text x="72" y="212" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Main warehouse</text>
+<rect x="72" y="222" width="44" height="22" rx="10" fill="#D1FADF" stroke="#D1FADF" stroke-width="1"/>
+<text x="94.0" y="236" font-size="11" fill="#027A48" font-weight="700" text-anchor="middle">24 d</text>
+<rect x="300" y="222" width="44" height="20" rx="10" fill="#D1E9FF" stroke="#D1E9FF" stroke-width="1"/>
+<text x="322.0" y="236" font-size="11" fill="#175CD3" font-weight="700" text-anchor="middle">Fast</text>
+<text x="72" y="264" font-size="11" fill="#344054" font-weight="400" text-anchor="start">1.60/day · on hand 38 · Last sale Dec 1</text>
+<rect x="40" y="288" width="336" height="108" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="312" font-size="13" fill="#111111" font-weight="600" text-anchor="start">☑ RUG-8 Wool rug 8×10</text>
+<text x="364" y="312" font-size="16" fill="#111111" font-weight="700" text-anchor="end">⋯</text>
+<text x="72" y="332" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Showroom</text>
+<rect x="72" y="342" width="51" height="22" rx="10" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="97.5" y="356" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle">303 d</text>
+<rect x="300" y="342" width="44" height="20" rx="10" fill="#FEF0C7" stroke="#FEF0C7" stroke-width="1"/>
+<text x="322.0" y="356" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">Slow</text>
+<text x="72" y="384" font-size="11" fill="#344054" font-weight="400" text-anchor="start">0.21/day · on hand 64 · Last sale Oct 21</text>
+<rect x="40" y="408" width="336" height="108" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="432" font-size="13" fill="#111111" font-weight="600" text-anchor="start">☑ SH-40 Pine bookshelf</text>
+<text x="364" y="432" font-size="16" fill="#111111" font-weight="700" text-anchor="end">⋯</text>
+<text x="72" y="452" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Main warehouse</text>
+<rect x="72" y="462" width="121" height="22" rx="10" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="132.5" y="476" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle">No recent sales</text>
+<rect x="300" y="462" width="44" height="20" rx="10" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="322.0" y="476" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle">Dead</text>
+<text x="72" y="504" font-size="11" fill="#344054" font-weight="400" text-anchor="start">0/day · on hand 25 · Last sale Apr 30</text>
+<rect x="40" y="528" width="336" height="108" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="52" y="552" font-size="13" fill="#111111" font-weight="600" text-anchor="start">☐ HW-14 Brass hinge kit</text>
+<text x="364" y="552" font-size="16" fill="#111111" font-weight="700" text-anchor="end">⋯</text>
+<text x="72" y="572" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Main warehouse</text>
+<rect x="72" y="582" width="51" height="22" rx="10" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="97.5" y="596" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle">240 d</text>
+<rect x="300" y="582" width="44" height="20" rx="10" fill="#FEF0C7" stroke="#FEF0C7" stroke-width="1"/>
+<text x="322.0" y="596" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">Slow</text>
+<text x="72" y="624" font-size="11" fill="#344054" font-weight="400" text-anchor="start">0.50/day · on hand 120 · New: 21 days of history</text>
+<circle cx="380" cy="190" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="380" y="194" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="760" width="375" height="64" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="796" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">2 selected</text>
+<rect x="220" y="776" width="160" height="32" rx="6" fill="#111111" stroke="#FFFFFF" stroke-width="1"/>
+<text x="300" y="797" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Actions ▴</text>
+<circle cx="380" cy="748" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="380" y="752" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="430" y="560" width="300" height="160" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="446" y="586" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Sell-through</text>
+<text x="446" y="610" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Sold ÷ (on hand at the start</text>
+<text x="446" y="628" font-size="12" fill="#111111" font-weight="400" text-anchor="start">of the window + received in it).</text>
+<text x="446" y="652" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Shown as a bottom sheet on phones;</text>
+<text x="446" y="670" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Close or swipe down.</text>
+<rect x="446" y="680" width="80" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="486.0" y="699.0" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Close</text>
+<circle cx="716" cy="576" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="716" y="580" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="780" y="60" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Settings</text>
+<text x="780" y="92" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Inventory settings</text>
+<rect x="780" y="112" width="636" height="620" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="800" y="144" font-size="17" fill="#111111" font-weight="700" text-anchor="start">Analytics</text>
+<circle cx="1400" cy="136" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1400" y="140" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="800" y="176" font-size="13" fill="#111111" font-weight="700" text-anchor="start">ABC classes (share of revenue)</text>
+<text x="800" y="202" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Class A %</text>
+<rect x="800" y="210" width="120" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="812" y="230" font-size="12" fill="#111111" font-weight="400" text-anchor="start">80.00</text>
+<text x="960" y="202" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Class B %</text>
+<rect x="960" y="210" width="120" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="972" y="230" font-size="12" fill="#111111" font-weight="400" text-anchor="start">15.00</text>
+<text x="1120" y="202" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Class C %</text>
+<text x="1120" y="230" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5.00 (the rest)</text>
+<text x="800" y="280" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Movement classes</text>
+<circle cx="1400" cy="276" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1400" y="280" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="800" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dead: no sale for</text>
+<rect x="940" y="292" width="70" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="952" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="start">180</text>
+<text x="1022" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="start">days while stock is on hand</text>
+<text x="800" y="354" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Slow: cover above</text>
+<rect x="940" y="334" width="70" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="952" y="354" font-size="12" fill="#111111" font-weight="400" text-anchor="start">180</text>
+<text x="1022" y="354" font-size="12" fill="#111111" font-weight="400" text-anchor="start">days</text>
+<text x="800" y="396" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Fast: cover at most</text>
+<rect x="940" y="376" width="70" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="952" y="396" font-size="12" fill="#111111" font-weight="400" text-anchor="start">30</text>
+<text x="1022" y="396" font-size="12" fill="#111111" font-weight="400" text-anchor="start">days (and selling)</text>
+<text x="800" y="432" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Normal: everything else. Fast must be below Slow.</text>
+<text x="800" y="476" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Default window</text>
+<text x="800" y="502" font-size="12" fill="#111111" font-weight="400" text-anchor="start">○ 30 days   ◉ 90 days   ○ 180 days   ○ 365 days</text>
+<text x="800" y="538" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐ Exclude stock-out days by default</text>
+<circle cx="1400" cy="500" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1400" y="504" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="800" y="560" width="596" height="54" rx="6" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="816" y="584" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">Fast (200 days) must be below Slow (180 days).</text>
+<text x="816" y="602" font-size="11" fill="#B42318" font-weight="400" text-anchor="start">Shown under the field when the server refuses; nothing is saved.</text>
+<circle cx="1400" cy="586" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1400" y="590" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<text x="800" y="646" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Changes are recorded in the audit log (who, when, before → after).</text>
+<text x="800" y="666" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Needs the permission to manage inventory analytics.</text>
+<rect x="800" y="684" width="80" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="840.0" y="705.0" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Save</text>
+<circle cx="1400" cy="656" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1400" y="660" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">10</text>
+<rect x="24" y="846" width="1392" height="124" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="872" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 Window and filters sheet · 2 Class chips scroll · 3 Cards: item, location, cover chip, class, velocity, last sale, badges</text>
+<text x="40" y="896" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4 Selection bar with Actions sheet (write-down draft, markdown scenario) · 5 ⓘ explainers open as a bottom sheet</text>
+<text x="40" y="920" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6 Analytics card in Inventory settings · 7 Thresholds Dead / Slow / Fast · 8 Default window and stock-out option</text>
+<text x="40" y="944" font-size="12" fill="#111111" font-weight="400" text-anchor="start">9 Refusals in words beside the field · 10 Audited change, manage permission</text>
+</svg>

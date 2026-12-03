@@ -7,6 +7,11 @@ item, location, quantity, revenue, COGS and margin (n/a for items without cost) 
 Their sums per item are the ranking's figures, so an export of the rows of the items a widget
 shows sums to the widget. ``to_csv`` / ``to_xlsx`` write them (UTF-8 CSV with a BOM, like the
 other exports; XLSX with number formats).
+
+``movement_csv`` / ``movement_xlsx`` (H-10-T07) write the rows of the movement & cover table (the
+API's row bodies, every matching row): item, location, on hand and value, velocity, σ, days,
+cover ("No recent sales" when none), last sale and receipt, sell-through, turnover, DIO, class
+and the insufficient-history flag.
 """
 
 from __future__ import annotations
@@ -161,6 +166,92 @@ def to_xlsx(lines: list[dict[str, Any]], title: str) -> bytes:
         )
         for column in (9, 10, 11):
             sheet.cell(row=number, column=column).number_format = "#,##0.00"
+    sheet.freeze_panes = "A2"
+    about = book.create_sheet(_("About")[:31])
+    about.append([title])
+    out = io.BytesIO()
+    book.save(out)
+    return out.getvalue()
+
+
+# ---- movement & cover (H-10-T07) ----------------------------------------------------------------
+
+
+def _movement_headers() -> list[str]:
+    return [
+        _("Item code"),
+        _("Item"),
+        _("Location"),
+        _("On hand"),
+        _("Value"),
+        _("Velocity per day"),
+        _("Standard deviation"),
+        _("Days counted"),
+        _("Cover (days)"),
+        _("Last sale"),
+        _("Last receipt"),
+        _("Sell-through %"),
+        _("Turnover"),
+        _("DIO (days)"),
+        _("Class"),
+        _("Insufficient history"),
+    ]
+
+
+def _class_label(code: str) -> str:
+    labels = {"fast": _("Fast"), "normal": _("Normal"), "slow": _("Slow"), "dead": _("Dead")}
+    return str(labels.get(code, code))
+
+
+def _movement_cells(row: dict[str, Any]) -> list[Any]:
+    def number(value: str | None) -> Decimal | None:
+        return Decimal(value) if value is not None else None
+
+    cover: Any = number(row["cover_days"])
+    return [
+        row["item"]["code"],
+        row["item"]["name"],
+        row["location"]["code"],
+        Decimal(row["on_hand"]),
+        Decimal(row["on_hand_value"]),
+        Decimal(row["velocity"]),
+        Decimal(row["sigma"]),
+        row["days"],
+        cover if cover is not None else _("No recent sales"),
+        row["last_sale"] or "",
+        row["last_receipt"] or "",
+        number(row["sell_through"]),
+        number(row["turnover"]),
+        number(row["dio"]),
+        _class_label(row["class"]),
+        _("Yes") if row["insufficient_history"] else _("No"),
+    ]
+
+
+def movement_csv(rows: list[dict[str, Any]]) -> bytes:
+    text = io.StringIO()
+    writer = csv.writer(text)
+    writer.writerow(_movement_headers())
+    for row in rows:
+        writer.writerow(["n/a" if cell is None else cell for cell in _movement_cells(row)])
+    return ("\ufeff" + text.getvalue()).encode()
+
+
+def movement_xlsx(rows: list[dict[str, Any]], title: str) -> bytes:
+    from openpyxl import Workbook
+
+    book = Workbook()
+    sheet = book.active
+    sheet.title = _("Movement")[:31]
+    sheet.append(_movement_headers())
+    for number, row in enumerate(rows, start=2):
+        sheet.append(
+            [
+                float(cell) if isinstance(cell, Decimal) else ("n/a" if cell is None else cell)
+                for cell in _movement_cells(row)
+            ]
+        )
+        sheet.cell(row=number, column=5).number_format = "#,##0.00"
     sheet.freeze_panes = "A2"
     about = book.create_sheet(_("About")[:31])
     about.append([title])

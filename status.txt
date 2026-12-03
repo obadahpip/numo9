@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1431   Remaining: 1356   Progress: 51.35%
+TOTAL ATOMIC TASKS: 2787   Completed: 1443   Remaining: 1344   Progress: 51.78%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1828,18 +1828,18 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ L-01-T16 — i18n + guide (keyboard shortcuts sheet)
 
 [H-10]
-❌ H-10-T01 — Wireframes: movement & cover table, class filters, action menu, mobile cards
-❌ H-10-T02 — StockDailySnapshot (org, date, item, location, qty, value) + nightly job; backfill command for history
-❌ H-10-T03 — Velocity & σ service (window, stock-out exclusion option)
-❌ H-10-T04 — Cover, sell-through, turnover, DIO service
-❌ H-10-T05 — Classification service with org thresholds (AnalyticsSettings)
-❌ H-10-T06 — Action services: create markdown scenario draft (H-12 hook, stubbed until H-12) and write-down adjustment draft (H-04)
-❌ H-10-T07 — API /api/v1/inventory/analytics/movement with export
-❌ H-10-T08 — Movement & cover screen (table, chips, filters, bulk actions, explainers)
-❌ H-10-T09 — Analytics settings UI (thresholds, window default)
-❌ H-10-T10 — Fixture tests/fixtures/inventory/movement/*.yaml with known movements and expected metrics; reproduction test
-❌ H-10-T11 — Performance test on large fixture (< 1.5 s)
-❌ H-10-T12 — i18n keys, docs (metric glossary)
+✅ H-10-T01 — Wireframes: movement & cover table, class filters, action menu, mobile cards
+✅ H-10-T02 — StockDailySnapshot (org, date, item, location, qty, value) + nightly job; backfill command for history
+✅ H-10-T03 — Velocity & σ service (window, stock-out exclusion option)
+✅ H-10-T04 — Cover, sell-through, turnover, DIO service
+✅ H-10-T05 — Classification service with org thresholds (AnalyticsSettings)
+✅ H-10-T06 — Action services: create markdown scenario draft (H-12 hook, stubbed until H-12) and write-down adjustment draft (H-04)
+✅ H-10-T07 — API /api/v1/inventory/analytics/movement with export
+✅ H-10-T08 — Movement & cover screen (table, chips, filters, bulk actions, explainers)
+✅ H-10-T09 — Analytics settings UI (thresholds, window default)
+✅ H-10-T10 — Fixture tests/fixtures/inventory/movement/*.yaml with known movements and expected metrics; reproduction test
+✅ H-10-T11 — Performance test on large fixture (< 1.5 s)
+✅ H-10-T12 — i18n keys, docs (metric glossary)
 
 [FN-04]
 ❌ FN-04-T01 — Wireframes: terms editor summary sentence, bill "pay now or later" banner, interest run preview, credit terms & interest screen

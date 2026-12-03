@@ -1498,7 +1498,7 @@ total, **GL inventory balance** and **difference** footer — an `error` alert w
 181–365 / > 365 days, FIFO layers or receipt dates). The items API's `low_stock` is the number of
 open alerts of the item.
 
-Inventory analytics (H-09, definitions in `docs/analytics/metrics.md`):
+Inventory analytics (H-09, H-10; definitions in `docs/analytics/metrics.md`):
 
 - `inventory_salesitemfact` — derived rows written only by `numo9.inventory.analytics_facts`
   (never edited by people): `date`, `kind` (`invoice` — a line of the current invoice revision;
@@ -1517,7 +1517,25 @@ Inventory analytics (H-09, definitions in `docs/analytics/metrics.md`):
   (the last incremental update by a document), `rows`, `duration_ms`. Forced RLS.
 - `inventory_analyticssettings` — audited, one live row per organisation (made on the first change):
   `abc_a` (class A share of revenue, %, default 80), `abc_b` (class B, default 15); C is the rest.
-  Check: A > 0, B ≥ 0, A + B < 100. Forced RLS.
+  Check: A > 0, B ≥ 0, A + B < 100. H-10 movement classes: `dead_days` (no sale for that many days
+  while stock is on hand, default 180), `slow_cover_days` (cover above, 180), `fast_cover_days`
+  (cover at most, 30), `window` (default analysis window: 30 / 90 / 180 / 365, 90),
+  `exclude_stockouts` (default off). Check: 1 … 3650 days, fast < slow, window one of the four.
+  Forced RLS.
+- `inventory_stockdailysnapshot` (H-10) — derived rows written only by `numo9.inventory.snapshots`
+  (nightly job `numo9.inventory.stock_snapshots`, on demand for an analysis window, command
+  `backfill_stock_snapshots`): `date`, `item_id`, `location_id`, `qty` (closing on hand in the base
+  unit, 6 dp) and `value` (base currency, 2 dp) = Σ of the stock movements dated on or before the
+  date (the as-of on hand and the valuation). Sparse: no row when quantity and value are 0. Primary
+  key `(organisation_id, date, item_id, location_id)`; no public id, creator, timestamps or soft
+  delete. **Range-partitioned by month on `date`** (`inventory_stockdailysnapshot_pYYYYMMDD`
+  plus `inventory_stockdailysnapshot_default`, ADR-0005 layout; months created before rows are
+  written, kept 3 months ahead nightly), forced RLS on the parent and every partition. Retention:
+  daily rows for 3 years, month-end rows only beyond.
+- `inventory_snapshotstate` — one per organisation (unique): `first_date` … `last_date` (the
+  snapshots are complete over that range; check first ≤ last), `dirty_from` (earliest date
+  changed by a stock movement since the last build, set in the movement's transaction),
+  `built_at`, `rows`, `duration_ms`. Forced RLS.
 
 ## Finance (`finance`) {#finance}
 

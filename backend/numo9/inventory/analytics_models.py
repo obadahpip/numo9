@@ -23,7 +23,26 @@ the "as of" stamp), the last incremental update (``updated_at``), rows and durat
 
 ``AnalyticsSettings`` (H-09-T07) — the organisation's ABC thresholds: class A up to ``abc_a`` %
 of revenue (80 by default), class B the next ``abc_b`` % (15), C the rest (5). One row per
-organisation, made on the first change (the defaults apply until then); audited.
+organisation, made on the first change (the defaults apply until then); audited. H-10-T05 adds the
+movement classes' thresholds — ``dead_days`` (no sale for 180 days while stock is on hand),
+``slow_cover_days`` (cover above 180 days), ``fast_cover_days`` (cover at most 30 days while
+selling) — the movement analysis' default ``window`` (90 days) and whether it excludes stock-out
+days by default (``exclude_stockouts``, off).
+
+``StockDailySnapshot`` (H-10-T02) — the **closing on hand of a day** per item and location: the
+quantity (base unit) and value (base currency) of the stock movements dated on or before that
+date — exactly the as-of on hand (``numo9.inventory.asof``) and the valuation report's figures.
+Sparse: a pair with zero quantity and zero value has no row that day (absent = 0). Derived data,
+written only by ``numo9.inventory.snapshots`` (nightly, on demand for an analysis window, and the
+``backfill_stock_snapshots`` command); primary key ``(organisation, date, item, location)``, no
+public id, creator, timestamps or soft delete (storage: one row per stocked pair per day). The
+table is **range-partitioned by month** on ``date`` (``numo9.inventory.snapshot_partitions``,
+ADR-0005 §1 layout of the audit events) with a default partition; retention is **daily for three
+years, month-end rows beyond** (``snapshots.compact``).
+
+``SnapshotState`` (H-10-T02) — one row per organisation: the snapshots are complete from
+``first_date`` through ``last_date``; ``dirty_from`` is the earliest date a stock movement posted
+since the last build changed (set in the movement's transaction), rebuilt at the next build.
 """
 
 from __future__ import annotations
@@ -197,6 +216,14 @@ class SalesFactState(OrgOwnedModel):
 #: Default ABC thresholds (% of revenue): A 80, B 15, C the rest (5).
 ABC_A_DEFAULT = Decimal("80")
 ABC_B_DEFAULT = Decimal("15")
+#: Default movement-class thresholds (H-10-T05), in days.
+DEAD_DAYS_DEFAULT = 180
+SLOW_COVER_DEFAULT = 180
+FAST_COVER_DEFAULT = 30
+WINDOW_DEFAULT = 90
+MOVEMENT_WINDOWS = (30, 90, 180, 365)
+#: Longest threshold accepted (ten years).
+THRESHOLD_MAX_DAYS = 3650
 
 
 class AnalyticsSettings(AuditedModel, OrgOwnedModel):
@@ -216,6 +243,21 @@ class AnalyticsSettings(AuditedModel, OrgOwnedModel):
         default=ABC_B_DEFAULT,
         db_default=ABC_B_DEFAULT,
     )
+    dead_days = models.PositiveIntegerField(
+        _("dead: days without a sale"), default=DEAD_DAYS_DEFAULT, db_default=DEAD_DAYS_DEFAULT
+    )
+    slow_cover_days = models.PositiveIntegerField(
+        _("slow: cover above (days)"), default=SLOW_COVER_DEFAULT, db_default=SLOW_COVER_DEFAULT
+    )
+    fast_cover_days = models.PositiveIntegerField(
+        _("fast: cover at most (days)"), default=FAST_COVER_DEFAULT, db_default=FAST_COVER_DEFAULT
+    )
+    window = models.PositiveSmallIntegerField(
+        _("default analysis window (days)"), default=WINDOW_DEFAULT, db_default=WINDOW_DEFAULT
+    )
+    exclude_stockouts = models.BooleanField(
+        _("exclude stock-out days by default"), default=False, db_default=False
+    )
 
     class Meta:
         verbose_name = _("analytics settings")
@@ -232,6 +274,18 @@ class AnalyticsSettings(AuditedModel, OrgOwnedModel):
                 & models.Q(abc_a__lt=Decimal(100) - models.F("abc_b")),
                 name="inventory_analyticssettings_abc_valid",
             ),
+            # H-10-T05: 1 … 3650 days, Fast below Slow, a window the analysis offers.
+            models.CheckConstraint(
+                condition=models.Q(
+                    dead_days__gte=1,
+                    dead_days__lte=THRESHOLD_MAX_DAYS,
+                    fast_cover_days__gte=1,
+                    slow_cover_days__lte=THRESHOLD_MAX_DAYS,
+                    fast_cover_days__lt=models.F("slow_cover_days"),
+                    window__in=MOVEMENT_WINDOWS,
+                ),
+                name="inventory_analyticssettings_movement_valid",
+            ),
         ]
 
     def __str__(self) -> str:
@@ -243,3 +297,80 @@ class AnalyticsSettings(AuditedModel, OrgOwnedModel):
 
     def audit_label(self) -> str:
         return str(_("Analytics settings"))
+
+
+class StockDailySnapshot(OrgOwnedModel):
+    """Closing on hand of one item at one location on one day (module docstring)."""
+
+    pk = models.CompositePrimaryKey("organisation", "date", "item", "location")
+    # The primary key starts with the organisation: no index of its own (storage).
+    organisation = models.ForeignKey(
+        "tenancy.Organisation",
+        on_delete=models.PROTECT,
+        related_name="+",
+        db_index=False,
+        verbose_name=_("organisation"),
+    )
+    date = models.DateField(_("date"))
+    item = models.ForeignKey(
+        "items.Item",
+        on_delete=models.PROTECT,
+        related_name="+",
+        db_index=False,
+        verbose_name=_("item"),
+    )
+    location = models.ForeignKey(
+        Location,
+        on_delete=models.PROTECT,
+        related_name="+",
+        db_index=False,
+        verbose_name=_("location"),
+    )
+    qty = models.DecimalField(
+        _("quantity on hand (base unit)"), max_digits=QTY_DIGITS, decimal_places=QTY_PLACES
+    )
+    value = models.DecimalField(
+        _("value (base currency)"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES
+    )
+
+    public_id = None  # type: ignore[assignment]
+    created_by = None
+    created_at = None  # type: ignore[assignment]
+    updated_at = None  # type: ignore[assignment]
+    deleted_at = None
+
+    class Meta:
+        ordering = ("date", "item", "location")
+        verbose_name = _("stock daily snapshot")
+        verbose_name_plural = _("stock daily snapshots")
+
+    def __str__(self) -> str:
+        return f"{self.date.isoformat()} {self.item_id}@{self.location_id} {self.qty}"
+
+
+class SnapshotState(OrgOwnedModel):
+    """How far an organisation's daily snapshots reach (module docstring)."""
+
+    first_date = models.DateField(_("complete from"))
+    last_date = models.DateField(_("complete through"))
+    dirty_from = models.DateField(_("changed from"), null=True, blank=True)
+    built_at = models.DateTimeField(_("built at"))
+    rows = models.PositiveIntegerField(_("rows written by the last build"), default=0)
+    duration_ms = models.PositiveIntegerField(_("duration (ms)"), default=0)
+
+    created_by = None
+    deleted_at = None
+
+    class Meta:
+        verbose_name = _("stock snapshot state")
+        verbose_name_plural = _("stock snapshot states")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=("organisation",), name="inventory_snapshotstate_once"),
+            models.CheckConstraint(
+                condition=models.Q(first_date__lte=models.F("last_date")),
+                name="inventory_snapshotstate_range",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.organisation_id}: {self.first_date} … {self.last_date}"

@@ -95,3 +95,85 @@ notes) dated in the period; Σ `cogs_base` = the net debit to the COGS accounts 
 journals of those documents and of their cost corrections. The fact builder's integration test
 proves this on a fixture period with revisions crossing the period boundary, a void and a credit
 note (`tests/test_inventory_analytics_facts.py`).
+
+## Stock-movement analysis (H-10)
+
+H-10-T12 · Deliverable H-10 (Stock-movement analysis) — the glossary of the **Movement & cover**
+screen (`/inventory/analytics/movement`), its export and its classes. Same sign-off status as
+above (accountant sign-off pending). The fixtures `tests/fixtures/inventory/movement/*.yaml` work
+every figure below by hand on known movements, and `tests/test_inventory_movement_fixtures.py`
+reproduces them through the real services.
+
+### Sources
+
+- **Sales**: the `SalesItemFact` snapshot above — the net quantity sold per day: invoice rows of
+  current revisions, void rows (negative), credit-note rows (negative). So every figure is **net
+  of returns**. A credit-note row without a location (goods not back in stock) counts at the
+  organisation's default location (left out when the organisation has none). COGS: `cogs_base`.
+- **Stock**: the **daily stock snapshots** (`StockDailySnapshot`, below) — the closing on hand and
+  value of every tracked item × location per day.
+- **Receipts**: the stock movements of type receipt, assembly receipt and transfer in (net of
+  their reversals). A credit-note return is a positive *issue* (H-04), not a receipt.
+
+### Daily stock snapshot
+
+The closing **on hand** of an item at a location on a day is the sum of the quantities of its stock
+movements dated **on or before** that day; its **value** is the sum of their total costs
+(revaluations included) — exactly the as-of on hand (H-03) and the inventory valuation report
+(H-07). A day without a row means 0. Snapshots are built nightly (through the organisation's
+yesterday, the last 7 days rebuilt), on demand for the window being analysed, after any
+back-dated movement (it marks the days from its date for a rebuild) and for the past with
+`manage.py backfill_stock_snapshots`. Retention: daily rows for 3 years, month-end rows beyond.
+
+### Window and history
+
+| Term | Definition |
+|---|---|
+| **Window** | The last 30, 90, 180 or 365 days ending on the analysis date, both included (default: the organisation's setting, 90). A short window follows recent demand; a long one smooths seasons — seasonal items read best over 365 days. |
+| **History start** | The pair's first stock movement or sale. |
+| **Insufficient history** | The history starts inside the window. Only the days from the history start count ("New: n days of history"). |
+| **Stock-out day** | A day (from the history start) whose closing on hand is 0 or less **and** with no sale. A day that sold out is not a stock-out day. |
+| **Days counted** | The days from the history start to the analysis date; with **Exclude stock-out days**, minus the stock-out days. |
+
+### Metrics
+
+| Metric | Definition | Rounding / undefined |
+|---|---|---|
+| **Velocity** | Σ net quantity sold ÷ days counted (average units per day) | 4 decimals, half up; 0 without days counted |
+| **σ (standard deviation)** | Sample standard deviation (spreadsheet `STDEV.S`) of the daily net quantity over the days counted; days without a sale count as 0 | 4 decimals; 0 with fewer than 2 days |
+| **On hand** | The closing snapshot of the analysis date (negative = back-order) | — |
+| **Days of cover** | On hand ÷ velocity = on hand × days counted ÷ Σ net quantity | 1 decimal; **0** with nothing on hand or a back-order; **none — "No recent sales"** when the net quantity sold is 0 or less while stock is on hand |
+| **Last sale** | The latest date with an invoice row of the pair (any time up to the analysis date) | "Never" |
+| **Last receipt** | The latest receipt, assembly receipt or transfer in with a positive quantity | "Never" |
+| **Sell-through %** | Σ net quantity ÷ (opening on hand + received) × 100; opening = the closing snapshot of the day before the window, received = receipts in the window | 1 decimal; none when opening + received is 0 or less |
+| **Average inventory value** | Σ daily snapshot values ÷ days of history in the window (a day without a row is 0) — always every day, even with stock-out days excluded | 2 decimals |
+| **COGS** | Σ `cogs_base` of the pair's facts in the window (cost corrections included) | 2 decimals |
+| **Turnover** | COGS ÷ average inventory value — over the window, **not annualised** | 2 decimals; none when the average value is 0 or less |
+| **DIO (days inventory outstanding)** | Average inventory value ÷ COGS × days of history | 1 decimal; none when COGS is 0 or less |
+
+### Classes
+
+With the organisation's thresholds (Inventory settings › Analytics; defaults in brackets):
+
+| Class | Rule |
+|---|---|
+| **Dead** | Stock on hand and **no sale for the dead threshold** (180 days): the days since the last sale — or, never sold, since the history start — reach it. Independent of the window. |
+| **Slow** | Stock on hand, not dead, and **cover above the slow threshold** (180 days) or no recent sales in the window. |
+| **Fast** | Selling (net quantity sold > 0) with **cover at most the fast threshold** (30 days); an item sold out or on back-order while selling is Fast (cover 0). |
+| **Normal** | Everything else, including a pair with no stock and no sales in the window. |
+
+The **cover chip** repeats the thresholds as a traffic light that always carries words or a number:
+green up to the fast threshold, amber up to the slow threshold, red above it or "No recent sales";
+neutral for "Out of stock" and "Back-order". Thresholds: 1 to 3,650 days, fast below slow; every
+change is audited.
+
+### Actions
+
+- **Write-down draft**: one **draft** stock adjustment per location with the system reason
+  *Write-down*, a negative line per item — the whole quantity on hand (or the quantity typed);
+  nothing posts until someone reviews and posts the draft (H-04). The dialog's value is an
+  estimate (quantity × the average unit value at the location); the posted value is the costing
+  method's.
+- **Markdown scenario**: hands the items to price scenarios (H-12). Until H-12 exists the action is
+  shown disabled with its reason and the API answers 409
+  (`inventory.analytics.markdown_unavailable`).

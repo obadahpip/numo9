@@ -62,6 +62,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | H-09 | Best-selling SKU rankings — best-sellers screen, table view and drill-down, mobile, item Analytics tab, dashboard widget, chart spec | H-09-T01 | Segmented metric, period / compare / filters, horizontal bars with rank movement and ABC chips, table toggle, freshness stamp + Refresh, empty state, drill to lines = figure, Top 5 by margin widget with 0 state — **sign-off pending: review with project lead** |
 | I-05 | Disposals — disposal drawer with dual-book preview, Disposed tab with undo | I-05-T01 | Date / type (sale, scrap, trade-in, lost) / proceeds with foreign currency at the date / part disposed / linked invoice or receive money; one-sentence summary "Accounting: loss 450.00 · Tax: reduces Class 8 UCC by 2,000.00"; Accounting book column (catch-up amortization first, cost and accumulated removed, NBV, gain or loss, journal lines) beside the Tax book column (disposition = lesser of proceeds and capital cost, capital gain flag, class UCC before / after, TAX BOOK badge); lock refusal naming the lock; Disposed tab with Undo while the period is open — **sign-off pending: review with project lead** |
 | L-01 | Sheets — workspace (toolbar, formula bar, grid with frozen panes, tabs, status bar), formula bar autocomplete and argument hints, error / conflict / comment states, tab and freeze menus, save states, sheets list, keyboard shortcuts | L-01-T02 | Excel-familiar keyboard; virtualised grid; save state in words; #CIRC with the cell path; cell-level conflict with Keep mine / Use theirs; locale formats; list search and filters — [L-01 section](#l-01-sheets-grid-editor-l-01-t02) |
+| H-10 | Stock-movement analysis — movement & cover table, bulk actions and write-down draft, mobile cards, analytics settings | H-10-T01 | Window 30/90/180/365 with stock-out exclusion, traffic-light cover chips with words, class filter chips Fast / Normal / Slow / Dead, ⓘ explainers, badges for insufficient history and back-order, write-down drafts per location (never posted), markdown seam disabled until price scenarios, mobile cards, audited thresholds — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -2755,3 +2756,99 @@ Rules fixed here (binding for L-01-T03 … T16):
 | 6 | Freeze | None, 1 row, up to the current row, 1 column, up to the current column |
 | 7 | Save states | Saving…, Saved · n s ago, Offline, conflicts, read-only (L-03 period lock) |
 | 8 | Locale | en-CA / fr-CA number, currency, percent and date formats |
+
+## H-10 · Stock-movement analysis (H-10-T01)
+
+Phase 2, deliverable H-10 [v2.1] (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`,
+H-10 card; beyond Xero, EXTRA X10). Low-fidelity frames for the **Movement & cover** screen (the
+sortable table with traffic-light cover chips, class filters and ⓘ explainers), its bulk actions,
+row action menu and write-down draft dialog, the 375 px card view and the **Analytics** card of the
+inventory settings. Same conventions as above (yellow numbered markers, legend under each frame,
+Canadian sample data continuing the H-03 … H-09 frames: Maple & Pine Supply Co., CH-100 Oak dining
+chair, TB-200 Oak table, SET-5 Oak dining set). The screen lives under Inventory
+(`/inventory/analytics/movement`) beside Best sellers and is built from `@numo9/ui`. The design is
+original: Xero has no stock-movement, cover or dead-stock analysis, so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the H-10 pull request. The metric definitions are in `docs/analytics/metrics.md` (H-10-T12).
+
+Rules fixed here (binding for H-10-T02 … T12):
+
+- **One row per item × location** of tracked stock with stock on hand, or with sales or movements in
+  the window. **Window** 30 / 90 / 180 / 365 days ending on the analysis date (the organisation's
+  default window comes from the settings, 90 days until changed); **Exclude stock-out days** leaves
+  days with no stock and no sale out of the velocity's day count.
+- **Metrics**: velocity (average units sold per day, net of returns, 4 decimals), σ (standard
+  deviation of daily sales), days of cover (on hand ÷ velocity), last sale, last receipt,
+  sell-through % (sold ÷ (opening + received)), turnover (COGS ÷ average inventory value), DIO
+  (days inventory outstanding = average inventory value ÷ COGS × days). Every header carries an ⓘ
+  explainer (popover on desktop, bottom sheet on phones) linking to the metric glossary.
+- **Cover chip** (traffic light, word + number, colour only repeats it): green ≤ the Fast threshold
+  (30 days), amber up to the Slow threshold (180), red above it or "No recent sales" (velocity 0);
+  grey "Out of stock" (on hand 0) and "Back-order −n" (negative on hand).
+- **Classes** Fast / Normal / Slow / Dead with organisation thresholds: **Dead** = no sale for 180
+  days while stock is on hand; **Slow** = cover above 180 days; **Fast** = cover at most 30 days
+  while selling; Normal = the rest. Filter chips show the count per class.
+- **Badges**: "New: n days of history" when the item has less history at the location than the
+  window (figures use the days it has); "n stock-out days excluded"; "Back-order".
+- **Actions** on dead / slow rows (row menu and bulk bar): **Create write-down draft** — one draft
+  stock adjustment per location with reason Write-down for the whole on-hand quantity (or typed
+  quantities), never posted by this screen; **Create markdown scenario** — the seam to price
+  scenarios (H-12): disabled with the reason in words until they exist.
+- **Export** CSV / XLSX of the rows shown (same window, filters and class); the snapshot date is
+  shown ("Stock snapshot as of …").
+- **Mobile (≤ 640 px)**: cards with item, location, cover chip, class chip, velocity, on hand and last
+  sale; filters in a sheet; a selection bar with an Actions sheet.
+- **Settings**: the Analytics card of Inventory settings holds the ABC thresholds (H-09) and the
+  movement thresholds, the default window and the stock-out default; changes need the manage
+  permission and are audited; refusals in words beside the fields.
+
+### H-10.1 Movement & cover table (desktop)
+
+![Movement and cover](wireframes/h10-141-movement-cover.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Window | 30 / 90 / 180 / 365 days; the default from the settings |
+| 2 | Stock-out days | Exclude days without stock and without sales from the velocity |
+| 3 | Filters | Location and search by item code or name |
+| 4 | Snapshot and export | "Stock snapshot as of" date; CSV / XLSX of the rows shown |
+| 5 | Class filter | All / Fast / Normal / Slow / Dead chips with counts; only insufficient history |
+| 6 | Headers | Sortable columns, ⓘ explainer on each metric |
+| 7 | Cover chip | Traffic-light chip with the words or number of days |
+| 8 | Badges | New (insufficient history), Back-order, stock-out days excluded |
+| 9 | Class | Fast / Normal / Slow / Dead chip |
+| 10 | Row menu | The actions of frame 142 |
+| 11 | Explainer | Definition, thresholds and a link to the glossary |
+
+### H-10.2 Bulk actions, row menu and write-down draft
+
+![Bulk actions and write-down draft](wireframes/h10-142-actions-write-down.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Bulk bar | With a selection: Create write-down draft, Create markdown scenario, Clear selection |
+| 2 | Markdown seam | Disabled until price scenarios exist, with the reason in words |
+| 3 | Row menu | Open item, stock card and movements, write-down draft, markdown scenario, why this class |
+| 4 | Dialog | One draft adjustment per location, reason Write-down, date and reference |
+| 5 | Quantities | Whole quantity on hand or typed per line; estimated value at today's cost |
+| 6 | Result | Links to the drafts — status Draft, not posted |
+| 7 | Empty state | Names the rule and offers "Show all classes" |
+
+### H-10.3 Mobile cards and analytics settings
+
+![Mobile cards and settings](wireframes/h10-143-mobile-settings.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Controls | Window and filters sheet |
+| 2 | Classes | Class chips scroll horizontally |
+| 3 | Cards | Item, location, cover chip, class chip, velocity, on hand, last sale, badges |
+| 4 | Selection | Selection bar with an Actions sheet |
+| 5 | Explainer | ⓘ opens a bottom sheet |
+| 6 | Settings | Analytics card in Inventory settings |
+| 7 | Thresholds | Dead days, Slow cover days, Fast cover days |
+| 8 | Defaults | Default window and the stock-out default |
+| 9 | Refusal | In words beside the field; nothing saved |
+| 10 | Audit | Change audited; needs `inventory.analytics.manage` |
