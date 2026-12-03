@@ -63,6 +63,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | I-05 | Disposals — disposal drawer with dual-book preview, Disposed tab with undo | I-05-T01 | Date / type (sale, scrap, trade-in, lost) / proceeds with foreign currency at the date / part disposed / linked invoice or receive money; one-sentence summary "Accounting: loss 450.00 · Tax: reduces Class 8 UCC by 2,000.00"; Accounting book column (catch-up amortization first, cost and accumulated removed, NBV, gain or loss, journal lines) beside the Tax book column (disposition = lesser of proceeds and capital cost, capital gain flag, class UCC before / after, TAX BOOK badge); lock refusal naming the lock; Disposed tab with Undo while the period is open — **sign-off pending: review with project lead** |
 | L-01 | Sheets — workspace (toolbar, formula bar, grid with frozen panes, tabs, status bar), formula bar autocomplete and argument hints, error / conflict / comment states, tab and freeze menus, save states, sheets list, keyboard shortcuts | L-01-T02 | Excel-familiar keyboard; virtualised grid; save state in words; #CIRC with the cell path; cell-level conflict with Keep mine / Use theirs; locale formats; list search and filters — [L-01 section](#l-01-sheets-grid-editor-l-01-t02) |
 | H-10 | Stock-movement analysis — movement & cover table, bulk actions and write-down draft, mobile cards, analytics settings | H-10-T01 | Window 30/90/180/365 with stock-out exclusion, traffic-light cover chips with words, class filter chips Fast / Normal / Slow / Dead, ⓘ explainers, badges for insufficient history and back-order, write-down drafts per location (never posted), markdown seam disabled until price scenarios, mobile cards, audited thresholds — **sign-off pending: review with project lead** |
+| FN-04 | Credit-terms interest — terms editor summary sentence, bill "pay now or later" banner, interest run preview, Credit terms & interest screen with account mapping | FN-04-T01 | Plain-language terms sentence (en-CA / fr-CA) with late-interest fields; discount banner with both payment dates and the cost of waiting; "interest included" bill lines; run preview per customer with skipped reasons and the posting; four tabs with GL tie-out; five mapped accounts, audited |
 
 ## 1. Application shell
 
@@ -2852,3 +2853,100 @@ Rules fixed here (binding for H-10-T02 … T12):
 | 8 | Defaults | Default window and the stock-out default |
 | 9 | Refusal | In words beside the field; nothing saved |
 | 10 | Audit | Change audited; needs `inventory.analytics.manage` |
+
+## FN-04 · Credit-terms interest handling (FN-04-T01)
+
+Phase 2, deliverable FN-04 [v2.1] (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`,
+FN-04 card; gaps #10 and #23, beyond Xero). Low-fidelity frames for the payment-term editor with its
+plain-language summary sentence, the bill detail "pay now or later" banner (EXTRA X9, F5 flow) with
+"interest included" bill lines, the interest run preview, and the Credit terms & interest screen with
+its four tabs and the account-mapping drawer. Same conventions as above (yellow numbered markers,
+legend under each frame, Canadian sample data continuing earlier frames: Maple & Pine Supply Co.).
+The design is original: Xero has no late-interest terms, interest run or discount analytics, so
+nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the FN-04 pull request.
+
+Rules fixed here (binding for FN-04-T02 … T18):
+
+- **Late-interest terms** live on the payment term (B-01): rate (%), period (per month or per
+  year), simple or compound, grace days, minimum charge. A term without a rate charges nothing.
+- **Summary sentence**, built from up to three pieces joined by "; " — discount ("2 % off if paid
+  within 10 days"), due date ("otherwise due in 30 days" / "Due in 30 days", one message per due-date
+  type), interest ("1.5 % per month interest", ", compounded", " after 15 days' grace",
+  ", minimum 5.00"). One ICU message per piece, numbers in the reader's locale; French is real text.
+- **Interest calculation**: on the overdue balance day by day (a partial payment lowers it from its
+  date), actual/365, from the due date once the grace period has passed (the D-07 rule), stopping
+  at the payment date; never on a disputed invoice, for a customer opted out of reminders (D-07),
+  or on an interest invoice; in the invoice's currency; a charge below the minimum is raised to it.
+- **Interest run**: preview first (nothing is written), then one ordinary invoice per customer and
+  currency, tax code "Exempt — financial service" by default (editable), posted Dr AR / Cr the mapped
+  interest income account; the days charged are recorded so the next run starts where this one
+  ended. The same run can append lines to the next statement instead (D-07 target).
+- **Discounts**: E-07 is the only poster of early-payment discounts; FN-04 reports captured and
+  missed discounts and the tie-out to the discount accounts in the GL.
+- **Supplier interest**: recorded from a supplier statement line or auto-accrued per the supplier's
+  terms as a bill posted Dr interest expense (or the penalty account when flagged not deductible) /
+  Cr AP; a bill line flagged "interest included" is never counted again.
+- **Account mapping**: discount received, discount allowed, interest income, interest expense,
+  penalties; empty means the chart's default account; every change is audited.
+
+### FN-04.1 Payment-term editor with summary sentence
+
+![Payment term editor](wireframes/fn04-144-terms-editor-summary.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Late interest | New section of the B-01 term editor (FN-04-T02 fields) |
+| 2 | Method | Simple / Compound segmented control |
+| 3 | Grace and minimum | Grace days after the due date; minimum charge in the invoice currency |
+| 4 | Error state | Field error under the section (rate range 0–100 % a year; a monthly rate is checked × 12) |
+| 5 | Summary | Live sentence in English and French as the term is edited (FN-04-T03) |
+| 6 | Examples | One sentence per due-date type and interest option |
+
+### FN-04.2 Bill "pay now or later" banner and interest-included lines
+
+![Bill pay now or later](wireframes/fn04-145-bill-pay-now-or-later.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Banner | On an approved, unpaid bill whose term has a discount and whose window is still open |
+| 2 | Two choices | Pay by the discount date (amount and saving) or on the due date (full amount) |
+| 3 | Cost of waiting | Effective annual cost of forgoing the discount from the Formula Registry (`finance.cost_of_forgoing_discount`, FN-04-T04/T05) |
+| 4 | Actions | Pay now opens the payment with the discount; Schedule sets the payment date to the due date |
+| 5 | States | Captured (posted once by E-07), missed (window closed), no banner |
+| 6 | Interest line | A bill line flagged "Interest included" (FN-04-T09) |
+| 7 | Penalty flag | Not-deductible penalty chip — posts to the penalty account and feeds the K-07 suggestion |
+
+### FN-04.3 Interest run preview
+
+![Interest run preview](wireframes/fn04-146-interest-run-preview.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Run settings | Charge-up-to date, invoices or statement lines, tax code (default exempt), income account (mapped) |
+| 2 | Drafts | Optional: create the invoices as drafts to review instead of posting them |
+| 3 | Customer rows | One interest invoice per customer (and currency) with its total |
+| 4 | Invoice rows | Days late, overdue balance (after partial payments), rate, period charged, interest; minimum noted |
+| 5 | Skipped | Disputed invoice, opted-out customer, within grace — shown with the reason, never charged |
+| 6 | What happens | Plain-language consequences; the periodic job does the same |
+| 7 | Posting preview | Dr AR / Cr interest income, no tax line for the exempt code |
+| 8 | Create | Recalculated on the server; creates the invoices in one transaction |
+
+### FN-04.4 Credit terms & interest screen and account mapping
+
+![Credit terms and interest](wireframes/fn04-147-credit-terms-interest.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tabs | Discounts captured · Discounts missed · Interest charged · Interest received |
+| 2 | Grouping | Period, then by supplier / customer / month |
+| 3 | Tiles | Captured, missed (amount and count) and captured share |
+| 4 | Table | Per contact counts and amounts, total row |
+| 5 | GL tie-out | Captured total vs the discount account(s) in the GL, difference 0.00 |
+| 6 | Empty state | A sentence and the period picker |
+| 7 | Accounts drawer | The five mapped accounts (FN-04-T11); empty = the chart default |
+| 8 | Validation | Account type checked per mapping; error names the expected type |
+| 9 | Audit | Last change and link to the history (audit log) |

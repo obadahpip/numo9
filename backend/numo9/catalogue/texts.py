@@ -171,6 +171,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
         "Add loans, create their accounts, record disbursements, draws, repayments, rate changes "
         "and fees"
     ),
+    "catalogue.feature.finance.credit_terms.read": _(
+        "See credit-terms interest and discounts: interest run preview, supplier interest, "
+        "discounts captured and missed, and the credit-terms accounts"
+    ),
+    "catalogue.feature.finance.credit_terms.write": _(
+        "Run late interest, record supplier interest and change the credit-terms accounts"
+    ),
     "catalogue.feature.tax.codes.read": _("See GST/HST, QST and PST tax codes and rates"),
     "catalogue.feature.tax.codes.write": _("Add and edit tax codes and rates"),
     "catalogue.feature.tax.returns.read": _("See GST/HST and QST returns and filing periods"),

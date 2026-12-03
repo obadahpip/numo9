@@ -646,6 +646,13 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.finance.post_loan_payments",
         "schedule": crontab(minute=33),
     },
+    # Interest run (FN-04-T07): hourly — organisations with the automatic run on are charged on
+    # the 1st of their own month, up to the month before; the days charged are recorded, so a
+    # second run finds nothing.
+    "numo9.finance.interest_runs": {
+        "task": "numo9.finance.interest_runs",
+        "schedule": crontab(minute=41),
+    },
     # Depreciation auto-run (I-02-T09): hourly — organisations that turned it on get last month's
     # run once their own date reaches the new month; one run per organisation and period.
     "numo9.assets.depreciation_auto_runs": {

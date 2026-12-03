@@ -487,6 +487,10 @@ Billable expenses (J-03-T03): `purchases_billline` and `purchases_expenseclaimli
 the customer the expense is billed on to; a billable line has its customer and its project
 (`purchases_billline_billable_customer_project`, `purchases_expenseline_billable_customer_project`).
 
+Interest included (FN-04-T09): `purchases_billline.interest_included` (boolean, default false) — the
+line is late interest the supplier billed; FN-04 never accrues that supplier's interest again up to
+the bill's date, and the line earns no interest itself.
+
 ## Budgets (`budgets`) {#budgets}
 
 User guide: [Budgets and budget vs actual](../user-guide/budgets.md) (K-04). Both tables are
@@ -966,7 +970,11 @@ A payment term of the organisation's master list (B-01-T05). Business record: `O
 | `days` | smallint | no | 0–365, or a day 1–31 for the day-of-month types (`contacts_payment_term_days_valid`) |
 | `discount_pct` | numeric(5,2) | no | Early-payment discount, 0 ≤ x < 100 (`contacts_payment_term_discount_valid`) |
 | `discount_days` | smallint | no | Discount window in days (0 without a discount) |
-| `late_interest_pct` | numeric(6,3) | no | Annual late interest, 0–100 (`contacts_payment_term_interest_valid`) |
+| `late_interest_pct` | numeric(6,3) | no | Late interest rate, per `late_interest_period`; 0–100 (`contacts_payment_term_interest_valid`), a monthly rate at most 8.333 (`…_interest_monthly_valid`) |
+| `late_interest_period` | varchar(8) | no | `year` (default — terms made before FN-04 keep their meaning) or `month` (FN-04-T02) |
+| `late_interest_method` | varchar(10) | no | `simple` (default) or `compound` (FN-04-T02) |
+| `late_interest_grace_days` | smallint | no | Days after the due date before interest is charged, 0–365; then interest runs from the due date (FN-04-T02) |
+| `late_interest_minimum` | numeric(18,2) | no | Minimum interest charge, ≥ 0; a smaller charge is raised to it (FN-04-T02) |
 | `status` | varchar(10) | no | `active` or `archived` |
 | `position` | smallint | no | Order in pickers |
 
@@ -1710,6 +1718,25 @@ The organisation's Finance settings (FN-03-T06), one per organisation
 | Column | Type | Null | Rules / meaning |
 |---|---|---|---|
 | `accrue_loan_interest` | boolean | no | Post the month-end accrual of loan interest (default on) |
+| `auto_interest_run` | boolean | no | FN-04-T07: charge late interest to customers on the 1st of each month (default off) |
+| `discount_received_account_id`, `discount_allowed_account_id` | bigint → `ledger_account` | yes | FN-04-T11: where early-payment discounts post (E-07 too); empty = the E-07 system accounts; `PROTECT` |
+| `interest_income_account_id`, `interest_expense_account_id`, `penalty_account_id` | bigint → `ledger_account` | yes | FN-04-T11: where late interest charged / paid and not-deductible penalties post; empty = the chart's interest income / expense account; `PROTECT` |
+
+### `finance_supplierinterest` — Supplier interest {#finance-supplierinterest}
+
+Late interest a supplier charges (FN-04-T08), posted by an ordinary bill (Dr interest expense or
+the penalty account / Cr AP) and kept so it is never recorded twice. `AuditedModel` +
+`OrgOwnedModel`, row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `contact_id` | bigint → `contacts_contact` | no | The supplier; `PROTECT` |
+| `source` | varchar(10) | no | `statement` (a supplier-statement line) or `accrual` (per the supplier's terms) (`finance_supplier_interest_source_valid`) |
+| `date`, `currency`, `amount` | date, char(3), numeric(18, 2) | no | Amount > 0 (`finance_supplier_interest_positive`) |
+| `non_deductible` | boolean | no | A penalty, not deductible: posts to the penalty account, listed for the K-07 tax adjustment |
+| `bill_id` | bigint → `purchases_bill` | no | The interest bill that posts it; `PROTECT` |
+| `statement_line_id` | bigint → `contacts_supplierstatementline` | yes | Source `statement`: once per line (`finance_supplier_interest_line_once`) |
+| `for_bill_id`, `start`, `end`, `days` | bigint → `purchases_bill`, date, date, integer | yes | Source `accrual`: the overdue bill and the days charged, once per bill and end (`finance_supplier_interest_accrual_once`); the fields of each source are required by `finance_supplier_interest_source_fields` |
 
 ### `finance_lenderstatement` / `finance_lenderstatementline` — Lender statement {#finance-lenderstatement}
 

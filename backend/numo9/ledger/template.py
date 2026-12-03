@@ -298,11 +298,22 @@ def unmapped_gifi_count(organisation: Organisation) -> int:
 DISCOUNT_ROLES = {"sales": SystemRole.SALES_DISCOUNTS, "purchase": SystemRole.PURCHASE_DISCOUNTS}
 
 
+#: Lookups asked first by ``discount_account`` — ``(organisation, side) → Account | None``: the
+#: Finance settings' mapped discount accounts (FN-04-T11, registered by the finance app).
+DISCOUNT_ACCOUNT_HOOKS: list[Any] = []
+
+
 def discount_account(organisation: Organisation, side: str, *, actor: Any = None) -> Account:
-    """The account early-payment discounts post to — *Sales discounts given* (invoices) or
-    *Purchase discounts received* (bills) — added from the template to a chart that predates it
-    (E-07-T03), in the organisation's home province."""
+    """The account early-payment discounts post to — the one mapped in the Finance settings
+    (FN-04-T11) when there is one, else *Sales discounts given* (invoices) or *Purchase discounts
+    received* (bills), added from the template to a chart that predates it (E-07-T03), in the
+    organisation's home province."""
     from numo9.orgsettings.service import get_settings
+
+    for hook in DISCOUNT_ACCOUNT_HOOKS:
+        mapped = hook(organisation, side)
+        if mapped is not None:
+            return mapped  # type: ignore[no-any-return]
 
     with org_context(organisation):
         province = get_settings(organisation).physical_province or "ON"

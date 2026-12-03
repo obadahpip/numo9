@@ -170,6 +170,12 @@ def line_row(line: Any) -> dict[str, Any]:
         **unit_row(line),
         # J-03-T03: a bill line's billable flag and customer.
         **(billable_row(line) if hasattr(line, "billable_customer_id") else {}),
+        # FN-04-T09: a bill line's "interest included" flag.
+        **(
+            {"interest_included": bool(line.interest_included)}
+            if hasattr(line, "interest_included")
+            else {}
+        ),
     }
 
 
@@ -279,6 +285,8 @@ class BillLineSerializer(serializers.Serializer[Any]):
     #: J-03-T03: a billable expense, re-invoiced to this customer for the line's project.
     billable = serializers.BooleanField(required=False, default=False)
     billable_customer = serializers.UUIDField(required=False, allow_null=True, default=None)
+    #: FN-04-T09: the line is the supplier's late interest (never accrued again by FN-04).
+    interest_included = serializers.BooleanField(required=False, default=False)
 
 
 class BillSerializer(serializers.Serializer[Any]):
@@ -478,6 +486,7 @@ def _save(bill: Bill, values: dict[str, Any], records: dict[str, Any]) -> Bill:
             project=line.get("project"),
             billable=bool(line.get("billable")),
             billable_customer=line.get("billable_customer"),
+            interest_included=bool(line.get("interest_included")),
         ).save()
     return recalculate(bill)
 

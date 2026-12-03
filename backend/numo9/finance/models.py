@@ -1207,10 +1207,65 @@ class FinanceSettings(AuditedModel, OrgOwnedModel):
     ``accrue_loan_interest`` — post the month-end accrual of loan interest (from the last payment
     date to the month end, reversed on the first day of the next month). On by default: Numo9's
     books are accrual-basis (the GST/HST cash basis of G-06 is a tax-reporting choice, not the
-    books' basis)."""
+    books' basis).
+
+    ``auto_interest_run`` (FN-04-T07) — charge late interest to customers automatically: on the
+    1st of each month the interest run creates the interest invoices up to the month before's
+    last day (``numo9.finance.interest_run``). Off by default: charging interest is the
+    organisation's choice.
+
+    The credit-terms accounts (FN-04-T11) — ``discount_received_account``,
+    ``discount_allowed_account``, ``interest_income_account``, ``interest_expense_account``,
+    ``penalty_account``: where the credit-terms postings go (``credit_accounts``); empty means
+    the chart's default. Changes are audited like every settings change."""
 
     accrue_loan_interest = models.BooleanField(
         _("accrue loan interest at month end"), default=True, db_default=True
+    )
+    auto_interest_run = models.BooleanField(
+        _("charge late interest automatically each month"), default=False, db_default=False
+    )
+    # FN-04-T11: where credit-terms postings go; empty = the chart's default account
+    # (numo9.finance.credit_accounts). The discount accounts also route E-07's postings.
+    discount_received_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("discount received account"),
+    )
+    discount_allowed_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("discount allowed account"),
+    )
+    interest_income_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("interest income account"),
+    )
+    interest_expense_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("interest expense account"),
+    )
+    penalty_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("penalties account (not deductible)"),
     )
 
     class Meta:
@@ -1309,3 +1364,107 @@ class LenderStatementLine(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.date.isoformat()} {self.balance}"
+
+
+# ---- supplier interest (FN-04-T08) ---------------------------------------------------------
+
+
+class SupplierInterestSource(models.TextChoices):
+    STATEMENT = "statement", _("A line of the supplier's statement")
+    ACCRUAL = "accrual", _("Accrued per the supplier's terms")
+
+
+class SupplierInterest(AuditedModel, OrgOwnedModel):
+    """Late interest a supplier charges us (FN-04-T08), recorded as a bill — Dr interest expense
+    (or the penalty account) / Cr AP — and kept here so it is never recorded twice
+    (``numo9.finance.supplier_interest``):
+
+    - from a **supplier statement** line (B-02, ``statement_line``, once per line), or
+    - **accrued** per the supplier's terms on one overdue bill (``for_bill``) for the days
+      ``start`` – ``end`` (the next accrual starts where this one ended);
+
+    ``bill`` is the bill that posts it; ``non_deductible`` — a penalty, not deductible for
+    income tax: it posts to the penalty account and feeds the K-07 tax-adjustment suggestion."""
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("supplier"),
+    )
+    source = models.CharField(_("source"), max_length=10, choices=SupplierInterestSource.choices)
+    date = models.DateField(_("date"))
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
+    non_deductible = models.BooleanField(
+        _("penalty, not deductible"), default=False, db_default=False
+    )
+    bill = models.ForeignKey(
+        "purchases.Bill",
+        on_delete=models.PROTECT,
+        related_name="supplier_interest",
+        verbose_name=_("interest bill"),
+    )
+    statement_line = models.ForeignKey(
+        "contacts.SupplierStatementLine",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("statement line"),
+    )
+    for_bill = models.ForeignKey(
+        "purchases.Bill",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="interest_accrued",
+        verbose_name=_("overdue bill"),
+    )
+    start = models.DateField(_("from"), null=True, blank=True)
+    end = models.DateField(_("to"), null=True, blank=True)
+    days = models.PositiveIntegerField(_("days"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("date", "pk")
+        verbose_name = _("supplier interest")
+        verbose_name_plural = _("supplier interest")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="finance_supplier_interest_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source__in=SupplierInterestSource.values),
+                name="finance_supplier_interest_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(
+                        source=SupplierInterestSource.STATEMENT,
+                        statement_line__isnull=False,
+                        for_bill__isnull=True,
+                    )
+                    | models.Q(
+                        source=SupplierInterestSource.ACCRUAL,
+                        statement_line__isnull=True,
+                        for_bill__isnull=False,
+                        start__isnull=False,
+                        end__gt=models.F("start"),
+                    )
+                ),
+                name="finance_supplier_interest_source_fields",
+            ),
+            models.UniqueConstraint(
+                fields=("statement_line",),
+                condition=models.Q(statement_line__isnull=False),
+                name="finance_supplier_interest_line_once",
+            ),
+            models.UniqueConstraint(
+                fields=("for_bill", "end"),
+                condition=models.Q(for_bill__isnull=False),
+                name="finance_supplier_interest_accrual_once",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.contact} {self.date:%Y-%m-%d}: {self.amount}"

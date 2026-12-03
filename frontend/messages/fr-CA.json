@@ -3864,6 +3864,42 @@
         "startsAt": "The extra starts with payment {n}; posted payments don't change.",
         "title": "What if I pay extra?"
       }
+    },
+    "creditTerms": {
+      "summary": {
+        "discount": "escompte de {pct, number} % si payé dans {days, plural, one {# jour} other {les # jours}}",
+        "otherwise": "{discount}, sinon {due}",
+        "dueOnReceipt": "payable sur réception",
+        "dueInDays": "payable dans {days, plural, one {# jour} other {les # jours}}",
+        "dueEndOfMonth": "payable à la fin du mois",
+        "dueAfterMonthEnd": "payable {days, plural, one {# jour} other {# jours}} après la fin du mois",
+        "dueFollowingMonth": "payable le {day, selectordinal, one {#er} other {#}} du mois suivant",
+        "dueCurrentMonth": "payable le {day, selectordinal, one {#er} other {#}} du mois",
+        "interest": "intérêts de {rate, number} % par {period, select, month {mois} other {année}}",
+        "compounded": "{interest}, composés",
+        "grace": "{interest} après un délai de grâce de {days, plural, one {# jour} other {# jours}}",
+        "minimum": "{interest}, minimum de {amount}",
+        "join": "{first}; {second}"
+      },
+      "accounts": {
+        "pageTitle": "Paramètres Finance",
+        "title": "Comptes des conditions de crédit",
+        "intro": "Où sont comptabilisés les escomptes pour paiement anticipé et les intérêts de retard. Laissez un compte vide pour utiliser le compte par défaut du plan comptable.",
+        "useDefault": "Par défaut : {account}",
+        "noDefault": "Aucun compte par défaut — choisissez un compte",
+        "discountReceived": "Escomptes obtenus (factures fournisseurs)",
+        "discountAllowed": "Escomptes accordés (factures clients)",
+        "interestIncome": "Revenus d’intérêts",
+        "interestExpense": "Frais d’intérêts",
+        "penalty": "Pénalités (non déductibles)",
+        "types": "Revenus et escomptes : comptes de produits ou de contrepartie du coût des ventes; intérêts et pénalités : comptes de charges.",
+        "lastChange": "Dernière modification le {date, date, medium} par {who}",
+        "history": "Historique",
+        "save": "Enregistrer",
+        "saved": "Comptes des conditions de crédit enregistrés.",
+        "failed": "Les comptes n’ont pas pu être enregistrés. Vérifiez les champs signalés.",
+        "unavailable": "Les comptes des conditions de crédit ne sont pas disponibles."
+      }
     }
   },
   "form": {
@@ -6982,7 +7018,8 @@
     "timesheets": "Timesheet",
     "traceability": "Traceability",
     "units": "Units of measure",
-    "movementCover": "Rotation et couverture"
+    "movementCover": "Rotation et couverture",
+    "financeSettings": "Paramètres Finance"
   },
   "sales": {
     "credit": {

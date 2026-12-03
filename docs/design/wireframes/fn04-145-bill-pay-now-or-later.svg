@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Bill pay now or later banner">
+<title>Numo9 wireframe — Bill pay now or later banner</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Purchases</text>
+<rect x="492" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Purchases › Bills › BILL-0107</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">BILL-0107 — Northwind Lumber Ltd.</text>
+<rect x="470" y="106" width="136" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="538.0" y="121" font-size="11" fill="#175CD3" font-weight="700" text-anchor="middle">AWAITING PAYMENT</text>
+<rect x="1180" y="100" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1235.0" y="121.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Edit</text>
+<rect x="1302" y="100" width="114" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1359.0" y="121.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Pay bill</text>
+<rect x="24" y="148" width="1392" height="150" rx="10" fill="#FFFBEB" stroke="#F9DBAF" stroke-width="1"/>
+<circle cx="1398" cy="166" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1398" y="170" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="48" y="180" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Pay now or later?</text>
+<text x="48" y="206" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Terms 2/10 net 30: 2 % off if paid within 10 days, otherwise due in 30 days.</text>
+<rect x="48" y="222" width="300" height="60" rx="6" fill="#FFFFFF" stroke="#ABEFC6" stroke-width="1"/>
+<text x="64" y="246" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Pay by Fri 11 Dec 2026</text>
+<text x="64" y="268" font-size="12" fill="#067647" font-weight="600" text-anchor="start">Pay 1,107.40 · save 22.60 (2 %)</text>
+<rect x="364" y="222" width="300" height="60" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="380" y="246" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Pay on the due date Thu 31 Dec 2026</text>
+<text x="380" y="268" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Pay 1,130.00 · 20 more days of credit</text>
+<circle cx="680" cy="252" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="680" y="256" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="716" y="222" width="440" height="60" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="732" y="246" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Cost of waiting: 37.24 % a year</text>
+<text x="732" y="268" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">(d ÷ (1 − d)) × (365 ÷ (30 − 10)) · Numo9 default formula</text>
+<circle cx="1172" cy="252" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1172" y="256" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="1212" y="222" width="172" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1298.0" y="243.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Pay 1,107.40 now</text>
+<rect x="1212" y="260" width="172" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1298.0" y="281.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Schedule for 31 Dec</text>
+<circle cx="1398" cy="290" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1398" y="294" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="24" y="336" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Banner states</text>
+<circle cx="150" cy="331" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="150" y="335" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="350" width="452" height="70" rx="6" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="40" y="376" font-size="12" fill="#067647" font-weight="600" text-anchor="start">✓ Discount captured — 22.60 taken on 9 Dec 2026</text>
+<text x="40" y="398" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Posted once by the payment (E-07); FN-04 only reports it.</text>
+<rect x="494" y="350" width="452" height="70" rx="6" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="510" y="376" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">Discount window closed on 11 Dec 2026 — 22.60 missed</text>
+<text x="510" y="398" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Counted in Discounts missed; the full 1,130.00 is due.</text>
+<rect x="964" y="350" width="452" height="70" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="980" y="376" font-size="12" fill="#344054" font-weight="600" text-anchor="start">No banner: the term has no discount, the bill is paid,</text>
+<text x="980" y="398" font-size="12" fill="#344054" font-weight="400" text-anchor="start">void or a draft, or the window ends before the bill date.</text>
+<rect x="24" y="444" width="1392" height="424" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="478" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Date 1 Dec 2026 · Due 31 Dec 2026 · Supplier invoice NL-88412 · Currency CAD</text>
+<rect x="48" y="496" width="1180" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="516" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Description</text>
+<text x="480" y="516" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Account</text>
+<text x="780" y="516" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Tax</text>
+<text x="1056" y="516" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Amount</text>
+<text x="1080" y="516" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Interest included</text>
+<rect x="48" y="526" width="1180" height="30" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="60" y="546" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2x4 SPF studs, 200 pcs</text>
+<text x="480" y="546" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5100 Purchases</text>
+<text x="780" y="546" font-size="12" fill="#111111" font-weight="400" text-anchor="start">ON HST 13 %</text>
+<text x="1056" y="546" font-size="12" fill="#111111" font-weight="400" text-anchor="end">980.00</text>
+<text x="1080" y="546" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<rect x="48" y="556" width="1180" height="30" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="60" y="576" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Delivery</text>
+<text x="480" y="576" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5100 Purchases</text>
+<text x="780" y="576" font-size="12" fill="#111111" font-weight="400" text-anchor="start">ON HST 13 %</text>
+<text x="1056" y="576" font-size="12" fill="#111111" font-weight="400" text-anchor="end">20.00</text>
+<text x="1080" y="576" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="1060" y="608" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Subtotal 1,000.00 · HST 130.00 · Total 1,130.00</text>
+<text x="48" y="650" font-size="14" fill="#111111" font-weight="700" text-anchor="start">A later bill from the same supplier — interest already on the bill</text>
+<circle cx="560" cy="645" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="649" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="48" y="666" width="1180" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="686" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Description</text>
+<text x="480" y="686" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Account</text>
+<text x="780" y="686" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Tax</text>
+<text x="1056" y="686" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Amount</text>
+<text x="1080" y="686" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Interest included</text>
+<rect x="48" y="696" width="1180" height="30" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="60" y="716" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Lumber, October delivery</text>
+<text x="480" y="716" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5100 Purchases</text>
+<text x="780" y="716" font-size="12" fill="#111111" font-weight="400" text-anchor="start">ON HST 13 %</text>
+<text x="1056" y="716" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2,400.00</text>
+<text x="1080" y="716" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<rect x="48" y="726" width="1180" height="30" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="60" y="746" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Interest on overdue balance (their statement)</text>
+<text x="480" y="746" font-size="12" fill="#111111" font-weight="400" text-anchor="start">7210 Interest expense</text>
+<text x="780" y="746" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Exempt — financial service</text>
+<text x="1056" y="746" font-size="12" fill="#111111" font-weight="400" text-anchor="end">36.00</text>
+<text x="1080" y="746" font-size="12" fill="#175CD3" font-weight="700" text-anchor="start">☑ included</text>
+<text x="48" y="782" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">A line flagged “Interest included” is the supplier's interest: auto-accrual of supplier interest skips</text>
+<text x="48" y="802" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">that supplier's period, and a statement interest line matching it is not recorded again (no double count).</text>
+<rect x="1228" y="730" width="150" height="22" rx="11" fill="#FFF6ED" stroke="#F9DBAF" stroke-width="1"/>
+<text x="1303.0" y="745" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">Penalty · not deductible</text>
+<circle cx="1398" cy="741" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1398" y="745" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+</svg>

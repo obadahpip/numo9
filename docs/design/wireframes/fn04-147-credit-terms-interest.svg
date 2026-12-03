@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Credit terms and interest screen with account mapping">
+<title>Numo9 wireframe — Credit terms and interest screen with account mapping</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Finance</text>
+<rect x="684" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Finance › Credit terms &amp; interest</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Credit terms &amp; interest</text>
+<rect x="820" y="100" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="890.0" y="121.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Run interest…</text>
+<rect x="972" y="100" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1022.0" y="121.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Export ▾</text>
+<text x="36" y="172" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Discounts captured</text>
+<rect x="24" y="182" width="186" height="3" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="234" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Discounts missed</text>
+<text x="414" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Interest charged</text>
+<text x="594" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Interest received</text>
+<line x1="24" y1="185" x2="1072" y2="185" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="746" cy="168" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="746" y="172" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="24" y="210" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Period</text>
+<rect x="24" y="218" width="220" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="34" y="239.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Q4 2026 (Oct – Dec)  ▾</text>
+<text x="268" y="210" font-size="12" fill="#111111" font-weight="600" text-anchor="start">By</text>
+<rect x="268" y="218" width="110" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="323" y="239" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Supplier</text>
+<rect x="378" y="218" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="433" y="239" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Customer</text>
+<rect x="488" y="218" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="543" y="239" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Month</text>
+<circle cx="616" cy="234" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="616" y="238" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="276" width="336" height="84" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="300" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Captured</text>
+<text x="40" y="330" font-size="22" fill="#111111" font-weight="700" text-anchor="start">1,284.50</text>
+<text x="40" y="350" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">23 bills</text>
+<rect x="376" y="276" width="336" height="84" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="392" y="300" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Missed</text>
+<text x="392" y="330" font-size="22" fill="#111111" font-weight="700" text-anchor="start">412.30</text>
+<text x="392" y="350" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">7 bills</text>
+<rect x="728" y="276" width="336" height="84" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="744" y="300" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Captured share</text>
+<text x="744" y="330" font-size="22" fill="#111111" font-weight="700" text-anchor="start">75.7 %</text>
+<text x="744" y="350" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">of discounts available, by amount</text>
+<circle cx="1072" cy="290" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1072" y="294" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="380" width="1048" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="400" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Supplier</text>
+<text x="482" y="400" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Captured</text>
+<text x="632" y="400" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Amount</text>
+<text x="742" y="400" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Missed</text>
+<text x="892" y="400" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Amount</text>
+<text x="1060" y="400" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Share</text>
+<rect x="24" y="410" width="1048" height="30" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="430" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Northwind Lumber Ltd.</text>
+<text x="482" y="430" font-size="12" fill="#111111" font-weight="400" text-anchor="end">9</text>
+<text x="632" y="430" font-size="12" fill="#111111" font-weight="400" text-anchor="end">642.10</text>
+<text x="742" y="430" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2</text>
+<text x="892" y="430" font-size="12" fill="#111111" font-weight="400" text-anchor="end">180.00</text>
+<text x="1060" y="430" font-size="12" fill="#111111" font-weight="400" text-anchor="end">78.1 %</text>
+<rect x="24" y="440" width="1048" height="30" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="460" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Great Lakes Hardware</text>
+<text x="482" y="460" font-size="12" fill="#111111" font-weight="400" text-anchor="end">8</text>
+<text x="632" y="460" font-size="12" fill="#111111" font-weight="400" text-anchor="end">401.40</text>
+<text x="742" y="460" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1</text>
+<text x="892" y="460" font-size="12" fill="#111111" font-weight="400" text-anchor="end">22.60</text>
+<text x="1060" y="460" font-size="12" fill="#111111" font-weight="400" text-anchor="end">94.7 %</text>
+<rect x="24" y="470" width="1048" height="30" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="490" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Algonquin Paints</text>
+<text x="482" y="490" font-size="12" fill="#111111" font-weight="400" text-anchor="end">4</text>
+<text x="632" y="490" font-size="12" fill="#111111" font-weight="400" text-anchor="end">160.00</text>
+<text x="742" y="490" font-size="12" fill="#111111" font-weight="400" text-anchor="end">3</text>
+<text x="892" y="490" font-size="12" fill="#111111" font-weight="400" text-anchor="end">190.70</text>
+<text x="1060" y="490" font-size="12" fill="#111111" font-weight="400" text-anchor="end">45.6 %</text>
+<rect x="24" y="500" width="1048" height="30" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="520" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Fundy Fasteners</text>
+<text x="482" y="520" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2</text>
+<text x="632" y="520" font-size="12" fill="#111111" font-weight="400" text-anchor="end">81.00</text>
+<text x="742" y="520" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1</text>
+<text x="892" y="520" font-size="12" fill="#111111" font-weight="400" text-anchor="end">19.00</text>
+<text x="1060" y="520" font-size="12" fill="#111111" font-weight="400" text-anchor="end">81.0 %</text>
+<rect x="24" y="530" width="1048" height="30" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="550" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Total</text>
+<text x="482" y="550" font-size="12" fill="#111111" font-weight="700" text-anchor="end">23</text>
+<text x="632" y="550" font-size="12" fill="#111111" font-weight="700" text-anchor="end">1,284.50</text>
+<text x="742" y="550" font-size="12" fill="#111111" font-weight="700" text-anchor="end">7</text>
+<text x="892" y="550" font-size="12" fill="#111111" font-weight="700" text-anchor="end">412.30</text>
+<text x="1060" y="550" font-size="12" fill="#111111" font-weight="700" text-anchor="end">75.7 %</text>
+<circle cx="1072" cy="410" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1072" y="414" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="576" width="1048" height="40" rx="6" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="40" y="601" font-size="12" fill="#067647" font-weight="600" text-anchor="start">✓ Captured 1,284.50 · GL 5150 Purchase discounts received 1,284.50 · Difference 0.00</text>
+<circle cx="1060" cy="596" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1060" y="600" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="24" y="644" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Captured = discounts taken by posted payments (E-07 posts them; this screen only reports). Missed = the discount</text>
+<text x="24" y="664" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">a paid bill was offered and didn't get (paid after the window). Interest tabs list the interest invoices and</text>
+<text x="24" y="684" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">supplier interest bills of the period with the same GL tie-out (interest income / interest expense + penalties).</text>
+<text x="24" y="720" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Empty period: “No discounts in Q4 2026.” with the period picker — never a blank table.</text>
+<circle cx="640" cy="715" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="640" y="719" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="1096" y="72" width="344" height="828" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1116" y="108" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Credit terms accounts</text>
+<circle cx="1416" cy="103" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="107" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="1116" y="132" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Where FN-04 and E-07 post. Empty = the default</text>
+<text x="1116" y="148" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">account of the chart (shown in grey).</text>
+<text x="1116" y="182" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Discount received (bills)</text>
+<rect x="1116" y="190" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1126" y="211.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5150 Purchase discounts received  ▾</text>
+<text x="1116" y="258" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Discount allowed (invoices)</text>
+<rect x="1116" y="266" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1126" y="287.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4150 Sales discounts given  ▾</text>
+<text x="1116" y="334" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Interest income</text>
+<rect x="1116" y="342" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1126" y="363.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4410 Interest income  ▾</text>
+<text x="1116" y="410" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Interest expense</text>
+<rect x="1116" y="418" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1126" y="439.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">7210 Interest expense  ▾</text>
+<text x="1116" y="486" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Penalties (not deductible)</text>
+<rect x="1116" y="494" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1126" y="515.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">7215 Interest and penalties  ▾</text>
+<text x="1116" y="562" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Allowed types: revenue / other income for income</text>
+<text x="1116" y="578" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">and discount received; expense for the rest.</text>
+<rect x="1116" y="594" width="300" height="44" rx="6" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="1128" y="621" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">✕ Choose an expense account.</text>
+<circle cx="1416" cy="616" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="620" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<text x="1116" y="668" font-size="11" fill="#175CD3" font-weight="600" text-anchor="start">Last changed 2 Dec 2026 by A. Nguyen · History</text>
+<circle cx="1416" cy="663" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="667" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<rect x="1186" y="836" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1236.0" y="857.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1298" y="836" width="118" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1357.0" y="857.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Save</text>
+</svg>

@@ -585,7 +585,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 50,
-      "feature_count": 2,
+      "feature_count": 4,
       "features": [
         {
           "key": "finance.loans.read",
@@ -600,6 +600,22 @@
           "description": "Add loans, create their accounts, record disbursements, draws, repayments, rate changes and fees",
           "description_i18n_key": "catalogue.feature.finance.loans.write",
           "area": "loans",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "finance.credit_terms.read",
+          "description": "See credit-terms interest and discounts: interest run preview, supplier interest, discounts captured and missed, and the credit-terms accounts",
+          "description_i18n_key": "catalogue.feature.finance.credit_terms.read",
+          "area": "credit_terms",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "finance.credit_terms.write",
+          "description": "Run late interest, record supplier interest and change the credit-terms accounts",
+          "description_i18n_key": "catalogue.feature.finance.credit_terms.write",
+          "area": "credit_terms",
           "action": "write",
           "is_read_only": false
         }

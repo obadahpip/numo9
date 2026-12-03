@@ -190,6 +190,11 @@ const labels = defineMessages({
     defaultMessage: "Loans",
     description: "Module name (FN-01): the loan register (Finance)",
   },
+  financeSettings: {
+    id: "routes.financeSettings",
+    defaultMessage: "Finance settings",
+    description: "Route label (FN-04): Finance settings (credit terms accounts)",
+  },
   settingsGeneral: {
     id: "routes.settingsGeneral",
     defaultMessage: "Settings: General",
@@ -709,6 +714,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "finance.loans.read",
     label: labels.loans,
     aliases: ["finance", "loans", "loan", "financing", "finance/loans/list"],
+  },
+  {
+    // FN-04-T11: Finance settings — the credit terms accounts (Finance product).
+    path: "finance/settings",
+    feature: "finance.credit_terms.read",
+    label: labels.financeSettings,
+    aliases: ["finance-settings", "credit-terms-accounts", "interest-accounts"],
   },
   {
     // I-03-T20: the CCA schedule (Schedule 8) per tax year, in the tax book (Tax product).
