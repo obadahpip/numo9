@@ -157,6 +157,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.inventory.analytics.write": _(
         "Change the inventory analytics settings (ABC class thresholds)"
     ),
+    # L-01 sheets (catalogue 0011): working papers, part of Accounting.
+    "catalogue.feature.accounting.sheets.read": _(
+        "Open working papers (sheets): the list, tabs, cells and formula values"
+    ),
+    "catalogue.feature.accounting.sheets.write": _(
+        "Create and edit working papers (sheets): cells, formulas, tabs, freeze panes, comments"
+    ),
     "catalogue.feature.finance.loans.read": _(
         "See loans, their schedules' terms, accounts, balances and events"
     ),

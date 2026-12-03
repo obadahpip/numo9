@@ -10,7 +10,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 10,
-      "feature_count": 51,
+      "feature_count": 53,
       "features": [
         {
           "key": "accounting.contacts.read",
@@ -305,6 +305,22 @@
           "description": "Create, fill, import and approve budgets",
           "description_i18n_key": "catalogue.feature.accounting.budgets.write",
           "area": "budgets",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "accounting.sheets.read",
+          "description": "Open working papers (sheets): the list, tabs, cells and formula values",
+          "description_i18n_key": "catalogue.feature.accounting.sheets.read",
+          "area": "sheets",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "accounting.sheets.write",
+          "description": "Create and edit working papers (sheets): cells, formulas, tabs, freeze panes, comments",
+          "description_i18n_key": "catalogue.feature.accounting.sheets.write",
+          "area": "sheets",
           "action": "write",
           "is_read_only": false
         },

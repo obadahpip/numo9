@@ -224,6 +224,8 @@ def path_for(declaration: Declaration, world: World) -> str:
         "user_public_id": "00000000-0000-4000-8000-000000000000",
         # The CCA schedule (I-03-T19): a tax year with nothing in it — allowed members get its 404.
         "tax_year": "2099",
+        # Sheets tabs (L-01-T13): a workbook that doesn't exist — allowed members get its 404.
+        "workbook_public_id": "00000000-0000-4000-8000-000000000000",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:

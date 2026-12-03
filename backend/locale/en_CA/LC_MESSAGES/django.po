@@ -4941,6 +4941,12 @@ msgstr ""
 msgid "Change the inventory analytics settings (ABC class thresholds)"
 msgstr ""
 
+msgid "Open working papers (sheets): the list, tabs, cells and formula values"
+msgstr ""
+
+msgid "Create and edit working papers (sheets): cells, formulas, tabs, freeze panes, comments"
+msgstr ""
+
 msgid "See loans, their schedules' terms, accounts, balances and events"
 msgstr ""
 
@@ -17019,6 +17025,153 @@ msgid "inbox"
 msgstr ""
 
 msgid "Reveal hidden values such as SIN and bank account numbers (password confirmed, logged)"
+msgstr ""
+
+msgid "There's no such sheet."
+msgstr ""
+
+msgid "There's no such tab."
+msgstr ""
+
+msgid "Use a month like 2026-12."
+msgstr ""
+
+msgid "This sheet is read-only."
+msgstr ""
+
+msgid "Give the version you have, e.g. 12."
+msgstr ""
+
+msgid "Sheets"
+msgstr ""
+
+#, python-format
+msgid "%(cell)s: a number must be finite."
+msgstr ""
+
+#, python-format
+msgid "%(cell)s: text is limited to %(max)s characters."
+msgstr ""
+
+#, python-format
+msgid "%(cell)s: unknown value."
+msgstr ""
+
+#, python-format
+msgid "%(cell)s isn't a cell address inside A1:GR10000."
+msgstr ""
+
+#, python-format
+msgid "%(cell)s: a formula starts with =."
+msgstr ""
+
+#, python-format
+msgid "%(cell)s: a formula is limited to %(max)s characters."
+msgstr ""
+
+#, python-format
+msgid "%(cell)s: unknown number format."
+msgstr ""
+
+#, python-format
+msgid "%(cell)s: a comment has 1 to %(max)s characters."
+msgstr ""
+
+msgid "The cells must be an object keyed by cell address."
+msgstr ""
+
+#, python-format
+msgid "A sheet holds at most %(max)s filled cells."
+msgstr ""
+
+msgid "Tags are a list of words."
+msgstr ""
+
+#, python-format
+msgid "A tag has at most %(max)s characters."
+msgstr ""
+
+#, python-format
+msgid "At most %(max)s tags."
+msgstr ""
+
+msgid "workbook"
+msgstr ""
+
+msgid "workbooks"
+msgstr ""
+
+msgid "Give the sheet a name."
+msgstr ""
+
+msgid "The period can't end before it starts."
+msgstr ""
+
+#, python-format
+msgid "The name %(name)s is already used by another sheet."
+msgstr ""
+
+msgid "frozen rows"
+msgstr ""
+
+msgid "frozen columns"
+msgstr ""
+
+msgid "column widths"
+msgstr ""
+
+msgid "worksheet"
+msgstr ""
+
+msgid "worksheets"
+msgstr ""
+
+msgid "A tab name has 1 to 31 characters, none of : \\ / ? * [ ] and doesn't start or end with an apostrophe."
+msgstr ""
+
+#, python-format
+msgid "This workbook already has a tab named %(name)s."
+msgstr ""
+
+msgid "Freeze panes must stay inside the sheet."
+msgstr ""
+
+msgid "Column widths are 24 to 1,000 pixels."
+msgstr ""
+
+#, python-format
+msgid "A workbook has at most %(max)s tabs."
+msgstr ""
+
+msgid "cells"
+msgstr ""
+
+msgid "cell data"
+msgstr ""
+
+msgid "cell change"
+msgstr ""
+
+msgid "cell changes"
+msgstr ""
+
+msgid "Some changes can't be saved; nothing was changed."
+msgstr ""
+
+msgid "Too many changes in one save."
+msgstr ""
+
+#, python-format
+msgid "The sheet's version %(version)s is unknown; reload the sheet."
+msgstr ""
+
+msgid "Open working papers (sheets) and see their values"
+msgstr ""
+
+msgid "Create, edit, rename and delete working papers (sheets) and their tabs"
+msgstr ""
+
+msgid "A workbook keeps at least one tab."
 msgstr ""
 
 #, python-format
