@@ -99,3 +99,25 @@ def sell(books: dict[str, Any], item: str, where: str, when: dt.date, qty: str) 
     """A sale the way an approved invoice records it: the issue movement and the fact."""
     move(books, when, (item, where, f"-{qty}", MovementType.ISSUE))
     sale(books, item, when, qty, where=where)
+
+
+def october_books() -> dict[str, Any]:
+    """Chair at Main: 12 received Sep 1; sold 3, 2, 5, 1 (Oct 5, 6, 10, 20), a credit note −1
+    without a return on Oct 21, 1 more received and 2 sold on Oct 22 (back to 0), out of
+    stock Oct 23 … 27, 10 received Oct 28. Lamp at the store: first received Oct 16, 4 sold Oct 20.
+    """
+    books = movement_books()
+    move(books, dt.date(2026, 9, 1), ("chair", "main", "12", MovementType.RECEIPT))
+    for day, qty in ((5, "3"), (6, "2"), (10, "5"), (20, "1")):
+        sell(books, "chair", "main", _oct(day), qty)
+    sale(books, "chair", _oct(21), "-1", where=None, kind=FactKind.CREDIT_NOTE)
+    move(books, _oct(22), ("chair", "main", "1", MovementType.RECEIPT))
+    sell(books, "chair", "main", _oct(22), "2")  # on hand 12 − 11 + 1 − 2 = 0
+    move(books, _oct(28), ("chair", "main", "10", MovementType.RECEIPT))
+    move(books, _oct(16), ("lamp", "store", "10", MovementType.RECEIPT))
+    sell(books, "lamp", "store", _oct(20), "4")
+    return books
+
+
+def _oct(day: int) -> dt.date:
+    return dt.date(2026, 10, day)

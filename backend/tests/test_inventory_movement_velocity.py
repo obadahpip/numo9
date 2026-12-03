@@ -14,17 +14,14 @@ from typing import Any
 
 import pytest
 
-from numo9.inventory.analytics_models import FactKind
 from numo9.inventory.analytics_movement import MovementError, MovementQuery, velocities
-from numo9.inventory.models import MovementType
 from numo9.tenancy.models import Organisation
 from tests.contact_helpers import contact
 from tests.inventory_helpers import location, tracked_item
-from tests.movement_helpers import move, movement_books, sale, sell
+from tests.movement_helpers import october_books, sale
 
 pytestmark = pytest.mark.django_db
 D = Decimal
-R, I = MovementType.RECEIPT, MovementType.ISSUE  # noqa: E741
 
 
 def oct_(day: int) -> dt.date:
@@ -33,21 +30,7 @@ def oct_(day: int) -> dt.date:
 
 @pytest.fixture
 def books() -> dict[str, Any]:
-    """Chair at Main: 12 received Sep 1; sold 3, 2, 5, 1 (Oct 5, 6, 10, 20), a credit note −1
-    without a return on Oct 21, 1 returned to stock and 3 sold on Oct 22 (back to 0), out of
-    stock Oct 23 … 27, 10 received Oct 28. Lamp at the store: first received Oct 16, 4 sold Oct 20.
-    """
-    books = movement_books()
-    move(books, dt.date(2026, 9, 1), ("chair", "main", "12", R))
-    for day, qty in ((5, "3"), (6, "2"), (10, "5"), (20, "1")):
-        sell(books, "chair", "main", oct_(day), qty)
-    sale(books, "chair", oct_(21), "-1", where=None, kind=FactKind.CREDIT_NOTE)
-    move(books, oct_(22), ("chair", "main", "1", R))
-    sell(books, "chair", "main", oct_(22), "2")  # on hand 12 − 11 + 1 − 2 = 0
-    move(books, oct_(28), ("chair", "main", "10", R))
-    move(books, oct_(16), ("lamp", "store", "10", R))
-    sell(books, "lamp", "store", oct_(20), "4")
-    return books
+    return october_books()
 
 
 def _pair(books: dict[str, Any], query: MovementQuery, item: str, where: str) -> Any:
