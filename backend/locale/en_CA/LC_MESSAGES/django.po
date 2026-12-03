@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 10:32-0500\n"
+"POT-Creation-Date: 2026-12-03 08:22-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -580,6 +580,338 @@ msgstr ""
 msgid "The closing columns differ from the GL: cost %(cost)s vs %(gl_cost)s, accumulated amortization %(accum)s vs %(gl_accum)s."
 msgstr ""
 
+msgid "That invoice doesn't exist."
+msgstr ""
+
+msgid "That receive money transaction doesn't exist."
+msgstr ""
+
+msgid "That asset doesn't exist."
+msgstr ""
+
+#, python-format
+msgid "Invoice %(number)s"
+msgstr ""
+
+#, python-format
+msgid "Receive money %(date)s"
+msgstr ""
+
+msgid "Enter a date as YYYY-MM-DD."
+msgstr ""
+
+msgid "Choose posted or reversed."
+msgstr ""
+
+msgid "Sale"
+msgstr ""
+
+msgid "Scrap"
+msgstr ""
+
+msgid "Trade-in"
+msgstr ""
+
+msgid "Lost or stolen"
+msgstr ""
+
+msgid "Reversed"
+msgstr ""
+
+msgid "asset"
+msgstr ""
+
+msgid "asset type"
+msgstr ""
+
+msgid "disposal date"
+msgstr ""
+
+msgid "type"
+msgstr ""
+
+msgid "proceeds"
+msgstr ""
+
+msgid "proceeds currency"
+msgstr ""
+
+msgid "proceeds in their currency"
+msgstr ""
+
+msgid "exchange rate"
+msgstr ""
+
+msgid "part disposed (%)"
+msgstr ""
+
+msgid "invoice"
+msgstr ""
+
+msgid "receive money"
+msgstr ""
+
+msgid "traded in for"
+msgstr ""
+
+msgid "notes"
+msgstr ""
+
+msgid "cost before"
+msgstr ""
+
+msgid "cost removed"
+msgstr ""
+
+msgid "amortization to the disposal date"
+msgstr ""
+
+msgid "catch-up from"
+msgstr ""
+
+msgid "catch-up months"
+msgstr ""
+
+msgid "accumulated amortization at the disposal date"
+msgstr ""
+
+msgid "accumulated amortization removed"
+msgstr ""
+
+msgid "net book value removed"
+msgstr ""
+
+msgid "gain or (loss)"
+msgstr ""
+
+msgid "amortization resumes from"
+msgstr ""
+
+msgid "fiscal-year opening accumulated amortization of the rest"
+msgstr ""
+
+msgid "capital cost disposed"
+msgstr ""
+
+msgid "disposition (lesser of proceeds and capital cost)"
+msgstr ""
+
+msgid "capital gain"
+msgstr ""
+
+msgid "reversed at"
+msgstr ""
+
+msgid "reversed by"
+msgstr ""
+
+msgid "reversal reason"
+msgstr ""
+
+msgid "asset disposal"
+msgstr ""
+
+msgid "asset disposals"
+msgstr ""
+
+#, python-format
+msgid "Disposal of %(asset)s on %(date)s"
+msgstr ""
+
+msgid "Asset disposals"
+msgstr ""
+
+msgid "Disposals of fixed assets in a period: proceeds, cost, accumulated amortization, net book value and gain or loss — or the tax book's disposition and capital gain."
+msgstr ""
+
+msgid "disposal schedule"
+msgstr ""
+
+msgid "gain on disposal"
+msgstr ""
+
+msgid "asset sales"
+msgstr ""
+
+msgid "Proceeds"
+msgstr ""
+
+msgid "Capital cost"
+msgstr ""
+
+msgid "Capital cost above the disposition"
+msgstr ""
+
+msgid "Disposition (UCC reduction)"
+msgstr ""
+
+msgid "Capital gain"
+msgstr ""
+
+msgid "Cost removed"
+msgstr ""
+
+msgid "Accumulated amortization removed"
+msgstr ""
+
+msgid "Gain (loss)"
+msgstr ""
+
+#, python-format
+msgid "%(asset)s — %(date)s · %(kind)s · Class %(class_no)s"
+msgstr ""
+
+#, python-format
+msgid "%(column)s: the disposals total %(report)s, the GL %(gl)s."
+msgstr ""
+
+#, python-format
+msgid "%(asset)s can't be amortized to the disposal date: %(fields)s missing."
+msgstr ""
+
+#, python-format
+msgid "Depreciation of %(asset)s is posted to %(posted)s, after its last month before a disposal on %(date)s. Roll back the depreciation runs after %(last)s first, then post the disposal."
+msgstr ""
+
+#, python-format
+msgid "Amortization to the disposal date — %(asset)s"
+msgstr ""
+
+#, python-format
+msgid "Accumulated amortization removed — %(asset)s"
+msgstr ""
+
+#, python-format
+msgid "Proceeds of disposal — %(asset)s"
+msgstr ""
+
+#, python-format
+msgid "Cost removed — %(asset)s"
+msgstr ""
+
+#, python-format
+msgid "Gain on disposal — %(asset)s"
+msgstr ""
+
+#, python-format
+msgid "Loss on disposal — %(asset)s"
+msgstr ""
+
+#, python-format
+msgid "Capital cost above the disposition — %(asset)s"
+msgstr ""
+
+#, python-format
+msgid "Capital gain — %(asset)s"
+msgstr ""
+
+#, python-format
+msgid "Disposal of %(asset)s"
+msgstr ""
+
+#, python-format
+msgid "%(asset)s has no CCA class: choose its class before disposing of it."
+msgstr ""
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s is posted: reopen it before a disposal changes its class pools."
+msgstr ""
+
+#, python-format
+msgid "%(module)s locked to %(lock)s: a disposal dated %(date)s can't be posted or reversed. Choose a later date, or ask someone who manages lock dates."
+msgstr ""
+
+#, python-format
+msgid "A disposal dated %(date)s can't be posted: %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "Enter the proceeds in %(currency)s (0.00 or more)."
+msgstr ""
+
+msgid "Enter a rate above zero."
+msgstr ""
+
+msgid "draft"
+msgstr ""
+
+#, python-format
+msgid "Receive money %(date)s%(reference)s"
+msgstr ""
+
+msgid "Link the invoice or the receive money the proceeds came in by, not both."
+msgstr ""
+
+msgid "Choose a document of this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(document)s puts nothing in the asset disposal proceeds clearing account: code the sale's line to that account (and post it), or record the disposal without the link."
+msgstr ""
+
+#, python-format
+msgid "%(document)s is already the proceeds of the disposal of %(asset)s: the proceeds would count twice."
+msgstr ""
+
+#, python-format
+msgid "%(document)s puts %(amount)s in the clearing account: the proceeds are %(amount)s (or leave them empty)."
+msgstr ""
+
+#, python-format
+msgid "%(asset)s is %(status)s: only a registered asset can be disposed of."
+msgstr ""
+
+msgid "Choose sale, scrap, trade-in or lost."
+msgstr ""
+
+msgid "Enter the part disposed as a percentage above 0 and up to 100 (two decimals)."
+msgstr ""
+
+msgid "Proceeds can't be negative."
+msgstr ""
+
+#, python-format
+msgid "%(asset)s went into service on %(start)s: dispose of it on that day or later."
+msgstr ""
+
+#, python-format
+msgid "%(date)s is in the future: record the disposal when it has happened."
+msgstr ""
+
+#, python-format
+msgid "Part of %(asset)s was disposed of on %(last)s: a later disposal can't be earlier."
+msgstr ""
+
+msgid "An asset can't be traded in for itself: choose the new asset."
+msgstr ""
+
+#, python-format
+msgid "Say why the disposal is reversed (%(min)s characters at least)."
+msgstr ""
+
+#, python-format
+msgid "This disposal of %(asset)s is %(status)s already."
+msgstr ""
+
+#, python-format
+msgid "%(asset)s was disposed of again on %(date)s: reverse that disposal first (disposals are reversed newest first)."
+msgstr ""
+
+#, python-format
+msgid "Depreciation of the rest of %(asset)s is posted to %(posted)s, after this disposal. Roll back the depreciation runs after %(date)s first."
+msgstr ""
+
+#, python-format
+msgid "Reversal of the disposal of %(asset)s — %(reason)s"
+msgstr ""
+
+msgid "A later disposal of the asset must be reversed first."
+msgstr ""
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s is posted: reopen it first."
+msgstr ""
+
 #, python-format
 msgid "Asset from bill %(number)s"
 msgstr ""
@@ -830,9 +1162,6 @@ msgstr ""
 msgid "template type"
 msgstr ""
 
-msgid "asset type"
-msgstr ""
-
 msgid "asset types"
 msgstr ""
 
@@ -953,6 +1282,9 @@ msgstr ""
 msgid "Preview, post and roll back depreciation runs, and set the monthly automatic run (posts journals to the accounting book)"
 msgstr ""
 
+msgid "Preview, post and reverse disposals of fixed assets (posts journals to both books and changes the CCA class pools)"
+msgstr ""
+
 msgid "Import, publish and apply depreciation templates: the default methods of every new asset (practice admins and organisation admins)"
 msgstr ""
 
@@ -1016,9 +1348,6 @@ msgid "Depreciation run to %(date)s"
 msgstr ""
 
 msgid "run"
-msgstr ""
-
-msgid "asset"
 msgstr ""
 
 msgid "book"
@@ -2694,9 +3023,6 @@ msgstr ""
 msgid "Contact named like the payee"
 msgstr ""
 
-msgid "type"
-msgstr ""
-
 msgid "match"
 msgstr ""
 
@@ -3024,9 +3350,6 @@ msgid "Bank reconciliation — %(account)s"
 msgstr ""
 
 msgid "Each amount to pay is more than 0.00, with at most 2 decimals."
-msgstr ""
-
-msgid "That invoice doesn't exist."
 msgstr ""
 
 msgid "That bill doesn't exist."
@@ -3694,9 +4017,6 @@ msgid "start date"
 msgstr ""
 
 msgid "end date"
-msgstr ""
-
-msgid "notes"
 msgstr ""
 
 msgid "budget"
@@ -5373,9 +5693,6 @@ msgstr ""
 msgid "The expiry date can't be before the issue date."
 msgstr ""
 
-msgid "Choose a document of this organisation."
-msgstr ""
-
 msgid "This document was deleted: upload the certificate again."
 msgstr ""
 
@@ -5891,9 +6208,6 @@ msgstr ""
 msgid "The tax book balance is a positive debit or a positive credit (leave both empty when it is the same as the accounting balance)."
 msgstr ""
 
-msgid "invoice"
-msgstr ""
-
 msgid "bill"
 msgstr ""
 
@@ -6063,9 +6377,6 @@ msgid "from currency"
 msgstr ""
 
 msgid "to currency"
-msgstr ""
-
-msgid "exchange rate"
 msgstr ""
 
 msgid "exchange rates"
@@ -7645,9 +7956,6 @@ msgstr ""
 
 #, python-format
 msgid "Payment %(n)s of %(count)s — %(loan)s"
-msgstr ""
-
-msgid "Enter a date as YYYY-MM-DD."
 msgstr ""
 
 msgid "Name one bank line: a statement line or a bank transaction."
@@ -9501,16 +9809,10 @@ msgstr ""
 msgid "A stock movement can't be changed: reverse it instead."
 msgstr ""
 
-msgid "Reversed"
-msgstr ""
-
 msgid "posted"
 msgstr ""
 
 msgid "reversed"
-msgstr ""
-
-msgid "reversed by"
 msgstr ""
 
 msgid "reason for the reversal"
@@ -9997,10 +10299,6 @@ msgstr ""
 
 #, python-format
 msgid "Bill %(number)s"
-msgstr ""
-
-#, python-format
-msgid "Invoice %(number)s"
 msgstr ""
 
 #, python-format
@@ -11456,6 +11754,12 @@ msgstr ""
 msgid "Accumulated CCA (tax book)"
 msgstr ""
 
+msgid "Asset disposal proceeds clearing"
+msgstr ""
+
+msgid "Gain or loss on disposal of assets"
+msgstr ""
+
 msgid "Current assets"
 msgstr ""
 
@@ -11606,6 +11910,9 @@ msgid "Loan payment"
 msgstr ""
 
 msgid "Loan interest accrual"
+msgstr ""
+
+msgid "Asset disposal"
 msgstr ""
 
 msgid "General"
@@ -13868,9 +14175,6 @@ msgstr ""
 msgid "Bill %(number)s — %(contact)s"
 msgstr ""
 
-msgid "draft"
-msgstr ""
-
 msgid "Enter the supplier's invoice number before approving the bill."
 msgstr ""
 
@@ -14166,12 +14470,6 @@ msgid "date received"
 msgstr ""
 
 msgid "received by"
-msgstr ""
-
-msgid "reversed at"
-msgstr ""
-
-msgid "reversal reason"
 msgstr ""
 
 msgid "goods receipt"
@@ -15246,9 +15544,6 @@ msgstr ""
 
 #, python-format
 msgid "The control account differs from the open items by %(amount)s. Journals without a contact found: %(count)s."
-msgstr ""
-
-msgid "Gain (loss)"
 msgstr ""
 
 msgid "Realised gain (loss)"

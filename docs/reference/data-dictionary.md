@@ -667,6 +667,38 @@ Six default types are created with the Canadian chart template (C-01), tied to i
 
 Amounts are never negative (`assets_fixedasset_amounts_not_negative`). Indexes:
 `(organisation, status)`, `(organisation, asset_type)`.
+
+### `assets_assetdisposal` — Asset disposal {#assets-assetdisposal}
+
+One row per **posted** disposal (sale, scrap, trade-in, loss) of a whole asset or part of it
+(I-05); org-owned with row-level security, audited. The journal it posted is in both books.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `asset_id`, `asset_type_id` | bigint → `assets_fixedasset`, `assets_assettype` | no | The asset and its type at the disposal (PROTECT) |
+| `disposal_date` | date | no | The journal's date |
+| `kind` | varchar(10) | no | `sale` / `scrap` / `trade_in` / `lost` (`assets_disposal_kind_valid`) |
+| `status` | varchar(10) | no | `posted` → `reversed` (`assets_disposal_status_valid`); reversed needs `reversal_journal_id` and `reversal_reason` (`assets_disposal_reversed_has_reversal_and_reason`) |
+| `proceeds` | numeric(18, 2) | no | CAD; 0.00 for scrap / lost |
+| `currency`, `foreign_proceeds`, `exchange_rate` | varchar(3), numeric(18, 2), numeric(20, 10) | yes | Foreign proceeds translated at the rate of the disposal date — all three or none (`assets_disposal_foreign_complete`) |
+| `cost_pct` | numeric(5, 2) | no | Share of the remaining cost disposed, 0 < % ≤ 100 (`assets_disposal_cost_pct_range`) |
+| `invoice_id`, `bank_transaction_id` | bigint → `sales_invoice`, `banking_banktransaction` | yes | The document the proceeds came in by; at most one (`assets_disposal_one_link`) |
+| `trade_in_for_id` | bigint → `assets_fixedasset` | yes | The new asset a trade-in went towards (SET_NULL) |
+| `cost_before`, `cost_disposed` | numeric(18, 2) | no | Cost carried before and the share removed (≤ before) |
+| `catch_up`, `catch_up_from`, `catch_up_months` | numeric(18, 2), date, integer | no / yes / no | Amortization to the disposal date charged first |
+| `accum_before`, `accum_disposed` | numeric(18, 2) | no | Accumulated amortization at the disposal date (catch-up included) and the share removed (≤ before) |
+| `nbv_disposed` | numeric(18, 2) | no | = cost removed − accumulated removed (`assets_disposal_nbv_adds_up`) |
+| `gain_loss` | numeric(18, 2) | no | = proceeds − NBV, negative for a loss (`assets_disposal_gain_adds_up`) |
+| `resume_from`, `year_opening_after` | date, numeric(18, 2) | yes | After a partial disposal: where the rest's amortization continues |
+| `tax_year`, `cca_class_no` | smallint, varchar(5) | no | The CCA pool the disposition went to |
+| `capital_cost`, `tax_disposition`, `capital_gain` | numeric(18, 2) | no | Capital cost of the part disposed; disposition = lesser of proceeds and capital cost (`assets_disposal_disposition_lesser`); proceeds above capital cost |
+| `journal_id`, `reversal_journal_id` | bigint → `ledger_journalentry` | no / yes | PROTECT |
+| `posted_at`, `posted_by_id`, `reversed_at`, `reversed_by_id`, `reversal_reason` | | yes | Who and when |
+
+Amounts are checked by `assets_disposal_amounts_valid`. One live posted disposal of the whole
+asset (`assets_disposal_one_full_per_asset`). Indexes: `(organisation, disposal_date)`,
+`(organisation, asset)`.
+
 ### `timesheets_billablelink` — Billable item link {#timesheets-billablelink}
 
 One billable entry on one invoice line (J-03-T02; user guide: [Invoicing time and

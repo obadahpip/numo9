@@ -99,10 +99,11 @@ TAX_BOOK_CATEGORIES: frozenset[str] = frozenset(
 )
 #: Processes that post tax-only lines themselves (K-07-T03, ADR-0008 §1): the year-end roll per
 #: book (C-06), conversion opening balances per book (C-05/K-07-T07), the re-post of a recode
-#: (C-07: the original's books, unchanged), the CCA claim (I-03) and the corporate tax
+#: (C-07: the original's books, unchanged), the CCA claim (I-03), asset disposals (I-05: the tax
+#: book's accumulated CCA and capital gain beside the book gain or loss) and the corporate tax
 #: computation (G-08).
 TAX_BOOK_CALLERS: frozenset[str] = frozenset(
-    {"year_end", "conversion", "recode", "cca", "corporate_tax"}
+    {"year_end", "conversion", "recode", "cca", "disposal", "corporate_tax"}
 )
 
 

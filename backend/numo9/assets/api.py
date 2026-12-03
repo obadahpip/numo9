@@ -195,6 +195,7 @@ def detail(asset: FixedAsset) -> dict[str, Any]:
             "can_edit": asset.status != AssetStatus.DISPOSED,
             "can_register": asset.status == AssetStatus.DRAFT,
             "can_delete": asset.status == AssetStatus.DRAFT,
+            "can_dispose": asset.status == AssetStatus.REGISTERED,  # I-05-T10
             "created_at": asset.created_at,
         }
     )

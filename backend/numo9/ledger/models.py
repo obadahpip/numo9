@@ -178,6 +178,10 @@ class SystemRole(models.TextChoices):
     # first posted claim (``numo9.assets.cca_posting.cca_accounts``).
     CCA_EXPENSE = "cca_expense", _("Capital cost allowance (tax book)")
     ACCUMULATED_CCA = "accumulated_cca", _("Accumulated CCA (tax book)")
+    # Disposals (I-05-T04): the proceeds of a disposed asset wait in the clearing account until
+    # the invoice or receive money coded to it clears them; the book gain or loss on disposal.
+    DISPOSAL_CLEARING = "disposal_clearing", _("Asset disposal proceeds clearing")
+    DISPOSAL_GAIN_LOSS = "disposal_gain_loss", _("Gain or loss on disposal of assets")
 
 
 R = SystemRole
@@ -214,6 +218,10 @@ ROLE_SUBTYPES: dict[str, frozenset[str]] = {
     # CCA claim (I-03-T14): an amortization expense and a contra-asset, tax book only.
     R.CCA_EXPENSE: frozenset({S.AMORTISATION}),
     R.ACCUMULATED_CCA: frozenset({S.ACCUMULATED_AMORTISATION}),
+    # Disposals (I-05-T04): a current liability (sales lines and receive money may use it), and
+    # other income / other expense.
+    R.DISPOSAL_CLEARING: frozenset({S.CURRENT_LIABILITY}),
+    R.DISPOSAL_GAIN_LOSS: frozenset({S.OTHER_INCOME, S.OTHER_EXPENSE}),
 }
 
 
@@ -640,6 +648,8 @@ class JournalType(models.TextChoices):
     LOAN_DISBURSEMENT = "loan_disbursement", _("Loan disbursement")
     LOAN_PAYMENT = "loan_payment", _("Loan payment")
     LOAN_ACCRUAL = "loan_accrual", _("Loan interest accrual")
+    # Fixed assets (I-05-T04): the disposal of an asset (source ``assets.disposal``).
+    ASSET_DISPOSAL = "asset_disposal", _("Asset disposal")
 
 
 class JournalCategory(models.TextChoices):

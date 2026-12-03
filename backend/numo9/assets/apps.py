@@ -5,7 +5,7 @@ from django.db.models.signals import post_migrate
 from django.utils.translation import gettext_lazy as _
 
 #: The record types of the register's audit history (I-01-T15; depreciation runs, I-02-T08; the
-#: CCA claim, I-03-T19).
+#: CCA claim, I-03-T19; disposals, I-05-T02).
 ASSET_AUDIT_TYPES = (
     "assets.FixedAsset",
     "assets.AssetType",
@@ -13,6 +13,7 @@ ASSET_AUDIT_TYPES = (
     "assets.CCAPool",
     "assets.CCAClaimSet",
     "assets.LossCarryForward",
+    "assets.AssetDisposal",
 )
 
 
@@ -68,6 +69,7 @@ class AssetsConfig(AppConfig):
         from . import (
             cca_report,  # noqa: F401 — the Schedule 8 export (I-03-T22)
             continuity_report,  # noqa: F401 — registers the K-01 report (I-02-T13)
+            disposal_report,  # noqa: F401 — the disposal schedule (I-05-T11)
         )
         from .continuity import run_accumulated
         from .reconciliation import register_accumulated_source
@@ -75,11 +77,19 @@ class AssetsConfig(AppConfig):
         # Posted depreciation runs explain the accumulated amortization accounts (I-02-T10).
         register_accumulated_source(run_accumulated)
 
+        from .disposals import disposal_accumulated, disposal_cost
+        from .reconciliation import register_cost_source
+
+        # Posted disposals take cost and accumulated amortization out on their date (I-05-T06).
+        register_accumulated_source(disposal_accumulated)
+        register_cost_source(disposal_cost)
+
         # Rows the tenant-isolation sweep makes for the asset endpoints (I-01-T04, T06).
         SWEEP_FACTORIES["assets.AssetType"] = _sweep_asset_type
         SWEEP_FACTORIES["assets.FixedAsset"] = _sweep_fixed_asset
         SWEEP_FACTORIES["assets.DepreciationRun"] = _sweep_depreciation_run  # I-02-T11
         SWEEP_FACTORIES["assets.CCAClaimSet"] = _sweep_cca_claim_set  # I-03-T19
+        SWEEP_FACTORIES["assets.AssetDisposal"] = _sweep_disposal  # I-05-T09
 
 
 def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
@@ -186,6 +196,36 @@ def _sweep_cca_claim_set(organisation: Any) -> Any:
             tax_year=year,
             year_start=dt.date(year, 1, 1),
             year_end=dt.date(year, 12, 31),
+        )
+        row.save()
+        return row
+
+
+def _sweep_disposal(organisation: Any) -> Any:
+    """A disposal row of a sweep asset with a bare (draft) journal header: the sweep only needs
+    its public id."""
+    import datetime as dt
+
+    from numo9.ledger.models import JournalEntry
+    from numo9.tenancy.context import org_context
+
+    from .disposal_models import AssetDisposal
+
+    asset = _sweep_fixed_asset(organisation)
+    day = dt.date(2026, 11, 20)
+    with org_context(organisation):
+        entry = JournalEntry._base_manager.create(
+            organisation=organisation, date=day, narration="Sweep disposal"
+        )
+        row = AssetDisposal(
+            organisation=organisation,
+            asset=asset,
+            asset_type=asset.asset_type,
+            disposal_date=day,
+            kind="scrap",
+            tax_year=2026,
+            cca_class_no="8",
+            journal=entry,
         )
         row.save()
         return row

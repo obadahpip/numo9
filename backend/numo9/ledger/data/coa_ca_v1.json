@@ -476,6 +476,15 @@
    "tax": "none"
   },
   {
+   "code": "2320",
+   "name": "Asset disposal proceeds clearing",
+   "subtype": "current_liability",
+   "gifi": "2960",
+   "tax": "none",
+   "system_role": "disposal_clearing",
+   "note": "Proceeds of a disposed asset: the sale's invoice or receive money is coded here and the disposal clears it (I-05). A current liability so sales lines can use it."
+  },
+  {
    "code": "2400",
    "name": "Credit card payable",
    "subtype": "current_liability",
@@ -610,7 +619,9 @@
    "name": "Gain or loss on disposal of assets",
    "subtype": "other_income",
    "gifi": "8210",
-   "tax": "none"
+   "tax": "none",
+   "system_role": "disposal_gain_loss",
+   "note": "The book gain or loss when a fixed asset is sold, scrapped or lost (I-05)."
   },
   {
    "code": "4520",

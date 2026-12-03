@@ -10,6 +10,8 @@ anything, every **registered** asset's accounting-book charge up to ``period_end
 - an asset never charged starts from its first month (in-service date and convention) — or, when it
   was bought before the register's start date (I-01-T08, the conversion date), from that date with
   its opening accumulated amortization;
+- a partially disposed asset (I-05) continues from its disposal with the cost still carried
+  (``disposals.carried``);
 - so **catch-up periods** come by themselves: an asset registered late (in service in August, first
   run in November) is charged August…November in the November run (``PreviewLine.catch_up``), and a
   run after a gap of several months charges every month of the gap.
@@ -361,6 +363,14 @@ def positions(organisation: Any, assets: Iterable[FixedAsset]) -> dict[int, Posi
                 "half_month" if asset.convention == "half_month" else "full_month",
             )
             found[asset.pk] = Position(max(first, start.date), ZERO)
+    # I-05: the rest of a partially disposed asset continues after its disposal.
+    from .disposals import carried, resumed_position
+
+    for asset_id, state in carried(organisation, list(assets)).items():
+        row = last.get(asset_id)
+        resumed = resumed_position(state, row["period_end"] if row is not None else None)
+        if resumed is not None:
+            found[asset_id] = resumed
     return found
 
 
@@ -414,14 +424,14 @@ def asset_line(
         name=asset.name,
         asset_type_id=asset.asset_type_id,
         method=settings.method,
-        cost=Decimal(asset.cost),
+        cost=Decimal(settings.cost),
         period_start=first_charged,
         period_end=period_end,
         months=sum(row.months for row in rows),
         opening_accumulated=position.accumulated,
         amount=amount,
         closing_accumulated=closing,
-        closing_nbv=Decimal(asset.cost) - closing,
+        closing_nbv=Decimal(settings.cost) - closing,
         year_opening_accumulated=rows[-1].year_opening_accumulated,
         catch_up=first_charged < period_end.replace(day=1),
     )
@@ -462,8 +472,11 @@ def preview(
     """Every registered asset's charge to ``period_end`` (module docstring); nothing is written."""
     if check:
         check_period(organisation, period_end, today, user)
+    from .disposals import carried, carried_settings
+
     assets = registered_assets(organisation)
     start_at = positions(organisation, assets)
+    rests = carried(organisation, assets)  # I-05: partially disposed assets amortize the rest
     years = FiscalYears(organisation)
     lines: list[PreviewLine] = []
     skipped: list[tuple[str, tuple[str, ...]]] = []
@@ -471,7 +484,7 @@ def preview(
     with org_context(organisation):
         for asset in assets:
             try:
-                settings = BookSettings.of(asset)
+                settings = carried_settings(BookSettings.of(asset), rests.get(asset.pk))
             except IncompleteSettings as missing:
                 skipped.append((asset.number, missing.fields))
                 continue
