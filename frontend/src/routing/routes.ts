@@ -140,6 +140,11 @@ const labels = defineMessages({
     defaultMessage: "Best sellers",
     description: "Inventory analytics: items ranked by quantity, revenue and margin (H-09)",
   },
+  movementCover: {
+    id: "routes.movementCover",
+    defaultMessage: "Movement & cover",
+    description: "Inventory analytics: velocity, days of cover, slow and dead stock (H-10)",
+  },
   reorderSuggestions: {
     id: "routes.reorderSuggestions",
     defaultMessage: "Reorder suggestions",
@@ -615,6 +620,21 @@ export const ORG_MODULES: readonly OrgModule[] = [
       "sku-rankings",
       "sales-by-item",
       "inventory/analytics",
+    ],
+  },
+  {
+    // H-10-T08: stock-movement analysis — velocity, cover, slow and dead stock (Inventory analytics).
+    path: "inventory/analytics/movement",
+    feature: "inventory.analytics.read",
+    label: labels.movementCover,
+    aliases: [
+      "movement-analysis",
+      "stock-movement",
+      "days-of-cover",
+      "dead-stock",
+      "slow-stock",
+      "slow-movers",
+      "sell-through",
     ],
   },
   {
