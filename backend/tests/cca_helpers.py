@@ -14,12 +14,16 @@ from numo9.tenancy.models import Organisation
 
 
 def pool(org: Organisation, tax_year: int = 2026, class_no: str = "8", **values: Any) -> Any:
-    """A saved pool; amounts as strings or Decimals."""
+    """A saved pool; amounts as strings or Decimals. Its figures are ``entered`` (not computed
+    from the register, I-03-T05) unless ``entered=False``."""
     from numo9.assets.models import CCAPool
 
+    entered = bool(values.pop("entered", True))
     amounts = {key: Decimal(str(value)) for key, value in values.items() if key != "opening_source"}
     with org_context(org):
-        row = CCAPool(organisation=org, tax_year=tax_year, class_no=class_no, **amounts)
+        row = CCAPool(
+            organisation=org, tax_year=tax_year, class_no=class_no, entered=entered, **amounts
+        )
         if "opening_source" in values:
             row.opening_source = values["opening_source"]
         row.save()

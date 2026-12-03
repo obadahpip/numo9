@@ -86,13 +86,16 @@ def refused(error: CCARefused) -> Response:
 
 
 def known_year(organisation: Organisation, tax_year: int) -> None:
-    """404 for a tax year with no claim set, no pools and nothing to roll forward."""
+    """404 for a tax year with no claim set, no pools, nothing to roll forward and no addition or
+    disposal in the register (I-03-T05)."""
+    from .cca_compute import has_register_flows
+
     with org_context(organisation):
         found = (
             CCAClaimSet.objects.filter(tax_year=tax_year).exists()
             or CCAPool.objects.filter(tax_year__in=(tax_year, tax_year - 1)).exists()
         )
-    if not found:
+    if not found and not has_register_flows(organisation, tax_year):
         raise NotFound(
             _("There is no CCA schedule for the tax year %(year)s.") % {"year": tax_year}
         )

@@ -52,15 +52,17 @@ chart template when the chart predates them (``disposal_accounts``).
 and the capital cost of the part disposed) goes to the asset's CCA class **pool** of the tax year
 that contains the disposal date (``tax_year_of``: tax years are named by the calendar year they end
 in, I-03-T02): ``feed_pool(…)`` adds it to the pool's ``dispositions`` and takes it off the stored
-``closing_ucc`` (so closing = UCC before CCA − claim still holds), creating the year's pool — rolled
-forward from the previous year first (I-03-T06) — when the class has none; ``unfeed`` (a reversal,
-I-05-T07) takes it back out. The CCA claim of that tax year is marked changed (G-08 out of date,
-``cca_feed.mark_changed``). A tax year whose CCA claim is **posted** is refused naming it
-(``assets.disposal.cca_posted``): reopen the claim first. Proceeds above the capital cost are
-the **capital gain** — ``AssetDisposal.capital_gain`` and its flag ``has_capital_gain``; only the
-capital cost leaves the class. Recapture and terminal loss are evaluated at the year end on the CCA
-schedule (I-03-T10), never here. ``pool_effect`` gives the preview the class's UCC before and
-after the disposition.
+``closing_ucc`` (so closing = UCC before CCA − claim still holds), creating the year's pool —
+rolled forward from the previous year first (I-03-T06) — when the class has none; ``unfeed`` (a
+reversal, I-05-T07) takes it back out. Since I-03-T05 a pool computed from the register is
+recomputed instead (``cca_compute.compute_pools`` reads the posted disposals), and only a pool
+whose figures were entered as filed is kept in step by hand. The CCA claim of that tax year is
+marked changed (G-08 out of date, ``cca_feed.mark_changed``). A tax year whose CCA claim is
+**posted** is refused naming it (``assets.disposal.cca_posted``): reopen the claim first. Proceeds
+above the capital cost are the **capital gain** — ``AssetDisposal.capital_gain`` and its flag
+``has_capital_gain``; only the capital cost leaves the class. Recapture and terminal loss are
+evaluated at the year end on the CCA schedule (I-03-T10), never here. ``pool_effect`` gives the
+preview the class's UCC before and after the disposition.
 
 **Preview and post** (I-05-T06) — ``DisposalRequest`` is what the person enters: date, type,
 proceeds (or a foreign amount: translated at the rate of the disposal date, R-01
@@ -579,6 +581,7 @@ def feed_pool(
     """Add ``disposition`` (negative to take it back) to the class pool of ``tax_year`` (module
     docstring); returns the pool. Runs in the caller's transaction."""
     from .cca_claims import roll_forward
+    from .cca_compute import compute_pools
     from .cca_feed import mark_changed
     from .cca_models import CCAPool, OpeningSource
 
@@ -589,16 +592,22 @@ def feed_pool(
         pool = (
             CCAPool.objects.select_for_update().filter(tax_year=tax_year, class_no=class_no).first()
         )
-        if pool is None:
-            pool = CCAPool(
-                organisation=organisation,
-                tax_year=tax_year,
-                class_no=class_no,
-                opening_source=OpeningSource.ROLLED,
-            )
-        pool.dispositions = max(Decimal(pool.dispositions) + amount, ZERO)
-        pool.closing_ucc = Decimal(pool.closing_ucc) - amount
-        pool.save()
+        if pool is not None and pool.entered:  # figures entered as filed: kept in step by hand
+            pool.dispositions = max(Decimal(pool.dispositions) + amount, ZERO)
+            pool.closing_ucc = Decimal(pool.closing_ucc) - amount
+            pool.save()
+    if pool is None or not pool.entered:  # I-03-T05: computed from the register's disposals
+        compute_pools(organisation, tax_year)
+        with org_context_of(organisation):
+            pool = CCAPool.objects.filter(tax_year=tax_year, class_no=class_no).first()
+            if pool is None:  # a class with neither flows nor UCC: an empty pool
+                pool = CCAPool(
+                    organisation=organisation,
+                    tax_year=tax_year,
+                    class_no=class_no,
+                    opening_source=OpeningSource.ROLLED,
+                )
+                pool.save()
     if claims is not None:
         mark_changed(claims, reason)
     return pool
@@ -1421,7 +1430,7 @@ def reverse_disposal(disposal: AssetDisposal, *, reason: str, user: Any = None) 
         if refused is not None:
             raise refused
         assert locked.journal is not None  # noqa: S101 — a posted disposal has its journal
-        unfeed_pool(organisation, locked.tax_year, locked.cca_class_no, locked.tax_disposition)
+        _refuse_posted_claim(organisation, locked.tax_year)
         try:
             reversal = reverse(
                 locked.journal,
@@ -1438,6 +1447,8 @@ def reverse_disposal(disposal: AssetDisposal, *, reason: str, user: Any = None) 
         locked.reversed_by = person
         locked.reversal_reason = reason[:500]
         locked.save()
+        # The pool after the disposal is Reversed (a computed pool no longer counts it).
+        unfeed_pool(organisation, locked.tax_year, locked.cca_class_no, locked.tax_disposition)
         if asset.status == AssetStatus.DISPOSED:
             asset.status = AssetStatus.REGISTERED
             asset.save()

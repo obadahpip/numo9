@@ -77,15 +77,39 @@ def test_disposition_goes_into_the_class_pool_and_back_out() -> None:
 
 
 @pytest.mark.django_db
-def test_a_missing_pool_is_rolled_forward_then_fed() -> None:
+def test_a_missing_pool_is_rolled_forward_then_computed_from_the_disposal() -> None:
+    """Since I-03-T05 a pool that isn't entered is computed from the register: the posted
+    disposal is what puts the disposition in it."""
+    from numo9.assets.disposals import DisposalRequest, post_disposal
+
+    from .asset_helpers import default_type
+    from .depreciation_helpers import registered_asset
+
     org = org_with_chart()
     pool(org, 2025, "10", opening_ucc="5000.00", closing_ucc="5000.00")
+    truck = registered_asset(
+        org,
+        default_type(org, "vehicles"),
+        name="Truck",
+        cost=D("8000.00"),
+        cca_class_no="10",
+        in_service_date=dt.date(2025, 3, 1),
+    )
     assert pool_effect(org, 2026, "10", D("7000.00")).ucc_after == D("-2000.00")
-    fed = feed_pool(org, 2026, "10", D("7000.00"), reason="disposal_posted")
+    post_disposal(
+        org,
+        truck,
+        DisposalRequest(dt.date(2026, 6, 30), proceeds=D("7000.00")),
+        today=dt.date(2026, 12, 31),
+    )
+    with org_context(org):
+        fed = CCAPool.objects.get(tax_year=2026, class_no="10")
     assert fed.opening_ucc == D("5000.00") and fed.opening_source == "rolled"
     assert fed.dispositions == D("7000.00") and fed.ucc_before_cca == D("-2000.00")
-    new_class = feed_pool(org, 2026, "50", D("300.00"), reason="disposal_posted")
-    assert (new_class.opening_ucc, new_class.dispositions) == (D("0.00"), D("300.00"))
+    assert not fed.entered
+    # Feeding a class the register knows nothing about leaves an empty computed pool.
+    empty = feed_pool(org, 2026, "50", D("300.00"), reason="disposal_posted")
+    assert (empty.opening_ucc, empty.dispositions) == (D("0.00"), D("0.00"))
 
 
 @pytest.mark.django_db
