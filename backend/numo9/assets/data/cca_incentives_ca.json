@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "title": "CCA incentives by date of availability for use (I-03-T08)",
+  "source": "Income Tax Act s. 1100(2) as amended (Accelerated Investment Incentive, Bill C-97, 2019); Income Tax Regulations s. 1100(0.1)–(0.3) and s. 1104(3.1) (immediate expensing, Budget 2021 / Bill C-19); CRA T4012 chapter 8 and Schedule 8 guide.",
+  "notes": "aii: factor applied to the net addition of AII-eligible property available for use in the window, instead of the half-year rule (1.5 → +½ of the net addition, 1.0 → no half-year reduction, after 2027 the half-year rule again). immediate_expensing: designated immediate expensing property available for use in the window, deducted in full up to the annual limit (pro-rated for a short tax year). A rule change is a new row: end the open one the day before.",
+  "aii": [
+    {"from": "2018-11-21", "to": "2023-12-31", "factor": "1.5"},
+    {"from": "2024-01-01", "to": "2027-12-31", "factor": "1.0"}
+  ],
+  "immediate_expensing": [
+    {"from": "2021-04-19", "to": "2023-12-31", "annual_limit": "1500000.00"}
+  ]
+}

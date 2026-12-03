@@ -38,9 +38,9 @@ no income (NI ≤ 0) every claim is 0. ``optimal_for_class`` is a row's quick bu
 claims what the other classes' current claims leave. ``optimal(organisation, tax_year, …)`` reads
 NI before CCA and the pools (nothing is saved).
 
-The pools' other figures are **stored** (``numo9.assets.cca_models``): this module reads them; the
-additions / dispositions aggregation (I-03-T05) and the half-year, AII, max CCA, recapture /
-terminal loss and UCC carry-forward calculations (I-03-T07 … T10, T16) write them later.
+The pools' other figures are **stored** (``numo9.assets.cca_models``): this module reads them;
+``numo9.assets.cca_compute`` computes them from the register (I-03-T05 …), and
+``schedule_pools`` runs it first for an open year.
 """
 
 from __future__ import annotations
@@ -118,11 +118,14 @@ def roll_forward(organisation: Any, tax_year: int) -> list[CCAPool]:
 
 
 def schedule_pools(organisation: Any, tax_year: int) -> list[CCAPool]:
-    """The pools the schedule shows: rolled forward first while the year is open (the screen, the
-    Schedule 8 export and the G-07 / G-08 feed read the same pools — I-03-T22)."""
+    """The pools the schedule shows: rolled forward and computed from the register first while the
+    year is open (the screen, the Schedule 8 export and the G-07 / G-08 feed read the same pools —
+    I-03-T22; the computation, I-03-T05 …)."""
     claims = claim_set_of(organisation, tax_year)
     if claims is None or claims.status != ClaimStatus.POSTED:
-        return roll_forward(organisation, tax_year)
+        from .cca_compute import compute_pools
+
+        return compute_pools(organisation, tax_year)  # rolls forward first (I-03-T05)
     return year_pools(organisation, tax_year)
 
 

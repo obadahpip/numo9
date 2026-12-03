@@ -1,8 +1,8 @@
-"""Helpers for the CCA claim tests (I-03): UCC pools with stored figures.
+"""Helpers for the CCA claim tests (I-03): UCC pools.
 
-The pool figures (additions, dispositions, half-year / AII adjustment, maximum CCA, closing UCC,
-recapture, terminal loss) are computed by I-03-T05 and T07 … T10, T16, built after the I-05
-disposals; until then the tests set them, as these helpers do."""
+``pool()`` stores a pool with its figures **entered** (as a conversion brings in a filed Schedule
+8; the computation leaves it alone). ``full_claim_pools()`` builds the deliverable's fixture from
+the register and lets the computation (I-03-T05 … T10, T16) work its figures out."""
 
 from __future__ import annotations
 
@@ -14,12 +14,16 @@ from numo9.tenancy.models import Organisation
 
 
 def pool(org: Organisation, tax_year: int = 2026, class_no: str = "8", **values: Any) -> Any:
-    """A saved pool; amounts as strings or Decimals."""
+    """A saved pool; amounts as strings or Decimals. Its figures are ``entered`` (not computed
+    from the register, I-03-T05) unless ``entered=False``."""
     from numo9.assets.models import CCAPool
 
+    entered = bool(values.pop("entered", True))
     amounts = {key: Decimal(str(value)) for key, value in values.items() if key != "opening_source"}
     with org_context(org):
-        row = CCAPool(organisation=org, tax_year=tax_year, class_no=class_no, **amounts)
+        row = CCAPool(
+            organisation=org, tax_year=tax_year, class_no=class_no, entered=entered, **amounts
+        )
         if "opening_source" in values:
             row.opening_source = values["opening_source"]
         row.save()
@@ -80,27 +84,24 @@ def ni_500(org: Organisation) -> None:
 
 
 def full_claim_pools(org: Organisation, tax_year: int = 2026) -> list[Any]:
-    """The deliverable's fixture: Class 8 (10,000.00 added, half-year, max 1,000.00) and Class 10
-    (opening 2,666.67, max 800.00) — maximum CCA 1,800.00, both claimed in full."""
-    return [
-        pool(
-            org,
-            tax_year,
-            "8",
-            additions="10000.00",
-            adjustments="-5000.00",
-            max_cca="1000.00",
-            claim="1000.00",
-            closing_ucc="9000.00",
-        ),
-        pool(
-            org,
-            tax_year,
-            "10",
-            opening_ucc="2666.67",
-            opening_source="entered",
-            max_cca="800.00",
-            claim="800.00",
-            closing_ucc="1866.67",
-        ),
-    ]
+    """The deliverable's fixture, **computed from the register** (I-03-T05 …, T16): Class 8 — a
+    10,000.00 desk in service on 1 July (half-year rule) → max 1,000.00 — and Class 10 — opening UCC
+    2,666.67 entered at conversion → max 800.00: maximum CCA 1,800.00, both claimed in full
+    (closing 9,000.00 and 1,866.67). Returns the year's pools in class order."""
+    import datetime as dt
+
+    from numo9.assets.cca_claims import enter_opening
+    from numo9.assets.cca_compute import compute_pools
+    from numo9.assets.models import CCAPool
+
+    from .depreciation_helpers import registered_asset
+
+    registered_asset(org, in_service_date=dt.date(tax_year, 7, 1))
+    enter_opening(org, tax_year, "10", Decimal("2666.67"))
+    pools = compute_pools(org, tax_year)
+    with org_context(org):
+        for row in pools:
+            row.claim = row.max_cca
+            row.closing_ucc = row.ucc_before_cca - row.claim
+            row.save()
+        return list(CCAPool.objects.filter(tax_year=tax_year).order_by("sort_key", "class_no"))

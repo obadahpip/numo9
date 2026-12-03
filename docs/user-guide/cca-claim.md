@@ -103,8 +103,29 @@ totals as the screen (the XLSX totals are formulas). The same figures feed the T
 
 ## What is calculated for you, and when
 
-In this release the pools' figures — additions and dispositions from the register and disposals,
-the half-year rule, the AII factor, the maximum CCA (with short-year pro-ration), recapture,
-terminal loss and the closing UCC — are brought in at conversion or entered; their automatic
-calculation from the asset register arrives with asset disposals (I-05). The claim, its effect,
-the posting, the loss carry-forward and the roll-forward to the next year work as described above.
+Every figure of an open year is worked out from the **asset register** each time the schedule
+opens (and again when an asset is disposed of):
+
+- **Additions** — the capital cost of every registered asset that became available for use in
+  the tax year (in-service date), up to the class's prescribed limit (Class 10.1, 54).
+- **Dispositions** — for every posted disposal of the year, the lesser of the proceeds and the
+  capital cost of the part disposed ("Dispose…" on the asset); a reversed disposal no
+  longer counts.
+- **Half-year rule** — the base is reduced by half of the additions subject to the rule less the
+  dispositions (classes exempt from the rule, such as Class 12, and assets with the rule turned
+  off are left out).
+- **Accelerated Investment Incentive and immediate expensing** — from dated data: AII property
+  available for use from 21 November 2018 to 2023 adds half of its net addition instead
+  (factor 1.5), from 2024 to 2027 it is not halved (factor 1.0); designated immediate expensing
+  property (2021–2023) is deducted in full up to the year's limit.
+- **Maximum CCA** — rate × (UCC before CCA + adjustment), pro-rated by days/365 in a short year;
+  straight-line classes (Class 13) over each improvement's term, kept between 5 and 40 years,
+  half in the first year.
+- **Recapture and terminal loss** — a negative UCC is recaptured, a class left with UCC and no
+  property has a terminal loss; either way the class claims nothing and closes at 0.00.
+- **Closing UCC** — UCC before CCA − the claim: a claim below the maximum leaves the unclaimed
+  CCA in the UCC for next year (claim 500.00 of 1,800.00 → 1,300.00 more UCC).
+
+A claim set to "Claim maximum even if it creates or increases a loss" claims every class's
+maximum. A posted year is not recalculated: reopen it to bring in later changes. Figures entered
+at conversion (a filed Schedule 8 brought in as it was) are kept as entered.

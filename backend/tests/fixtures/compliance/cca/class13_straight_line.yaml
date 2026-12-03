@@ -1,0 +1,21 @@
+# I-03 (extended with I-03-T09) — Class 13 leasehold improvements: straight-line over the lease.
+name: class13_straight_line
+tax_year: 2026
+fye: [12, 31]
+ni_before_cca: '10000.00'
+assets:
+- {class_no: '13', addition: '50000.00', in_service: '2026-03-01', term_months: 120}
+# Worked (Schedule III): 50,000 over the 10-year term (between 5 and 40 years) = 5,000.00 a year,
+# half of it in the year the improvement is made (half-year rule) → max 2,500.00; the 50 % rule
+# column shows −½ × 50,000 = −25,000. Full claim: closing 50,000 − 2,500 = 47,500.00.
+pools:
+- {class_no: '13', opening_ucc: '0.00', additions: '50000.00', dispositions: '0.00',
+   adjustments: '-25000.00', max_cca: '2500.00', claim: '2500.00', closing_ucc: '47500.00',
+   recapture: '0.00', terminal_loss: '0.00'}
+expected:
+  claim_total: '2500.00'
+  ni_after_cca: '7500.00'
+  carry_forward: '0.00'
+  loss_effect: none
+  optimal: {'13': '2500.00'}
+  next_year_opening: {'13': '47500.00'}

@@ -21,11 +21,12 @@ is a new ``CCAClass`` row, never a new pool).
 - ``closing_ucc`` — the UCC carried to the next year; ``recapture`` / ``terminal_loss`` — income
   or deduction when the class goes negative / is empty with UCC left at the year end.
 
-The figures are **stored**: additions, dispositions, adjustments, max CCA, closing UCC, recapture
-and terminal loss are computed by the aggregation and calculation services of I-03-T05 and
-I-03-T07 … T10, T16 (built after I-05 disposals); until then they are entered (conversion,
-fixtures) and every reader — the schedule, the impact panel, the posting, the export — reads the
-stored values, so those services slot in by writing the same columns.
+The figures are **stored** and **computed** from the register (``numo9.assets.cca_compute``,
+I-03-T05 …): additions, dispositions, adjustments, max CCA, closing UCC, recapture and terminal
+loss are written by the computation, and every reader — the schedule, the impact panel, the
+posting, the export — reads the stored values. ``entered`` marks a pool whose figures were
+entered as filed (a conversion's last Schedule 8; the pools that existed before the computation):
+the computation leaves it alone.
 """
 
 from __future__ import annotations
@@ -81,6 +82,9 @@ class CCAPool(AuditedModel, OrgOwnedModel):
     closing_ucc = signed_money(_("closing UCC"))
     recapture = money_field(_("recapture"))
     terminal_loss = money_field(_("terminal loss"))
+    # I-03-T05: the figures were entered (a conversion's Schedule 8 as filed) and are not computed
+    # from the register; pools that existed before the computation are marked entered.
+    entered = models.BooleanField(_("figures entered"), default=False, db_default=False)
 
     class Meta:
         ordering = ("tax_year", "sort_key", "class_no")
