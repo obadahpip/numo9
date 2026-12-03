@@ -33,13 +33,33 @@ rule when its class's flag is on (``CCAClass.half_year_rule``: off for the exemp
 Class 12) and the asset's own flag (``FixedAsset.half_year_rule``, starting from the class's) is
 on. The reduction is the pool's ``adjustments`` (negative); the UCC itself is not reduced (the
 closing UCC is UCC before CCA − claim).
+
+**Accelerated Investment Incentive and immediate expensing** (I-03-T08) — both are **data**,
+effective-dated by the day the property became available for use (``data/cca_incentives_ca.json``,
+``aii_factor`` / ``immediate_expensing_limit``; a rule change is a new row):
+
+- *AII* (s. 1100(2) as amended, 2018): an asset flagged ``aii_flag`` of a class that allows it
+  (``CCAClass.aii_eligible``) and available for use inside a window takes that window's
+  **factor** instead of the half-year rule: 1.5 from 21 Nov 2018 to 2023 (the adjustment adds
+  ``½ × the net AII additions``), 1.0 from 2024 to 2027 (no half-year reduction); after 2027 —
+  no row — the half-year rule again. The year's dispositions net the additions subject to the
+  half-year rule first, then the AII additions (highest factor last).
+- *Immediate expensing* (s. 1100(0.1), 2021–2023): an asset flagged ``immediate_expensing`` of a
+  class that allows it, available for use inside the window, is deducted in full up to the
+  year's **limit** (1,500,000.00, shared by every class in class order, pro-rated for a short
+  tax year); the part above the limit joins the half-year additions. ``ClassFlows.
+  immediate_expensing`` is the amount the class deducts in full (the maximum CCA adds it,
+  I-03-T09).
 """
 
 from __future__ import annotations
 
 import datetime as dt
-from dataclasses import dataclass
+import json
+from dataclasses import dataclass, field
 from decimal import Decimal
+from functools import cache
+from pathlib import Path
 from typing import Any
 
 from django.db import transaction
@@ -52,6 +72,36 @@ from .cca_models import CCAPool, ClaimStatus, OpeningSource
 from .models import AssetStatus, FixedAsset, cca_sort_key
 
 ZERO = Decimal("0.00")
+ONE = Decimal("1")
+INCENTIVES_PATH = Path(__file__).parent / "data" / "cca_incentives_ca.json"
+
+
+@cache
+def load_incentives() -> dict[str, Any]:
+    data: dict[str, Any] = json.loads(INCENTIVES_PATH.read_text(encoding="utf-8"))
+    return data
+
+
+def _in_force(rows: list[dict[str, Any]], day: dt.date) -> dict[str, Any] | None:
+    for row in rows:
+        start = dt.date.fromisoformat(row["from"])
+        end = dt.date.fromisoformat(row["to"]) if row.get("to") else None
+        if start <= day and (end is None or day <= end):
+            return row
+    return None
+
+
+def aii_factor(day: dt.date) -> Decimal | None:
+    """The AII factor for property available for use on ``day`` (None: the half-year rule)."""
+    row = _in_force(load_incentives()["aii"], day)
+    return Decimal(row["factor"]) if row else None
+
+
+def immediate_expensing_limit(day: dt.date) -> Decimal | None:
+    """The annual immediate-expensing limit for property available for use on ``day`` (None:
+    no immediate expensing then)."""
+    row = _in_force(load_incentives()["immediate_expensing"], day)
+    return Decimal(row["annual_limit"]) if row else None
 
 
 @dataclass
@@ -63,11 +113,25 @@ class ClassFlows:
     dispositions: Decimal = ZERO
     #: Additions subject to the half-year rule (I-03-T07).
     half_year_additions: Decimal = ZERO
+    #: AII additions by factor (I-03-T08).
+    aii_additions: dict[Decimal, Decimal] = field(default_factory=dict)
+    #: Designated immediate expensing property and the part of it deducted in full (I-03-T08).
+    immediate_expensing_additions: Decimal = ZERO
+    immediate_expensing: Decimal = ZERO
 
     @property
     def adjustment(self) -> Decimal:
-        """The pool's half-year / AII adjustment (I-03-T07 …)."""
-        return half_year_adjustment(self.half_year_additions, self.dispositions)
+        """The pool's half-year / AII adjustment (I-03-T07, T08): the dispositions net the
+        half-year additions first, then the AII additions (lowest factor first)."""
+        left = Decimal(self.dispositions)
+        total = half_year_adjustment(self.half_year_additions, left)
+        left = max(ZERO, left - Decimal(self.half_year_additions))
+        for factor in sorted(self.aii_additions):
+            amount = self.aii_additions[factor]
+            net = max(ZERO, amount - left)
+            left = max(ZERO, left - amount)
+            total += cents(net * (factor - ONE))
+        return total
 
 
 def half_year_adjustment(subject_additions: Decimal, dispositions: Decimal) -> Decimal:
@@ -118,13 +182,27 @@ def aggregate(organisation: Any, tax_year: int) -> dict[str, ClassFlows]:
     def of(class_no: str) -> ClassFlows:
         return flows.setdefault(class_no, ClassFlows(class_no))
 
+    expensing: list[tuple[FixedAsset, Decimal]] = []
     for asset in added_assets(organisation, start, end):
         assert asset.cca_class is not None  # noqa: S101 — filtered
+        assert asset.in_service_date is not None  # noqa: S101 — filtered
         cost = capital_cost(asset)
         found = of(asset.cca_class.class_no)
         found.additions += cost
-        if subject_to_half_year(asset):
+        factor = aii_factor(asset.in_service_date)
+        if (
+            asset.immediate_expensing
+            and asset.cca_class.immediate_expensing_eligible
+            and immediate_expensing_limit(asset.in_service_date) is not None
+        ):
+            found.immediate_expensing_additions += cost
+            expensing.append((asset, cost))
+        elif asset.aii_flag and asset.cca_class.aii_eligible and factor is not None:
+            found.aii_additions[factor] = found.aii_additions.get(factor, ZERO) + cost
+        elif subject_to_half_year(asset):
             found.half_year_additions += cost
+    if expensing:
+        expense_within_limit(organisation, tax_year, expensing, flows)
     with org_context(organisation):
         rows = (
             AssetDisposal.objects.filter(status=DisposalStatus.POSTED, tax_year=tax_year)
@@ -135,6 +213,43 @@ def aggregate(organisation: Any, tax_year: int) -> dict[str, ClassFlows]:
         for row in rows:
             of(row["cca_class_no"]).dispositions += Decimal(row["total"] or ZERO)
     return dict(sorted(flows.items(), key=lambda item: cca_sort_key(item[0])))
+
+
+def expense_within_limit(
+    organisation: Any,
+    tax_year: int,
+    expensing: list[tuple[FixedAsset, Decimal]],
+    flows: dict[str, ClassFlows],
+) -> None:
+    """Deduct the designated immediate expensing property in full up to the year's limit (shared
+    by the classes in class order, pro-rated for a short year); the rest joins the half-year
+    additions (module docstring)."""
+    from .cca_claims import year_dates
+    from .tax_year import TaxYear
+
+    start, end = year_dates(organisation, tax_year)
+    year = TaxYear.of(organisation, tax_year, start)
+    limits = [
+        immediate_expensing_limit(asset.in_service_date)
+        for asset, _cost in expensing
+        if asset.in_service_date is not None
+    ]
+    left = year.prorate(max((limit for limit in limits if limit is not None), default=ZERO))
+
+    def order(item: tuple[FixedAsset, Decimal]) -> tuple[int, dt.date]:
+        asset = item[0]
+        number = asset.cca_class.class_no if asset.cca_class is not None else ""
+        return cca_sort_key(number), asset.in_service_date or end
+
+    ordered = sorted(expensing, key=order)
+    for asset, cost in ordered:
+        assert asset.cca_class is not None  # noqa: S101 — filtered
+        found = flows[asset.cca_class.class_no]
+        deducted = min(cost, left)
+        found.immediate_expensing += deducted
+        left -= deducted
+        if cost > deducted and subject_to_half_year(asset):
+            found.half_year_additions += cost - deducted
 
 
 def year_is_posted(organisation: Any, tax_year: int) -> bool:
@@ -214,8 +329,10 @@ def has_register_flows(organisation: Any, tax_year: int) -> bool:
 __all__ = [
     "ClassFlows",
     "aggregate",
+    "aii_factor",
     "capital_cost",
     "compute_pools",
     "half_year_adjustment",
     "has_register_flows",
+    "immediate_expensing_limit",
 ]
