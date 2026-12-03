@@ -1,0 +1,4462 @@
+{
+ "description": "Shared formula test vectors (L-01-T04/T05): docs/architecture/sheets-formula-language.md. Read by backend/tests/test_sheets_formula_vectors.py and frontend/src/sheets/engine/vectors.test.ts. A 'formula' vector puts the formula in the cell 'at' (default Sheet1!GR10000) of its fixture or sheets; 'expect_cells' lists final values by Tab!A1.",
+ "default_at": "Sheet1!GR10000",
+ "fixtures": {
+  "base": {
+   "Sheet1": {
+    "A1": 10,
+    "A2": 20,
+    "A3": 30,
+    "A4": "text",
+    "A5": true,
+    "A6": "5",
+    "A8": -4.5,
+    "A9": {
+     "f": "=1/0"
+    },
+    "A10": 0,
+    "B1": 1.5,
+    "B2": 2.5,
+    "B3": {
+     "f": "=B1+B2"
+    },
+    "C1": "Apple",
+    "D1": 1.2,
+    "C2": "banana",
+    "D2": 0.5,
+    "C3": "Cherry",
+    "D3": 3,
+    "C4": "date",
+    "D4": {
+     "f": "=D1*10"
+    },
+    "D5": 7,
+    "E1": 0,
+    "F1": "zero",
+    "E2": 100,
+    "F2": "low",
+    "E3": 500,
+    "F3": "mid",
+    "E4": 1000,
+    "F4": "high",
+    "E5": 5000,
+    "F5": "top",
+    "G1": "Rent",
+    "H1": 1200,
+    "G2": "Supplies",
+    "H2": 300.25,
+    "G3": "rent",
+    "H3": 800,
+    "H4": 50,
+    "G5": "Travel",
+    "H5": "n/a",
+    "G6": 5,
+    "H6": 10,
+    "I1": true,
+    "I2": false,
+    "I3": 1,
+    "I4": "yes",
+    "J1": "Q1",
+    "K1": "Q2",
+    "L1": "Q3",
+    "M1": "Q4",
+    "J2": 100,
+    "K2": 200,
+    "L2": 300,
+    "M2": 400
+   },
+   "Rates": {
+    "A1": 0.13,
+    "A2": 0.05,
+    "B1": "ON",
+    "B2": "AB"
+   },
+   "Lead schedule": {
+    "A1": 1000,
+    "A2": {
+     "f": "=A1*2"
+    }
+   }
+  }
+ },
+ "vectors": [
+  {
+   "id": "arithmetic-001",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1+2",
+   "expect": 3
+  },
+  {
+   "id": "arithmetic-002",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1-2",
+   "expect": -1
+  },
+  {
+   "id": "arithmetic-003",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=2*3",
+   "expect": 6
+  },
+  {
+   "id": "arithmetic-004",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=7/2",
+   "expect": 3.5
+  },
+  {
+   "id": "arithmetic-005",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=2^10",
+   "expect": 1024
+  },
+  {
+   "id": "arithmetic-006",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=-2^2",
+   "expect": 4
+  },
+  {
+   "id": "arithmetic-007",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=2^3^2",
+   "expect": 64
+  },
+  {
+   "id": "arithmetic-008",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=(2+3)*4",
+   "expect": 20
+  },
+  {
+   "id": "arithmetic-009",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=2+3*4",
+   "expect": 14
+  },
+  {
+   "id": "arithmetic-010",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=10/4*2",
+   "expect": 5
+  },
+  {
+   "id": "arithmetic-011",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1/3",
+   "expect": 0.333333333333333
+  },
+  {
+   "id": "arithmetic-012",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=2/3",
+   "expect": 0.666666666666667
+  },
+  {
+   "id": "arithmetic-013",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=0.1+0.2",
+   "expect": 0.3
+  },
+  {
+   "id": "arithmetic-014",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1e3",
+   "expect": 1000
+  },
+  {
+   "id": "arithmetic-015",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1.5E-2",
+   "expect": 0.015
+  },
+  {
+   "id": "arithmetic-016",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=.5",
+   "expect": 0.5
+  },
+  {
+   "id": "arithmetic-017",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=50%",
+   "expect": 0.5
+  },
+  {
+   "id": "arithmetic-018",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=5%*200",
+   "expect": 10
+  },
+  {
+   "id": "arithmetic-019",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=-50%",
+   "expect": -0.5
+  },
+  {
+   "id": "arithmetic-020",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=+5",
+   "expect": 5
+  },
+  {
+   "id": "arithmetic-021",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=--5",
+   "expect": 5
+  },
+  {
+   "id": "arithmetic-022",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1/0",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "arithmetic-023",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=0/0",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "arithmetic-024",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=0^0",
+   "expect": {
+    "error": "#NUM!"
+   }
+  },
+  {
+   "id": "arithmetic-025",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=0^-1",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "arithmetic-026",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=(-8)^(1/3)",
+   "expect": {
+    "error": "#NUM!"
+   }
+  },
+  {
+   "id": "arithmetic-027",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=(-2)^3",
+   "expect": -8
+  },
+  {
+   "id": "arithmetic-028",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=(-2)^0.5",
+   "expect": {
+    "error": "#NUM!"
+   }
+  },
+  {
+   "id": "arithmetic-029",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=10^400",
+   "expect": {
+    "error": "#NUM!"
+   }
+  },
+  {
+   "id": "arithmetic-030",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1e308*10",
+   "expect": {
+    "error": "#NUM!"
+   }
+  },
+  {
+   "id": "arithmetic-031",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=2^0.5",
+   "expect": 1.4142135623731
+  },
+  {
+   "id": "arithmetic-032",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1234567890123445+0",
+   "expect": 1234567890123450
+  },
+  {
+   "id": "arithmetic-033",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1234567890123455",
+   "expect": 1234567890123460
+  },
+  {
+   "id": "arithmetic-034",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=3-2.9",
+   "expect": 0.1
+  },
+  {
+   "id": "arithmetic-035",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1-0.9",
+   "expect": 0.1
+  },
+  {
+   "id": "arithmetic-036",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=100*1.1",
+   "expect": 110
+  },
+  {
+   "id": "arithmetic-037",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=4.35*100",
+   "expect": 435
+  },
+  {
+   "id": "arithmetic-038",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1/3*3",
+   "expect": 1
+  },
+  {
+   "id": "arithmetic-039",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1e400",
+   "expect": {
+    "error": "#NUM!"
+   }
+  },
+  {
+   "id": "arithmetic-040",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=5+ +5",
+   "expect": 10
+  },
+  {
+   "id": "arithmetic-041",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "= 1 + 2 ",
+   "expect": 3
+  },
+  {
+   "id": "arithmetic-042",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=2*-3",
+   "expect": -6
+  },
+  {
+   "id": "arithmetic-043",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=10-2-3",
+   "expect": 5
+  },
+  {
+   "id": "arithmetic-044",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=100/10/5",
+   "expect": 2
+  },
+  {
+   "id": "arithmetic-045",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=200%%",
+   "expect": 0.02
+  },
+  {
+   "id": "arithmetic-046",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=(1)",
+   "expect": 1
+  },
+  {
+   "id": "arithmetic-047",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=((2))*3",
+   "expect": 6
+  },
+  {
+   "id": "arithmetic-048",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=(0.1+0.2)*10",
+   "expect": 3
+  },
+  {
+   "id": "arithmetic-049",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=0.1*3=0.3",
+   "expect": true
+  },
+  {
+   "id": "arithmetic-050",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=1/3*3=1",
+   "expect": true
+  },
+  {
+   "id": "arithmetic-051",
+   "group": "arithmetic",
+   "fixture": "base",
+   "formula": "=10/3*3-10",
+   "expect": 0
+  },
+  {
+   "id": "text-001",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"a\"&\"b\"",
+   "expect": "ab"
+  },
+  {
+   "id": "text-002",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"x\"&1.5",
+   "expect": "x1.5"
+  },
+  {
+   "id": "text-003",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=1&2",
+   "expect": "12"
+  },
+  {
+   "id": "text-004",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=TRUE&\"\"",
+   "expect": "TRUE"
+  },
+  {
+   "id": "text-005",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"Total: \"&A1",
+   "expect": "Total: 10"
+  },
+  {
+   "id": "text-006",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=A7&\"!\"",
+   "expect": "!"
+  },
+  {
+   "id": "text-007",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"3\"+1",
+   "expect": 4
+  },
+  {
+   "id": "text-008",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\" 3 \"+1",
+   "expect": 4
+  },
+  {
+   "id": "text-009",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"3a\"+1",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "text-010",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=TRUE+1",
+   "expect": 2
+  },
+  {
+   "id": "text-011",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=FALSE*5",
+   "expect": 0
+  },
+  {
+   "id": "text-012",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=A7+1",
+   "expect": 1
+  },
+  {
+   "id": "text-013",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=A4+1",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "text-014",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=A6*2",
+   "expect": 10
+  },
+  {
+   "id": "text-015",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"\"+1",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "text-016",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"1e2\"+0",
+   "expect": 100
+  },
+  {
+   "id": "text-017",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"1,000\"+0",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "text-018",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"a\"\"\"&\"b\"",
+   "expect": "a\"b"
+  },
+  {
+   "id": "text-019",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=1e15&\"\"",
+   "expect": "1E+15"
+  },
+  {
+   "id": "text-020",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=123456789012345&\"\"",
+   "expect": "123456789012345"
+  },
+  {
+   "id": "text-021",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=0.0001&\"\"",
+   "expect": "0.0001"
+  },
+  {
+   "id": "text-022",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=1e-10&\"\"",
+   "expect": "1E-10"
+  },
+  {
+   "id": "text-023",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=1.5e-9&\"\"",
+   "expect": "0.0000000015"
+  },
+  {
+   "id": "text-024",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=-0.5&\"\"",
+   "expect": "-0.5"
+  },
+  {
+   "id": "text-025",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=1/3&\"\"",
+   "expect": "0.333333333333333"
+  },
+  {
+   "id": "text-026",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=2.50&\"\"",
+   "expect": "2.5"
+  },
+  {
+   "id": "text-027",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=1e20&\"\"",
+   "expect": "1E+20"
+  },
+  {
+   "id": "text-028",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=1.25e20&\"\"",
+   "expect": "1.25E+20"
+  },
+  {
+   "id": "text-029",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=-1e-12&\"\"",
+   "expect": "-1E-12"
+  },
+  {
+   "id": "text-030",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=100&\"\"",
+   "expect": "100"
+  },
+  {
+   "id": "text-031",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=0&\"\"",
+   "expect": "0"
+  },
+  {
+   "id": "text-032",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=A9&\"x\"",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "text-033",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"\"",
+   "expect": ""
+  },
+  {
+   "id": "text-034",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"Été\"&\"!\"",
+   "expect": "Été!"
+  },
+  {
+   "id": "text-035",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"1.\"+1",
+   "expect": 2
+  },
+  {
+   "id": "text-036",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"-.5\"*2",
+   "expect": -1
+  },
+  {
+   "id": "text-037",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"+2\"+0",
+   "expect": 2
+  },
+  {
+   "id": "text-038",
+   "group": "text",
+   "fixture": "base",
+   "formula": "=\"2 \"&\"3\"",
+   "expect": "2 3"
+  },
+  {
+   "id": "comparison-001",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=1=1",
+   "expect": true
+  },
+  {
+   "id": "comparison-002",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=1<>1",
+   "expect": false
+  },
+  {
+   "id": "comparison-003",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=1<2",
+   "expect": true
+  },
+  {
+   "id": "comparison-004",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=2<=2",
+   "expect": true
+  },
+  {
+   "id": "comparison-005",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=3>=4",
+   "expect": false
+  },
+  {
+   "id": "comparison-006",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=\"a\"=\"A\"",
+   "expect": true
+  },
+  {
+   "id": "comparison-007",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=\"apple\"<\"Banana\"",
+   "expect": true
+  },
+  {
+   "id": "comparison-008",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=\"b\">\"a\"",
+   "expect": true
+  },
+  {
+   "id": "comparison-009",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=1<\"a\"",
+   "expect": true
+  },
+  {
+   "id": "comparison-010",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=\"1\"=1",
+   "expect": false
+  },
+  {
+   "id": "comparison-011",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=TRUE>1",
+   "expect": true
+  },
+  {
+   "id": "comparison-012",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=TRUE>\"z\"",
+   "expect": true
+  },
+  {
+   "id": "comparison-013",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=FALSE<TRUE",
+   "expect": true
+  },
+  {
+   "id": "comparison-014",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=A7=0",
+   "expect": true
+  },
+  {
+   "id": "comparison-015",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=A7=\"\"",
+   "expect": true
+  },
+  {
+   "id": "comparison-016",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=A7=FALSE",
+   "expect": true
+  },
+  {
+   "id": "comparison-017",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=A7<1",
+   "expect": true
+  },
+  {
+   "id": "comparison-018",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=A9=1",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "comparison-019",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=1=A9",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "comparison-020",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=#N/A=1",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "comparison-021",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=\"abc\"<\"abd\"",
+   "expect": true
+  },
+  {
+   "id": "comparison-022",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=\"Été\"=\"été\"",
+   "expect": true
+  },
+  {
+   "id": "comparison-023",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=0.1+0.2=0.3",
+   "expect": true
+  },
+  {
+   "id": "comparison-024",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=1=1.0000000000000001",
+   "expect": true
+  },
+  {
+   "id": "comparison-025",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=A7=A7",
+   "expect": true
+  },
+  {
+   "id": "comparison-026",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=A4=\"TEXT\"",
+   "expect": true
+  },
+  {
+   "id": "comparison-027",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=1+1=2",
+   "expect": true
+  },
+  {
+   "id": "comparison-028",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=\"a\"&\"b\"=\"AB\"",
+   "expect": true
+  },
+  {
+   "id": "comparison-029",
+   "group": "comparison",
+   "fixture": "base",
+   "formula": "=-1<-0.5",
+   "expect": true
+  },
+  {
+   "id": "references-001",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A1",
+   "expect": 10
+  },
+  {
+   "id": "references-002",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=a1",
+   "expect": 10
+  },
+  {
+   "id": "references-003",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=$A$1",
+   "expect": 10
+  },
+  {
+   "id": "references-004",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A$1+$A2",
+   "expect": 30
+  },
+  {
+   "id": "references-005",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A7",
+   "expect": 0
+  },
+  {
+   "id": "references-006",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A4",
+   "expect": "text"
+  },
+  {
+   "id": "references-007",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A5",
+   "expect": true
+  },
+  {
+   "id": "references-008",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A9",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "references-009",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=B3",
+   "expect": 4
+  },
+  {
+   "id": "references-010",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=Rates!A1",
+   "expect": 0.13
+  },
+  {
+   "id": "references-011",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=rates!a1",
+   "expect": 0.13
+  },
+  {
+   "id": "references-012",
+   "group": "references",
+   "fixture": "base",
+   "formula": "='Lead schedule'!A2",
+   "expect": 2000
+  },
+  {
+   "id": "references-013",
+   "group": "references",
+   "fixture": "base",
+   "formula": "='lead SCHEDULE'!A1",
+   "expect": 1000
+  },
+  {
+   "id": "references-014",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=Missing!A1",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "references-015",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=SUM(Missing!A1:A3)",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "references-016",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A1:A3",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "references-017",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A1:A1",
+   "expect": 10
+  },
+  {
+   "id": "references-018",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=GS1",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "references-019",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A10001",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "references-020",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A0",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "references-021",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=SUM(GR9998:GS9999)",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "references-022",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=SUM(A3:A1)",
+   "expect": 60
+  },
+  {
+   "id": "references-023",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=Sheet1!A1",
+   "expect": 10
+  },
+  {
+   "id": "references-024",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=A1*Rates!A1",
+   "expect": 1.3
+  },
+  {
+   "id": "references-025",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=SUM(Rates!A1:A2)",
+   "expect": 0.18
+  },
+  {
+   "id": "references-026",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=SUM(A1:A3,Rates!A1)",
+   "expect": 60.13
+  },
+  {
+   "id": "references-027",
+   "group": "references",
+   "fixture": "base",
+   "formula": "='Rates'!B1",
+   "expect": "ON"
+  },
+  {
+   "id": "references-028",
+   "group": "references",
+   "fixture": "base",
+   "formula": "='No tab'!A1:B2",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "references-029",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=Rates!B2&Rates!B1",
+   "expect": "ABON"
+  },
+  {
+   "id": "references-030",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=SUM(Rates!$A$1:A2)",
+   "expect": 0.18
+  },
+  {
+   "id": "references-031",
+   "group": "references",
+   "fixture": "base",
+   "formula": "=D4",
+   "expect": 12
+  },
+  {
+   "id": "syntax-001",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=1+",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-002",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=(1+2",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-003",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=1+2)",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-004",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=SUM(1,2",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-005",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=\"abc",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-006",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=foo",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-007",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=A:A",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-008",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=Sheet1:Sheet2!A1",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-009",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "={1,2}",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-010",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=1 2",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-011",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=#FOO!",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-012",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=SUM(,)",
+   "expect": 0
+  },
+  {
+   "id": "syntax-013",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=IF(TRUE,,1)",
+   "expect": 0
+  },
+  {
+   "id": "syntax-014",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=SUMM(1)",
+   "expect": {
+    "error": "#NAME?"
+   }
+  },
+  {
+   "id": "syntax-015",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=sum(1,2)",
+   "expect": 3
+  },
+  {
+   "id": "syntax-016",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=ABS()",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-017",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=ABS(1,2)",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-018",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=ROUND(1)",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-019",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=IF(1)",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-020",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=#N/A",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "syntax-021",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=#ref!",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "syntax-022",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=1+#VALUE!",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "syntax-023",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=#DIV/0!+#N/A",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "syntax-024",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=A1 A2",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-025",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=1,2",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-026",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=()",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-027",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-028",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=1+*2",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-029",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=SUM (1,2)",
+   "expect": 3
+  },
+  {
+   "id": "syntax-030",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=ABCD1",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-031",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=A1B",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-032",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=Rates!",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-033",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=1e",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "syntax-034",
+   "group": "syntax",
+   "fixture": "base",
+   "formula": "=#NUM!",
+   "expect": {
+    "error": "#NUM!"
+   }
+  },
+  {
+   "id": "sum-001",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A1:A3)",
+   "expect": 60
+  },
+  {
+   "id": "sum-002",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A1:A10)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "sum-003",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A1:A8)",
+   "expect": 55.5
+  },
+  {
+   "id": "sum-004",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A1,A2)",
+   "expect": 30
+  },
+  {
+   "id": "sum-005",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A4)",
+   "expect": 0
+  },
+  {
+   "id": "sum-006",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(\"3\",TRUE)",
+   "expect": 4
+  },
+  {
+   "id": "sum-007",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(\"x\")",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "sum-008",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(1,2,3)",
+   "expect": 6
+  },
+  {
+   "id": "sum-009",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A5)",
+   "expect": 0
+  },
+  {
+   "id": "sum-010",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A6)",
+   "expect": 0
+  },
+  {
+   "id": "sum-011",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A6*1)",
+   "expect": 5
+  },
+  {
+   "id": "sum-012",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A7)",
+   "expect": 0
+  },
+  {
+   "id": "sum-013",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A9)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "sum-014",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM()",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "sum-015",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(B1:B3)",
+   "expect": 8
+  },
+  {
+   "id": "sum-016",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(0.1,0.2)",
+   "expect": 0.3
+  },
+  {
+   "id": "sum-017",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A1:A3)/SUM(B1:B2)",
+   "expect": 15
+  },
+  {
+   "id": "sum-018",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A1:B3)",
+   "expect": 68
+  },
+  {
+   "id": "sum-019",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(D1:D5)",
+   "expect": 23.7
+  },
+  {
+   "id": "sum-020",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(H1:H6)",
+   "expect": 2360.25
+  },
+  {
+   "id": "sum-021",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A1:A3,10)",
+   "expect": 70
+  },
+  {
+   "id": "sum-022",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A1:A3*2)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "sum-023",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(-A1)",
+   "expect": -10
+  },
+  {
+   "id": "sum-024",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(1e308,1e308)",
+   "expect": {
+    "error": "#NUM!"
+   }
+  },
+  {
+   "id": "sum-025",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A1:A3)+Rates!A2",
+   "expect": 60.05
+  },
+  {
+   "id": "sum-026",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(Rates!A1:A2,'Lead schedule'!A1:A2)",
+   "expect": 3000.18
+  },
+  {
+   "id": "sum-027",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(0.1,0.2,0.3)",
+   "expect": 0.6
+  },
+  {
+   "id": "sum-028",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(#N/A,1)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "sum-029",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(A7:A7,A10)",
+   "expect": 0
+  },
+  {
+   "id": "sum-030",
+   "group": "SUM",
+   "fixture": "base",
+   "formula": "=SUM(I1:I4)",
+   "expect": 1
+  },
+  {
+   "id": "average-001",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(A1:A3)",
+   "expect": 20
+  },
+  {
+   "id": "average-002",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(A1:A8)",
+   "expect": 13.875
+  },
+  {
+   "id": "average-003",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(A4)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "average-004",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(1,2)",
+   "expect": 1.5
+  },
+  {
+   "id": "average-005",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(\"4\",TRUE)",
+   "expect": 2.5
+  },
+  {
+   "id": "average-006",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(A9)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "average-007",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(B1:B2)",
+   "expect": 2
+  },
+  {
+   "id": "average-008",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(1,2,4)",
+   "expect": 2.33333333333333
+  },
+  {
+   "id": "average-009",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(A7)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "average-010",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(H1:H6)",
+   "expect": 472.05
+  },
+  {
+   "id": "average-011",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(D1:D5)",
+   "expect": 4.74
+  },
+  {
+   "id": "average-012",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE(\"x\")",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "average-013",
+   "group": "AVERAGE",
+   "fixture": "base",
+   "formula": "=AVERAGE()",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "count-001",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNT(A1:A10)",
+   "expect": 5
+  },
+  {
+   "id": "count-002",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNT(1,\"2\",\"x\",TRUE)",
+   "expect": 3
+  },
+  {
+   "id": "count-003",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNT(A4)",
+   "expect": 0
+  },
+  {
+   "id": "count-004",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNT(A9)",
+   "expect": 0
+  },
+  {
+   "id": "count-005",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNT()",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "count-006",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNT(#N/A)",
+   "expect": 0
+  },
+  {
+   "id": "count-007",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNTA(A1:A10)",
+   "expect": 9
+  },
+  {
+   "id": "count-008",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNTA(A7)",
+   "expect": 0
+  },
+  {
+   "id": "count-009",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNTA(1,\"\",A7)",
+   "expect": 2
+  },
+  {
+   "id": "count-010",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNTA(C1:D5)",
+   "expect": 9
+  },
+  {
+   "id": "count-011",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNT(C1:D5)",
+   "expect": 5
+  },
+  {
+   "id": "count-012",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNTA(#N/A)",
+   "expect": 1
+  },
+  {
+   "id": "count-013",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNT(Missing!A1:A2)",
+   "expect": 0
+  },
+  {
+   "id": "count-014",
+   "group": "COUNT",
+   "fixture": "base",
+   "formula": "=COUNTA(Rates!A1:B2)",
+   "expect": 4
+  },
+  {
+   "id": "min-max-001",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MIN(A1:A3)",
+   "expect": 10
+  },
+  {
+   "id": "min-max-002",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MAX(A1:A3)",
+   "expect": 30
+  },
+  {
+   "id": "min-max-003",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MIN(A1:A8)",
+   "expect": -4.5
+  },
+  {
+   "id": "min-max-004",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MAX(A4:A7)",
+   "expect": 0
+  },
+  {
+   "id": "min-max-005",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MIN(A9,1)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "min-max-006",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MAX(\"7\",2)",
+   "expect": 7
+  },
+  {
+   "id": "min-max-007",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MIN(TRUE,5)",
+   "expect": 1
+  },
+  {
+   "id": "min-max-008",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MAX()",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "min-max-009",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MAX(D1:D5)",
+   "expect": 12
+  },
+  {
+   "id": "min-max-010",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MIN(E1:E5)",
+   "expect": 0
+  },
+  {
+   "id": "min-max-011",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MAX(1,\"x\")",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "min-max-012",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MIN(-1,-2.5)",
+   "expect": -2.5
+  },
+  {
+   "id": "min-max-013",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MAX(Rates!A1:A2)",
+   "expect": 0.13
+  },
+  {
+   "id": "min-max-014",
+   "group": "MIN/MAX",
+   "fixture": "base",
+   "formula": "=MIN(H1:H6)",
+   "expect": 10
+  },
+  {
+   "id": "abs-001",
+   "group": "ABS",
+   "fixture": "base",
+   "formula": "=ABS(-3)",
+   "expect": 3
+  },
+  {
+   "id": "abs-002",
+   "group": "ABS",
+   "fixture": "base",
+   "formula": "=ABS(A8)",
+   "expect": 4.5
+  },
+  {
+   "id": "abs-003",
+   "group": "ABS",
+   "fixture": "base",
+   "formula": "=ABS(\"-2\")",
+   "expect": 2
+  },
+  {
+   "id": "abs-004",
+   "group": "ABS",
+   "fixture": "base",
+   "formula": "=ABS(A4)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "abs-005",
+   "group": "ABS",
+   "fixture": "base",
+   "formula": "=ABS(A7)",
+   "expect": 0
+  },
+  {
+   "id": "abs-006",
+   "group": "ABS",
+   "fixture": "base",
+   "formula": "=ABS(TRUE)",
+   "expect": 1
+  },
+  {
+   "id": "abs-007",
+   "group": "ABS",
+   "fixture": "base",
+   "formula": "=ABS(A1:A2)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "abs-008",
+   "group": "ABS",
+   "fixture": "base",
+   "formula": "=ABS(-0)",
+   "expect": 0
+  },
+  {
+   "id": "abs-009",
+   "group": "ABS",
+   "fixture": "base",
+   "formula": "=ABS(A9)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "round-001",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(2.675,2)",
+   "expect": 2.68
+  },
+  {
+   "id": "round-002",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(2.5,0)",
+   "expect": 3
+  },
+  {
+   "id": "round-003",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(-2.5,0)",
+   "expect": -3
+  },
+  {
+   "id": "round-004",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(1.005,2)",
+   "expect": 1.01
+  },
+  {
+   "id": "round-005",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(1234.5678,-2)",
+   "expect": 1200
+  },
+  {
+   "id": "round-006",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(1250,-2)",
+   "expect": 1300
+  },
+  {
+   "id": "round-007",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(-1250,-2)",
+   "expect": -1300
+  },
+  {
+   "id": "round-008",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(0.5,0)",
+   "expect": 1
+  },
+  {
+   "id": "round-009",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(0.05,0)",
+   "expect": 0
+  },
+  {
+   "id": "round-010",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(5,-1)",
+   "expect": 10
+  },
+  {
+   "id": "round-011",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(4,-1)",
+   "expect": 0
+  },
+  {
+   "id": "round-012",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(123.456,1.9)",
+   "expect": 123.5
+  },
+  {
+   "id": "round-013",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(123.456,-1.9)",
+   "expect": 120
+  },
+  {
+   "id": "round-014",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(1/3,4)",
+   "expect": 0.3333
+  },
+  {
+   "id": "round-015",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(2/3,2)",
+   "expect": 0.67
+  },
+  {
+   "id": "round-016",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(\"2.345\",2)",
+   "expect": 2.35
+  },
+  {
+   "id": "round-017",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(A4,1)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "round-018",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(1,A9)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "round-019",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(1.23456789,20)",
+   "expect": 1.23456789
+  },
+  {
+   "id": "round-020",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(123456789.125,2)",
+   "expect": 123456789.13
+  },
+  {
+   "id": "round-021",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(0.285,2)",
+   "expect": 0.29
+  },
+  {
+   "id": "round-022",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(-0.001,2)",
+   "expect": 0
+  },
+  {
+   "id": "round-023",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(1e20,2)",
+   "expect": 1e+20
+  },
+  {
+   "id": "round-024",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(999.995,2)",
+   "expect": 1000
+  },
+  {
+   "id": "round-025",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(TRUE,0)",
+   "expect": 1
+  },
+  {
+   "id": "round-026",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(1234.565*1.13,2)",
+   "expect": 1395.06
+  },
+  {
+   "id": "round-027",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(-1.005,2)",
+   "expect": -1.01
+  },
+  {
+   "id": "round-028",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(0,2)",
+   "expect": 0
+  },
+  {
+   "id": "round-029",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(99.5,-3)",
+   "expect": 0
+  },
+  {
+   "id": "round-030",
+   "group": "ROUND",
+   "fixture": "base",
+   "formula": "=ROUND(500,-3)",
+   "expect": 1000
+  },
+  {
+   "id": "if-001",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(TRUE,1,2)",
+   "expect": 1
+  },
+  {
+   "id": "if-002",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(FALSE,1,2)",
+   "expect": 2
+  },
+  {
+   "id": "if-003",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(FALSE,1)",
+   "expect": false
+  },
+  {
+   "id": "if-004",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(A1>5,\"big\",\"small\")",
+   "expect": "big"
+  },
+  {
+   "id": "if-005",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(A7,\"y\",\"n\")",
+   "expect": "n"
+  },
+  {
+   "id": "if-006",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(0,\"y\",\"n\")",
+   "expect": "n"
+  },
+  {
+   "id": "if-007",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(-1,\"y\",\"n\")",
+   "expect": "y"
+  },
+  {
+   "id": "if-008",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(\"TRUE\",1,2)",
+   "expect": 1
+  },
+  {
+   "id": "if-009",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(\"yes\",1,2)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "if-010",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(A9,1,2)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "if-011",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(TRUE,1,1/0)",
+   "expect": 1
+  },
+  {
+   "id": "if-012",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(FALSE,1/0,2)",
+   "expect": 2
+  },
+  {
+   "id": "if-013",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(TRUE,A1:A3)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "if-014",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(TRUE,A1)",
+   "expect": 10
+  },
+  {
+   "id": "if-015",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(A1:A2,1,2)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "if-016",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(TRUE,,2)",
+   "expect": 0
+  },
+  {
+   "id": "if-017",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(TRUE,A7)",
+   "expect": 0
+  },
+  {
+   "id": "if-018",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(1,2,3,4)",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "if-019",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(A4=\"text\",\"ok\")",
+   "expect": "ok"
+  },
+  {
+   "id": "if-020",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(A1=10,IF(A2=20,\"both\",\"one\"),\"none\")",
+   "expect": "both"
+  },
+  {
+   "id": "if-021",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=SUM(IF(TRUE,A1:A3,0))",
+   "expect": 60
+  },
+  {
+   "id": "if-022",
+   "group": "IF",
+   "fixture": "base",
+   "formula": "=IF(A1:A1,1,2)",
+   "expect": 1
+  },
+  {
+   "id": "iferror-001",
+   "group": "IFERROR",
+   "fixture": "base",
+   "formula": "=IFERROR(1/0,\"err\")",
+   "expect": "err"
+  },
+  {
+   "id": "iferror-002",
+   "group": "IFERROR",
+   "fixture": "base",
+   "formula": "=IFERROR(5,\"err\")",
+   "expect": 5
+  },
+  {
+   "id": "iferror-003",
+   "group": "IFERROR",
+   "fixture": "base",
+   "formula": "=IFERROR(A9,0)",
+   "expect": 0
+  },
+  {
+   "id": "iferror-004",
+   "group": "IFERROR",
+   "fixture": "base",
+   "formula": "=IFERROR(#N/A,A1)",
+   "expect": 10
+  },
+  {
+   "id": "iferror-005",
+   "group": "IFERROR",
+   "fixture": "base",
+   "formula": "=IFERROR(A7,1)",
+   "expect": 0
+  },
+  {
+   "id": "iferror-006",
+   "group": "IFERROR",
+   "fixture": "base",
+   "formula": "=IFERROR(SUMM(1),\"n\")",
+   "expect": "n"
+  },
+  {
+   "id": "iferror-007",
+   "group": "IFERROR",
+   "fixture": "base",
+   "formula": "=IFERROR(1,1/0)",
+   "expect": 1
+  },
+  {
+   "id": "iferror-008",
+   "group": "IFERROR",
+   "fixture": "base",
+   "formula": "=IFERROR(1)",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "iferror-009",
+   "group": "IFERROR",
+   "fixture": "base",
+   "formula": "=IFERROR(Missing!A1,\"gone\")",
+   "expect": "gone"
+  },
+  {
+   "id": "iferror-010",
+   "group": "IFERROR",
+   "fixture": "base",
+   "formula": "=IFERROR(A1:A3,\"r\")",
+   "expect": "r"
+  },
+  {
+   "id": "and-or-not-001",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=AND(TRUE,TRUE)",
+   "expect": true
+  },
+  {
+   "id": "and-or-not-002",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=AND(TRUE,FALSE)",
+   "expect": false
+  },
+  {
+   "id": "and-or-not-003",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=AND(1,\"TRUE\")",
+   "expect": true
+  },
+  {
+   "id": "and-or-not-004",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=AND(\"x\")",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "and-or-not-005",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=AND(A4)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "and-or-not-006",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=AND(I1:I4)",
+   "expect": false
+  },
+  {
+   "id": "and-or-not-007",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=OR(I1:I4)",
+   "expect": true
+  },
+  {
+   "id": "and-or-not-008",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=OR(FALSE,0)",
+   "expect": false
+  },
+  {
+   "id": "and-or-not-009",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=OR(A9,TRUE)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "and-or-not-010",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=AND(A7)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "and-or-not-011",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=OR(1/0,TRUE)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "and-or-not-012",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=AND()",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "and-or-not-013",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=NOT(TRUE)",
+   "expect": false
+  },
+  {
+   "id": "and-or-not-014",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=NOT(0)",
+   "expect": true
+  },
+  {
+   "id": "and-or-not-015",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=NOT(\"FALSE\")",
+   "expect": true
+  },
+  {
+   "id": "and-or-not-016",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=NOT(\"x\")",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "and-or-not-017",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=NOT(A7)",
+   "expect": true
+  },
+  {
+   "id": "and-or-not-018",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=NOT(1,2)",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "and-or-not-019",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=AND(A1>5,A2<30)",
+   "expect": true
+  },
+  {
+   "id": "and-or-not-020",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=OR(A1>50,NOT(A2=20))",
+   "expect": false
+  },
+  {
+   "id": "and-or-not-021",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=AND(I1,I3)",
+   "expect": true
+  },
+  {
+   "id": "and-or-not-022",
+   "group": "AND/OR/NOT",
+   "fixture": "base",
+   "formula": "=OR(A1:A3)",
+   "expect": true
+  },
+  {
+   "id": "sumif-001",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"Rent\",H1:H6)",
+   "expect": 2000
+  },
+  {
+   "id": "sumif-002",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"rent\",H1:H6)",
+   "expect": 2000
+  },
+  {
+   "id": "sumif-003",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"<>Rent\",H1:H6)",
+   "expect": 360.25
+  },
+  {
+   "id": "sumif-004",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"\",H1:H6)",
+   "expect": 50
+  },
+  {
+   "id": "sumif-005",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"=\",H1:H6)",
+   "expect": 50
+  },
+  {
+   "id": "sumif-006",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"<>\",H1:H6)",
+   "expect": 2310.25
+  },
+  {
+   "id": "sumif-007",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,5,H1:H6)",
+   "expect": 10
+  },
+  {
+   "id": "sumif-008",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"5\",H1:H6)",
+   "expect": 10
+  },
+  {
+   "id": "sumif-009",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(H1:H6,\">500\")",
+   "expect": 2000
+  },
+  {
+   "id": "sumif-010",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(H1:H6,\">=300.25\")",
+   "expect": 2300.25
+  },
+  {
+   "id": "sumif-011",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(H1:H6,\"<100\")",
+   "expect": 60
+  },
+  {
+   "id": "sumif-012",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(H1:H6,\"<=50\")",
+   "expect": 60
+  },
+  {
+   "id": "sumif-013",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\">Q\",H1:H6)",
+   "expect": 2300.25
+  },
+  {
+   "id": "sumif-014",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"Travel\",H1:H6)",
+   "expect": 0
+  },
+  {
+   "id": "sumif-015",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"Rent\",H1:H5)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "sumif-016",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(A1:A3,\">15\")",
+   "expect": 50
+  },
+  {
+   "id": "sumif-017",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(A1:A3,20)",
+   "expect": 20
+  },
+  {
+   "id": "sumif-018",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(A1:A10,\">0\")",
+   "expect": 60
+  },
+  {
+   "id": "sumif-019",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(A1:A3,\"x\")",
+   "expect": 0
+  },
+  {
+   "id": "sumif-020",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(Missing!A1:A2,1)",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "sumif-021",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,A9,H1:H6)",
+   "expect": {
+    "error": "#DIV/0!"
+   }
+  },
+  {
+   "id": "sumif-022",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(I1:I4,TRUE,A1:A4)",
+   "expect": 10
+  },
+  {
+   "id": "sumif-023",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"Rent\")",
+   "expect": 0
+  },
+  {
+   "id": "sumif-024",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(A1:A3,\">=10\",B1:B3)",
+   "expect": 8
+  },
+  {
+   "id": "sumif-025",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"supplies\",H1:H6)",
+   "expect": 300.25
+  },
+  {
+   "id": "sumif-026",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6)",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "sumif-027",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(A1:A10,A1)",
+   "expect": 10
+  },
+  {
+   "id": "sumif-028",
+   "group": "SUMIF",
+   "fixture": "base",
+   "formula": "=SUMIF(A1:A3,\">\"&A1)",
+   "expect": 50
+  },
+  {
+   "id": "vlookup-001",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"Cherry\",C1:D5,2,FALSE)",
+   "expect": 3
+  },
+  {
+   "id": "vlookup-002",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"apple\",C1:D5,2,FALSE)",
+   "expect": 1.2
+  },
+  {
+   "id": "vlookup-003",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"BANANA\",C1:D5,2,FALSE)",
+   "expect": 0.5
+  },
+  {
+   "id": "vlookup-004",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"date\",C1:D5,2,FALSE)",
+   "expect": 12
+  },
+  {
+   "id": "vlookup-005",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"fig\",C1:D5,2,FALSE)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "vlookup-006",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"Apple\",C1:D5,1,FALSE)",
+   "expect": "Apple"
+  },
+  {
+   "id": "vlookup-007",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"Apple\",C1:D5,3,FALSE)",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "vlookup-008",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"Apple\",C1:D5,0,FALSE)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "vlookup-009",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"Apple\",C1:D5,2.9,FALSE)",
+   "expect": 1.2
+  },
+  {
+   "id": "vlookup-010",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(A7,C1:D5,2,FALSE)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "vlookup-011",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(1,1,1)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "vlookup-012",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"Apple\",Missing!A1:B2,2,FALSE)",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "vlookup-013",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(#N/A,C1:D5,2,FALSE)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "vlookup-014",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"Apple\",C1:D5,2,\"x\")",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "vlookup-015",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(750,E1:F5,2)",
+   "expect": "mid"
+  },
+  {
+   "id": "vlookup-016",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(750,E1:F5,2,TRUE)",
+   "expect": "mid"
+  },
+  {
+   "id": "vlookup-017",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(1000,E1:F5,2,TRUE)",
+   "expect": "high"
+  },
+  {
+   "id": "vlookup-018",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(99999,E1:F5,2)",
+   "expect": "top"
+  },
+  {
+   "id": "vlookup-019",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(-1,E1:F5,2)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "vlookup-020",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(0,E1:F5,2)",
+   "expect": "zero"
+  },
+  {
+   "id": "vlookup-021",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(100,E1:F5,2,FALSE)",
+   "expect": "low"
+  },
+  {
+   "id": "vlookup-022",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(101,E1:F5,2,FALSE)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "vlookup-023",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"100\",E1:F5,2,FALSE)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "vlookup-024",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(750,E1:F5,2,0)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "vlookup-025",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"c\",C1:D3,2,TRUE)",
+   "expect": 0.5
+  },
+  {
+   "id": "vlookup-026",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(2,Rates!A1:B2,2,TRUE)",
+   "expect": "AB"
+  },
+  {
+   "id": "vlookup-027",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(0.13,Rates!A1:B2,2,FALSE)",
+   "expect": "ON"
+  },
+  {
+   "id": "vlookup-028",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(D1*1,D1:D5,1,FALSE)",
+   "expect": 1.2
+  },
+  {
+   "id": "vlookup-029",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(\"Apple\",C1:D5,2,FALSE)*2",
+   "expect": 2.4
+  },
+  {
+   "id": "vlookup-030",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(1,A1)",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "vlookup-031",
+   "group": "VLOOKUP",
+   "fixture": "base",
+   "formula": "=VLOOKUP(10,A1:B3,2,FALSE)",
+   "expect": 1.5
+  },
+  {
+   "id": "xlookup-001",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"Q3\",J1:M1,J2:M2)",
+   "expect": 300
+  },
+  {
+   "id": "xlookup-002",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"q2\",J1:M1,J2:M2)",
+   "expect": 200
+  },
+  {
+   "id": "xlookup-003",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"Q5\",J1:M1,J2:M2)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "xlookup-004",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"Q5\",J1:M1,J2:M2,\"none\")",
+   "expect": "none"
+  },
+  {
+   "id": "xlookup-005",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"Q5\",J1:M1,J2:M2,)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "xlookup-006",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"Cherry\",C1:C5,D1:D5)",
+   "expect": 3
+  },
+  {
+   "id": "xlookup-007",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"date\",C1:C5,D1:D5)",
+   "expect": 12
+  },
+  {
+   "id": "xlookup-008",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(750,E1:E5,F1:F5,,-1)",
+   "expect": "mid"
+  },
+  {
+   "id": "xlookup-009",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(750,E1:E5,F1:F5,,1)",
+   "expect": "high"
+  },
+  {
+   "id": "xlookup-010",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(500,E1:E5,F1:F5,,1)",
+   "expect": "mid"
+  },
+  {
+   "id": "xlookup-011",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(-5,E1:E5,F1:F5,,-1)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "xlookup-012",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(6000,E1:E5,F1:F5,\"over\",1)",
+   "expect": "over"
+  },
+  {
+   "id": "xlookup-013",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(750,E1:E5,F1:F5)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "xlookup-014",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"Q1\",J1:M1,J2:L2)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "xlookup-015",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"Q1\",J1:M2,J2:M2)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "xlookup-016",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(1,A1:A3,B1:B3,,2)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "xlookup-017",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(10,A1:A3,B1:B3,,0,2)",
+   "expect": {
+    "error": "#VALUE!"
+   }
+  },
+  {
+   "id": "xlookup-018",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(20,A1:A3,B1:B3)",
+   "expect": 2.5
+  },
+  {
+   "id": "xlookup-019",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(20,A1:A3,B1:B3,,0,-1)",
+   "expect": 2.5
+  },
+  {
+   "id": "xlookup-020",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"rent\",G1:G6,H1:H6)",
+   "expect": 1200
+  },
+  {
+   "id": "xlookup-021",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"rent\",G1:G6,H1:H6,,0,-1)",
+   "expect": 800
+  },
+  {
+   "id": "xlookup-022",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"Rent\",G1:G6,H1:H6,,0,1)",
+   "expect": 1200
+  },
+  {
+   "id": "xlookup-023",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(A7,G1:G6,H1:H6)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "xlookup-024",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"x\",Missing!A1:A2,A1:A2)",
+   "expect": {
+    "error": "#REF!"
+   }
+  },
+  {
+   "id": "xlookup-025",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(#N/A,A1:A3,A1:A3)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "xlookup-026",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(10,A1:A3,Rates!A1:A3)",
+   "expect": 0.13
+  },
+  {
+   "id": "xlookup-027",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(1.2,D1:D5,C1:C5)",
+   "expect": "Apple"
+  },
+  {
+   "id": "xlookup-028",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"Q4\",J1:M1,J2:M2)+1",
+   "expect": 401
+  },
+  {
+   "id": "xlookup-029",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(5,A1:A3,B1:B3,,1)",
+   "expect": 1.5
+  },
+  {
+   "id": "xlookup-030",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(25,A1:A3,B1:B3,,-1)",
+   "expect": 2.5
+  },
+  {
+   "id": "xlookup-031",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(\"b\",C1:C5,D1:D5,,1)",
+   "expect": 0.5
+  },
+  {
+   "id": "xlookup-032",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(5,G1:G6,H1:H6)",
+   "expect": 10
+  },
+  {
+   "id": "xlookup-033",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(1,2,3)",
+   "expect": {
+    "error": "#N/A"
+   }
+  },
+  {
+   "id": "xlookup-034",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(1,A1:A3)",
+   "expect": {
+    "error": "#ERROR!"
+   }
+  },
+  {
+   "id": "xlookup-035",
+   "group": "XLOOKUP",
+   "fixture": "base",
+   "formula": "=XLOOKUP(5,A1:A3,B1:B3,,1,-1)",
+   "expect": 1.5
+  },
+  {
+   "id": "composed-001",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=ROUND(SUM(A1:A3)*Rates!A1,2)",
+   "expect": 7.8
+  },
+  {
+   "id": "composed-002",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=IF(SUM(A1:A3)>50,\"Over\",\"Under\")",
+   "expect": "Over"
+  },
+  {
+   "id": "composed-003",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=SUM(A1:A3)-SUM(H1:H4)",
+   "expect": -2290.25
+  },
+  {
+   "id": "composed-004",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=\"Total \"&ROUND(AVERAGE(A1:A3),0)",
+   "expect": "Total 20"
+  },
+  {
+   "id": "composed-005",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=MAX(A1:A3)-MIN(A1:A3)",
+   "expect": 20
+  },
+  {
+   "id": "composed-006",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=ABS(SUM(A8,-10))",
+   "expect": 14.5
+  },
+  {
+   "id": "composed-007",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=IFERROR(VLOOKUP(\"fig\",C1:D5,2,FALSE),0)",
+   "expect": 0
+  },
+  {
+   "id": "composed-008",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=IFERROR(XLOOKUP(\"fig\",C1:C5,D1:D5),\"missing\")",
+   "expect": "missing"
+  },
+  {
+   "id": "composed-009",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=COUNT(A1:A10)/COUNTA(A1:A10)",
+   "expect": 0.555555555555556
+  },
+  {
+   "id": "composed-010",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=SUMIF(G1:G6,\"Rent\",H1:H6)/SUM(H1:H4)",
+   "expect": 0.85097330071269
+  },
+  {
+   "id": "composed-011",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "='Lead schedule'!A2-'Lead schedule'!A1",
+   "expect": 1000
+  },
+  {
+   "id": "composed-012",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=Rates!A1+Rates!A2",
+   "expect": 0.18
+  },
+  {
+   "id": "composed-013",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=SUM(Rates!A1,Rates!A2)*100",
+   "expect": 18
+  },
+  {
+   "id": "composed-014",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=ROUND(Rates!A1*100,0)&\"%\"",
+   "expect": "13%"
+  },
+  {
+   "id": "composed-015",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=ROUND(SUM(H1:H6)*(1+Rates!A1),2)",
+   "expect": 2667.08
+  },
+  {
+   "id": "composed-016",
+   "group": "composed",
+   "fixture": "base",
+   "formula": "=IF(AND(A1>0,A2>0),\"ok\",\"check\")",
+   "expect": "ok"
+  },
+  {
+   "id": "cells-001",
+   "group": "cells",
+   "name": "chain",
+   "sheets": {
+    "Sheet1": {
+     "A1": 1,
+     "A2": {
+      "f": "=A1+1"
+     },
+     "A3": {
+      "f": "=A2+1"
+     },
+     "A4": {
+      "f": "=A3*2"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A2": 2,
+    "Sheet1!A3": 3,
+    "Sheet1!A4": 6
+   }
+  },
+  {
+   "id": "cells-002",
+   "group": "cells",
+   "name": "reverse order",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=A2+A3"
+     },
+     "A2": {
+      "f": "=A3*2"
+     },
+     "A3": 5
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": 15,
+    "Sheet1!A2": 10
+   }
+  },
+  {
+   "id": "cells-003",
+   "group": "cells",
+   "name": "cross-tab dependency",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=Data!B1*2"
+     }
+    },
+    "Data": {
+     "A1": 4,
+     "B1": {
+      "f": "=A1+1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": 10,
+    "Data!B1": 5
+   }
+  },
+  {
+   "id": "cells-004",
+   "group": "cells",
+   "name": "deleted tab",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=Old!A1"
+     },
+     "A2": {
+      "f": "=SUM(Old!A1:B9)"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#REF!"
+    },
+    "Sheet1!A2": {
+     "error": "#REF!"
+    }
+   }
+  },
+  {
+   "id": "cells-005",
+   "group": "cells",
+   "name": "parse error propagates",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=1+"
+     },
+     "A2": {
+      "f": "=A1+1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#ERROR!"
+    },
+    "Sheet1!A2": {
+     "error": "#ERROR!"
+    }
+   }
+  },
+  {
+   "id": "cells-006",
+   "group": "cells",
+   "name": "cached value ignored",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=2+2",
+      "v": 99
+     },
+     "A2": {
+      "f": "=A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": 4,
+    "Sheet1!A2": 4
+   }
+  },
+  {
+   "id": "cells-007",
+   "group": "cells",
+   "name": "formatted literal",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "v": 46023,
+      "z": "date"
+     },
+     "A2": {
+      "f": "=A1+1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A2": 46024
+   }
+  },
+  {
+   "id": "cells-008",
+   "group": "cells",
+   "name": "comment-only cell is blank",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "c": {
+       "text": "Check"
+      }
+     },
+     "A2": {
+      "f": "=A1"
+     },
+     "A3": {
+      "f": "=A1=\"\""
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A2": 0,
+    "Sheet1!A3": true
+   }
+  },
+  {
+   "id": "cells-009",
+   "group": "cells",
+   "name": "stored error value",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "v": {
+       "error": "#N/A"
+      }
+     },
+     "A2": {
+      "f": "=A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A2": {
+     "error": "#N/A"
+    }
+   }
+  },
+  {
+   "id": "cells-010",
+   "group": "cells",
+   "name": "tab name case",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "='DATA'!A1"
+     }
+    },
+    "Data": {
+     "A1": 3
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": 3
+   }
+  },
+  {
+   "id": "cells-011",
+   "group": "cells",
+   "name": "range over formulas",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=1*1"
+     },
+     "A2": {
+      "f": "=2*1"
+     },
+     "A3": {
+      "f": "=3*1"
+     },
+     "B1": {
+      "f": "=SUM(A1:A3)"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!B1": 6
+   }
+  },
+  {
+   "id": "cells-012",
+   "group": "cells",
+   "name": "errors through ranges",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=1/0"
+     },
+     "B1": {
+      "f": "=SUM(A1:A2)"
+     },
+     "B2": {
+      "f": "=IFERROR(B1,-1)"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!B1": {
+     "error": "#DIV/0!"
+    },
+    "Sheet1!B2": -1
+   }
+  },
+  {
+   "id": "cells-013",
+   "group": "cells",
+   "name": "long chain",
+   "sheets": {
+    "Sheet1": {
+     "A1": 1,
+     "A2": {
+      "f": "=A1+1"
+     },
+     "A3": {
+      "f": "=A2+1"
+     },
+     "A4": {
+      "f": "=A3+1"
+     },
+     "A5": {
+      "f": "=A4+1"
+     },
+     "A6": {
+      "f": "=A5+1"
+     },
+     "A7": {
+      "f": "=A6+1"
+     },
+     "A8": {
+      "f": "=A7+1"
+     },
+     "A9": {
+      "f": "=A8+1"
+     },
+     "A10": {
+      "f": "=A9+1"
+     },
+     "A11": {
+      "f": "=A10+1"
+     },
+     "A12": {
+      "f": "=A11+1"
+     },
+     "A13": {
+      "f": "=A12+1"
+     },
+     "A14": {
+      "f": "=A13+1"
+     },
+     "A15": {
+      "f": "=A14+1"
+     },
+     "A16": {
+      "f": "=A15+1"
+     },
+     "A17": {
+      "f": "=A16+1"
+     },
+     "A18": {
+      "f": "=A17+1"
+     },
+     "A19": {
+      "f": "=A18+1"
+     },
+     "A20": {
+      "f": "=A19+1"
+     },
+     "A21": {
+      "f": "=A20+1"
+     },
+     "A22": {
+      "f": "=A21+1"
+     },
+     "A23": {
+      "f": "=A22+1"
+     },
+     "A24": {
+      "f": "=A23+1"
+     },
+     "A25": {
+      "f": "=A24+1"
+     },
+     "A26": {
+      "f": "=A25+1"
+     },
+     "A27": {
+      "f": "=A26+1"
+     },
+     "A28": {
+      "f": "=A27+1"
+     },
+     "A29": {
+      "f": "=A28+1"
+     },
+     "A30": {
+      "f": "=A29+1"
+     },
+     "A31": {
+      "f": "=A30+1"
+     },
+     "A32": {
+      "f": "=A31+1"
+     },
+     "A33": {
+      "f": "=A32+1"
+     },
+     "A34": {
+      "f": "=A33+1"
+     },
+     "A35": {
+      "f": "=A34+1"
+     },
+     "A36": {
+      "f": "=A35+1"
+     },
+     "A37": {
+      "f": "=A36+1"
+     },
+     "A38": {
+      "f": "=A37+1"
+     },
+     "A39": {
+      "f": "=A38+1"
+     },
+     "A40": {
+      "f": "=A39+1"
+     },
+     "A41": {
+      "f": "=A40+1"
+     },
+     "A42": {
+      "f": "=A41+1"
+     },
+     "A43": {
+      "f": "=A42+1"
+     },
+     "A44": {
+      "f": "=A43+1"
+     },
+     "A45": {
+      "f": "=A44+1"
+     },
+     "A46": {
+      "f": "=A45+1"
+     },
+     "A47": {
+      "f": "=A46+1"
+     },
+     "A48": {
+      "f": "=A47+1"
+     },
+     "A49": {
+      "f": "=A48+1"
+     },
+     "A50": {
+      "f": "=A49+1"
+     },
+     "A51": {
+      "f": "=A50+1"
+     },
+     "A52": {
+      "f": "=A51+1"
+     },
+     "A53": {
+      "f": "=A52+1"
+     },
+     "A54": {
+      "f": "=A53+1"
+     },
+     "A55": {
+      "f": "=A54+1"
+     },
+     "A56": {
+      "f": "=A55+1"
+     },
+     "A57": {
+      "f": "=A56+1"
+     },
+     "A58": {
+      "f": "=A57+1"
+     },
+     "A59": {
+      "f": "=A58+1"
+     },
+     "A60": {
+      "f": "=A59+1"
+     },
+     "A61": {
+      "f": "=A60+1"
+     },
+     "A62": {
+      "f": "=A61+1"
+     },
+     "A63": {
+      "f": "=A62+1"
+     },
+     "A64": {
+      "f": "=A63+1"
+     },
+     "A65": {
+      "f": "=A64+1"
+     },
+     "A66": {
+      "f": "=A65+1"
+     },
+     "A67": {
+      "f": "=A66+1"
+     },
+     "A68": {
+      "f": "=A67+1"
+     },
+     "A69": {
+      "f": "=A68+1"
+     },
+     "A70": {
+      "f": "=A69+1"
+     },
+     "A71": {
+      "f": "=A70+1"
+     },
+     "A72": {
+      "f": "=A71+1"
+     },
+     "A73": {
+      "f": "=A72+1"
+     },
+     "A74": {
+      "f": "=A73+1"
+     },
+     "A75": {
+      "f": "=A74+1"
+     },
+     "A76": {
+      "f": "=A75+1"
+     },
+     "A77": {
+      "f": "=A76+1"
+     },
+     "A78": {
+      "f": "=A77+1"
+     },
+     "A79": {
+      "f": "=A78+1"
+     },
+     "A80": {
+      "f": "=A79+1"
+     },
+     "A81": {
+      "f": "=A80+1"
+     },
+     "A82": {
+      "f": "=A81+1"
+     },
+     "A83": {
+      "f": "=A82+1"
+     },
+     "A84": {
+      "f": "=A83+1"
+     },
+     "A85": {
+      "f": "=A84+1"
+     },
+     "A86": {
+      "f": "=A85+1"
+     },
+     "A87": {
+      "f": "=A86+1"
+     },
+     "A88": {
+      "f": "=A87+1"
+     },
+     "A89": {
+      "f": "=A88+1"
+     },
+     "A90": {
+      "f": "=A89+1"
+     },
+     "A91": {
+      "f": "=A90+1"
+     },
+     "A92": {
+      "f": "=A91+1"
+     },
+     "A93": {
+      "f": "=A92+1"
+     },
+     "A94": {
+      "f": "=A93+1"
+     },
+     "A95": {
+      "f": "=A94+1"
+     },
+     "A96": {
+      "f": "=A95+1"
+     },
+     "A97": {
+      "f": "=A96+1"
+     },
+     "A98": {
+      "f": "=A97+1"
+     },
+     "A99": {
+      "f": "=A98+1"
+     },
+     "A100": {
+      "f": "=A99+1"
+     },
+     "A101": {
+      "f": "=A100+1"
+     },
+     "A102": {
+      "f": "=A101+1"
+     },
+     "A103": {
+      "f": "=A102+1"
+     },
+     "A104": {
+      "f": "=A103+1"
+     },
+     "A105": {
+      "f": "=A104+1"
+     },
+     "A106": {
+      "f": "=A105+1"
+     },
+     "A107": {
+      "f": "=A106+1"
+     },
+     "A108": {
+      "f": "=A107+1"
+     },
+     "A109": {
+      "f": "=A108+1"
+     },
+     "A110": {
+      "f": "=A109+1"
+     },
+     "A111": {
+      "f": "=A110+1"
+     },
+     "A112": {
+      "f": "=A111+1"
+     },
+     "A113": {
+      "f": "=A112+1"
+     },
+     "A114": {
+      "f": "=A113+1"
+     },
+     "A115": {
+      "f": "=A114+1"
+     },
+     "A116": {
+      "f": "=A115+1"
+     },
+     "A117": {
+      "f": "=A116+1"
+     },
+     "A118": {
+      "f": "=A117+1"
+     },
+     "A119": {
+      "f": "=A118+1"
+     },
+     "A120": {
+      "f": "=A119+1"
+     },
+     "A121": {
+      "f": "=A120+1"
+     },
+     "A122": {
+      "f": "=A121+1"
+     },
+     "A123": {
+      "f": "=A122+1"
+     },
+     "A124": {
+      "f": "=A123+1"
+     },
+     "A125": {
+      "f": "=A124+1"
+     },
+     "A126": {
+      "f": "=A125+1"
+     },
+     "A127": {
+      "f": "=A126+1"
+     },
+     "A128": {
+      "f": "=A127+1"
+     },
+     "A129": {
+      "f": "=A128+1"
+     },
+     "A130": {
+      "f": "=A129+1"
+     },
+     "A131": {
+      "f": "=A130+1"
+     },
+     "A132": {
+      "f": "=A131+1"
+     },
+     "A133": {
+      "f": "=A132+1"
+     },
+     "A134": {
+      "f": "=A133+1"
+     },
+     "A135": {
+      "f": "=A134+1"
+     },
+     "A136": {
+      "f": "=A135+1"
+     },
+     "A137": {
+      "f": "=A136+1"
+     },
+     "A138": {
+      "f": "=A137+1"
+     },
+     "A139": {
+      "f": "=A138+1"
+     },
+     "A140": {
+      "f": "=A139+1"
+     },
+     "A141": {
+      "f": "=A140+1"
+     },
+     "A142": {
+      "f": "=A141+1"
+     },
+     "A143": {
+      "f": "=A142+1"
+     },
+     "A144": {
+      "f": "=A143+1"
+     },
+     "A145": {
+      "f": "=A144+1"
+     },
+     "A146": {
+      "f": "=A145+1"
+     },
+     "A147": {
+      "f": "=A146+1"
+     },
+     "A148": {
+      "f": "=A147+1"
+     },
+     "A149": {
+      "f": "=A148+1"
+     },
+     "A150": {
+      "f": "=A149+1"
+     },
+     "A151": {
+      "f": "=A150+1"
+     },
+     "A152": {
+      "f": "=A151+1"
+     },
+     "A153": {
+      "f": "=A152+1"
+     },
+     "A154": {
+      "f": "=A153+1"
+     },
+     "A155": {
+      "f": "=A154+1"
+     },
+     "A156": {
+      "f": "=A155+1"
+     },
+     "A157": {
+      "f": "=A156+1"
+     },
+     "A158": {
+      "f": "=A157+1"
+     },
+     "A159": {
+      "f": "=A158+1"
+     },
+     "A160": {
+      "f": "=A159+1"
+     },
+     "A161": {
+      "f": "=A160+1"
+     },
+     "A162": {
+      "f": "=A161+1"
+     },
+     "A163": {
+      "f": "=A162+1"
+     },
+     "A164": {
+      "f": "=A163+1"
+     },
+     "A165": {
+      "f": "=A164+1"
+     },
+     "A166": {
+      "f": "=A165+1"
+     },
+     "A167": {
+      "f": "=A166+1"
+     },
+     "A168": {
+      "f": "=A167+1"
+     },
+     "A169": {
+      "f": "=A168+1"
+     },
+     "A170": {
+      "f": "=A169+1"
+     },
+     "A171": {
+      "f": "=A170+1"
+     },
+     "A172": {
+      "f": "=A171+1"
+     },
+     "A173": {
+      "f": "=A172+1"
+     },
+     "A174": {
+      "f": "=A173+1"
+     },
+     "A175": {
+      "f": "=A174+1"
+     },
+     "A176": {
+      "f": "=A175+1"
+     },
+     "A177": {
+      "f": "=A176+1"
+     },
+     "A178": {
+      "f": "=A177+1"
+     },
+     "A179": {
+      "f": "=A178+1"
+     },
+     "A180": {
+      "f": "=A179+1"
+     },
+     "A181": {
+      "f": "=A180+1"
+     },
+     "A182": {
+      "f": "=A181+1"
+     },
+     "A183": {
+      "f": "=A182+1"
+     },
+     "A184": {
+      "f": "=A183+1"
+     },
+     "A185": {
+      "f": "=A184+1"
+     },
+     "A186": {
+      "f": "=A185+1"
+     },
+     "A187": {
+      "f": "=A186+1"
+     },
+     "A188": {
+      "f": "=A187+1"
+     },
+     "A189": {
+      "f": "=A188+1"
+     },
+     "A190": {
+      "f": "=A189+1"
+     },
+     "A191": {
+      "f": "=A190+1"
+     },
+     "A192": {
+      "f": "=A191+1"
+     },
+     "A193": {
+      "f": "=A192+1"
+     },
+     "A194": {
+      "f": "=A193+1"
+     },
+     "A195": {
+      "f": "=A194+1"
+     },
+     "A196": {
+      "f": "=A195+1"
+     },
+     "A197": {
+      "f": "=A196+1"
+     },
+     "A198": {
+      "f": "=A197+1"
+     },
+     "A199": {
+      "f": "=A198+1"
+     },
+     "A200": {
+      "f": "=A199+1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A200": 200
+   }
+  },
+  {
+   "id": "cells-014",
+   "group": "cells",
+   "name": "same formula text on two tabs",
+   "sheets": {
+    "Sheet1": {
+     "A1": 1,
+     "B1": {
+      "f": "=A1*10"
+     }
+    },
+    "Two": {
+     "A1": 2,
+     "B1": {
+      "f": "=A1*10"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!B1": 10,
+    "Two!B1": 20
+   }
+  },
+  {
+   "id": "cells-015",
+   "group": "cells",
+   "name": "quoted tab with apostrophe",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "='L''été'!A1+1"
+     }
+    },
+    "L'été": {
+     "A1": 41
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": 42
+   }
+  },
+  {
+   "id": "cells-016",
+   "group": "cells",
+   "name": "text result used as number",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=\"4\"&\"2\""
+     },
+     "A2": {
+      "f": "=A1+0"
+     },
+     "A3": {
+      "f": "=SUM(A1)"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": "42",
+    "Sheet1!A2": 42,
+    "Sheet1!A3": 0
+   }
+  }
+ ]
+}

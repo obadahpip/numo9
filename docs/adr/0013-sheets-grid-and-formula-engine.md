@@ -97,9 +97,10 @@ DataGrid that scrolls 10,000 rows at 60 fps (A-10-T10).
 - **Parity proof**: every vector `{sheets, formula | cells, expect}` runs in both test suites; a
   change to the spec adds vectors first. CI runs both suites, so a drift fails the build.
 - **Numbers**: IEEE-754 doubles on both sides (JavaScript `number`, Python `float`), as in Excel and
-  Google Sheets — `+ − × ÷` are bit-identical in both languages. Every formula result is
-  normalised to **15 significant digits** (Excel's precision, so `=0.1+0.2` is `0.3`), which also
-  absorbs the last-bit differences `^` can have between C `pow` and V8. `ROUND` rounds the decimal
+  Google Sheets — `+ − × ÷` are bit-identical in both languages. A formula's final value, number
+  comparisons and the text form use the **15-significant-digit** form (Excel's precision, so
+  `=0.1+0.2` is `0.3` and `=0.1+0.2=0.3` is `TRUE`), which also absorbs the last-bit differences
+  `^` can have between C `pow` and V8. `ROUND` rounds the decimal
   digits half away from zero (Excel: `=ROUND(2.675,2)` = 2.68), matching the house rule "half-up to
   the cent". Sheets are working papers: no amount is ever posted to the ledger from a sheet cell;
   L-02 reads ledger amounts as `Decimal` and hands them to the engine as numbers.

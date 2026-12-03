@@ -82,10 +82,13 @@ unit), `FALSE < TRUE`.
 
 ## 4. Numbers: precision, rounding, text form
 
-- **15 significant digits.** Every operator and function result that is a number is rounded to 15
-  significant digits, ties away from zero (JavaScript `Number(x.toPrecision(15))`; Python
-  `Context(prec=15, rounding=ROUND_HALF_UP).create_decimal_from_float(x)`), and `-0` becomes `0`.
-  So `=0.1+0.2` is exactly `0.3` and `=0.1+0.2=0.3` is `TRUE`, as in Excel.
+- **15 significant digits.** Arithmetic runs on full doubles (`+ − × ÷` are bit-identical in
+  both languages; `=1/3*3` is 1). The **15-significant-digit form** — rounded half away from zero
+  (JavaScript `Number(x.toPrecision(15))`; Python
+  `Context(prec=15, rounding=ROUND_HALF_UP).create_decimal_from_float(x)`) — is used for a
+  formula's **final value**, for **both sides of a number comparison** (also inside SUMIF,
+  VLOOKUP and XLOOKUP) and for the text form; `-0` becomes `0`. So `=0.1+0.2` is exactly `0.3`
+  and `=0.1+0.2=0.3` is `TRUE`, as in Excel. A result that overflows is `#NUM!`.
 - **ROUND** works on the decimal digits of that 15-digit value, half away from zero
   (`ROUND(2.675, 2)` = 2.68, `ROUND(-2.5, 0)` = -3).
 - **Text form of a number** (used by `&`, text comparisons and the `general` format): the 15-digit
@@ -131,7 +134,7 @@ any other expression. Unless stated, a value argument that is itself a range is 
 | `NOT(x)` | The opposite of `x` converted to a boolean |
 | `SUMIF(range, criteria, [sum_range])` | Sums the `sum_range` (default `range`) cells at the positions where `range` matches `criteria`; `sum_range` must have the same size (else `#VALUE!`); only numbers are summed, an error at a matched position propagates. Criteria: a number or boolean = equality with that type; text = an optional operator `=`, `<>`, `<`, `>`, `<=`, `>=` (default `=`) and an operand read as a number when it is number-like, else as text (case-insensitive). `""` or `"="` match blank cells and empty text; `"<>"` matches non-blank cells; `<`/`>` only compare same-type cells. Error cells never match. No wildcards |
 | `VLOOKUP(value, table, col, [approximate])` | `table` must be a reference (`#VALUE!` otherwise); `col` truncated: < 1 → `#VALUE!`, > the table's width → `#REF!`. `approximate` defaults to `TRUE`. Exact: the first row whose first cell equals `value` (§3 comparison, same type). Approximate: rows top to bottom, keeping the last row whose key (same type as `value`) is ≤ `value`, stopping at the first such key > `value`. Blank keys are skipped; a blank `value` or no match → `#N/A` |
-| `XLOOKUP(value, lookup, return, [if_not_found], [match_mode], [search_mode])` | `lookup` and `return` are one row or one column of the same length (else `#VALUE!`). `match_mode` 0 exact (default), −1 exact or next smaller, 1 exact or next larger (other values `#VALUE!`; no wildcards). `search_mode` 1 first to last (default), −1 last to first (others `#VALUE!`). Ties: the first in search order. No match → `if_not_found` when given (evaluated only then), else `#N/A` |
+| `XLOOKUP(value, lookup, return, [if_not_found], [match_mode], [search_mode])` | `lookup` and `return` are one row or one column of the same length (else `#VALUE!`). `match_mode` 0 exact (default), −1 exact or next smaller, 1 exact or next larger (other values `#VALUE!`; no wildcards). `search_mode` 1 first to last (default), −1 last to first (others `#VALUE!`). Ties: the first in search order. No match → `if_not_found` when given and not empty (evaluated only then), else `#N/A` |
 
 Functions marked **server-only** in the registry (L-02: GL, GLBAL, TB, GLTAX, ASSETNBV) are never
 evaluated by the browser: it shows the cell's cached server value `v` and the server recalculates on
