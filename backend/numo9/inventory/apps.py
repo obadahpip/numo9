@@ -78,6 +78,7 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.SalesFactState"] = _sweep_fact_state  # H-09 analytics
         SWEEP_FACTORIES["inventory.SalesItemFact"] = _sweep_fact
         SWEEP_FACTORIES["inventory.AnalyticsSettings"] = _sweep_analytics_settings
+        SWEEP_FACTORIES["inventory.StockDailySnapshot"] = _sweep_snapshot  # H-10 analytics
 
         from numo9.items.guards import TRACKING_PROBES
 
@@ -399,6 +400,25 @@ def _sweep_fact(organisation: Any) -> Any:
         line_id=uuid.uuid4(),
     )
     made.save()
+    return made
+
+
+def _sweep_snapshot(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from .analytics_models import StockDailySnapshot
+
+    item = _sweep_tracked_item(organisation, "none")
+    made = StockDailySnapshot(
+        organisation=organisation,
+        date=dt.date(2026, 1, 1),
+        item=item,
+        location=_sweep_location(organisation),
+        qty=Decimal(1),
+        value=Decimal(5),
+    )
+    made.save(force_insert=True)
     return made
 
 

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1437   Remaining: 1350   Progress: 51.56%
+TOTAL ATOMIC TASKS: 2787   Completed: 1438   Remaining: 1349   Progress: 51.60%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1834,7 +1834,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-10-T04 — Cover, sell-through, turnover, DIO service
 ✅ H-10-T05 — Classification service with org thresholds (AnalyticsSettings)
 ✅ H-10-T06 — Action services: create markdown scenario draft (H-12 hook, stubbed until H-12) and write-down adjustment draft (H-04)
-❌ H-10-T07 — API /api/v1/inventory/analytics/movement with export
+✅ H-10-T07 — API /api/v1/inventory/analytics/movement with export
 ❌ H-10-T08 — Movement & cover screen (table, chips, filters, bulk actions, explainers)
 ❌ H-10-T09 — Analytics settings UI (thresholds, window default)
 ❌ H-10-T10 — Fixture tests/fixtures/inventory/movement/*.yaml with known movements and expected metrics; reproduction test

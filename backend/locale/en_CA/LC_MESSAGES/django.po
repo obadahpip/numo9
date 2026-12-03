@@ -9108,6 +9108,38 @@ msgstr ""
 msgid "Class A must be above 0 %, class B 0 % or more, and A + B below 100 % (two decimals at most)."
 msgstr ""
 
+msgid "The Write-down adjustment reason is inactive: turn it back on first."
+msgstr ""
+
+msgid "Choose at least one item."
+msgstr ""
+
+#, python-format
+msgid "Choose at most %(max)s items at a time."
+msgstr ""
+
+msgid "Nothing found for one of the items."
+msgstr ""
+
+#, python-format
+msgid "Write down between 0 and the %(held)s on hand of %(item)s."
+msgstr ""
+
+msgid "None of the chosen items has stock on hand to write down."
+msgstr ""
+
+msgid "Write-down from movement analysis"
+msgstr ""
+
+msgid "Drafted from Movement & cover (slow and dead stock); review and post."
+msgstr ""
+
+msgid "Write-down: slow or dead stock"
+msgstr ""
+
+msgid "Markdown scenarios arrive with price scenarios, which aren't available yet. Nothing was created."
+msgstr ""
+
 #, python-format
 msgid "Choose one of: %(presets)s."
 msgstr ""
@@ -9144,6 +9176,23 @@ msgstr ""
 msgid "Choose an item."
 msgstr ""
 
+msgid "Send the thresholds to change."
+msgstr ""
+
+msgid "Send both ABC thresholds."
+msgstr ""
+
+#, python-format
+msgid "Enter a number of days from 1 to %(max)s."
+msgstr ""
+
+#, python-format
+msgid "Fast (%(fast)s days) must be below Slow (%(slow)s days)."
+msgstr ""
+
+msgid "Choose 30, 90, 180 or 365 days."
+msgstr ""
+
 msgid "Kind"
 msgstr ""
 
@@ -9166,6 +9215,60 @@ msgid "Lines"
 msgstr ""
 
 msgid "About"
+msgstr ""
+
+msgid "On hand"
+msgstr ""
+
+msgid "Velocity per day"
+msgstr ""
+
+msgid "Standard deviation"
+msgstr ""
+
+msgid "Days counted"
+msgstr ""
+
+msgid "Cover (days)"
+msgstr ""
+
+msgid "Last sale"
+msgstr ""
+
+msgid "Last receipt"
+msgstr ""
+
+msgid "Sell-through %"
+msgstr ""
+
+msgid "Turnover"
+msgstr ""
+
+msgid "DIO (days)"
+msgstr ""
+
+msgid "Class"
+msgstr ""
+
+msgid "Insufficient history"
+msgstr ""
+
+msgid "Fast"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Slow"
+msgstr ""
+
+msgid "Dead"
+msgstr ""
+
+msgid "No recent sales"
+msgstr ""
+
+msgid "Movement"
 msgstr ""
 
 msgid "Cost correction"
@@ -9216,10 +9319,82 @@ msgstr ""
 msgid "class B: next share of revenue (%)"
 msgstr ""
 
+msgid "dead: days without a sale"
+msgstr ""
+
+msgid "slow: cover above (days)"
+msgstr ""
+
+msgid "fast: cover at most (days)"
+msgstr ""
+
+msgid "default analysis window (days)"
+msgstr ""
+
+msgid "exclude stock-out days by default"
+msgstr ""
+
 msgid "analytics settings"
 msgstr ""
 
 msgid "Analytics settings"
+msgstr ""
+
+msgid "quantity on hand (base unit)"
+msgstr ""
+
+msgid "value (base currency)"
+msgstr ""
+
+msgid "stock daily snapshot"
+msgstr ""
+
+msgid "stock daily snapshots"
+msgstr ""
+
+msgid "complete from"
+msgstr ""
+
+msgid "complete through"
+msgstr ""
+
+msgid "changed from"
+msgstr ""
+
+msgid "rows written by the last build"
+msgstr ""
+
+msgid "stock snapshot state"
+msgstr ""
+
+msgid "stock snapshot states"
+msgstr ""
+
+msgid "Use true or false."
+msgstr ""
+
+#, python-format
+msgid "Enter a number from %(low)s to %(high)s."
+msgstr ""
+
+msgid "Choose today or an earlier date."
+msgstr ""
+
+msgid "Nothing found for location."
+msgstr ""
+
+msgid "Choose fast, normal, slow or dead."
+msgstr ""
+
+#, python-format
+msgid "Choose one of: %(sorts)s."
+msgstr ""
+
+msgid "Choose asc or desc."
+msgstr ""
+
+#, python-format
+msgid "Movement & cover, %(days)s days to %(date)s"
 msgstr ""
 
 msgid "Top 5 items by margin"
@@ -10139,7 +10314,10 @@ msgstr ""
 msgid "Post and reverse stock adjustments and transfers (they post journals)"
 msgstr ""
 
-msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
+msgid "See inventory analytics (best sellers, margins, ABC classes, stock movement and cover), export their lines and refresh them"
+msgstr ""
+
+msgid "Change the inventory analytics settings (ABC and movement class thresholds)"
 msgstr ""
 
 #, python-format
@@ -10186,9 +10364,6 @@ msgid "Each location can have one rule only."
 msgstr ""
 
 msgid "That reorder rule doesn't exist."
-msgstr ""
-
-msgid "On hand"
 msgstr ""
 
 msgid "Available (on hand − reserved)"
@@ -10766,9 +10941,6 @@ msgid "Give the source document type and line."
 msgstr ""
 
 msgid "Choose at least one batch or serial number."
-msgstr ""
-
-msgid "Use true or false."
 msgstr ""
 
 msgid "Use tracked, untracked or service."

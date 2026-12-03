@@ -4,6 +4,7 @@ from django.urls import path
 
 from . import (
     analytics_api,
+    analytics_movement_api,
     api,
     assembly_api,
     costing_api,
@@ -286,5 +287,29 @@ urlpatterns += [
         f"{ORG}analytics/refresh",
         analytics_api.AnalyticsRefreshView.as_view(),
         name="inventory-analytics-refresh",
+    ),
+]
+
+# Stock-movement analysis (H-10-T07): the movement & cover table, its export and its actions.
+urlpatterns += [
+    path(
+        f"{ORG}analytics/movement",
+        analytics_movement_api.MovementView.as_view(),
+        name="inventory-analytics-movement",
+    ),
+    path(
+        f"{ORG}analytics/movement/export",
+        analytics_movement_api.MovementExportView.as_view(),
+        name="inventory-analytics-movement-export",
+    ),
+    path(
+        f"{ORG}analytics/movement/write-downs",
+        analytics_movement_api.WriteDownView.as_view(),
+        name="inventory-analytics-movement-write-downs",
+    ),
+    path(
+        f"{ORG}analytics/movement/markdown",
+        analytics_movement_api.MarkdownView.as_view(),
+        name="inventory-analytics-movement-markdown",
     ),
 ]
