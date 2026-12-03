@@ -7,7 +7,8 @@ balance, ``sales.current``):
 - nothing while the policy is off, before ``grace_days`` after the due date have passed, on an
   invoice without a due date, on a disputed invoice (D-07-T07), or on a fee invoice (no
   interest on interest);
-- the rate is the invoice's payment term's ``late_interest_pct`` (% a year), else the policy's
+- the rate is the invoice's payment term's late interest as % a year (``late_interest_annual_pct``:
+  a monthly rate × 12, FN-04-T02), else the policy's
   ``rate_pct``; a zero rate charges nothing;
 - interest runs from the due date — or from the end of the invoice's last charge, so the same
   days are never charged twice — to ``as_at``: ``balance × rate / 100 × days / 365``, rounded
@@ -129,7 +130,7 @@ def late_fees(
             continue
         start = max(item.due_date, charged.get(item.invoice_id, item.due_date))
         days = (as_at - start).days
-        term_rate = Decimal(getattr(row.terms, "late_interest_pct", 0) or 0)
+        term_rate = Decimal(getattr(row.terms, "late_interest_annual_pct", 0) or 0)
         rate = term_rate if term_rate > ZERO else Decimal(policy.rate_pct)
         amount = fee_for(item.balance, rate, days, policy.min_fee)
         if amount > ZERO:

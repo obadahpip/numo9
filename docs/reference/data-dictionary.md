@@ -966,7 +966,11 @@ A payment term of the organisation's master list (B-01-T05). Business record: `O
 | `days` | smallint | no | 0–365, or a day 1–31 for the day-of-month types (`contacts_payment_term_days_valid`) |
 | `discount_pct` | numeric(5,2) | no | Early-payment discount, 0 ≤ x < 100 (`contacts_payment_term_discount_valid`) |
 | `discount_days` | smallint | no | Discount window in days (0 without a discount) |
-| `late_interest_pct` | numeric(6,3) | no | Annual late interest, 0–100 (`contacts_payment_term_interest_valid`) |
+| `late_interest_pct` | numeric(6,3) | no | Late interest rate, per `late_interest_period`; 0–100 (`contacts_payment_term_interest_valid`), a monthly rate at most 8.333 (`…_interest_monthly_valid`) |
+| `late_interest_period` | varchar(8) | no | `year` (default — terms made before FN-04 keep their meaning) or `month` (FN-04-T02) |
+| `late_interest_method` | varchar(10) | no | `simple` (default) or `compound` (FN-04-T02) |
+| `late_interest_grace_days` | smallint | no | Days after the due date before interest is charged, 0–365; then interest runs from the due date (FN-04-T02) |
+| `late_interest_minimum` | numeric(18,2) | no | Minimum interest charge, ≥ 0; a smaller charge is raised to it (FN-04-T02) |
 | `status` | varchar(10) | no | `active` or `archived` |
 | `position` | smallint | no | Order in pickers |
 

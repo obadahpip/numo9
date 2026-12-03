@@ -1121,6 +1121,27 @@ class DiscountBase(models.TextChoices):
     PRE_TAX = "pre_tax", _("Amount before tax")
 
 
+class InterestPeriod(models.TextChoices):
+    """What a payment term's late-interest rate is per (FN-04-T02)."""
+
+    MONTH = "month", _("per month")
+    YEAR = "year", _("per year")
+
+
+class InterestMethod(models.TextChoices):
+    """How late interest grows (FN-04-T02): on the overdue balance only, or on the balance plus
+    the interest already accrued."""
+
+    SIMPLE = "simple", _("Simple")
+    COMPOUND = "compound", _("Compound")
+
+
+#: The highest late-interest rate a term accepts, a year (a monthly rate is checked × 12).
+INTEREST_ANNUAL_MAX = Decimal("100")
+#: The highest monthly rate with three decimals whose annual equivalent stays within the maximum.
+INTEREST_MONTHLY_MAX = Decimal("8.333")
+
+
 class PaymentTerm(AuditedModel, OrgOwnedModel):
     """A payment term of the organisation's master list (B-01-T05, gap-20): picked on contacts,
     invoices and bills instead of typing terms on every contact (Xero teardown §3.2).
@@ -1133,7 +1154,12 @@ class PaymentTerm(AuditedModel, OrgOwnedModel):
       10 days), applied by E-07; the discount window is shorter than the term; ``discount_base``
       — a percent of the document total (with tax, the default) or of the amount before tax
       (E-07-T01); ``discount_tax_adjust`` — the discount also reduces the sales tax (E-07-T04);
-    - ``late_interest_pct`` — annual interest on overdue amounts (FN-04 adds how it is charged);
+    - late interest (FN-04-T02): ``late_interest_pct`` — the rate, per ``late_interest_period``
+      (a year — the default, so terms made before FN-04 keep their meaning — or a month);
+      ``late_interest_method`` simple or compound; ``late_interest_grace_days`` — nothing is
+      charged until that many days after the due date (then interest runs from the due date, the
+      D-07 rule); ``late_interest_minimum`` — a charge below it is raised to it. The basis is the
+      overdue balance, day by day (``numo9.finance.credit_interest``). A zero rate charges nothing;
     - ``code`` — the seed's stable key (``net_30``) for terms created with the organisation; empty
       for terms people add. Names are per language (``name_i18n``) like account names.
 
@@ -1173,7 +1199,31 @@ class PaymentTerm(AuditedModel, OrgOwnedModel):
         ),
     )
     late_interest_pct = models.DecimalField(
-        _("late interest (% a year)"), max_digits=6, decimal_places=3, default=Decimal("0")
+        _("late interest rate (%)"), max_digits=6, decimal_places=3, default=Decimal("0")
+    )
+    late_interest_period = models.CharField(
+        _("late interest rate is"),
+        max_length=8,
+        choices=InterestPeriod.choices,
+        default=InterestPeriod.YEAR,
+        db_default=InterestPeriod.YEAR,
+    )
+    late_interest_method = models.CharField(
+        _("late interest"),
+        max_length=10,
+        choices=InterestMethod.choices,
+        default=InterestMethod.SIMPLE,
+        db_default=InterestMethod.SIMPLE,
+    )
+    late_interest_grace_days = models.PositiveSmallIntegerField(
+        _("grace period (days after the due date)"), default=0, db_default=0
+    )
+    late_interest_minimum = models.DecimalField(
+        _("minimum interest charge"),
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal("0.00"),
+        db_default=Decimal("0.00"),
     )
     status = models.CharField(
         _("status"), max_length=10, choices=ContactStatus.choices, default=ContactStatus.ACTIVE
@@ -1206,6 +1256,27 @@ class PaymentTerm(AuditedModel, OrgOwnedModel):
                 name="contacts_payment_term_interest_valid",
             ),
             models.CheckConstraint(
+                condition=models.Q(late_interest_period=InterestPeriod.YEAR)
+                | models.Q(late_interest_pct__lte=INTEREST_MONTHLY_MAX),
+                name="contacts_payment_term_interest_monthly_valid",
+            ),
+            models.CheckConstraint(
+                condition=_in("late_interest_period", InterestPeriod),
+                name="contacts_payment_term_interest_period_valid",
+            ),
+            models.CheckConstraint(
+                condition=_in("late_interest_method", InterestMethod),
+                name="contacts_payment_term_interest_method_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(late_interest_grace_days__lte=TERM_DAYS_MAX),
+                name="contacts_payment_term_interest_grace_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(late_interest_minimum__gte=0),
+                name="contacts_payment_term_interest_minimum_valid",
+            ),
+            models.CheckConstraint(
                 condition=_in("status", ContactStatus), name="contacts_payment_term_status_valid"
             ),
             models.CheckConstraint(
@@ -1231,6 +1302,17 @@ class PaymentTerm(AuditedModel, OrgOwnedModel):
     @property
     def has_discount(self) -> bool:
         return self.discount_pct > 0
+
+    @property
+    def has_late_interest(self) -> bool:
+        return Decimal(self.late_interest_pct or 0) > 0
+
+    @property
+    def late_interest_annual_pct(self) -> Decimal:
+        """The rate as a nominal % a year (a monthly rate × 12) — what D-07 charges and the range
+        check reads."""
+        rate = Decimal(self.late_interest_pct or 0)
+        return rate * 12 if self.late_interest_period == InterestPeriod.MONTH else rate
 
     def clean(self) -> None:
         errors: dict[str, list[ValidationError]] = {}
@@ -1283,11 +1365,24 @@ class PaymentTerm(AuditedModel, OrgOwnedModel):
                 )
         elif self.discount_days:
             self.discount_days = 0  # no discount, no window
-        if self.late_interest_pct < 0 or self.late_interest_pct > 100:
+        if self.late_interest_pct < 0 or self.late_interest_annual_pct > INTEREST_ANNUAL_MAX:
             add(
                 "late_interest_pct",
-                _("Late interest is from 0 to 100 % a year."),
+                _("Late interest is from 0 to 100 % a year (8.333 % a month)."),
                 "contacts.payment_term.interest_range",
+            )
+        if self.late_interest_grace_days > TERM_DAYS_MAX:
+            add(
+                "late_interest_grace_days",
+                _("A grace period is at most %(max)d days."),
+                "contacts.payment_term.interest_grace",
+                max=TERM_DAYS_MAX,
+            )
+        if Decimal(self.late_interest_minimum or 0) < 0:
+            add(
+                "late_interest_minimum",
+                _("A minimum interest charge can't be negative."),
+                "contacts.payment_term.interest_minimum",
             )
         if errors:
             raise ValidationError(errors)

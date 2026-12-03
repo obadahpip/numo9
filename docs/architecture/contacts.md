@@ -242,7 +242,8 @@ Business record (`OrgOwnedModel`, audited).
 | `name_i18n` | Name per language; English required (`contacts.payment_term.name_required`), unique in the organisation (`contacts.payment_term.name_taken`) |
 | `terms_type`, `days` | The organisation-settings term types (A-05): *n* days after the document date, *n* days after the end of the document month, the *n*th of the following month, the *n*th of the current month. 0–365 days (`contacts.payment_term.days`), or a day 1–31 for the "of the month" types (`contacts.payment_term.day`) |
 | `discount_pct`, `discount_days` | Early-payment discount (applied by E-07): 0–99.99 % (`.discount_range`); with a discount, a window ≥ 1 day (`.discount_days_required`) that ends before a days-after-document term is due (`.discount_window`); without one, the window is cleared |
-| `late_interest_pct` | Annual late interest 0–100 % (`.interest_range`); FN-04 adds how it is charged |
+| `late_interest_pct` | Late interest rate per `late_interest_period` (year by default, or month); 0–100 % a year, a monthly rate × 12 (`.interest_range`) |
+| `late_interest_method` / `_grace_days` / `_minimum` | FN-04-T02: simple or compound, grace days after the due date (≤ 365, `.interest_grace`), minimum charge ≥ 0 (`.interest_minimum`) |
 | `code` | Stable key of a seeded term (`net_30`), unique per organisation; empty for terms people add |
 | `status`, `position` | Active or archived (terms are archived, never deleted); order in pickers |
 
