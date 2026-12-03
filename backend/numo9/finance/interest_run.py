@@ -42,7 +42,12 @@ from django.utils.translation import gettext as _
 
 from numo9.tenancy.context import org_context
 
-from .credit_accounts import INTEREST_INCOME, CreditTermsRefused, require_account
+from .credit_accounts import (
+    INTEREST_INCOME,
+    CreditTermsRefused,
+    is_discount_account,
+    require_account,
+)
 from .credit_interest import Calculation, InterestTerms, OverdueInterest, overdue_interest
 
 logger = logging.getLogger(__name__)
@@ -165,6 +170,11 @@ def commit(
     person = user if getattr(user, "is_authenticated", False) else None
     with org_context(organisation), transaction.atomic():
         income = account or require_account(organisation, INTEREST_INCOME)
+        if is_discount_account(organisation, income):  # FN-04-T09: E-07 alone posts discounts
+            raise CreditTermsRefused(
+                _("Interest can't post to an early-payment discount account."),
+                code="finance.credit_terms.discount_account",
+            )
         shown = preview(organisation, as_at, contact=contact)
         _lock_invoices(
             organisation, [line.invoice_id for charge in shown.charges for line in charge.lines]

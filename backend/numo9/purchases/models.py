@@ -456,6 +456,11 @@ class BillLine(DocumentLineBase):
         related_name="+",
         verbose_name=_("billable to"),
     )
+    #: FN-04-T09: the line is late interest the supplier billed (from their statement, an
+    #: interest invoice, or FN-04's own supplier-interest bills): the supplier's interest is
+    #: already in the books up to the bill's date, so FN-04 never accrues it again, and the line
+    #: earns no interest itself.
+    interest_included = models.BooleanField(_("interest included"), default=False, db_default=False)
 
     class Meta(DocumentLineBase.Meta):
         abstract = False

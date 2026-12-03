@@ -17,9 +17,17 @@ Two ways in:
   interest fields) on each overdue bill, computed by the FN-04-T06 calculator on the bill's
   overdue balance day by day (bill payments with their discounts and supplier credits applied,
   from their dates; the holdback is not due): one bill per supplier and currency dated
-  ``as_at`` (``INT-<as_at>``), a line per overdue bill; each overdue bill's days are recorded,
-  so the next accrual starts where this one ended. ``preview_accrual`` shows the same, writing
-  nothing. Interest bills never accrue interest themselves.
+  ``as_at`` (``INT-<as_at>-<currency>``), a line per overdue bill; each overdue bill's days are
+  recorded, so the next accrual starts where this one ended. ``preview_accrual`` shows the same,
+  writing nothing.
+
+**No double count (FN-04-T09).** Every interest bill line FN-04 makes is flagged "interest
+included", and people flag the interest lines of the bills suppliers send. A supplier whose
+interest is on such a line of a posted bill is accrued only **after** that bill's date
+(``included_until``); an interest line earns no interest (it is left out of the overdue balance);
+an interest line on a statement that matches a bill already entered is refused (above). Discounts
+are never posted here: E-07 posts them with the payment, FN-04 reads them as part of what settled
+a bill.
 
 The bills are approved (posted) unless ``drafts``; a routing rule may still send one for approval
 (E-02-T07), like any bill.
@@ -95,6 +103,7 @@ def _make_bill(
             unit_price=amount,
             account=account,
             tax_code=code,
+            interest_included=True,  # FN-04-T09: the supplier's interest, never accrued again
         ).save()
     return recalculate(bill)
 
@@ -228,9 +237,41 @@ def _bill_movements(
 
 
 def included_until(organisation: Any) -> dict[int, dt.date]:
-    """Per supplier, the latest date up to which its interest is already on a bill line flagged
-    "interest included" (FN-04-T09; empty until that flag exists)."""
-    return {}
+    """Per supplier, the latest date up to which its interest is already in the books: the date
+    of its latest posted bill with a line flagged "interest included" (FN-04-T09) — the supplier
+    billed its interest (or FN-04 recorded it) to that date, so accrual starts after it."""
+    from django.db.models import Max
+
+    from numo9.purchases.models import BillLine, BillStatus
+
+    with org_context(organisation):
+        rows = (
+            BillLine._base_manager.filter(
+                organisation=organisation,
+                interest_included=True,
+                document__deleted_at__isnull=True,
+                document__status__in=(
+                    BillStatus.AWAITING_PAYMENT,
+                    BillStatus.PARTIALLY_PAID,
+                    BillStatus.PAID,
+                ),
+            )
+            .values("document__contact_id")
+            .annotate(last=Max("document__date"))
+        )
+        return {row["document__contact_id"]: row["last"] for row in rows}
+
+
+def _interest_lines(bill_ids: list[int]) -> dict[int, Decimal]:
+    """Per bill, the amount of its lines flagged "interest included" (they earn no interest)."""
+    from numo9.purchases.models import BillLine
+
+    out: dict[int, Decimal] = defaultdict(lambda: ZERO)
+    for bill_id, amount in BillLine._base_manager.filter(
+        document_id__in=bill_ids, interest_included=True
+    ).values_list("document_id", "amount"):
+        out[bill_id] += Decimal(amount or 0)
+    return out
 
 
 def preview_accrual(
@@ -259,6 +300,7 @@ def preview_accrual(
         ):
             charged[bill_id] = max(end, charged.get(bill_id, end))
         included = included_until(organisation)
+        interest_only = _interest_lines(ids)
     groups: dict[tuple[int, str], SupplierCharge] = {}
     for bill in rows:
         terms = _terms_of(bill)
@@ -268,7 +310,11 @@ def preview_accrual(
             [d for d in (charged.get(bill.pk), included.get(bill.contact_id)) if d is not None],
             default=None,
         )
-        total = Decimal(bill.total) - Decimal(bill.holdback_amount or 0)
+        total = (
+            Decimal(bill.total)
+            - Decimal(bill.holdback_amount or 0)
+            - interest_only.get(bill.pk, ZERO)  # no interest on interest
+        )
         found = calculate(terms, total, moves.get(bill.pk, []), bill.due_date, as_at, since)
         if found is None:
             continue

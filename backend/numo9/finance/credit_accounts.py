@@ -106,12 +106,38 @@ def account_for(organisation: Any, role: str) -> Any:
     return mapped_account(organisation, role) or default_account(organisation, role)
 
 
+def is_discount_account(organisation: Any, account: Any) -> bool:
+    """An early-payment discount account (E-07's system accounts or the mapped ones)."""
+    from numo9.ledger.models import SystemRole
+
+    if account is None:
+        return False
+    if account.system_role in (SystemRole.SALES_DISCOUNTS, SystemRole.PURCHASE_DISCOUNTS):
+        return True
+    mapped = {mapped_account(organisation, r) for r in (DISCOUNT_RECEIVED, DISCOUNT_ALLOWED)}
+    return account in mapped - {None}
+
+
 def require_account(organisation: Any, role: str) -> Any:
+    """The account ``role`` posts to, or a named refusal. FN-04-T09: interest never posts to an
+    early-payment discount account — E-07 is the only poster of discounts, so FN-04 postings
+    can't add to (or be mistaken for) them."""
     found = account_for(organisation, role)
     if found is None:
         raise CreditTermsRefused(
             _("Choose the %(role)s account in the credit terms settings."),
             code="finance.credit_terms.no_account",
             params={"role": role_label(role)},
+        )
+    if role in (INTEREST_INCOME, INTEREST_EXPENSE, PENALTY) and is_discount_account(
+        organisation, found
+    ):
+        raise CreditTermsRefused(
+            _(
+                "Interest can't post to %(account)s: it is an early-payment discount account. "
+                "Choose another %(role)s account."
+            ),
+            code="finance.credit_terms.discount_account",
+            params={"account": str(found), "role": role_label(role)},
         )
     return found
