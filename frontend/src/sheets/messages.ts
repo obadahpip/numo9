@@ -310,4 +310,91 @@ export const sm = defineMessages({
     defaultMessage: "The tab couldn't be changed: {reason}",
     description: "Error after a refused tab change",
   },
+  listTitle: { id: "sheets.list.title", defaultMessage: "Sheets", description: "Page title" },
+  newSheet: { id: "sheets.list.new", defaultMessage: "New sheet", description: "Button" },
+  search: {
+    id: "sheets.list.search",
+    defaultMessage: "Search by name",
+    description: "Search box of the sheets list",
+  },
+  period: { id: "sheets.list.period", defaultMessage: "Period", description: "Filter / column" },
+  tag: { id: "sheets.list.tag", defaultMessage: "Tag", description: "Filter" },
+  tags: { id: "sheets.list.tags", defaultMessage: "Tags", description: "Column / field" },
+  template: {
+    id: "sheets.list.template",
+    defaultMessage: "From template",
+    description: "Filter / column: the template a sheet was made from",
+  },
+  anyTag: { id: "sheets.list.anyTag", defaultMessage: "Any tag", description: "Filter option" },
+  anyTemplate: {
+    id: "sheets.list.anyTemplate",
+    defaultMessage: "Any",
+    description: "Template filter option",
+  },
+  blankSheet: {
+    id: "sheets.list.blank",
+    defaultMessage: "Blank sheet",
+    description: "Template filter option / cell: made without a template",
+  },
+  name: { id: "sheets.list.name", defaultMessage: "Name", description: "Column / field" },
+  tabsCount: { id: "sheets.list.tabsCount", defaultMessage: "Tabs", description: "Column" },
+  updated: { id: "sheets.list.updated", defaultMessage: "Updated", description: "Column" },
+  updatedBy: {
+    id: "sheets.list.updatedBy",
+    defaultMessage: "{when} · {name}",
+    description: "When and by whom a sheet was last changed",
+  },
+  periodRange: {
+    id: "sheets.list.periodRange",
+    defaultMessage: "{start} – {end}",
+    description: "A sheet's period",
+  },
+  listCount: {
+    id: "sheets.list.count",
+    defaultMessage: "{shown, plural, one {# sheet} other {# sheets}}",
+    description: "Number of sheets listed",
+  },
+  empty: {
+    id: "sheets.list.empty",
+    defaultMessage: "No sheets yet",
+    description: "Empty state title",
+  },
+  emptyBody: {
+    id: "sheets.list.emptyBody",
+    defaultMessage:
+      "Working papers live here, next to the books: lead schedules, reconciliations, notes.",
+    description: "Empty state text",
+  },
+  noMatch: {
+    id: "sheets.list.noMatch",
+    defaultMessage: "No sheet matches these filters.",
+    description: "No results",
+  },
+  clearFilters: {
+    id: "sheets.list.clearFilters",
+    defaultMessage: "Clear filters",
+    description: "Button",
+  },
+  listFailed: {
+    id: "sheets.list.failed",
+    defaultMessage: "The sheets couldn't be loaded.",
+    description: "Error state",
+  },
+  periodStart: {
+    id: "sheets.list.periodStart",
+    defaultMessage: "Period from",
+    description: "Field",
+  },
+  periodEnd: { id: "sheets.list.periodEnd", defaultMessage: "Period to", description: "Field" },
+  tagsHelp: {
+    id: "sheets.list.tagsHelp",
+    defaultMessage: "Separate tags with commas, e.g. Year-end, Bank",
+    description: "Help of the tags field",
+  },
+  create: { id: "sheets.list.create", defaultMessage: "Create", description: "Button" },
+  createFailed: {
+    id: "sheets.list.createFailed",
+    defaultMessage: "The sheet couldn't be created.",
+    description: "Error",
+  },
 });

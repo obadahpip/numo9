@@ -56,6 +56,61 @@ interface FakeTab extends TabSummary {
   changes: { version: number; cells: string[]; by: string }[];
 }
 
+/** Workbooks of the sheets list (L-01-T14). */
+export function listedWorkbooks(): (Workbook & { tab_count: number })[] {
+  return [
+    { ...workbookBody(), tab_count: 2 },
+    {
+      ...workbookBody({
+        id: "5f0c2a8e-3b1d-4c55-9a7e-2d4f6b8c1a02",
+        name: "Bank lead — RBC chequing",
+        period_start: "2026-11-01",
+        period_end: "2026-11-30",
+        tags: ["Bank"],
+        updated_by: "Ana Nguyen",
+      }),
+      tab_count: 1,
+    },
+    {
+      ...workbookBody({
+        id: "5f0c2a8e-3b1d-4c55-9a7e-2d4f6b8c1a03",
+        name: "CCA continuity 2026",
+        period_start: "2026-01-01",
+        period_end: "2026-12-31",
+        tags: ["Year-end", "Tax"],
+        template_origin: "CCA continuity",
+      }),
+      tab_count: 3,
+    },
+  ];
+}
+
+/** The list endpoint's filters (q, period, tag, template), like numo9.sheets.api. */
+export function listAnswer(url: string) {
+  const params = new URL(url, "http://x").searchParams;
+  const all = listedWorkbooks();
+  let rows = all;
+  const q = params.get("q")?.toLowerCase();
+  if (q) rows = rows.filter((w) => w.name.toLowerCase().includes(q));
+  const period = params.get("period");
+  if (period) {
+    const start = `${period}-01`;
+    const end = `${period}-31`;
+    rows = rows.filter((w) => (w.period_start ?? "") <= end && (w.period_end ?? "") >= start);
+  }
+  const tag = params.get("tag")?.toLowerCase();
+  if (tag) rows = rows.filter((w) => w.tags.some((t) => t.toLowerCase() === tag));
+  const template = params.get("template");
+  if (template === "blank") rows = rows.filter((w) => !w.template_origin);
+  else if (template) rows = rows.filter((w) => w.template_origin === template);
+  return {
+    results: rows,
+    count: rows.length,
+    tags: [...new Set(all.flatMap((w) => w.tags))].sort(),
+    templates: ["CCA continuity"],
+  };
+}
+
 /** A stateful sheets API: GET / PATCH tabs, patches with versions and conflicts. */
 export class FakeSheetsServer {
   readonly tabs = new Map<string, FakeTab>();
