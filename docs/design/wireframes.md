@@ -60,6 +60,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | I-03 | Discretionary CCA — schedule grid, impact panel and loss toggle states, posting confirmation and reopen | I-03-T01 | Tax-book badge and accent border on every frame; one editable Claim column with 0 / Optimal / Maximum per class; live impact panel (NI before CCA → claim → NI after, loss created / increased, carry-forward); "Claim maximum even if it creates or increases a loss" with its consequence sentence; posting dialog showing the tax-adjustment journal and "Accounting book unchanged"; reopen with reason; G-08 out-of-date indicator — **sign-off pending: review with project lead** |
 | E-05 | Receipt & bill capture — split-view review, confidence states, batch mode, empty state | E-05-T01 | Document viewer (zoom, pages, rotate, field-region highlight) beside a prefilled draft; confidence dot + word per field (High ≥ 0.90, Medium, Low focused first); create as bill / expense claim / asset (drafts only); duplicate block with link; Read failed — enter manually; batch list with J / K, Enter, bulk confirm of all-High items; empty state with the forwarding address and Copy — **sign-off pending: review with project lead** |
 | H-09 | Best-selling SKU rankings — best-sellers screen, table view and drill-down, mobile, item Analytics tab, dashboard widget, chart spec | H-09-T01 | Segmented metric, period / compare / filters, horizontal bars with rank movement and ABC chips, table toggle, freshness stamp + Refresh, empty state, drill to lines = figure, Top 5 by margin widget with 0 state — **sign-off pending: review with project lead** |
+| I-05 | Disposals — disposal drawer with dual-book preview, Disposed tab with undo | I-05-T01 | Date / type (sale, scrap, trade-in, lost) / proceeds with foreign currency at the date / part disposed / linked invoice or receive money; one-sentence summary "Accounting: loss 450.00 · Tax: reduces Class 8 UCC by 2,000.00"; Accounting book column (catch-up amortization first, cost and accumulated removed, NBV, gain or loss, journal lines) beside the Tax book column (disposition = lesser of proceeds and capital cost, capital gain flag, class UCC before / after, TAX BOOK badge); lock refusal naming the lock; Disposed tab with Undo while the period is open — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -2596,3 +2597,69 @@ Rules fixed here (binding for H-09-T02 … T14):
 | 5 | Sparkline | Revenue per month, last 12 months, with a table alternative |
 | 6 | Widget | "Top 5 items by margin" in the K-05 widget library (feature `inventory.analytics.read`), links to the screen |
 | 7 | Zero state | A sentence and $0.00 — never a blank tile |
+
+## I-05 · Disposals (I-05-T01)
+
+Phase 2, deliverable I-05 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, I-05
+card, gap #34). One low-fidelity frame (number 137, assigned by the coordinator) for the disposal
+drawer with its live preview of **both books side by side**, plus the register's Disposed tab with
+the undo link. Same conventions as above (yellow numbered markers, legend on the frame, Canadian
+sample data: Maple & Pine Supply Co., `ca_v1` accounts); the tax-book column carries the K-07
+**TAX BOOK** badge and purple accent (`#7A2E8E` border, `#F3E8F7` panel). The drawer opens from
+"Dispose…" on a registered asset (`/accounting/fixed-assets/<id>`) and uses `@numo9/ui` only
+(I-05-T10). The design is original; no third-party disposal screen was copied.
+
+Worked figures on the frame: Showroom shelving, cost **6,000.00**, straight-line over 120 months
+from 1 Aug 2020 (50.00 a month), depreciated by runs to 31 Mar 2026 (accumulated 3,400.00); sold
+on 15 Jun 2026 for **2,000.00** (full-month convention: June is amortized). Catch-up amortization
+April–June **150.00**, accumulated removed **3,550.00**, NBV **2,450.00**, **loss 450.00**. Tax:
+Class 8, disposition = lesser of 2,000.00 and 6,000.00 = **2,000.00**, no capital gain; the class's
+UCC goes from 9,000.00 to 7,000.00 — "Accounting: loss 450.00 · Tax: reduces Class 8 UCC by
+2,000.00" (the card's example sentence).
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frame imports into Figma as editable layers. The frame is approved when the project lead signs
+off the I-05 pull request.
+
+Rules fixed here (binding for I-05-T02 … T12):
+
+- **Catch-up first.** The asset is amortized to the disposal date with the I-02 calculators and
+  its convention (full month: the disposal month counts; half month: only after the 15th) before
+  anything is removed; the catch-up is part of the disposal's journal. A disposal dated before
+  months a posted run already charged is refused ("roll back the run first").
+- **One journal, both books.** Accounting book: Dr accumulated amortization, Dr proceeds clearing,
+  Cr cost, Dr loss / Cr gain on disposal. Cost and proceeds clearing are the same fact in both
+  books (`both`); accumulated amortization and the gain or loss are accounting-book lines; the tax
+  book balances with accumulated CCA (cost − disposition) and, when proceeds exceed the capital
+  cost, the capital gain.
+- **Tax side.** Disposition = lesser of proceeds and capital cost, added to the class's pool for
+  the tax year of the disposal date (I-03); capital gain flagged when proceeds > capital cost;
+  recapture and terminal loss are evaluated at the year end on the CCA schedule, not here.
+- **Partial disposals** by % of the remaining cost: cost, accumulated amortization and residual
+  shrink by that share; the asset stays registered and keeps amortizing the rest.
+- **Proceeds** in CAD; a foreign amount is translated at the rate of the disposal date (R-01). The
+  proceeds clearing account nets to 0 when the sale's invoice or receive-money line is coded to it
+  (link shown in the drawer).
+- **Preview = posted.** The preview is the posting service without writing; Post writes the
+  journal, the disposal, the asset status and the class pool in one transaction.
+- **Refusals name the reason**: the GL lock ("GL locked to 30 Jun 2026: …"), a posted CCA claim
+  of the tax year ("reopen it first"); nothing is written.
+- **Undo** (Disposed tab, asset page) while the disposal date is after the GL lock, the CCA claim
+  of the year is open and no later run charged the asset: the journal is reversed (never edited),
+  the asset and the pool are restored, a reason is required and audited.
+
+### I-05.1 Disposal drawer with dual-book preview
+
+![Disposal drawer](wireframes/i05-137-disposal-drawer.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Drawer | Opens over the asset page from "Dispose…" (registered assets, `assets.dispose`); Esc / ✕ closes and focus returns to the button |
+| 2 | Date and type | Disposal date (not before in service, not before the asset's last disposal, not in the future); type Sale / Scrap / Trade-in / Lost |
+| 3 | Proceeds | Amount (0.00 allowed for scrap / lost); a foreign currency shows the rate of the date; part disposed 100 % or a partial %; proceeds received by an invoice, a receive-money transaction or not yet (clearing) |
+| 4 | Summary sentence | Book gain / loss and the tax effect in words, announced to screen readers when it changes |
+| 5 | Accounting book | Catch-up amortization, cost removed, accumulated removed, NBV, proceeds, gain / (loss), the journal's lines; refreshed as fields change |
+| 6 | Tax book | Class and tax year, capital cost of the part disposed, proceeds, disposition (lesser), capital gain, class UCC before / after; recapture and terminal loss left to the year end |
+| 7 | Refusal state | The lock or posted CCA claim is named; Post stays disabled |
+| 8 | Post | One transaction; the amounts posted are the preview's |
+| 9 | Disposed tab | Disposal date, type and link, gain / (loss); "Undo disposal" while possible, else the reason it isn't (lock) |
