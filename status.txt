@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1412   Remaining: 1375   Progress: 50.66%
+TOTAL ATOMIC TASKS: 2787   Completed: 1413   Remaining: 1374   Progress: 50.70%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1805,7 +1805,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-03-T07 — Half-year rule adjustment (½ of net additions) where class flag on
 ✅ I-03-T08 — AII factor and immediate-expensing calculation as effective-dated data
 ✅ I-03-T09 — Max CCA computation incl. short-year pro-ration and SL classes (Class 13)
-❌ I-03-T10 — Recapture and terminal loss computation
+✅ I-03-T10 — Recapture and terminal loss computation
 ❌ I-03-T11 — Claim validation 0 ≤ claim ≤ max; "maximum even if loss" sets all claims = max
 ❌ I-03-T16 — UCC carry-forward when claim < max (closing UCC higher by unclaimed amount)
 

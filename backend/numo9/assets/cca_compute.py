@@ -64,6 +64,17 @@ the tax year end (``class_for_year``):
 - never more than the UCC before CCA, and 0 when that is 0 or negative (recapture, I-03-T10).
 
 ``compute_pools`` writes it to ``max_cca``; a claim above a lower new maximum comes down to it.
+
+**Recapture and terminal loss** (I-03-T10, ITA s. 13(1) and 20(16)) — at the year end:
+
+- a class whose UCC before CCA is **negative** has a *recapture* of that amount (income, added by
+  G-08 on Schedule 1): no CCA (maximum and claim 0.00), closing UCC 0.00;
+- a class with UCC left and **no property** at the year end — the register held property of the
+  class and every one of them was disposed of by then (``class_emptied``) — has a *terminal
+  loss* of the UCC (a deduction): no CCA, closing UCC 0.00. A class known only from an entered
+  opening (no asset of it in the register) is never taken as empty.
+
+Otherwise a computed pool closes at UCC before CCA − claim (the carry-forward rule, I-03-T16).
 """
 
 from __future__ import annotations
@@ -356,6 +367,34 @@ def max_cca(
     return min(year.prorate(regular) + expensed, ucc)
 
 
+# ---- recapture and terminal loss (I-03-T10) ------------------------------------------------------
+
+
+def class_emptied(organisation: Any, class_no: str, start: dt.date, end: dt.date) -> bool:
+    """Whether the register held property of the class and none of it is left at ``end``."""
+    with org_context(organisation):
+        had = FixedAsset.objects.filter(
+            deleted_at__isnull=True,
+            status__in=(AssetStatus.REGISTERED, AssetStatus.DISPOSED),
+            cca_class__class_no=class_no,
+            in_service_date__lte=end,
+        ).exists()
+    return had and not held_assets(organisation, class_no, start, end)
+
+
+def year_end_result(organisation: Any, tax_year: int, pool: CCAPool) -> tuple[Decimal, Decimal]:
+    """(recapture, terminal loss) of the pool at the year end (module docstring)."""
+    from .cca_claims import year_dates
+
+    ucc = pool.ucc_before_cca
+    if ucc < 0:
+        return -ucc, ZERO
+    start, end = year_dates(organisation, tax_year)
+    if ucc > 0 and class_emptied(organisation, pool.class_no, start, end):
+        return ZERO, ucc
+    return ZERO, ZERO
+
+
 def year_is_posted(organisation: Any, tax_year: int) -> bool:
     from .cca_claims import claim_set_of
 
@@ -364,12 +403,10 @@ def year_is_posted(organisation: Any, tax_year: int) -> bool:
 
 
 def apply_flows(pool: CCAPool, flows: ClassFlows) -> None:
-    """Write the class's flows to the pool, keeping the stored closing UCC in step."""
-    before = Decimal(pool.additions) - Decimal(pool.dispositions)
+    """Write the class's flows and adjustment to the pool."""
     pool.additions = cents(flows.additions)
     pool.dispositions = cents(flows.dispositions)
     pool.adjustments = flows.adjustment
-    pool.closing_ucc = Decimal(pool.closing_ucc) + (pool.additions - pool.dispositions - before)
 
 
 def compute_pools(organisation: Any, tax_year: int) -> list[CCAPool]:
@@ -401,10 +438,14 @@ def compute_pools(organisation: Any, tax_year: int) -> list[CCAPool]:
             if pool.entered:
                 continue
             apply_flows(pool, found)
-            pool.max_cca = max_cca(organisation, tax_year, pool, found)
-            if Decimal(pool.claim) > pool.max_cca:  # a lower maximum brings the claim down
-                pool.closing_ucc = Decimal(pool.closing_ucc) + Decimal(pool.claim) - pool.max_cca
-                pool.claim = pool.max_cca
+            pool.recapture, pool.terminal_loss = year_end_result(organisation, tax_year, pool)
+            if pool.recapture or pool.terminal_loss:  # the class closes at the year end: no CCA
+                pool.max_cca = pool.claim = pool.closing_ucc = ZERO
+            else:
+                pool.max_cca = max_cca(organisation, tax_year, pool, found)
+                if Decimal(pool.claim) > pool.max_cca:  # a lower maximum brings the claim down
+                    pool.claim = pool.max_cca
+                pool.closing_ucc = pool.ucc_before_cca - Decimal(pool.claim)
             pool.save()
     return year_pools(organisation, tax_year)
 
@@ -439,9 +480,11 @@ __all__ = [
     "aggregate",
     "aii_factor",
     "capital_cost",
+    "class_emptied",
     "compute_pools",
     "half_year_adjustment",
     "has_register_flows",
     "immediate_expensing_limit",
     "max_cca",
+    "year_end_result",
 ]
