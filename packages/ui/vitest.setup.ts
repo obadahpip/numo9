@@ -23,17 +23,24 @@ for (const property of ["clientHeight", "offsetHeight"] as const) {
   Object.defineProperty(HTMLElement.prototype, property, {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.hasAttribute("data-grid-scroller")) return parseInt(this.style.height, 10) || 0;
+      if (this.hasAttribute("data-grid-scroller") || this.hasAttribute("data-sheet-scroller")) {
+        return parseInt(this.style.height, 10) || 0;
+      }
       return original?.get?.call(this) ?? 0;
     },
   });
 }
-Object.defineProperty(HTMLElement.prototype, "clientWidth", {
-  configurable: true,
-  get(this: HTMLElement) {
-    return this.hasAttribute("data-grid-scroller") ? 1024 : 0;
-  },
-});
+// …and the SheetGrid (L-01-T06) a width for its column virtualiser.
+for (const property of ["clientWidth", "offsetWidth"] as const) {
+  Object.defineProperty(HTMLElement.prototype, property, {
+    configurable: true,
+    get(this: HTMLElement) {
+      return this.hasAttribute("data-grid-scroller") || this.hasAttribute("data-sheet-scroller")
+        ? 1024
+        : 0;
+    },
+  });
+}
 
 afterEach(() => {
   cleanup();

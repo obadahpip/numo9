@@ -27,6 +27,8 @@ export const ACCOUNTING_FEATURES = [
   "accounting.fixed_assets.write",
   "accounting.budgets.read",
   "accounting.budgets.write",
+  "accounting.sheets.read",
+  "accounting.sheets.write",
   "accounting.documents.write",
   "accounting.sales_invoices.read",
   "accounting.sales_invoices.write",

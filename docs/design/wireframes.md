@@ -61,6 +61,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | E-05 | Receipt & bill capture — split-view review, confidence states, batch mode, empty state | E-05-T01 | Document viewer (zoom, pages, rotate, field-region highlight) beside a prefilled draft; confidence dot + word per field (High ≥ 0.90, Medium, Low focused first); create as bill / expense claim / asset (drafts only); duplicate block with link; Read failed — enter manually; batch list with J / K, Enter, bulk confirm of all-High items; empty state with the forwarding address and Copy — **sign-off pending: review with project lead** |
 | H-09 | Best-selling SKU rankings — best-sellers screen, table view and drill-down, mobile, item Analytics tab, dashboard widget, chart spec | H-09-T01 | Segmented metric, period / compare / filters, horizontal bars with rank movement and ABC chips, table toggle, freshness stamp + Refresh, empty state, drill to lines = figure, Top 5 by margin widget with 0 state — **sign-off pending: review with project lead** |
 | I-05 | Disposals — disposal drawer with dual-book preview, Disposed tab with undo | I-05-T01 | Date / type (sale, scrap, trade-in, lost) / proceeds with foreign currency at the date / part disposed / linked invoice or receive money; one-sentence summary "Accounting: loss 450.00 · Tax: reduces Class 8 UCC by 2,000.00"; Accounting book column (catch-up amortization first, cost and accumulated removed, NBV, gain or loss, journal lines) beside the Tax book column (disposition = lesser of proceeds and capital cost, capital gain flag, class UCC before / after, TAX BOOK badge); lock refusal naming the lock; Disposed tab with Undo while the period is open — **sign-off pending: review with project lead** |
+| L-01 | Sheets — workspace (toolbar, formula bar, grid with frozen panes, tabs, status bar), formula bar autocomplete and argument hints, error / conflict / comment states, tab and freeze menus, save states, sheets list, keyboard shortcuts | L-01-T02 | Excel-familiar keyboard; virtualised grid; save state in words; #CIRC with the cell path; cell-level conflict with Keep mine / Use theirs; locale formats; list search and filters — [L-01 section](#l-01-sheets-grid-editor-l-01-t02) |
 
 ## 1. Application shell
 
@@ -2663,3 +2664,94 @@ Rules fixed here (binding for I-05-T02 … T12):
 | 7 | Refusal state | The lock or posted CCA claim is named; Post stays disabled |
 | 8 | Post | One transaction; the amounts posted are the preview's |
 | 9 | Disposed tab | Disposal date, type and link, gain / (loss); "Undo disposal" while possible, else the reason it isn't (lock) |
+
+## L-01 · Sheets grid editor (L-01-T02)
+
+Phase 2, deliverable L-01 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, L-01
+card; Component L — Sheets / working papers). Low-fidelity frames for the sheet workspace, the
+formula bar with its cell states, and the tabs / freeze menus, save states, sheets list and keyboard
+shortcuts. Same conventions as above (yellow numbered markers, legend under each frame, Canadian
+sample data: Maple & Pine Supply Co., a Dec 2026 lead schedule). Sheets live under Accounting
+(`/accounting/sheets`, `/accounting/sheets/<id>`); the grid is the `@numo9/ui` `SheetGrid` and the
+formula engine follows the [Sheets formula language](../architecture/sheets-formula-language.md)
+([ADR-0013](../adr/0013-sheets-grid-and-formula-engine.md)). The design is original: Xero's Classic
+Workpapers is a separate product and was not copied; the keyboard follows Excel because accountants
+already know it.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the L-01 pull request.
+
+Rules fixed here (binding for L-01-T03 … T16):
+
+- **Keyboard (Excel's).** Arrows move; Shift+arrows extend the selection; Ctrl/⌘+arrows jump to the
+  edge of the data; Enter / Shift+Enter and Tab / Shift+Tab commit and move; typing replaces the
+  cell, F2 edits it, Esc cancels; Delete clears; Ctrl/⌘+C, X, V copy, cut and paste (TSV and HTML
+  tables from Excel and Google Sheets); Ctrl/⌘+Z / Y undo and redo (100 steps, values and formulas);
+  Shift+F2 comments; Ctrl+PageUp / PageDown switches tabs; Ctrl+/ (or the toolbar button) opens the
+  shortcuts sheet.
+- **Formula bar.** Shows the active cell's address (or range) and its full content; `=` starts a
+  formula. Typing a function name lists matching functions ("=SU" → SUM, SUMIF) with a one-line
+  description; inside a call the signature shows with the current argument marked.
+- **Errors explain themselves** on hover / focus: `#CIRC` names the cell path (D7 → D6 → D7),
+  `#REF!` a deleted or missing tab, `#NAME?` an unknown function, `#ERROR!` an unreadable formula.
+- **Autosave.** Changes are saved about a second after the last edit, cell by cell. The title row
+  says Saving… / Saved · 2 s ago / Offline — changes kept / 1 conflict, in words. Two people
+  editing different cells: both are saved. The same cell: the second save of that cell is not
+  applied; that person sees the cell outlined (dashed) with Keep mine / Use theirs; every other
+  change is saved.
+- **Formats** per locale: 1234.5 → 1,234.50 (en-CA), 1 234,50 (fr-CA); currency, percent and dates
+  the same way. The status bar shows Sum · Average · Count of the selected numbers.
+- **Tabs, freeze panes and comments** are saved with the sheet and come back after a reload.
+  Renaming a tab rewrites the formulas that name it; deleting one first lists the formulas that will
+  show `#REF!`; the last tab can't be deleted.
+- **Sheets list** under Accounting: search by name; filter by period, tag and template origin
+  (Blank or a template, L-03).
+- **Accessibility.** The grid is an ARIA grid (row and column counts and indexes, selected cells);
+  moving announces the cell ("B3, 1,234.50, formula =SUM(B1:B2)"); nothing is colour only.
+
+### L-01.1 Sheet workspace
+
+![Sheet workspace](wireframes/l01-138-sheet-workspace.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Title row | Name, period and tag chips, save state in words |
+| 2 | Toolbar | Undo / redo, number format, decimals, freeze, comment, insert / delete row |
+| 3 | Formula bar | Name box with the active cell or range; the active cell's content in full |
+| 4 | Grid | Virtualised rows and columns (200 × 50 at ≥ 55 fps), headers of the selection tinted |
+| 5 | Frozen panes | Row 1 and column A stay while scrolling; a thicker rule marks them |
+| 6 | Comment | Corner marker; hover or Shift+F2 opens it |
+| 7 | Conflict | Dashed outline on a cell someone else saved first (frame 139, D) |
+| 8 | Selection | Active cell (thick border) inside the selected range (blue outline) |
+| 9 | Tabs | Switch, rename (double-click), add, menu (frame 140) |
+| 10 | Status bar | Sum · Average · Count of the selected numbers |
+
+### L-01.2 Formula bar and cell states
+
+![Formula bar and cell states](wireframes/l01-139-formula-bar-and-cell-states.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Formula bar | Editing in the bar or in the cell, same content |
+| 2 | Autocomplete | Functions starting with the typed letters; ↑ ↓, Tab / Enter inserts, Esc closes |
+| 3 | Argument hint | Signature, current argument marked, its explanation |
+| 4 | References | Outlined in colour in the grid and listed in words |
+| 5 | Errors | Reason on hover / focus; `#CIRC` with the cell path |
+| 6 | Conflict | Theirs vs yours; Keep mine saves yours over theirs, Use theirs drops yours |
+| 7 | Comment | Author and time; edit, delete; saved with the sheet |
+
+### L-01.3 Tabs, freeze panes, save states, sheets list and shortcuts
+
+![Tabs, status and sheets list](wireframes/l01-140-tabs-status-and-sheets-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | New sheet | Name, period, tags; opens the workspace |
+| 2 | Search and filters | Name search; period, tag, template origin |
+| 3 | Rows | Open the workspace; tabs count; last update and who |
+| 4 | Shortcuts | The keyboard sheet, Ctrl+/ or the toolbar button (also in the user guide) |
+| 5 | Tab menu | Rename, move left / right, delete with the list of formulas that will show `#REF!` |
+| 6 | Freeze | None, 1 row, up to the current row, 1 column, up to the current column |
+| 7 | Save states | Saving…, Saved · n s ago, Offline, conflicts, read-only (L-03 period lock) |
+| 8 | Locale | en-CA / fr-CA number, currency, percent and date formats |

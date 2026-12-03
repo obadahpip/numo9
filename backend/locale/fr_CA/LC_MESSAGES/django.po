@@ -5064,6 +5064,12 @@ msgstr "Voir les meilleurs vendeurs par quantité, produits et marge, les classe
 msgid "Change the inventory analytics settings (ABC class thresholds)"
 msgstr "Modifier les paramètres d’analyse des stocks (seuils des classes ABC)"
 
+msgid "Open working papers (sheets): the list, tabs, cells and formula values"
+msgstr "Ouvrir les feuilles de travail : la liste, les onglets, les cellules et les valeurs des formules"
+
+msgid "Create and edit working papers (sheets): cells, formulas, tabs, freeze panes, comments"
+msgstr "Créer et modifier des feuilles de travail : cellules, formules, onglets, volets figés, commentaires"
+
 msgid "See loans, their schedules' terms, accounts, balances and events"
 msgstr "Voir les prêts, les conditions de leurs calendriers, leurs comptes, soldes et événements"
 
@@ -18677,6 +18683,153 @@ msgstr ""
 
 msgid "Reveal hidden values such as SIN and bank account numbers (password confirmed, logged)"
 msgstr "Afficher les valeurs masquées comme le NAS et les numéros de compte bancaire (mot de passe confirmé, journalisé)"
+
+msgid "There's no such sheet."
+msgstr "Cette feuille n’existe pas."
+
+msgid "There's no such tab."
+msgstr "Cet onglet n’existe pas."
+
+msgid "Use a month like 2026-12."
+msgstr "Utilisez un mois comme 2026-12."
+
+msgid "This sheet is read-only."
+msgstr "Cette feuille est en lecture seule."
+
+msgid "Give the version you have, e.g. 12."
+msgstr "Indiquez la version que vous avez, p. ex. 12."
+
+msgid "Sheets"
+msgstr "Feuilles"
+
+#, python-format
+msgid "%(cell)s: a number must be finite."
+msgstr "%(cell)s : un nombre doit être fini."
+
+#, python-format
+msgid "%(cell)s: text is limited to %(max)s characters."
+msgstr "%(cell)s : le texte est limité à %(max)s caractères."
+
+#, python-format
+msgid "%(cell)s: unknown value."
+msgstr "%(cell)s : valeur inconnue."
+
+#, python-format
+msgid "%(cell)s isn't a cell address inside A1:GR10000."
+msgstr "%(cell)s n’est pas une adresse de cellule comprise dans A1:GR10000."
+
+#, python-format
+msgid "%(cell)s: a formula starts with =."
+msgstr "%(cell)s : une formule commence par =."
+
+#, python-format
+msgid "%(cell)s: a formula is limited to %(max)s characters."
+msgstr "%(cell)s : une formule est limitée à %(max)s caractères."
+
+#, python-format
+msgid "%(cell)s: unknown number format."
+msgstr "%(cell)s : format de nombre inconnu."
+
+#, python-format
+msgid "%(cell)s: a comment has 1 to %(max)s characters."
+msgstr "%(cell)s : un commentaire compte de 1 à %(max)s caractères."
+
+msgid "The cells must be an object keyed by cell address."
+msgstr "Les cellules doivent être un objet indexé par adresse de cellule."
+
+#, python-format
+msgid "A sheet holds at most %(max)s filled cells."
+msgstr "Une feuille contient au plus %(max)s cellules remplies."
+
+msgid "Tags are a list of words."
+msgstr "Les étiquettes sont une liste de mots."
+
+#, python-format
+msgid "A tag has at most %(max)s characters."
+msgstr "Une étiquette compte au plus %(max)s caractères."
+
+#, python-format
+msgid "At most %(max)s tags."
+msgstr "Au plus %(max)s étiquettes."
+
+msgid "workbook"
+msgstr "classeur"
+
+msgid "workbooks"
+msgstr "classeurs"
+
+msgid "Give the sheet a name."
+msgstr "Donnez un nom à la feuille."
+
+msgid "The period can't end before it starts."
+msgstr "La période ne peut pas se terminer avant de commencer."
+
+#, python-format
+msgid "The name %(name)s is already used by another sheet."
+msgstr "Le nom %(name)s est déjà utilisé par une autre feuille."
+
+msgid "frozen rows"
+msgstr "lignes figées"
+
+msgid "frozen columns"
+msgstr "colonnes figées"
+
+msgid "column widths"
+msgstr "largeurs de colonnes"
+
+msgid "worksheet"
+msgstr "onglet"
+
+msgid "worksheets"
+msgstr "onglets"
+
+msgid "A tab name has 1 to 31 characters, none of : \\ / ? * [ ] and doesn't start or end with an apostrophe."
+msgstr "Un nom d’onglet compte de 1 à 31 caractères, sans : \\ / ? * [ ], et ne commence ni ne finit par une apostrophe."
+
+#, python-format
+msgid "This workbook already has a tab named %(name)s."
+msgstr "Ce classeur a déjà un onglet nommé %(name)s."
+
+msgid "Freeze panes must stay inside the sheet."
+msgstr "Les volets figés doivent rester dans la feuille."
+
+msgid "Column widths are 24 to 1,000 pixels."
+msgstr "Les largeurs de colonnes vont de 24 à 1 000 pixels."
+
+#, python-format
+msgid "A workbook has at most %(max)s tabs."
+msgstr "Un classeur compte au plus %(max)s onglets."
+
+msgid "cells"
+msgstr "cellules"
+
+msgid "cell data"
+msgstr "données des cellules"
+
+msgid "cell change"
+msgstr "modification de cellules"
+
+msgid "cell changes"
+msgstr "modifications de cellules"
+
+msgid "Some changes can't be saved; nothing was changed."
+msgstr "Certaines modifications ne peuvent pas être enregistrées : rien n’a été modifié."
+
+msgid "Too many changes in one save."
+msgstr "Trop de modifications dans un seul enregistrement."
+
+#, python-format
+msgid "The sheet's version %(version)s is unknown; reload the sheet."
+msgstr "La version %(version)s de la feuille est inconnue : rechargez la feuille."
+
+msgid "Open working papers (sheets) and see their values"
+msgstr "Ouvrir les feuilles de travail et voir leurs valeurs"
+
+msgid "Create, edit, rename and delete working papers (sheets) and their tabs"
+msgstr "Créer, modifier, renommer et supprimer des feuilles de travail et leurs onglets"
+
+msgid "A workbook keeps at least one tab."
+msgstr "Un classeur garde au moins un onglet."
 
 #, python-format
 msgid "%(name)s hasn't signed in for %(days)s days"

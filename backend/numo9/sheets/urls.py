@@ -1,0 +1,18 @@
+"""Sheets routes (L-01-T13), under /api/v1/."""
+
+from django.urls import path
+
+from . import api
+
+ORG = "o/<uuid:org>/"
+WORKBOOK = f"{ORG}sheets/<uuid:public_id>"
+TAB = f"{ORG}sheets/<uuid:workbook_public_id>/tabs/<uuid:public_id>"
+
+urlpatterns = [
+    path(f"{ORG}sheets", api.WorkbookListView.as_view(), name="sheets"),
+    path(WORKBOOK, api.WorkbookDetailView.as_view(), name="sheet"),
+    path(f"{WORKBOOK}/tabs", api.TabListView.as_view(), name="sheet-tabs"),
+    path(TAB, api.TabDetailView.as_view(), name="sheet-tab"),
+    path(f"{TAB}/patch", api.TabPatchView.as_view(), name="sheet-tab-patch"),
+    path(f"{TAB}/changes", api.TabChangesView.as_view(), name="sheet-tab-changes"),
+]
