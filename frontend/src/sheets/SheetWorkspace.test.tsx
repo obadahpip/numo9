@@ -207,3 +207,19 @@ describe("SheetWorkspace — accessibility (L-01-T15)", () => {
     await expectNoAxeViolations(container);
   });
 });
+
+/** L-01-T16 — the keyboard shortcuts sheet (Ctrl+/ or the toolbar button). */
+describe("SheetWorkspace — keyboard shortcuts (L-01-T16)", () => {
+  it("opens the shortcuts sheet with Ctrl+/ and from the toolbar", async () => {
+    const { grid, user, container } = await open();
+    grid.focus();
+    await user.keyboard("{Control>}/{/Control}");
+    const dialog = screen.getByRole("dialog", { name: "Keyboard shortcuts" });
+    expect(within(dialog).getByRole("rowheader", { name: "Ctrl+Z / Ctrl+Y" })).toBeInTheDocument();
+    expect(dialog).toHaveTextContent("Undo / redo (100 steps)");
+    await expectNoAxeViolations(container.ownerDocument.body);
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Keyboard shortcuts" }));
+    expect(screen.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeInTheDocument();
+  });
+});

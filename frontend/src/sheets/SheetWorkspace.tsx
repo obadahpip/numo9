@@ -70,6 +70,7 @@ import { parsed } from "./engine/workbook";
 import { ParseError, references } from "./engine/parser";
 import { displayValue, editText, formatNumberAs, parseInput } from "./format";
 import { sm } from "./messages";
+import { KEYS_MESSAGES, SHORTCUTS } from "./shortcuts";
 
 /** Rows and columns a sheet shows: its data plus room to grow, within the limits. */
 const MIN_ROWS = 200;
@@ -209,6 +210,7 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
   const [announcement, setAnnouncement] = useState("");
   const [commenting, setCommenting] = useState<{ cell: string; text: string } | null>(null);
   const [tabError, setTabError] = useState("");
+  const [showKeys, setShowKeys] = useState(false);
   const savers = useRef(new Map<string, Autosave>());
   const readOnly = Boolean(workbook?.read_only);
 
@@ -470,6 +472,11 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
   };
 
   const onKeyCommand = (event: KeyboardEvent<HTMLElement>) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "/") {
+      event.preventDefault();
+      setShowKeys(true);
+      return true;
+    }
     if (event.key === "F2" && event.shiftKey) {
       event.preventDefault();
       openComment();
@@ -777,6 +784,9 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         <Button variant="secondary" onClick={openComment} disabled={readOnly}>
           {fm(sm.comment)}
         </Button>
+        <Button variant="secondary" onClick={() => setShowKeys(true)}>
+          {fm(KEYS_MESSAGES.title)}
+        </Button>
       </div>
       {tabError ? (
         <p role="alert" className="text-sm text-fg-danger">
@@ -966,6 +976,37 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
             </p>
           ) : null;
         })()}
+      </Dialog>
+      <Dialog
+        open={showKeys}
+        onOpenChange={setShowKeys}
+        title={fm(KEYS_MESSAGES.title)}
+        closeLabel={fm(sm.close)}
+        size="lg"
+      >
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-border-strong text-xs text-fg-muted">
+              <th scope="col" className="py-1 text-start">
+                {fm(KEYS_MESSAGES.keysColumn)}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {fm(KEYS_MESSAGES.actionColumn)}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {SHORTCUTS.map(([keys, action]) => (
+              <tr key={keys.id} className="border-b border-border">
+                <th scope="row" className="py-1 pe-4 text-start font-semibold whitespace-nowrap">
+                  {fm(keys)}
+                </th>
+                <td className="py-1">{fm(action)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-2 text-xs text-fg-muted">{fm(KEYS_MESSAGES.mac)}</p>
       </Dialog>
       <p className="sr-only" aria-live="polite">
         {announcement}

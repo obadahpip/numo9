@@ -2688,7 +2688,8 @@ Rules fixed here (binding for L-01-T03 … T16):
   edge of the data; Enter / Shift+Enter and Tab / Shift+Tab commit and move; typing replaces the
   cell, F2 edits it, Esc cancels; Delete clears; Ctrl/⌘+C, X, V copy, cut and paste (TSV and HTML
   tables from Excel and Google Sheets); Ctrl/⌘+Z / Y undo and redo (100 steps, values and formulas);
-  Shift+F2 comments; Ctrl+PageUp / PageDown switches tabs; `?` opens the shortcuts sheet.
+  Shift+F2 comments; Ctrl+PageUp / PageDown switches tabs; Ctrl+/ (or the toolbar button) opens the
+  shortcuts sheet.
 - **Formula bar.** Shows the active cell's address (or range) and its full content; `=` starts a
   formula. Typing a function name lists matching functions ("=SU" → SUM, SUMIF) with a one-line
   description; inside a call the signature shows with the current argument marked.
@@ -2749,7 +2750,7 @@ Rules fixed here (binding for L-01-T03 … T16):
 | 1 | New sheet | Name, period, tags; opens the workspace |
 | 2 | Search and filters | Name search; period, tag, template origin |
 | 3 | Rows | Open the workspace; tabs count; last update and who |
-| 4 | Shortcuts | The keyboard sheet (also in the user guide) |
+| 4 | Shortcuts | The keyboard sheet, Ctrl+/ or the toolbar button (also in the user guide) |
 | 5 | Tab menu | Rename, move left / right, delete with the list of formulas that will show `#REF!` |
 | 6 | Freeze | None, 1 row, up to the current row, 1 column, up to the current column |
 | 7 | Save states | Saving…, Saved · n s ago, Offline, conflicts, read-only (L-03 period lock) |

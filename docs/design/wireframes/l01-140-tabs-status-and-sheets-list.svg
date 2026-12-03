@@ -68,7 +68,7 @@
 <text x="40" y="396" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Empty: “No sheets yet — working papers live here, next to the books.” + New sheet</text>
 <text x="40" y="418" font-size="12" fill="#344054" font-weight="400" text-anchor="start">No match: “No sheet named “lead” in Dec 2026.” + Clear filters</text>
 <rect x="944" y="180" width="472" height="252" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
-<text x="960" y="204" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Keyboard shortcuts (? opens this sheet)</text>
+<text x="960" y="204" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Keyboard shortcuts (Ctrl+/ opens this sheet)</text>
 <text x="960" y="230" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Arrows / Tab / Enter</text>
 <text x="1120" y="230" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Move · Shift reverses</text>
 <text x="960" y="252" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Shift+arrows</text>
