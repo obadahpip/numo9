@@ -74,7 +74,10 @@ the tax year end (``class_for_year``):
   loss* of the UCC (a deduction): no CCA, closing UCC 0.00. A class known only from an entered
   opening (no asset of it in the register) is never taken as empty.
 
-Otherwise a computed pool closes at UCC before CCA − claim (the carry-forward rule, I-03-T16).
+**UCC carry-forward** (I-03-T16) — a pool closes at UCC before CCA − claim
+(``cca_posting.closing_ucc``): a claim below the maximum leaves the unclaimed CCA in the UCC, so
+the next year opens that much higher (the roll-forward, I-03-T06, carries it). Saving claims
+(``save_claims``) moves the closing UCC with them, on computed and entered pools alike.
 """
 
 from __future__ import annotations
@@ -413,6 +416,7 @@ def compute_pools(organisation: Any, tax_year: int) -> list[CCAPool]:
     """Compute the year's pools from the register (module docstring); returns them in class
     order. Nothing changes in a posted year or on an entered pool."""
     from .cca_claims import roll_forward, year_pools
+    from .cca_posting import closing_ucc
 
     if year_is_posted(organisation, tax_year):
         return year_pools(organisation, tax_year)
@@ -440,12 +444,12 @@ def compute_pools(organisation: Any, tax_year: int) -> list[CCAPool]:
             apply_flows(pool, found)
             pool.recapture, pool.terminal_loss = year_end_result(organisation, tax_year, pool)
             if pool.recapture or pool.terminal_loss:  # the class closes at the year end: no CCA
-                pool.max_cca = pool.claim = pool.closing_ucc = ZERO
+                pool.max_cca = pool.claim = ZERO
             else:
                 pool.max_cca = max_cca(organisation, tax_year, pool, found)
                 if Decimal(pool.claim) > pool.max_cca:  # a lower maximum brings the claim down
                     pool.claim = pool.max_cca
-                pool.closing_ucc = pool.ucc_before_cca - Decimal(pool.claim)
+            pool.closing_ucc = closing_ucc(pool)
             pool.save()
     return year_pools(organisation, tax_year)
 

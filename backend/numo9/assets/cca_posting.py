@@ -372,6 +372,15 @@ def record_carry_forward(claims: CCAClaimSet, amount: Decimal) -> Decimal:
 # ---- saving claims with optimistic locking (I-03-T18) --------------------------------------------
 
 
+def closing_ucc(pool: Any) -> Decimal:
+    """The UCC carried to the next year (I-03-T16): UCC before CCA − claim — a claim below the
+    maximum leaves the unclaimed CCA in the pool — or 0.00 when the class closes at the year end
+    with a recapture or a terminal loss (I-03-T10)."""
+    if Decimal(pool.recapture) or Decimal(pool.terminal_loss):
+        return ZERO
+    return Decimal(pool.ucc_before_cca) - Decimal(pool.claim)
+
+
 class ClaimsInvalid(ValidationError):
     """Claims the rules refuse: ``error_dict`` maps each class number to its errors."""
 
@@ -422,7 +431,7 @@ def save_claims(
     "Claim maximum even if it creates or increases a loss" (I-03-T11): while the toggle is on —
     turned on by this save (``claim_max_even_if_loss=True``) or already on and not turned off —
     every class claims its maximum CCA, whatever was typed; turning it off keeps the claims
-    typed."""
+    typed. Each saved class's closing UCC follows its claim (``closing_ucc``, I-03-T16)."""
     from django.db import transaction
 
     from numo9.ledger.renumber import acting_as
@@ -475,6 +484,7 @@ def save_claims(
         if errors:
             raise ClaimsInvalid(errors)
         for pool in changed:
+            pool.closing_ucc = closing_ucc(pool)  # I-03-T16: the unclaimed UCC carries forward
             pool.save()
         if claim_max_even_if_loss is not None:
             current.claim_max_even_if_loss = claim_max_even_if_loss
