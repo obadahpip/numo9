@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1431   Remaining: 1356   Progress: 51.35%
+TOTAL ATOMIC TASKS: 2787   Completed: 1432   Remaining: 1355   Progress: 51.38%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1828,7 +1828,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ L-01-T16 — i18n + guide (keyboard shortcuts sheet)
 
 [H-10]
-❌ H-10-T01 — Wireframes: movement & cover table, class filters, action menu, mobile cards
+✅ H-10-T01 — Wireframes: movement & cover table, class filters, action menu, mobile cards
 ❌ H-10-T02 — StockDailySnapshot (org, date, item, location, qty, value) + nightly job; backfill command for history
 ❌ H-10-T03 — Velocity & σ service (window, stock-out exclusion option)
 ❌ H-10-T04 — Cover, sell-through, turnover, DIO service
