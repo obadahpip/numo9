@@ -397,4 +397,24 @@ export const sm = defineMessages({
     defaultMessage: "The sheet couldn't be created.",
     description: "Error",
   },
+  announceCell: {
+    id: "sheets.a11y.cell",
+    defaultMessage: "{cell}, {value}",
+    description: "Screen-reader announcement of the active cell: address and value",
+  },
+  announceFormula: {
+    id: "sheets.a11y.formula",
+    defaultMessage: "{cell}, {value}, formula {formula}",
+    description: "Screen-reader announcement of the active cell with its formula",
+  },
+  announceEmpty: {
+    id: "sheets.a11y.empty",
+    defaultMessage: "{cell}, empty",
+    description: "Screen-reader announcement of an empty active cell",
+  },
+  announceRange: {
+    id: "sheets.a11y.range",
+    defaultMessage: "{range} selected, {count, plural, one {# cell} other {# cells}}",
+    description: "Screen-reader announcement of a selected range",
+  },
 });

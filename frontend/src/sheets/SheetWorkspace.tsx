@@ -608,6 +608,45 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
     return displayValue(object?.v, object?.z, locale).text;
   };
 
+  // ---- screen-reader announcement of the active cell (L-01-T15) ---------------------------------
+  // The focused grid points at the active cell (aria-activedescendant), which reads its value and
+  // description; this polite announcement adds the address and the formula ("B3, 1,234.50,
+  // formula =SUM(B1:B2)"), or the range and its size while extending a selection.
+  const [cellAnnouncement, setCellAnnouncement] = useState("");
+  const anchorRow = selection.anchor.row;
+  const anchorCol = selection.anchor.col;
+  const headRow = selection.head.row;
+  const headCol = selection.head.col;
+  useEffect(() => {
+    if (status !== "ready") return;
+    const timer = setTimeout(() => {
+      const where = address(anchorRow + 1, anchorCol + 1);
+      if (anchorRow !== headRow || anchorCol !== headCol) {
+        const top = Math.min(anchorRow, headRow);
+        const left = Math.min(anchorCol, headCol);
+        const bottom = Math.max(anchorRow, headRow);
+        const right = Math.max(anchorCol, headCol);
+        setCellAnnouncement(
+          fm(sm.announceRange, {
+            range: `${cellAddress(top, left)}:${cellAddress(bottom, right)}`,
+            count: (bottom - top + 1) * (right - left + 1),
+          }),
+        );
+        return;
+      }
+      const cell = doc.cell(active, where);
+      if (cell === undefined) return setCellAnnouncement(fm(sm.announceEmpty, { cell: where }));
+      const object = asObject(cell);
+      const value = displayValue(valueOf(where), object?.z, locale).text;
+      const notes = [errorReason(fm, valueOf(where)), object?.c?.text ?? ""].filter(Boolean);
+      const base = object?.f
+        ? fm(sm.announceFormula, { cell: where, value, formula: object.f })
+        : fm(sm.announceCell, { cell: where, value });
+      setCellAnnouncement([base, ...notes].join(". "));
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [status, active, anchorRow, anchorCol, headRow, headCol, doc, valueOf, locale, fm]);
+
   // ---- status bar -------------------------------------------------------------------------------
   const stats = useMemo(() => {
     let sum = 0;
@@ -930,6 +969,9 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       </Dialog>
       <p className="sr-only" aria-live="polite">
         {announcement}
+      </p>
+      <p className="sr-only" aria-live="polite" data-cell-announcement="">
+        {cellAnnouncement}
       </p>
     </section>
   );

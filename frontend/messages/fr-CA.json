@@ -8065,6 +8065,12 @@
     }
   },
   "sheets": {
+    "a11y": {
+      "cell": "{cell}, {value}",
+      "empty": "{cell}, empty",
+      "formula": "{cell}, {value}, formula {formula}",
+      "range": "{range} selected, {count, plural, one {# cell} other {# cells}}"
+    },
     "arg": {
       "approximate": "approximate",
       "approximateAbout": "TRUE (default): the closest smaller key in sorted keys; FALSE: exact",

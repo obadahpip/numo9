@@ -172,3 +172,38 @@ describe("SheetWorkspace — tabs, freeze panes, comments (L-01-T12)", () => {
     expect(cellOf(again.grid, "D2")).toHaveAccessibleDescription("Ties to the bank rec");
   });
 });
+
+/** L-01-T15 — grid ARIA roles and the screen-reader announcement of the active cell. */
+describe("SheetWorkspace — accessibility (L-01-T15)", () => {
+  const announced = (container: HTMLElement) =>
+    container.querySelector("[data-cell-announcement]")?.textContent;
+
+  it("announces the cell's address, value and formula, errors with their reason, and ranges", async () => {
+    const server = new FakeSheetsServer({
+      ...new FakeSheetsServer().tabs.get(LEAD_TAB)!.cells,
+      E1: { f: "=E2" },
+      E2: { f: "=E1" },
+    });
+    const { grid, user, container } = await open(server);
+    expect(grid).toHaveAttribute("aria-rowcount");
+    expect(within(grid).getAllByRole("row")[0]).toHaveAttribute("aria-rowindex", "1");
+    expect(within(grid).getByRole("columnheader", { name: "D" })).toHaveAttribute(
+      "aria-colindex",
+      "5",
+    );
+    await waitFor(() => expect(announced(container)).toBe("A1, Account"));
+    fireEvent.mouseDown(cellOf(grid, "D4"), { button: 0 });
+    await waitFor(() => expect(announced(container)).toBe("D4, 59,950.00, formula =SUM(D2:D3)"));
+    expect(grid.getAttribute("aria-activedescendant")).toBe(cellOf(grid, "D4").id);
+    grid.focus();
+    await user.keyboard("{ArrowRight}{ArrowUp}{ArrowUp}{ArrowUp}");
+    await waitFor(() =>
+      expect(announced(container)).toBe("E1, #CIRC, formula =E2. Circular reference: E1 → E2 → E1"),
+    );
+    await user.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}");
+    await waitFor(() => expect(announced(container)).toBe("E5, empty"));
+    await user.keyboard("{Shift>}{ArrowLeft}{ArrowUp}{/Shift}");
+    await waitFor(() => expect(announced(container)).toBe("D4:E5 selected, 4 cells"));
+    await expectNoAxeViolations(container);
+  });
+});
