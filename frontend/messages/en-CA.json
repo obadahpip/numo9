@@ -5182,7 +5182,7 @@
       "emptyClassTitle": "No {label} stock at these thresholds.",
       "emptyClassBody": "Change the thresholds in Inventory settings, or show every class.",
       "showAll": "Show all classes",
-      "glossary": "Full definitions: the metric glossary of the Numo9 documentation (Analytics › Inventory analytics metrics).",
+      "glossary": "Full definitions: the metric glossary of the Numo9 documentation (Analytics › Metric definitions › Stock-movement analysis).",
       "exTitle": {
         "velocity": "Velocity",
         "sigma": "Standard deviation (σ)",

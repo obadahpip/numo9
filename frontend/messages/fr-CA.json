@@ -5182,7 +5182,7 @@
       "emptyClassTitle": "Aucun stock {label} selon ces seuils.",
       "emptyClassBody": "Modifiez les seuils dans les paramètres des stocks, ou affichez toutes les classes.",
       "showAll": "Afficher toutes les classes",
-      "glossary": "Définitions complètes : le glossaire des indicateurs de la documentation Numo9 (Analyses › Indicateurs d’analyse des stocks).",
+      "glossary": "Définitions complètes : le glossaire des indicateurs de la documentation Numo9 (en anglais : Analytics › Metric definitions › Stock-movement analysis).",
       "exTitle": {
         "velocity": "Ventes moyennes par jour",
         "sigma": "Écart type (σ)",

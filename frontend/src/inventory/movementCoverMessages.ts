@@ -458,7 +458,7 @@ export const mc = defineMessages({
   glossary: {
     id: "inventory.movementCover.glossary",
     defaultMessage:
-      "Full definitions: the metric glossary of the Numo9 documentation (Analytics › Inventory analytics metrics).",
+      "Full definitions: the metric glossary of the Numo9 documentation (Analytics › Metric definitions › Stock-movement analysis).",
     description: "Where the full definitions are",
   },
   exVelocityTitle: {
