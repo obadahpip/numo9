@@ -5,6 +5,7 @@ import * as Heatmap from "../charts/ActivityHeatmap.stories";
 import * as DataGrid from "../data-grid/DataGrid.stories";
 import * as LineGrid from "../line-grid/LineGrid.stories";
 import * as ReportTable from "../report-table/ReportTable.stories";
+import * as SheetGrid from "../sheet-grid/SheetGrid.stories";
 import { Do, DoDont, Dont } from "./DoDont";
 
 <Meta title="Guidelines/Data grids" />
@@ -57,6 +58,29 @@ footer.
   <Dont>
     <p>A separate grid for bills and another for invoices (Xero's two generations).</p>
     <p>Floating-point totals — amounts are decimal strings, summed exactly.</p>
+  </Dont>
+</DoDont>
+
+## SheetGrid — working papers
+
+The spreadsheet grid of Sheets (L-01, ADR-0013): rows and columns virtualised (200 × 50 scrolls
+at ≥ 55 fps), sticky column letters and row numbers, frozen panes, a selection range with an active
+cell, in-cell editing and Excel's keyboard map. It only displays and edits text: the formula engine
+and the number formats live in the Sheets screen.
+
+<Canvas of={SheetGrid.FrozenPanes} />
+
+<DoDont>
+  <Do>
+    <p>
+      Use `SheetGrid` where people work cell by cell like in Excel (working papers); give it the
+      tab's name as its label.
+    </p>
+    <p>Keep Excel's keys — accountants already know them.</p>
+  </Do>
+  <Dont>
+    <p>`SheetGrid` for lists or document lines — use `DataGrid` and `LineGrid`.</p>
+    <p>Colour as the only sign of an error or a conflict: give the cell a description too.</p>
   </Dont>
 </DoDont>
 

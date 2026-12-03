@@ -16,19 +16,26 @@ if (typeof HTMLElement !== "undefined") {
     Object.defineProperty(HTMLElement.prototype, property, {
       configurable: true,
       get(this: HTMLElement) {
-        if (this.hasAttribute("data-grid-scroller")) return parseInt(this.style.height, 10) || 0;
+        if (this.hasAttribute("data-grid-scroller") || this.hasAttribute("data-sheet-scroller")) {
+          return parseInt(this.style.height, 10) || 0;
+        }
         return original?.get?.call(this) ?? 0;
       },
     });
   }
-  const clientWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "clientWidth");
-  Object.defineProperty(HTMLElement.prototype, "clientWidth", {
-    configurable: true,
-    get(this: HTMLElement) {
-      if (this.hasAttribute("data-grid-scroller")) return 1024;
-      return clientWidth?.get?.call(this) ?? 0;
-    },
-  });
+  // …and the SheetGrid (L-01-T06) a width for its column virtualiser.
+  for (const property of ["clientWidth", "offsetWidth"] as const) {
+    const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, property);
+    Object.defineProperty(HTMLElement.prototype, property, {
+      configurable: true,
+      get(this: HTMLElement) {
+        if (this.hasAttribute("data-grid-scroller") || this.hasAttribute("data-sheet-scroller")) {
+          return 1024;
+        }
+        return original?.get?.call(this) ?? 0;
+      },
+    });
+  }
 }
 
 afterEach(() => {
