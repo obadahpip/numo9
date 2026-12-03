@@ -82,6 +82,7 @@ INSTALLED_APPS = [
     "numo9.finance",  # FN-01 loan register (Finance module)
     "numo9.timesheets",  # J-02 timesheets
     "numo9.budgets",  # K-04 budgets
+    "numo9.sheets",  # L-01 sheets (working papers)
     "numo9.assets",  # I-01 fixed-asset register (Fixed assets & CCA)
     "numo9.capture",  # E-05 receipt and bill capture (OCR)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).

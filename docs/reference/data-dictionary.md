@@ -519,6 +519,43 @@ Unique (budget, account, project, period) with an empty project counting as one 
 (`budgets_line_unique_cell`, `NULLS NOT DISTINCT`); index `budgets_line_acct_idx` on
 `(organisation, account, period)`.
 
+## Sheets — working papers (`sheets`) {#sheets}
+
+L-01 ([ADR-0013](../adr/0013-sheets-grid-and-formula-engine.md), [formula
+language](../architecture/sheets-formula-language.md)). The tables are organisation-owned with
+row-level security; workbooks and tabs are soft-deleted. Workbook changes are audited (scope
+`sheets`).
+
+### `sheets_workbook` — Workbook {#sheets-workbook}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `name` | varchar(200) | no | Unique in the organisation with case ignored among live rows (`sheets_workbook_name_unique`) |
+| `period_start`, `period_end` | date | yes | The period the working paper documents; end not before start (`sheets_workbook_period_order`); index `sheets_wb_period_idx` on `(organisation, period_end)` |
+| `tags` | varchar(40)[] | no | Up to 10 labels, de-duplicated with case ignored |
+| `template_origin`, `template_ref` | varchar(200), uuid | no, yes | The template (name, version id) it was made from; empty = a blank sheet (filled by L-03) |
+| `version` | integer | no | Structure version: +1 when a tab is added, renamed, moved or deleted |
+| `updated_by_id` | bigint → user | yes | Who saved last |
+
+### `sheets_worksheet` — Worksheet (tab) {#sheets-worksheet}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `workbook_id` | bigint → `sheets_workbook` | no | |
+| `name` | varchar(31) | no | Excel's rules (no `: \ / ? * [ ]`, no leading / trailing `'`); unique in the workbook with case ignored among live tabs (`sheets_worksheet_name_unique`) |
+| `position` | smallint | no | Tab order |
+| `frozen_rows`, `frozen_cols` | smallint | no | Freeze panes, inside 10,000 × 200 (`sheets_worksheet_frozen_range`) |
+| `col_widths` | jsonb | no | `{"A": 180}` — pixels, 24 to 1,000 |
+
+### `sheets_celldata` — Cells of a worksheet {#sheets-celldata}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worksheet_id` | bigint → `sheets_worksheet` | no | One-to-one |
+| `cells` | jsonb | no | Sparse object keyed by address (`"B3"`): literal scalars or `{f, v, z, c}` (formula, value, format, comment) — [spec §1](../architecture/sheets-formula-language.md#1-cells-and-their-stored-form); at most 50,000 filled cells; a 200 × 50 sheet is stored in about 100 KB |
+| `version` | integer | no | +1 on every saved patch (optimistic concurrency) |
+| `updated_by_id` | bigint → user | yes | Who saved last |
+
 ## Receipt and bill capture (`capture`) {#capture}
 
 User guide: [Receipt and bill capture](../user-guide/receipt-and-bill-capture.md) (E-05,
