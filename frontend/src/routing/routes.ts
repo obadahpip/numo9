@@ -75,6 +75,11 @@ const labels = defineMessages({
     defaultMessage: "Budgets",
     description: "Module name (K-04): budgets and the budget grid",
   },
+  sheets: {
+    id: "routes.sheets",
+    defaultMessage: "Sheets",
+    description: "Module name (L-01): working papers — spreadsheets inside the organisation",
+  },
   projects: {
     id: "routes.projects",
     defaultMessage: "Projects",
@@ -448,6 +453,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "accounting.budgets.read",
     label: labels.budgets,
     aliases: ["budgets", "budget", "budget-manager", "budgets/list", "reports/budgetmanager"],
+  },
+  {
+    // L-01: working papers (Sheets) — spreadsheets with formulas inside the organisation.
+    path: "accounting/sheets",
+    feature: "accounting.sheets.read",
+    label: labels.sheets,
+    aliases: ["sheets", "sheet", "workpapers", "working-papers", "working-paper"],
   },
   {
     path: "banking",

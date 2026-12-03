@@ -109,6 +109,8 @@ export type ParsedInput =
   | { kind: "formula"; formula: string }
   | { kind: "value"; value: number | string | boolean; format?: CellFormat };
 
+const PLAIN_NUMBER = /^-?\d{1,15}(?:\.\d{1,10})?$/;
+
 const DATE_LIKE = [
   /^\d{4}-\d{1,2}-\d{1,2}$/,
   /^\d{1,2}[/.]\d{1,2}[/.]\d{4}$/,
@@ -121,12 +123,20 @@ export function parseInput(
   raw: string,
   locale: AppLocale,
   current?: CellFormat,
-  today = todayIn(),
+  today?: string,
 ): ParsedInput {
   if (raw === "") return { kind: "empty" };
   if (raw.startsWith("'")) return { kind: "value", value: raw.slice(1), format: current };
   if (raw.startsWith("=") && raw.length > 1) return { kind: "formula", formula: raw };
   if (current === "text") return { kind: "value", value: raw };
+  // Fast path (pastes of thousands of cells): a plain number reads the same in both locales.
+  if (PLAIN_NUMBER.test(raw)) {
+    return {
+      kind: "value",
+      value: Number(raw),
+      format: current && current !== "general" ? current : undefined,
+    };
+  }
   const text = raw.trim();
   const upper = text.toUpperCase();
   if (upper === "TRUE" || upper === "FALSE") return { kind: "value", value: upper === "TRUE" };
@@ -144,7 +154,7 @@ export function parseInput(
     };
   }
   if (DATE_LIKE.some((re) => re.test(text))) {
-    const iso = parseDate(text, { locale, today });
+    const iso = parseDate(text, { locale, today: today ?? todayIn() });
     if (iso) return { kind: "value", value: isoToSerial(iso), format: "date" };
   }
   return { kind: "value", value: raw, format: current };

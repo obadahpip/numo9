@@ -9,6 +9,13 @@ import type { StoredCell } from "./engine/cells";
 
 export const HISTORY_LIMIT = 100;
 
+/** Two stored cells are the same (scalars compared directly, objects by content). */
+export function sameCell(a: StoredCell | undefined, b: StoredCell | undefined): boolean {
+  if (a === b) return true;
+  if (typeof a !== "object" || typeof b !== "object") return false;
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
 export interface CellEdit {
   cell: string;
   before: StoredCell | undefined;
@@ -35,9 +42,7 @@ export class History {
 
   /** Record an edit (nothing when it changed nothing). */
   record(entry: HistoryEntry): void {
-    const changes = entry.changes.filter(
-      (c) => JSON.stringify(c.before) !== JSON.stringify(c.after),
-    );
+    const changes = entry.changes.filter((c) => !sameCell(c.before, c.after));
     if (!changes.length) return;
     this.done.push({ tab: entry.tab, changes });
     if (this.done.length > this.limit) this.done.splice(0, this.done.length - this.limit);

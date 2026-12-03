@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1425   Remaining: 1362   Progress: 51.13%
+TOTAL ATOMIC TASKS: 2787   Completed: 1426   Remaining: 1361   Progress: 51.17%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1820,7 +1820,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ L-01-T08 — Number/date/currency formats per locale
 ✅ L-01-T09 — Autosave (debounced patch API) with optimistic version and conflict merge
 ✅ L-01-T10 — Undo/redo stack (100 steps)
-❌ L-01-T11 — Clipboard paste from Excel/Google Sheets (TSV/HTML)
+✅ L-01-T11 — Clipboard paste from Excel/Google Sheets (TSV/HTML)
 ❌ L-01-T12 — Tabs, freeze panes, cell comments
 ❌ L-01-T13 — API /api/v1/sheets/ workbooks/sheets/patch; feature key sheets
 ❌ L-01-T14 — Sheets list screen (by period, tag, template origin)

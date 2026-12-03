@@ -6820,6 +6820,7 @@
     "settingsSubscription": "Paramètres : Abonnement",
     "settingsTaxCodes": "Settings: Tax codes",
     "settingsUsersRoles": "Paramètres : Utilisateurs et rôles",
+    "sheets": "Sheets",
     "stockAdjustments": "Stock adjustments",
     "stockMovements": "Stock movements",
     "stockOnHand": "Stock on hand",
@@ -8104,6 +8105,19 @@
       "value": "value",
       "valueAbout": "any value, cell or range"
     },
+    "conflict": {
+      "cell": "Conflict: {name} saved this cell first",
+      "keepMine": "Keep mine",
+      "mine": "Yours (not saved): {value}",
+      "someone": "Someone",
+      "theirs": "Theirs: {value}",
+      "title": "{name} changed {cell} first",
+      "useTheirs": "Use theirs"
+    },
+    "error": {
+      "circular": "Circular reference: {path}",
+      "reason": "{code, select, ref {Refers to a tab that doesn't exist or a cell outside the sheet} div0 {Divides by zero} name {Unknown function} na {No match found} num {The number is out of range} value {A value has the wrong type} error {The formula can't be read} other {Error}}"
+    },
     "fn": {
       "abs": "The number without its sign",
       "and": "TRUE when every test is true",
@@ -8122,12 +8136,60 @@
       "vlookup": "Finds a value in the first column of a table and returns a column of its row",
       "xlookup": "Finds a value in one range and returns the matching value of another"
     },
+    "format": {
+      "currency": "Currency",
+      "date": "Date",
+      "general": "General",
+      "number": "Number",
+      "percent": "Percent",
+      "text": "Text"
+    },
     "formulaBar": {
       "argumentHint": "{name} — {about}",
       "formula": "Formula",
       "functions": "Functions",
       "nameBox": "Cell",
       "suggestionsHelp": "↑ ↓ choose · Tab or Enter insert · Esc close"
+    },
+    "grid": {
+      "corner": "Rows and columns",
+      "editCell": "Edit {cell}"
+    },
+    "paste": {
+      "clipped": "Pasted {count, plural, one {# cell} other {# cells}}; the rest falls outside the sheet",
+      "done": "Pasted {count, plural, one {# cell} other {# cells}}"
+    },
+    "retry": "Try again",
+    "save": {
+      "allSaved": "All changes saved",
+      "conflicts": "{count, plural, one {# conflict} other {# conflicts}} — review the outlined cells",
+      "offline": "Offline — {count, plural, one {# change} other {# changes}} kept, retrying",
+      "pending": "Changes not saved yet",
+      "readOnly": "Read-only",
+      "refused": "Not saved: {reason}",
+      "savedAgo": "Saved · {seconds, plural, =0 {just now} one {# s ago} other {# s ago}}",
+      "savedMinutes": "Saved · {minutes} min ago",
+      "saving": "Saving…"
+    },
+    "status": {
+      "average": "Average {value}",
+      "count": "Count {value}",
+      "label": "Selection summary",
+      "sum": "Sum {value}"
+    },
+    "tabs": {
+      "label": "Tabs"
+    },
+    "toolbar": {
+      "format": "Number format",
+      "label": "Sheet tools",
+      "redo": "Redo",
+      "undo": "Undo"
+    },
+    "workspace": {
+      "backToList": "Sheets list",
+      "loadFailed": "The sheet couldn't be loaded.",
+      "title": "Sheet"
     }
   },
   "shell": {

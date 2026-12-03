@@ -13,7 +13,7 @@
 import { isFormulaCell, type Cells, type StoredCell } from "./engine/cells";
 import { recalculate, type Key, type Sheets } from "./engine/workbook";
 import type { Scalar } from "./engine/values";
-import { History, type CellEdit, type Restore } from "./history";
+import { History, sameCell, type CellEdit, type Restore } from "./history";
 
 export interface DocTab {
   id: string;
@@ -158,7 +158,7 @@ export class SheetDocument {
     const edits: CellEdit[] = [];
     for (const { cell, value } of cells) {
       const before = tab.cells[cell];
-      if (JSON.stringify(before) === JSON.stringify(value)) continue;
+      if (sameCell(before, value)) continue;
       if (value === undefined) delete tab.cells[cell];
       else tab.cells[cell] = value;
       edits.push({ cell, before, after: value });

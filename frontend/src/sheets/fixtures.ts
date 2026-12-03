@@ -1,0 +1,178 @@
+/**
+ * Sample sheets data and an in-memory sheets API (L-01) for the vitest and Playwright suites —
+ * the same answers as backend/numo9/sheets/api.py, with the same cell-level merge (simplified).
+ */
+import type { Cells, StoredCell } from "./engine/cells";
+import type { PatchAnswer, PatchChange, TabData, TabSummary, Workbook } from "./api";
+
+export const ORG = "maple";
+export const WORKBOOK_ID = "5f0c2a8e-3b1d-4c55-9a7e-2d4f6b8c1a01";
+export const LEAD_TAB = "a1b2c3d4-0000-4000-8000-000000000001";
+export const RATES_TAB = "a1b2c3d4-0000-4000-8000-000000000002";
+
+export const LEAD_CELLS: Cells = {
+  A1: "Account",
+  B1: "Code",
+  C1: "Prior year",
+  D1: "Unadjusted",
+  A2: "Cash",
+  B2: "1000",
+  C2: 18420,
+  D2: { v: 21050, z: "number" },
+  A3: "Accounts receivable",
+  B3: "1100",
+  C3: { v: 42310, c: { text: "Agrees to the Dec 2025 audited FS", by: "S. Tremblay" } },
+  D3: { v: 38900, z: "number" },
+  A4: "Total",
+  D4: { f: "=SUM(D2:D3)", v: 59950, z: "number" },
+  D5: { f: "=D4*Rates!A1", v: 7793.5 },
+};
+
+export function tabSummary(id: string, name: string, position: number): TabSummary {
+  return { id, name, position, frozen_rows: 0, frozen_cols: 0, col_widths: {} };
+}
+
+export function workbookBody(overrides: Partial<Workbook> = {}): Workbook {
+  return {
+    id: WORKBOOK_ID,
+    name: "Lead schedule — Dec 2026",
+    period_start: "2026-12-01",
+    period_end: "2026-12-31",
+    tags: ["Year-end"],
+    template_origin: "",
+    version: 1,
+    read_only: false,
+    updated_at: "2026-12-03T14:02:00Z",
+    updated_by: "Sam Tremblay",
+    url: `/o/${ORG}/accounting/sheets/${WORKBOOK_ID}`,
+    tabs: [tabSummary(LEAD_TAB, "Lead schedule", 0), tabSummary(RATES_TAB, "Rates", 1)],
+    ...overrides,
+  };
+}
+
+interface FakeTab extends TabSummary {
+  cells: Cells;
+  version: number;
+  changes: { version: number; cells: string[]; by: string }[];
+}
+
+/** A stateful sheets API: GET / PATCH tabs, patches with versions and conflicts. */
+export class FakeSheetsServer {
+  readonly tabs = new Map<string, FakeTab>();
+  readonly patches: { tab: string; base: number; changes: PatchChange[] }[] = [];
+  workbook = workbookBody();
+
+  constructor(lead: Cells = LEAD_CELLS) {
+    this.tabs.set(LEAD_TAB, {
+      ...tabSummary(LEAD_TAB, "Lead schedule", 0),
+      cells: { ...lead },
+      version: 3,
+      changes: [],
+    });
+    this.tabs.set(RATES_TAB, {
+      ...tabSummary(RATES_TAB, "Rates", 1),
+      cells: { A1: 0.13 },
+      version: 1,
+      changes: [],
+    });
+  }
+
+  /** Someone else saves a cell (for conflict tests). */
+  saveAs(tab: string, cell: string, value: StoredCell | null, by: string): void {
+    const fake = this.tabs.get(tab)!;
+    if (value === null) delete fake.cells[cell];
+    else fake.cells[cell] = value;
+    fake.version += 1;
+    fake.changes.push({ version: fake.version, cells: [cell], by });
+  }
+
+  handle(method: string, url: string, body: unknown): { status: number; body: unknown } {
+    const path = new URL(url, "http://x").pathname;
+    const tabMatch = /\/tabs\/([^/]+)(\/patch)?$/.exec(path);
+    if (tabMatch) {
+      const fake = this.tabs.get(tabMatch[1]!);
+      if (!fake) return { status: 404, body: { detail: "Not found." } };
+      if (tabMatch[2])
+        return {
+          status: 200,
+          body: this.patch(fake, body as { base_version: number; changes: PatchChange[] }),
+        };
+      if (method === "PATCH") {
+        Object.assign(fake, body as Partial<TabSummary>);
+        this.syncTabs();
+        return { status: 200, body: this.summary(fake) };
+      }
+      return { status: 200, body: this.data(fake) };
+    }
+    if (/\/sheets\/[^/]+$/.test(path)) {
+      this.syncTabs();
+      return { status: 200, body: this.workbook };
+    }
+    return { status: 404, body: { detail: "Not found." } };
+  }
+
+  private summary(fake: FakeTab): TabSummary {
+    const { id, name, position, frozen_rows, frozen_cols, col_widths } = fake;
+    return { id, name, position, frozen_rows, frozen_cols, col_widths };
+  }
+
+  private data(fake: FakeTab): TabData {
+    return { ...this.summary(fake), version: fake.version, cells: { ...fake.cells }, values: {} };
+  }
+
+  private syncTabs(): void {
+    this.workbook = {
+      ...this.workbook,
+      tabs: [...this.tabs.values()]
+        .map((t) => this.summary(t))
+        .sort((a, b) => a.position - b.position),
+    };
+  }
+
+  private patch(
+    fake: FakeTab,
+    request: { base_version: number; changes: PatchChange[] },
+  ): PatchAnswer {
+    this.patches.push({ tab: fake.id, base: request.base_version, changes: request.changes });
+    const later = fake.changes.filter((c) => c.version > request.base_version);
+    const changedBy = new Map<string, string>();
+    for (const change of later) for (const cell of change.cells) changedBy.set(cell, change.by);
+    const answer: PatchAnswer = {
+      version: fake.version,
+      applied: [],
+      conflicts: [],
+      remote: {},
+      values: {},
+    };
+    for (const change of request.changes) {
+      const current = fake.cells[change.cell];
+      if (
+        changedBy.has(change.cell) &&
+        !change.force &&
+        JSON.stringify(current) !== JSON.stringify(change.set)
+      ) {
+        answer.conflicts.push({
+          cell: change.cell,
+          theirs: current ?? null,
+          by: changedBy.get(change.cell)!,
+          at: "2026-12-03T14:02:00Z",
+        });
+        continue;
+      }
+      if (change.set === null) delete fake.cells[change.cell];
+      else fake.cells[change.cell] = change.set;
+      answer.applied.push(change.cell);
+    }
+    if (answer.applied.length) {
+      fake.version += 1;
+      fake.changes.push({ version: fake.version, cells: answer.applied, by: "You" });
+      answer.version = fake.version;
+    }
+    for (const [cell] of changedBy) {
+      if (!answer.applied.includes(cell) && !answer.conflicts.some((c) => c.cell === cell)) {
+        answer.remote[cell] = fake.cells[cell] ?? null;
+      }
+    }
+    return answer;
+  }
+}
