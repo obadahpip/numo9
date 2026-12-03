@@ -250,7 +250,8 @@ class MovementRow:
     value_days: Decimal = ZERO  # Σ daily snapshot values
     last_sale: dt.date | None = None
     last_receipt: dt.date | None = None
-    cls: str = ""
+    cls: str = ""  # Fast / Normal / Slow / Dead (H-10-T05, analytics_classes)
+    reason: str = ""
 
     @property
     def sold(self) -> Decimal:

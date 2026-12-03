@@ -1517,7 +1517,11 @@ Inventory analytics (H-09, H-10; definitions in `docs/analytics/metrics.md`):
   (the last incremental update by a document), `rows`, `duration_ms`. Forced RLS.
 - `inventory_analyticssettings` — audited, one live row per organisation (made on the first change):
   `abc_a` (class A share of revenue, %, default 80), `abc_b` (class B, default 15); C is the rest.
-  Check: A > 0, B ≥ 0, A + B < 100. Forced RLS.
+  Check: A > 0, B ≥ 0, A + B < 100. H-10 movement classes: `dead_days` (no sale for that many days
+  while stock is on hand, default 180), `slow_cover_days` (cover above, 180), `fast_cover_days`
+  (cover at most, 30), `window` (default analysis window: 30 / 90 / 180 / 365, 90),
+  `exclude_stockouts` (default off). Check: 1 … 3650 days, fast < slow, window one of the four.
+  Forced RLS.
 - `inventory_stockdailysnapshot` (H-10) — derived rows written only by `numo9.inventory.snapshots`
   (nightly job `numo9.inventory.stock_snapshots`, on demand for an analysis window, command
   `backfill_stock_snapshots`): `date`, `item_id`, `location_id`, `qty` (closing on hand in the base

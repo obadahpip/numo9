@@ -23,7 +23,11 @@ the "as of" stamp), the last incremental update (``updated_at``), rows and durat
 
 ``AnalyticsSettings`` (H-09-T07) — the organisation's ABC thresholds: class A up to ``abc_a`` %
 of revenue (80 by default), class B the next ``abc_b`` % (15), C the rest (5). One row per
-organisation, made on the first change (the defaults apply until then); audited.
+organisation, made on the first change (the defaults apply until then); audited. H-10-T05 adds the
+movement classes' thresholds — ``dead_days`` (no sale for 180 days while stock is on hand),
+``slow_cover_days`` (cover above 180 days), ``fast_cover_days`` (cover at most 30 days while
+selling) — the movement analysis' default ``window`` (90 days) and whether it excludes stock-out
+days by default (``exclude_stockouts``, off).
 
 ``StockDailySnapshot`` (H-10-T02) — the **closing on hand of a day** per item and location: the
 quantity (base unit) and value (base currency) of the stock movements dated on or before that
@@ -212,6 +216,14 @@ class SalesFactState(OrgOwnedModel):
 #: Default ABC thresholds (% of revenue): A 80, B 15, C the rest (5).
 ABC_A_DEFAULT = Decimal("80")
 ABC_B_DEFAULT = Decimal("15")
+#: Default movement-class thresholds (H-10-T05), in days.
+DEAD_DAYS_DEFAULT = 180
+SLOW_COVER_DEFAULT = 180
+FAST_COVER_DEFAULT = 30
+WINDOW_DEFAULT = 90
+MOVEMENT_WINDOWS = (30, 90, 180, 365)
+#: Longest threshold accepted (ten years).
+THRESHOLD_MAX_DAYS = 3650
 
 
 class AnalyticsSettings(AuditedModel, OrgOwnedModel):
@@ -231,6 +243,21 @@ class AnalyticsSettings(AuditedModel, OrgOwnedModel):
         default=ABC_B_DEFAULT,
         db_default=ABC_B_DEFAULT,
     )
+    dead_days = models.PositiveIntegerField(
+        _("dead: days without a sale"), default=DEAD_DAYS_DEFAULT, db_default=DEAD_DAYS_DEFAULT
+    )
+    slow_cover_days = models.PositiveIntegerField(
+        _("slow: cover above (days)"), default=SLOW_COVER_DEFAULT, db_default=SLOW_COVER_DEFAULT
+    )
+    fast_cover_days = models.PositiveIntegerField(
+        _("fast: cover at most (days)"), default=FAST_COVER_DEFAULT, db_default=FAST_COVER_DEFAULT
+    )
+    window = models.PositiveSmallIntegerField(
+        _("default analysis window (days)"), default=WINDOW_DEFAULT, db_default=WINDOW_DEFAULT
+    )
+    exclude_stockouts = models.BooleanField(
+        _("exclude stock-out days by default"), default=False, db_default=False
+    )
 
     class Meta:
         verbose_name = _("analytics settings")
@@ -246,6 +273,18 @@ class AnalyticsSettings(AuditedModel, OrgOwnedModel):
                 condition=models.Q(abc_a__gt=0, abc_b__gte=0)
                 & models.Q(abc_a__lt=Decimal(100) - models.F("abc_b")),
                 name="inventory_analyticssettings_abc_valid",
+            ),
+            # H-10-T05: 1 … 3650 days, Fast below Slow, a window the analysis offers.
+            models.CheckConstraint(
+                condition=models.Q(
+                    dead_days__gte=1,
+                    dead_days__lte=THRESHOLD_MAX_DAYS,
+                    fast_cover_days__gte=1,
+                    slow_cover_days__lte=THRESHOLD_MAX_DAYS,
+                    fast_cover_days__lt=models.F("slow_cover_days"),
+                    window__in=MOVEMENT_WINDOWS,
+                ),
+                name="inventory_analyticssettings_movement_valid",
             ),
         ]
 

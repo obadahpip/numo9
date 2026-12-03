@@ -121,3 +121,27 @@ def october_books() -> dict[str, Any]:
 
 def _oct(day: int) -> dt.date:
     return dt.date(2026, 10, day)
+
+
+def class_books() -> dict[str, Any]:
+    """The October books plus: table at Main (5 received Sep 1, never sold), rug at Main (10
+    received Mar 1, 1 sold Apr 1 — idle since), desk at Main (100 received Oct 1, 30 sold Oct
+    15) and the table at the store on back-order (2 sold Oct 30 without stock)."""
+    from numo9.inventory.models import StockMovement
+
+    books = october_books()
+    org = books["org"]
+    books["rug"] = tracked_item(org, "RUG-8", name="Wool rug 8×10")
+    books["desk"] = tracked_item(org, "DSK-2", name="Walnut desk")
+    move(books, dt.date(2026, 9, 1), ("table", "main", "5", MovementType.RECEIPT))
+    move(books, dt.date(2026, 3, 1), ("rug", "main", "10", MovementType.RECEIPT))
+    sell(books, "rug", "main", dt.date(2026, 4, 1), "1")
+    move(books, _oct(1), ("desk", "main", "100", MovementType.RECEIPT))
+    sell(books, "desk", "main", _oct(15), "30")
+    with org_context(org):  # an issue beyond stock, as a back-order leaves it
+        StockMovement(
+            organisation=org, item=books["table"], location=books["store"], date=_oct(30),
+            type=MovementType.ISSUE, base_qty=D(-2),
+        ).save()  # fmt: skip
+    sale(books, "table", _oct(30), "2", where="store")
+    return books
