@@ -4953,6 +4953,12 @@ msgstr ""
 msgid "Add loans, create their accounts, record disbursements, draws, repayments, rate changes and fees"
 msgstr ""
 
+msgid "See credit-terms interest and discounts: interest run preview, supplier interest, discounts captured and missed, and the credit-terms accounts"
+msgstr ""
+
+msgid "Run late interest, record supplier interest and change the credit-terms accounts"
+msgstr ""
+
 msgid "See GST/HST, QST and PST tax codes and rates"
 msgstr ""
 
@@ -7377,6 +7383,53 @@ msgstr ""
 msgid "Choose the account the difference of %(gap)s goes to."
 msgstr ""
 
+msgid "interest income"
+msgstr ""
+
+msgid "interest expense"
+msgstr ""
+
+msgid "penalties (not deductible)"
+msgstr ""
+
+msgid "discount received"
+msgstr ""
+
+msgid "discount allowed"
+msgstr ""
+
+#, python-format
+msgid "%(account)s is archived."
+msgstr ""
+
+msgid "Choose an account that takes postings (not a bank or a parent account)."
+msgstr ""
+
+#, python-format
+msgid "%(account)s is a control account."
+msgstr ""
+
+msgid "Interest can't post to an early-payment discount account."
+msgstr ""
+
+#, python-format
+msgid "Choose an account of type: %(types)s."
+msgstr ""
+
+msgid "Unknown account role."
+msgstr ""
+
+#, python-format
+msgid "Choose the %(role)s account in the credit terms settings."
+msgstr ""
+
+#, python-format
+msgid "Interest can't post to %(account)s: it is an early-payment discount account. Choose another %(role)s account."
+msgstr ""
+
+msgid "There's no account with this id in this organisation."
+msgstr ""
+
 #, python-format
 msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed once: reverse that journal first if it was wrong."
 msgstr ""
@@ -7431,6 +7484,25 @@ msgstr ""
 
 #, python-format
 msgid "Journal %(journal)s is already the disbursement of another loan."
+msgstr ""
+
+#, python-format
+msgid "%(rate)s %% per month"
+msgstr ""
+
+#, python-format
+msgid "%(rate)s %% per year"
+msgstr ""
+
+#, python-format
+msgid "Interest on %(invoice)s: %(start)s – %(end)s, %(days)d days at %(rate)s on %(balance)s"
+msgstr ""
+
+#, python-format
+msgid "The interest changed since the preview (%(expected)s, now %(total)s): preview the run again."
+msgstr ""
+
+msgid "Interest charge"
 msgstr ""
 
 #, python-format
@@ -7915,6 +7987,24 @@ msgstr ""
 msgid "accrue loan interest at month end"
 msgstr ""
 
+msgid "charge late interest automatically each month"
+msgstr ""
+
+msgid "discount received account"
+msgstr ""
+
+msgid "discount allowed account"
+msgstr ""
+
+msgid "interest income account"
+msgstr ""
+
+msgid "interest expense account"
+msgstr ""
+
+msgid "penalties account (not deductible)"
+msgstr ""
+
 msgid "finance settings"
 msgstr ""
 
@@ -7952,6 +8042,30 @@ msgid "lender statement line"
 msgstr ""
 
 msgid "lender statement lines"
+msgstr ""
+
+msgid "A line of the supplier's statement"
+msgstr ""
+
+msgid "Accrued per the supplier's terms"
+msgstr ""
+
+msgid "penalty, not deductible"
+msgstr ""
+
+msgid "interest bill"
+msgstr ""
+
+msgid "overdue bill"
+msgstr ""
+
+msgid "from"
+msgstr ""
+
+msgid "days"
+msgstr ""
+
+msgid "supplier interest"
 msgstr ""
 
 #, python-format
@@ -8011,6 +8125,12 @@ msgid "See loans, their terms, accounts, balances and events"
 msgstr ""
 
 msgid "Add and edit loans, create their accounts, record disbursements, draws, repayments, rate changes and fees, and change their status"
+msgstr ""
+
+msgid "See credit-terms interest and discounts: the interest run preview, supplier interest, discount analytics and the credit-terms accounts"
+msgstr ""
+
+msgid "Run late interest, record supplier interest and change the credit-terms accounts (they post journals)"
 msgstr ""
 
 #, python-format
@@ -8302,6 +8422,26 @@ msgstr ""
 
 #, python-format
 msgid "%(loan)s still has a balance: a loan is archived only when nothing is owed."
+msgstr ""
+
+msgid "Supplier interest"
+msgstr ""
+
+msgid "Only an amount the supplier charges (more than zero) can be interest."
+msgstr ""
+
+msgid "This statement line is already recorded as interest."
+msgstr ""
+
+msgid "This statement line matches one of your documents: it is already in the books."
+msgstr ""
+
+#, python-format
+msgid "Interest charged by %(supplier)s"
+msgstr ""
+
+#, python-format
+msgid "Interest on %(bill)s: %(start)s – %(end)s, %(days)d days on %(balance)s"
 msgstr ""
 
 msgid "Amortization schedule"
@@ -10140,9 +10280,6 @@ msgstr ""
 msgid "stock adjustment lines"
 msgstr ""
 
-msgid "from"
-msgstr ""
-
 msgid "stock transfer"
 msgstr ""
 
@@ -11860,9 +11997,6 @@ msgstr ""
 
 #, python-format
 msgid "No account has the code %(code)s (parent code)."
-msgstr ""
-
-msgid "There's no account with this id in this organisation."
 msgstr ""
 
 msgid "There's no contact with this id in this organisation."
@@ -14815,6 +14949,9 @@ msgstr ""
 msgid "billable to"
 msgstr ""
 
+msgid "interest included"
+msgstr ""
+
 msgid "bill lines"
 msgstr ""
 
@@ -16675,9 +16812,6 @@ msgid "late fee policy"
 msgstr ""
 
 msgid "late fee policies"
-msgstr ""
-
-msgid "days"
 msgstr ""
 
 msgid "overdue balance"

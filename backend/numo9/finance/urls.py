@@ -1,9 +1,9 @@
 """Finance routes, under /api/v1/: the loan register (FN-01-T11), its amortisation schedule
-(FN-02-T14) and automatic posting (FN-03-T13)."""
+(FN-02-T14), automatic posting (FN-03-T13) and the credit-terms accounts (FN-04-T11)."""
 
 from django.urls import path
 
-from . import api, posting_api, schedule_api
+from . import api, credit_terms_api, posting_api, schedule_api
 
 ORG = "o/<uuid:org>/finance/"
 LOAN = f"{ORG}loans/<uuid:public_id>"
@@ -96,4 +96,10 @@ urlpatterns = [
         name="finance-bank-suggestions",
     ),
     path(f"{ORG}settings", posting_api.FinanceSettingsView.as_view(), name="finance-settings"),
+    # FN-04-T11: the credit-terms accounts (Finance settings).
+    path(
+        f"{ORG}credit-terms/accounts",
+        credit_terms_api.CreditTermsAccountsView.as_view(),
+        name="finance-credit-terms-accounts",
+    ),
 ]

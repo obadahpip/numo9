@@ -1212,13 +1212,60 @@ class FinanceSettings(AuditedModel, OrgOwnedModel):
     ``auto_interest_run`` (FN-04-T07) — charge late interest to customers automatically: on the
     1st of each month the interest run creates the interest invoices up to the month before's
     last day (``numo9.finance.interest_run``). Off by default: charging interest is the
-    organisation's choice."""
+    organisation's choice.
+
+    The credit-terms accounts (FN-04-T11) — ``discount_received_account``,
+    ``discount_allowed_account``, ``interest_income_account``, ``interest_expense_account``,
+    ``penalty_account``: where the credit-terms postings go (``credit_accounts``); empty means
+    the chart's default. Changes are audited like every settings change."""
 
     accrue_loan_interest = models.BooleanField(
         _("accrue loan interest at month end"), default=True, db_default=True
     )
     auto_interest_run = models.BooleanField(
         _("charge late interest automatically each month"), default=False, db_default=False
+    )
+    # FN-04-T11: where credit-terms postings go; empty = the chart's default account
+    # (numo9.finance.credit_accounts). The discount accounts also route E-07's postings.
+    discount_received_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("discount received account"),
+    )
+    discount_allowed_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("discount allowed account"),
+    )
+    interest_income_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("interest income account"),
+    )
+    interest_expense_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("interest expense account"),
+    )
+    penalty_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("penalties account (not deductible)"),
     )
 
     class Meta:

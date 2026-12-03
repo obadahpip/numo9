@@ -5076,6 +5076,12 @@ msgstr "Voir les prêts, les conditions de leurs calendriers, leurs comptes, sol
 msgid "Add loans, create their accounts, record disbursements, draws, repayments, rate changes and fees"
 msgstr "Ajouter des prêts, créer leurs comptes, enregistrer décaissements, prélèvements, remboursements, changements de taux et frais"
 
+msgid "See credit-terms interest and discounts: interest run preview, supplier interest, discounts captured and missed, and the credit-terms accounts"
+msgstr "Voir les intérêts et escomptes des conditions de crédit : aperçu du calcul des intérêts, intérêts des fournisseurs, escomptes obtenus et manqués, et les comptes des conditions de crédit"
+
+msgid "Run late interest, record supplier interest and change the credit-terms accounts"
+msgstr "Calculer les intérêts de retard, inscrire les intérêts des fournisseurs et modifier les comptes des conditions de crédit"
+
 msgid "See GST/HST, QST and PST tax codes and rates"
 msgstr ""
 
@@ -7733,6 +7739,53 @@ msgstr ""
 msgid "Choose the account the difference of %(gap)s goes to."
 msgstr "Choisissez le compte bancaire d’où vient ou où va l’argent."
 
+msgid "interest income"
+msgstr "revenus d’intérêts"
+
+msgid "interest expense"
+msgstr "frais d’intérêts"
+
+msgid "penalties (not deductible)"
+msgstr "pénalités (non déductibles)"
+
+msgid "discount received"
+msgstr "escomptes obtenus"
+
+msgid "discount allowed"
+msgstr "escomptes accordés"
+
+#, python-format
+msgid "%(account)s is archived."
+msgstr "%(account)s est archivé."
+
+msgid "Choose an account that takes postings (not a bank or a parent account)."
+msgstr "Choisissez un compte qui reçoit des écritures (pas un compte bancaire ni un compte parent)."
+
+#, python-format
+msgid "%(account)s is a control account."
+msgstr "%(account)s est un compte de contrôle."
+
+msgid "Interest can't post to an early-payment discount account."
+msgstr "Les intérêts ne peuvent pas être comptabilisés dans un compte d’escomptes pour paiement anticipé."
+
+#, python-format
+msgid "Choose an account of type: %(types)s."
+msgstr "Choisissez un compte de type : %(types)s."
+
+msgid "Unknown account role."
+msgstr "Rôle de compte inconnu."
+
+#, python-format
+msgid "Choose the %(role)s account in the credit terms settings."
+msgstr "Choisissez le compte de %(role)s dans les paramètres des conditions de crédit."
+
+#, python-format
+msgid "Interest can't post to %(account)s: it is an early-payment discount account. Choose another %(role)s account."
+msgstr "Les intérêts ne peuvent pas être comptabilisés dans %(account)s : c’est un compte d’escomptes pour paiement anticipé. Choisissez un autre compte de %(role)s."
+
+msgid "There's no account with this id in this organisation."
+msgstr "Aucun compte ne porte cet identifiant dans cette organisation."
+
 #, python-format
 msgid "%(loan)s is already disbursed by journal %(journal)s. A loan is disbursed once: reverse that journal first if it was wrong."
 msgstr "%(loan)s est déjà décaissé par l’écriture %(journal)s. Un prêt est décaissé une seule fois : contrepassez d’abord cette écriture si elle était erronée."
@@ -7788,6 +7841,25 @@ msgstr "L’écriture %(journal)s n’a pas de %(side)s de %(amount)s sur %(acco
 #, python-format
 msgid "Journal %(journal)s is already the disbursement of another loan."
 msgstr "L’écriture %(journal)s est déjà le décaissement d’un autre prêt."
+
+#, python-format
+msgid "%(rate)s %% per month"
+msgstr "%(rate)s %% par mois"
+
+#, python-format
+msgid "%(rate)s %% per year"
+msgstr "%(rate)s %% par année"
+
+#, python-format
+msgid "Interest on %(invoice)s: %(start)s – %(end)s, %(days)d days at %(rate)s on %(balance)s"
+msgstr "Intérêts sur %(invoice)s : du %(start)s au %(end)s, %(days)d jours à %(rate)s sur %(balance)s"
+
+#, python-format
+msgid "The interest changed since the preview (%(expected)s, now %(total)s): preview the run again."
+msgstr "Les intérêts ont changé depuis l’aperçu (%(expected)s, maintenant %(total)s) : affichez de nouveau l’aperçu du calcul."
+
+msgid "Interest charge"
+msgstr "Frais d’intérêts"
 
 #, python-format
 msgid "Row %(row)s: “%(value)s” in %(column)s isn't an amount. Enter it like 1,234.56."
@@ -8343,6 +8415,24 @@ msgstr "À la comptabilisation"
 msgid "accrue loan interest at month end"
 msgstr "compte d’intérêts courus"
 
+msgid "charge late interest automatically each month"
+msgstr "facturer les intérêts de retard automatiquement chaque mois"
+
+msgid "discount received account"
+msgstr "compte des escomptes obtenus"
+
+msgid "discount allowed account"
+msgstr "compte des escomptes accordés"
+
+msgid "interest income account"
+msgstr "compte des revenus d’intérêts"
+
+msgid "interest expense account"
+msgstr "compte des frais d’intérêts"
+
+msgid "penalties account (not deductible)"
+msgstr "compte des pénalités (non déductibles)"
+
 #, fuzzy
 #| msgid "Change settings"
 msgid "finance settings"
@@ -8399,6 +8489,30 @@ msgstr "ligne de relevé du fournisseur"
 #| msgid "supplier statement lines"
 msgid "lender statement lines"
 msgstr "lignes de relevé du fournisseur"
+
+msgid "A line of the supplier's statement"
+msgstr "Une ligne du relevé du fournisseur"
+
+msgid "Accrued per the supplier's terms"
+msgstr "Couru selon les conditions du fournisseur"
+
+msgid "penalty, not deductible"
+msgstr "pénalité, non déductible"
+
+msgid "interest bill"
+msgstr "facture d’intérêts"
+
+msgid "overdue bill"
+msgstr "facture en souffrance"
+
+msgid "from"
+msgstr "de"
+
+msgid "days"
+msgstr "jours"
+
+msgid "supplier interest"
+msgstr "intérêts des fournisseurs"
 
 #, python-format
 msgid "%(loan)s is %(status)s: it can't be opened."
@@ -8458,6 +8572,12 @@ msgstr "Voir les prêts, leurs conditions, comptes, soldes et événements"
 
 msgid "Add and edit loans, create their accounts, record disbursements, draws, repayments, rate changes and fees, and change their status"
 msgstr "Ajouter et modifier des prêts, créer leurs comptes, enregistrer décaissements, prélèvements, remboursements, changements de taux et frais, et changer leur statut"
+
+msgid "See credit-terms interest and discounts: the interest run preview, supplier interest, discount analytics and the credit-terms accounts"
+msgstr "Voir les intérêts et escomptes des conditions de crédit : l’aperçu du calcul des intérêts, les intérêts des fournisseurs, l’analyse des escomptes et les comptes des conditions de crédit"
+
+msgid "Run late interest, record supplier interest and change the credit-terms accounts (they post journals)"
+msgstr "Calculer les intérêts de retard, inscrire les intérêts des fournisseurs et modifier les comptes des conditions de crédit (des écritures sont comptabilisées)"
 
 #, fuzzy, python-format
 #| msgid "%(loan)s is %(status)s: it can't be opened."
@@ -8820,6 +8940,26 @@ msgstr "%(loan)s est actif. Remboursez-le, refinancez-le ou radiez-le avant de l
 #, python-format
 msgid "%(loan)s still has a balance: a loan is archived only when nothing is owed."
 msgstr "%(loan)s a encore un solde : un prêt s’archive seulement lorsque plus rien n’est dû."
+
+msgid "Supplier interest"
+msgstr "Intérêts du fournisseur"
+
+msgid "Only an amount the supplier charges (more than zero) can be interest."
+msgstr "Seul un montant facturé par le fournisseur (supérieur à zéro) peut être des intérêts."
+
+msgid "This statement line is already recorded as interest."
+msgstr "Cette ligne de relevé est déjà inscrite comme intérêts."
+
+msgid "This statement line matches one of your documents: it is already in the books."
+msgstr "Cette ligne de relevé correspond à l’un de vos documents : elle est déjà dans les livres."
+
+#, python-format
+msgid "Interest charged by %(supplier)s"
+msgstr "Intérêts facturés par %(supplier)s"
+
+#, python-format
+msgid "Interest on %(bill)s: %(start)s – %(end)s, %(days)d days on %(balance)s"
+msgstr "Intérêts sur %(bill)s : du %(start)s au %(end)s, %(days)d jours sur %(balance)s"
 
 #, fuzzy
 #| msgid "organisation"
@@ -10787,9 +10927,6 @@ msgstr "ligne de relevé"
 #| msgid "statement lines"
 msgid "stock adjustment lines"
 msgstr "lignes de relevé"
-
-msgid "from"
-msgstr "de"
 
 msgid "stock transfer"
 msgstr "transfert de stock"
@@ -12764,9 +12901,6 @@ msgstr ""
 #| msgid "A package with the code %(code)s already exists. Choose another code."
 msgid "No account has the code %(code)s (parent code)."
 msgstr "Un forfait portant le code %(code)s existe déjà. Choisissez un autre code."
-
-msgid "There's no account with this id in this organisation."
-msgstr "Aucun compte ne porte cet identifiant dans cette organisation."
 
 msgid "There's no contact with this id in this organisation."
 msgstr "Aucun contact ne porte cet identifiant dans cette organisation."
@@ -15991,6 +16125,9 @@ msgstr "refacturable à un client"
 msgid "billable to"
 msgstr "refacturable à"
 
+msgid "interest included"
+msgstr "intérêts inclus"
+
 #, fuzzy
 #| msgid "Declined"
 msgid "bill lines"
@@ -18192,9 +18329,6 @@ msgstr "politique de frais de retard"
 
 msgid "late fee policies"
 msgstr "politiques de frais de retard"
-
-msgid "days"
-msgstr "jours"
 
 msgid "overdue balance"
 msgstr "solde en souffrance"

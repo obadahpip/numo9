@@ -60,7 +60,9 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     # and the loan register's (catalogue 0005, FN-01-T11): finance.loans; timesheets (catalogue
     # 0006, J-02-T07): accounting.project_time; fixed assets (catalogue 0007, I-01-T14):
     # accounting.fixed_assets; budgets (catalogue 0008, K-04-T05): accounting.budgets; the CCA
-    # claim (catalogue 0009, I-03-T19): tax.cca.
+    # claim (catalogue 0009, I-03-T19): tax.cca; sheets (catalogue 0011, L-01-T13):
+    # accounting.sheets; credit terms (catalogue 0012, FN-04-T11):
+    # finance.credit_terms.
     assert prefixes == {"accounting", "tax", "practice", "portal", "inventory", "finance"}
     for feature in keys:
         product, _area, action = split_key(feature.key)
@@ -81,7 +83,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "tax.returns.approve",
         "tax.cca.write",
     } <= seeded
-    assert len(seeded) == len(keys) == 78
+    assert len(seeded) == len(keys) == 80
 
 
 def test_seed_is_idempotent() -> None:

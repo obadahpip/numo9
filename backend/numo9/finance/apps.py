@@ -40,6 +40,14 @@ class FinanceConfig(AppConfig):
         # The loan register's history in the audit viewer: ``?scope=finance`` (FN-01-T16).
         register_scope("finance", FINANCE_AUDIT_TYPES)
 
+        # E-07's discount postings go to the mapped discount accounts (FN-04-T11).
+        from numo9.ledger.template import DISCOUNT_ACCOUNT_HOOKS
+
+        from .credit_accounts import mapped_discount
+
+        if mapped_discount not in DISCOUNT_ACCOUNT_HOOKS:
+            DISCOUNT_ACCOUNT_HOOKS.append(mapped_discount)
+
         # The dashboard tile "Loan payments" (FN-03-T17, K-05 widget library).
         from .widget import register as register_widget
 
