@@ -14,6 +14,7 @@ FINANCE_AUDIT_TYPES = (
     "finance.LoanPosting",
     "finance.FinanceSettings",
     "finance.LenderStatement",
+    "finance.SupplierInterest",
 )
 
 
