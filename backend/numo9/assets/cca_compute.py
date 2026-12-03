@@ -50,6 +50,20 @@ effective-dated by the day the property became available for use (``data/cca_inc
   tax year); the part above the limit joins the half-year additions. ``ClassFlows.
   immediate_expensing`` is the amount the class deducts in full (the maximum CCA adds it,
   I-03-T09).
+
+**Maximum CCA** (I-03-T09, s. 1100(1)–(3)) — ``max_cca(…)`` with the class version in force at
+the tax year end (``class_for_year``):
+
+- *declining balance* — ``rate × (UCC before CCA + adjustment − immediate expensing)`` (never
+  below 0), **pro-rated by days / 365 for a short tax year** (``TaxYear.prorate``: 1,000.00 over
+  1 Jul – 31 Dec → 504.11), plus the immediate expensing deducted in full;
+- *straight-line* (Class 13, leasehold improvements; no rate) — each improvement still held at
+  the year end gives ``capital cost / years``, the years being its term (the asset's useful life,
+  rounded up to whole years) kept between 5 and 40 (Schedule III), half of it in the year it is
+  added when subject to the half-year rule; the sum is pro-rated for a short year the same way;
+- never more than the UCC before CCA, and 0 when that is 0 or negative (recapture, I-03-T10).
+
+``compute_pools`` writes it to ``max_cca``; a claim above a lower new maximum comes down to it.
 """
 
 from __future__ import annotations
@@ -252,6 +266,96 @@ def expense_within_limit(
             found.half_year_additions += cost - deducted
 
 
+# ---- maximum CCA (I-03-T09) ----------------------------------------------------------------------
+
+#: The term of a straight-line (Class 13) improvement, in years: at least 5, at most 40.
+SL_MIN_YEARS, SL_MAX_YEARS = 5, 40
+HUNDRED = Decimal("100")
+
+
+def class_for_year(class_no: str, year_end: dt.date) -> Any:
+    """The version of the class in force at the tax year end, else its latest earlier version (a
+    class closed to new property — Class 53 after 2025 — keeps its rate for the pool)."""
+    from .models import CCAClass, class_on
+
+    found = class_on(class_no, year_end)
+    if found is not None:
+        return found
+    return (
+        CCAClass.objects.filter(class_no=class_no, effective_from__lte=year_end)
+        .order_by("-effective_from")
+        .first()
+    )
+
+
+def held_assets(organisation: Any, class_no: str, start: dt.date, end: dt.date) -> list[Any]:
+    """Assets of the class in service by ``end`` and not entirely disposed of by then."""
+    from .disposal_models import AssetDisposal, DisposalStatus
+
+    with org_context(organisation):
+        assets = list(
+            FixedAsset.objects.filter(
+                deleted_at__isnull=True,
+                status__in=(AssetStatus.REGISTERED, AssetStatus.DISPOSED),
+                cca_class__class_no=class_no,
+                in_service_date__lte=end,
+            ).select_related("cca_class")
+        )
+        gone = set(
+            AssetDisposal.objects.filter(
+                status=DisposalStatus.POSTED,
+                cost_pct=Decimal("100.00"),
+                disposal_date__lte=end,
+                asset_id__in=[asset.pk for asset in assets],
+            ).values_list("asset_id", flat=True)
+        )
+    return [asset for asset in assets if asset.pk not in gone]
+
+
+def straight_line_annual(asset: FixedAsset, start: dt.date) -> Decimal:
+    """One Class 13 improvement's CCA for the year (module docstring)."""
+    months = int(asset.useful_life_months or SL_MIN_YEARS * 12)
+    years = min(max(-(-months // 12), SL_MIN_YEARS), SL_MAX_YEARS)
+    annual = capital_cost(asset) / years
+    added = asset.in_service_date is not None and asset.in_service_date >= start
+    if added and subject_to_half_year(asset):
+        annual /= 2
+    return annual
+
+
+def max_cca(
+    organisation: Any,
+    tax_year: int,
+    pool: CCAPool,
+    flows: ClassFlows,
+) -> Decimal:
+    """The class's maximum CCA for the year (module docstring)."""
+    from .cca_claims import year_dates
+    from .tax_year import TaxYear
+
+    start, end = year_dates(organisation, tax_year)
+    year = TaxYear.of(organisation, tax_year, start)
+    ucc = pool.ucc_before_cca
+    if ucc <= 0:
+        return ZERO
+    found = class_for_year(pool.class_no, end)
+    if found is None:
+        return ZERO
+    if found.rate is None:  # straight-line over the term (Class 13)
+        annual = sum(
+            (
+                straight_line_annual(asset, start)
+                for asset in held_assets(organisation, pool.class_no, start, end)
+            ),
+            ZERO,
+        )
+        return min(year.prorate(annual), ucc)
+    expensed = min(flows.immediate_expensing, ucc)
+    base = max(ZERO, ucc + Decimal(pool.adjustments) - expensed)
+    regular = cents(base * Decimal(found.rate) / HUNDRED)
+    return min(year.prorate(regular) + expensed, ucc)
+
+
 def year_is_posted(organisation: Any, tax_year: int) -> bool:
     from .cca_claims import claim_set_of
 
@@ -297,6 +401,10 @@ def compute_pools(organisation: Any, tax_year: int) -> list[CCAPool]:
             if pool.entered:
                 continue
             apply_flows(pool, found)
+            pool.max_cca = max_cca(organisation, tax_year, pool, found)
+            if Decimal(pool.claim) > pool.max_cca:  # a lower maximum brings the claim down
+                pool.closing_ucc = Decimal(pool.closing_ucc) + Decimal(pool.claim) - pool.max_cca
+                pool.claim = pool.max_cca
             pool.save()
     return year_pools(organisation, tax_year)
 
@@ -335,4 +443,5 @@ __all__ = [
     "half_year_adjustment",
     "has_register_flows",
     "immediate_expensing_limit",
+    "max_cca",
 ]
