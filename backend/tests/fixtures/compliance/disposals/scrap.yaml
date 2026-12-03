@@ -1,0 +1,28 @@
+# I-05-T12 — scrapped: no proceeds.
+name: scrap
+asset:
+  name: Reception desk
+  cost: '10000.00'
+  in_service_date: '2026-07-01'
+  useful_life_months: 84
+  cca_class_no: '8'
+runs_to: '2026-08-31'
+pool: {class_no: '8', opening_ucc: '9000.00'}
+disposal: {date: '2026-11-20', kind: scrap, proceeds: '0.00', cost_pct: '100'}
+# Worked: catch-up 357.14, NBV 9,404.76, loss (9,404.76); no proceeds line.
+# Tax: disposition 0.00 (lesser of 0 and 10,000): the class keeps its UCC 9,000.00 — a terminal
+# loss only if the class is empty at the year end (I-03-T10); accumulated CCA gives up 10,000.00.
+expected:
+  accounting: {catch_up: '357.14', cost_removed: '10000.00', accum_removed: '595.24',
+               nbv: '9404.76', gain_loss: '-9404.76'}
+  tax: {tax_year: 2026, class_no: '8', capital_cost: '10000.00', disposition: '0.00',
+        capital_gain: '0.00', ucc_after: '9000.00'}
+  asset_status: disposed
+  journal:
+  - ['6500', '357.14', '0.00', accounting]
+  - ['1621', '0.00', '357.14', accounting]
+  - ['1621', '595.24', '0.00', accounting]
+  - ['1620', '0.00', '10000.00', both]
+  - ['4510', '9404.76', '0.00', accounting]
+  - ['1790', '10000.00', '0.00', tax]
+  net_income: {accounting: '-9761.90', tax: '0.00'}  # −357.14 − 9,404.76

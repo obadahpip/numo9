@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 10:17-0500\n"
+"POT-Creation-Date: 2026-12-03 08:22-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -590,6 +590,352 @@ msgstr "Valeur comptable nette"
 msgid "The closing columns differ from the GL: cost %(cost)s vs %(gl_cost)s, accumulated amortization %(accum)s vs %(gl_accum)s."
 msgstr "Les colonnes de clôture diffèrent du grand livre : coût %(cost)s contre %(gl_cost)s, amortissement cumulé %(accum)s contre %(gl_accum)s."
 
+msgid "That invoice doesn't exist."
+msgstr "Cette facture n’existe pas."
+
+msgid "That receive money transaction doesn't exist."
+msgstr "Cette opération de réception d’argent n’existe pas."
+
+msgid "That asset doesn't exist."
+msgstr "Cette immobilisation n’existe pas."
+
+#, python-format
+msgid "Invoice %(number)s"
+msgstr "Facture %(number)s"
+
+#, python-format
+msgid "Receive money %(date)s"
+msgstr "Réception d’argent du %(date)s"
+
+msgid "Enter a date as YYYY-MM-DD."
+msgstr "Entrez une date au format AAAA-MM-JJ."
+
+msgid "Choose posted or reversed."
+msgstr "Choisissez comptabilisée ou contrepassée."
+
+msgid "Sale"
+msgstr "Vente"
+
+msgid "Scrap"
+msgstr "Mise au rebut"
+
+msgid "Trade-in"
+msgstr "Échange"
+
+msgid "Lost or stolen"
+msgstr "Perte ou vol"
+
+msgid "Reversed"
+msgstr ""
+
+#, fuzzy
+#| msgid "rate type"
+msgid "asset"
+msgstr "type de taux"
+
+#, fuzzy
+#| msgid "rate type"
+msgid "asset type"
+msgstr "type de taux"
+
+msgid "disposal date"
+msgstr "date de disposition"
+
+msgid "type"
+msgstr "type"
+
+msgid "proceeds"
+msgstr "produit"
+
+msgid "proceeds currency"
+msgstr "devise du produit"
+
+msgid "proceeds in their currency"
+msgstr "produit dans sa devise"
+
+msgid "exchange rate"
+msgstr "taux de change"
+
+msgid "part disposed (%)"
+msgstr "partie disposée (%)"
+
+msgid "invoice"
+msgstr "facture"
+
+msgid "receive money"
+msgstr "réception d’argent"
+
+msgid "traded in for"
+msgstr "échangée contre"
+
+msgid "notes"
+msgstr "notes"
+
+msgid "cost before"
+msgstr "coût avant"
+
+msgid "cost removed"
+msgstr "coût retiré"
+
+msgid "amortization to the disposal date"
+msgstr "amortissement jusqu’à la date de disposition"
+
+msgid "catch-up from"
+msgstr "rattrapage à partir du"
+
+msgid "catch-up months"
+msgstr "mois de rattrapage"
+
+msgid "accumulated amortization at the disposal date"
+msgstr "amortissement cumulé à la date de disposition"
+
+msgid "accumulated amortization removed"
+msgstr "amortissement cumulé retiré"
+
+msgid "net book value removed"
+msgstr "valeur comptable nette retirée"
+
+msgid "gain or (loss)"
+msgstr "gain ou (perte)"
+
+msgid "amortization resumes from"
+msgstr "l’amortissement reprend le"
+
+msgid "fiscal-year opening accumulated amortization of the rest"
+msgstr "amortissement cumulé d’ouverture de l’exercice du reste"
+
+msgid "capital cost disposed"
+msgstr "coût en capital disposé"
+
+msgid "disposition (lesser of proceeds and capital cost)"
+msgstr "disposition (moindre du produit et du coût en capital)"
+
+msgid "capital gain"
+msgstr "gain en capital"
+
+#, fuzzy
+#| msgid "released at"
+msgid "reversed at"
+msgstr "libérée le"
+
+#, fuzzy
+#| msgid "Forever"
+msgid "reversed by"
+msgstr "Pour toujours"
+
+#, fuzzy
+#| msgid "release reason"
+msgid "reversal reason"
+msgstr "motif de libération"
+
+msgid "asset disposal"
+msgstr "disposition d’immobilisation"
+
+msgid "asset disposals"
+msgstr "dispositions d’immobilisations"
+
+#, python-format
+msgid "Disposal of %(asset)s on %(date)s"
+msgstr "Disposition de %(asset)s le %(date)s"
+
+msgid "Asset disposals"
+msgstr "Dispositions d’immobilisations"
+
+msgid "Disposals of fixed assets in a period: proceeds, cost, accumulated amortization, net book value and gain or loss — or the tax book's disposition and capital gain."
+msgstr "Dispositions d’immobilisations d’une période : produit, coût, amortissement cumulé, valeur comptable nette et gain ou perte — ou la disposition et le gain en capital du livre fiscal."
+
+msgid "disposal schedule"
+msgstr "tableau des dispositions"
+
+msgid "gain on disposal"
+msgstr "gain sur disposition"
+
+msgid "asset sales"
+msgstr "ventes d’immobilisations"
+
+msgid "Proceeds"
+msgstr "Produit"
+
+msgid "Capital cost"
+msgstr "Coût en capital"
+
+msgid "Capital cost above the disposition"
+msgstr "Coût en capital excédant la disposition"
+
+msgid "Disposition (UCC reduction)"
+msgstr "Disposition (réduction de la FNACC)"
+
+msgid "Capital gain"
+msgstr "Gain en capital"
+
+msgid "Cost removed"
+msgstr "Coût retiré"
+
+msgid "Accumulated amortization removed"
+msgstr "Amortissement cumulé retiré"
+
+msgid "Gain (loss)"
+msgstr "Gain (perte)"
+
+#, python-format
+msgid "%(asset)s — %(date)s · %(kind)s · Class %(class_no)s"
+msgstr "%(asset)s — %(date)s · %(kind)s · catégorie %(class_no)s"
+
+#, python-format
+msgid "%(column)s: the disposals total %(report)s, the GL %(gl)s."
+msgstr "%(column)s : les dispositions totalisent %(report)s, le grand livre %(gl)s."
+
+#, python-format
+msgid "%(asset)s can't be amortized to the disposal date: %(fields)s missing."
+msgstr "%(asset)s ne peut pas être amorti jusqu’à la date de disposition : %(fields)s manquant."
+
+#, python-format
+msgid "Depreciation of %(asset)s is posted to %(posted)s, after its last month before a disposal on %(date)s. Roll back the depreciation runs after %(last)s first, then post the disposal."
+msgstr "L’amortissement de %(asset)s est comptabilisé jusqu’au %(posted)s, après son dernier mois avant une disposition le %(date)s. Annulez d’abord les calculs d’amortissement après le %(last)s, puis comptabilisez la disposition."
+
+#, python-format
+msgid "Amortization to the disposal date — %(asset)s"
+msgstr "Amortissement jusqu’à la date de disposition — %(asset)s"
+
+#, python-format
+msgid "Accumulated amortization removed — %(asset)s"
+msgstr "Amortissement cumulé retiré — %(asset)s"
+
+#, python-format
+msgid "Proceeds of disposal — %(asset)s"
+msgstr "Produit de disposition — %(asset)s"
+
+#, python-format
+msgid "Cost removed — %(asset)s"
+msgstr "Coût retiré — %(asset)s"
+
+#, python-format
+msgid "Gain on disposal — %(asset)s"
+msgstr "Gain sur disposition — %(asset)s"
+
+#, python-format
+msgid "Loss on disposal — %(asset)s"
+msgstr "Perte sur disposition — %(asset)s"
+
+#, python-format
+msgid "Capital cost above the disposition — %(asset)s"
+msgstr "Coût en capital excédant la disposition — %(asset)s"
+
+#, python-format
+msgid "Capital gain — %(asset)s"
+msgstr "Gain en capital — %(asset)s"
+
+#, python-format
+msgid "Disposal of %(asset)s"
+msgstr "Disposition de %(asset)s"
+
+#, python-format
+msgid "%(asset)s has no CCA class: choose its class before disposing of it."
+msgstr "%(asset)s n’a pas de catégorie de DPA : choisissez sa catégorie avant d’en disposer."
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s is posted: reopen it before a disposal changes its class pools."
+msgstr "La demande de DPA de l’année d’imposition %(year)s est comptabilisée : rouvrez-la avant qu’une disposition modifie ses catégories."
+
+#, python-format
+msgid "%(module)s locked to %(lock)s: a disposal dated %(date)s can't be posted or reversed. Choose a later date, or ask someone who manages lock dates."
+msgstr "%(module)s verrouillé jusqu’au %(lock)s : une disposition datée du %(date)s ne peut pas être comptabilisée ni contrepassée. Choisissez une date ultérieure ou demandez à une personne qui gère les dates de verrouillage."
+
+#, python-format
+msgid "A disposal dated %(date)s can't be posted: %(reason)s"
+msgstr "Une disposition datée du %(date)s ne peut pas être comptabilisée : %(reason)s"
+
+#, python-format
+msgid "Enter the proceeds in %(currency)s (0.00 or more)."
+msgstr "Saisissez le produit en %(currency)s (0,00 ou plus)."
+
+msgid "Enter a rate above zero."
+msgstr "Saisissez un taux supérieur à zéro."
+
+#, fuzzy
+#| msgid "Draft"
+msgid "draft"
+msgstr "Brouillon"
+
+#, python-format
+msgid "Receive money %(date)s%(reference)s"
+msgstr "Réception d’argent du %(date)s%(reference)s"
+
+msgid "Link the invoice or the receive money the proceeds came in by, not both."
+msgstr "Liez la facture ou la réception d’argent par laquelle le produit est arrivé, pas les deux."
+
+#, fuzzy
+#| msgid "Choose a role used in this organisation."
+msgid "Choose a document of this organisation."
+msgstr "Choisissez un rôle utilisé dans cette organisation."
+
+#, python-format
+msgid "%(document)s puts nothing in the asset disposal proceeds clearing account: code the sale's line to that account (and post it), or record the disposal without the link."
+msgstr "%(document)s ne met rien dans le compte d’attente du produit de disposition : imputez la ligne de vente à ce compte (et comptabilisez-la), ou enregistrez la disposition sans le lien."
+
+#, python-format
+msgid "%(document)s is already the proceeds of the disposal of %(asset)s: the proceeds would count twice."
+msgstr "%(document)s est déjà le produit de la disposition de %(asset)s : le produit serait compté deux fois."
+
+#, python-format
+msgid "%(document)s puts %(amount)s in the clearing account: the proceeds are %(amount)s (or leave them empty)."
+msgstr "%(document)s met %(amount)s dans le compte d’attente : le produit est de %(amount)s (ou laissez-le vide)."
+
+#, python-format
+msgid "%(asset)s is %(status)s: only a registered asset can be disposed of."
+msgstr "%(asset)s est %(status)s : seule une immobilisation inscrite peut faire l’objet d’une disposition."
+
+msgid "Choose sale, scrap, trade-in or lost."
+msgstr "Choisissez vente, mise au rebut, échange ou perte."
+
+msgid "Enter the part disposed as a percentage above 0 and up to 100 (two decimals)."
+msgstr "Saisissez la partie disposée en pourcentage, supérieur à 0 et jusqu’à 100 (deux décimales)."
+
+msgid "Proceeds can't be negative."
+msgstr "Le produit ne peut pas être négatif."
+
+#, python-format
+msgid "%(asset)s went into service on %(start)s: dispose of it on that day or later."
+msgstr "%(asset)s a été mis en service le %(start)s : disposez-en ce jour-là ou plus tard."
+
+#, python-format
+msgid "%(date)s is in the future: record the disposal when it has happened."
+msgstr "Le %(date)s est dans le futur : enregistrez la disposition une fois qu’elle a eu lieu."
+
+#, python-format
+msgid "Part of %(asset)s was disposed of on %(last)s: a later disposal can't be earlier."
+msgstr "Une partie de %(asset)s a fait l’objet d’une disposition le %(last)s : une disposition suivante ne peut pas être antérieure."
+
+msgid "An asset can't be traded in for itself: choose the new asset."
+msgstr "Une immobilisation ne peut pas être échangée contre elle-même : choisissez la nouvelle immobilisation."
+
+#, python-format
+msgid "Say why the disposal is reversed (%(min)s characters at least)."
+msgstr "Indiquez pourquoi la disposition est contrepassée (au moins %(min)s caractères)."
+
+#, python-format
+msgid "This disposal of %(asset)s is %(status)s already."
+msgstr "Cette disposition de %(asset)s est déjà %(status)s."
+
+#, python-format
+msgid "%(asset)s was disposed of again on %(date)s: reverse that disposal first (disposals are reversed newest first)."
+msgstr "%(asset)s a fait l’objet d’une autre disposition le %(date)s : contrepassez d’abord celle-ci (les dispositions sont contrepassées de la plus récente à la plus ancienne)."
+
+#, python-format
+msgid "Depreciation of the rest of %(asset)s is posted to %(posted)s, after this disposal. Roll back the depreciation runs after %(date)s first."
+msgstr "L’amortissement du reste de %(asset)s est comptabilisé jusqu’au %(posted)s, après cette disposition. Annulez d’abord les calculs d’amortissement après le %(date)s."
+
+#, python-format
+msgid "Reversal of the disposal of %(asset)s — %(reason)s"
+msgstr "Contrepassation de la disposition de %(asset)s — %(reason)s"
+
+msgid "A later disposal of the asset must be reversed first."
+msgstr "Une disposition ultérieure de l’immobilisation doit d’abord être contrepassée."
+
+#, python-format
+msgid "The CCA claim for the tax year %(year)s is posted: reopen it first."
+msgstr "La demande de DPA de l’année d’imposition %(year)s est comptabilisée : rouvrez-la d’abord."
+
 #, python-format
 msgid "Asset from bill %(number)s"
 msgstr "Immobilisation de la facture %(number)s"
@@ -870,11 +1216,6 @@ msgstr "version"
 
 #, fuzzy
 #| msgid "rate type"
-msgid "asset type"
-msgstr "type de taux"
-
-#, fuzzy
-#| msgid "rate type"
 msgid "asset types"
 msgstr "type de taux"
 
@@ -1023,6 +1364,9 @@ msgstr "Ajouter, importer, modifier et enregistrer des immobilisations, les cré
 msgid "Preview, post and roll back depreciation runs, and set the monthly automatic run (posts journals to the accounting book)"
 msgstr "Prévisualiser, comptabiliser et annuler les calculs d’amortissement, et régler le calcul mensuel automatique (comptabilise des écritures dans les livres comptables)"
 
+msgid "Preview, post and reverse disposals of fixed assets (posts journals to both books and changes the CCA class pools)"
+msgstr "Prévisualiser, comptabiliser et contrepasser les dispositions d’immobilisations (comptabilise des écritures dans les deux livres et modifie les catégories de DPA)"
+
 msgid "Import, publish and apply depreciation templates: the default methods of every new asset (practice admins and organisation admins)"
 msgstr "Importer, publier et appliquer les modèles d'amortissement : les méthodes par défaut de chaque nouvelle immobilisation (administrateurs du cabinet et de l'organisation)"
 
@@ -1089,11 +1433,6 @@ msgstr "Calcul d’amortissement au %(date)s"
 
 msgid "run"
 msgstr "calcul"
-
-#, fuzzy
-#| msgid "rate type"
-msgid "asset"
-msgstr "type de taux"
 
 msgid "book"
 msgstr ""
@@ -2791,9 +3130,6 @@ msgstr "Attribuer ce contact"
 msgid "Contact named like the payee"
 msgstr "Contact portant le nom du bénéficiaire"
 
-msgid "type"
-msgstr "type"
-
 msgid "match"
 msgstr "correspondance"
 
@@ -3126,9 +3462,6 @@ msgstr "Rapprochement bancaire — %(account)s"
 
 msgid "Each amount to pay is more than 0.00, with at most 2 decimals."
 msgstr "Chaque montant à payer est supérieur à 0,00, avec au plus 2 décimales."
-
-msgid "That invoice doesn't exist."
-msgstr "Cette facture n’existe pas."
 
 msgid "That bill doesn't exist."
 msgstr "Cette facture fournisseur n’existe pas."
@@ -3796,9 +4129,6 @@ msgstr "date de début"
 
 msgid "end date"
 msgstr "date de fin"
-
-msgid "notes"
-msgstr "notes"
 
 msgid "budget"
 msgstr "budget"
@@ -4725,6 +5055,12 @@ msgstr ""
 msgid "Add and edit tracked stock items, categories, supplier links, price lists and customer prices"
 msgstr ""
 
+msgid "See best sellers by quantity, revenue and margin, ABC classes and the lines behind them"
+msgstr "Voir les meilleurs vendeurs par quantité, produits et marge, les classes ABC et les lignes qui les composent"
+
+msgid "Change the inventory analytics settings (ABC class thresholds)"
+msgstr "Modifier les paramètres d’analyse des stocks (seuils des classes ABC)"
+
 msgid "See loans, their schedules' terms, accounts, balances and events"
 msgstr "Voir les prêts, les conditions de leurs calendriers, leurs comptes, soldes et événements"
 
@@ -5579,11 +5915,6 @@ msgstr ""
 msgid "The expiry date can't be before the issue date."
 msgstr "La date de début doit être égale ou antérieure à la date de fin."
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
-msgid "Choose a document of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
-
 msgid "This document was deleted: upload the certificate again."
 msgstr ""
 
@@ -6144,9 +6475,6 @@ msgstr "Saisissez le solde du compte au débit ou au crédit."
 msgid "The tax book balance is a positive debit or a positive credit (leave both empty when it is the same as the accounting balance)."
 msgstr ""
 
-msgid "invoice"
-msgstr "facture"
-
 msgid "bill"
 msgstr "facture fournisseur"
 
@@ -6325,9 +6653,6 @@ msgstr "devise d’origine"
 
 msgid "to currency"
 msgstr "devise cible"
-
-msgid "exchange rate"
-msgstr "taux de change"
 
 msgid "exchange rates"
 msgstr "taux de change"
@@ -8088,9 +8413,6 @@ msgstr "%(account)s n’est pas un compte bancaire. Choisissez le compte bancair
 msgid "Payment %(n)s of %(count)s — %(loan)s"
 msgstr "Correction des soldes d’ouverture au %(date)s — %(reason)s"
 
-msgid "Enter a date as YYYY-MM-DD."
-msgstr "Entrez une date au format AAAA-MM-JJ."
-
 #, fuzzy
 #| msgid "%(name)s has no statement lines. Download the statement again for a period with transactions."
 msgid "Name one bank line: a statement line or a bank transaction."
@@ -9317,6 +9639,139 @@ msgstr ""
 msgid "Add a Goods received not invoiced account (current liability) to the chart of accounts to receive tracked stock."
 msgstr ""
 
+msgid "Class A must be above 0 %, class B 0 % or more, and A + B below 100 % (two decimals at most)."
+msgstr "La classe A doit dépasser 0 %, la classe B être d’au moins 0 %, et A + B rester sous 100 % (deux décimales au plus)."
+
+#, python-format
+msgid "Choose one of: %(presets)s."
+msgstr "Choisissez parmi : %(presets)s."
+
+#, python-format
+msgid "Nothing found for %(name)s."
+msgstr "Aucun résultat pour %(name)s."
+
+#, python-format
+msgid "Choose one of: %(types)s."
+msgstr "Choisissez parmi : %(types)s."
+
+#, python-format
+msgid "Choose one of: %(metrics)s."
+msgstr "Choisissez parmi : %(metrics)s."
+
+#, fuzzy
+#| msgid "A tax code can't end before it starts."
+msgid "The period ends before it starts."
+msgstr "Un code de taxe ne peut pas se terminer avant de commencer."
+
+msgid "Choose top or bottom."
+msgstr "Choisissez les premiers ou les derniers."
+
+#, python-format
+msgid "Show between 1 and %(max)s items."
+msgstr "Affichez entre 1 et %(max)s articles."
+
+msgid "Choose csv or xlsx."
+msgstr "Choisissez csv ou xlsx."
+
+#, python-format
+msgid "Best sellers %(from)s – %(to)s"
+msgstr "Meilleurs vendeurs du %(from)s au %(to)s"
+
+msgid "Choose an item."
+msgstr "Choisissez un article."
+
+msgid "Kind"
+msgstr "Type"
+
+msgid "Item code"
+msgstr "Code d’article"
+
+msgid "Item"
+msgstr "Article"
+
+msgid "Location"
+msgstr "Emplacement"
+
+msgid "COGS"
+msgstr "CMV"
+
+msgid "Margin"
+msgstr "Marge"
+
+msgid "Lines"
+msgstr "Lignes"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Cost correction"
+msgstr "Correction de coût"
+
+msgid "fact ID"
+msgstr "ID du fait"
+
+#, fuzzy
+#| msgid "Stripe customer"
+msgid "customer"
+msgstr "Client Stripe"
+
+#, fuzzy
+#| msgid "Export the list"
+msgid "price list"
+msgstr "Exporter la liste"
+
+msgid "item type"
+msgstr "type d’article"
+
+#, fuzzy
+#| msgid "base unit"
+msgid "quantity (base unit)"
+msgstr "unité de base"
+
+msgid "net revenue (base currency)"
+msgstr "produits nets (monnaie de base)"
+
+msgid "cost of goods sold (base currency)"
+msgstr "coût des marchandises vendues (monnaie de base)"
+
+#, fuzzy
+#| msgid "decision"
+msgid "revision"
+msgstr "décision"
+
+msgid "document line"
+msgstr "ligne du document"
+
+msgid "sales item fact"
+msgstr "fait de vente d’article"
+
+msgid "sales item facts"
+msgstr "faits de vente d’articles"
+
+msgid "sales fact state"
+msgstr "état des faits de vente"
+
+msgid "sales fact states"
+msgstr "états des faits de vente"
+
+msgid "class A: share of revenue (%)"
+msgstr "classe A : part des produits (%)"
+
+msgid "class B: next share of revenue (%)"
+msgstr "classe B : part suivante des produits (%)"
+
+msgid "analytics settings"
+msgstr "paramètres d’analyse"
+
+msgid "Analytics settings"
+msgstr "Paramètres d’analyse"
+
+msgid "Top 5 items by margin"
+msgstr "Les 5 articles à la plus forte marge"
+
+msgid "The items that made the most gross margin this month."
+msgstr "Les articles qui ont dégagé la plus forte marge brute ce mois-ci."
+
 #, fuzzy
 #| msgid "Use a date like 2026-03-31."
 msgid "Use a date like 2026-11-30."
@@ -9531,11 +9986,6 @@ msgstr "ligne de nomenclature"
 
 msgid "bill of materials lines"
 msgstr "lignes de nomenclature"
-
-#, fuzzy
-#| msgid "base unit"
-msgid "quantity (base unit)"
-msgstr "unité de base"
 
 msgid "labour / overhead"
 msgstr "main-d’œuvre et frais généraux"
@@ -9937,9 +10387,6 @@ msgstr "Coût du mouvement contre-passé"
 msgid "Transferred cost"
 msgstr "Coût transféré"
 
-msgid "Cost correction"
-msgstr "Correction de coût"
-
 msgid "Landed cost"
 msgstr "Frais d’approche"
 
@@ -9981,9 +10428,6 @@ msgstr "mouvements de stock"
 msgid "A stock movement can't be changed: reverse it instead."
 msgstr "Un mouvement de stock ne peut pas être modifié : contrepassez-le plutôt."
 
-msgid "Reversed"
-msgstr ""
-
 #, fuzzy
 #| msgid "started at"
 msgid "posted"
@@ -9992,11 +10436,6 @@ msgstr "commencée le"
 #, fuzzy
 #| msgid "Forever"
 msgid "reversed"
-msgstr "Pour toujours"
-
-#, fuzzy
-#| msgid "Forever"
-msgid "reversed by"
 msgstr "Pour toujours"
 
 #, fuzzy
@@ -10414,6 +10853,9 @@ msgstr "Ajouter et modifier des emplacements, et préparer des ajustements et de
 msgid "Post and reverse stock adjustments and transfers (they post journals)"
 msgstr "Comptabiliser et contrepasser des ajustements et des transferts de stock (ils passent des écritures)"
 
+msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
+msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
+
 #, python-format
 msgid "%(name)s isn't a supplier of this organisation: add the supplier role first."
 msgstr "%(name)s n’est pas un fournisseur de cette organisation : ajoutez d’abord le rôle de fournisseur."
@@ -10593,10 +11035,6 @@ msgstr "Une ligne ne fait pas partie de %(order)s."
 #| msgid "invoice number"
 msgid "Bill %(number)s"
 msgstr "numéro de facture"
-
-#, python-format
-msgid "Invoice %(number)s"
-msgstr "Facture %(number)s"
 
 #, python-format
 msgid "Credit note %(number)s"
@@ -10903,9 +11341,6 @@ msgstr "%(status)s · commencé le %(date)s"
 
 msgid "Blind count: system quantities are not printed."
 msgstr "Comptage à l’aveugle : les quantités du système ne sont pas imprimées."
-
-msgid "Item"
-msgstr "Article"
 
 msgid "Batch / serial"
 msgstr "Lot / série"
@@ -11524,11 +11959,6 @@ msgstr "code d’erreur"
 
 #, fuzzy
 #| msgid "Export the list"
-msgid "price list"
-msgstr "Exporter la liste"
-
-#, fuzzy
-#| msgid "Export the list"
 msgid "price lists"
 msgstr "Exporter la liste"
 
@@ -11614,11 +12044,6 @@ msgstr "Contacts"
 #| msgid "This user isn't a member of this organisation. Choose one of its users."
 msgid "%(name)s isn't a customer of this organisation: add the customer role first."
 msgstr "Cet utilisateur n’est pas membre de cette organisation. Choisissez l’un de ses utilisateurs."
-
-#, fuzzy
-#| msgid "Stripe customer"
-msgid "customer"
-msgstr "Client Stripe"
 
 #, fuzzy
 #| msgid "supplier"
@@ -12231,6 +12656,12 @@ msgstr "Déduction pour amortissement (livre fiscal)"
 msgid "Accumulated CCA (tax book)"
 msgstr "DPA cumulée (livre fiscal)"
 
+msgid "Asset disposal proceeds clearing"
+msgstr "Compte d’attente – produit de disposition d’immobilisations"
+
+msgid "Gain or loss on disposal of assets"
+msgstr "Gain ou perte sur disposition d’immobilisations"
+
 msgid "Current assets"
 msgstr ""
 
@@ -12388,6 +12819,9 @@ msgstr "Paiement de prêt"
 
 msgid "Loan interest accrual"
 msgstr "Intérêts courus du prêt"
+
+msgid "Asset disposal"
+msgstr "Disposition d’immobilisation"
 
 msgid "General"
 msgstr "Général"
@@ -14547,9 +14981,6 @@ msgstr "Coûts directs"
 msgid "Time at cost"
 msgstr "Temps au coût"
 
-msgid "Margin"
-msgstr "Marge"
-
 msgid "Margin %"
 msgstr "Marge (%)"
 
@@ -14845,11 +15276,6 @@ msgstr ""
 #| msgid "Invite users to the organisation"
 msgid "Bill %(number)s — %(contact)s"
 msgstr "Inviter des utilisateurs dans l’organisation"
-
-#, fuzzy
-#| msgid "Draft"
-msgid "draft"
-msgstr "Brouillon"
 
 msgid "Enter the supplier's invoice number before approving the bill."
 msgstr ""
@@ -15188,16 +15614,6 @@ msgstr "Reçu"
 #| msgid "Received"
 msgid "received by"
 msgstr "Reçu"
-
-#, fuzzy
-#| msgid "released at"
-msgid "reversed at"
-msgstr "libérée le"
-
-#, fuzzy
-#| msgid "release reason"
-msgid "reversal reason"
-msgstr "motif de libération"
 
 #, fuzzy
 #| msgid "receipt sent at"
@@ -16427,9 +16843,6 @@ msgstr "Expliqué par"
 msgid "The control account differs from the open items by %(amount)s. Journals without a contact found: %(count)s."
 msgstr ""
 
-msgid "Gain (loss)"
-msgstr "Gain (perte)"
-
 msgid "Realised gain (loss)"
 msgstr "Gain (perte) réalisé"
 
@@ -17063,11 +17476,6 @@ msgstr "numéro de facture"
 #| msgid "invoice number"
 msgid "invoice lines"
 msgstr "numéro de facture"
-
-#, fuzzy
-#| msgid "decision"
-msgid "revision"
-msgstr "décision"
 
 #, fuzzy
 #| msgid "number"
@@ -18362,11 +18770,6 @@ msgstr ""
 #, python-format
 msgid "%(date)s isn't the start of your financial year. The switch is saved with approval %(ref)s."
 msgstr ""
-
-#, fuzzy
-#| msgid "A tax code can't end before it starts."
-msgid "The period ends before it starts."
-msgstr "Un code de taxe ne peut pas se terminer avant de commencer."
 
 #, fuzzy, python-format
 #| msgid "The end date is before the start date."
@@ -20064,118 +20467,6 @@ msgstr ""
 #| msgid "Statement of activity"
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
-
-#, python-format
-msgid "About"
-msgstr "À propos"
-
-msgid "Analytics settings"
-msgstr "Paramètres d’analyse"
-
-#, python-format
-msgid "Best sellers %(from)s – %(to)s"
-msgstr "Meilleurs vendeurs du %(from)s au %(to)s"
-
-msgid "COGS"
-msgstr "CMV"
-
-msgid "Change the inventory analytics settings (ABC class thresholds)"
-msgstr "Modifier les paramètres d’analyse des stocks (seuils des classes ABC)"
-
-msgid "Choose an item."
-msgstr "Choisissez un article."
-
-msgid "Choose csv or xlsx."
-msgstr "Choisissez csv ou xlsx."
-
-#, python-format
-msgid "Choose one of: %(metrics)s."
-msgstr "Choisissez parmi : %(metrics)s."
-
-#, python-format
-msgid "Choose one of: %(presets)s."
-msgstr "Choisissez parmi : %(presets)s."
-
-#, python-format
-msgid "Choose one of: %(types)s."
-msgstr "Choisissez parmi : %(types)s."
-
-msgid "Choose top or bottom."
-msgstr "Choisissez les premiers ou les derniers."
-
-msgid "Class A must be above 0 %, class B 0 % or more, and A + B below 100 % (two decimals at most)."
-msgstr "La classe A doit dépasser 0 %, la classe B être d’au moins 0 %, et A + B rester sous 100 % (deux décimales au plus)."
-
-msgid "Item code"
-msgstr "Code d’article"
-
-msgid "Kind"
-msgstr "Type"
-
-msgid "Lines"
-msgstr "Lignes"
-
-msgid "Location"
-msgstr "Emplacement"
-
-#, python-format
-msgid "Nothing found for %(name)s."
-msgstr "Aucun résultat pour %(name)s."
-
-msgid "See best sellers by quantity, revenue and margin, ABC classes and the lines behind them"
-msgstr "Voir les meilleurs vendeurs par quantité, produits et marge, les classes ABC et les lignes qui les composent"
-
-msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
-msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
-
-#, python-format
-msgid "Show between 1 and %(max)s items."
-msgstr "Affichez entre 1 et %(max)s articles."
-
-msgid "analytics settings"
-msgstr "paramètres d’analyse"
-
-msgid "class A: share of revenue (%)"
-msgstr "classe A : part des produits (%)"
-
-msgid "class B: next share of revenue (%)"
-msgstr "classe B : part suivante des produits (%)"
-
-msgid "cost of goods sold (base currency)"
-msgstr "coût des marchandises vendues (monnaie de base)"
-
-msgid "document line"
-msgstr "ligne du document"
-
-msgid "duration (ms)"
-msgstr "durée (ms)"
-
-msgid "fact ID"
-msgstr "ID du fait"
-
-msgid "item type"
-msgstr "type d’article"
-
-msgid "net revenue (base currency)"
-msgstr "produits nets (monnaie de base)"
-
-msgid "sales fact state"
-msgstr "état des faits de vente"
-
-msgid "sales fact states"
-msgstr "états des faits de vente"
-
-msgid "sales item fact"
-msgstr "fait de vente d’article"
-
-msgid "sales item facts"
-msgstr "faits de vente d’articles"
-
-msgid "Top 5 items by margin"
-msgstr "Les 5 articles à la plus forte marge"
-
-msgid "The items that made the most gross margin this month."
-msgstr "Les articles qui ont dégagé la plus forte marge brute ce mois-ci."
 
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
 #~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."

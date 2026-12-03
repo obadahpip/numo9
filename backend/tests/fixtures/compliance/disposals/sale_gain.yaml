@@ -1,0 +1,30 @@
+# I-05-T12 — sale at a book gain, below the capital cost (no capital gain).
+name: sale_gain
+asset:
+  name: Reception desk
+  cost: '10000.00'
+  in_service_date: '2026-07-01'
+  useful_life_months: 84          # straight-line, full month: 10,000 / 84 = 119.05 a month
+  cca_class_no: '8'
+runs_to: '2026-08-31'             # July + August posted by the runs: 238.10
+pool: {class_no: '8', opening_ucc: '9000.00'}
+disposal: {date: '2026-11-20', kind: sale, proceeds: '9600.00', cost_pct: '100'}
+# Worked: catch-up Sep–Nov = 10,000 × 5 / 84 − 238.10 = 595.24 − 238.10 = 357.14 (November counts
+# in full); NBV = 10,000 − 595.24 = 9,404.76; gain = 9,600 − 9,404.76 = 195.24.
+# Tax: disposition = lesser of 9,600 and 10,000 = 9,600; accumulated CCA gives up 400.00;
+# Class 8 UCC 9,000 − 9,600 = (600) → recapture at the year end (I-03-T10), not here.
+expected:
+  accounting: {catch_up: '357.14', cost_removed: '10000.00', accum_removed: '595.24',
+               nbv: '9404.76', gain_loss: '195.24'}
+  tax: {tax_year: 2026, class_no: '8', capital_cost: '10000.00', disposition: '9600.00',
+        capital_gain: '0.00', ucc_after: '-600.00'}
+  asset_status: disposed
+  journal:
+  - ['6500', '357.14', '0.00', accounting]
+  - ['1621', '0.00', '357.14', accounting]
+  - ['1621', '595.24', '0.00', accounting]
+  - ['2320', '9600.00', '0.00', both]
+  - ['1620', '0.00', '10000.00', both]
+  - ['4510', '0.00', '195.24', accounting]
+  - ['1790', '400.00', '0.00', tax]
+  net_income: {accounting: '-161.90', tax: '0.00'}   # −357.14 + 195.24; nothing in the tax P&L

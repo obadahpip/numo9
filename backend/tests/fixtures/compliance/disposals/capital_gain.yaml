@@ -1,0 +1,30 @@
+# I-05-T12 — sold above its capital cost: capital gain in the tax book.
+name: capital_gain
+asset:
+  name: Reception desk
+  cost: '10000.00'
+  in_service_date: '2026-07-01'
+  useful_life_months: 84
+  cca_class_no: '8'
+runs_to: '2026-08-31'
+pool: {class_no: '8', opening_ucc: '9000.00'}
+disposal: {date: '2026-11-20', kind: sale, proceeds: '12000.00', cost_pct: '100'}
+# Worked: catch-up 357.14, NBV 9,404.76, book gain 12,000 − 9,404.76 = 2,595.24.
+# Tax: disposition = lesser of 12,000 and 10,000 = 10,000 (only the capital cost leaves the class:
+# UCC 9,000 − 10,000 = (1,000) → recapture at the year end); capital gain 2,000.00 flagged (G-08
+# applies the inclusion rate); accumulated CCA gives up nothing.
+expected:
+  accounting: {catch_up: '357.14', cost_removed: '10000.00', accum_removed: '595.24',
+               nbv: '9404.76', gain_loss: '2595.24'}
+  tax: {tax_year: 2026, class_no: '8', capital_cost: '10000.00', disposition: '10000.00',
+        capital_gain: '2000.00', ucc_after: '-1000.00'}
+  asset_status: disposed
+  journal:
+  - ['6500', '357.14', '0.00', accounting]
+  - ['1621', '0.00', '357.14', accounting]
+  - ['1621', '595.24', '0.00', accounting]
+  - ['2320', '12000.00', '0.00', both]
+  - ['1620', '0.00', '10000.00', both]
+  - ['4510', '0.00', '2595.24', accounting]
+  - ['4510', '0.00', '2000.00', tax]
+  net_income: {accounting: '2238.10', tax: '2000.00'}  # −357.14 + 2,595.24; the capital gain

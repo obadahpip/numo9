@@ -1,0 +1,32 @@
+# I-05-T12 — partial disposal: 40 % of the asset sold.
+name: partial
+asset:
+  name: Reception desk
+  cost: '10000.00'
+  in_service_date: '2026-07-01'
+  useful_life_months: 84
+  cca_class_no: '8'
+runs_to: '2026-08-31'
+pool: {class_no: '8', opening_ucc: '9000.00'}
+disposal: {date: '2026-11-20', kind: sale, proceeds: '3000.00', cost_pct: '40'}
+# Worked: catch-up of the whole asset 357.14 (accumulated 595.24); 40 % removed: cost 4,000.00,
+# accumulated 238.10 (595.24 × 0.4 = 238.096), NBV 3,761.90, loss 3,000 − 3,761.90 = (761.90).
+# The rest — cost 6,000.00, accumulated 357.14 — stays registered and resumes in December:
+# 6,000 × 6 / 84 − 357.14 = 428.57 − 357.14 = 71.43 (its straight-line path).
+# Tax: capital cost 4,000; disposition 3,000; accumulated CCA gives up 1,000; UCC 6,000.00.
+expected:
+  accounting: {catch_up: '357.14', cost_removed: '4000.00', accum_removed: '238.10',
+               nbv: '3761.90', gain_loss: '-761.90'}
+  tax: {tax_year: 2026, class_no: '8', capital_cost: '4000.00', disposition: '3000.00',
+        capital_gain: '0.00', ucc_after: '6000.00'}
+  asset_status: registered
+  next_run: {period_end: '2026-12-31', amount: '71.43'}
+  journal:
+  - ['6500', '357.14', '0.00', accounting]
+  - ['1621', '0.00', '357.14', accounting]
+  - ['1621', '238.10', '0.00', accounting]
+  - ['2320', '3000.00', '0.00', both]
+  - ['1620', '0.00', '4000.00', both]
+  - ['4510', '761.90', '0.00', accounting]
+  - ['1790', '1000.00', '0.00', tax]
+  net_income: {accounting: '-1119.04', tax: '0.00'}  # −357.14 − 761.90
