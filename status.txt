@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1415   Remaining: 1372   Progress: 50.77%
+TOTAL ATOMIC TASKS: 2787   Completed: 1416   Remaining: 1371   Progress: 50.81%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1810,7 +1810,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-03-T16 — UCC carry-forward when claim < max (closing UCC higher by unclaimed amount)
 
 [L-01]
-❌ L-01-T01 — Spike & ADR: grid library (e.g. Glide Data Grid / custom canvas) and formula engine (HyperFormula licence check vs formula.js + own parser)
+✅ L-01-T01 — Spike & ADR: grid library (e.g. Glide Data Grid / custom canvas) and formula engine (HyperFormula licence check vs formula.js + own parser)
 ❌ L-01-T02 — Wireframes: sheet workspace, formula bar, tabs, status bar
 ❌ L-01-T03 — Workbook, Worksheet, CellData (sparse JSON per sheet, version int) models
 ❌ L-01-T04 — Server formula evaluator (Python) matching client engine on shared test vectors
