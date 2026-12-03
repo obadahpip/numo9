@@ -61,6 +61,36 @@ the **capital gain** — ``AssetDisposal.capital_gain`` and its flag ``has_capit
 capital cost leaves the class. Recapture and terminal loss are evaluated at the year end on the CCA
 schedule (I-03-T10), never here. ``pool_effect`` gives the preview the class's UCC before and
 after the disposition.
+
+**Preview and post** (I-05-T06) — ``DisposalRequest`` is what the person enters: date, type,
+proceeds (or a foreign amount: translated at the rate of the disposal date, R-01
+``resolve_rate`` — or the rate given — half-up to the cent), part disposed, the linked invoice /
+receive money, the asset a trade-in went towards, notes. ``check_request`` refuses, each with a
+stable code: an asset that isn't registered (a draft, or disposed of already —
+``assets.disposal.not_registered``); a date before the asset went into service, in the future, or
+before the asset's last disposal; an unknown type; a part outside 0 < % ≤ 100; negative proceeds;
+a missing rate; and a date **on or before the GL lock** that applies to the person (A-05) — the
+message names it: "GL locked to 30 Jun 2026: …" (``assets.disposal.locked``). ``preview`` then
+works out the catch-up, both books, the class pool before / after and the journal — **writing
+nothing** (only a missing system account of the chart template may be added).
+
+``post_disposal`` does the same inside **one transaction** holding the depreciation runs' advisory
+lock of the organisation (``runs.serialise_runs``: a run and a disposal never interleave): the
+journal through the ledger's posting service (C-02 ``post_journal``, caller ``disposal``, lock
+module GL — a closed period or a lock set meanwhile is answered with the same named refusal), the
+``AssetDisposal`` row with every figure of the preview, the asset's status (Disposed when the whole
+asset goes; a partial disposal leaves it Registered), the class pool (``feed_pool``) and the event
+``assets.disposal.posted`` — all or nothing. What is posted is the preview's figures by
+construction (the same function).
+
+**Partial disposals afterwards** — ``carried(organisation, assets)`` gives a partially disposed
+asset's cost still carried (cost − every posted disposal's cost removed), its residual value
+shrunk in proportion, and where its amortization resumes (``resume_from``: the month after the
+disposal's last amortized month, with the accumulated amortization left and the fiscal year's
+opening for declining balance). The depreciation runs read it (``runs.positions`` and the settings
+of ``runs.preview``), so the next run charges only the rest; the register ↔ GL reconciliation and
+the continuity report count each disposal's cost and accumulated amortization out on its date
+(``disposal_cost`` / ``disposal_accumulated``, registered in ``AssetsConfig.ready``).
 """
 
 from __future__ import annotations
@@ -74,8 +104,8 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext as _
 
 from .book import ZERO, BookSettings, IncompleteSettings, cents, stop_month
-from .disposal_models import HUNDRED
-from .models import AssetType, FixedAsset
+from .disposal_models import HUNDRED, AssetDisposal, DisposalKind, DisposalStatus
+from .models import AssetStatus, AssetType, FixedAsset
 
 #: Refusals answered with HTTP 409 by the API (the state of the books, not the input).
 CONFLICT_CODES = frozenset(
@@ -123,8 +153,11 @@ class CatchUp:
     last_run_end: dt.date | None
 
 
-def book_settings(asset: FixedAsset, disposal_date: dt.date | None = None) -> BookSettings:
-    """The asset's accounting-book settings, ending on ``disposal_date``."""
+def book_settings(
+    asset: FixedAsset, disposal_date: dt.date | None = None, state: Carried | None = None
+) -> BookSettings:
+    """The asset's accounting-book settings (of the part still carried after earlier partial
+    disposals), ending on ``disposal_date``."""
     try:
         settings = BookSettings.of(asset)
     except IncompleteSettings as missing:
@@ -134,6 +167,7 @@ def book_settings(asset: FixedAsset, disposal_date: dt.date | None = None) -> Bo
             asset=str(asset),
             fields=", ".join(missing.fields),
         ) from missing
+    settings = carried_settings(settings, state)
     return replace(settings, disposal_date=disposal_date) if disposal_date else settings
 
 
@@ -141,7 +175,7 @@ def catch_up(organisation: Any, asset: FixedAsset, disposal_date: dt.date) -> Ca
     """The asset's amortization from its position to ``disposal_date`` (module docstring)."""
     from .runs import FiscalYears, asset_line, month_end, positions
 
-    settings = book_settings(asset, disposal_date)
+    settings = book_settings(asset, disposal_date, carried(organisation, [asset]).get(asset.pk))
     position = positions(organisation, [asset])[asset.pk]
     stop = stop_month(disposal_date, settings.convention)
     assert stop is not None  # noqa: S101 — a disposal date always stops the asset
@@ -255,6 +289,9 @@ class TaxFigures:
 
     capital_cost: Decimal
     proceeds: Decimal
+    #: The book cost removed (the cost account's credit, both books); the capital cost is lower
+    #: only for a class with a cost limit (Class 10.1).
+    book_cost: Decimal | None = None
 
     @property
     def disposition(self) -> Decimal:
@@ -269,12 +306,20 @@ class TaxFigures:
 
     @property
     def accumulated_cca(self) -> Decimal:
-        """What accumulated CCA gives up so the tax book's UCC falls by the disposition only."""
-        return self.capital_cost - self.disposition
+        """What accumulated CCA gives up so the tax book's UCC falls by the disposition only (the
+        cost line removes the book cost from both books)."""
+        cost = self.capital_cost if self.book_cost is None else self.book_cost
+        return cost - self.disposition
 
 
-def tax_figures(capital_cost: Decimal, proceeds: Decimal) -> TaxFigures:
-    return TaxFigures(capital_cost=cents(capital_cost), proceeds=cents(proceeds))
+def tax_figures(
+    capital_cost: Decimal, proceeds: Decimal, book_cost: Decimal | None = None
+) -> TaxFigures:
+    return TaxFigures(
+        capital_cost=cents(capital_cost),
+        proceeds=cents(proceeds),
+        book_cost=None if book_cost is None else cents(book_cost),
+    )
 
 
 @dataclass(frozen=True)
@@ -535,22 +580,583 @@ def unfeed_pool(organisation: Any, tax_year: int, class_no: str, disposition: De
     )
 
 
+# ---- partially disposed assets (I-05-T06) -------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Carried:
+    """What is left of a partially disposed asset (module docstring)."""
+
+    cost: Decimal
+    residual: Decimal
+    resume_from: dt.date | None
+    accumulated: Decimal
+    year_opening: Decimal | None
+
+
+def carried(organisation: Any, assets: list[FixedAsset]) -> dict[int, Carried]:
+    """The part still carried of each asset with posted disposals (module docstring)."""
+    by_id = {asset.pk: asset for asset in assets}
+    if not by_id:
+        return {}
+    found: dict[int, Carried] = {}
+    with org_context_of(organisation):
+        rows = AssetDisposal.objects.filter(
+            asset_id__in=list(by_id), status=DisposalStatus.POSTED
+        ).order_by("asset_id", "disposal_date", "created_at", "pk")
+        for row in rows:
+            asset = by_id[row.asset_id]
+            previous = found.get(asset.pk)
+            cost = (previous.cost if previous else Decimal(asset.cost)) - Decimal(row.cost_disposed)
+            whole = Decimal(asset.cost)
+            residual = cents(Decimal(asset.residual_value or 0) * cost / whole) if whole else ZERO
+            found[asset.pk] = Carried(
+                cost=cost,
+                residual=residual,
+                resume_from=row.resume_from,
+                accumulated=Decimal(row.accum_before) - Decimal(row.accum_disposed),
+                year_opening=row.year_opening_after,
+            )
+    return found
+
+
+def carried_settings(settings: BookSettings, state: Carried | None) -> BookSettings:
+    """``settings`` for the part still carried."""
+    if state is None:
+        return settings
+    return replace(settings, cost=state.cost, residual=min(state.residual, state.cost))
+
+
+def resumed_position(state: Carried, last_end: dt.date | None) -> Any:
+    """Where the runs continue a partially disposed asset: after the disposal, unless a later run
+    already charged it (``runs.Position``)."""
+    from .runs import Position
+
+    if state.resume_from is None or (last_end is not None and last_end >= state.resume_from):
+        return None
+    return Position(
+        start=state.resume_from,
+        accumulated=state.accumulated,
+        year_opening=state.year_opening,
+        last_end=state.resume_from - dt.timedelta(days=1),
+    )
+
+
+def disposal_accumulated(organisation: Any, as_of: dt.date) -> tuple[dict[int, Decimal], set[int]]:
+    """The reconciliation's accumulated source: per asset type, the catch-ups charged less the
+    accumulated amortization removed by posted disposals dated on or before ``as_of``; and every
+    disposal journal and reversal dated on or before it (explained)."""
+    from django.db.models import F, Sum
+
+    with org_context_of(organisation):
+        amounts = {
+            row["asset_type_id"]: Decimal(row["net"] or ZERO)
+            for row in AssetDisposal.objects.filter(
+                status=DisposalStatus.POSTED, disposal_date__lte=as_of
+            )
+            .values("asset_type_id")
+            .annotate(net=Sum(F("catch_up") - F("accum_disposed")))
+            .order_by("asset_type_id")
+        }
+        entries: set[int] = set()
+        for journal, reversal in AssetDisposal.objects.filter(disposal_date__lte=as_of).values_list(
+            "journal_id", "reversal_journal_id"
+        ):
+            entries.add(journal)
+            if reversal is not None:
+                entries.add(reversal)
+    return amounts, entries
+
+
+def disposal_cost(organisation: Any, as_of: dt.date) -> dict[int, Decimal]:
+    """The reconciliation's cost source: per asset type, the cost removed by posted disposals
+    dated on or before ``as_of``."""
+    from django.db.models import Sum
+
+    with org_context_of(organisation):
+        return {
+            row["asset_type_id"]: -Decimal(row["cost"] or ZERO)
+            for row in AssetDisposal.objects.filter(
+                status=DisposalStatus.POSTED, disposal_date__lte=as_of
+            )
+            .values("asset_type_id")
+            .annotate(cost=Sum("cost_disposed"))
+            .order_by("asset_type_id")
+        }
+
+
+@dataclass(frozen=True)
+class Moves:
+    """An asset's disposals before and within a continuity period."""
+
+    cost_before: Decimal = ZERO
+    cost_within: Decimal = ZERO
+    catch_up_before: Decimal = ZERO
+    catch_up_within: Decimal = ZERO
+    removed_before: Decimal = ZERO
+    removed_within: Decimal = ZERO
+
+
+def continuity_moves(organisation: Any, date_from: dt.date, date_to: dt.date) -> dict[int, Moves]:
+    """Per asset, posted disposals' cost removed, catch-up and accumulated removed before
+    ``date_from`` and from ``date_from`` to ``date_to`` (the continuity report, I-02-T10)."""
+    from django.db.models import Q, Sum
+
+    def total(field: str, when: Q) -> Any:
+        return Sum(field, filter=when)
+
+    before, within = Q(disposal_date__lt=date_from), Q(disposal_date__gte=date_from)
+    with org_context_of(organisation):
+        rows = (
+            AssetDisposal.objects.filter(status=DisposalStatus.POSTED, disposal_date__lte=date_to)
+            .values("asset_id")
+            .annotate(
+                cost_before=total("cost_disposed", before),
+                cost_within=total("cost_disposed", within),
+                catch_up_before=total("catch_up", before),
+                catch_up_within=total("catch_up", within),
+                removed_before=total("accum_disposed", before),
+                removed_within=total("accum_disposed", within),
+            )
+            .order_by("asset_id")
+        )
+        return {
+            row["asset_id"]: Moves(
+                **{
+                    key: Decimal(row[key] or ZERO)
+                    for key in (
+                        "cost_before",
+                        "cost_within",
+                        "catch_up_before",
+                        "catch_up_within",
+                        "removed_before",
+                        "removed_within",
+                    )
+                }
+            )
+            for row in rows
+        }
+
+
+# ---- request, preview, post (I-05-T06) -----------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class DisposalRequest:
+    """What the person enters (module docstring)."""
+
+    disposal_date: dt.date
+    kind: str = DisposalKind.SALE
+    proceeds: Decimal = ZERO
+    cost_pct: Decimal = HUNDRED
+    currency: str = ""
+    foreign_proceeds: Decimal | None = None
+    exchange_rate: Decimal | None = None
+    invoice: Any = None
+    bank_transaction: Any = None
+    trade_in_for: Any = None
+    notes: str = ""
+
+
+@dataclass(frozen=True)
+class Proceeds:
+    amount: Decimal
+    currency: str = ""
+    foreign: Decimal | None = None
+    rate: Decimal | None = None
+    rate_date: dt.date | None = None
+    rate_source: str = ""
+
+
+@dataclass(frozen=True)
+class DisposalPreview:
+    """Both books of a disposal, as ``post_disposal`` posts them (module docstring)."""
+
+    asset: FixedAsset
+    request: DisposalRequest
+    proceeds: Proceeds
+    catch_up: CatchUp
+    book: BookFigures
+    tax: TaxFigures
+    tax_year: int
+    class_no: str
+    pool: PoolEffect
+    accounts: DisposalAccounts
+    journal: Any
+    residual_after: Decimal
+
+    @property
+    def resume_from(self) -> dt.date | None:
+        return None if self.book.is_full else self.catch_up.stop
+
+    @property
+    def year_opening_after(self) -> Decimal | None:
+        opening = self.catch_up.year_opening
+        if self.book.is_full or opening is None:
+            return None
+        return Decimal(opening) - share(Decimal(opening), self.book.cost_pct)
+
+
+def field_refusal(field: str, message: str, code: str, **params: Any) -> DisposalRefused:
+    text = message % params if params else message
+    return DisposalRefused({field: [ValidationError(text, code=code)]})
+
+
+def lock_refusal(organisation: Any, day: dt.date, user: Any = None) -> DisposalRefused | None:
+    """The refusal naming the lock date that stops a disposal (or its reversal) dated ``day``."""
+    from numo9.orgsettings.locks import check_lock
+    from numo9.orgsettings.models import LockModule
+
+    from .runs import LOCK_NAMES, person_of
+
+    violation = check_lock(organisation, LockModule.GL, day, person_of(user))
+    if violation is None:
+        return None
+    return refuse(
+        _(
+            "%(module)s locked to %(lock)s: a disposal dated %(date)s can't be posted or reversed. "
+            "Choose a later date, or ask someone who manages lock dates."
+        ),
+        "assets.disposal.locked",
+        module=LOCK_NAMES.get(violation.module, str(LockModule(violation.module).label)),
+        lock=human_date(violation.date),
+        date=human_date(day),
+    )
+
+
+def posting_refusal(error: Any, day: dt.date) -> DisposalRefused:
+    detail = getattr(error, "detail", None)
+    reason = str(detail.get("detail", "")) if isinstance(detail, dict) else str(error)
+    return refuse(
+        _("A disposal dated %(date)s can't be posted: %(reason)s"),
+        "assets.disposal.locked",
+        date=human_date(day),
+        reason=reason,
+    )
+
+
+def last_disposal(organisation: Any, asset: FixedAsset) -> AssetDisposal | None:
+    with org_context_of(organisation):
+        found: AssetDisposal | None = (
+            AssetDisposal.objects.filter(asset=asset, status=DisposalStatus.POSTED)
+            .order_by("-disposal_date", "-created_at", "-pk")
+            .first()
+        )
+        return found
+
+
+def resolve_proceeds(organisation: Any, request: DisposalRequest) -> Proceeds:
+    """The proceeds in CAD: as entered, or the foreign amount at the rate of the disposal date."""
+    from numo9.currencies.rates import RateMissing, base_currency, resolve_rate
+
+    currency = (request.currency or "").upper()
+    if not currency or currency == base_currency(organisation).upper():
+        return Proceeds(cents(request.proceeds))
+    if request.foreign_proceeds is None or Decimal(request.foreign_proceeds) < 0:
+        raise field_refusal(
+            "foreign_proceeds",
+            _("Enter the proceeds in %(currency)s (0.00 or more)."),
+            "assets.disposal.proceeds",
+            currency=currency,
+        )
+    foreign = cents(Decimal(request.foreign_proceeds))
+    if request.exchange_rate is not None:
+        rate, day, source = Decimal(request.exchange_rate), request.disposal_date, "manual"
+    else:
+        try:
+            found = resolve_rate(organisation, currency, request.disposal_date)
+        except RateMissing as missing:
+            raise field_refusal(
+                "exchange_rate", missing.messages[0], "assets.disposal.rate_missing"
+            ) from missing
+        rate, day, source = found.rate, found.rate_date, found.source
+    if rate <= 0:
+        raise field_refusal(
+            "exchange_rate", _("Enter a rate above zero."), "assets.disposal.rate_missing"
+        )
+    return Proceeds(cents(foreign * rate), currency, foreign, rate, day, source)
+
+
+def check_request(
+    organisation: Any,
+    asset: FixedAsset,
+    request: DisposalRequest,
+    *,
+    today: dt.date | None = None,
+    user: Any = None,
+) -> Proceeds:
+    """Refuse a disposal the books can't take (module docstring); returns the proceeds in CAD."""
+    if asset.status != AssetStatus.REGISTERED or asset.deleted_at is not None:
+        raise refuse(
+            _("%(asset)s is %(status)s: only a registered asset can be disposed of."),
+            "assets.disposal.not_registered",
+            asset=str(asset),
+            status=str(asset.get_status_display()).lower(),
+        )
+    day = request.disposal_date
+    if request.kind not in DisposalKind.values:
+        raise field_refusal(
+            "kind", _("Choose sale, scrap, trade-in or lost."), "assets.disposal.kind"
+        )
+    pct = Decimal(request.cost_pct)
+    if not Decimal(0) < pct <= HUNDRED or pct != pct.quantize(Decimal("0.01")):
+        raise field_refusal(
+            "cost_pct",
+            _("Enter the part disposed as a percentage above 0 and up to 100 (two decimals)."),
+            "assets.disposal.cost_pct",
+        )
+    if Decimal(request.proceeds or 0) < 0:
+        raise field_refusal(
+            "proceeds", _("Proceeds can't be negative."), "assets.disposal.proceeds"
+        )
+    started = asset.in_service_date or asset.purchase_date
+    if started is not None and day < started:
+        raise field_refusal(
+            "disposal_date",
+            _("%(asset)s went into service on %(start)s: dispose of it on that day or later."),
+            "assets.disposal.date_before_service",
+            asset=str(asset),
+            start=human_date(started),
+        )
+    if today is None:
+        from django.utils import timezone
+
+        from numo9.orgsettings.locks import local_date
+
+        today = local_date(organisation, timezone.now())
+    if day > today:
+        raise field_refusal(
+            "disposal_date",
+            _("%(date)s is in the future: record the disposal when it has happened."),
+            "assets.disposal.date_future",
+            date=human_date(day),
+        )
+    previous = last_disposal(organisation, asset)
+    if previous is not None and day < previous.disposal_date:
+        raise field_refusal(
+            "disposal_date",
+            _("Part of %(asset)s was disposed of on %(last)s: a later disposal can't be earlier."),
+            "assets.disposal.before_last_disposal",
+            asset=str(asset),
+            last=human_date(previous.disposal_date),
+        )
+    if request.trade_in_for is not None and request.trade_in_for.pk == asset.pk:
+        raise field_refusal(
+            "trade_in_for",
+            _("An asset can't be traded in for itself: choose the new asset."),
+            "assets.disposal.trade_in_for",
+        )
+    locked = lock_refusal(organisation, day, user)
+    if locked is not None:
+        raise locked
+    return resolve_proceeds(organisation, request)
+
+
+def capital_cost_of(asset: FixedAsset, cost_before: Decimal, cost_pct: Decimal) -> Decimal:
+    """The capital cost of the part disposed: the asset's cost (up to its class's cost limit,
+    Class 10.1) in proportion to what is still carried, times the part disposed."""
+    whole = Decimal(asset.cost)
+    capped = whole
+    cap = getattr(asset.cca_class, "cost_cap", None)
+    if cap is not None:
+        capped = min(whole, Decimal(cap))
+    carried_capital = cents(capped * Decimal(cost_before) / whole) if whole else ZERO
+    return share(carried_capital, cost_pct)
+
+
+def preview(
+    organisation: Any,
+    asset: FixedAsset,
+    request: DisposalRequest,
+    *,
+    today: dt.date | None = None,
+    user: Any = None,
+    source_id: str = "",
+) -> DisposalPreview:
+    """Both books of the disposal (module docstring); nothing is written."""
+    proceeds = check_request(organisation, asset, request, today=today, user=user)
+    state = carried(organisation, [asset]).get(asset.pk)
+    catch = catch_up(organisation, asset, request.disposal_date)
+    cost_before = state.cost if state is not None else Decimal(asset.cost)
+    book = book_figures(
+        cost_before=cost_before,
+        accum_before=catch.accumulated,
+        proceeds=proceeds.amount,
+        cost_pct=request.cost_pct,
+        catch_up=catch.amount,
+    )
+    tax = tax_figures(
+        capital_cost_of(asset, cost_before, book.cost_pct), book.proceeds, book.cost_disposed
+    )
+    class_no = class_no_of(asset)
+    tax_year = tax_year_of(organisation, request.disposal_date)
+    _refuse_posted_claim(organisation, tax_year)
+    accounts = disposal_accounts(organisation, asset.asset_type, person_of_user(user))
+    spec = journal_spec(
+        asset=asset,
+        disposal_date=request.disposal_date,
+        book=book,
+        tax=tax,
+        accounts=accounts,
+        source_id=source_id,
+    )
+    residual = state.residual if state is not None else Decimal(asset.residual_value or 0)
+    return DisposalPreview(
+        asset=asset,
+        request=request,
+        proceeds=proceeds,
+        catch_up=catch,
+        book=book,
+        tax=tax,
+        tax_year=tax_year,
+        class_no=class_no,
+        pool=pool_effect(organisation, tax_year, class_no, tax.disposition),
+        accounts=accounts,
+        journal=spec,
+        residual_after=residual - share(residual, book.cost_pct),
+    )
+
+
+def person_of_user(user: Any) -> Any:
+    from .runs import person_of
+
+    return person_of(user)
+
+
+def post_disposal(
+    organisation: Any,
+    asset: FixedAsset,
+    request: DisposalRequest,
+    *,
+    user: Any = None,
+    today: dt.date | None = None,
+) -> AssetDisposal:
+    """Post the disposal (module docstring): journal, disposal, asset, pool — one transaction."""
+    from django.db import transaction
+    from django.utils import timezone
+
+    from numo9.audit import service as audit
+    from numo9.ledger.periods import PeriodClosed
+    from numo9.ledger.renumber import acting_as
+    from numo9.ledger.services import post_journal
+    from numo9.orgsettings.locks import LockedPeriod
+
+    from .runs import journal_label, serialise_runs
+
+    person = person_of_user(user)
+    with org_context_of(organisation), transaction.atomic(), acting_as(person):
+        serialise_runs(organisation)
+        locked: FixedAsset = (
+            FixedAsset.objects.select_for_update(of=("self",))
+            .select_related("asset_type", "cca_class")
+            .get(pk=asset.pk)
+        )
+        disposal = AssetDisposal(organisation=organisation, asset=locked)
+        result = preview(
+            organisation,
+            locked,
+            request,
+            today=today,
+            user=person,
+            source_id=str(disposal.public_id),
+        )
+        try:
+            entry = post_journal(
+                result.journal, organisation=organisation, user=person, caller=CALLER
+            )
+        except (LockedPeriod, PeriodClosed) as error:
+            raise posting_refusal(error, request.disposal_date) from error
+        book, tax = result.book, result.tax
+        disposal.asset_type = locked.asset_type
+        disposal.disposal_date = request.disposal_date
+        disposal.kind = request.kind
+        disposal.status = DisposalStatus.POSTED
+        disposal.proceeds = book.proceeds
+        disposal.currency = result.proceeds.currency
+        disposal.foreign_proceeds = result.proceeds.foreign
+        disposal.exchange_rate = result.proceeds.rate
+        disposal.cost_pct = book.cost_pct
+        disposal.invoice = request.invoice
+        disposal.bank_transaction = request.bank_transaction
+        disposal.trade_in_for = request.trade_in_for
+        disposal.notes = (request.notes or "")[:500]
+        disposal.cost_before = book.cost_before
+        disposal.cost_disposed = book.cost_disposed
+        disposal.catch_up = book.catch_up
+        disposal.catch_up_from = result.catch_up.start
+        disposal.catch_up_months = result.catch_up.months
+        disposal.accum_before = book.accum_before
+        disposal.accum_disposed = book.accum_disposed
+        disposal.nbv_disposed = book.nbv
+        disposal.gain_loss = book.gain_loss
+        disposal.resume_from = result.resume_from
+        disposal.year_opening_after = result.year_opening_after
+        disposal.tax_year = result.tax_year
+        disposal.cca_class_no = result.class_no
+        disposal.capital_cost = tax.capital_cost
+        disposal.tax_disposition = tax.disposition
+        disposal.capital_gain = tax.capital_gain
+        disposal.journal = entry
+        disposal.posted_at = timezone.now()
+        disposal.posted_by = person
+        disposal.created_by = person
+        disposal.save()
+        if book.is_full:
+            locked.status = AssetStatus.DISPOSED
+            locked.save()
+        feed_pool(
+            organisation,
+            result.tax_year,
+            result.class_no,
+            tax.disposition,
+            reason="disposal_posted",
+        )
+        audit.record(
+            "assets.disposal.posted",
+            obj=disposal,
+            meta={
+                "asset": locked.number,
+                "date": request.disposal_date.isoformat(),
+                "kind": request.kind,
+                "cost_pct": f"{book.cost_pct:.2f}",
+                "proceeds": f"{book.proceeds:.2f}",
+                "gain_loss": f"{book.gain_loss:.2f}",
+                "catch_up": f"{book.catch_up:.2f}",
+                "tax_disposition": f"{tax.disposition:.2f}",
+                "capital_gain": f"{tax.capital_gain:.2f}",
+                "journal": journal_label(entry),
+            },
+            actor=person,
+        )
+        return disposal
+
+
 __all__ = [
     "CALLER",
     "CONFLICT_CODES",
     "SOURCE_TYPE",
     "BookFigures",
+    "Carried",
     "CatchUp",
+    "DisposalPreview",
+    "DisposalRequest",
     "DisposalAccounts",
     "DisposalRefused",
     "TaxFigures",
     "book_figures",
+    "carried",
     "catch_up",
+    "check_request",
     "class_no_of",
+    "continuity_moves",
+    "disposal_accumulated",
+    "disposal_cost",
     "disposal_accounts",
     "feed_pool",
     "journal_spec",
     "pool_effect",
+    "post_disposal",
+    "preview",
     "share",
     "tax_figures",
     "tax_year_of",

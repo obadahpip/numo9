@@ -3,12 +3,15 @@
 The register ties to the GL every time it is opened (gap #34: Xero's register isn't linked to the
 chart). ``reconcile(organisation, as_of)`` compares, for each asset type at ``as_of``:
 
-- **cost** — the register: the cost of the **registered** assets of the type bought (purchase
-  date, else in-service date) on or before ``as_of``; the GL: the accounting-book balance (debit
+- **cost** — the register: the cost of the **registered** (and disposed) assets of the type
+  bought (purchase date, else in-service date) on or before ``as_of``, less what the registered
+  cost sources take out (``register_cost_source``: I-05's disposals dated on or before
+  ``as_of``); the GL: the accounting-book balance (debit
   − credit) of the type's cost account;
 - **accumulated amortization** — the register: the assets' opening accumulated amortization
   plus what the registered accumulated sources add (``register_accumulated_source``: I-02's
-  posted depreciation runs add their charges); the GL: the credit balance of the type's
+  posted depreciation runs add their charges; I-05's disposals their catch-up less the
+  accumulated amortization they removed); the GL: the credit balance of the type's
   accumulated amortization account.
 
 Each row has both differences (register − GL) and, when a difference isn't zero, the
@@ -45,6 +48,17 @@ MAX_LINES = 50
 #: ``fn(organisation, as_of) -> ({asset_type_id: accumulated}, {explained journal entry ids})``.
 AccumulatedSource = Callable[[Any, dt.date], tuple[dict[int, Decimal], set[int]]]
 ACCUMULATED_SOURCES: list[AccumulatedSource] = []
+
+
+#: ``fn(organisation, as_of) -> {asset_type_id: cost change}`` (I-05 disposals: negative).
+CostSource = Callable[[Any, dt.date], dict[int, Decimal]]
+COST_SOURCES: list[CostSource] = []
+
+
+def register_cost_source(source: CostSource) -> None:
+    """Add what changes the register's cost after purchase (I-05's disposals)."""
+    if source not in COST_SOURCES:
+        COST_SOURCES.append(source)
 
 
 def register_accumulated_source(source: AccumulatedSource) -> None:
@@ -114,7 +128,9 @@ class Reconciliation:
 
 
 def _in_register(as_of: dt.date) -> Any:
-    return FixedAsset.objects.filter(deleted_at__isnull=True, status=AssetStatus.REGISTERED).filter(
+    return FixedAsset.objects.filter(
+        deleted_at__isnull=True, status__in=(AssetStatus.REGISTERED, AssetStatus.DISPOSED)
+    ).filter(
         Q(purchase_date__lte=as_of)
         | Q(purchase_date__isnull=True, in_service_date__lte=as_of)
         | Q(purchase_date__isnull=True, in_service_date__isnull=True)
@@ -179,10 +195,16 @@ def reconcile(organisation: Any, as_of: dt.date, *, with_lines: bool = True) -> 
         per_type = {
             row["asset_type_id"]: row
             for row in assets.values("asset_type_id").annotate(
-                cost=Sum("cost"), opening=Sum("opening_accum_dep"), count=Count("pk")
+                cost=Sum("cost"),
+                opening=Sum("opening_accum_dep"),
+                count=Count("pk", filter=Q(status=AssetStatus.REGISTERED)),
             )
         }
         accumulated: dict[int, Decimal] = defaultdict(lambda: ZERO)
+        cost_change: dict[int, Decimal] = defaultdict(lambda: ZERO)
+        for cost_source in COST_SOURCES:
+            for type_id, amount in cost_source(organisation, as_of).items():
+                cost_change[type_id] += amount
         explained = _explained_entries(assets)
         for source in ACCUMULATED_SOURCES:
             amounts, entries = source(organisation, as_of)
@@ -193,7 +215,7 @@ def reconcile(organisation: Any, as_of: dt.date, *, with_lines: bool = True) -> 
         gl = balances("accounting", as_of=as_of, accounts=accounts)
 
         def register_cost(type_id: int) -> Decimal:
-            return Decimal(per_type.get(type_id, {}).get("cost") or ZERO)
+            return Decimal(per_type.get(type_id, {}).get("cost") or ZERO) + cost_change[type_id]
 
         def register_accum(type_id: int) -> Decimal:
             opening = Decimal(per_type.get(type_id, {}).get("opening") or ZERO)

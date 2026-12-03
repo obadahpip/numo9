@@ -1,17 +1,21 @@
 """Fixed-asset continuity report (I-02-T10): cost and accumulated amortization rolled forward from
 ``date_from`` to ``date_to``, by asset type and by asset — and tied to the GL.
 
-For each **registered** asset (drafts aren't in the books; disposals and their dates are I-05's,
-so the disposal columns are 0.00 until then — ``DISPOSAL_SOURCES`` is the hook):
+For each **registered** or **disposed** asset (drafts aren't in the books), with I-05's posted
+disposals (``disposals.continuity_moves``) on their dates:
 
 - **cost** — *opening*: the cost of an asset bought (purchase date, else in-service date — the
-  register ↔ GL rule of I-01-T13) before ``date_from``; *additions*: bought from ``date_from`` to
-  ``date_to``; *disposals*; *closing* = opening + additions − disposals;
+  register ↔ GL rule of I-01-T13) before ``date_from``, less the cost disposed of before then;
+  *additions*: bought from ``date_from`` to ``date_to``; *disposals*: the cost removed by
+  disposals in the period; *closing* = opening + additions − disposals;
 - **accumulated amortization** — *opening*: the opening accumulated amortization brought in at
   conversion (I-01-T08) plus the asset's lines of **posted** runs whose period end is before
-  ``date_from``; *charge*: lines of posted runs with a period end from ``date_from`` to
-  ``date_to``; *disposals*; *closing* = opening + charge − disposals. A rolled-back run is left
-  out: its journal and the reversal are both in the GL and net to zero;
+  ``date_from`` and the catch-up of earlier disposals, less the accumulated amortization they
+  removed; *charge*: lines of posted runs with a period end from ``date_from`` to ``date_to`` plus
+  the catch-up amortization of disposals in the period; *disposals*: the accumulated amortization
+  they removed; *closing* = opening + charge − disposals. A rolled-back run (or reversed
+  disposal) is left out: its journal and the reversal are both in the GL and net to zero. An asset
+  disposed of entirely before the period has no row;
 - **NBV** = closing cost − closing accumulated.
 
 Rows by asset type (with their assets) and totals. **Closing = GL**: the closing columns are
@@ -27,7 +31,6 @@ from __future__ import annotations
 
 import datetime as dt
 from collections import defaultdict
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
@@ -40,11 +43,6 @@ from .models import AssetStatus, AssetType, FixedAsset
 from .run_models import DepreciationLine, DepreciationRun, RunStatus
 
 ZERO = Decimal("0.00")
-
-#: ``fn(organisation, date_from, date_to) -> {asset_id: (cost, accumulated)}`` disposed in the
-#: period (I-05 disposals).
-DisposalSource = Callable[[Any, dt.date, dt.date], dict[int, tuple[Decimal, Decimal]]]
-DISPOSAL_SOURCES: list[DisposalSource] = []
 
 
 def run_accumulated(organisation: Any, as_of: dt.date) -> tuple[dict[int, Decimal], set[int]]:
@@ -161,7 +159,10 @@ def continuity(organisation: Any, date_from: dt.date, date_to: dt.date) -> Conti
         raise ValueError("date_to is before date_from")
     with org_context(organisation):
         assets = list(
-            FixedAsset.objects.filter(deleted_at__isnull=True, status=AssetStatus.REGISTERED)
+            FixedAsset.objects.filter(
+                deleted_at__isnull=True,
+                status__in=(AssetStatus.REGISTERED, AssetStatus.DISPOSED),
+            )
             .filter(
                 Q(purchase_date__lte=date_to)
                 | Q(purchase_date__isnull=True, in_service_date__lte=date_to)
@@ -181,9 +182,9 @@ def continuity(organisation: Any, date_from: dt.date, date_to: dt.date) -> Conti
         )
         for row in lines:
             charged[row["asset_id"]] = (row["before"] or ZERO, row["within"] or ZERO)
-        disposed: dict[int, tuple[Decimal, Decimal]] = {}
-        for source in DISPOSAL_SOURCES:
-            disposed.update(source(organisation, date_from, date_to))
+        from .disposals import Moves, continuity_moves
+
+        disposed = continuity_moves(organisation, date_from, date_to)
         types = {
             t.pk: t
             for t in AssetType.objects.filter(deleted_at__isnull=True).select_related(
@@ -195,15 +196,21 @@ def continuity(organisation: Any, date_from: dt.date, date_to: dt.date) -> Conti
         bought = asset.purchase_date or asset.in_service_date
         before, within = charged[asset.pk]
         cost = Decimal(asset.cost)
-        out_cost, out_accum = disposed.get(asset.pk, (ZERO, ZERO))
+        moves = disposed.get(asset.pk, Moves())
         roll = Roll(
-            opening_cost=cost if bought is not None and bought < date_from else ZERO,
+            opening_cost=(cost if bought is not None and bought < date_from else ZERO)
+            - moves.cost_before,
             additions=cost if bought is not None and bought >= date_from else ZERO,
-            cost_disposals=out_cost,
-            opening_accum=Decimal(asset.opening_accum_dep or 0) + before,
-            charge=within,
-            accum_disposals=out_accum,
+            cost_disposals=moves.cost_within,
+            opening_accum=Decimal(asset.opening_accum_dep or 0)
+            + before
+            + moves.catch_up_before
+            - moves.removed_before,
+            charge=within + moves.catch_up_within,
+            accum_disposals=moves.removed_within,
         )
+        if asset.status == AssetStatus.DISPOSED and roll == Roll() and asset.pk in disposed:
+            continue  # disposed of entirely before the period
         kind = types[asset.asset_type_id]
         row = rows.get(kind.pk)
         if row is None:

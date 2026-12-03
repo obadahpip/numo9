@@ -76,6 +76,13 @@ class AssetsConfig(AppConfig):
         # Posted depreciation runs explain the accumulated amortization accounts (I-02-T10).
         register_accumulated_source(run_accumulated)
 
+        from .disposals import disposal_accumulated, disposal_cost
+        from .reconciliation import register_cost_source
+
+        # Posted disposals take cost and accumulated amortization out on their date (I-05-T06).
+        register_accumulated_source(disposal_accumulated)
+        register_cost_source(disposal_cost)
+
         # Rows the tenant-isolation sweep makes for the asset endpoints (I-01-T04, T06).
         SWEEP_FACTORIES["assets.AssetType"] = _sweep_asset_type
         SWEEP_FACTORIES["assets.FixedAsset"] = _sweep_fixed_asset
