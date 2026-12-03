@@ -8,7 +8,7 @@ One row per **item × location** of tracked stock that had stock on hand on some
 **Velocity & σ** (H-10-T03) — from the ``SalesItemFact`` snapshot (H-09): the net quantity sold
 per day (invoice lines of current revisions, voids negated, credit notes negative — so net of
 returns). A credit-note row without a location (goods not back in stock) counts at the
-organisation's default location. Per pair:
+organisation's default location (left out when the organisation has none). Per pair:
 
 - **history start** = the first stock movement or sale of the pair; when it falls inside the
   window, the pair has **insufficient history** and only the days from it count (``days``);
@@ -127,50 +127,48 @@ class PairVelocity:
 
 _VELOCITY_SQL = """
 WITH sales AS (
-  SELECT f.item_id, COALESCE(f.location_id, %(default)s) AS location_id, f.date,
+  SELECT f.item_id, COALESCE(f.location_id, %(default)s::bigint) AS location_id, f.date,
          SUM(f.qty_base) AS qty
   FROM inventory_salesitemfact f JOIN items_item i ON i.id = f.item_id
   WHERE f.organisation_id = %(org)s AND f.date BETWEEN %(start)s AND %(end)s
-    AND i.type = 'tracked'
+    AND i.type = 'tracked' AND COALESCE(f.location_id, %(default)s::bigint) IS NOT NULL
   GROUP BY 1, 2, 3),
-stock AS (
-  SELECT item_id, location_id, date, qty FROM inventory_stockdailysnapshot
-  WHERE organisation_id = %(org)s AND date BETWEEN %(start)s AND %(end)s),
+held AS (
+  -- One pass over the window's snapshots: days with stock. A snapshot row never predates the
+  -- pair's first movement, so every row is inside the pair's history.
+  SELECT item_id, location_id, COUNT(*) FILTER (WHERE qty > 0) AS days
+  FROM inventory_stockdailysnapshot
+  WHERE organisation_id = %(org)s AND date BETWEEN %(start)s AND %(end)s
+  GROUP BY 1, 2),
+sold AS (
+  -- The closing stock of each sale day through the primary key (one lookup per sale day).
+  SELECT s.item_id, s.location_id, SUM(s.qty) AS qty, SUM(s.qty * s.qty) AS squares,
+         MIN(s.date) AS first,
+         COUNT(*) FILTER (WHERE s.qty <> 0 AND COALESCE(k.qty, 0) <= 0) AS sale_days_out
+  FROM sales s LEFT JOIN inventory_stockdailysnapshot k
+    ON k.organisation_id = %(org)s AND k.date = s.date AND k.item_id = s.item_id
+   AND k.location_id = s.location_id
+  GROUP BY 1, 2),
 pairs AS (
-  SELECT DISTINCT item_id, location_id FROM stock
-  UNION SELECT DISTINCT item_id, location_id FROM sales),
+  SELECT item_id, location_id FROM held UNION SELECT item_id, location_id FROM sold),
 firsts AS (
   SELECT m.item_id, m.location_id, MIN(m.date) AS first
   FROM inventory_stockmovement m JOIN pairs p
     ON p.item_id = m.item_id AND p.location_id = m.location_id
   WHERE m.organisation_id = %(org)s AND m.date <= %(end)s
   GROUP BY 1, 2),
-first_sales AS (SELECT item_id, location_id, MIN(date) AS first FROM sales GROUP BY 1, 2),
 spans AS (
-  SELECT p.item_id, p.location_id,
-         LEAST(f.first, fs.first) AS first,
-         GREATEST(%(start)s::date, COALESCE(LEAST(f.first, fs.first), %(start)s::date)) AS since
+  SELECT p.item_id, p.location_id, LEAST(f.first, s.first) AS first,
+         GREATEST(%(start)s::date, COALESCE(LEAST(f.first, s.first), %(start)s::date)) AS since,
+         s.qty, s.squares, s.sale_days_out, h.days AS held
   FROM pairs p
   LEFT JOIN firsts f ON f.item_id = p.item_id AND f.location_id = p.location_id
-  LEFT JOIN first_sales fs ON fs.item_id = p.item_id AND fs.location_id = p.location_id),
-sold AS (
-  SELECT s.item_id, s.location_id, SUM(s.qty) AS qty, SUM(s.qty * s.qty) AS squares,
-         COUNT(*) FILTER (WHERE s.qty <> 0 AND COALESCE(k.qty, 0) <= 0) AS sale_days_out
-  FROM sales s LEFT JOIN stock k
-    ON k.item_id = s.item_id AND k.location_id = s.location_id AND k.date = s.date
-  GROUP BY 1, 2),
-held AS (
-  SELECT k.item_id, k.location_id, COUNT(*) AS days
-  FROM stock k JOIN spans sp ON sp.item_id = k.item_id AND sp.location_id = k.location_id
-  WHERE k.qty > 0 AND k.date >= sp.since
-  GROUP BY 1, 2)
-SELECT sp.item_id, sp.location_id, sp.first, (%(end)s::date - sp.since + 1) AS history_days,
-       COALESCE(h.days, 0), COALESCE(s.sale_days_out, 0), COALESCE(s.qty, 0),
-       COALESCE(s.squares, 0)
-FROM spans sp
-LEFT JOIN sold s ON s.item_id = sp.item_id AND s.location_id = sp.location_id
-LEFT JOIN held h ON h.item_id = sp.item_id AND h.location_id = sp.location_id
-WHERE %(location)s::bigint IS NULL OR sp.location_id = %(location)s::bigint
+  LEFT JOIN sold s ON s.item_id = p.item_id AND s.location_id = p.location_id
+  LEFT JOIN held h ON h.item_id = p.item_id AND h.location_id = p.location_id)
+SELECT item_id, location_id, first, (%(end)s::date - since + 1) AS history_days,
+       COALESCE(held, 0), COALESCE(sale_days_out, 0), COALESCE(qty, 0), COALESCE(squares, 0)
+FROM spans
+WHERE %(location)s::bigint IS NULL OR location_id = %(location)s::bigint
 """
 
 
@@ -186,14 +184,27 @@ def run_sql(organisation: Any, sql: str, params: dict[str, Any]) -> list[tuple[A
         return [tuple(row) for row in cursor.fetchall()]
 
 
-def base_params(organisation: Any, query: MovementQuery) -> dict[str, Any]:
-    from .locations import default_location
+def default_location_id(organisation: Any) -> int | None:
+    """The default location (credit-note rows without a location count there); None when the
+    organisation has none — those rows are then left out (never an error on a read)."""
+    from .models import Location
 
+    found = (
+        Location._base_manager.filter(
+            organisation_id=organisation.pk, is_default=True, deleted_at__isnull=True
+        )
+        .values_list("pk", flat=True)
+        .first()
+    )
+    return int(found) if found is not None else None
+
+
+def base_params(organisation: Any, query: MovementQuery) -> dict[str, Any]:
     return {
         "org": organisation.pk,
         "start": query.start,
         "end": query.as_at,
-        "default": default_location(organisation).pk,
+        "default": default_location_id(organisation),
         "location": query.location_id,
     }
 
@@ -323,13 +334,14 @@ _RECEIPTS_SQL = (
 )
 
 _SALES_SQL = (
-    "SELECT f.item_id, COALESCE(f.location_id, %(default)s) AS location_id,"
+    "SELECT f.item_id, COALESCE(f.location_id, %(default)s::bigint) AS location_id,"
     " SUM(f.cogs_base) FILTER (WHERE f.date BETWEEN %(start)s AND %(end)s),"
     " MAX(f.date) FILTER (WHERE f.kind = 'invoice' AND f.qty_base > 0)"
     " FROM inventory_salesitemfact f JOIN items_item i ON i.id = f.item_id"
     " WHERE f.organisation_id = %(org)s AND f.date <= %(end)s AND i.type = 'tracked'"
+    " AND COALESCE(f.location_id, %(default)s::bigint) IS NOT NULL"
     " AND (%(location)s::bigint IS NULL"
-    "  OR COALESCE(f.location_id, %(default)s) = %(location)s::bigint)"
+    "  OR COALESCE(f.location_id, %(default)s::bigint) = %(location)s::bigint)"
     " GROUP BY 1, 2"
 )
 

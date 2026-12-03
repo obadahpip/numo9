@@ -169,11 +169,29 @@ def parse(params: Any, organisation: Any) -> MovementRequest:
 # ---- rows --------------------------------------------------------------------------------------
 
 
+@dataclass(frozen=True)
+class Ref:
+    public_id: str
+    code: str
+    name: str
+
+
 @dataclass
 class Shown:
     row: MovementRow
-    item: Any
-    location: Any
+    item: Ref
+    location: Ref
+
+
+def _refs(model: Any, organisation: Any, ids: set[int]) -> dict[int, Ref]:
+    """Public id, code and name by primary key — plain values (no model instances: the analysis
+    reads up to every item × location of the organisation)."""
+    return {
+        pk: Ref(str(public_id), code, name)
+        for pk, public_id, code, name in model._base_manager.filter(
+            organisation_id=organisation.pk, pk__in=ids
+        ).values_list("pk", "public_id", "code", "name")
+    }
 
 
 def _sort_value(shown: Shown, sort: str) -> Any:
@@ -212,18 +230,8 @@ def matching(organisation: Any, wanted: MovementRequest) -> tuple[list[Shown], d
     rows = apply(
         analyse(organisation, wanted.query), organisation, wanted.query.as_at, wanted.limits
     )
-    items = {
-        i.pk: i
-        for i in Item._base_manager.filter(
-            organisation_id=organisation.pk, pk__in={r.item_id for r in rows}
-        )
-    }
-    places = {
-        loc.pk: loc
-        for loc in Location._base_manager.filter(
-            organisation_id=organisation.pk, pk__in={r.location_id for r in rows}
-        )
-    }
+    items = _refs(Item, organisation, {r.item_id for r in rows})
+    places = _refs(Location, organisation, {r.location_id for r in rows})
     shown = [Shown(r, items[r.item_id], places[r.location_id]) for r in rows]
     if wanted.text:
         text = wanted.text.lower()
@@ -247,9 +255,9 @@ def _opt(value: Decimal | None, places: str = "") -> str | None:
 def row_body(shown: Shown, as_at: dt.date) -> dict[str, Any]:
     row, velocity = shown.row, shown.row.velocity
     return {
-        "item": {"id": str(shown.item.public_id), "code": shown.item.code, "name": shown.item.name},
+        "item": {"id": shown.item.public_id, "code": shown.item.code, "name": shown.item.name},
         "location": {
-            "id": str(shown.location.public_id),
+            "id": shown.location.public_id,
             "code": shown.location.code,
             "name": shown.location.name,
         },
