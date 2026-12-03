@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1445   Remaining: 1342   Progress: 51.85%
+TOTAL ATOMIC TASKS: 2787   Completed: 1446   Remaining: 1341   Progress: 51.88%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1844,7 +1844,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 [FN-04]
 ✅ FN-04-T01 — Wireframes: terms editor summary sentence, bill "pay now or later" banner, interest run preview, credit terms & interest screen
 ✅ FN-04-T02 — Extend PaymentTerms (B-01) with late-interest fields (rate, period basis, simple/compound, grace days, minimum charge) + migration
-❌ FN-04-T03 — Terms summary-sentence generator (en-CA ICU messages; fr-CA keys)
+✅ FN-04-T03 — Terms summary-sentence generator (en-CA ICU messages; fr-CA keys)
 ❌ FN-04-T06 — Customer overdue-interest calculator (daily on overdue balance, partial payments, grace, minimum, stop at payment, skip disputed/opt-out)
 ❌ FN-04-T07 — Interest run (periodic job + manual): preview → create interest-charge invoices (or statement lines) with tax code default "Exempt — financial service"; posting Dr AR / Cr interest income
 ❌ FN-04-T08 — Supplier interest: record from supplier statement (B-02 reconciliation) or auto-accrue per supplier terms; post Dr interest expense / Cr AP; non-deductible penalty flag (feeds K-07 tax adjustment suggestion)

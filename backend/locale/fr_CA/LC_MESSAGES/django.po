@@ -5814,6 +5814,18 @@ msgstr ""
 msgid "Amount before tax"
 msgstr "Comptabilité"
 
+msgid "per month"
+msgstr "par mois"
+
+msgid "per year"
+msgstr "par année"
+
+msgid "Simple"
+msgstr "Simple"
+
+msgid "Compound"
+msgstr "Composé"
+
 msgid "The name per language, e.g. {\"en-ca\": \"Net 30\"}."
 msgstr ""
 
@@ -5842,8 +5854,20 @@ msgstr ""
 msgid "Post the GST/HST and QST share of an early-payment discount to the tax accounts (the input tax credit or the tax charged falls with the price, E-07-T04)."
 msgstr ""
 
-msgid "late interest (% a year)"
-msgstr ""
+msgid "late interest rate (%)"
+msgstr "taux des intérêts de retard (%)"
+
+msgid "late interest rate is"
+msgstr "le taux des intérêts de retard est"
+
+msgid "late interest"
+msgstr "intérêts de retard"
+
+msgid "grace period (days after the due date)"
+msgstr "délai de grâce (jours après l’échéance)"
+
+msgid "minimum interest charge"
+msgstr "frais d’intérêts minimaux"
 
 msgid "payment term"
 msgstr ""
@@ -5872,8 +5896,15 @@ msgstr ""
 msgid "The discount window must end before the payment is due (%(days)d days)."
 msgstr ""
 
-msgid "Late interest is from 0 to 100 % a year."
-msgstr ""
+msgid "Late interest is from 0 to 100 % a year (8.333 % a month)."
+msgstr "Les intérêts de retard vont de 0 à 100 % par année (8,333 % par mois)."
+
+#, python-format
+msgid "A grace period is at most %(max)d days."
+msgstr "Un délai de grâce compte au plus %(max)d jours."
+
+msgid "A minimum interest charge can't be negative."
+msgstr "Les frais d’intérêts minimaux ne peuvent pas être négatifs."
 
 msgid "Valid"
 msgstr ""
@@ -6216,6 +6247,68 @@ msgstr "Montant dû (%(currency)s)"
 
 msgid "Please quote your account number with your payment."
 msgstr "Veuillez indiquer votre numéro de compte avec votre paiement."
+
+msgid "due at the end of the month"
+msgstr "payable à la fin du mois"
+
+#, python-format
+msgid "due %(days)d day after the end of the month"
+msgid_plural "due %(days)d days after the end of the month"
+msgstr[0] "payable %(days)d jour après la fin du mois"
+msgstr[1] "payable %(days)d jours après la fin du mois"
+
+#, python-format
+msgid "due on the %(day)s of the following month"
+msgstr "payable le %(day)s du mois suivant"
+
+#, python-format
+msgid "due on the %(day)s of the month"
+msgstr "payable le %(day)s du mois"
+
+msgid "due on receipt"
+msgstr "payable sur réception"
+
+#, python-format
+msgid "due in %(days)d day"
+msgid_plural "due in %(days)d days"
+msgstr[0] "payable dans %(days)d jour"
+msgstr[1] "payable dans les %(days)d jours"
+
+#, python-format
+msgid "%(rate)s %% per month interest"
+msgstr "intérêts de %(rate)s %% par mois"
+
+#, python-format
+msgid "%(rate)s %% per year interest"
+msgstr "intérêts de %(rate)s %% par année"
+
+#, python-format
+msgid "%(interest)s, compounded"
+msgstr "%(interest)s, composés"
+
+#, python-format
+msgid "%(interest)s after %(days)d day's grace"
+msgid_plural "%(interest)s after %(days)d days' grace"
+msgstr[0] "%(interest)s après un délai de grâce de %(days)d jour"
+msgstr[1] "%(interest)s après un délai de grâce de %(days)d jours"
+
+#, python-format
+msgid "%(interest)s, minimum %(amount)s"
+msgstr "%(interest)s, minimum de %(amount)s"
+
+#, python-format
+msgid "%(pct)s %% off if paid within %(days)d day"
+msgid_plural "%(pct)s %% off if paid within %(days)d days"
+msgstr[0] "escompte de %(pct)s %% si payé dans %(days)d jour"
+msgstr[1] "escompte de %(pct)s %% si payé dans les %(days)d jours"
+
+#, python-format
+msgid "%(discount)s, otherwise %(due)s"
+msgstr "%(discount)s, sinon %(due)s"
+
+#, python-format
+msgid "%(first)s; %(second)s"
+msgstr "%(first)s; %(second)s"
 
 msgid "Choose a currency by its three-letter code, e.g. CAD or USD."
 msgstr ""
@@ -9703,6 +9796,8 @@ msgstr "Choisissez parmi : %(metrics)s."
 #| msgid "A tax code can't end before it starts."
 msgid "The period ends before it starts."
 msgstr "Un code de taxe ne peut pas se terminer avant de commencer."
+msgid "The period ends before it starts."
+msgstr "La période se termine avant de commencer."
 
 msgid "Choose top or bottom."
 msgstr "Choisissez les premiers ou les derniers."
@@ -9831,6 +9926,11 @@ msgstr "Client Stripe"
 #| msgid "Export the list"
 msgid "price list"
 msgstr "Exporter la liste"
+msgid "customer"
+msgstr "client"
+
+msgid "price list"
+msgstr "liste de prix"
 
 msgid "item type"
 msgstr "type d’article"
@@ -9839,6 +9939,8 @@ msgstr "type d’article"
 #| msgid "base unit"
 msgid "quantity (base unit)"
 msgstr "unité de base"
+msgid "quantity (base unit)"
+msgstr "quantité (unité de base)"
 
 msgid "net revenue (base currency)"
 msgstr "produits nets (monnaie de base)"
@@ -9850,6 +9952,8 @@ msgstr "coût des marchandises vendues (monnaie de base)"
 #| msgid "decision"
 msgid "revision"
 msgstr "décision"
+msgid "revision"
+msgstr "révision"
 
 msgid "document line"
 msgstr "ligne du document"

@@ -3864,6 +3864,23 @@
         "startsAt": "The extra starts with payment {n}; posted payments don't change.",
         "title": "What if I pay extra?"
       }
+    },
+    "creditTerms": {
+      "summary": {
+        "discount": "{pct, number} % off if paid within {days, plural, one {# day} other {# days}}",
+        "otherwise": "{discount}, otherwise {due}",
+        "dueOnReceipt": "due on receipt",
+        "dueInDays": "due in {days, plural, one {# day} other {# days}}",
+        "dueEndOfMonth": "due at the end of the month",
+        "dueAfterMonthEnd": "due {days, plural, one {# day} other {# days}} after the end of the month",
+        "dueFollowingMonth": "due on the {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} of the following month",
+        "dueCurrentMonth": "due on the {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} of the month",
+        "interest": "{rate, number} % per {period, select, month {month} other {year}} interest",
+        "compounded": "{interest}, compounded",
+        "grace": "{interest} after {days, plural, one {# day''s} other {# days''}} grace",
+        "minimum": "{interest}, minimum {amount}",
+        "join": "{first}; {second}"
+      }
     }
   },
   "form": {

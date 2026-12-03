@@ -3864,6 +3864,23 @@
         "startsAt": "The extra starts with payment {n}; posted payments don't change.",
         "title": "What if I pay extra?"
       }
+    },
+    "creditTerms": {
+      "summary": {
+        "discount": "escompte de {pct, number} % si payé dans {days, plural, one {# jour} other {les # jours}}",
+        "otherwise": "{discount}, sinon {due}",
+        "dueOnReceipt": "payable sur réception",
+        "dueInDays": "payable dans {days, plural, one {# jour} other {les # jours}}",
+        "dueEndOfMonth": "payable à la fin du mois",
+        "dueAfterMonthEnd": "payable {days, plural, one {# jour} other {# jours}} après la fin du mois",
+        "dueFollowingMonth": "payable le {day, selectordinal, one {#er} other {#}} du mois suivant",
+        "dueCurrentMonth": "payable le {day, selectordinal, one {#er} other {#}} du mois",
+        "interest": "intérêts de {rate, number} % par {period, select, month {mois} other {année}}",
+        "compounded": "{interest}, composés",
+        "grace": "{interest} après un délai de grâce de {days, plural, one {# jour} other {# jours}}",
+        "minimum": "{interest}, minimum de {amount}",
+        "join": "{first}; {second}"
+      }
     }
   },
   "form": {

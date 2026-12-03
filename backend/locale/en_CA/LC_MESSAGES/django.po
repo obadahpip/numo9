@@ -5602,6 +5602,18 @@ msgstr ""
 msgid "Amount before tax"
 msgstr ""
 
+msgid "per month"
+msgstr ""
+
+msgid "per year"
+msgstr ""
+
+msgid "Simple"
+msgstr ""
+
+msgid "Compound"
+msgstr ""
+
 msgid "The name per language, e.g. {\"en-ca\": \"Net 30\"}."
 msgstr ""
 
@@ -5626,7 +5638,19 @@ msgstr ""
 msgid "Post the GST/HST and QST share of an early-payment discount to the tax accounts (the input tax credit or the tax charged falls with the price, E-07-T04)."
 msgstr ""
 
-msgid "late interest (% a year)"
+msgid "late interest rate (%)"
+msgstr ""
+
+msgid "late interest rate is"
+msgstr ""
+
+msgid "late interest"
+msgstr ""
+
+msgid "grace period (days after the due date)"
+msgstr ""
+
+msgid "minimum interest charge"
 msgstr ""
 
 msgid "payment term"
@@ -5656,7 +5680,14 @@ msgstr ""
 msgid "The discount window must end before the payment is due (%(days)d days)."
 msgstr ""
 
-msgid "Late interest is from 0 to 100 % a year."
+msgid "Late interest is from 0 to 100 % a year (8.333 % a month)."
+msgstr ""
+
+#, python-format
+msgid "A grace period is at most %(max)d days."
+msgstr ""
+
+msgid "A minimum interest charge can't be negative."
 msgstr ""
 
 msgid "Valid"
@@ -5970,6 +6001,68 @@ msgid "Amount due (%(currency)s)"
 msgstr ""
 
 msgid "Please quote your account number with your payment."
+msgstr ""
+
+msgid "due at the end of the month"
+msgstr ""
+
+#, python-format
+msgid "due %(days)d day after the end of the month"
+msgid_plural "due %(days)d days after the end of the month"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "due on the %(day)s of the following month"
+msgstr ""
+
+#, python-format
+msgid "due on the %(day)s of the month"
+msgstr ""
+
+msgid "due on receipt"
+msgstr ""
+
+#, python-format
+msgid "due in %(days)d day"
+msgid_plural "due in %(days)d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(rate)s %% per month interest"
+msgstr ""
+
+#, python-format
+msgid "%(rate)s %% per year interest"
+msgstr ""
+
+#, python-format
+msgid "%(interest)s, compounded"
+msgstr ""
+
+#, python-format
+msgid "%(interest)s after %(days)d day's grace"
+msgid_plural "%(interest)s after %(days)d days' grace"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(interest)s, minimum %(amount)s"
+msgstr ""
+
+#, python-format
+msgid "%(pct)s %% off if paid within %(days)d day"
+msgid_plural "%(pct)s %% off if paid within %(days)d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(discount)s, otherwise %(due)s"
+msgstr ""
+
+#, python-format
+msgid "%(first)s; %(second)s"
 msgstr ""
 
 msgid "Choose a currency by its three-letter code, e.g. CAD or USD."
