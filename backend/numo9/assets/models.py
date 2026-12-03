@@ -814,3 +814,9 @@ from .cca_models import (  # noqa: E402
 )
 
 __all__ += ["CCAClaimSet", "CCAPool", "ClaimStatus", "LossCarryForward", "OpeningSource"]
+
+# ---- disposals (I-05-T02): their own module, registered here ------------------------------------
+
+from .disposal_models import AssetDisposal, DisposalKind, DisposalStatus  # noqa: E402
+
+__all__ += ["AssetDisposal", "DisposalKind", "DisposalStatus"]

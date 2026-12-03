@@ -5,7 +5,7 @@ from django.db.models.signals import post_migrate
 from django.utils.translation import gettext_lazy as _
 
 #: The record types of the register's audit history (I-01-T15; depreciation runs, I-02-T08; the
-#: CCA claim, I-03-T19).
+#: CCA claim, I-03-T19; disposals, I-05-T02).
 ASSET_AUDIT_TYPES = (
     "assets.FixedAsset",
     "assets.AssetType",
@@ -13,6 +13,7 @@ ASSET_AUDIT_TYPES = (
     "assets.CCAPool",
     "assets.CCAClaimSet",
     "assets.LossCarryForward",
+    "assets.AssetDisposal",
 )
 
 
