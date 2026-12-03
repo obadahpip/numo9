@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Sheets workspace: toolbar, formula bar, grid with frozen panes, tabs, status bar">
+<title>Numo9 wireframe — Sheets workspace: toolbar, formula bar, grid with frozen panes, tabs, status bar</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="876" y="52" width="80" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="88" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Accounting › Sheets › Lead schedule — Dec 2026</text>
+<text x="24" y="118" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Lead schedule — Dec 2026</text>
+<rect x="330" y="101" width="110" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="385.0" y="116" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">Period Dec 2026</text>
+<rect x="448" y="101" width="92" height="22" rx="11" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="494.0" y="116" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">Year-end</text>
+<text x="556" y="117" font-size="12" fill="#027A48" font-weight="600" text-anchor="start">✓ Saved · 2 s ago</text>
+<circle cx="690" cy="112" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="690" y="116" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="1150" y="100" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1210.0" y="120.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Share link</text>
+<rect x="1280" y="100" width="136" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1348.0" y="120.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Sheets list</text>
+<rect x="24" y="136" width="1392" height="40" rx="6" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<rect x="36" y="140" width="70" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="71.0" y="160.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">↶ Undo</text>
+<rect x="114" y="140" width="70" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="149.0" y="160.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">↷ Redo</text>
+<rect x="192" y="140" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="267.0" y="160.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Format: Currency ▾</text>
+<rect x="350" y="140" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="395.0" y="160.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Freeze ▾</text>
+<rect x="448" y="140" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="493.0" y="160.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Comment</text>
+<rect x="546" y="140" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="591.0" y="160.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Insert row</text>
+<rect x="644" y="140" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="689.0" y="160.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Delete row</text>
+<text x="752" y="161" font-size="12" fill="#344054" font-weight="600" text-anchor="start">Decimals  −  +</text>
+<circle cx="1400" cy="156" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="160" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="184" width="90" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="69" y="205" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">D2</text>
+<rect x="122" y="184" width="36" height="32" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="140" y="205" font-size="13" fill="#5B6472" font-weight="700" text-anchor="middle">fx</text>
+<rect x="166" y="184" width="1250" height="32" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="178" y="205" font-size="13" fill="#111111" font-weight="400" text-anchor="start" font-family="Consolas, monospace">21050</text>
+<circle cx="1400" cy="200" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="204" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="226" width="1392" height="470" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="226" width="46" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="70" y="226" width="230" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="185.0" y="245" font-size="12" fill="#344054" font-weight="700" text-anchor="middle">A</text>
+<rect x="300" y="226" width="110" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="355.0" y="245" font-size="12" fill="#344054" font-weight="700" text-anchor="middle">B</text>
+<rect x="410" y="226" width="140" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="480.0" y="245" font-size="12" fill="#344054" font-weight="700" text-anchor="middle">C</text>
+<rect x="550" y="226" width="140" height="28" rx="0" fill="#FFF3B0" stroke="#D0D5DD" stroke-width="1"/>
+<text x="620.0" y="245" font-size="12" fill="#344054" font-weight="700" text-anchor="middle">D</text>
+<rect x="690" y="226" width="140" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="760.0" y="245" font-size="12" fill="#344054" font-weight="700" text-anchor="middle">E</text>
+<rect x="830" y="226" width="140" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="900.0" y="245" font-size="12" fill="#344054" font-weight="700" text-anchor="middle">F</text>
+<rect x="970" y="226" width="140" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1040.0" y="245" font-size="12" fill="#344054" font-weight="700" text-anchor="middle">G</text>
+<rect x="1110" y="226" width="140" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1180.0" y="245" font-size="12" fill="#344054" font-weight="700" text-anchor="middle">H</text>
+<rect x="1250" y="226" width="124" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1312.0" y="245" font-size="12" fill="#344054" font-weight="700" text-anchor="middle">I</text>
+<rect x="24" y="254" width="46" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="47" y="273" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">1</text>
+<rect x="70" y="254" width="230" height="28" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="78" y="273" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Account</text>
+<rect x="300" y="254" width="110" height="28" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="308" y="273" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Code</text>
+<rect x="410" y="254" width="140" height="28" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="418" y="273" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Prior year</text>
+<rect x="550" y="254" width="140" height="28" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="558" y="273" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Unadjusted</text>
+<rect x="690" y="254" width="140" height="28" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="698" y="273" font-size="12" fill="#111111" font-weight="700" text-anchor="start">AJE</text>
+<rect x="830" y="254" width="140" height="28" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="838" y="273" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Adjusted</text>
+<rect x="970" y="254" width="140" height="28" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="978" y="273" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Tax adj.</text>
+<rect x="1110" y="254" width="140" height="28" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="1118" y="273" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Tax book</text>
+<rect x="1250" y="254" width="124" height="28" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="1258" y="273" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Ref</text>
+<rect x="24" y="282" width="46" height="28" rx="0" fill="#FFF3B0" stroke="#D0D5DD" stroke-width="1"/>
+<text x="47" y="301" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">2</text>
+<rect x="70" y="282" width="230" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="78" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Cash</text>
+<rect x="300" y="282" width="110" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="308" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1000</text>
+<rect x="410" y="282" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="542" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">18,420.00</text>
+<rect x="550" y="282" width="140" height="28" rx="0" fill="#EEF4FF" stroke="#EAECF0" stroke-width="1"/>
+<text x="682" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">21,050.00</text>
+<rect x="690" y="282" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="822" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="830" y="282" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="962" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">21,050.00</text>
+<rect x="970" y="282" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1102" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="1110" y="282" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1242" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="end">21,050.00</text>
+<rect x="1250" y="282" width="124" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1258" y="301" font-size="12" fill="#111111" font-weight="400" text-anchor="start">A-1</text>
+<rect x="24" y="310" width="46" height="28" rx="0" fill="#FFF3B0" stroke="#D0D5DD" stroke-width="1"/>
+<text x="47" y="329" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">3</text>
+<rect x="70" y="310" width="230" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="78" y="329" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Accounts receivable</text>
+<rect x="300" y="310" width="110" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="308" y="329" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1100</text>
+<rect x="410" y="310" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="542" y="329" font-size="12" fill="#111111" font-weight="400" text-anchor="end">42,310.00</text>
+<rect x="550" y="310" width="140" height="28" rx="0" fill="#EEF4FF" stroke="#EAECF0" stroke-width="1"/>
+<text x="682" y="329" font-size="12" fill="#111111" font-weight="400" text-anchor="end">38,900.00</text>
+<rect x="690" y="310" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="822" y="329" font-size="12" fill="#111111" font-weight="400" text-anchor="end">−1,200.00</text>
+<rect x="830" y="310" width="140" height="28" rx="0" fill="#FEF0C7" stroke="#EAECF0" stroke-width="1"/>
+<text x="962" y="329" font-size="12" fill="#111111" font-weight="400" text-anchor="end">37,700.00</text>
+<rect x="970" y="310" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1102" y="329" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="1110" y="310" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1242" y="329" font-size="12" fill="#111111" font-weight="400" text-anchor="end">37,700.00</text>
+<rect x="1250" y="310" width="124" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1258" y="329" font-size="12" fill="#111111" font-weight="400" text-anchor="start">B-1</text>
+<rect x="24" y="338" width="46" height="28" rx="0" fill="#FFF3B0" stroke="#D0D5DD" stroke-width="1"/>
+<text x="47" y="357" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">4</text>
+<rect x="70" y="338" width="230" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="78" y="357" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Inventory</text>
+<rect x="300" y="338" width="110" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="308" y="357" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1300</text>
+<rect x="410" y="338" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="542" y="357" font-size="12" fill="#111111" font-weight="400" text-anchor="end">61,200.00</text>
+<rect x="550" y="338" width="140" height="28" rx="0" fill="#EEF4FF" stroke="#EAECF0" stroke-width="1"/>
+<text x="682" y="357" font-size="12" fill="#111111" font-weight="400" text-anchor="end">64,875.50</text>
+<rect x="690" y="338" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="822" y="357" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="830" y="338" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="962" y="357" font-size="12" fill="#111111" font-weight="400" text-anchor="end">64,875.50</text>
+<rect x="970" y="338" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1102" y="357" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="1110" y="338" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1242" y="357" font-size="12" fill="#111111" font-weight="400" text-anchor="end">64,875.50</text>
+<rect x="1250" y="338" width="124" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1258" y="357" font-size="12" fill="#111111" font-weight="400" text-anchor="start">C-2</text>
+<rect x="24" y="366" width="46" height="28" rx="0" fill="#FFF3B0" stroke="#D0D5DD" stroke-width="1"/>
+<text x="47" y="385" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">5</text>
+<rect x="70" y="366" width="230" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="78" y="385" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Prepaid expenses</text>
+<rect x="300" y="366" width="110" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="308" y="385" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1400</text>
+<rect x="410" y="366" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="542" y="385" font-size="12" fill="#111111" font-weight="400" text-anchor="end">3,000.00</text>
+<rect x="550" y="366" width="140" height="28" rx="0" fill="#EEF4FF" stroke="#EAECF0" stroke-width="1"/>
+<text x="682" y="385" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2,400.00</text>
+<rect x="690" y="366" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="822" y="385" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="830" y="366" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="962" y="385" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2,400.00</text>
+<rect x="970" y="366" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1102" y="385" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="1110" y="366" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1242" y="385" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2,400.00</text>
+<rect x="1250" y="366" width="124" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="24" y="394" width="46" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="47" y="413" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">6</text>
+<rect x="70" y="394" width="230" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="78" y="413" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Total current assets</text>
+<rect x="300" y="394" width="110" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="410" y="394" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="542" y="413" font-size="12" fill="#111111" font-weight="700" text-anchor="end">124,930.00</text>
+<rect x="550" y="394" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="682" y="413" font-size="12" fill="#111111" font-weight="700" text-anchor="end">127,225.50</text>
+<rect x="690" y="394" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="822" y="413" font-size="12" fill="#111111" font-weight="700" text-anchor="end">−1,200.00</text>
+<rect x="830" y="394" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="962" y="413" font-size="12" fill="#111111" font-weight="700" text-anchor="end">126,025.50</text>
+<rect x="970" y="394" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1102" y="413" font-size="12" fill="#111111" font-weight="700" text-anchor="end">0.00</text>
+<rect x="1110" y="394" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1242" y="413" font-size="12" fill="#111111" font-weight="700" text-anchor="end">126,025.50</text>
+<rect x="1250" y="394" width="124" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="24" y="422" width="46" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="47" y="441" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">7</text>
+<rect x="70" y="422" width="230" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="78" y="441" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Check vs TB</text>
+<rect x="300" y="422" width="110" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="410" y="422" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="550" y="422" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="682" y="441" font-size="12" fill="#B42318" font-weight="400" text-anchor="end">#CIRC</text>
+<rect x="690" y="422" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="830" y="422" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="970" y="422" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1110" y="422" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1250" y="422" width="124" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="24" y="450" width="46" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="47" y="469" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">8</text>
+<rect x="70" y="450" width="230" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="78" y="469" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Variance %</text>
+<rect x="300" y="450" width="110" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="410" y="450" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="550" y="450" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="682" y="469" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1.84 %</text>
+<rect x="690" y="450" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="830" y="450" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="970" y="450" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1110" y="450" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1250" y="450" width="124" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="24" y="478" width="46" height="28" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="47" y="497" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">9</text>
+<rect x="70" y="478" width="230" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="78" y="497" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Notes</text>
+<rect x="300" y="478" width="110" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="410" y="478" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="418" y="497" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Long text in a cell is clipped at the cell e</text>
+<rect x="550" y="478" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="690" y="478" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="830" y="478" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="970" y="478" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1110" y="478" width="140" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1250" y="478" width="124" height="28" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="550" y="282" width="140" height="28" rx="0" fill="none" stroke="#111111" stroke-width="2.5"/>
+<rect x="685" y="305" width="6" height="6" rx="0" fill="#111111" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="550" y="282" width="140" height="112" rx="0" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+<line x1="24" y1="282" x2="1416" y2="282" stroke="#667085" stroke-width="3"/>
+<line x1="300" y1="226" x2="300" y2="696" stroke="#667085" stroke-width="3"/>
+<polygon points="541,310 550,310 550,319" fill="#B54708"/>
+<rect x="830" y="310" width="140" height="28" rx="0" fill="none" stroke="#B54708" stroke-width="2" stroke-dasharray="4 2"/>
+<circle cx="1400" cy="240" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="244" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="300" cy="498" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="300" y="502" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<circle cx="564" cy="308" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="564" y="312" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<circle cx="984" cy="324" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="984" y="328" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<circle cx="706" cy="296" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="706" y="300" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<text x="84" y="682" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Virtualised: only visible rows and columns are drawn (200 × 50 at ≥ 55 fps); scroll bars show the whole sheet (10,000 × 200 max).</text>
+<rect x="24" y="704" width="1392" height="36" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<rect x="36" y="708" width="170" height="28" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="121" y="727" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Lead schedule</text>
+<rect x="36" y="734" width="170" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="212" y="708" width="120" height="28" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="272" y="727" font-size="12" fill="#344054" font-weight="500" text-anchor="middle">Rates</text>
+<rect x="338" y="708" width="140" height="28" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="408" y="727" font-size="12" fill="#344054" font-weight="500" text-anchor="middle">AR detail</text>
+<rect x="486" y="708" width="36" height="28" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="504.0" y="726.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">+</text>
+<circle cx="540" cy="722" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="540" y="726" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<text x="1404" y="727" font-size="12" fill="#344054" font-weight="600" text-anchor="end">Sum 127,225.50 · Average 31,806.38 · Count 4</text>
+<circle cx="1060" cy="722" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1060" y="726" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">10</text>
+<text x="24" y="762" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Keyboard: arrows move · Shift+arrows extend · Ctrl+arrows jump to the edge · Enter / Tab commit and move · F2 edits · Esc cancels · Ctrl+Z / Ctrl+Y undo / redo · Ctrl+C / V paste from Excel</text>
+<rect x="24" y="780" width="1392" height="116" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40.0" y="802" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">1 Title, period and tags; save state in words: Saving… · Saved · 2 s ago · Offline — changes kept</text>
+<text x="40.0" y="822" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">2 Toolbar: undo / redo (100 steps), number format, decimals, freeze panes, comment, rows</text>
+<text x="40.0" y="842" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">3 Name box (active cell or range) and formula bar; the formula of the active cell, in full</text>
+<text x="40.0" y="862" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">4 Grid: column letters and row numbers; selected headers tinted; ARIA grid with announcements</text>
+<text x="40.0" y="882" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">5 Frozen row 1 and column A: a thicker rule; they stay while the rest scrolls</text>
+<text x="720.0" y="802" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">6 Comment marker (corner triangle); hover / Shift+F2 opens the comment</text>
+<text x="720.0" y="822" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">7 Conflict: another person saved this cell — dashed outline until resolved (frame 139)</text>
+<text x="720.0" y="842" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">8 Active cell D2 (thick border) in the selection D2:D5 (blue outline); D7 shows #CIRC (frame 139)</text>
+<text x="720.0" y="862" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">9 Tabs: click to switch, double-click to rename, + adds a tab, menu deletes / moves</text>
+<text x="720.0" y="882" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">10 Status bar: Sum · Average · Count of the selected numbers in the locale's format</text>
+</svg>

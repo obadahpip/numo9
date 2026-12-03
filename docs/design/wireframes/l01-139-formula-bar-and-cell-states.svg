@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Sheets formula bar: function autocomplete, argument hints, errors, conflicts and comments">
+<title>Numo9 wireframe — Sheets formula bar: function autocomplete, argument hints, errors, conflicts and comments</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="876" y="52" width="80" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="88" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Accounting › Sheets › Lead schedule — Dec 2026</text>
+<text x="24" y="118" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Formula bar and cell states</text>
+<rect x="24" y="136" width="690" height="330" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="160" font-size="13" fill="#111111" font-weight="700" text-anchor="start">A · Typing a function name</text>
+<rect x="40" y="172" width="70" height="30" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="75" y="192" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">D6</text>
+<rect x="116" y="172" width="30" height="30" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="131" y="192" font-size="12" fill="#5B6472" font-weight="700" text-anchor="middle">fx</text>
+<rect x="152" y="172" width="540" height="30" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="162" y="192" font-size="13" fill="#111111" font-weight="400" text-anchor="start" font-family="Consolas, monospace">=SU▏</text>
+<circle cx="700" cy="160" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="700" y="164" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="152" y="206" width="360" height="112" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="153" y="207" width="358" height="34" rx="0" fill="#FFF3B0" stroke="#FFF3B0" stroke-width="1"/>
+<text x="164" y="229" font-size="13" fill="#111111" font-weight="700" text-anchor="start" font-family="Consolas, monospace">SUM</text>
+<text x="230" y="229" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Adds numbers and ranges</text>
+<text x="164" y="263" font-size="13" fill="#111111" font-weight="700" text-anchor="start" font-family="Consolas, monospace">SUMIF</text>
+<text x="230" y="263" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Adds the cells that match a condition</text>
+<text x="164" y="297" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">↑ ↓ choose · Tab / Enter insert · Esc close</text>
+<circle cx="524" cy="224" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="524" y="228" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="40" y="352" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Suggestions start with the typed letters (case-insensitive) and list every</text>
+<text x="40" y="372" font-size="12" fill="#344054" font-weight="400" text-anchor="start">supported function; the list is a listbox (aria-activedescendant).</text>
+<text x="40" y="400" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Unknown name → #NAME? in the cell with the hint “Unknown function SUMM”.</text>
+<rect x="726" y="136" width="690" height="330" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="742" y="160" font-size="13" fill="#111111" font-weight="700" text-anchor="start">B · Argument hints while typing</text>
+<rect x="742" y="172" width="650" height="30" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="752" y="192" font-size="13" fill="#111111" font-weight="400" text-anchor="start" font-family="Consolas, monospace">=VLOOKUP(B4, Rates!A2:C40, ▏</text>
+<rect x="742" y="206" width="520" height="56" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="754" y="228" font-size="13" fill="#FFFFFF" font-weight="400" text-anchor="start" font-family="Consolas, monospace">VLOOKUP(value, table, col, [approximate])</text>
+<rect x="923" y="214" width="30" height="20" rx="3" fill="none" stroke="#FFD100" stroke-width="1.5"/>
+<text x="754" y="252" font-size="12" fill="#D0D5DD" font-weight="400" text-anchor="start">col — which column of the table to return (1 = first)</text>
+<circle cx="1280" cy="224" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1280" y="228" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="742" y="292" font-size="12" fill="#344054" font-weight="400" text-anchor="start">The current argument is underlined in yellow; [ ] marks optional ones.</text>
+<text x="742" y="316" font-size="12" fill="#344054" font-weight="400" text-anchor="start">References are coloured outlines in the grid (also listed in words for</text>
+<text x="742" y="336" font-size="12" fill="#344054" font-weight="400" text-anchor="start">screen readers: “Refers to Rates!A2:C40”).</text>
+<rect x="742" y="356" width="300" height="90" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="756" y="370" width="18" height="18" rx="2" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="784" y="384" font-size="12" fill="#111111" font-weight="400" text-anchor="start">A2:C40 on Rates</text>
+<rect x="756" y="400" width="18" height="18" rx="2" fill="none" stroke="#B54708" stroke-width="2"/>
+<text x="784" y="414" font-size="12" fill="#111111" font-weight="400" text-anchor="start">B4</text>
+<circle cx="1056" cy="372" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1056" y="376" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="478" width="690" height="260" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="502" font-size="13" fill="#111111" font-weight="700" text-anchor="start">C · Errors explain themselves</text>
+<rect x="40" y="518" width="60" height="30" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="70" y="538" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">D7</text>
+<rect x="100" y="518" width="100" height="30" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="192" y="538" font-size="12" fill="#B42318" font-weight="700" text-anchor="end">#CIRC</text>
+<text x="212" y="538" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Circular reference: D7 → D6 → D7. Remove one of the references.</text>
+<rect x="40" y="558" width="60" height="30" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="70" y="578" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">E9</text>
+<rect x="100" y="558" width="100" height="30" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="192" y="578" font-size="12" fill="#B42318" font-weight="700" text-anchor="end">#REF!</text>
+<text x="212" y="578" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Refers to tab “Old rates”, which was deleted or renamed.</text>
+<rect x="40" y="598" width="60" height="30" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="70" y="618" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">F4</text>
+<rect x="100" y="598" width="100" height="30" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="192" y="618" font-size="12" fill="#B42318" font-weight="700" text-anchor="end">#DIV/0!</text>
+<text x="212" y="618" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Divides by zero (C4 is 0 or empty).</text>
+<rect x="40" y="638" width="60" height="30" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="70" y="658" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">G2</text>
+<rect x="100" y="638" width="100" height="30" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="192" y="658" font-size="12" fill="#B42318" font-weight="700" text-anchor="end">#NAME?</text>
+<text x="212" y="658" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Unknown function SUMM — did you mean SUM?</text>
+<rect x="40" y="678" width="60" height="30" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="70" y="698" font-size="12" fill="#344054" font-weight="600" text-anchor="middle">H3</text>
+<rect x="100" y="678" width="100" height="30" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="192" y="698" font-size="12" fill="#B42318" font-weight="700" text-anchor="end">#ERROR!</text>
+<text x="212" y="698" font-size="12" fill="#344054" font-weight="400" text-anchor="start">The formula can't be read: a bracket is missing.</text>
+<circle cx="700" cy="528" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="700" y="532" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="726" y="478" width="690" height="260" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="742" y="502" font-size="13" fill="#111111" font-weight="700" text-anchor="start">D · Conflict and comment popovers</text>
+<rect x="742" y="518" width="110" height="30" rx="0" fill="#FEF0C7" stroke="#B54708" stroke-width="2" stroke-dasharray="4 2"/>
+<text x="842" y="538" font-size="12" fill="#111111" font-weight="400" text-anchor="end">37,700.00</text>
+<rect x="742" y="556" width="330" height="160" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="756" y="580" font-size="12" fill="#111111" font-weight="700" text-anchor="start">A. Nguyen changed this cell 10 s ago</text>
+<text x="756" y="602" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Theirs: 37,500.00</text>
+<text x="756" y="622" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Yours: 37,700.00 (not saved)</text>
+<rect x="756" y="640" width="140" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="826.0" y="660.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Keep mine</text>
+<rect x="906" y="640" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="976.0" y="660.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Use theirs</text>
+<text x="756" y="698" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Other cells you changed were saved.</text>
+<circle cx="1084" cy="568" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1084" y="572" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="1110" y="518" width="110" height="30" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1210" y="538" font-size="12" fill="#111111" font-weight="400" text-anchor="end">42,310.00</text>
+<polygon points="1211,518 1220,518 1220,527" fill="#B54708"/>
+<rect x="1110" y="556" width="290" height="160" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1124" y="580" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Comment · S. Tremblay · 3 Dec 14:02</text>
+<text x="1124" y="604" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Agrees to the Dec 2025 audited FS</text>
+<text x="1124" y="622" font-size="12" fill="#344054" font-weight="400" text-anchor="start">(note 4). Ref A-1.</text>
+<rect x="1124" y="636" width="262" height="30" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1134" y="656" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Edit comment…</text>
+<rect x="1124" y="676" width="80" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1164.0" y="696.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Save</text>
+<rect x="1212" y="676" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1257.0" y="696.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Delete</text>
+<circle cx="1404" cy="568" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="572" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="24" y="752" width="1392" height="96" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40.0" y="774" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">1 Formula bar: the whole formula of the active cell; typing = starts a formula (also in the cell)</text>
+<text x="40.0" y="794" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">2 Function autocomplete: “=SU” lists SUM and SUMIF with one-line descriptions</text>
+<text x="40.0" y="814" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">3 Argument hint: signature with the current argument marked and its explanation</text>
+<text x="40.0" y="834" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">4 References referred to by the formula outlined in colour and listed in words</text>
+<text x="720.0" y="774" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">5 Error values with the reason on hover / focus; #CIRC names the cell path</text>
+<text x="720.0" y="794" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">6 Conflict (same cell saved by someone else): Keep mine re-saves, Use theirs takes their value</text>
+<text x="720.0" y="814" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">7 Comment: author and time, edit and delete; persists with the sheet</text>
+</svg>

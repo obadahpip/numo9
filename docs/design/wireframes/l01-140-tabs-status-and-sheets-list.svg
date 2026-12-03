@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Sheets tabs and freeze menus, status bar states, sheets list and keyboard shortcuts">
+<title>Numo9 wireframe — Sheets tabs and freeze menus, status bar states, sheets list and keyboard shortcuts</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="876" y="52" width="80" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="88" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Accounting › Sheets</text>
+<text x="24" y="118" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Sheets</text>
+<rect x="1276" y="98" width="140" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1346.0" y="118.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">New sheet</text>
+<circle cx="1260" cy="114" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1260" y="118" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="136" width="320" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="158" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Search by name…   lead</text>
+<rect x="352" y="136" width="180" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="364" y="158" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Period  Dec 2026 ▾</text>
+<rect x="540" y="136" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="552" y="158" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Tag  Year-end ▾</text>
+<rect x="708" y="136" width="220" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="720" y="158" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Template  Any / Blank / Lead ▾</text>
+<circle cx="944" cy="153" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="944" y="157" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="180" width="904" height="34" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="202" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Name</text>
+<text x="300" y="202" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Period</text>
+<text x="420" y="202" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Tags</text>
+<text x="560" y="202" font-size="12" fill="#344054" font-weight="700" text-anchor="start">From template</text>
+<text x="720" y="202" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Tabs</text>
+<text x="790" y="202" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Updated</text>
+<rect x="24" y="214" width="904" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="239" font-size="12" fill="#1D4ED8" font-weight="600" text-anchor="start">Lead schedule — Dec 2026</text>
+<text x="300" y="239" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 2026</text>
+<text x="420" y="239" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Year-end</text>
+<text x="560" y="239" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Blank sheet</text>
+<text x="720" y="239" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3</text>
+<text x="790" y="239" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 min ago · S. Tremblay</text>
+<rect x="24" y="254" width="904" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="279" font-size="12" fill="#1D4ED8" font-weight="600" text-anchor="start">Lead schedule — Nov 2026</text>
+<text x="300" y="279" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Nov 2026</text>
+<text x="420" y="279" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Month-end</text>
+<text x="560" y="279" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Blank sheet</text>
+<text x="720" y="279" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3</text>
+<text x="790" y="279" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4 Dec 2026</text>
+<rect x="24" y="294" width="904" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="319" font-size="12" fill="#1D4ED8" font-weight="600" text-anchor="start">Bank lead — RBC chequing</text>
+<text x="300" y="319" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 2026</text>
+<text x="420" y="319" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Bank</text>
+<text x="560" y="319" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="720" y="319" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="790" y="319" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 Dec 2026</text>
+<text x="36" y="356" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">3 of 14 sheets · search matches the name; filters combine</text>
+<circle cx="282" cy="234" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="282" y="238" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="372" width="904" height="60" rx="6" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="396" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Empty: “No sheets yet — working papers live here, next to the books.” + New sheet</text>
+<text x="40" y="418" font-size="12" fill="#344054" font-weight="400" text-anchor="start">No match: “No sheet named “lead” in Dec 2026.” + Clear filters</text>
+<rect x="944" y="180" width="472" height="252" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="960" y="204" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Keyboard shortcuts (? opens this sheet)</text>
+<text x="960" y="230" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Arrows / Tab / Enter</text>
+<text x="1120" y="230" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Move · Shift reverses</text>
+<text x="960" y="252" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Shift+arrows</text>
+<text x="1120" y="252" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Extend the selection</text>
+<text x="960" y="274" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Ctrl+arrows</text>
+<text x="1120" y="274" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Jump to the data edge</text>
+<text x="960" y="296" font-size="12" fill="#111111" font-weight="700" text-anchor="start">F2 · type · Esc</text>
+<text x="1120" y="296" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Edit · replace · cancel</text>
+<text x="960" y="318" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Delete</text>
+<text x="1120" y="318" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Clear the selected cells</text>
+<text x="960" y="340" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Ctrl+C / X / V</text>
+<text x="1120" y="340" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Copy · cut · paste (Excel, Sheets)</text>
+<text x="960" y="362" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Ctrl+Z / Ctrl+Y</text>
+<text x="1120" y="362" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Undo · redo (100 steps)</text>
+<text x="960" y="384" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Shift+F2</text>
+<text x="1120" y="384" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Comment on the cell</text>
+<text x="960" y="406" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Ctrl+PageUp/Down</text>
+<text x="1120" y="406" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Previous / next tab</text>
+<circle cx="1404" cy="196" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="200" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="448" width="1392" height="36" rx="0" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<rect x="36" y="452" width="170" height="28" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="121" y="471" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Lead schedule</text>
+<rect x="212" y="452" width="120" height="28" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="272" y="471" font-size="12" fill="#344054" font-weight="500" text-anchor="middle">Rates</text>
+<rect x="338" y="452" width="36" height="28" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="356.0" y="470.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">+</text>
+<rect x="36" y="492" width="220" height="168" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="50" y="516" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Rename…</text>
+<text x="50" y="544" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Move left</text>
+<text x="50" y="572" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Move right</text>
+<text x="50" y="600" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">Delete tab…</text>
+<circle cx="270" cy="500" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="270" y="504" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="290" y="492" width="300" height="168" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="304" y="512" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Delete “Rates”?</text>
+<text x="304" y="534" font-size="12" fill="#344054" font-weight="400" text-anchor="start">4 formulas on other tabs refer to it</text>
+<text x="304" y="554" font-size="12" fill="#344054" font-weight="400" text-anchor="start">and will show #REF!:</text>
+<text x="304" y="574" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Lead schedule!D3, D4, D5, F9</text>
+<rect x="304" y="612" width="120" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="364.0" y="632.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Delete tab</text>
+<rect x="432" y="612" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="482.0" y="632.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="610" y="492" width="260" height="168" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="624" y="512" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Freeze</text>
+<text x="624" y="538" font-size="12" fill="#111111" font-weight="400" text-anchor="start">○ No frozen panes</text>
+<text x="624" y="562" font-size="12" fill="#111111" font-weight="400" text-anchor="start">● 1 row</text>
+<text x="624" y="586" font-size="12" fill="#111111" font-weight="400" text-anchor="start">○ Up to row 3 (current)</text>
+<text x="624" y="610" font-size="12" fill="#111111" font-weight="400" text-anchor="start">● 1 column</text>
+<text x="624" y="634" font-size="12" fill="#111111" font-weight="400" text-anchor="start">○ Up to column B (current)</text>
+<circle cx="884" cy="500" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="884" y="504" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="900" y="492" width="516" height="168" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="916" y="512" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Save state (title row) and status bar</text>
+<text x="916" y="538" font-size="12" fill="#344054" font-weight="600" text-anchor="start">● Saving…</text>
+<text x="916" y="562" font-size="12" fill="#027A48" font-weight="600" text-anchor="start">✓ Saved · 2 s ago</text>
+<text x="916" y="586" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">⚠ Offline — 3 changes kept, retrying</text>
+<text x="916" y="610" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">⚠ 1 conflict — review the outlined cell</text>
+<text x="916" y="634" font-size="12" fill="#344054" font-weight="600" text-anchor="start">Read-only — the period is locked (L-03)</text>
+<text x="1404" y="650" font-size="12" fill="#344054" font-weight="600" text-anchor="end">Sum 1,234.50 · Average 617.25 · Count 2</text>
+<circle cx="1404" cy="500" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="504" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="24" y="690" font-size="12" fill="#344054" font-weight="400" text-anchor="start">fr-CA: “Somme 1 234,50 $ · Moyenne 617,25 $ · Nombre 2”; dates 3 déc. 2026; currency 1 234,50 $; percent 12,5 %</text>
+<circle cx="1000" cy="686" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1000" y="690" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="24" y="712" width="1392" height="120" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40.0" y="734" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">1 Sheets list under Accounting (feature accounting.sheets.read); New sheet asks name, period, tags</text>
+<text x="40.0" y="754" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">2 Search by name; filters: period, tag, template origin (Blank or a template — L-03)</text>
+<text x="40.0" y="774" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">3 Rows open the workspace; tabs count and last update with who</text>
+<text x="40.0" y="794" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">4 Keyboard shortcuts sheet (also in the user guide); Excel's keys</text>
+<text x="40.0" y="814" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">5 Tab menu: rename (formulas that name the tab follow), move left / right, delete</text>
+<text x="720.0" y="734" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">6 Freeze panes: rows / columns up to the current cell; persists with the sheet</text>
+<text x="720.0" y="754" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">7 Save state in words, never colour only; status bar for numbers in the selection</text>
+<text x="720.0" y="774" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">8 Number, currency, percent and date formats follow the locale (en-CA / fr-CA)</text>
+<text x="720.0" y="794" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Deleting a tab first lists the formulas that will turn to #REF!; the last tab can’t be deleted</text>
+</svg>
