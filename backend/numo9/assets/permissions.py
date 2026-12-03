@@ -8,6 +8,9 @@
 - ``assets.depreciate`` (I-02-T11) — preview, post and roll back depreciation runs and set the
   monthly auto-run: they post journals, so viewing the register is not enough.
 
+- ``assets.dispose`` (I-05-T09) — preview, post and reverse disposals (sale, scrap, trade-in, loss):
+  they post journals to both books and change the CCA class pools.
+
 - ``assets.templates`` (I-04-T08) — import, publish and apply client depreciation templates;
   ``Risk.CRITICAL`` so the system roles give it to Owner, Admin and Practice admin only (the plan:
   Practice Admin / Org Admin). A **practice** template also needs ``practice.settings.manage`` in
@@ -51,6 +54,18 @@ ASSETS_DEPRECIATE = register(
         _(
             "Preview, post and roll back depreciation runs, and set the monthly automatic run "
             "(posts journals to the accounting book)"
+        ),
+        "accounting",
+        Risk.MEDIUM,
+    )
+)
+
+ASSETS_DISPOSE = register(
+    Permission(
+        "assets.dispose",
+        _(
+            "Preview, post and reverse disposals of fixed assets (posts journals to both books "
+            "and changes the CCA class pools)"
         ),
         "accounting",
         Risk.MEDIUM,

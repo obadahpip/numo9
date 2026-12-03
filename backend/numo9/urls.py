@@ -46,6 +46,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.assets.urls")),  # fixed-asset register (I-01)
     path("api/v1/", include("numo9.timesheets.billing_urls")),  # billable items (J-03)
     path("api/v1/", include("numo9.assets.runs_urls")),  # depreciation runs (I-02)
+    path("api/v1/", include("numo9.assets.disposal_urls")),  # disposals (I-05)
     path("api/v1/", include("numo9.assets.template_urls")),  # depreciation templates (I-04)
     path("api/v1/", include("numo9.assets.cca_urls")),  # CCA schedule and claim (I-03)
     path("api/v1/", include("numo9.documents.urls")),  # document calculation (D-01-T09)

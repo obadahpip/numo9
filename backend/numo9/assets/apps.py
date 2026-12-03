@@ -88,6 +88,7 @@ class AssetsConfig(AppConfig):
         SWEEP_FACTORIES["assets.FixedAsset"] = _sweep_fixed_asset
         SWEEP_FACTORIES["assets.DepreciationRun"] = _sweep_depreciation_run  # I-02-T11
         SWEEP_FACTORIES["assets.CCAClaimSet"] = _sweep_cca_claim_set  # I-03-T19
+        SWEEP_FACTORIES["assets.AssetDisposal"] = _sweep_disposal  # I-05-T09
 
 
 def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
@@ -194,6 +195,36 @@ def _sweep_cca_claim_set(organisation: Any) -> Any:
             tax_year=year,
             year_start=dt.date(year, 1, 1),
             year_end=dt.date(year, 12, 31),
+        )
+        row.save()
+        return row
+
+
+def _sweep_disposal(organisation: Any) -> Any:
+    """A disposal row of a sweep asset with a bare (draft) journal header: the sweep only needs
+    its public id."""
+    import datetime as dt
+
+    from numo9.ledger.models import JournalEntry
+    from numo9.tenancy.context import org_context
+
+    from .disposal_models import AssetDisposal
+
+    asset = _sweep_fixed_asset(organisation)
+    day = dt.date(2026, 11, 20)
+    with org_context(organisation):
+        entry = JournalEntry._base_manager.create(
+            organisation=organisation, date=day, narration="Sweep disposal"
+        )
+        row = AssetDisposal(
+            organisation=organisation,
+            asset=asset,
+            asset_type=asset.asset_type,
+            disposal_date=day,
+            kind="scrap",
+            tax_year=2026,
+            cca_class_no="8",
+            journal=entry,
         )
         row.save()
         return row
