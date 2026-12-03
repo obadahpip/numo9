@@ -556,6 +556,15 @@ row-level security; workbooks and tabs are soft-deleted. Workbook changes are au
 | `version` | integer | no | +1 on every saved patch (optimistic concurrency) |
 | `updated_by_id` | bigint → user | yes | Who saved last |
 
+### `sheets_cellchange` — Cell change (patch log) {#sheets-cellchange}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worksheet_id` | bigint → `sheets_worksheet` | no | |
+| `version` | integer | no | The cell data version the patch produced; unique per worksheet (`sheets_cellchange_version_unique`) |
+| `cells` | varchar(10)[] | no | Addresses the patch changed — a patch based on version *n* conflicts only on cells changed after *n* |
+| `created_by_id` | bigint → user | yes | Who saved the patch |
+
 ## Receipt and bill capture (`capture`) {#capture}
 
 User guide: [Receipt and bill capture](../user-guide/receipt-and-bill-capture.md) (E-05,

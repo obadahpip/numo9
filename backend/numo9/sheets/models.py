@@ -329,3 +329,31 @@ class CellData(OrgOwnedModel):
     def save(self, *args: Any, **kwargs: Any) -> None:
         validate_cells(self.cells)
         super().save(*args, **kwargs)
+
+
+class CellChange(OrgOwnedModel):
+    """One saved patch of a worksheet's cells (L-01-T09): the version it produced, the cells it
+    changed and who saved it. The optimistic merge reads it — a patch based on version n conflicts
+    only on cells changed by patches after n — and it is the cells' change trail (L-03 snapshots
+    build on it)."""
+
+    worksheet = models.ForeignKey(
+        Worksheet, on_delete=models.PROTECT, related_name="changes", verbose_name=_("worksheet")
+    )
+    version = models.PositiveIntegerField(_("version"))
+    cells = PortableArrayField(
+        models.CharField(max_length=10), verbose_name=_("cells"), default=list, blank=True
+    )
+
+    class Meta:
+        ordering = ("worksheet", "version")
+        verbose_name = _("cell change")
+        verbose_name_plural = _("cell changes")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("worksheet", "version"), name="sheets_cellchange_version_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.worksheet_id} v{self.version}"
