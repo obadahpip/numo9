@@ -15,6 +15,7 @@
  */
 import {
   Button,
+  Dialog,
   ErrorState,
   SheetGrid,
   cellAddress,
@@ -42,7 +43,14 @@ import {
 import { GatedPanel, decisionFromError } from "@/catalogue/Gated";
 import { useFormatMessage, type FormatMessage } from "@/i18n";
 
-import { sheetsApi, type PatchConflict, type TabSummary, type Workbook } from "./api";
+import {
+  refusalMessage,
+  sheetsApi,
+  type PatchConflict,
+  type TabData,
+  type TabSummary,
+  type Workbook,
+} from "./api";
 import { Autosave, type SaveState } from "./autosave";
 import { copyRange, planPaste } from "./clipboard";
 import { SheetDocument } from "./document";
@@ -57,6 +65,9 @@ import {
 } from "./engine/cells";
 import { ErrorValue, type JsonValue, type Scalar } from "./engine/values";
 import { FormulaBar, type CommitMove } from "./FormulaBar";
+import { SheetTabs } from "./SheetTabs";
+import { parsed } from "./engine/workbook";
+import { ParseError, references } from "./engine/parser";
 import { displayValue, editText, formatNumberAs, parseInput } from "./format";
 import { sm } from "./messages";
 
@@ -196,65 +207,86 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
   const [conflicts, setConflicts] = useState<Record<string, Record<string, PatchConflict>>>({});
   const [saveStates, setSaveStates] = useState<Record<string, SaveState>>({});
   const [announcement, setAnnouncement] = useState("");
+  const [commenting, setCommenting] = useState<{ cell: string; text: string } | null>(null);
+  const [tabError, setTabError] = useState("");
   const savers = useRef(new Map<string, Autosave>());
   const readOnly = Boolean(workbook?.read_only);
 
   // ---- load the workbook and every tab -------------------------------------------------------
+  const track = useCallback(
+    (data: TabData) => {
+      savers.current.get(data.id)?.dispose();
+      savers.current.set(
+        data.id,
+        new Autosave({
+          version: data.version,
+          send: (base, changes) => sheetsApi.patch(org, id, data.id, base, changes),
+          onState: (state) => setSaveStates((all) => ({ ...all, [data.id]: state })),
+          onAnswer: (answer) => {
+            doc.merge(data.id, answer.remote);
+            const stale: Record<string, StoredCell> = {};
+            for (const [where, value] of Object.entries(answer.values)) {
+              const cell = doc.cell(data.id, where);
+              if (isFormulaCell(cell) && JSON.stringify(cell.v) !== JSON.stringify(value)) {
+                stale[where] = { ...cell, v: value };
+              }
+            }
+            if (Object.keys(stale).length) doc.merge(data.id, stale);
+            if (answer.conflicts.length) {
+              setConflicts((all) => {
+                const mine = { ...(all[data.id] ?? {}) };
+                for (const conflict of answer.conflicts) mine[conflict.cell] = conflict;
+                return { ...all, [data.id]: mine };
+              });
+            }
+          },
+        }),
+      );
+    },
+    [org, id, doc],
+  );
+
+  /** (Re)load the workbook and every tab; false when it failed. */
+  const loadAll = useCallback(async (): Promise<boolean | "gated"> => {
+    const book = await sheetsApi.get(org, id);
+    const decision = book.status === 402 ? decisionFromError(book.body) : null;
+    if (decision) {
+      setGated(decision);
+      return "gated";
+    }
+    if (book.status !== 200 || !Array.isArray(book.body?.tabs)) return false;
+    const loaded = await Promise.all(book.body.tabs.map((t) => sheetsApi.tab(org, id, t.id)));
+    if (loaded.some((r) => r.status !== 200)) return false;
+    for (const known of doc.tabList()) {
+      if (!book.body.tabs.some((t) => t.id === known.id)) doc.removeTab(known.id);
+    }
+    for (const result of loaded) {
+      const data = result.body;
+      if (doc.tab(data.id)) {
+        doc.renameTab(data.id, data.name);
+        doc.load(data.id, data.cells);
+      } else doc.addTab({ id: data.id, name: data.name, cells: data.cells });
+      track(data);
+    }
+    doc.setOrder(book.body.tabs.map((t) => t.id));
+    setWorkbook(book.body);
+    setTabs(book.body.tabs);
+    setActive((current) =>
+      book.body.tabs.some((t) => t.id === current) ? current : book.body.tabs[0]?.id || "",
+    );
+    return true;
+  }, [org, id, doc, track]);
+
   useEffect(() => {
     let cancelled = false;
     setStatus("loading");
-    void (async () => {
-      const book = await sheetsApi.get(org, id);
-      if (cancelled) return;
-      const decision = book.status === 402 ? decisionFromError(book.body) : null;
-      if (decision) return setGated(decision);
-      if (book.status !== 200 || !Array.isArray(book.body?.tabs)) return setStatus("error");
-      const loaded = await Promise.all(book.body.tabs.map((tab) => sheetsApi.tab(org, id, tab.id)));
-      if (cancelled) return;
-      if (loaded.some((r) => r.status !== 200)) return setStatus("error");
-      for (const saver of savers.current.values()) saver.dispose();
-      savers.current.clear();
-      for (const result of loaded) {
-        const data = result.body;
-        doc.addTab({ id: data.id, name: data.name, cells: data.cells });
-        doc.load(data.id, data.cells);
-        savers.current.set(
-          data.id,
-          new Autosave({
-            version: data.version,
-            send: (base, changes) => sheetsApi.patch(org, id, data.id, base, changes),
-            onState: (state) => setSaveStates((all) => ({ ...all, [data.id]: state })),
-            onAnswer: (answer) => {
-              doc.merge(data.id, answer.remote);
-              const stale: Record<string, StoredCell> = {};
-              for (const [where, value] of Object.entries(answer.values)) {
-                const cell = doc.cell(data.id, where);
-                if (isFormulaCell(cell) && JSON.stringify(cell.v) !== JSON.stringify(value)) {
-                  stale[where] = { ...cell, v: value };
-                }
-              }
-              if (Object.keys(stale).length) doc.merge(data.id, stale);
-              if (answer.conflicts.length) {
-                setConflicts((all) => {
-                  const mine = { ...(all[data.id] ?? {}) };
-                  for (const conflict of answer.conflicts) mine[conflict.cell] = conflict;
-                  return { ...all, [data.id]: mine };
-                });
-              }
-            },
-          }),
-        );
-      }
-      doc.setOrder(book.body.tabs.map((t) => t.id));
-      setWorkbook(book.body);
-      setTabs(book.body.tabs);
-      setActive((current) => current || book.body.tabs[0]?.id || "");
-      setStatus("ready");
-    })();
+    void loadAll().then((ok) => {
+      if (!cancelled && ok !== "gated") setStatus(ok ? "ready" : "error");
+    });
     return () => {
       cancelled = true;
     };
-  }, [org, id, doc, attempt]);
+  }, [loadAll, attempt]);
 
   // Local edits (typing, paste, undo / redo) go to the tab's autosave.
   useEffect(
@@ -438,6 +470,11 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
   };
 
   const onKeyCommand = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === "F2" && event.shiftKey) {
+      event.preventDefault();
+      openComment();
+      return true;
+    }
     if ((event.ctrlKey || event.metaKey) && (event.key === "PageDown" || event.key === "PageUp")) {
       event.preventDefault();
       const index = tabs.findIndex((t) => t.id === active);
@@ -446,6 +483,106 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       return true;
     }
     return false;
+  };
+
+  // ---- tabs, freeze panes, comments (L-01-T12) ---------------------------------------------------
+  const tabFailed = (body: unknown) =>
+    setTabError(fm(sm.tabFailed, { reason: refusalMessage(body) ?? "" }));
+
+  const addTab = async () => {
+    let number = tabs.length + 1;
+    const taken = new Set(tabs.map((t) => t.name.toLowerCase()));
+    while (taken.has(fm(sm.newTabName, { number }).toLowerCase())) number += 1;
+    const result = await sheetsApi.addTab(org, id, fm(sm.newTabName, { number }));
+    if (result.status !== 201) return tabFailed(result.body);
+    setTabError("");
+    const created = result.body;
+    doc.addTab({ id: created.id, name: created.name, cells: {} });
+    track({ ...created, version: 0, cells: {}, values: {} });
+    const next = [...tabs, created];
+    doc.setOrder(next.map((t) => t.id));
+    setTabs(next);
+    setActive(created.id);
+  };
+
+  const renameTab = async (tabId: string, name: string): Promise<string | null> => {
+    const current = tabs.find((t) => t.id === tabId);
+    if (!current || name.trim() === current.name) return null;
+    for (const saver of savers.current.values()) await saver.flush();
+    const result = await sheetsApi.updateTab(org, id, tabId, { name: name.trim() });
+    if (result.status !== 200) return refusalMessage(result.body) ?? fm(sm.loadFailed);
+    setTabError("");
+    await loadAll(); // formulas naming the tab were rewritten on the server
+    return null;
+  };
+
+  const moveTab = async (tabId: string, by: -1 | 1) => {
+    const index = tabs.findIndex((t) => t.id === tabId);
+    const result = await sheetsApi.updateTab(org, id, tabId, { position: index + by });
+    if (result.status !== 200) return tabFailed(result.body);
+    const next = [...tabs];
+    const [moved] = next.splice(index, 1);
+    next.splice(index + by, 0, moved!);
+    doc.setOrder(next.map((t) => t.id));
+    setTabs(next.map((t, position) => ({ ...t, position })));
+  };
+
+  const deleteTab = async (tabId: string) => {
+    await savers.current.get(tabId)?.flush();
+    const result = await sheetsApi.removeTab(org, id, tabId);
+    if (result.status !== 204) return tabFailed(result.body);
+    savers.current.get(tabId)?.dispose();
+    savers.current.delete(tabId);
+    doc.removeTab(tabId);
+    const next = tabs.filter((t) => t.id !== tabId);
+    setTabs(next);
+    if (active === tabId) setActive(next[0]?.id ?? "");
+  };
+
+  /** Formulas on other tabs that name `tabId` (for the delete dialog). */
+  const referencesTo = (tabId: string): string[] => {
+    const target = tabs.find((t) => t.id === tabId)?.name.toLowerCase();
+    const found: string[] = [];
+    for (const other of doc.tabList()) {
+      if (other.id === tabId) continue;
+      for (const [where, cell] of Object.entries(other.cells)) {
+        if (!isFormulaCell(cell)) continue;
+        const node = parsed(cell.f);
+        if (node instanceof ParseError) continue;
+        if (references(node).some((ref) => ref.sheet?.toLowerCase() === target)) {
+          found.push(`${other.name}!${where}`);
+        }
+      }
+    }
+    return found;
+  };
+
+  const freeze = async (choice: string) => {
+    if (!tab || !choice) return;
+    const rows = { none: 0, row: 1, rows: selection.anchor.row }[choice];
+    const cols = { none: 0, col: 1, cols: selection.anchor.col }[choice];
+    const change = {
+      ...(rows !== undefined ? { frozen_rows: rows } : {}),
+      ...(cols !== undefined ? { frozen_cols: cols } : {}),
+      ...(choice === "none" ? { frozen_rows: 0, frozen_cols: 0 } : {}),
+    };
+    const result = await sheetsApi.updateTab(org, id, tab.id, change);
+    if (result.status !== 200) return tabFailed(result.body);
+    setTabs((all) => all.map((t) => (t.id === tab.id ? { ...t, ...result.body } : t)));
+  };
+
+  const openComment = () => {
+    if (readOnly) return;
+    const where = address(selection.anchor.row + 1, selection.anchor.col + 1);
+    setCommenting({ cell: where, text: asObject(doc.cell(active, where))?.c?.text ?? "" });
+  };
+  const saveComment = (text: string | null) => {
+    if (!commenting) return;
+    const object = asObject(doc.cell(active, commenting.cell)) ?? {};
+    const comment = text?.trim() ? { ...object.c, text: text.trim() } : undefined;
+    doc.edit(active, [{ cell: commenting.cell, value: storedCell({ ...object, c: comment }) }]);
+    setCommenting(null);
+    document.querySelector<HTMLElement>("[data-sheet-scroller]")?.focus();
   };
 
   // ---- conflicts --------------------------------------------------------------------------------
@@ -565,7 +702,48 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
             ))}
           </select>
         </label>
+        <label className="flex items-center gap-2 text-sm font-medium">
+          {fm(sm.freeze)}
+          <select
+            className="min-h-9 rounded-sm border border-border bg-surface px-2"
+            value=""
+            disabled={readOnly}
+            onChange={(event) => void freeze(event.target.value)}
+          >
+            <option value="">{fm(sm.freezeChoose)}</option>
+            <option value="none">{fm(sm.freezeNone)}</option>
+            <option value="row">{fm(sm.freezeRow)}</option>
+            {selection.anchor.row > 0 ? (
+              <option value="rows">{fm(sm.freezeRows, { row: selection.anchor.row })}</option>
+            ) : null}
+            <option value="col">{fm(sm.freezeCol)}</option>
+            {selection.anchor.col > 0 ? (
+              <option value="cols">
+                {fm(sm.freezeCols, {
+                  col: cellAddress(0, selection.anchor.col - 1).replace(/\d+$/, ""),
+                })}
+              </option>
+            ) : null}
+          </select>
+        </label>
+        {tab.frozen_rows || tab.frozen_cols ? (
+          <span className="text-sm text-fg-muted" data-frozen="">
+            {fm(sm.frozenState, {
+              rows: tab.frozen_rows,
+              cols: tab.frozen_cols,
+              both: tab.frozen_rows && tab.frozen_cols ? "yes" : "no",
+            })}
+          </span>
+        ) : null}
+        <Button variant="secondary" onClick={openComment} disabled={readOnly}>
+          {fm(sm.comment)}
+        </Button>
       </div>
+      {tabError ? (
+        <p role="alert" className="text-sm text-fg-danger">
+          {tabError}
+        </p>
+      ) : null}
 
       <FormulaBar
         address={rangeText}
@@ -679,27 +857,20 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label={fm(sm.tabs)} className="flex flex-wrap gap-1">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={t.id === active}
-              className={`min-h-9 rounded-sm border px-4 text-sm ${
-                t.id === active
-                  ? "border-border-strong bg-surface font-bold shadow-[inset_0_-3px_0_var(--color-brand-yellow)]"
-                  : "border-border bg-surface-subtle"
-              }`}
-              onClick={() => {
-                setEdit(null);
-                setActive(t.id);
-              }}
-            >
-              {t.name}
-            </button>
-          ))}
-        </div>
+        <SheetTabs
+          tabs={tabs}
+          active={active}
+          readOnly={readOnly}
+          onSelect={(tabId) => {
+            setEdit(null);
+            setActive(tabId);
+          }}
+          onAdd={() => void addTab()}
+          onRename={renameTab}
+          onMove={(tabId, by) => void moveTab(tabId, by)}
+          onDelete={(tabId) => void deleteTab(tabId)}
+          references={referencesTo}
+        />
         <p
           role="status"
           aria-label={fm(sm.statusBar)}
@@ -717,6 +888,46 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
               : null}
         </p>
       </div>
+      <Dialog
+        open={Boolean(commenting)}
+        onOpenChange={(open) => {
+          if (!open) setCommenting(null);
+        }}
+        title={fm(sm.commentTitle, { cell: commenting?.cell ?? "" })}
+        closeLabel={fm(sm.close)}
+        footer={
+          <>
+            {commenting && asObject(doc.cell(active, commenting.cell))?.c ? (
+              <Button variant="secondary" onClick={() => saveComment(null)}>
+                {fm(sm.deleteComment)}
+              </Button>
+            ) : null}
+            <Button onClick={() => saveComment(commenting?.text ?? "")}>{fm(sm.save)}</Button>
+          </>
+        }
+      >
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          {fm(sm.commentText)}
+          <textarea
+            className="min-h-24 rounded-sm border border-border bg-surface p-2"
+            maxLength={2000}
+            value={commenting?.text ?? ""}
+            onChange={(event) =>
+              setCommenting((current) =>
+                current ? { ...current, text: event.target.value } : current,
+              )
+            }
+          />
+        </label>
+        {(() => {
+          const note = commenting ? asObject(doc.cell(active, commenting.cell))?.c : undefined;
+          return note?.by ? (
+            <p className="mt-2 text-xs text-fg-muted">
+              {fm(sm.commentBy, { name: note.by, when: note.at ?? "" })}
+            </p>
+          ) : null;
+        })()}
+      </Dialog>
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>

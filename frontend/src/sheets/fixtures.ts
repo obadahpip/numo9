@@ -88,6 +88,22 @@ export class FakeSheetsServer {
 
   handle(method: string, url: string, body: unknown): { status: number; body: unknown } {
     const path = new URL(url, "http://x").pathname;
+    if (/\/tabs$/.test(path) && method === "POST") {
+      const name = (body as { name: string }).name;
+      if ([...this.tabs.values()].some((t) => t.name.toLowerCase() === name.toLowerCase())) {
+        return { status: 400, body: { name: [`This workbook already has a tab named ${name}.`] } };
+      }
+      const id = `a1b2c3d4-0000-4000-8000-${String(this.tabs.size + 1).padStart(12, "0")}`;
+      const fake: FakeTab = {
+        ...tabSummary(id, name, this.tabs.size),
+        cells: {},
+        version: 0,
+        changes: [],
+      };
+      this.tabs.set(id, fake);
+      this.syncTabs();
+      return { status: 201, body: this.summary(fake) };
+    }
     const tabMatch = /\/tabs\/([^/]+)(\/patch)?$/.exec(path);
     if (tabMatch) {
       const fake = this.tabs.get(tabMatch[1]!);
@@ -97,8 +113,28 @@ export class FakeSheetsServer {
           status: 200,
           body: this.patch(fake, body as { base_version: number; changes: PatchChange[] }),
         };
+      if (method === "DELETE") {
+        if (this.tabs.size <= 1) {
+          return {
+            status: 409,
+            body: { code: "sheets.sheet.last", detail: "A workbook keeps at least one tab." },
+          };
+        }
+        this.tabs.delete(fake.id);
+        this.syncTabs();
+        return { status: 204, body: null };
+      }
       if (method === "PATCH") {
-        Object.assign(fake, body as Partial<TabSummary>);
+        const change = body as Partial<TabSummary>;
+        if (change.position !== undefined) {
+          const ordered = [...this.tabs.values()]
+            .sort((a, b) => a.position - b.position)
+            .filter((t) => t !== fake);
+          ordered.splice(change.position, 0, fake);
+          ordered.forEach((t, i) => (t.position = i));
+          delete change.position;
+        }
+        Object.assign(fake, change);
         this.syncTabs();
         return { status: 200, body: this.summary(fake) };
       }

@@ -1,7 +1,8 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-import { FakeSheetsServer, ORG, WORKBOOK_ID } from "../src/sheets/fixtures";
-import { expectAccessible, mockCsrf } from "./auth-helpers";
+import { ORG, WORKBOOK_ID } from "../src/sheets/fixtures";
+import { expectAccessible } from "./auth-helpers";
+import { mockSheets } from "./sheets-helpers";
 
 /**
  * L-01-T11 acceptance: 10,000 cells pasted (TSV, as Excel and Google Sheets put it on the
@@ -9,17 +10,6 @@ import { expectAccessible, mockCsrf } from "./auth-helpers";
  * autosave patch. The sheets API is the in-memory FakeSheetsServer (rules are tested on the real
  * API in backend/tests/test_sheets_*).
  */
-export async function mockSheets(page: Page, server = new FakeSheetsServer()) {
-  await mockCsrf(page);
-  await page.route(`**/api/v1/o/${ORG}/sheets/**`, async (route) => {
-    const request = route.request();
-    const body = request.postData() ? request.postDataJSON() : undefined;
-    const answer = server.handle(request.method(), request.url(), body);
-    await route.fulfill({ status: answer.status, json: answer.body });
-  });
-  return server;
-}
-
 test("10,000 cells from Excel paste in under a second, as one patch and one undo step", async ({
   page,
 }) => {

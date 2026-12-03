@@ -187,4 +187,127 @@ export const sm = defineMessages({
       "Pasted {count, plural, one {# cell} other {# cells}}; the rest falls outside the sheet",
     description: "Announcement after a paste that didn't fit",
   },
+  addTab: { id: "sheets.tabs.add", defaultMessage: "Add tab", description: "Button (+)" },
+  newTabName: {
+    id: "sheets.tabs.newName",
+    defaultMessage: "Sheet{number}",
+    description: "Name of a new tab, e.g. Sheet2 (Excel's default)",
+  },
+  tabActions: {
+    id: "sheets.tabs.actions",
+    defaultMessage: "Actions for tab {name}",
+    description: "Accessible name of the tab menu button",
+  },
+  renameTab: { id: "sheets.tabs.rename", defaultMessage: "Rename…", description: "Tab menu item" },
+  moveLeft: {
+    id: "sheets.tabs.moveLeft",
+    defaultMessage: "Move left",
+    description: "Tab menu item",
+  },
+  moveRight: {
+    id: "sheets.tabs.moveRight",
+    defaultMessage: "Move right",
+    description: "Tab menu item",
+  },
+  deleteTab: {
+    id: "sheets.tabs.delete",
+    defaultMessage: "Delete tab…",
+    description: "Tab menu item",
+  },
+  tabName: {
+    id: "sheets.tabs.name",
+    defaultMessage: "Tab name",
+    description: "Label of the tab rename field",
+  },
+  deleteTitle: {
+    id: "sheets.tabs.deleteTitle",
+    defaultMessage: "Delete “{name}”?",
+    description: "Delete tab dialog title",
+  },
+  deleteReferences: {
+    id: "sheets.tabs.deleteReferences",
+    defaultMessage:
+      "{count, plural, =0 {No formula on other tabs refers to it.} one {# formula on other tabs refers to it and will show '#'REF!:} other {# formulas on other tabs refer to it and will show '#'REF!:}}",
+    description: "Delete tab dialog: formulas that will break",
+  },
+  deleteConfirm: {
+    id: "sheets.tabs.deleteConfirm",
+    defaultMessage: "Delete tab",
+    description: "Button",
+  },
+  lastTab: {
+    id: "sheets.tabs.last",
+    defaultMessage: "A workbook keeps at least one tab.",
+    description: "Why the last tab can't be deleted",
+  },
+  cancel: { id: "sheets.cancel", defaultMessage: "Cancel", description: "Button" },
+  close: { id: "sheets.close", defaultMessage: "Close", description: "Button" },
+  save: { id: "sheets.saveButton", defaultMessage: "Save", description: "Button" },
+  freeze: {
+    id: "sheets.freeze.label",
+    defaultMessage: "Freeze",
+    description: "Freeze panes picker",
+  },
+  freezeChoose: {
+    id: "sheets.freeze.choose",
+    defaultMessage: "Freeze panes…",
+    description: "Freeze picker placeholder",
+  },
+  freezeNone: {
+    id: "sheets.freeze.none",
+    defaultMessage: "No frozen panes",
+    description: "Freeze option",
+  },
+  freezeRow: { id: "sheets.freeze.row", defaultMessage: "1 row", description: "Freeze option" },
+  freezeRows: {
+    id: "sheets.freeze.rows",
+    defaultMessage: "Up to row {row}",
+    description: "Freeze option: rows above the current cell",
+  },
+  freezeCol: {
+    id: "sheets.freeze.col",
+    defaultMessage: "1 column",
+    description: "Freeze option",
+  },
+  freezeCols: {
+    id: "sheets.freeze.cols",
+    defaultMessage: "Up to column {col}",
+    description: "Freeze option: columns before the current cell",
+  },
+  frozenState: {
+    id: "sheets.freeze.state",
+    defaultMessage:
+      "{rows, plural, =0 {} one {# row} other {# rows}}{both, select, yes { · } other {}}{cols, plural, =0 {} one {# column} other {# columns}} frozen",
+    description: "What is frozen, e.g. '1 row · 1 column frozen'",
+  },
+  comment: {
+    id: "sheets.comment.button",
+    defaultMessage: "Comment",
+    description: "Toolbar button (Shift+F2)",
+  },
+  commentTitle: {
+    id: "sheets.comment.title",
+    defaultMessage: "Comment on {cell}",
+    description: "Comment dialog title",
+  },
+  commentText: {
+    id: "sheets.comment.text",
+    defaultMessage: "Comment",
+    description: "Label of the comment text field",
+  },
+  commentBy: {
+    id: "sheets.comment.by",
+    defaultMessage: "{name} · {when}",
+    description: "Who wrote the comment and when",
+  },
+  deleteComment: {
+    id: "sheets.comment.delete",
+    defaultMessage: "Delete comment",
+    description: "Button",
+  },
+  tabFailed: {
+    id: "sheets.tabs.failed",
+    defaultMessage: "The tab couldn't be changed: {reason}",
+    description: "Error after a refused tab change",
+  },
 });

@@ -8105,6 +8105,15 @@
       "value": "value",
       "valueAbout": "any value, cell or range"
     },
+    "cancel": "Cancel",
+    "close": "Close",
+    "comment": {
+      "button": "Comment",
+      "by": "{name} · {when}",
+      "delete": "Delete comment",
+      "text": "Comment",
+      "title": "Comment on {cell}"
+    },
     "conflict": {
       "cell": "Conflict: {name} saved this cell first",
       "keepMine": "Keep mine",
@@ -8151,6 +8160,16 @@
       "nameBox": "Cell",
       "suggestionsHelp": "↑ ↓ choose · Tab or Enter insert · Esc close"
     },
+    "freeze": {
+      "choose": "Freeze panes…",
+      "col": "1 column",
+      "cols": "Up to column {col}",
+      "label": "Freeze",
+      "none": "No frozen panes",
+      "row": "1 row",
+      "rows": "Up to row {row}",
+      "state": "{rows, plural, =0 {} one {# row} other {# rows}}{both, select, yes { · } other {}}{cols, plural, =0 {} one {# column} other {# columns}} frozen"
+    },
     "grid": {
       "corner": "Rows and columns",
       "editCell": "Edit {cell}"
@@ -8171,6 +8190,7 @@
       "savedMinutes": "Saved · {minutes} min ago",
       "saving": "Saving…"
     },
+    "saveButton": "Save",
     "status": {
       "average": "Average {value}",
       "count": "Count {value}",
@@ -8178,7 +8198,20 @@
       "sum": "Sum {value}"
     },
     "tabs": {
-      "label": "Tabs"
+      "actions": "Actions for tab {name}",
+      "add": "Add tab",
+      "delete": "Delete tab…",
+      "deleteConfirm": "Delete tab",
+      "deleteReferences": "{count, plural, =0 {No formula on other tabs refers to it.} one {# formula on other tabs refers to it and will show '#'REF!:} other {# formulas on other tabs refer to it and will show '#'REF!:}}",
+      "deleteTitle": "Delete “{name}”?",
+      "failed": "The tab couldn't be changed: {reason}",
+      "label": "Tabs",
+      "last": "A workbook keeps at least one tab.",
+      "moveLeft": "Move left",
+      "moveRight": "Move right",
+      "name": "Tab name",
+      "newName": "Sheet{number}",
+      "rename": "Rename…"
     },
     "toolbar": {
       "format": "Number format",

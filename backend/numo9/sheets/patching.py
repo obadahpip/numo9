@@ -14,8 +14,12 @@ the version it last saw and, per cell, the complete new stored form (``set``: a 
 4. when something changed: ``version`` + 1, a ``CellChange`` row (version, cells, author), the
    server engine recalculates the workbook and stores the formula cells' values (``v``) of this
    sheet — the authoritative values (ADR-0013);
-5. returns the new version, the applied cells, the conflicts, the cells others changed since
-   ``base_version`` (``remote``, so the browser merges them) and the formula values of the sheet.
+5. returns the new version, the applied cells, the conflicts, ``remote`` — the cells others changed
+   since ``base_version`` and the applied cells the server completed (a comment stamped with its
+   author ``by`` and time ``at``), so the browser merges them — and the formula values of the sheet.
+
+A comment (``c``) whose text is new or changed is stamped with the saver's name and the time; an
+unchanged comment keeps its stamp.
 
 A read-only workbook (L-03 period lock; a deleted workbook) refuses patches.
 """
@@ -27,6 +31,7 @@ from typing import Any
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from .cells import is_blank, validate_cell
@@ -80,6 +85,20 @@ def _person(user: Any) -> str:
     if user is None:
         return ""
     return str(getattr(user, "name", "") or getattr(user, "email", "") or "")
+
+
+def _stamp(value: Any, current: Any, user: Any) -> Any:
+    """A new or changed comment gets its author and time; an unchanged one keeps its stamp."""
+    if not isinstance(value, dict) or "c" not in value:
+        return value
+    comment = dict(value["c"])
+    before = current.get("c") if isinstance(current, dict) else None
+    if isinstance(before, dict) and before.get("text") == comment.get("text"):
+        comment = {**comment, **{k: before[k] for k in ("by", "at") if k in before}}
+    else:
+        comment["by"] = _person(user)
+        comment["at"] = timezone.now().isoformat(timespec="seconds")
+    return {**value, "c": comment}
 
 
 def apply_patch(
@@ -137,6 +156,7 @@ def apply_patch(
                 changed_by[where] = patch
         cells = dict(data.cells)
         result = PatchResult(version=data.version)
+        stamped: dict[str, bool] = {}
         for where, (value, force) in wanted.items():
             current = cells.get(where)
             if where in changed_by and not force and _clean(current) != value:
@@ -152,7 +172,9 @@ def apply_patch(
             if value is None:
                 cells.pop(where, None)
             else:
-                cells[where] = value
+                cells[where] = _stamp(value, current, user)
+                if cells[where] != value:
+                    stamped[where] = True
             result.applied.append(where)
         if len(cells) > 50_000:
             from .cells import validate_cells
@@ -186,6 +208,8 @@ def apply_patch(
             for where in changed_by
             if where not in mine and where not in {c.cell for c in result.conflicts}
         }
+        for where in stamped:
+            result.remote[where] = data.cells.get(where)
         result.values = {
             where: cell["v"]
             for where, cell in data.cells.items()

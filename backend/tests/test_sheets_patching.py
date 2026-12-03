@@ -139,3 +139,16 @@ def test_refused_on_a_read_only_workbook_or_an_unknown_version(ctx: dict[str, An
     with pytest.raises(SheetsError) as locked:
         patch(ctx, 0, "ana", A1=1)
     assert locked.value.error_dict["cells"][0].code == "sheets.workbook.read_only"
+
+
+def test_a_comment_is_stamped_with_its_author_and_kept_on_value_changes(
+    ctx: dict[str, Any],
+) -> None:
+    first = patch(ctx, 0, "ana", C3={"v": 42310, "c": {"text": "Agrees to the TB"}})
+    comment = stored(ctx)["C3"]["c"]
+    assert comment["by"] == "Ana Nguyen" and comment["at"]
+    assert first.remote == {"C3": stored(ctx)["C3"]}  # the browser merges the stamp
+    patch(ctx, 1, "sam", C3={"v": 42400, "c": {"text": "Agrees to the TB"}})
+    assert stored(ctx)["C3"]["c"]["by"] == "Ana Nguyen"  # unchanged text keeps its author
+    patch(ctx, 2, "sam", C3={"v": 42400, "c": {"text": "Agrees to the TB (restated)"}})
+    assert stored(ctx)["C3"]["c"]["by"] == "Sam Tremblay"

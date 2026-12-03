@@ -131,3 +131,44 @@ describe("SheetWorkspace", () => {
     expect(server.patches[0]!.changes).toHaveLength(4);
   });
 });
+
+/** L-01-T12 — freeze panes, comments and tabs persist (saved on the server, back after a reload). */
+describe("SheetWorkspace — tabs, freeze panes, comments (L-01-T12)", () => {
+  it("freezes panes, comments a cell, adds a tab — all back after a reload", async () => {
+    const server = new FakeSheetsServer();
+    const { grid, user, unmount } = await open(server);
+    await user.selectOptions(screen.getByRole("combobox", { name: "Freeze" }), "row");
+    expect(await screen.findByText("1 row frozen")).toBeInTheDocument();
+    fireEvent.mouseDown(cellOf(grid, "D2"), { button: 0 });
+    grid.focus();
+    await user.keyboard("{Shift>}{F2}{/Shift}");
+    const dialog = screen.getByRole("dialog", { name: "Comment on D2" });
+    await user.type(
+      within(dialog).getByRole("textbox", { name: "Comment" }),
+      "Ties to the bank rec",
+    );
+    await user.click(within(dialog).getByRole("button", { name: "Save" }));
+    expect(cellOf(grid, "D2")).toHaveAccessibleDescription("Ties to the bank rec");
+    await user.click(screen.getByRole("button", { name: "Add tab" }));
+    expect(await screen.findByRole("tab", { name: "Sheet3" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await waitFor(
+      () =>
+        expect(server.tabs.get(LEAD_TAB)!.cells.D2).toMatchObject({
+          c: { text: "Ties to the bank rec" },
+        }),
+      { timeout: 3000 },
+    );
+    unmount();
+    const again = await open(server);
+    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual([
+      "Lead schedule",
+      "Rates",
+      "Sheet3",
+    ]);
+    expect(screen.getByText("1 row frozen")).toBeInTheDocument();
+    expect(cellOf(again.grid, "D2")).toHaveAccessibleDescription("Ties to the bank rec");
+  });
+});
