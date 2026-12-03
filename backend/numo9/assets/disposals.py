@@ -44,7 +44,7 @@ accounting book the accumulated amortization and the gain or loss close the asse
 the asset's UCC leaves the class at the disposition — the lesser of the proceeds and the capital
 cost (``tax_figures``, I-05-T05) — so accumulated CCA takes the rest of the cost, and proceeds above
 the capital cost are the capital gain (G-08 applies the inclusion rate). The accounts: the asset
-type's three accounts, the system accounts *Asset disposal proceeds clearing* (1320) and *Gain or
+type's three accounts, the system accounts *Asset disposal proceeds clearing* (2320) and *Gain or
 loss on disposal of assets* (4510) and the tax book's *Accumulated CCA* (1790) — added from the
 chart template when the chart predates them (``disposal_accounts``).
 
@@ -105,6 +105,21 @@ reversal journal, who, when and the reason; a fully disposed asset is Registered
 disposition is taken back out of the class pool (``unfeed_pool``), so the UCC is restored; the
 event ``assets.disposal.reversed`` keeps the reason and both journals. The depreciation runs then
 continue from the asset's last run line as if it had never been disposed of.
+
+**Proceeds by an invoice or receive money** (I-05-T08) — the sale's own document puts the proceeds
+in the clearing account: an invoice (D-03a) or a receive-money transaction (F-01) with its line
+coded to *Asset disposal proceeds clearing* credits it; the disposal debits it. Linking the
+document (``DisposalRequest.invoice`` / ``bank_transaction``) makes the disposal's proceeds
+exactly what the document put there (``linked_proceeds``: the accounting-book credit − debit of the
+posted journal lines of the document — source ``sales.invoice`` / ``banking.banktransaction``,
+revisions and voids included — on the clearing account, with its foreign currency when the lines
+carry one), so the **clearing account nets to 0**. Refused, each naming the document: both linked
+at once (``one_link``), a document that puts nothing in the clearing account (a draft, a void, a
+line coded elsewhere — ``link_not_clearing``), a document already linked to another posted
+disposal (``link_taken``: the proceeds would count twice), proceeds typed that differ from the
+document's (``link_amount``). Without a link the proceeds wait in the clearing account until the
+receipt coded to it arrives. ``open_proceeds`` lists the documents with proceeds not yet linked
+(the drawer's picker).
 """
 
 from __future__ import annotations
@@ -893,6 +908,176 @@ def resolve_proceeds(organisation: Any, request: DisposalRequest) -> Proceeds:
     return Proceeds(cents(foreign * rate), currency, foreign, rate, day, source)
 
 
+@dataclass(frozen=True)
+class LinkedProceeds:
+    """What a linked invoice or receive money put in the clearing account."""
+
+    kind: str  # "invoice" | "receive"
+    document: Any
+    label: str
+    date: dt.date
+    amount: Decimal
+    currency: str = ""
+    foreign: Decimal | None = None
+
+
+def _document_source(document: Any) -> tuple[str, str]:
+    from numo9.sales.models import Invoice
+
+    if isinstance(document, Invoice):
+        return "sales.invoice", str(document.public_id)
+    return "banking.banktransaction", str(document.public_id)
+
+
+def _document_label(document: Any) -> str:
+    from numo9.sales.models import Invoice
+
+    if isinstance(document, Invoice):
+        return str(_("Invoice %(number)s") % {"number": document.number or _("draft")})
+    reference = f" {document.reference}" if document.reference else ""
+    return str(
+        _("Receive money %(date)s%(reference)s")
+        % {
+            "date": human_date(document.date),
+            "reference": reference,
+        }
+    )
+
+
+def linked_proceeds(organisation: Any, document: Any) -> LinkedProceeds:
+    """The proceeds ``document`` (an invoice or a bank transaction) put in the clearing account."""
+    from django.db.models import F, Sum
+
+    from numo9.ledger.balances import posted_lines
+    from numo9.ledger.models import Book, SystemRole
+    from numo9.sales.models import Invoice
+
+    clearing = _role_account(organisation, SystemRole.DISPOSAL_CLEARING)
+    source_type, source_id = _document_source(document)
+    with org_context_of(organisation):
+        rows = posted_lines(
+            Book.ACCOUNTING, accounts=[clearing.pk], organisation=organisation
+        ).filter(entry__source_type=source_type, entry__source_id=source_id)
+        found = rows.aggregate(amount=Sum(F("credit") - F("debit")), foreign=Sum("foreign_amount"))
+        currencies = {
+            str(code)
+            for code in rows.exclude(currency__isnull=True)
+            .exclude(currency="")
+            .values_list("currency", flat=True)
+        }
+    amount = cents(Decimal(found["amount"] or ZERO))
+    currency = currencies.pop() if len(currencies) == 1 else ""
+    foreign = (
+        -cents(Decimal(found["foreign"])) if currency and found["foreign"] is not None else None
+    )
+    return LinkedProceeds(
+        kind="invoice" if isinstance(document, Invoice) else "receive",
+        document=document,
+        label=_document_label(document),
+        date=document.date,
+        amount=amount,
+        currency=currency,
+        foreign=foreign,
+    )
+
+
+def check_link(organisation: Any, request: DisposalRequest) -> LinkedProceeds | None:
+    """The linked document's proceeds, checked (module docstring)."""
+    if request.invoice is None and request.bank_transaction is None:
+        return None
+    if request.invoice is not None and request.bank_transaction is not None:
+        raise field_refusal(
+            "invoice",
+            _("Link the invoice or the receive money the proceeds came in by, not both."),
+            "assets.disposal.one_link",
+        )
+    document = request.invoice if request.invoice is not None else request.bank_transaction
+    field = "invoice" if request.invoice is not None else "bank_transaction"
+    if document.organisation_id != organisation.pk:
+        raise field_refusal(
+            field, _("Choose a document of this organisation."), "assets.disposal.link"
+        )
+    linked = linked_proceeds(organisation, document)
+    if linked.amount <= 0:
+        raise field_refusal(
+            field,
+            _(
+                "%(document)s puts nothing in the asset disposal proceeds clearing account: code "
+                "the sale's line to that account (and post it), or record the disposal without "
+                "the link."
+            ),
+            "assets.disposal.link_not_clearing",
+            document=linked.label,
+        )
+    lookup = {"invoice": document} if field == "invoice" else {"bank_transaction": document}
+    with org_context_of(organisation):
+        taken = (
+            AssetDisposal.objects.filter(status=DisposalStatus.POSTED, **lookup)
+            .select_related("asset")
+            .first()
+        )
+    if taken is not None:
+        raise field_refusal(
+            field,
+            _(
+                "%(document)s is already the proceeds of the disposal of %(asset)s: the "
+                "proceeds would count twice."
+            ),
+            "assets.disposal.link_taken",
+            document=linked.label,
+            asset=str(taken.asset),
+        )
+    typed = cents(Decimal(request.proceeds or 0))
+    if typed not in (ZERO, linked.amount):
+        raise field_refusal(
+            "proceeds",
+            _(
+                "%(document)s puts %(amount)s in the clearing account: the proceeds are "
+                "%(amount)s (or leave them empty)."
+            ),
+            "assets.disposal.link_amount",
+            document=linked.label,
+            amount=f"{linked.amount:,.2f}",
+        )
+    return linked
+
+
+def open_proceeds(organisation: Any) -> list[LinkedProceeds]:
+    """Posted invoices and receive-money transactions with proceeds in the clearing account not
+    linked to a posted disposal yet, newest first."""
+    from django.db.models import F, Sum
+
+    from numo9.banking.models import BankTransaction
+    from numo9.ledger.balances import posted_lines
+    from numo9.ledger.models import Book, SystemRole
+    from numo9.sales.models import Invoice
+
+    clearing = _role_account(organisation, SystemRole.DISPOSAL_CLEARING)
+    with org_context_of(organisation):
+        sources = (
+            posted_lines(Book.ACCOUNTING, accounts=[clearing.pk], organisation=organisation)
+            .filter(entry__source_type__in=("sales.invoice", "banking.banktransaction"))
+            .values("entry__source_type", "entry__source_id")
+            .annotate(net=Sum(F("credit") - F("debit")))
+            .filter(net__gt=0)
+        )
+        wanted = {(row["entry__source_type"], row["entry__source_id"]) for row in sources}
+        linked = AssetDisposal.objects.filter(status=DisposalStatus.POSTED)
+        taken_invoices = set(linked.exclude(invoice=None).values_list("invoice_id", flat=True))
+        taken_receipts = set(
+            linked.exclude(bank_transaction=None).values_list("bank_transaction_id", flat=True)
+        )
+        invoices = Invoice.objects.filter(
+            public_id__in=[ref for kind, ref in wanted if kind == "sales.invoice"]
+        ).exclude(pk__in=taken_invoices)
+        receipts = BankTransaction.objects.filter(
+            public_id__in=[ref for kind, ref in wanted if kind == "banking.banktransaction"]
+        ).exclude(pk__in=taken_receipts)
+        documents = [*invoices, *receipts]
+    found = [linked_proceeds(organisation, document) for document in documents]
+    return sorted(found, key=lambda item: (item.date, item.label), reverse=True)
+
+
 def check_request(
     organisation: Any,
     asset: FixedAsset,
@@ -965,6 +1150,12 @@ def check_request(
     locked = lock_refusal(organisation, day, user)
     if locked is not None:
         raise locked
+    linked = check_link(organisation, request)
+    if linked is not None:  # I-05-T08: the proceeds are what the document put in the clearing
+        if linked.currency and linked.foreign:
+            rate = (linked.amount / linked.foreign).quantize(Decimal("0.0000000001"))
+            return Proceeds(linked.amount, linked.currency, linked.foreign, rate, linked.date)
+        return Proceeds(linked.amount)
     return resolve_proceeds(organisation, request)
 
 
@@ -1297,6 +1488,7 @@ __all__ = [
     "CatchUp",
     "DisposalPreview",
     "DisposalRequest",
+    "LinkedProceeds",
     "DisposalAccounts",
     "DisposalRefused",
     "TaxFigures",
@@ -1312,6 +1504,8 @@ __all__ = [
     "disposal_accounts",
     "feed_pool",
     "journal_spec",
+    "linked_proceeds",
+    "open_proceeds",
     "pool_effect",
     "post_disposal",
     "preview",

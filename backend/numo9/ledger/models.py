@@ -218,8 +218,9 @@ ROLE_SUBTYPES: dict[str, frozenset[str]] = {
     # CCA claim (I-03-T14): an amortization expense and a contra-asset, tax book only.
     R.CCA_EXPENSE: frozenset({S.AMORTISATION}),
     R.ACCUMULATED_CCA: frozenset({S.ACCUMULATED_AMORTISATION}),
-    # Disposals (I-05-T04): a current asset, and other income / other expense.
-    R.DISPOSAL_CLEARING: frozenset({S.CURRENT_ASSET}),
+    # Disposals (I-05-T04): a current liability (sales lines and receive money may use it), and
+    # other income / other expense.
+    R.DISPOSAL_CLEARING: frozenset({S.CURRENT_LIABILITY}),
     R.DISPOSAL_GAIN_LOSS: frozenset({S.OTHER_INCOME, S.OTHER_EXPENSE}),
 }
 

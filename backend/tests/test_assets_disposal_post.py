@@ -88,7 +88,7 @@ def test_sale_posts_journal_disposal_asset_and_pool_together() -> None:
         ("6500", D("357.14"), D("0.00"), "accounting"),
         ("1621", D("0.00"), D("357.14"), "accounting"),
         ("1621", D("595.24"), D("0.00"), "accounting"),
-        ("1320", D("8000.00"), D("0.00"), "both"),
+        ("2320", D("8000.00"), D("0.00"), "both"),
         ("1620", D("0.00"), D("10000.00"), "both"),
         ("4510", D("1404.76"), D("0.00"), "accounting"),
         ("1790", D("2000.00"), D("0.00"), "tax"),

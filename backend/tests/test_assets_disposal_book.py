@@ -103,7 +103,7 @@ class _Asset:
 
 
 ACCOUNTS = DisposalAccounts(
-    cost=1620, accumulated=1621, expense=6500, clearing=1320, gain_loss=4510, accumulated_cca=1790
+    cost=1620, accumulated=1621, expense=6500, clearing=2320, gain_loss=4510, accumulated_cca=1790
 )
 
 amounts = st.decimals(min_value=D("0"), max_value=D("1000000"), places=2)
@@ -166,7 +166,7 @@ def test_sale_journal_lines_and_both_books() -> None:
         ("6500", D("357.14"), D("0.00"), "accounting"),  # catch-up first
         ("1621", D("0.00"), D("357.14"), "accounting"),
         ("1621", D("595.24"), D("0.00"), "accounting"),  # accumulated removed
-        ("1320", D("8000.00"), D("0.00"), "both"),  # proceeds clearing
+        ("2320", D("8000.00"), D("0.00"), "both"),  # proceeds clearing
         ("1620", D("0.00"), D("10000.00"), "both"),  # cost removed
         ("4510", D("1404.76"), D("0.00"), "accounting"),  # loss
         ("1790", D("2000.00"), D("0.00"), "tax"),  # cost above the disposition
@@ -208,14 +208,14 @@ def test_scrap_partial_and_capital_gain_journals() -> None:
     ]
     assert checked("3000", "40") == [  # 40 % sold for 3,000.00
         ("1621", D("238.10"), D("0.00"), "accounting"),
-        ("1320", D("3000.00"), D("0.00"), "both"),
+        ("2320", D("3000.00"), D("0.00"), "both"),
         ("1620", D("0.00"), D("4000.00"), "both"),
         ("4510", D("761.90"), D("0.00"), "accounting"),
         ("1790", D("1000.00"), D("0.00"), "tax"),
     ]
     assert checked("12000") == [  # above cost: book gain, capital gain in the tax book
         ("1621", D("595.24"), D("0.00"), "accounting"),
-        ("1320", D("12000.00"), D("0.00"), "both"),
+        ("2320", D("12000.00"), D("0.00"), "both"),
         ("1620", D("0.00"), D("10000.00"), "both"),
         ("4510", D("0.00"), D("2595.24"), "accounting"),
         ("4510", D("0.00"), D("2000.00"), "tax"),
@@ -225,16 +225,16 @@ def test_scrap_partial_and_capital_gain_journals() -> None:
 @pytest.mark.django_db
 def test_disposal_accounts_adopt_the_template_account_or_add_it() -> None:
     org = org_with_chart()
-    with org_context(org):  # an older chart: 4510 without its role, no 1320
+    with org_context(org):  # an older chart: 4510 without its role, no 2320
         Account._base_manager.filter(organisation=org, template_ref="ca_v1:4510").update(
             system_role=""
         )
-        Account._base_manager.filter(organisation=org, template_ref="ca_v1:1320").delete()
+        Account._base_manager.filter(organisation=org, template_ref="ca_v1:2320").delete()
     desk = registered_asset(org)
     accounts = disposal_accounts(org, desk.asset_type)
     assert accounts.gain_loss.pk == account(org, "4510").pk
     assert accounts.gain_loss.system_role == "disposal_gain_loss"
-    assert (accounts.clearing.code, accounts.clearing.system_role) == ("1320", "disposal_clearing")
+    assert (accounts.clearing.code, accounts.clearing.system_role) == ("2320", "disposal_clearing")
     assert (accounts.accumulated_cca.code, accounts.cost.code) == ("1790", "1620")
     again = disposal_accounts(org, desk.asset_type)
     assert again.clearing.pk == accounts.clearing.pk and again.gain_loss.pk == accounts.gain_loss.pk
