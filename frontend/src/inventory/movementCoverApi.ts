@@ -122,6 +122,8 @@ export interface WriteDowns {
 }
 
 export interface AnalyticsSettings extends Thresholds {
+  /** The settings row (its audit history); null until the first change. */
+  id: string | null;
   abc_a: string;
   abc_b: string;
   abc_c: string;
@@ -175,7 +177,7 @@ export const movementApi = {
     apiRequest<AnalyticsSettings>(`${base(org)}/settings`),
   saveSettings: (
     org: string,
-    body: Partial<Omit<AnalyticsSettings, "abc_c">>,
+    body: Partial<Omit<AnalyticsSettings, "abc_c" | "id">>,
   ): Promise<ApiResult<AnalyticsSettings | Refusal>> =>
     apiRequest<AnalyticsSettings | Refusal>(`${base(org)}/settings`, { method: "PUT", body }),
 };

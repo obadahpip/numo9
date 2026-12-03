@@ -18,6 +18,7 @@ from django.test import Client
 from django.urls import include, path
 
 from numo9.accounts.models import User
+from numo9.inventory.analytics_models import AnalyticsSettings
 from numo9.inventory.models import StockAdjustment, StockDocumentStatus
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation, OrganisationMember
@@ -177,6 +178,7 @@ def test_write_down_drafts_and_the_markdown_seam(ctx: dict[str, Any]) -> None:
 def test_settings_carry_the_movement_thresholds(ctx: dict[str, Any]) -> None:
     url = f"{ctx['base']}/analytics/settings"
     body = ok(ctx["client"].get(url))
+    assert body.pop("id") is None  # no settings row until the first change
     assert body == {
         "abc_a": "80.00", "abc_b": "15.00", "abc_c": "5.00", "dead_days": 180,
         "slow_cover_days": 180, "fast_cover_days": 30, "window": 90, "exclude_stockouts": False,
@@ -187,6 +189,9 @@ def test_settings_carry_the_movement_thresholds(ctx: dict[str, Any]) -> None:
     assert sales.put(url, change, content_type="application/json").status_code == 403
     done = ok(ctx["client"].put(url, change, content_type="application/json"))
     assert {k: done[k] for k in change} == change and done["abc_a"] == "80.00"
+    with org_context(ctx["org"]):
+        saved = AnalyticsSettings.objects.get()
+    assert done["id"] == str(saved.public_id)  # the record whose audit history the card opens
     defaults = ok(get(ctx, as_at="2026-10-31", window=""))
     assert (defaults["window"], defaults["exclude_stockouts"]) == (30, True)
     assert defaults["counts"]["dead"] == 2  # the table at Main, 60 days without a sale

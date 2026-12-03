@@ -5217,6 +5217,27 @@
       "sortDesc": "▼",
       "writeOff": "−{qty}",
       "whyTitle": "{item} — {label}"
+    },
+    "analyticsSettings": {
+      "title": "Analytics",
+      "lead": "Thresholds of the ABC classes (Best sellers) and of the movement classes (Movement & cover).",
+      "abcHeading": "ABC classes (share of revenue)",
+      "abcA": "Class A %",
+      "abcB": "Class B %",
+      "abcC": "Class C %: {value} (the rest)",
+      "movementHeading": "Movement classes",
+      "dead": "Dead: no sale for (days, while stock is on hand)",
+      "slow": "Slow: cover above (days)",
+      "fast": "Fast: cover at most (days, while selling)",
+      "normalHelp": "Normal: everything else. Fast must be below Slow.",
+      "windowHeading": "Default window",
+      "windowOption": "{days} days",
+      "excludeStockouts": "Exclude stock-out days by default",
+      "auditNote": "Changes are recorded in the audit log (who, when, before → after) and need the permission to manage inventory analytics.",
+      "save": "Save",
+      "saved": "Saved. The change is in the audit log.",
+      "failed": "The settings weren't saved. Try again.",
+      "loading": "Loading the analytics settings…"
     }
   },
   "jobs": {

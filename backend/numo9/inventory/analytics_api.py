@@ -51,7 +51,7 @@ from numo9.items.models import Item
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
-from .analytics_abc import apply, set_thresholds, summary, thresholds
+from .analytics_abc import apply, set_thresholds, settings_for, summary, thresholds
 from .analytics_export import CSV_TYPE, XLSX_TYPE, fact_lines, to_csv, to_xlsx
 from .analytics_models import AnalyticsSettings, SalesFactState, SalesItemFact
 from .analytics_rankings import (
@@ -433,7 +433,10 @@ def _settings_body(organisation: Any) -> dict[str, Any]:
 
     a, b = thresholds(organisation)
     limits = movement_thresholds(organisation)
+    row = settings_for(organisation)
     return {
+        # The settings row's public id (its audit history, H-10-T09); None until the first change.
+        "id": None if row._state.adding else str(row.public_id),
         "abc_a": f"{a:.2f}",
         "abc_b": f"{b:.2f}",
         "abc_c": f"{100 - a - b:.2f}",

@@ -5217,6 +5217,27 @@
       "sortDesc": "▼",
       "writeOff": "−{qty}",
       "whyTitle": "{item} — {label}"
+    },
+    "analyticsSettings": {
+      "title": "Analyses",
+      "lead": "Seuils des classes ABC (Meilleurs vendeurs) et des classes de rotation (Rotation et couverture).",
+      "abcHeading": "Classes ABC (part des produits)",
+      "abcA": "Classe A %",
+      "abcB": "Classe B %",
+      "abcC": "Classe C % : {value} (le reste)",
+      "movementHeading": "Classes de rotation",
+      "dead": "Dormant : aucune vente depuis (jours, avec du stock en main)",
+      "slow": "Lent : couverture de plus de (jours)",
+      "fast": "Rapide : couverture d’au plus (jours, en vente)",
+      "normalHelp": "Normal : tout le reste. Rapide doit être inférieur à Lent.",
+      "windowHeading": "Période par défaut",
+      "windowOption": "{days} jours",
+      "excludeStockouts": "Exclure par défaut les jours de rupture",
+      "auditNote": "Les modifications sont consignées dans le journal d’audit (qui, quand, avant → après) et exigent la permission de gérer les analyses des stocks.",
+      "save": "Enregistrer",
+      "saved": "Enregistré. La modification figure dans le journal d’audit.",
+      "failed": "Les paramètres n’ont pas été enregistrés. Réessayez.",
+      "loading": "Chargement des paramètres d’analyse…"
     }
   },
   "jobs": {
