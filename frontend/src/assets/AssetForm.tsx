@@ -41,6 +41,9 @@ import {
   type Convention,
 } from "./api";
 import { CCAClassPicker } from "./CCAClassPicker";
+import { DisposalDrawer } from "./disposals/DisposalDrawer";
+import { DisposalList } from "./disposals/DisposalList";
+import { dm } from "./disposals/messages";
 import { afm } from "./formMessages";
 import { assetLabels } from "./messages";
 import { SchedulePreview, type PreviewState } from "./SchedulePreview";
@@ -178,6 +181,8 @@ export function AssetForm({
   const [preview, setPreview] = useState<PreviewState>({ kind: "idle" });
   const [cca, setCca] = useState<CCAClass | null>(null);
   const [documentName, setDocumentName] = useState("");
+  const [disposing, setDisposing] = useState(false);
+  const [disposals, setDisposals] = useState(0);
   const sequence = useRef(0);
 
   useEffect(() => {
@@ -383,6 +388,11 @@ export function AssetForm({
               {fm(assetLabels.status, { status: asset.status })}
             </span>
             <RecordHistory org={org} type="assets.FixedAsset" id={asset.id} label={asset.name} />
+            {asset.can_dispose ? (
+              <Button type="button" variant="secondary" onClick={() => setDisposing(true)}>
+                {fm(dm.dispose)}
+              </Button>
+            ) : null}
           </>
         ) : null}
       </div>
@@ -708,6 +718,27 @@ export function AssetForm({
         </div>
         <SchedulePreview state={preview} />
       </form>
+      {asset && asset.status !== "draft" ? (
+        <DisposalList
+          org={org}
+          asset={asset.id}
+          refreshKey={disposals}
+          onChanged={() => setAttempt((n) => n + 1)}
+        />
+      ) : null}
+      {asset && disposing ? (
+        <DisposalDrawer
+          org={org}
+          asset={{ id: asset.id, number: asset.number, name: asset.name }}
+          open={disposing}
+          onOpenChange={setDisposing}
+          onPosted={(posted) => {
+            setStatus(fm(dm.posted, { journal: posted.journal?.number ?? "" }));
+            setDisposals((n) => n + 1);
+            setAttempt((n) => n + 1);
+          }}
+        />
+      ) : null}
     </div>
   );
 }

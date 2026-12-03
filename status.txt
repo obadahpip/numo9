@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1405   Remaining: 1382   Progress: 50.41%
+TOTAL ATOMIC TASKS: 2787   Completed: 1406   Remaining: 1381   Progress: 50.45%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1796,7 +1796,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ I-05-T07 — Reverse disposal (open period) restoring status and pools
 ✅ I-05-T08 — Link to sales invoice / receive money as proceeds
 ✅ I-05-T09 — API /api/v1/assets/{id}/dispose/ preview/post/reverse
-❌ I-05-T10 — Disposal drawer UI with dual-book preview
+✅ I-05-T10 — Disposal drawer UI with dual-book preview
 ❌ I-05-T11 — Disposal schedule report (book and tax)
 ❌ I-05-T12 — Fixtures (sale gain, sale loss, scrap, partial, capital gain) both books
 

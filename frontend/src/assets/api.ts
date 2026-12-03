@@ -79,6 +79,8 @@ export interface Asset extends Omit<AssetRow, "cca_class"> {
   can_edit: boolean;
   can_register: boolean;
   can_delete: boolean;
+  /** A registered asset can be disposed of (I-05-T10). */
+  can_dispose?: boolean;
   created_at: string;
 }
 

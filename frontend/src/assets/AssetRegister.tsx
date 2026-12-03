@@ -56,6 +56,7 @@ import {
 import { alm } from "./listMessages";
 import { assetLabels } from "./messages";
 import { ReconciliationStrip } from "./ReconciliationStrip";
+import { DisposalList } from "./disposals/DisposalList";
 import {
   assetViewFields,
   assetViewState,
@@ -568,6 +569,9 @@ export function AssetRegister({
                 </div>
               ) : null}
               <p className="text-xs text-fg-muted">{fm(alm.keyboardHint)}</p>
+              {tab === "disposed" ? (
+                <DisposalList org={org} onChanged={() => setAttempt((n) => n + 1)} />
+              ) : null}
             </div>
           )}
         </>
