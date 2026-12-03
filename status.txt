@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1421   Remaining: 1366   Progress: 50.99%
+TOTAL ATOMIC TASKS: 2787   Completed: 1422   Remaining: 1365   Progress: 51.02%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1816,7 +1816,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ L-01-T04 — Server formula evaluator (Python) matching client engine on shared test vectors
 ✅ L-01-T05 — Circular reference detection both sides
 ✅ L-01-T06 — Grid component (virtualised, selection, editing, keyboard map)
-❌ L-01-T07 — Formula bar with function autocomplete and argument hints
+✅ L-01-T07 — Formula bar with function autocomplete and argument hints
 ❌ L-01-T08 — Number/date/currency formats per locale
 ❌ L-01-T09 — Autosave (debounced patch API) with optimistic version and conflict merge
 ❌ L-01-T10 — Undo/redo stack (100 steps)
