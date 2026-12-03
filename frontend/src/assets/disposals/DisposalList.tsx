@@ -106,6 +106,15 @@ export function DisposalList({
       <h2 id="disposal-history" className="text-lg font-semibold">
         {fm(dm.history)}
       </h2>
+      {asset ? null : (
+        <Link
+          className="text-sm text-fg-link underline"
+          href={`/o/${org}/reports/asset-disposals`}
+          data-disposal-report=""
+        >
+          {fm(dm.report)}
+        </Link>
+      )}
       <p role="status" className="text-sm">
         {notice}
       </p>

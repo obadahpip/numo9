@@ -3182,6 +3182,7 @@
     "proceedsHint": "0.00 for a scrap or a loss; left empty with a linked document, its amount.",
     "proceedsRow": "Proceeds",
     "reason": "Reason (10 characters at least)",
+    "report": "Disposal schedule (accounting and tax books)",
     "retry": "Try again",
     "summary": "Accounting: {result, select, gain {gain {amount}} loss {loss {amount}} other {no gain or loss}} · Tax: reduces Class {classNo} UCC by {disposition}",
     "taxBook": "Tax book (CCA)",

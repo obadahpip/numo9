@@ -238,6 +238,11 @@ export const dm = defineMessages({
     defaultMessage: "Disposals",
     description: "Heading of the list of disposals (asset page, Disposed tab)",
   },
+  report: {
+    id: "disposal.report",
+    defaultMessage: "Disposal schedule (accounting and tax books)",
+    description: "Link from the disposal list to the asset disposals report (I-05-T11)",
+  },
   empty: {
     id: "disposal.empty",
     defaultMessage: "No disposal yet.",

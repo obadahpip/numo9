@@ -213,6 +213,9 @@ it("lists disposals with Undo needing a reason, or why it can't", async () => {
   const first = await screen.findByRole("row", { name: /FA-0007 Showroom shelving/ });
   expect(within(first).getByText("Sale · Invoice INV-0042")).toBeInTheDocument();
   expect(within(first).getByText("($450.00)")).toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: "Disposal schedule (accounting and tax books)" }),
+  ).toHaveAttribute("href", "/o/maple/reports/asset-disposals");
   const second = screen.getByRole("row", { name: /FA-0003 Old till/ });
   expect(within(second).getByText("40 %")).toBeInTheDocument();
   expect(within(second).getByText("GL locked to 31 Mar 2026: …")).toBeInTheDocument();

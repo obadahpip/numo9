@@ -3182,6 +3182,7 @@
     "proceedsHint": "0,00 pour une mise au rebut ou une perte; laissé vide avec un document lié, son montant.",
     "proceedsRow": "Produit",
     "reason": "Motif (au moins 10 caractères)",
+    "report": "Tableau des dispositions (livres comptable et fiscal)",
     "retry": "Réessayer",
     "summary": "Comptabilité : {result, select, gain {gain de {amount}} loss {perte de {amount}} other {ni gain ni perte}} · Fiscalité : réduit la FNACC de la catégorie {classNo} de {disposition}",
     "taxBook": "Livre fiscal (DPA)",
