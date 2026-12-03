@@ -47,6 +47,20 @@ the capital cost are the capital gain (G-08 applies the inclusion rate). The acc
 type's three accounts, the system accounts *Asset disposal proceeds clearing* (1320) and *Gain or
 loss on disposal of assets* (4510) and the tax book's *Accumulated CCA* (1790) — added from the
 chart template when the chart predates them (``disposal_accounts``).
+
+**Tax side** (I-05-T05) — the disposition (``TaxFigures.disposition``, the lesser of the proceeds
+and the capital cost of the part disposed) goes to the asset's CCA class **pool** of the tax year
+that contains the disposal date (``tax_year_of``: tax years are named by the calendar year they end
+in, I-03-T02): ``feed_pool(…)`` adds it to the pool's ``dispositions`` and takes it off the stored
+``closing_ucc`` (so closing = UCC before CCA − claim still holds), creating the year's pool — rolled
+forward from the previous year first (I-03-T06) — when the class has none; ``unfeed`` (a reversal,
+I-05-T07) takes it back out. The CCA claim of that tax year is marked changed (G-08 out of date,
+``cca_feed.mark_changed``). A tax year whose CCA claim is **posted** is refused naming it
+(``assets.disposal.cca_posted``): reopen the claim first. Proceeds above the capital cost are
+the **capital gain** — ``AssetDisposal.capital_gain`` and its flag ``has_capital_gain``; only the
+capital cost leaves the class. Recapture and terminal loss are evaluated at the year end on the CCA
+schedule (I-03-T10), never here. ``pool_effect`` gives the preview the class's UCC before and
+after the disposition.
 """
 
 from __future__ import annotations
@@ -67,6 +81,7 @@ from .models import AssetType, FixedAsset
 CONFLICT_CODES = frozenset(
     {
         "assets.disposal.after_run",
+        "assets.disposal.cca_posted",
         "assets.disposal.locked",
         "assets.disposal.not_registered",
     }
@@ -406,6 +421,120 @@ def journal_spec(
     )
 
 
+# ---- tax side: the CCA pool (I-05-T05) -----------------------------------------------------------
+
+
+def tax_year_of(organisation: Any, day: dt.date) -> int:
+    """The tax year containing ``day``: named by the calendar year it ends in (I-03-T02)."""
+    from .tax_year import TaxYear
+
+    year = TaxYear.of(organisation, day.year)
+    return day.year if day <= year.end else day.year + 1
+
+
+def class_no_of(asset: FixedAsset) -> str:
+    if asset.cca_class is None:
+        raise refuse(
+            _("%(asset)s has no CCA class: choose its class before disposing of it."),
+            "assets.disposal.no_class",
+            asset=str(asset),
+        )
+    return str(asset.cca_class.class_no)
+
+
+def _refuse_posted_claim(organisation: Any, tax_year: int) -> Any:
+    from .cca_claims import claim_set_of
+    from .cca_models import ClaimStatus
+
+    claims = claim_set_of(organisation, tax_year)
+    if claims is not None and claims.status == ClaimStatus.POSTED:
+        raise refuse(
+            _(
+                "The CCA claim for the tax year %(year)s is posted: reopen it before a disposal "
+                "changes its class pools."
+            ),
+            "assets.disposal.cca_posted",
+            year=tax_year,
+        )
+    return claims
+
+
+@dataclass(frozen=True)
+class PoolEffect:
+    """A class pool's UCC before CCA without and with the disposition (the preview)."""
+
+    tax_year: int
+    class_no: str
+    ucc_before: Decimal
+    ucc_after: Decimal
+    exists: bool
+
+
+def pool_effect(
+    organisation: Any, tax_year: int, class_no: str, disposition: Decimal
+) -> PoolEffect:
+    """The class's UCC before CCA as stored, and after taking ``disposition`` out (nothing is
+    saved; the opening a missing pool would roll forward with is the previous closing UCC)."""
+    from .cca_models import CCAPool
+    from .tax_year import CENT
+
+    with org_context_of(organisation):
+        pool = CCAPool.objects.filter(tax_year=tax_year, class_no=class_no).first()
+        if pool is not None:
+            before = pool.ucc_before_cca
+            exists = True
+        else:
+            previous = CCAPool.objects.filter(tax_year=tax_year - 1, class_no=class_no).first()
+            before = Decimal(previous.closing_ucc) if previous is not None else ZERO
+            exists = False
+    before = Decimal(before).quantize(CENT)
+    return PoolEffect(tax_year, class_no, before, before - Decimal(disposition), exists)
+
+
+def org_context_of(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    return org_context(organisation)
+
+
+def feed_pool(
+    organisation: Any, tax_year: int, class_no: str, disposition: Decimal, *, reason: str
+) -> Any:
+    """Add ``disposition`` (negative to take it back) to the class pool of ``tax_year`` (module
+    docstring); returns the pool. Runs in the caller's transaction."""
+    from .cca_claims import roll_forward
+    from .cca_feed import mark_changed
+    from .cca_models import CCAPool, OpeningSource
+
+    claims = _refuse_posted_claim(organisation, tax_year)
+    amount = cents(disposition)
+    roll_forward(organisation, tax_year)
+    with org_context_of(organisation):
+        pool = (
+            CCAPool.objects.select_for_update().filter(tax_year=tax_year, class_no=class_no).first()
+        )
+        if pool is None:
+            pool = CCAPool(
+                organisation=organisation,
+                tax_year=tax_year,
+                class_no=class_no,
+                opening_source=OpeningSource.ROLLED,
+            )
+        pool.dispositions = max(Decimal(pool.dispositions) + amount, ZERO)
+        pool.closing_ucc = Decimal(pool.closing_ucc) - amount
+        pool.save()
+    if claims is not None:
+        mark_changed(claims, reason)
+    return pool
+
+
+def unfeed_pool(organisation: Any, tax_year: int, class_no: str, disposition: Decimal) -> Any:
+    """Take a reversed disposal's disposition back out of its pool (I-05-T07)."""
+    return feed_pool(
+        organisation, tax_year, class_no, -Decimal(disposition), reason="disposal_reversed"
+    )
+
+
 __all__ = [
     "CALLER",
     "CONFLICT_CODES",
@@ -417,8 +546,13 @@ __all__ = [
     "TaxFigures",
     "book_figures",
     "catch_up",
+    "class_no_of",
     "disposal_accounts",
+    "feed_pool",
     "journal_spec",
+    "pool_effect",
     "share",
     "tax_figures",
+    "tax_year_of",
+    "unfeed_pool",
 ]
