@@ -8,12 +8,14 @@ from collections import deque
 from collections.abc import Mapping
 from typing import Any
 
-from ..cells import parse_address
+from ..cells import address, parse_address
 from .evaluator import Context, evaluate, final
 from .parser import Node, ParseError, RangeRef, Ref, parse, references
 from .values import BLANK, CIRC, ERROR, ErrorValue, from_json
 
 Key = tuple[str, str]  # (tab name, address)
+#: A #CIRC path lists at most this many steps before "…" (spec §6).
+PATH_STEPS = 10
 
 
 def _literal(cell: Any) -> Any:
@@ -107,12 +109,13 @@ class Recalculation:
         return (self.order[key[0]], row, col)
 
     def read(self, sheet: str, row: int, col: int) -> Any:
-        from ..cells import address
-
         where = address(row, col)
         key = (sheet, where)
         if key in self.values:
-            return self.values[key]
+            value = self.values[key]
+            if isinstance(value, ErrorValue) and value.path is not None:
+                return ErrorValue(value.code)  # a cell using a cycle: #CIRC without the path
+            return value
         cell = self.sheets[sheet].get(where)
         if cell is None:
             return BLANK
@@ -124,9 +127,105 @@ class Recalculation:
             return ErrorValue(ERROR)
         return final(evaluate(node, Context(key[0], self.names, self.read)))
 
+    def _components(self) -> list[list[Key]]:
+        """Strongly connected components of the formula graph (Tarjan, iterative)."""
+        index: dict[Key, int] = {}
+        low: dict[Key, int] = {}
+        stack: list[Key] = []
+        on_stack: set[Key] = set()
+        found: list[list[Key]] = []
+        counter = 0
+        for root in self.nodes:
+            if root in index:
+                continue
+            work: list[tuple[Key, int]] = [(root, 0)]
+            index[root] = low[root] = counter
+            counter += 1
+            stack.append(root)
+            on_stack.add(root)
+            while work:
+                key, at = work[-1]
+                deps = self.deps[key]
+                if at < len(deps):
+                    work[-1] = (key, at + 1)
+                    nxt = deps[at]
+                    if nxt not in index:
+                        index[nxt] = low[nxt] = counter
+                        counter += 1
+                        stack.append(nxt)
+                        on_stack.add(nxt)
+                        work.append((nxt, 0))
+                    elif nxt in on_stack:
+                        low[key] = min(low[key], index[nxt])
+                    continue
+                work.pop()
+                if work:
+                    parent = work[-1][0]
+                    low[parent] = min(low[parent], low[key])
+                if low[key] == index[key]:
+                    component: list[Key] = []
+                    while True:
+                        member = stack.pop()
+                        on_stack.discard(member)
+                        component.append(member)
+                        if member == key:
+                            break
+                    found.append(component)
+        return found
+
+    def _path(self, start: Key, members: set[Key]) -> list[Key | None]:
+        """The shortest cycle from ``start`` back to it (neighbours in tab, row, column order).
+        Breadth-first up to ``PATH_STEPS`` steps: a longer cycle is its first ``PATH_STEPS`` steps,
+        ``None`` (shown "…") and ``start`` — so a 10,000-cell ring stays linear."""
+        parents: dict[Key, Key] = {}
+        depth = {start: 0}
+        queue: deque[Key] = deque([start])
+        far: Key | None = None
+
+        def chain(end: Key) -> list[Key | None]:
+            found: list[Key | None] = [end]
+            while found[-1] != start:
+                found.append(parents[found[-1]])  # type: ignore[index]
+            return found[::-1]
+
+        while queue:
+            current = queue.popleft()
+            if depth[current] >= PATH_STEPS:
+                far = far or current
+                continue
+            for nxt in self._sorted_deps(current, members):
+                if nxt == start:
+                    return [*chain(current), start]
+                if nxt not in depth:
+                    depth[nxt] = depth[current] + 1
+                    parents[nxt] = current
+                    queue.append(nxt)
+        return [*chain(far), None, start] if far is not None else [start, start]
+
+    def _sorted_deps(self, key: Key, members: set[Key]) -> list[Key]:
+        cached = self._member_deps.get(key)
+        if cached is None:
+            cached = sorted((d for d in self.deps[key] if d in members), key=self.sort_key)
+            self._member_deps[key] = cached
+        return cached
+
+    def label(self, key: Key | None, sheet: str) -> str:
+        if key is None:
+            return "…"
+        return key[1] if key[0] == sheet else f"{key[0]}!{key[1]}"
+
     def cycles(self) -> dict[Key, ErrorValue]:
-        """The cells left on cycles (L-01-T05 names their paths)."""
-        return {}
+        """Every cell on a cycle → ``#CIRC`` with its cell path (spec §6)."""
+        found: dict[Key, ErrorValue] = {}
+        self._member_deps: dict[Key, list[Key]] = {}
+        for component in self._components():
+            if len(component) == 1 and component[0] not in self.deps[component[0]]:
+                continue
+            members = set(component)
+            for key in component:
+                path = self._path(key, members)
+                found[key] = ErrorValue(CIRC, tuple(self.label(k, key[0]) for k in path))
+        return found
 
     def run(self) -> dict[Key, Any]:
         self.values.update(self.cycles())

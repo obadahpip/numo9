@@ -106,13 +106,16 @@ unit), `FALSE < TRUE`.
 ## 6. Circular references
 
 Before evaluating, both engines build the static dependency graph (every cell a formula names,
-ranges expanded, across tabs) and find its strongly connected components. Every cell on a cycle
-(a component of two or more cells, or a cell that names itself) gets the error **`#CIRC`** with
-its **cell path**: the shortest cycle from the cell back to itself, neighbours tried in tab order,
-then row, then column. Addresses on the cell's own tab are written `B1`, others `Tab!B1`; e.g.
-A1 = `=B1`, B1 = `=A1` gives A1 `{"error": "#CIRC", "path": ["A1", "B1", "A1"]}`. A formula that
-only *uses* a cell on a cycle gets the `#CIRC` error by propagation, without a path. A cycle never
-hangs either engine (evaluation runs in topological order outside the cycles).
+ranges expanded, across tabs) and find its strongly connected components (Tarjan, iterative). Every
+cell on a cycle (a component of two or more cells, or a cell that names itself — also inside a
+range or a lazy `IF` branch) gets the error **`#CIRC`** with its **cell path**: the shortest cycle
+from the cell back to itself, found breadth-first with neighbours tried in tab order, then row, then
+column. Addresses on the cell's own tab are written `B1`, others `Tab!B1`; e.g. A1 = `=B1`,
+B1 = `=A1` gives A1 `{"error": "#CIRC", "path": ["A1", "B1", "A1"]}`. A cycle of more than **10
+steps** is shown by its first 10 steps, `"…"` and the cell again (`A1, A2, …, A11, "…", A1`), so
+a 10,000-cell ring stays fast. A formula that only *uses* a cell on a cycle gets the `#CIRC` error
+by propagation, without a path. A cycle never hangs either engine (evaluation runs in topological
+order outside the cycles).
 
 ## 7. Functions
 

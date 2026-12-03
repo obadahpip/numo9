@@ -10,6 +10,8 @@ import { BLANK, CIRC, ERROR, ErrorValue, fromJson, type Scalar } from "./values"
 
 /** `"Tab!A1"`-style key of a cell: tab name and address joined by `!`. */
 export type Key = string;
+/** A #CIRC path lists at most this many steps before "…" (spec §6). */
+export const PATH_STEPS = 10;
 export const keyOf = (sheet: string, where: string): Key => `${sheet}!${where}`;
 export function splitKey(key: Key): [string, string] {
   const at = key.lastIndexOf("!");
@@ -145,7 +147,11 @@ export class Recalculation {
     const where = address(row, col);
     const key = keyOf(sheet, where);
     const computed = this.values.get(key);
-    if (computed !== undefined) return computed;
+    if (computed !== undefined) {
+      // A cell using a cycle: #CIRC without the path.
+      if (computed instanceof ErrorValue && computed.path) return new ErrorValue(computed.code);
+      return computed;
+    }
     const cell = this.sheets[sheet]?.[where];
     return cell === undefined ? BLANK : literal(cell);
   };
@@ -166,9 +172,129 @@ export class Recalculation {
     }
   }
 
-  /** The cells left on cycles (L-01-T05 names their paths). */
+  /** Strongly connected components of the formula graph (Tarjan, iterative). */
+  private components(): Key[][] {
+    const index = new Map<Key, number>();
+    const low = new Map<Key, number>();
+    const stack: Key[] = [];
+    const onStack = new Set<Key>();
+    const found: Key[][] = [];
+    let counter = 0;
+    for (const root of this.nodes.keys()) {
+      if (index.has(root)) continue;
+      const work: [Key, number][] = [[root, 0]];
+      index.set(root, counter);
+      low.set(root, counter);
+      counter += 1;
+      stack.push(root);
+      onStack.add(root);
+      while (work.length) {
+        const top = work[work.length - 1]!;
+        const [key, at] = top;
+        const deps = this.deps.get(key)!;
+        if (at < deps.length) {
+          top[1] = at + 1;
+          const next = deps[at]!;
+          if (!index.has(next)) {
+            index.set(next, counter);
+            low.set(next, counter);
+            counter += 1;
+            stack.push(next);
+            onStack.add(next);
+            work.push([next, 0]);
+          } else if (onStack.has(next)) {
+            low.set(key, Math.min(low.get(key)!, index.get(next)!));
+          }
+          continue;
+        }
+        work.pop();
+        if (work.length) {
+          const parent = work[work.length - 1]![0];
+          low.set(parent, Math.min(low.get(parent)!, low.get(key)!));
+        }
+        if (low.get(key) === index.get(key)) {
+          const component: Key[] = [];
+          for (;;) {
+            const member = stack.pop()!;
+            onStack.delete(member);
+            component.push(member);
+            if (member === key) break;
+          }
+          found.push(component);
+        }
+      }
+    }
+    return found;
+  }
+
+  private memberDeps = new Map<Key, Key[]>();
+
+  private sortedDeps(key: Key, members: Set<Key>): Key[] {
+    let cached = this.memberDeps.get(key);
+    if (!cached) {
+      cached = this.deps
+        .get(key)!
+        .filter((d) => members.has(d))
+        .sort(this.compareKeys);
+      this.memberDeps.set(key, cached);
+    }
+    return cached;
+  }
+
+  /**
+   * The shortest cycle from `start` back to it (neighbours in tab, row, column order).
+   * Breadth-first up to `PATH_STEPS` steps: a longer cycle is its first `PATH_STEPS` steps, `null`
+   * (shown "…") and `start` — so a 10,000-cell ring stays linear.
+   */
+  private path(start: Key, members: Set<Key>): (Key | null)[] {
+    const parents = new Map<Key, Key>();
+    const depth = new Map<Key, number>([[start, 0]]);
+    const queue: Key[] = [start];
+    let far: Key | null = null;
+    const chain = (end: Key): Key[] => {
+      const found = [end];
+      while (found[found.length - 1] !== start) found.push(parents.get(found[found.length - 1]!)!);
+      return found.reverse();
+    };
+    for (let at = 0; at < queue.length; at += 1) {
+      const current = queue[at]!;
+      if (depth.get(current)! >= PATH_STEPS) {
+        far = far ?? current;
+        continue;
+      }
+      for (const next of this.sortedDeps(current, members)) {
+        if (next === start) return [...chain(current), start];
+        if (!depth.has(next)) {
+          depth.set(next, depth.get(current)! + 1);
+          parents.set(next, current);
+          queue.push(next);
+        }
+      }
+    }
+    return far !== null ? [...chain(far), null, start] : [start, start];
+  }
+
+  label(key: Key | null, sheet: string): string {
+    if (key === null) return "…";
+    const [tab, where] = splitKey(key);
+    return tab === sheet ? where : `${tab}!${where}`;
+  }
+
+  /** Every cell on a cycle → `#CIRC` with its cell path (spec §6). */
   cycles(): Map<Key, ErrorValue> {
-    return new Map();
+    const found = new Map<Key, ErrorValue>();
+    this.memberDeps = new Map();
+    for (const component of this.components()) {
+      const only = component[0]!;
+      if (component.length === 1 && !this.deps.get(only)!.includes(only)) continue;
+      const members = new Set(component);
+      for (const key of component) {
+        const [sheet] = splitKey(key);
+        const path = this.path(key, members).map((k) => this.label(k, sheet));
+        found.set(key, new ErrorValue(CIRC, path));
+      }
+    }
+    return found;
   }
 
   run(): Map<Key, Scalar> {

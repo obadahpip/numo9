@@ -4457,6 +4457,872 @@
     "Sheet1!A2": 42,
     "Sheet1!A3": 0
    }
+  },
+  {
+   "id": "cycles-001",
+   "group": "cycles",
+   "name": "a cell naming itself",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "A1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-002",
+   "group": "cycles",
+   "name": "two cells",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=B1"
+     },
+     "B1": {
+      "f": "=A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "B1",
+      "A1"
+     ]
+    },
+    "Sheet1!B1": {
+     "error": "#CIRC",
+     "path": [
+      "B1",
+      "A1",
+      "B1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-003",
+   "group": "cycles",
+   "name": "three cells",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=B1+1"
+     },
+     "B1": {
+      "f": "=C1+1"
+     },
+     "C1": {
+      "f": "=A1+1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "B1",
+      "C1",
+      "A1"
+     ]
+    },
+    "Sheet1!B1": {
+     "error": "#CIRC",
+     "path": [
+      "B1",
+      "C1",
+      "A1",
+      "B1"
+     ]
+    },
+    "Sheet1!C1": {
+     "error": "#CIRC",
+     "path": [
+      "C1",
+      "A1",
+      "B1",
+      "C1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-004",
+   "group": "cycles",
+   "name": "a range including the cell",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=SUM(A1:A3)"
+     },
+     "A2": 1,
+     "A3": 2
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "A1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-005",
+   "group": "cycles",
+   "name": "cells using a cycle get #CIRC without a path",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=B1"
+     },
+     "B1": {
+      "f": "=A1"
+     },
+     "C1": {
+      "f": "=A1*2"
+     },
+     "D1": {
+      "f": "=IFERROR(A1,0)"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!C1": {
+     "error": "#CIRC"
+    },
+    "Sheet1!D1": 0
+   }
+  },
+  {
+   "id": "cycles-006",
+   "group": "cycles",
+   "name": "across tabs",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=Data!A1"
+     }
+    },
+    "Data": {
+     "A1": {
+      "f": "=Sheet1!A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "Data!A1",
+      "A1"
+     ]
+    },
+    "Data!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "Sheet1!A1",
+      "A1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-007",
+   "group": "cycles",
+   "name": "through a range on another tab",
+   "sheets": {
+    "Sheet1": {
+     "B1": {
+      "f": "=SUM(Data!A1:A2)"
+     }
+    },
+    "Data": {
+     "A1": 3,
+     "A2": {
+      "f": "=Sheet1!B1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!B1": {
+     "error": "#CIRC",
+     "path": [
+      "B1",
+      "Data!A2",
+      "B1"
+     ]
+    },
+    "Data!A2": {
+     "error": "#CIRC",
+     "path": [
+      "A2",
+      "Sheet1!B1",
+      "A2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-008",
+   "group": "cycles",
+   "name": "a lazy IF branch still counts",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=IF(TRUE,1,B1)"
+     },
+     "B1": {
+      "f": "=A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "B1",
+      "A1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-009",
+   "group": "cycles",
+   "name": "the shortest path is named",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=B1+C1"
+     },
+     "B1": {
+      "f": "=A1"
+     },
+     "C1": {
+      "f": "=D1"
+     },
+     "D1": {
+      "f": "=A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "B1",
+      "A1"
+     ]
+    },
+    "Sheet1!B1": {
+     "error": "#CIRC",
+     "path": [
+      "B1",
+      "A1",
+      "B1"
+     ]
+    },
+    "Sheet1!C1": {
+     "error": "#CIRC",
+     "path": [
+      "C1",
+      "D1",
+      "A1",
+      "C1"
+     ]
+    },
+    "Sheet1!D1": {
+     "error": "#CIRC",
+     "path": [
+      "D1",
+      "A1",
+      "C1",
+      "D1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-010",
+   "group": "cycles",
+   "name": "healthy cells next to a cycle",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=A2"
+     },
+     "A2": {
+      "f": "=A1"
+     },
+     "B1": 5,
+     "B2": {
+      "f": "=B1*2"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!B2": 10,
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "A2",
+      "A1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-011",
+   "group": "cycles",
+   "name": "a chain into a cycle",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=A2"
+     },
+     "A2": {
+      "f": "=A3"
+     },
+     "A3": {
+      "f": "=A2"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC"
+    },
+    "Sheet1!A2": {
+     "error": "#CIRC",
+     "path": [
+      "A2",
+      "A3",
+      "A2"
+     ]
+    },
+    "Sheet1!A3": {
+     "error": "#CIRC",
+     "path": [
+      "A3",
+      "A2",
+      "A3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-012",
+   "group": "cycles",
+   "name": "a parse error is no cycle",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=1+"
+     },
+     "B1": {
+      "f": "=A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#ERROR!"
+    },
+    "Sheet1!B1": {
+     "error": "#ERROR!"
+    }
+   }
+  },
+  {
+   "id": "cycles-013",
+   "group": "cycles",
+   "name": "tab names in any case, canonical in the path",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "='data'!B2"
+     }
+    },
+    "Data": {
+     "B2": {
+      "f": "=Sheet1!A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "Data!B2",
+      "A1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-014",
+   "group": "cycles",
+   "name": "a ring of 50 cells: 10 steps, then …",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=A2"
+     },
+     "A2": {
+      "f": "=A3"
+     },
+     "A3": {
+      "f": "=A4"
+     },
+     "A4": {
+      "f": "=A5"
+     },
+     "A5": {
+      "f": "=A6"
+     },
+     "A6": {
+      "f": "=A7"
+     },
+     "A7": {
+      "f": "=A8"
+     },
+     "A8": {
+      "f": "=A9"
+     },
+     "A9": {
+      "f": "=A10"
+     },
+     "A10": {
+      "f": "=A11"
+     },
+     "A11": {
+      "f": "=A12"
+     },
+     "A12": {
+      "f": "=A13"
+     },
+     "A13": {
+      "f": "=A14"
+     },
+     "A14": {
+      "f": "=A15"
+     },
+     "A15": {
+      "f": "=A16"
+     },
+     "A16": {
+      "f": "=A17"
+     },
+     "A17": {
+      "f": "=A18"
+     },
+     "A18": {
+      "f": "=A19"
+     },
+     "A19": {
+      "f": "=A20"
+     },
+     "A20": {
+      "f": "=A21"
+     },
+     "A21": {
+      "f": "=A22"
+     },
+     "A22": {
+      "f": "=A23"
+     },
+     "A23": {
+      "f": "=A24"
+     },
+     "A24": {
+      "f": "=A25"
+     },
+     "A25": {
+      "f": "=A26"
+     },
+     "A26": {
+      "f": "=A27"
+     },
+     "A27": {
+      "f": "=A28"
+     },
+     "A28": {
+      "f": "=A29"
+     },
+     "A29": {
+      "f": "=A30"
+     },
+     "A30": {
+      "f": "=A31"
+     },
+     "A31": {
+      "f": "=A32"
+     },
+     "A32": {
+      "f": "=A33"
+     },
+     "A33": {
+      "f": "=A34"
+     },
+     "A34": {
+      "f": "=A35"
+     },
+     "A35": {
+      "f": "=A36"
+     },
+     "A36": {
+      "f": "=A37"
+     },
+     "A37": {
+      "f": "=A38"
+     },
+     "A38": {
+      "f": "=A39"
+     },
+     "A39": {
+      "f": "=A40"
+     },
+     "A40": {
+      "f": "=A41"
+     },
+     "A41": {
+      "f": "=A42"
+     },
+     "A42": {
+      "f": "=A43"
+     },
+     "A43": {
+      "f": "=A44"
+     },
+     "A44": {
+      "f": "=A45"
+     },
+     "A45": {
+      "f": "=A46"
+     },
+     "A46": {
+      "f": "=A47"
+     },
+     "A47": {
+      "f": "=A48"
+     },
+     "A48": {
+      "f": "=A49"
+     },
+     "A49": {
+      "f": "=A50"
+     },
+     "A50": {
+      "f": "=A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "A11",
+      "…",
+      "A1"
+     ]
+    },
+    "Sheet1!A50": {
+     "error": "#CIRC",
+     "path": [
+      "A50",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "…",
+      "A50"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-015",
+   "group": "cycles",
+   "name": "a ring of 10 cells is shown whole",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=A2"
+     },
+     "A2": {
+      "f": "=A3"
+     },
+     "A3": {
+      "f": "=A4"
+     },
+     "A4": {
+      "f": "=A5"
+     },
+     "A5": {
+      "f": "=A6"
+     },
+     "A6": {
+      "f": "=A7"
+     },
+     "A7": {
+      "f": "=A8"
+     },
+     "A8": {
+      "f": "=A9"
+     },
+     "A9": {
+      "f": "=A10"
+     },
+     "A10": {
+      "f": "=A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#CIRC",
+     "path": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "A1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-016",
+   "group": "cycles",
+   "name": "a ring of 11 cells is cut",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=A2"
+     },
+     "A2": {
+      "f": "=A3"
+     },
+     "A3": {
+      "f": "=A4"
+     },
+     "A4": {
+      "f": "=A5"
+     },
+     "A5": {
+      "f": "=A6"
+     },
+     "A6": {
+      "f": "=A7"
+     },
+     "A7": {
+      "f": "=A8"
+     },
+     "A8": {
+      "f": "=A9"
+     },
+     "A9": {
+      "f": "=A10"
+     },
+     "A10": {
+      "f": "=A11"
+     },
+     "A11": {
+      "f": "=A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A3": {
+     "error": "#CIRC",
+     "path": [
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "A11",
+      "A1",
+      "A2",
+      "…",
+      "A3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-017",
+   "group": "cycles",
+   "name": "a missing tab is #REF!, not a cycle",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=Old!A1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A1": {
+     "error": "#REF!"
+    }
+   }
+  },
+  {
+   "id": "cycles-018",
+   "group": "cycles",
+   "name": "two cycles sharing nothing",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=A2"
+     },
+     "A2": {
+      "f": "=A1"
+     },
+     "C1": {
+      "f": "=C2+1"
+     },
+     "C2": {
+      "f": "=C1-1"
+     }
+    }
+   },
+   "expect_cells": {
+    "Sheet1!A2": {
+     "error": "#CIRC",
+     "path": [
+      "A2",
+      "A1",
+      "A2"
+     ]
+    },
+    "Sheet1!C2": {
+     "error": "#CIRC",
+     "path": [
+      "C2",
+      "C1",
+      "C2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-019",
+   "group": "cycles",
+   "name": "a cycle in a SUMIF range",
+   "sheets": {
+    "Sheet1": {
+     "A1": "x",
+     "B1": {
+      "f": "=SUMIF(A1:A2,\"x\",B1:B2)"
+     },
+     "B2": 4
+    }
+   },
+   "expect_cells": {
+    "Sheet1!B1": {
+     "error": "#CIRC",
+     "path": [
+      "B1",
+      "B1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cycles-020",
+   "group": "cycles",
+   "name": "a formula naming its own cell",
+   "fixture": "base",
+   "formula": "=GR10000+1",
+   "expect": {
+    "error": "#CIRC",
+    "path": [
+     "GR10000",
+     "GR10000"
+    ]
+   }
+  },
+  {
+   "id": "cycles-021",
+   "group": "cycles",
+   "name": "a range over the whole sheet",
+   "fixture": "base",
+   "formula": "=SUM(A1:GR10000)",
+   "expect": {
+    "error": "#CIRC",
+    "path": [
+     "GR10000",
+     "GR10000"
+    ]
+   }
+  },
+  {
+   "id": "cycles-022",
+   "group": "cycles",
+   "name": "a formula using a cell of a cycle",
+   "sheets": {
+    "Sheet1": {
+     "A1": {
+      "f": "=B1"
+     },
+     "B1": {
+      "f": "=A1"
+     }
+    }
+   },
+   "formula": "=A1+1",
+   "at": "Sheet1!C5",
+   "expect": {
+    "error": "#CIRC"
+   }
   }
  ]
 }
