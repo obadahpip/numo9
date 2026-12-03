@@ -1207,10 +1207,18 @@ class FinanceSettings(AuditedModel, OrgOwnedModel):
     ``accrue_loan_interest`` — post the month-end accrual of loan interest (from the last payment
     date to the month end, reversed on the first day of the next month). On by default: Numo9's
     books are accrual-basis (the GST/HST cash basis of G-06 is a tax-reporting choice, not the
-    books' basis)."""
+    books' basis).
+
+    ``auto_interest_run`` (FN-04-T07) — charge late interest to customers automatically: on the
+    1st of each month the interest run creates the interest invoices up to the month before's
+    last day (``numo9.finance.interest_run``). Off by default: charging interest is the
+    organisation's choice."""
 
     accrue_loan_interest = models.BooleanField(
         _("accrue loan interest at month end"), default=True, db_default=True
+    )
+    auto_interest_run = models.BooleanField(
+        _("charge late interest automatically each month"), default=False, db_default=False
     )
 
     class Meta:
