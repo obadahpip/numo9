@@ -1,7 +1,7 @@
 """Celery tasks of the inventory app (found by Celery's autodiscovery of ``tasks`` modules): the
 costing recalculation (H-05-T09), the daily batch expiry alerts (H-06-T09), the nightly
-low-stock alerts (H-07-T03) and the nightly rebuild of the analytics facts with its on-demand
-refresh (H-09-T05)."""
+low-stock alerts (H-07-T03), the nightly rebuild of the analytics facts with its on-demand
+refresh (H-09-T05) and the nightly daily stock snapshots (H-10-T02)."""
 
 from __future__ import annotations
 
@@ -16,6 +16,8 @@ from .expiry import alert_all
 from .recalc import recalculate_costs
 from .reorder import JOB as LOW_STOCK_ALERTS
 from .reorder import nightly as low_stock_nightly
+from .snapshots import JOB as STOCK_SNAPSHOTS
+from .snapshots import nightly as snapshots_nightly
 
 
 @platform_job(name=EXPIRY_ALERTS, queue=DEFAULT)
@@ -39,10 +41,19 @@ def rebuild_sales_facts() -> dict[str, int]:
     return rebuild_all_sales_facts()
 
 
+@platform_job(name=STOCK_SNAPSHOTS, queue=DEFAULT)
+def stock_snapshots() -> dict[str, object]:
+    """Nightly (beat): every organisation's daily stock snapshots built through its yesterday,
+    the last days rebuilt, old daily rows compacted, partitions kept ready
+    (``snapshots.nightly``, H-10-T02)."""
+    return snapshots_nightly()
+
+
 __all__ = [
     "expiry_alerts",
     "low_stock_alerts",
     "rebuild_sales_facts",
     "recalculate_costs",
     "refresh_sales_facts",
+    "stock_snapshots",
 ]

@@ -31,7 +31,9 @@ In **one transaction** (the caller's, when there is one):
 5. **movements** — one append-only ``StockMovement`` row per line with its cost and journal;
 6. **batches and serial numbers** (H-06-T05) — for batch- / serial-tracked items, checked and
    planned before the stock moves and written with the movements
-   (``numo9.inventory.tracking.TrackingSession``: links, batch levels, serial status).
+   (``numo9.inventory.tracking.TrackingSession``: links, batch levels, serial status);
+7. **snapshots** (H-10-T02) — the daily stock snapshots are marked changed from the movement's
+   date (``numo9.inventory.snapshots.mark_changed``), so the next build rebuilds them.
 
 Any failure rolls everything back: never stock without its journal, nor a journal without stock.
 """
@@ -64,6 +66,7 @@ from .models import (
     MovementType,
     StockMovement,
 )
+from .snapshots import mark_changed
 from .stock import StockChange, StockLevelService, item_label
 
 ZERO = Decimal(0)
@@ -361,6 +364,7 @@ class MovementService:
                 )
             ]
             StockMovement._base_manager.bulk_create(rows)
+            mark_changed(organisation.pk, date)  # H-10-T02: daily snapshots from this date
             tracker.finish(rows)
             if session is not None:
                 session.finish(rows, person, module)
@@ -499,6 +503,7 @@ class MovementService:
                 for m in locked
             ]
             StockMovement._base_manager.bulk_create(rows)
+            mark_changed(organisation.pk, date)  # H-10-T02
             tracker.finish(rows)
             if session is not None:
                 session.finish(rows, person, module)
