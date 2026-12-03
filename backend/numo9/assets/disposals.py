@@ -91,6 +91,20 @@ opening for declining balance). The depreciation runs read it (``runs.positions`
 of ``runs.preview``), so the next run charges only the rest; the register ↔ GL reconciliation and
 the continuity report count each disposal's cost and accumulated amortization out on its date
 (``disposal_cost`` / ``disposal_accumulated``, registered in ``AssetsConfig.ready``).
+
+**Reverse** (I-05-T07) — ``reverse_disposal(disposal, reason=…, user=…)`` undoes a posted disposal
+while its period is open: only the asset's **latest** posted disposal (``not_latest``), only when
+no posted run charged the rest of a partially disposed asset after it (``after_run``: roll that
+run back first), only with a **reason** of 10 characters at least, only while the disposal date is
+after the GL lock (the same named refusal) and the CCA claim of its tax year isn't posted
+(``cca_posted``). Under the runs' advisory lock and in one transaction: the journal is reversed
+through the ledger (``ledger.services.reverse``: the mirror entry dated the disposal date, the
+original marked Reversed — never edited or deleted), so the asset's cost, accumulated amortization
+(catch-up included) and NBV are back in the books; the disposal becomes *Reversed* with the
+reversal journal, who, when and the reason; a fully disposed asset is Registered again; the
+disposition is taken back out of the class pool (``unfeed_pool``), so the UCC is restored; the
+event ``assets.disposal.reversed`` keeps the reason and both journals. The depreciation runs then
+continue from the asset's last run line as if it had never been disposed of.
 """
 
 from __future__ import annotations
@@ -113,6 +127,8 @@ CONFLICT_CODES = frozenset(
         "assets.disposal.after_run",
         "assets.disposal.cca_posted",
         "assets.disposal.locked",
+        "assets.disposal.not_latest",
+        "assets.disposal.not_posted",
         "assets.disposal.not_registered",
     }
 )
@@ -1131,6 +1147,147 @@ def post_disposal(
         return disposal
 
 
+# ---- reverse (I-05-T07) --------------------------------------------------------------------------
+
+#: The shortest reason accepted for a reversal.
+MIN_REASON = 10
+
+
+def reverse_disposal(disposal: AssetDisposal, *, reason: str, user: Any = None) -> AssetDisposal:
+    """Reverse ``disposal`` (module docstring)."""
+    from django.db import transaction
+    from django.utils import timezone
+
+    from numo9.audit import service as audit
+    from numo9.ledger.periods import PeriodClosed
+    from numo9.ledger.renumber import acting_as
+    from numo9.ledger.services import reverse
+    from numo9.orgsettings.locks import LockedPeriod
+
+    from .run_models import DepreciationLine, RunStatus
+    from .runs import journal_label, serialise_runs
+
+    person = person_of_user(user)
+    organisation = disposal.organisation
+    reason = " ".join((reason or "").split())
+    if len(reason) < MIN_REASON:
+        raise field_refusal(
+            "reason",
+            _("Say why the disposal is reversed (%(min)s characters at least)."),
+            "assets.disposal.reason_required",
+            min=MIN_REASON,
+        )
+    with org_context_of(organisation), transaction.atomic(), acting_as(person):
+        serialise_runs(organisation)
+        locked: AssetDisposal = (
+            AssetDisposal.objects.select_for_update(of=("self",))
+            .select_related("asset", "journal")
+            .get(pk=disposal.pk)
+        )
+        asset = locked.asset
+        if locked.status != DisposalStatus.POSTED:
+            raise refuse(
+                _("This disposal of %(asset)s is %(status)s already."),
+                "assets.disposal.not_posted",
+                asset=str(asset),
+                status=str(locked.get_status_display()).lower(),
+            )
+        latest = last_disposal(organisation, asset)
+        if latest is not None and latest.pk != locked.pk:
+            raise refuse(
+                _(
+                    "%(asset)s was disposed of again on %(date)s: reverse that disposal first "
+                    "(disposals are reversed newest first)."
+                ),
+                "assets.disposal.not_latest",
+                asset=str(asset),
+                date=human_date(latest.disposal_date),
+            )
+        if locked.resume_from is not None:
+            charged = (
+                DepreciationLine.objects.filter(
+                    asset=asset,
+                    run__status=RunStatus.POSTED,
+                    period_end__gte=locked.resume_from,
+                    deleted_at__isnull=True,
+                )
+                .order_by("-period_end")
+                .values_list("period_end", flat=True)
+                .first()
+            )
+            if charged is not None:
+                raise refuse(
+                    _(
+                        "Depreciation of the rest of %(asset)s is posted to %(posted)s, after this "
+                        "disposal. Roll back the depreciation runs after %(date)s first."
+                    ),
+                    "assets.disposal.after_run",
+                    asset=str(asset),
+                    posted=human_date(charged),
+                    date=human_date(locked.resume_from - dt.timedelta(days=1)),
+                )
+        refused = lock_refusal(organisation, locked.disposal_date, person)
+        if refused is not None:
+            raise refused
+        assert locked.journal is not None  # noqa: S101 — a posted disposal has its journal
+        unfeed_pool(organisation, locked.tax_year, locked.cca_class_no, locked.tax_disposition)
+        try:
+            reversal = reverse(
+                locked.journal,
+                date=locked.disposal_date,
+                narration=_("Reversal of the disposal of %(asset)s — %(reason)s")
+                % {"asset": str(asset), "reason": reason},
+                user=person,
+            )
+        except (LockedPeriod, PeriodClosed) as error:
+            raise posting_refusal(error, locked.disposal_date) from error
+        locked.status = DisposalStatus.REVERSED
+        locked.reversal_journal = reversal
+        locked.reversed_at = timezone.now()
+        locked.reversed_by = person
+        locked.reversal_reason = reason[:500]
+        locked.save()
+        if asset.status == AssetStatus.DISPOSED:
+            asset.status = AssetStatus.REGISTERED
+            asset.save()
+        audit.record(
+            "assets.disposal.reversed",
+            obj=locked,
+            meta={
+                "asset": asset.number,
+                "date": locked.disposal_date.isoformat(),
+                "journal": journal_label(locked.journal),
+                "reversal": journal_label(reversal),
+                "tax_disposition": f"{locked.tax_disposition:.2f}",
+                "reason": reason[:500],
+            },
+            actor=person,
+        )
+        return locked
+
+
+def can_reverse(disposal: AssetDisposal, user: Any = None) -> tuple[bool, str]:
+    """Whether the Undo link shows, and why not (the Disposed tab, I-05-T10)."""
+    if disposal.status != DisposalStatus.POSTED:
+        return False, ""
+    organisation = disposal.organisation
+    latest = last_disposal(organisation, disposal.asset)
+    if latest is not None and latest.pk != disposal.pk:
+        return False, _("A later disposal of the asset must be reversed first.")
+    locked = lock_refusal(organisation, disposal.disposal_date, user)
+    if locked is not None:
+        return False, locked.messages[0]
+    from .cca_claims import claim_set_of
+    from .cca_models import ClaimStatus
+
+    claims = claim_set_of(organisation, disposal.tax_year)
+    if claims is not None and claims.status == ClaimStatus.POSTED:
+        return False, _("The CCA claim for the tax year %(year)s is posted: reopen it first.") % {
+            "year": disposal.tax_year
+        }
+    return True, ""
+
+
 __all__ = [
     "CALLER",
     "CONFLICT_CODES",
@@ -1144,6 +1301,7 @@ __all__ = [
     "DisposalRefused",
     "TaxFigures",
     "book_figures",
+    "can_reverse",
     "carried",
     "catch_up",
     "check_request",
@@ -1157,6 +1315,7 @@ __all__ = [
     "pool_effect",
     "post_disposal",
     "preview",
+    "reverse_disposal",
     "share",
     "tax_figures",
     "tax_year_of",
