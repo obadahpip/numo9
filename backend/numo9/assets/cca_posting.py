@@ -416,10 +416,13 @@ def save_claims(
     """Save the claims typed on the schedule (``{class_no: amount}``) and the loss toggle, made
     from ``version`` of the claim set (I-03-T18): refused when the set is posted
     (``tax.cca.posted``) or moved on (``tax.cca.conflict``); every class's claim within 0 … its
-    maximum CCA (``ClaimsInvalid``, nothing saved). Marks G-08 out of date.
+    maximum CCA (``ClaimsInvalid``, every problem at once, nothing saved). Marks G-08 out of
+    date.
 
-    The "claim maximum even if it creates or increases a loss" rule (all claims = max) and the
-    property tests of the claim bounds are I-03-T11; here the flag is stored as given."""
+    "Claim maximum even if it creates or increases a loss" (I-03-T11): while the toggle is on —
+    turned on by this save (``claim_max_even_if_loss=True``) or already on and not turned off —
+    every class claims its maximum CCA, whatever was typed; turning it off keeps the claims
+    typed."""
     from django.db import transaction
 
     from numo9.ledger.renumber import acting_as
@@ -441,6 +444,13 @@ def save_claims(
             )
         take_version(current, version, person)
         pools = {pool.class_no: pool for pool in year_pools(organisation, tax_year)}
+        maximum = (
+            current.claim_max_even_if_loss
+            if claim_max_even_if_loss is None
+            else claim_max_even_if_loss
+        )
+        if maximum:  # I-03-T11: every class claims its maximum
+            claims = {class_no: Decimal(pool.max_cca) for class_no, pool in pools.items()}
         errors: dict[str, list[ValidationError]] = {}
         changed: list[CCAPool] = []
         for class_no, amount in claims.items():
