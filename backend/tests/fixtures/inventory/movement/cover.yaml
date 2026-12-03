@@ -1,0 +1,89 @@
+# H-10-T10 — cover, sell-through, turnover and DIO: fixtures with known answers, worked by hand from
+# the daily closing stock (every unit costs 5.00; value = quantity × 5.00). Same events as
+# velocity.yaml (see there). Cover = on hand × days ÷ net sold (1 dp; null = no recent sales);
+# sell-through = sold ÷ (opening + received) (1 dp); average value = Σ daily values ÷ days (2 dp);
+# turnover = COGS ÷ average value (2 dp); DIO = average value ÷ COGS × days (1 dp).
+review: pending — accountant sign-off with the H-10 pull request
+scenarios:
+  - name: C1 chair at Main over 30 days
+    as_at: 2026-10-31
+    window: 30
+    events:
+      - {day: 2026-09-01, op: receive, item: chair, where: main, qty: "12"}
+      - {day: 2026-10-05, op: sell, item: chair, where: main, qty: "3"}
+      - {day: 2026-10-06, op: sell, item: chair, where: main, qty: "2"}
+      - {day: 2026-10-10, op: sell, item: chair, where: main, qty: "5"}
+      - {day: 2026-10-20, op: sell, item: chair, where: main, qty: "1"}
+      - {day: 2026-10-21, op: credit, item: chair, qty: "1"}
+      - {day: 2026-10-22, op: receive, item: chair, where: main, qty: "1"}
+      - {day: 2026-10-22, op: sell, item: chair, where: main, qty: "2"}
+      - {day: 2026-10-28, op: receive, item: chair, where: main, qty: "10"}
+    # Closing Oct 2–4: 12, Oct 5: 9, Oct 6–9: 7, Oct 10–19: 2, Oct 20–21: 1, Oct 22–27: 0,
+    # Oct 28–31: 10 → 135 unit-days = 675.00 → average 22.50. COGS: the five issues, 13 units
+    # = 65.00 (the credit note without a return has none) → turnover 65 ÷ 22.50 = 2.89,
+    # DIO 22.50 ÷ 65 × 30 = 10.4. Opening (Oct 1) 12, received 1 + 10 → 12 ÷ 23 = 52.2 %.
+    # Cover 10 × 30 ÷ 12 = 25.0.
+    expect:
+      chair@main: {on_hand: "10", on_hand_value: "50.00", opening: "12", received: "11",
+                   average_value: "22.50", cogs: "65.00", turnover: "2.89", dio: "10.4",
+                   sell_through: "52.2", cover: "25.0", last_sale: 2026-10-22,
+                   last_receipt: 2026-10-28, back_order: false}
+  - name: C2 new lamp at the store
+    as_at: 2026-10-31
+    window: 30
+    events:
+      - {day: 2026-10-16, op: receive, item: lamp, where: store, qty: "10"}
+      - {day: 2026-10-20, op: sell, item: lamp, where: store, qty: "4"}
+    # Oct 16–19: 10, Oct 20–31: 6 → 112 unit-days = 560.00 over 16 days → 35.00; COGS 20.00 →
+    # turnover 0.57, DIO 28.0; 4 ÷ (0 + 10) = 40.0 %; cover 6 × 16 ÷ 4 = 24.0.
+    expect:
+      lamp@store: {average_value: "35.00", cogs: "20.00", turnover: "0.57", dio: "28.0",
+                   sell_through: "40.0", cover: "24.0"}
+  - name: C3 never sold — no recent sales
+    as_at: 2026-10-31
+    window: 30
+    events:
+      - {day: 2026-09-01, op: receive, item: table, where: main, qty: "5"}
+    expect:
+      table@main: {velocity: "0.0000", cover: null, sell_through: "0.0", turnover: "0.00",
+                   dio: null, average_value: "25.00", last_sale: null, last_receipt: 2026-09-01}
+  - name: C4 back-order
+    as_at: 2026-10-31
+    window: 30
+    events:
+      - {day: 2026-10-30, op: backorder, item: table, where: store, qty: "2"}
+    expect:
+      table@store: {on_hand: "-2", back_order: true, cover: "0.0", sell_through: null,
+                    history_days: 2, insufficient: true}
+  - name: C5 a transfer stocks the store
+    as_at: 2026-10-31
+    window: 30
+    events:
+      - {day: 2026-10-01, op: receive, item: chair, where: main, qty: "30"}
+      - {day: 2026-10-10, op: transfer, item: chair, from: main, to: store, qty: "10"}
+      - {day: 2026-10-20, op: sell, item: chair, where: store, qty: "4"}
+    # Store from Oct 10 (22 days): 10 for 10 days + 6 for 12 days = 172 unit-days = 860.00 →
+    # 39.09; COGS 20.00 → turnover 20 × 22 ÷ 860 = 0.51, DIO 860 ÷ 20 = 43.0; received 10 (the
+    # transfer in) → 40.0 %; cover 6 × 22 ÷ 4 = 33.0; velocity 4 ÷ 22. Main: 30 for Oct 2–9 and 20
+    # for Oct 10–31 = 680 unit-days = 3,400.00 → 113.33; opening 30, nothing received or sold.
+    expect:
+      chair@store: {history_days: 22, velocity: "0.1818", received: "10", sell_through: "40.0",
+                    cover: "33.0", average_value: "39.09", turnover: "0.51", dio: "43.0",
+                    last_receipt: 2026-10-10}
+      chair@main: {opening: "30", received: "0", sell_through: "0.0", cover: null,
+                   average_value: "113.33", turnover: "0.00", dio: null, on_hand: "20"}
+  - name: C6 a monthly seller over 90 days
+    as_at: 2026-10-31
+    window: 90
+    events:
+      - {day: 2026-07-01, op: receive, item: chair, where: main, qty: "50"}
+      - {day: 2026-08-15, op: sell, item: chair, where: main, qty: "10"}
+      - {day: 2026-09-15, op: sell, item: chair, where: main, qty: "10"}
+      - {day: 2026-10-15, op: sell, item: chair, where: main, qty: "10"}
+    # Window Aug 3 … Oct 31: 50 for Aug 3–14 (12 days), 40 for Aug 15–Sep 14 (31), 30 for Sep 15–
+    # Oct 14 (30), 20 for Oct 15–31 (17) = 600 + 1,240 + 900 + 340 = 3,080 unit-days = 15,400.00
+    # → 171.11; COGS 150.00 → turnover 150 × 90 ÷ 15,400 = 0.88, DIO 15,400 ÷ 150 = 102.7;
+    # 30 ÷ 50 = 60.0 %; cover 20 × 90 ÷ 30 = 60.0.
+    expect:
+      chair@main: {opening: "50", received: "0", sell_through: "60.0", cover: "60.0",
+                   average_value: "171.11", cogs: "150.00", turnover: "0.88", dio: "102.7"}

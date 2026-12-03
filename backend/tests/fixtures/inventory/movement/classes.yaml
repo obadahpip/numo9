@@ -1,0 +1,69 @@
+# H-10-T10 — the classes Fast / Normal / Slow / Dead with the organisation's thresholds: fixtures
+# with known answers (see velocity.yaml for the events). Defaults: dead 180 days without a sale
+# while stock is on hand, slow cover > 180 days, fast cover ≤ 30 days while selling; a scenario
+# may set its own thresholds (dead_days, slow_cover_days, fast_cover_days).
+review: pending — accountant sign-off with the H-10 pull request
+shared:
+  shop: &shop
+    - {day: 2026-09-01, op: receive, item: chair, where: main, qty: "12"}
+    - {day: 2026-10-05, op: sell, item: chair, where: main, qty: "3"}
+    - {day: 2026-10-06, op: sell, item: chair, where: main, qty: "2"}
+    - {day: 2026-10-10, op: sell, item: chair, where: main, qty: "5"}
+    - {day: 2026-10-20, op: sell, item: chair, where: main, qty: "1"}
+    - {day: 2026-10-21, op: credit, item: chair, qty: "1"}
+    - {day: 2026-10-22, op: receive, item: chair, where: main, qty: "1"}
+    - {day: 2026-10-22, op: sell, item: chair, where: main, qty: "2"}
+    - {day: 2026-10-28, op: receive, item: chair, where: main, qty: "10"}
+    - {day: 2026-10-16, op: receive, item: lamp, where: store, qty: "10"}
+    - {day: 2026-10-20, op: sell, item: lamp, where: store, qty: "4"}
+    - {day: 2026-09-01, op: receive, item: table, where: main, qty: "5"}
+    - {day: 2026-03-01, op: receive, item: rug, where: main, qty: "10"}
+    - {day: 2026-04-01, op: sell, item: rug, where: main, qty: "1"}
+    - {day: 2026-10-01, op: receive, item: desk, where: main, qty: "100"}
+    - {day: 2026-10-15, op: sell, item: desk, where: main, qty: "30"}
+    - {day: 2026-10-30, op: backorder, item: table, where: store, qty: "2"}
+scenarios:
+  - name: K1 default thresholds
+    as_at: 2026-10-31
+    window: 30
+    events: *shop
+    # chair cover 25.0, lamp 24.0 → Fast; desk 70 × 30 ÷ 30 = 70.0 → Normal; table at Main never
+    # sold (history Sep 1, 60 days) → Slow, no sales; rug last sold Apr 1 (213 days) → Dead;
+    # back-order while selling → Fast (cover 0).
+    expect:
+      chair@main: {class: fast, reason: fast.cover}
+      lamp@store: {class: fast, reason: fast.cover}
+      desk@main: {class: normal, reason: normal, cover: "70.0"}
+      table@main: {class: slow, reason: slow.no_sales}
+      rug@main: {class: dead, reason: dead.idle, idle_days: 213}
+      table@store: {class: fast, reason: fast.cover}
+  - name: K2 tighter thresholds 60 / 60 / 20
+    as_at: 2026-10-31
+    window: 30
+    thresholds: {dead_days: 60, slow_cover_days: 60, fast_cover_days: 20}
+    events: *shop
+    expect:
+      chair@main: {class: normal, reason: normal}
+      lamp@store: {class: normal, reason: normal}
+      desk@main: {class: slow, reason: slow.cover}
+      table@main: {class: dead, reason: dead.idle, idle_days: 60}
+      rug@main: {class: dead, reason: dead.idle}
+      table@store: {class: fast, reason: fast.cover}
+  - name: K3 a seasonal item — dead after 180 days, slow with a 365-day rule
+    as_at: 2026-10-31
+    window: 90
+    thresholds: {dead_days: 365, slow_cover_days: 180, fast_cover_days: 30}
+    events:
+      - {day: 2025-12-01, op: receive, item: rug, where: main, qty: "20"}
+      - {day: 2025-12-20, op: sell, item: rug, where: main, qty: "15"}
+    # 315 days since the last sale: below 365 → not dead; nothing sold in 90 days → Slow.
+    expect:
+      rug@main: {class: slow, reason: slow.no_sales, idle_days: 315, cover: null}
+  - name: K4 the same seasonal item with the default rule
+    as_at: 2026-10-31
+    window: 90
+    events:
+      - {day: 2025-12-01, op: receive, item: rug, where: main, qty: "20"}
+      - {day: 2025-12-20, op: sell, item: rug, where: main, qty: "15"}
+    expect:
+      rug@main: {class: dead, reason: dead.idle, idle_days: 315}

@@ -1,0 +1,87 @@
+# H-10-T10 — velocity, σ, stock-out days and history: fixtures with known answers, worked by hand
+# from the daily net sales and the daily closing stock (every unit costs 5.00).
+# Read by tests/test_inventory_movement_fixtures.py through the real services (movement service,
+# daily snapshots, the movement analysis). Events (op): receive (item, where, qty, cost), sell
+# (an issue movement + an invoice fact at 20.00 a unit, COGS = the issue's cost), credit (a credit
+# note without a return: fact only, no location, no COGS), return (a credit note with a return: a
+# positive issue at the cost + a negative fact at the location), transfer (from, to), backorder
+# (an issue beyond stock + its fact). expect: per "item@where" pair; every listed figure must match.
+review: pending — accountant sign-off with the H-10 pull request
+scenarios:
+  - name: V1 steady seller with a sell-out, 30 days
+    as_at: 2026-10-31
+    window: 30
+    events:
+      - {day: 2026-09-01, op: receive, item: chair, where: main, qty: "12"}
+      - {day: 2026-10-05, op: sell, item: chair, where: main, qty: "3"}
+      - {day: 2026-10-06, op: sell, item: chair, where: main, qty: "2"}
+      - {day: 2026-10-10, op: sell, item: chair, where: main, qty: "5"}
+      - {day: 2026-10-20, op: sell, item: chair, where: main, qty: "1"}
+      - {day: 2026-10-21, op: credit, item: chair, qty: "1"}
+      - {day: 2026-10-22, op: receive, item: chair, where: main, qty: "1"}
+      - {day: 2026-10-22, op: sell, item: chair, where: main, qty: "2"}
+      - {day: 2026-10-28, op: receive, item: chair, where: main, qty: "10"}
+    # Daily net 3, 2, 5, 1, −1, 2 → Σ 12, Σ² 44; closing 0 and no sale Oct 23 … 27 → 5 stock-out days.
+    expect:
+      chair@main: {sold: "12", days: 30, history_days: 30, stockout_days: 5, velocity: "0.4000",
+                   sigma: "1.1626", insufficient: false}
+  - name: V2 the same with stock-out days excluded
+    as_at: 2026-10-31
+    window: 30
+    exclude_stockouts: true
+    events:
+      - {day: 2026-09-01, op: receive, item: chair, where: main, qty: "12"}
+      - {day: 2026-10-05, op: sell, item: chair, where: main, qty: "3"}
+      - {day: 2026-10-06, op: sell, item: chair, where: main, qty: "2"}
+      - {day: 2026-10-10, op: sell, item: chair, where: main, qty: "5"}
+      - {day: 2026-10-20, op: sell, item: chair, where: main, qty: "1"}
+      - {day: 2026-10-21, op: credit, item: chair, qty: "1"}
+      - {day: 2026-10-22, op: receive, item: chair, where: main, qty: "1"}
+      - {day: 2026-10-22, op: sell, item: chair, where: main, qty: "2"}
+      - {day: 2026-10-28, op: receive, item: chair, where: main, qty: "10"}
+    # 12 ÷ 25; σ = √((44 − 144/25) / 24) = √1.593333…
+    expect:
+      chair@main: {days: 25, stockout_days: 5, velocity: "0.4800", sigma: "1.2623"}
+  - name: V3 new at the store — only its 16 days count
+    as_at: 2026-10-31
+    window: 30
+    events:
+      - {day: 2026-10-16, op: receive, item: lamp, where: store, qty: "10"}
+      - {day: 2026-10-20, op: sell, item: lamp, where: store, qty: "4"}
+    expect:
+      lamp@store: {history_days: 16, days: 16, velocity: "0.2500", sigma: "1.0000",
+                   insufficient: true}
+  - name: V4 a return to stock nets the sales
+    as_at: 2026-10-31
+    window: 30
+    events:
+      - {day: 2026-10-01, op: receive, item: chair, where: main, qty: "20"}
+      - {day: 2026-10-10, op: sell, item: chair, where: main, qty: "5"}
+      - {day: 2026-10-12, op: return, item: chair, where: main, qty: "2"}
+      - {day: 2026-10-20, op: sell, item: chair, where: main, qty: "3"}
+    # Daily net 5, −2, 3 → Σ 6, Σ² 38; σ = √((38 − 36/30) / 29) = √1.268966…
+    expect:
+      chair@main: {sold: "6", history_days: 30, velocity: "0.2000", sigma: "1.1265",
+                   stockout_days: 0, on_hand: "14"}
+  - name: V5 90 days of a monthly seller
+    as_at: 2026-10-31
+    window: 90
+    events:
+      - {day: 2026-07-01, op: receive, item: chair, where: main, qty: "50"}
+      - {day: 2026-08-15, op: sell, item: chair, where: main, qty: "10"}
+      - {day: 2026-09-15, op: sell, item: chair, where: main, qty: "10"}
+      - {day: 2026-10-15, op: sell, item: chair, where: main, qty: "10"}
+    # 30 ÷ 90; σ = √((300 − 900/90) / 89) = √3.258427…
+    expect:
+      chair@main: {history_days: 90, velocity: "0.3333", sigma: "1.8051", insufficient: false}
+  - name: V6 365 days — the history starts Jul 1 (123 days)
+    as_at: 2026-10-31
+    window: 365
+    events:
+      - {day: 2026-07-01, op: receive, item: chair, where: main, qty: "50"}
+      - {day: 2026-08-15, op: sell, item: chair, where: main, qty: "10"}
+      - {day: 2026-09-15, op: sell, item: chair, where: main, qty: "10"}
+      - {day: 2026-10-15, op: sell, item: chair, where: main, qty: "10"}
+    # 30 ÷ 123 = 0.243902…; σ = √((300 − 900/123) / 122) = √2.399040…
+    expect:
+      chair@main: {history_days: 123, velocity: "0.2439", sigma: "1.5489", insufficient: true}
