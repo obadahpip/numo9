@@ -24,6 +24,15 @@ alone:
 
 ``schedule_pools`` (the screen, the Schedule 8 export and the G-07 / G-08 feed) computes before it
 reads, and a disposal (I-05) recomputes its year when it is posted or reversed.
+
+**Half-year rule** (I-03-T07, Income Tax Regulations s. 1100(2); Schedule 8 column "50 % rule") —
+property acquired in the year gets only half a year's CCA: the base the rate applies to is reduced
+by ``½ × net additions``, where the net additions are the additions **subject to the rule** less
+the year's dispositions, when positive (``half_year_adjustment``). An addition is subject to the
+rule when its class's flag is on (``CCAClass.half_year_rule``: off for the exempt classes, e.g.
+Class 12) and the asset's own flag (``FixedAsset.half_year_rule``, starting from the class's) is
+on. The reduction is the pool's ``adjustments`` (negative); the UCC itself is not reduced (the
+closing UCC is UCC before CCA − claim).
 """
 
 from __future__ import annotations
@@ -52,6 +61,26 @@ class ClassFlows:
     class_no: str
     additions: Decimal = ZERO
     dispositions: Decimal = ZERO
+    #: Additions subject to the half-year rule (I-03-T07).
+    half_year_additions: Decimal = ZERO
+
+    @property
+    def adjustment(self) -> Decimal:
+        """The pool's half-year / AII adjustment (I-03-T07 …)."""
+        return half_year_adjustment(self.half_year_additions, self.dispositions)
+
+
+def half_year_adjustment(subject_additions: Decimal, dispositions: Decimal) -> Decimal:
+    """``−½ × max(0, additions subject to the rule − dispositions)``, half-up to the cent."""
+    net = Decimal(subject_additions) - Decimal(dispositions)
+    if net <= 0:
+        return ZERO
+    return -cents(net / 2)
+
+
+def subject_to_half_year(asset: FixedAsset) -> bool:
+    """Whether the asset's addition is subject to the half-year rule (module docstring)."""
+    return bool(asset.half_year_rule and asset.cca_class and asset.cca_class.half_year_rule)
 
 
 def capital_cost(asset: FixedAsset) -> Decimal:
@@ -91,7 +120,11 @@ def aggregate(organisation: Any, tax_year: int) -> dict[str, ClassFlows]:
 
     for asset in added_assets(organisation, start, end):
         assert asset.cca_class is not None  # noqa: S101 — filtered
-        of(asset.cca_class.class_no).additions += capital_cost(asset)
+        cost = capital_cost(asset)
+        found = of(asset.cca_class.class_no)
+        found.additions += cost
+        if subject_to_half_year(asset):
+            found.half_year_additions += cost
     with org_context(organisation):
         rows = (
             AssetDisposal.objects.filter(status=DisposalStatus.POSTED, tax_year=tax_year)
@@ -116,6 +149,7 @@ def apply_flows(pool: CCAPool, flows: ClassFlows) -> None:
     before = Decimal(pool.additions) - Decimal(pool.dispositions)
     pool.additions = cents(flows.additions)
     pool.dispositions = cents(flows.dispositions)
+    pool.adjustments = flows.adjustment
     pool.closing_ucc = Decimal(pool.closing_ucc) + (pool.additions - pool.dispositions - before)
 
 
@@ -177,4 +211,11 @@ def has_register_flows(organisation: Any, tax_year: int) -> bool:
         )
 
 
-__all__ = ["ClassFlows", "aggregate", "capital_cost", "compute_pools", "has_register_flows"]
+__all__ = [
+    "ClassFlows",
+    "aggregate",
+    "capital_cost",
+    "compute_pools",
+    "half_year_adjustment",
+    "has_register_flows",
+]
