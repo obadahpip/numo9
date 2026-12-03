@@ -15,6 +15,38 @@ disposal before any run charges every month since the asset's first month.
 A posted run that already charged the asset for a month **after** its last month (a disposal dated
 before months that are posted) is refused naming the run (``assets.disposal.after_run``): the run
 is rolled back first (I-02-T08), then the disposal takes its place.
+
+**Book gain or loss and the journal** (I-05-T04) — ``book_figures(…)`` (pure): of the cost still
+carried (``cost_before``) and the accumulated amortization at the disposal date (catch-up
+included, ``accum_before``) the disposal removes the share ``cost_pct`` — all of it at 100 %, else
+``cost × pct / 100`` and ``accumulated × pct / 100`` half-up to the cent (a partial disposal is a
+share of the **remaining** cost; the residual value shrinks by the same share). NBV removed = cost
+removed − accumulated removed; gain (or loss, negative) = proceeds − NBV. An asset with zero NBV
+sold for nothing has neither.
+
+``journal_spec(…)`` builds the **one** journal of the disposal (journal type ``asset_disposal``,
+dated the disposal date, source ``assets.disposal``) — balanced in each book (K-07):
+
+=================================================  ===========  =========================
+line                                                book         amount
+=================================================  ===========  =========================
+Dr amortization expense / Cr accumulated amort.    accounting   the catch-up (first)
+Dr accumulated amortization                         accounting   accumulated removed
+Dr asset disposal proceeds clearing                 both         proceeds
+Cr the type's cost account                          both         cost removed
+Cr (gain) / Dr (loss) on disposal                   accounting   proceeds − NBV
+Dr accumulated CCA (tax book)                       tax          capital cost − disposition
+Cr gain on disposal (capital gain)                  tax          proceeds − capital cost
+=================================================  ===========  =========================
+
+Cost and proceeds are the same fact in both books (the cost came in on a bill in both). In the
+accounting book the accumulated amortization and the gain or loss close the asset; in the tax book
+the asset's UCC leaves the class at the disposition — the lesser of the proceeds and the capital
+cost (``tax_figures``, I-05-T05) — so accumulated CCA takes the rest of the cost, and proceeds above
+the capital cost are the capital gain (G-08 applies the inclusion rate). The accounts: the asset
+type's three accounts, the system accounts *Asset disposal proceeds clearing* (1320) and *Gain or
+loss on disposal of assets* (4510) and the tax book's *Accumulated CCA* (1790) — added from the
+chart template when the chart predates them (``disposal_accounts``).
 """
 
 from __future__ import annotations
@@ -27,8 +59,9 @@ from typing import Any
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext as _
 
-from .book import ZERO, BookSettings, IncompleteSettings, stop_month
-from .models import FixedAsset
+from .book import ZERO, BookSettings, IncompleteSettings, cents, stop_month
+from .disposal_models import HUNDRED
+from .models import AssetType, FixedAsset
 
 #: Refusals answered with HTTP 409 by the API (the state of the books, not the input).
 CONFLICT_CODES = frozenset(
@@ -134,4 +167,258 @@ def catch_up(organisation: Any, asset: FixedAsset, disposal_date: dt.date) -> Ca
     )
 
 
-__all__ = ["CONFLICT_CODES", "CatchUp", "DisposalRefused", "catch_up"]
+# ---- book gain or loss and the journal (I-05-T04) -----------------------------------------------
+
+
+def share(amount: Decimal, cost_pct: Decimal) -> Decimal:
+    """``cost_pct`` % of ``amount`` half-up to the cent (all of it at 100 %)."""
+    amount, pct = Decimal(amount), Decimal(cost_pct)
+    if pct == HUNDRED:
+        return cents(amount)
+    return cents(amount * pct / HUNDRED)
+
+
+@dataclass(frozen=True)
+class BookFigures:
+    """The accounting book of a disposal (module docstring)."""
+
+    cost_pct: Decimal
+    cost_before: Decimal
+    cost_disposed: Decimal
+    catch_up: Decimal
+    accum_before: Decimal
+    accum_disposed: Decimal
+    proceeds: Decimal
+
+    @property
+    def nbv(self) -> Decimal:
+        return self.cost_disposed - self.accum_disposed
+
+    @property
+    def gain_loss(self) -> Decimal:
+        """Proceeds − NBV: positive a gain, negative a loss."""
+        return self.proceeds - self.nbv
+
+    @property
+    def cost_after(self) -> Decimal:
+        return self.cost_before - self.cost_disposed
+
+    @property
+    def accum_after(self) -> Decimal:
+        return self.accum_before - self.accum_disposed
+
+    @property
+    def is_full(self) -> bool:
+        return self.cost_pct == HUNDRED
+
+
+def book_figures(
+    *,
+    cost_before: Decimal,
+    accum_before: Decimal,
+    proceeds: Decimal,
+    cost_pct: Decimal = HUNDRED,
+    catch_up: Decimal = ZERO,
+) -> BookFigures:
+    """The book figures of disposing ``cost_pct`` % of an asset carrying ``cost_before`` with
+    ``accum_before`` accumulated amortization (catch-up included) for ``proceeds``."""
+    pct = Decimal(cost_pct)
+    return BookFigures(
+        cost_pct=pct,
+        cost_before=cents(cost_before),
+        cost_disposed=share(cost_before, pct),
+        catch_up=cents(catch_up),
+        accum_before=cents(accum_before),
+        accum_disposed=share(accum_before, pct),
+        proceeds=cents(proceeds),
+    )
+
+
+@dataclass(frozen=True)
+class TaxFigures:
+    """The tax book of a disposal: what leaves the CCA class (I-05-T05)."""
+
+    capital_cost: Decimal
+    proceeds: Decimal
+
+    @property
+    def disposition(self) -> Decimal:
+        """The lesser of the proceeds and the capital cost (ITA s. 13(21) "proceeds of
+        disposition" as Schedule 8 takes them out of the class)."""
+        return min(self.proceeds, self.capital_cost)
+
+    @property
+    def capital_gain(self) -> Decimal:
+        """Proceeds above the capital cost (0.00 when none)."""
+        return max(self.proceeds - self.capital_cost, ZERO)
+
+    @property
+    def accumulated_cca(self) -> Decimal:
+        """What accumulated CCA gives up so the tax book's UCC falls by the disposition only."""
+        return self.capital_cost - self.disposition
+
+
+def tax_figures(capital_cost: Decimal, proceeds: Decimal) -> TaxFigures:
+    return TaxFigures(capital_cost=cents(capital_cost), proceeds=cents(proceeds))
+
+
+@dataclass(frozen=True)
+class DisposalAccounts:
+    cost: Any
+    accumulated: Any
+    expense: Any
+    clearing: Any
+    gain_loss: Any
+    accumulated_cca: Any
+
+
+def _role_account(organisation: Any, role: str, actor: Any = None) -> Any:
+    """The organisation's account for ``role``: an older chart's template account of the role
+    (by its template reference, without a role yet) is given the role; else it is added from the
+    template."""
+    from numo9.ledger.models import Account
+    from numo9.ledger.template import ensure_system_account, get_template
+    from numo9.orgsettings.service import get_settings
+    from numo9.tenancy.context import org_context
+
+    with org_context(organisation):
+        found = Account._base_manager.filter(
+            organisation=organisation, system_role=role, deleted_at__isnull=True
+        ).first()
+        if found is not None:
+            return found
+        row = get_template("ca_v1").row_for_role(role)
+        if row is not None:
+            adopted = Account._base_manager.filter(
+                organisation=organisation,
+                template_ref=f"ca_v1:{row.code}",
+                system_role="",
+                deleted_at__isnull=True,
+            ).first()
+            if adopted is not None and adopted.status != "archived":
+                adopted.system_role = role
+                adopted.save()
+                return adopted
+        province = get_settings(organisation).physical_province or "ON"
+    return ensure_system_account(organisation, role, province=province, actor=actor)
+
+
+def disposal_accounts(
+    organisation: Any, asset_type: AssetType, actor: Any = None
+) -> DisposalAccounts:
+    """The accounts of a disposal of an asset of ``asset_type`` (module docstring)."""
+    from numo9.ledger.models import SystemRole
+
+    return DisposalAccounts(
+        cost=asset_type.cost_account,
+        accumulated=asset_type.accum_dep_account,
+        expense=asset_type.dep_expense_account,
+        clearing=_role_account(organisation, SystemRole.DISPOSAL_CLEARING, actor),
+        gain_loss=_role_account(organisation, SystemRole.DISPOSAL_GAIN_LOSS, actor),
+        accumulated_cca=_role_account(organisation, SystemRole.ACCUMULATED_CCA, actor),
+    )
+
+
+#: The ledger source of a disposal's journal (and, copied, of its reversal).
+SOURCE_TYPE = "assets.disposal"
+#: The process that posts the disposal journal (tax-book lines: ``ledger.policy``).
+CALLER = "disposal"
+
+
+def journal_spec(
+    *,
+    asset: FixedAsset,
+    disposal_date: dt.date,
+    book: BookFigures,
+    tax: TaxFigures,
+    accounts: DisposalAccounts,
+    source_id: str = "",
+    narration: str = "",
+) -> Any:
+    """The disposal's journal (module docstring)."""
+    from numo9.ledger.models import Book, JournalType
+    from numo9.ledger.validation import JournalSpec, LineSpec
+
+    label = str(asset)
+    lines: list[Any] = []
+
+    def add(account: Any, debit: Decimal, credit: Decimal, book_: str, text: str) -> None:
+        if debit > 0 or credit > 0:
+            lines.append(
+                LineSpec(account, debit=debit, credit=credit, book=book_, description=text)
+            )
+
+    if book.catch_up > 0:
+        text = _("Amortization to the disposal date — %(asset)s") % {"asset": label}
+        add(accounts.expense, book.catch_up, ZERO, Book.ACCOUNTING, text)
+        add(accounts.accumulated, ZERO, book.catch_up, Book.ACCOUNTING, text)
+    add(
+        accounts.accumulated,
+        book.accum_disposed,
+        ZERO,
+        Book.ACCOUNTING,
+        _("Accumulated amortization removed — %(asset)s") % {"asset": label},
+    )
+    add(
+        accounts.clearing,
+        book.proceeds,
+        ZERO,
+        Book.BOTH,
+        _("Proceeds of disposal — %(asset)s") % {"asset": label},
+    )
+    add(
+        accounts.cost,
+        ZERO,
+        book.cost_disposed,
+        Book.BOTH,
+        _("Cost removed — %(asset)s") % {"asset": label},
+    )
+    gain = book.gain_loss
+    add(
+        accounts.gain_loss,
+        -gain if gain < 0 else ZERO,
+        gain if gain > 0 else ZERO,
+        Book.ACCOUNTING,
+        (_("Gain on disposal — %(asset)s") if gain > 0 else _("Loss on disposal — %(asset)s"))
+        % {"asset": label},
+    )
+    add(
+        accounts.accumulated_cca,
+        tax.accumulated_cca,
+        ZERO,
+        Book.TAX,
+        _("Capital cost above the disposition — %(asset)s") % {"asset": label},
+    )
+    add(
+        accounts.gain_loss,
+        ZERO,
+        tax.capital_gain,
+        Book.TAX,
+        _("Capital gain — %(asset)s") % {"asset": label},
+    )
+    return JournalSpec(
+        date=disposal_date,
+        type=JournalType.ASSET_DISPOSAL,
+        narration=narration or _("Disposal of %(asset)s") % {"asset": label},
+        source_type=SOURCE_TYPE,
+        source_id=source_id,
+        lines=tuple(lines),
+    )
+
+
+__all__ = [
+    "CALLER",
+    "CONFLICT_CODES",
+    "SOURCE_TYPE",
+    "BookFigures",
+    "CatchUp",
+    "DisposalAccounts",
+    "DisposalRefused",
+    "TaxFigures",
+    "book_figures",
+    "catch_up",
+    "disposal_accounts",
+    "journal_spec",
+    "share",
+    "tax_figures",
+]

@@ -76,6 +76,15 @@
    "tax": "none"
   },
   {
+   "code": "1320",
+   "name": "Asset disposal proceeds clearing",
+   "subtype": "current_asset",
+   "gifi": "1480",
+   "tax": "none",
+   "system_role": "disposal_clearing",
+   "note": "Proceeds of a disposed asset until the invoice or receive money coded here clears them (I-05)."
+  },
+  {
    "code": "1400",
    "name": "GST/HST receivable (ITCs)",
    "subtype": "current_asset",
@@ -610,7 +619,9 @@
    "name": "Gain or loss on disposal of assets",
    "subtype": "other_income",
    "gifi": "8210",
-   "tax": "none"
+   "tax": "none",
+   "system_role": "disposal_gain_loss",
+   "note": "The book gain or loss when a fixed asset is sold, scrapped or lost (I-05)."
   },
   {
    "code": "4520",

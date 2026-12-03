@@ -3,7 +3,7 @@
   "template": "ca_v1",
   "provinces": {
     "AB": {
-      "accounts": 116,
+      "accounts": 117,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.AB.standard",
       "home_purchase_tax": "GST 5 %",
@@ -14,6 +14,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "ei_payable",
         "fx_gain_loss",
         "gst_hst_payable",
@@ -34,7 +36,7 @@
       "province_only_codes": []
     },
     "BC": {
-      "accounts": 119,
+      "accounts": 120,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.BC.standard",
       "home_purchase_tax": "GST 5 % + PST 7 %",
@@ -45,6 +47,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "eht_payable",
         "ei_payable",
         "fx_gain_loss",
@@ -71,7 +75,7 @@
       ]
     },
     "MB": {
-      "accounts": 119,
+      "accounts": 120,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.MB.standard",
       "home_purchase_tax": "GST 5 % + RST 7 %",
@@ -82,6 +86,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "eht_payable",
         "ei_payable",
         "fx_gain_loss",
@@ -108,7 +114,7 @@
       ]
     },
     "NB": {
-      "accounts": 116,
+      "accounts": 117,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.NB.standard",
       "home_purchase_tax": "HST 15 %",
@@ -119,6 +125,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "ei_payable",
         "fx_gain_loss",
         "gst_hst_payable",
@@ -139,7 +147,7 @@
       "province_only_codes": []
     },
     "NL": {
-      "accounts": 118,
+      "accounts": 119,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.NL.standard",
       "home_purchase_tax": "HST 15 %",
@@ -150,6 +158,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "eht_payable",
         "ei_payable",
         "fx_gain_loss",
@@ -174,7 +184,7 @@
       ]
     },
     "NS": {
-      "accounts": 116,
+      "accounts": 117,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.NS.standard",
       "home_purchase_tax": "HST 14 %",
@@ -185,6 +195,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "ei_payable",
         "fx_gain_loss",
         "gst_hst_payable",
@@ -205,7 +217,7 @@
       "province_only_codes": []
     },
     "NT": {
-      "accounts": 116,
+      "accounts": 117,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.NT.standard",
       "home_purchase_tax": "GST 5 %",
@@ -216,6 +228,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "ei_payable",
         "fx_gain_loss",
         "gst_hst_payable",
@@ -236,7 +250,7 @@
       "province_only_codes": []
     },
     "NU": {
-      "accounts": 116,
+      "accounts": 117,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.NU.standard",
       "home_purchase_tax": "GST 5 %",
@@ -247,6 +261,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "ei_payable",
         "fx_gain_loss",
         "gst_hst_payable",
@@ -267,7 +283,7 @@
       "province_only_codes": []
     },
     "ON": {
-      "accounts": 118,
+      "accounts": 119,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.ON.standard",
       "home_purchase_tax": "HST 13 %",
@@ -278,6 +294,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "eht_payable",
         "ei_payable",
         "fx_gain_loss",
@@ -302,7 +320,7 @@
       ]
     },
     "PE": {
-      "accounts": 116,
+      "accounts": 117,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.PE.standard",
       "home_purchase_tax": "HST 15 %",
@@ -313,6 +331,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "ei_payable",
         "fx_gain_loss",
         "gst_hst_payable",
@@ -333,7 +353,7 @@
       "province_only_codes": []
     },
     "QC": {
-      "accounts": 122,
+      "accounts": 123,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.QC.standard",
       "home_purchase_tax": "GST 5 % + QST 9.975 %",
@@ -344,6 +364,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "eht_payable",
         "ei_payable",
         "fx_gain_loss",
@@ -376,7 +398,7 @@
       ]
     },
     "SK": {
-      "accounts": 117,
+      "accounts": 118,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.SK.standard",
       "home_purchase_tax": "GST 5 % + PST 6 %",
@@ -387,6 +409,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "ei_payable",
         "fx_gain_loss",
         "gst_hst_payable",
@@ -410,7 +434,7 @@
       ]
     },
     "YT": {
-      "accounts": 116,
+      "accounts": 117,
       "unmapped_gifi": 0,
       "purchase_key": "purchase.YT.standard",
       "home_purchase_tax": "GST 5 %",
@@ -421,6 +445,8 @@
         "cca_expense",
         "cpp_payable",
         "current_year_earnings",
+        "disposal_clearing",
+        "disposal_gain_loss",
         "ei_payable",
         "fx_gain_loss",
         "gst_hst_payable",
