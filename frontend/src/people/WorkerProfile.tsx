@@ -205,6 +205,8 @@ export interface WorkerProfileProps {
   renderSin?: SinSlot;
   /** Renders the bank account (masked) on the Bank tab. */
   renderBank?: SinSlot;
+  /** Renders the Job & pay tab's content above its stub (M-02-T11: the assignment panel). */
+  renderJob?: SinSlot;
 }
 
 export function WorkerProfile({
@@ -214,6 +216,7 @@ export function WorkerProfile({
   navigate,
   renderSin,
   renderBank,
+  renderJob,
 }: Readonly<WorkerProfileProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -647,6 +650,15 @@ export function WorkerProfile({
   const panel = (current: ProfileTab): ReactNode => {
     if (current === "overview") return overview;
     if (current === "bank") return bankTab;
+    if (current === "job" && renderJob)
+      return (
+        <div className="flex flex-col gap-4">
+          {renderJob(worker)}
+          <p className="rounded-md border border-dashed border-border p-4 text-sm text-fg-muted">
+            {fm(prm.stub, { tab: current })}
+          </p>
+        </div>
+      );
     if (current === "audit")
       return (
         <div className="flex flex-col gap-3">

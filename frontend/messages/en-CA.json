@@ -10322,6 +10322,32 @@
       "views": "View",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out"
+    },
+    "assignment": {
+      "change": "Change position or manager",
+      "choosePosition": "Choose a position…",
+      "colFrom": "From",
+      "colKind": "Kind",
+      "colManager": "Manager",
+      "colPosition": "Position",
+      "colTo": "To",
+      "current": "Current (primary)",
+      "failed": "The assignments couldn't be loaded.",
+      "from": "Effective from",
+      "history": "History",
+      "kind": "{primary, select, true {Primary} other {Secondary}}",
+      "manager": "Manager",
+      "noManager": "No manager",
+      "none": "No position yet. Choose one below — the org chart and payroll use it.",
+      "open": "present",
+      "position": "Position",
+      "primary": "Primary assignment (drives the org chart and payroll department)",
+      "reportsTo": "{manager, select, none {No manager} other {Reports to {manager}}} · since {since}",
+      "save": "Save assignment",
+      "saved": "Assignment saved.",
+      "secondary": "Secondary: {position} · {department} — reports to {manager}",
+      "summary": "{position} · {department}",
+      "title": "Position & reporting"
     }
   },
   "kpis": {

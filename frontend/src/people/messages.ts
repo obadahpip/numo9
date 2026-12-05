@@ -995,3 +995,95 @@ export const ocm = defineMessages({
   },
 });
 
+/** The assignment panel on the profile's Job & pay tab (M-02-T11). */
+export const apm = defineMessages({
+  title: {
+    id: "people.assignment.title",
+    defaultMessage: "Position & reporting",
+    description: "Heading",
+  },
+  current: {
+    id: "people.assignment.current",
+    defaultMessage: "Current (primary)",
+    description: "Label",
+  },
+  none: {
+    id: "people.assignment.none",
+    defaultMessage: "No position yet. Choose one below — the org chart and payroll use it.",
+    description: "No assignment",
+  },
+  summary: {
+    id: "people.assignment.summary",
+    defaultMessage: "{position} · {department}",
+    description: "Position and department",
+  },
+  reportsTo: {
+    id: "people.assignment.reportsTo",
+    defaultMessage:
+      "{manager, select, none {No manager} other {Reports to {manager}}} · since {since}",
+    description: "Manager and start date",
+  },
+  secondary: {
+    id: "people.assignment.secondary",
+    defaultMessage: "Secondary: {position} · {department} — reports to {manager}",
+    description: "A secondary (matrix) assignment",
+  },
+  change: {
+    id: "people.assignment.change",
+    defaultMessage: "Change position or manager",
+    description: "Form heading",
+  },
+  position: { id: "people.assignment.position", defaultMessage: "Position", description: "Field" },
+  choosePosition: {
+    id: "people.assignment.choosePosition",
+    defaultMessage: "Choose a position…",
+    description: "Empty option",
+  },
+  manager: { id: "people.assignment.manager", defaultMessage: "Manager", description: "Field" },
+  noManager: {
+    id: "people.assignment.noManager",
+    defaultMessage: "No manager",
+    description: "Manager option",
+  },
+  from: {
+    id: "people.assignment.from",
+    defaultMessage: "Effective from",
+    description: "Field",
+  },
+  primary: {
+    id: "people.assignment.primary",
+    defaultMessage: "Primary assignment (drives the org chart and payroll department)",
+    description: "Checkbox",
+  },
+  save: { id: "people.assignment.save", defaultMessage: "Save assignment", description: "Button" },
+  saved: {
+    id: "people.assignment.saved",
+    defaultMessage: "Assignment saved.",
+    description: "Live region",
+  },
+  history: { id: "people.assignment.history", defaultMessage: "History", description: "Heading" },
+  colFrom: { id: "people.assignment.colFrom", defaultMessage: "From", description: "Column" },
+  colTo: { id: "people.assignment.colTo", defaultMessage: "To", description: "Column" },
+  colPosition: {
+    id: "people.assignment.colPosition",
+    defaultMessage: "Position",
+    description: "Column",
+  },
+  colManager: {
+    id: "people.assignment.colManager",
+    defaultMessage: "Manager",
+    description: "Column",
+  },
+  colKind: { id: "people.assignment.colKind", defaultMessage: "Kind", description: "Column" },
+  kind: {
+    id: "people.assignment.kind",
+    defaultMessage: "{primary, select, true {Primary} other {Secondary}}",
+    description: "Primary or secondary assignment",
+  },
+  open: { id: "people.assignment.open", defaultMessage: "present", description: "No end date" },
+  failed: {
+    id: "people.assignment.failed",
+    defaultMessage: "The assignments couldn't be loaded.",
+    description: "Error",
+  },
+});
