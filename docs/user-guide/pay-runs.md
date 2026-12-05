@@ -14,7 +14,11 @@ period day, the **pay date** as a number of days after the period's last day (fo
 period ending Saturday is paid the next Friday), and what happens when the pay date falls on a
 weekend or statutory holiday (previous business day by default). The periods a year are the
 figure income tax is annualised with (T4127 *P*): a year with 27 bi-weekly pay dates still uses
-26.
+26. The periods themselves are computed from the first period day (never stored): each one ends
+the day before the next starts, and the pay date is moved off weekends and the statutory holidays
+of the schedule's province (or the organisation's). A year with a 27th bi-weekly (53rd weekly)
+pay date is flagged on the schedule and on the run; a year without a holiday calendar is named,
+never treated as "no holidays".
 
 Each employee's **pay** — schedule, salary or hourly rate — is kept with its start and end
 dates, so a raise is a new line from its day and the history shows old → new.
@@ -71,9 +75,11 @@ payable, Income tax withheld, Wages payable…); gross wages must be mapped.
 ## Permissions and the product
 
 Pay runs need the **Payroll** product (`payroll.core.read` to see a run, `payroll.core.write` to
-approve and post). Permissions: "See pay runs" (`payroll.runs.view`), "Approve pay runs"
-(`payroll.runs.approve`, plus an approval limit) and "Post approved pay runs"
-(`payroll.runs.post`). Every step is in the audit log (scope `payroll`), with who did it and the
+change anything). Permissions: "See pay runs" (`payroll.runs.view`), "Prepare pay runs"
+(`payroll.runs.prepare`: create, change hours and earnings, calculate, submit, discard), "Manage
+pay schedules" (`payroll.schedules.manage`), "Approve pay runs" (`payroll.runs.approve`, plus an
+approval limit; also sends back) and "Post approved pay runs" (`payroll.runs.post`: post, mark
+paid, reverse). Every step is in the audit log (scope `payroll`), with who did it and the
 amounts.
 
 ## For developers
@@ -81,5 +87,11 @@ amounts.
 Models: `numo9.payroll.run_models` (see the [data dictionary](../reference/data-dictionary.md#payroll-runs)).
 Services: `runs` (state machine, edits, `CALCULATORS` hook for the statutory engine N-04),
 `population`, `offcycle` (`calculation_flags(run)` for N-04), `approvals`, `glmap`, `posting`,
-`reversal`, `audit`. Endpoints of steps 4–5: `GET /api/v1/o/<org>/payroll/runs/<id>`,
-`POST …/approve`, `POST …/post` (`confirmation`, optional `idempotency_key`).
+`reversal`, `audit`, `periods` (period generator), `preflight` (pre-flight checks; TD1 seam
+`register_td1_lookup` for M-04-T04). Endpoints under `/api/v1/o/<org>/payroll/`: `schedules`
+(GET, POST), `schedules/preview` (POST), `schedules/<id>` (GET, PATCH, DELETE),
+`schedules/<id>/periods` (`?year=` or `?from=&count=`); `runs` (GET with filters and status
+counts, POST regular or off-cycle), `runs/<id>` (GET, DELETE discards), `runs/<id>/lines` (GET,
+PATCH changes all-or-none), `runs/<id>/preflight`, and POST `calculate` (population, then the
+registered calculators), `submit`, `approve`, `send-back`, `post` (`confirmation`, optional
+`idempotency_key`), `mark-paid`, `reverse` (`reason`, optional `date`).

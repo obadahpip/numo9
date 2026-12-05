@@ -183,7 +183,11 @@ def _fill(run: PayRun, worker: Worker) -> PayRunLine:
         kind=PayItemKind.EARNING, code__in=REGULAR_CODES.values(), manual=False
     ).delete()
     schedule = run.schedule if run.run_type == PayRunType.REGULAR else None
-    if pay is not None and schedule is not None and share.days_paid:
+    # Regular pay a person typed over (hours changed on the grid, N-02-T13) is kept, not doubled.
+    typed = line.items.filter(
+        kind=PayItemKind.EARNING, code__in=REGULAR_CODES.values(), manual=True
+    ).exists()
+    if pay is not None and schedule is not None and share.days_paid and not typed:
         values = regular_amount(pay, schedule, share)
         if pay.pay_basis == PayBasis.HOURLY:
             line.hours = values["quantity"]

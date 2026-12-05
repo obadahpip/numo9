@@ -66,7 +66,7 @@ def test_summary_for_the_post_step(ctx: dict[str, Any]) -> None:
     assert [s["action"] for s in body["history"]] == ["submitted", "approved"]
     assert body["approved_by"] == "Omar Haddad" and body["journal"] is None
     assert body["allowed_actions"] == ["post", "send_back"]
-    assert body["can"] == {"approve": True, "post": True}
+    assert body["can"] == {"approve": True, "post": True, "prepare": True}
     assert body["links"] == [
         {"key": "journal", "available": False, "available_after": None, "href": None},
         {"key": "register", "available": False, "available_after": "N-05", "href": None},
@@ -164,7 +164,8 @@ def test_another_organisations_run_is_not_found(ctx: dict[str, Any]) -> None:
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.payroll_sweep_urls")
-    assert len(results) == 4  # constants (N-01) + summary, approve, post (N-02-T18)
+    # constants (N-01) + 4 schedule routes and 11 run routes (N-02-T13; 3 of them N-02-T18).
+    assert len(results) == 16
     assert [r.problems for r in results if not r.ok] == []
 
 
