@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1538   Remaining: 1249   Progress: 55.18%
+TOTAL ATOMIC TASKS: 2787   Completed: 1539   Remaining: 1248   Progress: 55.22%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1973,7 +1973,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-13-T02 — Wireframes: KPI grid, tile states, detail drawer, threshold editor
 ✅ H-13-T03 — KpiDataSource catalogue (code, description, unit, resolver function) for revenue, cogs, avg_inventory_value, on_hand_value, units_sold, fixed_costs (mapped account group), variable_costs, stockout_days, etc.
 ✅ H-13-T04 — KpiDefinition (formula key, data-source bindings, display unit, direction good-up/good-down, group) and KpiThreshold (org)
-❌ H-13-T05 — Seed starter KPI set with default formulas and "Numo9 default" flag
+✅ H-13-T05 — Seed starter KPI set with default formulas and "Numo9 default" flag
 ❌ H-13-T06 — KPI evaluation service (period, compare period, n/a handling with reason, caching per period)
 ❌ H-13-T07 — Fixed-cost account-group mapping UI + API (choose GL accounts / account groups)
 ❌ H-13-T08 — APIs: /analytics/kpis?group=inventory&period=…, /analytics/kpis/{key}/detail, export

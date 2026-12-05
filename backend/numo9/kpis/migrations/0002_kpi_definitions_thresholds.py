@@ -14,7 +14,6 @@ from numo9.tenancy.rls import EnableOrgRLS
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("kpis", "0001_kpi_cost_accounts"),
         ("tenancy", "0007_organisation_demo_fields"),
@@ -51,9 +50,7 @@ class Migration(migrations.Migration):
                 ("section", models.CharField(max_length=32, verbose_name="section")),
                 (
                     "position",
-                    models.PositiveSmallIntegerField(
-                        default=0, verbose_name="position"
-                    ),
+                    models.PositiveSmallIntegerField(default=0, verbose_name="position"),
                 ),
                 ("name", models.CharField(max_length=120, verbose_name="name")),
                 (
@@ -84,9 +81,7 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "decimals",
-                    models.PositiveSmallIntegerField(
-                        default=2, verbose_name="decimals"
-                    ),
+                    models.PositiveSmallIntegerField(default=2, verbose_name="decimals"),
                 ),
                 (
                     "direction",
@@ -128,9 +123,7 @@ class Migration(migrations.Migration):
                         name="kpis_definition_unit_valid",
                     ),
                     models.CheckConstraint(
-                        condition=models.Q(
-                            ("direction__in", ["higher_better", "lower_better"])
-                        ),
+                        condition=models.Q(("direction__in", ["higher_better", "lower_better"])),
                         name="kpis_definition_direction_valid",
                     ),
                     models.CheckConstraint(
@@ -177,9 +170,7 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "target",
-                    models.DecimalField(
-                        decimal_places=4, max_digits=18, verbose_name="target"
-                    ),
+                    models.DecimalField(decimal_places=4, max_digits=18, verbose_name="target"),
                 ),
                 (
                     "alert",
@@ -228,9 +219,7 @@ class Migration(migrations.Migration):
                         name="kpis_threshold_one_per_kpi",
                     ),
                     models.CheckConstraint(
-                        condition=models.Q(
-                            ("target", models.F("alert")), _negated=True
-                        ),
+                        condition=models.Q(("target", models.F("alert")), _negated=True),
                         name="kpis_threshold_alert_differs",
                     ),
                 ],

@@ -1,4 +1,7 @@
+from typing import Any
+
 from django.apps import AppConfig
+from django.db.models.signals import post_migrate
 from django.utils.translation import gettext_lazy as _
 
 
@@ -11,6 +14,22 @@ class KpisConfig(AppConfig):
     verbose_name = _("Management KPIs")
 
     def ready(self) -> None:
-        from . import sources
+        from numo9.formulas.seeding import declare
+
+        from . import defaults, sources
+        from .registry import declare_kpis
 
         sources.register_catalogue()
+        # The starter set (H-13-T05): default formulas re-seeded by the Formula Registry, KPI
+        # definitions by our own hook, after every migrate and flush (existing rows are kept).
+        declare(*defaults.FORMULAS)
+        declare_kpis(*defaults.SPECS)
+        post_migrate.connect(_seed_after_migrate, sender=self)
+
+
+def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
+    from django.apps import apps as global_apps
+
+    from .registry import seed_declared
+
+    seed_declared(kwargs.get("apps") or global_apps)
