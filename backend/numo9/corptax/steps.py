@@ -25,10 +25,15 @@ so the steps are tested without a database and the same figures are stored in a 
     **that province's** limit (data: e.g. Saskatchewan 600,000, Nova Scotia 700,000; shared,
     reduced and pro-rated like the federal one) × the allocation %, never more than the province's
     allocated income; the rest is at the provincial general rate. A non-CCPC pays the general rate.
+7   ``balance_steps`` (G-08-T09) — total tax = federal + provincial; instalments and credits paid
+    (manual entries now, G-09 later); **balance = total − paid** (negative: a refund); the balance
+    due day from the data rules (2 months after the year end, 3 for a CCPC claiming the small
+    business deduction with taxable income within the limit in the rules).
 """
 
 from __future__ import annotations
 
+import datetime as dt
 from dataclasses import dataclass, field
 from decimal import Decimal
 from fractions import Fraction
@@ -422,8 +427,109 @@ def provincial_steps(
     return ProvincialSteps(tuple(results))
 
 
+def add_months(day: dt.date, months: int) -> dt.date:
+    """``day`` + ``months``; a month-end day stays at the month's end (31 Dec + 2 → 28/29 Feb)."""
+    import calendar
+
+    index = day.month - 1 + months
+    year, month = day.year + index // 12, index % 12 + 1
+    last = calendar.monthrange(year, month)[1]
+    month_end = day.day == calendar.monthrange(day.year, day.month)[1]
+    return dt.date(year, month, last if month_end else min(day.day, last))
+
+
+@dataclass(frozen=True)
+class Payment:
+    paid_on: dt.date
+    amount: Decimal
+    reference: str = ""
+    source: str = "manual"
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "paid_on": self.paid_on.isoformat(),
+            "amount": cents(self.amount),
+            "reference": self.reference,
+            "source": self.source,
+        }
+
+
+@dataclass(frozen=True)
+class BalanceSteps:
+    federal: Decimal
+    provincial: Decimal
+    payments: tuple[Payment, ...]
+    due_date: dt.date
+    due_months: int
+
+    @property
+    def total_tax(self) -> Decimal:
+        return self.federal + self.provincial
+
+    @property
+    def paid(self) -> Decimal:
+        return sum((p.amount for p in self.payments), ZERO)
+
+    @property
+    def balance(self) -> Decimal:
+        return self.total_tax - self.paid
+
+    @property
+    def position(self) -> str:
+        if self.balance > ZERO:
+            return "owing"
+        return "refund" if self.balance < ZERO else "nil"
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "federal": cents(self.federal),
+            "provincial": cents(self.provincial),
+            "total_tax": cents(self.total_tax),
+            "payments": [p.as_dict() for p in self.payments],
+            "paid": cents(self.paid),
+            "balance": cents(self.balance),
+            "position": "owing"
+            if self.balance > ZERO
+            else "refund"
+            if self.balance < ZERO
+            else "nil",
+            "due_date": self.due_date.isoformat(),
+            "due_months": self.due_months,
+        }
+
+
+def balance_steps(
+    *,
+    federal: Decimal,
+    provincial: Decimal,
+    payments: tuple[Payment, ...],
+    year_end: dt.date,
+    ccpc_small_business: bool,
+    taxable_income: Decimal,
+    rules: dict[str, Any],
+) -> BalanceSteps:
+    """Step 7 (module docstring). ``ccpc_small_business`` — a CCPC that claimed the SBD."""
+    due = rules["balance_due"]
+    months = int(due["months_after_year_end"])
+    if ccpc_small_business and Decimal(taxable_income) <= Decimal(
+        due["ccpc_sbd_taxable_income_max"]
+    ):
+        months = int(due["ccpc_sbd_months_after_year_end"])
+    return BalanceSteps(
+        federal=Decimal(federal),
+        provincial=Decimal(provincial),
+        payments=tuple(sorted(payments, key=lambda p: p.paid_on)),
+        due_date=add_months(year_end, months),
+        due_months=months,
+    )
+
+
 __all__ = [
     "ZERO",
+    "BalanceSteps",
+    "Payment",
+    "add_months",
+    "balance_steps",
     "ProvinceTax",
     "ProvincialSteps",
     "provincial_steps",

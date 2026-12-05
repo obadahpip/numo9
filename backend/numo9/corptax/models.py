@@ -434,8 +434,54 @@ class TaxComputationVersion(OrgOwnedModel):
         super().soft_delete()
 
 
+class PaymentSource(models.TextChoices):
+    MANUAL = "manual", _("Manual entry")
+    TAX_PAYMENTS = "tax_payments", _("Tax payments (G-09)")
+
+
+class InstalmentPayment(AuditedModel, OrgOwnedModel):
+    """An instalment or credit paid toward a tax year (module docstring)."""
+
+    tax_year = models.PositiveSmallIntegerField(_("tax year"))
+    paid_on = models.DateField(_("paid on"))
+    amount = models.DecimalField(_("amount"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES)
+    reference = models.CharField(_("reference"), max_length=120, blank=True)
+    source = models.CharField(
+        _("source"), max_length=14, choices=PaymentSource.choices, default=PaymentSource.MANUAL
+    )
+
+    class Meta:
+        ordering = ("tax_year", "paid_on", "id")
+        verbose_name = _("instalment paid")
+        verbose_name_plural = _("instalments paid")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="corptax_payment_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source__in=PaymentSource.values),
+                name="corptax_payment_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(tax_year__gte=1900, tax_year__lte=2999),
+                name="corptax_payment_tax_year_range",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.audit_label()
+
+    def audit_label(self) -> str:
+        return str(
+            _("Instalment of %(amount)s on %(day)s")
+            % {"amount": f"{self.amount:.2f}", "day": self.paid_on.isoformat()}
+        )
+
+
 __all__ = [
     "PROVINCES",
+    "InstalmentPayment",
+    "PaymentSource",
     "TaxComputation",
     "TaxComputationVersion",
     "VersionStatus",
