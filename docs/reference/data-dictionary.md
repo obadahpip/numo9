@@ -1727,6 +1727,18 @@ Margins & price optimisation (H-12; guide in `docs/user-guide/pricing.md`):
   `effective_to` (inclusive, open end). Live rules of the same kind and scope target never overlap
   in time (`clean`). For each kind the most specific rule in force on a sale's date wins (item ›
   nearest category › organisation). Forced RLS.
+- `inventory_pricescenario` — audited, soft-deleted: `name`, `status` (`draft` / `applied` /
+  `discarded`), `source` (`manual` / `markdown` — from Movement & cover), `baseline_from` …
+  `baseline_to` (check: ordered), `price_list_id` (where current prices come from) and its
+  `currency`, `notes`, `projected_on` + `totals` (cache of the last projection, not audited),
+  `applied_price_list_id`, `applied_from`, `applied_at`, `applied_by_id` (check: an applied scenario
+  names its list and date). Forced RLS.
+- `inventory_pricescenarioline` — one per scenario × item (unique): `current_price`, `change_type`
+  (`pct`, `amount`, `target_margin`, `target_price`), `change_value`, `elasticity` (% volume change
+  per 1 % price change, −50 … 50, default 0), `rounding` (`none`, `99`, `95`, `05`, `whole`),
+  `expected_units` (manual units for an item without baseline sales), baseline `units`,
+  `revenue`, `cogs`, `variable_costs`, `cm`, `unit_cost` (landed), projected `price`, `units`
+  (check ≥ 0), `revenue`, `cogs`, `variable_costs`, `cm`, `warnings` (guard rails). Forced RLS.
 
 ## Finance (`finance`) {#finance}
 

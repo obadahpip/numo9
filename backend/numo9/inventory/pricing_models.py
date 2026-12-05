@@ -24,6 +24,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -258,3 +259,307 @@ class VariableCostRule(AuditedModel, OrgOwnedModel):
         if kwargs.get("update_fields") is None:
             self.clean()
         super().save(*args, **kwargs)
+
+
+# ---- price scenarios (H-12-T05) ------------------------------------------------------------------
+
+
+class ScenarioStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    APPLIED = "applied", _("Applied")
+    DISCARDED = "discarded", _("Discarded")
+
+
+class ScenarioSource(models.TextChoices):
+    MANUAL = "manual", _("Created by hand")
+    MARKDOWN = "markdown", _("Markdown from Movement & cover")
+
+
+class ChangeType(models.TextChoices):
+    PERCENT = "pct", _("Change by %")
+    AMOUNT = "amount", _("Change by amount")
+    TARGET_MARGIN = "target_margin", _("Target margin %")
+    TARGET_PRICE = "target_price", _("Target price")
+
+
+class Rounding(models.TextChoices):
+    NONE = "none", _("To the cent")
+    END_99 = "99", _("End in .99")
+    END_95 = "95", _("End in .95")
+    NICKEL = "05", _("To the nickel (.05)")
+    WHOLE = "whole", _("Whole dollar")
+
+
+#: Most lines one scenario holds (a bulk price-list update of a catalogue, H-12-T15).
+MAX_SCENARIO_LINES = 5000
+#: Elasticity accepted, either way (% volume change per 1 % price change).
+MAX_ELASTICITY = Decimal("50")
+PRICE_DIGITS = 18
+PRICE_PLACES = 4
+
+
+def _money_field(name: Any, **extra: Any) -> models.DecimalField[Any, Any]:
+    return models.DecimalField(name, max_digits=18, decimal_places=2, default=Decimal(0), **extra)
+
+
+class PriceScenario(AuditedModel, OrgOwnedModel):
+    """A what-if on selling prices (H-12-T05): items with a price change each, projected against
+    a **baseline period** of actual sales (``numo9.inventory.price_scenarios``). A scenario never
+    changes a price until it is **applied** (H-12-T08): applying writes effective-dated
+    price-list prices and makes it ``applied``; a draft can be ``discarded``. Current prices come
+    from ``price_list`` (the organisation's default list when created) in its ``currency``.
+    ``totals`` caches the last projection's totals; ``projected_on`` is the day whose variable cost
+    rules and costs it used. Audited."""
+
+    name = models.CharField(_("name"), max_length=120)
+    status = models.CharField(
+        _("status"), max_length=10, choices=ScenarioStatus.choices, default=ScenarioStatus.DRAFT
+    )
+    source = models.CharField(
+        _("created from"),
+        max_length=10,
+        choices=ScenarioSource.choices,
+        default=ScenarioSource.MANUAL,
+    )
+    baseline_from = models.DateField(_("baseline from"))
+    baseline_to = models.DateField(_("baseline to"))
+    price_list = models.ForeignKey(
+        "items.PriceList",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("price list"),
+    )
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    notes = models.TextField(_("notes"), blank=True)
+    projected_on = models.DateField(_("projected on"), null=True, blank=True)
+    totals = models.JSONField(_("projected totals"), default=dict, blank=True)
+    applied_price_list = models.ForeignKey(
+        "items.PriceList",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("applied to price list"),
+    )
+    applied_from = models.DateField(_("applied from"), null=True, blank=True)
+    applied_at = models.DateTimeField(_("applied at"), null=True, blank=True)
+    applied_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("applied by"),
+    )
+
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"totals", "projected_on"})
+
+    class Meta:
+        ordering = ("-created_at",)
+        verbose_name = _("price scenario")
+        verbose_name_plural = _("price scenarios")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(status__in=ScenarioStatus.values),
+                name="inventory_scenario_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(baseline_to__gte=models.F("baseline_from")),
+                name="inventory_scenario_baseline_valid",
+            ),
+            models.CheckConstraint(condition=~models.Q(name=""), name="inventory_scenario_name"),
+            # An applied scenario says where and from when.
+            models.CheckConstraint(
+                condition=~models.Q(status="applied")
+                | models.Q(applied_price_list__isnull=False, applied_from__isnull=False),
+                name="inventory_scenario_applied_target",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    def audit_label(self) -> str:
+        return str(_("Price scenario %(name)s") % {"name": self.name})
+
+    @property
+    def is_draft(self) -> bool:
+        return self.status == ScenarioStatus.DRAFT
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        self.name = " ".join((self.name or "").split())
+        if not self.name:
+            refuse("name", _("Give the scenario a name."), "inventory.scenario.name")
+        if self.baseline_from is None or self.baseline_to is None:
+            refuse("baseline_from", _("Choose the baseline period."), "inventory.scenario.baseline")
+        elif self.baseline_to < self.baseline_from:
+            refuse(
+                "baseline_to",
+                _("The baseline period ends before it starts."),
+                "inventory.scenario.baseline",
+            )
+        if self.price_list is not None:
+            if self.price_list.organisation_id != self.organisation_id:
+                refuse(
+                    "price_list",
+                    _("Choose a price list of this organisation."),
+                    "inventory.scenario.price_list",
+                )
+            else:
+                self.currency = self.price_list.currency
+        if errors:
+            raise InventoryError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+
+class PriceScenarioLine(OrgOwnedModel):
+    """One item of a scenario (H-12-T05): its current price, the change asked (type and value),
+    elasticity, rounding rule and optional **expected units** (an item without baseline sales),
+    the baseline figures (units, revenue, COGS, variable costs, CM, landed unit cost) and the
+    projection (price, units, revenue, COGS, variable costs, CM) with the guard-rail warnings —
+    written by the projection engine (``numo9.inventory.price_scenarios``). One line per item."""
+
+    scenario = models.ForeignKey(
+        PriceScenario, on_delete=models.CASCADE, related_name="lines", verbose_name=_("scenario")
+    )
+    item = models.ForeignKey(
+        "items.Item", on_delete=models.PROTECT, related_name="+", verbose_name=_("item")
+    )
+    current_price = models.DecimalField(
+        _("current price"), max_digits=PRICE_DIGITS, decimal_places=PRICE_PLACES, null=True
+    )
+    change_type = models.CharField(
+        _("change type"), max_length=14, choices=ChangeType.choices, default=ChangeType.PERCENT
+    )
+    change_value = models.DecimalField(
+        _("change value"), max_digits=PRICE_DIGITS, decimal_places=PRICE_PLACES, default=Decimal(0)
+    )
+    elasticity = models.DecimalField(
+        _("elasticity"), max_digits=9, decimal_places=4, default=Decimal(0)
+    )
+    rounding = models.CharField(
+        _("rounding"), max_length=5, choices=Rounding.choices, default=Rounding.NONE
+    )
+    expected_units = models.DecimalField(
+        _("expected units"), max_digits=18, decimal_places=6, null=True, blank=True
+    )
+    baseline_units = models.DecimalField(
+        _("baseline units"), max_digits=18, decimal_places=6, default=Decimal(0)
+    )
+    baseline_revenue = _money_field(_("baseline revenue"))
+    baseline_cogs = _money_field(_("baseline COGS"))
+    baseline_variable_costs = _money_field(_("baseline variable costs"))
+    baseline_cm = _money_field(_("baseline contribution margin"))
+    unit_cost = models.DecimalField(
+        _("landed unit cost"), max_digits=18, decimal_places=6, null=True, blank=True
+    )
+    projected_price = models.DecimalField(
+        _("projected price"), max_digits=PRICE_DIGITS, decimal_places=PRICE_PLACES, null=True
+    )
+    projected_units = models.DecimalField(
+        _("projected units"), max_digits=18, decimal_places=6, default=Decimal(0)
+    )
+    projected_revenue = _money_field(_("projected revenue"))
+    projected_cogs = _money_field(_("projected COGS"))
+    projected_variable_costs = _money_field(_("projected variable costs"))
+    projected_cm = _money_field(_("projected contribution margin"))
+    warnings = models.JSONField(_("warnings"), default=list, blank=True)
+
+    public_id = None  # type: ignore[assignment]
+    created_by = None
+    deleted_at = None
+
+    class Meta:
+        ordering = ("scenario", "id")
+        verbose_name = _("price scenario line")
+        verbose_name_plural = _("price scenario lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("scenario", "item"), name="inventory_scenarioline_once"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(change_type__in=ChangeType.values),
+                name="inventory_scenarioline_change_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(rounding__in=Rounding.values),
+                name="inventory_scenarioline_rounding_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(elasticity__gte=-MAX_ELASTICITY, elasticity__lte=MAX_ELASTICITY),
+                name="inventory_scenarioline_elasticity_range",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(expected_units__isnull=True) | models.Q(expected_units__gte=0),
+                name="inventory_scenarioline_expected_units",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(projected_units__gte=0),
+                name="inventory_scenarioline_units_floored",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.scenario_id}: {self.item_id} {self.change_type} {self.change_value}"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if self.item_id is not None and self.item.organisation_id != self.organisation_id:
+            refuse("item", _("Choose an item of this organisation."), "inventory.scenario.item")
+        if self.change_type not in ChangeType.values:
+            refuse(
+                "change_type",
+                _("Choose + / − %, + / − amount, target margin % or target price."),
+                "inventory.scenario.change_type",
+            )
+        value = self.change_value if self.change_value is not None else Decimal(0)
+        if self.change_type == ChangeType.PERCENT and value <= -HUNDRED:
+            refuse(
+                "change_value",
+                _("A price can't fall by 100 % or more."),
+                "inventory.scenario.change_value",
+            )
+        if self.change_type == ChangeType.TARGET_MARGIN and not (-HUNDRED < value < HUNDRED):
+            refuse(
+                "change_value",
+                _("Enter a target margin below 100 %."),
+                "inventory.scenario.change_value",
+            )
+        if self.change_type == ChangeType.TARGET_PRICE and value < 0:
+            refuse(
+                "change_value",
+                _("Enter a target price of zero or more."),
+                "inventory.scenario.change_value",
+            )
+        if self.elasticity is None or abs(self.elasticity) > MAX_ELASTICITY:
+            refuse(
+                "elasticity",
+                _("Enter an elasticity between −%(max)s and %(max)s (0 = units unchanged).")
+                % {"max": MAX_ELASTICITY},
+                "inventory.scenario.elasticity",
+            )
+        if self.rounding not in Rounding.values:
+            refuse("rounding", _("Choose a rounding rule."), "inventory.scenario.rounding")
+        if self.expected_units is not None and self.expected_units < 0:
+            refuse(
+                "expected_units",
+                _("Enter expected units of zero or more."),
+                "inventory.scenario.expected_units",
+            )
+        if errors:
+            raise InventoryError(errors)
