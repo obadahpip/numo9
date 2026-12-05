@@ -357,3 +357,27 @@ class CellChange(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.worksheet_id} v{self.version}"
+
+
+from .template_models import (  # noqa: E402 — the L-03 template models live in their own module
+    SheetTemplate,
+    TemplateCategory,
+    TemplateScope,
+    TemplateVersion,
+    TemplateVersionImmutable,
+    TemplateVersionStatus,
+)
+
+__all__ = [
+    "CellChange",
+    "CellData",
+    "SheetTemplate",
+    "SheetsError",
+    "TemplateCategory",
+    "TemplateScope",
+    "TemplateVersion",
+    "TemplateVersionImmutable",
+    "TemplateVersionStatus",
+    "Workbook",
+    "Worksheet",
+]

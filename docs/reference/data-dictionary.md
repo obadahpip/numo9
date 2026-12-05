@@ -678,6 +678,32 @@ row-level security; workbooks and tabs are soft-deleted. Workbook changes are au
 | `cells` | varchar(10)[] | no | Addresses the patch changed — a patch based on version *n* conflicts only on cells changed after *n* |
 | `created_by_id` | bigint → user | yes | Who saved the patch |
 
+### `sheets_sheettemplate` — Sheet template {#sheets-sheettemplate}
+
+L-03. A **platform** table (no row-level security: built-in and practice templates belong to no
+organisation); read and written only through `numo9.sheets.templates`, limited to the request's
+organisation and the practices serving it.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `scope` | varchar(12) | no | `builtin` (key set, no owner), `practice` (`practice_id` set) or `organisation` (`organisation_id` set) — exactly one owner (`sheets_template_one_owner`) |
+| `organisation_id`, `practice_id` | bigint | yes | The owner |
+| `key` | slug(60) | no | Built-in templates' stable key, unique among them (`sheets_template_builtin_key_unique`) |
+| `name`, `description` | varchar(200), varchar(500) | no | Shown in the gallery |
+| `category` | varchar(24) | no | lead_schedule, bank_rec, ar_rec, ap_rec, cca_continuity, loan_continuity, book_reconciliation, other |
+| `archived_at` | timestamptz | yes | Archived templates leave the gallery |
+
+### `sheets_templateversion` — Sheet template version {#sheets-templateversion}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `template_id` | bigint → `sheets_sheettemplate` | no | |
+| `number` | integer | no | 1, 2, 3… per template (`sheets_templateversion_number_unique`) |
+| `status` | varchar(12) | no | `draft` or `published`; a published row is **immutable** — model guard and the trigger `sheets_templateversion_published_immutable` (UPDATE / DELETE refused) |
+| `content` | jsonb | no | `{"tabs": [{"name", "cells", "frozen_rows", "frozen_cols", "col_widths"}]}` with `{{parameter}}` placeholders (1–20 tabs, cells in the stored form) |
+| `notes` | varchar(500) | no | What changed |
+| `published_at`, `published_by_id` | timestamptz, bigint → user | yes | Set when published (`sheets_templateversion_published_dated`) |
+
 ## Receipt and bill capture (`capture`) {#capture}
 
 User guide: [Receipt and bill capture](../user-guide/receipt-and-bill-capture.md) (E-05,
