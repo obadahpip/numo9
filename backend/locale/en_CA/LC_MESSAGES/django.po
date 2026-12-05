@@ -23491,3 +23491,39 @@ msgstr ""
 
 msgid "pay run items"
 msgstr ""
+
+#, python-format
+msgid "%(run)s is %(status)s: it can't become %(target)s."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is %(status)s: its lines can't change. Send it back to be recalculated first, or correct a posted run with a reversal."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is %(status)s: only a draft or calculated run can be calculated."
+msgstr ""
+
+#, python-format
+msgid "%(run)s has no employees yet. Add the people to pay, then calculate."
+msgstr ""
+
+#, python-format
+msgid "%(run)s changed after it was calculated. Recalculate it, then submit."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s's net pay is negative (%(net)s). Reduce the deductions or add earnings before submitting."
+msgstr ""
+
+#, python-format
+msgid "Say why the pay run is sent back (at least %(min)d characters)."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is %(status)s: only a submitted or approved run can be sent back."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is %(status)s: only a draft or calculated run can be discarded."
+msgstr ""

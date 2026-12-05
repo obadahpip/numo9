@@ -25229,6 +25229,42 @@ msgstr "élément de paie"
 msgid "pay run items"
 msgstr "éléments de paie"
 
+#, python-format
+msgid "%(run)s is %(status)s: it can't become %(target)s."
+msgstr "%(run)s a le statut « %(status)s » : elle ne peut pas passer au statut « %(target)s »."
+
+#, python-format
+msgid "%(run)s is %(status)s: its lines can't change. Send it back to be recalculated first, or correct a posted run with a reversal."
+msgstr "%(run)s a le statut « %(status)s » : ses lignes ne peuvent pas changer. Renvoyez-la d’abord pour qu’elle soit recalculée, ou corrigez une paie comptabilisée par une annulation."
+
+#, python-format
+msgid "%(run)s is %(status)s: only a draft or calculated run can be calculated."
+msgstr "%(run)s a le statut « %(status)s » : seule une paie en brouillon ou calculée peut être calculée."
+
+#, python-format
+msgid "%(run)s has no employees yet. Add the people to pay, then calculate."
+msgstr "%(run)s ne compte encore aucun employé. Ajoutez les personnes à payer, puis calculez."
+
+#, python-format
+msgid "%(run)s changed after it was calculated. Recalculate it, then submit."
+msgstr "%(run)s a changé depuis son calcul. Recalculez-la, puis soumettez-la."
+
+#, python-format
+msgid "%(worker)s's net pay is negative (%(net)s). Reduce the deductions or add earnings before submitting."
+msgstr "La paie nette de %(worker)s est négative (%(net)s). Réduisez les retenues ou ajoutez des gains avant de soumettre."
+
+#, python-format
+msgid "Say why the pay run is sent back (at least %(min)d characters)."
+msgstr "Indiquez pourquoi la paie est renvoyée (au moins %(min)d caractères)."
+
+#, python-format
+msgid "%(run)s is %(status)s: only a submitted or approved run can be sent back."
+msgstr "%(run)s a le statut « %(status)s » : seule une paie soumise ou approuvée peut être renvoyée."
+
+#, python-format
+msgid "%(run)s is %(status)s: only a draft or calculated run can be discarded."
+msgstr "%(run)s a le statut « %(status)s » : seule une paie en brouillon ou calculée peut être abandonnée."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
