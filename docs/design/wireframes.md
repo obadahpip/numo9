@@ -76,6 +76,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | G-08 | Corporate tax — computation waterfall, inputs and tax profile, version diff, confirm with provision preview | G-08-T01 | Tax-book badge; "Estimate for accountant review" until confirmed; eight sourced, expandable steps (accounting NI → Schedule 1 by category → NI for tax → loss applied → federal SBD / general → provincial by allocation → total, paid, balance and due date → next-year instalments); input chips (CCPC, business-limit share, province allocation, loss to apply, instalments paid); out-of-date banner; "what changed" diff by step; confirm dialog with the provision journal preview, accountant attestation and lock refusal; reconfirm posts the difference only — **sign-off pending: review with project lead** |
 | K-08 | Tax-purpose statements — tax income statement with income-tax popover, side by side with explanation rows, tax balance sheet (UCC, current tax payable, loss carry-forward), stale / draft / no-computation / no-CCA / short-year / loss-year banners | K-08-T01 | TAX BOOK badge and purple accent; tax year picker aligned with the financial year; Tax · Side by side switch; Accounting · Adjustments · Tax columns reconciling per line; expandable plain-language explanation per Schedule 1 category with its journals; income-tax line from the confirmed G-08 computation (popover with the computation summary and link), "Draft estimate" otherwise; assets at UCC with the book value → UCC reconciliation; loss carry-forward disclosure; PDF / XLSX — **sign-off pending: review with project lead** |
 | N-13 | Statutory holidays — holiday calendar editor (per province / territory and year, observed day, organisation holidays, hide for us, platform console) and the pay-run "Statutory holidays in this period" panel | N-13-T01 | Calendar is data (seeded from each employment-standards statute, client to confirm) shown with the observed day off when a holiday falls on a weekend; organisation additions / hidden days per organisation, reason required, audited; missing year named, never silent; run panel lists the holidays of the period per province, each employee eligible or not with the reason, the formula from the rule data with its arithmetic, premium for hours worked, an amber "Check" while the rule is unconfirmed — [N-13 section](#n-13-statutory-holiday-calendar-and-run-panel-n-13-t01) — **sign-off pending: review with project lead** |
+| N-02 | Pay schedules & runs — 5-step pay-run wizard (Period with pre-flight checks, Hours & earnings grid with stale banner, Review with variance panel, Approve with limit indicator / routing / self-approval block, Post & pay with typed confirmation and result card) and the persistent summary rail | N-02-T01 | Stepper with words + numbers (never colour alone); summary rail on every step (gross, deductions, net, employer cost, cash needed, approval amount = gross + employer cost, tables in use); red "Fix before continuing" blocks Next with the reason, amber "Check" doesn't; stale banner inline, Recalculate on `Ctrl+Enter`; joiners / leavers pro-rated by calendar days with the arithmetic shown; approval limit bar in words, over-limit sends the run to the named approver, preparer ≠ approver; posting needs the period typed exactly, a run posts once, links to features not built yet are disabled "Available after …" — [N-02 section](#n-02-pay-schedules-runs-n-02-t01) — **sign-off pending: review with project lead; usability test with 2 users pending (needs people)** |
 
 ## 1. Application shell
 
@@ -4017,3 +4018,109 @@ calendar):
 | 6 | Check (amber) | The province's rule is seeded but not confirmed by the client; calculation still possible |
 | 7 | Substitute day | Give a substitute day off instead of premium where the rule allows it |
 | 8 | Summary rail | Statutory holiday pay and premium included in gross; Ctrl+Enter recalculates |
+## N-02 · Pay schedules & runs (N-02-T01)
+
+Phase 3, deliverable N-02 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-02 card and §3.1
+principle 2, §3.3 wizard rows, §3.5 microcopy; gaps 29, 33, 40). Low-fidelity frames 440–444 for the
+five steps of the pay-run wizard — **1 Period → 2 Hours & earnings → 3 Review → 4 Approve → 5 Post &
+pay** — with the persistent summary rail and the pre-flight checklist. Same conventions as above
+(yellow numbered markers, legend under each frame, Canadian sample data: Maple & Pine Supply Co., an
+Ontario employer with one Quebec employee, bi-weekly run 2026-25 for Nov 22 – Dec 5, 2026, pay date
+Friday Dec 11, 2026). The design is original: Xero has no Canadian payroll (teardown §1 — its
+dashboard points to a third-party app), so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers and serve as the clickable prototype's frames. The
+plan's acceptance ("prototype tested with 2 users") needs two real payroll users and is still to be
+run (§3.6 moderated usability: add an Ontario employee and run the first payroll).
+
+Sample figures are consistent across frames: gross 22,940.00; employee deductions 5,744.84 (CPP
+1,250.37, EI 373.92, income tax 4,120.55); net 17,195.16; employer cost 1,910.12 (CPP 1,250.37 + EI
+1.4 × 373.92 = 523.49 + EHT 136.26); approval amount = gross + employer cost = 24,850.12 = cash needed
+(net 17,195.16 + remittance 7,518.70 + EHT 136.26).
+
+Rules fixed here (binding for N-02-T02 … T20):
+
+- **Lifecycle** draft → calculated → submitted → approved → posted → paid; a posted or paid run is
+  corrected only by a **reversal run** (the original becomes voided). Off-cycle runs (bonus,
+  termination, correction) never use up a regular period; bonus and termination runs are flagged for
+  the T4127 bonus method (N-04).
+- **Summary rail** on every step: gross, employee deductions by kind, net (take-home), employer
+  cost, cash needed, the approval amount (gross + employer cost) and the tables in use for the pay
+  date.
+- **Pre-flight** (N-02-T06): red "Fix before continuing" blocks Next and the reason is next to the
+  disabled button; amber "Check" informs; every item has a fix link that returns to the step.
+- **Editing a calculated run marks it stale** — an inline amber banner (never a modal) and the rail
+  say so; Review and submission wait for Recalculate (`Ctrl+Enter`).
+- **Population**: active employees on the schedule; salaried pay = annual ÷ periods per year,
+  pro-rated by calendar days employed in the period for joiners and leavers (the arithmetic is
+  shown); contractors and workers terminated before the period are never added to a regular run.
+- **Approval** (A-03 limits): a bar and a sentence state the limit and the amount; over the limit,
+  the run is sent to the named next approver (notified in the app and by email, A-07); the person
+  who created or submitted the run can't approve it; the server enforces both whatever the screen
+  shows.
+- **Posting**: the period must be typed exactly; one payroll journal dated the pay date, lines per
+  employee (contact) with the department as tracking; the Payroll lock date and missing GL mappings
+  refuse with the cause and the fix; posting twice is impossible (the button disables, a repeated
+  request returns the same result). Links to features not built yet (register N-05, EFT N-06, stubs
+  N-05) are shown disabled with "Available after …".
+
+### N-02.1 Step 1 — Period and pre-flight checks
+
+![Pay run step 1](wireframes/n02-440-run-period-preflight.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Stepper | Five steps, number + name, done steps ticked; `aria-live` announces the step |
+| 2 | Schedule, period, pay date | Next period pre-selected; pay date = period end + offset, holiday rule applied; tables chosen by pay date |
+| 3 | Run type | Regular or off-cycle (bonus, termination, correction) |
+| 4 | Pre-flight checklist | Fix (red) vs Check (amber) vs Passed (green), each with words and icon |
+| 5 | Fix links | Open the record (TD1, GL mapping, bank, province history) and return here |
+| 6 | Summary rail | Persistent on every step |
+| 7 | Next | Disabled with the reason while a red item remains |
+
+### N-02.2 Step 2 — Hours and earnings
+
+![Pay run step 2](wireframes/n02-441-run-hours-earnings.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Stale banner | Inline, amber; Recalculate clears it |
+| 2 | Import timesheets / one-off item | Approved J-02 hours; one-off earnings or deductions |
+| 3 | Changed cells | Dashed outline + "changed" (not colour alone) |
+| 4 | Days paid | Joiner pro-rated by calendar days (9 of 14) |
+| 5 | Pro-rating arithmetic | Shown in words under the grid |
+| 6 | Keyboard | Arrows, Enter, Esc, `Ctrl+Enter`, `Ctrl+Z`, `?` |
+
+### N-02.3 Step 3 — Review
+
+![Pay run step 3](wireframes/n02-442-run-review.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Variance panel | Net vs last run, flagged over ±15 % or new / leaving (N-02-T17) |
+| 2 | Per-employee breakdown | Gross, CPP/QPP, EI, income tax, other deductions, net, employer; ⓘ explains |
+| 3 | Explain drawer | T4127 steps with values and edition (N-04) |
+| 4 | Submit for approval | Moves the run to Submitted; approvers are notified |
+
+### N-02.4 Step 4 — Approve
+
+![Pay run step 4](wireframes/n02-443-run-approve.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Within limit | Bar + "Within your limit — 49.7 % of 50,000.00"; Approve |
+| 2 | Over limit | "You can approve pay runs up to 20,000.00. This run (24,850.12) will be sent to Omar Haddad for approval." |
+| 3 | Preparer | Created or submitted the run: Approve disabled with the reason |
+| 4 | Server rules | Limits from A-03; every decision in the run's history |
+
+### N-02.5 Step 5 — Post & pay
+
+![Pay run step 5](wireframes/n02-444-run-post-result.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Result card | Journal link; register, EFT and stubs disabled "Available after N-05 / N-06" |
+| 2 | Post once | Post disabled after posting; Reverse run… and Mark as paid |
+| 3 | Typed confirmation | The period typed exactly enables "Post 24,850.12" |
+| 4 | Refusals | Payroll lock date and missing GL mapping: cause and fix |

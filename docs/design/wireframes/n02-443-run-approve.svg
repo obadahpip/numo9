@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Pay run wizard step 4 — Approve with limit indicator, routing and self-approval">
+<title>Numo9 wireframe — Pay run wizard step 4 — Approve with limit indicator, routing and self-approval</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Pay runs › Run 2026-25</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Pay run 2026-25 · Nov 22 – Dec 5, 2026</text>
+<rect x="24" y="146" width="1060" height="44" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="52" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="52" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="72" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Period</text>
+<line x1="222" y1="168" x2="240" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="262" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="262" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="282" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Hours &amp; earnings</text>
+<line x1="432" y1="168" x2="450" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="472" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="472" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="492" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Review</text>
+<line x1="642" y1="168" x2="660" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="682" cy="168" r="12" fill="#111111" stroke="#111111" stroke-width="1.5"/>
+<text x="682" y="172" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="702" y="173" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Approve</text>
+<line x1="852" y1="168" x2="870" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="892" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="892" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="912" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Post &amp; pay</text>
+<rect x="24" y="206" width="236" height="22" rx="11" fill="#FFFAEB" stroke="#B54708" stroke-width="1"/>
+<text x="142.0" y="221" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">Submitted · waiting for approval</text>
+<text x="272" y="222" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Submitted by Dana Lee on Dec 7, 2026 at 10:48</text>
+<rect x="24" y="246" width="340" height="420" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="274" font-size="14" fill="#111111" font-weight="700" text-anchor="start">A · Within your limit</text>
+<text x="40" y="294" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Omar Haddad (Owner) · limit 50,000.00</text>
+<text x="40" y="328" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Approval amount</text>
+<text x="348" y="328" font-size="15" fill="#111111" font-weight="700" text-anchor="end">24,850.12</text>
+<rect x="40" y="342" width="308" height="14" rx="7" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="40" y="342" width="153" height="14" rx="7" fill="#067647" stroke="#067647" stroke-width="1"/>
+<text x="40" y="376" font-size="12" fill="#067647" font-weight="700" text-anchor="start">✓ Within your limit — 49.7 % of 50,000.00</text>
+<rect x="40" y="392" width="308" height="150" rx="6" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="52" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="start">You can approve pay runs up to 50,000.00.</text>
+<text x="52" y="436" font-size="12" fill="#111111" font-weight="400" text-anchor="start">This run is 24,850.12 (gross 22,940.00</text>
+<text x="52" y="456" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+ employer cost 1,910.12).</text>
+<text x="52" y="476" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="52" y="496" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Approving lets the preparer post it.</text>
+<rect x="40" y="562" width="308" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="194.0" y="584.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Approve run</text>
+<rect x="40" y="608" width="308" height="36" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="194.0" y="630.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Send back with a reason…</text>
+<circle cx="352" cy="274" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="352" y="278" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="384" y="246" width="340" height="420" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="400" y="274" font-size="14" fill="#111111" font-weight="700" text-anchor="start">B · Over your limit</text>
+<text x="400" y="294" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Sam Patel (Payroll specialist) · limit 20,000.00</text>
+<text x="400" y="328" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Approval amount</text>
+<text x="708" y="328" font-size="15" fill="#111111" font-weight="700" text-anchor="end">24,850.12</text>
+<rect x="400" y="342" width="308" height="14" rx="7" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="400" y="342" width="308" height="14" rx="7" fill="#B42318" stroke="#B42318" stroke-width="1"/>
+<text x="400" y="376" font-size="12" fill="#B42318" font-weight="700" text-anchor="start">✕ Over your limit by 4,850.12</text>
+<rect x="400" y="392" width="308" height="150" rx="6" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="412" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="start">You can approve pay runs up to 20,000.00.</text>
+<text x="412" y="436" font-size="12" fill="#111111" font-weight="400" text-anchor="start">This run (24,850.12) will be sent to</text>
+<text x="412" y="456" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Omar Haddad for approval.</text>
+<text x="412" y="476" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="412" y="496" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Omar is notified in the app and by email.</text>
+<rect x="400" y="562" width="308" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="554.0" y="584.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Send to Omar Haddad</text>
+<rect x="400" y="608" width="308" height="36" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="554.0" y="630.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Send back with a reason…</text>
+<circle cx="712" cy="274" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="712" y="278" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="744" y="246" width="340" height="420" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="760" y="274" font-size="14" fill="#111111" font-weight="700" text-anchor="start">C · You prepared this run</text>
+<text x="760" y="294" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Dana Lee (Payroll) · limit 30,000.00</text>
+<text x="760" y="328" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Approval amount</text>
+<text x="1068" y="328" font-size="15" fill="#111111" font-weight="700" text-anchor="end">24,850.12</text>
+<rect x="760" y="342" width="308" height="14" rx="7" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="760" y="342" width="255" height="14" rx="7" fill="#5B6472" stroke="#5B6472" stroke-width="1"/>
+<text x="760" y="376" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Within limit — but you prepared it</text>
+<rect x="760" y="392" width="308" height="150" rx="6" fill="#F9FAFB" stroke="#5B6472" stroke-width="1"/>
+<text x="772" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="start">You created or submitted this pay run,</text>
+<text x="772" y="436" font-size="12" fill="#111111" font-weight="400" text-anchor="start">so someone else has to approve it</text>
+<text x="772" y="456" font-size="12" fill="#111111" font-weight="400" text-anchor="start">(preparer ≠ approver).</text>
+<text x="772" y="476" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="772" y="496" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Eligible: Omar Haddad.</text>
+<rect x="760" y="562" width="308" height="36" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="914.0" y="584.0" font-size="12" fill="#98A2B3" font-weight="700" text-anchor="middle">Approve run</text>
+<rect x="760" y="608" width="308" height="36" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="914.0" y="630.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Send back with a reason…</text>
+<circle cx="1072" cy="274" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1072" y="278" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="24" y="696" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Limits come from Settings › Approval limits (A-03): the lowest of the user's own limit and their roles' limits; no limit = no approval.</text>
+<text x="24" y="716" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">The server checks both rules whatever the screen shows; every decision (approve, send on, send back) is in the run's history.</text>
+<circle cx="1094" cy="706" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1094" y="710" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="1104" y="146" width="312" height="520" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1120" y="174" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Run summary</text>
+<text x="1120" y="194" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Run 2026-25 · Bi-weekly · 12 employees</text>
+<text x="1120" y="226" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Gross pay</text>
+<text x="1400" y="226" font-size="13" fill="#111111" font-weight="600" text-anchor="end">22,940.00</text>
+<text x="1120" y="252" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Employee deductions</text>
+<text x="1400" y="252" font-size="13" fill="#111111" font-weight="600" text-anchor="end">5,744.84</text>
+<text x="1120" y="278" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· CPP</text>
+<text x="1400" y="278" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">1,250.37</text>
+<text x="1120" y="304" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· EI</text>
+<text x="1400" y="304" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">373.92</text>
+<text x="1120" y="330" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· Income tax</text>
+<text x="1400" y="330" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">4,120.55</text>
+<text x="1120" y="356" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Net pay (take-home)</text>
+<text x="1400" y="356" font-size="13" fill="#111111" font-weight="600" text-anchor="end">17,195.16</text>
+<text x="1120" y="382" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Employer cost</text>
+<text x="1400" y="382" font-size="13" fill="#111111" font-weight="600" text-anchor="end">1,910.12</text>
+<text x="1120" y="408" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· CPP + EI (1.4×) + EHT</text>
+<line x1="1120" y1="426" x2="1400" y2="426" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1120" y="450" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Cash needed</text>
+<text x="1400" y="450" font-size="14" fill="#111111" font-weight="700" text-anchor="end">24,850.12</text>
+<text x="1120" y="470" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Net pay 17,195.16 + remittance 7,518.70 + EHT 136.26</text>
+<text x="1120" y="494" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Approval amount (gross + employer cost)</text>
+<text x="1400" y="514" font-size="13" fill="#111111" font-weight="700" text-anchor="end">24,850.12</text>
+<text x="1120" y="544" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Tables: T4127 July 2026 (pay date Dec 11, 2026)</text>
+<line x1="24" y1="836" x2="1416" y2="836" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="848" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84.0" y="868.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">‹ Review</text>
+<text x="868" y="868" font-size="12" fill="#B42318" font-weight="500" text-anchor="end">Waiting for approval</text>
+<rect x="884" y="848" width="200" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="984.0" y="868.0" font-size="12" fill="#98A2B3" font-weight="700" text-anchor="middle">Post &amp; pay ›</text>
+</svg>
