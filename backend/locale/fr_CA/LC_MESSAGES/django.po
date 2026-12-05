@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:02-0500\n"
+"POT-Creation-Date: 2026-12-05 12:35-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16009,6 +16009,30 @@ msgstr "Table des matières"
 msgid "No activity in this period"
 msgstr ""
 
+#, python-format
+msgid "Only a validated edition can be activated (this one is %(status)s)."
+msgstr "Seule une édition validée peut être activée (celle-ci est à l’état : %(status)s)."
+
+#, python-format
+msgid "The effective date must be in the edition's tax year (%(year)s)."
+msgstr "La date d’entrée en vigueur doit être dans l’année d’imposition de l’édition (%(year)s)."
+
+msgid "The person who uploaded an edition can't activate it: another Platform Owner reviews the figures and activates it."
+msgstr "La personne qui a téléversé une édition ne peut pas l’activer : un autre propriétaire de la plateforme vérifie les données et l’active."
+
+#, python-format
+msgid "This file was already uploaded as %(edition)s (%(status)s)."
+msgstr "Ce fichier a déjà été téléversé comme %(edition)s (%(status)s)."
+
+msgid "Only a draft edition's figures can be written."
+msgstr "Seules les données d’une édition à l’état de brouillon peuvent être écrites."
+
+msgid "Only a draft edition is validated."
+msgstr "Seule une édition à l’état de brouillon est validée."
+
+msgid "Federal"
+msgstr "Fédéral"
+
 msgid "Validated"
 msgstr "Validée"
 
@@ -16060,16 +16084,15 @@ msgstr "édition des tables de paie"
 msgid "payroll editions"
 msgstr "éditions des tables de paie"
 
+msgid "Another payroll edition is already in force on some of these days."
+msgstr "Une autre édition des tables de paie est déjà en vigueur pendant certains de ces jours."
+
 msgid "A new edition starts as a draft."
 msgstr "Une nouvelle édition commence à l’état de brouillon."
 
 #, python-format
 msgid "An edition can't go from %(current)s to %(target)s."
 msgstr "Une édition ne peut pas passer de %(current)s à %(target)s."
-
-#, python-format
-msgid "The effective date must be in the edition's tax year (%(year)s)."
-msgstr "La date d’entrée en vigueur doit être dans l’année d’imposition de l’édition (%(year)s)."
 
 msgid "An edition can't end before it starts."
 msgstr "Une édition ne peut pas se terminer avant de commencer."
@@ -22407,26 +22430,3 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
-
-msgid "Federal"
-msgstr "Fédéral"
-
-#, python-format
-msgid "This file was already uploaded as %(edition)s (%(status)s)."
-msgstr "Ce fichier a déjà été téléversé comme %(edition)s (%(status)s)."
-
-msgid "Only a draft edition's figures can be written."
-msgstr "Seules les données d’une édition à l’état de brouillon peuvent être écrites."
-
-msgid "Only a draft edition is validated."
-msgstr "Seule une édition à l’état de brouillon est validée."
-
-#, python-format
-msgid "Only a validated edition can be activated (this one is %(status)s)."
-msgstr "Seule une édition validée peut être activée (celle-ci est à l’état : %(status)s)."
-
-msgid "The person who uploaded an edition can't activate it: another Platform Owner reviews the figures and activates it."
-msgstr "La personne qui a téléversé une édition ne peut pas l’activer : un autre propriétaire de la plateforme vérifie les données et l’active."
-
-msgid "Another payroll edition is already in force on some of these days."
-msgstr "Une autre édition des tables de paie est déjà en vigueur pendant certains de ces jours."

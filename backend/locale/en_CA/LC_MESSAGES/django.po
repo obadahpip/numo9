@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:02-0500\n"
+"POT-Creation-Date: 2026-12-05 12:35-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14970,6 +14970,30 @@ msgstr ""
 msgid "No activity in this period"
 msgstr ""
 
+#, python-format
+msgid "Only a validated edition can be activated (this one is %(status)s)."
+msgstr ""
+
+#, python-format
+msgid "The effective date must be in the edition's tax year (%(year)s)."
+msgstr ""
+
+msgid "The person who uploaded an edition can't activate it: another Platform Owner reviews the figures and activates it."
+msgstr ""
+
+#, python-format
+msgid "This file was already uploaded as %(edition)s (%(status)s)."
+msgstr ""
+
+msgid "Only a draft edition's figures can be written."
+msgstr ""
+
+msgid "Only a draft edition is validated."
+msgstr ""
+
+msgid "Federal"
+msgstr ""
+
 msgid "Validated"
 msgstr ""
 
@@ -15021,15 +15045,14 @@ msgstr ""
 msgid "payroll editions"
 msgstr ""
 
+msgid "Another payroll edition is already in force on some of these days."
+msgstr ""
+
 msgid "A new edition starts as a draft."
 msgstr ""
 
 #, python-format
 msgid "An edition can't go from %(current)s to %(target)s."
-msgstr ""
-
-#, python-format
-msgid "The effective date must be in the edition's tax year (%(year)s)."
 msgstr ""
 
 msgid "An edition can't end before it starts."
@@ -20505,27 +20528,4 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
-msgstr ""
-
-msgid "Federal"
-msgstr ""
-
-#, python-format
-msgid "This file was already uploaded as %(edition)s (%(status)s)."
-msgstr ""
-
-msgid "Only a draft edition's figures can be written."
-msgstr ""
-
-msgid "Only a draft edition is validated."
-msgstr ""
-
-#, python-format
-msgid "Only a validated edition can be activated (this one is %(status)s)."
-msgstr ""
-
-msgid "The person who uploaded an edition can't activate it: another Platform Owner reviews the figures and activates it."
-msgstr ""
-
-msgid "Another payroll edition is already in force on some of these days."
 msgstr ""
