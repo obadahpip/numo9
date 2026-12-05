@@ -19832,3 +19832,103 @@ msgstr ""
 
 msgid "statement of financial position"
 msgstr ""
+
+# K-10 proposed adjustments / adjusted trial balance
+#, python-format
+msgid "%(adjustment)s is %(status)s: it can't be changed."
+msgstr ""
+
+#, python-format
+msgid "%(adjustment)s is %(status)s: only draft adjustments can be posted."
+msgstr ""
+
+#, python-format
+msgid "%(adjustment)s is already waiting for approval."
+msgstr ""
+
+#, python-format
+msgid "%(adjustment)s is waiting for approval: it can be changed once the approver sends it back or it is withdrawn."
+msgstr ""
+
+msgid "AJE"
+msgstr ""
+
+msgid "Adjusted credit"
+msgstr ""
+
+msgid "Adjusted debit"
+msgstr ""
+
+msgid "Adjusted trial balance"
+msgstr ""
+
+msgid "Adjustments credit"
+msgstr ""
+
+msgid "Adjustments debit"
+msgstr ""
+
+#, python-format
+msgid "An adjustment has at most %(max)d lines."
+msgstr ""
+
+msgid "Discarded"
+msgstr ""
+
+msgid "One of the adjustments isn't in this organisation."
+msgstr ""
+
+msgid "Proposed adjustments"
+msgstr ""
+
+msgid "The trial balance with proposed adjustments (AJE-1, AJE-2 …) and the adjusted balances."
+msgstr ""
+
+msgid "There's no such adjustment."
+msgstr ""
+
+msgid "There's no such organisation."
+msgstr ""
+
+#, python-format
+msgid "There's no tax adjustment category %(key)s."
+msgstr ""
+
+msgid "Working paper templates aren't available yet: export the adjusted trial balance to Excel or PDF instead."
+msgstr ""
+
+msgid "adjusting entries"
+msgstr ""
+
+msgid "book must be accounting or tax."
+msgstr ""
+
+msgid "date_from and date_to are dates (YYYY-MM-DD)."
+msgstr ""
+
+msgid "date_from must be on or before date_to."
+msgstr ""
+
+msgid "discarded at"
+msgstr ""
+
+msgid "line note"
+msgstr ""
+
+msgid "proposed adjustment"
+msgstr ""
+
+msgid "proposed adjustment line"
+msgstr ""
+
+msgid "proposed adjustment lines"
+msgstr ""
+
+msgid "proposed adjustments"
+msgstr ""
+
+msgid "status: draft, posted or discarded."
+msgstr ""
+
+msgid "working trial balance"
+msgstr ""

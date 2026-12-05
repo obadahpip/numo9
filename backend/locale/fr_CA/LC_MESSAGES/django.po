@@ -21733,3 +21733,103 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+# K-10 proposed adjustments / adjusted trial balance
+#, python-format
+msgid "%(adjustment)s is %(status)s: it can't be changed."
+msgstr "%(adjustment)s est à l'état « %(status)s » : il ne peut pas être modifié."
+
+#, python-format
+msgid "%(adjustment)s is %(status)s: only draft adjustments can be posted."
+msgstr "%(adjustment)s est à l'état « %(status)s » : seuls les ajustements en brouillon peuvent être reportés."
+
+#, python-format
+msgid "%(adjustment)s is already waiting for approval."
+msgstr "%(adjustment)s est déjà en attente d'approbation."
+
+#, python-format
+msgid "%(adjustment)s is waiting for approval: it can be changed once the approver sends it back or it is withdrawn."
+msgstr "%(adjustment)s est en attente d'approbation : il pourra être modifié lorsque l'approbateur le renverra ou qu'il sera retiré."
+
+msgid "AJE"
+msgstr "AJE"
+
+msgid "Adjusted credit"
+msgstr "Crédit ajusté"
+
+msgid "Adjusted debit"
+msgstr "Débit ajusté"
+
+msgid "Adjusted trial balance"
+msgstr "Balance de vérification ajustée"
+
+msgid "Adjustments credit"
+msgstr "Crédit des ajustements"
+
+msgid "Adjustments debit"
+msgstr "Débit des ajustements"
+
+#, python-format
+msgid "An adjustment has at most %(max)d lines."
+msgstr "Un ajustement compte au plus %(max)d lignes."
+
+msgid "Discarded"
+msgstr "Abandonné"
+
+msgid "One of the adjustments isn't in this organisation."
+msgstr "L'un des ajustements n'appartient pas à cette organisation."
+
+msgid "Proposed adjustments"
+msgstr "Ajustements proposés"
+
+msgid "The trial balance with proposed adjustments (AJE-1, AJE-2 …) and the adjusted balances."
+msgstr "La balance de vérification avec les ajustements proposés (AJE-1, AJE-2 …) et les soldes ajustés."
+
+msgid "There's no such adjustment."
+msgstr "Cet ajustement n'existe pas."
+
+msgid "There's no such organisation."
+msgstr "Cette organisation n'existe pas."
+
+#, python-format
+msgid "There's no tax adjustment category %(key)s."
+msgstr "Il n'existe aucune catégorie d'ajustement fiscal %(key)s."
+
+msgid "Working paper templates aren't available yet: export the adjusted trial balance to Excel or PDF instead."
+msgstr "Les modèles de feuilles de travail ne sont pas encore offerts : exportez plutôt la balance de vérification ajustée en Excel ou en PDF."
+
+msgid "adjusting entries"
+msgstr "écritures d'ajustement"
+
+msgid "book must be accounting or tax."
+msgstr "book doit être accounting ou tax."
+
+msgid "date_from and date_to are dates (YYYY-MM-DD)."
+msgstr "date_from et date_to sont des dates (AAAA-MM-JJ)."
+
+msgid "date_from must be on or before date_to."
+msgstr "date_from doit être antérieure ou égale à date_to."
+
+msgid "discarded at"
+msgstr "abandonné le"
+
+msgid "line note"
+msgstr "note de ligne"
+
+msgid "proposed adjustment"
+msgstr "ajustement proposé"
+
+msgid "proposed adjustment line"
+msgstr "ligne d'ajustement proposé"
+
+msgid "proposed adjustment lines"
+msgstr "lignes d'ajustement proposé"
+
+msgid "proposed adjustments"
+msgstr "ajustements proposés"
+
+msgid "status: draft, posted or discarded."
+msgstr "status : draft, posted ou discarded."
+
+msgid "working trial balance"
+msgstr "balance de vérification de travail"

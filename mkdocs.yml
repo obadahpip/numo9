@@ -163,6 +163,7 @@ nav:
       - "Entering conversion balances": user-guide/conversion-balances.md
       - "Closing periods and the fiscal year": user-guide/period-close-and-year-end.md
       - "How the two books work": user-guide/how-the-two-books-work.md
+      - "The adjusted trial balance": user-guide/adjusted-trial-balance.md
       - "Finding and recoding transactions": user-guide/find-and-recode.md
       - "Bank accounts without feeds": user-guide/bank-accounts-without-feeds.md
       - "Reconciliation is optional": user-guide/reconciliation-is-optional.md

@@ -559,6 +559,36 @@ Unique (budget, account, project, period) with an empty project counting as one 
 (`budgets_line_unique_cell`, `NULLS NOT DISTINCT`); index `budgets_line_acct_idx` on
 `(organisation, account, period)`.
 
+## Proposed adjustments (`adjustments`) {#adjustments}
+
+User guide: [The adjusted trial balance](../user-guide/adjusted-trial-balance.md) (K-10). Both
+tables are organisation-owned with row-level security; adjustment changes are audited. Lines are
+replaced when a draft is saved.
+
+### `adjustments_proposedadjustment` — Proposed adjustment {#adjustments-proposedadjustment}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `number` | integer | no | AJE-n; unique per organisation (`adjustments_number_unique_per_org`), never reused |
+| `date` | date | no | The date of its journal |
+| `description` | varchar(500) | no | Its journal's narration ("AJE-n · description") |
+| `book` | varchar(16) | no | `both` (default), `accounting`, `tax` (`adjustments_book_valid`) |
+| `journal_type` | varchar(20) | no | `adjusting` (default), `reclass`, `tax_adjustment` (`adjustments_journal_type_valid`) |
+| `status` | varchar(10) | no | `draft`, `posted`, `discarded` (`adjustments_status_valid`) |
+| `journal_id` | bigint → `ledger_journalentry` | yes | The manual journal it became (sent for approval or posted); required when posted (`adjustments_posted_has_journal`) |
+| `posted_at`, `discarded_at` | timestamptz | yes | |
+
+### `adjustments_proposedadjustmentline` — Proposed adjustment line {#adjustments-proposedadjustmentline}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `adjustment_id` | bigint → `adjustments_proposedadjustment` | no | |
+| `line_no` | smallint | no | Unique per adjustment (`adjustments_line_no_unique`) |
+| `account_id` | bigint → `ledger_account` | no | |
+| `debit`, `credit` | numeric(18, 2) | no | ≥ 0 (`adjustments_line_amounts_not_negative`); balance is checked when posting, not when saving |
+| `description` | varchar(500) | no | Line note |
+| `tax_category_id` | bigint → `ledger_taxadjustmentcategory` | yes | Schedule 1 category of a tax adjustment's P&L line |
+
 ## Sheets — working papers (`sheets`) {#sheets}
 
 L-01 ([ADR-0013](../adr/0013-sheets-grid-and-formula-engine.md), [formula
