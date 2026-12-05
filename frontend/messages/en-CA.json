@@ -3948,7 +3948,7 @@
         "editButton": "Edit",
         "editTitle": "Edit payment term — {name}",
         "english": "English",
-        "failed": "The payment term couldn't be saved. Check the fields marked.",
+        "failed": "The payment term couldn't be saved. Review the fields marked.",
         "french": "Français",
         "grace": "Grace period (days after the due date)",
         "interestSection": "Late interest",

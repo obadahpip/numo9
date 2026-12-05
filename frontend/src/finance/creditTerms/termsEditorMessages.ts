@@ -252,7 +252,7 @@ export const tm = defineMessages({
   },
   failed: {
     id: "finance.creditTerms.editor.failed",
-    defaultMessage: "The payment term couldn't be saved. Check the fields marked.",
+    defaultMessage: "The payment term couldn't be saved. Review the fields marked.",
     description: "Alert when the server refuses the term",
   },
   unavailable: {

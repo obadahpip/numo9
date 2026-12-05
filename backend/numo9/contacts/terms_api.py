@@ -28,6 +28,7 @@ from typing import Any
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Max
+from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
@@ -148,7 +149,7 @@ class PaymentTermListView(APIView):
     def get(self, request: Request, org: Any) -> Response:
         wanted = request.query_params.get("status", "active")
         if wanted not in ("active", "archived", "all"):
-            raise ValidationError({"status": ["active, archived or all"]})
+            raise ValidationError({"status": [_("Use active, archived or all.")]})
         with org_context(current_org()):
             rows = PaymentTerm.objects.filter(deleted_at__isnull=True)
             if wanted != "all":

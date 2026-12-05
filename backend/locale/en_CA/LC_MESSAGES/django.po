@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:09-0500\n"
+"POT-Creation-Date: 2026-12-05 11:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19608,4 +19608,56 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
+msgstr ""
+
+msgid "The end date can't be before the start date."
+msgstr ""
+
+msgid "Use purchase or sales."
+msgstr ""
+
+msgid "Use contact or month."
+msgstr ""
+
+msgid "Use captured, missed, charged or received."
+msgstr ""
+
+msgid "There's no statement line with this id in this organisation."
+msgstr ""
+
+#, python-format
+msgid "The interest changed since the preview (%(expected)s, now %(total)s): preview the accrual again."
+msgstr ""
+
+msgid "Captured (count)"
+msgstr ""
+
+msgid "Captured"
+msgstr ""
+
+msgid "Missed (count)"
+msgstr ""
+
+msgid "Missed"
+msgstr ""
+
+msgid "Captured share (%)"
+msgstr ""
+
+msgid "Interest bills"
+msgstr ""
+
+msgid "Interest invoices"
+msgstr ""
+
+msgid "Records"
+msgstr ""
+
+msgid "Invoices charged"
+msgstr ""
+
+msgid "Not deductible"
+msgstr ""
+
+msgid "Credit terms"
 msgstr ""
