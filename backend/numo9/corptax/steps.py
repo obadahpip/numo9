@@ -8,6 +8,12 @@ so the steps are tested without a database and the same figures are stored in a 
     computation's own provision journals), the Schedule 1 additions and deductions by category
     (K-07-T12, plus a CCA claim not posted yet) and **net income for tax** = accounting NI +
     additions − deductions.
+4   ``loss_steps`` (G-08-T06) — non-capital losses carried forward (I-03-T15's table) applied
+    **oldest first**: never more than the losses available nor net income for tax (refused with
+    ``tax.corporate.loss_too_much`` naming the maximum); empty request = the maximum; losses older
+    than the carry-forward period (``rules()``: 20 years, data) are expired and not offered. A loss
+    year (net income for tax ≤ 0) applies nothing and creates a loss of −NI for tax.
+    **Taxable income** = NI for tax − loss applied (never below 0).
 """
 
 from __future__ import annotations
@@ -90,4 +96,130 @@ def income_steps(accounting_net_income: Decimal, adjustments: list[Adjustment]) 
     )
 
 
-__all__ = ["ZERO", "Adjustment", "IncomeSteps", "cents", "income_steps"]
+@dataclass(frozen=True)
+class AvailableLoss:
+    """A non-capital loss carried forward: its year, what is left and the last year it can be
+    applied."""
+
+    loss_year: int
+    remaining: Decimal
+    last_year: int
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "loss_year": self.loss_year,
+            "remaining": cents(self.remaining),
+            "last_year": self.last_year,
+        }
+
+
+def available_losses(
+    rows: list[tuple[int, Decimal]], tax_year: int, carry_forward_years: int
+) -> tuple[tuple[AvailableLoss, ...], tuple[AvailableLoss, ...]]:
+    """(available, expired) losses for ``tax_year`` from ``(loss year, remaining)`` rows: only
+    earlier years with something left; expired when ``tax_year`` is past ``loss year + period``."""
+    usable: list[AvailableLoss] = []
+    expired: list[AvailableLoss] = []
+    for loss_year, remaining in sorted(rows):
+        if loss_year >= tax_year or Decimal(remaining) <= ZERO:
+            continue
+        loss = AvailableLoss(loss_year, Decimal(remaining), loss_year + carry_forward_years)
+        (usable if tax_year <= loss.last_year else expired).append(loss)
+    return tuple(usable), tuple(expired)
+
+
+class LossTooMuch(Exception):
+    """The loss to apply is negative or more than can be applied."""
+
+    code = "tax.corporate.loss_too_much"
+
+    def __init__(self, maximum: Decimal) -> None:
+        from django.utils.translation import gettext as _
+
+        self.maximum = maximum
+        self.message = _(
+            "You can apply at most %(maximum)s (available losses and net income for tax)."
+        ) % {"maximum": cents(maximum)}
+        super().__init__(self.message)
+
+
+@dataclass(frozen=True)
+class LossSteps:
+    net_income_for_tax: Decimal
+    available: tuple[AvailableLoss, ...]
+    expired: tuple[AvailableLoss, ...]
+    requested: Decimal | None
+    maximum: Decimal
+    applied: Decimal
+    allocation: tuple[tuple[int, Decimal], ...]  # (loss year, amount), oldest first
+    loss_created: Decimal
+
+    @property
+    def taxable_income(self) -> Decimal:
+        return max(ZERO, self.net_income_for_tax - self.applied)
+
+    @property
+    def total_available(self) -> Decimal:
+        return sum((loss.remaining for loss in self.available), ZERO)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "available": [loss.as_dict() for loss in self.available],
+            "expired": [loss.as_dict() for loss in self.expired],
+            "total_available": cents(self.total_available),
+            "requested": None if self.requested is None else cents(self.requested),
+            "maximum": cents(self.maximum),
+            "applied": cents(self.applied),
+            "allocation": [
+                {"loss_year": year, "amount": cents(amount)} for year, amount in self.allocation
+            ],
+            "loss_created": cents(self.loss_created),
+            "taxable_income": cents(self.taxable_income),
+        }
+
+
+def loss_steps(
+    net_income_for_tax: Decimal,
+    available: tuple[AvailableLoss, ...],
+    requested: Decimal | None = None,
+    expired: tuple[AvailableLoss, ...] = (),
+) -> LossSteps:
+    """Step 4 (module docstring)."""
+    income = Decimal(net_income_for_tax)
+    total = sum((loss.remaining for loss in available), ZERO)
+    maximum = max(ZERO, min(total, income))
+    applied = maximum if requested is None else Decimal(requested)
+    if applied < ZERO or applied > maximum:
+        raise LossTooMuch(maximum)
+    allocation: list[tuple[int, Decimal]] = []
+    left = applied
+    for loss in sorted(available, key=lambda item: item.loss_year):
+        if left <= ZERO:
+            break
+        take = min(loss.remaining, left)
+        allocation.append((loss.loss_year, take))
+        left -= take
+    return LossSteps(
+        net_income_for_tax=income,
+        available=available,
+        expired=expired,
+        requested=None if requested is None else Decimal(requested),
+        maximum=maximum,
+        applied=applied,
+        allocation=tuple(allocation),
+        loss_created=max(ZERO, -income),
+    )
+
+
+__all__ = [
+    "ZERO",
+    "Adjustment",
+    "AvailableLoss",
+    "IncomeSteps",
+    "LossSteps",
+    "LossTooMuch",
+    "available_losses",
+    "cents",
+    "income_steps",
+    "loss_steps",
+]

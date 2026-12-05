@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1643   Remaining: 1144   Progress: 58.95%
+TOTAL ATOMIC TASKS: 2787   Completed: 1644   Remaining: 1143   Progress: 58.99%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1951,7 +1951,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ G-08-T03 — TaxProfile per org (CCPC flag, provinces of PE with allocation %, business-limit share, associated group note)
 ✅ G-08-T04 — TaxComputation + TaxComputationVersion (inputs snapshot, step results JSON, status Draft/Confirmed, ledger version)
 ✅ G-08-T05 — Step 1–3: accounting NI, Schedule 1 adjustments by category, NI for tax (from K-07)
-❌ G-08-T06 — Step 4: non-capital loss application (oldest first, cap at available and taxable income, expiry rule as data)
+✅ G-08-T06 — Step 4: non-capital loss application (oldest first, cap at available and taxable income, expiry rule as data)
 ❌ G-08-T07 — Step 5: federal tax with SBD up to business limit (short-year pro-ration) and general rate on remainder
 ❌ G-08-T08 — Step 6: provincial tax per allocation (small and general rates)
 ❌ G-08-T09 — Step 7: instalments/credits paid (manual entry now; G-09 feed in Phase 4) and balance owing/refund
