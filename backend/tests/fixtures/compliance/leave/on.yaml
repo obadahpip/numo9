@@ -1,0 +1,13 @@
+# Ontario — Employment Standards Act, 2000, ss. 33–35.2: 2 weeks / 4 % of wages under 5 years
+# of employment, 3 weeks / 6 % from 5 years.
+jurisdiction: 'ON'
+province: 'ON'
+hire_date: '2021-03-12'
+accruals:
+- {name: bi-weekly before the 5th anniversary, start: '2026-02-21', end: '2026-03-06', hours_worked: '75', earnings: '2400.00', rate: '4.00', hours: '3.00', amount: '96.00', years: 4}
+- {name: period containing the anniversary (12 Mar), start: '2026-03-07', end: '2026-03-20', hours_worked: '75', earnings: '2400.00', rate: '6.00', hours: '4.50', amount: '144.00', years: 5}
+- {name: part-time after the anniversary, start: '2026-03-21', end: '2026-04-03', hours_worked: '41.25', earnings: '1320.00', rate: '6.00', hours: '2.48', amount: '79.20', years: 5}
+grants:
+- {year: 2026, days: '10', years: 4}
+- {year: 2027, days: '15', years: 5}
+next_step: {seen_on: '2026-01-15', day: '2026-03-12', pct: '6.00', weeks: '3'}

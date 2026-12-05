@@ -1,0 +1,12 @@
+# Québec — Act respecting labour standards (CQLR c. N-1.1), ss. 66–74: 2 weeks / 4 % of gross
+# wages under 3 years of uninterrupted service, 3 weeks / 6 % from 3 years (2023 amendment).
+jurisdiction: 'QC'
+province: 'QC'
+hire_date: '2023-05-01'
+accruals:
+- {name: weekly before the 3rd anniversary, start: '2026-04-20', end: '2026-04-26', hours_worked: '40', earnings: '1000.00', rate: '4.00', hours: '1.60', amount: '40.00', years: 2}
+- {name: weekly after the anniversary (1 May), start: '2026-04-27', end: '2026-05-03', hours_worked: '40', earnings: '1000.00', rate: '6.00', hours: '2.40', amount: '60.00', years: 3}
+grants:
+- {year: 2026, days: '10', years: 2}
+- {year: 2027, days: '15', years: 3}
+next_step: {seen_on: '2026-01-05', day: '2026-05-01', pct: '6.00', weeks: '3'}
