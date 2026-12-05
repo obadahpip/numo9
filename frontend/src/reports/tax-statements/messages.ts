@@ -305,4 +305,9 @@ export const taxStatementMessages = defineMessages({
     defaultMessage: "Try again",
     description: "Retry button",
   },
+  export: {
+    id: "taxStatements.export",
+    defaultMessage: "Export {file}",
+    description: "Export link of the statement; file = PDF or XLSX",
+  },
 });

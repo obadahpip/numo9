@@ -150,5 +150,5 @@ def test_in_openapi_schema(ctx: dict[str, Any]) -> None:
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.corptax_sweep_urls")
     mine = [r for r in results if "tax-statements" in r.route]
-    assert len(mine) == 2
+    assert len(mine) == 4  # is, bs and their exports
     assert [r.problems for r in results if not r.ok] == []

@@ -10170,6 +10170,7 @@
     "confirmedBy": "Income tax confirmed by {name} on {date} (version {version}).",
     "disclaimer": "Numo9 provides software, not tax advice: the income tax comes from the corporate tax computation your accountant confirms.",
     "expand": "Why {line} differs",
+    "export": "Export {file}",
     "failed": "The statement couldn't be loaded.",
     "federalGeneral": "Federal — general {rate} %",
     "federalSmall": "Federal — small business {rate} %",

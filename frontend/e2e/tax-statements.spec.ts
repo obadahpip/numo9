@@ -39,6 +39,10 @@ test("tax view: income-tax line and its popover", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByTestId("row-net_income_for_tax")).toContainText("$178,500.00");
   await expect(page.getByTestId("row-income_tax")).toContainText("$19,883.01");
+  await expect(page.getByRole("link", { name: "Export PDF" })).toHaveAttribute(
+    "href",
+    `/api/v1/o/${ORG}/reports/tax-statements/is/export?tax_year=${YEAR}&view=tax&file=pdf`,
+  );
   await page.getByRole("button", { name: "How the income tax was computed" }).click();
   const popover = page.getByTestId("tax-popover");
   await expect(popover).toContainText("Confirmed · version 1");

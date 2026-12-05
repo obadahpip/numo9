@@ -385,6 +385,18 @@ class TaxBalanceSheetReport(_TaxStatement):
     keywords = (_lazy("tax balance sheet"), _lazy("UCC"), "bilan fiscal")
 
 
+def _print_on_the_statement_template() -> None:
+    """K-08-T13: the PDFs print on the core statements' template (K-02-T14) with their closing
+    rows double-ruled."""
+    from numo9.reports.exports import STATEMENT_TEMPLATES
+
+    STATEMENT_TEMPLATES[TAX_IS] = frozenset({"net_income_for_tax", "net_income_after_tax"})
+    STATEMENT_TEMPLATES[TAX_BS] = frozenset({"total:assets", "total:liabilities_and_equity"})
+
+
+_print_on_the_statement_template()
+
+
 def year_label(start: dt.date, end: dt.date) -> str:
     from numo9.documents.formatting import format_date
 

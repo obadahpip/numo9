@@ -1,0 +1,45 @@
+NUMO9
+Numbers build a brighter tomorrow
+Maple & Pine Supply Co. Ltd.
+MAPLE & PINE
+Maple & Pine Supply Co. Ltd.
+Balance sheet for tax purposes
+As at 31 Dec 2026
+Basis: Accrual (organisation default) · Tax book
+TAX
+Assets
+Current assets
+1010 · Chequing account $192,000.00
+Total current assets $192,000.00
+Capital assets at UCC
+Carrying amount not in a CCA pool -$15,000.00
+Total capital assets -$15,000.00
+Total assets $177,000.00
+Liabilities
+Current liabilities
+Current income tax payable $19,883.01
+Total current liabilities $19,883.01
+Total liabilities $19,883.01
+Equity
+Retained earnings -$1,500.00
+Current year earnings after tax $158,616.99
+Total equity $157,116.99
+Total liabilities and equity $177,000.00
+Capital assets — book value to UCC
+Accounting net book value -$12,000.00
++ Book amortization removed $12,000.00
+Prepared with Numo9 Page 1 of 2
+TAX
++ Capital cost allowance claimed -$15,000.00
+= Tax-book carrying amount -$15,000.00
+UCC at year end (Schedule 8) $0.00
+Difference (not in a CCA pool) -$15,000.00
+Non-capital losses carried forward
+2024: created $8,500.00, applied $8,500.00, expires 2044 $0.00
+Available at the year end $0.00
+The tax book carries -15000.00 on capital asset accounts but the CCA pools hold 0.00: -15000.00 isn't in a
+CCA pool (land, goodwill, an opening UCC without its ledger or a claim not posted yet). Review the CCA
+schedule.
+Numo9 provides software, not tax advice: the income tax comes from the corporate tax computation your
+accountant confirms.
+Prepared with Numo9 Page 2 of 2

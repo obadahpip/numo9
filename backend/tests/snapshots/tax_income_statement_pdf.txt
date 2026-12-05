@@ -1,0 +1,24 @@
+NUMO9
+Numbers build a brighter tomorrow
+Maple & Pine Supply Co. Ltd.
+MAPLE & PINE
+Maple & Pine Supply Co. Ltd.
+Income statement for tax purposes
+1 Jan 2026 to 31 Dec 2026
+Basis: Accrual (organisation default) · Tax book
+TAX
+Revenue
+4000 · Sales $200,000.00
+Total revenue $200,000.00
+Gross profit $200,000.00
+Operating expenses
+6010 · Meals and entertainment $1,500.00
+6080 · Office supplies $5,000.00
+6520 · Capital cost allowance (tax book) $15,000.00
+Total operating expenses $21,500.00
+Net income for tax $178,500.00
+Income tax (computed) $19,883.01
+Net income after tax $158,616.99
+Numo9 provides software, not tax advice: the income tax comes from the corporate tax computation your
+accountant confirms.
+Prepared with Numo9 Page 1 of 1

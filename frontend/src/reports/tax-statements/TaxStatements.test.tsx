@@ -59,6 +59,14 @@ it("shows the tax income statement with the income-tax line and its popover", as
   expect(screen.getByTestId("row-income_tax")).toHaveTextContent("$19,883.01");
   expect(screen.getByTestId("row-net_income_after_tax")).toHaveTextContent("$158,616.99");
   expect(screen.getByText(/Income tax confirmed by A. Nguyen/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Export PDF" })).toHaveAttribute(
+    "href",
+    `/api/v1/o/${ORG}/reports/tax-statements/is/export?tax_year=2026&view=tax&file=pdf`,
+  );
+  expect(screen.getByRole("link", { name: "Export XLSX" })).toHaveAttribute(
+    "href",
+    `/api/v1/o/${ORG}/reports/tax-statements/is/export?tax_year=2026&view=tax&file=xlsx`,
+  );
   await userEvent.click(screen.getByRole("button", { name: "How the income tax was computed" }));
   const popover = screen.getByTestId("tax-popover");
   expect(within(popover).getByText("Confirmed · version 1")).toBeInTheDocument();

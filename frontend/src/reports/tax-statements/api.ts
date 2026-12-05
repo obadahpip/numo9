@@ -171,6 +171,15 @@ export const taxStatementsApi = {
     apiRequest(`${base(org)}/${KIND_PATH[kind]}?${query(year, view)}`),
 };
 
+/** The statement as a file (K-08-T13): the same figures as the screen. */
+export const statementExportUrl = (
+  org: string,
+  kind: StatementKind,
+  year: number,
+  view: StatementView,
+  file: "pdf" | "xlsx",
+) => `${base(org)}/${KIND_PATH[kind]}/export?${query(year, view, { file })}`;
+
 export const statementUrl = (
   org: string,
   kind: StatementKind,

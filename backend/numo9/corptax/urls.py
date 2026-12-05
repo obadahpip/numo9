@@ -19,6 +19,18 @@ urlpatterns = [
         name="report-tax-income-statement",
     ),
     path(
+        "o/<uuid:org>/reports/tax-statements/is/export",
+        statements_api.TaxStatementExportView.as_view(),
+        {"kind": "is"},
+        name="report-tax-income-statement-export",
+    ),
+    path(
+        "o/<uuid:org>/reports/tax-statements/bs/export",
+        statements_api.TaxStatementExportView.as_view(),
+        {"kind": "bs"},
+        name="report-tax-balance-sheet-export",
+    ),
+    path(
         "o/<uuid:org>/reports/tax-statements/bs",
         statements_api.TaxStatementView.as_view(),
         {"kind": "bs"},

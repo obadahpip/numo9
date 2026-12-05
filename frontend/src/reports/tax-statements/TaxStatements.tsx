@@ -13,6 +13,7 @@
  * plain-language sentence, the amount and the journals behind it — and the **income-tax line**
  * with its info popover (the computation summary and a link to the G-08 computation). The
  * balance sheet adds the book value → UCC reconciliation and the loss carry-forward disclosure.
+ * Export PDF / XLSX (K-08-T13) download exactly what the view shows.
  * Nothing is computed here: the screen shows what the server returned. A 402 shows the gated
  * panel (Tax).
  */
@@ -34,6 +35,7 @@ import { journalUrl } from "@/tax/corporate/api";
 import { useDay, useMoney } from "@/tax/corporate/Waterfall";
 
 import {
+  statementExportUrl,
   statementUrl,
   taxStatementsApi,
   type Explanation,
@@ -561,6 +563,16 @@ export function TaxStatements({
             <Link className="underline" href={statementUrl(org, other, year, view)}>
               {fm(kind === "income-statement" ? m.otherBalance : m.otherIncome)}
             </Link>
+            {(["pdf", "xlsx"] as const).map((file) => (
+              <a
+                key={file}
+                className="rounded-md border border-border px-3 py-1 text-sm font-semibold hover:bg-surface-muted"
+                href={statementExportUrl(org, kind, year, view, file)}
+                download
+              >
+                {fm(m.export, { file: file.toUpperCase() })}
+              </a>
+            ))}
           </div>
         </div>
         {!data ? (
