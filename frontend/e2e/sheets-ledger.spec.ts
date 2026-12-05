@@ -77,3 +77,28 @@ test("a GL cell drills to the filtered Account transactions report", async ({ pa
     ),
   );
 });
+
+/**
+ * L-02-T09 acceptance: posting a journal marks the ledger cells stale (the sheet asks
+ * ledger-status every 30 s and when the window gets focus); Refresh all brings the new values.
+ */
+test("posting a journal marks ledger cells stale until Refresh all", async ({ page }) => {
+  const server = new FakeSheetsServer();
+  const formula = '=GL("5000","2026-01-01","2026-12-31")';
+  server.tabs.get(LEAD_TAB)!.cells.F2 = { f: formula, v: 2400, z: "currency" };
+  await mockSheets(page, server);
+  await page.goto(`/o/${ORG}/accounting/sheets/${WORKBOOK_ID}`);
+  const cell = page.getByRole("grid", { name: "Lead schedule" }).locator('[data-cell="1:5"]');
+  await expect(cell).toHaveText("$2,400.00");
+
+  server.post({ [formula]: 2410 }); // a journal is posted to account 5000
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  const banner = page.locator("[data-ledger-stale]");
+  await expect(banner).toHaveText(/1 ledger cell is out of date/);
+  await expect(cell).toHaveAccessibleDescription(/Out of date — Refresh all/);
+  await expectAccessible(page);
+
+  await banner.getByRole("button", { name: "Refresh all" }).click();
+  await expect(cell).toHaveText("$2,410.00");
+  await expect(banner).toHaveCount(0);
+});

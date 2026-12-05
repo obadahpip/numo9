@@ -124,6 +124,13 @@ export class FakeSheetsServer {
     '=GLBAL("1000","2026-12-31")': 2584.6,
   };
   ledgerVersion = "12.0.445.v1";
+  refreshes = 0;
+
+  /** A journal is posted: new ledger version and new server values (L-02-T09 tests). */
+  post(values: Record<string, JsonValue>): void {
+    this.ledgerVersion = `${this.ledgerVersion}+`;
+    Object.assign(this.ledger, values);
+  }
 
   constructor(lead: Cells = LEAD_CELLS) {
     this.tabs.set(LEAD_TAB, {
@@ -203,6 +210,35 @@ export class FakeSheetsServer {
       }
       return { status: 200, body: this.data(fake) };
     }
+    if (/\/refresh$/.test(path) && method === "POST") {
+      this.refreshes += 1;
+      const tabs = [...this.tabs.values()].map((fake) => {
+        const values: Record<string, JsonValue> = {};
+        for (const [where, cell] of Object.entries(fake.cells)) {
+          if (typeof cell === "object" && cell.f && cell.f in this.ledger) {
+            values[where] = this.ledger[cell.f]!;
+            fake.cells[where] = { ...cell, v: values[where] };
+          }
+        }
+        return { id: fake.id, values };
+      });
+      return {
+        status: 200,
+        body: {
+          ledger_version: this.ledgerVersion,
+          refreshed_at: "2026-12-05T10:00:00Z",
+          ledger_cells: tabs.reduce((n, t) => n + Object.keys(t.values).length, 0),
+          tabs,
+        },
+      };
+    }
+    if (/\/ledger-status$/.test(path)) {
+      const seen = new URL(url, "http://x").searchParams.get("version") ?? "";
+      return {
+        status: 200,
+        body: { ledger_version: this.ledgerVersion, stale: !!seen && seen !== this.ledgerVersion },
+      };
+    }
     if (/\/sheets\/[^/]+$/.test(path)) {
       this.syncTabs();
       return { status: 200, body: this.workbook };
@@ -216,7 +252,13 @@ export class FakeSheetsServer {
   }
 
   private data(fake: FakeTab): TabData {
-    return { ...this.summary(fake), version: fake.version, cells: { ...fake.cells }, values: {} };
+    return {
+      ...this.summary(fake),
+      version: fake.version,
+      cells: { ...fake.cells },
+      values: {},
+      ledger_version: this.ledgerVersion,
+    };
   }
 
   private syncTabs(): void {

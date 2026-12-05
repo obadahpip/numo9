@@ -16,7 +16,9 @@
   ``sheets.patch.version`` / ``sheets.workbook.read_only``;
 - ``sheets/<id>/tabs/<tab>/changes`` — ``GET`` ``since``: the cells changed after that version;
 - ``sheets/<id>/refresh`` — ``POST``: Refresh all — every tab recalculated with live ledger
-  values in one request (L-02-T05).
+  values in one request (L-02-T05);
+- ``sheets/<id>/ledger-status`` — ``GET`` ``version``: the ledger version now and ``stale``
+  (L-02-T09).
 
 Ledger functions (L-02) are evaluated for the person making the request (``LedgerScoped``): the
 cells' ``v`` in a tab read are the reader's values, with the ledger version they were computed at.
@@ -496,6 +498,26 @@ class TabChangesView(LedgerScoped):
                 "values": values,
             }
         )
+
+
+class LedgerStatusView(LedgerScoped):
+    """``GET sheets/<id>/ledger-status?version=…`` — the stale indicator (L-02-T09): the ledger
+    version now and whether it differs from the one the browser's values were computed at."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="sheets_ledger_status",
+        parameters=[OpenApiParameter("version", OpenApiTypes.STR)],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        _workbook(public_id)
+        current = _ledger_version()
+        seen = request.query_params.get("version") or ""
+        return Response({"ledger_version": current, "stale": bool(seen) and seen != current})
 
 
 class WorkbookRefreshView(LedgerScoped):

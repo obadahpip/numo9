@@ -265,4 +265,31 @@ describe("SheetWorkspace — keyboard shortcuts (L-01-T16)", () => {
     fireEvent.mouseDown(cellOf(grid, "F3"), { button: 0 });
     expect(screen.queryByRole("link", { name: /Open the transactions/ })).toBeNull();
   });
+  it("posting a journal marks ledger cells stale; Refresh all brings the new values (L-02-T09)", async () => {
+    const server = new FakeSheetsServer();
+    const formula = '=GL("5000","2026-01-01","2026-12-31")';
+    server.tabs.get(LEAD_TAB)!.cells.F2 = { f: formula, v: 2400, z: "currency" };
+    const { grid, user } = await open(server);
+    expect(cellOf(grid, "F2")).toHaveTextContent("$2,400.00");
+    window.dispatchEvent(new Event("focus"));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByText(/The ledger changed/)).toBeNull();
+
+    server.post({ [formula]: 2410 });
+    window.dispatchEvent(new Event("focus"));
+    expect(
+      await screen.findByText(
+        "The ledger changed since these values were computed: 1 ledger cell is out of date.",
+      ),
+    ).toBeInTheDocument();
+    expect(cellOf(grid, "F2")).toHaveClass("italic");
+    expect(cellOf(grid, "F2")).toHaveAccessibleDescription(/Out of date — Refresh all/);
+
+    const banner = document.querySelector<HTMLElement>("[data-ledger-stale]")!;
+    await user.click(within(banner).getByRole("button", { name: "Refresh all" }));
+    await waitFor(() => expect(cellOf(grid, "F2")).toHaveTextContent("$2,410.00"));
+    expect(server.refreshes).toBe(1);
+    expect(screen.queryByText(/The ledger changed/)).toBeNull();
+    expect(cellOf(grid, "F2")).not.toHaveClass("italic");
+  });
 });

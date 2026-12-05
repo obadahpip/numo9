@@ -75,6 +75,9 @@ import { displayValue, editText, formatNumberAs, parseInput } from "./format";
 import { sm } from "./messages";
 import { KEYS_MESSAGES, SHORTCUTS } from "./shortcuts";
 
+/** How often an open sheet with ledger values asks whether the ledger changed (and on focus). */
+export const LEDGER_POLL_MS = 30_000;
+
 /** Rows and columns a sheet shows: its data plus room to grow, within the limits. */
 const MIN_ROWS = 200;
 const MIN_COLS = 50;
@@ -222,6 +225,9 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
   const [tabError, setTabError] = useState("");
   const [showKeys, setShowKeys] = useState(false);
   const [inserting, setInserting] = useState(false);
+  const [ledgerVersion, setLedgerVersion] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const savers = useRef(new Map<string, Autosave>());
   const readOnly = Boolean(workbook?.read_only);
 
@@ -282,6 +288,8 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       track(data);
     }
     doc.setOrder(book.body.tabs.map((t) => t.id));
+    setLedgerVersion(loaded.find((r) => r.body.ledger_version)?.body.ledger_version ?? null);
+    setStale(false);
     setWorkbook(book.body);
     setTabs(book.body.tabs);
     setActive((current) =>
@@ -328,6 +336,56 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       flush();
     };
   }, []);
+
+  // ---- ledger values: stale indicator and Refresh all (L-02-T09) ---------------------------------
+  const ledgerCells = useMemo(() => {
+    let count = 0;
+    for (const sheet of doc.tabList()) {
+      for (const cell of Object.values(sheet.cells)) if (isLedgerCell(cell)) count += 1;
+    }
+    return count;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [doc, revision]);
+  useEffect(() => {
+    if (!ledgerCells || !ledgerVersion || stale) return;
+    let cancelled = false;
+    const check = () =>
+      void sheetsApi.ledgerStatus(org, id, ledgerVersion).then((result) => {
+        if (!cancelled && result.status === 200 && result.body.stale) setStale(true);
+      });
+    const timer = setInterval(check, LEDGER_POLL_MS);
+    window.addEventListener("focus", check);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      window.removeEventListener("focus", check);
+    };
+  }, [org, id, ledgerCells, ledgerVersion, stale]);
+
+  const refreshAll = async () => {
+    setRefreshing(true);
+    for (const saver of savers.current.values()) await saver.flush();
+    const result = await sheetsApi.refresh(org, id);
+    setRefreshing(false);
+    if (result.status !== 200) {
+      setTabError(fm(lm.refreshFailed));
+      return;
+    }
+    for (const fresh of result.body.tabs) {
+      const changed: Record<string, StoredCell> = {};
+      for (const [where, value] of Object.entries(fresh.values)) {
+        const cell = doc.cell(fresh.id, where);
+        if (isFormulaCell(cell) && JSON.stringify(cell.v) !== JSON.stringify(value)) {
+          changed[where] = { ...cell, v: value };
+        }
+      }
+      if (Object.keys(changed).length) doc.merge(fresh.id, changed);
+    }
+    setLedgerVersion(result.body.ledger_version);
+    setStale(false);
+    setTabError("");
+    setAnnouncement(fm(lm.refreshed));
+  };
 
   // ---- the active tab ---------------------------------------------------------------------------
   const tab = tabs.find((t) => t.id === active);
@@ -383,7 +441,12 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       const value = valueOf(where);
       const shown = displayValue(value, object?.z, locale);
       const linked = isLedgerCell(cell);
-      const notes = [linked ? fm(lm.linked) : "", errorReason(fm, value), object?.c?.text ?? ""];
+      const notes = [
+        linked ? fm(lm.linked) : "",
+        linked && stale ? fm(lm.staleCell) : "",
+        errorReason(fm, value),
+        object?.c?.text ?? "",
+      ];
       if (conflict) {
         notes.push(fm(sm.conflictCell, { name: conflict.by || fm(sm.conflictSomeone) }));
       }
@@ -394,11 +457,12 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         commented: Boolean(object?.c),
         conflict: Boolean(conflict),
         linked,
+        stale: linked && stale,
         description: notes.filter(Boolean).join(". ") || undefined,
       };
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [doc, active, revision, tabConflicts, locale, fm, valueOf],
+    [doc, active, revision, tabConflicts, locale, fm, valueOf, stale],
   );
 
   const getEditText = useCallback(
@@ -822,6 +886,16 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         >
           {fm(lm.insert)}
         </Button>
+        {ledgerCells ? (
+          <Button
+            variant="secondary"
+            onClick={() => void refreshAll()}
+            disabled={refreshing}
+            data-refresh-ledger=""
+          >
+            {fm(refreshing ? lm.refreshing : lm.refresh)}
+          </Button>
+        ) : null}
         {drill ? (
           <Link
             className="text-sm font-semibold text-fg-link underline"
@@ -836,6 +910,18 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
           {fm(KEYS_MESSAGES.title)}
         </Button>
       </div>
+      {stale ? (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-3 rounded-sm border border-border bg-surface-warning-subtle p-2 text-sm"
+          data-ledger-stale=""
+        >
+          <span>{fm(lm.stale, { count: ledgerCells })}</span>
+          <Button onClick={() => void refreshAll()} disabled={refreshing}>
+            {fm(refreshing ? lm.refreshing : lm.refresh)}
+          </Button>
+        </div>
+      ) : null}
       {tabError ? (
         <p role="alert" className="text-sm text-fg-danger">
           {tabError}
