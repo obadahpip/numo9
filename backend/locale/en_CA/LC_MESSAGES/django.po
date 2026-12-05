@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:11-0500\n"
+"POT-Creation-Date: 2026-12-05 12:09-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4941,6 +4941,12 @@ msgstr ""
 msgid "Change the inventory analytics settings (ABC class thresholds)"
 msgstr ""
 
+msgid "See EOQ parameters, the economic order quantity, safety stock and reorder point with their explanation"
+msgstr ""
+
+msgid "Edit EOQ parameters, derive them from sales history and change the EOQ settings"
+msgstr ""
+
 msgid "Open working papers (sheets): the list, tabs, cells and formula values"
 msgstr ""
 
@@ -8551,6 +8557,205 @@ msgstr ""
 msgid "Loan payments due this week and overdue."
 msgstr ""
 
+#, python-format
+msgid "This version belongs to %(owner)s: create a new version for this organisation instead."
+msgstr ""
+
+msgid "Formula Registry"
+msgstr ""
+
+#, python-format
+msgid "An exponent can be at most %(max)s in absolute value."
+msgstr ""
+
+#, python-format
+msgid "round() takes a whole number of places between -%(max)s and %(max)s."
+msgstr ""
+
+msgid "norm_ppf(p) needs 0 < p < 1 (a service level of 95 percent is 0.95)."
+msgstr ""
+
+msgid "Enter a formula, e.g. sqrt(2*D*S/H)."
+msgstr ""
+
+#, python-format
+msgid "A formula can be at most %(max)s characters."
+msgstr ""
+
+#, python-format
+msgid "The formula isn't valid: %(detail)s."
+msgstr ""
+
+#, python-format
+msgid "The formula is too complex (at most %(nodes)s parts nested %(depth)s deep)."
+msgstr ""
+
+#, python-format
+msgid "%(construct)s isn't allowed in a formula: use numbers, inputs, + - * / ** and the listed functions."
+msgstr ""
+
+#, python-format
+msgid "Only numbers can be written in a formula, not %(value)r."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a formula function: use %(allowed)s."
+msgstr ""
+
+#, python-format
+msgid "%(name)s() takes plain arguments only."
+msgstr ""
+
+#, python-format
+msgid "%(name)s() takes %(min)s to %(max)s arguments."
+msgstr ""
+
+#, python-format
+msgid "%(name)s can't be used as an input name."
+msgstr ""
+
+#, python-format
+msgid "%(name)s must be a number (got %(value)r)."
+msgstr ""
+
+msgid "The formula took too long to calculate."
+msgstr ""
+
+msgid "The formula gives no number for these inputs (not finite)."
+msgstr ""
+
+#, python-format
+msgid "Enter a value for %(name)s."
+msgstr ""
+
+#, python-format
+msgid "%(construct)s isn't allowed."
+msgstr ""
+
+msgid "The formula divides by zero."
+msgstr ""
+
+msgid "The result is too large."
+msgstr ""
+
+msgid "The formula gives no number for these inputs (e.g. the square root of a negative number)."
+msgstr ""
+
+msgid "An approved formula can't be changed: create a new version instead."
+msgstr ""
+
+msgid "Numo9 (all organisations)"
+msgstr ""
+
+msgid "Use dotted lower-case words, e.g. inventory.eoq."
+msgstr ""
+
+msgid "expression"
+msgstr ""
+
+msgid "inputs"
+msgstr ""
+
+msgid "output unit"
+msgstr ""
+
+msgid "Numo9 default"
+msgstr ""
+
+msgid "author"
+msgstr ""
+
+msgid "approved by"
+msgstr ""
+
+msgid "approved at"
+msgstr ""
+
+msgid "formula"
+msgstr ""
+
+msgid "formulas"
+msgstr ""
+
+msgid "See the formulas Numo9 calculates with (EOQ, safety stock…) and try them"
+msgstr ""
+
+msgid "Write draft formulas and new versions, and retire the organisation's formulas"
+msgstr ""
+
+msgid "Approve a formula version someone else wrote (it then changes calculated figures)"
+msgstr ""
+
+msgid "Only a draft can be edited: create a new version instead."
+msgstr ""
+
+msgid "Only a draft can be approved."
+msgstr ""
+
+msgid "Sign in to approve a formula."
+msgstr ""
+
+msgid "You wrote this version: another person must approve it."
+msgstr ""
+
+msgid "Only an approved version can be retired."
+msgstr ""
+
+msgid "Inputs must be a list of named inputs."
+msgstr ""
+
+#, python-format
+msgid "A formula can have at most %(max)s inputs."
+msgstr ""
+
+#, python-format
+msgid "Input %(n)s must be an object with name, label, unit, min, max and sample."
+msgstr ""
+
+#, python-format
+msgid "Input %(n)s: “%(name)s” isn't a valid name — use letters, digits and _ (starting with a letter), not a function name."
+msgstr ""
+
+#, python-format
+msgid "The input name %(name)s is used twice."
+msgstr ""
+
+#, python-format
+msgid "Input %(name)s: min, max and sample must be numbers."
+msgstr ""
+
+#, python-format
+msgid "Input %(name)s: the minimum is above the maximum."
+msgstr ""
+
+#, python-format
+msgid "Input %(name)s needs a sample value for the test run."
+msgstr ""
+
+#, python-format
+msgid "Input %(name)s: the sample %(problem)s."
+msgstr ""
+
+#, python-format
+msgid "must be above %(min)s"
+msgstr ""
+
+#, python-format
+msgid "must be at least %(min)s"
+msgstr ""
+
+#, python-format
+msgid "must be at most %(max)s"
+msgstr ""
+
+#, python-format
+msgid "Unknown variable(s) %(names)s: declare them as inputs or fix the formula."
+msgstr ""
+
+#, python-format
+msgid "The test run on the sample inputs failed: %(reason)s"
+msgstr ""
+
 msgid "No founding slot with this number."
 msgstr ""
 
@@ -9950,6 +10155,190 @@ msgid "Not a valid id."
 msgstr ""
 
 #, python-format
+msgid "The formula gave a negative result (%(value)s)."
+msgstr ""
+
+#, python-format
+msgid "No approved %(key)s formula applies on %(date)s: approve one in the Formula Registry."
+msgstr ""
+
+#, python-format
+msgid "The suggestion is withheld: the formula gave no usable result for %(item)s (%(reason)s). Review its parameters or the formula."
+msgstr ""
+
+#, python-format
+msgid "Annual demand from the last %(days)s days of sales × 365."
+msgstr ""
+
+msgid "Less sales history than the window: demand may be off."
+msgstr ""
+
+msgid "Annual demand derived from history."
+msgstr ""
+
+#, python-format
+msgid "No supplier lead time: the organisation default of %(days)s days is used."
+msgstr ""
+
+#, python-format
+msgid "Holding cost = %(pct)s %% of the unit cost %(cost)s a year."
+msgstr ""
+
+msgid "Safety stock typed by hand."
+msgstr ""
+
+#, python-format
+msgid "No demand for %(item)s (D = 0): there is no order quantity to suggest. Enter an annual demand or wait for sales history."
+msgstr ""
+
+#, python-format
+msgid "The holding cost of %(item)s is unknown: enter it, or a unit cost so a %% of it can be used."
+msgstr ""
+
+#, python-format
+msgid "The holding cost of %(item)s is 0: the EOQ divides by it. Enter a holding cost above 0."
+msgstr ""
+
+#, python-format
+msgid "Enter an ordering cost (S) for %(item)s, or a default in the EOQ settings."
+msgstr ""
+
+#, python-format
+msgid "The EOQ formula gave %(value)s."
+msgstr ""
+
+msgid "Enter whole numbers for limit and offset."
+msgstr ""
+
+msgid "That item doesn't exist."
+msgstr ""
+
+msgid "Each item and location can appear once."
+msgstr ""
+
+msgid "Choose tracked items to derive."
+msgstr ""
+
+#, python-format
+msgid "Reorder digest: %(count)s items to order"
+msgstr ""
+
+#, python-format
+msgid "%(count)s items are below their reorder point and still need ordering (%(items)s); %(eoq)s use the economic order quantity. Open the reorder suggestions to create the purchase orders."
+msgstr ""
+
+msgid "Typed"
+msgstr ""
+
+msgid "Derived from sales history"
+msgstr ""
+
+msgid "Amount per unit per year"
+msgstr ""
+
+msgid "Percent of unit cost per year"
+msgstr ""
+
+msgid "annual demand (D)"
+msgstr ""
+
+msgid "demand source"
+msgstr ""
+
+msgid "σ of daily demand"
+msgstr ""
+
+msgid "ordering cost (S)"
+msgstr ""
+
+msgid "holding cost as"
+msgstr ""
+
+msgid "holding cost (H)"
+msgstr ""
+
+msgid "service level (%)"
+msgstr ""
+
+msgid "safety stock (typed)"
+msgstr ""
+
+msgid "lead time (days)"
+msgstr ""
+
+msgid "derived at"
+msgstr ""
+
+msgid "derivation"
+msgstr ""
+
+msgid "EOQ parameters"
+msgstr ""
+
+msgid "Choose an item of this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(item)s isn't tracked stock: only tracked items have EOQ parameters."
+msgstr ""
+
+msgid "Choose a location of this organisation."
+msgstr ""
+
+msgid "Annual demand"
+msgstr ""
+
+msgid "The σ of daily demand"
+msgstr ""
+
+msgid "The ordering cost"
+msgstr ""
+
+msgid "The safety stock"
+msgstr ""
+
+#, python-format
+msgid "%(field)s can't be negative."
+msgstr ""
+
+msgid "The holding cost must be above 0: the EOQ divides by it. Enter the yearly cost of keeping one unit, or a percentage of its cost."
+msgstr ""
+
+msgid "Enter a service level between 50 and 99.99 %."
+msgstr ""
+
+#, python-format
+msgid "Enter a lead time of at most %(max)s days."
+msgstr ""
+
+msgid "default lead time (days)"
+msgstr ""
+
+msgid "default service level (%)"
+msgstr ""
+
+msgid "default ordering cost"
+msgstr ""
+
+msgid "default holding cost (percent of unit cost a year)"
+msgstr ""
+
+msgid "history window for derived demand (days)"
+msgstr ""
+
+msgid "auto-draft purchase orders"
+msgstr ""
+
+msgid "weekly reorder digest"
+msgstr ""
+
+msgid "reorder digest last sent"
+msgstr ""
+
+msgid "EOQ settings"
+msgstr ""
+
+#, python-format
 msgid "Batch %(batch)s of %(item)s expires %(date)s"
 msgstr ""
 
@@ -10127,9 +10516,6 @@ msgstr ""
 msgid "%(inside)s is inside %(name)s and still active: archive the locations inside it first, or archive %(name)s with everything inside it."
 msgstr ""
 
-msgid "Choose a location of this organisation."
-msgstr ""
-
 #, python-format
 msgid "%(name)s can't be inside itself or inside a location within it."
 msgstr ""
@@ -10155,9 +10541,6 @@ msgid "stock level"
 msgstr ""
 
 msgid "stock levels"
-msgstr ""
-
-msgid "Choose an item of this organisation."
 msgstr ""
 
 msgid "Issue"
@@ -10557,6 +10940,9 @@ msgstr ""
 msgid "Choose at least one suggestion to order."
 msgstr ""
 
+msgid "Reorder suggestions"
+msgstr ""
+
 msgid "That reorder rule no longer exists: refresh the suggestions."
 msgstr ""
 
@@ -10566,9 +10952,6 @@ msgstr ""
 
 #, python-format
 msgid "Enter a quantity above zero to order %(item)s."
-msgstr ""
-
-msgid "Reorder suggestions"
 msgstr ""
 
 #, python-format
@@ -10932,9 +11315,6 @@ msgstr ""
 msgid "Blind count is chosen before the count starts."
 msgstr ""
 
-msgid "That item doesn't exist."
-msgstr ""
-
 msgid "Counting"
 msgstr ""
 
@@ -10954,9 +11334,6 @@ msgid "submitted by"
 msgstr ""
 
 msgid "approved"
-msgstr ""
-
-msgid "approved by"
 msgstr ""
 
 msgid "cancelled"
@@ -11500,9 +11877,6 @@ msgid "supplier SKU"
 msgstr ""
 
 msgid "last cost"
-msgstr ""
-
-msgid "lead time (days)"
 msgstr ""
 
 msgid "minimum order quantity"
@@ -14847,9 +15221,6 @@ msgstr ""
 msgid "delivery instructions"
 msgstr ""
 
-msgid "approved at"
-msgstr ""
-
 msgid "total when approved"
 msgstr ""
 
@@ -18061,9 +18432,6 @@ msgid "return form editions"
 msgstr ""
 
 msgid "calculator"
-msgstr ""
-
-msgid "formula"
 msgstr ""
 
 msgid "accepts an amount entered on the return"

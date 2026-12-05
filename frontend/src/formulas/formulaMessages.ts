@@ -169,7 +169,7 @@ export const fm9 = defineMessages({
   },
   check: {
     id: "formulas.check",
-    defaultMessage: "Check",
+    defaultMessage: "Verify",
     description: "Button: validate the draft on its samples",
   },
   checkResult: {

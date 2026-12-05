@@ -226,7 +226,7 @@ class EoqEngine:
             result.status = "formula_error"
             result.message = _(
                 "The suggestion is withheld: the formula gave no usable result for %(item)s "
-                "(%(reason)s). Check its parameters or the formula."
+                "(%(reason)s). Review its parameters or the formula."
             ) % {"item": item.code, "reason": error.message}
             result.eoq = result.eoq_raw = result.safety_stock = result.reorder_point = None
             return result

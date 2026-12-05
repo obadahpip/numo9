@@ -16,7 +16,7 @@ Each tracked item has one rule per location:
 | **Reorder point** | Numo9 alerts you when the quantity falls **below** it. **0 = no alerts.** |
 | **Reorder qty** | How much to order each time. |
 | **Max level** | Optional: order up to this level instead, less what is on hand and on order. |
-| **Use EOQ** | Order the economic order quantity (EOQ engine, H-11). Until it is available the reorder qty is used and the suggestion says so. |
+| **Use EOQ** | Order the economic order quantity — see [EOQ: how much to order and when](eoq.md). When the EOQ can't be worked out the reorder qty is used and the suggestion says why. |
 | **Alert on** | **On hand** (default) or **Available** (on hand − reserved). |
 
 Leave a row empty to have no rule at that location. **Save rules** saves every location at once;

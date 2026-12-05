@@ -83,7 +83,7 @@ test("formula registry: create, test, approve", async ({ page }) => {
     await editor.getByLabel(`Sample of input ${n + 1}`).fill(row.sample);
   }
   await editor.getByLabel("Above min of input 3").click();
-  await editor.getByRole("button", { name: "Check" }).click();
+  await editor.getByRole("button", { name: "Verify" }).click();
   await expect(editor.getByRole("status")).toContainText("244.9489742783178");
   await expectAccessible(page);
   await editor.getByRole("button", { name: "Save draft" }).click();

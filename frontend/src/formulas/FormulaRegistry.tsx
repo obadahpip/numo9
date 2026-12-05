@@ -6,7 +6,7 @@
  * use; a version's detail — highlighted expression, inputs with units, author and approver, the
  * "Numo9 default — replace with client formula" label —, the editor (expression with syntax
  * highlighting and undeclared names flagged, the inputs schema editor, result unit, effective date,
- * source; "Check" runs the server validation on the samples), the test console (own numbers,
+ * source; "Verify" runs the server validation on the samples), the test console (own numbers,
  * nothing saved), Approve (never by the author: the server refuses and the button explains) and
  * Retire, and the version history with a diff against any other version.
  */

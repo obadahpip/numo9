@@ -56,7 +56,7 @@ class DemandSource(models.TextChoices):
 
 class HoldingMode(models.TextChoices):
     AMOUNT = "amount", _("Amount per unit per year")
-    PERCENT = "percent", _("% of unit cost per year")
+    PERCENT = "percent", _("Percent of unit cost per year")
 
 
 def _param(name: Any, **extra: Any) -> models.DecimalField[Any, Any]:
@@ -203,7 +203,7 @@ class EoqParameters(AuditedModel, OrgOwnedModel):
                 "holding_cost",
                 _(
                     "The holding cost must be above 0: the EOQ divides by it. Enter the yearly "
-                    "cost of keeping one unit, or a % of its cost."
+                    "cost of keeping one unit, or a percentage of its cost."
                 ),
                 "inventory.eoq.holding_zero",
             )
@@ -240,7 +240,7 @@ class EoqSettings(AuditedModel, OrgOwnedModel):
     )
     default_ordering_cost = _param(_("default ordering cost"), null=True, blank=True)
     default_holding_pct = models.DecimalField(
-        _("default holding cost (% of unit cost a year)"),
+        _("default holding cost (percent of unit cost a year)"),
         max_digits=6,
         decimal_places=2,
         default=Decimal(25),

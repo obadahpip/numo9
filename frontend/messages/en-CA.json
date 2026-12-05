@@ -9252,7 +9252,7 @@
     "approvedDone": "{key} v{version} approved.",
     "author": "Written by {name}",
     "cancel": "Cancel",
-    "check": "Check",
+    "check": "Verify",
     "checkResult": "Valid. On the samples it gives {value} {unit}.",
     "close": "Close",
     "colEffective": "Effective from",

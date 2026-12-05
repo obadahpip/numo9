@@ -148,7 +148,7 @@ test("create a draft: inputs editor, undeclared names flagged, check and save", 
   await user.type(within(dialog).getByLabelText("Name of input 3"), "H");
   await user.click(within(dialog).getByLabelText("Above min of input 3"));
   expect(within(dialog).queryByText(/Not declared as inputs/)).toBeNull();
-  await user.click(within(dialog).getByRole("button", { name: "Check" }));
+  await user.click(within(dialog).getByRole("button", { name: "Verify" }));
   expect(await within(dialog).findByRole("status")).toHaveTextContent(
     "Valid. On the samples it gives 244.94897",
   );

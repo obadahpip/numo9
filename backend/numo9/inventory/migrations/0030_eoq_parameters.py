@@ -105,7 +105,7 @@ class Migration(migrations.Migration):
                     models.CharField(
                         choices=[
                             ("amount", "Amount per unit per year"),
-                            ("percent", "% of unit cost per year"),
+                            ("percent", "Percent of unit cost per year"),
                         ],
                         db_default="percent",
                         default="percent",
@@ -344,7 +344,7 @@ class Migration(migrations.Migration):
                         decimal_places=2,
                         default=Decimal("25"),
                         max_digits=6,
-                        verbose_name="default holding cost (% of unit cost a year)",
+                        verbose_name="default holding cost (percent of unit cost a year)",
                     ),
                 ),
                 (
