@@ -221,7 +221,12 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
         "payroll",
         _("Payroll"),
         _("Pay runs and employees' pay."),
-        _any(_self_service, _org_modules({"payroll"}, read_only={"reports", "documents"})),
+        # HR read-only: payroll officers see the workers they pay (M-01-T09); SIN / bank reveal
+        # permissions are in the payroll module.
+        _any(
+            _self_service,
+            _org_modules({"payroll"}, read_only={"reports", "documents", "hr"}),
+        ),
     ),
     SystemRole(
         ORG,

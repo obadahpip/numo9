@@ -26,9 +26,17 @@ Revealable = Literal["sin", "bank"]
 
 
 def reveal(worker: Worker, what: Revealable, user: Any, ip: str | None = None) -> str | pii.Bank:
-    value: str | pii.Bank = pii.plain_sin(worker) if what == "sin" else pii.plain_bank(worker)
-    record(REVEALED, obj=worker, meta={"field": what}, actor=user, ip=ip)
-    return value
+    return reveal_sin(worker, user, ip) if what == "sin" else reveal_bank(worker, user, ip)
+
+
+def reveal_sin(worker: Worker, user: Any, ip: str | None = None) -> str:
+    record(REVEALED, obj=worker, meta={"field": "sin"}, actor=user, ip=ip)
+    return pii.plain_sin(worker)
+
+
+def reveal_bank(worker: Worker, user: Any, ip: str | None = None) -> pii.Bank:
+    record(REVEALED, obj=worker, meta={"field": "bank"}, actor=user, ip=ip)
+    return pii.plain_bank(worker)
 
 
 def reveals(worker: Worker) -> list[AuditEvent]:

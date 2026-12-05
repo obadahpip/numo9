@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1614   Remaining: 1173   Progress: 57.91%
+TOTAL ATOMIC TASKS: 2787   Completed: 1615   Remaining: 1172   Progress: 57.95%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2062,7 +2062,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-01-T06 — Status state machine (draft/active/on_leave/terminated) with rehire creating new EmploymentPeriod
 ✅ M-01-T07 — Log/Sentry scrubber: filter removing SIN/bank patterns from logs, exceptions and audit diffs (***) + semgrep rule
 ✅ M-01-T08 — Audit integration: masked diffs for encrypted fields ("SIN changed", no values); reveal events audited with user/IP
-❌ M-01-T09 — Permissions: hr.worker.view/edit, payroll.sin.view, payroll.bank.view; re-auth (password/TOTP) within 5 min for reveal
+✅ M-01-T09 — Permissions: hr.worker.view/edit, payroll.sin.view, payroll.bank.view; re-auth (password/TOTP) within 5 min for reveal
 ❌ M-01-T10 — REST API /api/v1/people/workers/ CRUD + /reveal-sin/ + filters (status, type, province, department) ; feature key hr.core
 ❌ M-01-T11 — Employee list screen (DataGrid, filters, saved views, column chooser, bulk export without SIN)
 ❌ M-01-T12 — Profile screen with tabs (Overview, Job & pay, Tax, Benefits, Bank, Leave, Documents, Pay history, Audit) — Job & pay and Tax tabs stubbed for N-02/N-03

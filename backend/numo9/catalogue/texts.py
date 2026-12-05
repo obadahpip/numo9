@@ -202,6 +202,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.payroll.core.read": _(
         "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date"
     ),
+    "catalogue.feature.payroll.hr_core.read": _(
+        "See employees and contractors, their employment and province history (SIN and bank "
+        "numbers masked)"
+    ),
+    "catalogue.feature.payroll.hr_core.write": _(
+        "Add, change, import and archive employees and contractors and change their status"
+    ),
     "catalogue.feature.tax.codes.read": _("See GST/HST, QST and PST tax codes and rates"),
     "catalogue.feature.tax.codes.write": _("Add and edit tax codes and rates"),
     "catalogue.feature.tax.returns.read": _("See GST/HST and QST returns and filing periods"),
