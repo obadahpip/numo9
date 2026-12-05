@@ -51,3 +51,29 @@ test("an inserted ledger formula evaluates", async ({ page }) => {
   await expect(grid.locator('[data-cell="1:5"]')).toHaveAccessibleDescription(/Ledger value/);
   expect(JSON.stringify(server.tabs.get(LEAD_TAB)!.cells.F2)).toContain("GL(");
 });
+
+/**
+ * L-02-T08 acceptance: clicking through from a GL cell opens the Account transactions report
+ * filtered on the cell's account, period and book.
+ */
+test("a GL cell drills to the filtered Account transactions report", async ({ page }) => {
+  const server = new FakeSheetsServer();
+  server.tabs.get(LEAD_TAB)!.cells.F2 = {
+    f: '=GL("5000","2026-01-01","2026-12-31","tax")',
+    v: 2400,
+    z: "currency",
+  };
+  await mockSheets(page, server);
+  await page.route(`**/api/v1/o/${ORG}/reports**`, (route) =>
+    route.fulfill({ status: 404, json: { detail: "Not found." } }),
+  );
+  await page.goto(`/o/${ORG}/accounting/sheets/${WORKBOOK_ID}`);
+  const grid = page.getByRole("grid", { name: "Lead schedule" });
+  await grid.locator('[data-cell="1:5"]').click();
+  await page.getByRole("link", { name: "Open the transactions behind F2 (5000)" }).click();
+  await expect(page).toHaveURL(
+    new RegExp(
+      `/o/${ORG}/reports/account-transactions\\?account=5000&date_to=2026-12-31&date_from=2026-01-01&book=tax$`,
+    ),
+  );
+});

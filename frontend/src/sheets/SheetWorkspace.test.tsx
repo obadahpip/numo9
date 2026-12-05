@@ -244,4 +244,25 @@ describe("SheetWorkspace — keyboard shortcuts (L-01-T16)", () => {
     ]);
     expect(cellOf(grid, "F2")).toHaveAccessibleDescription(/Ledger value/);
   });
+  it("drills from a GL cell to the Account transactions report (L-02-T08)", async () => {
+    const server = new FakeSheetsServer();
+    server.tabs.get(LEAD_TAB)!.cells.F2 = {
+      f: '=GL("5000","2026-01-01","2026-12-31","tax")',
+      v: 2400,
+      z: "currency",
+    };
+    server.tabs.get(LEAD_TAB)!.cells.F3 = { f: "=F2*2" };
+    const { grid } = await open(server);
+    fireEvent.mouseDown(cellOf(grid, "F2"), { button: 0 });
+    const link = await screen.findByRole("link", {
+      name: "Open the transactions behind F2 (5000)",
+    });
+    expect(link).toHaveAttribute(
+      "href",
+      `/o/${ORG}/reports/account-transactions?account=5000&date_to=2026-12-31&date_from=2026-01-01&book=tax`,
+    );
+    expect(cellOf(grid, "F3")).toHaveTextContent("4800");
+    fireEvent.mouseDown(cellOf(grid, "F3"), { button: 0 });
+    expect(screen.queryByRole("link", { name: /Open the transactions/ })).toBeNull();
+  });
 });

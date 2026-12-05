@@ -150,5 +150,5 @@ export function drillHref(org: string, target: DrillTarget): string {
   params.set("date_from", target.from ?? "1900-01-01");
   // "both" (lines common to the two books) has no report book: show the accounting book.
   params.set("book", target.book === "tax" ? "tax" : "accounting");
-  return `/o/${encodeURIComponent(org)}/reports/account_transactions?${params}`;
+  return `/o/${encodeURIComponent(org)}/reports/account-transactions?${params}`;
 }

@@ -65,7 +65,7 @@ describe("ledger helpers (L-02)", () => {
     expect(
       drillHref("acme", { account: "5000", from: "2026-01-01", to: "2026-12-31", book: "tax" }),
     ).toBe(
-      "/o/acme/reports/account_transactions?account=5000&date_to=2026-12-31&date_from=2026-01-01&book=tax",
+      "/o/acme/reports/account-transactions?account=5000&date_to=2026-12-31&date_from=2026-01-01&book=tax",
     );
     expect(drillHref("acme", { account: "1000", to: "2026-12-31", book: "both" })).toContain(
       "date_from=1900-01-01&book=accounting",

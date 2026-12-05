@@ -65,7 +65,7 @@ import {
 } from "./engine/cells";
 import { ErrorValue, type JsonValue, type Scalar } from "./engine/values";
 import { FormulaBar, type CommitMove } from "./FormulaBar";
-import { isLedgerCell } from "./ledger";
+import { drillHref, drillTarget, isLedgerCell } from "./ledger";
 import { LedgerDialog } from "./LedgerDialog";
 import { lm } from "./ledgerMessages";
 import { SheetTabs } from "./SheetTabs";
@@ -721,6 +721,7 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       ? cellAddress(range.top, range.left)
       : `${cellAddress(range.top, range.left)}:${cellAddress(range.bottom, range.right)}`;
   const activeFormat = asObject(doc.cell(active, activeWhere))?.z ?? "general";
+  const drill = drillTarget(doc.cell(active, activeWhere));
   const save = summarise(Object.values(saveStates));
   const number = (value: number) => formatNumberAs(value, "number", locale);
 
@@ -821,6 +822,16 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         >
           {fm(lm.insert)}
         </Button>
+        {drill ? (
+          <Link
+            className="text-sm font-semibold text-fg-link underline"
+            href={drillHref(org, drill)}
+            aria-label={fm(lm.drillAbout, { cell: activeWhere, account: drill.account })}
+            data-ledger-drill=""
+          >
+            {fm(lm.drill)}
+          </Link>
+        ) : null}
         <Button variant="secondary" onClick={() => setShowKeys(true)}>
           {fm(KEYS_MESSAGES.title)}
         </Button>
