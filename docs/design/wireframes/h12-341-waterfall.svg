@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Inventory pricing — Contribution waterfall with table alternative">
+<title>Numo9 wireframe — Inventory pricing — Contribution waterfall with table alternative</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Analytics › Margins &amp; pricing</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Margins &amp; pricing — Waterfall</text>
+<rect x="24" y="140" width="53.0" height="22" rx="11" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="50.5" y="155" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">Chart</text>
+<rect x="90" y="140" width="53.0" height="22" rx="11" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="116.5" y="155" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Table</text>
+<circle cx="170" cy="150" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="170" y="154" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="176" width="900" height="440" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="60" y="220.0" width="80" height="340.0" rx="2" fill="#344054" stroke="#344054" stroke-width="1"/>
+<text x="100" y="212.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">121,500.00</text>
+<text x="100" y="580" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Revenue</text>
+<rect x="166" y="220.0" width="80" height="186.1185185185185" rx="2" fill="#B42318" stroke="#B42318" stroke-width="1"/>
+<text x="206" y="212.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">−66,510.00</text>
+<text x="206" y="580" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">COGS</text>
+<rect x="272" y="406.1185185185185" width="80" height="153.8814814814815" rx="2" fill="#344054" stroke="#344054" stroke-width="1"/>
+<text x="312" y="398.1185185185185" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">54,990.00</text>
+<text x="312" y="580" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Gross profit</text>
+<rect x="378" y="406.1185185185185" width="80" height="11.753086419753117" rx="2" fill="#B42318" stroke="#B42318" stroke-width="1"/>
+<text x="418" y="398.1185185185185" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">−4,200.00</text>
+<text x="418" y="580" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Freight-out</text>
+<rect x="484" y="417.8716049382716" width="80" height="20.399999999999977" rx="2" fill="#B42318" stroke="#B42318" stroke-width="1"/>
+<text x="524" y="409.8716049382716" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">−7,290.00</text>
+<text x="524" y="580" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Commissions</text>
+<rect x="590" y="438.2716049382716" width="80" height="8.5" rx="2" fill="#B42318" stroke="#B42318" stroke-width="1"/>
+<text x="630" y="430.2716049382716" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">−3,037.50</text>
+<text x="630" y="580" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Payment</text>
+<text x="630" y="594" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">processing</text>
+<rect x="696" y="446.7716049382716" width="80" height="3.1691358024691567" rx="2" fill="#B42318" stroke="#B42318" stroke-width="1"/>
+<text x="736" y="438.7716049382716" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">−1,132.50</text>
+<text x="736" y="580" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Packaging</text>
+<rect x="802" y="449.94074074074075" width="80" height="110.05925925925925" rx="2" fill="#344054" stroke="#344054" stroke-width="1"/>
+<text x="842" y="441.94074074074075" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">39,330.00</text>
+<text x="842" y="580" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Contribution</text>
+<text x="842" y="594" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">margin</text>
+<line x1="48" y1="560" x2="912" y2="560" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="912" cy="190" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="912" y="194" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="40" y="600" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Bars: grey = totals, red = costs (each also labelled “−”). Values in CAD.</text>
+<rect x="944" y="176" width="472" height="440" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="960" y="202" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Table alternative (same data)</text>
+<text x="960" y="232" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Step</text>
+<text x="1314" y="232" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">CAD</text>
+<text x="1404" y="232" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">of revenue</text>
+<line x1="952" y1="244" x2="1412" y2="244" stroke="#D0D5DD" stroke-width="1"/>
+<text x="960" y="272" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Revenue</text>
+<text x="1314" y="272" font-size="13" fill="#111111" font-weight="400" text-anchor="end">121,500.00</text>
+<text x="1404" y="272" font-size="13" fill="#111111" font-weight="400" text-anchor="end">100.0 %</text>
+<line x1="952" y1="284" x2="1412" y2="284" stroke="#EAECF0" stroke-width="1"/>
+<text x="960" y="312" font-size="13" fill="#111111" font-weight="400" text-anchor="start">− COGS</text>
+<text x="1314" y="312" font-size="13" fill="#111111" font-weight="400" text-anchor="end">66,510.00</text>
+<text x="1404" y="312" font-size="13" fill="#111111" font-weight="400" text-anchor="end">54.7 %</text>
+<line x1="952" y1="324" x2="1412" y2="324" stroke="#EAECF0" stroke-width="1"/>
+<text x="960" y="352" font-size="13" fill="#111111" font-weight="400" text-anchor="start">= Gross profit</text>
+<text x="1314" y="352" font-size="13" fill="#111111" font-weight="400" text-anchor="end">54,990.00</text>
+<text x="1404" y="352" font-size="13" fill="#111111" font-weight="400" text-anchor="end">45.3 %</text>
+<line x1="952" y1="364" x2="1412" y2="364" stroke="#EAECF0" stroke-width="1"/>
+<text x="960" y="392" font-size="13" fill="#111111" font-weight="400" text-anchor="start">− Freight-out</text>
+<text x="1314" y="392" font-size="13" fill="#111111" font-weight="400" text-anchor="end">4,200.00</text>
+<text x="1404" y="392" font-size="13" fill="#111111" font-weight="400" text-anchor="end">3.5 %</text>
+<line x1="952" y1="404" x2="1412" y2="404" stroke="#EAECF0" stroke-width="1"/>
+<text x="960" y="432" font-size="13" fill="#111111" font-weight="400" text-anchor="start">− Commissions (6 % of revenue)</text>
+<text x="1314" y="432" font-size="13" fill="#111111" font-weight="400" text-anchor="end">7,290.00</text>
+<text x="1404" y="432" font-size="13" fill="#111111" font-weight="400" text-anchor="end">6.0 %</text>
+<line x1="952" y1="444" x2="1412" y2="444" stroke="#EAECF0" stroke-width="1"/>
+<text x="960" y="472" font-size="13" fill="#111111" font-weight="400" text-anchor="start">− Payment processing (2.5 %)</text>
+<text x="1314" y="472" font-size="13" fill="#111111" font-weight="400" text-anchor="end">3,037.50</text>
+<text x="1404" y="472" font-size="13" fill="#111111" font-weight="400" text-anchor="end">2.5 %</text>
+<line x1="952" y1="484" x2="1412" y2="484" stroke="#EAECF0" stroke-width="1"/>
+<text x="960" y="512" font-size="13" fill="#111111" font-weight="400" text-anchor="start">− Packaging (per unit)</text>
+<text x="1314" y="512" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,132.50</text>
+<text x="1404" y="512" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.9 %</text>
+<line x1="952" y1="524" x2="1412" y2="524" stroke="#EAECF0" stroke-width="1"/>
+<text x="960" y="552" font-size="13" fill="#111111" font-weight="700" text-anchor="start">= Contribution margin</text>
+<text x="1314" y="552" font-size="13" fill="#111111" font-weight="700" text-anchor="end">39,330.00</text>
+<text x="1404" y="552" font-size="13" fill="#111111" font-weight="700" text-anchor="end">32.4 %</text>
+<line x1="952" y1="564" x2="1412" y2="564" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="1404" cy="190" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="194" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="632" width="1392" height="90" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="658" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Click a bar or a table row → the pivot filtered to that step's contributors (e.g. Commissions by SKU).</text>
+<text x="40" y="682" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Keyboard: the bars are a list of buttons; the chart has a text summary for screen readers.</text>
+<text x="40" y="706" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Variable costs come from the organisation's rules: item › category › organisation, each with its effective dates.</text>
+<circle cx="1404" cy="642" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="646" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="800" width="1392" height="102" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="826" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 Chart / table switch (the table is the accessible alternative and the export layout)</text>
+<text x="40" y="850" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 Waterfall revenue → COGS → gross profit → each variable cost → contribution margin; costs labelled with “−”, never colour only</text>
+<text x="40" y="874" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3 Same figures as a table with % of revenue · 4 Drill from a bar or row; rules item › category › organisation with effective dates</text>
+</svg>

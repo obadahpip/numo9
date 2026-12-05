@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Inventory pricing — Margins pivot with drill">
+<title>Numo9 wireframe — Inventory pricing — Margins pivot with drill</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Analytics › Margins &amp; pricing</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Margins &amp; pricing</text>
+<rect x="24" y="146" width="1392" height="56" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="166" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Period</text>
+<rect x="40" y="172" width="250" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="50" y="190" font-size="12" fill="#111111" font-weight="400" text-anchor="start">This quarter · 1 Oct – 5 Dec 2026 ▾</text>
+<text x="310" y="166" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Group by</text>
+<rect x="310" y="174" width="39.8" height="22" rx="11" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="329.9" y="189" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">SKU</text>
+<rect x="355.8" y="174" width="72.8" height="22" rx="11" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="392.2" y="189" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">Category</text>
+<rect x="434.6" y="174" width="72.8" height="22" rx="11" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="471.0" y="189" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Location</text>
+<rect x="513.4" y="174" width="72.8" height="22" rx="11" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="549.8" y="189" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Customer</text>
+<text x="640" y="166" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Filters</text>
+<rect x="640" y="172" width="160" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="650" y="190" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Category: all ▾</text>
+<rect x="810" y="172" width="160" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="820" y="190" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Location: all ▾</text>
+<rect x="980" y="172" width="170" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="990" y="190" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Customer: all ▾</text>
+<rect x="1180" y="170" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1235.0" y="191" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Variable costs</text>
+<rect x="1300" y="170" width="100" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1350.0" y="191" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">New scenario</text>
+<circle cx="300" cy="150" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="300" y="154" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<circle cx="632" cy="150" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="632" y="154" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="1404" cy="150" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="154" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="214" width="1392" height="300" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start"></text>
+<text x="70" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Category</text>
+<text x="384" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Units</text>
+<text x="504" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Revenue</text>
+<text x="624" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">COGS</text>
+<text x="744" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Gross profit</text>
+<text x="814" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">GM %</text>
+<text x="944" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Variable costs</text>
+<text x="1104" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Contribution margin</text>
+<text x="1174" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">CM %</text>
+<text x="1274" y="240" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">CM / unit</text>
+<line x1="32" y1="252" x2="1282" y2="252" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▾</text>
+<text x="70" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Dining chairs</text>
+<text x="384" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="end">420</text>
+<text x="504" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="end">50,400.00</text>
+<text x="624" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="end">25,200.00</text>
+<text x="744" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="end">25,200.00</text>
+<text x="814" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="end">50.0</text>
+<text x="944" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="end">6,552.00</text>
+<text x="1104" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="end">18,648.00</text>
+<text x="1174" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="end">37.0</text>
+<text x="1274" y="280" font-size="13" fill="#111111" font-weight="400" text-anchor="end">44.40</text>
+<line x1="32" y1="292" x2="1282" y2="292" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="70" y="320" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">   CH-100 Oak dining chair</text>
+<text x="384" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="end">300</text>
+<text x="504" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="end">36,000.00</text>
+<text x="624" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="end">18,000.00</text>
+<text x="744" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="end">18,000.00</text>
+<text x="814" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="end">50.0</text>
+<text x="944" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="end">4,680.00</text>
+<text x="1104" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="end">13,320.00</text>
+<text x="1174" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="end">37.0</text>
+<text x="1274" y="320" font-size="13" fill="#111111" font-weight="400" text-anchor="end">44.40</text>
+<line x1="32" y1="332" x2="1282" y2="332" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="70" y="360" font-size="13" fill="#175CD3" font-weight="400" text-anchor="start">   CH-110 Pine side chair</text>
+<text x="384" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="end">120</text>
+<text x="504" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="end">14,400.00</text>
+<text x="624" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="end">7,200.00</text>
+<text x="744" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="end">7,200.00</text>
+<text x="814" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="end">50.0</text>
+<text x="944" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,872.00</text>
+<text x="1104" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="end">5,328.00</text>
+<text x="1174" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="end">37.0</text>
+<text x="1274" y="360" font-size="13" fill="#111111" font-weight="400" text-anchor="end">44.40</text>
+<line x1="32" y1="372" x2="1282" y2="372" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▸</text>
+<text x="70" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Tables</text>
+<text x="384" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="end">64</text>
+<text x="504" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="end">57,600.00</text>
+<text x="624" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="end">34,560.00</text>
+<text x="744" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="end">23,040.00</text>
+<text x="814" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="end">40.0</text>
+<text x="944" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="end">7,488.00</text>
+<text x="1104" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="end">15,552.00</text>
+<text x="1174" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="end">27.0</text>
+<text x="1274" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="end">243.00</text>
+<line x1="32" y1="412" x2="1282" y2="412" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▸</text>
+<text x="70" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Lighting</text>
+<text x="384" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="end">150</text>
+<text x="504" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="end">13,500.00</text>
+<text x="624" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="end">6,750.00</text>
+<text x="744" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="end">6,750.00</text>
+<text x="814" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="end">50.0</text>
+<text x="944" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,620.00</text>
+<text x="1104" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="end">5,130.00</text>
+<text x="1174" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="end">38.0</text>
+<text x="1274" y="440" font-size="13" fill="#111111" font-weight="400" text-anchor="end">34.20</text>
+<line x1="32" y1="452" x2="1282" y2="452" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▸</text>
+<text x="70" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Services (no cost)</text>
+<text x="384" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<text x="504" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="624" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="end">n/a</text>
+<text x="744" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="end">n/a</text>
+<text x="814" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="end">n/a</text>
+<text x="944" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="1104" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="1174" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<text x="1274" y="480" font-size="13" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<line x1="32" y1="492" x2="1282" y2="492" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="20" cy="286" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="20" y="290" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="1404" cy="232" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="236" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="526" width="1392" height="48" rx="8" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="40" y="556" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">Total · 634 units</text>
+<text x="330" y="556" font-size="13" fill="#FFFFFF" font-weight="500" text-anchor="start">Revenue 121,500.00   COGS 66,510.00   Gross profit 54,990.00 (45.3 %)   Variable costs 15,660.00   CM 39,330.00 (32.4 %)   CM / unit 62.03</text>
+<circle cx="1404" cy="520" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="524" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="40" y="600" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">ⓘ Contribution margin = revenue − variable costs (COGS + other variable costs). Fixed costs are excluded (Management KPIs, H-13).</text>
+<text x="40" y="622" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Formulas: inventory.contribution_margin v1 · inventory.cm_ratio v1 · inventory.gross_margin_pct v1 — “Numo9 default — replace with client formula”.</text>
+<circle cx="1404" cy="606" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="610" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="24" y="646" width="680" height="120" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="672" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Drill</text>
+<text x="40" y="696" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Category row ▾ opens its SKUs; a SKU row opens the item's sales lines (H-09 lines).</text>
+<text x="40" y="718" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Group by Location / Customer keeps the filters; the period and grouping are in the URL.</text>
+<text x="40" y="740" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Empty: “No sales in this period” with “Choose another period”.</text>
+<circle cx="692" cy="656" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="692" y="660" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="24" y="800" width="1392" height="150" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="826" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 Period presets and custom dates (sales facts snapshot, “as of” stamp)</text>
+<text x="40" y="850" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 Group by SKU / category / location / customer; filters by category, location and customer</text>
+<text x="40" y="874" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3 Variable cost rules (freight-out, commissions %, payment processing %, packaging) and New scenario from the selection</text>
+<text x="40" y="898" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4 Pivot rows with drill (▾ ▸, keyboard Enter / → / ←); services have n/a cost</text>
+<text x="40" y="922" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5 Columns: units, revenue, COGS, gross profit, GM %, variable costs, CM, CM %, CM per unit · 6 Sticky totals bar · 7 Definitions and formula versions · 8 Drill rules</text>
+</svg>
