@@ -105,6 +105,8 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.StockDailySnapshot"] = _sweep_snapshot  # H-10 analytics
         SWEEP_FACTORIES["inventory.EoqParameters"] = _sweep_eoq_parameters  # H-11 EOQ
         SWEEP_FACTORIES["inventory.EoqSettings"] = _sweep_eoq_settings
+        SWEEP_FACTORIES["inventory.PriceScenario"] = _sweep_scenario  # H-12 pricing
+        SWEEP_FACTORIES["inventory.VariableCostRule"] = _sweep_cost_rule
 
         from numo9.items.guards import TRACKING_PROBES
 
@@ -459,6 +461,44 @@ def _sweep_snapshot(organisation: Any) -> Any:
         value=Decimal(5),
     )
     made.save(force_insert=True)
+    return made
+
+
+def _sweep_scenario(organisation: Any) -> Any:
+    import datetime as dt
+
+    from .pricing_models import PriceScenario
+
+    made = PriceScenario(
+        organisation=organisation,
+        name="Sweep scenario",
+        baseline_from=dt.date(2026, 1, 1),
+        baseline_to=dt.date(2026, 3, 31),
+    )
+    made.save()
+    return made
+
+
+def _sweep_cost_rule(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from .pricing_models import VariableCostRule
+
+    existing = VariableCostRule._base_manager.filter(
+        organisation=organisation, scope="organisation", kind="commission", deleted_at__isnull=True
+    ).first()
+    if existing is not None:  # one live rule of a kind per scope and period
+        return existing
+    made = VariableCostRule(
+        organisation=organisation,
+        scope="organisation",
+        kind="commission",
+        basis="pct_revenue",
+        value=Decimal(5),
+        effective_from=dt.date(2026, 1, 1),
+    )
+    made.save()
     return made
 
 

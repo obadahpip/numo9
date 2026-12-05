@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:54-0500\n"
+"POT-Creation-Date: 2026-12-05 12:00-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21589,4 +21589,344 @@ msgstr ""
 
 #, python-format
 msgid "%(template)s — %(start)s to %(end)s (%(book)s)"
+msgstr ""
+
+msgid "See margins and contribution margin, variable cost rules and price scenarios"
+msgstr ""
+
+msgid "Create, edit and apply price scenarios, and manage variable cost rules"
+msgstr ""
+
+msgid "minimum contribution margin for prices (%)"
+msgstr ""
+
+msgid "Create, edit, project and discard price scenarios, and manage variable cost rules"
+msgstr ""
+
+msgid "Apply price scenarios to price lists (new effective-dated prices)"
+msgstr ""
+
+#, python-format
+msgid "A scenario holds at most %(max)s items."
+msgstr ""
+
+#, python-format
+msgid "This scenario is %(status)s: only a draft can change."
+msgstr ""
+
+msgid "Projections are estimates based on the baseline period, your elasticity and today's costs and variable cost rules. They are not forecasts, and no price changes until the scenario is applied."
+msgstr ""
+
+msgid "There's no price scenario with this id."
+msgstr ""
+
+msgid "Choose both dates of the baseline period."
+msgstr ""
+
+msgid "This item isn't in the scenario."
+msgstr ""
+
+msgid "Choose the scenarios to compare."
+msgstr ""
+
+#, python-format
+msgid "Compare at most %(max)s scenarios at a time."
+msgstr ""
+
+msgid "Nothing found for one of the scenarios."
+msgstr ""
+
+msgid "There's no variable cost rule with this id."
+msgstr ""
+
+#, python-format
+msgid "Applying price scenarios needs the permission %(key)s."
+msgstr ""
+
+#, python-format
+msgid "This scenario is %(status)s: only a draft can be applied."
+msgstr ""
+
+#, python-format
+msgid "%(list)s is in %(list_currency)s but the scenario's prices are in %(currency)s: choose a list in %(currency)s."
+msgstr ""
+
+#, python-format
+msgid "Choose an effective date of today (%(today)s) or later: past prices stay as they were."
+msgstr ""
+
+msgid "No projected price."
+msgstr ""
+
+#, python-format
+msgid "A price already starts on %(date)s: it is left as it is."
+msgstr ""
+
+msgid "Price unchanged."
+msgstr ""
+
+#, python-format
+msgid "Price scenario %(name)s applied to %(list)s from %(date)s"
+msgstr ""
+
+#, python-format
+msgid "Below landed cost: %(price)s is under the unit cost %(cost)s."
+msgstr ""
+
+#, python-format
+msgid "Below the minimum margin: %(margin)s %% contribution margin, minimum %(minimum)s %%."
+msgstr ""
+
+msgid "The elasticity takes units below 0: shown as 0."
+msgstr ""
+
+msgid "This item is archived."
+msgstr ""
+
+msgid "No sales in the baseline period: enter expected units to project this item."
+msgstr ""
+
+msgid "No current price for this item: set a target price."
+msgstr ""
+
+msgid "No landed cost for this item: a target margin can't be worked out."
+msgstr ""
+
+#, python-format
+msgid "Projected from %(units)s expected units (no baseline sales)."
+msgstr ""
+
+#, python-format
+msgid "Markdown %(date)s"
+msgstr ""
+
+msgid "Amount per unit"
+msgstr ""
+
+#, python-format
+msgid "% of revenue"
+msgstr ""
+
+#, python-format
+msgid "% of cost"
+msgstr ""
+
+msgid "Freight-out"
+msgstr ""
+
+msgid "Commissions"
+msgstr ""
+
+msgid "Payment processing"
+msgstr ""
+
+msgid "Packaging"
+msgstr ""
+
+msgid "Other variable cost"
+msgstr ""
+
+msgid "no end date"
+msgstr ""
+
+msgid "expense account"
+msgstr ""
+
+msgid "variable cost rule"
+msgstr ""
+
+msgid "variable cost rules"
+msgstr ""
+
+#, python-format
+msgid "Variable cost rule: %(kind)s"
+msgstr ""
+
+msgid "Choose item, category or organisation."
+msgstr ""
+
+msgid "Choose the kind of cost."
+msgstr ""
+
+#, python-format
+msgid "Choose an amount per unit, a % of revenue or a % of cost."
+msgstr ""
+
+msgid "Choose the category."
+msgstr ""
+
+msgid "Enter a value of zero or more."
+msgstr ""
+
+msgid "Enter a percentage between 0 and 100."
+msgstr ""
+
+msgid "Enter the date the rule starts."
+msgstr ""
+
+#, python-format
+msgid "The rule can't end before it starts: choose an end date on or after %(start)s."
+msgstr ""
+
+#, python-format
+msgid "A %(kind)s rule for the same scope is already in force from %(start)s to %(end)s. End that rule first or choose dates that don't overlap."
+msgstr ""
+
+msgid "Created by hand"
+msgstr ""
+
+msgid "Markdown from Movement & cover"
+msgstr ""
+
+msgid "Change by %"
+msgstr ""
+
+msgid "Change by amount"
+msgstr ""
+
+msgid "Target margin %"
+msgstr ""
+
+msgid "Target price"
+msgstr ""
+
+msgid "To the cent"
+msgstr ""
+
+msgid "End in .99"
+msgstr ""
+
+msgid "End in .95"
+msgstr ""
+
+msgid "To the nickel (.05)"
+msgstr ""
+
+msgid "Whole dollar"
+msgstr ""
+
+msgid "created from"
+msgstr ""
+
+msgid "baseline from"
+msgstr ""
+
+msgid "baseline to"
+msgstr ""
+
+msgid "projected on"
+msgstr ""
+
+msgid "projected totals"
+msgstr ""
+
+msgid "applied to price list"
+msgstr ""
+
+msgid "applied from"
+msgstr ""
+
+msgid "price scenario"
+msgstr ""
+
+msgid "price scenarios"
+msgstr ""
+
+#, python-format
+msgid "Price scenario %(name)s"
+msgstr ""
+
+msgid "Give the scenario a name."
+msgstr ""
+
+msgid "Choose the baseline period."
+msgstr ""
+
+msgid "The baseline period ends before it starts."
+msgstr ""
+
+msgid "scenario"
+msgstr ""
+
+msgid "current price"
+msgstr ""
+
+msgid "change type"
+msgstr ""
+
+msgid "change value"
+msgstr ""
+
+msgid "elasticity"
+msgstr ""
+
+msgid "expected units"
+msgstr ""
+
+msgid "baseline units"
+msgstr ""
+
+msgid "baseline revenue"
+msgstr ""
+
+msgid "baseline COGS"
+msgstr ""
+
+msgid "baseline variable costs"
+msgstr ""
+
+msgid "baseline contribution margin"
+msgstr ""
+
+msgid "landed unit cost"
+msgstr ""
+
+msgid "projected price"
+msgstr ""
+
+msgid "projected units"
+msgstr ""
+
+msgid "projected revenue"
+msgstr ""
+
+msgid "projected COGS"
+msgstr ""
+
+msgid "projected variable costs"
+msgstr ""
+
+msgid "projected contribution margin"
+msgstr ""
+
+msgid "warnings"
+msgstr ""
+
+msgid "price scenario line"
+msgstr ""
+
+msgid "price scenario lines"
+msgstr ""
+
+msgid "Choose + / − %, + / − amount, target margin % or target price."
+msgstr ""
+
+#, python-format
+msgid "A price can't fall by 100 % or more."
+msgstr ""
+
+msgid "Enter a target margin below 100 %."
+msgstr ""
+
+msgid "Enter a target price of zero or more."
+msgstr ""
+
+#, python-format
+msgid "Enter an elasticity between −%(max)s and %(max)s (0 = units unchanged)."
+msgstr ""
+
+msgid "Choose a rounding rule."
+msgstr ""
+
+msgid "Enter expected units of zero or more."
 msgstr ""
