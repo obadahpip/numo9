@@ -1,0 +1,28 @@
+# FN-04-T17 — placeholder for the client's own cost-of-forgoing-discount formula.
+# The plan stores the formula in the Formula Registry (finance.cost_of_forgoing_discount) so the
+# client's version can replace Numo9's default (d/(1-d))*(365/(N-D)) — FN-04-T04. The client's
+# finance material (their formula and figures they verified) has NOT been received yet.
+#
+# When it arrives:
+#   1. fill client.expression / client.inputs / client.source and the expected figures below
+#      (as the client computed them), set status: received;
+#   2. load the formula as an approved version (Settings › Formulas, or a data migration through
+#      numo9.formulas.services.create_draft + approve by a second person);
+#   3. remove the xfail marker in tests/test_finance_client_formula_placeholder.py — the test must
+#      then pass against the loaded version.
+# Until then tests/test_finance_client_formula_placeholder.py reports it as xfail (strict: it can
+# never pass while this file says "not yet received").
+status: not yet received
+key: finance.cost_of_forgoing_discount
+numo9_default:
+  expression: "(d/(1-d))*(365/(N-D))"
+  label: "Numo9 default — replace with client formula"
+client:
+  expression: null      # the client's formula, in the registry's expression language
+  inputs: null          # its inputs schema (name, label, unit, min, max, sample)
+  source: null          # where it comes from (document, page, date received)
+cases:
+  # The client's own figures for these terms (percent a year, 2 decimals) — to be supplied.
+  - {terms: "2/10 net 30", d: "0.02", N: 30, D: 10, numo9_default_pct: "37.24", client_pct: null}
+  - {terms: "1/10 net 30", d: "0.01", N: 30, D: 10, numo9_default_pct: "18.43", client_pct: null}
+  - {terms: "2/10 net 60", d: "0.02", N: 60, D: 10, numo9_default_pct: "14.90", client_pct: null}

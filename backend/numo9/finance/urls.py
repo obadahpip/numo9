@@ -1,5 +1,6 @@
 """Finance routes, under /api/v1/: the loan register (FN-01-T11), its amortisation schedule
-(FN-02-T14), automatic posting (FN-03-T13) and the credit-terms accounts (FN-04-T11)."""
+(FN-02-T14), automatic posting (FN-03-T13), the credit-terms accounts (FN-04-T11) and the
+credit-terms interest endpoints (FN-04-T12)."""
 
 from django.urls import path
 
@@ -101,5 +102,61 @@ urlpatterns = [
         f"{ORG}credit-terms/accounts",
         credit_terms_api.CreditTermsAccountsView.as_view(),
         name="finance-credit-terms-accounts",
+    ),
+    # FN-04-T12: interest run, analytics, cost of forgoing, supplier interest.
+    path(
+        f"{ORG}terms-interest/runs/preview",
+        credit_terms_api.InterestRunPreviewView.as_view(),
+        name="finance-interest-run-preview",
+    ),
+    path(
+        f"{ORG}terms-interest/runs",
+        credit_terms_api.InterestRunsView.as_view(),
+        name="finance-interest-runs",
+    ),
+    path(
+        f"{ORG}terms-interest/charged",
+        credit_terms_api.InterestChargedView.as_view(),
+        name="finance-interest-charged",
+    ),
+    path(
+        f"{ORG}discounts/analytics",
+        credit_terms_api.DiscountAnalyticsView.as_view(),
+        name="finance-discount-analytics",
+    ),
+    path(
+        f"{ORG}credit-terms/export",
+        credit_terms_api.CreditTermsExportView.as_view(),
+        name="finance-credit-terms-export",
+    ),
+    path(
+        f"{ORG}bills/<uuid:public_id>/cost-of-forgoing",
+        credit_terms_api.BillCostOfForgoingView.as_view(),
+        name="finance-bill-cost-of-forgoing",
+    ),
+    path(
+        f"{ORG}invoices/<uuid:public_id>/interest-accrued",
+        credit_terms_api.InvoiceInterestAccruedView.as_view(),
+        name="finance-invoice-interest-accrued",
+    ),
+    path(
+        f"{ORG}supplier-interest",
+        credit_terms_api.SupplierInterestView.as_view(),
+        name="finance-supplier-interest",
+    ),
+    path(
+        f"{ORG}supplier-interest/from-statement",
+        credit_terms_api.SupplierInterestFromStatementView.as_view(),
+        name="finance-supplier-interest-from-statement",
+    ),
+    path(
+        f"{ORG}supplier-interest/accrual/preview",
+        credit_terms_api.SupplierAccrualPreviewView.as_view(),
+        name="finance-supplier-interest-accrual-preview",
+    ),
+    path(
+        f"{ORG}supplier-interest/accrual",
+        credit_terms_api.SupplierAccrualView.as_view(),
+        name="finance-supplier-interest-accrual",
     ),
 ]

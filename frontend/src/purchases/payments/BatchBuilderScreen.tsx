@@ -5,7 +5,18 @@ import { useRouter } from "next/navigation";
 
 import { BatchBuilder } from "./BatchBuilder";
 
-export function BatchBuilderScreen({ org }: Readonly<{ org: string }>) {
+export function BatchBuilderScreen({
+  org,
+  date,
+  search,
+}: Readonly<{ org: string; date?: string; search?: string }>) {
   const router = useRouter();
-  return <BatchBuilder org={org} navigate={(href) => router.push(href)} />;
+  return (
+    <BatchBuilder
+      org={org}
+      navigate={(href) => router.push(href)}
+      initialDate={date}
+      initialSearch={search}
+    />
+  );
 }

@@ -48,6 +48,14 @@ class FinanceConfig(AppConfig):
         if mapped_discount not in DISCOUNT_ACCOUNT_HOOKS:
             DISCOUNT_ACCOUNT_HOOKS.append(mapped_discount)
 
+        # The default cost-of-forgoing-discount formula of the Formula Registry, re-seeded after
+        # every migrate and flush (FN-04-T04; migration 0020 seeds it first).
+        from numo9.formulas.seeding import declare
+
+        from .formula_defaults import DEFAULTS as CREDIT_TERMS_DEFAULT_FORMULAS
+
+        declare(*CREDIT_TERMS_DEFAULT_FORMULAS)
+
         # The dashboard tile "Loan payments" (FN-03-T17, K-05 widget library).
         from .widget import register as register_widget
 

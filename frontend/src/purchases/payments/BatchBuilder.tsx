@@ -54,20 +54,29 @@ type Chosen = Map<string, { amount: string; discount: string }>;
 export function BatchBuilder({
   org,
   navigate,
-}: Readonly<{ org: string; navigate?: (href: string) => void }>) {
+  initialDate,
+  initialSearch = "",
+}: Readonly<{
+  org: string;
+  navigate?: (href: string) => void;
+  /** Payment date to start with (FN-04-T14 "Schedule for the due date"); default today. */
+  initialDate?: string;
+  /** Search text to start with (the bill a "pay now or later" action came from). */
+  initialSearch?: string;
+}>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const ids = useId();
   const [accounts, setAccounts] = useState<BankAccount[] | null>(null);
   const [bank, setBank] = useState("");
   const [method, setMethod] = useState<PaymentMethod>("cheque");
-  const [paymentDate, setPaymentDate] = useState(todayIso);
+  const [paymentDate, setPaymentDate] = useState(() => initialDate || todayIso());
   const [reference, setReference] = useState("");
   const [bills, setBills] = useState<CandidateBill[] | null>(null);
   const [today, setToday] = useState(todayIso);
   const [failed, setFailed] = useState(false);
   const [chips, setChips] = useState<Set<Chip>>(() => new Set());
-  const [text, setText] = useState("");
+  const [text, setText] = useState(initialSearch);
   const [chosen, setChosen] = useState<Chosen>(() => new Map());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

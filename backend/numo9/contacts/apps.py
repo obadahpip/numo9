@@ -45,6 +45,7 @@ class ContactsConfig(AppConfig):
 
         SWEEP_FACTORIES["contacts.Contact"] = _sweep_contact
         SWEEP_FACTORIES["contacts.StatementRun"] = _sweep_statement_run  # D-07-T09
+        SWEEP_FACTORIES["contacts.PaymentTerm"] = _sweep_payment_term  # FN-04-T13
 
         # Every new organisation starts with the default payment terms (B-01-T05).
         post_save.connect(
@@ -57,6 +58,21 @@ def _seed_new_organisation(sender: Any, instance: Any, created: bool, **kwargs: 
         from .models import seed_payment_terms
 
         seed_payment_terms(instance)
+
+
+def _sweep_payment_term(organisation: Any) -> Any:
+    """A payment term of the organisation (the seeded defaults, else a new Net 30)."""
+    from numo9.tenancy.context import org_context
+
+    from .models import PaymentTerm
+
+    with org_context(organisation):
+        found = PaymentTerm._base_manager.filter(organisation=organisation).first()
+        if found is not None:
+            return found
+        term = PaymentTerm(organisation=organisation, name_i18n={"en-ca": "Sweep net 30"})
+        term.save()
+        return term
 
 
 def _sweep_contact(organisation: Any) -> Any:

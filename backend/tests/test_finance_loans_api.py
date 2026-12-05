@@ -264,8 +264,8 @@ def test_in_openapi_schema(ctx: dict[str, Any]) -> None:
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.finance_sweep_urls")
     # 13 loan endpoints (FN-01) + 6 schedule endpoints (FN-02-T14) + 9 posting endpoints (FN-03-T13)
-    # + the credit-terms accounts (FN-04-T11)
-    assert len(results) == 29
+    # + the credit-terms accounts (FN-04-T11) + 11 credit-terms interest endpoints (FN-04-T12)
+    assert len(results) == 40
     assert [r.problems for r in results if not r.ok] == []
 
 

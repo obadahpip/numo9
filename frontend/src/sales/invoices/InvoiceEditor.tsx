@@ -42,6 +42,7 @@ import { useItemLines } from "@/items/useItemLines";
 import { useLineUnits } from "@/items/useLineUnits";
 import { useProjectLines } from "@/projects/useProjectLines";
 import { EarlyDiscountNotice } from "@/documents/EarlyDiscountNotice";
+import { InterestAccruedChip } from "@/finance/creditTerms/InterestAccruedChip";
 import { DocumentRate } from "@/currencies/DocumentRate";
 import { useFormatMessage } from "@/i18n";
 import { taxApi, type TaxCode } from "@/tax/api";
@@ -460,6 +461,8 @@ export function InvoiceEditor({
       </div>
       {ribbon ? ribbon(invoice, date, refresh) : null}
       {invoice ? <EarlyDiscountNotice document={invoice} side="sales" /> : null}
+      {/* FN-04-T14: late interest accrued and not yet charged. */}
+      {invoice ? <InterestAccruedChip org={org} invoice={invoice} /> : null}
       {!editable && invoice ? (
         <p className="rounded-md bg-surface-info-subtle p-3 text-sm text-fg" role="note">
           {fm(im.readOnly, { status: fm(statusLabels[invoice.status]).toLowerCase() })}

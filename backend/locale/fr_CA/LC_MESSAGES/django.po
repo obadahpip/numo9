@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:09-0500\n"
+"POT-Creation-Date: 2026-12-05 11:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5494,10 +5494,10 @@ msgid "%(field)s can't be taken from the merged contact."
 msgstr ""
 
 msgid "Customer"
-msgstr ""
+msgstr "Client"
 
 msgid "Supplier"
-msgstr ""
+msgstr "Fournisseur"
 
 msgid "Employee"
 msgstr "Employé"
@@ -10402,7 +10402,7 @@ msgid "%(name)s is archived: choose an active location."
 msgstr "%(parent)s est archivé : choisissez un emplacement actif, ou restaurez-le d’abord."
 
 msgid "Use active, archived or all."
-msgstr ""
+msgstr "Utilisez active, archived ou all."
 
 msgid "This item doesn't exist."
 msgstr "Cet article n’existe pas."
@@ -21510,3 +21510,55 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+msgid "The end date can't be before the start date."
+msgstr "La date de fin ne peut pas précéder la date de début."
+
+msgid "Use purchase or sales."
+msgstr "Utilisez purchase ou sales."
+
+msgid "Use contact or month."
+msgstr "Utilisez contact ou month."
+
+msgid "Use captured, missed, charged or received."
+msgstr "Utilisez captured, missed, charged ou received."
+
+msgid "There's no statement line with this id in this organisation."
+msgstr "Aucune ligne de relevé ne porte cet identifiant dans cette organisation."
+
+#, python-format
+msgid "The interest changed since the preview (%(expected)s, now %(total)s): preview the accrual again."
+msgstr "Les intérêts ont changé depuis l’aperçu (%(expected)s, maintenant %(total)s) : prévisualisez de nouveau la comptabilisation."
+
+msgid "Captured (count)"
+msgstr "Obtenus (nombre)"
+
+msgid "Captured"
+msgstr "Obtenus"
+
+msgid "Missed (count)"
+msgstr "Manqués (nombre)"
+
+msgid "Missed"
+msgstr "Manqués"
+
+msgid "Captured share (%)"
+msgstr "Part obtenue (%)"
+
+msgid "Interest bills"
+msgstr "Factures d’intérêts fournisseurs"
+
+msgid "Interest invoices"
+msgstr "Factures d’intérêts"
+
+msgid "Records"
+msgstr "Inscriptions"
+
+msgid "Invoices charged"
+msgstr "Factures visées"
+
+msgid "Not deductible"
+msgstr "Non déductible"
+
+msgid "Credit terms"
+msgstr "Conditions de crédit"

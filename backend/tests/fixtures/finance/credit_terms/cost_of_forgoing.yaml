@@ -1,0 +1,13 @@
+# FN-04-T16 — the cost of forgoing a bill's discount matches the formula
+# (d ÷ (1 − d)) × (365 ÷ (N − D)), N = due − bill date, D = discount window (FN-04-T04/T05).
+# Percent a year, 2 decimals, worked by hand. Bills of 1,000.00 + HST 13 % dated 15 Jun 2026,
+# looked at on 16 Jun 2026 (window open). A window reaching the due date gives no figure.
+review: pending — accountant sign-off with the FN-04 pull request
+cases:
+  - {name: "2/10 net 30", pct: "2", window: 10, net: 30, expect_pct: "37.24", pay_now: "1107.40", saving: "22.60"}
+  - {name: "1/10 net 30", pct: "1", window: 10, net: 30, expect_pct: "18.43", pay_now: "1118.70", saving: "11.30"}
+  - {name: "2/10 net 60", pct: "2", window: 10, net: 60, expect_pct: "14.90", pay_now: "1107.40", saving: "22.60"}
+  - {name: "3/15 net 45", pct: "3", window: 15, net: 45, expect_pct: "37.63", pay_now: "1096.10", saving: "33.90"}
+  - {name: "1/15 net 30", pct: "1", window: 15, net: 30, expect_pct: "24.58", pay_now: "1118.70", saving: "11.30"}
+  # 2/10 net 30 on a bill due 10 days after its date: the window reaches the due date (N − D = 0).
+  - {name: "2/10, bill due in 10 days", pct: "2", window: 10, net: 10, term_days: 30, expect_pct: null, pay_now: "1107.40", saving: "22.60"}

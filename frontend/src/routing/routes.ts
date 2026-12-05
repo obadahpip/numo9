@@ -195,6 +195,12 @@ const labels = defineMessages({
     defaultMessage: "Loans",
     description: "Module name (FN-01): the loan register (Finance)",
   },
+  creditTerms: {
+    id: "routes.creditTerms",
+    defaultMessage: "Credit terms & interest",
+    description:
+      "Route label (FN-04): discounts captured / missed, interest charged / received, interest run",
+  },
   financeSettings: {
     id: "routes.financeSettings",
     defaultMessage: "Finance settings",
@@ -220,6 +226,11 @@ const labels = defineMessages({
     defaultMessage: "Settings: Formula Registry",
     description:
       "Settings section: versioned formulas (EOQ, safety stock…) and their approval (H-11)",
+  },
+  settingsPaymentTerms: {
+    id: "routes.settingsPaymentTerms",
+    defaultMessage: "Settings: Payment terms",
+    description: "Settings section: the payment terms master and its editor (B-01, FN-04)",
   },
   settingsCurrencies: {
     id: "routes.settingsCurrencies",
@@ -298,6 +309,11 @@ const sectionLabels = defineMessages({
     id: "settings.nav.formulas",
     defaultMessage: "Formula Registry",
     description: "Settings section: versioned formulas and their approval (H-11)",
+  },
+  paymentTerms: {
+    id: "settings.nav.paymentTerms",
+    defaultMessage: "Payment terms",
+    description: "Settings section: due dates, early-payment discounts and late interest",
   },
   currencies: {
     id: "settings.nav.currencies",
@@ -739,6 +755,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     aliases: ["finance", "loans", "loan", "financing", "finance/loans/list"],
   },
   {
+    // FN-04-T15: Credit terms & interest — discount analytics, interest tabs, interest run.
+    path: "finance/credit-terms",
+    feature: "finance.credit_terms.read",
+    label: labels.creditTerms,
+    aliases: ["credit-terms-interest", "discounts", "interest-run", "late-interest"],
+  },
+  {
     // FN-04-T11: Finance settings — the credit terms accounts (Finance product).
     path: "finance/settings",
     feature: "finance.credit_terms.read",
@@ -810,6 +833,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.settingsFormulas,
     sectionLabel: sectionLabels.formulas,
     aliases: ["formulas", "formula-registry", "settings/formula-registry", "eoq-formula"],
+  },
+  {
+    // FN-04-T13: the payment terms master (B-01) with the term editor and its summary sentence.
+    path: "settings/payment-terms",
+    feature: "accounting.contacts.read",
+    label: labels.settingsPaymentTerms,
+    sectionLabel: sectionLabels.paymentTerms,
+    aliases: ["payment-terms", "terms", "credit-terms", "settings/terms"],
   },
   {
     // R-01-T09: multi-currency is part of the Accounting product (gap-11).

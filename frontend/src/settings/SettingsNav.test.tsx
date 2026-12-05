@@ -10,6 +10,7 @@ const SECTIONS = [
   ["Tax registrations", "/o/acme/settings/registrations"],
   ["Tax codes", "/o/acme/settings/tax-codes"],
   ["Formula Registry", "/o/acme/settings/formulas"],
+  ["Payment terms", "/o/acme/settings/payment-terms"],
   ["Currencies", "/o/acme/settings/currencies"],
   ["Lock dates", "/o/acme/settings/lock-dates"],
   ["Users and roles", "/o/acme/settings/users-roles"],
