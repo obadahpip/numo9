@@ -86,6 +86,37 @@ class PayMethod(models.TextChoices):
     CHEQUE = "cheque", _("Cheque")
 
 
+def check_bank(
+    institution: str | None,
+    transit: str | None,
+    account: str | None,
+    refuse: Any,
+    *,
+    required: bool = False,
+) -> None:
+    """Direct-deposit details: all three or none (all three when ``required``); 3-digit
+    institution, 5-digit transit, 7–12-digit account (Payments Canada formats). Problems go to
+    ``refuse(field, message, code, **params)`` (people.bank.incomplete / people.bank.format)."""
+    parts = {
+        "bank_institution": (institution or "", 3, 3),
+        "bank_transit": (transit or "", 5, 5),
+        "bank_account": (account or "", 7, 12),
+    }
+    if not required and not any(value for value, _low, _high in parts.values()):
+        return
+    for field, (value, low, high) in parts.items():
+        if not value:
+            refuse(field, _("Enter all three bank numbers."), "people.bank.incomplete")
+        elif not value.isdigit() or not low <= len(value) <= high:
+            refuse(
+                field,
+                _("Use %(low)s to %(high)s digits.") if low != high else _("Use %(low)s digits."),
+                "people.bank.format",
+                low=low,
+                high=high,
+            )
+
+
 class Worker(AuditedModel, OrgOwnedModel):
     """An employee or contractor of the organisation (module docstring)."""
 
@@ -289,28 +320,7 @@ class Worker(AuditedModel, OrgOwnedModel):
             errors.setdefault(field, []).extend(problems)
 
     def _clean_bank(self, refuse: Any) -> None:
-        """Direct-deposit details: all three or none; 3-digit institution, 5-digit transit,
-        7–12-digit account (Payments Canada formats)."""
-        parts = {
-            "bank_institution": (self.bank_institution or "", 3, 3),
-            "bank_transit": (self.bank_transit or "", 5, 5),
-            "bank_account": (self.bank_account or "", 7, 12),
-        }
-        if not any(value for value, _low, _high in parts.values()):
-            return
-        for field, (value, low, high) in parts.items():
-            if not value:
-                refuse(field, _("Enter all three bank numbers."), "people.bank.incomplete")
-            elif not value.isdigit() or not low <= len(value) <= high:
-                refuse(
-                    field,
-                    _("Use %(low)s to %(high)s digits.")
-                    if low != high
-                    else _("Use %(low)s digits."),
-                    "people.bank.format",
-                    low=low,
-                    high=high,
-                )
+        check_bank(self.bank_institution, self.bank_transit, self.bank_account, refuse)
 
     def _number_taken(self, number: str) -> bool:
         others = Worker.objects.filter(
@@ -815,8 +825,111 @@ class WorkerAssignment(AuditedModel, OrgOwnedModel):
         return others.exists()
 
 
-# Worker classification (N-11): models in their own module, registered with the app here.
-# Onboarding / offboarding checklists (M-04).
+class DirectDepositSource(models.TextChoices):
+    SELF_SERVICE = "self_service", _("Self-service")
+    HR = "hr", _("HR or payroll")
+
+
+class DirectDepositStatus(models.TextChoices):
+    PENDING = "pending", _("Pending verification")
+    VERIFIED = "verified", _("Verified")
+    REJECTED = "rejected", _("Rejected")
+    SUPERSEDED = "superseded", _("Superseded")
+
+
+class DirectDepositSubmission(AuditedModel, OrgOwnedModel):
+    """Bank details for direct deposit as submitted — by the employee in self-service or by HR /
+    payroll — with a void cheque or bank letter attached (A-06), waiting for verification
+    (M-04-T07). The numbers are S-03 ``EncryptedField``s, read and written only through
+    ``numo9.people.pii``; ``account_last4`` keeps the mask (``•••• 4521``). Verifying (by someone
+    other than the submitter) copies them onto the worker; a new submission supersedes a pending
+    one; a rejection needs a reason. The audit log records the change, never the numbers. Flow in
+    ``numo9.people.direct_deposit``."""
+
+    worker = models.ForeignKey(
+        Worker,
+        on_delete=models.PROTECT,
+        related_name="direct_deposit_submissions",
+        verbose_name=_("worker"),
+    )
+    bank_institution = EncryptedField(_("bank institution number"), max_length=3, blank=True)
+    bank_transit = EncryptedField(_("bank transit number"), max_length=5, blank=True)
+    bank_account = EncryptedField(_("bank account number"), max_length=12, blank=True)
+    account_last4 = models.CharField(_("account last four digits"), max_length=4, blank=True)
+    source = models.CharField(_("source"), max_length=14, choices=DirectDepositSource.choices)
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=DirectDepositStatus.choices,
+        default=DirectDepositStatus.PENDING,
+    )
+    submitted_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("submitted by"),
+    )
+    reviewed_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reviewed by"),
+    )
+    reviewed_at = models.DateTimeField(_("reviewed at"), null=True, blank=True)
+    rejection_reason = models.CharField(_("rejection reason"), max_length=300, blank=True)
+
+    #: The last digits follow the encrypted account: nothing to add to the history.
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"account_last4"})
+    audit_scrub_text: ClassVar[bool] = True
+
+    class Meta:
+        ordering = ("worker", "-created_at")
+        verbose_name = _("direct-deposit submission")
+        verbose_name_plural = _("direct-deposit submissions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("worker",),
+                condition=models.Q(status="pending", deleted_at__isnull=True),
+                name="people_direct_deposit_one_pending",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=DirectDepositStatus.values),
+                name="people_direct_deposit_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source__in=DirectDepositSource.values),
+                name="people_direct_deposit_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status="rejected") | ~models.Q(rejection_reason=""),
+                name="people_direct_deposit_rejection_reason",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.worker} — •••• {self.account_last4} ({self.get_status_display()})"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str, **params: Any) -> None:
+            errors.setdefault(field, []).append(
+                ValidationError(message, code=code, params=params or None)
+            )
+
+        check_bank(
+            self.bank_institution, self.bank_transit, self.bank_account, refuse, required=True
+        )
+        if errors:
+            raise PeopleError(errors)
+
+
+# Models defined in their own modules, registered with the app here: onboarding / offboarding
+# checklists (M-04) and worker classification (N-11).
 from .checklist_models import (  # noqa: E402, F401
     ChecklistTask,
     ChecklistTemplate,

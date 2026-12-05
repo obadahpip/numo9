@@ -26083,6 +26083,46 @@ msgstr "%(task)s est obligatoire : terminez-la au lieu de la passer."
 msgid "Say why the task is skipped."
 msgstr "Indiquez pourquoi la tâche est passée."
 
+msgid "Sign in to change direct-deposit details."
+msgstr "Connectez-vous pour modifier les coordonnées de dépôt direct."
+
+msgid "Unknown source."
+msgstr "Source inconnue."
+
+#, python-format
+msgid "This submission is %(status)s: only a pending one can change."
+msgstr "Cette soumission est à l’état « %(status)s » : seule une soumission en attente peut changer."
+
+msgid "Someone other than the person who entered the details must verify them."
+msgstr "Une personne autre que celle qui a saisi les coordonnées doit les vérifier."
+
+msgid "Attach the void cheque or bank letter before verifying."
+msgstr "Joignez le chèque annulé ou la lettre de la banque avant de vérifier."
+
+msgid "Say why the details are rejected: the employee sees it."
+msgstr "Indiquez pourquoi les coordonnées sont refusées : l’employé verra la raison."
+
+msgid "Direct-deposit details verified."
+msgstr "Coordonnées de dépôt direct vérifiées."
+
+msgid "Self-service"
+msgstr "Libre-service"
+
+msgid "HR or payroll"
+msgstr "RH ou paie"
+
+msgid "Pending verification"
+msgstr "En attente de vérification"
+
+msgid "account last four digits"
+msgstr "quatre derniers chiffres du compte"
+
+msgid "direct-deposit submission"
+msgstr "soumission de dépôt direct"
+
+msgid "direct-deposit submissions"
+msgstr "soumissions de dépôt direct"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

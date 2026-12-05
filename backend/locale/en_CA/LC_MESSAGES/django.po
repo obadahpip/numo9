@@ -24345,3 +24345,43 @@ msgstr ""
 
 msgid "Say why the task is skipped."
 msgstr ""
+
+msgid "Sign in to change direct-deposit details."
+msgstr ""
+
+msgid "Unknown source."
+msgstr ""
+
+#, python-format
+msgid "This submission is %(status)s: only a pending one can change."
+msgstr ""
+
+msgid "Someone other than the person who entered the details must verify them."
+msgstr ""
+
+msgid "Attach the void cheque or bank letter before verifying."
+msgstr ""
+
+msgid "Say why the details are rejected: the employee sees it."
+msgstr ""
+
+msgid "Direct-deposit details verified."
+msgstr ""
+
+msgid "Self-service"
+msgstr ""
+
+msgid "HR or payroll"
+msgstr ""
+
+msgid "Pending verification"
+msgstr ""
+
+msgid "account last four digits"
+msgstr ""
+
+msgid "direct-deposit submission"
+msgstr ""
+
+msgid "direct-deposit submissions"
+msgstr ""
