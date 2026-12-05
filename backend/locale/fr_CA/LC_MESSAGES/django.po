@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:35-0500\n"
+"POT-Creation-Date: 2026-12-05 11:12-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22430,3 +22430,11 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+#, python-format
+msgid "Choose the province or territory of employment (AB … YT), not %(code)s."
+msgstr "Choisissez la province ou le territoire d’emploi (AB … YT), et non %(code)s."
+
+#, python-format
+msgid "%(edition)s has no %(figure)s."
+msgstr "%(edition)s n’a pas de %(figure)s."

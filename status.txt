@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1524   Remaining: 1263   Progress: 54.68%
+TOTAL ATOMIC TASKS: 2787   Completed: 1525   Remaining: 1262   Progress: 54.72%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2104,7 +2104,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ M-02-T13 — Docs (structure model)
 
 [N-01]
-❌ N-01-T01 — PayrollConstants frozen dataclass (all fields typed Decimal)
+✅ N-01-T01 — PayrollConstants frozen dataclass (all fields typed Decimal)
 ❌ N-01-T02 — constants_for(pay_date, jurisdiction) using edition resolver; cache keyed by edition id
 ❌ N-01-T03 — Year-boundary rule tests (work in Dec, paid Jan → next year)
 ❌ N-01-T05 — Cache invalidation on activation
