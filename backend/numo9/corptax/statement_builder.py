@@ -62,8 +62,10 @@ from django.utils.translation import gettext as _
 
 from numo9.reports.engine import ReportRow
 
+from .statement_side import assert_reconciled, side_by_side
 from .statements import (
     IS_LAYOUT,
+    SIDE_BY_SIDE,
     TAX_IS,
     ZERO,
     Figures,
@@ -137,6 +139,19 @@ def income_figures(book: str, start: dt.date, end: dt.date) -> tuple[Figures, di
     return figures, signs
 
 
+def pnl_signs() -> dict[str, int]:
+    """Row key → the sign its income-statement section shows it with, for every P&L account."""
+    from numo9.ledger.models import Account
+
+    by_subtype = {sub: line.sign for line in _sections(IS_LAYOUT) for sub in line.subtypes}
+    return {
+        f"account:{code}": by_subtype.get(subtype, 1)
+        for code, subtype in Account.objects.filter(deleted_at__isnull=True).values_list(
+            "code", "subtype"
+        )
+    }
+
+
 @dataclass
 class AdjustmentGroup:
     """One Schedule 1 category's book-tax differences of the year."""
@@ -197,6 +212,7 @@ def adjustment_groups(
 
     schedule = schedule1(organisation, date_from=start, date_to=end)
     effects = account_effects(start, end)
+    signs = {**pnl_signs(), **signs}
     groups: list[AdjustmentGroup] = []
     for kind, lines in (("addition", schedule.additions), ("deduction", schedule.deductions)):
         for line in lines:
@@ -303,6 +319,24 @@ def build_income(
     line = tax_line(organisation, tax_year)
     income_tax_values(tax, line)
     rows = render(IS_LAYOUT, tax)
+    explanations = row_explanations(groups)
+    problems: list[dict[str, Any]] = []
+    if view == SIDE_BY_SIDE:
+        # K-08-T08: the accounting book beside it — booked income taxes above net income (added
+        # back on Schedule 1), so its income-tax line is 0.00 and net income after tax is its NI.
+        accounting, _signs = income_figures(Book.ACCOUNTING, start, end)
+        accounting_ni = accounting.values["net_income_for_tax"][0] or ZERO
+        accounting.values["income_tax"] = [ZERO]
+        accounting.values["net_income_after_tax"] = [accounting_ni]
+        rows = side_by_side(render(IS_LAYOUT, accounting), rows)
+        expected = {
+            row.key: sum((Decimal(e["amount"]) for e in explanations.get(row.key, [])), ZERO)
+            for row in rows
+            if row.key.startswith("account:")
+        }
+        expected["net_income_for_tax"] = schedule.total_additions - schedule.total_deductions
+        expected["income_tax"] = line.amount
+        problems = assert_reconciled(rows, expected, organisation)
     extras: dict[str, Any] = {
         "adjustments": [group.as_dict() for group in groups],
         "schedule1": {
@@ -312,10 +346,11 @@ def build_income(
             "tax_net_income": f"{schedule.tax_net_income:.2f}",
             "reconciled": schedule.difference == ZERO,
         },
-        "explanations": row_explanations(groups),
+        "explanations": explanations,
         "tax_line": line.as_dict(),
         "loss_carry_forward": loss_carry_forward(organisation, tax_year).as_dict(),
-        "alerts": [*tax_line_alerts(line), *loss_alerts(line)],
+        "alerts": [*problems, *tax_line_alerts(line), *loss_alerts(line)],
+        "reconciled": not problems,
     }
     return TaxStatement(TAX_IS, tax_year, view, start, end, rows, extras)
 
@@ -576,6 +611,72 @@ def balance_alerts(rows: list[ReportRow], labels: list[str]) -> list[dict[str, A
     return found
 
 
+def balance_expected(rows: list[ReportRow], end: dt.date) -> dict[str, Decimal]:
+    """Row key → the adjustment the one-book lines give a balance-sheet account outside the
+    capital assets (sign of its section): tax-only − accounting-only at ``end``."""
+    from numo9.ledger import balances
+    from numo9.ledger.models import Account, Book
+
+    from .statements import BS_LAYOUT, CAPITAL_ASSETS
+
+    signs = {sub: line.sign for line in _sections(BS_LAYOUT) for sub in line.subtypes}
+    accounts = {
+        a.code: a
+        for a in Account.objects.filter(deleted_at__isnull=True).exclude(subtype__in=CAPITAL_ASSETS)
+    }
+    ids = [a.pk for a in accounts.values()]
+    acc_only = balances.balances(Book.ACCOUNTING, as_of=end, accounts=ids, one_book_only=True)
+    tax_only = balances.balances(Book.TAX, as_of=end, accounts=ids, one_book_only=True)
+    out: dict[str, Decimal] = {}
+    for row in rows:
+        code = row.key.removeprefix("account:")
+        account = accounts.get(code) if row.key.startswith("account:") else None
+        if account is None:
+            continue
+        diff = tax_only.get(account.pk, ZERO) - acc_only.get(account.pk, ZERO)
+        out[row.key] = signs.get(account.subtype, 1) * diff
+    return out
+
+
+def balance_explanations(
+    rows: list[ReportRow], income_tax: IncomeTaxOnBalanceSheet
+) -> dict[str, list[dict[str, Any]]]:
+    """Row key → why its adjustment is there (side by side), by explanation key."""
+    capital: set[str] = set()
+    inside = False
+    for row in rows:
+        if row.key == "section:capital_assets":
+            inside = True
+            continue
+        if row.key == "total:capital_assets":
+            inside = False
+        if inside:
+            capital.add(row.key)
+    out: dict[str, list[dict[str, Any]]] = {}
+
+    def add(key: str, explain: str, amount: Decimal) -> None:
+        if amount != ZERO:
+            out.setdefault(key, []).append({"category": explain, "amount": f"{amount:.2f}"})
+
+    for row in rows:
+        if row.kind != "row" or len(row.values) != 3:
+            continue
+        adjustment = row.values[1] or ZERO
+        if row.key in capital:
+            add(row.key, "capital_assets_at_ucc", adjustment)
+        elif row.key == "current_tax_payable":
+            add(row.key, "income_tax_payable", adjustment)
+        elif row.key == "current_year_earnings":
+            add(row.key, "income_tax_current_year", -income_tax.current_year)
+            add(row.key, "one_book_entries", adjustment + income_tax.current_year)
+        elif row.key == "retained_earnings":
+            add(row.key, "income_tax_earlier_years", -income_tax.earlier_years)
+            add(row.key, "one_book_entries", adjustment + income_tax.earlier_years)
+        else:
+            add(row.key, "one_book_entries", adjustment)
+    return out
+
+
 def income_tax_on_balance_sheet(
     organisation: Any, line: Any, start: dt.date
 ) -> IncomeTaxOnBalanceSheet:
@@ -600,10 +701,21 @@ def build_balance(
     tax.accounts["section:capital_assets"] = []  # at UCC instead (K-08-T06)
     tax.slots["slot:ucc"] = ucc_rows(reconciliation, end)
     rows = balance_totals(render(BS_LAYOUT, tax))
+    labels = [str(_("Tax"))]
+    problems: list[dict[str, Any]] = []
+    explanations: dict[str, list[dict[str, Any]]] = {}
+    if view == SIDE_BY_SIDE:
+        accounting = balance_figures_for(organisation, Book.ACCOUNTING, end, income_tax)
+        rows = side_by_side(balance_totals(render(BS_LAYOUT, accounting)), rows)
+        labels = [str(_("Accounting")), str(_("Adjustments")), str(_("Tax"))]
+        expected = balance_expected(rows, end)
+        problems = assert_reconciled(rows, expected, organisation)
+        explanations = balance_explanations(rows, income_tax)
     alerts = [
+        *problems,
         *tax_line_alerts(line),
         *ucc_alerts(reconciliation),
-        *balance_alerts(rows, [str(_("Tax"))]),
+        *balance_alerts(rows, labels),
     ]
     extras: dict[str, Any] = {
         "tax_line": line.as_dict(),
@@ -619,7 +731,9 @@ def build_balance(
         },
         "ucc_reconciliation": reconciliation.as_dict(),
         "loss_carry_forward": loss_carry_forward(organisation, tax_year).as_dict(),
+        "explanations": explanations,
         "alerts": [*alerts, *loss_alerts(line)],
+        "reconciled": not problems,
     }
     return TaxStatement(TAX_BS, tax_year, view, start, end, rows, extras)
 
