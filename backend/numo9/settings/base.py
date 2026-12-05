@@ -88,6 +88,7 @@ INSTALLED_APPS = [
     "numo9.packs",  # K-06 management packs and engagement templates
     "numo9.assets",  # I-01 fixed-asset register (Fixed assets & CCA)
     "numo9.capture",  # E-05 receipt and bill capture (OCR)
+    "numo9.payroll",  # N-12 CRA payroll tables (Payroll — Canada)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
