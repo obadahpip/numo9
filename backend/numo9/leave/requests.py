@@ -94,9 +94,16 @@ def working_time(
     ends_morning: bool = False,
     hours: Decimal | None = None,
 ) -> Time:
-    """Days and hours a request takes, per year (weekdays only until M-03-T08)."""
+    """Days and hours a request takes, per year: weekdays that are not statutory holidays of
+    the worker's province (the federal calendar for a policy under the Canada Labour Code) —
+    ``working_days.count`` (M-03-T08)."""
     counted = working_days.count(
-        worker, start, end, starts_afternoon=starts_afternoon, ends_morning=ends_morning
+        worker,
+        start,
+        end,
+        starts_afternoon=starts_afternoon,
+        ends_morning=ends_morning,
+        jurisdiction=policy.jurisdiction,
     )
     if hours is not None:
         if not counted.days:

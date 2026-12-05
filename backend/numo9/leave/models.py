@@ -698,7 +698,7 @@ class LeaveRequest(AuditedModel, OrgOwnedModel):
     Part days: ``starts_afternoon`` (the first day counts half), ``ends_morning`` (the last day
     counts half), or ``hours`` for a single day. ``days`` / ``hours_total`` are the working time
     the request takes — worked out by ``numo9.leave.working_days`` when it is created or changed
-    (weekdays only until M-03-T08 adds the province's statutory holidays).
+    (weekdays that are not statutory holidays of the province of employment, M-03-T08).
 
     Lifecycle (``numo9.leave.requests``): draft → submitted → approved / rejected; draft,
     submitted and approved requests can be cancelled. Approval posts the "taken" entries — one per
