@@ -178,3 +178,58 @@ def priced_run(org: Organisation, gross: str, employer: str = "0.00", **fields: 
     line(pay_run, worker(org, status="active"), items)
     pay_run.refresh_from_db()
     return pay_run
+
+
+#: Statutory items added to each line of ``approved_run`` (synthetic amounts — N-04 computes
+#: the real ones): (kind, code, amount).
+STATUTORY_ITEMS: list[tuple[str, str, str]] = [
+    (PayItemKind.STATUTORY, "cpp", "143.27"),
+    (PayItemKind.STATUTORY, "ei", "42.63"),
+    (PayItemKind.STATUTORY, "income_tax", "382.10"),
+    (PayItemKind.EMPLOYER, "cpp_employer", "143.27"),
+    (PayItemKind.EMPLOYER, "ei_employer", "59.68"),
+]
+
+
+def chart_org(name: str = "Maple & Pine Supply Co.") -> Organisation:
+    """An organisation with the Ontario chart and gross wages mapped to 6300 Salaries and
+    wages."""
+    from numo9.ledger.models import Account
+    from numo9.ledger.template import load_template
+    from numo9.payroll.models import GLPurpose, PayrollGLMap
+
+    org = Organisation.objects.create(name=name)
+    load_template(org, "ON")
+    with org_context(org):
+        PayrollGLMap(
+            organisation=org,
+            purpose=GLPurpose.GROSS_WAGES,
+            account=Account.objects.get(code="6300"),
+        ).save()
+    return org
+
+
+def approved_run(org: Organisation, team: dict[str, Any], **fields: Any) -> PayRun:
+    """A regular run for Maya Chen (68,000, Operations) and Omar Haddad (92,500), each with the
+    synthetic statutory items, calculated and submitted by Dana and approved by Omar."""
+    from numo9.payroll.approvals import approve, submit_for_approval
+    from numo9.payroll.population import create_regular_run
+    from numo9.payroll.runs import add_item, calculate
+    from numo9.people.assignments import assign
+    from tests.people_helpers import department, position
+
+    sched = schedule(org)
+    maya = employee(org, sched, "Maya", "Chen")
+    employee(org, sched, "Omar", "Haddad", annual_salary=Decimal("92500.00"))
+    ops = department(org, "OPS", "Operations")
+    clerk = position(org, "Clerk", ops)
+    with org_context(org):
+        assign(maya, clerk, None, dt.date(2026, 1, 5))
+    pay_run = create_regular_run(sched, *PERIOD, user=team["dana"], **fields)
+    with org_context(org):
+        for row in pay_run.lines.all():
+            for kind, code, amount in STATUTORY_ITEMS:
+                add_item(row, kind=kind, code=code, amount=Decimal(amount), manual=False)
+    pay_run = calculate(pay_run, team["dana"])
+    pay_run = submit_for_approval(pay_run, team["dana"])
+    return approve(pay_run, team["omar"])

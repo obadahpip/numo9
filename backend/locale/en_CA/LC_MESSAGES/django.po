@@ -23679,3 +23679,15 @@ msgstr ""
 #, python-format
 msgid "%(purpose)s is already mapped for this department."
 msgstr ""
+
+#, python-format
+msgid "This pay run can't be posted because the %(module)s lock date is %(date)s. Ask an adviser to move the lock date or change the pay date."
+msgstr ""
+
+#, python-format
+msgid "%(run)s · %(start)s – %(end)s"
+msgstr ""
+
+#, python-format
+msgid "%(run)s is already posted (journal %(journal)s): a pay run posts once."
+msgstr ""
