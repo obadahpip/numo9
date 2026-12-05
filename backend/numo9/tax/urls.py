@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api, filing_api, resolve_api, returns_api, settings_api
+from . import api, filing_api, gifi_api, resolve_api, returns_api, settings_api
 
 ORG = "o/<uuid:org>/"
 REG = f"{ORG}tax/registrations/<uuid:public_id>/"
@@ -101,4 +101,26 @@ urlpatterns = [
         name="tax-return-checklist",
     ),
     path(f"{RET}/tie-out", returns_api.TaxReturnTieOutView.as_view(), name="tax-return-tie-out"),
+    # GIFI & T2 export (G-07-T08)
+    path(
+        f"{ORG}tax/gifi/mappings", gifi_api.GifiMappingListView.as_view(), name="tax-gifi-mappings"
+    ),
+    path(f"{ORG}tax/gifi/codes", gifi_api.GifiCodeTreeView.as_view(), name="tax-gifi-codes"),
+    path(f"{ORG}tax/gifi/suggest", gifi_api.GifiSuggestView.as_view(), name="tax-gifi-suggest"),
+    path(f"{ORG}tax/gifi/export", gifi_api.GifiExportView.as_view(), name="tax-gifi-export"),
+    path(
+        f"{ORG}tax/gifi/export/csv",
+        gifi_api.GifiExportCsvView.as_view(),
+        name="tax-gifi-export-csv",
+    ),
+    path(
+        f"{ORG}tax/gifi/export/gfi",
+        gifi_api.GifiExportGfiView.as_view(),
+        name="tax-gifi-export-gfi",
+    ),
+    path(
+        f"{ORG}tax/gifi/schedule-141",
+        gifi_api.Schedule141View.as_view(),
+        name="tax-gifi-schedule-141",
+    ),
 ]

@@ -52,3 +52,23 @@ RETURNS_FILE = register(
         Risk.HIGH,
     )
 )
+
+# ---- GIFI & T2 export (G-07-T08) ---------------------------------------------------------------
+
+GIFI_VIEW = register(
+    Permission(
+        "tax.gifi.view",
+        _("See GIFI mappings and the T2 export (Schedules 100, 125, 141) and download it"),
+        "tax",
+        Risk.LOW,
+    )
+)
+
+GIFI_MAP = register(
+    Permission(
+        "tax.gifi.map",
+        _("Map accounts to GIFI codes and answer Schedule 141"),
+        "tax",
+        Risk.MEDIUM,
+    )
+)

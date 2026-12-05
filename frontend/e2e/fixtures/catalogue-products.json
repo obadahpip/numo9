@@ -448,7 +448,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 20,
-      "feature_count": 8,
+      "feature_count": 10,
       "features": [
         {
           "key": "tax.codes.read",
@@ -511,6 +511,22 @@
           "description": "Choose CCA claims, post them to the tax book and reopen them",
           "description_i18n_key": "catalogue.feature.tax.cca.write",
           "area": "cca",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "tax.gifi.read",
+          "description": "See GIFI mappings and the T2 GIFI export and download it",
+          "description_i18n_key": "catalogue.feature.tax.gifi.read",
+          "area": "gifi",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "tax.gifi.write",
+          "description": "Map accounts to GIFI codes and answer Schedule 141",
+          "description_i18n_key": "catalogue.feature.tax.gifi.write",
+          "area": "gifi",
           "action": "write",
           "is_read_only": false
         }

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:59-0500\n"
+"POT-Creation-Date: 2026-12-05 11:25-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -13742,7 +13742,7 @@ msgid "Post"
 msgstr ""
 
 msgid "schedule"
-msgstr ""
+msgstr "annexe"
 
 msgid "An RFC 5545 recurrence rule, e.g. FREQ=MONTHLY;INTERVAL=1."
 msgstr ""
@@ -21562,3 +21562,174 @@ msgstr "Non déductible"
 
 msgid "Credit terms"
 msgstr "Conditions de crédit"
+
+msgid "See GIFI mappings and the T2 GIFI export and download it"
+msgstr "Voir les correspondances IGRF et l’exportation IGRF de la T2, et la télécharger"
+
+msgid "Map accounts to GIFI codes and answer Schedule 141"
+msgstr "Associer les comptes aux codes IGRF et répondre à l’annexe 141"
+
+msgid "Schedule 100 — Balance sheet"
+msgstr "Annexe 100 — Bilan"
+
+msgid "Schedule 125 — Income statement"
+msgstr "Annexe 125 — État des résultats"
+
+msgid "sign"
+msgstr "signe"
+
+msgid "No such account."
+msgstr "Ce compte n’existe pas."
+
+msgid "Unknown account type."
+msgstr "Type de compte inconnu."
+
+msgid "Unknown account sub-type."
+msgstr "Sous-type de compte inconnu."
+
+msgid "Map every account with a tax-book balance and make the balance sheet balance before you export."
+msgstr "Associez chaque compte qui a un solde dans le livre fiscal et équilibrez le bilan avant d’exporter."
+
+msgid "Total assets (2599)"
+msgstr "Total de l’actif (2599)"
+
+msgid "Total liabilities (3499)"
+msgstr "Total du passif (3499)"
+
+msgid "Shareholder equity incl. the year's earnings (3620)"
+msgstr "Avoir des actionnaires, y compris les résultats de l’exercice (3620)"
+
+msgid "Net income incl. other comprehensive income (3680)"
+msgstr "Bénéfice net, y compris les autres éléments du résultat étendu (3680)"
+
+#, python-format
+msgid "%(code)s is an income-statement code: a balance-sheet account maps to a GIFI code from 1000 to 3849."
+msgstr "%(code)s est un code de l’état des résultats : un compte de bilan correspond à un code IGRF de 1000 à 3849."
+
+#, python-format
+msgid "%(code)s is a balance-sheet code: a revenue or expense account maps to a GIFI code from 8000 to 9999 (7000–7020 for other comprehensive income)."
+msgstr "%(code)s est un code du bilan : un compte de revenus ou de charges correspond à un code IGRF de 8000 à 9999 (7000 à 7020 pour les autres éléments du résultat étendu)."
+
+#, python-format
+msgid "%(code)s can't be used: it is a total line or no longer on the CRA list."
+msgstr "%(code)s ne peut pas être utilisé : c’est une ligne de total ou il ne figure plus sur la liste de l’ARC."
+
+msgid "GIFI mapping"
+msgstr "correspondance IGRF"
+
+msgid "GIFI mappings"
+msgstr "correspondances IGRF"
+
+msgid "The account belongs to another organisation."
+msgstr "Le compte appartient à une autre organisation."
+
+msgid "Audit report"
+msgstr "Rapport d’audit"
+
+msgid "Review engagement report"
+msgstr "Rapport de mission d’examen"
+
+msgid "Compilation engagement (formerly Notice to Reader)"
+msgstr "Mission de compilation (anciennement avis au lecteur)"
+
+msgid "No accountant's report (prepared by the corporation)"
+msgstr "Aucun rapport du comptable (préparés par la société)"
+
+msgid "ASPE"
+msgstr "NCECF"
+
+msgid "IFRS"
+msgstr "IFRS"
+
+msgid "Other / disclosed basis"
+msgstr "Autre / référentiel indiqué"
+
+msgid "tax year end"
+msgstr "fin de l’année d’imposition"
+
+msgid "type of involvement"
+msgstr "type de participation"
+
+msgid "prepared by the practice"
+msgstr "préparés par le cabinet"
+
+msgid "accountant or firm"
+msgstr "comptable ou cabinet"
+
+msgid "the accountant has a professional designation"
+msgstr "le comptable possède un titre professionnel"
+
+msgid "the accountant is connected with the corporation"
+msgstr "le comptable est lié à la société"
+
+msgid "the report expresses a reservation"
+msgstr "le rapport exprime une réserve"
+
+msgid "notes to the financial statements prepared"
+msgstr "notes complémentaires aux états financiers préparées"
+
+msgid "subsequent events disclosed"
+msgstr "événements postérieurs présentés"
+
+msgid "assets revalued"
+msgstr "actifs réévalués"
+
+msgid "contingent liabilities disclosed"
+msgstr "passifs éventuels présentés"
+
+msgid "commitments disclosed"
+msgstr "engagements présentés"
+
+msgid "investments in joint ventures or partnerships"
+msgstr "placements dans des coentreprises ou des sociétés de personnes"
+
+msgid "accounting standards"
+msgstr "normes comptables"
+
+msgid "Schedule 141"
+msgstr "Annexe 141"
+
+msgid "Schedule 141 answers"
+msgstr "Réponses de l’annexe 141"
+
+msgid "See GIFI mappings and the T2 export (Schedules 100, 125, 141) and download it"
+msgstr "Voir les correspondances IGRF et l’exportation T2 (annexes 100, 125, 141), et la télécharger"
+
+msgid "Accountant or firm"
+msgstr "Comptable ou cabinet"
+
+msgid "Prepared by the practice"
+msgstr "Préparés par le cabinet"
+
+msgid "Does the accountant have a professional designation?"
+msgstr "Le comptable possède-t-il un titre professionnel?"
+
+msgid "Is the accountant connected with the corporation?"
+msgstr "Le comptable est-il lié à la société?"
+
+msgid "Type of involvement with the financial statements"
+msgstr "Type de participation aux états financiers"
+
+msgid "Has the accountant expressed a reservation?"
+msgstr "Le comptable a-t-il exprimé une réserve?"
+
+msgid "Were notes to the financial statements prepared?"
+msgstr "Des notes complémentaires aux états financiers ont-elles été préparées?"
+
+msgid "Are subsequent events mentioned in the notes?"
+msgstr "Les notes mentionnent-elles des événements postérieurs?"
+
+msgid "Is re-evaluation of asset information mentioned?"
+msgstr "Une réévaluation des actifs est-elle mentionnée?"
+
+msgid "Is contingent liability information mentioned?"
+msgstr "Des passifs éventuels sont-ils mentionnés?"
+
+msgid "Is information regarding commitments mentioned?"
+msgstr "Des engagements sont-ils mentionnés?"
+
+msgid "Does the corporation have investments in joint ventures or partnerships?"
+msgstr "La société a-t-elle des placements dans des coentreprises ou des sociétés de personnes?"
+
+msgid "Accounting standards used"
+msgstr "Normes comptables utilisées"
