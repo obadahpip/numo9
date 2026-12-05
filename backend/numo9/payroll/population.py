@@ -1,7 +1,8 @@
 """Run population (N-02-T07): who a regular run pays, and their regular pay for the period.
 
 ``create_regular_run(schedule, period_start, period_end, pay_date=None, user=…)`` creates a
-draft regular run (pay date = the schedule's nominal pay date unless given) and populates it;
+draft regular run (pay date = the period's pay date after the holiday rule, N-02-T03, unless
+given) and populates it;
 ``populate(run)`` (re)fills a draft or calculated run — calling it again adds newly eligible
 workers and refreshes their generated regular-pay item; items typed by a person are kept.
 
@@ -222,7 +223,10 @@ def create_regular_run(
     *,
     user: Any = None,
 ) -> PayRun:
-    """A new draft regular run for the period, populated."""
+    """A new draft regular run for the period, populated (pay date: the period's, after the
+    schedule's holiday rule — N-02-T03 — unless given)."""
+    from .periods import pay_date_for
+
     with org_context(schedule.organisation), transaction.atomic():
         run = PayRun(
             organisation_id=schedule.organisation_id,
@@ -230,7 +234,7 @@ def create_regular_run(
             run_type=PayRunType.REGULAR,
             period_start=period_start,
             period_end=period_end,
-            pay_date=pay_date or schedule.nominal_pay_date(period_end),
+            pay_date=pay_date or pay_date_for(schedule, period_end),
             created_by=person(user),
         )
         run.full_clean()
