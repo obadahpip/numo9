@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Inventory pricing — Price scenario editor">
+<title>Numo9 wireframe — Inventory pricing — Price scenario editor</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Pricing › Scenarios</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Winter markdown — dining</text>
+<rect x="370" y="108" width="53.0" height="22" rx="11" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="396.5" y="123" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Draft</text>
+<rect x="430" y="108" width="72.8" height="22" rx="11" fill="#FEF0C7" stroke="#FEF0C7" stroke-width="1"/>
+<text x="466.4" y="123" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">Estimate</text>
+<text x="24" y="152" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Baseline 1 Sep – 30 Nov 2026 · current prices from Retail (CAD) · created from Movement &amp; cover (dead stock)</text>
+<circle cx="560" cy="118" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="560" y="122" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="166" width="1392" height="64" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="186" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Change selected</text>
+<rect x="40" y="194" width="150" height="28" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="50" y="213" font-size="12" fill="#111111" font-weight="400" text-anchor="start">− %  ▾</text>
+<rect x="196" y="194" width="80" height="28" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="206" y="213" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10</text>
+<text x="300" y="186" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Elasticity ⓘ</text>
+<rect x="300" y="194" width="90" height="28" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="310" y="213" font-size="12" fill="#111111" font-weight="400" text-anchor="start">−1.5</text>
+<text x="410" y="186" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Rounding</text>
+<rect x="410" y="194" width="150" height="28" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="420" y="213" font-size="12" fill="#111111" font-weight="400" text-anchor="start">End in .99 ▾</text>
+<rect x="580" y="192" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="640.0" y="213" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Apply to 3</text>
+<rect x="1180" y="192" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1230.0" y="213" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Compare</text>
+<rect x="1290" y="192" width="110" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1345.0" y="213" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Apply…</text>
+<circle cx="28" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="28" y="174" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="392" cy="178" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="392" y="182" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="980" y="240" width="436" height="110" rx="8" fill="#FFFFFF" stroke="#175CD3" stroke-width="1"/>
+<text x="996" y="262" font-size="12" fill="#175CD3" font-weight="700" text-anchor="start">Elasticity — % change in units for a 1 % price change</text>
+<text x="996" y="284" font-size="12" fill="#111111" font-weight="400" text-anchor="start">−1.5: a 10 % price cut sells about 15 % more units.</text>
+<text x="996" y="304" font-size="12" fill="#111111" font-weight="400" text-anchor="start">0 (default): units stay at the baseline. Units never go below 0.</text>
+<text x="996" y="324" font-size="12" fill="#111111" font-weight="400" text-anchor="start">An estimate from your judgement or history, not a forecast.</text>
+<circle cx="1404" cy="248" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="252" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="360" width="1392" height="210" rx="8" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="386" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Item</text>
+<text x="240" y="386" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Change</text>
+<text x="384" y="386" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Current</text>
+<text x="474" y="386" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">New price</text>
+<text x="554" y="386" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Δ price</text>
+<text x="694" y="386" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Units base → proj.</text>
+<text x="884" y="386" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Revenue base → proj.</text>
+<text x="1054" y="386" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">CM base → proj.</text>
+<text x="1144" y="386" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Δ CM</text>
+<text x="1160" y="386" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Checks</text>
+<line x1="32" y1="398" x2="1302" y2="398" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="430" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="240" y="430" font-size="13" fill="#111111" font-weight="400" text-anchor="start">−10 %</text>
+<text x="384" y="430" font-size="13" fill="#111111" font-weight="400" text-anchor="end">120.00</text>
+<text x="474" y="430" font-size="13" fill="#111111" font-weight="400" text-anchor="end">107.99</text>
+<text x="554" y="430" font-size="13" fill="#B42318" font-weight="400" text-anchor="end">−12.01</text>
+<text x="694" y="430" font-size="13" fill="#111111" font-weight="400" text-anchor="end">300 → 345.0</text>
+<text x="884" y="430" font-size="13" fill="#111111" font-weight="400" text-anchor="end">36,000 → 37,258</text>
+<text x="1054" y="430" font-size="13" fill="#111111" font-weight="400" text-anchor="end">13,320 → 11,005</text>
+<text x="1144" y="430" font-size="13" fill="#B42318" font-weight="400" text-anchor="end">−2,315</text>
+<text x="1160" y="430" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<line x1="32" y1="442" x2="1302" y2="442" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TB-200 Oak table</text>
+<text x="240" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">−10 %</text>
+<text x="384" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="end">900.00</text>
+<text x="474" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="end">809.99</text>
+<text x="554" y="474" font-size="13" fill="#B42318" font-weight="400" text-anchor="end">−90.01</text>
+<text x="694" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="end">40 → 46.0</text>
+<text x="884" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="end">36,000 → 37,260</text>
+<text x="1054" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="end">9,720 → 6,520</text>
+<text x="1144" y="474" font-size="13" fill="#B42318" font-weight="400" text-anchor="end">−3,200</text>
+<text x="1160" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<line x1="32" y1="486" x2="1302" y2="486" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="start">LMP-30 Brass floor lamp</text>
+<text x="240" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Target price</text>
+<text x="384" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">90.00</text>
+<text x="474" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">64.99</text>
+<text x="554" y="518" font-size="13" fill="#B42318" font-weight="400" text-anchor="end">−25.01</text>
+<text x="694" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">150 → 212.5</text>
+<text x="884" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">13,500 → 13,810</text>
+<text x="1054" y="518" font-size="13" fill="#111111" font-weight="400" text-anchor="end">5,130 → 1,895</text>
+<text x="1144" y="518" font-size="13" fill="#B42318" font-weight="400" text-anchor="end">−3,235</text>
+<text x="1160" y="518" font-size="13" fill="#B54708" font-weight="400" text-anchor="start">⚠ Below landed cost 66.40</text>
+<line x1="32" y1="530" x2="1302" y2="530" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="562" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SET-5 Oak dining set</text>
+<text x="240" y="562" font-size="13" fill="#111111" font-weight="400" text-anchor="start">No sales</text>
+<text x="384" y="562" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,800.00</text>
+<text x="474" y="562" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,619.99</text>
+<text x="554" y="562" font-size="13" fill="#B42318" font-weight="400" text-anchor="end">−180.01</text>
+<text x="694" y="562" font-size="13" fill="#111111" font-weight="400" text-anchor="end">expected 5</text>
+<text x="884" y="562" font-size="13" fill="#111111" font-weight="400" text-anchor="end">— → 8,100</text>
+<text x="1054" y="562" font-size="13" fill="#111111" font-weight="400" text-anchor="end">— → 2,099</text>
+<text x="1144" y="562" font-size="13" fill="#027A48" font-weight="400" text-anchor="end">+2,099</text>
+<text x="1160" y="562" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ⓘ Manual units</text>
+<line x1="32" y1="574" x2="1302" y2="574" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="1404" cy="378" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="382" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<circle cx="1404" cy="472" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="476" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="580" width="1392" height="48" rx="8" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="40" y="610" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="start">Totals (estimate)   Units 490 → 608.5   Revenue 85,500.00 → 96,428.00 (+12.8 %)   CM 28,170.00 → 21,519.00 (−6,651.00, −23.6 %)   2 checks</text>
+<circle cx="1404" cy="574" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="578" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="40" y="652" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">Projections are estimates based on the baseline period and your elasticity; they are not forecasts and don't change any price until applied.</text>
+<circle cx="1404" cy="646" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1404" y="650" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="24" y="800" width="1392" height="150" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="826" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 Status Draft and the “Estimate” label; baseline period and the price list current prices come from</text>
+<text x="40" y="850" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 Change per line or for the selection: + / − %, + / − $, target margin %, target price · 3 Elasticity (default 0) and rounding (none, .99, .95, .05, whole dollar)</text>
+<text x="40" y="874" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4 Elasticity explainer · 5 Side-by-side baseline → projected with signed deltas (− red, + green, words not colour only)</text>
+<text x="40" y="898" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6 Guard rails per line: below landed cost, below minimum margin, units floored at 0, archived item, no sales (manual expected units)</text>
+<text x="40" y="922" font-size="12" fill="#111111" font-weight="400" text-anchor="start">7 Sticky totals bar · 8 Projection disclaimer — scenarios never change live prices until applied</text>
+</svg>

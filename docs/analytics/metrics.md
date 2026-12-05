@@ -174,6 +174,16 @@ change is audited.
   nothing posts until someone reviews and posts the draft (H-04). The dialog's value is an
   estimate (quantity × the average unit value at the location); the posted value is the costing
   method's.
-- **Markdown scenario**: hands the items to price scenarios (H-12). Until H-12 exists the action is
-  shown disabled with its reason and the API answers 409
+- **Markdown scenario**: hands the items to price scenarios (H-12-T09): a draft scenario holding
+  each item once, −20 % ending in .99 by default, opened from the notice; nothing is applied
+  ([Margins and price scenarios](../user-guide/pricing.md)). Should price scenarios be unavailable
+  the action is shown disabled with its reason and the API answers 409
   (`inventory.analytics.markdown_unavailable`).
+
+## Margins and contribution margin (H-12)
+
+Gross profit, GM %, the variable costs beyond COGS, contribution margin (CM = revenue − COGS −
+other variable costs), CM % and CM per unit — and the price scenarios built on them — are defined
+in [Margins and price scenarios](../user-guide/pricing.md). They read the same `SalesItemFact`
+snapshot as the rankings above; CM, CM % and GM % come from the Formula Registry keys
+`inventory.contribution_margin`, `inventory.cm_ratio` and `inventory.gross_margin_pct`.

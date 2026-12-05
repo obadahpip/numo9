@@ -1679,7 +1679,8 @@ Inventory analytics (H-09, H-10; definitions in `docs/analytics/metrics.md`):
   while stock is on hand, default 180), `slow_cover_days` (cover above, 180), `fast_cover_days`
   (cover at most, 30), `window` (default analysis window: 30 / 90 / 180 / 365, 90),
   `exclude_stockouts` (default off). Check: 1 … 3650 days, fast < slow, window one of the four.
-  Forced RLS.
+  H-12 price guard rail: `min_margin_pct` (minimum projected contribution margin %, default 0;
+  check −100 < value < 100). Forced RLS.
 - `inventory_stockdailysnapshot` (H-10) — derived rows written only by `numo9.inventory.snapshots`
   (nightly job `numo9.inventory.stock_snapshots`, on demand for an analysis window, command
   `backfill_stock_snapshots`): `date`, `item_id`, `location_id`, `qty` (closing on hand in the base
@@ -1717,6 +1718,28 @@ The EOQ reorder engine's inputs (H-11-T07); formulas come from the
   365 days, default 365), `auto_draft` (draft POs from suggestions nightly, never submitted;
   default off), `digest_enabled` (weekly reorder digest, default on), `last_digest_on` (date
   the weekly digest last ran — once per ISO week, H-11-T16).
+Margins & price optimisation (H-12; guide in `docs/user-guide/pricing.md`):
+
+- `inventory_variablecostrule` — audited, soft-deleted: `scope` (`item` / `category` /
+  `organisation`) with `item_id` or `category_id` (check: exactly the scope's target), `kind`
+  (`freight_out`, `commission`, `payment_processing`, `packaging`, `other`), `name`, `basis`
+  (`amount` per unit in base currency, `pct_revenue`, `pct_cost` — % of COGS), `value` (≥ 0; ≤ 100
+  for a percentage), optional `account_id` (expense account, informational), `effective_from` …
+  `effective_to` (inclusive, open end). Live rules of the same kind and scope target never overlap
+  in time (`clean`). For each kind the most specific rule in force on a sale's date wins (item ›
+  nearest category › organisation). Forced RLS.
+- `inventory_pricescenario` — audited, soft-deleted: `name`, `status` (`draft` / `applied` /
+  `discarded`), `source` (`manual` / `markdown` — from Movement & cover), `baseline_from` …
+  `baseline_to` (check: ordered), `price_list_id` (where current prices come from) and its
+  `currency`, `notes`, `projected_on` + `totals` (cache of the last projection, not audited),
+  `applied_price_list_id`, `applied_from`, `applied_at`, `applied_by_id` (check: an applied scenario
+  names its list and date). Forced RLS.
+- `inventory_pricescenarioline` — one per scenario × item (unique): `current_price`, `change_type`
+  (`pct`, `amount`, `target_margin`, `target_price`), `change_value`, `elasticity` (% volume change
+  per 1 % price change, −50 … 50, default 0), `rounding` (`none`, `99`, `95`, `05`, `whole`),
+  `expected_units` (manual units for an item without baseline sales), baseline `units`,
+  `revenue`, `cogs`, `variable_costs`, `cm`, `unit_cost` (landed), projected `price`, `units`
+  (check ≥ 0), `revenue`, `cogs`, `variable_costs`, `cm`, `warnings` (guard rails). Forced RLS.
 
 ## Finance (`finance`) {#finance}
 

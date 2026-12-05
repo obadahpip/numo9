@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:54-0500\n"
+"POT-Creation-Date: 2026-12-05 13:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -794,7 +794,7 @@ msgid "Receive money %(date)s"
 msgstr "Réception d’argent du %(date)s"
 
 msgid "Enter a date as YYYY-MM-DD."
-msgstr "Entrez une date au format AAAA-MM-JJ."
+msgstr "Saisissez une date au format AAAA-MM-JJ."
 
 msgid "Choose posted or reversed."
 msgstr "Choisissez comptabilisée ou contrepassée."
@@ -12926,10 +12926,8 @@ msgstr "Un groupe ne peut pas être déplacé dans lui-même ni dans l’un de s
 msgid "Customers buy from %(name)s. Assign them another list first, then delete it."
 msgstr ""
 
-#, fuzzy
-#| msgid "Choose the contact to set."
 msgid "Choose the item."
-msgstr "Choisissez le contact à attribuer."
+msgstr "Choisissez l’article."
 
 #, fuzzy
 #| msgid "Enter the number."
@@ -13028,10 +13026,8 @@ msgstr ""
 msgid "Give the category a name."
 msgstr "Donnez un nom à l’étiquette."
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "Choose a category of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Choisissez une catégorie de cette organisation."
 
 #, fuzzy, python-format
 #| msgid "A group can't move inside itself or one of its sub-groups."
@@ -13329,10 +13325,8 @@ msgstr "vue de liste enregistrée"
 msgid "price list items"
 msgstr "vues de liste enregistrées"
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "Choose a price list of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Choisissez une liste de prix de cette organisation."
 
 #, fuzzy
 #| msgid "Contacts"
@@ -19978,10 +19972,8 @@ msgstr "Note de crédit"
 msgid "exchange journal"
 msgstr "écriture de change"
 
-#, fuzzy
-#| msgid "applied at"
 msgid "applied by"
-msgstr "appliqué le"
+msgstr "appliqué par"
 
 #, fuzzy
 #| msgid "applied at"
@@ -21743,10 +21735,8 @@ msgstr "Documents"
 msgid "tax basis"
 msgstr "traitement des taxes"
 
-#, fuzzy
-#| msgid "founding slot"
 msgid "rounding"
-msgstr "place de membre fondateur"
+msgstr "arrondi"
 
 msgid "quick method elected"
 msgstr ""
@@ -23483,3 +23473,346 @@ msgstr "Ce modèle n'existe pas ou n'a aucune version publiée."
 #, python-format
 msgid "%(template)s — %(start)s to %(end)s (%(book)s)"
 msgstr "%(template)s — du %(start)s au %(end)s (%(book)s)"
+
+msgid "See margins and contribution margin, variable cost rules and price scenarios"
+msgstr "Voir les marges et la marge sur coûts variables, les règles de coûts variables et les scénarios de prix"
+
+msgid "Create, edit and apply price scenarios, and manage variable cost rules"
+msgstr "Créer, modifier et appliquer des scénarios de prix, et gérer les règles de coûts variables"
+
+msgid "minimum contribution margin for prices (%)"
+msgstr "marge minimale sur coûts variables pour les prix (%)"
+
+msgid "Create, edit, project and discard price scenarios, and manage variable cost rules"
+msgstr "Créer, modifier, projeter et abandonner des scénarios de prix, et gérer les règles de coûts variables"
+
+msgid "Apply price scenarios to price lists (new effective-dated prices)"
+msgstr "Appliquer des scénarios de prix aux listes de prix (nouveaux prix datés)"
+
+#, python-format
+msgid "A scenario holds at most %(max)s items."
+msgstr "Un scénario contient au plus %(max)s articles."
+
+#, python-format
+msgid "This scenario is %(status)s: only a draft can change."
+msgstr "Ce scénario a le statut « %(status)s » : seul un brouillon peut être modifié."
+
+msgid "Projections are estimates based on the baseline period, your elasticity and today's costs and variable cost rules. They are not forecasts, and no price changes until the scenario is applied."
+msgstr "Les projections sont des estimations fondées sur la période de référence, votre élasticité ainsi que les coûts et règles de coûts variables d’aujourd’hui. Ce ne sont pas des prévisions, et aucun prix ne change tant que le scénario n’est pas appliqué."
+
+msgid "There's no price scenario with this id."
+msgstr "Il n’y a aucun scénario de prix avec cet identifiant."
+
+msgid "Choose both dates of the baseline period."
+msgstr "Choisissez les deux dates de la période de référence."
+
+msgid "This item isn't in the scenario."
+msgstr "Cet article ne fait pas partie du scénario."
+
+msgid "Choose the scenarios to compare."
+msgstr "Choisissez les scénarios à comparer."
+
+#, python-format
+msgid "Compare at most %(max)s scenarios at a time."
+msgstr "Comparez au plus %(max)s scénarios à la fois."
+
+msgid "Nothing found for one of the scenarios."
+msgstr "Aucun résultat pour l’un des scénarios."
+
+msgid "There's no variable cost rule with this id."
+msgstr "Il n’y a aucune règle de coût variable avec cet identifiant."
+
+#, python-format
+msgid "Applying price scenarios needs the permission %(key)s."
+msgstr "Appliquer des scénarios de prix exige la permission %(key)s."
+
+#, python-format
+msgid "This scenario is %(status)s: only a draft can be applied."
+msgstr "Ce scénario a le statut « %(status)s » : seul un brouillon peut être appliqué."
+
+#, python-format
+msgid "%(list)s is in %(list_currency)s but the scenario's prices are in %(currency)s: choose a list in %(currency)s."
+msgstr "%(list)s est en %(list_currency)s, mais les prix du scénario sont en %(currency)s : choisissez une liste en %(currency)s."
+
+#, python-format
+msgid "Choose an effective date of today (%(today)s) or later: past prices stay as they were."
+msgstr "Choisissez une date d’entrée en vigueur à partir d’aujourd’hui (%(today)s) : les prix passés restent tels quels."
+
+msgid "No projected price."
+msgstr "Aucun prix projeté."
+
+#, python-format
+msgid "A price already starts on %(date)s: it is left as it is."
+msgstr "Un prix commence déjà le %(date)s : il est laissé tel quel."
+
+msgid "Price unchanged."
+msgstr "Prix inchangé."
+
+#, python-format
+msgid "Price scenario %(name)s applied to %(list)s from %(date)s"
+msgstr "Scénario de prix %(name)s appliqué à %(list)s à compter du %(date)s"
+
+#, python-format
+msgid "Below landed cost: %(price)s is under the unit cost %(cost)s."
+msgstr "Sous le coût rendu : %(price)s est inférieur au coût unitaire %(cost)s."
+
+#, python-format
+msgid "Below the minimum margin: %(margin)s %% contribution margin, minimum %(minimum)s %%."
+msgstr "Sous la marge minimale : marge sur coûts variables de %(margin)s %%, minimum %(minimum)s %%."
+
+msgid "The elasticity takes units below 0: shown as 0."
+msgstr "L’élasticité ferait passer les unités sous 0 : affiché 0."
+
+msgid "This item is archived."
+msgstr "Cet article est archivé."
+
+msgid "No sales in the baseline period: enter expected units to project this item."
+msgstr "Aucune vente pendant la période de référence : saisissez des unités prévues pour projeter cet article."
+
+msgid "No current price for this item: set a target price."
+msgstr "Aucun prix actuel pour cet article : indiquez un prix visé."
+
+msgid "No landed cost for this item: a target margin can't be worked out."
+msgstr "Aucun coût rendu pour cet article : une marge visée ne peut pas être calculée."
+
+#, python-format
+msgid "Projected from %(units)s expected units (no baseline sales)."
+msgstr "Projeté à partir de %(units)s unités prévues (aucune vente de référence)."
+
+#, python-format
+msgid "Markdown %(date)s"
+msgstr "Démarque %(date)s"
+
+msgid "Amount per unit"
+msgstr "Montant par unité"
+
+#, python-format
+msgid "% of revenue"
+msgstr "% des produits"
+
+#, python-format
+msgid "% of cost"
+msgstr "% du coût"
+
+msgid "Freight-out"
+msgstr "Transport sur ventes"
+
+msgid "Commissions"
+msgstr "Commissions"
+
+msgid "Payment processing"
+msgstr "Traitement des paiements"
+
+msgid "Packaging"
+msgstr "Emballage"
+
+msgid "Other variable cost"
+msgstr "Autre coût variable"
+
+msgid "no end date"
+msgstr "sans date de fin"
+
+msgid "expense account"
+msgstr "compte de charges"
+
+msgid "variable cost rule"
+msgstr "règle de coût variable"
+
+msgid "variable cost rules"
+msgstr "règles de coûts variables"
+
+#, python-format
+msgid "Variable cost rule: %(kind)s"
+msgstr "Règle de coût variable : %(kind)s"
+
+msgid "Choose item, category or organisation."
+msgstr "Choisissez article, catégorie ou organisation."
+
+msgid "Choose the kind of cost."
+msgstr "Choisissez le type de coût."
+
+#, python-format
+msgid "Choose an amount per unit, a % of revenue or a % of cost."
+msgstr "Choisissez un montant par unité, un % des produits ou un % du coût."
+
+msgid "Choose the category."
+msgstr "Choisissez la catégorie."
+
+msgid "Enter a value of zero or more."
+msgstr "Saisissez une valeur de zéro ou plus."
+
+msgid "Enter a percentage between 0 and 100."
+msgstr "Saisissez un pourcentage entre 0 et 100."
+
+msgid "Enter the date the rule starts."
+msgstr "Saisissez la date de début de la règle."
+
+#, python-format
+msgid "The rule can't end before it starts: choose an end date on or after %(start)s."
+msgstr "La règle ne peut pas se terminer avant de commencer : choisissez une date de fin le %(start)s ou après."
+
+#, python-format
+msgid "A %(kind)s rule for the same scope is already in force from %(start)s to %(end)s. End that rule first or choose dates that don't overlap."
+msgstr "Une règle « %(kind)s » pour la même portée est déjà en vigueur du %(start)s au %(end)s. Terminez d’abord cette règle ou choisissez des dates qui ne se chevauchent pas."
+
+msgid "Created by hand"
+msgstr "Créé manuellement"
+
+msgid "Markdown from Movement & cover"
+msgstr "Démarque depuis Rotation et couverture"
+
+msgid "Change by %"
+msgstr "Variation en %"
+
+msgid "Change by amount"
+msgstr "Variation en montant"
+
+msgid "Target margin %"
+msgstr "Marge visée (%)"
+
+msgid "Target price"
+msgstr "Prix visé"
+
+msgid "To the cent"
+msgstr "Au cent près"
+
+msgid "End in .99"
+msgstr "Se terminant par ,99"
+
+msgid "End in .95"
+msgstr "Se terminant par ,95"
+
+msgid "To the nickel (.05)"
+msgstr "Aux 5 cents près (,05)"
+
+msgid "Whole dollar"
+msgstr "Dollar entier"
+
+msgid "created from"
+msgstr "créé depuis"
+
+msgid "baseline from"
+msgstr "période de référence du"
+
+msgid "baseline to"
+msgstr "période de référence au"
+
+msgid "projected on"
+msgstr "projeté le"
+
+msgid "projected totals"
+msgstr "totaux projetés"
+
+msgid "applied to price list"
+msgstr "appliqué à la liste de prix"
+
+msgid "applied from"
+msgstr "appliqué à compter du"
+
+msgid "price scenario"
+msgstr "scénario de prix"
+
+msgid "price scenarios"
+msgstr "scénarios de prix"
+
+#, python-format
+msgid "Price scenario %(name)s"
+msgstr "Scénario de prix %(name)s"
+
+msgid "Give the scenario a name."
+msgstr "Donnez un nom au scénario."
+
+msgid "Choose the baseline period."
+msgstr "Choisissez la période de référence."
+
+msgid "The baseline period ends before it starts."
+msgstr "La période de référence se termine avant de commencer."
+
+msgid "scenario"
+msgstr "scénario"
+
+msgid "current price"
+msgstr "prix actuel"
+
+msgid "change type"
+msgstr "type de variation"
+
+msgid "change value"
+msgstr "valeur de la variation"
+
+msgid "elasticity"
+msgstr "élasticité"
+
+msgid "expected units"
+msgstr "unités prévues"
+
+msgid "baseline units"
+msgstr "unités de référence"
+
+msgid "baseline revenue"
+msgstr "produits de référence"
+
+msgid "baseline COGS"
+msgstr "CMV de référence"
+
+msgid "baseline variable costs"
+msgstr "coûts variables de référence"
+
+msgid "baseline contribution margin"
+msgstr "marge sur coûts variables de référence"
+
+msgid "landed unit cost"
+msgstr "coût unitaire rendu"
+
+msgid "projected price"
+msgstr "prix projeté"
+
+msgid "projected units"
+msgstr "unités projetées"
+
+msgid "projected revenue"
+msgstr "produits projetés"
+
+msgid "projected COGS"
+msgstr "CMV projeté"
+
+msgid "projected variable costs"
+msgstr "coûts variables projetés"
+
+msgid "projected contribution margin"
+msgstr "marge sur coûts variables projetée"
+
+msgid "warnings"
+msgstr "avertissements"
+
+msgid "price scenario line"
+msgstr "ligne de scénario de prix"
+
+msgid "price scenario lines"
+msgstr "lignes de scénario de prix"
+
+msgid "Choose + / − %, + / − amount, target margin % or target price."
+msgstr "Choisissez + / − %, + / − montant, marge visée (%) ou prix visé."
+
+#, python-format
+msgid "A price can't fall by 100 % or more."
+msgstr "Un prix ne peut pas baisser de 100 % ou plus."
+
+msgid "Enter a target margin below 100 %."
+msgstr "Saisissez une marge visée inférieure à 100 %."
+
+msgid "Enter a target price of zero or more."
+msgstr "Saisissez un prix visé de zéro ou plus."
+
+#, python-format
+msgid "Enter an elasticity between −%(max)s and %(max)s (0 = units unchanged)."
+msgstr "Saisissez une élasticité entre −%(max)s et %(max)s (0 = unités inchangées)."
+
+msgid "Choose a rounding rule."
+msgstr "Choisissez une règle d’arrondi."
+
+msgid "Enter expected units of zero or more."
+msgstr "Saisissez des unités prévues de zéro ou plus."
+
+msgid "There's no apply job with this id."
+msgstr "Il n’y a aucune tâche d’application avec cet identifiant."

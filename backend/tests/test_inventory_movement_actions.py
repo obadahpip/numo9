@@ -134,20 +134,25 @@ class FakeScenarios:
 
 
 def test_markdown_is_a_documented_seam_until_price_scenarios(books: dict[str, Any]) -> None:
+    from numo9.inventory.pricing_markdown import ScenarioMarkdown
+
     picks = [pick(books, "rug", "main")]
-    assert actions.markdown_provider().available is False
-    with pytest.raises(actions.MarkdownUnavailable) as refused:
-        create_markdown(books["org"], picks)
-    assert refused.value.status_code == 409
-    assert refused.value.error_list[0].code == "inventory.analytics.markdown_unavailable"
-    fake = FakeScenarios()
-    previous = actions.set_markdown_provider(fake)
+    # H-12-T09 installed price scenarios as the provider; the stub still refuses on its own.
+    assert isinstance(actions.markdown_provider(), ScenarioMarkdown)
+    installed = actions.set_markdown_provider(actions.UnavailableMarkdown())
     try:
+        assert actions.markdown_provider().available is False
+        with pytest.raises(actions.MarkdownUnavailable) as refused:
+            create_markdown(books["org"], picks)
+        assert refused.value.status_code == 409
+        assert refused.value.error_list[0].code == "inventory.analytics.markdown_unavailable"
+        fake = FakeScenarios()
+        actions.set_markdown_provider(fake)
         assert create_markdown(books["org"], picks) == {
             "id": "scn-1",
             "href": "/price-scenarios/scn-1",
         }
         assert fake.calls == [(books["org"], picks)]
     finally:
-        actions.set_markdown_provider(previous)
-    assert actions.markdown_provider().available is False
+        actions.set_markdown_provider(installed)
+    assert actions.markdown_provider().available is True

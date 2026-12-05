@@ -10,6 +10,7 @@ from . import (
     costing_api,
     documents_api,
     eoq_api,
+    pricing_api,
     reorder_api,
     stocktake_api,
     tracking_api,
@@ -322,4 +323,50 @@ urlpatterns += [
     ),
     path(f"{ORG}eoq/suggest", eoq_api.EoqSuggestView.as_view(), name="inventory-eoq-suggest"),
     path(f"{ORG}eoq-settings", eoq_api.EoqSettingsView.as_view(), name="inventory-eoq-settings"),
+]
+
+# Margins & price scenarios (H-12-T10): the margins pivot, scenarios with projection, comparison
+# and apply, variable cost rules and the guard-rail setting.
+SCENARIO = f"{ORG}price-scenarios/<uuid:public_id>"
+urlpatterns += [
+    path(f"{ORG}analytics/margins", pricing_api.MarginsView.as_view(), name="inventory-margins"),
+    path(
+        f"{ORG}price-scenarios", pricing_api.ScenarioListView.as_view(), name="inventory-scenarios"
+    ),
+    path(
+        f"{ORG}price-scenarios/compare",
+        pricing_api.ScenarioCompareView.as_view(),
+        name="inventory-scenarios-compare",
+    ),
+    path(SCENARIO, pricing_api.ScenarioDetailView.as_view(), name="inventory-scenario"),
+    path(
+        f"{SCENARIO}/project",
+        pricing_api.ScenarioProjectView.as_view(),
+        name="inventory-scenario-project",
+    ),
+    path(
+        f"{SCENARIO}/apply",
+        pricing_api.ScenarioApplyView.as_view(),
+        name="inventory-scenario-apply",
+    ),
+    path(
+        f"{SCENARIO}/apply/<uuid:job_id>",
+        pricing_api.ScenarioApplyJobView.as_view(),
+        name="inventory-scenario-apply-job",
+    ),
+    path(
+        f"{ORG}pricing/variable-costs",
+        pricing_api.RuleListView.as_view(),
+        name="inventory-variable-costs",
+    ),
+    path(
+        f"{ORG}pricing/variable-costs/<uuid:public_id>",
+        pricing_api.RuleDetailView.as_view(),
+        name="inventory-variable-cost",
+    ),
+    path(
+        f"{ORG}pricing/settings",
+        pricing_api.PricingSettingsView.as_view(),
+        name="inventory-pricing-settings",
+    ),
 ]

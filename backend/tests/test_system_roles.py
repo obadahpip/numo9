@@ -134,6 +134,7 @@ def test_functional_roles_start_small() -> None:
                 "inventory.items.view",  # picks items on quotes and invoices (H-01-T10)
                 "inventory.stock.view",  # sees stock on hand and stock cards (H-03-T08)
                 "inventory.analytics.view",  # best sellers (H-09): inventory is read-only to them
+                "inventory.pricing.view",  # margins and price scenarios (H-12), read-only
                 "reports.kpis.view",  # the KPI dashboard (H-13) follows reading reports
             },
         ),
@@ -157,6 +158,7 @@ def test_functional_roles_start_small() -> None:
                 "inventory.items.view",  # inventory read-only (H-01-T10)
                 "inventory.stock.view",  # stock read-only: receipts move it (H-03-T08)
                 "inventory.analytics.view",  # best sellers (H-09), read-only like the rest
+                "inventory.pricing.view",  # margins and price scenarios (H-12), read-only
                 "reports.kpis.view",  # the KPI dashboard (H-13) follows reading reports
             },
         ),

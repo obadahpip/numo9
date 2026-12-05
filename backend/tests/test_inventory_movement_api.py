@@ -4,7 +4,8 @@ write-down and markdown actions, and the movement thresholds in the analytics se
 Acceptance: OpenAPI paths; tenant sweep clean; 402 without the Inventory product. Also: the body
 (period, snapshot, thresholds, counts per class, rows with every figure and the class), filters,
 sorting and paging, refusals naming the field, the export of every matching row, write-down drafts
-(201, not posted), the markdown seam (409), settings with the manage permission."""
+(201, not posted), the markdown action (a draft price scenario since H-12-T09), settings with
+the manage permission."""
 
 from __future__ import annotations
 
@@ -76,7 +77,7 @@ def test_movement_body(ctx: dict[str, Any]) -> None:
         "fast": 3, "normal": 1, "slow": 1, "dead": 1, "all": 6, "insufficient_history": 2,
     }  # fmt: skip
     assert body["snapshot"]["last_date"] == "2026-10-31"
-    assert body["markdown_available"] is False
+    assert body["markdown_available"] is True  # price scenarios exist (H-12-T09)
     # Cover, longest first: no recent sales (∞) first, ties by item code.
     assert _codes(body) == [("RUG-8", "MAIN"), ("TB-200", "MAIN"), ("DSK-2", "MAIN"),
                             ("CH-100", "MAIN"), ("LMP-30", "MTL"), ("TB-200", "MTL")]  # fmt: skip
@@ -169,9 +170,10 @@ def test_write_down_drafts_and_the_markdown_seam(ctx: dict[str, Any]) -> None:
     assert unknown.status_code == 400 and unknown.json()["field"] == "items"
     payroll = member(ctx, "payroll@maple.ca", "payroll")
     assert post(ctx, "write-downs", {"items": items}, client=payroll).status_code == 403
-    markdown = post(ctx, "markdown", {"items": items})
-    assert markdown.status_code == 409
-    assert markdown.json()["code"] == "inventory.analytics.markdown_unavailable"
+    # H-12-T09: the action opens a draft price scenario holding the items.
+    markdown = ok(post(ctx, "markdown", {"items": items}), 201)
+    assert markdown["lines"] == 2
+    assert markdown["href"].endswith(f"/inventory/pricing/scenarios/{markdown['id']}")
 
 
 @pytest.mark.urls(__name__)

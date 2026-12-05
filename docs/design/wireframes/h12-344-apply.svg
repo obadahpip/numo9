@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Inventory pricing — Apply step with preview, audit and bulk job">
+<title>Numo9 wireframe — Inventory pricing — Apply step with preview, audit and bulk job</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="612" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Inventory › Pricing › Scenarios</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Winter markdown — dining</text>
+<rect x="0" y="60" width="1440" height="700" rx="0" fill="#111111" fill-opacity="0.35" stroke="#111111" stroke-width="1"/>
+<rect x="240" y="96" width="960" height="640" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="264" y="132" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Apply scenario to a price list</text>
+<text x="264" y="168" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Price list</text>
+<rect x="264" y="176" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="274" y="197" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Retail (CAD) ▾</text>
+<text x="584" y="168" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Effective from</text>
+<rect x="584" y="176" width="220" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="594" y="197" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2027-01-04</text>
+<circle cx="1184" cy="120" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1184" y="124" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="824" y="184" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Old prices end 2027-01-03.</text>
+<text x="824" y="204" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">History is kept; nothing is overwritten.</text>
+<circle cx="812" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="812" y="174" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="264" y="250" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Item</text>
+<text x="648" y="250" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">Price now (Retail)</text>
+<text x="768" y="250" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">New price</text>
+<text x="784" y="250" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">From</text>
+<text x="904" y="250" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Old price ends</text>
+<text x="1044" y="250" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Result</text>
+<line x1="256" y1="262" x2="1186" y2="262" stroke="#D0D5DD" stroke-width="1"/>
+<text x="264" y="288" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CH-100 Oak dining chair</text>
+<text x="648" y="288" font-size="13" fill="#111111" font-weight="400" text-anchor="end">120.00</text>
+<text x="768" y="288" font-size="13" fill="#111111" font-weight="400" text-anchor="end">107.99</text>
+<text x="784" y="288" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2027-01-04</text>
+<text x="904" y="288" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2027-01-03</text>
+<text x="1044" y="288" font-size="13" fill="#111111" font-weight="400" text-anchor="start">will change</text>
+<line x1="256" y1="300" x2="1186" y2="300" stroke="#EAECF0" stroke-width="1"/>
+<text x="264" y="326" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TB-200 Oak table</text>
+<text x="648" y="326" font-size="13" fill="#111111" font-weight="400" text-anchor="end">900.00</text>
+<text x="768" y="326" font-size="13" fill="#111111" font-weight="400" text-anchor="end">809.99</text>
+<text x="784" y="326" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2027-01-04</text>
+<text x="904" y="326" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2027-01-03</text>
+<text x="1044" y="326" font-size="13" fill="#111111" font-weight="400" text-anchor="start">will change</text>
+<line x1="256" y1="338" x2="1186" y2="338" stroke="#EAECF0" stroke-width="1"/>
+<text x="264" y="364" font-size="13" fill="#111111" font-weight="400" text-anchor="start">LMP-30 Brass floor lamp</text>
+<text x="648" y="364" font-size="13" fill="#111111" font-weight="400" text-anchor="end">90.00</text>
+<text x="768" y="364" font-size="13" fill="#111111" font-weight="400" text-anchor="end">64.99</text>
+<text x="784" y="364" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2027-01-04</text>
+<text x="904" y="364" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2027-01-03</text>
+<text x="1044" y="364" font-size="13" fill="#B54708" font-weight="400" text-anchor="start">⚠ below landed cost</text>
+<line x1="256" y1="376" x2="1186" y2="376" stroke="#EAECF0" stroke-width="1"/>
+<text x="264" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SET-5 Oak dining set</text>
+<text x="648" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="end">— (no Retail price)</text>
+<text x="768" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,619.99</text>
+<text x="784" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2027-01-04</text>
+<text x="904" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1044" y="402" font-size="13" fill="#111111" font-weight="400" text-anchor="start">new price</text>
+<line x1="256" y1="414" x2="1186" y2="414" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="1184" cy="250" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1184" y="254" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="264" y="420" width="912" height="44" rx="8" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="280" y="447" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">1 line is below landed cost. Applying is allowed; the warning is kept in the audit event.</text>
+<circle cx="1184" cy="430" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1184" y="434" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="264" y="490" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Needs the permission “Apply price scenarios to price lists” (inventory.pricing.apply). Over 200 lines runs as a background job.</text>
+<rect x="976" y="510" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1021.0" y="531" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1076" y="510" width="100" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1126.0" y="531" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">Apply 4</text>
+<circle cx="1184" cy="520" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1184" y="524" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="264" y="566" width="912" height="150" rx="8" fill="#ECFDF3" stroke="#027A48" stroke-width="1"/>
+<text x="280" y="592" font-size="13" fill="#027A48" font-weight="700" text-anchor="start">Applied to Retail from 4 Jan 2027 — 4 prices (3 changed, 1 new). The scenario is now Applied.</text>
+<text x="280" y="616" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Open the audit log · Open Retail price list</text>
+<text x="280" y="644" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Bulk (1,000 items): job progress 640 / 1,000 · results per row: changed / skipped (future price exists) / failed (reason)</text>
+<text x="280" y="668" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Download the per-row results (CSV). A failed row leaves its old price in force.</text>
+<circle cx="1184" cy="576" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1184" y="580" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="800" width="1392" height="150" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="826" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 Explicit price list (in the scenario's currency — a list in another currency is refused with the reason) and effective date</text>
+<text x="40" y="850" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 Old prices end the day before; new effective-dated PriceListItem rows — history is never overwritten</text>
+<text x="40" y="874" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3 Preview old → new per line before anything changes · 4 Guard-rail warnings repeated before applying</text>
+<text x="40" y="898" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5 Apply needs inventory.pricing.apply; live prices are unchanged until this step</text>
+<text x="40" y="922" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6 Result with audit link; large scenarios run as a job with per-row results</text>
+</svg>

@@ -1,0 +1,83 @@
+# H-12-T14 — price scenario projections: fixtures with known answers, the formulas of
+# numo9.inventory.price_scenarios worked as a spreadsheet would (money half-up to the cent, units
+# to 4 decimals):
+#   P1 = round(change of P0)            U1 = U0 × (1 + e × (P1 − P0) ÷ P0)   (≥ 0, else 0 flagged)
+#   R1 = R0 × (P1 ÷ P0) × (U1 ÷ U0)     (P1 × U1 without baseline sales)
+#   COGS1 = C0 ÷ U0 × U1                (landed unit cost × U1 without baseline sales)
+#   V1 = Σ rules on U1, R1, COGS1       CM1 = R1 − COGS1 − V1
+# Read by tests/test_inventory_pricing_fixtures.py through project_line (pure engine) with the
+# rules as listed (basis amount / pct_revenue / pct_cost), and the CM of the Formula Registry.
+review: pending — accountant sign-off with the H-12 pull request
+scenarios:
+  - name: S1 −10 % ending .99, elasticity −1.5
+    line: {current_price: "120.00", change_type: pct, change_value: "-10", elasticity: "-1.5",
+           rounding: "99", baseline_units: "14", baseline_revenue: "1680.00",
+           baseline_cogs: "840.00"}
+    rules: [[pct_revenue, "6"], [pct_revenue, "3"], [amount, "3"]]
+    # P1 108.00 → 107.99; Δ −10.0083 % → U1 14 × 1.150125 = 16.1018; R1 1,680 × 0.89992 × 1.15013
+    # = 1,738.83; COGS 60 × 16.1018 = 966.11; V 104.33 + 52.16 + 48.31 = 204.80; CM 567.92.
+    expect: {price: "107.99", units: "16.1018", revenue: "1738.83", cogs: "966.11",
+             variable_costs: "204.80", cm: "567.92", flags: []}
+  - name: S2 +5 %, elasticity 0
+    line: {current_price: "120.00", change_type: pct, change_value: "5", baseline_units: "14",
+           baseline_revenue: "1680.00", baseline_cogs: "840.00"}
+    rules: [[pct_revenue, "6"]]
+    # Units unchanged; R1 1,680 × 1.05 = 1,764.00; V 6 % = 105.84; CM 1,764 − 840 − 105.84.
+    expect: {price: "126.00", units: "14", revenue: "1764.00", cogs: "840.00",
+             variable_costs: "105.84", cm: "818.16", flags: []}
+  - name: S3 +50 dollars, whole dollar
+    line: {current_price: "900.00", change_type: amount, change_value: "50", rounding: whole,
+           baseline_units: "2", baseline_revenue: "1800.00", baseline_cogs: "1080.00"}
+    rules: [[pct_revenue, "6"], [pct_revenue, "3"], [amount, "2"]]
+    expect: {price: "950.00", units: "2", revenue: "1900.00", cogs: "1080.00",
+             variable_costs: "175.00", cm: "645.00", flags: []}
+  - name: S4 target price, elasticity −2, freight on cost
+    line: {current_price: "90.00", change_type: target_price, change_value: "64.99",
+           elasticity: "-2", baseline_units: "10", baseline_revenue: "900.00",
+           baseline_cogs: "450.00"}
+    rules: [[pct_revenue, "6"], [pct_revenue, "3"], [pct_cost, "10"]]
+    # Δ −27.789 % → U1 10 × 1.55578 = 15.5578; R1 1,011.10; COGS 45 × 15.5578 = 700.10;
+    # V 60.67 + 30.33 + 70.01 = 161.01; CM 149.99.
+    expect: {price: "64.99", units: "15.5578", revenue: "1011.10", cogs: "700.10",
+             variable_costs: "161.01", cm: "149.99", flags: []}
+  - name: S5 target margin 40 % on the landed cost, ending .95
+    line: {current_price: "90.00", change_type: target_margin, change_value: "40",
+           rounding: "95", unit_cost: "66.40", baseline_units: "10",
+           baseline_revenue: "900.00", baseline_cogs: "450.00"}
+    rules: []
+    # 66.40 ÷ 0.6 = 110.67 → nearest .95: 110.95; R1 900 × 110.95 ÷ 90 = 1,109.50; COGS 450.00.
+    expect: {price: "110.95", units: "10", revenue: "1109.50", cogs: "450.00",
+             variable_costs: "0.00", cm: "659.50", flags: []}
+  - name: S6 elasticity takes units below 0 — floored and flagged
+    line: {current_price: "90.00", change_type: pct, change_value: "100", elasticity: "-2",
+           baseline_units: "10", baseline_revenue: "900.00", baseline_cogs: "450.00"}
+    rules: [[pct_revenue, "6"]]
+    expect: {price: "180.00", units: "0", revenue: "0.00", cogs: "0.00", variable_costs: "0.00",
+             cm: "0.00", flags: [units_floored]}
+  - name: S7 no baseline sales, 5 expected units at the landed cost
+    line: {current_price: "1800.00", change_type: pct, change_value: "-10", expected_units: "5",
+           unit_cost: "900", baseline_units: "0", baseline_revenue: "0.00",
+           baseline_cogs: "0.00"}
+    rules: [[pct_revenue, "6"], [pct_revenue, "3"]]
+    # 1,620.00 × 5 = 8,100.00; COGS 900 × 5 = 4,500.00; V 486.00 + 243.00; CM 2,871.00.
+    expect: {price: "1620.00", units: "5", revenue: "8100.00", cogs: "4500.00",
+             variable_costs: "729.00", cm: "2871.00", flags: [manual_units]}
+  - name: S8 no baseline sales and no expected units — 0 units, flagged
+    line: {current_price: "1800.00", change_type: pct, change_value: "-10",
+           baseline_units: "0", baseline_revenue: "0.00", baseline_cogs: "0.00"}
+    rules: []
+    expect: {price: "1620.00", units: "0", revenue: "0.00", cm: "0.00", flags: [no_baseline]}
+  - name: S9 no current price for a relative change — nothing projected
+    line: {current_price: null, change_type: pct, change_value: "5", baseline_units: "0",
+           baseline_revenue: "0.00", baseline_cogs: "0.00"}
+    rules: []
+    expect: {price: null, units: "0", revenue: "0.00", cm: "0.00", flags: [no_price]}
+  - name: S10 +3 % to the nickel, elasticity −0.5
+    line: {current_price: "19.99", change_type: pct, change_value: "3", elasticity: "-0.5",
+           rounding: "05", baseline_units: "100", baseline_revenue: "1999.00",
+           baseline_cogs: "1000.00"}
+    rules: []
+    # 20.5897 → 20.60; Δ 3.0515 % → U1 100 × 0.984742 = 98.4742; R1 1,999 × 1.030515 × 0.984742 =
+    # 2,028.57; COGS 10 × 98.4742 = 984.74; CM 1,043.83.
+    expect: {price: "20.60", units: "98.4742", revenue: "2028.57", cogs: "984.74",
+             variable_costs: "0.00", cm: "1043.83", flags: []}

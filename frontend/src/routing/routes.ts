@@ -160,6 +160,16 @@ const labels = defineMessages({
     defaultMessage: "Cost accounts for KPIs",
     description: "Reports: which accounts are fixed and variable costs for the KPIs (H-13)",
   },
+  marginsPricing: {
+    id: "routes.marginsPricing",
+    defaultMessage: "Margins & pricing",
+    description: "Inventory analytics: contribution margin and the waterfall (H-12)",
+  },
+  priceScenarios: {
+    id: "routes.priceScenarios",
+    defaultMessage: "Price scenarios",
+    description: "Inventory pricing: what-if price changes, compare and apply (H-12)",
+  },
   reorderSuggestions: {
     id: "routes.reorderSuggestions",
     defaultMessage: "Reorder suggestions",
@@ -694,6 +704,26 @@ export const ORG_MODULES: readonly OrgModule[] = [
       "slow-movers",
       "sell-through",
     ],
+  },
+  {
+    // H-12-T11: margins & pricing — contribution margin pivot and waterfall (Inventory pricing).
+    path: "inventory/analytics/margins",
+    feature: "inventory.pricing.read",
+    label: labels.marginsPricing,
+    aliases: [
+      "margins",
+      "contribution-margin",
+      "cogs-to-profit",
+      "profit-by-item",
+      "margin-analysis",
+    ],
+  },
+  {
+    // H-12-T12: price scenarios — model price changes, compare, apply to a price list.
+    path: "inventory/pricing/scenarios",
+    feature: "inventory.pricing.read",
+    label: labels.priceScenarios,
+    aliases: ["price-scenarios", "pricing", "price-what-if", "markdowns", "price-optimisation"],
   },
   {
     // H-07-T13: reorder suggestions → draft purchase orders (Inventory product).

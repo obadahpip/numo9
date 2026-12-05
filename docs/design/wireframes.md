@@ -70,6 +70,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | M-03 | Leave management — leave calendar (month / team), request modal with live balance preview, employee Leave balances tab with ledger and adjustment, approval inbox with bulk approve / reject | M-03-T01 | Legend with icons and words (never colour alone); pending shown dashed + "pending"; working days exclude weekends and the province's statutory holidays; balance preview with "Check" (negative allowed by policy) vs "Fix before continuing"; append-only ledger, adjustments with a required reason (audited); bulk approve of 10 in one action, reject with reason, no self-approval — **sign-off pending: review with project lead** |
 | H-13 | Management KPIs — KPI grid, tile states, detail drawer with threshold editor and cost-account mapping, mobile, K-05 widget and K-06 pack section | H-13-T02 | Tiles grouped Profitability / Efficiency / Risk with value, change vs compare period, sparkline and threshold chip in words; "Default formula" badge until a client formula is approved; n/a with the reason and the action (map fixed costs); drawer with formula, version, inputs per data source, trend with table, threshold editor; audited cost-account mapping; 375 px column — **sign-off pending: review with project lead** |
 | FN-05 | Finance reports — loan continuity with drill-down, interest by loan (accrued vs paid), side-by-side books with tax-adjustment suggestions and balance-sheet current portion, Finance KPI tiles with widget and pack section | FN-05-T01 | K-01 runner with book switch; current / long-term split from the active schedule; GL tie-out strips; draft K-07 journal for not-deductible penalties; presentation-only reclassification; seven Numo9-default finance KPIs — **sign-off pending: review with project lead** |
+| H-12 | Margins & pricing — margins pivot with drill, contribution waterfall with table alternative, price scenario editor, compare view, apply step | H-12-T01 | Group by SKU / category / location / customer with sticky totals; CM = revenue − (COGS + other variable costs), fixed costs excluded; waterfall with a table alternative and “−” labels; scenario editor side by side with signed deltas, elasticity explainer (default 0), rounding to price points, guard rails per line, “Estimate” label and projection disclaimer; compare up to 3; apply with explicit price list + effective date + preview, old prices end the day before, permission and audit, bulk job with per-row results — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -3473,3 +3474,114 @@ Rules fixed here (binding for FN-05-T02 … T17):
 | 6 | Pack section | K-06 "Financing" section and the KPI group sections in the builder |
 | 7 | Gate | Locked panel naming the Finance product (402 behind it) |
 | 8 | Formulas | Numo9 defaults until the client's finance KPIs are received |
+
+## H-12 · COGS-to-profit & price optimisation (H-12-T01)
+
+Phase 2, deliverable H-12 [v2.1] (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`,
+H-12 card; beyond Xero, EXTRA X5). Low-fidelity frames for the **Margins & pricing** screen (pivot
+with drill and the contribution waterfall), the **price scenario editor**, the **compare view** and
+the **apply step**. Same conventions as above (yellow numbered markers, legend under each frame,
+Canadian sample data continuing H-09 / H-10: Maple & Pine Supply Co., CH-100 Oak dining chair,
+TB-200 Oak table, LMP-30 Brass floor lamp, SET-5 Oak dining set). The screens live under Inventory
+(`/inventory/analytics/margins` and `/inventory/pricing/scenarios`) and are built from `@numo9/ui`.
+The design is original: Xero has no contribution-margin view or price modelling, so nothing could be
+copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the H-12 pull request.
+
+Rules fixed here (binding for H-12-T02 … T16):
+
+- **Margins**: for a period (the H-09 presets or custom dates) and a grouping (SKU, category,
+  location, customer): units, revenue, COGS, gross profit, GM %, variable costs beyond COGS,
+  contribution margin (CM = revenue − COGS − other variable costs), CM % and CM per unit, from the
+  `SalesItemFact` snapshot. Fixed costs are excluded (Management KPIs, H-13). Services and untracked
+  goods have COGS **n/a**. Sticky totals bar; drill category → SKU → sales lines.
+- **Variable cost rules**: per item, category or organisation; a fixed amount per unit, a % of
+  revenue or a % of cost (COGS); kinds freight-out, commissions, payment processing, packaging,
+  other; effective dates. For each kind the most specific rule wins (item › category › organisation).
+- **Formulas**: CM, CM ratio and GM % come from the Formula Registry keys
+  `inventory.contribution_margin`, `inventory.cm_ratio`, `inventory.gross_margin_pct` ("Numo9 default
+  — replace with client formula" until the client's are loaded); the version used is shown.
+- **Waterfall** revenue → COGS → gross profit → each variable cost kind → CM, costs labelled "−"
+  (colour only repeats it), always with a table alternative holding the same figures.
+- **Scenarios**: items picked or a category; change per line + / − %, + / − $, target margin %
+  (gross margin on the current landed unit cost) or target price; elasticity (% volume change per
+  1 % price change, default 0); rounding none / .99 / .95 / .05 / whole dollar; projected price,
+  units (floored at 0, flagged), revenue, variable costs, CM vs the baseline period; items without
+  baseline sales take manual expected units. Every projection is labelled **Estimate** with the
+  disclaimer; scenarios never change live prices until applied.
+- **Guard rails** per line (warnings, never blocking): below landed cost, below the minimum margin
+  setting, units floored at 0, archived item, no baseline sales without expected units.
+- **Compare** up to 3 scenarios with the baseline; a fourth is refused with the reason.
+- **Apply**: explicit price list (in the scenario's currency) and effective date, preview old → new;
+  new effective-dated price-list prices from that date, the previous price ends the day before (a
+  price already starting on or after the date is left alone and reported); needs
+  `inventory.pricing.apply`; audited; over 200 lines it runs as a background job with a result per
+  row.
+
+### H-12.1 Margins pivot with drill
+
+![Margins pivot](wireframes/h12-340-margins-pivot.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Period | Presets and custom dates; the facts' "as of" stamp |
+| 2 | Group by and filters | SKU / category / location / customer; category, location, customer filters |
+| 3 | Actions | Variable cost rules; New scenario from the selection |
+| 4 | Drill | ▾ / ▸ rows; Enter, → and ← on the keyboard |
+| 5 | Columns | Units, revenue, COGS, GP, GM %, variable costs, CM, CM %, CM per unit |
+| 6 | Totals | Sticky totals bar |
+| 7 | Definitions | CM definition and the formula versions used |
+| 8 | Drill rules | Category → SKU → sales lines; empty state |
+
+### H-12.2 Contribution waterfall with table alternative
+
+![Waterfall](wireframes/h12-341-waterfall.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Switch | Chart / table |
+| 2 | Waterfall | Revenue → COGS → GP → each variable cost kind → CM; costs labelled "−" |
+| 3 | Table | Same figures with % of revenue |
+| 4 | Drill | A bar or row filters the pivot; rule precedence item › category › organisation |
+
+### H-12.3 Price scenario editor
+
+![Scenario editor](wireframes/h12-342-scenario-editor.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Draft status, Estimate label, baseline period and price list |
+| 2 | Change | Per line or for the selection: + / − %, + / − $, target margin %, target price |
+| 3 | Elasticity and rounding | Default 0; none / .99 / .95 / .05 / whole dollar |
+| 4 | Explainer | What elasticity means, units never below 0 |
+| 5 | Lines | Baseline → projected side by side, signed deltas in words and colour |
+| 6 | Guard rails | Warnings per line |
+| 7 | Totals | Sticky totals bar |
+| 8 | Disclaimer | Projections are estimates; nothing changes until applied |
+
+### H-12.4 Compare scenarios
+
+![Compare](wireframes/h12-343-compare.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Chosen | At most 3 scenarios |
+| 2 | Columns | Baseline and each scenario |
+| 3 | Δ CM | Signed, best one named in words; warnings counted |
+| 4 | Actions | Open or Apply one scenario |
+
+### H-12.5 Apply step
+
+![Apply step](wireframes/h12-344-apply.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Choice | Price list and effective date, both explicit |
+| 2 | History | Old prices end the day before; nothing overwritten |
+| 3 | Preview | Old → new per line |
+| 4 | Warnings | Guard rails repeated |
+| 5 | Apply | Needs `inventory.pricing.apply` |
+| 6 | Result | Audit link; job with per-row results for large scenarios |
