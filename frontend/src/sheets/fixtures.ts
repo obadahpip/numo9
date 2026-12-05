@@ -3,6 +3,7 @@
  * the same answers as backend/numo9/sheets/api.py, with the same cell-level merge (simplified).
  */
 import type { Cells, StoredCell } from "./engine/cells";
+import type { JsonValue } from "./engine/values";
 import type { PatchAnswer, PatchChange, TabData, TabSummary, Workbook } from "./api";
 
 export const ORG = "maple";
@@ -116,6 +117,20 @@ export class FakeSheetsServer {
   readonly tabs = new Map<string, FakeTab>();
   readonly patches: { tab: string; base: number; changes: PatchChange[] }[] = [];
   workbook = workbookBody();
+  /** The server's value of ledger formulas (L-02): formula text → value. */
+  ledger: Record<string, JsonValue> = {
+    '=GL("5000","2026-01-01","2026-12-31")': 2400,
+    '=GL("5000","2026-01-01","2026-12-31","tax")': 2400,
+    '=GLBAL("1000","2026-12-31")': 2584.6,
+  };
+  ledgerVersion = "12.0.445.v1";
+  refreshes = 0;
+
+  /** A journal is posted: new ledger version and new server values (L-02-T09 tests). */
+  post(values: Record<string, JsonValue>): void {
+    this.ledgerVersion = `${this.ledgerVersion}+`;
+    Object.assign(this.ledger, values);
+  }
 
   constructor(lead: Cells = LEAD_CELLS) {
     this.tabs.set(LEAD_TAB, {
@@ -195,6 +210,35 @@ export class FakeSheetsServer {
       }
       return { status: 200, body: this.data(fake) };
     }
+    if (/\/refresh$/.test(path) && method === "POST") {
+      this.refreshes += 1;
+      const tabs = [...this.tabs.values()].map((fake) => {
+        const values: Record<string, JsonValue> = {};
+        for (const [where, cell] of Object.entries(fake.cells)) {
+          if (typeof cell === "object" && cell.f && cell.f in this.ledger) {
+            values[where] = this.ledger[cell.f]!;
+            fake.cells[where] = { ...cell, v: values[where] };
+          }
+        }
+        return { id: fake.id, values };
+      });
+      return {
+        status: 200,
+        body: {
+          ledger_version: this.ledgerVersion,
+          refreshed_at: "2026-12-05T10:00:00Z",
+          ledger_cells: tabs.reduce((n, t) => n + Object.keys(t.values).length, 0),
+          tabs,
+        },
+      };
+    }
+    if (/\/ledger-status$/.test(path)) {
+      const seen = new URL(url, "http://x").searchParams.get("version") ?? "";
+      return {
+        status: 200,
+        body: { ledger_version: this.ledgerVersion, stale: !!seen && seen !== this.ledgerVersion },
+      };
+    }
     if (/\/sheets\/[^/]+$/.test(path)) {
       this.syncTabs();
       return { status: 200, body: this.workbook };
@@ -208,7 +252,13 @@ export class FakeSheetsServer {
   }
 
   private data(fake: FakeTab): TabData {
-    return { ...this.summary(fake), version: fake.version, cells: { ...fake.cells }, values: {} };
+    return {
+      ...this.summary(fake),
+      version: fake.version,
+      cells: { ...fake.cells },
+      values: {},
+      ledger_version: this.ledgerVersion,
+    };
   }
 
   private syncTabs(): void {
@@ -253,6 +303,11 @@ export class FakeSheetsServer {
       if (change.set === null) delete fake.cells[change.cell];
       else fake.cells[change.cell] = change.set;
       answer.applied.push(change.cell);
+      const set = change.set;
+      if (set && typeof set === "object" && set.f && set.f in this.ledger) {
+        fake.cells[change.cell] = { ...set, v: this.ledger[set.f]! };
+        answer.values[change.cell] = this.ledger[set.f]!;
+      }
     }
     if (answer.applied.length) {
       fake.version += 1;

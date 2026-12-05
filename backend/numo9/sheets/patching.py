@@ -18,6 +18,10 @@ the version it last saw and, per cell, the complete new stored form (``set``: a 
    since ``base_version`` and the applied cells the server completed (a comment stamped with its
    author ``by`` and time ``at``), so the browser merges them — and the formula values of the sheet.
 
+A ledger formula's account codes are bound to the accounts' ids (``a``, ``numo9.sheets.accounts``,
+L-02-T03): a code the stored cell already bound keeps its account; ``a`` sent by a browser is
+ignored, like ``v``.
+
 A comment (``c``) whose text is new or changed is stamped with the saver's name and the time; an
 unchanged comment keeps its stamp.
 
@@ -34,7 +38,9 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .accounts import bind, literal_codes
 from .cells import is_blank, validate_cell
+from .ledger import Chart
 from .models import CellChange, CellData, SheetsError, Worksheet
 from .recalc import formula_values, workbook_cells
 
@@ -76,6 +82,7 @@ def _clean(value: Any) -> Any:
         value = {k: v for k, v in value.items() if v is not None}
         if "f" in value:
             value.pop("v", None)  # recalculated below
+            value.pop("a", None)  # account references: bound by the server (L-02-T03)
         if not value:
             return None
     return value
@@ -99,6 +106,12 @@ def _stamp(value: Any, current: Any, user: Any) -> Any:
         comment["by"] = _person(user)
         comment["at"] = timezone.now().isoformat(timespec="seconds")
     return {**value, "c": comment}
+
+
+def literal_codes_of(cell: Any) -> list[str]:
+    if isinstance(cell, dict) and "f" in cell:
+        return literal_codes(str(cell["f"]))
+    return []
 
 
 def apply_patch(
@@ -157,6 +170,7 @@ def apply_patch(
         cells = dict(data.cells)
         result = PatchResult(version=data.version)
         stamped: dict[str, bool] = {}
+        chart: Chart | None = None
         for where, (value, force) in wanted.items():
             current = cells.get(where)
             if where in changed_by and not force and _clean(current) != value:
@@ -175,6 +189,9 @@ def apply_patch(
                 cells[where] = _stamp(value, current, user)
                 if cells[where] != value:
                     stamped[where] = True
+                if literal_codes_of(cells[where]):
+                    chart = chart or Chart(sheet.organisation)
+                    cells[where] = bind(cells[where], current, chart)
             result.applied.append(where)
         if len(cells) > 50_000:
             from .cells import validate_cells

@@ -36,6 +36,15 @@ export interface TabData extends TabSummary {
   cells: Cells;
   /** Formula cells' values computed by the server for the whole workbook (authoritative). */
   values: Record<string, JsonValue>;
+  /** The ledger version the values were computed at (L-02-T09). */
+  ledger_version?: string | null;
+}
+
+export interface RefreshAnswer {
+  ledger_version: string | null;
+  refreshed_at: string;
+  ledger_cells: number;
+  tabs: { id: string; values: Record<string, JsonValue> }[];
 }
 
 export interface PatchChange {
@@ -139,6 +148,16 @@ export const sheetsApi = {
       method: "POST",
       body: { base_version: baseVersion, changes },
     }),
+  /** Refresh all (L-02-T05): every tab recalculated with live ledger values. */
+  refresh: (org: string, id: string): Promise<ApiResult<RefreshAnswer>> =>
+    apiRequest(`${base(org)}/${enc(id)}/refresh`, { method: "POST" }),
+  /** Whether the ledger changed since `version` (L-02-T09). */
+  ledgerStatus: (
+    org: string,
+    id: string,
+    version: string,
+  ): Promise<ApiResult<{ ledger_version: string | null; stale: boolean }>> =>
+    apiRequest(`${base(org)}/${enc(id)}/ledger-status${query({ version })}`),
   changes: (
     org: string,
     id: string,

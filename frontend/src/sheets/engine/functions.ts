@@ -390,3 +390,19 @@ for (const spec of [
 ] satisfies FunctionSpec[]) {
   register(spec);
 }
+
+/** The ledger functions (L-02, docs/architecture/sheets-ledger-functions.md): server-only — the
+ * browser never evaluates them and shows the value the server stored (`v`). */
+const serverOnly: Impl = () => new ErrorValue(NA);
+for (const [name, minArgs, maxArgs] of [
+  ["GL", 3, 4],
+  ["GLBAL", 2, 3],
+  ["TB", 2, 3],
+  ["GLTAX", 3, 3],
+  ["ASSETNBV", 2, 3],
+] as const) {
+  register({ name, minArgs, maxArgs, impl: serverOnly, server: true });
+}
+
+/** Whether `name` is a ledger function (evaluated by the server only). */
+export const isServerFunction = (name: string) => Boolean(FUNCTIONS.get(name)?.server);

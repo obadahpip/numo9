@@ -20,6 +20,7 @@ blank cells. A cell is either a **scalar** — a literal value — or an **objec
 | `{"f": "=SUM(B1:B9)", "v": 42}` | A formula (`f`, always starting with `=`) and its cached value (`v`, written by the server) |
 | `{"v": 1234.5, "z": "currency"}` | A literal with a number format `z` (`general`, `number`, `currency`, `percent`, `date`, `text`) |
 | `{"v": 3, "c": {"text": "Check with client", "by": "A. Nguyen", "at": "2026-12-03T14:02:00Z"}}` | A literal with a comment `c` |
+| `{"f": "=GL(\"5000\",…)", "a": {"5000": "<account id>"}, "v": 12.5}` | A ledger formula with the accounts it names by id (`a`, written by the server — [ledger functions §4](sheets-ledger-functions.md#4-account-references-survive-a-renumber)) |
 
 `f`, `v`, `z` and `c` combine freely; an object without `f` and without `v` is a blank cell that
 only carries a format or a comment. Cached values (`v` of a formula) and vector expectations encode
@@ -141,7 +142,7 @@ any other expression. Unless stated, a value argument that is itself a range is 
 
 Functions marked **server-only** in the registry (L-02: GL, GLBAL, TB, GLTAX, ASSETNBV) are never
 evaluated by the browser: it shows the cell's cached server value `v` and the server recalculates on
-save.
+save. Their signatures, arguments and errors: [Sheets ledger functions](sheets-ledger-functions.md).
 
 ## 8. Adding a function — checklist
 

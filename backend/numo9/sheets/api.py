@@ -14,7 +14,14 @@
 - ``sheets/<id>/tabs/<tab>/patch`` — ``POST`` ``{base_version, changes: [{cell, set, force}]}``:
   autosave (``numo9.sheets.patching``) — 400 ``sheets.patch.invalid`` with every problem, 409
   ``sheets.patch.version`` / ``sheets.workbook.read_only``;
-- ``sheets/<id>/tabs/<tab>/changes`` — ``GET`` ``since``: the cells changed after that version.
+- ``sheets/<id>/tabs/<tab>/changes`` — ``GET`` ``since``: the cells changed after that version;
+- ``sheets/<id>/refresh`` — ``POST``: Refresh all — every tab recalculated with live ledger
+  values in one request (L-02-T05);
+- ``sheets/<id>/ledger-status`` — ``GET`` ``version``: the ledger version now and ``stale``
+  (L-02-T09).
+
+Ledger functions (L-02) are evaluated for the person making the request (``LedgerScoped``): the
+cells' ``v`` in a tab read are the reader's values, with the ledger version they were computed at.
 
 Feature keys ``accounting.sheets.read`` / ``.write`` (part of Accounting: a package without it gets
 the 402 naming Accounting). Permissions ``accounting.sheets.view`` / ``.manage``. Another
@@ -30,6 +37,7 @@ from typing import Any
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Count, Q
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -42,20 +50,43 @@ from rest_framework.views import APIView
 from numo9.catalogue.drf import requires_feature
 from numo9.contacts.api import drf_errors
 from numo9.rbac.drf import requires_permission
+from numo9.rbac.resolver import has_perm
 from numo9.tenancy.context import current_org
 
+from .accounts import has_ledger_calls, needs_chart, show_cells
 from .cells import MAX_COLS, MAX_ROWS
+from .ledger import Chart
+from .ledger_functions import close_scope, current_scope, open_scope
 from .models import CellData, SheetsError, Workbook, Worksheet
 from .patching import PatchError, apply_patch, changes_since
 from .permissions import SHEETS_MANAGE, SHEETS_VIEW
-from .recalc import formula_values
-from .tabs import delete_tab, move_tab, refresh_values, rename_tab
+from .recalc import formula_values, workbook_cells
+from .tabs import delete_tab, move_tab, refresh_values, rename_tab, store_values
 
 READ = "accounting.sheets.read"
 WRITE = "accounting.sheets.write"
 CONFLICT_CODES = frozenset(
     {"sheets.workbook.read_only", "sheets.patch.version", "sheets.sheet.last"}
 )
+
+
+class LedgerScoped(APIView):
+    """Ledger functions (L-02) are evaluated for the person making the request: a ledger scope
+    is open from the permission checks to the response (``ledger_functions.open_scope``)."""
+
+    def initial(self, request: Request, *args: Any, **kwargs: Any) -> None:
+        super().initial(request, *args, **kwargs)
+        organisation = current_org()
+        if organisation is not None:
+            self._ledger_token = open_scope(organisation, _user(request))
+
+    def finalize_response(
+        self, request: Request, response: Response, *args: Any, **kwargs: Any
+    ) -> Response:
+        token = self.__dict__.pop("_ledger_token", None)
+        if token is not None:
+            close_scope(token)
+        return super().finalize_response(request, response, *args, **kwargs)
 
 
 def _workbook(public_id: Any) -> Workbook:
@@ -109,6 +140,29 @@ def _person(user: Any) -> str | None:
     if user is None:
         return None
     return str(getattr(user, "name", "") or getattr(user, "email", "")) or None
+
+
+def shown(
+    sheet: Worksheet, cells: dict[str, Any], values: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """Cells as a reader sees them: ledger formulas with the accounts' current codes (L-02-T03)
+    and, when given, the formula values computed for this reader in ``v`` (L-02-T06: a value
+    stored by someone with more permissions is never shown as such)."""
+    if values:
+        cells = {
+            where: {**cell, "v": values[where]}
+            if isinstance(cell, dict) and "f" in cell and where in values
+            else cell
+            for where, cell in cells.items()
+        }
+    if not needs_chart(cells):
+        return cells
+    return show_cells(cells, Chart(sheet.organisation))
+
+
+def _ledger_version() -> str | None:
+    scope = current_scope()
+    return scope.ledger_version if scope is not None else None
 
 
 def tab_body(sheet: Worksheet) -> dict[str, Any]:
@@ -180,7 +234,7 @@ LIST_PARAMETERS = [
 ]
 
 
-class WorkbookListView(APIView):
+class WorkbookListView(LedgerScoped):
     queryset = Workbook._base_manager.none()
 
     @requires_permission(SHEETS_VIEW.key)
@@ -251,7 +305,7 @@ class WorkbookListView(APIView):
         return Response(workbook_body(workbook), status=201)
 
 
-class WorkbookDetailView(APIView):
+class WorkbookDetailView(LedgerScoped):
     queryset = Workbook._base_manager.none()
 
     @requires_permission(SHEETS_VIEW.key)
@@ -288,7 +342,7 @@ class WorkbookDetailView(APIView):
         return Response(status=204)
 
 
-class TabListView(APIView):
+class TabListView(LedgerScoped):
     queryset = Workbook._base_manager.none()
 
     @requires_permission(SHEETS_VIEW.key)
@@ -318,7 +372,7 @@ class TabListView(APIView):
         return Response(tab_body(sheet), status=201)
 
 
-class TabDetailView(APIView):
+class TabDetailView(LedgerScoped):
     queryset = Worksheet._base_manager.none()
 
     @requires_permission(SHEETS_VIEW.key)
@@ -329,7 +383,13 @@ class TabDetailView(APIView):
         data = CellData.objects.get(worksheet=sheet)
         values = formula_values(sheet.workbook).get(sheet.name, {})
         return Response(
-            {**tab_body(sheet), "version": data.version, "cells": data.cells, "values": values}
+            {
+                **tab_body(sheet),
+                "version": data.version,
+                "cells": shown(sheet, data.cells, values),
+                "values": values,
+                "ledger_version": _ledger_version(),
+            }
         )
 
     @requires_permission(SHEETS_MANAGE.key)
@@ -380,7 +440,7 @@ class TabDetailView(APIView):
         return Response(status=204)
 
 
-class TabPatchView(APIView):
+class TabPatchView(LedgerScoped):
     queryset = Worksheet._base_manager.none()
 
     @requires_permission(SHEETS_MANAGE.key)
@@ -408,7 +468,7 @@ class TabPatchView(APIView):
         )
 
 
-class TabChangesView(APIView):
+class TabChangesView(LedgerScoped):
     queryset = Worksheet._base_manager.none()
 
     @requires_permission(SHEETS_VIEW.key)
@@ -429,11 +489,70 @@ class TabChangesView(APIView):
             for where, cell in data.cells.items()
             if isinstance(cell, dict) and "f" in cell and "v" in cell
         }
+        if any(has_ledger_calls(cell) for cell in data.cells.values()):
+            values = formula_values(sheet.workbook).get(sheet.name, {})  # for this reader
         return Response(
             {
                 "version": data.version,
-                "cells": changes_since(sheet, int(since)),
+                "cells": shown(sheet, changes_since(sheet, int(since)), values),
                 "values": values,
+            }
+        )
+
+
+class LedgerStatusView(LedgerScoped):
+    """``GET sheets/<id>/ledger-status?version=…`` — the stale indicator (L-02-T09): the ledger
+    version now and whether it differs from the one the browser's values were computed at."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="sheets_ledger_status",
+        parameters=[OpenApiParameter("version", OpenApiTypes.STR)],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        _workbook(public_id)
+        current = _ledger_version()
+        seen = request.query_params.get("version") or ""
+        return Response({"ledger_version": current, "stale": bool(seen) and seen != current})
+
+
+class WorkbookRefreshView(LedgerScoped):
+    """``POST sheets/<id>/refresh`` — Refresh all (L-02-T05): one request recalculates every tab
+    with live ledger values for the reader; returns each tab's formula values and the ledger
+    version. The values are stored (``v``) when the reader may edit the sheet."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="sheets_refresh", request=None, responses={200: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        workbook = _workbook(public_id)
+        tabs = list(workbook.live_sheets())
+        cells = workbook_cells(workbook)
+        values = formula_values(workbook, cells)
+        user = _user(request)
+        if (
+            not workbook.read_only
+            and user is not None
+            and has_perm(user, workbook.organisation, SHEETS_MANAGE.key)
+        ):
+            store_values(workbook, values)
+        ledger_cells = sum(
+            1 for tab in cells.values() for cell in tab.values() if has_ledger_calls(cell)
+        )
+        return Response(
+            {
+                "ledger_version": _ledger_version(),
+                "refreshed_at": timezone.now(),
+                "ledger_cells": ledger_cells,
+                "tabs": [{"id": str(t.public_id), "values": values.get(t.name, {})} for t in tabs],
             }
         )
 

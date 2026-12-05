@@ -44,10 +44,14 @@ CellReader = Callable[[str, int, int], Any]
 class Context:
     """Where a formula runs: its own tab, the tab names and the cell values."""
 
-    def __init__(self, sheet: str, sheet_names: dict[str, str], read: CellReader) -> None:
+    def __init__(
+        self, sheet: str, sheet_names: dict[str, str], read: CellReader, cell: Any = None
+    ) -> None:
         self.sheet = sheet
         self.sheet_names = sheet_names  # lower-case → canonical
         self.read = read
+        #: The stored form of the cell being evaluated (ledger functions read its ``a``, L-02).
+        self.cell = cell
 
     def resolve(self, name: str | None) -> str | None:
         if name is None:
@@ -66,6 +70,11 @@ class Arg:
     @property
     def is_reference(self) -> bool:
         return isinstance(self.node, Ref | RangeRef)
+
+    @property
+    def cell(self) -> Any:
+        """The stored form of the formula's own cell."""
+        return self._ctx.cell
 
     @property
     def is_empty(self) -> bool:

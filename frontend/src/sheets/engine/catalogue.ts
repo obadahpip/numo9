@@ -55,6 +55,31 @@ const fn = defineMessages({
     defaultMessage: "Finds a value in one range and returns the matching value of another",
     description: "XLOOKUP",
   },
+  gl: {
+    id: "sheets.fn.gl",
+    defaultMessage: "Ledger movement of an account or code range between two dates",
+    description: "GL (ledger function)",
+  },
+  glbal: {
+    id: "sheets.fn.glbal",
+    defaultMessage: "Ledger balance of an account or code range at a date",
+    description: "GLBAL (ledger function)",
+  },
+  tb: {
+    id: "sheets.fn.tb",
+    defaultMessage: "Trial balance of a range of account codes at a date",
+    description: "TB (ledger function)",
+  },
+  gltax: {
+    id: "sheets.fn.gltax",
+    defaultMessage: "Tax posted with a tax code between two dates",
+    description: "GLTAX (ledger function)",
+  },
+  assetnbv: {
+    id: "sheets.fn.assetnbv",
+    defaultMessage: "Net book value of the fixed assets of a type at a date",
+    description: "ASSETNBV (ledger function)",
+  },
 });
 
 const arg = defineMessages({
@@ -208,6 +233,58 @@ const arg = defineMessages({
     defaultMessage: "1 first to last (default), -1 last to first",
     description: "Argument explanation (XLOOKUP)",
   },
+  account: { id: "sheets.arg.account", defaultMessage: "account", description: "Argument name" },
+  accountAbout: {
+    id: "sheets.arg.accountAbout",
+    defaultMessage: 'an account code "5000" or a range "5000:5999"',
+    description: "Argument explanation (GL, GLBAL)",
+  },
+  accountRange: {
+    id: "sheets.arg.accountRange",
+    defaultMessage: "account_range",
+    description: "Argument name (TB)",
+  },
+  accountRangeAbout: {
+    id: "sheets.arg.accountRangeAbout",
+    defaultMessage: 'a range of codes "1000:1999", one code, or "*" for every account',
+    description: "Argument explanation (TB)",
+  },
+  from: { id: "sheets.arg.from", defaultMessage: "from", description: "Argument name" },
+  fromAbout: {
+    id: "sheets.arg.fromAbout",
+    defaultMessage: 'the first day, a date or "2026-01-01"',
+    description: "Argument explanation",
+  },
+  to: { id: "sheets.arg.to", defaultMessage: "to", description: "Argument name" },
+  toAbout: {
+    id: "sheets.arg.toAbout",
+    defaultMessage: 'the last day, a date or "2026-12-31"',
+    description: "Argument explanation",
+  },
+  date: { id: "sheets.arg.date", defaultMessage: "date", description: "Argument name" },
+  dateAbout: {
+    id: "sheets.arg.dateAbout",
+    defaultMessage: 'the day of the balance, a date or "2026-12-31"',
+    description: "Argument explanation",
+  },
+  book: { id: "sheets.arg.book", defaultMessage: "book", description: "Argument name" },
+  bookAbout: {
+    id: "sheets.arg.bookAbout",
+    defaultMessage: '"accounting" (default), "tax" or "both"',
+    description: "Argument explanation (ledger functions)",
+  },
+  taxCode: { id: "sheets.arg.taxCode", defaultMessage: "code", description: "Argument name" },
+  taxCodeAbout: {
+    id: "sheets.arg.taxCodeAbout",
+    defaultMessage: 'a tax code "sales.ON.standard" or a tax "gst_hst", "qst", "pst"',
+    description: "Argument explanation (GLTAX)",
+  },
+  assetType: { id: "sheets.arg.assetType", defaultMessage: "type", description: "Argument name" },
+  assetTypeAbout: {
+    id: "sheets.arg.assetTypeAbout",
+    defaultMessage: 'an asset type, "*" for all; in the tax book also a CCA class "8"',
+    description: "Argument explanation (ASSETNBV)",
+  },
 });
 
 export interface FunctionArg {
@@ -228,12 +305,51 @@ const numbers: FunctionArg[] = [{ name: arg.number, about: arg.numberAbout, repe
 const values: FunctionArg[] = [{ name: arg.value, about: arg.valueAbout, repeat: true }];
 const tests: FunctionArg[] = [{ name: arg.test, about: arg.testAbout, repeat: true }];
 
+const book: FunctionArg = { name: arg.book, about: arg.bookAbout, optional: true };
+
 export const FUNCTION_DOCS: readonly FunctionDoc[] = [
   { name: "ABS", description: fn.abs, args: [{ name: arg.number, about: arg.numberAbout }] },
   { name: "AND", description: fn.and, args: tests },
+  {
+    name: "ASSETNBV",
+    description: fn.assetnbv,
+    args: [
+      { name: arg.assetType, about: arg.assetTypeAbout },
+      { name: arg.date, about: arg.dateAbout },
+      book,
+    ],
+  },
   { name: "AVERAGE", description: fn.average, args: numbers },
   { name: "COUNT", description: fn.count, args: values },
   { name: "COUNTA", description: fn.counta, args: values },
+  {
+    name: "GL",
+    description: fn.gl,
+    args: [
+      { name: arg.account, about: arg.accountAbout },
+      { name: arg.from, about: arg.fromAbout },
+      { name: arg.to, about: arg.toAbout },
+      book,
+    ],
+  },
+  {
+    name: "GLBAL",
+    description: fn.glbal,
+    args: [
+      { name: arg.account, about: arg.accountAbout },
+      { name: arg.date, about: arg.dateAbout },
+      book,
+    ],
+  },
+  {
+    name: "GLTAX",
+    description: fn.gltax,
+    args: [
+      { name: arg.taxCode, about: arg.taxCodeAbout },
+      { name: arg.from, about: arg.fromAbout },
+      { name: arg.to, about: arg.toAbout },
+    ],
+  },
   {
     name: "IF",
     description: fn.if,
@@ -271,6 +387,15 @@ export const FUNCTION_DOCS: readonly FunctionDoc[] = [
       { name: arg.range, about: arg.rangeAbout },
       { name: arg.criteria, about: arg.criteriaAbout },
       { name: arg.sumRange, about: arg.sumRangeAbout, optional: true },
+    ],
+  },
+  {
+    name: "TB",
+    description: fn.tb,
+    args: [
+      { name: arg.accountRange, about: arg.accountRangeAbout },
+      { name: arg.date, about: arg.dateAbout },
+      book,
     ],
   },
   {

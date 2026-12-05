@@ -65,12 +65,18 @@ import {
 } from "./engine/cells";
 import { ErrorValue, type JsonValue, type Scalar } from "./engine/values";
 import { FormulaBar, type CommitMove } from "./FormulaBar";
+import { drillHref, drillTarget, isLedgerCell } from "./ledger";
+import { LedgerDialog } from "./LedgerDialog";
+import { lm } from "./ledgerMessages";
 import { SheetTabs } from "./SheetTabs";
 import { parsed } from "./engine/workbook";
 import { ParseError, references } from "./engine/parser";
 import { displayValue, editText, formatNumberAs, parseInput } from "./format";
 import { sm } from "./messages";
 import { KEYS_MESSAGES, SHORTCUTS } from "./shortcuts";
+
+/** How often an open sheet with ledger values asks whether the ledger changed (and on focus). */
+export const LEDGER_POLL_MS = 30_000;
 
 /** Rows and columns a sheet shows: its data plus room to grow, within the limits. */
 const MIN_ROWS = 200;
@@ -113,6 +119,13 @@ export function storedCell(parts: CellObject): StoredCell | undefined {
 
 /** The reason of an error value, for its cell's description. */
 export function errorReason(fm: FormatMessage, value: Scalar | JsonValue | undefined): string {
+  const code =
+    value instanceof ErrorValue
+      ? value.code
+      : value && typeof value === "object" && "error" in value
+        ? value.error
+        : null;
+  if (code === "#NOACCESS") return fm(lm.noAccess);
   if (value instanceof ErrorValue) {
     if (value.code === "#CIRC") return fm(sm.circular, { path: (value.path ?? []).join(" → ") });
     return fm(sm.errorReason, { code: ERROR_KEYS[value.code] ?? "other" });
@@ -211,6 +224,10 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
   const [commenting, setCommenting] = useState<{ cell: string; text: string } | null>(null);
   const [tabError, setTabError] = useState("");
   const [showKeys, setShowKeys] = useState(false);
+  const [inserting, setInserting] = useState(false);
+  const [ledgerVersion, setLedgerVersion] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const savers = useRef(new Map<string, Autosave>());
   const readOnly = Boolean(workbook?.read_only);
 
@@ -271,6 +288,8 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       track(data);
     }
     doc.setOrder(book.body.tabs.map((t) => t.id));
+    setLedgerVersion(loaded.find((r) => r.body.ledger_version)?.body.ledger_version ?? null);
+    setStale(false);
     setWorkbook(book.body);
     setTabs(book.body.tabs);
     setActive((current) =>
@@ -317,6 +336,56 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       flush();
     };
   }, []);
+
+  // ---- ledger values: stale indicator and Refresh all (L-02-T09) ---------------------------------
+  const ledgerCells = useMemo(() => {
+    let count = 0;
+    for (const sheet of doc.tabList()) {
+      for (const cell of Object.values(sheet.cells)) if (isLedgerCell(cell)) count += 1;
+    }
+    return count;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [doc, revision]);
+  useEffect(() => {
+    if (!ledgerCells || !ledgerVersion || stale) return;
+    let cancelled = false;
+    const check = () =>
+      void sheetsApi.ledgerStatus(org, id, ledgerVersion).then((result) => {
+        if (!cancelled && result.status === 200 && result.body.stale) setStale(true);
+      });
+    const timer = setInterval(check, LEDGER_POLL_MS);
+    window.addEventListener("focus", check);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      window.removeEventListener("focus", check);
+    };
+  }, [org, id, ledgerCells, ledgerVersion, stale]);
+
+  const refreshAll = async () => {
+    setRefreshing(true);
+    for (const saver of savers.current.values()) await saver.flush();
+    const result = await sheetsApi.refresh(org, id);
+    setRefreshing(false);
+    if (result.status !== 200) {
+      setTabError(fm(lm.refreshFailed));
+      return;
+    }
+    for (const fresh of result.body.tabs) {
+      const changed: Record<string, StoredCell> = {};
+      for (const [where, value] of Object.entries(fresh.values)) {
+        const cell = doc.cell(fresh.id, where);
+        if (isFormulaCell(cell) && JSON.stringify(cell.v) !== JSON.stringify(value)) {
+          changed[where] = { ...cell, v: value };
+        }
+      }
+      if (Object.keys(changed).length) doc.merge(fresh.id, changed);
+    }
+    setLedgerVersion(result.body.ledger_version);
+    setStale(false);
+    setTabError("");
+    setAnnouncement(fm(lm.refreshed));
+  };
 
   // ---- the active tab ---------------------------------------------------------------------------
   const tab = tabs.find((t) => t.id === active);
@@ -371,7 +440,13 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       const object = asObject(cell);
       const value = valueOf(where);
       const shown = displayValue(value, object?.z, locale);
-      const notes = [errorReason(fm, value), object?.c?.text ?? ""];
+      const linked = isLedgerCell(cell);
+      const notes = [
+        linked ? fm(lm.linked) : "",
+        linked && stale ? fm(lm.staleCell) : "",
+        errorReason(fm, value),
+        object?.c?.text ?? "",
+      ];
       if (conflict) {
         notes.push(fm(sm.conflictCell, { name: conflict.by || fm(sm.conflictSomeone) }));
       }
@@ -381,11 +456,13 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         tone: shown.tone,
         commented: Boolean(object?.c),
         conflict: Boolean(conflict),
+        linked,
+        stale: linked && stale,
         description: notes.filter(Boolean).join(". ") || undefined,
       };
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [doc, active, revision, tabConflicts, locale, fm, valueOf],
+    [doc, active, revision, tabConflicts, locale, fm, valueOf, stale],
   );
 
   const getEditText = useCallback(
@@ -595,6 +672,22 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
   // ---- conflicts --------------------------------------------------------------------------------
   const activeWhere = address(selection.anchor.row + 1, selection.anchor.col + 1);
   const activeConflict = tabConflicts[activeWhere];
+
+  // ---- Insert ledger value (L-02-T07) -------------------------------------------------------------
+  const insertLedger = (formula: string) => {
+    setInserting(false);
+    if (readOnly) return;
+    const object = asObject(doc.cell(active, activeWhere));
+    doc.edit(active, [
+      {
+        cell: activeWhere,
+        value: storedCell({ f: formula, z: object?.z ?? "currency", c: object?.c }),
+      },
+    ]);
+    setAnnouncement(fm(sm.announceFormula, { cell: activeWhere, value: "", formula }));
+    document.querySelector<HTMLElement>("[data-sheet-scroller]")?.focus();
+  };
+
   const resolve = (keep: "mine" | "theirs") => {
     const saver = savers.current.get(active);
     if (!activeConflict || !saver) return;
@@ -692,6 +785,7 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       ? cellAddress(range.top, range.left)
       : `${cellAddress(range.top, range.left)}:${cellAddress(range.bottom, range.right)}`;
   const activeFormat = asObject(doc.cell(active, activeWhere))?.z ?? "general";
+  const drill = drillTarget(doc.cell(active, activeWhere));
   const save = summarise(Object.values(saveStates));
   const number = (value: number) => formatNumberAs(value, "number", locale);
 
@@ -784,10 +878,50 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         <Button variant="secondary" onClick={openComment} disabled={readOnly}>
           {fm(sm.comment)}
         </Button>
+        <Button
+          variant="secondary"
+          onClick={() => setInserting(true)}
+          disabled={readOnly}
+          data-insert-ledger=""
+        >
+          {fm(lm.insert)}
+        </Button>
+        {ledgerCells ? (
+          <Button
+            variant="secondary"
+            onClick={() => void refreshAll()}
+            disabled={refreshing}
+            data-refresh-ledger=""
+          >
+            {fm(refreshing ? lm.refreshing : lm.refresh)}
+          </Button>
+        ) : null}
+        {drill ? (
+          <Link
+            className="text-sm font-semibold text-fg-link underline"
+            href={drillHref(org, drill)}
+            aria-label={fm(lm.drillAbout, { cell: activeWhere, account: drill.account })}
+            data-ledger-drill=""
+          >
+            {fm(lm.drill)}
+          </Link>
+        ) : null}
         <Button variant="secondary" onClick={() => setShowKeys(true)}>
           {fm(KEYS_MESSAGES.title)}
         </Button>
       </div>
+      {stale ? (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-3 rounded-sm border border-border bg-surface-warning-subtle p-2 text-sm"
+          data-ledger-stale=""
+        >
+          <span>{fm(lm.stale, { count: ledgerCells })}</span>
+          <Button onClick={() => void refreshAll()} disabled={refreshing}>
+            {fm(refreshing ? lm.refreshing : lm.refresh)}
+          </Button>
+        </div>
+      ) : null}
       {tabError ? (
         <p role="alert" className="text-sm text-fg-danger">
           {tabError}
@@ -1008,6 +1142,15 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         </table>
         <p className="mt-2 text-xs text-fg-muted">{fm(KEYS_MESSAGES.mac)}</p>
       </Dialog>
+      {inserting ? (
+        <LedgerDialog
+          org={org}
+          open={inserting}
+          cell={activeWhere}
+          onClose={() => setInserting(false)}
+          onInsert={insertLedger}
+        />
+      ) : null}
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>

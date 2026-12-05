@@ -6,6 +6,7 @@ import { renderWithIntl } from "@/test/intl";
 
 import { expectNoAxeViolations } from "../../../packages/ui/src/test/axe";
 import { FakeSheetsServer, LEAD_TAB, ORG, WORKBOOK_ID } from "./fixtures";
+import { presetRange } from "./ledger";
 import { SheetWorkspace } from "./SheetWorkspace";
 
 function serve(server: FakeSheetsServer) {
@@ -221,5 +222,74 @@ describe("SheetWorkspace — keyboard shortcuts (L-01-T16)", () => {
     await user.keyboard("{Escape}");
     await user.click(screen.getByRole("button", { name: "Keyboard shortcuts" }));
     expect(screen.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeInTheDocument();
+  });
+  it("inserts a ledger value from the dialog into the active cell and saves the formula (L-02-T07)", async () => {
+    const { grid, user, server } = await open();
+    fireEvent.mouseDown(cellOf(grid, "F2"), { button: 0 });
+    await user.click(screen.getByRole("button", { name: "Insert ledger value" }));
+    const dialog = await screen.findByRole("dialog", { name: "Insert ledger value in F2" });
+    await user.click(
+      within(dialog).getByRole("radio", { name: "Trial balance of a range of codes (TB)" }),
+    );
+    await user.type(within(dialog).getByRole("textbox", { name: "From code" }), "5000");
+    await user.type(within(dialog).getByRole("textbox", { name: "To code" }), "5999");
+    await user.click(within(dialog).getByRole("radio", { name: "Tax book" }));
+    const { to } = presetRange("this_year", new Date())!;
+    const formula = `=TB("5000:5999","${to}","tax")`;
+    expect(within(dialog).getByText(formula)).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: "Insert" }));
+    await waitFor(() => expect(server.patches).toHaveLength(1), { timeout: 3000 });
+    expect(server.patches[0]!.changes).toEqual([
+      { cell: "F2", set: { f: formula, z: "currency" } },
+    ]);
+    expect(cellOf(grid, "F2")).toHaveAccessibleDescription(/Ledger value/);
+  });
+  it("drills from a GL cell to the Account transactions report (L-02-T08)", async () => {
+    const server = new FakeSheetsServer();
+    server.tabs.get(LEAD_TAB)!.cells.F2 = {
+      f: '=GL("5000","2026-01-01","2026-12-31","tax")',
+      v: 2400,
+      z: "currency",
+    };
+    server.tabs.get(LEAD_TAB)!.cells.F3 = { f: "=F2*2" };
+    const { grid } = await open(server);
+    fireEvent.mouseDown(cellOf(grid, "F2"), { button: 0 });
+    const link = await screen.findByRole("link", {
+      name: "Open the transactions behind F2 (5000)",
+    });
+    expect(link).toHaveAttribute(
+      "href",
+      `/o/${ORG}/reports/account-transactions?account=5000&date_to=2026-12-31&date_from=2026-01-01&book=tax`,
+    );
+    expect(cellOf(grid, "F3")).toHaveTextContent("4800");
+    fireEvent.mouseDown(cellOf(grid, "F3"), { button: 0 });
+    expect(screen.queryByRole("link", { name: /Open the transactions/ })).toBeNull();
+  });
+  it("posting a journal marks ledger cells stale; Refresh all brings the new values (L-02-T09)", async () => {
+    const server = new FakeSheetsServer();
+    const formula = '=GL("5000","2026-01-01","2026-12-31")';
+    server.tabs.get(LEAD_TAB)!.cells.F2 = { f: formula, v: 2400, z: "currency" };
+    const { grid, user } = await open(server);
+    expect(cellOf(grid, "F2")).toHaveTextContent("$2,400.00");
+    window.dispatchEvent(new Event("focus"));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByText(/The ledger changed/)).toBeNull();
+
+    server.post({ [formula]: 2410 });
+    window.dispatchEvent(new Event("focus"));
+    expect(
+      await screen.findByText(
+        "The ledger changed since these values were computed: 1 ledger cell is out of date.",
+      ),
+    ).toBeInTheDocument();
+    expect(cellOf(grid, "F2")).toHaveClass("italic");
+    expect(cellOf(grid, "F2")).toHaveAccessibleDescription(/Out of date — Refresh all/);
+
+    const banner = document.querySelector<HTMLElement>("[data-ledger-stale]")!;
+    await user.click(within(banner).getByRole("button", { name: "Refresh all" }));
+    await waitFor(() => expect(cellOf(grid, "F2")).toHaveTextContent("$2,410.00"));
+    expect(server.refreshes).toBe(1);
+    expect(screen.queryByText(/The ledger changed/)).toBeNull();
+    expect(cellOf(grid, "F2")).not.toHaveClass("italic");
   });
 });

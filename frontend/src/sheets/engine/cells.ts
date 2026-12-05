@@ -15,12 +15,14 @@ export interface CellComment {
   at?: string;
 }
 
-/** A stored cell object (`f` formula, `v` value, `z` format, `c` comment). */
+/** A stored cell object (`f` formula, `v` value, `z` format, `c` comment, `a` accounts). */
 export interface CellObject {
   f?: string;
   v?: JsonValue;
   z?: CellFormat;
   c?: CellComment;
+  /** Accounts a ledger formula names, by id (written by the server, L-02-T03). */
+  a?: Record<string, string>;
 }
 
 /** A stored cell: a literal scalar or an object. */

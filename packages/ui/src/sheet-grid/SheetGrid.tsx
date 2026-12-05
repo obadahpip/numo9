@@ -58,6 +58,10 @@ export interface SheetCellView {
   commented?: boolean;
   /** Someone else saved this cell first (dashed outline). */
   conflict?: boolean;
+  /** The value comes from the ledger (L-02: link marker in the top-left corner). */
+  linked?: boolean;
+  /** A ledger value computed before the ledger last changed (L-02-T09: italic, muted). */
+  stale?: boolean;
   /** Extra words for assistive technology (error reason, comment, conflict). */
   description?: string;
 }
@@ -158,6 +162,8 @@ interface CellProps {
   bold?: boolean;
   commented?: boolean;
   conflict?: boolean;
+  linked?: boolean;
+  stale?: boolean;
   description?: string;
   selected: boolean;
   active: boolean;
@@ -186,6 +192,7 @@ const Cell = memo(function Cell(props: CellProps) {
         props.tone === "error" && "text-fg-danger",
         props.tone === "muted" && "text-fg-muted",
         props.bold && "font-bold",
+        props.stale && "text-fg-muted italic",
         props.align === "end" && "text-end tabular-nums",
         props.align === "center" && "text-center",
       )}
@@ -203,6 +210,13 @@ const Cell = memo(function Cell(props: CellProps) {
         <span
           aria-hidden="true"
           className="absolute top-0 right-0 size-0 border-t-[7px] border-l-[7px] border-t-fg-warning border-l-transparent"
+        />
+      ) : null}
+      {props.linked ? (
+        <span
+          aria-hidden="true"
+          data-linked=""
+          className="absolute top-0 left-0 size-0 border-t-[7px] border-r-[7px] border-t-fg-link border-r-transparent"
         />
       ) : null}
       {props.description ? (
@@ -576,6 +590,8 @@ export function SheetGrid({
       bold: view?.bold,
       commented: view?.commented,
       conflict: view?.conflict,
+      linked: view?.linked,
+      stale: view?.stale,
       description: view?.description,
       selected: inRange(range, row, col),
       active: row === anchor.row && col === anchor.col,
