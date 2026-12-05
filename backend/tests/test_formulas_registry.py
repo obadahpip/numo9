@@ -205,8 +205,8 @@ def test_resolution_order_organisation_practice_platform(people: tuple[Any, Any]
     assert services.resolve(KEY, organisation=org, on=DAY) == own
     result = services.evaluate_formula(KEY, {"D": 1, "S": 7, "H": 1}, organisation=org, on=DAY)
     assert result.value == 7 and result.version_ref["scope"] == "organisation"
-    assert set(services.visible(other)) == {platform}
-    assert set(services.visible(org)) == {platform, by_practice, own}
+    assert set(services.visible(other).filter(key=KEY)) == {platform}
+    assert set(services.visible(org).filter(key=KEY)) == {platform, by_practice, own}
     event = AuditEvent.platform_events.filter(
         action="formulas.formula.approved", practice=practice
     ).get()

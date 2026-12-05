@@ -40,6 +40,14 @@ class InventoryConfig(AppConfig):
         # … and the six system adjustment reasons with their accounts (H-04-T04).
         on_activation(INVENTORY_PRODUCT, _seed_reasons)
 
+        # The default reorder formulas of the Formula Registry, re-seeded after every migrate
+        # and flush (H-11-T05; migration 0029 seeds them first).
+        from numo9.formulas.seeding import declare
+
+        from .eoq_formulas import DEFAULTS as EOQ_DEFAULT_FORMULAS
+
+        declare(*EOQ_DEFAULT_FORMULAS)
+
         from numo9.audit.query import register_scope
 
         # The locations' history in the audit viewer: ``?scope=locations`` (H-03-T14).
