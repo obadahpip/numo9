@@ -202,8 +202,8 @@ export const adj = defineMessages({
   },
   colState: {
     id: "reports.adjusted.colState",
-    defaultMessage: "State",
-    description: "Adjustments list column: state",
+    defaultMessage: "Status",
+    description: "Adjustments list column: status (Draft, Posted, Discarded)",
   },
   postSelected: {
     id: "reports.adjusted.postSelected",

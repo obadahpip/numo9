@@ -7273,7 +7273,7 @@
       "colDate": "Date",
       "colDescription": "Description",
       "colNumber": "No.",
-      "colState": "State",
+      "colState": "Status",
       "colType": "Type",
       "confirm": "Post",
       "confirmBody": "Lock dates and closed periods are checked. An adjustment that needs approval is sent to an approver and posts when approved; it stays in the Adjustments columns until then.",

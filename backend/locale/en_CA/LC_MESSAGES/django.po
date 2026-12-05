@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:28-0500\n"
+"POT-Creation-Date: 2026-12-05 12:29-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -199,6 +199,187 @@ msgstr ""
 msgid "Your password can't be one that has appeared in a known data breach."
 msgstr ""
 
+msgid "There's no such organisation."
+msgstr ""
+
+msgid "book must be accounting or tax."
+msgstr ""
+
+msgid "date_from and date_to are dates (YYYY-MM-DD)."
+msgstr ""
+
+msgid "date_from must be on or before date_to."
+msgstr ""
+
+msgid "There's no account with this id in this organisation."
+msgstr ""
+
+#, python-format
+msgid "There's no tax adjustment category %(key)s."
+msgstr ""
+
+msgid "There's no such adjustment."
+msgstr ""
+
+msgid "status: draft, posted or discarded."
+msgstr ""
+
+msgid "One of the adjustments isn't in this organisation."
+msgstr ""
+
+msgid "Proposed adjustments"
+msgstr ""
+
+msgid "Draft"
+msgstr ""
+
+msgid "Posted"
+msgstr ""
+
+msgid "Discarded"
+msgstr ""
+
+msgid "Adjusting"
+msgstr ""
+
+msgid "Reclass"
+msgstr ""
+
+msgid "Tax adjustment"
+msgstr ""
+
+msgid "number"
+msgstr ""
+
+msgid "date"
+msgstr ""
+
+msgid "description"
+msgstr ""
+
+msgid "book"
+msgstr ""
+
+msgid "journal type"
+msgstr ""
+
+msgid "status"
+msgstr ""
+
+msgid "journal"
+msgstr ""
+
+msgid "posted at"
+msgstr ""
+
+msgid "discarded at"
+msgstr ""
+
+msgid "proposed adjustment"
+msgstr ""
+
+msgid "proposed adjustments"
+msgstr ""
+
+msgid "adjustment"
+msgstr ""
+
+msgid "line"
+msgstr ""
+
+msgid "account"
+msgstr ""
+
+msgid "debit"
+msgstr ""
+
+msgid "credit"
+msgstr ""
+
+msgid "line note"
+msgstr ""
+
+msgid "tax adjustment category"
+msgstr ""
+
+msgid "proposed adjustment line"
+msgstr ""
+
+msgid "proposed adjustment lines"
+msgstr ""
+
+#, python-format
+msgid "%(adjustment)s is %(status)s: only draft adjustments can be posted."
+msgstr ""
+
+#, python-format
+msgid "%(adjustment)s is already waiting for approval."
+msgstr ""
+
+msgid "Opening debit"
+msgstr ""
+
+msgid "Opening credit"
+msgstr ""
+
+msgid "Debits"
+msgstr ""
+
+msgid "Credits"
+msgstr ""
+
+msgid "Closing debit"
+msgstr ""
+
+msgid "Closing credit"
+msgstr ""
+
+msgid "Adjustments debit"
+msgstr ""
+
+msgid "Adjustments credit"
+msgstr ""
+
+msgid "Adjusted debit"
+msgstr ""
+
+msgid "Adjusted credit"
+msgstr ""
+
+msgid "Adjusted trial balance"
+msgstr ""
+
+msgid "The trial balance with proposed adjustments (AJE-1, AJE-2 …) and the adjusted balances."
+msgstr ""
+
+msgid "AJE"
+msgstr ""
+
+msgid "adjusting entries"
+msgstr ""
+
+msgid "working trial balance"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+# K-10 proposed adjustments / adjusted trial balance
+#, python-format
+msgid "%(adjustment)s is %(status)s: it can't be changed."
+msgstr ""
+
+#, python-format
+msgid "%(adjustment)s is waiting for approval: it can be changed once the approver sends it back or it is withdrawn."
+msgstr ""
+
+#, python-format
+msgid "An adjustment has at most %(max)d lines."
+msgstr ""
+
+msgid "Working paper templates aren't available yet: export the adjusted trial balance to Excel or PDF instead."
+msgstr ""
+
 msgid "Use a whole number."
 msgstr ""
 
@@ -324,12 +505,6 @@ msgstr ""
 msgid "Claim between 0.00 and the class's maximum CCA, %(max)s."
 msgstr ""
 
-msgid "Draft"
-msgstr ""
-
-msgid "Posted"
-msgstr ""
-
 msgid "Reopened"
 msgstr ""
 
@@ -339,16 +514,7 @@ msgstr ""
 msgid "last day of the tax year"
 msgstr ""
 
-msgid "status"
-msgstr ""
-
 msgid "claim maximum even if it creates or increases a loss"
-msgstr ""
-
-msgid "journal"
-msgstr ""
-
-msgid "posted at"
 msgstr ""
 
 msgid "posted by"
@@ -535,9 +701,6 @@ msgid "Recapture"
 msgstr ""
 
 msgid "Terminal loss"
-msgstr ""
-
-msgid "Total"
 msgstr ""
 
 msgid "Fixed asset continuity"
@@ -1064,9 +1227,6 @@ msgstr ""
 msgid "class"
 msgstr ""
 
-msgid "description"
-msgstr ""
-
 msgid "rate (%)"
 msgstr ""
 
@@ -1213,9 +1373,6 @@ msgstr ""
 msgid "Half month"
 msgstr ""
 
-msgid "number"
-msgstr ""
-
 msgid "serial number"
 msgstr ""
 
@@ -1351,9 +1508,6 @@ msgid "Depreciation run to %(date)s"
 msgstr ""
 
 msgid "run"
-msgstr ""
-
-msgid "book"
 msgstr ""
 
 msgid "last day charged"
@@ -2834,9 +2988,6 @@ msgstr ""
 msgid "kind"
 msgstr ""
 
-msgid "date"
-msgstr ""
-
 msgid "contact"
 msgstr ""
 
@@ -2856,12 +3007,6 @@ msgid "voided at"
 msgstr ""
 
 msgid "bank transaction"
-msgstr ""
-
-msgid "line"
-msgstr ""
-
-msgid "account"
 msgstr ""
 
 msgid "net"
@@ -6298,12 +6443,6 @@ msgstr ""
 msgid "This organisation already has a conversion: continue that one."
 msgstr ""
 
-msgid "debit"
-msgstr ""
-
-msgid "credit"
-msgstr ""
-
 msgid "For an account that requires a contact (a shareholder loan…)."
 msgstr ""
 
@@ -7440,9 +7579,6 @@ msgstr ""
 
 #, python-format
 msgid "Interest can't post to %(account)s: it is an early-payment discount account. Choose another %(role)s account."
-msgstr ""
-
-msgid "There's no account with this id in this organisation."
 msgstr ""
 
 msgid "The end date can't be before the start date."
@@ -10721,9 +10857,6 @@ msgstr ""
 msgid "stock adjustments"
 msgstr ""
 
-msgid "adjustment"
-msgstr ""
-
 msgid "stock adjustment line"
 msgstr ""
 
@@ -12773,15 +12906,6 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-msgid "Adjusting"
-msgstr ""
-
-msgid "Reclass"
-msgstr ""
-
-msgid "Tax adjustment"
-msgstr ""
-
 msgid "Depreciation"
 msgstr ""
 
@@ -12790,9 +12914,6 @@ msgid "Journal %(number)s is posted: it can't be changed or deleted. Reverse it 
 msgstr ""
 
 msgid "journal number"
-msgstr ""
-
-msgid "journal type"
 msgstr ""
 
 msgid "narration"
@@ -12830,9 +12951,6 @@ msgid "The T2 Schedule 1 line the difference is reported on (blank: other)."
 msgstr ""
 
 msgid "usual direction"
-msgstr ""
-
-msgid "tax adjustment category"
 msgstr ""
 
 msgid "tax adjustment categories"
@@ -16510,24 +16628,6 @@ msgstr ""
 msgid "balances"
 msgstr ""
 
-msgid "Opening debit"
-msgstr ""
-
-msgid "Opening credit"
-msgstr ""
-
-msgid "Debits"
-msgstr ""
-
-msgid "Credits"
-msgstr ""
-
-msgid "Closing debit"
-msgstr ""
-
-msgid "Closing credit"
-msgstr ""
-
 msgid "Account activity"
 msgstr ""
 
@@ -19831,104 +19931,4 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
-msgstr ""
-
-# K-10 proposed adjustments / adjusted trial balance
-#, python-format
-msgid "%(adjustment)s is %(status)s: it can't be changed."
-msgstr ""
-
-#, python-format
-msgid "%(adjustment)s is %(status)s: only draft adjustments can be posted."
-msgstr ""
-
-#, python-format
-msgid "%(adjustment)s is already waiting for approval."
-msgstr ""
-
-#, python-format
-msgid "%(adjustment)s is waiting for approval: it can be changed once the approver sends it back or it is withdrawn."
-msgstr ""
-
-msgid "AJE"
-msgstr ""
-
-msgid "Adjusted credit"
-msgstr ""
-
-msgid "Adjusted debit"
-msgstr ""
-
-msgid "Adjusted trial balance"
-msgstr ""
-
-msgid "Adjustments credit"
-msgstr ""
-
-msgid "Adjustments debit"
-msgstr ""
-
-#, python-format
-msgid "An adjustment has at most %(max)d lines."
-msgstr ""
-
-msgid "Discarded"
-msgstr ""
-
-msgid "One of the adjustments isn't in this organisation."
-msgstr ""
-
-msgid "Proposed adjustments"
-msgstr ""
-
-msgid "The trial balance with proposed adjustments (AJE-1, AJE-2 …) and the adjusted balances."
-msgstr ""
-
-msgid "There's no such adjustment."
-msgstr ""
-
-msgid "There's no such organisation."
-msgstr ""
-
-#, python-format
-msgid "There's no tax adjustment category %(key)s."
-msgstr ""
-
-msgid "Working paper templates aren't available yet: export the adjusted trial balance to Excel or PDF instead."
-msgstr ""
-
-msgid "adjusting entries"
-msgstr ""
-
-msgid "book must be accounting or tax."
-msgstr ""
-
-msgid "date_from and date_to are dates (YYYY-MM-DD)."
-msgstr ""
-
-msgid "date_from must be on or before date_to."
-msgstr ""
-
-msgid "discarded at"
-msgstr ""
-
-msgid "line note"
-msgstr ""
-
-msgid "proposed adjustment"
-msgstr ""
-
-msgid "proposed adjustment line"
-msgstr ""
-
-msgid "proposed adjustment lines"
-msgstr ""
-
-msgid "proposed adjustments"
-msgstr ""
-
-msgid "status: draft, posted or discarded."
-msgstr ""
-
-msgid "working trial balance"
 msgstr ""
