@@ -664,3 +664,107 @@ class Position(AuditedModel, OrgOwnedModel):
             )
         if errors:
             raise PeopleError(errors)
+
+
+class WorkerAssignment(AuditedModel, OrgOwnedModel):
+    """A worker in a position from ``effective_from`` to ``effective_to`` (both included; empty =
+    current) with their manager (M-02-T05). ``is_primary`` marks the assignment that drives the
+    org chart, the department on payroll lines and approvals; a worker has **at most one primary
+    assignment on any day** (GiST exclusion ``people_assignment_one_primary``). Secondary (matrix)
+    assignments may overlap. The manager is another worker; no loops in the manager chain
+    (M-02-T06). ``numo9.people.assignments`` creates and resolves them."""
+
+    worker = models.ForeignKey(
+        Worker, on_delete=models.PROTECT, related_name="assignments", verbose_name=_("worker")
+    )
+    position = models.ForeignKey(
+        Position, on_delete=models.PROTECT, related_name="assignments", verbose_name=_("position")
+    )
+    manager = models.ForeignKey(
+        Worker,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="reports",
+        verbose_name=_("manager"),
+    )
+    is_primary = models.BooleanField(_("primary"), default=True)
+    effective_from = models.DateField(_("effective from"))
+    effective_to = models.DateField(_("effective to"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("worker", "-is_primary", "effective_from")
+        verbose_name = _("assignment")
+        verbose_name_plural = _("assignments")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_to__gte=models.F("effective_from")),
+                name="people_assignment_window",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(manager=models.F("worker")),
+                name="people_assignment_not_own_manager",
+            ),
+            ExclusionConstraint(
+                name="people_assignment_one_primary",
+                index_type="GIST",
+                expressions=[
+                    ("worker", RangeOperators.EQUAL),
+                    (
+                        DateRange("effective_from", "effective_to", models.Value("[]")),
+                        RangeOperators.OVERLAPS,
+                    ),
+                ],
+                condition=models.Q(is_primary=True, deleted_at__isnull=True),
+                violation_error_code="people.assignment.overlap",
+                violation_error_message=_(
+                    "The worker already has a primary assignment on some of these days."
+                ),
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "manager"), name="people_assignment_manager"),
+        ]
+
+    def __str__(self) -> str:
+        end = self.effective_to.isoformat() if self.effective_to else "…"
+        return f"{self.position} [{self.effective_from.isoformat()}, {end}]"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str, **params: Any) -> None:
+            errors.setdefault(field, []).append(
+                ValidationError(message, code=code, params=params or None)
+            )
+
+        if self.effective_to and self.effective_from and self.effective_to < self.effective_from:
+            refuse(
+                "effective_to",
+                _("The end can't be before the start."),
+                "people.assignment.window",
+            )
+        if self.manager_id is not None and self.manager_id == self.worker_id:
+            refuse("manager", _("A worker can't be their own manager."), "people.assignment.self")
+        if self.position_id and self.position.deleted_at is not None:
+            refuse("position", _("Choose a live position."), "people.assignment.position")
+        if self.is_primary and self.worker_id and self.effective_from and self._overlaps():
+            refuse(
+                "effective_from",
+                _("The worker already has a primary assignment on some of these days."),
+                "people.assignment.overlap",
+            )
+        if errors:
+            raise PeopleError(errors)
+
+    def _overlaps(self) -> bool:
+        others = WorkerAssignment.objects.filter(
+            worker_id=self.worker_id, is_primary=True, deleted_at__isnull=True
+        ).exclude(pk=self.pk)
+        others = others.filter(
+            models.Q(effective_to__isnull=True) | models.Q(effective_to__gte=self.effective_from)
+        )
+        if self.effective_to is not None:
+            others = others.filter(effective_from__lte=self.effective_to)
+        return others.exists()

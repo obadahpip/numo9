@@ -4,7 +4,12 @@ from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
 #: The record types of the people (HR) audit history (M-01).
-PEOPLE_AUDIT_TYPES = ("people.Worker", "people.Department", "people.Position")
+PEOPLE_AUDIT_TYPES = (
+    "people.Worker",
+    "people.Department",
+    "people.Position",
+    "people.WorkerAssignment",
+)
 
 
 class PeopleConfig(AppConfig):
@@ -44,6 +49,7 @@ class PeopleConfig(AppConfig):
         SWEEP_FACTORIES["people.Worker"] = _sweep_worker
         SWEEP_FACTORIES["people.Department"] = _sweep_department
         SWEEP_FACTORIES["people.Position"] = _sweep_position
+        SWEEP_FACTORIES["people.WorkerAssignment"] = _sweep_assignment
 
 
 def _sweep_worker(organisation: Any) -> Any:
@@ -86,4 +92,20 @@ def _sweep_position(organisation: Any) -> Any:
     with org_context(organisation):
         return Position.objects.create(
             organisation=organisation, title="Sweep", department=_sweep_department(organisation)
+        )
+
+
+def _sweep_assignment(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import WorkerAssignment
+
+    with org_context(organisation):
+        return WorkerAssignment.objects.create(
+            organisation=organisation,
+            worker=_sweep_worker(organisation),
+            position=_sweep_position(organisation),
+            effective_from=dt.date(2026, 1, 5),
         )
