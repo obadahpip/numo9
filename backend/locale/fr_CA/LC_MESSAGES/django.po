@@ -26561,6 +26561,45 @@ msgstr "Indiquez à la fois le plafond d’heures et le multiplicateur au-delà.
 msgid "Only a rule the client confirmed has a confirmation date."
 msgstr "Seule une règle confirmée par le client a une date de confirmation."
 
+msgid "Eligible"
+msgstr "Admissible"
+
+msgid "Not eligible"
+msgstr "Non admissible"
+
+msgid "Waiting for the first day after"
+msgstr "En attente du premier jour suivant"
+
+#, python-format
+msgid "Not employed on the holiday (%(day)s)."
+msgstr "Pas à l’emploi le jour férié (%(day)s)."
+
+#, python-format
+msgid "Employed %(days)s days before the holiday; the rule needs %(needed)s."
+msgstr "À l’emploi depuis %(days)s jours avant le jour férié; la règle en exige %(needed)s."
+
+#, python-format
+msgid "%(counted)s of the %(window)s days before the holiday worked or paid; the rule needs %(needed)s."
+msgstr "%(counted)s des %(window)s jours précédant le jour férié travaillés ou payés; la règle en exige %(needed)s."
+
+#, python-format
+msgid "Not a regular work day: worked on that weekday in fewer than %(weeks)s of the %(window)s weeks before."
+msgstr "Pas un jour habituel de travail : ce jour de la semaine a été travaillé dans moins de %(weeks)s des %(window)s semaines précédentes."
+
+#, python-format
+msgid "Absent without reason on %(day)s, the last scheduled day before."
+msgstr "Absent sans motif le %(day)s, dernier jour de travail prévu avant."
+
+msgid "The first scheduled day after the holiday hasn't happened yet."
+msgstr "Le premier jour de travail prévu après le jour férié n’est pas encore passé."
+
+#, python-format
+msgid "Absent without reason on %(day)s, the first scheduled day after."
+msgstr "Absent sans motif le %(day)s, premier jour de travail prévu après."
+
+msgid "Scheduled to work the holiday and absent without reason."
+msgstr "Prévu au travail le jour férié et absent sans motif."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

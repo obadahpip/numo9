@@ -24823,3 +24823,42 @@ msgstr ""
 
 msgid "Only a rule the client confirmed has a confirmation date."
 msgstr ""
+
+msgid "Eligible"
+msgstr ""
+
+msgid "Not eligible"
+msgstr ""
+
+msgid "Waiting for the first day after"
+msgstr ""
+
+#, python-format
+msgid "Not employed on the holiday (%(day)s)."
+msgstr ""
+
+#, python-format
+msgid "Employed %(days)s days before the holiday; the rule needs %(needed)s."
+msgstr ""
+
+#, python-format
+msgid "%(counted)s of the %(window)s days before the holiday worked or paid; the rule needs %(needed)s."
+msgstr ""
+
+#, python-format
+msgid "Not a regular work day: worked on that weekday in fewer than %(weeks)s of the %(window)s weeks before."
+msgstr ""
+
+#, python-format
+msgid "Absent without reason on %(day)s, the last scheduled day before."
+msgstr ""
+
+msgid "The first scheduled day after the holiday hasn't happened yet."
+msgstr ""
+
+#, python-format
+msgid "Absent without reason on %(day)s, the first scheduled day after."
+msgstr ""
+
+msgid "Scheduled to work the holiday and absent without reason."
+msgstr ""
