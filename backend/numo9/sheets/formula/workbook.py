@@ -125,7 +125,8 @@ class Recalculation:
         node = self.nodes[key]
         if isinstance(node, ParseError):
             return ErrorValue(ERROR)
-        return final(evaluate(node, Context(key[0], self.names, self.read)))
+        cell = self.sheets[key[0]].get(key[1])
+        return final(evaluate(node, Context(key[0], self.names, self.read, cell)))
 
     def _components(self) -> list[list[Key]]:
         """Strongly connected components of the formula graph (Tarjan, iterative)."""

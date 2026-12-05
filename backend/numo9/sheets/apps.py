@@ -20,6 +20,8 @@ class SheetsConfig(AppConfig):
         from numo9.audit.query import register_scope
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
+        from . import ledger_functions  # noqa: F401 — registers GL, GLBAL, TB, GLTAX, ASSETNBV
+
         # The sheets' history in the audit viewer: ``?scope=sheets``.
         register_scope("sheets", SHEETS_AUDIT_TYPES)
         SWEEP_FACTORIES["sheets.Workbook"] = _sweep_workbook

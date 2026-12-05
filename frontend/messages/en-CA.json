@@ -8840,7 +8840,23 @@
       "then": "value_if_true",
       "thenAbout": "the result when the test is true",
       "value": "value",
-      "valueAbout": "any value, cell or range"
+      "valueAbout": "any value, cell or range",
+      "account": "account",
+      "accountAbout": "an account code \"5000\" or a range \"5000:5999\"",
+      "accountRange": "account_range",
+      "accountRangeAbout": "a range of codes \"1000:1999\", one code, or \"*\" for every account",
+      "assetType": "type",
+      "assetTypeAbout": "an asset type, \"*\" for all; in the tax book also a CCA class \"8\"",
+      "book": "book",
+      "bookAbout": "\"accounting\" (default), \"tax\" or \"both\"",
+      "date": "date",
+      "dateAbout": "the day of the balance, a date or \"2026-12-31\"",
+      "from": "from",
+      "fromAbout": "the first day, a date or \"2026-01-01\"",
+      "taxCode": "code",
+      "taxCodeAbout": "a tax code \"sales.ON.standard\" or a tax \"gst_hst\", \"qst\", \"pst\"",
+      "to": "to",
+      "toAbout": "the last day, a date or \"2026-12-31\""
     },
     "cancel": "Cancel",
     "close": "Close",
@@ -8880,7 +8896,12 @@
       "sum": "Adds numbers and ranges",
       "sumif": "Adds the cells that match a condition",
       "vlookup": "Finds a value in the first column of a table and returns a column of its row",
-      "xlookup": "Finds a value in one range and returns the matching value of another"
+      "xlookup": "Finds a value in one range and returns the matching value of another",
+      "assetnbv": "Net book value of the fixed assets of a type at a date",
+      "gl": "Ledger movement of an account or code range between two dates",
+      "glbal": "Ledger balance of an account or code range at a date",
+      "gltax": "Tax posted with a tax code between two dates",
+      "tb": "Trial balance of a range of account codes at a date"
     },
     "format": {
       "currency": "Currency",
