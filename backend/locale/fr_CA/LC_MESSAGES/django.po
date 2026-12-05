@@ -28260,3 +28260,59 @@ msgstr "Il n’y a pas encore de taux de majoration et de crédit pour dividende
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+msgid "Remittances"
+msgstr "Versements"
+
+msgid "Regular (monthly)"
+msgstr "Régulier (mensuel)"
+
+msgid "Accelerated — threshold 1"
+msgstr "Accéléré — seuil 1"
+
+msgid "Accelerated — threshold 2"
+msgstr "Accéléré — seuil 2"
+
+msgid "RP program account"
+msgstr "Compte de programme RP"
+
+msgid "remitter type"
+msgstr "type d’auteur de versement"
+
+msgid "average monthly withholding amount (AMWA)"
+msgstr "retenue mensuelle moyenne (RMM)"
+
+msgid "The AMWA the CRA based the remitter type on (for reference)."
+msgstr "La RMM sur laquelle l’ARC a fondé le type d’auteur de versement (à titre de référence)."
+
+msgid "AMWA year"
+msgstr "année de la RMM"
+
+msgid "remitter profile"
+msgstr "profil d’auteur de versement"
+
+msgid "remitter profiles"
+msgstr "profils d’auteur de versement"
+
+msgid "Another remitter profile is in force for some of these days."
+msgstr "Un autre profil d’auteur de versement est en vigueur pour certains de ces jours."
+
+msgid "Choose regular, quarterly, accelerated threshold 1 or threshold 2."
+msgstr "Choisissez régulier, trimestriel, accéléré seuil 1 ou seuil 2."
+
+msgid "Choose the RP payroll program account you remit under."
+msgstr "Choisissez le compte de programme de retenues sur la paie (RP) sous lequel vous faites vos versements."
+
+#, python-format
+msgid "%(registration)s isn't a payroll program account (RP) of this organisation. Add the RP account in Settings › Tax registrations first."
+msgstr "%(registration)s n’est pas un compte de programme de retenues sur la paie (RP) de cette organisation. Ajoutez d’abord le compte RP dans Paramètres › Inscriptions fiscales."
+
+#, python-format
+msgid "The RP account %(registration)s starts on %(date)s: start the profile then."
+msgstr "Le compte RP %(registration)s commence le %(date)s : faites commencer le profil à cette date."
+
+msgid "Another remitter profile is in force for some of these days. End it the day before this one starts (Change remitter type does it for you)."
+msgstr "Un autre profil d’auteur de versement est en vigueur pour certains de ces jours. Terminez-le la veille du début de celui-ci (Changer le type d’auteur de versement le fait pour vous)."
+
+msgid "A remitter profile already starts on %(date)s. Change or archive it instead."
+msgstr "Un profil d’auteur de versement commence déjà le %(date)s. Modifiez-le ou archivez-le plutôt."

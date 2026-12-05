@@ -26395,3 +26395,60 @@ msgstr ""
 
 msgid "There are no dividend gross-up and credit rates for %(year)s yet."
 msgstr ""
+
+msgid "Remittances"
+msgstr ""
+
+msgid "Regular (monthly)"
+msgstr ""
+
+msgid "Accelerated — threshold 1"
+msgstr ""
+
+msgid "Accelerated — threshold 2"
+msgstr ""
+
+msgid "RP program account"
+msgstr ""
+
+msgid "remitter type"
+msgstr ""
+
+msgid "average monthly withholding amount (AMWA)"
+msgstr ""
+
+msgid "The AMWA the CRA based the remitter type on (for reference)."
+msgstr ""
+
+msgid "AMWA year"
+msgstr ""
+
+msgid "remitter profile"
+msgstr ""
+
+msgid "remitter profiles"
+msgstr ""
+
+msgid "Another remitter profile is in force for some of these days."
+msgstr ""
+
+msgid "Choose regular, quarterly, accelerated threshold 1 or threshold 2."
+msgstr ""
+
+msgid "Choose the RP payroll program account you remit under."
+msgstr ""
+
+#, python-format
+msgid "%(registration)s isn't a payroll program account (RP) of this organisation. Add the RP account in Settings › Tax registrations first."
+msgstr ""
+
+#, python-format
+msgid "The RP account %(registration)s starts on %(date)s: start the profile then."
+msgstr ""
+
+msgid "Another remitter profile is in force for some of these days. End it the day before this one starts (Change remitter type does it for you)."
+msgstr ""
+
+#, python-format
+msgid "A remitter profile already starts on %(date)s. Change or archive it instead."
+msgstr ""
