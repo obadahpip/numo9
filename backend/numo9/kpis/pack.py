@@ -21,8 +21,9 @@ self-contained, translated section body:
   "Client formula · version n") — the same figures as the dashboard (evaluation service + cache).
 
 K-06 decides placement, ordering among its own sections and rendering (PDF / XLSX); the body is
-plain data. When K-06 lands it imports ``SECTIONS`` (or calls ``sections_for(organisation)``) —
-no change here is needed.
+plain data. Since K-06 merged (FN-05-T16) every contributed group section is also a K-06 section
+type ``kpis_<group>`` (``kpis_inventory``, ``kpis_finance``) in the pack builder: a ``metrics``
+content built from the same body (``render_pack_section``), gated by the group's feature key.
 """
 
 from __future__ import annotations
@@ -114,10 +115,67 @@ def build_section(
 
 
 def register_group_section(group_code: str) -> PackSection:
-    """Contribute a KPI group's section to the management pack (idempotent)."""
+    """Contribute a KPI group's section to the management pack (idempotent): the stand-alone
+    ``SECTIONS`` entry and, since K-06 merged (FN-05-T16), a K-06 section type
+    ``kpis_<group>`` in the pack builder (``pack_section_type``)."""
+    from numo9.packs.sections import register_section
+
     section = PackSection(f"kpis.{group_code}", group_code, build_section)
     SECTIONS[section.key] = section
+    register_section(pack_section_type(section))
     return section
+
+
+def render_pack_section(context: Any, section: PackSection) -> Any:
+    """The K-06 rendering of a KPI group section: a ``metrics`` content (one line per KPI: the
+    value with its unit and the status words; compare, change and formula kind in the label), or a
+    ``text`` content naming the missing product when the package lacks the group's."""
+    from numo9.packs.sections import SectionContent
+
+    body = section.build(
+        context.organisation, context.params["date_from"], context.params["date_to"]
+    )
+    if not body.get("available"):
+        gate = body.get("gate") or {}
+        message = _("Not included in your package: %(product)s.") % {
+            "product": gate.get("product_name") or gate.get("product") or ""
+        }
+        return SectionContent("text", body["title"], {"paragraphs": [message]})
+    metrics = []
+    for row in body["rows"]:
+        details = [part for part in (
+            _("compare %(value)s") % {"value": row["compare"]} if row["compare"] else "",
+            _("change %(value)s") % {"value": row["change"]} if row["change"] else "",
+            row["formula"],
+        ) if part]  # fmt: skip
+        label = f"{row['section']} · {row['name']}"
+        if details:
+            label = f"{label} ({'; '.join(details)})"
+        value = row["value"] if not row["status"] else f"{row['value']} — {row['status']}"
+        metrics.append({"key": row["key"], "label": label, "value": value, "format": "text"})
+    return SectionContent("metrics", body["title"], {"metrics": metrics, "kpis": body})
+
+
+def pack_section_type(section: PackSection) -> Any:
+    from django.utils.text import format_lazy
+    from django.utils.translation import gettext_lazy
+
+    from numo9.packs.sections import SectionType
+
+    from .registry import get_group
+
+    group = get_group(section.group)
+    return SectionType(
+        key=f"kpis_{group.code}",
+        label=format_lazy("{} — {}", gettext_lazy("Management KPIs"), group.label),
+        description=gettext_lazy(
+            "The KPI group's tiles for the pack's period: value, compare, change, status and "
+            "formula (Numo9 default or client)."
+        ),
+        render=lambda context: render_pack_section(context, section),
+        feature=group.feature,
+        owner="kpis",
+    )
 
 
 def sections_for(organisation: Any) -> list[PackSection]:

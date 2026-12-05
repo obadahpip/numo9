@@ -68,7 +68,16 @@ class FinanceConfig(AppConfig):
         register_widget()
 
         # The finance reports in the K-01 engine (FN-05-T11).
+        # The K-06 management-pack section "Financing" and the finance KPIs' pack section
+        # (FN-05-T16).
+        from numo9.kpis.pack import register_group_section
+
+        from .kpis import FINANCE
         from .reports import definitions  # noqa: F401 — registers the reports
+        from .reports.pack import register as register_pack_section
+
+        register_pack_section()
+        register_group_section(FINANCE)
 
         # The balance sheet presents the current portion of long-term debt (FN-05-T08, K-02 hook).
         from .reports.presentation import register as register_presentation
