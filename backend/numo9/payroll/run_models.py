@@ -340,9 +340,31 @@ class PayRun(AuditedModel, OrgOwnedModel):
     """One payroll of the organisation (module docstring)."""
 
     #: Recalculated figures and workflow bookkeeping: transitions are audited as events of their
-    #: own (``payroll.payrun.<transition>``, N-02-T20), so saves of these fields add nothing.
+    #: own (``payroll.payrun.<transition>``, ``numo9.payroll.audit``, N-02-T20), so saves of
+    #: these fields add nothing to the generic diff.
     audit_exclude: ClassVar[frozenset[str]] = frozenset(
-        {"gross", "benefits", "employee_deductions", "employer_contributions", "net", "stale"}
+        {
+            "gross",
+            "benefits",
+            "employee_deductions",
+            "employer_contributions",
+            "net",
+            "stale",
+            "status",
+            "calculated_at",
+            "calculated_by",
+            "submitted_at",
+            "submitted_by",
+            "approved_at",
+            "approved_by",
+            "approval_limit",
+            "posted_at",
+            "posted_by",
+            "journal",
+            "posting_key",
+            "paid_at",
+            "voided_at",
+        }
     )
 
     year = models.PositiveSmallIntegerField(_("year"), editable=False)

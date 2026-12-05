@@ -232,6 +232,8 @@ def post(run: PayRun, user: Any = None, *, idempotency_key: str = "") -> Posting
         posted = machine._move(
             current,
             PayRunStatus.POSTED,
+            actor=person,
+            meta={"journal": entry.number, "posting_key": key},
             journal=entry,
             posted_at=timezone.now(),
             posted_by=person,

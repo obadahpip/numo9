@@ -135,13 +135,26 @@ def assert_not_preparer(user: Any, run: PayRun) -> None:
     assert_not_creator(person(user), run, fields=PREPARER_FIELDS)
 
 
-def _move(run: PayRun, target: str, **fields: Any) -> PayRun:
-    """Set the status (checked) and fields; save — the audit diff records the change."""
+def _move(
+    run: PayRun,
+    target: str,
+    *,
+    actor: Any = None,
+    action: str = "",
+    meta: dict[str, Any] | None = None,
+    **fields: Any,
+) -> PayRun:
+    """Set the status (checked) and fields, save, and write the transition's audit event
+    (``payroll.payrun.<action>``, the target status by default — N-02-T20)."""
+    from .audit import record
+
     assert_transition(run, target)
+    before = run.status
     run.status = target
     for name, value in fields.items():
         setattr(run, name, value)
     run.save()
+    record(run, action or str(target), before, actor, **(meta or {}))
     return run
 
 
@@ -272,6 +285,8 @@ def calculate(run: PayRun, user: Any = None) -> PayRun:
         return _move(
             current,
             S.CALCULATED,
+            actor=user,
+            meta={"employees": len(lines), "net": f"{current.net:.2f}"},
             stale=False,
             calculated_at=timezone.now(),
             calculated_by=person(user),
@@ -304,7 +319,13 @@ def submit(run: PayRun, user: Any = None) -> PayRun:
                 code="payroll.run.negative_net",
                 params={"worker": str(negative.worker), "net": f"{negative.net:.2f}"},
             )
-        return _move(current, S.SUBMITTED, submitted_at=timezone.now(), submitted_by=person(user))
+        return _move(
+            current,
+            S.SUBMITTED,
+            actor=user,
+            submitted_at=timezone.now(),
+            submitted_by=person(user),
+        )
 
 
 def approve(run: PayRun, user: Any, *, limit: Decimal | None = None) -> PayRun:
@@ -317,6 +338,8 @@ def approve(run: PayRun, user: Any, *, limit: Decimal | None = None) -> PayRun:
         return _move(
             current,
             S.APPROVED,
+            actor=user,
+            meta={"limit": f"{limit:.2f}" if limit is not None else None},
             approved_at=timezone.now(),
             approved_by=person(user),
             approval_limit=limit,
@@ -343,6 +366,9 @@ def send_back(run: PayRun, user: Any, reason: str) -> PayRun:
         return _move(
             current,
             S.CALCULATED,
+            actor=user,
+            action="sent_back",
+            meta={"reason": text},
             submitted_at=None,
             submitted_by=None,
             approved_at=None,
@@ -356,7 +382,7 @@ def mark_paid(run: PayRun, user: Any = None) -> PayRun:
     with org_context(run.organisation), transaction.atomic():
         current = locked(run)
         assert_transition(current, S.PAID)
-        return _move(current, S.PAID, paid_at=timezone.now())
+        return _move(current, S.PAID, actor=user, paid_at=timezone.now())
 
 
 def discard(run: PayRun, user: Any = None) -> PayRun:

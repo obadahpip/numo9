@@ -22,6 +22,15 @@ class PayrollConfig(AppConfig):
         from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
 
         SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
+
+        # Pay-run transition events in the audit viewer (N-02-T20): labels and ?scope=payroll.
+        from numo9.audit.presenter import ACTION_LABELS
+        from numo9.audit.query import register_scope
+
+        from .audit import ACTIONS, SCOPE_TYPES
+
+        ACTION_LABELS.update(ACTIONS)
+        register_scope("payroll", SCOPE_TYPES)
         from .models import PayrollEdition
         from .resolver import on_edition_change
 

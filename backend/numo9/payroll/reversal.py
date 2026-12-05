@@ -32,6 +32,7 @@ from numo9.orgsettings.models import LockModule
 from numo9.tenancy.context import org_context
 
 from . import runs as machine
+from .audit import record
 from .models import (
     POSTED_STATUSES,
     PayRun,
@@ -150,5 +151,20 @@ def reverse(run: PayRun, user: Any, reason: str, *, date: dt.date | None = None)
         _negate_lines(original, reversal)
         reversal.recompute_totals()
         reversal.save()
-        machine._move(original, PayRunStatus.VOIDED, voided_at=now)
+        record(
+            reversal,
+            "reversal_posted",
+            None,
+            person,
+            reverses=original.number,
+            journal=entry.number,
+            reason=text,
+        )
+        machine._move(
+            original,
+            PayRunStatus.VOIDED,
+            actor=person,
+            meta={"reversal": reversal.number, "journal": entry.number, "reason": text},
+            voided_at=now,
+        )
         return reversal

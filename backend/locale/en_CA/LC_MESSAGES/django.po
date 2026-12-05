@@ -23740,3 +23740,30 @@ msgstr ""
 #, python-format
 msgid "Type the run number %(number)s to confirm the posting."
 msgstr ""
+
+msgid "Pay run calculated"
+msgstr ""
+
+msgid "Pay run submitted for approval"
+msgstr ""
+
+msgid "Pay run sent to the next approver (over the limit)"
+msgstr ""
+
+msgid "Pay run approved"
+msgstr ""
+
+msgid "Pay run sent back"
+msgstr ""
+
+msgid "Pay run posted"
+msgstr ""
+
+msgid "Pay run marked as paid"
+msgstr ""
+
+msgid "Pay run voided by a reversal"
+msgstr ""
+
+msgid "Reversal run posted"
+msgstr ""

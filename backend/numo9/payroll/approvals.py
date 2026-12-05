@@ -40,6 +40,7 @@ from numo9.tenancy.context import org_context
 
 from . import notifications
 from . import runs as machine
+from .audit import record
 from .models import ApprovalAction, PayRun, PayRunApproval, PayRunStatus
 
 DOC_TYPE = ApprovalDocumentType.PAY_RUN
@@ -115,6 +116,14 @@ def approve(run: PayRun, user: Any) -> PayRun:
                 user,
                 limit=error.limit,
                 approvers=_approvers(approvers),
+            )
+            record(
+                current,
+                "routed",
+                current.status,
+                machine.person(user),
+                limit=f"{error.limit:.2f}" if error.limit is not None else None,
+                approvers=[a.name for a in approvers],
             )
             notifications.on_commit(
                 notifications.ROUTED,
