@@ -25685,3 +25685,9 @@ msgstr ""
 #, python-format
 msgid "%(item)s for %(worker)s needs an hourly rate: enter the rate on the pay item (the employee isn't paid by the hour)."
 msgstr ""
+
+msgid "Worked out at calculation from each item's treatment (N-03)."
+msgstr ""
+
+msgid "taxable, pensionable and insurable bases"
+msgstr ""

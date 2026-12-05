@@ -583,7 +583,9 @@ class PayRunLine(OrgOwnedModel):
     - figures summed from its items (``recompute``): ``gross`` (earnings), ``benefits`` (taxable,
       non-cash), ``employee_deductions`` (deductions + statutory), ``employer_contributions``
       and ``net`` = gross − employee deductions + reimbursements (N-03: non-taxable, paid with
-      the net pay).
+      the net pay);
+    - ``bases`` — the taxable / pensionable / insurable bases worked out at calculation
+      (``numo9.payroll.benefits``, N-03-T08) for N-04 and the slips.
 
     Lines aren't audited one by one: the run's transition events are their record.
     """
@@ -619,6 +621,13 @@ class PayRunLine(OrgOwnedModel):
     employee_deductions = money_field(_("employee deductions"))
     employer_contributions = money_field(_("employer contributions"))
     net = money_field(_("net pay"))
+    bases = models.JSONField(
+        _("taxable, pensionable and insurable bases"),
+        default=dict,
+        blank=True,
+        db_default=models.Value({}, models.JSONField()),
+        help_text=_("Worked out at calculation from each item's treatment (N-03)."),
+    )
 
     class Meta:
         ordering = ("run", "id")

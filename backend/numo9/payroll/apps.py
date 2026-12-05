@@ -70,12 +70,16 @@ class PayrollConfig(AppConfig):
 
         # Pay items become run items before any other calculator runs (N-03-T07), and as soon
         # as a run is populated.
+        from .benefits import record_bases
         from .items import apply_pay_items
         from .population import POPULATION_HOOKS
         from .runs import CALCULATORS
 
         if apply_pay_items not in CALCULATORS:
             CALCULATORS.insert(0, apply_pay_items)
+        # … then the line's taxable / pensionable / insurable bases (N-03-T08).
+        if record_bases not in CALCULATORS:
+            CALCULATORS.insert(CALCULATORS.index(apply_pay_items) + 1, record_bases)
         if apply_pay_items not in POPULATION_HOOKS:
             POPULATION_HOOKS.append(apply_pay_items)
 

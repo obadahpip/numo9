@@ -27423,6 +27423,12 @@ msgstr "%(item)s pour %(worker)s n'a pas de montant : ouvrez le calculateur de l
 msgid "%(item)s for %(worker)s needs an hourly rate: enter the rate on the pay item (the employee isn't paid by the hour)."
 msgstr "%(item)s pour %(worker)s exige un taux horaire : entrez le taux sur l'élément de paie (l'employé n'est pas payé à l'heure)."
 
+msgid "Worked out at calculation from each item's treatment (N-03)."
+msgstr "Calculées au moment du calcul selon le traitement de chaque élément (N-03)."
+
+msgid "taxable, pensionable and insurable bases"
+msgstr "bases imposables, ouvrant droit à pension et assurables"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
