@@ -50,6 +50,7 @@ import { useItemLines } from "@/items/useItemLines";
 import { useLineUnits } from "@/items/useLineUnits";
 import { useProjectLines } from "@/projects/useProjectLines";
 import { EarlyDiscountNotice } from "@/documents/EarlyDiscountNotice";
+import { PayNowOrLaterPanel } from "@/finance/creditTerms/PayNowOrLaterPanel";
 import { DocumentRate } from "@/currencies/DocumentRate";
 import { useFormatMessage } from "@/i18n";
 import { taxApi, type TaxCode } from "@/tax/api";
@@ -536,7 +537,16 @@ export function BillEditor({
             </span>
           ) : null}
         </div>
-        {bill ? <EarlyDiscountNotice document={bill} side="purchase" /> : null}
+        {bill ? (
+          // FN-04-T14: pay now or later (falls back to E-07's notice without the Finance product).
+          <PayNowOrLaterPanel
+            org={org}
+            billId={bill.id}
+            search={bill.number || bill.supplier_invoice_no || ""}
+            refreshKey={`${bill.status}:${bill.amount_due}`}
+            fallback={<EarlyDiscountNotice document={bill} side="purchase" />}
+          />
+        ) : null}
         {!editable && bill ? (
           <p className="rounded-md bg-surface-info-subtle p-3 text-sm text-fg" role="note">
             {fm(m.readOnly, { status: fm(statusLabels[bill.status]) })}

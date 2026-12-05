@@ -3900,6 +3900,27 @@
         "failed": "The accounts couldn't be saved. Review the fields marked.",
         "unavailable": "The credit terms accounts aren't available."
       },
+      "banner": {
+        "captured": "Discount captured — {amount} taken on {date, date, medium}",
+        "capturedNote": "Posted once by the payment; this banner only reports it.",
+        "clientFormula": "formula version {version}",
+        "cost": "Cost of waiting: {pct} % a year",
+        "daysLeft": "{days, plural, =0 {Last day} one {# day left} other {# days left}}",
+        "defaultFormula": "Numo9 default formula",
+        "formula": "(d ÷ (1 − d)) × (365 ÷ ({net} − {days})) · {source}",
+        "interestChip": "Interest accrued: {amount}",
+        "interestDetail": "{days, plural, one {# day} other {# days}} overdue on {balance} at {rate} % per {period, select, month {month} other {year}}; charged by the next interest run.",
+        "missed": "Discount window closed on {date, date, medium} — {amount} missed",
+        "missedNote": "Counted in Discounts missed; the full {amount} is due.",
+        "payBy": "Pay by {date, date, full}",
+        "payByDetail": "Pay {amount} · save {saving} ({pct} %)",
+        "payLater": "Pay on the due date {date, date, full}",
+        "payLaterDetail": "Pay {amount} · {days, plural, one {# more day} other {# more days}} of credit",
+        "payNow": "Pay {amount} now",
+        "schedule": "Schedule for {date, date, medium}",
+        "terms": "{pct} % off if paid within {days, plural, one {# day} other {# days}}, otherwise due in {net, plural, one {# day} other {# days}}.",
+        "title": "Pay now or later?"
+      },
       "editor": {
         "active": "Active",
         "add": "Add payment term",
