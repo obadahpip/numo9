@@ -33,8 +33,10 @@ from __future__ import annotations
 import re
 from typing import Any, ClassVar
 
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import DateRangeField, RangeOperators
 from django.core.exceptions import ValidationError
-from django.db import models
+from django.db import models, transaction
 from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
 
@@ -289,6 +291,72 @@ class Worker(AuditedModel, OrgOwnedModel):
         return f"E-{highest + 1:04d}"
 
     def save(self, *args: Any, **kwargs: Any) -> None:
+        adding = self._state.adding
         if not self.employee_number:
             self.employee_number = self.next_employee_number()
-        super().save(*args, **kwargs)
+        with transaction.atomic():
+            super().save(*args, **kwargs)
+            if adding and self.province_of_employment:
+                # The first province of employment runs from the hire date (M-01-T04).
+                WorkerProvinceHistory.objects.create(
+                    organisation_id=self.organisation_id,
+                    worker=self,
+                    province=self.province_of_employment,
+                    effective_from=self.hire_date,
+                )
+
+
+class DateRange(models.Func):
+    """``daterange(from, to, '[]')`` — both days included; a null end is open."""
+
+    function = "DATERANGE"
+    output_field = DateRangeField()
+
+
+class WorkerProvinceHistory(OrgOwnedModel):
+    """The worker's province of employment from ``effective_from`` to ``effective_to`` (both
+    included; empty = still in force) — M-01-T04. A worker who moves mid-year is taxed by the
+    province in force on each pay date (N-04). Rows of a worker never overlap (database
+    exclusion constraint); ``numo9.people.provinces`` adds and resolves them, and keeps
+    ``Worker.province_of_employment`` equal to today's row."""
+
+    worker = models.ForeignKey(
+        Worker,
+        on_delete=models.PROTECT,
+        related_name="province_history",
+        verbose_name=_("worker"),
+    )
+    province = models.CharField(_("province"), max_length=2, choices=Province.choices)
+    effective_from = models.DateField(_("effective from"))
+    effective_to = models.DateField(_("effective to"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("worker", "effective_from")
+        verbose_name = _("province of employment")
+        verbose_name_plural = _("provinces of employment")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_to__gte=models.F("effective_from")),
+                name="people_province_window",
+            ),
+            ExclusionConstraint(
+                name="people_province_no_overlap",
+                index_type="GIST",
+                expressions=[
+                    ("worker", RangeOperators.EQUAL),
+                    (
+                        DateRange("effective_from", "effective_to", models.Value("[]")),
+                        RangeOperators.OVERLAPS,
+                    ),
+                ],
+                violation_error_code="people.province.overlap",
+                violation_error_message=_(
+                    "Another province of employment is already in force on some of these days."
+                ),
+            ),
+        ]
+
+    def __str__(self) -> str:
+        end = self.effective_to.isoformat() if self.effective_to else "…"
+        return f"{self.province} [{self.effective_from.isoformat()}, {end}]"
