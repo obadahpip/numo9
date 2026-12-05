@@ -31,6 +31,12 @@ def numo9(type: str = "compilation", **fields: Any) -> EngagementTemplate:
     return item
 
 
+@pytest.fixture(autouse=True)
+def _no_seeded_wording() -> None:
+    """These tests make their own Numo9 versions: the seeded wording (K-06-T04) is set aside."""
+    EngagementTemplate.objects.filter(scope="numo9").delete()
+
+
 @pytest.fixture
 def world() -> dict[str, Any]:
     org = Organisation.objects.create(name="Refined Interiors Inc.")
