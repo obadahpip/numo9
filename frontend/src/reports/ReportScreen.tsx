@@ -2,10 +2,13 @@
 
 /** One report's page (K-01-T13…T15): the runner, with the drill drawer and the layout editor.
  * A tax report's figure (G-05-T10) opens the tax detail for its code, or its document; a
- * Budget vs actual budget figure (K-04-T07) opens the budget lines behind it. */
+ * Budget vs actual budget figure (K-04-T07) opens the budget lines behind it. The adjusted trial
+ * balance (K-10-T07) has its own screen. */
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
+import { AdjustedTrialBalance } from "./adjusted/AdjustedTrialBalance";
+import { ADJUSTED_TB_SLUG } from "./adjusted/api";
 import { BudgetLinesDrawer, budgetDrill } from "./budgets/BudgetPanel";
 import { DrillDrawer, drillQuery } from "./DrillDrawer";
 import { LayoutEditor } from "./LayoutEditor";
@@ -22,6 +25,8 @@ function Navigate({ href, onDone }: { href: string; onDone: () => void }) {
 }
 
 export function ReportScreen({ org, slug }: { org: string; slug: string }) {
+  // K-10-T07: the adjusted trial balance has its own screen (drawer, chips, post selected).
+  if (slug === ADJUSTED_TB_SLUG) return <AdjustedTrialBalance org={org} />;
   return (
     <ReportRunner
       org={org}
