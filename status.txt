@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1780   Remaining: 1007   Progress: 63.87%
+TOTAL ATOMIC TASKS: 2787   Completed: 1781   Remaining: 1006   Progress: 63.90%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2310,7 +2310,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-07-T01 — Wireframes: remittance calendar, PD7A summary card
 ✅ N-07-T02 — RemitterProfile model (RP account, type, effective dates)
 ✅ N-07-T03 — RemittanceRule data (period boundaries, due-day rules per type) seeded
-❌ N-07-T04 — Period/due-date generator per remitter type incl. business-day adjustment (N-13 calendar + federal holidays)
+✅ N-07-T04 — Period/due-date generator per remitter type incl. business-day adjustment (N-13 calendar + federal holidays)
 ❌ N-07-T05 — Remittance model + aggregation from posted runs by pay date
 ❌ N-07-T06 — Quebec RQ remittance split (QPP, QPIP, QC tax, HSF)
 ❌ N-07-T07 — PD7A-style summary (gross, employees, amount by component)

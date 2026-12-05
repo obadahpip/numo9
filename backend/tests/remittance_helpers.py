@@ -29,8 +29,10 @@ def profile(
     """A remitter profile on the organisation's RP account (created when missing)."""
     from numo9.orgsettings.models import TaxRegistration
     from numo9.remittances.profiles import create_profile
+    from numo9.remittances.seed import seed_rules
     from numo9.tenancy.context import org_context
 
+    seed_rules()  # idempotent (a flushed test database loses the migration's seed)
     registration = fields.pop("registration", None)
     if registration is None:
         with org_context(org):

@@ -26507,3 +26507,7 @@ msgstr ""
 #, python-format
 msgid "The remittance rules for %(type)s on %(date)s are missing or don't cover the whole month. The Platform Owner must fix them in the console."
 msgstr ""
+
+#, python-format
+msgid "A %(type)s remitter starts on the first day of a remitting period: %(start)s, not %(date)s."
+msgstr ""

@@ -198,6 +198,8 @@ class RemitterProfile(AuditedModel, OrgOwnedModel):
                 registration=registration.display_number,
                 date=registration.effective_from.isoformat(),
             )
+        if not errors and self.effective_from:
+            self._check_start(refuse)
         if not errors and self.effective_from and self._overlapping().exists():
             refuse(
                 "effective_from",
@@ -209,6 +211,30 @@ class RemitterProfile(AuditedModel, OrgOwnedModel):
             )
         if errors:
             raise RemittanceError(errors)
+
+    def _check_start(self, refuse: Any) -> None:
+        """A profile starts on the first day of a remitting period of its type (N-07-T04):
+        quarterly on 1 January / April / July / October, accelerated threshold 1 on the 1st or
+        16th, threshold 2 on the 1st, 8th, 15th or 22nd, regular on the 1st."""
+        from .schedule import period_containing
+
+        try:
+            period = period_containing(self.remitter_type, self.effective_from)
+        except RemittanceRuleError as error:
+            refuse("remitter_type", error.message % (error.params or {}), error.code)
+            return
+        if period.start != self.effective_from:
+            refuse(
+                "effective_from",
+                _(
+                    "A %(type)s remitter starts on the first day of a remitting period: "
+                    "%(start)s, not %(date)s."
+                ),
+                "remittances.profile.start_boundary",
+                type=str(RemitterType(self.remitter_type).label).lower(),
+                start=period.start.isoformat(),
+                date=self.effective_from.isoformat(),
+            )
 
     def _overlapping(self) -> models.QuerySet[RemitterProfile]:
         others = RemitterProfile._base_manager.filter(

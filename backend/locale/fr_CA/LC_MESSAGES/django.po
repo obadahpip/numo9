@@ -28371,3 +28371,7 @@ msgstr "Choisissez une règle de date d’échéance."
 #, python-format
 msgid "The remittance rules for %(type)s on %(date)s are missing or don't cover the whole month. The Platform Owner must fix them in the console."
 msgstr "Les règles de versement pour %(type)s au %(date)s sont absentes ou ne couvrent pas tout le mois. Le propriétaire de la plateforme doit les corriger dans la console."
+
+#, python-format
+msgid "A %(type)s remitter starts on the first day of a remitting period: %(start)s, not %(date)s."
+msgstr "Un auteur de versement de type %(type)s commence le premier jour d’une période de versement : le %(start)s, et non le %(date)s."
