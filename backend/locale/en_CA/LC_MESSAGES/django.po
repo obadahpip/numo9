@@ -24659,3 +24659,6 @@ msgstr ""
 
 msgid "Add it in the organisation settings."
 msgstr ""
+
+msgid "Only an archived template or a built-in can be restored."
+msgstr ""

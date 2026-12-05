@@ -5,7 +5,8 @@ Acceptance: the letter appears in the worker's Documents tab (the attachments of
 people.Worker record). Also: the GeneratedLetter row (template version, language, values typed
 in, audit), the email with the PDF attached in the letter's language, no email address refused,
 only registry inputs accepted, another organisation's worker / letter refused, permissions
-(Payroll role reads, can't generate), 402 without Payroll, OpenAPI and the tenant sweep.
+(Payroll role reads, can't generate), 402 without Payroll (OpenAPI and the tenant sweep of every
+HR documents route: tests/test_hrdocs_api.py).
 """
 
 from __future__ import annotations
@@ -23,7 +24,6 @@ from numo9.hrdocs.seed import ensure_builtin_templates
 from numo9.notifications.models import EmailMessage
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import OrganisationMember
-from numo9.tenancy.sweep import run_sweep
 from tests.entitlement_helpers import package, subscribe
 from tests.hrdocs_helpers import employer, staff
 from tests.journal_helpers import people
@@ -153,20 +153,3 @@ def test_402_without_payroll(ctx: dict[str, Any]) -> None:
     subscribe(ctx["org"], package("accounting_only", ["accounting"]))
     answer = ctx["client"].get(f"{ctx['base']}/letters")
     assert answer.status_code == 402 and answer.json()["feature"] == "payroll.hr_documents.read"
-
-
-def test_openapi_and_tenant_sweep(ctx: dict[str, Any]) -> None:
-    paths = ctx["client"].get("/api/schema/", {"format": "json"}).json()["paths"]
-    for route in (
-        "letters",
-        "letters/check",
-        "letters/{public_id}",
-        "templates",
-        "templates/preview",
-        "templates/{public_id}",
-        "fields",
-    ):
-        assert f"/api/v1/o/{{org}}/hr-documents/{route}" in paths
-    results = run_sweep(urlconf="tests.hrdocs_sweep_urls")
-    assert len(results) == 7
-    assert [r.problems for r in results if not r.ok] == []

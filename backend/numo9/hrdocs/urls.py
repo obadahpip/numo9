@@ -14,6 +14,11 @@ urlpatterns = [
         api.TemplateDetailView.as_view(),
         name="hrdocs-template",
     ),
+    path(
+        f"{ORG}templates/<uuid:public_id>/restore",
+        api.TemplateRestoreView.as_view(),
+        name="hrdocs-template-restore",
+    ),
     path(f"{ORG}fields", api.FieldListView.as_view(), name="hrdocs-fields"),
     path(f"{ORG}letters", api.LetterListView.as_view(), name="hrdocs-letters"),
     path(f"{ORG}letters/check", api.LetterCheckView.as_view(), name="hrdocs-letters-check"),

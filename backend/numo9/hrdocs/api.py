@@ -8,11 +8,17 @@
   language}`` — every merge field without a value with its label, group and hint, before
   anything is generated (M-05-T06); a generate request with missing fields is a 400
   ``hrdocs.letter.missing_fields`` with the same ``missing`` list;
-- ``letters/<id>`` — ``GET`` one letter.
+- ``letters/<id>`` — ``GET`` one letter;
+- ``templates`` — ``GET`` (the five built-ins seeded on first read; ``archived=true``), ``POST``
+  a template (a ``key`` of a built-in makes its other-language variant, M-05-T11);
+- ``templates/<id>`` — ``GET``, ``PATCH``, ``DELETE`` (archive); ``templates/<id>/restore`` —
+  ``POST`` un-archives, or gives a built-in its original text back (a new version);
+- ``templates/preview`` — ``POST`` the live preview of a draft (M-05-T08);
+- ``fields`` — ``GET`` the merge-field registry by group (the editor's picker).
 
 Feature keys ``payroll.hr_documents.read`` / ``.write`` (402 naming Payroll without it);
-permissions ``hr.documents.view`` / ``hr.documents.generate``; another organisation's records are
-a 404.
+permissions ``hr.documents.view`` / ``.edit`` (templates) / ``.generate`` (check, generate);
+another organisation's records are a 404 (tenant sweep, ``tests/hrdocs_sweep_urls.py``).
 """
 
 from __future__ import annotations
@@ -21,6 +27,7 @@ from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
+from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
@@ -40,7 +47,7 @@ from .merge import FIELDS, GROUP_LABELS, GROUPS, MergeContext, missing_fields, v
 from .models import GeneratedLetter, LetterTemplate, LetterType
 from .pdf import letter_html, sample_context
 from .permissions import DOCUMENTS_EDIT, DOCUMENTS_GENERATE, DOCUMENTS_VIEW
-from .seed import ensure_builtin_templates
+from .seed import ensure_builtin_templates, restore_builtin
 
 READ = "payroll.hr_documents.read"
 WRITE = "payroll.hr_documents.write"
@@ -274,6 +281,41 @@ class TemplateListView(APIView):
             rows = rows.filter(deleted_at__isnull=True)
         return Response({"results": [template_body(r) for r in rows]})
 
+    @requires_permission(DOCUMENTS_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="hrdocs_templates_create",
+        request=TemplateInput,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        data = TemplateInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        values = data.validated_data
+        key = str(request.data.get("key") or "") if isinstance(request.data, dict) else ""
+        row = LetterTemplate(
+            organisation=current_org(),
+            key=key[:60],
+            name=values.get("name", ""),
+            letter_type=values.get("letter_type", LetterType.OTHER),
+            language=values.get("language", "en-ca"),
+            subject=values.get("subject", ""),
+            body=values.get("body", ""),
+            active=values.get("active", True),
+        )
+        user: Any = request.user
+        row.created_by = user if getattr(user, "is_authenticated", False) else None
+        source = (
+            LetterTemplate.objects.filter(key=row.key, deleted_at__isnull=True).first()
+            if row.key
+            else None
+        )
+        if source is not None and source.is_builtin:
+            # The French (or English) variant of a built-in shares its key and i18n key.
+            row.i18n_key, row.letter_type = source.i18n_key, source.letter_type
+        save_template(row)
+        return Response(template_body(row), status=status.HTTP_201_CREATED)
+
 
 class TemplateDetailView(APIView):
     queryset = LetterTemplate._base_manager.none()
@@ -300,6 +342,59 @@ class TemplateDetailView(APIView):
                 continue  # a built-in keeps its language; its other language is its own row
             setattr(row, name, value)
         save_template(row)
+        return Response(template_body(row))
+
+    @requires_permission(DOCUMENTS_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(operation_id="hrdocs_template_archive", responses={204: None})
+    def delete(self, request: Request, org: Any, public_id: Any) -> Response:
+        """Archive (soft delete): letters already generated keep pointing at it."""
+        one(LetterTemplate, public_id).soft_delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class TemplateRestoreView(APIView):
+    """``POST``: an archived template is restored; a live built-in gets its original text back
+    (a new version)."""
+
+    queryset = LetterTemplate._base_manager.none()
+
+    @requires_permission(DOCUMENTS_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(operation_id="hrdocs_template_restore", responses={200: OpenApiTypes.OBJECT})
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        try:
+            row = LetterTemplate.objects.filter(public_id=public_id).first()
+        except (DjangoValidationError, ValueError):
+            row = None
+        if row is None:
+            raise NotFound
+        if row.deleted_at is not None:
+            taken = LetterTemplate.objects.filter(
+                key=row.key, language=row.language, deleted_at__isnull=True
+            ).exists()
+            if taken:
+                return Response(
+                    {
+                        "code": "hrdocs.template.name_taken",
+                        "detail": str(
+                            _("There is already a template called %(name)s in this language.")
+                            % {"name": row.name}
+                        ),
+                    },
+                    status=status.HTTP_409_CONFLICT,
+                )
+            row.restore()
+        elif row.is_builtin and row.language == "en-ca":
+            restore_builtin(row)
+        else:
+            return Response(
+                {
+                    "code": "hrdocs.template.nothing_to_restore",
+                    "detail": str(_("Only an archived template or a built-in can be restored.")),
+                },
+                status=status.HTTP_409_CONFLICT,
+            )
         return Response(template_body(row))
 
 
