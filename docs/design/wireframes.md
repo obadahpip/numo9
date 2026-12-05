@@ -80,6 +80,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | N-11 | Worker classification — questionnaire with factor cards, determination card with suggestion, reasons and history, classification badge on the worker list and profile | N-11-T01 | Six CRA factors (version 1, client to confirm), one card per factor with Yes / No / Not sure, guidance, Québec note, optional evidence and progress; the suggestion (employee-leaning / contractor-leaning / inconclusive) shows its "why" list and is never a decision — the user confirms the outcome with an effective date and a required reason, audited; disclaimer "not legal or tax advice"; badges with icon + word (Undecided, In progress, Employee, Contractor, Needs review) — **sign-off pending: review with project lead** |
 | M-04 | Onboarding / offboarding — onboarding checklist on the profile with task drawer, TD1 helper (federal + provincial), offboarding wizard (last day, final pay, access, ROE, review) | M-04-T01 | Checklist created on hire / termination from the organisation's template (owner role, due = anchor date + offset, required flag), progress with icons and words, complete or skip with a note (audited); TD1 lines with guidance, totals and claim code from the payroll edition, flags (more than one employer, non-resident, exempt), signed copy upload, "TD1 missing" falls back to the basic personal amount; direct deposit verified by someone other than the submitter; offboarding creates the final-pay off-cycle run draft, ROE draft, offboarding checklist and ends self-service 90 days after the last day — **sign-off pending: review with project lead** |
 | M-05 | HR documents & letters — template editor (merge-field picker, live Letter preview, EN / FR slots, versions), generate dialog with the missing-field check and delivery, policy library with acknowledgement % | M-05-T01 | Merge tags only from the registry (unknown tag or SIN / bank refused with the tag named, never executed); preview on Letter with 0.75 in margins and the organisation's logo / accent; saving a changed body makes a new version, letters keep theirs; letter language = the employee's, French slot falls back to English with an amber "Check"; missing fields listed by name with fix links before anything is generated; PDF always saved to the employee's Documents, email optional; policy acknowledgement % = current version ÷ active employees, new version resets — [M-05 section](#m-05-hr-documents-letters-m-05-t01) — **sign-off pending: review with project lead** |
+| N-03 | Earnings, deductions & benefits — types grid with treatment chips, T4 / RL-1 box and code picker, employee Benefits & pay items tab with next-run preview, automobile benefit calculator | N-03-T01 | Category tabs; treatment flags as icon + word chips (Tax, QC, CPP/QPP, EI, QPIP, Vac); system types locked except name, account and box within the rules; refusals name the cause and the fix (non-cash benefit not insurable, reimbursement not taxable, taxable benefit needs a box or code, deduction not pensionable); picker searchable by box number and words, T4 / T4A / RL-1 tabs, "Not reported" chosen explicitly; effective-dated pay items (current / scheduled / ended) with the taxable / pensionable / insurable bases of the next run; calculator shows every step and takes its rates from the edition in force — [N-03 section](#n-03-earnings-deductions-benefits-n-03-t01) — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -4360,3 +4361,96 @@ Rules fixed here (binding for M-05-T02 … T13):
 | 6 | Reminder | One notification (A-07) per employee, in their language |
 | 7 | Reset warning | Publishing a version asks everyone again; history kept |
 | 8 | Self-service | Employees acknowledge in M-06; stored by M-04-T08 |
+
+## N-03 · Earnings, deductions & benefits (N-03-T01)
+
+Phase 3, deliverable N-03 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-03 card and §3.3
+row "Earnings/deductions/benefits types"). Low-fidelity frames 490–493 for the pay item types grid,
+the T4 / RL-1 box and code picker, the employee's Benefits & pay items tab and the automobile
+benefit calculator. Same conventions as above (yellow numbered markers, legend under each frame,
+sample data continuing M-01 / N-02: Maple & Pine Supply Co., Maya Chen, Ontario, bi-weekly). The
+design is original: Xero has no Canadian payroll (teardown §1), so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+Sample figures are consistent across frames: Maya's next run — gross 2,615.38; non-cash benefits
+315.29 (automobile 296.89 + group term life 18.40); RRSP 150.00 + union dues 1.10 % × 2,615.38 =
+28.77 → 178.77 before tax; taxable income 2,751.90; CPP pensionable 2,930.67; EI insurable
+2,615.38 (cash only). Automobile (CRA method, 2026 edition rates): owned car 36,000.00, 365 days
+→ 12 periods; standby 2 % × 36,000.00 × 12 = 8,640.00; business use 66.7 % and 10,000 personal km
+≤ 20,004 → reduced 8,640.00 × 10,000 ÷ 20,004 = 4,319.14; operating 10,000 × 0.34 = 3,400.00;
+total 7,719.14 = 296.89 per pay (÷ 26).
+
+Rules fixed here (binding for N-03-T02 … T16):
+
+- **Types** (`PayItemType`, per organisation): category earning / pre-tax deduction / post-tax
+  deduction / taxable benefit / non-taxable reimbursement / employer contribution; treatment flags
+  (taxable federal, provincial, Québec; CPP/QPP pensionable; EI insurable; QPIP insurable;
+  vacationable; cash or non-cash); calculation (fixed, hours × rate × multiplier, % of a base,
+  formula such as the automobile calculator); GL account; T4 box and other-information code; RL-1
+  box. System types are seeded when the organisation gets Payroll; their treatment is locked.
+- **Validation** names the cause and the fix: a reimbursement can't be taxable or reported; a
+  non-cash taxable benefit isn't EI-insurable; a taxable item must be reported (box or code); a
+  deduction can't be pensionable or insurable; "Not reported" is an explicit choice.
+- **Reference table** of T4, T4A and RL-1 boxes and codes (Numo9 data with French descriptions);
+  the picker searches code, title and examples.
+- **Pay items per employee**: effective from / to, amount or rate (hours, %), frequency (every pay,
+  monthly, once); a change is a new row; the next-run preview shows the bases N-04 uses.
+- **Taxable benefits**: non-cash benefits add to taxable and pensionable earnings, never to EI
+  insurable earnings (board and lodging only when cash pay is also paid in the period); in Québec
+  they add to QPP and QPIP earnings; a benefit with no cash pay in the period shows an amber
+  "Check" (negative net risk).
+- **Automobile**: standby charge + operating expense benefit − reimbursements; every rate (2 %,
+  1.5 %, 2/3, 1,667 km, 50 %, 0.34 / 0.31 per km) is a figure of the payroll edition in force —
+  a missing figure stops the calculator with its name.
+
+### N-03.1 Pay item types grid
+
+![Pay item types grid](wireframes/n03-490-pay-item-types-grid.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Category tabs | All and one tab per category with counts; search (`/`), New type (`N`) |
+| 2 | Treatment | Icon + word chips for each flag; deductions show what they reduce (−Tax) |
+| 3 | Reporting | T4 box / other-information code and RL-1 box; "—" = not reported (explicit) |
+| 4 | System / custom | System types (locked treatment) vs the organisation's own |
+| 5 | Edit drawer | Flags, calculation, account, boxes; system types keep their treatment |
+| 6 | Refusal | Red "Fix before saving" with the cause and the fix; the server refuses the same |
+
+### N-03.2 Box and code picker
+
+![Box and code picker](wireframes/n03-491-box-code-picker.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Reporting fields | T4 code (box 14 included automatically), RL-1 box, GL account |
+| 2 | Picker | Search by number or words; keyboard ↑ ↓ Enter Esc |
+| 3 | Groups | Other-information codes and boxes of the chosen slip (T4, T4A, RL-1) with descriptions |
+| 4 | Not reported | An explicit choice, refused for taxable items |
+
+### N-03.3 Benefits & pay items tab
+
+![Benefits and pay items tab](wireframes/n03-492-worker-pay-items-tab.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Add | Opens the drawer (`A`) |
+| 2 | Amount / rate | Fixed, hours × rate, % of a base; 🧮 opens the automobile calculator |
+| 3 | Status | Current, Scheduled, Ended from the effective dates (icon + word) |
+| 4 | Preview | Taxable, pensionable and insurable bases of the next run |
+| 5 | Drawer | Type, calculation from the type, rate or amount, frequency, dates |
+| 6 | Check | Benefits without cash pay in the period: amber, not blocking |
+
+### N-03.4 Automobile benefit calculator
+
+![Automobile benefit calculator](wireframes/n03-493-automobile-calculator.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Inputs | Owned (cost incl. taxes) or leased (lease cost), days available, personal and total km, salesperson, 50 % election, reimbursements |
+| 2 | Steps | Every step with its arithmetic |
+| 3 | Reduction | Applied only when business use is over 50 % and personal km ≤ 1,667 per 30-day period |
+| 4 | Reporting | T4 box 14 + code 34, RL-1 W; taxable and pensionable, not insurable |
+| 5 | Rates | Named figures of the edition in force; none built in |
+| 6 | Use | Fills the pay item's amount per pay and keeps the inputs |
