@@ -186,3 +186,277 @@ export const wlm = defineMessages({
     description: "Keyboard shortcuts of the list",
   },
 });
+
+/** The employee profile (M-01-T12): header, tabs, sections, fields, stubs, status actions. */
+export const prm = defineMessages({
+  loading: {
+    id: "people.profile.loading",
+    defaultMessage: "Loading the employee…",
+    description: "Profile loading state",
+  },
+  failed: {
+    id: "people.profile.failed",
+    defaultMessage: "The employee couldn't be loaded.",
+    description: "Profile error state",
+  },
+  notFound: {
+    id: "people.profile.notFound",
+    defaultMessage: "There's no such employee in this organisation.",
+    description: "Profile 404 state",
+  },
+  meta: {
+    id: "people.profile.meta",
+    defaultMessage: "{number} · {type} · {province} · hired {hired}",
+    description: "Line under the name: employee no., type, province of employment, hire date",
+  },
+  tabs: {
+    id: "people.profile.tabs",
+    defaultMessage: "Employee record",
+    description: "Accessible name of the profile tabs",
+  },
+  tab: {
+    id: "people.profile.tab",
+    defaultMessage:
+      "{tab, select, overview {Overview} job {Job & pay} tax {Tax} benefits {Benefits} bank {Bank} leave {Leave} documents {Documents} payHistory {Pay history} audit {Audit} other {{tab}}}",
+    description: "Profile tab names (keyboard Alt+1 … Alt+9)",
+  },
+  save: { id: "people.profile.save", defaultMessage: "Save", description: "Save (Ctrl+S)" },
+  saving: { id: "people.profile.saving", defaultMessage: "Saving…", description: "Busy" },
+  saved: { id: "people.profile.saved", defaultMessage: "Saved.", description: "Live region" },
+  discard: {
+    id: "people.profile.discard",
+    defaultMessage: "Discard",
+    description: "Throws away unsaved changes",
+  },
+  saveFailed: {
+    id: "people.profile.saveFailed",
+    defaultMessage: "The changes weren't saved. Fix the fields marked and try again.",
+    description: "Error summary after a refused save",
+  },
+  readOnly: {
+    id: "people.profile.readOnly",
+    defaultMessage: "You can see this record but not change it.",
+    description: "Shown without hr.worker.edit",
+  },
+  identity: { id: "people.profile.identity", defaultMessage: "Identity", description: "Section" },
+  contactSection: {
+    id: "people.profile.contactSection",
+    defaultMessage: "Contact and address",
+    description: "Section",
+  },
+  employment: {
+    id: "people.profile.employment",
+    defaultMessage: "Employment",
+    description: "Section",
+  },
+  legalFirst: {
+    id: "people.profile.legalFirst",
+    defaultMessage: "Legal first name",
+    description: "Field",
+  },
+  legalLast: {
+    id: "people.profile.legalLast",
+    defaultMessage: "Legal last name",
+    description: "Field",
+  },
+  preferred: {
+    id: "people.profile.preferred",
+    defaultMessage: "Preferred name",
+    description: "Field",
+  },
+  dob: { id: "people.profile.dob", defaultMessage: "Date of birth", description: "Field" },
+  language: {
+    id: "people.profile.language",
+    defaultMessage: "Language",
+    description: "Field: stubs, slips and letters in this language",
+  },
+  languageName: {
+    id: "people.profile.languageName",
+    defaultMessage: "{code, select, fr_ca {French} other {English}}",
+    description: "Language option",
+  },
+  email: { id: "people.profile.email", defaultMessage: "Email", description: "Field" },
+  phone: { id: "people.profile.phone", defaultMessage: "Phone", description: "Field" },
+  address1: { id: "people.profile.address1", defaultMessage: "Address", description: "Field" },
+  address2: {
+    id: "people.profile.address2",
+    defaultMessage: "Address line 2",
+    description: "Field",
+  },
+  city: { id: "people.profile.city", defaultMessage: "City", description: "Field" },
+  province: { id: "people.profile.province", defaultMessage: "Province", description: "Field" },
+  noProvince: {
+    id: "people.profile.noProvince",
+    defaultMessage: "Choose…",
+    description: "Empty province option",
+  },
+  postalCode: {
+    id: "people.profile.postalCode",
+    defaultMessage: "Postal code",
+    description: "Field (never ZIP)",
+  },
+  hireDate: { id: "people.profile.hireDate", defaultMessage: "Hire date", description: "Field" },
+  terminationDate: {
+    id: "people.profile.terminationDate",
+    defaultMessage: "Termination date",
+    description: "Field (read-only: set by Terminate)",
+  },
+  payMethod: { id: "people.profile.payMethod", defaultMessage: "Pay method", description: "Field" },
+  linkedContact: {
+    id: "people.profile.linkedContact",
+    defaultMessage: "Linked contact",
+    description: "Field: the contact used for T4A slips and reimbursements",
+  },
+  noContact: {
+    id: "people.profile.noContact",
+    defaultMessage: "None",
+    description: "No linked contact",
+  },
+  sin: { id: "people.profile.sin", defaultMessage: "SIN", description: "Field" },
+  provinceOfEmployment: {
+    id: "people.profile.provinceOfEmployment",
+    defaultMessage: "Province of employment",
+    description: "Heading of the effective-dated province history",
+  },
+  provinceHint: {
+    id: "people.profile.provinceHint",
+    defaultMessage: "It selects the tax tables; Quebec adds QPP and QPIP.",
+    description: "Hint under the province history",
+  },
+  historyFrom: { id: "people.profile.historyFrom", defaultMessage: "From", description: "Column" },
+  historyTo: { id: "people.profile.historyTo", defaultMessage: "To", description: "Column" },
+  historyProvince: {
+    id: "people.profile.historyProvince",
+    defaultMessage: "Province",
+    description: "Column",
+  },
+  current: {
+    id: "people.profile.current",
+    defaultMessage: "current",
+    description: "Marks the province row in force",
+  },
+  moveTitle: {
+    id: "people.profile.moveTitle",
+    defaultMessage: "Change province from a date",
+    description: "Small form under the history",
+  },
+  moveProvince: {
+    id: "people.profile.moveProvince",
+    defaultMessage: "New province",
+    description: "Field",
+  },
+  moveFrom: {
+    id: "people.profile.moveFrom",
+    defaultMessage: "Effective from",
+    description: "Field",
+  },
+  moveApply: {
+    id: "people.profile.moveApply",
+    defaultMessage: "Record the move",
+    description: "Button",
+  },
+  periods: {
+    id: "people.profile.periods",
+    defaultMessage: "Employment periods",
+    description: "Heading",
+  },
+  period: {
+    id: "people.profile.period",
+    defaultMessage: "{start} – {end}",
+    description: "One employment period",
+  },
+  present: { id: "people.profile.present", defaultMessage: "present", description: "Open period" },
+  statusMenu: {
+    id: "people.profile.statusMenu",
+    defaultMessage: "Change status",
+    description: "Group of status actions",
+  },
+  action: {
+    id: "people.profile.action",
+    defaultMessage:
+      "{action, select, activate {Activate} start_leave {Start leave} end_leave {Back from leave} terminate {Terminate…} rehire {Rehire…} other {{action}}}",
+    description: "Status action button",
+  },
+  actionDay: {
+    id: "people.profile.actionDay",
+    defaultMessage: "{action, select, terminate {Last day of work} other {Rehire date}}",
+    description: "Date asked by Terminate / Rehire",
+  },
+  actionReason: {
+    id: "people.profile.actionReason",
+    defaultMessage: "Reason (optional)",
+    description: "Termination reason",
+  },
+  confirm: { id: "people.profile.confirm", defaultMessage: "Confirm", description: "Button" },
+  cancel: { id: "people.profile.cancel", defaultMessage: "Cancel", description: "Button" },
+  close: { id: "people.profile.close", defaultMessage: "Close", description: "Dialog ×" },
+  actionFailed: {
+    id: "people.profile.actionFailed",
+    defaultMessage: "The status wasn't changed: {reason}",
+    description: "Status action refused",
+  },
+  stub: {
+    id: "people.profile.stub",
+    defaultMessage:
+      "{tab, select, job {Pay rates and schedules arrive with pay runs (N-02).} tax {TD1 claim amounts arrive with earnings and deductions (N-03).} benefits {Benefits arrive with earnings, deductions and benefits (N-03).} leave {Leave balances and requests arrive with leave management (M-03).} documents {HR documents and letters arrive with M-05.} payHistory {Pay stubs appear here once pay runs are posted (N-05).} other {Nothing here yet.}}",
+    description: "Empty state of a tab whose data comes in a later deliverable",
+  },
+  bankIntro: {
+    id: "people.profile.bankIntro",
+    defaultMessage:
+      "Direct-deposit details are encrypted and masked. Without them the employee is paid by cheque.",
+    description: "Bank tab intro",
+  },
+  bankAccount: {
+    id: "people.profile.bankAccount",
+    defaultMessage: "Bank account",
+    description: "Masked bank account field",
+  },
+  bankInstitution: {
+    id: "people.profile.bankInstitution",
+    defaultMessage: "Institution (3 digits)",
+    description: "Field",
+  },
+  bankTransit: {
+    id: "people.profile.bankTransit",
+    defaultMessage: "Transit (5 digits)",
+    description: "Field",
+  },
+  bankAccountNumber: {
+    id: "people.profile.bankAccountNumber",
+    defaultMessage: "Account (7–12 digits)",
+    description: "Field",
+  },
+  bankReplace: {
+    id: "people.profile.bankReplace",
+    defaultMessage: "Enter new bank details to replace the ones on file.",
+    description: "Hint",
+  },
+  auditIntro: {
+    id: "people.profile.auditIntro",
+    defaultMessage:
+      "Every change and every reveal of the SIN or bank details is logged — never the values.",
+    description: "Audit tab intro",
+  },
+  leaveTitle: {
+    id: "people.profile.leaveTitle",
+    defaultMessage: "Leave without saving?",
+    description: "Unsaved-changes dialog title",
+  },
+  leaveBody: {
+    id: "people.profile.leaveBody",
+    defaultMessage: "Your changes to this employee will be lost.",
+    description: "Unsaved-changes dialog body",
+  },
+  stay: { id: "people.profile.stay", defaultMessage: "Stay", description: "Button" },
+  leave: {
+    id: "people.profile.leave",
+    defaultMessage: "Discard changes",
+    description: "Button: leave without saving",
+  },
+  unsaved: {
+    id: "people.profile.unsaved",
+    defaultMessage: "Unsaved changes",
+    description: "Badge while the form has changes",
+  },
+});

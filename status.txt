@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1617   Remaining: 1170   Progress: 58.02%
+TOTAL ATOMIC TASKS: 2787   Completed: 1618   Remaining: 1169   Progress: 58.06%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2065,7 +2065,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-01-T09 — Permissions: hr.worker.view/edit, payroll.sin.view, payroll.bank.view; re-auth (password/TOTP) within 5 min for reveal
 ✅ M-01-T10 — REST API /api/v1/people/workers/ CRUD + /reveal-sin/ + filters (status, type, province, department) ; feature key hr.core
 ✅ M-01-T11 — Employee list screen (DataGrid, filters, saved views, column chooser, bulk export without SIN)
-❌ M-01-T12 — Profile screen with tabs (Overview, Job & pay, Tax, Benefits, Bank, Leave, Documents, Pay history, Audit) — Job & pay and Tax tabs stubbed for N-02/N-03
+✅ M-01-T12 — Profile screen with tabs (Overview, Job & pay, Tax, Benefits, Bank, Leave, Documents, Pay history, Audit) — Job & pay and Tax tabs stubbed for N-02/N-03
 ❌ M-01-T13 — MaskedField component (SIN/bank) with Reveal, countdown re-mask after 60 s, copy disabled when masked
 ❌ M-01-T14 — Add-employee wizard (essentials → TD1 placeholder → bank optional → invite to self-service)
 ❌ M-01-T15 — Worker import (CSV/XLSX): mapping, stable external_id, non-destructive updates, dry-run report, SIN validated
