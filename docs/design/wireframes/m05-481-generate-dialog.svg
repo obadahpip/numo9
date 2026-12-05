@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Generate HR letter dialog with missing-field check">
+<title>Numo9 wireframe — Generate HR letter dialog with missing-field check</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Employees › Maya Chen › Documents</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Maya Chen</text>
+<rect x="0" y="56" width="1440" height="844" rx="0" fill="#111111" stroke="#111111" stroke-width="1" fill-opacity="0.35"/>
+<rect x="300" y="96" width="840" height="780" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="328" y="136" font-size="20" fill="#111111" font-weight="700" text-anchor="start">Generate a letter for Maya Chen</text>
+<text x="1112" y="136" font-size="16" fill="#5B6472" font-weight="600" text-anchor="middle">✕</text>
+<text x="328" y="168" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Template</text>
+<rect x="328" y="176" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="338" y="197.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Salary change ▾</text>
+<circle cx="640" cy="192" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="640" y="196" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="672" y="168" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Language</text>
+<rect x="672" y="176" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="682" y="197.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Français (Canada) — employee's ▾</text>
+<circle cx="984" cy="192" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="984" y="196" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="328" y="222" width="784" height="40" rx="8" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="344" y="247" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">⚠ Check: the French version of Salary change is written (v2). The letter and email will be in French.</text>
+<text x="328" y="292" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Details for this letter</text>
+<text x="328" y="310" font-size="12" fill="#111111" font-weight="600" text-anchor="start">New annual salary</text>
+<rect x="328" y="318" width="240" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="338" y="339.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">72 000,00 $</text>
+<text x="584" y="310" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Effective date</text>
+<rect x="584" y="318" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="594" y="339.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2027-01-01</text>
+<text x="800" y="310" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Signatory</text>
+<rect x="800" y="318" width="312" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="810" y="339.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Dana Lee, Owner</text>
+<circle cx="1124" cy="334" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="338" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="328" y="372" width="784" height="150" rx="8" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="344" y="398" font-size="14" fill="#B42318" font-weight="700" text-anchor="start">✕ Fix before continuing: 2 merge fields have no value</text>
+<text x="360" y="424" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">• Position title — Maya Chen has no primary position on 1 Jan 2027.</text>
+<text x="820" y="424" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Assign a position →</text>
+<text x="360" y="446" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">• Manager full name — her position has no manager.</text>
+<text x="820" y="446" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Set a manager →</text>
+<text x="344" y="476" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">The check runs before anything is generated (POST …/letters/check) and lists every missing</text>
+<text x="344" y="496" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">field by name; Generate stays disabled until the list is empty.</text>
+<circle cx="1124" cy="398" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="402" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="328" y="536" width="784" height="40" rx="8" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="344" y="561" font-size="12" fill="#067647" font-weight="600" text-anchor="start">✓ Other 9 fields filled: worker name and address, salary, dates, organisation, signatory.</text>
+<text x="328" y="610" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Delivery</text>
+<rect x="328" y="624" width="18" height="18" rx="3" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="337" y="638" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">✓</text>
+<text x="356" y="638" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Save the PDF to Maya Chen's Documents tab (always)</text>
+<rect x="328" y="654" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="356" y="668" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Email the PDF to maya.chen@mapleandpine.ca (from mapleandpine.ca, in French)</text>
+<circle cx="1124" cy="650" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="654" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="328" y="690" width="784" height="110" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="344" y="714" font-size="13" fill="#111111" font-weight="700" text-anchor="start">What happens</text>
+<text x="344" y="736" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">1. The PDF is made on Letter paper with 0.75 in margins and your logo and accent colour.</text>
+<text x="344" y="756" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">2. It's stored with the template version (Salary change · FR v2) and appears in Documents.</text>
+<text x="344" y="776" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">3. The email (if ticked) goes once the letter is saved; it shows in the email log.</text>
+<circle cx="1124" cy="714" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="718" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="328" y="820" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="408.0" y="841.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Preview PDF</text>
+<rect x="900" y="820" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="950.0" y="841.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1012" y="820" width="100" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1062" y="841" font-size="12" fill="#98A2B3" font-weight="700" text-anchor="middle">Generate</text>
+<circle cx="1124" cy="836" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="840" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+</svg>
