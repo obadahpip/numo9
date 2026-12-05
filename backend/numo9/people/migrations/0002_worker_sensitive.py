@@ -52,7 +52,7 @@ class Migration(migrations.Migration):
                 db_default="",
                 default="",
                 max_length=9,
-                verbose_name="social insurance number",
+                verbose_name="SIN",
             ),
         ),
         migrations.AddField(

@@ -120,9 +120,7 @@ class Worker(AuditedModel, OrgOwnedModel):
         _("pay method"), max_length=16, choices=PayMethod.choices, default=PayMethod.CHEQUE
     )
     # Sensitive (M-01-T03): encrypted at rest, masked everywhere; see numo9.people.pii.
-    sin = EncryptedField(
-        _("social insurance number"), max_length=9, blank=True, default="", db_default=""
-    )
+    sin = EncryptedField(_("SIN"), max_length=9, blank=True, default="", db_default="")
     sin_expiry = models.DateField(_("SIN expiry date"), null=True, blank=True)
     sin_last3 = models.CharField(
         _("SIN last three digits"), max_length=3, blank=True, default="", db_default=""
@@ -145,8 +143,9 @@ class Worker(AuditedModel, OrgOwnedModel):
         verbose_name=_("linked contact"),
     )
 
-    #: The encrypted columns are masked by type; the cached digits too ("SIN changed", no value).
-    audit_masked: ClassVar[frozenset[str]] = frozenset({"sin_last3"})
+    #: The encrypted columns are masked by type ("SIN changed", no value); the cached last three
+    #: digits follow the SIN, so they add nothing to the history (M-01-T08).
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"sin_last3"})
     #: A SIN typed into a free-text field (address, name…) is scrubbed from the diff (M-01-T07).
     audit_scrub_text: ClassVar[bool] = True
 

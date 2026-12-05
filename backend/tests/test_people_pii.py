@@ -131,7 +131,7 @@ def test_audit_records_changes_without_values(org: Organisation) -> None:
     assert SIN_A not in text and "130692544" not in text and "0004521" not in text
     updated = [e for e in events if e.action == "people.worker.updated"][-1]
     assert updated.changes["sin"] == [{"masked": True}, {"masked": True}]
-    assert updated.changes["sin_last3"] == [{"masked": True}, {"masked": True}]
+    assert "sin_last3" not in updated.changes  # follows the SIN: not part of the history
 
 
 # Attribute reads/writes of the encrypted columns outside the accessor module.
