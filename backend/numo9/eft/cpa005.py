@@ -8,6 +8,8 @@ docs/payments/cpa005.md describes the layout; ``numo9.eft.layout`` holds the pos
   left-justified, blank-filled, ASCII;
 - ``header_record`` (A), ``segment`` (one payment, 240), ``blank_segment``, ``detail_record``
   (C / D: prefix + 6 segments), ``trailer_record`` (Z: totals and counts of credits and debits);
+- ``chunks(payments)`` — segmentation: six payments per detail record, credits then debits
+  (N-06-T04); ``records(...)`` numbers A, the detail records and Z from 000000001;
 - ``build_file(settings, file_creation_number, creation_date, payments)`` → bytes: A, the detail
   records, Z, each followed by the originator's record separator.
 
@@ -289,18 +291,33 @@ def trailer_record(
     return record.ljust(RECORD)
 
 
+def chunks(payments: Sequence[Payment]) -> list[list[Payment]]:
+    """Segmentation (N-06-T04): the payments in detail records of up to 6 segments, in order —
+    credits first, then debits (a record holds one kind). 13 credits → 6 + 6 + 1."""
+    out: list[list[Payment]] = []
+    for kind in ("C", "D"):
+        same = [p for p in payments if p.kind == kind]
+        out.extend(same[start : start + SEGMENTS] for start in range(0, len(same), SEGMENTS))
+    unknown = [p.kind for p in payments if p.kind not in ("C", "D")]
+    if unknown:
+        raise BuildError("eft.record.kind", "unknown payment kind %(kind)r", kind=unknown[0])
+    return out
+
+
 def records(
     settings: OriginatorSettings,
     file_creation_number: int,
     creation_date: dt.date,
     payments: Sequence[Payment],
 ) -> list[str]:
-    """The file's logical records: A, one detail record, Z (N-06-T04 adds segmentation)."""
+    """The file's logical records: A, the detail records (six payments each), Z — numbered from
+    000000001; the trailer's count is the number of records in the file."""
     if not payments:
         raise BuildError("eft.file.empty", "a file has at least one payment")
     out = [header_record(settings, file_creation_number, creation_date)]
-    out.append(detail_record(settings, 2, file_creation_number, payments))
-    out.append(trailer_record(settings, 3, file_creation_number, payments))
+    for chunk in chunks(payments):
+        out.append(detail_record(settings, len(out) + 1, file_creation_number, chunk))
+    out.append(trailer_record(settings, len(out) + 1, file_creation_number, payments))
     return out
 
 
