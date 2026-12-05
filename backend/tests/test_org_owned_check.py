@@ -140,6 +140,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "payroll.StatutoryConstant",
                 "payroll.ClaimCode",
                 "payroll.MiscConstant",
+                # Leave rules (M-03-T02): reviewed — employment-standards minimums per
+                # jurisdiction, the same for every organisation.
+                "leave.ProvincialLeaveRule",
             }
         )
         == PLATFORM_MODELS

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1531   Remaining: 1256   Progress: 54.93%
+TOTAL ATOMIC TASKS: 2787   Completed: 1534   Remaining: 1253   Progress: 55.04%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2113,9 +2113,9 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-01-T08 — i18n + docs
 
 [M-03]
-❌ M-03-T01 — Wireframes: leave calendar, request modal, balances tab, approval inbox
-❌ M-03-T02 — ProvincialLeaveRule table (province, leave type, service threshold, weeks, vacation %, effective dates) + seed for 13 jurisdictions + federal
-❌ M-03-T03 — LeavePolicy model (org-level, type, accrual method, carry-over cap, negative allowed) linked to rule
+✅ M-03-T01 — Wireframes: leave calendar, request modal, balances tab, approval inbox
+✅ M-03-T02 — ProvincialLeaveRule table (province, leave type, service threshold, weeks, vacation %, effective dates) + seed for 13 jurisdictions + federal
+✅ M-03-T03 — LeavePolicy model (org-level, type, accrual method, carry-over cap, negative allowed) linked to rule
 ❌ M-03-T04 — LeaveBalance ledger (append-only entries: accrual, taken, adjustment, carry-over, payout)
 ❌ M-03-T05 — Accrual service: per-period % of earnings, per-hour, annual grant; years-of-service resolver
 ❌ M-03-T06 — Year-end carry-over job (cap, expiry) on Celery beat

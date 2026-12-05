@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Leave approval inbox with bulk approve and reject">
+<title>Numo9 wireframe — Leave approval inbox with bulk approve and reject</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Leave › Approvals</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Leave approvals</text>
+<text x="24" y="168" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Waiting for me (10)</text>
+<rect x="20" y="178" width="170" height="3" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="214" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">All pending (14)</text>
+<text x="404" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Decided</text>
+<line x1="24" y1="181" x2="1416" y2="181" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="600" cy="164" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="600" y="168" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="196" width="1392" height="44" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="223" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">10 selected</text>
+<rect x="1140" y="202" width="120" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1200.0" y="223" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Approve (10)</text>
+<rect x="1270" y="202" width="130" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1335.0" y="223" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Reject…</text>
+<circle cx="1428" cy="218" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="222" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="250" width="1392" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="32" y="270" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">☑</text>
+<text x="68" y="270" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Employee</text>
+<text x="258" y="270" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Type</text>
+<text x="428" y="270" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Dates</text>
+<text x="628" y="270" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Working days</text>
+<text x="768" y="270" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Balance after</text>
+<text x="908" y="270" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Flags</text>
+<text x="1188" y="270" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Submitted</text>
+<rect x="24" y="280" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="32" y="303" font-size="14" fill="#111111" font-weight="700" text-anchor="start">☑</text>
+<text x="68" y="303" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Omar Haddad</text>
+<text x="258" y="303" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☀ Vacation</text>
+<text x="428" y="303" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 21 – 24</text>
+<text x="628" y="303" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="768" y="303" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1.0 day</text>
+<text x="908" y="303" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1188" y="303" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 1</text>
+<rect x="24" y="316" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="32" y="339" font-size="14" fill="#111111" font-weight="700" text-anchor="start">☑</text>
+<text x="68" y="339" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Lucie Tremblay</text>
+<text x="258" y="339" font-size="12" fill="#111111" font-weight="400" text-anchor="start">○ Unpaid</text>
+<text x="428" y="339" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 21 – 31</text>
+<text x="628" y="339" font-size="12" fill="#111111" font-weight="400" text-anchor="start">7</text>
+<text x="768" y="339" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="908" y="339" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">⚠ Overlaps: 3 of 4 in Sales away</text>
+<text x="1188" y="339" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 2</text>
+<rect x="24" y="352" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="32" y="375" font-size="14" fill="#111111" font-weight="700" text-anchor="start">☑</text>
+<text x="68" y="375" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Maya Chen</text>
+<text x="258" y="375" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☀ Vacation</text>
+<text x="428" y="375" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 21 – Jan 1</text>
+<text x="628" y="375" font-size="12" fill="#111111" font-weight="400" text-anchor="start">7</text>
+<text x="768" y="375" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">−2.0 days</text>
+<text x="908" y="375" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">⚠ Negative balance (policy allows −5)</text>
+<text x="1188" y="375" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 3</text>
+<rect x="24" y="388" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="32" y="411" font-size="14" fill="#111111" font-weight="700" text-anchor="start">☑</text>
+<text x="68" y="411" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Priya Singh</text>
+<text x="258" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">● Personal</text>
+<text x="428" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 29</text>
+<text x="628" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="768" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 of 3 left</text>
+<text x="908" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1188" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 4</text>
+<rect x="24" y="424" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="32" y="447" font-size="14" fill="#111111" font-weight="700" text-anchor="start">☑</text>
+<text x="68" y="447" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Jacob Martin</text>
+<text x="258" y="447" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☀ Vacation</text>
+<text x="428" y="447" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Jan 4 – 8</text>
+<text x="628" y="447" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5</text>
+<text x="768" y="447" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6.0 days</text>
+<text x="908" y="447" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1188" y="447" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 5</text>
+<rect x="24" y="460" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="32" y="483" font-size="14" fill="#111111" font-weight="700" text-anchor="start">☑</text>
+<text x="68" y="483" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Aisha Rahman</text>
+<text x="258" y="483" font-size="12" fill="#111111" font-weight="400" text-anchor="start">✚ Sick</text>
+<text x="428" y="483" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 7</text>
+<text x="628" y="483" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="768" y="483" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 of 3 left</text>
+<text x="908" y="483" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1188" y="483" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 6</text>
+<rect x="24" y="496" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="32" y="519" font-size="14" fill="#111111" font-weight="700" text-anchor="start">☑</text>
+<text x="68" y="519" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Leo Dubois</text>
+<text x="258" y="519" font-size="12" fill="#111111" font-weight="400" text-anchor="start">◆ Bereavement</text>
+<text x="428" y="519" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 14 – 16</text>
+<text x="628" y="519" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3</text>
+<text x="768" y="519" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="908" y="519" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1188" y="519" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 7</text>
+<rect x="24" y="532" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="32" y="555" font-size="14" fill="#111111" font-weight="700" text-anchor="start">☑</text>
+<text x="68" y="555" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Sara Lopez</text>
+<text x="258" y="555" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☀ Vacation</text>
+<text x="428" y="555" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Feb 15 – 19</text>
+<text x="628" y="555" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="768" y="555" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3.0 days</text>
+<text x="908" y="555" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">⚠ Family Day (Feb 15) not counted</text>
+<text x="1188" y="555" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 8</text>
+<rect x="24" y="568" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="32" y="591" font-size="14" fill="#111111" font-weight="700" text-anchor="start">☑</text>
+<text x="68" y="591" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Noah Kim</text>
+<text x="258" y="591" font-size="12" fill="#111111" font-weight="400" text-anchor="start">♥ Family responsibility</text>
+<text x="428" y="591" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 18</text>
+<text x="628" y="591" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1</text>
+<text x="768" y="591" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 of 3 left</text>
+<text x="908" y="591" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1188" y="591" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 9</text>
+<rect x="24" y="604" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="32" y="627" font-size="14" fill="#111111" font-weight="700" text-anchor="start">☑</text>
+<text x="68" y="627" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Emma Roy</text>
+<text x="258" y="627" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☀ Vacation</text>
+<text x="428" y="627" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Mar 1 – 5</text>
+<text x="628" y="627" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5</text>
+<text x="768" y="627" font-size="12" fill="#111111" font-weight="400" text-anchor="start">9.0 days</text>
+<text x="908" y="627" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1188" y="627" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 10</text>
+<circle cx="1160" cy="370" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1160" y="374" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="656" width="700" height="40" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="681" font-size="12" fill="#111111" font-weight="400" text-anchor="start">ⓘ Your own request isn't listed: nobody approves their own leave (it goes to HR).</text>
+<circle cx="736" cy="676" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="736" y="680" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="860" y="560" width="556" height="300" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="880" y="590" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Reject 10 requests</text>
+<text x="880" y="616" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Omar Haddad, Lucie Tremblay, Maya Chen and 7 more (the selection)</text>
+<text x="880" y="648" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Reason (sent to each employee, required)</text>
+<rect x="880" y="656" width="516" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="890" y="677" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Year-end inventory count — please pick January</text>
+<text x="880" y="716" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">The employees are notified (email + in app) in their language.</text>
+<rect x="1196" y="800" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1241.0" y="821" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1296" y="800" width="100" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1346.0" y="821" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Reject</text>
+<circle cx="1428" cy="580" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="584" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="24" y="730" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Approve sends each approved request to the calendar and posts its “taken” entry once (M-03-T07).</text>
+<text x="24" y="750" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Keyboard: Space selects a row, A approves the selection, R rejects, Shift+↓ extends the selection.</text>
+<circle cx="620" cy="746" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="620" y="750" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>

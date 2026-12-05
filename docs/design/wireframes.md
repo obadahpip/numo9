@@ -66,6 +66,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | FN-04 | Credit-terms interest — terms editor summary sentence, bill "pay now or later" banner, interest run preview, Credit terms & interest screen with account mapping | FN-04-T01 | Plain-language terms sentence (en-CA / fr-CA) with late-interest fields; discount banner with both payment dates and the cost of waiting; "interest included" bill lines; run preview per customer with skipped reasons and the posting; four tabs with GL tie-out; five mapped accounts, audited |
 | K-10 | Adjusted trial balance — grid with proposed-adjustment and adjusted columns, AJE drawer, adjustments list with Post selected, export and Send to working paper | K-10-T01 | Sorted TB (opening / debits / credits / closing) then Adj. Dr / Cr and Adjusted Dr / Cr; AJE chips per row; drawer prefilled from the row with book (both / accounting / tax) and journal type; balance and error states; Post selected through approval; export = screen; working-paper hook for L-03 — **sign-off pending: review with project lead** |
 | K-06 | Management pack & engagement templates — pack builder with drag order and thumbnails, engagement template editor with placeholder chips, runs with draft watermark and publish | K-06-T01 | Section palette from the section registry (reports, KPIs, commentary, engagement report, app-registered sections such as FN-05 Financing and H-13 Inventory); drag / keyboard reorder; schematic page thumbnails; chips instead of raw placeholder syntax, unknown placeholder blocks publishing; published versions immutable; Draft — not for distribution watermark; published run frozen on its ledger snapshot; legal name required — **sign-off pending: review with project lead** |
+| M-03 | Leave management — leave calendar (month / team), request modal with live balance preview, employee Leave balances tab with ledger and adjustment, approval inbox with bulk approve / reject | M-03-T01 | Legend with icons and words (never colour alone); pending shown dashed + "pending"; working days exclude weekends and the province's statutory holidays; balance preview with "Check" (negative allowed by policy) vs "Fix before continuing"; append-only ledger, adjustments with a required reason (audited); bulk approve of 10 in one action, reject with reason, no self-approval — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -3098,3 +3099,92 @@ Rules fixed here (binding for K-06-T02 … T12):
 | 4 | Draft PDF | "Draft — not for distribution" on every page; Letter, 1 in margins |
 | 5 | Publish | Re-rendered from the stored snapshot without the watermark, then frozen |
 | 6 | Generate | Period and book; under 10 s for the standard sections |
+
+## M-03 · Leave management (M-03-T01)
+
+Phase 3, deliverable M-03 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, M-03 card; gap 31 —
+"vacation", never "annual leave"). Low-fidelity frames 320–323 for the leave calendar, the request
+modal, the Leave tab of the employee profile and the approval inbox. Same conventions as above
+(yellow numbered markers, legend under each frame, Canadian sample data: Maple & Pine Supply Co.,
+an Ontario employer, December 2026). The design is original: Xero has no Canadian leave module
+(teardown §5.6 — its "annual leave" labels are UK/AU), so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+Rules fixed here (binding for M-03-T02 … T17):
+
+- **Leave types**: vacation, sick, personal, bereavement, family responsibility, unpaid, statutory —
+  each with an icon **and** its name; a pending request has a dashed border and the word
+  "pending"; weekends and statutory holidays are shaded and named.
+- **Entitlements are data** (`ProvincialLeaveRule`, M-03-T02): per province and years of service,
+  e.g. Ontario 2 weeks / 4 % under 5 years, 3 weeks / 6 % from 5 years — the client confirms the
+  rules; the Leave tab shows the next step ("6 % and 3 weeks from Mar 12, 2027").
+- **Working days** of a request exclude weekends and the employee's province statutory holidays
+  (an observed holiday counts on its observed day); part days (afternoon / morning / hours);
+  a request across the year end is split per year.
+- **Balance preview** before submitting: available now, this request, after. Over the balance:
+  amber "Check" when the policy allows a negative balance (down to its limit), red "Fix before
+  continuing" when it doesn't.
+- **Balance = sum of ledger entries** (accrual, taken, adjustment, carry-over, payout); entries are
+  append-only — a correction is an adjustment with a required reason, in the audit log.
+- **Approval**: the manager (M-02), HR when there is no manager; nobody approves their own leave;
+  overlapping absences in a team are flagged, never blocked; bulk approve / reject (reject needs a
+  reason, sent to each employee in their language); approval posts the "taken" entry once and puts
+  the leave on the calendar.
+
+### M-03.1 Leave calendar — month and team views
+
+![Leave calendar](wireframes/m03-320-leave-calendar.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Request leave | Opens the request modal (M-03.2); `N` from the calendar |
+| 2 | Month / Team | Month grid or one row per employee for the week (`T`) |
+| 3 | Filters | Department (M-02) and the province whose statutory holidays shade the grid |
+| 4 | Statutory holiday | Shaded, named; never counted in a request |
+| 5 | Pending request | Dashed border and the word "pending" (not colour alone) |
+| 6 | Legend | Icon + name per leave type; pending; weekend / statutory holiday |
+| 7 | Keyboard | Arrows move the focused day, Enter opens it, `?` lists shortcuts |
+| 8 | Overlaps | Team overlap warning — flagged, not blocked |
+
+### M-03.2 Leave request modal with live balance preview
+
+![Leave request modal](wireframes/m03-321-leave-request-modal.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Type | The policies the employee has (M-03-T03) |
+| 2 | Dates | First and last day |
+| 3 | Part day | Full days, afternoon of the first day, morning of the last day, or hours |
+| 4 | Working days | Calendar days − weekends − the province's statutory holidays, with the arithmetic; year-end split |
+| 5 | Balance preview | Available now, this request, after — live as the dates change |
+| 6 | Check (amber) | Over the balance but the policy allows a negative balance down to its limit |
+| 7 | Fix (red) | Over the balance and the policy allows none: submit disabled, the way out named |
+| 8 | Approver | Who will approve (manager, HR fallback) |
+
+### M-03.3 Employee profile — Leave balances tab
+
+![Leave balances tab](wireframes/m03-322-leave-balances-tab.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Leave tab | Tab of the employee profile (M-01) |
+| 2 | Balance cards | Per policy: balance, accrual method and rule, the next change by years of service |
+| 3 | Ledger | Every entry with source (pay run, request, carry-over job, person); balance = running sum |
+| 4 | Adjust balance | Opens the adjustment drawer (HR / payroll only) |
+| 5 | Append-only | Entries are never edited; rehire resets service unless the policy keeps it |
+| 6 | Adjustment | Days (or hours), effective date, required reason — written to the audit log |
+
+### M-03.4 Leave approval inbox
+
+![Leave approval inbox](wireframes/m03-323-leave-approval-inbox.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tabs | Waiting for me, all pending (HR), decided |
+| 2 | Bulk bar | Approve the selection in one action (10 in the acceptance test) or Reject… |
+| 3 | Flags | Overlaps, negative balance within policy, holidays not counted |
+| 4 | No self-approval | The approver's own requests never appear (they go to HR) |
+| 5 | Reject dialog | Reason required, sent to each employee in their language |
+| 6 | Keyboard | Space selects, `A` approves, `R` rejects, Shift+↓ extends |

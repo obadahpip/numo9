@@ -150,6 +150,9 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "payroll.StatutoryConstant",
         "payroll.ClaimCode",
         "payroll.MiscConstant",
+        # Leave entitlement rules (M-03-T02): provincial / federal employment-standards minimums,
+        # effective-dated, the same for every organisation; leave policies are OrgOwned.
+        "leave.ProvincialLeaveRule",
     }
 )
 
