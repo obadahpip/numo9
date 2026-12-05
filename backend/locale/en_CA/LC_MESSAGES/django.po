@@ -24385,3 +24385,80 @@ msgstr ""
 
 msgid "direct-deposit submissions"
 msgstr ""
+
+#, python-format
+msgid "Tasks complete: %(done)s of %(total)s."
+msgstr ""
+
+#, python-format
+msgid "%(title)s — %(owner)s, due %(due)s, %(status)s"
+msgstr ""
+
+msgid "Standard onboarding"
+msgstr ""
+
+msgid "Paperwork, payroll set-up, access and first weeks of a new employee."
+msgstr ""
+
+msgid "Signed offer letter on file"
+msgstr ""
+
+msgid "SIN and home address on file"
+msgstr ""
+
+msgid "TD1 and provincial TD1 captured"
+msgstr ""
+
+msgid "Direct deposit: verify the void cheque"
+msgstr ""
+
+msgid "Policy acknowledgements"
+msgstr ""
+
+msgid "Workstation and system access"
+msgstr ""
+
+msgid "Workplace health and safety orientation"
+msgstr ""
+
+msgid "First-week plan agreed"
+msgstr ""
+
+msgid "Self-service invitation accepted"
+msgstr ""
+
+msgid "Probation review booked"
+msgstr ""
+
+msgid "Standard offboarding"
+msgstr ""
+
+msgid "Final pay, Record of Employment, equipment and access when an employee leaves."
+msgstr ""
+
+msgid "Exit interview"
+msgstr ""
+
+msgid "Resignation or termination letter on file"
+msgstr ""
+
+msgid "Equipment returned"
+msgstr ""
+
+msgid "System access revoked"
+msgstr ""
+
+msgid "Benefits ended and continuation notice sent"
+msgstr ""
+
+msgid "Record of Employment data prepared"
+msgstr ""
+
+msgid "Final pay posted (off-cycle run)"
+msgstr ""
+
+msgid "Vacation balance paid out"
+msgstr ""
+
+msgid "Forwarding address for tax slips confirmed"
+msgstr ""
