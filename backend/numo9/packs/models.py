@@ -204,3 +204,6 @@ class PackRun(OrgOwnedModel):
         if self.is_published:
             raise PackFrozen()
         return super().delete(*args, **kwargs)
+
+
+from .template_models import EngagementTemplate  # noqa: E402, F401  # K-06-T03 (platform model)
