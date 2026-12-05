@@ -8,6 +8,11 @@
   manager chain).
 - ``primary_on(worker, day)`` — the primary assignment in force that day (``None`` if none).
 - ``history(worker)`` — every assignment, newest first.
+- ``reports_to(worker, day)`` / ``chain_on(worker, day)`` — the manager and the chain above on a
+  day (M-02-T06), from primary assignments.
+- ``check_manager(worker, manager, start, end)`` — no loops: the manager must not report, directly
+  or not, to the worker on any day the new line is in force (checked on the start day and every
+  later day the reporting graph changes); ``WorkerAssignment.clean`` calls it for primary lines.
 """
 
 from __future__ import annotations
@@ -87,3 +92,65 @@ def assign(
     row.full_clean()
     row.save()
     return row
+
+
+# ---- reporting lines (M-02-T06) --------------------------------------------------------------
+
+
+def reports_to(worker: Worker, day: dt.date) -> Worker | None:
+    """The worker's manager on ``day``: the manager of their primary assignment then."""
+    current = primary_on(worker, day)
+    return current.manager if current is not None else None
+
+
+def chain_on(worker: Worker, day: dt.date) -> list[Worker]:
+    """Managers from the nearest up to the top on ``day`` (bounded: a loop in bad data stops)."""
+    limit = Worker._base_manager.filter(organisation_id=worker.organisation_id).count()
+    chain: list[Worker] = []
+    seen = {worker.pk}
+    current = reports_to(worker, day)
+    while current is not None and current.pk not in seen and len(chain) <= limit:
+        chain.append(current)
+        seen.add(current.pk)
+        current = reports_to(current, day)
+    return chain
+
+
+def _change_days(organisation_id: int, start: dt.date, end: dt.date | None) -> list[dt.date]:
+    """``start`` and every later day a primary assignment starts (the reporting graph only
+    changes on those days), up to ``end``."""
+    days = WorkerAssignment.objects.filter(
+        organisation_id=organisation_id,
+        is_primary=True,
+        deleted_at__isnull=True,
+        effective_from__gt=start,
+    )
+    if end is not None:
+        days = days.filter(effective_from__lte=end)
+    later = sorted(set(days.values_list("effective_from", flat=True)))
+    return [start, *later]
+
+
+def check_manager(
+    worker: Worker, manager: Worker | None, start: dt.date, end: dt.date | None = None
+) -> None:
+    """Refuse ``manager`` for ``worker`` from ``start`` if the manager reports — directly or
+    not — to the worker on any day the new line would be in force (``people.assignment.loop``)."""
+    if manager is None:
+        return
+    if manager.pk == worker.pk:
+        raise PeopleError.on(
+            "manager", _("A worker can't be their own manager."), "people.assignment.self"
+        )
+    for day in _change_days(worker.organisation_id, start, end):
+        if any(boss.pk == worker.pk for boss in chain_on(manager, day)):
+            raise PeopleError.on(
+                "manager",
+                _(
+                    "%(manager)s reports to %(worker)s — choosing them as manager would make a "
+                    "loop."
+                ),
+                "people.assignment.loop",
+                manager=manager.display_name,
+                worker=worker.display_name,
+            )

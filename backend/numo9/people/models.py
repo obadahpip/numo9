@@ -755,6 +755,20 @@ class WorkerAssignment(AuditedModel, OrgOwnedModel):
                 _("The worker already has a primary assignment on some of these days."),
                 "people.assignment.overlap",
             )
+        if (
+            self.is_primary
+            and self.manager_id is not None
+            and self.manager_id != self.worker_id
+            and self.effective_from
+            and "manager" not in errors
+        ):
+            from .assignments import check_manager
+
+            try:
+                check_manager(self.worker, self.manager, self.effective_from, self.effective_to)
+            except PeopleError as error:
+                for field, problems in error.error_dict.items():
+                    errors.setdefault(field, []).extend(problems)
         if errors:
             raise PeopleError(errors)
 
