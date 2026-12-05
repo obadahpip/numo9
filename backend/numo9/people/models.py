@@ -546,6 +546,14 @@ class Department(AuditedModel, OrgOwnedModel):
             errors.setdefault("name", []).append(
                 ValidationError(_("Give the department a name."), code="people.department.name")
             )
+        if self.parent_id is not None:
+            from .structure import check_parent
+
+            try:
+                check_parent(self, self.parent)
+            except PeopleError as error:
+                for field, problems in error.error_dict.items():
+                    errors.setdefault(field, []).extend(problems)
         if errors:
             raise PeopleError(errors)
 
