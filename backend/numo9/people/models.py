@@ -943,3 +943,4 @@ from .classification_models import (  # noqa: E402, F401
     FactorAnswer,
     FactorQuestion,
 )
+from .td1_models import TD1Claim  # noqa: E402, F401  (TD1 claims, M-04-T04)
