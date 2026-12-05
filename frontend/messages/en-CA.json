@@ -7532,6 +7532,7 @@
     "units": "Units of measure",
     "movementCover": "Movement & cover",
     "financeSettings": "Finance settings",
+    "kpiCostAccounts": "Cost accounts for KPIs",
     "payrollSettings": "Payroll settings",
     "gifiMapping": "GIFI mapping and T2 export",
     "settingsFormulas": "Settings: Formula Registry",
@@ -9691,6 +9692,31 @@
       "titleFor": "Timesheet — {name}",
       "total": "Total",
       "yes": "Yes"
+    }
+  },
+  "kpis": {
+    "costAccounts": {
+      "account": "{code} · {name}",
+      "accountWithChildren": "{code} · {name} (+{count, plural, one {# sub-account} other {# sub-accounts}})",
+      "accountsGroup": "Accounts",
+      "add": "Add account or account group",
+      "addPlaceholder": "Choose…",
+      "back": "Back to Management KPIs",
+      "failed": "Nothing was saved. Fix the items marked below.",
+      "fixed": "Fixed costs",
+      "group": "Group: {label}",
+      "groupsGroup": "Account groups (every account of a type)",
+      "history": "History",
+      "intro": "Choose which accounts are fixed and variable costs.",
+      "lastChange": "Last change: {who}, {date, date, medium}",
+      "none": "Nothing chosen yet.",
+      "pageTitle": "Cost accounts for KPIs",
+      "remove": "Remove {item}",
+      "rule": "A parent account includes its sub-accounts. An account can be fixed or variable, not both.",
+      "save": "Save",
+      "saved": "Cost accounts saved.",
+      "unavailable": "The cost accounts couldn't be loaded.",
+      "variable": "Variable costs (besides cost of sales)"
     }
   },
   "payroll": {

@@ -26,6 +26,10 @@ class KpisConfig(AppConfig):
         declare_kpis(*defaults.SPECS)
         post_migrate.connect(_seed_after_migrate, sender=self)
 
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        SWEEP_FACTORIES["kpis.KpiCostAccount"] = _sweep_cost_account
+
 
 def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
     from django.apps import apps as global_apps
@@ -33,3 +37,14 @@ def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
     from .registry import seed_declared
 
     seed_declared(kwargs.get("apps") or global_apps)
+
+
+def _sweep_cost_account(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .models import KpiCostAccount
+
+    with org_context(organisation):
+        row = KpiCostAccount(organisation=organisation, kind="fixed", subtype="amortisation")
+        row.save()
+        return row

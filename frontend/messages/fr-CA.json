@@ -7532,6 +7532,7 @@
     "units": "Units of measure",
     "movementCover": "Rotation et couverture",
     "financeSettings": "Paramètres Finance",
+    "kpiCostAccounts": "Comptes de coûts des indicateurs",
     "payrollSettings": "Paramètres de paie",
     "gifiMapping": "Correspondance IGRF et exportation T2",
     "settingsFormulas": "Paramètres : Registre des formules",
@@ -9691,6 +9692,31 @@
       "titleFor": "Timesheet — {name}",
       "total": "Total",
       "yes": "Yes"
+    }
+  },
+  "kpis": {
+    "costAccounts": {
+      "account": "{code} · {name}",
+      "accountWithChildren": "{code} · {name} (+{count, plural, one {# sous-compte} other {# sous-comptes}})",
+      "accountsGroup": "Comptes",
+      "add": "Ajouter un compte ou un groupe de comptes",
+      "addPlaceholder": "Choisir…",
+      "back": "Retour aux indicateurs de gestion",
+      "failed": "Rien n'a été enregistré. Corrigez les éléments signalés ci-dessous.",
+      "fixed": "Coûts fixes",
+      "group": "Groupe : {label}",
+      "groupsGroup": "Groupes de comptes (tous les comptes d'un type)",
+      "history": "Historique",
+      "intro": "Choisissez les comptes qui sont des coûts fixes et des coûts variables.",
+      "lastChange": "Dernière modification : {who}, {date, date, medium}",
+      "none": "Rien n'est choisi pour l'instant.",
+      "pageTitle": "Comptes de coûts des indicateurs",
+      "remove": "Retirer {item}",
+      "rule": "Un compte parent comprend ses sous-comptes. Un compte est fixe ou variable, pas les deux.",
+      "save": "Enregistrer",
+      "saved": "Comptes de coûts enregistrés.",
+      "unavailable": "Les comptes de coûts n'ont pas pu être chargés.",
+      "variable": "Coûts variables (en plus du coût des ventes)"
     }
   },
   "payroll": {

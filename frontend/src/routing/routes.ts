@@ -150,6 +150,11 @@ const labels = defineMessages({
     defaultMessage: "EOQ parameters",
     description: "Route label (H-11): economic order quantity inputs per item",
   },
+  kpiCostAccounts: {
+    id: "routes.kpiCostAccounts",
+    defaultMessage: "Cost accounts for KPIs",
+    description: "Reports: which accounts are fixed and variable costs for the KPIs (H-13)",
+  },
   reorderSuggestions: {
     id: "routes.reorderSuggestions",
     defaultMessage: "Reorder suggestions",
@@ -806,6 +811,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "tax.gifi.read",
     label: labels.gifiMapping,
     aliases: ["gifi", "gifi-mapping", "t2", "t2-export", "schedule-100", "schedule-125"],
+  },
+  {
+    // H-13-T07: the KPI cost-account mapping — an organisation setting shared by every KPI group.
+    path: "reports/kpis/cost-accounts",
+    feature: CORE,
+    label: labels.kpiCostAccounts,
+    aliases: ["kpi-cost-accounts", "fixed-costs", "reports/kpis/costs"],
   },
   {
     // K-01: the report home lists every report, gated ones too (named, never hidden), so the
