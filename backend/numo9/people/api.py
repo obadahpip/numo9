@@ -12,6 +12,8 @@
   ``DELETE`` archives (soft delete: posted pay runs keep pointing at it);
 - ``workers/<id>/status`` — ``POST`` ``{action: activate | start_leave | end_leave | terminate |
   rehire, day, reason}`` (M-01-T06, 400 ``people.status.transition`` for an illegal move);
+- ``workers/export`` — ``GET`` CSV / XLSX of the filtered list's columns (never SIN or bank;
+  M-01-T11, ``numo9.people.export``);
 - ``workers/<id>/reveal-sin`` / ``reveal-bank`` — ``numo9.people.reveal_api`` (M-01-T09).
 
 No response but a reveal ever contains the SIN or bank numbers (``tests/test_people_api.py``
@@ -27,6 +29,7 @@ from typing import Any
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Count, Q, QuerySet
+from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
@@ -44,7 +47,7 @@ from numo9.orgsettings.validators import Province
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
-from . import lifecycle, pii, provinces
+from . import export, lifecycle, pii, provinces
 from .models import PayMethod, Worker, WorkerStatus, WorkerType
 from .permissions import WORKER_EDIT, WORKER_VIEW
 from .reveal_api import live_worker
@@ -353,6 +356,44 @@ class WorkerListView(APIView):
         except DjangoValidationError as error:
             raise drf_errors(error) from error
         return Response(detail(worker), status=status.HTTP_201_CREATED)
+
+
+class WorkerExportView(APIView):
+    """``GET workers/export?file_type=csv|xlsx&columns=…`` + the list filters (M-01-T11)."""
+
+    queryset = Worker._base_manager.none()
+
+    @requires_permission(WORKER_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="people_workers_export",
+        parameters=[
+            *LIST_PARAMETERS,
+            OpenApiParameter("file_type", OpenApiTypes.STR, description="csv (default) or xlsx"),
+            OpenApiParameter("columns", OpenApiTypes.STR, description="Column ids, in order"),
+        ],
+        responses={200: OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any) -> HttpResponse:
+        params = request.query_params
+        order = ORDERING.get(str(params.get("ordering", "name")), ORDERING["name"])
+        rows = filtered(params).defer(*ENCRYPTED).order_by(*order)
+        columns = export.chosen(params.get("columns"))
+        headers, values = export.table(rows.iterator(chunk_size=500), columns)
+        stamp = timezone.localdate().isoformat()
+        if params.get("file_type") == "xlsx":
+            response = HttpResponse(
+                export.as_xlsx(headers, values),
+                content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            )
+            name = f"workers-{stamp}.xlsx"
+        else:
+            response = HttpResponse(
+                export.as_csv(headers, values), content_type="text/csv; charset=utf-8"
+            )
+            name = f"workers-{stamp}.csv"
+        response["Content-Disposition"] = f'attachment; filename="{name}"'
+        return response
 
 
 class WorkerDetailView(APIView):

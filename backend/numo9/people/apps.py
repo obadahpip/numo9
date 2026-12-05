@@ -20,6 +20,10 @@ class PeopleConfig(AppConfig):
     def ready(self) -> None:
         from numo9.audit.query import register_scope
         from numo9.tenancy.sweep import SWEEP_FACTORIES
+        from numo9.workspace.saved_views import register_list
+
+        # Saved views of the worker list (M-01-T11).
+        register_list("people.workers", _("Workers"))
 
         # The workers' history in the audit viewer: ``?scope=people``.
         register_scope("people", PEOPLE_AUDIT_TYPES)
