@@ -147,6 +147,8 @@ class Worker(AuditedModel, OrgOwnedModel):
 
     #: The encrypted columns are masked by type; the cached digits too ("SIN changed", no value).
     audit_masked: ClassVar[frozenset[str]] = frozenset({"sin_last3"})
+    #: A SIN typed into a free-text field (address, name…) is scrubbed from the diff (M-01-T07).
+    audit_scrub_text: ClassVar[bool] = True
 
     class Meta:
         ordering = ("legal_last_name", "legal_first_name", "id")

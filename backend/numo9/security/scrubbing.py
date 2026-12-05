@@ -16,6 +16,7 @@ Everything removed becomes ``[REDACTED]``.
 
 from __future__ import annotations
 
+import logging
 import re
 from collections.abc import Mapping
 from typing import Any
@@ -107,7 +108,11 @@ def _digits(text: str) -> str:
 _CARD = re.compile(r"(?<![\d.])(?:\d[ -]?){12,18}\d(?![\d.])")
 _SIN_GROUPED = re.compile(r"(?<![\d-])\d{3}([- ])\d{3}\1\d{3}(?![\d-])")
 _SIN_PLAIN = re.compile(r"(?<![\d.])\d{9}(?![\d.])")
-_BANK = re.compile(r"(?<![\d-])\d{5}[- ]\d{3}[- ]\d{7,12}(?![\d-])")
+_BANK = re.compile(
+    # transit-institution-account (cheque order) or institution-transit-account (M-01-T07: how
+    # the worker's direct-deposit details are entered and stored)
+    r"(?<![\d-])(?:\d{5}[- ]\d{3}|\d{3}[- ]\d{5})[- ]\d{7,12}(?![\d-])"
+)
 _PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     # "Authorization: Bearer abc…", "Token abc…"
     (re.compile(r"(?i)\b(bearer|token|basic)\s+[A-Za-z0-9._~+/=-]{8,}"), r"\1 " + REDACTED),
@@ -183,6 +188,35 @@ def scrub(value: Any, *, depth: int = 0) -> Any:
     if isinstance(value, bytes):
         return scrub_text(value.decode("utf-8", "replace"))
     return value
+
+
+# ---- standard-library logging filter (M-01-T07) ----------------------------------------------
+
+
+class ScrubbingFilter(logging.Filter):
+    """A ``logging.Filter`` that scrubs a record before *any* handler sees it — also handlers that
+    don't use the scrubbing formatter (a library's own handler, Sentry's logging integration
+    breadcrumbs). The message is formatted with its arguments, then scrubbed; ``extra`` values
+    are scrubbed by name and shape."""
+
+    _STANDARD = frozenset(logging.LogRecord("", 0, "", 0, "", (), None).__dict__) | {"message"}
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        try:
+            message = record.getMessage()
+        except (TypeError, ValueError):  # bad %-arguments: keep the template only
+            message = str(record.msg)
+        record.msg = scrub_text(message)
+        record.args = None
+        for key in set(record.__dict__) - self._STANDARD:
+            value = record.__dict__[key]
+            if is_sensitive_key(key) and value not in (None, ""):
+                record.__dict__[key] = REDACTED
+            elif isinstance(value, str | Mapping | list | tuple):
+                record.__dict__[key] = scrub(value)
+        if record.exc_text:
+            record.exc_text = scrub_text(record.exc_text)
+        return True
 
 
 # ---- structlog -------------------------------------------------------------------------------

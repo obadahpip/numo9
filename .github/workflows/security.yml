@@ -152,6 +152,7 @@ jobs:
           --config p/python
           --config p/react
           --config p/typescript
+          --config .semgrep/
           --severity ERROR
           --error
           --metrics off

@@ -27,6 +27,8 @@ from typing import Any
 from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
+from numo9.security.scrubbing import scrub_text
+
 from .models import EmploymentPeriod, PeopleError, Worker, WorkerStatus
 
 S = WorkerStatus
@@ -125,7 +127,8 @@ def terminate(worker: Worker, day: dt.date, reason: str = "") -> Worker:
     _save(worker)
     if period is not None:
         period.end_date = day
-        period.termination_reason = reason[:200]
+        # Free text: a SIN or bank number typed here is never stored (M-01-T07).
+        period.termination_reason = scrub_text(reason)[:200]
         period.save(update_fields=["end_date", "termination_reason", "updated_at"])
     return worker
 
