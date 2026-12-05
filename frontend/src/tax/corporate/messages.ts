@@ -504,4 +504,226 @@ export const corporateMessages = defineMessages({
     defaultMessage: "Computed: version {number}.",
     description: "Status after a compute",
   },
+  versions: {
+    id: "corporateTax.versions",
+    defaultMessage: "Versions",
+    description: "Button: show the versions and what changed",
+  },
+  versionsTitle: {
+    id: "corporateTax.versionsTitle",
+    defaultMessage: "Versions",
+    description: "Heading of the versions panel",
+  },
+  versionItem: {
+    id: "corporateTax.versionItem",
+    defaultMessage: "Version {number} · {date}",
+    description: "One version in the list",
+  },
+  versionComputedBy: {
+    id: "corporateTax.versionComputedBy",
+    defaultMessage: "computed by {name}",
+    description: "Who computed a version",
+  },
+  versionConfirmedBy: {
+    id: "corporateTax.versionConfirmedBy",
+    defaultMessage: "confirmed by {name}",
+    description: "Who confirmed a version",
+  },
+  compare: {
+    id: "corporateTax.compare",
+    defaultMessage: "What changed — version {from} → version {to}",
+    description: "Heading of the diff",
+  },
+  compareFirst: {
+    id: "corporateTax.compareFirst",
+    defaultMessage: "What version {to} contains (nothing confirmed before)",
+    description: "Heading of the diff with no earlier version",
+  },
+  colStep: {
+    id: "corporateTax.colStep",
+    defaultMessage: "Step",
+    description: "Diff column",
+  },
+  colOld: {
+    id: "corporateTax.colOld",
+    defaultMessage: "Version {number}",
+    description: "Diff column: the old version",
+  },
+  colNew: {
+    id: "corporateTax.colNew",
+    defaultMessage: "Version {number}",
+    description: "Diff column: the new version",
+  },
+  colChange: {
+    id: "corporateTax.colChange",
+    defaultMessage: "Change",
+    description: "Diff column",
+  },
+  noChanges: {
+    id: "corporateTax.noChanges",
+    defaultMessage: "No figure changed.",
+    description: "Diff without changes",
+  },
+  inputsChanged: {
+    id: "corporateTax.inputsChanged",
+    defaultMessage: "Inputs changed: {names}",
+    description: "Which inputs changed between the versions",
+  },
+  inputProfile: {
+    id: "corporateTax.inputProfile",
+    defaultMessage: "tax profile",
+    description: "Input name in the diff",
+  },
+  inputLoss: {
+    id: "corporateTax.inputLoss",
+    defaultMessage: "loss to apply",
+    description: "Input name in the diff",
+  },
+  inputPayments: {
+    id: "corporateTax.inputPayments",
+    defaultMessage: "instalments paid",
+    description: "Input name in the diff",
+  },
+  inputLosses: {
+    id: "corporateTax.inputLosses",
+    defaultMessage: "losses available",
+    description: "Input name in the diff",
+  },
+  inputRates: {
+    id: "corporateTax.inputRates",
+    defaultMessage: "rates",
+    description: "Input name in the diff",
+  },
+  inputCca: {
+    id: "corporateTax.inputCca",
+    defaultMessage: "CCA claim",
+    description: "Input name in the diff",
+  },
+  confirm: {
+    id: "corporateTax.confirm",
+    defaultMessage: "Confirm…",
+    description: "Button opening the confirm dialog",
+  },
+  confirmStale: {
+    id: "corporateTax.confirmStale",
+    defaultMessage: "Recompute before confirming: the books changed.",
+    description: "Hint when the computation is stale",
+  },
+  confirmTitle: {
+    id: "corporateTax.confirmTitle",
+    defaultMessage: "Confirm the {year} corporate tax computation",
+    description: "Title of the confirm dialog",
+  },
+  confirmHeader: {
+    id: "corporateTax.confirmHeader",
+    defaultMessage: "Version {number} · total tax {total} · previously confirmed {previous}",
+    description: "Header of the confirm dialog",
+  },
+  journalHeading: {
+    id: "corporateTax.journalHeading",
+    defaultMessage: "Provision journal (accounting book) · dated {date} · journal type Adjusting",
+    description: "Heading of the journal preview",
+  },
+  colAccount: {
+    id: "corporateTax.colAccount",
+    defaultMessage: "Account",
+    description: "Journal preview column",
+  },
+  colCategory: {
+    id: "corporateTax.colCategory",
+    defaultMessage: "Category",
+    description: "Journal preview column",
+  },
+  colDebit: {
+    id: "corporateTax.colDebit",
+    defaultMessage: "Debit",
+    description: "Journal preview column",
+  },
+  colCredit: {
+    id: "corporateTax.colCredit",
+    defaultMessage: "Credit",
+    description: "Journal preview column",
+  },
+  categoryProvision: {
+    id: "corporateTax.categoryProvision",
+    defaultMessage: "101 Provision for income taxes",
+    description: "Schedule 1 category of the provision line",
+  },
+  totals: {
+    id: "corporateTax.totals",
+    defaultMessage: "Totals",
+    description: "Journal preview totals row",
+  },
+  taxBookUnchanged: {
+    id: "corporateTax.taxBookUnchanged",
+    defaultMessage:
+      "Tax book unchanged — the provision is in the accounting book only (added back on Schedule 1, line 101).",
+    description: "Sentence in the confirm dialog",
+  },
+  postsNothing: {
+    id: "corporateTax.postsNothing",
+    defaultMessage: "The total tax is the same as the confirmed version: nothing is posted.",
+    description: "Confirm dialog when the difference is zero",
+  },
+  accountsMissing: {
+    id: "corporateTax.accountsMissing",
+    defaultMessage: "Choose the income tax expense and payable accounts in the tax profile first.",
+    description: "Confirm dialog without accounts",
+  },
+  reconfirmNote: {
+    id: "corporateTax.reconfirmNote",
+    defaultMessage: "Reconfirming posts only the difference from the last confirmed version.",
+    description: "Note in the confirm dialog",
+  },
+  attestTitle: {
+    id: "corporateTax.attestTitle",
+    defaultMessage: "Accountant confirmation",
+    description: "Heading of the attestation box",
+  },
+  attestText: {
+    id: "corporateTax.attestText",
+    defaultMessage:
+      "Numo9 provides software, not tax advice. By confirming, you as the accountant accept this computation; it stops being an estimate. Your name, the time and the version are recorded in the audit log.",
+    description: "Attestation text",
+  },
+  attest: {
+    id: "corporateTax.attest",
+    defaultMessage: "I reviewed the computation and its inputs.",
+    description: "Checkbox the accountant ticks",
+  },
+  confirmPost: {
+    id: "corporateTax.confirmPost",
+    defaultMessage: "Confirm and post {amount}",
+    description: "Primary button of the confirm dialog",
+  },
+  confirmOnly: {
+    id: "corporateTax.confirmOnly",
+    defaultMessage: "Confirm (nothing to post)",
+    description: "Primary button when nothing is posted",
+  },
+  confirming: {
+    id: "corporateTax.confirming",
+    defaultMessage: "Confirming…",
+    description: "Busy label",
+  },
+  confirmed: {
+    id: "corporateTax.confirmed",
+    defaultMessage: "Version {number} confirmed.",
+    description: "Status after confirming",
+  },
+  viewJournal: {
+    id: "corporateTax.viewJournal",
+    defaultMessage: "View journal",
+    description: "Link to the posted provision journal",
+  },
+  accountLine: {
+    id: "corporateTax.accountLine",
+    defaultMessage: "{code} {name}",
+    description: "An account in the journal preview: code and name",
+  },
+  none: {
+    id: "corporateTax.none",
+    defaultMessage: "—",
+    description: "Empty cell (no account / no category)",
+  },
 });

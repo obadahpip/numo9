@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1653   Remaining: 1134   Progress: 59.31%
+TOTAL ATOMIC TASKS: 2787   Completed: 1654   Remaining: 1133   Progress: 59.35%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1961,7 +1961,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ G-08-T13 — Loss-year flow: adds to carry-forward table, tax 0
 ✅ G-08-T14 — API /api/v1/tax/corporate/{tax_year}/ compute/confirm/versions; feature key tax.corporate
 ✅ G-08-T15 — Computation waterfall UI with sourced steps and input chips
-❌ G-08-T16 — Version diff + confirm dialog with JE preview
+✅ G-08-T16 — Version diff + confirm dialog with JE preview
 ❌ G-08-T17 — Rates admin screen (platform owner + practice override proposals) with effective dates
 ❌ G-08-T18 — T2 fixture corporation with known result (client-verified)
 ❌ G-08-T19 — Fixtures: short year, multi-province, non-CCPC, loss application, loss year

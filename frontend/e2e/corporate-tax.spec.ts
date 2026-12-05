@@ -68,3 +68,33 @@ test("out of date: recompute; the loss to apply goes to compute", async ({ page 
     { loss_to_apply: "500.00" },
   ]);
 });
+
+test("confirm: the preview is the journal posted, attestation required (G-08-T16)", async ({
+  page,
+}) => {
+  await mockCsrf(page);
+  const { confirmed } = await import("../src/tax/corporate/fixtures");
+  const sent: Record<string, unknown>[] = [];
+  await page.route(API, (route) => route.fulfill({ json: computation() }));
+  await page.route(`${API}/confirm`, async (route) => {
+    sent.push(jsonBody(route));
+    await route.fulfill({ status: 201, json: confirmed() });
+  });
+  await page.goto(`/o/${ORG}/tax/corporate/${YEAR}`);
+  await page.getByRole("button", { name: "Confirm…" }).click();
+  const dialog = page.getByRole("dialog", { name: "Confirm the 2026 corporate tax computation" });
+  const preview = dialog.getByTestId("corporate-journal-preview");
+  await expect(preview.locator("[data-account='7000']")).toContainText("$19,883.01");
+  await expect(preview.locator("[data-account='2150']")).toContainText("$19,883.01");
+  await expect(dialog.getByTestId("corporate-tax-book-unchanged")).toBeVisible();
+  const post = dialog.getByRole("button", { name: "Confirm and post $19,883.01" });
+  await expect(post).toBeDisabled();
+  await dialog
+    .getByRole("checkbox", { name: "I reviewed the computation and its inputs." })
+    .click();
+  await expectAccessible(page);
+  await post.click();
+  await expect(page.getByRole("status")).toContainText("Version 1 confirmed.");
+  await expect(page.getByTestId("corporate-label")).toContainText("Confirmed by L. Tremblay");
+  expect(sent).toEqual([{ version: 1, attested: true }]);
+});

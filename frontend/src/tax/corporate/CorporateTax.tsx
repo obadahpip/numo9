@@ -13,6 +13,12 @@
  * sourced steps (`Waterfall`), with a summary on the side. Nothing is computed on the client: the
  * screen shows what the server computed and asks it to recompute. A 402 shows the gated panel
  * (Tax), a 404 says there is nothing to compute in that year.
+ *
+ * G-08-T16 (wireframes G-08.3 / G-08.4): Versions opens the versions list with the diff of the
+ * chosen version; a draft that changed since the confirmed version shows "what changed" under
+ * the chips; Confirm… (disabled while out of date) opens the dialog with the provision journal
+ * preview and the attestation, and after confirming the label names who confirmed it with a link
+ * to the posted journal.
  */
 import {
   Badge,
@@ -33,11 +39,13 @@ import { TaxBookFrame } from "@/components/TaxBook";
 import { useFormatMessage } from "@/i18n";
 
 import { corporateApi, corporateUrl, refusalMessage, type Computation } from "./api";
+import { ConfirmDialog, ConfirmedNotice } from "./ConfirmDialog";
 import { PaymentsDialog, ProfileDialog } from "./InputDialogs";
 import { corporateMessages as m } from "./messages";
+import { DiffTable, VersionsPanel } from "./VersionsPanel";
 import { Waterfall, useDay, useMoney } from "./Waterfall";
 
-type DialogName = "profile" | "payments" | null;
+type DialogName = "profile" | "payments" | "confirm" | null;
 
 function Chip({ children, onClick }: { children: ReactNode; onClick?: () => void }) {
   return (
@@ -51,16 +59,7 @@ function Chip({ children, onClick }: { children: ReactNode; onClick?: () => void
   );
 }
 
-export function CorporateTaxScreen({
-  org,
-  year,
-  actions,
-}: {
-  org: string;
-  year: number;
-  /** Version and confirm controls (G-08-T16) get the loaded computation and a reload. */
-  actions?: (data: Computation, reload: (next?: Computation) => void) => ReactNode;
-}) {
+export function CorporateTaxScreen({ org, year }: { org: string; year: number }) {
   const fm = useFormatMessage();
   const money = useMoney();
   const day = useDay();
@@ -74,6 +73,8 @@ export function CorporateTaxScreen({
   const [notice, setNotice] = useState<string | null>(null);
   const [loss, setLoss] = useState<string | null>(null);
   const [dialog, setDialog] = useState<DialogName>(null);
+  const [showVersions, setShowVersions] = useState(false);
+  const [justConfirmed, setJustConfirmed] = useState(false);
 
   const load = useCallback(async () => {
     setLoadFailed(false);
@@ -99,14 +100,6 @@ export function CorporateTaxScreen({
     void load();
   }, [load]);
 
-  const reload = useCallback(
-    (next?: Computation) => {
-      if (next) setData(next);
-      else void load();
-    },
-    [load],
-  );
-
   async function compute(body: { loss_to_apply?: string | null } = {}) {
     setBusy(true);
     setError(null);
@@ -116,6 +109,7 @@ export function CorporateTaxScreen({
     if (result.status === 200) {
       setData(result.body);
       setLoss(null);
+      setJustConfirmed(false);
       setNotice(fm(m.saved, { number: result.body.version?.number ?? 0 }));
       return;
     }
@@ -310,8 +304,41 @@ export function CorporateTaxScreen({
               <Button variant="secondary" onClick={() => void compute()} disabled={busy}>
                 {busy ? fm(m.computing) : fm(m.recompute)}
               </Button>
-              {actions ? actions(data, reload) : null}
+              <Button
+                variant="secondary"
+                aria-expanded={showVersions}
+                onClick={() => setShowVersions((open) => !open)}
+              >
+                {fm(m.versions)}
+              </Button>
+              {version.status === "draft" ? (
+                <Button
+                  variant="primary"
+                  onClick={() => setDialog("confirm")}
+                  disabled={Boolean(data.stale)}
+                  aria-describedby={data.stale ? "corporate-confirm-hint" : undefined}
+                >
+                  {fm(m.confirm)}
+                </Button>
+              ) : null}
             </div>
+            {data.stale && version.status === "draft" ? (
+              <p id="corporate-confirm-hint" className="text-end text-sm text-fg-muted">
+                {fm(m.confirmStale)}
+              </p>
+            ) : null}
+            {justConfirmed ? <ConfirmedNotice org={org} data={data} /> : null}
+            {showVersions ? (
+              <VersionsPanel
+                key={version.number}
+                org={org}
+                year={year}
+                confirmedNumber={data.confirmed?.number ?? null}
+              />
+            ) : null}
+            {data.changes_since_confirmed && data.changes_since_confirmed.from ? (
+              <DiffTable diff={data.changes_since_confirmed} />
+            ) : null}
             <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
               <Waterfall org={org} year={year} steps={steps} />
               <aside
@@ -356,6 +383,20 @@ export function CorporateTaxScreen({
             onSaved={() => {
               setDialog(null);
               void compute();
+            }}
+          />
+        ) : null}
+        {dialog === "confirm" ? (
+          <ConfirmDialog
+            org={org}
+            year={year}
+            data={data}
+            onClose={() => setDialog(null)}
+            onConfirmed={(next) => {
+              setDialog(null);
+              setData(next);
+              setNotice(null);
+              setJustConfirmed(true);
             }}
           />
         ) : null}
