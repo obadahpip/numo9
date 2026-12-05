@@ -324,6 +324,14 @@ class Worker(AuditedModel, OrgOwnedModel):
                     province=self.province_of_employment,
                     effective_from=self.hire_date,
                 )
+            if adding and self.status != WorkerStatus.DRAFT:
+                # Created already employed (an import): its first period (M-01-T06).
+                EmploymentPeriod.objects.create(
+                    organisation_id=self.organisation_id,
+                    worker=self,
+                    start_date=self.hire_date,
+                    end_date=self.termination_date,
+                )
 
 
 class DateRange(models.Func):
@@ -380,3 +388,54 @@ class WorkerProvinceHistory(OrgOwnedModel):
     def __str__(self) -> str:
         end = self.effective_to.isoformat() if self.effective_to else "…"
         return f"{self.province} [{self.effective_from.isoformat()}, {end}]"
+
+
+class EmploymentPeriod(OrgOwnedModel):
+    """One stretch of employment, hire to termination (M-01-T06). A rehire opens a new period
+    and keeps the earlier ones, so history and the year's YTD stay with the same worker; leave
+    doesn't end a period. Periods of a worker never overlap (exclusion constraint); at most one is
+    open (``end_date`` empty)."""
+
+    worker = models.ForeignKey(
+        Worker,
+        on_delete=models.PROTECT,
+        related_name="employment_periods",
+        verbose_name=_("worker"),
+    )
+    start_date = models.DateField(_("start date"))
+    end_date = models.DateField(_("end date"), null=True, blank=True)
+    termination_reason = models.CharField(_("termination reason"), max_length=200, blank=True)
+
+    class Meta:
+        ordering = ("worker", "start_date")
+        verbose_name = _("employment period")
+        verbose_name_plural = _("employment periods")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(end_date__isnull=True)
+                | models.Q(end_date__gte=models.F("start_date")),
+                name="people_period_window",
+            ),
+            models.UniqueConstraint(
+                "worker",
+                condition=models.Q(end_date__isnull=True),
+                name="people_period_one_open",
+            ),
+            ExclusionConstraint(
+                name="people_period_no_overlap",
+                index_type="GIST",
+                expressions=[
+                    ("worker", RangeOperators.EQUAL),
+                    (
+                        DateRange("start_date", "end_date", models.Value("[]")),
+                        RangeOperators.OVERLAPS,
+                    ),
+                ],
+                violation_error_code="people.period.overlap",
+                violation_error_message=_("Employment periods of a worker can't overlap."),
+            ),
+        ]
+
+    def __str__(self) -> str:
+        end = self.end_date.isoformat() if self.end_date else "…"
+        return f"{self.start_date.isoformat()} – {end}"
