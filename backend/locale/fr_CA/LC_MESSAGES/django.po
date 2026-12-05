@@ -27741,3 +27741,30 @@ msgstr "Utilisez de 1 à %(size)s caractères."
 
 msgid "Choose a bank account of this organisation."
 msgstr "Choisissez un compte bancaire de cette organisation."
+
+msgid "Use %(size)s digits."
+msgstr "Utilisez %(size)s chiffres."
+
+msgid "The %(field)s has no letters or digits the bank can read."
+msgstr "Le champ « %(field)s » ne contient aucune lettre ni aucun chiffre lisible par la banque."
+
+msgid "%(payee)s: %(amount)s can't be paid by EFT — an EFT payment is between 0.01 and 99,999,999.99."
+msgstr "%(payee)s : %(amount)s ne peut pas être payé par TEF — un paiement TEF se situe entre 0,01 et 99 999 999,99."
+
+msgid "%(payee)s: the %(field)s number is %(low)s to %(high)s digits."
+msgstr "%(payee)s : le numéro (%(field)s) compte de %(low)s à %(high)s chiffres."
+
+msgid "%(payee)s: the %(field)s number is %(low)s digits."
+msgstr "%(payee)s : le numéro (%(field)s) compte %(low)s chiffres."
+
+msgid "Payment %(n)s has no payee name the bank can read."
+msgstr "Le paiement %(n)s n’a aucun nom de bénéficiaire lisible par la banque."
+
+msgid "%(payee)s: the cross reference is longer than 19 characters."
+msgstr "%(payee)s : la référence croisée dépasse 19 caractères."
+
+msgid "%(payee)s: the transaction code is 3 digits."
+msgstr "%(payee)s : le code d’opération compte 3 chiffres."
+
+msgid "%(payee)s: the due date %(date)s is before the file's date."
+msgstr "%(payee)s : la date d’échéance %(date)s précède la date du fichier."

@@ -5,7 +5,8 @@ docs/payments/cpa005.md describes the layout; ``numo9.eft.layout`` holds the pos
 - ``julian(day)`` → ``0YYDDD``; ``cents(amount)`` → whole cents (more than zero, at most
   99,999,999.99, else ``eft.amount.range``); ``numeric(value, width)`` right-justified,
   zero-filled (``eft.field.numeric`` / ``eft.field.too_long``); ``alpha(value, width)``
-  left-justified, blank-filled, ASCII;
+  left-justified, blank-filled, transliterated to the bank character set (``numo9.eft.charset``,
+  N-06-T05);
 - ``header_record`` (A), ``segment`` (one payment, 240), ``blank_segment``, ``detail_record``
   (C / D: prefix + 6 segments), ``trailer_record`` (Z: totals and counts of credits and debits);
 - ``chunks(payments)`` — segmentation: six payments per detail record, credits then debits
@@ -22,12 +23,12 @@ fill, upper case. A ``Payment`` may carry its own transaction code (otherwise th
 from __future__ import annotations
 
 import datetime as dt
-import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Protocol
 
+from .charset import Problem, check, transliterate
 from .layout import MAX_AMOUNT, PREFIX, RECORD, SEGMENT, SEGMENT_FIELDS, SEGMENTS, SEPARATORS
 
 
@@ -39,6 +40,15 @@ class BuildError(ValueError):
         self.field = field
         self.params = params
         super().__init__(message % params if params else message)
+
+
+class InvalidInput(BuildError):
+    """Values the file can't carry, found before building (``problems``, N-06-T05)."""
+
+    def __init__(self, problems: list[Problem]) -> None:
+        self.problems = problems
+        first = problems[0]
+        super().__init__(first.code, "%(text)s", field=first.field, text=first.text())
 
 
 class OriginatorSettings(Protocol):
@@ -118,20 +128,9 @@ class Payment:
 # ---- fields --------------------------------------------------------------------------------
 
 
-def ascii_text(value: Any) -> str:
-    """Plain ASCII, accents dropped, one space between words (``numo9.eft.charset`` adds the
-    bank character set, N-06-T05)."""
-    text = unicodedata.normalize("NFKD", str(value or ""))
-    text = "".join(c for c in text if not unicodedata.combining(c))
-    text = text.encode("ascii", "ignore").decode("ascii")
-    return " ".join("".join(c if 32 <= ord(c) < 127 else " " for c in text).split())
-
-
 def alpha(value: Any, width: int, *, upper: bool = False) -> str:
-    text = ascii_text(value)
-    if upper:
-        text = text.upper()
-    return text[:width].ljust(width)
+    """Left-justified, blank-filled, in the bank character set (``charset.transliterate``)."""
+    return transliterate(value, upper=upper)[:width].ljust(width)
 
 
 def numeric(value: int | str, width: int, field: str = "") -> str:
@@ -338,7 +337,11 @@ def build_file(
     creation_date: dt.date,
     payments: Sequence[Payment],
 ) -> bytes:
-    """The CPA 005 file (module docstring)."""
+    """The CPA 005 file (module docstring). Every value is checked first (``charset.check``):
+    ``InvalidInput`` lists every problem, so nothing half-valid is ever written."""
+    problems = check(settings, payments, creation_date)
+    if problems:
+        raise InvalidInput(problems)
     end = separator(settings)
     rows = records(settings, file_creation_number, creation_date, payments)
     return b"".join(row.encode("ascii") + end for row in rows)

@@ -25876,3 +25876,30 @@ msgstr ""
 
 msgid "Choose a bank account of this organisation."
 msgstr ""
+
+msgid "Use %(size)s digits."
+msgstr ""
+
+msgid "The %(field)s has no letters or digits the bank can read."
+msgstr ""
+
+msgid "%(payee)s: %(amount)s can't be paid by EFT — an EFT payment is between 0.01 and 99,999,999.99."
+msgstr ""
+
+msgid "%(payee)s: the %(field)s number is %(low)s to %(high)s digits."
+msgstr ""
+
+msgid "%(payee)s: the %(field)s number is %(low)s digits."
+msgstr ""
+
+msgid "Payment %(n)s has no payee name the bank can read."
+msgstr ""
+
+msgid "%(payee)s: the cross reference is longer than 19 characters."
+msgstr ""
+
+msgid "%(payee)s: the transaction code is 3 digits."
+msgstr ""
+
+msgid "%(payee)s: the due date %(date)s is before the file's date."
+msgstr ""
