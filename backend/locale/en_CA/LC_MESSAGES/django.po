@@ -23691,3 +23691,23 @@ msgstr ""
 #, python-format
 msgid "%(run)s is already posted (journal %(journal)s): a pay run posts once."
 msgstr ""
+
+#, python-format
+msgid "Say why the pay run is reversed (at least %(min)d characters)."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is itself a reversal: it can't be reversed. Prepare a new run."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is already reversed."
+msgstr ""
+
+#, python-format
+msgid "%(run)s isn't posted, so there is nothing to reverse. Send it back or discard it instead."
+msgstr ""
+
+#, python-format
+msgid "Reversal of %(run)s: %(reason)s"
+msgstr ""
