@@ -3162,7 +3162,7 @@ msgid "Undone"
 msgstr ""
 
 msgid "file name"
-msgstr ""
+msgstr "nom du fichier"
 
 msgid "format"
 msgstr "format"
@@ -4398,7 +4398,7 @@ msgid "No project"
 msgstr "Aucun projet"
 
 msgid "Net income"
-msgstr ""
+msgstr "Résultat net"
 
 msgid "There's no budget yet: create one under Accounting › Budgets."
 msgstr "Il n’y a pas encore de budget : créez-en un dans Comptabilité › Budgets."
@@ -5509,7 +5509,7 @@ msgid "Display name"
 msgstr ""
 
 msgid "Legal name"
-msgstr ""
+msgstr "Dénomination sociale"
 
 msgid "Roles"
 msgstr ""
@@ -7609,7 +7609,7 @@ msgid "Checking for viruses"
 msgstr ""
 
 msgid "Ready"
-msgstr ""
+msgstr "Prêt"
 
 msgid "Quarantined (virus found)"
 msgstr ""
@@ -7650,7 +7650,7 @@ msgid "size (bytes)"
 msgstr ""
 
 msgid "SHA-256"
-msgstr ""
+msgstr "SHA-256"
 
 msgid "sender"
 msgstr ""

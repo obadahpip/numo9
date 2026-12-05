@@ -89,7 +89,7 @@ class PenaltyInterestAdjustmentView(APIView):
         )
 
         organisation = current_org()
-        assert organisation is not None
+        assert organisation is not None  # noqa: S101 — RequiresPermission answered 404 otherwise
         start, end = _period(request.data)
         try:
             entry, created = create_penalty_draft(organisation, start, end, user=request.user)
