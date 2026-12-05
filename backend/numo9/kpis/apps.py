@@ -29,6 +29,7 @@ class KpisConfig(AppConfig):
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         SWEEP_FACTORIES["kpis.KpiCostAccount"] = _sweep_cost_account
+        SWEEP_FACTORIES["kpis.KpiThreshold"] = _sweep_threshold
 
 
 def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
@@ -46,5 +47,24 @@ def _sweep_cost_account(organisation: Any) -> Any:
 
     with org_context(organisation):
         row = KpiCostAccount(organisation=organisation, kind="fixed", subtype="amortisation")
+        row.save()
+        return row
+
+
+def _sweep_threshold(organisation: Any) -> Any:
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import KpiDefinition, KpiThreshold
+
+    kpi = KpiDefinition.objects.get(key="kpi.inventory.dio")
+    with org_context(organisation):
+        found = KpiThreshold.objects.filter(kpi=kpi, deleted_at__isnull=True).first()
+        if found is not None:  # one live threshold per KPI: every endpoint reuses it
+            return found
+        row = KpiThreshold(
+            organisation=organisation, kpi=kpi, target=Decimal(30), alert=Decimal(60)
+        )
         row.save()
         return row

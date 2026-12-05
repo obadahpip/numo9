@@ -281,7 +281,9 @@ def evaluate_period(
 
 def thresholds(organisation: Any, group: str) -> dict[str, KpiThreshold]:
     with org_context(organisation):
-        rows = KpiThreshold.objects.filter(kpi__group=group).select_related("kpi")
+        rows = KpiThreshold.objects.filter(
+            kpi__group=group, deleted_at__isnull=True
+        ).select_related("kpi")
         return {row.kpi.key: row for row in rows}
 
 

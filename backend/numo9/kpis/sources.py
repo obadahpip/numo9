@@ -62,6 +62,7 @@ from django.utils.translation import gettext_lazy as _lazy
 from numo9.tenancy.context import org_context
 
 ZERO = Decimal("0")
+MONEY_ZERO = Decimal("0.00")
 ONE_DAY = dt.timedelta(days=1)
 
 UNMAPPED = "kpis.fixed_costs_unmapped"
@@ -157,7 +158,7 @@ def _pnl(ctx: SourceContext) -> dict[str, Decimal]:
 
         data = pnl_figures([DateRange(ctx.start, ctx.end)], book=ctx.book)
         return {
-            key: sum((figures[0] for _account, figures in rows), ZERO)
+            key: sum((figures[0] for _account, figures in rows), MONEY_ZERO)
             for key, rows in data.sections.items()
         }
 
@@ -173,11 +174,11 @@ def _pnl_href(ctx: SourceContext) -> str:
 
 
 def _revenue(ctx: SourceContext) -> SourceValue:
-    return SourceValue(_pnl(ctx).get("revenue", ZERO))
+    return SourceValue(_pnl(ctx).get("revenue", MONEY_ZERO))
 
 
 def _cogs(ctx: SourceContext) -> SourceValue:
-    return SourceValue(_pnl(ctx).get("cost_of_sales", ZERO))
+    return SourceValue(_pnl(ctx).get("cost_of_sales", MONEY_ZERO))
 
 
 # ---- sales facts ------------------------------------------------------------------------------
@@ -314,9 +315,9 @@ def _net_movement(ctx: SourceContext, accounts: Iterable[Any]) -> Decimal:
 
     ids = [a.pk for a in accounts]
     if not ids:
-        return ZERO
+        return MONEY_ZERO
     movements = period_movements([DateRange(ctx.start, ctx.end)], book=ctx.book, accounts=ids)
-    return sum((values[0] for values in movements.values()), ZERO)
+    return sum((values[0] for values in movements.values()), MONEY_ZERO)
 
 
 def _fixed_costs(ctx: SourceContext) -> SourceValue:
@@ -332,7 +333,7 @@ def _fixed_costs(ctx: SourceContext) -> SourceValue:
 
 
 def _variable_costs(ctx: SourceContext) -> SourceValue:
-    cogs = ctx.value("cogs").value or ZERO
+    cogs = ctx.value("cogs").value or MONEY_ZERO
     accounts, _mapped = mapped_accounts(ctx.organisation, "variable")
     extra = [a for a in accounts if a.subtype != "cost_of_sales"]
     return SourceValue(cogs + _net_movement(ctx, extra))

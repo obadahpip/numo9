@@ -1,0 +1,51 @@
+{% extends "documents/base.html" %}
+{% load i18n %}
+{% comment %}H-13-T08 — the KPI export (Letter, 1 in margins): the group's KPIs by section with the
+period value, the compare value, the change, the threshold status in words and the formula
+(default or client version); n/a rows carry their reason.{% endcomment %}
+{% block title %}{{ title }}{% endblock %}
+{% block style %}
+  .pack-head { margin-block-end: 12pt; }
+  .pack-head .line { font-size: 9pt; color: #5B6472; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th.num, td.num { text-align: end; }
+  h2 { font-size: 11pt; margin-block: 12pt 4pt; }
+  .reason, .formula { font-size: 8pt; color: #5B6472; }
+{% endblock %}
+{% block content %}
+  <div class="pack-head">
+    <h1>{{ title }}</h1>
+    <div><strong>{{ organisation }}</strong></div>
+    <div class="line">{{ period_line }}</div>
+    {% if compare_line %}<div class="line">{{ compare_line }}</div>{% endif %}
+    <div class="line">{{ computed_line }}</div>
+  </div>
+  {% for section in sections %}
+    <h2>{{ section.label }}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>{% translate "KPI" %}</th>
+          <th class="num">{% translate "Period" %}</th>
+          <th class="num">{% translate "Compare" %}</th>
+          <th class="num">{% translate "Change" %}</th>
+          <th>{% translate "Status" %}</th>
+          <th>{% translate "Formula" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in section.rows %}
+          <tr>
+            <td>{{ row.name }}{% if row.reason %}<div class="reason">{{ row.reason }}</div>{% endif %}</td>
+            <td class="num">{{ row.value }}</td>
+            <td class="num">{{ row.compare }}</td>
+            <td class="num">{{ row.change }}</td>
+            <td>{{ row.status }}</td>
+            <td><div class="formula">{{ row.expression }}</div><div class="formula">{{ row.formula }}</div></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endfor %}
+{% endblock %}

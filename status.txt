@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1541   Remaining: 1246   Progress: 55.29%
+TOTAL ATOMIC TASKS: 2787   Completed: 1542   Remaining: 1245   Progress: 55.33%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1976,7 +1976,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-13-T05 — Seed starter KPI set with default formulas and "Numo9 default" flag
 ✅ H-13-T06 — KPI evaluation service (period, compare period, n/a handling with reason, caching per period)
 ✅ H-13-T07 — Fixed-cost account-group mapping UI + API (choose GL accounts / account groups)
-❌ H-13-T08 — APIs: /analytics/kpis?group=inventory&period=…, /analytics/kpis/{key}/detail, export
+✅ H-13-T08 — APIs: /analytics/kpis?group=inventory&period=…, /analytics/kpis/{key}/detail, export
 ❌ H-13-T09 — KPI dashboard screen (tiles, compare, sparkline, thresholds, explainer drawer, export)
 ❌ H-13-T10 — K-05 widget registration and K-06 management-pack section hook
 ❌ H-13-T11 — Load client formulas as approved versions (task executed when material arrives) and flip acceptance fixtures from xfail
