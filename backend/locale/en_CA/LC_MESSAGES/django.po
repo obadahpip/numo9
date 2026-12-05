@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:31-0500\n"
+"POT-Creation-Date: 2026-12-05 13:14-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22717,4 +22717,294 @@ msgid "Balance owing (refund)"
 msgstr ""
 
 msgid "Next-year instalments"
+msgstr ""
+
+msgid "Income tax — draft estimate"
+msgstr ""
+
+msgid "Income tax — not computed yet"
+msgstr ""
+
+#, python-format
+msgid "Draft estimate — the %(year)s corporate tax computation isn't confirmed yet (version %(version)s). The income tax shown is an estimate for accountant review."
+msgstr ""
+
+#, python-format
+msgid "There's no corporate tax computation for %(year)s yet — the income tax line shows 0.00."
+msgstr ""
+
+msgid "entries were posted after the corporate tax was computed"
+msgstr ""
+
+msgid "the CCA claim changed after the corporate tax was computed"
+msgstr ""
+
+msgid "an input of the corporate tax computation changed"
+msgstr ""
+
+msgid "a newer draft computation exists than the confirmed one"
+msgstr ""
+
+#, python-format
+msgid "Out of date — %(reasons)s (version %(version)s). The income tax shown may no longer match the books: recompute the corporate tax."
+msgstr ""
+
+#, python-format
+msgid "Loss year — net income for tax is a loss of %(loss)s: income tax 0.00, the loss is carried forward (see the loss carry-forward disclosure)."
+msgstr ""
+
+#, python-format
+msgid "No CCA claimed for %(year)s yet — amortization is added back and CCA is 0.00. The claim of %(claim)s isn't posted: net income for tax will drop when it is."
+msgstr ""
+
+#, python-format
+msgid "No CCA claimed for %(year)s yet — amortization is added back and CCA is 0.00. Claim CCA on the CCA schedule if the corporation has depreciable property."
+msgstr ""
+
+#, python-format
+msgid "%(class)s — closing UCC"
+msgstr ""
+
+msgid "Carrying amount not in a CCA pool"
+msgstr ""
+
+#, python-format
+msgid "The tax book carries %(carrying)s on capital asset accounts but the CCA pools hold %(ucc)s: %(difference)s isn't in a CCA pool (land, goodwill, an opening UCC without its ledger or a claim not posted yet). Review the CCA schedule."
+msgstr ""
+
+#, python-format
+msgid "%(column)s: assets %(assets)s don't equal liabilities and equity %(other)s."
+msgstr ""
+
+msgid "Amortization added back"
+msgstr ""
+
+msgid "Amortization in the books isn't deductible for tax — it is added back, and tax uses capital cost allowance (CCA) instead."
+msgstr ""
+
+msgid "Capital cost allowance claimed"
+msgstr ""
+
+msgid "Tax allows capital cost allowance (CCA) on the asset classes instead of book amortization; the claim reduces net income for tax."
+msgstr ""
+
+msgid "Half of meals and entertainment removed"
+msgstr ""
+
+msgid "Only half of meals and entertainment is deductible for tax, so the other half is removed from the expense."
+msgstr ""
+
+msgid "Fines and penalties removed"
+msgstr ""
+
+msgid "Fines and penalties are never deductible for tax, so they are removed."
+msgstr ""
+
+msgid "Income tax booked, added back"
+msgstr ""
+
+msgid "Income tax recorded in the books isn't an expense for tax — it is added back; the income tax for the year is computed below from net income for tax."
+msgstr ""
+
+msgid "Donations added back"
+msgstr ""
+
+msgid "Charitable donations aren't an expense for tax — they are added back and claimed as a deduction from taxable income (Schedule 2) instead."
+msgstr ""
+
+msgid "Reserve at year end added back"
+msgstr ""
+
+msgid "A reserve set up in the books (for example for warranties) isn't deductible until it is actually paid, so the year-end reserve is added back."
+msgstr ""
+
+msgid "Reserve at start of year deducted"
+msgstr ""
+
+msgid "Last year's reserve was added back then; it is deducted this year so the same amount isn't taxed twice."
+msgstr ""
+
+msgid "Other amount added"
+msgstr ""
+
+msgid "Another amount the accountant added to net income for tax (see the journal)."
+msgstr ""
+
+msgid "Other amount deducted"
+msgstr ""
+
+msgid "Another amount the accountant deducted from net income for tax (see the journal)."
+msgstr ""
+
+msgid "Entries in the accounting book only"
+msgstr ""
+
+msgid "Entries recorded only in the accounting book without a tax category — review them and choose a Schedule 1 category."
+msgstr ""
+
+msgid "Entries in the tax book only"
+msgstr ""
+
+msgid "Tax adjustments recorded without a Schedule 1 category — review them and choose one."
+msgstr ""
+
+msgid "Assets at undepreciated capital cost"
+msgstr ""
+
+msgid "Tax shows capital assets at their undepreciated capital cost (UCC) by CCA class instead of cost less book amortization."
+msgstr ""
+
+msgid "Income tax for the year added"
+msgstr ""
+
+msgid "The income tax computed for the year (and any earlier year's tax not yet paid) is owed to the government; the books hold it only once it is confirmed and posted."
+msgstr ""
+
+msgid "Income tax for the year deducted"
+msgstr ""
+
+msgid "This year's earnings are shown after the income tax computed for the year."
+msgstr ""
+
+msgid "Earlier years' income tax deducted"
+msgstr ""
+
+msgid "Earnings of earlier years are shown after the income tax provided for those years."
+msgstr ""
+
+msgid "Entries in one book only"
+msgstr ""
+
+msgid "Entries recorded only in the accounting book or only in the tax book (tax adjustments) — open the book reconciliation to see them."
+msgstr ""
+
+msgid "Accounting net income plus the amounts tax doesn't allow, minus the deductions tax allows — Schedule 1 of the T2 return."
+msgstr ""
+
+msgid "Income tax computed"
+msgstr ""
+
+msgid "Federal and provincial income tax on taxable income, from the corporate tax computation (small business deduction applied where eligible)."
+msgstr ""
+
+msgid "Net income after tax"
+msgstr ""
+
+msgid "Net income for tax less the income tax computed for the year."
+msgstr ""
+
+#, python-format
+msgid "%(line)s doesn't reconcile: %(detail)s %(found)s, expected %(wanted)s."
+msgstr ""
+
+msgid "accounting + adjustments ="
+msgstr ""
+
+msgid "Total cost of sales"
+msgstr ""
+
+msgid "Total operating expenses"
+msgstr ""
+
+msgid "Total other income"
+msgstr ""
+
+msgid "Other expenses"
+msgstr ""
+
+msgid "Total other expenses"
+msgstr ""
+
+msgid "Income taxes recorded in the books"
+msgstr ""
+
+msgid "Total income taxes recorded in the books"
+msgstr ""
+
+msgid "Income tax (computed)"
+msgstr ""
+
+msgid "Total current assets"
+msgstr ""
+
+msgid "Capital assets at UCC"
+msgstr ""
+
+msgid "Total capital assets"
+msgstr ""
+
+msgid "Other non-current assets"
+msgstr ""
+
+msgid "Total other non-current assets"
+msgstr ""
+
+msgid "Current income tax payable"
+msgstr ""
+
+msgid "Total current liabilities"
+msgstr ""
+
+msgid "Total long-term liabilities"
+msgstr ""
+
+msgid "Current year earnings after tax"
+msgstr ""
+
+msgid "Income statement for tax purposes"
+msgstr ""
+
+msgid "The tax book's income statement — CCA instead of amortization, non-deductible amounts removed — with net income for tax, the income tax computed by the corporate tax computation and net income after tax, alone or beside the accounting book."
+msgstr ""
+
+msgid "tax income statement"
+msgstr ""
+
+msgid "Schedule 1"
+msgstr ""
+
+msgid "Balance sheet for tax purposes"
+msgstr ""
+
+msgid "The tax book's balance sheet at the tax year end — capital assets at UCC, current income tax payable, the loss carry-forward disclosure — alone or beside the accounting book."
+msgstr ""
+
+msgid "tax balance sheet"
+msgstr ""
+
+msgid "Choose a tax year."
+msgstr ""
+
+msgid "Capital assets — book value to UCC"
+msgstr ""
+
+msgid "Accounting net book value"
+msgstr ""
+
+msgid "+ Book amortization removed"
+msgstr ""
+
+msgid "+ Capital cost allowance claimed"
+msgstr ""
+
+msgid "= Tax-book carrying amount"
+msgstr ""
+
+msgid "UCC at year end (Schedule 8)"
+msgstr ""
+
+msgid "Difference (not in a CCA pool)"
+msgstr ""
+
+msgid "Non-capital losses carried forward"
+msgstr ""
+
+#, python-format
+msgid "%(year)s: created %(created)s, applied %(applied)s, expires %(expires)s"
+msgstr ""
+
+msgid "Available at the year end"
+msgstr ""
+
+msgid "Numo9 provides software, not tax advice: the income tax comes from the corporate tax computation your accountant confirms."
 msgstr ""

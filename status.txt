@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1674   Remaining: 1113   Progress: 60.06%
+TOTAL ATOMIC TASKS: 2787   Completed: 1675   Remaining: 1112   Progress: 60.10%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2014,7 +2014,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ K-08-T13 — PDF/XLSX export (Letter, inch margins, legal name header)
 ✅ K-08-T14 — T2 fixture end-to-end (accounting NI → adjustments → tax NI → tax)
 ✅ K-08-T15 — Short-year and loss-year fixtures
-❌ K-08-T16 — i18n + guide
+✅ K-08-T16 — i18n + guide
 
 [FN-05]
 ✅ FN-05-T01 — Wireframes: loan continuity, interest report, side-by-side book view, finance KPI tiles

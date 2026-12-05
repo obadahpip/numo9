@@ -27,7 +27,7 @@ from decimal import Decimal
 from typing import Any
 
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy as _lazy
+from django.utils.translation import gettext_lazy
 
 from numo9.reports.engine import (
     Column,
@@ -84,33 +84,37 @@ def _total(key: str, label: Any, **kw: Any) -> LayoutLine:
 #: income tax (G-08) → net income after tax. The booked income taxes sit above net income for
 #: tax (the accounting book's provision, added back as Schedule 1 line 101).
 IS_LAYOUT: tuple[LayoutLine, ...] = (
-    _section("revenue", _lazy("Revenue"), ("revenue",), -1),
-    _total("revenue", _lazy("Total revenue")),
-    _section("cost_of_sales", _lazy("Cost of sales"), ("cost_of_sales",), 1, hide_zero=True),
-    _total("cost_of_sales", _lazy("Total cost of sales"), hide_zero=True),
-    LayoutLine("gross_profit", _lazy("Gross profit"), "total"),
+    _section("revenue", gettext_lazy("Revenue"), ("revenue",), -1),
+    _total("revenue", gettext_lazy("Total revenue")),
+    _section("cost_of_sales", gettext_lazy("Cost of sales"), ("cost_of_sales",), 1, hide_zero=True),
+    _total("cost_of_sales", gettext_lazy("Total cost of sales"), hide_zero=True),
+    LayoutLine("gross_profit", gettext_lazy("Gross profit"), "total"),
     _section(
         "operating_expenses",
-        _lazy("Operating expenses"),
+        gettext_lazy("Operating expenses"),
         ("operating_expense", "amortisation"),
         1,
     ),
-    _total("operating_expenses", _lazy("Total operating expenses")),
-    _section("other_income", _lazy("Other income"), ("other_income",), -1, hide_zero=True),
-    _total("other_income", _lazy("Total other income"), hide_zero=True),
-    _section("other_expenses", _lazy("Other expenses"), ("other_expense",), 1, hide_zero=True),
-    _total("other_expenses", _lazy("Total other expenses"), hide_zero=True),
+    _total("operating_expenses", gettext_lazy("Total operating expenses")),
+    _section("other_income", gettext_lazy("Other income"), ("other_income",), -1, hide_zero=True),
+    _total("other_income", gettext_lazy("Total other income"), hide_zero=True),
+    _section(
+        "other_expenses", gettext_lazy("Other expenses"), ("other_expense",), 1, hide_zero=True
+    ),
+    _total("other_expenses", gettext_lazy("Total other expenses"), hide_zero=True),
     _section(
         "income_taxes",
-        _lazy("Income taxes recorded in the books"),
+        gettext_lazy("Income taxes recorded in the books"),
         ("income_tax",),
         1,
         hide_zero=True,
     ),
-    _total("income_taxes", _lazy("Total income taxes recorded in the books"), hide_zero=True),
-    LayoutLine("net_income_for_tax", _lazy("Net income for tax"), "total"),
-    LayoutLine("income_tax", _lazy("Income tax (computed)"), "total"),
-    LayoutLine("net_income_after_tax", _lazy("Net income after tax"), "total"),
+    _total(
+        "income_taxes", gettext_lazy("Total income taxes recorded in the books"), hide_zero=True
+    ),
+    LayoutLine("net_income_for_tax", gettext_lazy("Net income for tax"), "total"),
+    LayoutLine("income_tax", gettext_lazy("Income tax (computed)"), "total"),
+    LayoutLine("net_income_after_tax", gettext_lazy("Net income after tax"), "total"),
 )
 
 CURRENT_ASSETS = ("bank", "current_asset", "inventory", "prepayment")
@@ -123,15 +127,15 @@ EQUITY = ("share_capital", "other_equity", "dividends")
 
 #: Balance sheet for tax purposes, as at the tax year end.
 BS_LAYOUT: tuple[LayoutLine, ...] = (
-    LayoutLine("section:assets", _lazy("Assets"), "section"),
-    _section("current_assets", _lazy("Current assets"), CURRENT_ASSETS, 1, level=1),
-    _total("current_assets", _lazy("Total current assets"), level=1),
-    _section("capital_assets", _lazy("Capital assets at UCC"), CAPITAL_ASSETS, 1, level=1),
+    LayoutLine("section:assets", gettext_lazy("Assets"), "section"),
+    _section("current_assets", gettext_lazy("Current assets"), CURRENT_ASSETS, 1, level=1),
+    _total("current_assets", gettext_lazy("Total current assets"), level=1),
+    _section("capital_assets", gettext_lazy("Capital assets at UCC"), CAPITAL_ASSETS, 1, level=1),
     LayoutLine("slot:ucc", "", "slot", level=1),
-    _total("capital_assets", _lazy("Total capital assets"), level=1),
+    _total("capital_assets", gettext_lazy("Total capital assets"), level=1),
     _section(
         "other_non_current_assets",
-        _lazy("Other non-current assets"),
+        gettext_lazy("Other non-current assets"),
         OTHER_NON_CURRENT,
         1,
         level=1,
@@ -139,30 +143,41 @@ BS_LAYOUT: tuple[LayoutLine, ...] = (
     ),
     _total(
         "other_non_current_assets",
-        _lazy("Total other non-current assets"),
+        gettext_lazy("Total other non-current assets"),
         level=1,
         hide_zero=True,
     ),
-    LayoutLine("total:assets", _lazy("Total assets"), "total"),
-    LayoutLine("section:liabilities", _lazy("Liabilities"), "section"),
-    _section("current_liabilities", _lazy("Current liabilities"), CURRENT_LIABILITIES, -1, level=1),
-    LayoutLine("current_tax_payable", _lazy("Current income tax payable"), "row", level=2),
-    _total("current_liabilities", _lazy("Total current liabilities"), level=1),
+    LayoutLine("total:assets", gettext_lazy("Total assets"), "total"),
+    LayoutLine("section:liabilities", gettext_lazy("Liabilities"), "section"),
+    _section(
+        "current_liabilities", gettext_lazy("Current liabilities"), CURRENT_LIABILITIES, -1, level=1
+    ),
+    LayoutLine("current_tax_payable", gettext_lazy("Current income tax payable"), "row", level=2),
+    _total("current_liabilities", gettext_lazy("Total current liabilities"), level=1),
     _section(
         "long_term_liabilities",
-        _lazy("Long-term liabilities"),
+        gettext_lazy("Long-term liabilities"),
         LONG_TERM_LIABILITIES,
         -1,
         level=1,
         hide_zero=True,
     ),
-    _total("long_term_liabilities", _lazy("Total long-term liabilities"), level=1, hide_zero=True),
-    LayoutLine("total:liabilities", _lazy("Total liabilities"), "total"),
-    _section("equity", _lazy("Equity"), EQUITY, -1),
-    LayoutLine("retained_earnings", _lazy("Retained earnings"), "row", level=1),
-    LayoutLine("current_year_earnings", _lazy("Current year earnings after tax"), "row", level=1),
-    _total("equity", _lazy("Total equity")),
-    LayoutLine("total:liabilities_and_equity", _lazy("Total liabilities and equity"), "total"),
+    _total(
+        "long_term_liabilities",
+        gettext_lazy("Total long-term liabilities"),
+        level=1,
+        hide_zero=True,
+    ),
+    LayoutLine("total:liabilities", gettext_lazy("Total liabilities"), "total"),
+    _section("equity", gettext_lazy("Equity"), EQUITY, -1),
+    LayoutLine("retained_earnings", gettext_lazy("Retained earnings"), "row", level=1),
+    LayoutLine(
+        "current_year_earnings", gettext_lazy("Current year earnings after tax"), "row", level=1
+    ),
+    _total("equity", gettext_lazy("Total equity")),
+    LayoutLine(
+        "total:liabilities_and_equity", gettext_lazy("Total liabilities and equity"), "total"
+    ),
 )
 
 LAYOUTS: dict[str, tuple[LayoutLine, ...]] = {TAX_IS: IS_LAYOUT, TAX_BS: BS_LAYOUT}
@@ -358,16 +373,16 @@ class _TaxStatement(ReportDefinition):
 class TaxIncomeStatementReport(_TaxStatement):
     id = TAX_IS
     slug = "tax-income-statement"
-    name = _lazy("Income statement for tax purposes")
-    description = _lazy(
+    name = gettext_lazy("Income statement for tax purposes")
+    description = gettext_lazy(
         "The tax book's income statement — CCA instead of amortization, non-deductible amounts "
         "removed — with net income for tax, the income tax computed by the corporate tax "
         "computation and net income after tax, alone or beside the accounting book."
     )
     keywords = (
-        _lazy("tax income statement"),
-        _lazy("net income for tax"),
-        _lazy("Schedule 1"),
+        gettext_lazy("tax income statement"),
+        gettext_lazy("net income for tax"),
+        gettext_lazy("Schedule 1"),
         "état des résultats fiscal",
     )
 
@@ -376,13 +391,13 @@ class TaxIncomeStatementReport(_TaxStatement):
 class TaxBalanceSheetReport(_TaxStatement):
     id = TAX_BS
     slug = "tax-balance-sheet"
-    name = _lazy("Balance sheet for tax purposes")
-    description = _lazy(
+    name = gettext_lazy("Balance sheet for tax purposes")
+    description = gettext_lazy(
         "The tax book's balance sheet at the tax year end — capital assets at UCC, current "
         "income tax payable, the loss carry-forward disclosure — alone or beside the accounting "
         "book."
     )
-    keywords = (_lazy("tax balance sheet"), _lazy("UCC"), "bilan fiscal")
+    keywords = (gettext_lazy("tax balance sheet"), gettext_lazy("UCC"), "bilan fiscal")
 
 
 def _print_on_the_statement_template() -> None:

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:31-0500\n"
+"POT-Creation-Date: 2026-12-05 13:14-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -289,10 +289,8 @@ msgstr "ajustement proposé"
 msgid "proposed adjustments"
 msgstr "ajustements proposés"
 
-#, fuzzy
-#| msgid "Documents"
 msgid "adjustment"
-msgstr "Documents"
+msgstr "ajustement"
 
 msgid "line"
 msgstr ""
@@ -14444,7 +14442,7 @@ msgid "Share capital"
 msgstr ""
 
 msgid "Retained earnings"
-msgstr ""
+msgstr "Bénéfices non répartis"
 
 msgid "Current year earnings"
 msgstr ""
@@ -14456,7 +14454,7 @@ msgid "Other equity"
 msgstr ""
 
 msgid "Other income"
-msgstr ""
+msgstr "Autres produits"
 
 msgid "Operating expense"
 msgstr ""
@@ -14559,7 +14557,7 @@ msgid "Gain or loss on disposal of assets"
 msgstr "Gain ou perte sur disposition d’immobilisations"
 
 msgid "Current assets"
-msgstr ""
+msgstr "Actif à court terme"
 
 msgid "Tangible capital assets"
 msgstr ""
@@ -14571,10 +14569,10 @@ msgid "Long-term assets"
 msgstr ""
 
 msgid "Current liabilities"
-msgstr ""
+msgstr "Passif à court terme"
 
 msgid "Long-term liabilities"
-msgstr ""
+msgstr "Passif à long terme"
 
 msgid "Shareholder equity"
 msgstr ""
@@ -14586,7 +14584,7 @@ msgid "Other comprehensive income"
 msgstr ""
 
 msgid "Operating expenses"
-msgstr ""
+msgstr "Charges d’exploitation"
 
 msgid "Farming revenue"
 msgstr ""
@@ -16705,10 +16703,9 @@ msgstr "Avis au lecteur (ancien), rapport de mission de compilation ou d'examen,
 msgid "The book is accounting or tax."
 msgstr "Le livre est comptable ou fiscal."
 
-#, fuzzy, python-format
-#| msgid "%(start)s to %(end)s · times in %(zone)s"
+#, python-format
 msgid "%(start)s to %(end)s"
-msgstr "Du %(start)s au %(end)s · heures en %(zone)s"
+msgstr "du %(start)s au %(end)s"
 
 msgid "The organisation's legal name is missing: add it in the organisation settings, then generate the pack again."
 msgstr "La dénomination sociale de l'organisation est manquante : ajoutez-la dans les paramètres de l'organisation, puis générez de nouveau le dossier."
@@ -19192,7 +19189,7 @@ msgid "There's no such report."
 msgstr ""
 
 msgid "There's no such report layout."
-msgstr ""
+msgstr "Cette mise en page de rapport n’existe pas."
 
 #, fuzzy
 #| msgid "Choose one of the practice's groups."
@@ -19474,7 +19471,7 @@ msgid "Total %(section)s"
 msgstr "Montant dû (%(currency)s)"
 
 msgid "Gross profit"
-msgstr ""
+msgstr "Marge brute"
 
 #, fuzzy
 #| msgid "Opening balance"
@@ -19499,31 +19496,27 @@ msgid "Current portion of long-term debt — %(name)s"
 msgstr "Partie courante de la dette à long terme — %(name)s"
 
 msgid "Assets"
-msgstr ""
+msgstr "Actif"
 
 #, fuzzy
 #| msgid "currency"
 msgid "Non-current assets"
 msgstr "devise"
 
-#, fuzzy
-#| msgid "Amount due (%(currency)s)"
 msgid "Total assets"
-msgstr "Montant dû (%(currency)s)"
+msgstr "Total de l’actif"
 
 msgid "Liabilities"
-msgstr ""
+msgstr "Passif"
 
-#, fuzzy
-#| msgid "Payroll specialist"
 msgid "Total liabilities"
-msgstr "Spécialiste de la paie"
+msgstr "Total du passif"
 
 msgid "Total equity"
-msgstr ""
+msgstr "Total des capitaux propres"
 
 msgid "Total liabilities and equity"
-msgstr ""
+msgstr "Total du passif et des capitaux propres"
 
 #, fuzzy
 #| msgid "cancels at the end of the period"
@@ -24593,3 +24586,293 @@ msgstr "Solde dû (remboursement)"
 
 msgid "Next-year instalments"
 msgstr "Acomptes de l’an prochain"
+
+msgid "Income tax — draft estimate"
+msgstr "Impôt sur le revenu — estimation provisoire"
+
+msgid "Income tax — not computed yet"
+msgstr "Impôt sur le revenu — pas encore calculé"
+
+#, python-format
+msgid "Draft estimate — the %(year)s corporate tax computation isn't confirmed yet (version %(version)s). The income tax shown is an estimate for accountant review."
+msgstr "Estimation provisoire — le calcul de l’impôt des sociétés de %(year)s n’est pas encore confirmé (version %(version)s). L’impôt sur le revenu affiché est une estimation à faire réviser par le comptable."
+
+#, python-format
+msgid "There's no corporate tax computation for %(year)s yet — the income tax line shows 0.00."
+msgstr "Il n’y a pas encore de calcul de l’impôt des sociétés pour %(year)s — la ligne de l’impôt sur le revenu indique 0,00."
+
+msgid "entries were posted after the corporate tax was computed"
+msgstr "des écritures ont été comptabilisées après le calcul de l’impôt des sociétés"
+
+msgid "the CCA claim changed after the corporate tax was computed"
+msgstr "la demande de DPA a changé après le calcul de l’impôt des sociétés"
+
+msgid "an input of the corporate tax computation changed"
+msgstr "une donnée du calcul de l’impôt des sociétés a changé"
+
+msgid "a newer draft computation exists than the confirmed one"
+msgstr "un calcul provisoire plus récent que le calcul confirmé existe"
+
+#, python-format
+msgid "Out of date — %(reasons)s (version %(version)s). The income tax shown may no longer match the books: recompute the corporate tax."
+msgstr "Pas à jour — %(reasons)s (version %(version)s). L’impôt sur le revenu affiché peut ne plus correspondre aux livres : recalculez l’impôt des sociétés."
+
+#, python-format
+msgid "Loss year — net income for tax is a loss of %(loss)s: income tax 0.00, the loss is carried forward (see the loss carry-forward disclosure)."
+msgstr "Année de perte — le revenu net aux fins de l’impôt est une perte de %(loss)s : impôt sur le revenu 0,00, la perte est reportée (voir les pertes reportées)."
+
+#, python-format
+msgid "No CCA claimed for %(year)s yet — amortization is added back and CCA is 0.00. The claim of %(claim)s isn't posted: net income for tax will drop when it is."
+msgstr "Aucune DPA demandée pour %(year)s pour l’instant — l’amortissement est rajouté et la DPA est de 0,00. La demande de %(claim)s n’est pas comptabilisée : le revenu net aux fins de l’impôt baissera quand elle le sera."
+
+#, python-format
+msgid "No CCA claimed for %(year)s yet — amortization is added back and CCA is 0.00. Claim CCA on the CCA schedule if the corporation has depreciable property."
+msgstr "Aucune DPA demandée pour %(year)s pour l’instant — l’amortissement est rajouté et la DPA est de 0,00. Demandez la DPA dans le tableau de la DPA si la société a des biens amortissables."
+
+#, python-format
+msgid "%(class)s — closing UCC"
+msgstr "%(class)s — FNACC de clôture"
+
+msgid "Carrying amount not in a CCA pool"
+msgstr "Valeur comptable hors des catégories de DPA"
+
+#, python-format
+msgid "The tax book carries %(carrying)s on capital asset accounts but the CCA pools hold %(ucc)s: %(difference)s isn't in a CCA pool (land, goodwill, an opening UCC without its ledger or a claim not posted yet). Review the CCA schedule."
+msgstr "Le livre fiscal porte %(carrying)s dans les comptes d’immobilisations, mais les catégories de DPA contiennent %(ucc)s : %(difference)s n’est dans aucune catégorie (terrain, achalandage, FNACC d’ouverture sans ses écritures ou demande pas encore comptabilisée). Vérifiez le tableau de la DPA."
+
+#, python-format
+msgid "%(column)s: assets %(assets)s don't equal liabilities and equity %(other)s."
+msgstr "%(column)s : l’actif de %(assets)s n’est pas égal au passif et aux capitaux propres de %(other)s."
+
+msgid "Amortization added back"
+msgstr "Amortissement rajouté"
+
+msgid "Amortization in the books isn't deductible for tax — it is added back, and tax uses capital cost allowance (CCA) instead."
+msgstr "L’amortissement comptable n’est pas déductible aux fins de l’impôt — il est rajouté, et l’impôt utilise plutôt la déduction pour amortissement (DPA)."
+
+msgid "Capital cost allowance claimed"
+msgstr "Déduction pour amortissement demandée"
+
+msgid "Tax allows capital cost allowance (CCA) on the asset classes instead of book amortization; the claim reduces net income for tax."
+msgstr "L’impôt accorde la déduction pour amortissement (DPA) par catégorie de biens au lieu de l’amortissement comptable; la demande réduit le revenu net aux fins de l’impôt."
+
+msgid "Half of meals and entertainment removed"
+msgstr "Moitié des repas et frais de représentation retirée"
+
+msgid "Only half of meals and entertainment is deductible for tax, so the other half is removed from the expense."
+msgstr "Seule la moitié des repas et frais de représentation est déductible aux fins de l’impôt; l’autre moitié est donc retirée de la dépense."
+
+msgid "Fines and penalties removed"
+msgstr "Amendes et pénalités retirées"
+
+msgid "Fines and penalties are never deductible for tax, so they are removed."
+msgstr "Les amendes et pénalités ne sont jamais déductibles aux fins de l’impôt; elles sont donc retirées."
+
+msgid "Income tax booked, added back"
+msgstr "Impôt comptabilisé, rajouté"
+
+msgid "Income tax recorded in the books isn't an expense for tax — it is added back; the income tax for the year is computed below from net income for tax."
+msgstr "L’impôt sur le revenu inscrit aux livres n’est pas une dépense aux fins de l’impôt — il est rajouté; l’impôt de l’année est calculé plus bas à partir du revenu net aux fins de l’impôt."
+
+msgid "Donations added back"
+msgstr "Dons rajoutés"
+
+msgid "Charitable donations aren't an expense for tax — they are added back and claimed as a deduction from taxable income (Schedule 2) instead."
+msgstr "Les dons de bienfaisance ne sont pas une dépense aux fins de l’impôt — ils sont rajoutés et demandés plutôt en déduction du revenu imposable (Annexe 2)."
+
+msgid "Reserve at year end added back"
+msgstr "Provision de fin d’exercice rajoutée"
+
+msgid "A reserve set up in the books (for example for warranties) isn't deductible until it is actually paid, so the year-end reserve is added back."
+msgstr "Une provision constituée aux livres (par exemple pour garanties) n’est déductible qu’une fois réellement payée; la provision de fin d’exercice est donc rajoutée."
+
+msgid "Reserve at start of year deducted"
+msgstr "Provision de début d’exercice déduite"
+
+msgid "Last year's reserve was added back then; it is deducted this year so the same amount isn't taxed twice."
+msgstr "La provision de l’an dernier a été rajoutée à ce moment-là; elle est déduite cette année pour que le même montant ne soit pas imposé deux fois."
+
+msgid "Other amount added"
+msgstr "Autre montant rajouté"
+
+msgid "Another amount the accountant added to net income for tax (see the journal)."
+msgstr "Autre montant que le comptable a ajouté au revenu net aux fins de l’impôt (voir l’écriture)."
+
+msgid "Other amount deducted"
+msgstr "Autre montant déduit"
+
+msgid "Another amount the accountant deducted from net income for tax (see the journal)."
+msgstr "Autre montant que le comptable a déduit du revenu net aux fins de l’impôt (voir l’écriture)."
+
+msgid "Entries in the accounting book only"
+msgstr "Écritures dans le livre comptable seulement"
+
+msgid "Entries recorded only in the accounting book without a tax category — review them and choose a Schedule 1 category."
+msgstr "Écritures inscrites seulement dans le livre comptable, sans catégorie fiscale — vérifiez-les et choisissez une catégorie de l’Annexe 1."
+
+msgid "Entries in the tax book only"
+msgstr "Écritures dans le livre fiscal seulement"
+
+msgid "Tax adjustments recorded without a Schedule 1 category — review them and choose one."
+msgstr "Ajustements fiscaux inscrits sans catégorie de l’Annexe 1 — vérifiez-les et choisissez-en une."
+
+msgid "Assets at undepreciated capital cost"
+msgstr "Biens à la fraction non amortie du coût en capital"
+
+msgid "Tax shows capital assets at their undepreciated capital cost (UCC) by CCA class instead of cost less book amortization."
+msgstr "L’impôt présente les immobilisations à leur fraction non amortie du coût en capital (FNACC) par catégorie de DPA au lieu du coût moins l’amortissement comptable."
+
+msgid "Income tax for the year added"
+msgstr "Impôt de l’année ajouté"
+
+msgid "The income tax computed for the year (and any earlier year's tax not yet paid) is owed to the government; the books hold it only once it is confirmed and posted."
+msgstr "L’impôt sur le revenu calculé pour l’année (et l’impôt d’années antérieures non encore payé) est dû au gouvernement; les livres ne le contiennent qu’une fois confirmé et comptabilisé."
+
+msgid "Income tax for the year deducted"
+msgstr "Impôt de l’année déduit"
+
+msgid "This year's earnings are shown after the income tax computed for the year."
+msgstr "Les bénéfices de l’année sont présentés après l’impôt sur le revenu calculé pour l’année."
+
+msgid "Earlier years' income tax deducted"
+msgstr "Impôt des années antérieures déduit"
+
+msgid "Earnings of earlier years are shown after the income tax provided for those years."
+msgstr "Les bénéfices des années antérieures sont présentés après l’impôt constaté pour ces années."
+
+msgid "Entries in one book only"
+msgstr "Écritures dans un seul livre"
+
+msgid "Entries recorded only in the accounting book or only in the tax book (tax adjustments) — open the book reconciliation to see them."
+msgstr "Écritures inscrites seulement dans le livre comptable ou seulement dans le livre fiscal (ajustements fiscaux) — ouvrez le rapprochement des livres pour les voir."
+
+msgid "Accounting net income plus the amounts tax doesn't allow, minus the deductions tax allows — Schedule 1 of the T2 return."
+msgstr "Le bénéfice net comptable plus les montants que l’impôt n’accepte pas, moins les déductions que l’impôt accorde — l’Annexe 1 de la déclaration T2."
+
+msgid "Income tax computed"
+msgstr "Impôt sur le revenu calculé"
+
+msgid "Federal and provincial income tax on taxable income, from the corporate tax computation (small business deduction applied where eligible)."
+msgstr "Impôt fédéral et provincial sur le revenu imposable, tiré du calcul de l’impôt des sociétés (déduction accordée aux petites entreprises appliquée s’il y a lieu)."
+
+msgid "Net income after tax"
+msgstr "Bénéfice net après impôt"
+
+msgid "Net income for tax less the income tax computed for the year."
+msgstr "Le revenu net aux fins de l’impôt moins l’impôt sur le revenu calculé pour l’année."
+
+#, python-format
+msgid "%(line)s doesn't reconcile: %(detail)s %(found)s, expected %(wanted)s."
+msgstr "%(line)s ne concorde pas : %(detail)s %(found)s, attendu %(wanted)s."
+
+msgid "accounting + adjustments ="
+msgstr "comptable + ajustements ="
+
+msgid "Total cost of sales"
+msgstr "Total du coût des ventes"
+
+msgid "Total operating expenses"
+msgstr "Total des charges d’exploitation"
+
+msgid "Total other income"
+msgstr "Total des autres produits"
+
+msgid "Other expenses"
+msgstr "Autres charges"
+
+msgid "Total other expenses"
+msgstr "Total des autres charges"
+
+msgid "Income taxes recorded in the books"
+msgstr "Impôts sur le revenu inscrits aux livres"
+
+msgid "Total income taxes recorded in the books"
+msgstr "Total des impôts sur le revenu inscrits aux livres"
+
+msgid "Income tax (computed)"
+msgstr "Impôt sur le revenu (calculé)"
+
+msgid "Total current assets"
+msgstr "Total de l’actif à court terme"
+
+msgid "Capital assets at UCC"
+msgstr "Immobilisations à la FNACC"
+
+msgid "Total capital assets"
+msgstr "Total des immobilisations"
+
+msgid "Other non-current assets"
+msgstr "Autres actifs à long terme"
+
+msgid "Total other non-current assets"
+msgstr "Total des autres actifs à long terme"
+
+msgid "Current income tax payable"
+msgstr "Impôt sur le revenu exigible"
+
+msgid "Total current liabilities"
+msgstr "Total du passif à court terme"
+
+msgid "Total long-term liabilities"
+msgstr "Total du passif à long terme"
+
+msgid "Current year earnings after tax"
+msgstr "Bénéfices de l’exercice après impôt"
+
+msgid "Income statement for tax purposes"
+msgstr "État des résultats aux fins de l’impôt"
+
+msgid "The tax book's income statement — CCA instead of amortization, non-deductible amounts removed — with net income for tax, the income tax computed by the corporate tax computation and net income after tax, alone or beside the accounting book."
+msgstr "L’état des résultats du livre fiscal — DPA au lieu de l’amortissement, montants non déductibles retirés — avec le revenu net aux fins de l’impôt, l’impôt sur le revenu tiré du calcul de l’impôt des sociétés et le bénéfice net après impôt, seul ou à côté du livre comptable."
+
+msgid "tax income statement"
+msgstr "état des résultats fiscal"
+
+msgid "Schedule 1"
+msgstr "Annexe 1"
+
+msgid "Balance sheet for tax purposes"
+msgstr "Bilan aux fins de l’impôt"
+
+msgid "The tax book's balance sheet at the tax year end — capital assets at UCC, current income tax payable, the loss carry-forward disclosure — alone or beside the accounting book."
+msgstr "Le bilan du livre fiscal à la fin de l’année d’imposition — immobilisations à la FNACC, impôt sur le revenu exigible, pertes reportées — seul ou à côté du livre comptable."
+
+msgid "tax balance sheet"
+msgstr "bilan fiscal"
+
+msgid "Choose a tax year."
+msgstr "Choisissez une année d’imposition."
+
+msgid "Capital assets — book value to UCC"
+msgstr "Immobilisations — de la valeur comptable à la FNACC"
+
+msgid "Accounting net book value"
+msgstr "Valeur comptable nette"
+
+msgid "+ Book amortization removed"
+msgstr "+ Amortissement comptable retiré"
+
+msgid "+ Capital cost allowance claimed"
+msgstr "+ Déduction pour amortissement demandée"
+
+msgid "= Tax-book carrying amount"
+msgstr "= Valeur dans le livre fiscal"
+
+msgid "UCC at year end (Schedule 8)"
+msgstr "FNACC à la fin de l’année (Annexe 8)"
+
+msgid "Difference (not in a CCA pool)"
+msgstr "Écart (hors des catégories de DPA)"
+
+msgid "Non-capital losses carried forward"
+msgstr "Pertes autres qu’en capital reportées"
+
+#, python-format
+msgid "%(year)s: created %(created)s, applied %(applied)s, expires %(expires)s"
+msgstr "%(year)s : subie %(created)s, appliquée %(applied)s, expire en %(expires)s"
+
+msgid "Available at the year end"
+msgstr "Disponible à la fin de l’année"
+
+msgid "Numo9 provides software, not tax advice: the income tax comes from the corporate tax computation your accountant confirms."
+msgstr "Numo9 fournit un logiciel, pas des conseils fiscaux : l’impôt sur le revenu provient du calcul de l’impôt des sociétés que votre comptable confirme."
