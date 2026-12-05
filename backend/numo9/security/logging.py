@@ -64,8 +64,14 @@ def logging_config(*, json: bool, level: str = "INFO") -> dict[str, Any]:
                 "foreign_pre_chain": SHARED_PROCESSORS,
             }
         },
+        # M-01-T07: the filter also scrubs records before handlers that skip the formatter.
+        "filters": {"scrub": {"()": "numo9.security.scrubbing.ScrubbingFilter"}},
         "handlers": {
-            "console": {"class": "logging.StreamHandler", "formatter": "scrubbed"},
+            "console": {
+                "class": "logging.StreamHandler",
+                "formatter": "scrubbed",
+                "filters": ["scrub"],
+            },
         },
         "root": {"handlers": ["console"], "level": level},
         "loggers": {

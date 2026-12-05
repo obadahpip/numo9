@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1606   Remaining: 1181   Progress: 57.62%
+TOTAL ATOMIC TASKS: 2787   Completed: 1625   Remaining: 1162   Progress: 58.31%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2054,25 +2054,25 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ================================================================================
 
 [M-01]
-❌ M-01-T01 — Figma wireframes: employee list, profile tabs, add-employee wizard, MaskedField states
-❌ M-01-T02 — Worker model (OrgOwnedModel): type, legal first/last, preferred name, DOB, language, email, phone, address (Province, Postal code), hire_date, termination_date, status, pay_method, linked contact
-❌ M-01-T03 — EncryptedField for SIN and bank (institution, transit, account) using AES-GCM with KMS-held key; sin_last3 cached for masked display
-❌ M-01-T04 — WorkerProvinceHistory (effective-dated province of employment)
-❌ M-01-T05 — SIN validator service (python-stdnum Luhn, 9-prefix temporary → expiry required, uniqueness among active workers in org)
-❌ M-01-T06 — Status state machine (draft/active/on_leave/terminated) with rehire creating new EmploymentPeriod
-❌ M-01-T07 — Log/Sentry scrubber: filter removing SIN/bank patterns from logs, exceptions and audit diffs (***) + semgrep rule
-❌ M-01-T08 — Audit integration: masked diffs for encrypted fields ("SIN changed", no values); reveal events audited with user/IP
-❌ M-01-T09 — Permissions: hr.worker.view/edit, payroll.sin.view, payroll.bank.view; re-auth (password/TOTP) within 5 min for reveal
-❌ M-01-T10 — REST API /api/v1/people/workers/ CRUD + /reveal-sin/ + filters (status, type, province, department) ; feature key hr.core
-❌ M-01-T11 — Employee list screen (DataGrid, filters, saved views, column chooser, bulk export without SIN)
-❌ M-01-T12 — Profile screen with tabs (Overview, Job & pay, Tax, Benefits, Bank, Leave, Documents, Pay history, Audit) — Job & pay and Tax tabs stubbed for N-02/N-03
-❌ M-01-T13 — MaskedField component (SIN/bank) with Reveal, countdown re-mask after 60 s, copy disabled when masked
-❌ M-01-T14 — Add-employee wizard (essentials → TD1 placeholder → bank optional → invite to self-service)
-❌ M-01-T15 — Worker import (CSV/XLSX): mapping, stable external_id, non-destructive updates, dry-run report, SIN validated
-❌ M-01-T16 — i18n keys en-CA/fr-CA for all M-01 screens & messages
-❌ M-01-T17 — Global search registration (name, employee no.; never SIN)
-❌ M-01-T18 — Key rotation command rotate_pii_key
-❌ M-01-T19 — Docs: data dictionary entries, privacy note (PIPEDA, masking, retention 6 years)
+✅ M-01-T01 — Figma wireframes: employee list, profile tabs, add-employee wizard, MaskedField states
+✅ M-01-T02 — Worker model (OrgOwnedModel): type, legal first/last, preferred name, DOB, language, email, phone, address (Province, Postal code), hire_date, termination_date, status, pay_method, linked contact
+✅ M-01-T03 — EncryptedField for SIN and bank (institution, transit, account) using AES-GCM with KMS-held key; sin_last3 cached for masked display
+✅ M-01-T04 — WorkerProvinceHistory (effective-dated province of employment)
+✅ M-01-T05 — SIN validator service (python-stdnum Luhn, 9-prefix temporary → expiry required, uniqueness among active workers in org)
+✅ M-01-T06 — Status state machine (draft/active/on_leave/terminated) with rehire creating new EmploymentPeriod
+✅ M-01-T07 — Log/Sentry scrubber: filter removing SIN/bank patterns from logs, exceptions and audit diffs (***) + semgrep rule
+✅ M-01-T08 — Audit integration: masked diffs for encrypted fields ("SIN changed", no values); reveal events audited with user/IP
+✅ M-01-T09 — Permissions: hr.worker.view/edit, payroll.sin.view, payroll.bank.view; re-auth (password/TOTP) within 5 min for reveal
+✅ M-01-T10 — REST API /api/v1/people/workers/ CRUD + /reveal-sin/ + filters (status, type, province, department) ; feature key hr.core
+✅ M-01-T11 — Employee list screen (DataGrid, filters, saved views, column chooser, bulk export without SIN)
+✅ M-01-T12 — Profile screen with tabs (Overview, Job & pay, Tax, Benefits, Bank, Leave, Documents, Pay history, Audit) — Job & pay and Tax tabs stubbed for N-02/N-03
+✅ M-01-T13 — MaskedField component (SIN/bank) with Reveal, countdown re-mask after 60 s, copy disabled when masked
+✅ M-01-T14 — Add-employee wizard (essentials → TD1 placeholder → bank optional → invite to self-service)
+✅ M-01-T15 — Worker import (CSV/XLSX): mapping, stable external_id, non-destructive updates, dry-run report, SIN validated
+✅ M-01-T16 — i18n keys en-CA/fr-CA for all M-01 screens & messages
+✅ M-01-T17 — Global search registration (name, employee no.; never SIN)
+✅ M-01-T18 — Key rotation command rotate_pii_key
+✅ M-01-T19 — Docs: data dictionary entries, privacy note (PIPEDA, masking, retention 6 years)
 
 [N-12]
 ✅ N-12-T01 — Define Numo9 edition template (XLSX sheets: federal, provinces, statutory, claim_codes, metadata) + JSON schema; publish template download

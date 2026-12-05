@@ -71,6 +71,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | H-13 | Management KPIs — KPI grid, tile states, detail drawer with threshold editor and cost-account mapping, mobile, K-05 widget and K-06 pack section | H-13-T02 | Tiles grouped Profitability / Efficiency / Risk with value, change vs compare period, sparkline and threshold chip in words; "Default formula" badge until a client formula is approved; n/a with the reason and the action (map fixed costs); drawer with formula, version, inputs per data source, trend with table, threshold editor; audited cost-account mapping; 375 px column — **sign-off pending: review with project lead** |
 | FN-05 | Finance reports — loan continuity with drill-down, interest by loan (accrued vs paid), side-by-side books with tax-adjustment suggestions and balance-sheet current portion, Finance KPI tiles with widget and pack section | FN-05-T01 | K-01 runner with book switch; current / long-term split from the active schedule; GL tie-out strips; draft K-07 journal for not-deductible penalties; presentation-only reclassification; seven Numo9-default finance KPIs — **sign-off pending: review with project lead** |
 | H-12 | Margins & pricing — margins pivot with drill, contribution waterfall with table alternative, price scenario editor, compare view, apply step | H-12-T01 | Group by SKU / category / location / customer with sticky totals; CM = revenue − (COGS + other variable costs), fixed costs excluded; waterfall with a table alternative and “−” labels; scenario editor side by side with signed deltas, elasticity explainer (default 0), rounding to price points, guard rails per line, “Estimate” label and projection disclaimer; compare up to 3; apply with explicit price list + effective date + preview, old prices end the day before, permission and audit, bulk job with per-row results — **sign-off pending: review with project lead** |
+| M-01 | Employee & contractor master — employee list, profile with tabs, add-employee wizard, MaskedField states | M-01-T01 | List with Employees / Contractors tabs, saved views, filter chips, column chooser, export without SIN, empty and gated states; profile header with status chip, nine tabs on `Alt+1..9`, unsaved-changes guard, province-of-employment history; four-step wizard (essentials → TD1 placeholder → bank optional → invite) with inline SIN errors; masked / re-authentication / revealed-with-countdown / no-permission / empty / error states and the reveal audit — [M-01 section](#m-01-employee-contractor-master-m-01-t01) |
 
 ## 1. Application shell
 
@@ -3585,3 +3586,101 @@ Rules fixed here (binding for H-12-T02 … T16):
 | 4 | Warnings | Guard rails repeated |
 | 5 | Apply | Needs `inventory.pricing.apply` |
 | 6 | Result | Audit link; job with per-row results for large scenarios |
+
+## M-01 · Employee & contractor master (M-01-T01)
+
+Phase 3, deliverable M-01 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, M-01 card; gaps
+#31, #37, #40, #52 — Xero has no Canadian employee record, so the design is original). Low-fidelity
+frames for the employee list, the employee profile with its tabs, the add-employee wizard and the
+states of the MaskedField component (SIN and bank numbers). Same conventions as above (yellow
+numbered markers, legend under each frame, Canadian sample data continuing earlier frames: Maple &
+Pine Supply Co.). Sample SINs are the CRA test number `046 454 286` and masks of it; `046 454 287`
+is the plan's example of a number that fails the check digit.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the M-01 pull request.
+
+States covered: list empty / loading / gated / filtered; profile draft / active / on leave /
+terminated, masked / revealed, inline validation; wizard partial save and resume; MaskedField
+masked / re-authentication needed / revealed (countdown) / no permission / empty / error.
+
+Rules fixed here (binding for M-01-T02 … T19):
+
+- **One worker record** for employees and contractors (`type`); the list opens on Employees with a
+  Contractors tab. Status lifecycle Draft → Active ⇄ On leave → Terminated; a rehire opens a new
+  employment period and keeps the history.
+- **SIN** is masked everywhere as `*** *** 286` (last three digits, cached so lists never decrypt);
+  bank account numbers as `•••• 4521`. Revealing needs the permission (`payroll.sin.view` /
+  `payroll.bank.view`) **and** a password or authenticator confirmation in the last 5 minutes; the
+  value re-masks after 60 s; copying is disabled while masked; every reveal writes an audit entry
+  (user, time, IP — never the value). Changes show "SIN changed", never old or new values.
+- **SIN validation** inline: 9 digits, CRA check digit (Luhn), a temporary SIN (starting with 9)
+  needs its expiry date, unique among the organisation's active workers (the message names the
+  other worker).
+- **Province of employment** is required and effective-dated (history panel on the profile).
+- **Exports never contain SIN or bank numbers**; search never matches SIN digits.
+- **Wizard**: essentials (≤ 8 required fields) → TD1 placeholder (claim code 1 until N-03) → bank
+  (optional; skipped → pay method Cheque) → invite to self-service. After step 1 the worker is saved
+  as Draft and can be resumed.
+
+### M-01.1 Employee list
+
+![Employee list](wireframes/m01-300-employee-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Actions | Import (M-01-T15), Export (visible columns, CSV / XLSX), New (`N`) opens the wizard |
+| 2 | Saved views | Named filter + column sets per user; "Save current view" |
+| 3 | Search and filters | Name or employee no. (`/`); chips for status, province, type, department, pay method |
+| 4 | Column chooser | Show / hide / reorder columns; SIN column shows the mask only |
+| 5 | Status chips | Icon + word (never colour alone): Draft, Active, On leave, Terminated |
+| 6 | Export rule | SIN and bank numbers are never exported |
+| 7 | Empty / gated | Teaching empty state with Add and Import; without the product, the packages panel (U-03) |
+
+### M-01.2 Employee profile with tabs
+
+![Employee profile](wireframes/m01-301-employee-profile.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Name, employee no., type, province, department, hire date, status chip |
+| 2 | Actions | Status menu (allowed transitions only), Discard, Save (`Ctrl+S`) |
+| 3 | Tabs | Overview · Job & pay · Tax · Benefits · Bank · Leave · Documents · Pay history · Audit on `Alt+1..9` |
+| 4 | SIN | MaskedField (frame M-01.4) |
+| 5 | Address | Province and Postal code (never State / ZIP); postal code upper-cased |
+| 6 | Linked contact | The B-01 contact used for T4A and reimbursements |
+| 7 | Province history | Effective-dated province of employment; "change from a date" closes the open row |
+| 8 | Stub tabs | Job & pay (N-02) and Tax (N-03) say where the data will come from |
+| 9 | Unsaved guard | Leaving a tab or the page with changes asks Stay / Discard |
+
+### M-01.3 Add-employee wizard
+
+![Add-employee wizard](wireframes/m01-302-add-employee-wizard.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Stepper | Four steps; current step announced politely |
+| 2 | SIN check digit | Auto-format `123 456 789`; error names the cause and the fix |
+| 3 | Temporary SIN | Starts with 9 → expiry date required |
+| 4 | Duplicate SIN | Refused when an active worker of the organisation has it (another employer may) |
+| 5 | TD1 | Placeholder (basic personal amount) until N-03; optional upload |
+| 6 | Bank | Optional; skipped → Cheque |
+| 7 | Invite | Self-service invitation with the Employee role |
+| 8 | Partial save | Draft after step 1; Resume from the list |
+
+### M-01.4 MaskedField states and re-authentication
+
+![MaskedField states](wireframes/m01-303-masked-field-states.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Masked | Default; screen readers hear "masked"; copy disabled |
+| 2 | Re-authentication | No confirmation in the last 5 minutes → dialog first |
+| 3 | Revealed | Countdown bar; re-masks after 60 s or Hide |
+| 4 | No permission | No Reveal control |
+| 5 | Empty | "No SIN on file" with Add |
+| 6 | Error | Inline validation message |
+| 7 | Bank | Same component, bank permission |
+| 8 | Dialog | Password or authenticator code; stays confirmed for 5 minutes |
+| 9 | Audit | Reveal entry with user, time and IP; changes masked |

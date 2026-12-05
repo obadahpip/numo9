@@ -180,6 +180,10 @@ def test_functional_roles_start_small() -> None:
         "accounting.time.own",
         "payroll.constants.view",  # the payroll tables in use (N-01-T06)
         "reports.kpis.view",  # the KPI dashboard (H-13) follows reading reports
+        # M-01-T09: sees the workers it pays (HR read-only) and reveals SIN / bank details.
+        "hr.worker.view",
+        "payroll.sin.view",
+        "payroll.bank.view",
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",
@@ -187,6 +191,8 @@ def test_functional_roles_start_small() -> None:
         "documents.capture.view",
         "purchases.expenses.own",
         "accounting.time.own",
+        "hr.worker.view",  # M-01-T09: the worker master, never the SIN / bank reveal
+        "hr.worker.edit",
     }
     # Employees: their own expense claims (self-service, E-04-T08) and time (J-02).
     assert grants("organisation", "employee") == {
@@ -276,4 +282,6 @@ def test_sync_is_idempotent_and_restores_a_deleted_role() -> None:
         "documents.capture.view",
         "purchases.expenses.own",
         "accounting.time.own",
+        "hr.worker.view",
+        "hr.worker.edit",
     }

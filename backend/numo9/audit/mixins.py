@@ -25,7 +25,8 @@ Audited fields are the concrete, non-relation-set fields minus the bookkeeping o
 ``deleted_at``) and ``audit_exclude``. Related records appear as ``{"id", "label"}`` (only the
 ones that changed are loaded). Masked fields (``audit_masked``, encrypted fields, SIN/bank/secret
 names — see ``service.is_masked_field``) are recorded as ``{"masked": true}`` — the field changed,
-nothing more.
+nothing more. Models with ``audit_scrub_text = True`` (people records, M-01-T07) also have SIN /
+bank / card shapes in their text values replaced by ``[REDACTED]``.
 
 Bulk ``QuerySet.update()`` / ``bulk_create()`` bypass ``save()`` and are not captured: code that
 changes many rows at once records them itself inside an audit batch (A-04-T06).
@@ -84,6 +85,11 @@ def _shown(instance: models.Model, name: str, value: Any, *, new: bool) -> Any:
     """A stored value as the log shows it (related records resolved, masked hidden)."""
     if isinstance(value, tuple) and len(value) == 2 and value[0] == "masked":
         return dict(MASKED)
+    if isinstance(value, str) and getattr(type(instance), "audit_scrub_text", False):
+        # M-01-T07: a SIN or bank number typed into a free-text field never reaches the log.
+        from numo9.security.scrubbing import scrub_text
+
+        return plain(scrub_text(value))
     field = instance._meta.get_field(name)
     if isinstance(field, models.ForeignKey) and value is not None:
         related = getattr(instance, name, None) if new else None
@@ -121,6 +127,8 @@ class AuditedModel(models.Model):
 
     audit_exclude: ClassVar[frozenset[str]] = frozenset()
     audit_masked: ClassVar[frozenset[str]] = frozenset()
+    #: Scrub SIN / bank / card shapes out of every text value of the diff (people records).
+    audit_scrub_text: ClassVar[bool] = False
 
     class Meta:
         abstract = True

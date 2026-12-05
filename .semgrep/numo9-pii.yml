@@ -1,0 +1,88 @@
+# Numo9 custom semgrep rules (M-01-T07): a SIN or bank number must never be written to a log,
+# printed, or put into an exception message. Run in CI by the "semgrep" job of
+# .github/workflows/security.yml (--config .semgrep/, ERROR severity fails the build).
+# tests/test_people_log_scrubbing.py applies the same rules to backend/numo9 with Python's ast,
+# so they also run where semgrep isn't installed.
+rules:
+  - id: numo9-no-sin-or-bank-field-in-logs
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A SIN or bank number field is passed to a logger or print. Log the worker's public_id or
+      the mask (numo9.people.pii.sin_masked / bank_masked) instead — never the value (M-01-T07).
+    paths:
+      # Where the worker's SIN / bank fields live (other apps have unrelated bank_account
+      # foreign keys); the plain_sin / plain_bank rules below apply everywhere.
+      include:
+        - "backend/numo9/people/"
+        - "backend/numo9/payroll/"
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.debug(..., <... $X.$FIELD ...>, ...)
+          - pattern: $LOG.info(..., <... $X.$FIELD ...>, ...)
+          - pattern: $LOG.warning(..., <... $X.$FIELD ...>, ...)
+          - pattern: $LOG.error(..., <... $X.$FIELD ...>, ...)
+          - pattern: $LOG.exception(..., <... $X.$FIELD ...>, ...)
+          - pattern: $LOG.critical(..., <... $X.$FIELD ...>, ...)
+          - pattern: $LOG.log(..., <... $X.$FIELD ...>, ...)
+          - pattern: print(..., <... $X.$FIELD ...>, ...)
+      - metavariable-regex:
+          metavariable: $FIELD
+          regex: ^(sin|bank_institution|bank_transit|bank_account)$
+  - id: numo9-no-plain-pii-in-logs
+    languages: [python]
+    severity: ERROR
+    message: >-
+      The clear SIN / bank details (numo9.people.pii.plain_sin / plain_bank) are passed to a
+      logger or print. Never log them (M-01-T07).
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.debug(..., <... $PLAIN(...) ...>, ...)
+          - pattern: $LOG.info(..., <... $PLAIN(...) ...>, ...)
+          - pattern: $LOG.warning(..., <... $PLAIN(...) ...>, ...)
+          - pattern: $LOG.error(..., <... $PLAIN(...) ...>, ...)
+          - pattern: $LOG.exception(..., <... $PLAIN(...) ...>, ...)
+          - pattern: $LOG.critical(..., <... $PLAIN(...) ...>, ...)
+          - pattern: $LOG.log(..., <... $PLAIN(...) ...>, ...)
+          - pattern: print(..., <... $PLAIN(...) ...>, ...)
+          - pattern: $LOG.debug(..., <... $MOD.$PLAIN(...) ...>, ...)
+          - pattern: $LOG.info(..., <... $MOD.$PLAIN(...) ...>, ...)
+          - pattern: $LOG.warning(..., <... $MOD.$PLAIN(...) ...>, ...)
+          - pattern: $LOG.error(..., <... $MOD.$PLAIN(...) ...>, ...)
+          - pattern: $LOG.exception(..., <... $MOD.$PLAIN(...) ...>, ...)
+          - pattern: $LOG.critical(..., <... $MOD.$PLAIN(...) ...>, ...)
+          - pattern: $LOG.log(..., <... $MOD.$PLAIN(...) ...>, ...)
+          - pattern: print(..., <... $MOD.$PLAIN(...) ...>, ...)
+      - metavariable-regex:
+          metavariable: $PLAIN
+          regex: ^(plain_sin|plain_bank)$
+  - id: numo9-no-sin-or-bank-field-in-exceptions
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A SIN or bank number field is put into an exception; exception text reaches logs and error
+      reports. Name the field, never the value (M-01-T07).
+    paths:
+      # Where the worker's SIN / bank fields live (other apps have unrelated bank_account
+      # foreign keys); the plain_sin / plain_bank rules below apply everywhere.
+      include:
+        - "backend/numo9/people/"
+        - "backend/numo9/payroll/"
+    patterns:
+      - pattern: raise $EXC(..., <... $X.$FIELD ...>, ...)
+      - metavariable-regex:
+          metavariable: $FIELD
+          regex: ^(sin|bank_institution|bank_transit|bank_account)$
+  - id: numo9-no-plain-pii-in-exceptions
+    languages: [python]
+    severity: ERROR
+    message: >-
+      The clear SIN / bank details are put into an exception; exception text reaches logs and
+      error reports (M-01-T07).
+    patterns:
+      - pattern-either:
+          - pattern: raise $EXC(..., <... $PLAIN(...) ...>, ...)
+          - pattern: raise $EXC(..., <... $MOD.$PLAIN(...) ...>, ...)
+      - metavariable-regex:
+          metavariable: $PLAIN
+          regex: ^(plain_sin|plain_bank)$

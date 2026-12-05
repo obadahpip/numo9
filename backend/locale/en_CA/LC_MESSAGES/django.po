@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:07-0500\n"
+"POT-Creation-Date: 2026-12-05 13:17-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21932,4 +21932,281 @@ msgid "Enter expected units of zero or more."
 msgstr ""
 
 msgid "There's no apply job with this id."
+msgstr ""
+
+msgid "Hidden value revealed"
+msgstr ""
+
+msgid "See employees and contractors, their employment and province history (SIN and bank numbers masked)"
+msgstr ""
+
+msgid "Add, change, import and archive employees and contractors and change their status"
+msgstr ""
+
+#, python-format
+msgid "Import at most %(max)d workers at a time."
+msgstr ""
+
+msgid "Change the status with an action (activate, terminate…)."
+msgstr ""
+
+msgid "Workers"
+msgstr ""
+
+msgid "Employee number"
+msgstr ""
+
+msgid "Legal last name"
+msgstr ""
+
+msgid "Legal first name"
+msgstr ""
+
+msgid "Preferred name"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Province of employment"
+msgstr ""
+
+msgid "Hire date"
+msgstr ""
+
+msgid "Termination date"
+msgstr ""
+
+msgid "Pay method"
+msgstr ""
+
+msgid "City"
+msgstr ""
+
+msgid "Province"
+msgstr ""
+
+msgid "Postal code"
+msgstr ""
+
+msgid "Date of birth"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "Address line 2"
+msgstr ""
+
+msgid "SIN"
+msgstr ""
+
+msgid "SIN expiry"
+msgstr ""
+
+msgid "Use employee or contractor."
+msgstr ""
+
+msgid "Use en or fr."
+msgstr ""
+
+msgid "Use a province code like ON or QC."
+msgstr ""
+
+msgid "Use direct deposit or cheque."
+msgstr ""
+
+msgid "Use draft or active."
+msgstr ""
+
+msgid "Write the date as 2026-07-01."
+msgstr ""
+
+#, python-format
+msgid "A new worker needs %(field)s."
+msgstr ""
+
+msgid "Change an existing worker's status on their profile (status actions)."
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s of this file already has this SIN."
+msgstr ""
+
+#, python-format
+msgid "Workers import: %(file)s"
+msgstr ""
+
+#, python-format
+msgid "Row %(row)s already has this worker."
+msgstr ""
+
+#, python-format
+msgid "A worker can't go from %(current)s to %(target)s."
+msgstr ""
+
+msgid "Only a draft worker is activated."
+msgstr ""
+
+#, python-format
+msgid "The termination date can't be before the hire date (%(hire)s)."
+msgstr ""
+
+msgid "Only a terminated worker can be rehired."
+msgstr ""
+
+#, python-format
+msgid "A rehire starts after the last day of employment (%(end)s)."
+msgstr ""
+
+msgid "Unknown status action."
+msgstr ""
+
+msgid "On leave"
+msgstr ""
+
+msgid "Terminated"
+msgstr ""
+
+msgid "Direct deposit"
+msgstr ""
+
+msgid "employee number"
+msgstr ""
+
+msgid "Stable id from the previous payroll system; imports match on it."
+msgstr ""
+
+msgid "legal first name"
+msgstr ""
+
+msgid "legal last name"
+msgstr ""
+
+msgid "preferred name"
+msgstr ""
+
+msgid "date of birth"
+msgstr ""
+
+msgid "email"
+msgstr ""
+
+msgid "address line 1"
+msgstr ""
+
+msgid "province of employment"
+msgstr ""
+
+msgid "hire date"
+msgstr ""
+
+msgid "termination date"
+msgstr ""
+
+msgid "pay method"
+msgstr ""
+
+msgid "SIN expiry date"
+msgstr ""
+
+msgid "SIN last three digits"
+msgstr ""
+
+msgid "bank institution number"
+msgstr ""
+
+msgid "bank transit number"
+msgstr ""
+
+msgid "bank account number"
+msgstr ""
+
+msgid "linked contact"
+msgstr ""
+
+msgctxt "people"
+msgid "worker"
+msgstr ""
+
+msgctxt "people"
+msgid "workers"
+msgstr ""
+
+msgid "Enter the legal first name."
+msgstr ""
+
+msgid "Enter the legal last name."
+msgstr ""
+
+msgid "Choose the province of employment: it selects the tax tables."
+msgstr ""
+
+#, python-format
+msgid "Employee number %(number)s is already used in this organisation."
+msgstr ""
+
+msgid "Enter all three bank numbers."
+msgstr ""
+
+#, python-format
+msgid "Use %(low)s to %(high)s digits."
+msgstr ""
+
+#, python-format
+msgid "Use %(low)s digits."
+msgstr ""
+
+msgid "provinces of employment"
+msgstr ""
+
+msgid "Another province of employment is already in force on some of these days."
+msgstr ""
+
+msgid "termination reason"
+msgstr ""
+
+msgid "employment period"
+msgstr ""
+
+msgid "employment periods"
+msgstr ""
+
+msgid "Employment periods of a worker can't overlap."
+msgstr ""
+
+msgid "See employees and contractors (SIN and bank numbers stay masked)"
+msgstr ""
+
+msgid "Add, change, import and archive employees and contractors"
+msgstr ""
+
+msgid "Reveal a worker's full SIN (password confirmed, logged)"
+msgstr ""
+
+msgid "Reveal a worker's full bank account number (password confirmed, logged)"
+msgstr ""
+
+#, python-format
+msgid "The province can't change before the hire date (%(hire)s)."
+msgstr ""
+
+#, python-format
+msgid "A move can't start before the latest province change (%(start)s)."
+msgstr ""
+
+msgid "A SIN has 9 digits, like 123 456 789."
+msgstr ""
+
+msgid "This SIN doesn't pass the CRA check-digit test. Please re-check the number on the employee's SIN letter."
+msgstr ""
+
+msgid "Only a temporary SIN (starting with 9) has an expiry date."
+msgstr ""
+
+msgid "A temporary SIN (starting with 9) needs its expiry date."
+msgstr ""
+
+#, python-format
+msgid "%(name)s (%(number)s) already has this SIN in this organisation."
 msgstr ""

@@ -34,6 +34,8 @@ MIGRATION_LINTER_OPTIONS = {
     # Reviewed (FN-01-T07…T12): finance_loan is new on the FN-01 branch and empty when the later
     # FN-01 migrations add its columns; their foreign-key indexes and the partial unique index
     # on the disbursement entry build on an empty table.
+    # Reviewed (M-01-T15): people_worker is new on the M-01 branch; external_id is "" on every
+    # existing row and its unique constraint is partial (non-empty values only), as B-03-T05.
     "ignore_name": [
         "0002_user_public_id",
         "0004_subscription_billing",
@@ -42,6 +44,7 @@ MIGRATION_LINTER_OPTIONS = {
         "0003_loan_disbursement",
         "0004_loan_existing",
         "0005_loan_revolving_loanevent",
+        "0006_worker_external_id",
     ],
 }
 

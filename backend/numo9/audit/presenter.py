@@ -32,6 +32,8 @@ VERB_LABELS: dict[str, Promise] = {
 ACTION_LABELS: dict[str, Promise] = {
     SUMMARY_ACTION: _("Bulk operation"),
     "audit.log.exported": _("Audit log exported"),
+    # S-03-T05 / M-01-T08: a masked value (SIN, bank account) shown in full — never the value.
+    "security.value.revealed": _("Hidden value revealed"),
     "auth.login.succeeded": _("Signed in"),
     "auth.login.failed": _("Sign-in failed"),
     "auth.login.locked": _("Sign-in refused: account locked"),

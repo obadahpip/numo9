@@ -1,6 +1,7 @@
 import { Canvas, Meta } from "@storybook/blocks";
 
 import * as Forms from "../forms/Form.stories";
+import * as Masked from "../masked-field/MaskedField.stories";
 import * as Pickers from "../pickers/Pickers.stories";
 import * as Units from "../units/Units.stories";
 import { Do, DoDont, Dont } from "./DoDont";
@@ -79,4 +80,20 @@ forgiving quantity input — `2 box`, `2bx`, `24` (H-02).
     <p>Silently drop the unit a person typed ("2 crate"): keep the text and flag the cell.</p>
     <p>Hide a unit in use or delete it without saying how many items and lines use it.</p>
   </Dont>
+</DoDont>
+
+## Masked sensitive values
+
+`MaskedField` shows a SIN or a bank account number masked (`*** *** 286`, `•••• 4521`). Reveal asks
+the app for the clear value — the app checks the permission, asks for the password when it wasn't
+confirmed in the last 5 minutes, and logs the reveal — then re-masks after 60 seconds. Copying is
+blocked while masked; screen readers hear "masked" and the last digits.
+
+<Canvas of={Masked.Masked} />
+
+<Canvas of={Masked.NoPermission} />
+
+<DoDont>
+  <Do>Show the mask in lists and exports; reveal one value at a time, on purpose.</Do>
+  <Dont>Put a SIN or bank number in a list, a notification, an export or a log.</Dont>
 </DoDont>

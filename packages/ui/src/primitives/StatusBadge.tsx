@@ -44,6 +44,9 @@ export const STATUS_TONES = {
   paid_off: "info",
   refinanced: "accent",
   written_off: "warning",
+  // Workers (M-01); `draft` and `active` are the ones above
+  on_leave: "warning",
+  terminated: "neutral",
   // Generic
   archived: "neutral",
   failed: "danger",
