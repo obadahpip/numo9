@@ -594,3 +594,198 @@ export const lim = defineMessages({
     description: "Keyboard hint",
   },
 });
+
+/** The Leave tab of the employee profile (M-03-T14, wireframe m03-322). */
+export const lbm = defineMessages({
+  loading: {
+    id: "leave.balances.loading",
+    defaultMessage: "Loading leave balances…",
+    description: "Loading",
+  },
+  failed: {
+    id: "leave.balances.failed",
+    defaultMessage: "The leave balances couldn't be loaded.",
+    description: "Error state",
+  },
+  retry: { id: "leave.balances.retry", defaultMessage: "Try again", description: "Button" },
+  empty: {
+    id: "leave.balances.empty",
+    defaultMessage:
+      "No leave policy applies to this employee yet. Set up leave policies, then their balances appear here.",
+    description: "Empty state",
+  },
+  cards: {
+    id: "leave.balances.cards",
+    defaultMessage: "Leave balances",
+    description: "Accessible name of the balance cards",
+  },
+  pending: {
+    id: "leave.balances.pending",
+    defaultMessage: "{days} pending approval · {available} available",
+    description: "Under a balance: submitted requests and what remains",
+  },
+  method: {
+    id: "leave.balances.method",
+    defaultMessage:
+      "{method, select, pct {{pct} % of earnings} hour {{rate} h per hour worked} grant {{days} days a year} other {No accrual}}{rule, select, none {} other { · {rule} rule}}",
+    description: "How a balance accrues, and the employment-standards rule it follows",
+  },
+  next: {
+    id: "leave.balances.next",
+    defaultMessage: "Next: {what} from {date} ({years, plural, one {# year} other {# years}})",
+    description: "The next change of entitlement by years of service",
+  },
+  nextWhat: {
+    id: "leave.balances.nextWhat",
+    defaultMessage:
+      "{pct, select, none {} other {{pct} %}}{both, select, yes { and } other {}}{weeks, select, none {} other {{weeks} weeks}}{days, select, none {} other {{days} days a year}}",
+    description: "What the next entitlement step gives",
+  },
+  noNext: { id: "leave.balances.noNext", defaultMessage: "Next: —", description: "No higher step" },
+  unconfirmed: {
+    id: "leave.balances.unconfirmed",
+    defaultMessage: "Rule to be confirmed by the client",
+    description: "The employment-standards rule hasn't been confirmed yet (phase plan §1.5)",
+  },
+  ledger: {
+    id: "leave.balances.ledger",
+    defaultMessage: "{policy} ledger (every change is an entry; balance = sum of entries)",
+    description: "Ledger heading",
+  },
+  policy: {
+    id: "leave.balances.policy",
+    defaultMessage: "Leave",
+    description: "Ledger policy select",
+  },
+  year: { id: "leave.balances.year", defaultMessage: "Year", description: "Ledger year select" },
+  allYears: {
+    id: "leave.balances.allYears",
+    defaultMessage: "All years",
+    description: "Year option",
+  },
+  date: { id: "leave.balances.date", defaultMessage: "Date", description: "Column" },
+  entry: { id: "leave.balances.entry", defaultMessage: "Entry", description: "Column" },
+  source: { id: "leave.balances.source", defaultMessage: "Source", description: "Column" },
+  days: { id: "leave.balances.days", defaultMessage: "Days", description: "Column" },
+  hours: { id: "leave.balances.hours", defaultMessage: "Hours", description: "Column" },
+  balance: { id: "leave.balances.balance", defaultMessage: "Balance", description: "Column" },
+  by: { id: "leave.balances.by", defaultMessage: "By", description: "Column" },
+  audit: {
+    id: "leave.balances.audit",
+    defaultMessage: "Audit",
+    description: "Column: history button",
+  },
+  kind: {
+    id: "leave.balances.kind",
+    defaultMessage:
+      "{kind, select, accrual {Accrual} taken {Taken} adjustment {Adjustment} carry_over {Carry-over} expiry {Expiry} payout {Payout} other {{kind}}}",
+    description: "Ledger entry kind",
+  },
+  broughtForward: {
+    id: "leave.balances.broughtForward",
+    defaultMessage: "Brought forward from {year}",
+    description: "First ledger line of a year",
+  },
+  sourceAccrual: {
+    id: "leave.balances.sourceAccrual",
+    defaultMessage: "Pay period {from} – {to}",
+    description: "Source of an accrual",
+  },
+  sourceGrant: {
+    id: "leave.balances.sourceGrant",
+    defaultMessage: "Yearly grant {year}",
+    description: "Source of a yearly grant",
+  },
+  sourceRequest: {
+    id: "leave.balances.sourceRequest",
+    defaultMessage: "{cancel, select, yes {Cancelled leave request} other {Leave request}}",
+    description: "Source of a taken entry or its reversal",
+  },
+  sourceCarry: {
+    id: "leave.balances.sourceCarry",
+    defaultMessage: "Year end {year}",
+    description: "Source of a carry-over / expiry entry",
+  },
+  system: {
+    id: "leave.balances.system",
+    defaultMessage: "System",
+    description: "Entry made by a job",
+  },
+  noEntries: {
+    id: "leave.balances.noEntries",
+    defaultMessage: "No entries for this period.",
+    description: "Empty ledger",
+  },
+  adjust: {
+    id: "leave.balances.adjust",
+    defaultMessage: "Adjust balance…",
+    description: "Opens the adjustment drawer (HR / payroll only)",
+  },
+  adjustTitle: {
+    id: "leave.balances.adjustTitle",
+    defaultMessage: "Adjust {policy} balance",
+    description: "Drawer title",
+  },
+  unit: {
+    id: "leave.balances.unit",
+    defaultMessage: "In",
+    description: "Days / hours toggle label",
+  },
+  inDays: { id: "leave.balances.inDays", defaultMessage: "Days", description: "Unit option" },
+  inHours: { id: "leave.balances.inHours", defaultMessage: "Hours", description: "Unit option" },
+  amount: {
+    id: "leave.balances.amount",
+    defaultMessage: "{unit, select, hours {Hours} other {Days}} (+ adds, − removes)",
+    description: "Adjustment amount field",
+  },
+  effective: {
+    id: "leave.balances.effective",
+    defaultMessage: "Effective date",
+    description: "Adjustment field",
+  },
+  reason: {
+    id: "leave.balances.reason",
+    defaultMessage: "Reason (required, in the audit log)",
+    description: "Adjustment field",
+  },
+  reasonRequired: {
+    id: "leave.balances.reasonRequired",
+    defaultMessage: "Say why the balance is adjusted: the reason goes to the audit log.",
+    description: "Adjustment without a reason",
+  },
+  amountRequired: {
+    id: "leave.balances.amountRequired",
+    defaultMessage: "Enter a number other than zero, e.g. 0.5 or -1.",
+    description: "Adjustment amount missing or zero",
+  },
+  save: { id: "leave.balances.save", defaultMessage: "Save", description: "Button" },
+  cancel: { id: "leave.balances.cancel", defaultMessage: "Cancel", description: "Button" },
+  close: { id: "leave.balances.close", defaultMessage: "Close", description: "Drawer × button" },
+  saved: {
+    id: "leave.balances.saved",
+    defaultMessage:
+      "Adjustment saved: {days} {count, plural, one {day} other {days}}. It's in the ledger and the audit log; the balance is now {balance}.",
+    description: "Confirmation",
+  },
+  saveFailed: {
+    id: "leave.balances.saveFailed",
+    defaultMessage: "The adjustment wasn't saved: {reason}",
+    description: "Server refusal",
+  },
+  appendOnly: {
+    id: "leave.balances.appendOnly",
+    defaultMessage:
+      "Append-only: an entry is never edited; a correction is a new adjustment. Rehire: service restarts unless the policy keeps it.",
+    description: "Note under the ledger",
+  },
+  historyLabel: {
+    id: "leave.balances.historyLabel",
+    defaultMessage: "{kind} of {date}",
+    description: "Title of an entry's audit history drawer",
+  },
+  perDay: {
+    id: "leave.balances.perDay",
+    defaultMessage: "Hours per day: {hours}",
+    description: "Note: the conversion between days and hours",
+  },
+});

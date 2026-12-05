@@ -207,6 +207,8 @@ export interface WorkerProfileProps {
   renderBank?: SinSlot;
   /** Renders the Job & pay tab's content above its stub (M-02-T11: the assignment panel). */
   renderJob?: SinSlot;
+  /** Renders the Leave tab (M-03-T14: balances, ledger, adjustment). */
+  renderLeave?: SinSlot;
 }
 
 export function WorkerProfile({
@@ -217,6 +219,7 @@ export function WorkerProfile({
   renderSin,
   renderBank,
   renderJob,
+  renderLeave,
 }: Readonly<WorkerProfileProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -659,6 +662,7 @@ export function WorkerProfile({
           </p>
         </div>
       );
+    if (current === "leave" && renderLeave) return renderLeave(worker);
     if (current === "audit")
       return (
         <div className="flex flex-col gap-3">
