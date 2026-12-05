@@ -2,8 +2,10 @@
 
 A worksheet's cells are one sparse JSON object keyed by address (``"B3"``). A cell is a literal
 scalar (number, text, boolean) or an object with ``f`` (formula, starts with ``=``), ``v`` (the
-literal or the formula's cached value), ``z`` (number format) and ``c`` (comment). Absent keys are
-blank. ``validate_cells`` checks a whole sheet; ``validate_cell`` one cell (the patch service, T09).
+literal or the formula's cached value), ``z`` (number format), ``c`` (comment) and ``a`` (the
+accounts a ledger formula names, ``{code: account public id}``, written by the server —
+L-02-T03). Absent keys are blank. ``validate_cells`` checks a whole sheet; ``validate_cell`` one
+cell (the patch service, T09).
 """
 
 from __future__ import annotations
@@ -27,7 +29,9 @@ MAX_COMMENT = 2_000
 FORMATS = ("general", "number", "currency", "percent", "date", "text")
 
 ADDRESS = re.compile(r"^([A-Z]{1,3})([1-9][0-9]{0,6})$")
-CELL_KEYS = frozenset({"f", "v", "z", "c"})
+CELL_KEYS = frozenset({"f", "v", "z", "c", "a"})
+#: At most this many account references (``a``, L-02-T03) in one cell.
+MAX_ACCOUNT_REFS = 50
 
 
 def column_number(letters: str) -> int:
@@ -114,6 +118,20 @@ def validate_cell(where: str, cell: Any) -> None:
             )
     if "v" in cell:
         _check_value(cell["v"], where)
+    if "a" in cell:
+        refs = cell["a"]
+        if (
+            "f" not in cell
+            or not isinstance(refs, dict)
+            or len(refs) > MAX_ACCOUNT_REFS
+            or not all(
+                isinstance(k, str) and 0 < len(k) <= 40 and isinstance(v, str) and len(v) <= 40
+                for k, v in refs.items()
+            )
+        ):
+            raise _error(
+                _("%(cell)s: unknown account references."), "sheets.cell.accounts", cell=where
+            )
     if "z" in cell and cell["z"] not in FORMATS:
         raise _error(_("%(cell)s: unknown number format."), "sheets.cell.format", cell=where)
     if "c" in cell:

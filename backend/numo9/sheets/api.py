@@ -44,7 +44,9 @@ from numo9.contacts.api import drf_errors
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
+from .accounts import needs_chart, show_cells
 from .cells import MAX_COLS, MAX_ROWS
+from .ledger import Chart
 from .models import CellData, SheetsError, Workbook, Worksheet
 from .patching import PatchError, apply_patch, changes_since
 from .permissions import SHEETS_MANAGE, SHEETS_VIEW
@@ -109,6 +111,13 @@ def _person(user: Any) -> str | None:
     if user is None:
         return None
     return str(getattr(user, "name", "") or getattr(user, "email", "")) or None
+
+
+def shown(sheet: Worksheet, cells: dict[str, Any]) -> dict[str, Any]:
+    """Cells as a reader sees them: ledger formulas with the accounts' current codes (L-02-T03)."""
+    if not needs_chart(cells):
+        return cells
+    return show_cells(cells, Chart(sheet.organisation))
 
 
 def tab_body(sheet: Worksheet) -> dict[str, Any]:
@@ -329,7 +338,12 @@ class TabDetailView(APIView):
         data = CellData.objects.get(worksheet=sheet)
         values = formula_values(sheet.workbook).get(sheet.name, {})
         return Response(
-            {**tab_body(sheet), "version": data.version, "cells": data.cells, "values": values}
+            {
+                **tab_body(sheet),
+                "version": data.version,
+                "cells": shown(sheet, data.cells),
+                "values": values,
+            }
         )
 
     @requires_permission(SHEETS_MANAGE.key)
@@ -432,7 +446,7 @@ class TabChangesView(APIView):
         return Response(
             {
                 "version": data.version,
-                "cells": changes_since(sheet, int(since)),
+                "cells": shown(sheet, changes_since(sheet, int(since))),
                 "values": values,
             }
         )
