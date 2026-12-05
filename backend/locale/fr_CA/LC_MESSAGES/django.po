@@ -27774,3 +27774,90 @@ msgstr "dernier numéro de création de fichier"
 
 msgid "Every file creation number of this originator is in use."
 msgstr "Tous les numéros de création de fichier de cet émetteur sont utilisés."
+
+msgid "Direct-deposit / EFT file created"
+msgstr "Fichier de dépôt direct / TEF créé"
+
+msgid "EFT file replaced by a new one"
+msgstr "Fichier TEF remplacé par un nouveau"
+
+msgid "EFT file downloaded"
+msgstr "Fichier TEF téléchargé"
+
+msgid "The file can't be created: %(count)s value(s) don't fit the bank format."
+msgstr "Le fichier ne peut pas être créé : %(count)s valeur(s) ne respectent pas le format bancaire."
+
+msgid "The file can't be created: %(reason)s."
+msgstr "Le fichier ne peut pas être créé : %(reason)s."
+
+msgid "The file didn't pass validation and wasn't saved."
+msgstr "Le fichier n’a pas passé la validation et n’a pas été enregistré."
+
+msgid "Generated"
+msgstr "Créé"
+
+msgid "Replaced"
+msgstr "Remplacé"
+
+msgid "source type"
+msgstr "type de source"
+
+msgid "source ID"
+msgstr "ID de la source"
+
+msgid "creation date"
+msgstr "date de création"
+
+msgid "checksum (SHA-256)"
+msgstr "somme de contrôle (SHA-256)"
+
+msgid "not in the file"
+msgstr "exclus du fichier"
+
+msgid "replaced by"
+msgstr "remplacé par"
+
+msgid "reason replaced"
+msgstr "motif du remplacement"
+
+msgid "replaced at"
+msgstr "remplacé le"
+
+msgid "downloads"
+msgstr "téléchargements"
+
+msgid "last downloaded"
+msgstr "dernier téléchargement"
+
+msgid "EFT file"
+msgstr "fichier TEF"
+
+msgid "Paid by cheque"
+msgstr "Payé par chèque"
+
+msgid "No net pay"
+msgstr "Aucune paie nette"
+
+msgid "No bank details"
+msgstr "Aucunes coordonnées bancaires"
+
+msgid "Bank details waiting for verification"
+msgstr "Coordonnées bancaires en attente de vérification"
+
+msgid "Bank details not verified"
+msgstr "Coordonnées bancaires non vérifiées"
+
+msgid "Post %(run)s first: the direct-deposit file pays a posted run's net pay."
+msgstr "Comptabilisez d’abord %(run)s : le fichier de dépôt direct verse la paie nette d’une paie comptabilisée."
+
+msgid "Choose an active payroll EFT originator (the bank that sends the deposits)."
+msgstr "Choisissez un émetteur TEF de paie actif (la banque qui envoie les dépôts)."
+
+msgid "Verify the bank details of %(names)s, or pay them by cheque, before creating the direct-deposit file."
+msgstr "Vérifiez les coordonnées bancaires de %(names)s, ou payez ces personnes par chèque, avant de créer le fichier de dépôt direct."
+
+msgid "Say why the direct-deposit file is created again (for example, the bank rejected it)."
+msgstr "Indiquez pourquoi le fichier de dépôt direct est créé de nouveau (par exemple, la banque l’a refusé)."
+
+msgid "No one in %(run)s is paid by direct deposit: there is no file to create."
+msgstr "Personne dans %(run)s n’est payé par dépôt direct : il n’y a aucun fichier à créer."

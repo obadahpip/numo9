@@ -13,3 +13,13 @@ class EFTConfig(AppConfig):
     name = "numo9.eft"
     label = "eft"
     verbose_name = _("EFT files")
+
+    def ready(self) -> None:
+        # EFT events in the audit viewer (N-06-T08): labels and ?scope=eft.
+        from numo9.audit.presenter import ACTION_LABELS
+        from numo9.audit.query import register_scope
+
+        from .audit import ACTIONS, SCOPE_TYPES
+
+        ACTION_LABELS.update(ACTIONS)
+        register_scope("eft", SCOPE_TYPES)

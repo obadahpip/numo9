@@ -265,3 +265,120 @@ class EFTOriginator(AuditedModel, OrgOwnedModel):
                 )
         if errors:
             raise ValidationError(errors)
+
+
+# ---- generated files (N-06-T08) ----------------------------------------------------------------
+
+
+class EFTFileStatus(models.TextChoices):
+    GENERATED = "generated", _("Generated")
+    SUPERSEDED = "superseded", _("Replaced")
+
+
+class EFTFile(AuditedModel, OrgOwnedModel):
+    """A CPA 005 file Numo9 wrote (N-06-T08).
+
+    - ``originator`` (PROTECT) and ``file_creation_number`` — the sequence number it took;
+    - ``source_type`` / ``source_id`` — what it pays (``payroll.payrun`` + the run's public id);
+      ``pay_run`` links a payroll file to its run;
+    - ``creation_date`` (in the A record) and ``due_date`` (the pay date);
+    - ``content`` — the file itself, **encrypted** (S-03 ``EncryptedField``: it holds every
+      payee's account number), with ``file_name`` and ``sha256`` (of the clear bytes, shown with
+      the download so the person can compare it with the bank's);
+    - ``payment_count`` / ``total`` — what the bank will move; ``excluded`` — the run's
+      employees not in the file and why (pay by cheque, no net pay), names only, never bank
+      numbers;
+    - ``status`` — ``generated``, or ``superseded`` by a newer file of the same run
+      (``superseded_by``, ``superseded_reason``, ``superseded_at``); at most one generated file
+      per source;
+    - ``download_count`` / ``last_downloaded_at``.
+
+    Generation, replacement and every download are audited (``eft.file.*`` events); the content
+    is left out of the field diff.
+    """
+
+    audit_exclude: ClassVar[frozenset[str]] = frozenset(
+        {"content", "download_count", "last_downloaded_at"}
+    )
+
+    originator = models.ForeignKey(
+        EFTOriginator,
+        on_delete=models.PROTECT,
+        related_name="files",
+        verbose_name=_("EFT originator"),
+    )
+    source_type = models.CharField(_("source type"), max_length=40)
+    source_id = models.CharField(_("source ID"), max_length=64)
+    pay_run = models.ForeignKey(
+        "payroll.PayRun",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="eft_files",
+        verbose_name=_("pay run"),
+    )
+    file_creation_number = models.PositiveSmallIntegerField(_("file creation number"))
+    creation_date = models.DateField(_("creation date"))
+    due_date = models.DateField(_("due date"))
+    file_name = models.CharField(_("file name"), max_length=100)
+    content = EncryptedField(_("file"))
+    sha256 = models.CharField(_("checksum (SHA-256)"), max_length=64)
+    payment_count = models.PositiveIntegerField(_("payments"))
+    total = models.DecimalField(_("total"), max_digits=18, decimal_places=2)
+    excluded = models.JSONField(_("not in the file"), default=list, blank=True)
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=EFTFileStatus.choices,
+        default=EFTFileStatus.GENERATED,
+    )
+    superseded_by = models.OneToOneField(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="replaces",
+        verbose_name=_("replaced by"),
+    )
+    superseded_reason = models.CharField(_("reason replaced"), max_length=300, blank=True)
+    superseded_at = models.DateTimeField(_("replaced at"), null=True, blank=True)
+    download_count = models.PositiveIntegerField(_("downloads"), default=0)
+    last_downloaded_at = models.DateTimeField(_("last downloaded"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("EFT file")
+        verbose_name_plural = _("EFT files")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "source_type", "source_id"),
+                condition=models.Q(status="generated", deleted_at__isnull=True),
+                name="eft_file_one_generated_per_source",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=EFTFileStatus.values),
+                name="eft_file_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(file_creation_number__gte=1)
+                & models.Q(file_creation_number__lte=9999),
+                name="eft_file_number_range",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(payment_count__gte=1) & models.Q(total__gt=0),
+                name="eft_file_pays_something",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status="generated")
+                | (models.Q(superseded_at__isnull=False) & ~models.Q(superseded_reason="")),
+                name="eft_file_superseded_with_reason",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "source_type", "source_id"), name="eft_file_source"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.file_name

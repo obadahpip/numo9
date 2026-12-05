@@ -25909,3 +25909,90 @@ msgstr ""
 
 msgid "Every file creation number of this originator is in use."
 msgstr ""
+
+msgid "Direct-deposit / EFT file created"
+msgstr ""
+
+msgid "EFT file replaced by a new one"
+msgstr ""
+
+msgid "EFT file downloaded"
+msgstr ""
+
+msgid "The file can't be created: %(count)s value(s) don't fit the bank format."
+msgstr ""
+
+msgid "The file can't be created: %(reason)s."
+msgstr ""
+
+msgid "The file didn't pass validation and wasn't saved."
+msgstr ""
+
+msgid "Generated"
+msgstr ""
+
+msgid "Replaced"
+msgstr ""
+
+msgid "source type"
+msgstr ""
+
+msgid "source ID"
+msgstr ""
+
+msgid "creation date"
+msgstr ""
+
+msgid "checksum (SHA-256)"
+msgstr ""
+
+msgid "not in the file"
+msgstr ""
+
+msgid "replaced by"
+msgstr ""
+
+msgid "reason replaced"
+msgstr ""
+
+msgid "replaced at"
+msgstr ""
+
+msgid "downloads"
+msgstr ""
+
+msgid "last downloaded"
+msgstr ""
+
+msgid "EFT file"
+msgstr ""
+
+msgid "Paid by cheque"
+msgstr ""
+
+msgid "No net pay"
+msgstr ""
+
+msgid "No bank details"
+msgstr ""
+
+msgid "Bank details waiting for verification"
+msgstr ""
+
+msgid "Bank details not verified"
+msgstr ""
+
+msgid "Post %(run)s first: the direct-deposit file pays a posted run's net pay."
+msgstr ""
+
+msgid "Choose an active payroll EFT originator (the bank that sends the deposits)."
+msgstr ""
+
+msgid "Verify the bank details of %(names)s, or pay them by cheque, before creating the direct-deposit file."
+msgstr ""
+
+msgid "Say why the direct-deposit file is created again (for example, the bank rejected it)."
+msgstr ""
+
+msgid "No one in %(run)s is paid by direct deposit: there is no file to create."
+msgstr ""
