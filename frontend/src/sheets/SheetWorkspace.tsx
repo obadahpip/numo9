@@ -69,6 +69,7 @@ import { drillHref, drillTarget, isLedgerCell } from "./ledger";
 import { LedgerDialog } from "./LedgerDialog";
 import { lm } from "./ledgerMessages";
 import { tm } from "./templateMessages";
+import { xm } from "./xlsxMessages";
 import { SignOffChips, VersionPanel } from "./VersionPanel";
 import { SheetTabs } from "./SheetTabs";
 import { parsed } from "./engine/workbook";
@@ -924,6 +925,14 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
             {fm(lm.drill)}
           </Link>
         ) : null}
+        <a
+          className="text-sm font-semibold text-fg-link underline"
+          href={sheetsApi.exportUrl(org, id)}
+          download
+          data-xlsx-export=""
+        >
+          {fm(xm.export)}
+        </a>
         <Button
           variant="secondary"
           aria-pressed={showVersions}

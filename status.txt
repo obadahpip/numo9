@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1588   Remaining: 1199   Progress: 56.98%
+TOTAL ATOMIC TASKS: 2787   Completed: 1589   Remaining: 1198   Progress: 57.01%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1942,7 +1942,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ L-04-T02 — Unsupported-function report (cell list)
 ✅ L-04-T03 — XLSX export with formulas; GL functions → value + note with original formula
 ✅ L-04-T04 — Round-trip test suite (values and formulas preserved)
-❌ L-04-T05 — Import/export UI (drag-drop, report dialog)
+✅ L-04-T05 — Import/export UI (drag-drop, report dialog)
 ❌ L-04-T06 — File size/MIME limits via A-06 (25 MB) and virus-scan hook
 
 [G-08]

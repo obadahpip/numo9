@@ -5,6 +5,7 @@
 import type { Cells, StoredCell } from "./engine/cells";
 import type { JsonValue } from "./engine/values";
 import type {
+  ImportReport,
   PatchAnswer,
   PatchChange,
   SheetVersion,
@@ -223,6 +224,21 @@ export class FakeSheetsServer {
   ];
   instantiated: { version: string; body: unknown }[] = [];
   restored: string[] = [];
+  /** L-04: the import report the next import answers with. */
+  imports = 0;
+  importReport: ImportReport = {
+    unsupported: [
+      {
+        tab: "Lead schedule",
+        cell: "G2",
+        formula: "=INDEX(B2:B3,1)",
+        reason: "functions",
+        functions: ["INDEX"],
+      },
+      { tab: "Lead schedule", cell: "H2", formula: "=SUM(B:B)", reason: "syntax", functions: [] },
+    ],
+    truncated: [],
+  };
   /** Who the browser signs in as (self-review is refused). */
   me = "Dana Lee";
 
@@ -309,6 +325,15 @@ export class FakeSheetsServer {
         return { status: 200, body: this.summary(fake) };
       }
       return { status: 200, body: this.data(fake) };
+    }
+    if (/\/sheets\/import$/.test(path) && method === "POST") {
+      this.imports += 1;
+      const created = workbookBody({
+        id: NEW_WORKBOOK_ID,
+        name: "Lead schedule FY2026",
+        url: `/o/${ORG}/accounting/sheets/${NEW_WORKBOOK_ID}`,
+      });
+      return { status: 201, body: { ...created, report: this.importReport } };
     }
     if (/\/sheets\/templates$/.test(path)) {
       return { status: 200, body: { results: this.templates, count: this.templates.length } };

@@ -27,6 +27,7 @@ import { GatedPanel, decisionFromError } from "@/catalogue/Gated";
 import { useFormatMessage } from "@/i18n";
 
 import { refusalMessage, sheetsApi, type Workbook, type WorkbookFilters } from "./api";
+import { ImportXlsx } from "./ImportXlsx";
 import { sm } from "./messages";
 import { tm } from "./templateMessages";
 
@@ -95,6 +96,7 @@ export function SheetsList({ org }: { org: string }) {
           <Button onClick={() => setCreating(true)}>{fm(sm.newSheet)}</Button>
         </div>
       </div>
+      <ImportXlsx org={org} />
       <div className="flex flex-wrap items-end gap-3" role="search">
         <label className={field}>
           {fm(sm.search)}
