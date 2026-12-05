@@ -1,0 +1,124 @@
+# Client management-accounting KPIs
+
+H-13-T01 · Deliverable H-13 (Management-accounting KPIs & dashboard). This page records the
+client's KPI list and formulas, extracted from the management-accounting material the client
+supplies under Agreement 9.1(b), with the **source page of every formula**. It is the input of
+H-13-T11 (load the client's formulas as approved versions) and of the client cases in
+`backend/tests/fixtures/analytics/client_kpis.yaml` (H-13-T12). FN-05-T02 adds the finance KPIs in
+the [Finance KPIs](#finance-kpis-fn-05) section below.
+
+!!! warning "Client material: not yet received"
+    **Status on 2026-12-05: not yet received.** No management-accounting material (KPI list,
+    formulas, worked examples) has been delivered by the client. Until it arrives:
+
+    - the dashboard runs on the **Numo9 default** formulas listed below (every tile carries the
+      "Default formula" badge, and the formulas are labelled "Numo9 default — replace with client
+      formula" in the Formula Registry);
+    - the client columns of the tables below are empty (—);
+    - the client fixture cases stay **xfail (strict)** — they are reported, never passed.
+
+    When the material arrives, follow the [loading procedure](#loading-procedure-h-13-t11) —
+    this page is filled first, then the formulas are loaded and the fixtures flipped.
+
+## What is needed from the client
+
+1. The list of KPIs the client uses for inventory and pricing management, with the name used in
+   the client's reports (English and French if both exist).
+2. For each KPI, the **formula as written in the material** (copied verbatim, with the page or
+   sheet and cell reference), the meaning of every term, and the period convention (per month,
+   per year, annualised, average of opening and closing or of daily balances).
+3. One **worked example per KPI** with the input figures and the expected result, to be used as
+   the acceptance fixture ("each KPI matches the client's source formula on a fixture").
+4. Targets or alert levels the client applies, if any (they become organisation thresholds,
+   not formulas).
+5. Which general-ledger accounts the client treats as **fixed costs** and which as **variable
+   costs** besides cost of goods sold (the cost-account mapping of H-13-T07).
+
+## KPI register
+
+One row per KPI. The **Numo9 default** columns describe what runs today; the **client** columns
+are filled from the material (verbatim formula and source page). Symbols are the Formula Registry
+input names; each is bound to a data source of the fixed catalogue (no free SQL — see
+[Data sources](#data-sources)).
+
+### Profitability
+
+| KPI key (`kpi.inventory.…`) | Numo9 default formula | Inputs → data source | Unit · direction | Client name | Client formula (verbatim) | Source (document, page) | Differences / questions |
+|---|---|---|---|---|---|---|---|
+| `gross_margin_pct` | `(R - C) / R * 100` | R → `revenue`, C → `cogs` | % · higher is better | — | — | — | — |
+| `contribution_margin_pct` | `(R - V) / R * 100` | R → `revenue`, V → `variable_costs` | % · higher is better | — | — | — | — |
+| `gmroi` | `(R - C) / AI` | R → `revenue`, C → `cogs`, AI → `avg_inventory_value` | × · higher is better | — | — | — | Q2 |
+
+### Efficiency
+
+| KPI key (`kpi.inventory.…`) | Numo9 default formula | Inputs → data source | Unit · direction | Client name | Client formula (verbatim) | Source (document, page) | Differences / questions |
+|---|---|---|---|---|---|---|---|
+| `inventory_turnover` | `C / AI` | C → `cogs`, AI → `avg_inventory_value` | × · higher is better | — | — | — | Q1, Q2 |
+| `dio` | `AI / C * N` | AI → `avg_inventory_value`, C → `cogs`, N → `days` | days · lower is better | — | — | — | Q1, Q2 |
+| `sell_through_pct` | `U / (O + RU) * 100` | U → `units_sold`, O → `opening_units`, RU → `units_received` | % · higher is better | — | — | — | Q3 |
+
+### Risk
+
+| KPI key (`kpi.inventory.…`) | Numo9 default formula | Inputs → data source | Unit · direction | Client name | Client formula (verbatim) | Source (document, page) | Differences / questions |
+|---|---|---|---|---|---|---|---|
+| `stockout_rate_pct` | `S / T * 100` | S → `stockout_days`, T → `stock_days` | % · lower is better | — | — | — | Q4 |
+| `break_even_units` | `F / ((R - V) / U)` | F → `fixed_costs`, R → `revenue`, V → `variable_costs`, U → `units_sold` | units · lower is better | — | — | — | Q5 |
+| `margin_of_safety_pct` | `(R - F * R / (R - V)) / R * 100` | R → `revenue`, F → `fixed_costs`, V → `variable_costs` | % · higher is better | — | — | — | Q5 |
+
+## Data sources
+
+The catalogue of `numo9.kpis.sources` (H-13-T03). A client KPI that needs a figure not in this
+list gets a **new catalogue entry** (a task with its own resolver and tests) — never a free query.
+
+| Code | Unit | What it is |
+|---|---|---|
+| `revenue` | CAD | Revenue section of the profit and loss for the period (accounting book) |
+| `cogs` | CAD | Cost of sales section of the profit and loss for the period |
+| `item_revenue` | CAD | Net revenue of sales lines with an item (H-09 sales facts) |
+| `item_cogs` | CAD | COGS of sales lines with an item (H-09 sales facts, cost corrections included) |
+| `units_sold` | units | Net quantity of tracked stock sold (base units, net of returns) |
+| `avg_inventory_value` | CAD | Average of the daily closing stock values over the period (H-10 snapshots) |
+| `on_hand_value` | CAD | Closing stock value on the last day of the period |
+| `opening_units` | units | Tracked stock on hand at the close of the day before the period |
+| `units_received` | units | Receipts and assembly receipts in the period, net of reversals |
+| `stockout_days` | item-days | Item × location days with nothing on hand, from the pair's first stocked day |
+| `stock_days` | item-days | Item × location days counted for the stock-out rate |
+| `days` | days | Calendar days in the period |
+| `fixed_costs` | CAD | Net movement of the accounts mapped as fixed costs (n/a until mapped) |
+| `variable_costs` | CAD | Cost of sales + net movement of the accounts mapped as variable costs |
+
+## Open questions for the client
+
+- **Q1** — Are turnover and DIO per period (as Numo9's default, matching H-10) or annualised?
+- **Q2** — Average inventory: average of daily balances (Numo9) or (opening + closing) ÷ 2?
+- **Q3** — Sell-through on units (Numo9) or on cost value?
+- **Q4** — Stock-out rate on item-days (Numo9), on order lines that could not be filled, or on
+  items out of stock at period end?
+- **Q5** — Which accounts are fixed and which variable costs (cost-account mapping)?
+
+## Loading procedure (H-13-T11)
+
+Executed when the material arrives (see also `manage.py load_client_kpis --help`):
+
+1. Fill the client columns of the KPI register above — name, verbatim formula, document and page
+   — and answer the open questions. Get the page reviewed by the client.
+2. Write the worked examples into `backend/tests/fixtures/analytics/client_kpis.yaml`: set
+   `material.status: received`, `material.received_on`, the source of each case, its inputs and
+   the expected result.
+3. Load every client formula as a **new version** of its `kpi.inventory.*` key with
+   `manage.py load_client_kpis backend/tests/fixtures/analytics/client_kpis.yaml --author <email>`:
+   the command creates drafts (validated: syntax, unknown variables, dry run) with the source note
+   from the fixture, and prints what it did. A second person approves each draft in the formula
+   admin (approver ≠ author, audited). Approved client versions win over the Numo9 default by the
+   registry's resolution order; the tiles lose their "Default formula" badge.
+4. Run `pytest tests/test_kpis_client_fixtures.py`: once `material.status` is `received`, the
+   client cases are no longer expected to fail — each must match its worked example exactly.
+   A case that does not match is a loading error (or a question for the client), never a
+   tolerance change.
+5. Record the client's review (date, reviewer) at the top of this page and replace the
+   "not yet received" status.
+
+## Finance KPIs (FN-05)
+
+Filled by FN-05-T02 in the same structure (group `finance`, keys `kpi.finance.*`). Status:
+not yet received.
