@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1638   Remaining: 1149   Progress: 58.77%
+TOTAL ATOMIC TASKS: 2787   Completed: 1639   Remaining: 1148   Progress: 58.81%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1946,7 +1946,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ L-04-T06 — File size/MIME limits via A-06 (25 MB) and virus-scan hook
 
 [G-08]
-❌ G-08-T01 — Wireframes: computation waterfall, inputs, version diff, provision preview
+✅ G-08-T01 — Wireframes: computation waterfall, inputs, version diff, provision preview
 ❌ G-08-T02 — CorporateTaxRate data model (jurisdiction federal/province, rate type SBD/general/abatement, rate, business limit, effective_from/to) + seed for 2026 published values (client to confirm)
 ❌ G-08-T03 — TaxProfile per org (CCPC flag, provinces of PE with allocation %, business-limit share, associated group note)
 ❌ G-08-T04 — TaxComputation + TaxComputationVersion (inputs snapshot, step results JSON, status Draft/Confirmed, ledger version)
