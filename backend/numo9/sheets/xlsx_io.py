@@ -20,7 +20,11 @@
 - limits: 50 tabs, 10,000 rows × 200 columns, 50,000 filled cells per tab — anything beyond is
   left out and listed in ``truncated``.
 
-**Export** — L-04-T03.
+**Export** — ``export_xlsx(workbook)`` (L-04-T03) writes every live tab: literals, formulas as
+formulas (Excel recalculates them), formats, comments, merges, column widths and freeze panes.
+**Ledger formulas** (GL, GLBAL, TB, GLTAX, ASSETNBV — server-only) are written as their **value**
+computed for the person exporting, with a comment holding the original formula, so the file opens
+in Excel without links or ``#NAME?``; a ``#NOACCESS`` value is written as text.
 """
 
 from __future__ import annotations
@@ -48,6 +52,14 @@ from .formula.parser import Call, ParseError, parse
 from .models import MAX_TABS, CellData, SheetsError, Workbook, Worksheet
 
 EXCEL_EPOCH = dt.datetime(1899, 12, 30)
+XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+NUMBER_FORMATS = {
+    "number": "#,##0.00",
+    "currency": '"$"#,##0.00',
+    "percent": "0.00%",
+    "date": "yyyy-mm-dd",
+    "text": "@",
+}
 FORBIDDEN = re.compile(r"[:\\/?*\[\]]")
 #: Pixels per Excel character width (Calibri 11: 7 px, plus 5 px padding).
 PX_PER_CHAR = 7
@@ -307,4 +319,67 @@ def import_xlsx(organisation: Any, data: bytes, name: str, user: Any = None) -> 
     return ImportResult(workbook, result_unsupported, truncated)
 
 
-__all__ = ["ImportResult", "import_xlsx", "number_format"]
+# ---- export ----------------------------------------------------------------------------------
+
+
+def _excel_value(value: Any) -> Any:
+    if isinstance(value, dict) and "error" in value:
+        return str(value["error"])
+    return value
+
+
+def export_xlsx(workbook: Workbook) -> tuple[bytes, str]:
+    """``(file bytes, file name)`` of the workbook (module docstring)."""
+    import openpyxl
+    from openpyxl.comments import Comment
+
+    from .accounts import has_ledger_calls
+    from .recalc import formula_values, workbook_cells
+
+    sheets = list(workbook.live_sheets())
+    cells_by_tab = workbook_cells(workbook)
+    values = formula_values(workbook, cells_by_tab)  # for the person exporting (ledger scope)
+    book = openpyxl.Workbook()
+    book.remove(book.active)
+    book.calculation.fullCalcOnLoad = True  # formulas carry no cached value: Excel computes them
+    for sheet in sheets:
+        ws = book.create_sheet(title=sheet.name)
+        mine = values.get(sheet.name, {})
+        for where, cell in cells_by_tab.get(sheet.name, {}).items():
+            target = ws[where]
+            stored = cell if isinstance(cell, dict) else {"v": cell}
+            notes: list[str] = []
+            if "f" in stored:
+                formula = str(stored["f"])
+                if has_ledger_calls(stored):
+                    target.value = _excel_value(mine.get(where))
+                    notes.append(
+                        _("Numo9 ledger formula (value as exported): %(formula)s")
+                        % {"formula": formula}
+                    )
+                else:
+                    target.value = formula
+            elif "v" in stored:
+                target.value = _excel_value(stored["v"])
+            fmt = stored.get("z")
+            if fmt in NUMBER_FORMATS:
+                target.number_format = NUMBER_FORMATS[fmt]
+            comment = stored.get("c")
+            if isinstance(comment, dict) and comment.get("text"):
+                notes.insert(0, str(comment["text"]))
+            if notes:
+                author = str(comment.get("by", "")) if isinstance(comment, dict) else ""
+                target.comment = Comment("\n".join(notes), author or "Numo9")
+        for merged in sheet.merges or []:
+            ws.merge_cells(merged)
+        for letters, px in (sheet.col_widths or {}).items():
+            ws.column_dimensions[letters].width = round((int(px) - PX_PADDING) / PX_PER_CHAR, 2)
+        if sheet.frozen_rows or sheet.frozen_cols:
+            ws.freeze_panes = address(sheet.frozen_rows + 1, sheet.frozen_cols + 1)
+    out = io.BytesIO()
+    book.save(out)
+    safe = re.sub(r"[^\w .,()-]+", "-", workbook.name).strip() or "sheet"
+    return out.getvalue(), f"{safe}.xlsx"
+
+
+__all__ = ["ImportResult", "export_xlsx", "import_xlsx", "number_format"]

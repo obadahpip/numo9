@@ -43,6 +43,7 @@ from typing import Any
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Count, Q
+from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
@@ -865,6 +866,24 @@ class WorkbookImportView(LedgerScoped):
         except DjangoValidationError as error:
             return _refused(error)
         return Response({**workbook_body(made.workbook), "report": made.report()}, status=201)
+
+
+class WorkbookExportView(LedgerScoped):
+    """``GET sheets/<id>/export`` — the workbook as an Excel file (L-04-T03): formulas kept,
+    ledger formulas as their value for the person exporting with the formula in a comment."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="sheets_export", responses={200: OpenApiTypes.BINARY})
+    def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse:
+        from .xlsx_io import XLSX_TYPE, export_xlsx
+
+        content, name = export_xlsx(_workbook(public_id))
+        response = HttpResponse(content, content_type=XLSX_TYPE)
+        response["Content-Disposition"] = f'attachment; filename="{name}"'
+        return response
 
 
 __all__ = ["SheetsError"]
