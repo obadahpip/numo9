@@ -1,0 +1,86 @@
+{% extends "documents/base.html" %}
+{% load i18n %}
+{% comment %}K-06-T06 — a management pack on the document baseline (Letter, 1 in margins, gap-43):
+cover, contents, then one section per page group, in the definition's order. Everything printed
+comes from the run's stored content (the ledger snapshot), never from the ledger itself, so a
+published pack re-renders identically (K-06-T07).{% endcomment %}
+{% block title %}{{ cover.title }}{% endblock %}
+{% block style %}
+  .cover { page-break-after: always; padding-block-start: 1.6in; }
+  .cover .title { font-size: 26pt; font-weight: 700; margin: 0 0 8pt; }
+  .cover .subtitle { font-size: 13pt; color: #5B6472; margin-block-end: 28pt; }
+  .cover .entity { font-size: 15pt; font-weight: 600; }
+  .cover .line { font-size: 11pt; margin-block-start: 4pt; }
+  .cover .prepared { margin-block-start: 40pt; font-size: 10pt; color: #5B6472; }
+  .contents { page-break-after: always; }
+  .contents h2 { font-size: 16pt; margin: 0 0 12pt; }
+  .contents ol { padding-inline-start: 18pt; }
+  .contents li { margin-block-end: 6pt; }
+  .contents a { color: #111111; text-decoration: none; }
+  .contents a::after { content: leader('.') target-counter(attr(href), page); }
+  .pack-section { page-break-before: always; }
+  .pack-section h2 { font-size: 15pt; margin: 0 0 4pt; }
+  .pack-section .sub { font-size: 9pt; color: #5B6472; margin-block-end: 12pt; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th.num { text-align: end; }
+  tr.section td { font-weight: 700; padding-block-start: 10pt; border-block-end: 0; }
+  tr.total td { font-weight: 700; border-block-start: 1pt solid #111111; border-block-end: 0; }
+  tr.text td { font-style: italic; color: #5B6472; border-block-end: 0; }
+  .letter h3 { font-size: 11pt; margin: 14pt 0 4pt; }
+  .letter h3.first { font-size: 14pt; margin-block-start: 0; }
+  .letter p { margin: 0 0 8pt; text-align: justify; }
+  .letter .signature { margin-block-start: 22pt; white-space: pre-line; }
+  .prose p { margin: 0 0 8pt; }
+  .metrics td.value { text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+{% endblock %}
+{% block content %}
+  {% if options.cover %}
+  <section class="cover">
+    <div class="title">{{ cover.title }}</div>
+    {% if cover.subtitle %}<div class="subtitle">{{ cover.subtitle }}</div>{% endif %}
+    <div class="entity">{{ cover.legal_name }}</div>
+    {% if cover.display_name and cover.display_name != cover.legal_name %}<div class="line">{{ cover.display_name }}</div>{% endif %}
+    <div class="line">{{ cover.period_label }}</div>
+    <div class="line">{{ cover.book_label }}</div>
+    {% if cover.practice_name %}<div class="prepared">{% blocktranslate with practice=cover.practice_name %}Prepared by {{ practice }}{% endblocktranslate %}</div>{% endif %}
+  </section>
+  {% endif %}
+  {% if options.contents %}
+  <section class="contents">
+    <h2>{% translate "Contents" %}</h2>
+    <ol>{% for section in sections %}<li><a href="#s-{{ forloop.counter }}">{{ section.title }}</a></li>{% endfor %}</ol>
+  </section>
+  {% endif %}
+  {% for section in sections %}
+  <section class="pack-section" id="s-{{ forloop.counter }}">
+    {% if section.kind != "letter" %}<h2>{{ section.title }}</h2>{% endif %}
+    {% if section.kind == "report" %}
+      <div class="sub">{{ section.header.period_label }}{% if section.header.book_label %} · {{ section.header.book_label }}{% endif %}</div>
+      <table>
+        <thead><tr><th></th>{% for column in section.columns %}<th class="num">{{ column.label }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% if not section.table %}<tr><td colspan="{{ section.columns|length|add:1 }}" class="muted">{% translate "No activity in this period" %}</td></tr>{% endif %}
+          {% for row in section.table %}
+          <tr class="{{ row.kind }}"><td style="padding-inline-start: {{ row.indent }}pt">{{ row.label }}</td>{% for cell in row.cells %}<td class="num">{{ cell }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% elif section.kind == "metrics" %}
+      <table class="metrics"><tbody>
+        {% for metric in section.metrics %}<tr><td>{{ metric.label }}</td><td class="value">{{ metric.shown }}</td></tr>{% endfor %}
+      </tbody></table>
+    {% elif section.kind == "letter" %}
+      <div class="letter">
+        {% for block in section.blocks %}
+          {% if block.type == "heading" %}<h3 class="{% if forloop.first %}first{% endif %}">{{ block.text }}</h3>
+          {% elif block.type == "signature" %}<div class="signature">{{ block.text }}</div>
+          {% else %}<p>{{ block.text }}</p>{% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="prose">{% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</div>
+    {% endif %}
+  </section>
+  {% endfor %}
+{% endblock %}
