@@ -1,0 +1,50 @@
+# FN-05-T15 — client finance KPI acceptance fixtures ("KPIs match client formulas once supplied",
+# Project_Phases.md, FN-05). Transcribed from the client's finance KPI material; procedure:
+# docs/analytics/client-kpis.md § Finance KPIs (FN-05) and § Loading procedure.
+#
+# STATUS: NOT YET RECEIVED (recorded 2026-12-05). Until material.status is "received" every case
+# below is reported xfail (strict) by tests/test_finance_kpis_client_fixtures.py — never passed.
+# When the material arrives: same steps as tests/fixtures/analytics/client_kpis.yaml (status,
+# formulas with their source page, the worked examples), then
+#   manage.py load_client_kpis tests/fixtures/analytics/client_finance_kpis.yaml --author … --approver …
+material:
+  status: not_yet_received
+  received_on: null
+  reference: null
+formulas: []
+cases:
+  - id: client-debt-to-equity-1
+    kpi: kpi.finance.debt_to_equity
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-current-portion-ratio-pct-1
+    kpi: kpi.finance.current_portion_ratio_pct
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-average-cost-of-debt-pct-1
+    kpi: kpi.finance.average_cost_of_debt_pct
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-dscr-1
+    kpi: kpi.finance.dscr
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-interest-coverage-1
+    kpi: kpi.finance.interest_coverage
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-discounts-captured-pct-1
+    kpi: kpi.finance.discounts_captured_pct
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-forgone-discount-cost-pct-1
+    kpi: kpi.finance.forgone_discount_cost_pct
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
