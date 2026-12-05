@@ -24,11 +24,6 @@ export const gifiMessages = defineMessages({
       "{count, plural, one {# account with a tax-book balance blocks the export} other {# accounts with a tax-book balance block the export}}",
     description: "Warning: unmapped accounts with a balance stop the T2 export",
   },
-  date: {
-    id: "gifi.mapper.date",
-    defaultMessage: "Mappings in force on",
-    description: "Label of the date whose mappings the screen shows (default: the last year end)",
-  },
   effectiveFrom: {
     id: "gifi.mapper.effectiveFrom",
     defaultMessage: "New mappings apply from (optional)",
@@ -171,7 +166,7 @@ export const gifiMessages = defineMessages({
   exportDescription: {
     id: "gifi.export.description",
     defaultMessage:
-      "Schedules 100, 125 and 141 from the tax book. Check the tie-out before you download.",
+      "Schedules 100, 125 and 141 from the tax book. Review the tie-out before you download.",
     description: "Description of the export dialog",
   },
   yearEnd: {
