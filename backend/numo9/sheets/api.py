@@ -666,8 +666,10 @@ class TemplateListView(LedgerScoped):
     @requires_feature(READ)
     @extend_schema(operation_id="sheets_templates_list", responses={200: OpenApiTypes.OBJECT})
     def get(self, request: Request, org: Any) -> Response:
+        from .builtin_templates import ensure_builtin_templates
         from .templates import available_templates
 
+        ensure_builtin_templates()
         found = [template_body(t, v) for t, v in available_templates(current_org())]
         return Response({"results": found, "count": len(found)})
 
