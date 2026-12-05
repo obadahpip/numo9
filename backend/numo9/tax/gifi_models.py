@@ -77,3 +77,90 @@ class GifiMapping(AuditedModel, OrgOwnedModel):
     def save(self, *args: Any, **kwargs: Any) -> None:
         self.clean()
         super().save(*args, **kwargs)
+
+
+# ---- Schedule 141 — notes checklist (G-07-T06) ---------------------------------------------------
+
+
+class EngagementType(models.TextChoices):
+    """The accountant's involvement with the financial statements (Schedule 141 Part 2)."""
+
+    AUDIT = "audit", _("Audit report")
+    REVIEW = "review", _("Review engagement report")
+    COMPILATION = "compilation", _("Compilation engagement (formerly Notice to Reader)")
+    NONE = "none", _("No accountant's report (prepared by the corporation)")
+
+
+class AccountingStandard(models.TextChoices):
+    ASPE = "aspe", _("ASPE")
+    IFRS = "ifrs", _("IFRS")
+    OTHER = "other", _("Other / disclosed basis")
+
+
+class Schedule141(AuditedModel, OrgOwnedModel):
+    """The Schedule 141 notes-checklist answers of one tax year (G-07-T06), one per year end.
+
+    Until someone saves the year, ``numo9.tax.schedule141.block`` offers defaults: prepared by
+    the organisation's practice (its active practice assignment, A-01) with a compilation
+    engagement, a professional designation and not connected; no reservation; notes prepared;
+    the yes/no flags no. The engagement type moves to K-06's engagement templates when they
+    exist; the field stays the record of what was filed.
+    """
+
+    year_end = models.DateField(_("tax year end"))
+    engagement_type = models.CharField(
+        _("type of involvement"),
+        max_length=16,
+        choices=EngagementType.choices,
+        default=EngagementType.COMPILATION,
+    )
+    prepared_by_practice = models.BooleanField(_("prepared by the practice"), default=True)
+    accountant_name = models.CharField(_("accountant or firm"), max_length=200, blank=True)
+    professional_designation = models.BooleanField(
+        _("the accountant has a professional designation"), default=True
+    )
+    connected = models.BooleanField(
+        _("the accountant is connected with the corporation"), default=False
+    )
+    reservation = models.BooleanField(_("the report expresses a reservation"), default=False)
+    notes_prepared = models.BooleanField(
+        _("notes to the financial statements prepared"), default=True
+    )
+    subsequent_events = models.BooleanField(_("subsequent events disclosed"), default=False)
+    asset_revaluation = models.BooleanField(_("assets revalued"), default=False)
+    contingent_liabilities = models.BooleanField(
+        _("contingent liabilities disclosed"), default=False
+    )
+    commitments = models.BooleanField(_("commitments disclosed"), default=False)
+    joint_ventures = models.BooleanField(
+        _("investments in joint ventures or partnerships"), default=False
+    )
+    accounting_standard = models.CharField(
+        _("accounting standards"),
+        max_length=8,
+        choices=AccountingStandard.choices,
+        default=AccountingStandard.ASPE,
+    )
+
+    class Meta:
+        ordering = ("-year_end",)
+        verbose_name = _("Schedule 141")
+        verbose_name_plural = _("Schedule 141 answers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "year_end"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="tax_schedule141_one_per_year",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(engagement_type__in=EngagementType.values),
+                name="tax_schedule141_engagement_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(accounting_standard__in=AccountingStandard.values),
+                name="tax_schedule141_standard_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"Schedule 141 {self.year_end}"

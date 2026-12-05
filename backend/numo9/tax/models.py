@@ -1217,4 +1217,4 @@ class ReturnLine(models.Model):
 
 # ---- GIFI mappings (G-07-T02): their own module, registered here ---------------------------------
 
-from .gifi_models import GifiMapping  # noqa: E402, F401
+from .gifi_models import GifiMapping, Schedule141  # noqa: E402, F401

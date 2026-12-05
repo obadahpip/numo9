@@ -186,6 +186,23 @@ dated mapping applies; a sub-account without either inherits its parent's mappin
 | `effective_from` | date | no | First day the mapping is in force; one live row per account and date (`tax_gifimapping_one_per_account_date`) |
 | `note` | varchar(200) | no | Why the mapping changed (optional) |
 
+### `tax_schedule141` — Schedule 141 answers {#tax-schedule141}
+
+The notes-checklist answers of one tax year (G-07-T06), one live row per organisation and year end
+(`tax_schedule141_one_per_year`); until saved, `numo9.tax.schedule141.block` offers defaults from
+the organisation's practice. `OrgOwnedModel` and `AuditedModel`.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `year_end` | date | no | The tax year end |
+| `engagement_type` | varchar(16) | no | `audit`, `review`, `compilation` (formerly Notice to Reader) or `none` (`tax_schedule141_engagement_valid`) |
+| `prepared_by_practice` | boolean | no | The organisation's practice prepared the statements (false with `none`) |
+| `accountant_name` | varchar(200) | no | Accountant or firm (default: the practice's name) |
+| `professional_designation`, `connected`, `reservation` | boolean | no | Parts 1 and 3: designation, connected with the corporation, reservation expressed (false with `none`) |
+| `notes_prepared`, `subsequent_events`, `asset_revaluation`, `contingent_liabilities`, `commitments`, `joint_ventures` | boolean | no | Part 4 other information |
+| `accounting_standard` | varchar(8) | no | `aspe`, `ifrs` or `other` (`tax_schedule141_standard_valid`) |
+
 ## Conversion balances (`conversion`) {#conversion}
 
 ### `conversion_conversionsession` — Conversion {#conversion-conversionsession}
