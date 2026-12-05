@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from typing import Any, ClassVar
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -250,8 +251,194 @@ class ProvinceAllocation(AuditedModel, OrgOwnedModel):
         return f"{self.province} {self.percent} %"
 
 
+class VersionStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    CONFIRMED = "confirmed", _("Confirmed")
+
+
+def money(label: Any, *, signed: bool = False, **kwargs: Any) -> Any:
+    from decimal import Decimal
+
+    return models.DecimalField(
+        label,
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        default=Decimal("0.00"),
+        **kwargs,
+    )
+
+
+class TaxComputation(AuditedModel, OrgOwnedModel):
+    """The corporate tax computation of one tax year (module docstring)."""
+
+    audit_exclude: ClassVar[frozenset[str]] = frozenset(
+        {"last_number", "stale_reason", "marked_stale_at"}
+    )
+
+    tax_year = models.PositiveSmallIntegerField(_("tax year"))
+    year_start = models.DateField(_("first day of the tax year"))
+    year_end = models.DateField(_("last day of the tax year"))
+    loss_to_apply = models.DecimalField(
+        _("non-capital loss to apply"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        null=True,
+        blank=True,
+        help_text=_("Empty: the most that can be applied."),
+    )
+    last_number = models.PositiveIntegerField(_("last version number"), default=0)
+    confirmed_version = models.ForeignKey(
+        "corptax.TaxComputationVersion",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("confirmed version"),
+    )
+    stale_reason = models.CharField(_("out of date because"), max_length=200, blank=True)
+    marked_stale_at = models.DateTimeField(_("marked out of date at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-tax_year",)
+        verbose_name = _("corporate tax computation")
+        verbose_name_plural = _("corporate tax computations")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "tax_year"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="corptax_computation_one_per_year",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(year_start__lte=models.F("year_end")),
+                name="corptax_computation_dates_ordered",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(loss_to_apply__isnull=True) | models.Q(loss_to_apply__gte=0),
+                name="corptax_computation_loss_not_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(tax_year__gte=1900, tax_year__lte=2999),
+                name="corptax_computation_tax_year_range",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.audit_label()
+
+    def audit_label(self) -> str:
+        return str(_("Corporate tax, tax year %(year)s") % {"year": self.tax_year})
+
+
+class TaxComputationVersion(OrgOwnedModel):
+    """One computed version of a tax year's computation (module docstring)."""
+
+    computation = models.ForeignKey(
+        TaxComputation,
+        on_delete=models.PROTECT,
+        related_name="versions",
+        verbose_name=_("computation"),
+    )
+    number = models.PositiveIntegerField(_("version"))
+    status = models.CharField(
+        _("status"), max_length=10, choices=VersionStatus.choices, default=VersionStatus.DRAFT
+    )
+    inputs = models.JSONField(_("inputs snapshot"), default=dict)
+    steps = models.JSONField(_("step results"), default=dict)
+    net_income_for_tax = money(_("net income for tax"))
+    taxable_income = money(_("taxable income"))
+    federal_tax = money(_("federal tax"))
+    provincial_tax = money(_("provincial tax"))
+    total_tax = money(_("total tax"))
+    paid = money(_("instalments and credits paid"))
+    balance = money(_("balance owing (refund when negative)"))
+    loss_created = money(_("non-capital loss of the year"))
+    ledger_version = models.CharField(_("ledger version"), max_length=200)
+    cca_feed_version = models.PositiveIntegerField(_("CCA data version"), default=0)
+    computed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("computed by"),
+    )
+    confirmed_at = models.DateTimeField(_("confirmed at"), null=True, blank=True)
+    confirmed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("confirmed by"),
+    )
+    provision_journal = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("provision journal"),
+    )
+    provision_amount = money(_("provision posted (difference from the last confirmed)"))
+
+    class Meta:
+        ordering = ("-number",)
+        verbose_name = _("corporate tax computation version")
+        verbose_name_plural = _("corporate tax computation versions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("computation", "number"), name="corptax_version_unique_number"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=VersionStatus.values),
+                name="corptax_version_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status="confirmed") | models.Q(confirmed_at__isnull=False),
+                name="corptax_version_confirmed_has_time",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.computation_id} v{self.number} ({self.status})"
+
+    @property
+    def is_confirmed(self) -> bool:
+        return self.status == VersionStatus.CONFIRMED
+
+    def refuse_change(self) -> CorptaxError:
+        return CorptaxError.on(
+            "status",
+            _("Version %(number)s is confirmed and can't change: recompute to make a new version.")
+            % {"number": self.number},
+            "tax.corporate.version_confirmed",
+        )
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.pk is not None:
+            stored = (
+                type(self)._base_manager.filter(pk=self.pk).values_list("status", flat=True).first()
+            )
+            if stored == VersionStatus.CONFIRMED:
+                raise self.refuse_change()
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> Any:
+        if self.is_confirmed:
+            raise self.refuse_change()
+        return super().delete(*args, **kwargs)
+
+    def soft_delete(self) -> None:
+        if self.is_confirmed:
+            raise self.refuse_change()
+        super().soft_delete()
+
+
 __all__ = [
     "PROVINCES",
+    "TaxComputation",
+    "TaxComputationVersion",
+    "VersionStatus",
     "CorporateTaxRate",
     "CorptaxError",
     "Jurisdiction",
