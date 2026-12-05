@@ -448,7 +448,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 20,
-      "feature_count": 10,
+      "feature_count": 12,
       "features": [
         {
           "key": "tax.codes.read",
@@ -523,10 +523,26 @@
           "is_read_only": true
         },
         {
+          "key": "tax.gifi.read",
+          "description": "See GIFI mappings and the T2 GIFI export and download it",
+          "description_i18n_key": "catalogue.feature.tax.gifi.read",
+          "area": "gifi",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
           "key": "tax.corporate.write",
           "description": "Compute the corporate tax, change its inputs and confirm it with the provision journal",
           "description_i18n_key": "catalogue.feature.tax.corporate.write",
           "area": "corporate",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "tax.gifi.write",
+          "description": "Map accounts to GIFI codes and answer Schedule 141",
+          "description_i18n_key": "catalogue.feature.tax.gifi.write",
+          "area": "gifi",
           "action": "write",
           "is_read_only": false
         }
@@ -542,8 +558,33 @@
       "status_label": "Active",
       "billable": true,
       "sort": 30,
-      "feature_count": 0,
-      "features": []
+      "feature_count": 3,
+      "features": [
+        {
+          "key": "payroll.hr_core.read",
+          "description": "See employees and contractors, their employment and province history (SIN and bank numbers masked)",
+          "description_i18n_key": "catalogue.feature.payroll.hr_core.read",
+          "area": "hr_core",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "payroll.hr_core.write",
+          "description": "Add, change, import and archive employees and contractors and change their status",
+          "description_i18n_key": "catalogue.feature.payroll.hr_core.write",
+          "area": "hr_core",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "payroll.core.read",
+          "description": "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date",
+          "description_i18n_key": "catalogue.feature.payroll.core.read",
+          "area": "core",
+          "action": "read",
+          "is_read_only": true
+        }
+      ]
     },
     {
       "code": "inventory",
@@ -555,7 +596,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 40,
-      "feature_count": 4,
+      "feature_count": 8,
       "features": [
         {
           "key": "inventory.items.read",
@@ -586,6 +627,38 @@
           "description": "Change the inventory analytics settings (ABC class thresholds)",
           "description_i18n_key": "catalogue.feature.inventory.analytics.write",
           "area": "analytics",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "inventory.eoq.read",
+          "description": "See EOQ parameters, the economic order quantity, safety stock and reorder point with their explanation",
+          "description_i18n_key": "catalogue.feature.inventory.eoq.read",
+          "area": "eoq",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "inventory.pricing.read",
+          "description": "See margins and contribution margin, variable cost rules and price scenarios",
+          "description_i18n_key": "catalogue.feature.inventory.pricing.read",
+          "area": "pricing",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "inventory.eoq.write",
+          "description": "Edit EOQ parameters, derive them from sales history and change the EOQ settings",
+          "description_i18n_key": "catalogue.feature.inventory.eoq.write",
+          "area": "eoq",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "inventory.pricing.write",
+          "description": "Create, edit and apply price scenarios, and manage variable cost rules",
+          "description_i18n_key": "catalogue.feature.inventory.pricing.write",
+          "area": "pricing",
           "action": "write",
           "is_read_only": false
         }
