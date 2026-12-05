@@ -25,6 +25,8 @@ ignored, like ``v``.
 A comment (``c``) whose text is new or changed is stamped with the saver's name and the time; an
 unchanged comment keeps its stamp.
 
+A saved change clears the workbook's sign-offs (L-03-T05, ``signoffs_cleared``).
+
 A read-only workbook (L-03 period lock; a deleted workbook) refuses patches.
 """
 
@@ -41,8 +43,10 @@ from django.utils.translation import gettext_lazy as _
 from .accounts import bind, literal_codes
 from .cells import is_blank, validate_cell
 from .ledger import Chart
+from .locking import assert_unlocked
 from .models import CellChange, CellData, SheetsError, Worksheet
 from .recalc import formula_values, workbook_cells
+from .signoff import clear_signoffs
 
 MAX_CHANGES = 20_000
 
@@ -62,6 +66,8 @@ class PatchResult:
     conflicts: list[Conflict] = field(default_factory=list)
     remote: dict[str, Any] = field(default_factory=dict)
     values: dict[str, Any] = field(default_factory=dict)
+    #: The change cleared the workbook's sign-offs (L-03-T05).
+    signoffs_cleared: bool = False
 
 
 class PatchError(ValidationError):
@@ -120,6 +126,7 @@ def apply_patch(
     """Apply ``changes`` made on ``base_version`` of ``sheet`` (module docstring)."""
     if sheet.workbook.read_only or sheet.deleted_at is not None:
         raise SheetsError.on("cells", _("This sheet is read-only."), "sheets.workbook.read_only")
+    assert_unlocked(sheet.workbook, user)  # L-03-T06: a locked GL period
     if len(changes) > MAX_CHANGES:
         raise PatchError(
             [
@@ -219,6 +226,7 @@ def apply_patch(
             ).save()
             type(workbook)._base_manager.filter(pk=workbook.pk).update(updated_by=user)
             result.version = data.version
+            result.signoffs_cleared = clear_signoffs(workbook, user)
         mine = set(result.applied)
         result.remote = {
             where: data.cells.get(where)

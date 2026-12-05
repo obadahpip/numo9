@@ -9084,6 +9084,52 @@
       "staleCell": "Plus à jour — Tout actualiser",
       "title": "Insérer une valeur du grand livre dans {cell}",
       "to": "Au"
+    },
+    "lock": {
+      "hint": "Pour la modifier, déverrouillez la période dans Paramètres › Dates de verrouillage.",
+      "open": "Ouvrir les dates de verrouillage",
+      "title": "Lecture seule : la période de cette feuille est verrouillée."
+    },
+    "signoff": {
+      "action": "{role, select, reviewed {Réviser} other {Préparer}}",
+      "cleared": "Approbations effacées : la feuille a changé après son approbation. Préparez-la et révisez-la de nouveau.",
+      "failed": "L'approbation n'a pas pu être enregistrée.",
+      "group": "Approbation",
+      "notSigned": "{role, select, reviewed {Révisée} other {Préparée}} — pas encore",
+      "signed": "{role, select, reviewed {Révisée} other {Préparée}} par {name} · {when}"
+    },
+    "templates": {
+      "badPeriod": "Choisissez un premier et un dernier jour; le premier ne peut pas suivre le dernier.",
+      "create": "Créer la feuille",
+      "createFailed": "La feuille n'a pas pu être créée.",
+      "failed": "Les modèles n'ont pas pu être chargés.",
+      "fromTemplate": "Nouvelle feuille à partir d'un modèle",
+      "month": "Mois",
+      "none": "Aucun modèle ne correspond.",
+      "scope": "{scope, select, builtin {Intégrés} practice {Cabinet} organisation {Cette organisation} other {Tous}} {count, number}",
+      "scopeGroup": "Afficher les modèles",
+      "scopeOf": "{scope, select, builtin {Intégré} practice {{owner}} other {Cette organisation}} · v{version, number}",
+      "search": "Chercher un modèle",
+      "sheetName": "Nom de la feuille",
+      "title": "Modèles",
+      "versionOf": "Version publiée {version, number} — une version publiée ne change jamais",
+      "defaultName": "{template} — {end}"
+    },
+    "versions": {
+      "button": "Versions",
+      "cancel": "Annuler",
+      "failed": "Les versions n'ont pas pu être chargées.",
+      "item": "v{number, number} · {reason, select, prepared {Préparée} reviewed {Révisée} created {Créée à partir d'un modèle} other {Point de sauvegarde}}{name, select, none {} other { — {name}}}",
+      "none": "Aucune version pour l'instant : un point de sauvegarde ou une approbation en enregistre une.",
+      "openCopy": "Ouvrir la copie",
+      "reason": "Raison (affichée dans l'historique)",
+      "restore": "Restaurer en copie",
+      "restoreFailed": "La version n'a pas pu être restaurée.",
+      "restored": "Restaurée dans une nouvelle feuille : {name}.",
+      "saveFailed": "Le point de sauvegarde n'a pas pu être enregistré.",
+      "savePoint": "Point de sauvegarde",
+      "savePointTitle": "Nouveau point de sauvegarde",
+      "title": "Versions"
     }
   },
   "shell": {

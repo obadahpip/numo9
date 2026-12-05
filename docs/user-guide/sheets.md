@@ -10,7 +10,7 @@ papers* to see them and *Create, edit, rename and delete working papers* to chan
 
 - **Search by name** finds a sheet as you type.
 - **Period** shows the sheets whose period overlaps the month you choose; **Tag** and **From
-  template** (Blank sheet or the template a sheet was made from — templates come with L-03) narrow
+  template** (Blank sheet or the template a sheet was made from — see Templates below) narrow
   the list further. **Clear filters** shows everything again.
 - Each row shows the period, the tags, the template, the number of tabs and who changed the sheet
   last.
@@ -137,6 +137,51 @@ book; the formula is shown before you insert it, so you never have to type it.
   returns, fixed assets or the CCA schedule) a cell shows `#NOACCESS`.
 
 Full rules: [Sheets ledger functions](../architecture/sheets-ledger-functions.md).
+
+## Templates
+
+**New from template** (on the sheets list) opens the gallery: the templates that come with Numo9,
+those your accounting practice publishes for all its clients and your organisation's own. The
+chips filter by who publishes them; search finds a template by name. Choose a template, then the
+month (or the first and last day), the book and, if you like, the sheet's name — **Create sheet**
+opens the new sheet with the figures of that period already filled in.
+
+| Built-in template | What it shows | Ties to |
+|---|---|---|
+| Lead schedule | Assets, liabilities, equity, revenue and expenses: prior balance, movement, balance, checks | Trial balance |
+| Bank reconciliation | Ledger balance of the bank account vs the statement, deposits in transit, outstanding cheques | Bank account balance |
+| AR / AP reconciliation | Control account vs the aged receivables / payables total you enter | Control account balance |
+| CCA continuity | Closing UCC per class (tax book) next to the register's net book value | CCA schedule, asset continuity |
+| Loan continuity | Opening, advances less repayments and closing of the loan, vs the lender's statement | Loan account balance |
+| Book reconciliation | Accounting net income to net income for tax | Book reconciliation report |
+
+- Templates fill in the period's first and last day, the day before (opening balances), the book,
+  your organisation's name and the accounts they need (the bank, AR, AP or loan account; the code
+  ranges of each account type). If your chart has no such account, the cell stays empty and the
+  rest of the sheet still works.
+- A template's **published version never changes**: an improvement is a new version, and new
+  sheets use the latest one. Sheets made earlier keep what they were made from (the list's *From
+  template* filter shows it).
+
+## Versions and sign-off
+
+- **Versions** (toolbar) opens the timeline. **Save point** stores the whole sheet — every tab,
+  value, format and comment — with the reason you give ("Before adjusting entries"). **Restore as
+  a copy** makes a new sheet from any version, named "<sheet> (v2)"; the sheet you are in is never
+  overwritten.
+- The chips next to the title show **Prepared by** and **Reviewed by** with the person and the
+  time. **Prepare** first, then someone else **Reviews** — you can't review a sheet you prepared.
+  Each sign-off stores a version of what was signed.
+- Changing anything after a sign-off (a cell, a tab) clears both sign-offs, and the sheet says so:
+  the reviewer saw a different sheet. Prepare and review it again.
+
+## Locked periods
+
+When the general-ledger lock date (Settings › Lock dates) or a closed year covers a sheet's
+period end, the sheet is **read-only** for you: a banner names the lock, and typing, pasting,
+formats, comments, tabs and sign-offs are off. You can still read, copy, save a version and
+restore a copy. To change the sheet, the period has to be unlocked first. An *advisers only* lock
+still lets your accountant edit.
 
 ## Keyboard shortcuts
 

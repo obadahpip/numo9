@@ -18,7 +18,13 @@
 - ``sheets/<id>/refresh`` — ``POST``: Refresh all — every tab recalculated with live ledger
   values in one request (L-02-T05);
 - ``sheets/<id>/ledger-status`` — ``GET`` ``version``: the ledger version now and ``stale``
-  (L-02-T09).
+  (L-02-T09);
+- ``sheets/templates`` — ``GET`` the gallery; ``sheets/templates/<version>/instantiate`` —
+  ``POST`` a new sheet for a period (L-03-T03);
+- ``sheets/<id>/versions`` — ``GET`` the timeline, ``POST`` a save point;
+  ``sheets/<id>/versions/<version>/restore`` — ``POST`` restore as a copy (L-03-T04);
+- ``sheets/<id>/signoff`` — ``POST`` ``{role}`` prepared / reviewed (L-03-T05); any later change
+  clears the sign-offs.
 
 Ledger functions (L-02) are evaluated for the person making the request (``LedgerScoped``): the
 cells' ``v`` in a tab read are the reader's values, with the ledger version they were computed at.
@@ -57,16 +63,35 @@ from .accounts import has_ledger_calls, needs_chart, show_cells
 from .cells import MAX_COLS, MAX_ROWS
 from .ledger import Chart
 from .ledger_functions import close_scope, current_scope, open_scope
-from .models import CellData, SheetsError, Workbook, Worksheet
+from .locking import assert_unlocked, period_lock
+from .models import (
+    CellData,
+    SheetsError,
+    SheetVersion,
+    TemplateVersion,
+    TemplateVersionStatus,
+    VersionReason,
+    Workbook,
+    Worksheet,
+)
 from .patching import PatchError, apply_patch, changes_since
 from .permissions import SHEETS_MANAGE, SHEETS_VIEW
 from .recalc import formula_values, workbook_cells
+from .signoff import clear_signoffs, sign_off, signoffs
 from .tabs import delete_tab, move_tab, refresh_values, rename_tab, store_values
 
 READ = "accounting.sheets.read"
 WRITE = "accounting.sheets.write"
 CONFLICT_CODES = frozenset(
-    {"sheets.workbook.read_only", "sheets.patch.version", "sheets.sheet.last"}
+    {
+        "sheets.workbook.read_only",
+        "sheets.patch.version",
+        "sheets.sheet.last",
+        "sheets.signoff.self_review",
+        "sheets.signoff.already",
+        "sheets.signoff.not_prepared",
+        "sheets.workbook.locked",
+    }
 )
 
 
@@ -92,7 +117,7 @@ class LedgerScoped(APIView):
 def _workbook(public_id: Any) -> Workbook:
     found: Workbook | None = (
         Workbook.objects.filter(public_id=public_id, deleted_at__isnull=True)
-        .select_related("organisation", "updated_by")
+        .select_related("organisation", "updated_by", "prepared_by", "reviewed_by")
         .first()
     )
     if found is None:
@@ -176,8 +201,14 @@ def tab_body(sheet: Worksheet) -> dict[str, Any]:
     }
 
 
-def workbook_body(workbook: Workbook, tabs: list[Worksheet] | None = None) -> dict[str, Any]:
+def workbook_body(
+    workbook: Workbook, tabs: list[Worksheet] | None = None, *, lock: bool = True
+) -> dict[str, Any]:
+    """The workbook for the API; ``lock`` adds the period lock of the requesting person
+    (L-03-T06: ``read_only`` and ``lock`` with its reason) — off in the list (one query per row)."""
     tabs = tabs if tabs is not None else list(workbook.live_sheets())
+    scope = current_scope()
+    period = period_lock(workbook, scope.user if scope else None) if lock else None
     return {
         "id": str(workbook.public_id),
         "name": workbook.name,
@@ -186,11 +217,13 @@ def workbook_body(workbook: Workbook, tabs: list[Worksheet] | None = None) -> di
         "tags": workbook.tags,
         "template_origin": workbook.template_origin,
         "version": workbook.version,
-        "read_only": workbook.read_only,
+        "read_only": workbook.read_only or period is not None,
+        "lock": period,
         "updated_at": workbook.updated_at,
         "updated_by": _person(workbook.updated_by),
         "url": f"/o/{workbook.organisation.public_id}/accounting/sheets/{workbook.public_id}",
         "tabs": [tab_body(t) for t in tabs],
+        "signoffs": signoffs(workbook),
     }
 
 
@@ -251,9 +284,9 @@ class WorkbookListView(LedgerScoped):
         templates = sorted(
             {t for t in live.values_list("template_origin", flat=True) if t}, key=str.lower
         )
-        rows = live.select_related("organisation", "updated_by").annotate(
-            tab_count=Count("sheets", filter=Q(sheets__deleted_at__isnull=True))
-        )
+        rows = live.select_related(
+            "organisation", "updated_by", "prepared_by", "reviewed_by"
+        ).annotate(tab_count=Count("sheets", filter=Q(sheets__deleted_at__isnull=True)))
         if q := (params.get("q") or "").strip():
             rows = rows.filter(name__icontains=q)
         if period := params.get("period"):
@@ -274,7 +307,8 @@ class WorkbookListView(LedgerScoped):
         return Response(
             {
                 "results": [
-                    {**workbook_body(w, []), "tab_count": getattr(w, "tab_count", 0)} for w in found
+                    {**workbook_body(w, [], lock=False), "tab_count": getattr(w, "tab_count", 0)}
+                    for w in found
                 ],
                 "count": len(found),
                 "tags": all_tags,
@@ -324,6 +358,10 @@ class WorkbookDetailView(LedgerScoped):
     def patch(self, request: Request, org: Any, public_id: Any) -> Response:
         workbook = _workbook(public_id)
         data = _valid(WorkbookSerializer, request.data, partial=True)
+        try:
+            assert_unlocked(workbook, _user(request))
+        except DjangoValidationError as error:
+            return _refused(error)
         for name in ("name", "period_start", "period_end", "tags"):
             if name in data:
                 setattr(workbook, name, data[name])
@@ -338,7 +376,12 @@ class WorkbookDetailView(LedgerScoped):
     @requires_feature(WRITE)
     @extend_schema(operation_id="sheets_delete", responses={204: None})
     def delete(self, request: Request, org: Any, public_id: Any) -> Response:
-        _workbook(public_id).soft_delete()
+        workbook = _workbook(public_id)
+        try:
+            assert_unlocked(workbook, _user(request))
+        except DjangoValidationError as error:
+            return _refused(error)
+        workbook.soft_delete()
         return Response(status=204)
 
 
@@ -363,10 +406,12 @@ class TabListView(LedgerScoped):
         workbook = _workbook(public_id)
         data = _valid(TabSerializer, request.data)
         try:
+            assert_unlocked(workbook, _user(request))
             with transaction.atomic():
                 sheet = Worksheet.add(workbook, data.get("name", ""), created_by=_user(request))
                 Workbook._base_manager.filter(pk=workbook.pk).update(version=workbook.version + 1)
                 refresh_values(workbook)  # formulas that named a tab of this name come back
+                clear_signoffs(workbook, _user(request))
         except DjangoValidationError as error:
             return _refused(error)
         return Response(tab_body(sheet), status=201)
@@ -410,6 +455,7 @@ class TabDetailView(LedgerScoped):
                 status=409,
             )
         try:
+            assert_unlocked(sheet.workbook, _user(request))
             with transaction.atomic():
                 for name in ("frozen_rows", "frozen_cols", "col_widths"):
                     if name in data:
@@ -421,6 +467,8 @@ class TabDetailView(LedgerScoped):
                 if "position" in data:
                     move_tab(sheet, data["position"])
                     sheet.refresh_from_db()
+                if "name" in data or "position" in data:
+                    clear_signoffs(sheet.workbook, _user(request))
         except DjangoValidationError as error:
             return _refused(error)
         return Response(tab_body(sheet))
@@ -433,8 +481,10 @@ class TabDetailView(LedgerScoped):
     ) -> Response:
         sheet = _tab(workbook_public_id, public_id)
         try:
+            assert_unlocked(sheet.workbook, _user(request))
             delete_tab(sheet)
             refresh_values(sheet.workbook)
+            clear_signoffs(sheet.workbook, _user(request))
         except DjangoValidationError as error:
             return _refused(error)
         return Response(status=204)
@@ -464,6 +514,7 @@ class TabPatchView(LedgerScoped):
                 "conflicts": [asdict(c) for c in result.conflicts],
                 "remote": result.remote,
                 "values": result.values,
+                "signoffs_cleared": result.signoffs_cleared,
             }
         )
 
@@ -541,6 +592,7 @@ class WorkbookRefreshView(LedgerScoped):
         if (
             not workbook.read_only
             and user is not None
+            and period_lock(workbook, user) is None
             and has_perm(user, workbook.organisation, SHEETS_MANAGE.key)
         ):
             store_values(workbook, values)
@@ -555,6 +607,226 @@ class WorkbookRefreshView(LedgerScoped):
                 "tabs": [{"id": str(t.public_id), "values": values.get(t.name, {})} for t in tabs],
             }
         )
+
+
+# ---- templates (L-03) ----------------------------------------------------------------------------
+
+
+def _preview(content: dict[str, Any], rows: int = 6, cols: int = 4) -> list[list[str]]:
+    """The first rows × columns of a template's first tab as text (gallery thumbnail)."""
+    from .cells import address
+
+    cells = (content.get("tabs") or [{}])[0].get("cells", {})
+    grid: list[list[str]] = []
+    for row in range(1, rows + 1):
+        line = []
+        for col in range(1, cols + 1):
+            cell = cells.get(address(row, col))
+            if isinstance(cell, dict):
+                cell = cell.get("f", cell.get("v", ""))
+            line.append("" if cell is None else str(cell)[:40])
+        grid.append(line)
+    return grid
+
+
+def template_body(template: Any, version: Any) -> dict[str, Any]:
+    owner = template.practice or template.organisation
+    return {
+        "id": str(template.public_id),
+        "name": template.name,
+        "description": template.description,
+        "category": template.category,
+        "scope": template.scope,
+        "owner": str(getattr(owner, "name", "")) if owner is not None else "",
+        "version": {
+            "id": str(version.public_id),
+            "number": version.number,
+            "published_at": version.published_at,
+            "notes": version.notes,
+        },
+        "tabs": [str(t.get("name", "")) for t in version.content.get("tabs", [])],
+        "preview": _preview(version.content),
+    }
+
+
+class InstantiateSerializer(serializers.Serializer[Any]):
+    period_start = serializers.DateField()
+    period_end = serializers.DateField()
+    book = serializers.ChoiceField(choices=["accounting", "tax", "both"], default="accounting")
+    name = serializers.CharField(max_length=200, required=False, allow_blank=True)
+
+
+class TemplateListView(LedgerScoped):
+    """``GET sheets/templates`` — the templates this organisation may use (built-in, its
+    practices', its own) with their latest published version (L-03-T03 / T08)."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="sheets_templates_list", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any) -> Response:
+        from .builtin_templates import ensure_builtin_templates
+        from .templates import available_templates
+
+        ensure_builtin_templates()
+        found = [template_body(t, v) for t, v in available_templates(current_org())]
+        return Response({"results": found, "count": len(found)})
+
+
+class TemplateInstantiateView(LedgerScoped):
+    """``POST sheets/templates/<version>/instantiate`` — a new sheet from a published template
+    version for a period and book (L-03-T03): the parameters filled, the ledger values of that
+    period computed; ``unresolved`` lists placeholders the organisation can't fill."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="sheets_templates_instantiate",
+        request=InstantiateSerializer,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .instantiate import instantiate
+        from .templates import visible_templates
+
+        organisation = current_org()
+        version = (
+            TemplateVersion.objects.filter(
+                public_id=public_id,
+                status=TemplateVersionStatus.PUBLISHED,
+                template__in=visible_templates(organisation),
+            )
+            .select_related("template")
+            .first()
+        )
+        if version is None:
+            raise NotFound(_("There's no such template."))
+        data = _valid(InstantiateSerializer, request.data)
+        try:
+            made = instantiate(
+                version,
+                organisation,
+                period_start=data["period_start"],
+                period_end=data["period_end"],
+                book=data["book"],
+                name=data.get("name", ""),
+                user=_user(request),
+            )
+        except DjangoValidationError as error:
+            return _refused(error)
+        return Response({**workbook_body(made.workbook), "unresolved": made.unresolved}, status=201)
+
+
+# ---- versions (L-03-T04) -------------------------------------------------------------------------
+
+
+def version_body(version: Any) -> dict[str, Any]:
+    return {
+        "id": str(version.public_id),
+        "number": version.number,
+        "reason": version.reason,
+        "note": version.note,
+        "by": _person(version.created_by),
+        "at": version.created_at,
+        "tabs": [str(t.get("name", "")) for t in version.snapshot.get("tabs", [])],
+    }
+
+
+class SavePointSerializer(serializers.Serializer[Any]):
+    note = serializers.CharField(max_length=400, allow_blank=True)
+
+
+class VersionListView(LedgerScoped):
+    """``GET sheets/<id>/versions`` — the timeline, newest first; ``POST`` a save point
+    ``{note}`` (the reason, required)."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="sheets_versions_list", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        workbook = _workbook(public_id)
+        rows = SheetVersion.objects.filter(workbook=workbook).select_related("created_by")
+        return Response({"results": [version_body(v) for v in rows.order_by("-number")]})
+
+    @requires_permission(SHEETS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="sheets_versions_create",
+        request=SavePointSerializer,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .versions import snapshot
+
+        workbook = _workbook(public_id)
+        data = _valid(SavePointSerializer, request.data)
+        try:
+            version = snapshot(
+                workbook, VersionReason.SAVE_POINT, data.get("note", ""), _user(request)
+            )
+        except DjangoValidationError as error:
+            return _refused(error)
+        return Response(version_body(version), status=201)
+
+
+class VersionRestoreView(LedgerScoped):
+    """``POST sheets/<id>/versions/<version>/restore`` — Restore as a copy: a new workbook from
+    the version; the workbook itself is untouched."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="sheets_versions_restore", request=None, responses={201: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, workbook_public_id: Any, public_id: Any) -> Response:
+        from .versions import restore_copy
+
+        workbook = _workbook(workbook_public_id)
+        version = SheetVersion.objects.filter(workbook=workbook, public_id=public_id).first()
+        if version is None:
+            raise NotFound(_("There's no such version."))
+        try:
+            copy = restore_copy(version, _user(request))
+        except DjangoValidationError as error:
+            return _refused(error)
+        return Response(workbook_body(copy), status=201)
+
+
+# ---- sign-off (L-03-T05) -------------------------------------------------------------------------
+
+
+class SignOffSerializer(serializers.Serializer[Any]):
+    role = serializers.ChoiceField(choices=["prepared", "reviewed"])
+
+
+class SignOffView(LedgerScoped):
+    """``POST sheets/<id>/signoff {role}`` — Prepared by / Reviewed by (reviewer ≠ preparer:
+    409 ``sheets.signoff.self_review``); each sign-off stores a version."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="sheets_signoff",
+        request=SignOffSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        workbook = _workbook(public_id)
+        data = _valid(SignOffSerializer, request.data)
+        try:
+            sign_off(workbook, data["role"], _user(request))
+        except DjangoValidationError as error:
+            return _refused(error)
+        return Response(workbook_body(_workbook(public_id)))
 
 
 __all__ = ["SheetsError"]

@@ -106,6 +106,12 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # data-source bindings, unit, direction), the same for everyone; an organisation's
         # thresholds and cost-account mapping are OrgOwned (kpis.KpiThreshold, KpiCostAccount).
         "kpis.KpiDefinition",
+        # Sheet templates (L-03-T02): working-paper layouts of Numo9, a practice or one
+        # organisation — built-in and practice ones belong to no organisation, so they can't be
+        # OrgOwned; no business records. Read and written only through numo9.sheets.templates,
+        # limited to the request's organisation and the practices serving it.
+        "sheets.SheetTemplate",
+        "sheets.TemplateVersion",
         # Return form editions (G-04-T01): the CRA GST34 and Revenu Québec FPZ-500 line
         # definitions, effective-dated, the same for everyone; returns themselves are OrgOwned.
         "tax.ReturnForm",

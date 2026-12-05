@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:06-0500\n"
+"POT-Creation-Date: 2026-12-05 14:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19483,6 +19483,12 @@ msgstr ""
 msgid "Give the version you have, e.g. 12."
 msgstr ""
 
+msgid "There's no such template."
+msgstr ""
+
+msgid "There's no such version."
+msgstr ""
+
 msgid "Sheets"
 msgstr ""
 
@@ -19529,6 +19535,19 @@ msgstr ""
 msgid "A sheet holds at most %(max)s filled cells."
 msgstr ""
 
+msgid "Only a published template version can be used."
+msgstr ""
+
+msgid "The period can't end before it starts."
+msgstr ""
+
+msgid "The book is accounting, tax or both."
+msgstr ""
+
+#, python-format
+msgid "This sheet's period is locked, so it's read-only: %(reason)s To change it, unlock the period in Settings › Lock dates."
+msgstr ""
+
 msgid "Tags are a list of words."
 msgstr ""
 
@@ -19540,6 +19559,12 @@ msgstr ""
 msgid "At most %(max)s tags."
 msgstr ""
 
+msgid "prepared by"
+msgstr ""
+
+msgid "prepared at"
+msgstr ""
+
 msgid "workbook"
 msgstr ""
 
@@ -19547,9 +19572,6 @@ msgid "workbooks"
 msgstr ""
 
 msgid "Give the sheet a name."
-msgstr ""
-
-msgid "The period can't end before it starts."
 msgstr ""
 
 #, python-format
@@ -19600,6 +19622,27 @@ msgstr ""
 msgid "cell changes"
 msgstr ""
 
+msgid "Save point"
+msgstr ""
+
+msgid "Prepared"
+msgstr ""
+
+msgid "Reviewed"
+msgstr ""
+
+msgid "Created from template"
+msgstr ""
+
+msgid "sheet version"
+msgstr ""
+
+msgid "sheet versions"
+msgstr ""
+
+msgid "A saved version can't be changed."
+msgstr ""
+
 msgid "Some changes can't be saved; nothing was changed."
 msgstr ""
 
@@ -19616,7 +19659,84 @@ msgstr ""
 msgid "Create, edit, rename and delete working papers (sheets) and their tabs"
 msgstr ""
 
+msgid "Sign off as prepared or reviewed."
+msgstr ""
+
+msgid "Sign in to sign off."
+msgstr ""
+
+msgid "This sheet is already prepared."
+msgstr ""
+
+msgid "Prepare the sheet before it's reviewed."
+msgstr ""
+
+msgid "This sheet is already reviewed."
+msgstr ""
+
+msgid "You prepared this sheet: someone else has to review it."
+msgstr ""
+
 msgid "A workbook keeps at least one tab."
+msgstr ""
+
+msgid "A published template version can't be changed: publish a new version instead."
+msgstr ""
+
+msgid "Built-in"
+msgstr ""
+
+msgid "Lead schedule"
+msgstr ""
+
+msgid "Bank reconciliation"
+msgstr ""
+
+msgid "AR reconciliation"
+msgstr ""
+
+msgid "AP reconciliation"
+msgstr ""
+
+msgid "CCA continuity"
+msgstr ""
+
+msgid "Book reconciliation"
+msgstr ""
+
+msgid "sheet template"
+msgstr ""
+
+msgid "sheet templates"
+msgstr ""
+
+msgid "content"
+msgstr ""
+
+msgid "{\"tabs\": [{\"name\", \"cells\", …}]}"
+msgstr ""
+
+msgid "sheet template version"
+msgstr ""
+
+msgid "sheet template versions"
+msgstr ""
+
+#, python-format
+msgid "A template has 1 to %(max)s tabs."
+msgstr ""
+
+msgid "Tab names must be valid and unique."
+msgstr ""
+
+msgid "Say why you're saving this version."
+msgstr ""
+
+#, python-format
+msgid "A reason has at most %(max)s characters."
+msgstr ""
+
+msgid "This version has no tabs."
 msgstr ""
 
 #, python-format
@@ -20103,9 +20223,6 @@ msgstr ""
 msgid "registration status changes"
 msgstr ""
 
-msgid "Reviewed"
-msgstr ""
-
 msgid "Amended"
 msgstr ""
 
@@ -20116,12 +20233,6 @@ msgid "Quick method"
 msgstr ""
 
 msgid "line values"
-msgstr ""
-
-msgid "prepared by"
-msgstr ""
-
-msgid "prepared at"
 msgstr ""
 
 msgid "filed by"

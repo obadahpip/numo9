@@ -9084,6 +9084,52 @@
       "staleCell": "Out of date — Refresh all",
       "title": "Insert ledger value in {cell}",
       "to": "To"
+    },
+    "lock": {
+      "hint": "To change it, unlock the period in Settings › Lock dates.",
+      "open": "Open lock dates",
+      "title": "Read-only: this sheet's period is locked."
+    },
+    "signoff": {
+      "action": "{role, select, reviewed {Review} other {Prepare}}",
+      "cleared": "Sign-offs cleared: the sheet changed after it was signed off. Prepare and review it again.",
+      "failed": "The sign-off couldn't be saved.",
+      "group": "Sign-off",
+      "notSigned": "{role, select, reviewed {Reviewed} other {Prepared}} — not yet",
+      "signed": "{role, select, reviewed {Reviewed} other {Prepared}} by {name} · {when}"
+    },
+    "templates": {
+      "badPeriod": "Choose a first and a last day; the first can't be after the last.",
+      "create": "Create sheet",
+      "createFailed": "The sheet couldn't be created.",
+      "failed": "The templates couldn't be loaded.",
+      "fromTemplate": "New from template",
+      "month": "Month",
+      "none": "No template matches.",
+      "scope": "{scope, select, builtin {Built-in} practice {Practice} organisation {This organisation} other {All}} {count, number}",
+      "scopeGroup": "Show templates",
+      "scopeOf": "{scope, select, builtin {Built-in} practice {{owner}} other {This organisation}} · v{version, number}",
+      "search": "Search templates",
+      "sheetName": "Sheet name",
+      "title": "Templates",
+      "versionOf": "Published version {version, number} — published versions never change",
+      "defaultName": "{template} — {end}"
+    },
+    "versions": {
+      "button": "Versions",
+      "cancel": "Cancel",
+      "failed": "The versions couldn't be loaded.",
+      "item": "v{number, number} · {reason, select, prepared {Prepared} reviewed {Reviewed} created {Created from template} other {Save point}}{name, select, none {} other { — {name}}}",
+      "none": "No versions yet: a save point or a sign-off stores one.",
+      "openCopy": "Open the copy",
+      "reason": "Reason (shown in the timeline)",
+      "restore": "Restore as a copy",
+      "restoreFailed": "The version couldn't be restored.",
+      "restored": "Restored as a new sheet: {name}.",
+      "saveFailed": "The save point couldn't be stored.",
+      "savePoint": "Save point",
+      "savePointTitle": "New save point",
+      "title": "Versions"
     }
   },
   "shell": {

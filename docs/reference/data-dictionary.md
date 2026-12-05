@@ -649,6 +649,7 @@ row-level security; workbooks and tabs are soft-deleted. Workbook changes are au
 | `template_origin`, `template_ref` | varchar(200), uuid | no, yes | The template (name, version id) it was made from; empty = a blank sheet (filled by L-03) |
 | `version` | integer | no | Structure version: +1 when a tab is added, renamed, moved or deleted |
 | `updated_by_id` | bigint → user | yes | Who saved last |
+| `prepared_by_id`, `prepared_at`, `reviewed_by_id`, `reviewed_at` | bigint → user, timestamptz | yes | Sign-off (L-03-T05): reviewed only after prepared (`sheets_workbook_reviewed_after_prepared`), reviewer ≠ preparer (`sheets_workbook_reviewer_not_preparer`); cleared by any later change |
 
 ### `sheets_worksheet` — Worksheet (tab) {#sheets-worksheet}
 
@@ -677,6 +678,45 @@ row-level security; workbooks and tabs are soft-deleted. Workbook changes are au
 | `version` | integer | no | The cell data version the patch produced; unique per worksheet (`sheets_cellchange_version_unique`) |
 | `cells` | varchar(10)[] | no | Addresses the patch changed — a patch based on version *n* conflicts only on cells changed after *n* |
 | `created_by_id` | bigint → user | yes | Who saved the patch |
+
+### `sheets_sheetversion` — Sheet version (snapshot) {#sheets-sheetversion}
+
+L-03-T04. Organisation-owned with row-level security; a row never changes.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `workbook_id` | bigint → `sheets_workbook` | no | |
+| `number` | integer | no | 1, 2, 3… per workbook (`sheets_sheetversion_number_unique`) |
+| `reason` | varchar(12) | no | `save_point`, `prepared`, `reviewed`, `created` |
+| `note` | varchar(200) | no | The save point's reason (required for a save point) |
+| `snapshot` | jsonb | no | `{"tabs": [{"name", "position", "frozen_rows", "frozen_cols", "col_widths", "cells"}]}` as stored at that moment; restoring makes a new workbook |
+| `created_by_id`, `created_at` | bigint → user, timestamptz | yes, no | Author and time shown in the timeline |
+
+### `sheets_sheettemplate` — Sheet template {#sheets-sheettemplate}
+
+L-03. A **platform** table (no row-level security: built-in and practice templates belong to no
+organisation); read and written only through `numo9.sheets.templates`, limited to the request's
+organisation and the practices serving it.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `scope` | varchar(12) | no | `builtin` (key set, no owner), `practice` (`practice_id` set) or `organisation` (`organisation_id` set) — exactly one owner (`sheets_template_one_owner`) |
+| `organisation_id`, `practice_id` | bigint | yes | The owner |
+| `key` | slug(60) | no | Built-in templates' stable key, unique among them (`sheets_template_builtin_key_unique`) |
+| `name`, `description` | varchar(200), varchar(500) | no | Shown in the gallery |
+| `category` | varchar(24) | no | lead_schedule, bank_rec, ar_rec, ap_rec, cca_continuity, loan_continuity, book_reconciliation, other |
+| `archived_at` | timestamptz | yes | Archived templates leave the gallery |
+
+### `sheets_templateversion` — Sheet template version {#sheets-templateversion}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `template_id` | bigint → `sheets_sheettemplate` | no | |
+| `number` | integer | no | 1, 2, 3… per template (`sheets_templateversion_number_unique`) |
+| `status` | varchar(12) | no | `draft` or `published`; a published row is **immutable** — model guard and the trigger `sheets_templateversion_published_immutable` (UPDATE / DELETE refused) |
+| `content` | jsonb | no | `{"tabs": [{"name", "cells", "frozen_rows", "frozen_cols", "col_widths"}]}` with `{{parameter}}` placeholders (1–20 tabs, cells in the stored form) |
+| `notes` | varchar(500) | no | What changed |
+| `published_at`, `published_by_id` | timestamptz, bigint → user | yes | Set when published (`sheets_templateversion_published_dated`) |
 
 ## Receipt and bill capture (`capture`) {#capture}
 

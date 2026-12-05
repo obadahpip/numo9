@@ -84,6 +84,10 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # KPI definitions (H-13-T04): reviewed — platform KPI formulas and bindings;
                 # thresholds and cost accounts are OrgOwned.
                 "kpis.KpiDefinition",
+                # Sheet templates (L-03-T02): reviewed — built-in, practice or organisation
+                # working-paper templates and their published versions, no business records.
+                "sheets.SheetTemplate",
+                "sheets.TemplateVersion",
                 # Return form editions (G-04-T01): reviewed — GST34 / FPZ-500 line definitions.
                 "tax.ReturnForm",
                 "tax.ReturnLine",

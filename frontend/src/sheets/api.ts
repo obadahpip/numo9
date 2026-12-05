@@ -29,6 +29,26 @@ export interface Workbook {
   updated_by: string | null;
   url: string;
   tabs: TabSummary[];
+  /** The period lock that makes the sheet read-only for this person (L-03-T06). */
+  lock?: PeriodLock | null;
+  /** Prepared by / Reviewed by (L-03-T05). */
+  signoffs?: Signoffs;
+}
+
+export interface PeriodLock {
+  kind: "lock" | "closed";
+  date?: string;
+  message: string;
+}
+
+export interface Signoff {
+  by: string;
+  at: string;
+}
+
+export interface Signoffs {
+  prepared: Signoff | null;
+  reviewed: Signoff | null;
 }
 
 export interface TabData extends TabSummary {
@@ -69,6 +89,8 @@ export interface PatchAnswer {
   /** Cells others changed since the base version (their stored form; null = cleared). */
   remote: Record<string, StoredCell | null>;
   values: Record<string, JsonValue>;
+  /** The save cleared the workbook's sign-offs (L-03-T05). */
+  signoffs_cleared?: boolean;
 }
 
 export interface Refusal {
@@ -76,6 +98,36 @@ export interface Refusal {
   detail?: string;
   problems?: { cell: string; code: string; message: string }[];
   [field: string]: unknown;
+}
+
+export interface TemplateSummary {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  scope: "builtin" | "practice" | "organisation";
+  owner: string;
+  version: { id: string; number: number; published_at: string; notes: string };
+  tabs: string[];
+  /** First rows × columns of the first tab, as text (gallery thumbnail). */
+  preview: string[][];
+}
+
+export interface InstantiateInput {
+  period_start: string;
+  period_end: string;
+  book: "accounting" | "tax" | "both";
+  name?: string;
+}
+
+export interface SheetVersion {
+  id: string;
+  number: number;
+  reason: "save_point" | "prepared" | "reviewed" | "created";
+  note: string;
+  by: string | null;
+  at: string;
+  tabs: string[];
 }
 
 export interface WorkbookInput {
@@ -148,6 +200,29 @@ export const sheetsApi = {
       method: "POST",
       body: { base_version: baseVersion, changes },
     }),
+  /** The templates this organisation may use (L-03). */
+  templates: (org: string): Promise<ApiResult<{ results: TemplateSummary[]; count: number }>> =>
+    apiRequest(`${base(org)}/templates`),
+  instantiate: (
+    org: string,
+    versionId: string,
+    body: InstantiateInput,
+  ): Promise<ApiResult<Workbook & Refusal & { unresolved: string[] }>> =>
+    apiRequest(`${base(org)}/templates/${enc(versionId)}/instantiate`, { method: "POST", body }),
+  /** The version timeline, newest first (L-03-T04). */
+  versions: (org: string, id: string): Promise<ApiResult<{ results: SheetVersion[] }>> =>
+    apiRequest(`${base(org)}/${enc(id)}/versions`),
+  savePoint: (org: string, id: string, note: string): Promise<ApiResult<SheetVersion & Refusal>> =>
+    apiRequest(`${base(org)}/${enc(id)}/versions`, { method: "POST", body: { note } }),
+  restore: (org: string, id: string, versionId: string): Promise<ApiResult<Workbook & Refusal>> =>
+    apiRequest(`${base(org)}/${enc(id)}/versions/${enc(versionId)}/restore`, { method: "POST" }),
+  /** Prepared by / Reviewed by (L-03-T05). */
+  signOff: (
+    org: string,
+    id: string,
+    role: "prepared" | "reviewed",
+  ): Promise<ApiResult<Workbook & Refusal>> =>
+    apiRequest(`${base(org)}/${enc(id)}/signoff`, { method: "POST", body: { role } }),
   /** Refresh all (L-02-T05): every tab recalculated with live ledger values. */
   refresh: (org: string, id: string): Promise<ApiResult<RefreshAnswer>> =>
     apiRequest(`${base(org)}/${enc(id)}/refresh`, { method: "POST" }),
