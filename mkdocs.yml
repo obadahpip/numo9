@@ -181,6 +181,7 @@ nav:
       - "Reconciliation is optional": user-guide/reconciliation-is-optional.md
       - "Why Numo9 stops negative cash": user-guide/negative-cash.md
       - "Payroll tables and the constants in use": user-guide/payroll-constants.md
+      - "Leave policies: configuration guide": user-guide/leave-policies.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
   - Reference:

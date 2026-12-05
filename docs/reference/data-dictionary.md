@@ -2126,7 +2126,7 @@ One version of a formula (H-11-T02) for one owner. Approved and retired versions
 | `created_at`, `updated_at` | timestamptz | no | |
 ## Payroll — CRA tables (`payroll`) {#payroll}
 
-Statutory payroll figures as versioned platform data (N-12, N-01; [ADR-0014](../adr/0014-payroll-constants-as-versioned-data.md),
+Statutory payroll figures as versioned platform data (N-12, N-01; [ADR-0015](../adr/0015-payroll-constants-as-versioned-data.md),
 [edition template](../payroll/edition-template.md)). Platform models (tenancy allow-list): the
 same for every organisation, no organisation data.
 
@@ -2364,3 +2364,67 @@ only.
 | `density` | varchar(16) | no | `comfortable` or `compact` |
 | `is_default` | boolean | no | At most one per user and practice (`workspace_view_one_default_per_user`) |
 | `created_at`, `updated_at` | timestamptz | no | Set automatically |
+
+## Leave (`leave`) {#leave}
+
+User guide: [Leave policies](../user-guide/leave-policies.md) (M-03). `leave_provincialleaverule`
+is platform data (tenancy allow-list); the other tables are organisation-owned with forced
+row-level security.
+
+### `leave_provincialleaverule` — Provincial leave rule {#leave-provincialleaverule}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `jurisdiction` | varchar(3) | no | `FED` or a province / territory code |
+| `leave_type` | varchar(24) | no | `vacation`, `sick`, `personal`, `bereavement`, `family_responsibility`, `unpaid`, `statutory` |
+| `service_years` | smallint | no | The rule applies from this many completed years |
+| `weeks`, `vacation_pct` | numeric | yes | Vacation: weeks and vacation pay % (both required for vacation) |
+| `days`, `paid_days` | numeric | yes | Other leave: days per year, of which paid (`paid_days ≤ days`) |
+| `effective_from`, `effective_to` | date | no, yes | Versions of a (jurisdiction, type, threshold) never overlap — GiST `leave_rule_no_overlap` |
+| `source`, `note`, `client_confirmed` | text, text, boolean | no | Statute; confidence note; false until the client confirms |
+
+### `leave_leavepolicy` — Leave policy {#leave-leavepolicy}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `name` | varchar(100) | no | Unique per organisation among live policies (`leave_policy_name_unique`) |
+| `leave_type`, `accrual_method` | varchar | no | Method `per_period_pct`, `per_hour`, `annual_grant`, `none` (`none` only for unpaid / statutory) |
+| `jurisdiction`, `follows_rule` | varchar(3), boolean | no | Following the rule needs a jurisdiction (`leave_policy_rule_needs_jurisdiction`) |
+| `accrual_rate`, `annual_days` | numeric | yes | Own entitlement; never below the rule when a jurisdiction is named (accrual service) |
+| `hours_per_day` | numeric(4, 2) | no | Days ↔ hours, 0 < h ≤ 24, default 7.50 |
+| `carry_over_cap_days`, `carry_over_expiry_months` | numeric, smallint | yes | Empty cap = everything carried; expiry 1–60 months |
+| `allow_negative`, `negative_limit_days` | boolean, numeric | no, yes | Limit only when negative is allowed |
+| `keep_service_on_rehire`, `active` | boolean | no | |
+
+### `leave_leaveentry` — Leave entry (the balance ledger) {#leave-leaveentry}
+
+Append-only: a `django-pgtrigger` trigger refuses UPDATE and DELETE. Balance = Σ entries.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id`, `policy_id` | bigint → `people_worker`, `leave_leavepolicy` | no | `PROTECT` |
+| `kind` | varchar(12) | no | `accrual` (adds), `taken`, `carry_over`, `expiry`, `payout` (remove), `adjustment` (either, `reason` required) |
+| `effective_date` | date | no | Index `leave_entry_balance_idx` (organisation, worker, policy, date) including days and hours |
+| `days`, `hours`, `amount` | numeric(9, 4), numeric(9, 2), numeric(14, 2) | no, no, yes | Signed, one sign per entry (`leave_entry_one_sign`); `amount` = vacation pay in dollars |
+| `rate`, `expires_on`, `detail` | numeric, date, jsonb | yes, yes, no | Accrual rate; carried days' expiry; how it was worked out |
+| `source_key` | varchar(120) | no | Unique per worker and policy when set (`leave_entry_source_once`): `accrual:…`, `payrun:…`, `grant:<year>`, `request:<id>:taken:<year>`, `carry_over:<year>`, `expiry:<year>` |
+| `request_id` | bigint → `leave_leaverequest` | yes | The request a taken entry (or its cancellation) comes from |
+
+### `leave_leaverequest` — Leave request {#leave-leaverequest}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id`, `policy_id` | bigint | no | `PROTECT` |
+| `start_date`, `end_date` | date | no | Both included, ordered (`leave_request_dates_ordered`) |
+| `starts_afternoon`, `ends_morning`, `hours` | boolean, boolean, numeric(5, 2) | no, no, yes | Part days; `hours` only for a single day (`leave_request_hours_single_day`) |
+| `days`, `hours_total` | numeric | no | Working time taken (weekdays until M-03-T08 adds statutory holidays) |
+| `status` | varchar(10) | no | `draft` → `submitted` → `approved` / `rejected`; `cancelled` |
+| `routed_to`, `approver_id` | varchar(8), bigint → `accounts_user` | no, yes | `manager` (approver = the manager's user) or `hr` |
+| `submitted_at` / `_by`, `decided_at` / `_by`, `decision_reason`, `note` | | yes | Lifecycle stamps; rejection reason |
+
+### `leave_leaveyearend` — Leave year end {#leave-leaveyearend}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `year` | smallint | no | Unique per organisation (`leave_year_end_once`): the year-end job ran |
+| `result` | jsonb | no | Counts (capped, carried, granted) |
