@@ -150,6 +150,11 @@ const labels = defineMessages({
     defaultMessage: "EOQ parameters",
     description: "Route label (H-11): economic order quantity inputs per item",
   },
+  kpiDashboard: {
+    id: "routes.kpiDashboard",
+    defaultMessage: "Management KPIs",
+    description: "Reports: management-accounting KPI dashboard (H-13)",
+  },
   kpiCostAccounts: {
     id: "routes.kpiCostAccounts",
     defaultMessage: "Cost accounts for KPIs",
@@ -811,6 +816,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "tax.gifi.read",
     label: labels.gifiMapping,
     aliases: ["gifi", "gifi-mapping", "t2", "t2-export", "schedule-100", "schedule-125"],
+  },
+  {
+    // H-13-T09: the management KPI dashboard — each KPI group is gated by its own feature key when
+    // its figures load (402 → the locked panel in place), so the module itself is core.
+    path: "reports/kpis",
+    feature: CORE,
+    label: labels.kpiDashboard,
+    aliases: ["kpis", "kpi", "management-kpis", "kpi-dashboard", "analytics/kpis"],
   },
   {
     // H-13-T07: the KPI cost-account mapping — an organisation setting shared by every KPI group.
