@@ -7988,7 +7988,8 @@
     "gifiMapping": "Correspondance IGRF et exportation T2",
     "settingsFormulas": "Paramètres : Registre des formules",
     "eoqParameters": "Paramètres de QEC",
-    "hrDocuments": "Documents RH"
+    "hrDocuments": "Documents RH",
+    "leave": "Congés"
   },
   "sales": {
     "credit": {
@@ -10915,5 +10916,53 @@
       "title": "Modèles de lettres RH",
       "slotNote": "⚠ À vérifier : cette version française n’est pas encore rédigée. Les lettres aux employés francophones utilisent le texte anglais jusqu’à ce que vous la rédigiez ici."
     }
+  },
+  "leave": {
+    "calendar": {
+      "allDepartments": "Tous",
+      "atWork": "aucun congé",
+      "dayLabel": "{date}{holiday, select, none {} other {, jour férié : {holiday}}}{weekend, select, yes {, fin de semaine} other {}}, {count, plural, =0 {personne d’absent} one {# personne absente} other {# personnes absentes}}",
+      "department": "Service",
+      "detailEntry": "{name} — {type}, du {start} au {end} ({days}){pending, select, yes {, en attente d’approbation} other {}}",
+      "details": "{date}",
+      "employee": "Employé",
+      "empty": "Aucun employé à afficher. Ajoutez des employés : leurs congés apparaîtront ici.",
+      "entry": "{name} · {type}{pending, select, yes { — en attente} other {}}",
+      "failed": "Le calendrier des congés n’a pas pu être chargé.",
+      "federal": "Fédéral (Code canadien du travail)",
+      "grid": "Congés de {month}",
+      "holiday": "Jour férié",
+      "keyboard": "Clavier : les flèches déplacent le jour actif · Entrée ouvre le jour · Page précédente / Page suivante changent de mois · T = vue équipe · ? = raccourcis",
+      "legend": "Légende",
+      "legendOff": "Fin de semaine / jour férié (non compté)",
+      "legendPending": "En attente d’approbation (bordure pointillée + le mot « en attente »)",
+      "loading": "Chargement du calendrier des congés…",
+      "missing": "Aucun calendrier des jours fériés pour {list} pour l’instant : ces jours fériés ne sont pas ombrés. Demandez au propriétaire de la plateforme de l’ajouter.",
+      "month": "Mois",
+      "more": "+{count} de plus",
+      "next": "{view, select, team {Semaine suivante} other {Mois suivant}}",
+      "noOverlaps": "Aucune équipe n’a la moitié ou plus de ses membres absents.",
+      "nobody": "Personne n’est absent.",
+      "overlap": "{away} sur {size} au service {department} sont absents du {from} au {to}.",
+      "overlapRule": "Signalé, non bloqué.",
+      "overlaps": "Chevauchements",
+      "pick": "Qui est absent",
+      "previous": "{view, select, team {Semaine précédente} other {Mois précédent}}",
+      "province": "Calendrier de la province",
+      "retry": "Réessayer",
+      "shortcutList": "← → jour précédent / suivant · ↑ ↓ semaine précédente / suivante · Début / Fin : début / fin de la semaine · Page précédente / Page suivante : mois précédent / suivant · Entrée : qui est absent ce jour-là · T : vue mois ou équipe",
+      "shortcuts": "Raccourcis clavier",
+      "team": "Équipe",
+      "teamCell": "{name}, {date} : {what}",
+      "teamGrid": "Congés de l’équipe, semaine du {date}",
+      "title": "Congés",
+      "today": "Aujourd’hui",
+      "views": "Affichage",
+      "weekOf": "Semaine du {date}"
+    },
+    "days": "{days} {count, plural, one {jour} other {jours}}",
+    "hours": "{hours} h",
+    "status": "{status, select, draft {Brouillon} submitted {En attente} approved {Approuvée} rejected {Refusée} cancelled {Annulée} other {{status}}}",
+    "type": "{type, select, vacation {Vacances} sick {Congé de maladie} personal {Congé personnel} bereavement {Congé de deuil} family_responsibility {Congé pour obligations familiales} unpaid {Congé sans solde} statutory {Jour férié} other {{type}}}"
   }
 }

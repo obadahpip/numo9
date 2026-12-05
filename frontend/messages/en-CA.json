@@ -7988,7 +7988,8 @@
     "gifiMapping": "GIFI mapping and T2 export",
     "settingsFormulas": "Settings: Formula Registry",
     "eoqParameters": "EOQ parameters",
-    "hrDocuments": "HR documents"
+    "hrDocuments": "HR documents",
+    "leave": "Leave"
   },
   "sales": {
     "credit": {
@@ -10915,5 +10916,53 @@
       "title": "HR letter templates",
       "slotNote": "⚠ Review: this French version isn't written yet. Letters for French-speaking employees use the English text until you write it here."
     }
+  },
+  "leave": {
+    "calendar": {
+      "allDepartments": "All",
+      "atWork": "no leave",
+      "dayLabel": "{date}{holiday, select, none {} other {, statutory holiday: {holiday}}}{weekend, select, yes {, weekend} other {}}, {count, plural, =0 {nobody away} one {# person away} other {# people away}}",
+      "department": "Department",
+      "detailEntry": "{name} — {type}, {start} to {end} ({days}){pending, select, yes {, pending approval} other {}}",
+      "details": "{date}",
+      "employee": "Employee",
+      "empty": "No employees to show. Add employees, then their leave appears here.",
+      "entry": "{name} · {type}{pending, select, yes { — pending} other {}}",
+      "failed": "The leave calendar couldn't be loaded.",
+      "federal": "Federal (Canada Labour Code)",
+      "grid": "Leave in {month}",
+      "holiday": "Stat holiday",
+      "keyboard": "Keyboard: arrows move the focused day · Enter opens the day · Page Up / Page Down change the month · T = team view · ? = shortcuts",
+      "legend": "Legend",
+      "legendOff": "Weekend / statutory holiday (not counted)",
+      "legendPending": "Pending approval (dashed border + the word “pending”)",
+      "loading": "Loading the leave calendar…",
+      "missing": "No statutory holiday calendar for {list} yet: those holidays aren't shaded. Ask the platform owner to add it.",
+      "month": "Month",
+      "more": "+{count} more",
+      "next": "{view, select, team {Next week} other {Next month}}",
+      "noOverlaps": "No team has half or more of its people away.",
+      "nobody": "Nobody is away.",
+      "overlap": "{away} of {size} in {department} are away {from}–{to}.",
+      "overlapRule": "Flagged, not blocked.",
+      "overlaps": "Overlaps",
+      "pick": "Who is away",
+      "previous": "{view, select, team {Previous week} other {Previous month}}",
+      "province": "Province calendar",
+      "retry": "Try again",
+      "shortcutList": "← → previous / next day · ↑ ↓ previous / next week · Home / End start / end of the week · Page Up / Page Down previous / next month · Enter: who is away that day · T: month or team view",
+      "shortcuts": "Keyboard shortcuts",
+      "team": "Team",
+      "teamCell": "{name}, {date}: {what}",
+      "teamGrid": "Team leave, week of {date}",
+      "title": "Leave",
+      "today": "Today",
+      "views": "View",
+      "weekOf": "Week of {date}"
+    },
+    "days": "{days} {count, plural, one {day} other {days}}",
+    "hours": "{hours} h",
+    "status": "{status, select, draft {Draft} submitted {Pending} approved {Approved} rejected {Rejected} cancelled {Cancelled} other {{status}}}",
+    "type": "{type, select, vacation {Vacation} sick {Sick leave} personal {Personal leave} bereavement {Bereavement leave} family_responsibility {Family responsibility leave} unpaid {Unpaid leave} statutory {Statutory holiday} other {{type}}}"
   }
 }
