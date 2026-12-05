@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 16:03-0500\n"
+"POT-Creation-Date: 2026-12-05 16:22-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15164,6 +15164,27 @@ msgstr "Le niveau d’alerte doit être supérieur à la cible quand plus c’es
 
 msgid "Up to four management KPIs, month or year to date, with their threshold status."
 msgstr "Jusqu’à quatre indicateurs de gestion, depuis le début du mois ou de l’exercice, avec leur état par rapport au seuil."
+
+#, python-format
+msgid "%(policy)s doesn't accrue this way."
+msgstr "%(policy)s n’accumule pas de cette façon."
+
+#, python-format
+msgid "%(policy)s is inactive: nothing accrues."
+msgstr "%(policy)s est inactive : rien ne s’accumule."
+
+msgid "Contractors don't accrue leave."
+msgstr "Les entrepreneurs n’accumulent pas de congés."
+
+msgid "A pay period can't end before it starts."
+msgstr "Une période de paie ne peut pas se terminer avant de commencer."
+
+msgid "Hours worked and earnings can't be negative."
+msgstr "Les heures travaillées et la rémunération ne peuvent pas être négatives."
+
+#, python-format
+msgid "%(policy)s has no accrual rate for this leave: enter one on the policy."
+msgstr "%(policy)s n’a pas de taux d’accumulation pour ce congé : indiquez-en un dans la politique."
 
 msgid "Leave"
 msgstr "Congés"

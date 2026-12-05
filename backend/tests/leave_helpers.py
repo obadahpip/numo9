@@ -25,3 +25,13 @@ def policy(organisation: Organisation, **fields: Any) -> LeavePolicy:
         row.save()
         return row
 
+
+def employee(organisation: Organisation, **fields: Any) -> Any:
+    """An active employee (first employment period from the hire date) — people_helpers.worker
+    + activate."""
+    from numo9.people.lifecycle import activate
+    from tests.people_helpers import worker
+
+    row = worker(organisation, **fields)
+    with org_context(organisation):
+        return activate(row)

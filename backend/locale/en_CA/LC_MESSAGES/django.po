@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 16:03-0500\n"
+"POT-Creation-Date: 2026-12-05 16:22-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14293,6 +14293,27 @@ msgid "The alert level must be above the target when lower is better."
 msgstr ""
 
 msgid "Up to four management KPIs, month or year to date, with their threshold status."
+msgstr ""
+
+#, python-format
+msgid "%(policy)s doesn't accrue this way."
+msgstr ""
+
+#, python-format
+msgid "%(policy)s is inactive: nothing accrues."
+msgstr ""
+
+msgid "Contractors don't accrue leave."
+msgstr ""
+
+msgid "A pay period can't end before it starts."
+msgstr ""
+
+msgid "Hours worked and earnings can't be negative."
+msgstr ""
+
+#, python-format
+msgid "%(policy)s has no accrual rate for this leave: enter one on the policy."
 msgstr ""
 
 msgid "Leave"
