@@ -29,6 +29,7 @@ class CorptaxConfig(AppConfig):
 
         from numo9.assets.cca_feed import cca_claims_changed
 
+        from . import statements  # noqa: F401 — registers the tax-purpose statements (K-08)
         from .versions import on_cca_changed
 
         # I-03's stale hook: a saved, posted or reopened CCA claim marks the year out of date.

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1660   Remaining: 1127   Progress: 59.56%
+TOTAL ATOMIC TASKS: 2787   Completed: 1661   Remaining: 1126   Progress: 59.60%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2000,7 +2000,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 
 [K-08]
 ✅ K-08-T01 — Wireframes: tax IS/BS, side-by-side, explanation rows, tax popover, stale banner
-❌ K-08-T02 — Statement layout definitions for tax IS and tax BS (K-01 layout engine)
+✅ K-08-T02 — Statement layout definitions for tax IS and tax BS (K-01 layout engine)
 ❌ K-08-T03 — Tax IS builder: tax-book P&L + category grouping for adjustments
 ❌ K-08-T04 — Income-tax line from confirmed G-08 computation (draft labelled)
 ❌ K-08-T05 — Net income after tax and current-tax payable on tax BS
