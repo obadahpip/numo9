@@ -37,6 +37,8 @@ import uuid
 from typing import Any, ClassVar
 
 from django.conf import settings
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import DateRangeField, RangeOperators
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -84,6 +86,14 @@ IN_FORCE_MUTABLE: frozenset[str] = frozenset(
 
 def can_transition(current: str, target: str) -> bool:
     return target in TRANSITIONS.get(current, frozenset())
+
+
+class DateRange(models.Func):
+    """``daterange(from, until, '[)')`` — the days an edition is in force; ``until`` exclusive,
+    null = open; ``from = until`` is empty (an edition fully replaced before it applied)."""
+
+    function = "DATERANGE"
+    output_field = DateRangeField()
 
 
 class PayrollEditionQuerySet(models.QuerySet["PayrollEdition"]):
@@ -174,6 +184,23 @@ class PayrollEdition(PlatformAudited, models.Model):
                 condition=models.Q(effective_until__isnull=True)
                 | models.Q(effective_until__gte=models.F("effective_from")),
                 name="payroll_edition_dates_ordered",
+            ),
+            # N-12-T08: exactly one edition in force per day. PostgreSQL only
+            # (PostgresOnlyAddConstraint in migration 0003).
+            ExclusionConstraint(
+                name="payroll_edition_no_overlap",
+                index_type="GIST",
+                expressions=[
+                    (
+                        DateRange("effective_from", "effective_until", models.Value("[)")),
+                        RangeOperators.OVERLAPS,
+                    ),
+                ],
+                condition=models.Q(status__in=["active", "superseded"]),
+                violation_error_code="payroll.edition.overlap",
+                violation_error_message=_(
+                    "Another payroll edition is already in force on some of these days."
+                ),
             ),
         ]
 

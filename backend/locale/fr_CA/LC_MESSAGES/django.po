@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:49-0500\n"
+"POT-Creation-Date: 2026-12-05 10:58-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22412,3 +22412,13 @@ msgstr "Seules les données d’une édition à l’état de brouillon peuvent �
 
 msgid "Only a draft edition is validated."
 msgstr "Seule une édition à l’état de brouillon est validée."
+
+#, python-format
+msgid "Only a validated edition can be activated (this one is %(status)s)."
+msgstr "Seule une édition validée peut être activée (celle-ci est à l’état : %(status)s)."
+
+msgid "The person who uploaded an edition can't activate it: another Platform Owner reviews the figures and activates it."
+msgstr "La personne qui a téléversé une édition ne peut pas l’activer : un autre propriétaire de la plateforme vérifie les données et l’active."
+
+msgid "Another payroll edition is already in force on some of these days."
+msgstr "Une autre édition des tables de paie est déjà en vigueur pendant certains de ces jours."

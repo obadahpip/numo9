@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:49-0500\n"
+"POT-Creation-Date: 2026-12-05 10:58-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20510,4 +20510,14 @@ msgid "Only a draft edition's figures can be written."
 msgstr ""
 
 msgid "Only a draft edition is validated."
+msgstr ""
+
+#, python-format
+msgid "Only a validated edition can be activated (this one is %(status)s)."
+msgstr ""
+
+msgid "The person who uploaded an edition can't activate it: another Platform Owner reviews the figures and activates it."
+msgstr ""
+
+msgid "Another payroll edition is already in force on some of these days."
 msgstr ""
