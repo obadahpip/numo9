@@ -27648,3 +27648,96 @@ msgstr "Écrivez la date au format AAAA-MM-JJ."
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+msgid "EFT files"
+msgstr "Fichiers TEF"
+
+msgid "Payroll direct deposit"
+msgstr "Dépôt direct de la paie"
+
+msgid "Supplier payments"
+msgstr "Paiements aux fournisseurs"
+
+msgid "CR LF after each record"
+msgstr "CR LF après chaque enregistrement"
+
+msgid "LF after each record"
+msgstr "LF après chaque enregistrement"
+
+msgid "No separator (continuous)"
+msgstr "Aucun séparateur (en continu)"
+
+msgid "Blank"
+msgstr "En blanc"
+
+msgid "Zeros in numeric fields"
+msgstr "Zéros dans les champs numériques"
+
+msgid "Canadian dollar"
+msgstr "Dollar canadien"
+
+msgid "US dollar"
+msgstr "Dollar américain"
+
+msgid "used for"
+msgstr "utilisé pour"
+
+msgid "paid from"
+msgstr "payé à partir de"
+
+msgid "bank (institution number)"
+msgstr "banque (numéro d’institution)"
+
+msgid "originator ID (last 4)"
+msgstr "ID d’émetteur (4 derniers caractères)"
+
+msgid "short name"
+msgstr "nom abrégé"
+
+msgid "long name"
+msgstr "nom complet"
+
+msgid "return account (last 4)"
+msgstr "compte de retour (4 derniers chiffres)"
+
+msgid "record separator"
+msgstr "séparateur d’enregistrements"
+
+msgid "unused segments"
+msgstr "segments inutilisés"
+
+msgid "upper case only"
+msgstr "majuscules seulement"
+
+msgid "EFT originator"
+msgstr "émetteur TEF"
+
+msgid "EFT originators"
+msgstr "émetteurs TEF"
+
+msgid "Give the originator a name."
+msgstr "Donnez un nom à l’émetteur."
+
+msgid "The originator ID is 10 letters or digits, as your bank gave it."
+msgstr "L’ID d’émetteur compte 10 lettres ou chiffres, tel que votre banque l’a fourni."
+
+msgid "The institution number is 3 digits."
+msgstr "Le numéro d’institution compte 3 chiffres."
+
+msgid "The destination data centre is 5 digits."
+msgstr "Le centre de traitement de destination compte 5 chiffres."
+
+msgid "The transit number is 5 digits."
+msgstr "Le numéro de domiciliation compte 5 chiffres."
+
+msgid "The transaction code is 3 digits."
+msgstr "Le code d’opération compte 3 chiffres."
+
+msgid "The account number is 1 to 12 digits."
+msgstr "Le numéro de compte a de 1 à 12 chiffres."
+
+msgid "Use 1 to %(size)s characters."
+msgstr "Utilisez de 1 à %(size)s caractères."
+
+msgid "Choose a bank account of this organisation."
+msgstr "Choisissez un compte bancaire de cette organisation."

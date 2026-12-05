@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1758   Remaining: 1029   Progress: 63.08%
+TOTAL ATOMIC TASKS: 2787   Completed: 1759   Remaining: 1028   Progress: 63.11%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2294,7 +2294,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 
 [N-06]
 ✅ N-06-T01 — Collect CPA 005 spec + bank-specific variants (originator ID, data centre codes) into docs/payments/cpa005.md
-❌ N-06-T02 — EFTOriginator settings model (bank, originator ID, short/long name, data centre, return account) — encrypted
+✅ N-06-T02 — EFTOriginator settings model (bank, originator ID, short/long name, data centre, return account) — encrypted
 ❌ N-06-T03 — Record builders A/C/Z with fixed-width padding, Julian dates, cents
 ❌ N-06-T04 — Segmentation (6 detail segments per C record)
 ❌ N-06-T05 — Character transliteration & validation (field lengths, numeric fields)

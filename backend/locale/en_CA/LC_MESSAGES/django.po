@@ -25783,3 +25783,96 @@ msgstr ""
 
 msgid "Write the date as YYYY-MM-DD."
 msgstr ""
+
+msgid "EFT files"
+msgstr ""
+
+msgid "Payroll direct deposit"
+msgstr ""
+
+msgid "Supplier payments"
+msgstr ""
+
+msgid "CR LF after each record"
+msgstr ""
+
+msgid "LF after each record"
+msgstr ""
+
+msgid "No separator (continuous)"
+msgstr ""
+
+msgid "Blank"
+msgstr ""
+
+msgid "Zeros in numeric fields"
+msgstr ""
+
+msgid "Canadian dollar"
+msgstr ""
+
+msgid "US dollar"
+msgstr ""
+
+msgid "used for"
+msgstr ""
+
+msgid "paid from"
+msgstr ""
+
+msgid "bank (institution number)"
+msgstr ""
+
+msgid "originator ID (last 4)"
+msgstr ""
+
+msgid "short name"
+msgstr ""
+
+msgid "long name"
+msgstr ""
+
+msgid "return account (last 4)"
+msgstr ""
+
+msgid "record separator"
+msgstr ""
+
+msgid "unused segments"
+msgstr ""
+
+msgid "upper case only"
+msgstr ""
+
+msgid "EFT originator"
+msgstr ""
+
+msgid "EFT originators"
+msgstr ""
+
+msgid "Give the originator a name."
+msgstr ""
+
+msgid "The originator ID is 10 letters or digits, as your bank gave it."
+msgstr ""
+
+msgid "The institution number is 3 digits."
+msgstr ""
+
+msgid "The destination data centre is 5 digits."
+msgstr ""
+
+msgid "The transit number is 5 digits."
+msgstr ""
+
+msgid "The transaction code is 3 digits."
+msgstr ""
+
+msgid "The account number is 1 to 12 digits."
+msgstr ""
+
+msgid "Use 1 to %(size)s characters."
+msgstr ""
+
+msgid "Choose a bank account of this organisation."
+msgstr ""

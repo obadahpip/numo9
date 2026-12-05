@@ -95,6 +95,7 @@ INSTALLED_APPS = [
     "numo9.kpis",  # H-13 management-accounting KPIs
     "numo9.people",  # M-01 worker master (People — HR)
     "numo9.corptax",  # G-08 corporate tax computation (tax book)
+    "numo9.eft",  # N-06 CPA 005 EFT files (shared: payroll direct deposit, E-06 batches)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
