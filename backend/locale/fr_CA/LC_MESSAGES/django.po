@@ -27429,6 +27429,44 @@ msgstr "Calculées au moment du calcul selon le traitement de chaque élément (
 msgid "taxable, pensionable and insurable bases"
 msgstr "bases imposables, ouvrant droit à pension et assurables"
 
+msgid "30-day periods"
+msgstr "Périodes de 30 jours"
+
+msgid "Automobile benefit"
+msgstr "Avantage relatif à l'automobile"
+
+msgid "Enter a valid value (a number of zero or more)."
+msgstr "Entrez une valeur valide (un nombre égal ou supérieur à zéro)."
+
+msgid "Less reimbursed for the use"
+msgstr "Moins le remboursement pour l'usage"
+
+msgid "Less reimbursed operating costs"
+msgstr "Moins les frais de fonctionnement remboursés"
+
+msgid "Operating expense benefit"
+msgstr "Avantage relatif aux frais de fonctionnement"
+
+msgid "Per pay"
+msgstr "Par paie"
+
+msgid "Reduced standby charge"
+msgstr "Droits d'usage réduits"
+
+msgid "Standby charge"
+msgstr "Droits d'usage"
+
+#, python-format
+msgid "The payroll edition %(edition)s has an automobile figure of zero."
+msgstr "L'édition de paie %(edition)s contient un chiffre d'automobile égal à zéro."
+
+#, python-format
+msgid "The payroll edition %(edition)s has no %(code)s, so the automobile benefit can't be worked out. Ask the Platform Owner to load it (payroll tables)."
+msgstr "L'édition de paie %(edition)s n'a pas de %(code)s : l'avantage relatif à l'automobile ne peut pas être calculé. Demandez au propriétaire de la plateforme de le charger (tables de paie)."
+
+msgid "all personal costs reimbursed"
+msgstr "tous les frais personnels remboursés"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

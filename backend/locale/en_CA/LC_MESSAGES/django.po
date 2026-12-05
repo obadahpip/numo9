@@ -25691,3 +25691,41 @@ msgstr ""
 
 msgid "taxable, pensionable and insurable bases"
 msgstr ""
+
+msgid "30-day periods"
+msgstr ""
+
+msgid "Automobile benefit"
+msgstr ""
+
+msgid "Enter a valid value (a number of zero or more)."
+msgstr ""
+
+msgid "Less reimbursed for the use"
+msgstr ""
+
+msgid "Less reimbursed operating costs"
+msgstr ""
+
+msgid "Operating expense benefit"
+msgstr ""
+
+msgid "Per pay"
+msgstr ""
+
+msgid "Reduced standby charge"
+msgstr ""
+
+msgid "Standby charge"
+msgstr ""
+
+#, python-format
+msgid "The payroll edition %(edition)s has an automobile figure of zero."
+msgstr ""
+
+#, python-format
+msgid "The payroll edition %(edition)s has no %(code)s, so the automobile benefit can't be worked out. Ask the Platform Owner to load it (payroll tables)."
+msgstr ""
+
+msgid "all personal costs reimbursed"
+msgstr ""

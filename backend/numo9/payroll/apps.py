@@ -70,7 +70,12 @@ class PayrollConfig(AppConfig):
 
         # Pay items become run items before any other calculator runs (N-03-T07), and as soon
         # as a run is populated.
+        from .automobile import automobile_formula
         from .benefits import record_bases
+        from .items import register_formula
+
+        # Formula handlers of pay item types (N-03-T09 …).
+        register_formula("automobile", automobile_formula)
         from .items import apply_pay_items
         from .population import POPULATION_HOOKS
         from .runs import CALCULATORS
