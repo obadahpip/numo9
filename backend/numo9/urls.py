@@ -35,6 +35,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.sales.urls")),  # invoices: email, PDF, view link (D-03a)
     # adjusted trial balance and proposed adjustments (K-10), before the report engine's routes
     path("api/v1/", include("numo9.adjustments.urls")),
+    path("api/v1/", include("numo9.packs.urls")),  # management packs, engagement templates (K-06)
     path("api/v1/", include("numo9.reports.urls")),  # report engine: drill-down (K-01)
     path("api/v1/", include("numo9.assurance.urls")),  # exceptions engine (K-09)
     path("api/v1/", include("numo9.dashboard.urls")),  # organisation home (K-05)

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1507   Remaining: 1280   Progress: 54.07%
+TOTAL ATOMIC TASKS: 2787   Completed: 1508   Remaining: 1279   Progress: 54.11%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1992,7 +1992,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ K-06-T05 — Placeholder renderer (safe templating)
 ✅ K-06-T06 — Pack generator (async, WeasyPrint, parallel report rendering)
 ✅ K-06-T07 — Draft watermark / published freeze
-❌ K-06-T08 — API /api/v1/reports/packs/ + /engagement-templates/
+✅ K-06-T08 — API /api/v1/reports/packs/ + /engagement-templates/
 ❌ K-06-T09 — Pack builder UI with drag order and thumbnails
 ❌ K-06-T10 — Template editor with placeholder chips
 ❌ K-06-T11 — PDF snapshot tests (Letter, inch margins)
