@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1488   Remaining: 1299   Progress: 53.39%
+TOTAL ATOMIC TASKS: 2787   Completed: 1489   Remaining: 1298   Progress: 53.43%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2046,7 +2046,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ G-07-T08 — API /api/v1/tax/gifi/mappings/, /export/
 ✅ G-07-T09 — Mapper UI (two-pane, bulk map, unmapped badge)
 ✅ G-07-T10 — Export dialog with tie-out summary
-❌ G-07-T11 — Gap-30 test: template loads with 0 unmapped; export balances
+✅ G-07-T11 — Gap-30 test: template loads with 0 unmapped; export balances
 ❌ G-07-T12 — i18n + guide
 
 ================================================================================
