@@ -272,7 +272,14 @@ class TaxComputation(AuditedModel, OrgOwnedModel):
     """The corporate tax computation of one tax year (module docstring)."""
 
     audit_exclude: ClassVar[frozenset[str]] = frozenset(
-        {"last_number", "stale_reason", "marked_stale_at"}
+        {
+            "last_number",
+            "stale_reason",
+            "marked_stale_at",
+            "checked_ledger_version",
+            "checked_cca_version",
+            "checked_at",
+        }
     )
 
     tax_year = models.PositiveSmallIntegerField(_("tax year"))
@@ -297,6 +304,13 @@ class TaxComputation(AuditedModel, OrgOwnedModel):
     )
     stale_reason = models.CharField(_("out of date because"), max_length=200, blank=True)
     marked_stale_at = models.DateTimeField(_("marked out of date at"), null=True, blank=True)
+    # G-08-T11: the ledger and CCA versions at which the latest version's figures were last
+    # computed (a recompute that changes nothing keeps the version and moves these on).
+    checked_ledger_version = models.CharField(
+        _("ledger version checked"), max_length=200, blank=True
+    )
+    checked_cca_version = models.PositiveIntegerField(_("CCA data version checked"), default=0)
+    checked_at = models.DateTimeField(_("last computed at"), null=True, blank=True)
 
     class Meta:
         ordering = ("-tax_year",)

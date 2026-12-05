@@ -18,6 +18,13 @@ class CorptaxConfig(AppConfig):
         # transactional tests): missing rows are added, existing rows are kept (G-08-T02).
         post_migrate.connect(_seed_after_migrate, sender=self)
 
+        from numo9.assets.cca_feed import cca_claims_changed
+
+        from .versions import on_cca_changed
+
+        # I-03's stale hook: a saved, posted or reopened CCA claim marks the year out of date.
+        cca_claims_changed.connect(on_cca_changed, dispatch_uid="corptax.on_cca_changed")
+
 
 def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
     from django.apps import apps as global_apps

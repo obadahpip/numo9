@@ -164,6 +164,9 @@ def save_profile(
                 if row.pk is None or Decimal(row.percent) != Decimal(percent):
                     row.percent = Decimal(percent)
                     row.save()
+        from .versions import mark_stale
+
+        mark_stale(organisation, None, "profile")
         return profile
 
 
