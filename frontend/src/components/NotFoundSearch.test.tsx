@@ -35,7 +35,7 @@ describe("searchDestinations", () => {
   it("matches labels, aliases and typos", () => {
     expect(labels("chart")).toEqual(["Chart of accounts"]);
     expect(labels("acounts")).toContain("Chart of accounts");
-    expect(labels("dashbord")).toEqual(["Home"]);
+    expect(labels("dashbord")).toEqual(["Home", "Management KPIs"]);
     expect(labels("lock")).toEqual(["Settings: Lock dates"]);
     expect(labels("billing")).toEqual(["Settings: Subscription"]);
   });
