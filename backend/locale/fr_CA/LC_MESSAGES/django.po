@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:58-0500\n"
+"POT-Creation-Date: 2026-12-05 11:02-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16260,6 +16260,14 @@ msgstr "« %(column)s » n’est pas une colonne du modèle."
 #, python-format
 msgid "The file has no %(sheet)s sheet."
 msgstr "Le fichier n’a pas de feuille %(sheet)s."
+
+#, python-format
+msgid "%(code)s isn't a Canadian payroll jurisdiction."
+msgstr "%(code)s n’est pas une administration de paie canadienne."
+
+#, python-format
+msgid "No payroll tables are in force on %(date)s. The Platform Owner must load and activate the CRA edition for that date first."
+msgstr "Aucune table de paie n’est en vigueur le %(date)s. Le propriétaire de la plateforme doit d’abord charger et activer l’édition de l’ARC pour cette date."
 
 #, python-format
 msgid "%(jurisdiction)s has no tax brackets: every province and territory needs its brackets."

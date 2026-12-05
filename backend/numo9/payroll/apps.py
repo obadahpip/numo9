@@ -10,3 +10,17 @@ class PayrollConfig(AppConfig):
     name = "numo9.payroll"
     label = "payroll"
     verbose_name = _("Payroll")
+
+    def ready(self) -> None:
+        from django.db.models.signals import post_delete, post_save
+
+        from .models import PayrollEdition
+        from .resolver import on_edition_change
+
+        # The pay-date → edition cache is versioned; any edition change invalidates it (N-12-T09).
+        post_save.connect(
+            on_edition_change, sender=PayrollEdition, dispatch_uid="payroll_edition_cache"
+        )
+        post_delete.connect(
+            on_edition_change, sender=PayrollEdition, dispatch_uid="payroll_edition_cache_del"
+        )
