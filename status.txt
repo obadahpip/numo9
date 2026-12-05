@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1578   Remaining: 1209   Progress: 56.62%
+TOTAL ATOMIC TASKS: 2787   Completed: 1579   Remaining: 1208   Progress: 56.66%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1900,7 +1900,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ L-03-T01 — Wireframes: template gallery, version timeline, sign-off chips
 ✅ L-03-T02 — SheetTemplate + TemplateVersion (scope practice/org) models
 ✅ L-03-T03 — Instantiate template for period (parameter cells {{period_start}}, {{period_end}}, {{book}})
-❌ L-03-T04 — Snapshot/version model (SheetVersion, author, reason) on sign-off and manual save point
+✅ L-03-T04 — Snapshot/version model (SheetVersion, author, reason) on sign-off and manual save point
 ❌ L-03-T05 — Sign-off (prepared/reviewed, reviewer ≠ preparer)
 ❌ L-03-T06 — Period lock → read-only enforcement API and UI
 ❌ L-03-T07 — Built-in templates: lead schedule, bank rec, AR rec, AP rec, CCA continuity, loan continuity, book reconciliation

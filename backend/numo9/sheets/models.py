@@ -359,6 +359,53 @@ class CellChange(OrgOwnedModel):
         return f"{self.worksheet_id} v{self.version}"
 
 
+class VersionReason(models.TextChoices):
+    SAVE_POINT = "save_point", _("Save point")
+    PREPARED = "prepared", _("Prepared")
+    REVIEWED = "reviewed", _("Reviewed")
+    CREATED = "created", _("Created from template")
+
+
+class SheetVersion(OrgOwnedModel):
+    """A snapshot of a workbook (L-03-T04): every live tab — name, position, freeze panes, column
+    widths and cells as stored (formulas with the values shown then) — taken on a manual **save
+    point** (with its reason) and on every **sign-off** (L-03-T05). Versions are numbered per
+    workbook and never change (``save()`` refuses an update); restoring one creates a **copy**
+    (``numo9.sheets.versions.restore_copy``), the workbook itself is never overwritten."""
+
+    workbook = models.ForeignKey(
+        Workbook, on_delete=models.PROTECT, related_name="versions", verbose_name=_("workbook")
+    )
+    number = models.PositiveIntegerField(_("version"))
+    reason = models.CharField(_("reason"), max_length=12, choices=VersionReason.choices)
+    note = models.CharField(_("note"), max_length=200, blank=True)
+    snapshot = models.JSONField(_("snapshot"), default=dict)
+
+    class Meta:
+        ordering = ("workbook", "-number")
+        verbose_name = _("sheet version")
+        verbose_name_plural = _("sheet versions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("workbook", "number"), name="sheets_sheetversion_number_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(reason__in=VersionReason.values),
+                name="sheets_sheetversion_reason_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.workbook_id} v{self.number}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.pk is not None and SheetVersion._base_manager.filter(pk=self.pk).exists():
+            raise SheetsError.on(
+                "version", _("A saved version can't be changed."), "sheets.version.immutable"
+            )
+        super().save(*args, **kwargs)
+
+
 from .template_models import (  # noqa: E402 — the L-03 template models live in their own module
     SheetTemplate,
     TemplateCategory,
@@ -372,12 +419,14 @@ __all__ = [
     "CellChange",
     "CellData",
     "SheetTemplate",
+    "SheetVersion",
     "SheetsError",
     "TemplateCategory",
     "TemplateScope",
     "TemplateVersion",
     "TemplateVersionImmutable",
     "TemplateVersionStatus",
+    "VersionReason",
     "Workbook",
     "Worksheet",
 ]

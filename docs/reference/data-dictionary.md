@@ -678,6 +678,19 @@ row-level security; workbooks and tabs are soft-deleted. Workbook changes are au
 | `cells` | varchar(10)[] | no | Addresses the patch changed — a patch based on version *n* conflicts only on cells changed after *n* |
 | `created_by_id` | bigint → user | yes | Who saved the patch |
 
+### `sheets_sheetversion` — Sheet version (snapshot) {#sheets-sheetversion}
+
+L-03-T04. Organisation-owned with row-level security; a row never changes.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `workbook_id` | bigint → `sheets_workbook` | no | |
+| `number` | integer | no | 1, 2, 3… per workbook (`sheets_sheetversion_number_unique`) |
+| `reason` | varchar(12) | no | `save_point`, `prepared`, `reviewed`, `created` |
+| `note` | varchar(200) | no | The save point's reason (required for a save point) |
+| `snapshot` | jsonb | no | `{"tabs": [{"name", "position", "frozen_rows", "frozen_cols", "col_widths", "cells"}]}` as stored at that moment; restoring makes a new workbook |
+| `created_by_id`, `created_at` | bigint → user, timestamptz | yes, no | Author and time shown in the timeline |
+
 ### `sheets_sheettemplate` — Sheet template {#sheets-sheettemplate}
 
 L-03. A **platform** table (no row-level security: built-in and practice templates belong to no

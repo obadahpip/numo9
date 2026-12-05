@@ -18,7 +18,11 @@
 - ``sheets/<id>/refresh`` — ``POST``: Refresh all — every tab recalculated with live ledger
   values in one request (L-02-T05);
 - ``sheets/<id>/ledger-status`` — ``GET`` ``version``: the ledger version now and ``stale``
-  (L-02-T09).
+  (L-02-T09);
+- ``sheets/templates`` — ``GET`` the gallery; ``sheets/templates/<version>/instantiate`` —
+  ``POST`` a new sheet for a period (L-03-T03);
+- ``sheets/<id>/versions`` — ``GET`` the timeline, ``POST`` a save point;
+  ``sheets/<id>/versions/<version>/restore`` — ``POST`` restore as a copy (L-03-T04).
 
 Ledger functions (L-02) are evaluated for the person making the request (``LedgerScoped``): the
 cells' ``v`` in a tab read are the reader's values, with the ledger version they were computed at.
@@ -60,8 +64,10 @@ from .ledger_functions import close_scope, current_scope, open_scope
 from .models import (
     CellData,
     SheetsError,
+    SheetVersion,
     TemplateVersion,
     TemplateVersionStatus,
+    VersionReason,
     Workbook,
     Worksheet,
 )
@@ -671,6 +677,85 @@ class TemplateInstantiateView(LedgerScoped):
         except DjangoValidationError as error:
             return _refused(error)
         return Response({**workbook_body(made.workbook), "unresolved": made.unresolved}, status=201)
+
+
+# ---- versions (L-03-T04) -------------------------------------------------------------------------
+
+
+def version_body(version: Any) -> dict[str, Any]:
+    return {
+        "id": str(version.public_id),
+        "number": version.number,
+        "reason": version.reason,
+        "note": version.note,
+        "by": _person(version.created_by),
+        "at": version.created_at,
+        "tabs": [str(t.get("name", "")) for t in version.snapshot.get("tabs", [])],
+    }
+
+
+class SavePointSerializer(serializers.Serializer[Any]):
+    note = serializers.CharField(max_length=400, allow_blank=True)
+
+
+class VersionListView(LedgerScoped):
+    """``GET sheets/<id>/versions`` — the timeline, newest first; ``POST`` a save point
+    ``{note}`` (the reason, required)."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="sheets_versions_list", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        workbook = _workbook(public_id)
+        rows = SheetVersion.objects.filter(workbook=workbook).select_related("created_by")
+        return Response({"results": [version_body(v) for v in rows.order_by("-number")]})
+
+    @requires_permission(SHEETS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="sheets_versions_create",
+        request=SavePointSerializer,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .versions import snapshot
+
+        workbook = _workbook(public_id)
+        data = _valid(SavePointSerializer, request.data)
+        try:
+            version = snapshot(
+                workbook, VersionReason.SAVE_POINT, data.get("note", ""), _user(request)
+            )
+        except DjangoValidationError as error:
+            return _refused(error)
+        return Response(version_body(version), status=201)
+
+
+class VersionRestoreView(LedgerScoped):
+    """``POST sheets/<id>/versions/<version>/restore`` — Restore as a copy: a new workbook from
+    the version; the workbook itself is untouched."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="sheets_versions_restore", request=None, responses={201: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, workbook_public_id: Any, public_id: Any) -> Response:
+        from .versions import restore_copy
+
+        workbook = _workbook(workbook_public_id)
+        version = SheetVersion.objects.filter(workbook=workbook, public_id=public_id).first()
+        if version is None:
+            raise NotFound(_("There's no such version."))
+        try:
+            copy = restore_copy(version, _user(request))
+        except DjangoValidationError as error:
+            return _refused(error)
+        return Response(workbook_body(copy), status=201)
 
 
 __all__ = ["SheetsError"]
