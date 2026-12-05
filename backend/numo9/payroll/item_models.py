@@ -313,6 +313,10 @@ class PayItemType(AuditedModel, OrgOwnedModel):
                 _("Either choose the slip boxes or mark the item as not reported — not both."),
                 "payroll.item_type.reported_and_not",
             )
+        from .item_rules import treatment_errors  # N-03-T05
+
+        for field, message, rule, params in treatment_errors(self):
+            refuse(field, message, rule, **params)
         if errors:
             raise PayItemTypeError(errors)
 

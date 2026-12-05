@@ -25563,3 +25563,58 @@ msgstr ""
 
 msgid "Workers' compensation (WSIB / WCB)"
 msgstr ""
+
+#, python-format
+msgid "%(name)s is a system type: its treatment, calculation and slip boxes can't change. Create a type of your own instead."
+msgstr ""
+
+#, python-format
+msgid "%(slip)s has no %(kind)s %(code)s. Choose one from the list."
+msgstr ""
+
+msgid "A deduction isn't pensionable, insurable or vacationable earnings: untick those boxes."
+msgstr ""
+
+msgid "A non-cash taxable benefit isn't insurable for EI. Untick EI insurable (only cash benefits are insurable)."
+msgstr ""
+
+msgid "A non-taxable reimbursement isn't reported on a slip: clear the boxes."
+msgstr ""
+
+msgid "A post-tax deduction doesn't reduce income tax: untick the taxable boxes, or make it a pre-tax deduction."
+msgstr ""
+
+msgid "A pre-tax deduction reduces income tax: tick the taxes it is deducted from (federal, provincial, Québec), or make it a post-tax deduction."
+msgstr ""
+
+msgid "A reimbursement isn't income: untick the taxable, pensionable, insurable and vacationable boxes, or choose another category."
+msgstr ""
+
+#, python-format
+msgid "A taxable %(category)s must be reported: choose a T4 box or other-information code."
+msgstr ""
+
+msgid "A taxable benefit is reported in box 14 with its other-information code (30, 34, 40 …): choose the code."
+msgstr ""
+
+msgid "An employer contribution doesn't earn vacation pay: untick Vacationable."
+msgstr ""
+
+msgid "Choose a pay item type of this organisation that isn't archived."
+msgstr ""
+
+msgid "Choose the slip box or code, or mark the item as not reported on a slip."
+msgstr ""
+
+msgid "Only a taxable benefit can be non-cash (a benefit in kind)."
+msgstr ""
+
+msgid "Taxable in Québec: choose the RL-1 box (A, L, V, W …)."
+msgstr ""
+
+#, python-format
+msgid "The %(formula)s formula can't be used for a %(category)s."
+msgstr ""
+
+msgid "“EI insurable when cash pay is paid” is for a non-cash benefit such as board and lodging. Tick Non-cash, or untick it."
+msgstr ""
