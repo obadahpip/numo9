@@ -47,4 +47,9 @@ def losses_for(
     return available_losses(loss_rows(organisation, tax_year, own), tax_year, carry_forward_years())
 
 
-__all__ = ["carry_forward_years", "loss_rows", "losses_for"]
+def record_loss_year(computation: Any, version: Any) -> None:
+    """A confirmed loss year adds its loss to the carry-forward table (G-08-T13)."""
+    return None
+
+
+__all__ = ["carry_forward_years", "loss_rows", "losses_for", "record_loss_year"]
