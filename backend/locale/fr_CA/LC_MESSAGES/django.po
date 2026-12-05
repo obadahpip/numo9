@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:34-0500\n"
+"POT-Creation-Date: 2026-12-05 12:36-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5250,6 +5250,9 @@ msgstr "Voir les intérêts et escomptes des conditions de crédit : aperçu du 
 
 msgid "Run late interest, record supplier interest and change the credit-terms accounts"
 msgstr "Calculer les intérêts de retard, inscrire les intérêts des fournisseurs et modifier les comptes des conditions de crédit"
+
+msgid "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date"
+msgstr "Voir les tables de paie en vigueur : données du RPC, de l’AE, du RRQ, du RQAP et de l’impôt sur le revenu selon la date de paie"
 
 msgid "See GST/HST, QST and PST tax codes and rates"
 msgstr ""
@@ -16021,6 +16024,25 @@ msgid "The person who uploaded an edition can't activate it: another Platform Ow
 msgstr "La personne qui a téléversé une édition ne peut pas l’activer : un autre propriétaire de la plateforme vérifie les données et l’active."
 
 #, python-format
+msgid "“%(value)s” isn't a date. Write it as YYYY-MM-DD."
+msgstr "« %(value)s » n’est pas une date. Écrivez-la au format AAAA-MM-JJ."
+
+msgid "Choose the province or territory of employment (AB … YT)."
+msgstr "Choisissez la province ou le territoire d’emploi (AB … YT)."
+
+#, python-format
+msgid "Choose the province or territory of employment (AB … YT), not %(code)s."
+msgstr "Choisissez la province ou le territoire d’emploi (AB … YT), et non %(code)s."
+
+#, python-format
+msgid "%(edition)s has no %(figure)s."
+msgstr "%(edition)s n’a pas de %(figure)s."
+
+#, python-format
+msgid "The pay date %(date)s is in tax year %(year)s, but the tables in force are %(edition)s (%(edition_year)s). Load and activate the %(year)s edition first."
+msgstr "La date de paie %(date)s est dans l’année d’imposition %(year)s, mais les tables en vigueur sont %(edition)s (%(edition_year)s). Chargez et activez d’abord l’édition %(year)s."
+
+#, python-format
 msgid "This file was already uploaded as %(edition)s (%(status)s)."
 msgstr "Ce fichier a déjà été téléversé comme %(edition)s (%(status)s)."
 
@@ -16232,10 +16254,6 @@ msgstr "« %(value)s » n’est pas une valeur valide pour : %(what)s. Utilisez 
 msgid "“%(value)s” isn't a code: use lower-case letters, digits and _."
 msgstr "« %(value)s » n’est pas un code : utilisez des lettres minuscules, des chiffres et _."
 
-#, python-format
-msgid "“%(value)s” isn't a date. Write it as YYYY-MM-DD."
-msgstr "« %(value)s » n’est pas une date. Écrivez-la au format AAAA-MM-JJ."
-
 msgid "The file is larger than 5 MB."
 msgstr "Le fichier dépasse 5 Mo."
 
@@ -16283,6 +16301,9 @@ msgstr "« %(column)s » n’est pas une colonne du modèle."
 #, python-format
 msgid "The file has no %(sheet)s sheet."
 msgstr "Le fichier n’a pas de feuille %(sheet)s."
+
+msgid "See the payroll tables in use: the CRA edition, CPP, EI, QPP, QPIP and income tax figures for a pay date and province"
+msgstr "Voir les tables de paie en vigueur : l’édition de l’ARC et les données du RPC, de l’AE, du RRQ, du RQAP et de l’impôt sur le revenu pour une date de paie et une province"
 
 #, python-format
 msgid "%(code)s isn't a Canadian payroll jurisdiction."
@@ -22430,24 +22451,3 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
-
-#, python-format
-msgid "Choose the province or territory of employment (AB … YT), not %(code)s."
-msgstr "Choisissez la province ou le territoire d’emploi (AB … YT), et non %(code)s."
-
-#, python-format
-msgid "%(edition)s has no %(figure)s."
-msgstr "%(edition)s n’a pas de %(figure)s."
-
-#, python-format
-msgid "The pay date %(date)s is in tax year %(year)s, but the tables in force are %(edition)s (%(edition_year)s). Load and activate the %(year)s edition first."
-msgstr "La date de paie %(date)s est dans l’année d’imposition %(year)s, mais les tables en vigueur sont %(edition)s (%(edition_year)s). Chargez et activez d’abord l’édition %(year)s."
-
-msgid "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date"
-msgstr "Voir les tables de paie en vigueur : données du RPC, de l’AE, du RRQ, du RQAP et de l’impôt sur le revenu selon la date de paie"
-
-msgid "Choose the province or territory of employment (AB … YT)."
-msgstr "Choisissez la province ou le territoire d’emploi (AB … YT)."
-
-msgid "See the payroll tables in use: the CRA edition, CPP, EI, QPP, QPIP and income tax figures for a pay date and province"
-msgstr "Voir les tables de paie en vigueur : l’édition de l’ARC et les données du RPC, de l’AE, du RRQ, du RQAP et de l’impôt sur le revenu pour une date de paie et une province"

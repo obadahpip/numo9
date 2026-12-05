@@ -1,4 +1,4 @@
-"""Statutory constants of one pay date and jurisdiction (N-01, ADR-0014).
+"""Statutory constants of one pay date and jurisdiction (N-01, ADR-0015).
 
 ``PayrollConstants`` (N-01-T01) is a frozen value object — every figure a ``Decimal`` — built from
 the rows of one payroll edition (N-12) for one province or territory of employment:
@@ -318,7 +318,7 @@ def _s(value: Decimal | None) -> str | None:
 # ---- constants for a pay date (N-01-T02) -------------------------------------------------------
 
 #: Built constants per (edition id, jurisdiction, Quebec plan). The figures of an edition in force
-#: never change (ADR-0014), so an entry never goes stale; which edition a pay date uses is the
+#: never change (ADR-0015), so an entry never goes stale; which edition a pay date uses is the
 #: resolver's versioned cache (N-12-T09), cleared on every activation.
 CACHE_SIZE = 512
 
