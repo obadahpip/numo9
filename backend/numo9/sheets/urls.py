@@ -10,6 +10,12 @@ TAB = f"{ORG}sheets/<uuid:workbook_public_id>/tabs/<uuid:public_id>"
 
 urlpatterns = [
     path(f"{ORG}sheets", api.WorkbookListView.as_view(), name="sheets"),
+    path(f"{ORG}sheets/templates", api.TemplateListView.as_view(), name="sheet-templates"),
+    path(
+        f"{ORG}sheets/templates/<uuid:public_id>/instantiate",
+        api.TemplateInstantiateView.as_view(),
+        name="sheet-template-instantiate",
+    ),
     path(WORKBOOK, api.WorkbookDetailView.as_view(), name="sheet"),
     path(f"{WORKBOOK}/tabs", api.TabListView.as_view(), name="sheet-tabs"),
     path(f"{WORKBOOK}/refresh", api.WorkbookRefreshView.as_view(), name="sheet-refresh"),

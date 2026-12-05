@@ -57,7 +57,14 @@ from .accounts import has_ledger_calls, needs_chart, show_cells
 from .cells import MAX_COLS, MAX_ROWS
 from .ledger import Chart
 from .ledger_functions import close_scope, current_scope, open_scope
-from .models import CellData, SheetsError, Workbook, Worksheet
+from .models import (
+    CellData,
+    SheetsError,
+    TemplateVersion,
+    TemplateVersionStatus,
+    Workbook,
+    Worksheet,
+)
 from .patching import PatchError, apply_patch, changes_since
 from .permissions import SHEETS_MANAGE, SHEETS_VIEW
 from .recalc import formula_values, workbook_cells
@@ -555,6 +562,115 @@ class WorkbookRefreshView(LedgerScoped):
                 "tabs": [{"id": str(t.public_id), "values": values.get(t.name, {})} for t in tabs],
             }
         )
+
+
+# ---- templates (L-03) ----------------------------------------------------------------------------
+
+
+def _preview(content: dict[str, Any], rows: int = 6, cols: int = 4) -> list[list[str]]:
+    """The first rows × columns of a template's first tab as text (gallery thumbnail)."""
+    from .cells import address
+
+    cells = (content.get("tabs") or [{}])[0].get("cells", {})
+    grid: list[list[str]] = []
+    for row in range(1, rows + 1):
+        line = []
+        for col in range(1, cols + 1):
+            cell = cells.get(address(row, col))
+            if isinstance(cell, dict):
+                cell = cell.get("f", cell.get("v", ""))
+            line.append("" if cell is None else str(cell)[:40])
+        grid.append(line)
+    return grid
+
+
+def template_body(template: Any, version: Any) -> dict[str, Any]:
+    owner = template.practice or template.organisation
+    return {
+        "id": str(template.public_id),
+        "name": template.name,
+        "description": template.description,
+        "category": template.category,
+        "scope": template.scope,
+        "owner": str(getattr(owner, "name", "")) if owner is not None else "",
+        "version": {
+            "id": str(version.public_id),
+            "number": version.number,
+            "published_at": version.published_at,
+            "notes": version.notes,
+        },
+        "tabs": [str(t.get("name", "")) for t in version.content.get("tabs", [])],
+        "preview": _preview(version.content),
+    }
+
+
+class InstantiateSerializer(serializers.Serializer[Any]):
+    period_start = serializers.DateField()
+    period_end = serializers.DateField()
+    book = serializers.ChoiceField(choices=["accounting", "tax", "both"], default="accounting")
+    name = serializers.CharField(max_length=200, required=False, allow_blank=True)
+
+
+class TemplateListView(LedgerScoped):
+    """``GET sheets/templates`` — the templates this organisation may use (built-in, its
+    practices', its own) with their latest published version (L-03-T03 / T08)."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="sheets_templates_list", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any) -> Response:
+        from .templates import available_templates
+
+        found = [template_body(t, v) for t, v in available_templates(current_org())]
+        return Response({"results": found, "count": len(found)})
+
+
+class TemplateInstantiateView(LedgerScoped):
+    """``POST sheets/templates/<version>/instantiate`` — a new sheet from a published template
+    version for a period and book (L-03-T03): the parameters filled, the ledger values of that
+    period computed; ``unresolved`` lists placeholders the organisation can't fill."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="sheets_templates_instantiate",
+        request=InstantiateSerializer,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .instantiate import instantiate
+        from .templates import visible_templates
+
+        organisation = current_org()
+        version = (
+            TemplateVersion.objects.filter(
+                public_id=public_id,
+                status=TemplateVersionStatus.PUBLISHED,
+                template__in=visible_templates(organisation),
+            )
+            .select_related("template")
+            .first()
+        )
+        if version is None:
+            raise NotFound(_("There's no such template."))
+        data = _valid(InstantiateSerializer, request.data)
+        try:
+            made = instantiate(
+                version,
+                organisation,
+                period_start=data["period_start"],
+                period_end=data["period_end"],
+                book=data["book"],
+                name=data.get("name", ""),
+                user=_user(request),
+            )
+        except DjangoValidationError as error:
+            return _refused(error)
+        return Response({**workbook_body(made.workbook), "unresolved": made.unresolved}, status=201)
 
 
 __all__ = ["SheetsError"]
