@@ -10,7 +10,8 @@ rows). Numo9 reference data, to be confirmed by the client's accountant (N-03 ri
 
 ``search(query, slip=None, language="en")`` — the picker: the code itself (``40``, ``16a``) or
 words of the title / description in either language, codes first, then title matches.
-``find(slip, code)`` — one active row or None.
+``find(slip, code)`` — one active row or None. ``reporting_of(type)`` — where a pay item type's
+amounts land on the slips (N-03-T10; the slips of N-08 read it).
 """
 
 from __future__ import annotations
@@ -102,3 +103,26 @@ def find(slip: str, code: str) -> Any:
     return T4BoxCode.objects.filter(
         slip=slip, code__iexact=(code or "").strip(), active=True
     ).first()
+
+
+def reporting_of(item_type: Any) -> list[tuple[str, str]]:
+    """Where a type's amounts land: ``[(slip, box or code)]`` — its T4 box and code (with the box
+    the code is included in), T4A box, RL-1 box (with its including box). Empty when not
+    reported. Order: T4 boxes, T4 codes, T4A, RL-1."""
+    found: list[tuple[str, str]] = []
+
+    def add(slip: str, code: str) -> None:
+        if code and (slip, code) not in found:
+            found.append((slip, code))
+
+    t4_code = find("T4", item_type.t4_code) if item_type.t4_code else None
+    add("T4", item_type.t4_box)
+    if t4_code is not None:
+        add("T4", t4_code.included_in)
+    add("T4", item_type.t4_code)
+    add("T4A", item_type.t4a_box)
+    rl1 = find("RL1", item_type.rl1_box) if item_type.rl1_box else None
+    if rl1 is not None:
+        add("RL1", rl1.included_in)
+    add("RL1", item_type.rl1_box)
+    return found

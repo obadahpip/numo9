@@ -76,6 +76,10 @@ class PayrollConfig(AppConfig):
 
         # Formula handlers of pay item types (N-03-T09 …).
         register_formula("automobile", automobile_formula)
+        from .benefit_handlers import HANDLERS
+
+        for formula, handler in HANDLERS.items():  # N-03-T10
+            register_formula(formula, handler)
         from .items import apply_pay_items
         from .population import POPULATION_HOOKS
         from .runs import CALCULATORS
