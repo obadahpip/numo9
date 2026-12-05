@@ -49,6 +49,8 @@ import {
 import { AGING_SUMMARIES, AgingBars } from "./aging/AgingBars";
 import { BVA_REPORT, BudgetParams, VarianceRule } from "./budgets/BudgetPanel";
 import { BookSwitch } from "./BookSwitch";
+import { INTEREST_REPORT } from "./finance/api";
+import { TaxSuggestionCard } from "./finance/TaxSuggestionCard";
 import { BOOK_RECONCILIATION, BookReconciliationPanel } from "./books/BookReconciliationPanel";
 import { AGING_REPORTS, AgingSettingsPanel } from "./aging/AgingSettingsPanel";
 import { CONTROL_REPORTS, ControlCard } from "./aging/ControlCard";
@@ -671,6 +673,18 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
             <BookReconciliationPanel org={org} body={body} />
           ) : null}
           {CONTROL_REPORTS.has(report.id) ? <ControlCard org={org} body={body} /> : null}
+          {report.id === INTEREST_REPORT &&
+          body.params.book &&
+          body.params.book !== "accounting" ? (
+            // FN-05-T12: the tax-adjustment suggestion of the interest report (wireframe FN-05.3).
+            <TaxSuggestionCard
+              org={org}
+              period={{
+                date_from: String(body.params.date_from ?? ""),
+                date_to: String(body.params.date_to ?? ""),
+              }}
+            />
+          ) : null}
           {report.category === INVENTORY_CATEGORY ? <StockTieOutCard body={body} /> : null}
           {AGING_REPORTS.has(report.id) ? (
             <AgingSettingsPanel

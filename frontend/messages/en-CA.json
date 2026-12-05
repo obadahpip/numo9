@@ -6984,6 +6984,26 @@
     "valueTo": "and"
   },
   "reports": {
+    "finance": {
+      "createDraft": "Create draft",
+      "created": "Draft journal created. A person reviews and posts it.",
+      "existing": "Already drafted for this period: {status, select, posted {posted journal} other {draft journal}} — open it",
+      "failed": "The suggestion couldn't be loaded.",
+      "interest": "Interest {amount}",
+      "journal": "Journal {number}",
+      "openLoan": "Open the loan",
+      "principal": "Principal {amount}",
+      "scheduleEmpty": "No schedule line in this period.",
+      "scheduleFailed": "The schedule couldn't be loaded.",
+      "scheduleHeading": "Schedule lines",
+      "scheduleLine": "No. {n} · {date}",
+      "status": "{status, select, posted {Posted} skipped {Skipped} other {Scheduled}}",
+      "suggestionHeading": "Tax adjustment suggestions",
+      "suggestionLine": "{side, select, debit {Dr} other {Cr}} {account} · {amount}",
+      "suggestionNone": "No not-deductible penalty interest in this period: nothing to adjust.",
+      "suggestionPenalty": "Not-deductible penalty interest — {amount}",
+      "suggestionWhat": "Draft tax-adjustment journal dated {date}, tax book only: Fines and penalties (Schedule 1 line {line})."
+    },
     "aging": {
       "ageBy": "Age by",
       "ageByOption": "{basis, select, due_date {Due date} invoice_date {Invoice date} other {Organisation setting}}",
@@ -7064,6 +7084,7 @@
       "rule": "Variance = actual − budget. Revenue above budget and expenses below budget are favourable; the word is always shown, the colour only repeats it."
     },
     "category": {
+      "finance": "Finance",
       "banking": "Banking",
       "financial": "Financial",
       "inventory": "Inventory",
