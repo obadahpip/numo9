@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1607   Remaining: 1180   Progress: 57.66%
+TOTAL ATOMIC TASKS: 2787   Completed: 1608   Remaining: 1179   Progress: 57.70%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2055,7 +2055,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 
 [M-01]
 ✅ M-01-T01 — Figma wireframes: employee list, profile tabs, add-employee wizard, MaskedField states
-❌ M-01-T02 — Worker model (OrgOwnedModel): type, legal first/last, preferred name, DOB, language, email, phone, address (Province, Postal code), hire_date, termination_date, status, pay_method, linked contact
+✅ M-01-T02 — Worker model (OrgOwnedModel): type, legal first/last, preferred name, DOB, language, email, phone, address (Province, Postal code), hire_date, termination_date, status, pay_method, linked contact
 ❌ M-01-T03 — EncryptedField for SIN and bank (institution, transit, account) using AES-GCM with KMS-held key; sin_last3 cached for masked display
 ❌ M-01-T04 — WorkerProvinceHistory (effective-dated province of employment)
 ❌ M-01-T05 — SIN validator service (python-stdnum Luhn, 9-prefix temporary → expiry required, uniqueness among active workers in org)

@@ -91,6 +91,7 @@ INSTALLED_APPS = [
     "numo9.payroll",  # N-12 CRA payroll tables (Payroll — Canada)
     "numo9.leave",  # M-03 leave management (People: HR)
     "numo9.kpis",  # H-13 management-accounting KPIs
+    "numo9.people",  # M-01 worker master (People — HR)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
