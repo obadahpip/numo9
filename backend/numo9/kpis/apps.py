@@ -26,6 +26,14 @@ class KpisConfig(AppConfig):
         declare_kpis(*defaults.SPECS)
         post_migrate.connect(_seed_after_migrate, sender=self)
 
+        # K-05 widget "Management KPIs" and the K-06 management-pack section hook (H-13-T10).
+        from .pack import register_group_section
+        from .registry import INVENTORY
+        from .widget import register as register_widget
+
+        register_widget()
+        register_group_section(INVENTORY)
+
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         SWEEP_FACTORIES["kpis.KpiCostAccount"] = _sweep_cost_account

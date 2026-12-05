@@ -20,6 +20,7 @@ import type { ReactNode } from "react";
 
 import { LoanPaymentsBody, type LoanPaymentsData } from "@/finance/postings/LoanPaymentsWidget";
 import { TopItemsByMarginBody, type TopItemsData } from "@/inventory/TopItemsByMarginWidget";
+import { ManagementKpisBody, type ManagementKpisData } from "@/kpis/ManagementKpisWidget";
 import type { useFormatMessage } from "@/i18n";
 
 import type { WidgetData } from "./api";
@@ -277,6 +278,14 @@ export function WidgetBody(props: BodyProps): ReactNode {
       return (
         <TopItemsByMarginBody
           data={props.data as TopItemsData}
+          locale={props.locale}
+          fm={props.fm}
+        />
+      );
+    case "management_kpis": // H-13-T10
+      return (
+        <ManagementKpisBody
+          data={props.data as ManagementKpisData}
           locale={props.locale}
           fm={props.fm}
         />

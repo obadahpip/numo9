@@ -9772,6 +9772,12 @@
       "value": "{unit, select, percent {{value} %} ratio {{value} ×} days {{value} jours} other {{value}}}",
       "valueColumn": "Valeur",
       "periodValue": "{period} : {value}"
+    },
+    "widget": {
+      "empty": "Aucun indicateur à afficher. Choisissez des indicateurs dans les paramètres du widget.",
+      "list": "Indicateurs de gestion",
+      "open": "Ouvrir les indicateurs de gestion",
+      "status": "{status, select, on_target {Dans la cible} watch {À surveiller} alert {Alerte} other {}}"
     }
   },
   "payroll": {

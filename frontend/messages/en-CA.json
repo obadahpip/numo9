@@ -9772,6 +9772,12 @@
       "value": "{unit, select, percent {{value} %} ratio {{value} ×} days {{value} days} other {{value}}}",
       "valueColumn": "Value",
       "periodValue": "{period}: {value}"
+    },
+    "widget": {
+      "empty": "No KPIs to show. Choose KPIs in the widget settings.",
+      "list": "Management KPIs",
+      "open": "Open Management KPIs",
+      "status": "{status, select, on_target {On target} watch {Watch} alert {Alert} other {}}"
     }
   },
   "payroll": {
