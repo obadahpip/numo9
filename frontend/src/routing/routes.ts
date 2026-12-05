@@ -212,6 +212,11 @@ const labels = defineMessages({
     defaultMessage: "Finance settings",
     description: "Route label (FN-04): Finance settings (credit terms accounts)",
   },
+  payrollSettings: {
+    id: "routes.payrollSettings",
+    defaultMessage: "Payroll settings",
+    description: "Route label (N-01): Payroll settings (constants in use)",
+  },
   settingsGeneral: {
     id: "routes.settingsGeneral",
     defaultMessage: "Settings: General",
@@ -773,6 +778,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "finance.credit_terms.read",
     label: labels.financeSettings,
     aliases: ["finance-settings", "credit-terms-accounts", "interest-accounts"],
+  },
+  {
+    // N-01-T07: Payroll settings — the constants in use (Payroll product).
+    path: "payroll/settings",
+    feature: "payroll.core.read",
+    label: labels.payrollSettings,
+    aliases: ["payroll-settings", "payroll-constants", "cra-tables-in-use"],
   },
   {
     // I-03-T20: the CCA schedule (Schedule 8) per tax year, in the tax book (Tax product).

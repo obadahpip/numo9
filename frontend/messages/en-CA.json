@@ -7532,6 +7532,7 @@
     "units": "Units of measure",
     "movementCover": "Movement & cover",
     "financeSettings": "Finance settings",
+    "payrollSettings": "Payroll settings",
     "gifiMapping": "GIFI mapping and T2 export",
     "settingsFormulas": "Settings: Formula Registry",
     "eoqParameters": "EOQ parameters"
@@ -9690,6 +9691,43 @@
       "titleFor": "Timesheet — {name}",
       "total": "Total",
       "yes": "Yes"
+    }
+  },
+  "payroll": {
+    "constants": {
+      "cea": "Canada employment amount",
+      "edition": "{edition}, in force from {date} (tax year {year})",
+      "eiEmployer": "Employer premium",
+      "eiEmployerValue": "{multiplier} × the employee premium",
+      "eiGroup": "Employment Insurance",
+      "eiMax": "Maximum employee premium",
+      "eiRate": "Employee premium rate",
+      "exemption": "Basic exemption",
+      "federalBpa": "Federal basic personal amount",
+      "federalRate": "Lowest federal rate",
+      "intro": "The CPP, EI and income tax figures payroll uses on a pay date. They come from the CRA tables the Platform Owner activated and can't be edited here.",
+      "loading": "Loading the payroll tables…",
+      "maxContribution": "Maximum contribution",
+      "mie": "Maximum insurable earnings",
+      "organisationProvince": "The organisation's province",
+      "payDate": "Pay date",
+      "pensionGroup": "{plan} (pension plan)",
+      "pensionRate": "Contribution rate (employee and employer)",
+      "province": "Province or territory of employment",
+      "provincialBpa": "{province} basic personal amount",
+      "provincialRate": "Lowest {province} rate",
+      "qpipEmployee": "Employee rate",
+      "qpipEmployer": "Employer rate",
+      "qpipGroup": "Quebec Parental Insurance Plan (QPIP)",
+      "qpipMax": "Maximum insurable earnings",
+      "secondMax": "{plan}2 maximum contribution",
+      "secondRate": "{plan}2 rate (earnings above the YMPE)",
+      "settingsTitle": "Payroll settings",
+      "taxGroup": "Income tax",
+      "title": "Constants in use",
+      "unavailable": "The payroll tables can't be shown right now. Try again in a moment.",
+      "yampe": "Additional maximum pensionable earnings (YAMPE)",
+      "ympe": "Maximum pensionable earnings (YMPE)"
     }
   },
   "formulas": {
