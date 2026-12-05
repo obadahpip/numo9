@@ -229,4 +229,36 @@ describe("MovementCover (H-10-T08)", () => {
     const why = await screen.findByRole("dialog", { name: "RUG-8 Wool rug — Dead" });
     expect(why).toHaveTextContent("No sale for 213 days while stock is on hand");
   });
+
+  it("opens the draft price scenario the markdown action created (H-12-T09)", async () => {
+    const calls: { url: string; init?: RequestInit }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        serveJson((url, init) => {
+          calls.push({ url, init });
+          if (url.includes("/locations")) return { body: { results: [], counts: {} } };
+          if (url.includes("/movement/markdown"))
+            return {
+              status: 201,
+              body: { id: "scn-1", href: `/o/${ORG}/inventory/pricing/scenarios/scn-1`, lines: 1 },
+            };
+          return { body: movement({ markdown_available: true }) };
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderWithIntl(<MovementCover org={ORG} />);
+    const table = await screen.findByTestId("movement-table");
+    await user.click(
+      within(table).getByRole("button", { name: "Actions for RUG-8 Wool rug at MAIN" }),
+    );
+    await user.click(screen.getByRole("menuitem", { name: "Create markdown scenario" }));
+    const link = await screen.findByRole("link", { name: /Markdown scenario created/ });
+    expect(link).toHaveAttribute("href", `/o/${ORG}/inventory/pricing/scenarios/scn-1`);
+    const post = calls.find((c) => c.url.includes("/movement/markdown"))!;
+    expect(JSON.parse(String(post.init?.body))).toEqual({
+      items: [{ item: "i-RUG-8", location: "l-main" }],
+    });
+  });
 });

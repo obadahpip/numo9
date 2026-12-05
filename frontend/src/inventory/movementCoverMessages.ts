@@ -579,6 +579,11 @@ export const mc = defineMessages({
     defaultMessage: "{velocity}/day · on hand {onHand} · last sale {date}",
     description: "Mobile card line",
   },
+  openMarkdown: {
+    id: "inventory.movementCover.openMarkdown",
+    defaultMessage: "Markdown scenario created (a draft: no price changed). Open it",
+    description: "Link to the draft price scenario the markdown action created (H-12-T09)",
+  },
   glyphInfo: {
     id: "inventory.movementCover.glyphInfo",
     defaultMessage: "ⓘ",

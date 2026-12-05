@@ -10,7 +10,8 @@
  * headers (`aria-sort`) with an ⓘ explainer per metric (a dialog: a popover on desktop, a sheet on
  * phones); badges for new pairs, excluded stock-out days and back-orders; row menu and bulk bar —
  * Create write-down draft (one draft adjustment per location, never posted here) and Create
- * markdown scenario (disabled with its reason until price scenarios exist); CSV / XLSX export of
+ * markdown scenario (a draft price scenario since H-12, opened from the notice; disabled with its
+ * reason while price scenarios are unavailable); CSV / XLSX export of
  * every matching row; cards instead of the table below 768 px.
  */
 import {
@@ -792,7 +793,14 @@ export function MovementCover({ org }: Readonly<{ org: string }>) {
       ) : null}
       {notice ? (
         <p role="status" className="text-sm">
-          {notice}
+          {notice.startsWith("/o/") ? (
+            // H-12-T09: the markdown action made a draft price scenario — open its editor.
+            <Link href={notice} className="text-link" data-markdown-scenario="">
+              {fm(mc.openMarkdown)}
+            </Link>
+          ) : (
+            notice
+          )}
         </p>
       ) : null}
 
