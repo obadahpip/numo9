@@ -46,6 +46,7 @@ def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
         "0016_finance_reports_feature_keys",
         "0017_inventory_pricing_feature_keys",
         "0018_hr_core_feature_keys",
+        "0019_tax_corporate_feature_keys",
     ):
         seed = importlib.import_module(f"numo9.catalogue.migrations.{module}").seed
         seed(kwargs.get("apps") or global_apps, missing_only=True)
