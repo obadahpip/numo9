@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1665   Remaining: 1122   Progress: 59.74%
+TOTAL ATOMIC TASKS: 2787   Completed: 1666   Remaining: 1121   Progress: 59.78%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2005,7 +2005,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ K-08-T04 — Income-tax line from confirmed G-08 computation (draft labelled)
 ✅ K-08-T05 — Net income after tax and current-tax payable on tax BS
 ✅ K-08-T06 — Tax BS: assets at UCC (from I-03 pools) with reconciliation to NBV
-❌ K-08-T07 — Loss carry-forward disclosure block
+✅ K-08-T07 — Loss carry-forward disclosure block
 ❌ K-08-T08 — Side-by-side builder (accounting / adjustments / tax) with per-line reconciliation assertion
 ❌ K-08-T09 — Plain-language explanation strings per adjustment category
 ❌ K-08-T10 — Stale detection (ledger version > G-08 computed version)

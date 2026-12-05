@@ -31,6 +31,15 @@ two functions — never the models:
     confirmed it and ``stale`` / ``stale_reasons`` (``ledger``, ``cca``, ``marked``,
     ``newer_draft``; a draft is stale when the ledger, the CCA claim or the inputs moved on).
 
+``loss_carry_forward(organisation, tax_year) -> LossDisclosure`` (K-08-T07)
+    The non-capital losses carried forward as at the end of ``tax_year`` (the tax balance sheet's
+    disclosure block): one row per loss year up to ``tax_year`` from the carry-forward table
+    (I-03-T15 / G-08-T13) — created, applied **as at the year end** (what later years' confirmed
+    computations applied is given back), remaining, the year it expires (the 20-year rule of the
+    data) — and ``available`` (Σ remaining of the losses still usable next year). A loss of
+    ``tax_year`` not on the table yet (draft computation, claim not posted) is shown from the tax
+    line as ``pending``.
+
 Both run inside or outside the organisation's context and never write.
 """
 
@@ -294,4 +303,113 @@ def tax_line(organisation: Any, tax_year: int) -> TaxLine:
     )
 
 
-__all__ = ["ConfirmedTax", "TaxLine", "confirmed_tax", "is_stale", "tax_line"]
+@dataclass(frozen=True)
+class LossRow:
+    loss_year: int
+    created: Decimal
+    applied: Decimal
+    remaining: Decimal
+    expires: int
+    usable: bool
+    pending: bool = False
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "loss_year": self.loss_year,
+            "created": f"{self.created:.2f}",
+            "applied": f"{self.applied:.2f}",
+            "remaining": f"{self.remaining:.2f}",
+            "expires": self.expires,
+            "usable": self.usable,
+            "pending": self.pending,
+        }
+
+
+@dataclass(frozen=True)
+class LossDisclosure:
+    tax_year: int
+    rows: tuple[LossRow, ...]
+
+    @property
+    def available(self) -> Decimal:
+        return sum((r.remaining for r in self.rows if r.usable), Decimal("0.00"))
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "tax_year": self.tax_year,
+            "rows": [row.as_dict() for row in self.rows],
+            "available": f"{self.available:.2f}",
+        }
+
+
+def applied_later(organisation: Any, tax_year: int) -> dict[int, Decimal]:
+    """Loss year → what the confirmed computations of years after ``tax_year`` applied."""
+    from .models import TaxComputation
+
+    out: dict[int, Decimal] = {}
+    with org_context(organisation):
+        later = TaxComputation.objects.filter(
+            tax_year__gt=tax_year, deleted_at__isnull=True, confirmed_version__isnull=False
+        ).select_related("confirmed_version")
+        for computation in later:
+            version = computation.confirmed_version
+            assert version is not None  # noqa: S101 — filtered above
+            for item in version.steps.get("loss", {}).get("allocation", []):
+                year = int(item["loss_year"])
+                out[year] = out.get(year, Decimal("0.00")) + Decimal(str(item["amount"]))
+    return out
+
+
+def loss_carry_forward(organisation: Any, tax_year: int) -> LossDisclosure:
+    """The losses carried forward at the end of ``tax_year`` (module docstring)."""
+    from numo9.assets.cca_models import LossCarryForward
+
+    from .losses import carry_forward_years
+
+    years = carry_forward_years()
+    later = applied_later(organisation, tax_year)
+    with org_context(organisation):
+        table = list(
+            LossCarryForward.objects.filter(tax_year__lte=tax_year, deleted_at__isnull=True)
+            .order_by("tax_year")
+            .values_list("tax_year", "amount_created", "applied")
+        )
+    rows: list[LossRow] = []
+    for year, created, applied in table:
+        at_end = max(Decimal(applied) - later.get(int(year), Decimal("0.00")), Decimal("0.00"))
+        rows.append(
+            LossRow(
+                loss_year=int(year),
+                created=Decimal(created),
+                applied=at_end,
+                remaining=Decimal(created) - at_end,
+                expires=int(year) + years,
+                usable=int(year) + years > tax_year,
+            )
+        )
+    if tax_year not in {r.loss_year for r in rows}:
+        line = tax_line(organisation, tax_year)
+        if line.loss_created > 0:
+            rows.append(
+                LossRow(
+                    loss_year=tax_year,
+                    created=line.loss_created,
+                    applied=Decimal("0.00"),
+                    remaining=line.loss_created,
+                    expires=tax_year + years,
+                    usable=True,
+                    pending=True,
+                )
+            )
+    return LossDisclosure(tax_year, tuple(rows))
+
+
+__all__ = [
+    "ConfirmedTax",
+    "LossDisclosure",
+    "TaxLine",
+    "confirmed_tax",
+    "is_stale",
+    "loss_carry_forward",
+    "tax_line",
+]

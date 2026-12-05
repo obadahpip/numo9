@@ -43,6 +43,11 @@ balance sheet still balances; when it isn't 0.00 a ``tax_statements.ucc_differen
 so. ``ucc_reconciliation`` explains the difference: accounting net book value + book amortization
 removed (accounting-only lines) + CCA claimed (tax-only lines) = tax-book carrying amount; UCC;
 difference.
+
+**Loss carry-forward (K-08-T07).** Both statements carry ``extras["loss_carry_forward"]``
+(``feed.loss_carry_forward``): the non-capital losses carried forward at the year end — the
+disclosure block under the tax balance sheet, and the "loss year" information on the income
+statement (``tax_statements.loss_year`` when the year itself has a loss).
 """
 
 from __future__ import annotations
@@ -270,12 +275,28 @@ def tax_line_alerts(line: Any) -> list[dict[str, Any]]:
     return []
 
 
+def loss_alerts(line: Any) -> list[dict[str, Any]]:
+    if line.loss_created <= ZERO:
+        return []
+    return [
+        {
+            "code": "tax_statements.loss_year",
+            "level": "info",
+            "message": _(
+                "Loss year — net income for tax is a loss of %(loss)s: income tax 0.00, the loss "
+                "is carried forward (see the loss carry-forward disclosure)."
+            )
+            % {"loss": f"{line.loss_created:.2f}"},
+        }
+    ]
+
+
 def build_income(
     organisation: Any, tax_year: int, view: str, start: dt.date, end: dt.date
 ) -> TaxStatement:
     from numo9.ledger.models import Book
 
-    from .feed import tax_line
+    from .feed import loss_carry_forward, tax_line
 
     tax, signs = income_figures(Book.TAX, start, end)
     groups, schedule = adjustment_groups(organisation, start, end, signs)
@@ -293,7 +314,8 @@ def build_income(
         },
         "explanations": row_explanations(groups),
         "tax_line": line.as_dict(),
-        "alerts": tax_line_alerts(line),
+        "loss_carry_forward": loss_carry_forward(organisation, tax_year).as_dict(),
+        "alerts": [*tax_line_alerts(line), *loss_alerts(line)],
     }
     return TaxStatement(TAX_IS, tax_year, view, start, end, rows, extras)
 
@@ -568,7 +590,7 @@ def build_balance(
 ) -> TaxStatement:
     from numo9.ledger.models import Book
 
-    from .feed import tax_line
+    from .feed import loss_carry_forward, tax_line
     from .statements import BS_LAYOUT, TAX_BS
 
     line = tax_line(organisation, tax_year)
@@ -596,7 +618,8 @@ def build_balance(
             "earlier_years": f"{income_tax.earlier_years:.2f}",
         },
         "ucc_reconciliation": reconciliation.as_dict(),
-        "alerts": alerts,
+        "loss_carry_forward": loss_carry_forward(organisation, tax_year).as_dict(),
+        "alerts": [*alerts, *loss_alerts(line)],
     }
     return TaxStatement(TAX_BS, tax_year, view, start, end, rows, extras)
 
