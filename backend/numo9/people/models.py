@@ -21,8 +21,9 @@
   digits), ``bank_transit`` (5) and ``bank_account`` (7–12). ``sin_last3`` keeps the last three
   digits in clear so lists show ``*** *** 286`` without decrypting anything. Read and write them
   only through ``numo9.people.pii`` (masks for screens, the plain value for the audited reveal
-  and, later, slips / ROE / EFT); the audit log records "changed" only (A-04 masks encrypted
-  fields and SIN / bank names).
+  and, later, slips / ROE / EFT); ``sin_expiry`` — required for a temporary SIN (first digit 9),
+  validated by ``numo9.people.sin`` (M-01-T05) with the check digit and uniqueness; the audit
+  log records "changed" only (A-04 masks encrypted fields and SIN / bank names).
 
 Workers are never deleted: ``soft_delete()`` archives one (posted pay runs keep pointing at it; CRA
 six-year retention).
@@ -122,6 +123,7 @@ class Worker(AuditedModel, OrgOwnedModel):
     sin = EncryptedField(
         _("social insurance number"), max_length=9, blank=True, default="", db_default=""
     )
+    sin_expiry = models.DateField(_("SIN expiry date"), null=True, blank=True)
     sin_last3 = models.CharField(
         _("SIN last three digits"), max_length=3, blank=True, default="", db_default=""
     )
@@ -197,6 +199,14 @@ class Worker(AuditedModel, OrgOwnedModel):
         return self.province_of_employment == Province.QC
 
     # Validation --------------------------------------------------------------------------------
+    def clean_fields(self, exclude: Any = None) -> None:
+        from .sin import compact
+
+        # "046 454 286" is typed with spaces: the 9-digit limit applies to the digits.
+        if self.sin:
+            self.sin = compact(self.sin)
+        super().clean_fields(exclude=exclude)
+
     def clean(self) -> None:
         errors: dict[str, list[ValidationError]] = {}
 
@@ -245,8 +255,18 @@ class Worker(AuditedModel, OrgOwnedModel):
                 number=self.employee_number,
             )
         self._clean_bank(refuse)
+        self._clean_sin(errors)
         if errors:
             raise PeopleError(errors)
+
+    def _clean_sin(self, errors: dict[str, list[ValidationError]]) -> None:
+        """M-01-T05: format, check digit, temporary SIN expiry, unique among active workers."""
+        from .sin import compact, errors_for
+
+        self.sin = compact(self.sin)
+        self.sin_last3 = self.sin[-3:] if self.sin else ""
+        for field, problems in errors_for(self, self.sin, self.sin_expiry).items():
+            errors.setdefault(field, []).extend(problems)
 
     def _clean_bank(self, refuse: Any) -> None:
         """Direct-deposit details: all three or none; 3-digit institution, 5-digit transit,

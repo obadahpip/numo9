@@ -10,8 +10,8 @@ isnull refused, bank format rules, audit records "changed" without values.
 
 from __future__ import annotations
 
+import ast
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -135,7 +135,6 @@ def test_audit_records_changes_without_values(org: Organisation) -> None:
 
 
 # Attribute reads/writes of the encrypted columns outside the accessor module.
-_DIRECT = re.compile(r"\.(sin|bank_institution|bank_transit|bank_account)\b(?!_)")
 _ALLOWED = {"pii.py", "models.py"}  # the accessor, and the model's own field validation
 
 
@@ -145,7 +144,7 @@ def test_no_direct_access_outside_the_accessor() -> None:
     for path in package.rglob("*.py"):
         if path.name in _ALLOWED or "migrations" in path.parts:
             continue
-        for number, line in enumerate(path.read_text().splitlines(), 1):
-            if _DIRECT.search(line):
-                offenders.append(f"{path.relative_to(package)}:{number}: {line.strip()}")
+        for node in ast.walk(ast.parse(path.read_text())):
+            if isinstance(node, ast.Attribute) and node.attr in SENSITIVE:
+                offenders.append(f"{path.relative_to(package)}:{node.lineno}: .{node.attr}")
     assert offenders == []

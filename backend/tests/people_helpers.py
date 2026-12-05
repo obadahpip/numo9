@@ -1,7 +1,7 @@
 """Shared helpers for the people (HR) tests (M-01, M-02).
 
 Test SINs: never real numbers. ``046 454 286`` is the CRA's published test SIN; the others are
-made-up numbers that pass the check digit (Luhn) — ``test_sin()`` builds more from a seed.
+made-up numbers that pass the check digit (Luhn) — ``make_sin()`` builds more from a seed.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ SIN_C = "193456787"
 SIN_TEMP = "912345675"
 
 
-def test_sin(seed: int, first: str = "1") -> str:
+def make_sin(seed: int, first: str = "1") -> str:
     """A made-up 9-digit SIN passing Luhn: ``first`` + 7 digits from ``seed`` + check digit."""
     body = f"{first}{seed % 10_000_000:07d}"
     for check in "0123456789":

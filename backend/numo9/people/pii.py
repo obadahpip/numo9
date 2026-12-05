@@ -30,10 +30,12 @@ def digits(value: str | None) -> str:
 
 
 def set_sin(worker: Worker, value: str | None) -> None:
-    """Store a SIN (digits only; empty clears it) and its cached last three digits.
+    """Store a SIN (spaces / dashes removed; empty clears it) and its cached last three digits.
 
     Validation (check digit, temporary SIN expiry, uniqueness) is ``numo9.people.sin``'s job."""
-    clean = digits(value)
+    from .sin import compact
+
+    clean = compact(value)  # separators only: letters stay so validation refuses them
     worker.sin = clean
     worker.sin_last3 = clean[-3:] if clean else ""
 
