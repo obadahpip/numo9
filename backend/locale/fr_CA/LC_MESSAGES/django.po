@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:06-0500\n"
+"POT-Creation-Date: 2026-12-05 12:15-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23324,3 +23324,114 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+msgid "There's no such template."
+msgstr "Ce modèle n'existe pas."
+
+msgid "There's no such version."
+msgstr "Cette version n'existe pas."
+
+msgid "Only a published template version can be used."
+msgstr "Seule une version publiée d'un modèle peut être utilisée."
+
+msgid "The book is accounting, tax or both."
+msgstr "Le livre est accounting (comptable), tax (fiscal) ou both (les deux)."
+
+#, python-format
+msgid "This sheet's period is locked, so it's read-only: %(reason)s To change it, unlock the period in Settings › Lock dates."
+msgstr "La période de cette feuille est verrouillée, elle est donc en lecture seule : %(reason)s Pour la modifier, déverrouillez la période dans Paramètres › Dates de verrouillage."
+
+msgid "Save point"
+msgstr "Point de sauvegarde"
+
+msgid "Prepared"
+msgstr "Préparée"
+
+msgid "Created from template"
+msgstr "Créée à partir d'un modèle"
+
+msgid "sheet version"
+msgstr "version de feuille"
+
+msgid "sheet versions"
+msgstr "versions de feuilles"
+
+msgid "A saved version can't be changed."
+msgstr "Une version enregistrée ne peut pas être modifiée."
+
+msgid "Sign off as prepared or reviewed."
+msgstr "Approuvez comme préparée ou révisée."
+
+msgid "Sign in to sign off."
+msgstr "Connectez-vous pour approuver."
+
+msgid "This sheet is already prepared."
+msgstr "Cette feuille est déjà préparée."
+
+msgid "Prepare the sheet before it's reviewed."
+msgstr "Préparez la feuille avant qu'elle soit révisée."
+
+msgid "This sheet is already reviewed."
+msgstr "Cette feuille est déjà révisée."
+
+msgid "You prepared this sheet: someone else has to review it."
+msgstr "Vous avez préparé cette feuille : une autre personne doit la réviser."
+
+msgid "A published template version can't be changed: publish a new version instead."
+msgstr "Une version publiée d'un modèle ne peut pas être modifiée : publiez plutôt une nouvelle version."
+
+msgid "Built-in"
+msgstr "Intégré"
+
+msgid "Lead schedule"
+msgstr "Sommaire des comptes"
+
+msgid "Bank reconciliation"
+msgstr "Rapprochement bancaire"
+
+msgid "AR reconciliation"
+msgstr "Rapprochement des comptes clients"
+
+msgid "AP reconciliation"
+msgstr "Rapprochement des comptes fournisseurs"
+
+msgid "CCA continuity"
+msgstr "Continuité de la DPA"
+
+msgid "Book reconciliation"
+msgstr "Rapprochement des livres"
+
+msgid "sheet template"
+msgstr "modèle de feuille"
+
+msgid "sheet templates"
+msgstr "modèles de feuilles"
+
+msgid "content"
+msgstr "contenu"
+
+msgid "{\"tabs\": [{\"name\", \"cells\", …}]}"
+msgstr "{\"tabs\": [{\"name\", \"cells\", …}]}"
+
+msgid "sheet template version"
+msgstr "version de modèle de feuille"
+
+msgid "sheet template versions"
+msgstr "versions de modèles de feuilles"
+
+#, python-format
+msgid "A template has 1 to %(max)s tabs."
+msgstr "Un modèle compte de 1 à %(max)s onglets."
+
+msgid "Tab names must be valid and unique."
+msgstr "Les noms d'onglets doivent être valides et uniques."
+
+msgid "Say why you're saving this version."
+msgstr "Indiquez pourquoi vous enregistrez cette version."
+
+#, python-format
+msgid "A reason has at most %(max)s characters."
+msgstr "Une raison compte au plus %(max)s caractères."
+
+msgid "This version has no tabs."
+msgstr "Cette version n'a aucun onglet."
