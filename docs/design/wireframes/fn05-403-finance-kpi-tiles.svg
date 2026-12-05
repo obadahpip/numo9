@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Management KPIs — Finance group tiles, widget and pack section">
+<title>Numo9 wireframe — Management KPIs — Finance group tiles, widget and pack section</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Reports</text>
+<rect x="924" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reports › Management KPIs</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Management KPIs</text>
+<rect x="24" y="140" width="110" height="32" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="79" y="161" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">Inventory</text>
+<rect x="134" y="140" width="110" height="32" rx="0" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="189" y="161" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Finance</text>
+<circle cx="258" cy="156" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="258" y="160" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="290" y="140" width="220" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="300" y="161" font-size="13" fill="#111111" font-weight="400" text-anchor="start">This quarter  ▾</text>
+<rect x="522" y="140" width="220" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="532" y="161" font-size="13" fill="#111111" font-weight="400" text-anchor="start">vs previous period  ▾</text>
+<rect x="1296" y="140" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1356.0" y="161" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Export ▾</text>
+<text x="24" y="210" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Leverage</text>
+<rect x="24" y="220" width="336" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="246" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Debt-to-equity</text>
+<text x="344" y="246" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="40" y="286" font-size="28" fill="#111111" font-weight="700" text-anchor="start">1.42 ×</text>
+<text x="40" y="310" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▼ 0.08 vs 1.50 ×</text>
+<rect x="40" y="324" width="150" height="22" rx="11" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="115.0" y="339" font-size="11" fill="#067647" font-weight="700" text-anchor="middle">On target ≤ 2.00 ×</text>
+<rect x="238" y="338" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="292.0" y="353" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="376" y="220" width="336" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="392" y="246" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Current portion ratio</text>
+<text x="696" y="246" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="392" y="286" font-size="28" fill="#111111" font-weight="700" text-anchor="start">46.1 %</text>
+<text x="392" y="310" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▲ 3.4 pts vs 42.7 %</text>
+<rect x="590" y="338" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="644.0" y="353" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="728" y="220" width="336" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="744" y="246" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Average cost of debt</text>
+<text x="1048" y="246" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="744" y="286" font-size="28" fill="#111111" font-weight="700" text-anchor="start">6.1 %</text>
+<text x="744" y="310" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▲ 0.2 pts vs 5.9 %</text>
+<rect x="942" y="338" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="996.0" y="353" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<text x="24" y="400" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Debt service</text>
+<rect x="24" y="410" width="336" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="436" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Debt-service coverage</text>
+<text x="344" y="436" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="40" y="476" font-size="28" fill="#111111" font-weight="700" text-anchor="start">1.85 ×</text>
+<text x="40" y="500" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▲ 0.10 vs 1.75 ×</text>
+<rect x="40" y="514" width="150" height="22" rx="11" fill="#FFFAEB" stroke="#B54708" stroke-width="1"/>
+<text x="115.0" y="529" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">Watch: target 2.00 ×</text>
+<rect x="238" y="528" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="292.0" y="543" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="376" y="410" width="336" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="392" y="436" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Interest coverage</text>
+<text x="696" y="436" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="392" y="476" font-size="28" fill="#111111" font-weight="700" text-anchor="start">6.3 ×</text>
+<text x="392" y="500" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▲ 0.4 vs 5.9 ×</text>
+<rect x="590" y="528" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="644.0" y="543" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="728" y="410" width="336" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="744" y="436" font-size="13" fill="#111111" font-weight="600" text-anchor="start">State — no payments</text>
+<text x="1048" y="436" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="744" y="476" font-size="28" fill="#5B6472" font-weight="700" text-anchor="start">n/a</text>
+<text x="744" y="500" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Can't be calculated: no loan payments in the period.</text>
+<rect x="942" y="528" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="996.0" y="543" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<text x="24" y="590" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Credit terms</text>
+<rect x="24" y="600" width="336" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="626" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Discounts captured</text>
+<text x="344" y="626" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="40" y="666" font-size="28" fill="#111111" font-weight="700" text-anchor="start">75.7 %</text>
+<text x="40" y="690" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▲ 5.2 pts vs 70.5 %</text>
+<rect x="40" y="704" width="150" height="22" rx="11" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="115.0" y="719" font-size="11" fill="#067647" font-weight="700" text-anchor="middle">On target ≥ 70 %</text>
+<rect x="238" y="718" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="292.0" y="733" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="376" y="600" width="336" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="392" y="626" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Cost of forgone discounts</text>
+<text x="696" y="626" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="392" y="666" font-size="28" fill="#111111" font-weight="700" text-anchor="start">37.2 %</text>
+<text x="392" y="690" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">a year — 2/10 net 30 style terms</text>
+<rect x="392" y="704" width="150" height="22" rx="11" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="467.0" y="719" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle">Alert ≥ 30 %</text>
+<rect x="590" y="718" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="644.0" y="733" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="728" y="600" width="336" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="744" y="626" font-size="13" fill="#111111" font-weight="600" text-anchor="start">State — nothing offered</text>
+<text x="1048" y="626" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="744" y="666" font-size="28" fill="#5B6472" font-weight="700" text-anchor="start">n/a</text>
+<text x="744" y="690" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">No discounts were offered in the period.</text>
+<rect x="942" y="718" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="996.0" y="733" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<circle cx="1092" cy="238" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1092" y="242" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="1092" cy="428" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1092" y="432" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="1092" cy="618" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1092" y="622" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="1100" y="210" width="316" height="170" rx="8" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1116" y="236" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Dashboard widget — Finance KPIs</text>
+<text x="1116" y="264" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Debt-to-equity</text>
+<text x="1400" y="264" font-size="12" fill="#111111" font-weight="600" text-anchor="end">1.42 ×  On target</text>
+<text x="1116" y="288" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Debt-service coverage</text>
+<text x="1400" y="288" font-size="12" fill="#111111" font-weight="600" text-anchor="end">1.85 ×  Watch</text>
+<text x="1116" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Interest coverage</text>
+<text x="1400" y="312" font-size="12" fill="#111111" font-weight="600" text-anchor="end">6.3 ×</text>
+<text x="1116" y="336" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Discounts captured</text>
+<text x="1400" y="336" font-size="12" fill="#111111" font-weight="600" text-anchor="end">75.7 %  On target</text>
+<text x="1116" y="366" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Open Management KPIs › Finance</text>
+<circle cx="1404" cy="232" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="236" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="1100" y="400" width="316" height="200" rx="8" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1116" y="426" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Management pack — “Financing” section</text>
+<text x="1116" y="452" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Loan continuity (closing, current, long-term)</text>
+<text x="1116" y="472" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Interest by loan (accrued vs paid)</text>
+<text x="1116" y="492" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Next 12 months' payments by loan</text>
+<text x="1116" y="512" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Finance KPIs: value, compare, change,</text>
+<text x="1116" y="532" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">status words, formula (default / client)</text>
+<text x="1116" y="552" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Pack builder also lists “Management</text>
+<text x="1116" y="572" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">KPIs — Inventory” and “— Finance”.</text>
+<circle cx="1404" cy="422" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="426" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="1100" y="620" width="316" height="120" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1116" y="646" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Without the Finance product</text>
+<text x="1116" y="670" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Locked panel: “Finance reports are part of</text>
+<text x="1116" y="690" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">the Finance product.” + packages that include</text>
+<text x="1116" y="710" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">it (402 behind it); widget shows the gate.</text>
+<circle cx="1404" cy="642" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="646" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="24" y="790" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Formulas (Numo9 default until the client's finance KPIs are received): D/E = TD ÷ E · DSCR = EBITDA ÷ debt service · interest coverage = EBITDA ÷ IE ·</text>
+<text x="24" y="810" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">average cost of debt = IE ÷ average debt × 365 ÷ N × 100 · current portion ratio = CD ÷ TD × 100 · discounts captured = DC ÷ DA × 100 ·</text>
+<text x="24" y="830" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">cost of forgone discounts = (d ÷ (1 − d)) × (365 ÷ W) × 100 — d the average discount missed, W the average extra days of credit.</text>
+<circle cx="1060" cy="810" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1060" y="814" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+</svg>
