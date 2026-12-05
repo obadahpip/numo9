@@ -1545,6 +1545,28 @@ Inventory analytics (H-09, H-10; definitions in `docs/analytics/metrics.md`):
   changed by a stock movement since the last build, set in the movement's transaction),
   `built_at`, `rows`, `duration_ms`. Forced RLS.
 
+### EOQ parameters and settings (H-11) {#inventory-eoq}
+
+The EOQ reorder engine's inputs (H-11-T07); formulas come from the
+[Formula Registry](#formulas). Organisation-owned tables with row-level security, both audited.
+
+- `inventory_eoqparameters` — `item_id` (tracked items only), `location_id` (nullable: every
+  location; a location's own row wins); `annual_demand` D (units/year) with `demand_source`
+  (`manual` / `derived` from H-10 velocity × 365), `demand_sigma` σ of daily demand (units/day),
+  `ordering_cost` S (CAD/order), `holding_mode` (`amount` CAD/unit/year or `percent` of the unit
+  cost a year, default `percent`) with `holding_cost` H — Decimal(18, 4), all nullable (empty =
+  the organisation default; no D = no suggestion), ≥ 0 by database check and H > 0 by
+  validation (`inventory.eoq.holding_zero`); `service_level` % (50 – 99.99), `safety_stock`
+  (typed, base unit, Decimal(24, 6)), `lead_time_days` (≤ 730; empty = preferred supplier's, else
+  the default); `derived_at`, `derivation` (JSON: window, velocity, σ, cost — not in the audit
+  diff). One live row per item × location, an empty location counting once
+  (`inventory_eoqparameters_item_location`, NULLS NOT DISTINCT).
+- `inventory_eoqsettings` — one per organisation (`inventory_eoqsettings_one_per_org`):
+  `default_lead_time_days` (14), `default_service_level` (95 %), `default_ordering_cost`
+  (nullable), `default_holding_pct` (25 % of unit cost a year, > 0), `derive_window` (90 / 180 /
+  365 days, default 365), `auto_draft` (draft POs from suggestions nightly, never submitted;
+  default off), `digest_enabled` (weekly reorder digest, default on).
+
 ## Finance (`finance`) {#finance}
 
 Design: [ADR-0010 loan engine](../adr/0010-loan-engine.md) (FN-01, the plan's "ADR-007"); user

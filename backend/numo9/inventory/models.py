@@ -1858,6 +1858,10 @@ class TrackingSettings(AuditedModel, OrgOwnedModel):
 # ---- simple assemblies (H-08) — models in their own module, registered with the app here ------
 # ---- and inventory analytics (H-09): the sales fact snapshot, in its own module ----------------
 from . import analytics_models, assembly_models  # noqa: E402, F401
+from .eoq_models import DemandSource as DemandSource  # noqa: E402
+from .eoq_models import EoqParameters as EoqParameters  # noqa: E402
+from .eoq_models import EoqSettings as EoqSettings  # noqa: E402
+from .eoq_models import HoldingMode as HoldingMode  # noqa: E402
 from .reorder_models import AlertBasis as AlertBasis  # noqa: E402
 from .reorder_models import AlertStatus as AlertStatus  # noqa: E402
 from .reorder_models import LowStockAlert as LowStockAlert  # noqa: E402
