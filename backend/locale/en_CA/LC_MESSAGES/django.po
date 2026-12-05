@@ -24666,3 +24666,16 @@ msgstr ""
 #, python-format
 msgid "%(name)s has no text yet: write it before generating a letter."
 msgstr ""
+
+msgid "See leave policies, requests, balances and the leave calendar"
+msgstr ""
+
+msgid "Set up leave policies, file, approve and reject leave and adjust leave balances"
+msgstr ""
+
+#, python-format
+msgid "Show at most %(days)s days, ending on or after the first day."
+msgstr ""
+
+msgid "Set up leave policies, file leave for employees and adjust balances (with a reason)"
+msgstr ""

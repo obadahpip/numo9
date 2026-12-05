@@ -70,6 +70,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     # The corporate tax computation (catalogue 0019, G-08-T14): tax.corporate.
     # Running payroll — approve and post pay runs (catalogue 0020, N-02-T18): payroll.core.write.
     # HR documents & letters (catalogue 0021, M-05-T05): payroll.hr_documents.
+    # Leave (catalogue 0022, M-03-T10): payroll.hr_leave.
     assert prefixes == {
         "accounting",
         "tax",
@@ -100,7 +101,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "tax.gifi.write",
         "payroll.core.read",
     } <= seeded
-    assert len(seeded) == len(keys) == 96
+    assert len(seeded) == len(keys) == 98
 
 
 def test_seed_is_idempotent() -> None:

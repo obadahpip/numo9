@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1720   Remaining: 1067   Progress: 61.72%
+TOTAL ATOMIC TASKS: 2787   Completed: 1721   Remaining: 1066   Progress: 61.75%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2204,7 +2204,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 
 [M-03]
 ✅ M-03-T08 — Working-day calculator excluding weekends and province stat holidays (N-13 calendar)
-❌ M-03-T10 — APIs /leave/policies/, /leave/requests/, /leave/balances/, /leave/calendar/ (feature hr.leave)
+✅ M-03-T10 — APIs /leave/policies/, /leave/requests/, /leave/balances/, /leave/calendar/ (feature hr.leave)
 ❌ M-03-T11 — Leave calendar UI (month/team views, legend with icons)
 ❌ M-03-T12 — Request modal with live balance preview and insufficient-balance warning
 ❌ M-03-T13 — Approval inbox (bulk approve/reject with reason)
