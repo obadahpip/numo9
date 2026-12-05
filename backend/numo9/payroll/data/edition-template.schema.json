@@ -1,0 +1,500 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://numo9.ca/schemas/payroll-edition-template.json",
+  "title": "Numo9 payroll edition",
+  "description": "Statutory payroll figures of one edition (T4127 and related CRA / Revenu Québec publications). Rates are fractions; amounts are dollars.",
+  "type": "object",
+  "properties": {
+    "template_version": {
+      "const": "1"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "One row per key: what the edition is and where its figures come from.",
+      "properties": {
+        "tax_year": {
+          "type": "integer",
+          "description": "The calendar tax year the edition is for, e.g. 2026."
+        },
+        "edition_name": {
+          "type": "string",
+          "description": "The publication's name, e.g. 'T4127 January 2026'."
+        },
+        "effective_from": {
+          "type": "string",
+          "format": "date",
+          "description": "First pay date the edition applies to (YYYY-MM-DD)."
+        },
+        "source": {
+          "type": "string",
+          "description": "The publications the figures were taken from (T4127, TP-1015.F…)."
+        },
+        "confirmation": {
+          "type": "string",
+          "description": "Who confirmed the figures, e.g. 'as confirmed by client/CRA T4127'."
+        },
+        "confirmed": {
+          "type": "string",
+          "description": "'yes' once the client confirmed every figure, else 'no'."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Anything the reviewer must know (open questions, missing tables)."
+        }
+      },
+      "required": [
+        "tax_year",
+        "edition_name",
+        "effective_from",
+        "source",
+        "confirmation"
+      ],
+      "additionalProperties": false
+    },
+    "federal": {
+      "type": "array",
+      "description": "Federal income tax brackets (T4127 table of rates R and constants K).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lower": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "Taxable income from (the first bracket starts at 0)."
+          },
+          "upper": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^-?\\d+(\\.\\d+)?$"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Taxable income up to; empty on the last bracket."
+          },
+          "rate": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "Rate R as a fraction (0.14 for 14 %)."
+          },
+          "constant": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "Constant K of the bracket."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Source of the figure and whether it is confirmed."
+          }
+        },
+        "required": [
+          "lower",
+          "rate",
+          "constant"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "provinces": {
+      "type": "array",
+      "description": "Provincial and territorial brackets (T4127 V / KP; Quebec from TP-1015.F).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "AB",
+              "BC",
+              "MB",
+              "NB",
+              "NL",
+              "NS",
+              "NT",
+              "NU",
+              "ON",
+              "PE",
+              "QC",
+              "SK",
+              "YT"
+            ],
+            "description": "Province or territory code (AB … YT)."
+          },
+          "lower": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "Taxable income from (the first bracket starts at 0)."
+          },
+          "upper": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^-?\\d+(\\.\\d+)?$"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Taxable income up to; empty on the last bracket."
+          },
+          "rate": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "Rate V as a fraction."
+          },
+          "constant": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "Constant KP of the bracket."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Source of the figure and whether it is confirmed."
+          }
+        },
+        "required": [
+          "jurisdiction",
+          "lower",
+          "rate",
+          "constant"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "provincial_constants": {
+      "type": "array",
+      "description": "Named provincial / territorial figures.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "AB",
+              "BC",
+              "MB",
+              "NB",
+              "NL",
+              "NS",
+              "NT",
+              "NU",
+              "ON",
+              "PE",
+              "QC",
+              "SK",
+              "YT"
+            ],
+            "description": "Province or territory code."
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "description": "One of the provincial constant codes."
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "Amount in dollars or rate as a fraction."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Source of the figure and whether it is confirmed."
+          }
+        },
+        "required": [
+          "jurisdiction",
+          "code",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "statutory": {
+      "type": "array",
+      "description": "Pension, employment-insurance and parental-insurance figures.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string",
+            "enum": [
+              "CPP",
+              "CPP2",
+              "EI",
+              "EI_QC",
+              "QPP",
+              "QPP2",
+              "QPIP"
+            ],
+            "description": "CPP, CPP2, EI, EI_QC, QPP, QPP2 or QPIP."
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "description": "One of the plan's codes."
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "Amount in dollars or rate as a fraction."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Source of the figure and whether it is confirmed."
+          }
+        },
+        "required": [
+          "plan",
+          "code",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "misc": {
+      "type": "array",
+      "description": "Named federal figures.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "description": "One of the federal constant codes."
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "Amount in dollars or rate as a fraction."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Source of the figure and whether it is confirmed."
+          }
+        },
+        "required": [
+          "code",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "claim_codes": {
+      "type": "array",
+      "description": "TD1 claim codes per jurisdiction: total claim amount from / to and the TC used.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "FED",
+              "AB",
+              "BC",
+              "MB",
+              "NB",
+              "NL",
+              "NS",
+              "NT",
+              "NU",
+              "ON",
+              "PE",
+              "QC",
+              "SK",
+              "YT"
+            ],
+            "description": "FED or a province / territory code."
+          },
+          "code": {
+            "type": "integer",
+            "description": "Claim code 0 … 10."
+          },
+          "claim_from": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "Total claim amount from."
+          },
+          "claim_to": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^-?\\d+(\\.\\d+)?$"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Total claim amount to; empty on the last code."
+          },
+          "tc": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?\\d+(\\.\\d+)?$"
+              }
+            ],
+            "description": "The claim amount (TC / TCP) the code stands for."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Source of the figure and whether it is confirmed."
+          }
+        },
+        "required": [
+          "jurisdiction",
+          "code",
+          "claim_from",
+          "tc"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "metadata",
+    "federal",
+    "provinces",
+    "provincial_constants",
+    "statutory",
+    "misc"
+  ],
+  "additionalProperties": false
+}

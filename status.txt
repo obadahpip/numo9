@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1512   Remaining: 1275   Progress: 54.25%
+TOTAL ATOMIC TASKS: 2787   Completed: 1524   Remaining: 1263   Progress: 54.68%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2075,18 +2075,18 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ M-01-T19 — Docs: data dictionary entries, privacy note (PIPEDA, masking, retention 6 years)
 
 [N-12]
-❌ N-12-T01 — Define Numo9 edition template (XLSX sheets: federal, provinces, statutory, claim_codes, metadata) + JSON schema; publish template download
-❌ N-12-T02 — PayrollEdition model + status machine (draft→validated→active→superseded)
-❌ N-12-T03 — Child tables: FederalBracket, ProvincialBracket, ProvincialConstant, StatutoryConstant (CPP/CPP2/EI/QPP/QPP2/QPIP), ClaimCode, MiscConstant keyed by edition
-❌ N-12-T04 — Parser (openpyxl/CSV/JSON) → pydantic rows with row-level errors
-❌ N-12-T05 — Semantic validators: brackets ascending & contiguous, rates 0–1, YMPE < YAMPE, max contribution = rate × (YMPE − exemption) within 0.01, all 13 jurisdictions present
-❌ N-12-T06 — Checksum + duplicate-upload guard
-❌ N-12-T07 — Diff service (edition vs previous active)
-❌ N-12-T08 — Activation service: effective_from, no overlap, supersede previous, audit
-❌ N-12-T09 — Edition resolver edition_for(jurisdiction, pay_date) (cached)
-❌ N-12-T11 — load_payroll_edition management command (CI fixture loading)
-❌ N-12-T12 — Seed fixture editions: 2026 January and July (values from Plan §1.7 for CPP/EI/QPP/QPIP; T4127 brackets as confirmed)
-❌ N-12-T17 — ADR-005 "Payroll constants as versioned data"
+✅ N-12-T01 — Define Numo9 edition template (XLSX sheets: federal, provinces, statutory, claim_codes, metadata) + JSON schema; publish template download
+✅ N-12-T02 — PayrollEdition model + status machine (draft→validated→active→superseded)
+✅ N-12-T03 — Child tables: FederalBracket, ProvincialBracket, ProvincialConstant, StatutoryConstant (CPP/CPP2/EI/QPP/QPP2/QPIP), ClaimCode, MiscConstant keyed by edition
+✅ N-12-T04 — Parser (openpyxl/CSV/JSON) → pydantic rows with row-level errors
+✅ N-12-T05 — Semantic validators: brackets ascending & contiguous, rates 0–1, YMPE < YAMPE, max contribution = rate × (YMPE − exemption) within 0.01, all 13 jurisdictions present
+✅ N-12-T06 — Checksum + duplicate-upload guard
+✅ N-12-T07 — Diff service (edition vs previous active)
+✅ N-12-T08 — Activation service: effective_from, no overlap, supersede previous, audit
+✅ N-12-T09 — Edition resolver edition_for(jurisdiction, pay_date) (cached)
+✅ N-12-T11 — load_payroll_edition management command (CI fixture loading)
+✅ N-12-T12 — Seed fixture editions: 2026 January and July (values from Plan §1.7 for CPP/EI/QPP/QPIP; T4127 brackets as confirmed)
+✅ N-12-T17 — ADR-005 "Payroll constants as versioned data"
 
 [M-02]
 ❌ M-02-T01 — Wireframes: department tree editor, org chart, assignment panel

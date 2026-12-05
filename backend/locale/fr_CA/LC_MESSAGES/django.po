@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:32-0500\n"
+"POT-Creation-Date: 2026-12-05 12:35-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16009,6 +16009,384 @@ msgstr "Table des matières"
 msgid "No activity in this period"
 msgstr ""
 
+#, python-format
+msgid "Only a validated edition can be activated (this one is %(status)s)."
+msgstr "Seule une édition validée peut être activée (celle-ci est à l’état : %(status)s)."
+
+#, python-format
+msgid "The effective date must be in the edition's tax year (%(year)s)."
+msgstr "La date d’entrée en vigueur doit être dans l’année d’imposition de l’édition (%(year)s)."
+
+msgid "The person who uploaded an edition can't activate it: another Platform Owner reviews the figures and activates it."
+msgstr "La personne qui a téléversé une édition ne peut pas l’activer : un autre propriétaire de la plateforme vérifie les données et l’active."
+
+#, python-format
+msgid "This file was already uploaded as %(edition)s (%(status)s)."
+msgstr "Ce fichier a déjà été téléversé comme %(edition)s (%(status)s)."
+
+msgid "Only a draft edition's figures can be written."
+msgstr "Seules les données d’une édition à l’état de brouillon peuvent être écrites."
+
+msgid "Only a draft edition is validated."
+msgstr "Seule une édition à l’état de brouillon est validée."
+
+msgid "Federal"
+msgstr "Fédéral"
+
+msgid "Validated"
+msgstr "Validée"
+
+msgid "Only a draft edition can be deleted. A validated edition can be reopened as a draft first; an active or superseded edition is kept for good."
+msgstr "Seule une édition à l’état de brouillon peut être supprimée. Une édition validée peut d’abord être rouverte comme brouillon; une édition en vigueur ou remplacée est conservée définitivement."
+
+msgid "edition"
+msgstr "édition"
+
+msgid "e.g. 'T4127 January 2026'."
+msgstr "p. ex. « T4127 janvier 2026 »."
+
+msgid "in force until (exclusive)"
+msgstr "en vigueur jusqu’au (exclu)"
+
+msgid "The first day a later edition applies; empty while it is the latest."
+msgstr "Le premier jour où une édition plus récente s’applique; vide tant qu’elle est la plus récente."
+
+msgid "file format"
+msgstr "format du fichier"
+
+msgid "SHA-256 of the file"
+msgstr "SHA-256 du fichier"
+
+msgid "Prevents re-uploads."
+msgstr "Empêche de téléverser le même fichier deux fois."
+
+msgid "parsed figures"
+msgstr "données lues"
+
+msgid "validation report"
+msgstr "rapport de validation"
+
+msgid "uploaded by"
+msgstr "téléversée par"
+
+msgid "validated at"
+msgstr "validée le"
+
+msgid "activated by"
+msgstr "activée par"
+
+msgid "activated at"
+msgstr "activée le"
+
+msgid "payroll edition"
+msgstr "édition des tables de paie"
+
+msgid "payroll editions"
+msgstr "éditions des tables de paie"
+
+msgid "Another payroll edition is already in force on some of these days."
+msgstr "Une autre édition des tables de paie est déjà en vigueur pendant certains de ces jours."
+
+msgid "A new edition starts as a draft."
+msgstr "Une nouvelle édition commence à l’état de brouillon."
+
+#, python-format
+msgid "An edition can't go from %(current)s to %(target)s."
+msgstr "Une édition ne peut pas passer de %(current)s à %(target)s."
+
+msgid "An edition can't end before it starts."
+msgstr "Une édition ne peut pas se terminer avant de commencer."
+
+msgid "An active or superseded edition is never edited. Upload a corrected edition and activate it instead."
+msgstr "Une édition en vigueur ou remplacée n’est jamais modifiée. Téléversez plutôt une édition corrigée et activez-la."
+
+msgid "The figures of a validated, active or superseded edition can't change. Reopen a validated edition as a draft, or upload a corrected edition."
+msgstr "Les données d’une édition validée, en vigueur ou remplacée ne peuvent pas changer. Rouvrez une édition validée comme brouillon, ou téléversez une édition corrigée."
+
+msgid "up to"
+msgstr ""
+
+msgid "constant"
+msgstr "constante"
+
+msgid "federal bracket"
+msgstr "tranche fédérale"
+
+msgid "federal brackets"
+msgstr "tranches fédérales"
+
+msgid "jurisdiction"
+msgstr "administration"
+
+msgid "provincial bracket"
+msgstr "tranche provinciale"
+
+msgid "provincial brackets"
+msgstr "tranches provinciales"
+
+msgid "provincial constant"
+msgstr "constante provinciale"
+
+msgid "provincial constants"
+msgstr "constantes provinciales"
+
+msgid "Canada Pension Plan"
+msgstr "Régime de pensions du Canada"
+
+msgid "CPP second additional contributions"
+msgstr "Deuxièmes cotisations supplémentaires au RPC"
+
+msgid "Employment Insurance"
+msgstr "Assurance-emploi"
+
+msgid "Employment Insurance (Quebec)"
+msgstr "Assurance-emploi (Québec)"
+
+msgid "Quebec Pension Plan"
+msgstr "Régime de rentes du Québec"
+
+msgid "QPP additional contributions"
+msgstr "Cotisations supplémentaires au RRQ"
+
+msgid "Quebec Parental Insurance Plan"
+msgstr "Régime québécois d’assurance parentale"
+
+msgid "plan"
+msgstr "régime"
+
+msgid "statutory constant"
+msgstr "constante réglementaire"
+
+msgid "statutory constants"
+msgstr "constantes réglementaires"
+
+msgid "claim code"
+msgstr "code de demande"
+
+msgid "claim from"
+msgstr "montant de demande à partir de"
+
+msgid "claim to"
+msgstr "montant de demande jusqu’à"
+
+msgid "claim amount (TC)"
+msgstr "montant de la demande (TC)"
+
+msgid "claim codes"
+msgstr "codes de demande"
+
+msgid "federal constant"
+msgstr "constante fédérale"
+
+msgid "federal constants"
+msgstr "constantes fédérales"
+
+msgid "Enter a number, e.g. 1234.56."
+msgstr "Entrez un nombre, p. ex. 1234.56."
+
+#, python-format
+msgid "Write %(value)s without a comma: a dot for decimals, no thousands separator."
+msgstr "Écrivez %(value)s sans virgule : un point pour les décimales, sans séparateur de milliers."
+
+#, python-format
+msgid "“%(value)s” isn't a number. Enter it like 1234.56."
+msgstr "« %(value)s » n’est pas un nombre. Entrez-le comme 1234.56."
+
+msgid "An amount can't be negative."
+msgstr "Un montant ne peut pas être négatif."
+
+#, python-format
+msgid "An amount has at most 2 decimals (%(value)s)."
+msgstr "Un montant a au plus 2 décimales (%(value)s)."
+
+#, python-format
+msgid "A rate has at most 6 decimals (%(value)s)."
+msgstr "Un taux a au plus 6 décimales (%(value)s)."
+
+#, python-format
+msgid "A rate is a fraction from 0 to 1: write 5.95%% as 0.0595 (not %(value)s)."
+msgstr "Un taux est une fraction de 0 à 1 : écrivez 5,95 %% comme 0.0595 (et non %(value)s)."
+
+msgid "A value can't be negative."
+msgstr "Une valeur ne peut pas être négative."
+
+#, python-format
+msgid "A value has at most 6 decimals (%(value)s)."
+msgstr "Une valeur a au plus 6 décimales (%(value)s)."
+
+msgid "Enter a whole number."
+msgstr "Entrez un nombre entier."
+
+#, python-format
+msgid "Enter a whole number (%(value)s)."
+msgstr "Entrez un nombre entier (%(value)s)."
+
+msgid "This value is required."
+msgstr "Cette valeur est obligatoire."
+
+#, python-format
+msgid "“%(value)s” isn't a valid %(what)s. Use one of: %(choices)s."
+msgstr "« %(value)s » n’est pas une valeur valide pour : %(what)s. Utilisez l’une de ces valeurs : %(choices)s."
+
+#, python-format
+msgid "“%(value)s” isn't a code: use lower-case letters, digits and _."
+msgstr "« %(value)s » n’est pas un code : utilisez des lettres minuscules, des chiffres et _."
+
+#, python-format
+msgid "“%(value)s” isn't a date. Write it as YYYY-MM-DD."
+msgstr "« %(value)s » n’est pas une date. Écrivez-la au format AAAA-MM-JJ."
+
+msgid "The file is larger than 5 MB."
+msgstr "Le fichier dépasse 5 Mo."
+
+#, python-format
+msgid "The file isn't valid JSON: %(reason)s"
+msgstr "Le fichier n’est pas un JSON valide : %(reason)s"
+
+msgid "The file must hold one JSON object."
+msgstr "Le fichier doit contenir un seul objet JSON."
+
+#, python-format
+msgid "This file uses template version %(found)s; Numo9 reads version %(version)s."
+msgstr "Ce fichier utilise la version %(found)s du modèle; Numo9 lit la version %(version)s."
+
+#, python-format
+msgid "%(sheet)s must be a list of row objects."
+msgstr "%(sheet)s doit être une liste de lignes (objets)."
+
+#, python-format
+msgid "%(key)s is listed twice."
+msgstr "%(key)s figure deux fois."
+
+msgid "A CSV edition file needs a “sheet” column naming each row's sheet."
+msgstr "Un fichier CSV d’édition doit avoir une colonne « sheet » qui nomme la feuille de chaque ligne."
+
+#, python-format
+msgid "“%(sheet)s” isn't a sheet of the template."
+msgstr "« %(sheet)s » n’est pas une feuille du modèle."
+
+#, python-format
+msgid "%(key)s isn't a metadata key of the template."
+msgstr "%(key)s n’est pas une clé de métadonnées du modèle."
+
+msgid "This column isn't part of the sheet."
+msgstr "Cette colonne ne fait pas partie de la feuille."
+
+#, python-format
+msgid "The sheet %(sheet)s has no %(column)s column."
+msgstr "La feuille %(sheet)s n’a pas de colonne %(column)s."
+
+#, python-format
+msgid "“%(column)s” isn't a column of the template."
+msgstr "« %(column)s » n’est pas une colonne du modèle."
+
+#, python-format
+msgid "The file has no %(sheet)s sheet."
+msgstr "Le fichier n’a pas de feuille %(sheet)s."
+
+#, python-format
+msgid "%(code)s isn't a Canadian payroll jurisdiction."
+msgstr "%(code)s n’est pas une administration de paie canadienne."
+
+#, python-format
+msgid "No payroll tables are in force on %(date)s. The Platform Owner must load and activate the CRA edition for that date first."
+msgstr "Aucune table de paie n’est en vigueur le %(date)s. Le propriétaire de la plateforme doit d’abord charger et activer l’édition de l’ARC pour cette date."
+
+#, python-format
+msgid "%(jurisdiction)s has no tax brackets: every province and territory needs its brackets."
+msgstr "%(jurisdiction)s n’a pas de tranches d’imposition : chaque province et territoire a besoin des siennes."
+
+#, python-format
+msgid "The effective date %(date)s isn't in tax year %(year)s."
+msgstr "La date d’entrée en vigueur %(date)s n’est pas dans l’année d’imposition %(year)s."
+
+#, python-format
+msgid "%(where)s has no tax brackets."
+msgstr "%(where)s n’a pas de tranches d’imposition."
+
+#, python-format
+msgid "%(where)s: the first bracket must start at 0, not %(lower)s."
+msgstr "%(where)s : la première tranche doit commencer à 0, et non à %(lower)s."
+
+#, python-format
+msgid "%(where)s: the first bracket's constant must be 0."
+msgstr "%(where)s : la constante de la première tranche doit être 0."
+
+#, python-format
+msgid "%(where)s: leave the last bracket's upper limit empty (it has no top)."
+msgstr "%(where)s : laissez vide la limite supérieure de la dernière tranche (elle n’a pas de plafond)."
+
+#, python-format
+msgid "%(where)s: only the last bracket can be open-ended."
+msgstr "%(where)s : seule la dernière tranche peut être sans limite supérieure."
+
+#, python-format
+msgid "%(where)s: brackets must go up — %(lower)s comes after %(previous)s."
+msgstr "%(where)s : les tranches doivent être croissantes — %(lower)s vient après %(previous)s."
+
+#, python-format
+msgid "%(where)s: brackets must be contiguous — this one starts at %(lower)s but the previous one ends at %(upper)s."
+msgstr "%(where)s : les tranches doivent se suivre — celle-ci commence à %(lower)s, mais la précédente se termine à %(upper)s."
+
+#, python-format
+msgid "%(where)s: the constant should be about %(expected)s (previous constant + rate difference × lower limit), not %(found)s."
+msgstr "%(where)s : la constante devrait être d’environ %(expected)s (constante précédente + écart de taux × limite inférieure), et non %(found)s."
+
+#, python-format
+msgid "%(jurisdiction)s has no %(code)s."
+msgstr "%(jurisdiction)s n’a pas de %(code)s."
+
+#, python-format
+msgid "The federal figure %(code)s is missing."
+msgstr "La donnée fédérale %(code)s est manquante."
+
+#, python-format
+msgid "The minimum basic personal amount (%(low)s) is above the maximum (%(high)s)."
+msgstr "Le montant personnel de base minimal (%(low)s) dépasse le maximum (%(high)s)."
+
+#, python-format
+msgid "%(plan)s %(code)s is missing."
+msgstr "%(plan)s %(code)s est manquant."
+
+#, python-format
+msgid "%(plan)s %(code)s should be %(expected)s (%(formula)s), not %(found)s."
+msgstr "%(plan)s %(code)s devrait être %(expected)s (%(formula)s), et non %(found)s."
+
+#, python-format
+msgid "%(plan)s: the YAMPE (%(yampe)s) must be above the YMPE (%(ympe)s)."
+msgstr "%(plan)s : le MSGAP (%(yampe)s) doit dépasser le MGAP (%(ympe)s)."
+
+msgid "Claim codes go from 0 to 10."
+msgstr "Les codes de demande vont de 0 à 10."
+
+#, python-format
+msgid "%(jurisdiction)s claim code %(code)s ends before it starts."
+msgstr "Le code de demande %(code)s de %(jurisdiction)s se termine avant de commencer."
+
+#, python-format
+msgid "%(jurisdiction)s: only the last claim code can be open-ended."
+msgstr "%(jurisdiction)s : seul le dernier code de demande peut être sans limite supérieure."
+
+#, python-format
+msgid "%(jurisdiction)s: list the claim codes in order."
+msgstr "%(jurisdiction)s : inscrivez les codes de demande dans l’ordre."
+
+#, python-format
+msgid "%(jurisdiction)s claim code %(code)s should start where code %(previous)s ends (%(end)s)."
+msgstr "Le code de demande %(code)s de %(jurisdiction)s devrait commencer là où se termine le code %(previous)s (%(end)s)."
+
+#, python-format
+msgid "%(code)s isn't a code of the template (check the spelling)."
+msgstr "%(code)s n’est pas un code du modèle (vérifiez l’orthographe)."
+
+#, python-format
+msgid "%(code)s is listed twice."
+msgstr "%(code)s figure deux fois."
+
+#, python-format
+msgid "A rate is a fraction from 0 to 1 (%(value)s isn't)."
+msgstr "Un taux est une fraction de 0 à 1 (%(value)s n’en est pas une)."
+
 msgid "MRR (CAD cents)"
 msgstr "RMR (cents CAD)"
 
@@ -16914,9 +17292,6 @@ msgstr "Refusée"
 #| msgid "Before tax"
 msgid "more than"
 msgstr "Avant taxes"
-
-msgid "up to"
-msgstr ""
 
 #, fuzzy
 #| msgid "Approved"
@@ -20618,9 +20993,6 @@ msgstr "formulaire"
 
 msgid "registration type"
 msgstr "type d’inscription"
-
-msgid "edition"
-msgstr "édition"
 
 msgid "title (English)"
 msgstr "titre (anglais)"

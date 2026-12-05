@@ -77,6 +77,7 @@ nav:
       - "ADR-0012 — Document extraction provider": adr/0012-document-extraction-provider.md
       - "ADR-0013 — Sheets grid and formula engine": adr/0013-sheets-grid-and-formula-engine.md
       - "ADR-0014 — Formula Registry": adr/0014-formula-registry.md
+      - "ADR-0015 — Payroll constants as versioned data": adr/0015-payroll-constants-as-versioned-data.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
@@ -177,6 +178,7 @@ nav:
       - "Assurance rules reference": reference/assurance-rules.md
       - "Engagement report wording": reference/engagement-report-wording.md
       - "Capture field accuracy (generated)": reference/capture-accuracy.md
+      - "Payroll edition template": payroll/edition-template.md
   - Analytics:
       - "Metric definitions": analytics/metrics.md
   - Design:

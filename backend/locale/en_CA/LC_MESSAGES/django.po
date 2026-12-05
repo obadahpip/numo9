@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:32-0500\n"
+"POT-Creation-Date: 2026-12-05 12:35-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14970,6 +14970,384 @@ msgstr ""
 msgid "No activity in this period"
 msgstr ""
 
+#, python-format
+msgid "Only a validated edition can be activated (this one is %(status)s)."
+msgstr ""
+
+#, python-format
+msgid "The effective date must be in the edition's tax year (%(year)s)."
+msgstr ""
+
+msgid "The person who uploaded an edition can't activate it: another Platform Owner reviews the figures and activates it."
+msgstr ""
+
+#, python-format
+msgid "This file was already uploaded as %(edition)s (%(status)s)."
+msgstr ""
+
+msgid "Only a draft edition's figures can be written."
+msgstr ""
+
+msgid "Only a draft edition is validated."
+msgstr ""
+
+msgid "Federal"
+msgstr ""
+
+msgid "Validated"
+msgstr ""
+
+msgid "Only a draft edition can be deleted. A validated edition can be reopened as a draft first; an active or superseded edition is kept for good."
+msgstr ""
+
+msgid "edition"
+msgstr ""
+
+msgid "e.g. 'T4127 January 2026'."
+msgstr ""
+
+msgid "in force until (exclusive)"
+msgstr ""
+
+msgid "The first day a later edition applies; empty while it is the latest."
+msgstr ""
+
+msgid "file format"
+msgstr ""
+
+msgid "SHA-256 of the file"
+msgstr ""
+
+msgid "Prevents re-uploads."
+msgstr ""
+
+msgid "parsed figures"
+msgstr ""
+
+msgid "validation report"
+msgstr ""
+
+msgid "uploaded by"
+msgstr ""
+
+msgid "validated at"
+msgstr ""
+
+msgid "activated by"
+msgstr ""
+
+msgid "activated at"
+msgstr ""
+
+msgid "payroll edition"
+msgstr ""
+
+msgid "payroll editions"
+msgstr ""
+
+msgid "Another payroll edition is already in force on some of these days."
+msgstr ""
+
+msgid "A new edition starts as a draft."
+msgstr ""
+
+#, python-format
+msgid "An edition can't go from %(current)s to %(target)s."
+msgstr ""
+
+msgid "An edition can't end before it starts."
+msgstr ""
+
+msgid "An active or superseded edition is never edited. Upload a corrected edition and activate it instead."
+msgstr ""
+
+msgid "The figures of a validated, active or superseded edition can't change. Reopen a validated edition as a draft, or upload a corrected edition."
+msgstr ""
+
+msgid "up to"
+msgstr ""
+
+msgid "constant"
+msgstr ""
+
+msgid "federal bracket"
+msgstr ""
+
+msgid "federal brackets"
+msgstr ""
+
+msgid "jurisdiction"
+msgstr ""
+
+msgid "provincial bracket"
+msgstr ""
+
+msgid "provincial brackets"
+msgstr ""
+
+msgid "provincial constant"
+msgstr ""
+
+msgid "provincial constants"
+msgstr ""
+
+msgid "Canada Pension Plan"
+msgstr ""
+
+msgid "CPP second additional contributions"
+msgstr ""
+
+msgid "Employment Insurance"
+msgstr ""
+
+msgid "Employment Insurance (Quebec)"
+msgstr ""
+
+msgid "Quebec Pension Plan"
+msgstr ""
+
+msgid "QPP additional contributions"
+msgstr ""
+
+msgid "Quebec Parental Insurance Plan"
+msgstr ""
+
+msgid "plan"
+msgstr ""
+
+msgid "statutory constant"
+msgstr ""
+
+msgid "statutory constants"
+msgstr ""
+
+msgid "claim code"
+msgstr ""
+
+msgid "claim from"
+msgstr ""
+
+msgid "claim to"
+msgstr ""
+
+msgid "claim amount (TC)"
+msgstr ""
+
+msgid "claim codes"
+msgstr ""
+
+msgid "federal constant"
+msgstr ""
+
+msgid "federal constants"
+msgstr ""
+
+msgid "Enter a number, e.g. 1234.56."
+msgstr ""
+
+#, python-format
+msgid "Write %(value)s without a comma: a dot for decimals, no thousands separator."
+msgstr ""
+
+#, python-format
+msgid "“%(value)s” isn't a number. Enter it like 1234.56."
+msgstr ""
+
+msgid "An amount can't be negative."
+msgstr ""
+
+#, python-format
+msgid "An amount has at most 2 decimals (%(value)s)."
+msgstr ""
+
+#, python-format
+msgid "A rate has at most 6 decimals (%(value)s)."
+msgstr ""
+
+#, python-format
+msgid "A rate is a fraction from 0 to 1: write 5.95%% as 0.0595 (not %(value)s)."
+msgstr ""
+
+msgid "A value can't be negative."
+msgstr ""
+
+#, python-format
+msgid "A value has at most 6 decimals (%(value)s)."
+msgstr ""
+
+msgid "Enter a whole number."
+msgstr ""
+
+#, python-format
+msgid "Enter a whole number (%(value)s)."
+msgstr ""
+
+msgid "This value is required."
+msgstr ""
+
+#, python-format
+msgid "“%(value)s” isn't a valid %(what)s. Use one of: %(choices)s."
+msgstr ""
+
+#, python-format
+msgid "“%(value)s” isn't a code: use lower-case letters, digits and _."
+msgstr ""
+
+#, python-format
+msgid "“%(value)s” isn't a date. Write it as YYYY-MM-DD."
+msgstr ""
+
+msgid "The file is larger than 5 MB."
+msgstr ""
+
+#, python-format
+msgid "The file isn't valid JSON: %(reason)s"
+msgstr ""
+
+msgid "The file must hold one JSON object."
+msgstr ""
+
+#, python-format
+msgid "This file uses template version %(found)s; Numo9 reads version %(version)s."
+msgstr ""
+
+#, python-format
+msgid "%(sheet)s must be a list of row objects."
+msgstr ""
+
+#, python-format
+msgid "%(key)s is listed twice."
+msgstr ""
+
+msgid "A CSV edition file needs a “sheet” column naming each row's sheet."
+msgstr ""
+
+#, python-format
+msgid "“%(sheet)s” isn't a sheet of the template."
+msgstr ""
+
+#, python-format
+msgid "%(key)s isn't a metadata key of the template."
+msgstr ""
+
+msgid "This column isn't part of the sheet."
+msgstr ""
+
+#, python-format
+msgid "The sheet %(sheet)s has no %(column)s column."
+msgstr ""
+
+#, python-format
+msgid "“%(column)s” isn't a column of the template."
+msgstr ""
+
+#, python-format
+msgid "The file has no %(sheet)s sheet."
+msgstr ""
+
+#, python-format
+msgid "%(code)s isn't a Canadian payroll jurisdiction."
+msgstr ""
+
+#, python-format
+msgid "No payroll tables are in force on %(date)s. The Platform Owner must load and activate the CRA edition for that date first."
+msgstr ""
+
+#, python-format
+msgid "%(jurisdiction)s has no tax brackets: every province and territory needs its brackets."
+msgstr ""
+
+#, python-format
+msgid "The effective date %(date)s isn't in tax year %(year)s."
+msgstr ""
+
+#, python-format
+msgid "%(where)s has no tax brackets."
+msgstr ""
+
+#, python-format
+msgid "%(where)s: the first bracket must start at 0, not %(lower)s."
+msgstr ""
+
+#, python-format
+msgid "%(where)s: the first bracket's constant must be 0."
+msgstr ""
+
+#, python-format
+msgid "%(where)s: leave the last bracket's upper limit empty (it has no top)."
+msgstr ""
+
+#, python-format
+msgid "%(where)s: only the last bracket can be open-ended."
+msgstr ""
+
+#, python-format
+msgid "%(where)s: brackets must go up — %(lower)s comes after %(previous)s."
+msgstr ""
+
+#, python-format
+msgid "%(where)s: brackets must be contiguous — this one starts at %(lower)s but the previous one ends at %(upper)s."
+msgstr ""
+
+#, python-format
+msgid "%(where)s: the constant should be about %(expected)s (previous constant + rate difference × lower limit), not %(found)s."
+msgstr ""
+
+#, python-format
+msgid "%(jurisdiction)s has no %(code)s."
+msgstr ""
+
+#, python-format
+msgid "The federal figure %(code)s is missing."
+msgstr ""
+
+#, python-format
+msgid "The minimum basic personal amount (%(low)s) is above the maximum (%(high)s)."
+msgstr ""
+
+#, python-format
+msgid "%(plan)s %(code)s is missing."
+msgstr ""
+
+#, python-format
+msgid "%(plan)s %(code)s should be %(expected)s (%(formula)s), not %(found)s."
+msgstr ""
+
+#, python-format
+msgid "%(plan)s: the YAMPE (%(yampe)s) must be above the YMPE (%(ympe)s)."
+msgstr ""
+
+msgid "Claim codes go from 0 to 10."
+msgstr ""
+
+#, python-format
+msgid "%(jurisdiction)s claim code %(code)s ends before it starts."
+msgstr ""
+
+#, python-format
+msgid "%(jurisdiction)s: only the last claim code can be open-ended."
+msgstr ""
+
+#, python-format
+msgid "%(jurisdiction)s: list the claim codes in order."
+msgstr ""
+
+#, python-format
+msgid "%(jurisdiction)s claim code %(code)s should start where code %(previous)s ends (%(end)s)."
+msgstr ""
+
+#, python-format
+msgid "%(code)s isn't a code of the template (check the spelling)."
+msgstr ""
+
+#, python-format
+msgid "%(code)s is listed twice."
+msgstr ""
+
+#, python-format
+msgid "A rate is a fraction from 0 to 1 (%(value)s isn't)."
+msgstr ""
+
 msgid "MRR (CAD cents)"
 msgstr ""
 
@@ -15747,9 +16125,6 @@ msgid "bill lines"
 msgstr ""
 
 msgid "more than"
-msgstr ""
-
-msgid "up to"
 msgstr ""
 
 msgid "approvers"
@@ -18917,9 +19292,6 @@ msgid "form"
 msgstr ""
 
 msgid "registration type"
-msgstr ""
-
-msgid "edition"
 msgstr ""
 
 msgid "title (English)"

@@ -43,6 +43,8 @@ mrml==0.2.4
 dnspython==2.9.2
 # Spreadsheet exports (A-04-T08 audit log; B-03 contact import/export)
 openpyxl==3.1.5
+# Typed rows with row-level errors for payroll edition uploads (N-12-T04)
+pydantic==2.14.4
 charset-normalizer==3.5.2
 defusedxml==0.7.1
 # Stripe Product/Price sync of package prices (U-02-T12); subscription billing (U-04)

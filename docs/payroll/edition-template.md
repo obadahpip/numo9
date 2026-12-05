@@ -1,0 +1,125 @@
+# Payroll edition template (N-12)
+
+A **payroll edition** is one publication of the statutory payroll figures — for example
+"T4127 January 2026" — loaded into Numo9 as data (ADR-0015). Every payroll calculation reads the
+edition in force on the pay date; no rate, bracket or maximum is written in code.
+
+The Platform Owner uploads an edition as **XLSX**, **CSV** or **JSON**. All three carry the same
+sheets and columns, defined once in `backend/numo9/payroll/edition_template.py`.
+
+- Blank XLSX template: `python manage.py payroll_edition_template --xlsx edition-template.xlsx`
+- JSON schema (draft 2020-12): `backend/numo9/payroll/data/edition-template.schema.json`
+  (regenerate with `--schema`; CI runs `--check` through the test suite)
+
+## Conventions
+
+- **Rates are fractions**: `0.0595` for 5.95 %, up to 6 decimals.
+- **Amounts are dollars**, up to 2 decimals, never negative.
+- Brackets start at `0`, each `upper` equals the next `lower`, and the last bracket has an empty
+  `upper`.
+- Every data sheet has an optional `note` column: where the figure comes from and whether the client
+  has confirmed it. **Every figure must be confirmed against the CRA / Revenu Québec publication**
+  ("as confirmed by client/CRA T4127") before an edition is activated.
+
+## Sheets
+
+| Sheet | Columns | What it holds |
+|---|---|---|
+| `metadata` | `key`, `value` | `tax_year`, `edition_name`, `effective_from` (YYYY-MM-DD), `source`, `confirmation` (required); `confirmed` (`yes`/`no`), `notes` |
+| `federal` | `lower`, `upper`, `rate`, `constant`, `note` | Federal brackets: rate R and constant K |
+| `provinces` | `jurisdiction`, `lower`, `upper`, `rate`, `constant`, `note` | Brackets of the 13 provinces and territories: V and KP (Quebec from TP-1015.F) |
+| `provincial_constants` | `jurisdiction`, `code`, `value`, `note` | Named provincial figures (below) |
+| `statutory` | `plan`, `code`, `value`, `note` | CPP, CPP2, EI, EI_QC, QPP, QPP2, QPIP (below) |
+| `misc` | `code`, `value`, `note` | Named federal figures (below) |
+| `claim_codes` | `jurisdiction`, `code`, `claim_from`, `claim_to`, `tc`, `note` | TD1 claim codes 0–10 per jurisdiction (optional sheet) |
+
+Jurisdiction codes: `FED` (claim codes only) and `AB BC MB NB NL NS NT NU ON PE QC SK YT`.
+
+### Statutory codes
+
+| Plan | Required codes | Optional |
+|---|---|---|
+| `CPP` | `rate`, `ympe`, `basic_exemption`, `max_contribution` | `base_rate` |
+| `CPP2` | `rate`, `yampe`, `max_contribution` | — |
+| `EI` | `rate`, `mie`, `max_premium`, `employer_multiplier` | — |
+| `EI_QC` | `rate`, `max_premium` | — |
+| `QPP` | `rate`, `ympe`, `basic_exemption`, `max_contribution` | `base_rate` |
+| `QPP2` | `rate`, `yampe`, `max_contribution` | — |
+| `QPIP` | `employee_rate`, `employer_rate`, `max_insurable`, `max_employee`, `max_employer` | — |
+
+### Federal (`misc`) codes
+
+Required: `bpaf_max`, `bpaf_min`, `cea`, `quebec_abatement`. Optional: `bpaf_phaseout_start`,
+`bpaf_phaseout_end`, `lcf_rate`, `lcf_max`.
+
+### Provincial constant codes
+
+Required for every province and territory: `bpa`. Optional: `bpa_min`, `bpa_phaseout_start`,
+`bpa_phaseout_end`, `surtax_threshold_1`, `surtax_rate_1`, `surtax_threshold_2`, `surtax_rate_2`,
+`tax_reduction_basic`, `tax_reduction_dependant`, `tax_reduction_threshold`,
+`tax_reduction_rate`, `low_income_reduction`, `low_income_threshold`, `low_income_rate`,
+`employment_amount`. An unknown code is an error (it is usually a typo).
+
+## File formats
+
+**XLSX** — one worksheet per sheet, named as above, header in the first row. A `readme` worksheet
+(and any other worksheet) is ignored.
+
+**CSV** — one file. Every row has a `sheet` column naming its sheet, plus the union of the
+columns: `sheet, key, value, lower, upper, rate, constant, note, jurisdiction, code, plan,
+claim_from, claim_to, tc`. Each row fills only the columns of its sheet.
+
+**JSON** — an object with `template_version` (`"1"`), `metadata` (an object of the metadata keys)
+and one array of row objects per sheet:
+
+```json
+{
+  "template_version": "1",
+  "metadata": {"tax_year": 2026, "edition_name": "T4127 January 2026",
+               "effective_from": "2026-01-01", "source": "CRA T4127 January 2026",
+               "confirmation": "as confirmed by client/CRA T4127", "confirmed": "no"},
+  "federal": [{"lower": "0", "upper": "58523", "rate": "0.14", "constant": "0"}],
+  "statutory": [{"plan": "CPP", "code": "rate", "value": "0.0595"}]
+}
+```
+
+## What the upload checks
+
+1. **Parsing** (N-12-T04): every cell has the right type (row-level report: sheet, row, field,
+   message).
+2. **Semantic checks** (N-12-T05): brackets ascending and contiguous from 0; rates between 0 and 1;
+   bracket constants consistent with the rates (within 1.00); YMPE < YAMPE; CPP / QPP maximum =
+   rate × (YMPE − basic exemption), CPP2 / QPP2 maximum = rate × (YAMPE − YMPE), EI maximum =
+   rate × MIE, QPIP maxima = rate × maximum insurable — each within 0.01; all 13 provinces and
+   territories present with their brackets and `bpa`; required codes present; claim codes
+   contiguous.
+3. **Duplicate guard** (N-12-T06): the same file (SHA-256) can't be uploaded twice.
+
+A valid upload becomes a **draft** edition, then **validated**; the Platform Owner reviews the
+diff against the edition in force and **activates** it with an effective date (ADR-0015).
+
+## Seeded 2026 editions (N-12-T12)
+
+`backend/numo9/payroll/data/editions/t4127-2026-01.json` (effective 1 January 2026) and
+`t4127-2026-07.json` (effective 1 July 2026) are loaded with
+`python manage.py load_payroll_edition --seed --activate` (idempotent; CI and demo use it).
+
+!!! warning "Unconfirmed seed — not for production pay runs"
+    Every figure's note and the edition metadata say **"as confirmed by client/CRA T4127"** and
+    `confirmed: no`. The client confirms or replaces them before production use
+    (Agreement 9.1(c)):
+
+    - **CPP, CPP2, EI, Quebec EI, QPP, QPP2, QPIP** — the Project Plan §1.7 (2026) figures; Quebec
+      EI and QPIP maxima and the QPP2 maximum are derived from them (rate × maximum).
+    - **Federal** — rates 14 / 20.5 / 26 / 29 / 33 %, thresholds 58,523 / 117,045 / 181,440 /
+      258,482, BPAF 16,452 (min 14,829), CEA 1,501: T4127 January 2026 as far as GMA knows; K
+      constants computed from the brackets.
+    - **AB, ON, YT** — 2026 figures to the best of GMA's knowledge (medium confidence);
+      **MB** — 2025 figures (indexation paused by Manitoba Budget 2025).
+    - **BC, NB, NL, NS, NT, NU, PE, SK** and **QC** (TP-1015.F) — **2025 figures carried
+      forward**: the 2026 indexed figures are *not* entered and must be replaced from T4127 /
+      TP-1015.F 2026.
+    - Not loaded: claim codes 2–10 (codes 0–1 only, none for Quebec), Ontario health premium,
+      Ontario and BC tax reductions, low-income reductions, LCF.
+    - The July edition copies the January figures: GMA has no confirmed list of the July 2026
+      T4127 changes.
