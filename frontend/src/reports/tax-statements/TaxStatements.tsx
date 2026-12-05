@@ -69,7 +69,8 @@ function StatementNotice({
       ? { href: `/o/${org}/${body.links.computation}`, label: fm(m.recompute) }
       : alert.code === "tax_statements.no_computation"
         ? { href: `/o/${org}/${body.links.computation}`, label: fm(m.compute) }
-        : alert.code === "tax_statements.ucc_difference"
+        : alert.code === "tax_statements.ucc_difference" ||
+            alert.code === "tax_statements.no_cca_claim"
           ? { href: `/o/${org}/${body.links.cca}`, label: fm(m.openCca) }
           : null;
   return (

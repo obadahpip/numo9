@@ -356,6 +356,37 @@ def loss_alerts(line: Any) -> list[dict[str, Any]]:
     ]
 
 
+def cca_alerts(
+    organisation: Any, tax_year: int, groups: list[AdjustmentGroup]
+) -> list[dict[str, Any]]:
+    """Edge case "no CCA claim yet" (K-08 card): book amortization is added back but no CCA is
+    in the tax book — net income for tax is before any CCA (the claim isn't posted or doesn't
+    exist yet)."""
+    from numo9.assets.cca_feed import schedule8_feed
+
+    keys = {group.key for group in groups}
+    if "amortization" not in keys or "cca" in keys:
+        return []
+    feed = schedule8_feed(organisation, tax_year)
+    if feed.posted:
+        return []
+    pending = Decimal(feed.claim_total)
+    message = (
+        _(
+            "No CCA claimed for %(year)s yet — amortization is added back and CCA is 0.00. The "
+            "claim of %(claim)s isn't posted: net income for tax will drop when it is."
+        )
+        % {"year": tax_year, "claim": f"{pending:.2f}"}
+        if pending > ZERO
+        else _(
+            "No CCA claimed for %(year)s yet — amortization is added back and CCA is 0.00. Claim "
+            "CCA on the CCA schedule if the corporation has depreciable property."
+        )
+        % {"year": tax_year}
+    )
+    return [{"code": "tax_statements.no_cca_claim", "level": "warning", "message": message}]
+
+
 def build_income(
     organisation: Any, tax_year: int, view: str, start: dt.date, end: dt.date
 ) -> TaxStatement:
@@ -411,7 +442,13 @@ def build_income(
         "tax_line": line.as_dict(),
         "loss_carry_forward": loss_carry_forward(organisation, tax_year).as_dict(),
         "stale": stale,
-        "alerts": [*problems, *stale_alerts, *tax_line_alerts(line), *loss_alerts(line)],
+        "alerts": [
+            *problems,
+            *stale_alerts,
+            *tax_line_alerts(line),
+            *cca_alerts(organisation, tax_year, groups),
+            *loss_alerts(line),
+        ],
         "reconciled": not problems,
     }
     return TaxStatement(TAX_IS, tax_year, view, start, end, rows, extras)

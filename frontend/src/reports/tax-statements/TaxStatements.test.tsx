@@ -154,6 +154,25 @@ it("shows the out-of-date and draft banners with their links", async () => {
   expect(screen.getByText("Draft estimate · version 1")).toBeInTheDocument();
 });
 
+it("links the no-CCA-claim warning to the CCA schedule", async () => {
+  const body = incomeStatement();
+  body.alerts = [
+    {
+      code: "tax_statements.no_cca_claim",
+      level: "warning",
+      message: "No CCA claimed for 2026 yet — amortization is added back and CCA is 0.00.",
+    },
+  ];
+  serve(() => ({ body }));
+  renderWithIntl(<TaxStatements org={ORG} kind="income-statement" year={YEAR} />);
+  const notice = await screen.findByTestId("banner-tax_statements.no_cca_claim");
+  expect(notice).toHaveAttribute("role", "status");
+  expect(within(notice).getByRole("link", { name: "Open the CCA schedule" })).toHaveAttribute(
+    "href",
+    `/o/${ORG}/tax/cca/2026`,
+  );
+});
+
 it("shows the balance sheet with UCC, payable and the loss carry-forward", async () => {
   serve(byView);
   const { container } = renderWithIntl(
