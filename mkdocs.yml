@@ -170,6 +170,7 @@ nav:
       - "Bank accounts without feeds": user-guide/bank-accounts-without-feeds.md
       - "Reconciliation is optional": user-guide/reconciliation-is-optional.md
       - "Why Numo9 stops negative cash": user-guide/negative-cash.md
+      - "Payroll tables and the constants in use": user-guide/payroll-constants.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
   - Reference:

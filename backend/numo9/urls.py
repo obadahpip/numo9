@@ -47,6 +47,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.formulas.urls")),  # Formula Registry (H-11, ADR-0014)
     path("api/v1/", include("numo9.capture.urls")),  # receipt and bill capture (E-05)
     path("api/v1/", include("numo9.finance.urls")),  # loan register (FN-01)
+    path("api/v1/", include("numo9.payroll.urls")),  # payroll constants (N-01)
     path("api/v1/", include("numo9.timesheets.urls")),  # timesheets (J-02)
     path("api/v1/", include("numo9.assets.urls")),  # fixed-asset register (I-01)
     path("api/v1/", include("numo9.timesheets.billing_urls")),  # billable items (J-03)

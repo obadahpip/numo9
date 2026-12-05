@@ -7532,6 +7532,7 @@
     "units": "Units of measure",
     "movementCover": "Rotation et couverture",
     "financeSettings": "Paramètres Finance",
+    "payrollSettings": "Paramètres de paie",
     "gifiMapping": "Correspondance IGRF et exportation T2",
     "settingsFormulas": "Paramètres : Registre des formules",
     "eoqParameters": "Paramètres de QEC"
@@ -9690,6 +9691,43 @@
       "titleFor": "Timesheet — {name}",
       "total": "Total",
       "yes": "Yes"
+    }
+  },
+  "payroll": {
+    "constants": {
+      "settingsTitle": "Paramètres de paie",
+      "title": "Données en vigueur",
+      "intro": "Les données du RPC, de l’AE et de l’impôt sur le revenu que la paie utilise à une date de paie. Elles proviennent des tables de l’ARC activées par le propriétaire de la plateforme et ne peuvent pas être modifiées ici.",
+      "payDate": "Date de paie",
+      "province": "Province ou territoire d’emploi",
+      "organisationProvince": "La province de l’organisation",
+      "edition": "{edition}, en vigueur à partir du {date} (année d’imposition {year})",
+      "loading": "Chargement des tables de paie…",
+      "unavailable": "Les tables de paie ne peuvent pas être affichées pour le moment. Réessayez dans un instant.",
+      "pensionGroup": "{plan} (régime de retraite)",
+      "pensionRate": "Taux de cotisation (employé et employeur)",
+      "ympe": "Maximum des gains admissibles (MGA)",
+      "exemption": "Exemption de base",
+      "maxContribution": "Cotisation maximale",
+      "secondRate": "Taux {plan}2 (gains au-delà du MGA)",
+      "yampe": "Maximum supplémentaire des gains admissibles (MSGA)",
+      "secondMax": "Cotisation {plan}2 maximale",
+      "eiGroup": "Assurance-emploi",
+      "eiRate": "Taux de cotisation de l’employé",
+      "mie": "Maximum de la rémunération assurable",
+      "eiMax": "Cotisation maximale de l’employé",
+      "eiEmployer": "Cotisation de l’employeur",
+      "eiEmployerValue": "{multiplier} × la cotisation de l’employé",
+      "qpipGroup": "Régime québécois d’assurance parentale (RQAP)",
+      "qpipEmployee": "Taux de l’employé",
+      "qpipEmployer": "Taux de l’employeur",
+      "qpipMax": "Maximum du revenu assurable",
+      "taxGroup": "Impôt sur le revenu",
+      "federalBpa": "Montant personnel de base fédéral",
+      "cea": "Montant canadien pour emploi",
+      "federalRate": "Taux fédéral le plus bas",
+      "provincialBpa": "Montant personnel de base ({province})",
+      "provincialRate": "Taux le plus bas ({province})"
     }
   },
   "formulas": {

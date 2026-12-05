@@ -63,8 +63,17 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     # claim (catalogue 0009, I-03-T19): tax.cca; sheets (catalogue 0011, L-01-T13):
     # accounting.sheets; credit terms (catalogue 0012, FN-04-T11):
     # finance.credit_terms; the EOQ engine (catalogue 0013, H-11-T11): inventory.eoq; the GIFI
-    # export (catalogue 0014, G-07-T08): tax.gifi.
-    assert prefixes == {"accounting", "tax", "practice", "portal", "inventory", "finance"}
+    # export (catalogue 0014, G-07-T08): tax.gifi. Phase 3: the payroll constants (catalogue 0015,
+    # N-01-T06): payroll.core.
+    assert prefixes == {
+        "accounting",
+        "tax",
+        "practice",
+        "portal",
+        "inventory",
+        "finance",
+        "payroll",
+    }
     for feature in keys:
         product, _area, action = split_key(feature.key)
         assert product == feature.product.code
@@ -84,8 +93,9 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "tax.returns.approve",
         "tax.cca.write",
         "tax.gifi.write",
+        "payroll.core.read",
     } <= seeded
-    assert len(seeded) == len(keys) == 84
+    assert len(seeded) == len(keys) == 85
 
 
 def test_seed_is_idempotent() -> None:

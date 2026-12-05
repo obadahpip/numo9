@@ -34,7 +34,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 30,
-      "feature_count": 0
+      "feature_count": 1
     },
     {
       "code": "inventory",
@@ -814,6 +814,17 @@
       "is_read_only": false,
       "product": "tax",
       "product_name": "Tax",
+      "packages": []
+    },
+    {
+      "key": "payroll.core.read",
+      "description": "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date",
+      "description_i18n_key": "catalogue.feature.payroll.core.read",
+      "area": "core",
+      "action": "read",
+      "is_read_only": true,
+      "product": "payroll",
+      "product_name": "Payroll",
       "packages": []
     },
     {
