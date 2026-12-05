@@ -129,7 +129,11 @@ def delete_tab(sheet: Worksheet) -> None:
 def refresh_values(workbook: Workbook) -> None:
     """Store the server values of every formula cell of the workbook (after a structure change)."""
     cells = workbook_cells(workbook)
-    values = formula_values(workbook, cells)
+    store_values(workbook, formula_values(workbook, cells))
+
+
+def store_values(workbook: Workbook, values: dict[str, dict[str, Any]]) -> None:
+    """Store ``values`` (tab name → {address: JSON value}) as the formula cells' ``v``."""
     for data in CellData.objects.filter(
         worksheet__workbook=workbook, worksheet__deleted_at__isnull=True
     ).select_related("worksheet"):

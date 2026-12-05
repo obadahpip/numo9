@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime as dt
 from dataclasses import dataclass
 from decimal import Decimal
+from typing import Any
 
 from numo9.ledger.models import Account, Book, JournalEntry, JournalLine, JournalStatus
 from numo9.ledger.validation import JournalSpec, LineSpec
@@ -99,3 +100,18 @@ def build_ledger(org: Organisation) -> Ledger:
         date=dt.date(2027, 1, 5),
     )
     return Ledger(org, acc)
+
+
+def person_with(org: Organisation, keys: list[str], email: str = "riley@maple.ca") -> Any:
+    """A member of ``org`` (employee: self-service only) given a custom role with ``keys``."""
+    from numo9.accounts.models import User
+    from numo9.rbac.models import Role, RoleAssignment, RolePermission, RoleScope
+    from numo9.tenancy.models import OrganisationMember
+
+    user = User.objects.create_user(email, name=email.split("@")[0].title())
+    OrganisationMember.objects.create(organisation=org, user=user, role="employee")
+    role = Role(scope=RoleScope.ORGANISATION, organisation=org, name=f"Custom {email}")
+    role.save()
+    RolePermission.objects.bulk_create([RolePermission(role=role, permission=k) for k in keys])
+    RoleAssignment.objects.create(role=role, user=user, organisation=org)
+    return user

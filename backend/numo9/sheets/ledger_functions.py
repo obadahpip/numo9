@@ -9,8 +9,11 @@ opens a system scope when none is open):
 - ``LedgerScope.chart`` — the accounts (``numo9.sheets.ledger.Chart``), loaded once;
 - ``LedgerScope.queries`` — balances and movements (``numo9.sheets.ledger.LedgerQueries``, one
   grouped query per book, prefetched before the evaluation — T05);
-- ``LedgerScope.memo`` — results of this evaluation; T05 adds the cache across requests keyed by
-  the ledger version, T06 the person's permissions (``#NOACCESS``).
+- ``LedgerScope.remember`` — results of this evaluation, also cached across requests under
+  (organisation, function, arguments, book, **ledger version**) (T05); on the first miss the
+  accounts every pending formula names are prefetched (``collect_accounts``: one grouped query per
+  book). ASSETNBV is memoised only (the register and the CCA pools change without a posting).
+- T06 adds the person's permissions (``#NOACCESS``), checked before the cache.
 
 Arguments (spec §2): account text (a number is its text form) — a code, ``"low:high"`` or ``"*"``
 (TB); dates as serials or ISO text; book accounting (default, also blank) / tax / both. A code
@@ -20,18 +23,31 @@ written in the formula resolves through the cell's stored ``a`` (L-02-T03) first
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import math
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
-from contextvars import ContextVar
+from contextvars import ContextVar, Token
 from decimal import Decimal
 from typing import Any
 
-from .accounts import resolve
+from django.core.cache import cache
+
+from .accounts import ACCOUNT_FUNCTIONS, ledger_calls, resolve
+from .cells import address
 from .formula.evaluator import Arg
 from .formula.functions import FunctionSpec, register
-from .formula.parser import Str
-from .formula.values import BLANK, NA, VALUE, ErrorValue, finite, number_to_text
+from .formula.parser import Empty, Str
+from .formula.values import (
+    BLANK,
+    NA,
+    VALUE,
+    ErrorValue,
+    finite,
+    from_json,
+    number_to_text,
+    to_json,
+)
 from .ledger import FUNCTION_BOOKS, Chart, ChartAccount, LedgerQueries
 
 NOACCESS = "#NOACCESS"
@@ -39,6 +55,8 @@ EXCEL_EPOCH = dt.date(1899, 12, 30)
 MAX_SERIAL = (dt.date(9999, 12, 31) - EXCEL_EPOCH).days
 MIN_SERIAL = (dt.date(1900, 1, 1) - EXCEL_EPOCH).days
 TAX_KINDS = {"gst_hst": ("gst", "hst"), "qst": ("qst",), "pst": ("pst",)}
+#: Cross-request cache of results; the key holds the ledger version, so this only bounds memory.
+CACHE_SECONDS = 60 * 60
 
 
 class LedgerScope:
@@ -49,8 +67,14 @@ class LedgerScope:
         self.user = user
         self.system = system
         self._chart: Chart | None = None
+        self._version: str | None = None
         self.queries = LedgerQueries(organisation)
         self.memo: dict[tuple[Any, ...], Any] = {}
+        #: The workbook's cells being evaluated: their accounts are prefetched at the first miss.
+        self.pending: Mapping[str, Mapping[str, Any]] | None = None
+        self.cache_hits = 0
+        self._shared: dict[str, Any] | None = None
+        self._dirty = False
 
     @property
     def chart(self) -> Chart:
@@ -58,10 +82,61 @@ class LedgerScope:
             self._chart = Chart(self.organisation)
         return self._chart
 
-    def remember(self, key: tuple[Any, ...], compute: Callable[[], Any]) -> Any:
-        if key not in self.memo:
-            self.memo[key] = compute()
-        return self.memo[key]
+    @property
+    def ledger_version(self) -> str:
+        """The organisation's ledger version (``numo9.reports.cache.ledger_version``), once."""
+        if self._version is None:
+            from numo9.reports.cache import ledger_version
+
+            self._version = ledger_version(self.organisation)
+        return self._version
+
+    def _cache_key(self) -> str:
+        return f"sheets:ledger:{self.organisation.pk}:{self.ledger_version}"
+
+    @staticmethod
+    def _digest(key: tuple[Any, ...]) -> str:
+        return hashlib.sha256(repr(key).encode()).hexdigest()[:24]
+
+    def remember(
+        self, key: tuple[Any, ...], compute: Callable[[], Any], *, shared: bool = True
+    ) -> Any:
+        """``compute()`` once per evaluation; with ``shared`` also cached across requests under
+        the ledger version (T05) — any posting makes a new version, so nothing stale is served.
+        The organisation's results at one version are one cache entry, read once and written
+        once per evaluation (``flush``). Permission checks happen before (T06): a cached figure
+        is the organisation's, never a person's."""
+        if key in self.memo:
+            return self.memo[key]
+        digest = self._digest(key) if shared else ""
+        if shared:
+            if self._shared is None:
+                self._shared = dict(cache.get(self._cache_key()) or {})
+            if digest in self._shared:
+                self.cache_hits += 1
+                self.memo[key] = from_json(self._shared[digest])
+                return self.memo[key]
+        self.prefetch()
+        value = compute()
+        self.memo[key] = value
+        if shared and self._shared is not None:
+            self._shared[digest] = to_json(value)
+            self._dirty = True
+        return value
+
+    def flush(self) -> None:
+        """Write this evaluation's new results to the cache (one entry per ledger version)."""
+        if self._dirty and self._shared is not None:
+            cache.set(self._cache_key(), self._shared, CACHE_SECONDS)
+            self._dirty = False
+
+    def prefetch(self) -> None:
+        """Load the lines of every account the pending formulas name, one query per book."""
+        if self.pending is None:
+            return
+        sheets, self.pending = self.pending, None
+        for book, ids in collect_accounts(sheets, self.chart).items():
+            self.queries.prefetch(book, ids)
 
     # ---- permissions (L-02-T06 fills these in) -----------------------------------------------
     def can_see_accounts(self, accounts: list[ChartAccount]) -> bool:
@@ -72,6 +147,67 @@ class LedgerScope:
 
 
 _SCOPE: ContextVar[LedgerScope | None] = ContextVar("numo9_sheets_ledger_scope", default=None)
+
+
+def open_scope(organisation: Any, user: Any = None) -> Token[LedgerScope | None]:
+    """Open a scope for the rest of a request (the API's ``LedgerScoped`` views)."""
+    return _SCOPE.set(LedgerScope(organisation, user))
+
+
+def close_scope(token: Token[LedgerScope | None]) -> None:
+    _SCOPE.reset(token)
+
+
+def collect_accounts(sheets: Mapping[str, Mapping[str, Any]], chart: Chart) -> dict[str, set[int]]:
+    """``{book: account ids}`` the ledger formulas of ``sheets`` name: text-literal codes,
+    ranges and ``"*"``, and the codes in referenced cells (static, before evaluation; a book
+    that isn't a text literal prefetches both books)."""
+    from .formula.parser import Ref
+
+    names = {name.lower(): name for name in sheets}
+    found: dict[str, set[int]] = {}
+    for tab, cells in sheets.items():
+        for cell in cells.values():
+            if not isinstance(cell, dict) or "f" not in cell:
+                continue
+            for call in ledger_calls(str(cell["f"])):
+                if call.name not in ACCOUNT_FUNCTIONS or not call.args:
+                    continue
+                first = call.args[0]
+                text: Any = None
+                if isinstance(first, Str):
+                    text = first.value
+                elif isinstance(first, Ref):
+                    other = tab if first.sheet is None else names.get(first.sheet.lower())
+                    stored = sheets.get(other or "", {}).get(address(first.row, first.col))
+                    text = stored.get("v") if isinstance(stored, dict) else stored
+                if isinstance(text, float | int) and not isinstance(text, bool):
+                    text = number_to_text(float(text))
+                if not isinstance(text, str) or not text.strip():
+                    continue
+                text = text.strip()
+                if text == "*":
+                    ids = {a.id for a in chart.accounts}
+                elif ":" in text:
+                    low, _, high = text.partition(":")
+                    ids = {a.id for a in chart.within(low, high)}
+                else:
+                    refs = cell.get("a") if isinstance(first, Str) else None
+                    hit = resolve(text, refs, chart)
+                    ids = {hit.id} if hit else set()
+                at = 3 if call.name == "GL" else 2
+                book_node = call.args[at] if len(call.args) > at else None
+                if book_node is None or isinstance(book_node, Empty):
+                    books = ["accounting"]
+                elif (
+                    isinstance(book_node, Str) and book_node.value.strip().lower() in FUNCTION_BOOKS
+                ):
+                    books = [book_node.value.strip().lower()]
+                else:
+                    books = ["accounting", "tax"]
+                for book in books:
+                    found.setdefault(book, set()).update(ids)
+    return found
 
 
 @contextmanager
@@ -338,7 +474,8 @@ def _assetnbv(args: list[Arg]) -> Any:
         found = (register_nbv if book == "accounting" else class_ucc)(scope.organisation, kind, day)
         return ErrorValue(NA) if found is None else money(found)
 
-    return scope.remember(("ASSETNBV", kind.casefold(), day, book), compute)
+    # the register and the CCA pools change without a posting: not cached across requests
+    return scope.remember(("ASSETNBV", kind.casefold(), day, book), compute, shared=False)
 
 
 register(FunctionSpec("GL", 3, 4, _gl, server=True))

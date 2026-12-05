@@ -26,8 +26,11 @@ def formula_values(
     """Tab name → {address: JSON value} of every formula cell (``v`` as stored)."""
     sheets = cells if cells is not None else workbook_cells(workbook)
     found: dict[str, dict[str, Any]] = {name: {} for name in sheets}
-    with ledger_functions.ensure_scope(workbook.organisation):
+    with ledger_functions.ensure_scope(workbook.organisation) as scope:
+        scope.pending = sheets  # prefetched at the first ledger value not in the cache
         computed = recalculate(sheets)
+        scope.pending = None
+        scope.flush()
     for (tab, where), value in computed.items():
         found[tab][where] = to_json(value)
     return found

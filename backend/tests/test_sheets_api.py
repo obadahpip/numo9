@@ -222,7 +222,7 @@ def test_in_openapi_schema(ctx: dict[str, Any]) -> None:
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.sheets_sweep_urls")
-    assert len(results) == 6
+    assert len(results) == 7  # L-02-T05 adds sheets/<id>/refresh
     assert [r.problems for r in results if not r.ok] == []
 
 
