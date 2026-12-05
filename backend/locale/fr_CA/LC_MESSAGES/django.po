@@ -23479,7 +23479,7 @@ msgid "filing cycles"
 msgstr "fréquence de facturation"
 
 msgid "Regular"
-msgstr ""
+msgstr "Régulière"
 
 #, fuzzy
 #| msgid "Out of scope"
@@ -25107,6 +25107,127 @@ msgstr "Les périodes mensuelles commencent entre le 1er et le 28, pour que chaq
 #, python-format
 msgid "The pay date is from %(min)s to %(max)s days after the last day of the period."
 msgstr "La date de paie se situe de %(min)s à %(max)s jours après le dernier jour de la période."
+
+msgid "Bonus"
+msgstr "Prime"
+
+msgid "Termination"
+msgstr "Cessation d’emploi"
+
+msgid "Correction"
+msgstr "Correction"
+
+msgid "Periodic (per pay period)"
+msgstr "Périodique (par période de paie)"
+
+msgid "Bonus method (lump sum)"
+msgstr "Méthode des primes (montant forfaitaire)"
+
+msgid "Salary"
+msgstr "Salaire"
+
+msgid "Hourly"
+msgstr "À l’heure"
+
+msgid "No regular pay"
+msgstr "Aucune paie régulière"
+
+msgid "Earning"
+msgstr "Gain"
+
+msgid "Deduction"
+msgstr "Retenue"
+
+msgid "Taxable benefit"
+msgstr "Avantage imposable"
+
+msgid "Statutory deduction"
+msgstr "Retenue à la source obligatoire"
+
+msgid "Employer contribution"
+msgstr "Cotisation de l’employeur"
+
+msgid "number in the year"
+msgstr "numéro dans l’année"
+
+msgid "run type"
+msgstr "type de paie"
+
+msgid "income tax method"
+msgstr "méthode de calcul de l’impôt"
+
+msgid "pay date"
+msgstr "date de paie"
+
+msgid "needs recalculation"
+msgstr "à recalculer"
+
+msgid "Something changed after the last calculation."
+msgstr "Un élément a changé depuis le dernier calcul."
+
+msgid "gross pay"
+msgstr "paie brute"
+
+msgid "taxable benefits"
+msgstr "avantages imposables"
+
+msgid "employee deductions"
+msgstr "retenues de l’employé"
+
+msgid "employer contributions"
+msgstr "cotisations de l’employeur"
+
+msgid "net pay"
+msgstr "paie nette"
+
+msgid "calculated at"
+msgstr "calculée le"
+
+msgid "calculated by"
+msgstr "calculée par"
+
+msgid "approver's limit"
+msgstr "limite de l’approbateur"
+
+msgid "payroll journal"
+msgstr "écriture de paie"
+
+msgid "pay run"
+msgstr "paie"
+
+#, python-format
+msgid "Pay run %(number)s"
+msgstr "Paie %(number)s"
+
+msgid "A regular pay run belongs to a pay schedule."
+msgstr "Une paie régulière appartient à un calendrier de paie."
+
+msgid "employee"
+msgstr "employé"
+
+msgid "pay basis"
+msgstr "mode de rémunération"
+
+msgid "days in the period"
+msgstr "jours dans la période"
+
+msgid "days paid"
+msgstr "jours payés"
+
+msgid "pay run line"
+msgstr "ligne de paie"
+
+msgid "pay run lines"
+msgstr "lignes de paie"
+
+msgid "entered by a person"
+msgstr "saisi par une personne"
+
+msgid "pay run item"
+msgstr "élément de paie"
+
+msgid "pay run items"
+msgstr "éléments de paie"
 
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"

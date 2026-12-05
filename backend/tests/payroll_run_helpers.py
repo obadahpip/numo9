@@ -1,0 +1,90 @@
+"""Shared helpers of the pay-run tests (N-02)."""
+
+from __future__ import annotations
+
+import datetime as dt
+from collections.abc import Sequence
+from decimal import Decimal
+from typing import Any
+
+from django.db import transaction
+
+from numo9.payroll.models import (
+    PayFrequency,
+    PayItemKind,
+    PayRun,
+    PayRunItem,
+    PayRunLine,
+    PaySchedule,
+)
+from numo9.tenancy.context import org_context
+from numo9.tenancy.models import Organisation
+
+#: Bi-weekly period 25 of 2026 (Sunday Nov 22 – Saturday Dec 5), paid Friday Dec 11.
+PERIOD = (dt.date(2026, 11, 22), dt.date(2026, 12, 5))
+PAY_DATE = dt.date(2026, 12, 11)
+
+
+def schedule(org: Organisation, **fields: Any) -> PaySchedule:
+    values: dict[str, Any] = {
+        "name": "Bi-weekly staff",
+        "frequency": PayFrequency.BIWEEKLY,
+        "anchor_date": dt.date(2026, 1, 4),
+        "pay_date_offset_days": 6,
+        **fields,
+    }
+    with org_context(org):
+        row = PaySchedule(organisation=org, **values)
+        row.full_clean()
+        row.save()
+        return row
+
+
+def run(org: Organisation, sched: PaySchedule | None = None, **fields: Any) -> PayRun:
+    values: dict[str, Any] = {
+        "schedule": sched,
+        "period_start": PERIOD[0],
+        "period_end": PERIOD[1],
+        "pay_date": PAY_DATE,
+        **fields,
+    }
+    with org_context(org), transaction.atomic():
+        row = PayRun(organisation=org, **values)
+        row.full_clean()
+        row.save()
+        return row
+
+
+def line(
+    pay_run: PayRun, worker: Any, items: Sequence[tuple[str, str, str]] = (), **fields: Any
+) -> PayRunLine:
+    """A line with items ``(kind, code, amount)``; figures recomputed and saved."""
+    with org_context(pay_run.organisation):
+        row = PayRunLine(organisation=pay_run.organisation, run=pay_run, worker=worker, **fields)
+        row.save()
+        for sort, (kind, code, amount) in enumerate(items):
+            PayRunItem(
+                organisation=pay_run.organisation,
+                line=row,
+                kind=kind,
+                code=code,
+                amount=Decimal(amount),
+                sort=sort,
+            ).save()
+        row.recompute()
+        row.save()
+        pay_run.recompute_totals()
+        pay_run.save()
+        return row
+
+
+#: A simple calculated line: 2,615.38 salary, CPP 143.27, EI 42.63, tax 382.10, employer CPP
+#: 143.27 and EI 59.68 → net 2,047.38, employer cost 202.95.
+MAYA_ITEMS: list[tuple[str, str, str]] = [
+    (PayItemKind.EARNING, "salary", "2615.38"),
+    (PayItemKind.STATUTORY, "cpp", "143.27"),
+    (PayItemKind.STATUTORY, "ei", "42.63"),
+    (PayItemKind.STATUTORY, "income_tax", "382.10"),
+    (PayItemKind.EMPLOYER, "cpp_employer", "143.27"),
+    (PayItemKind.EMPLOYER, "ei_employer", "59.68"),
+]

@@ -564,15 +564,37 @@ FIGURE_MODELS: tuple[type[EditionRow], ...] = (
 
 # Pay schedules and pay runs (N-02): their own module, registered with the app here.
 from .run_models import (  # noqa: E402
+    OFF_CYCLE_TYPES,
+    POSTED_STATUSES,
     HolidayRule,
+    PayBasis,
     PayFrequency,
+    PayItemKind,
+    PayRun,
+    PayRunError,
+    PayRunItem,
+    PayRunLine,
+    PayRunStatus,
+    PayRunType,
     PaySchedule,
     PayScheduleError,
+    TaxMethod,
 )
 
 __all__ = [
+    "OFF_CYCLE_TYPES",
+    "POSTED_STATUSES",
     "HolidayRule",
+    "PayBasis",
     "PayFrequency",
+    "PayItemKind",
+    "PayRun",
+    "PayRunError",
+    "PayRunItem",
+    "PayRunLine",
+    "PayRunStatus",
+    "PayRunType",
     "PaySchedule",
     "PayScheduleError",
+    "TaxMethod",
 ]

@@ -23370,3 +23370,124 @@ msgstr ""
 #, python-format
 msgid "The pay date is from %(min)s to %(max)s days after the last day of the period."
 msgstr ""
+
+msgid "Bonus"
+msgstr ""
+
+msgid "Termination"
+msgstr ""
+
+msgid "Correction"
+msgstr ""
+
+msgid "Periodic (per pay period)"
+msgstr ""
+
+msgid "Bonus method (lump sum)"
+msgstr ""
+
+msgid "Salary"
+msgstr ""
+
+msgid "Hourly"
+msgstr ""
+
+msgid "No regular pay"
+msgstr ""
+
+msgid "Earning"
+msgstr ""
+
+msgid "Deduction"
+msgstr ""
+
+msgid "Taxable benefit"
+msgstr ""
+
+msgid "Statutory deduction"
+msgstr ""
+
+msgid "Employer contribution"
+msgstr ""
+
+msgid "number in the year"
+msgstr ""
+
+msgid "run type"
+msgstr ""
+
+msgid "income tax method"
+msgstr ""
+
+msgid "pay date"
+msgstr ""
+
+msgid "needs recalculation"
+msgstr ""
+
+msgid "Something changed after the last calculation."
+msgstr ""
+
+msgid "gross pay"
+msgstr ""
+
+msgid "taxable benefits"
+msgstr ""
+
+msgid "employee deductions"
+msgstr ""
+
+msgid "employer contributions"
+msgstr ""
+
+msgid "net pay"
+msgstr ""
+
+msgid "calculated at"
+msgstr ""
+
+msgid "calculated by"
+msgstr ""
+
+msgid "approver's limit"
+msgstr ""
+
+msgid "payroll journal"
+msgstr ""
+
+msgid "pay run"
+msgstr ""
+
+#, python-format
+msgid "Pay run %(number)s"
+msgstr ""
+
+msgid "A regular pay run belongs to a pay schedule."
+msgstr ""
+
+msgid "employee"
+msgstr ""
+
+msgid "pay basis"
+msgstr ""
+
+msgid "days in the period"
+msgstr ""
+
+msgid "days paid"
+msgstr ""
+
+msgid "pay run line"
+msgstr ""
+
+msgid "pay run lines"
+msgstr ""
+
+msgid "entered by a person"
+msgstr ""
+
+msgid "pay run item"
+msgstr ""
+
+msgid "pay run items"
+msgstr ""
