@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:15-0500\n"
+"POT-Creation-Date: 2026-12-05 16:03-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1577,7 +1577,7 @@ msgid "first day charged"
 msgstr "premier jour amorti"
 
 msgid "source"
-msgstr ""
+msgstr "source"
 
 msgid "idempotency key"
 msgstr "clé d’idempotence"
@@ -6134,7 +6134,7 @@ msgid "issued on"
 msgstr ""
 
 msgid "expires on"
-msgstr ""
+msgstr "expire le"
 
 msgid "Leave empty when the certificate has no expiry date."
 msgstr ""
@@ -15168,6 +15168,33 @@ msgstr "Jusqu’à quatre indicateurs de gestion, depuis le début du mois ou de
 msgid "Leave"
 msgstr "Congés"
 
+msgid "The policy belongs to another organisation."
+msgstr "La politique appartient à une autre organisation."
+
+msgid "Unpaid leave and statutory holidays don't have a balance."
+msgstr "Les congés sans solde et les jours fériés n’ont pas de solde."
+
+msgid "Unknown leave entry."
+msgstr "Écriture de congé inconnue."
+
+msgid "An accrual can't be negative."
+msgstr "Une accumulation ne peut pas être négative."
+
+msgid "This entry can only take days off the balance."
+msgstr "Cette écriture peut seulement retirer des jours du solde."
+
+msgid "Say why the balance is adjusted."
+msgstr "Indiquez pourquoi le solde est ajusté."
+
+msgid "Give the days or hours of the entry."
+msgstr "Indiquez les jours ou les heures de l’écriture."
+
+msgid "Days and hours of an entry go the same way."
+msgstr "Les jours et les heures d’une écriture vont dans le même sens."
+
+msgid "An adjustment can't be zero."
+msgstr "Un ajustement ne peut pas être nul."
+
 msgid "Federal (Canada Labour Code)"
 msgstr "Fédéral (Code canadien du travail)"
 
@@ -15270,6 +15297,12 @@ msgstr "taux d’accumulation"
 msgid "Percentage of earnings, or hours of leave per hour worked."
 msgstr "Pourcentage de la rémunération, ou heures de congé par heure travaillée."
 
+msgid "hours in a day of leave"
+msgstr "heures dans une journée de congé"
+
+msgid "Converts days of leave to hours and back, e.g. 7.50."
+msgstr "Convertit les jours de congé en heures et inversement, p. ex. 7,50."
+
 msgid "carry-over cap (days)"
 msgstr "plafond de report (jours)"
 
@@ -15323,8 +15356,55 @@ msgstr "Un pourcentage est d’au plus 100."
 msgid "Allow a negative balance before setting its limit."
 msgstr "Permettez un solde négatif avant d’en fixer la limite."
 
+msgid "A day of leave is more than 0 and at most 24 hours."
+msgstr "Une journée de congé compte plus de 0 et au plus 24 heures."
+
 msgid "Carried days expire after 1 to 60 months."
 msgstr "Les jours reportés expirent après 1 à 60 mois."
+
+msgid "Accrual"
+msgstr "Accumulation"
+
+msgid "Taken"
+msgstr "Pris"
+
+msgid "Carry-over"
+msgstr "Report"
+
+msgctxt "leave"
+msgid "Expiry"
+msgstr "Expiration"
+
+msgid "Payout"
+msgstr "Paiement"
+
+msgctxt "people"
+msgid "worker"
+msgstr "travailleur"
+
+msgid "entry"
+msgstr "écriture"
+
+msgid "hours"
+msgstr "heures"
+
+msgid "Vacation pay in dollars, when the entry carries an amount."
+msgstr "Paie de vacances en dollars, lorsque l’écriture comporte un montant."
+
+msgid "detail"
+msgstr "détail"
+
+msgid "leave entry"
+msgstr "écriture de congé"
+
+msgid "leave entries"
+msgstr "écritures de congé"
+
+msgid "A leave entry can't be changed: add an adjustment instead."
+msgstr "Une écriture de congé ne peut pas être modifiée : ajoutez plutôt un ajustement."
+
+msgid "A leave entry can't be deleted: add an adjustment instead."
+msgstr "Une écriture de congé ne peut pas être supprimée : ajoutez plutôt un ajustement."
 
 msgid "The parent account doesn't exist."
 msgstr ""
@@ -16974,9 +17054,6 @@ msgstr "enregistrement du domaine d’envoi"
 msgid "sending domain records"
 msgstr "enregistrements du domaine d’envoi"
 
-msgid "detail"
-msgstr "détail"
-
 msgid "email suppression"
 msgstr "suppression de courriels"
 
@@ -18539,10 +18616,6 @@ msgstr "numéro de compte bancaire"
 
 msgid "linked contact"
 msgstr "contact lié"
-
-msgctxt "people"
-msgid "worker"
-msgstr "travailleur"
 
 msgctxt "people"
 msgid "workers"
@@ -23168,9 +23241,6 @@ msgstr "Un code exonéré ou hors champ n'a aucune composante de taxe."
 msgid "A zero-rated code only holds components with a rate of zero."
 msgstr "Un code détaxé ne contient que des composantes au taux zéro."
 
-msgid "Accrual"
-msgstr ""
-
 msgid "Cash"
 msgstr ""
 
@@ -24399,9 +24469,6 @@ msgstr "Heures par personne, par projet ou facturables, avec la valeur facturabl
 
 msgid "timesheets"
 msgstr "feuilles de temps"
-
-msgid "hours"
-msgstr "heures"
 
 msgid "billable hours"
 msgstr "heures facturables"

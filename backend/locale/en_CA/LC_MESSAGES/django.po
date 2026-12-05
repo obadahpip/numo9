@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:15-0500\n"
+"POT-Creation-Date: 2026-12-05 16:03-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14298,6 +14298,33 @@ msgstr ""
 msgid "Leave"
 msgstr ""
 
+msgid "The policy belongs to another organisation."
+msgstr ""
+
+msgid "Unpaid leave and statutory holidays don't have a balance."
+msgstr ""
+
+msgid "Unknown leave entry."
+msgstr ""
+
+msgid "An accrual can't be negative."
+msgstr ""
+
+msgid "This entry can only take days off the balance."
+msgstr ""
+
+msgid "Say why the balance is adjusted."
+msgstr ""
+
+msgid "Give the days or hours of the entry."
+msgstr ""
+
+msgid "Days and hours of an entry go the same way."
+msgstr ""
+
+msgid "An adjustment can't be zero."
+msgstr ""
+
 msgid "Federal (Canada Labour Code)"
 msgstr ""
 
@@ -14400,6 +14427,12 @@ msgstr ""
 msgid "Percentage of earnings, or hours of leave per hour worked."
 msgstr ""
 
+msgid "hours in a day of leave"
+msgstr ""
+
+msgid "Converts days of leave to hours and back, e.g. 7.50."
+msgstr ""
+
 msgid "carry-over cap (days)"
 msgstr ""
 
@@ -14453,7 +14486,54 @@ msgstr ""
 msgid "Allow a negative balance before setting its limit."
 msgstr ""
 
+msgid "A day of leave is more than 0 and at most 24 hours."
+msgstr ""
+
 msgid "Carried days expire after 1 to 60 months."
+msgstr ""
+
+msgid "Accrual"
+msgstr ""
+
+msgid "Taken"
+msgstr ""
+
+msgid "Carry-over"
+msgstr ""
+
+msgctxt "leave"
+msgid "Expiry"
+msgstr ""
+
+msgid "Payout"
+msgstr ""
+
+msgctxt "people"
+msgid "worker"
+msgstr ""
+
+msgid "entry"
+msgstr ""
+
+msgid "hours"
+msgstr ""
+
+msgid "Vacation pay in dollars, when the entry carries an amount."
+msgstr ""
+
+msgid "detail"
+msgstr ""
+
+msgid "leave entry"
+msgstr ""
+
+msgid "leave entries"
+msgstr ""
+
+msgid "A leave entry can't be changed: add an adjustment instead."
+msgstr ""
+
+msgid "A leave entry can't be deleted: add an adjustment instead."
 msgstr ""
 
 msgid "The parent account doesn't exist."
@@ -15960,9 +16040,6 @@ msgid "sending domain record"
 msgstr ""
 
 msgid "sending domain records"
-msgstr ""
-
-msgid "detail"
 msgstr ""
 
 msgid "email suppression"
@@ -17516,10 +17593,6 @@ msgid "bank account number"
 msgstr ""
 
 msgid "linked contact"
-msgstr ""
-
-msgctxt "people"
-msgid "worker"
 msgstr ""
 
 msgctxt "people"
@@ -21552,9 +21625,6 @@ msgstr ""
 msgid "A zero-rated code only holds components with a rate of zero."
 msgstr ""
 
-msgid "Accrual"
-msgstr ""
-
 msgid "Cash"
 msgstr ""
 
@@ -22675,9 +22745,6 @@ msgid "Hours by person, project or billable, with the billable value and the cos
 msgstr ""
 
 msgid "timesheets"
-msgstr ""
-
-msgid "hours"
 msgstr ""
 
 msgid "billable hours"
