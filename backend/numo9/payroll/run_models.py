@@ -823,3 +823,157 @@ class PayRunApproval(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.run} · {self.get_action_display()}"
+
+
+# ---- GL mapping (N-02-T09) ----------------------------------------------------------------------
+
+
+class GLPurpose(models.TextChoices):
+    """What a payroll journal line is for; each maps to one account (``PayrollGLMap``)."""
+
+    GROSS_WAGES = "gross_wages", _("Gross wages expense")
+    EMPLOYER_CONTRIBUTIONS = "employer_contributions", _("Employer contributions expense")
+    CPP_PAYABLE = "cpp_payable", _("CPP payable")
+    QPP_PAYABLE = "qpp_payable", _("QPP payable")
+    EI_PAYABLE = "ei_payable", _("EI payable")
+    QPIP_PAYABLE = "qpip_payable", _("QPIP payable")
+    INCOME_TAX_PAYABLE = "income_tax_payable", _("Income tax withheld (CRA)")
+    QUEBEC_TAX_PAYABLE = "quebec_tax_payable", _("Quebec income tax withheld (Revenu Québec)")
+    VACATION_PAYABLE = "vacation_payable", _("Vacation pay payable")
+    WORKERS_COMP_PAYABLE = "workers_comp_payable", _("Workers' compensation payable")
+    EHT_PAYABLE = "eht_payable", _("Employer health tax payable")
+    DEDUCTIONS_PAYABLE = "deductions_payable", _("Other deductions payable")
+    NET_PAY_CLEARING = "net_pay_clearing", _("Net pay clearing or bank")
+
+
+#: Purposes mapped to an expense account, optionally per department.
+EXPENSE_PURPOSES: frozenset[str] = frozenset(
+    {GLPurpose.GROSS_WAGES, GLPurpose.EMPLOYER_CONTRIBUTIONS}
+)
+
+
+class PayrollGLMap(AuditedModel, OrgOwnedModel):
+    """The account a payroll journal line of ``purpose`` posts to (N-02-T09).
+
+    - expense purposes (gross wages, employer contributions) may be mapped **per department**
+      (``department``; empty = every department without its own row);
+    - each liability control account (CPP, QPP, EI, QPIP, income tax, Quebec tax, vacation pay,
+      workers' compensation, EHT, other deductions) and the net pay clearing account (a payroll
+      liability or a bank account) have one row, without department.
+
+    Unmapped purposes fall back to the chart's system accounts (``numo9.payroll.glmap``).
+    """
+
+    purpose = models.CharField(_("for"), max_length=24, choices=GLPurpose.choices)
+    department = models.ForeignKey(
+        "people.Department",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("department"),
+    )
+    account = models.ForeignKey(
+        "ledger.Account", on_delete=models.PROTECT, related_name="+", verbose_name=_("account")
+    )
+
+    class Meta:
+        ordering = ("purpose", "department", "id")
+        verbose_name = _("payroll GL mapping")
+        verbose_name_plural = _("payroll GL mappings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(purpose__in=GLPurpose.values),
+                name="payroll_glmap_purpose_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(department__isnull=True)
+                | models.Q(purpose__in=sorted(EXPENSE_PURPOSES)),
+                name="payroll_glmap_department_for_expenses",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation", "purpose", "department"),
+                condition=models.Q(deleted_at__isnull=True, department__isnull=False),
+                name="payroll_glmap_one_per_department",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation", "purpose"),
+                condition=models.Q(deleted_at__isnull=True, department__isnull=True),
+                name="payroll_glmap_one_default",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        where = f" ({self.department})" if self.department_id else ""
+        return f"{self.get_purpose_display()}{where} → {self.account}"
+
+    def clean(self) -> None:
+        from numo9.ledger.models import AccountStatus, AccountSubtype, AccountType
+
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str, **params: Any) -> None:
+            errors.setdefault(field, []).append(
+                ValidationError(message, code=code, params=params or None)
+            )
+
+        if self.department_id is not None and self.purpose not in EXPENSE_PURPOSES:
+            refuse(
+                "department",
+                _("Only expense accounts are mapped per department."),
+                "payroll.glmap.department",
+            )
+        account = self.account if self.account_id else None
+        if account is not None:
+            if account.organisation_id != self.organisation_id:
+                refuse("account", _("Choose one of this organisation's accounts."), "invalid")
+            elif account.status != AccountStatus.ACTIVE:
+                refuse(
+                    "account",
+                    _("%(account)s is archived: choose an active account."),
+                    "payroll.glmap.archived",
+                    account=str(account),
+                )
+            elif self.purpose in EXPENSE_PURPOSES and account.type != AccountType.EXPENSE:
+                refuse(
+                    "account",
+                    _("%(purpose)s posts to an expense account; %(account)s isn't one."),
+                    "payroll.glmap.account_type",
+                    purpose=self.get_purpose_display(),
+                    account=str(account),
+                )
+            elif self.purpose == GLPurpose.NET_PAY_CLEARING and not (
+                account.type == AccountType.LIABILITY or account.subtype == AccountSubtype.BANK
+            ):
+                refuse(
+                    "account",
+                    _("Net pay posts to a liability (clearing) or a bank account."),
+                    "payroll.glmap.account_type",
+                )
+            elif (
+                self.purpose not in EXPENSE_PURPOSES
+                and self.purpose != GLPurpose.NET_PAY_CLEARING
+                and account.type != AccountType.LIABILITY
+            ):
+                refuse(
+                    "account",
+                    _("%(purpose)s posts to a liability account; %(account)s isn't one."),
+                    "payroll.glmap.account_type",
+                    purpose=self.get_purpose_display(),
+                    account=str(account),
+                )
+        duplicates = PayrollGLMap.objects.filter(
+            organisation_id=self.organisation_id,
+            purpose=self.purpose,
+            department_id=self.department_id,
+            deleted_at__isnull=True,
+        ).exclude(pk=self.pk)
+        if duplicates.exists():
+            refuse(
+                "purpose",
+                _("%(purpose)s is already mapped for this department."),
+                "payroll.glmap.duplicate",
+                purpose=self.get_purpose_display(),
+            )
+        if errors:
+            raise PayRunError(errors)

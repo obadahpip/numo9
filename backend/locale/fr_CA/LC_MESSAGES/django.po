@@ -25357,6 +25357,66 @@ msgstr "étape d’approbation de la paie"
 msgid "pay run approval steps"
 msgstr "étapes d’approbation de la paie"
 
+#, python-format
+msgid "No account is mapped for “%(purpose)s” (%(department)s). Map it in Payroll settings › GL mapping."
+msgstr "Aucun compte n’est associé à « %(purpose)s » (%(department)s). Associez-le dans Paramètres de la paie › Correspondance du grand livre."
+
+#, python-format
+msgid "No account is mapped for “%(purpose)s”. Map it in Payroll settings › GL mapping."
+msgstr "Aucun compte n’est associé à « %(purpose)s ». Associez-le dans Paramètres de la paie › Correspondance du grand livre."
+
+#, python-format
+msgid "Payroll doesn't know where to post “%(code)s” (%(kind)s). Give the item an account or use a known code."
+msgstr "La paie ne sait pas où comptabiliser « %(code)s » (%(kind)s). Attribuez un compte à l’élément ou utilisez un code connu."
+
+msgid "Gross wages expense"
+msgstr "Charge de salaires bruts"
+
+msgid "Employer contributions expense"
+msgstr "Charge de cotisations de l’employeur"
+
+msgid "Income tax withheld (CRA)"
+msgstr "Impôt sur le revenu retenu (ARC)"
+
+msgid "Quebec income tax withheld (Revenu Québec)"
+msgstr "Impôt du Québec retenu (Revenu Québec)"
+
+msgid "Other deductions payable"
+msgstr "Autres retenues à payer"
+
+msgid "Net pay clearing or bank"
+msgstr "Compte d’attente de la paie nette ou banque"
+
+msgid "for"
+msgstr "pour"
+
+msgid "payroll GL mapping"
+msgstr "correspondance du grand livre de la paie"
+
+msgid "payroll GL mappings"
+msgstr "correspondances du grand livre de la paie"
+
+msgid "Only expense accounts are mapped per department."
+msgstr "Seuls les comptes de charges sont associés par service."
+
+msgid "Choose one of this organisation's accounts."
+msgstr "Choisissez l’un des comptes de cette organisation."
+
+#, python-format
+msgid "%(purpose)s posts to an expense account; %(account)s isn't one."
+msgstr "%(purpose)s est comptabilisé dans un compte de charges; %(account)s n’en est pas un."
+
+msgid "Net pay posts to a liability (clearing) or a bank account."
+msgstr "La paie nette est comptabilisée dans un compte de passif (d’attente) ou un compte bancaire."
+
+#, python-format
+msgid "%(purpose)s posts to a liability account; %(account)s isn't one."
+msgstr "%(purpose)s est comptabilisé dans un compte de passif; %(account)s n’en est pas un."
+
+#, python-format
+msgid "%(purpose)s is already mapped for this department."
+msgstr "%(purpose)s est déjà associé pour ce service."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

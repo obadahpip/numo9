@@ -23619,3 +23619,63 @@ msgstr ""
 
 msgid "pay run approval steps"
 msgstr ""
+
+#, python-format
+msgid "No account is mapped for “%(purpose)s” (%(department)s). Map it in Payroll settings › GL mapping."
+msgstr ""
+
+#, python-format
+msgid "No account is mapped for “%(purpose)s”. Map it in Payroll settings › GL mapping."
+msgstr ""
+
+#, python-format
+msgid "Payroll doesn't know where to post “%(code)s” (%(kind)s). Give the item an account or use a known code."
+msgstr ""
+
+msgid "Gross wages expense"
+msgstr ""
+
+msgid "Employer contributions expense"
+msgstr ""
+
+msgid "Income tax withheld (CRA)"
+msgstr ""
+
+msgid "Quebec income tax withheld (Revenu Québec)"
+msgstr ""
+
+msgid "Other deductions payable"
+msgstr ""
+
+msgid "Net pay clearing or bank"
+msgstr ""
+
+msgid "for"
+msgstr ""
+
+msgid "payroll GL mapping"
+msgstr ""
+
+msgid "payroll GL mappings"
+msgstr ""
+
+msgid "Only expense accounts are mapped per department."
+msgstr ""
+
+msgid "Choose one of this organisation's accounts."
+msgstr ""
+
+#, python-format
+msgid "%(purpose)s posts to an expense account; %(account)s isn't one."
+msgstr ""
+
+msgid "Net pay posts to a liability (clearing) or a bank account."
+msgstr ""
+
+#, python-format
+msgid "%(purpose)s posts to a liability account; %(account)s isn't one."
+msgstr ""
+
+#, python-format
+msgid "%(purpose)s is already mapped for this department."
+msgstr ""
