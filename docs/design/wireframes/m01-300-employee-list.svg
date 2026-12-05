@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — People: employee list">
+<title>Numo9 wireframe — People: employee list</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="780" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Employees</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Employees</text>
+<rect x="1060" y="100" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1115.0" y="121.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Import…</text>
+<rect x="1182" y="100" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1237.0" y="121.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Export ▾</text>
+<rect x="1304" y="100" width="112" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1360.0" y="121.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">+ New  (N)</text>
+<circle cx="1428" cy="116" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="120" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="24" y="172" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Employees  42</text>
+<rect x="20" y="182" width="120" height="3" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="174" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Contractors  6</text>
+<text x="324" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">All workers  48</text>
+<line x1="24" y1="185" x2="1416" y2="185" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="200" width="220" height="640" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="226" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Saved views</text>
+<rect x="32" y="238" width="204" height="28" rx="6" fill="#FFF7CC" stroke="#FFD100" stroke-width="1"/>
+<text x="44" y="257" font-size="12" fill="#111111" font-weight="600" text-anchor="start">All active</text>
+<text x="44" y="291" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Ontario hourly</text>
+<text x="44" y="325" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Starting this month</text>
+<text x="44" y="359" font-size="12" fill="#111111" font-weight="400" text-anchor="start">On leave</text>
+<text x="44" y="393" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Missing bank details</text>
+<text x="40" y="430" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">+ Save current view</text>
+<circle cx="232" cy="226" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="232" y="230" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="264" y="200" width="320" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="274" y="221.0" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Search name or employee no.   /</text>
+<rect x="600" y="205" width="130" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="665.0" y="220" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Status: Active ✕</text>
+<rect x="738" y="205" width="123" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="799.5" y="220" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Province: Any ▾</text>
+<rect x="869" y="205" width="130" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="934.0" y="220" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Type: Employee ▾</text>
+<rect x="1007" y="205" width="137" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1075.5" y="220" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Department: Any ▾</text>
+<rect x="1152" y="205" width="102" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1203.0" y="220" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Pay method ▾</text>
+<circle cx="1281" cy="216" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1281" y="220" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="1306" y="200" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1361.0" y="221.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Columns ▾</text>
+<circle cx="1428" cy="216" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="220" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="264" y="248" width="1152" height="36" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="274" y="270.0" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">☐</text>
+<text x="310" y="270.0" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Employee no.</text>
+<text x="420" y="270.0" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Name</text>
+<text x="630" y="270.0" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Type</text>
+<text x="730" y="270.0" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Province</text>
+<text x="820" y="270.0" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Department</text>
+<text x="970" y="270.0" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Hire date</text>
+<text x="1080" y="270.0" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Pay method</text>
+<text x="1200" y="270.0" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">SIN</text>
+<text x="1320" y="270.0" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Status</text>
+<rect x="264" y="284" width="1152" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="274" y="306.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="310" y="306.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">E-0007</text>
+<text x="420" y="306.0" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Chen, Maya</text>
+<text x="630" y="306.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employee</text>
+<text x="730" y="306.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">ON</text>
+<text x="820" y="306.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Operations</text>
+<text x="970" y="306.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4 Mar 2024</text>
+<text x="1080" y="306.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Direct deposit</text>
+<text x="1200" y="306.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">*** *** 286</text>
+<text x="1320" y="306.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="264" y="320" width="1152" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="274" y="342.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="310" y="342.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">E-0012</text>
+<text x="420" y="342.0" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Tremblay, Julien</text>
+<text x="630" y="342.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employee</text>
+<text x="730" y="342.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">QC</text>
+<text x="820" y="342.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Sales</text>
+<text x="970" y="342.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">12 Jan 2025</text>
+<text x="1080" y="342.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Direct deposit</text>
+<text x="1200" y="342.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">*** *** 544</text>
+<text x="1320" y="342.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="264" y="356" width="1152" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="274" y="378.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="310" y="378.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">E-0015</text>
+<text x="420" y="378.0" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Okafor, Grace (Gigi)</text>
+<text x="630" y="378.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employee</text>
+<text x="730" y="378.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">BC</text>
+<text x="820" y="378.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Warehouse</text>
+<text x="970" y="378.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 Jun 2025</text>
+<text x="1080" y="378.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Cheque</text>
+<text x="1200" y="378.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">*** *** 787</text>
+<text x="1320" y="378.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="264" y="392" width="1152" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="274" y="414.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="310" y="414.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">E-0021</text>
+<text x="420" y="414.0" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Haddad, Omar</text>
+<text x="630" y="414.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employee</text>
+<text x="730" y="414.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">ON</text>
+<text x="820" y="414.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Finance</text>
+<text x="970" y="414.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">15 Sep 2025</text>
+<text x="1080" y="414.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Direct deposit</text>
+<text x="1200" y="414.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Temporary · exp.</text>
+<text x="1320" y="414.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="264" y="428" width="1152" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="274" y="450.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="310" y="450.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">E-0030</text>
+<text x="420" y="450.0" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Singh, Priya</text>
+<text x="630" y="450.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employee</text>
+<text x="730" y="450.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">AB</text>
+<text x="820" y="450.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Operations</text>
+<text x="970" y="450.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 Nov 2026</text>
+<text x="1080" y="450.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1200" y="450.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1320" y="450.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="264" y="464" width="1152" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="274" y="486.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="310" y="486.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">E-0003</text>
+<text x="420" y="486.0" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">MacDonald, Ewan</text>
+<text x="630" y="486.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employee</text>
+<text x="730" y="486.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">NS</text>
+<text x="820" y="486.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Warehouse</text>
+<text x="970" y="486.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">7 Feb 2022</text>
+<text x="1080" y="486.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Direct deposit</text>
+<text x="1200" y="486.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">*** *** 130</text>
+<text x="1320" y="486.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="1318" y="291" width="74" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="1355.0" y="306" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">● Active</text>
+<rect x="1318" y="327" width="88" height="22" rx="11" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1"/>
+<text x="1362.0" y="342" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">◐ On leave</text>
+<rect x="1318" y="363" width="74" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="1355.0" y="378" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">● Active</text>
+<rect x="1318" y="399" width="74" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="1355.0" y="414" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">● Active</text>
+<rect x="1318" y="435" width="67" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1351.5" y="450" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">○ Draft</text>
+<rect x="1318" y="471" width="102" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1369.0" y="486" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">■ Terminated</text>
+<circle cx="1300" cy="266" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1300" y="270" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="264" y="524" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">6 of 42 · 1,000 rows load in under a second (virtualised grid)</text>
+<rect x="264" y="544" width="560" height="64" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="280" y="568" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Export (CSV / XLSX) uses the visible columns.</text>
+<text x="280" y="588" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">SIN and bank numbers are never exported — the SIN column is dropped.</text>
+<circle cx="836" cy="576" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="836" y="580" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="848" y="544" width="568" height="150" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="868" y="570" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Empty state (no workers yet)</text>
+<text x="868" y="594" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">No employees yet. Add your first employee — it takes about three minutes —</text>
+<text x="868" y="612" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">or import a spreadsheet of your workers.</text>
+<rect x="868" y="630" width="170" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="953.0" y="651.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Add first employee</text>
+<rect x="1050" y="630" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1110.0" y="651.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Import…</text>
+<circle cx="1404" cy="560" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="564" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="868" y="686" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Gated: “HR is part of the Payroll product — view packages” panel, never a redirect.</text>
+</svg>

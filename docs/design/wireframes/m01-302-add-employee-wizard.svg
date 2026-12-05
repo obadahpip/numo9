@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — People: add-employee wizard">
+<title>Numo9 wireframe — People: add-employee wizard</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="780" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Employees › New employee</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">New employee</text>
+<rect x="24" y="146" width="250" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="149" y="169" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">1 Essentials</text>
+<rect x="286" y="146" width="250" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="411" y="169" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">2 TD1 (placeholder)</text>
+<rect x="548" y="146" width="250" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="673" y="169" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">3 Bank (optional)</text>
+<rect x="810" y="146" width="250" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="935" y="169" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">4 Invite to self-service</text>
+<text x="1080" y="169" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Step 1 of 4 (announced via aria-live)</text>
+<circle cx="1060" cy="164" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1060" y="168" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="24" y="216" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Only what is needed now — about 3 minutes. Everything else can wait.</text>
+<text x="24" y="242" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Legal first name *</text>
+<rect x="24" y="250" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="34" y="271.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Priya</text>
+<text x="300" y="242" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Legal last name *</text>
+<rect x="300" y="250" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="310" y="271.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Singh</text>
+<text x="576" y="242" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Type *</text>
+<rect x="576" y="250" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="586" y="271.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Employee ▾</text>
+<text x="24" y="314" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Email *</text>
+<rect x="24" y="322" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="34" y="343.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">priya.singh@mapleandpine.ca</text>
+<text x="340" y="314" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Province of employment *</text>
+<rect x="340" y="322" width="220" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="350" y="343.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Alberta ▾</text>
+<text x="576" y="314" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Hire date *</text>
+<rect x="576" y="322" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="586" y="343.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2 Nov 2026</text>
+<text x="24" y="386" font-size="12" fill="#111111" font-weight="600" text-anchor="start">SIN</text>
+<rect x="24" y="394" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="34" y="415.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">046 454 28</text>
+<text x="24" y="442" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Auto-formats 123 456 789; checked as you type.</text>
+<text x="300" y="386" font-size="12" fill="#111111" font-weight="600" text-anchor="start">SIN</text>
+<rect x="300" y="394" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="310" y="415.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">046 454 287</text>
+<text x="300" y="442" font-size="11" fill="#B42318" font-weight="600" text-anchor="start">✕ This SIN doesn't pass the CRA check-digit test.</text>
+<circle cx="572" cy="410" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="572" y="414" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="24" y="476" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Temporary SIN (starts with 9)</text>
+<rect x="24" y="484" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="34" y="505.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">912 345 674</text>
+<text x="300" y="476" font-size="12" fill="#111111" font-weight="600" text-anchor="start">SIN expiry date *</text>
+<rect x="300" y="484" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="310" y="505.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">dd mmm yyyy</text>
+<text x="300" y="532" font-size="11" fill="#B42318" font-weight="600" text-anchor="start">✕ A temporary SIN needs its expiry date.</text>
+<circle cx="572" cy="500" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="572" y="504" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="24" y="558" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Same SIN already used</text>
+<rect x="24" y="566" width="536" height="32" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="34" y="587.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">046 454 286</text>
+<text x="24" y="614" font-size="11" fill="#B42318" font-weight="600" text-anchor="start">✕ Maya Chen (E-0007) already has this SIN in this organisation.</text>
+<circle cx="572" cy="582" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="572" y="586" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="820" y="216" width="596" height="520" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="840" y="244" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Next steps (preview)</text>
+<text x="840" y="274" font-size="12" fill="#111111" font-weight="700" text-anchor="start">2 · TD1</text>
+<text x="840" y="294" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Placeholder: basic personal amount (claim code 1) until N-03 adds</text>
+<text x="840" y="312" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">TD1 federal / provincial claims. “Upload signed TD1” (optional).</text>
+<circle cx="1404" cy="274" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="278" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="840" y="350" font-size="12" fill="#111111" font-weight="700" text-anchor="start">3 · Bank (optional)</text>
+<text x="840" y="378" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Institution</text>
+<rect x="840" y="386" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="850" y="407.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">003</text>
+<text x="972" y="378" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Transit</text>
+<rect x="972" y="386" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="982" y="407.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">12345</text>
+<text x="1124" y="378" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Account</text>
+<rect x="1124" y="386" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1134" y="407.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">•••• 4521</text>
+<text x="840" y="438" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Skip → pay method becomes Cheque until bank details are entered.</text>
+<circle cx="1404" cy="350" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="354" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="840" y="466" font-size="12" fill="#111111" font-weight="700" text-anchor="start">4 · Invite to self-service</text>
+<text x="840" y="488" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☑ Send priya.singh@mapleandpine.ca an invitation (Employee role)</text>
+<text x="840" y="508" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">so she can enter her own bank details and TD1 later.</text>
+<circle cx="1404" cy="466" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="470" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="840" y="548" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Partial save: the worker is kept as Draft after step 1;</text>
+<text x="840" y="568" font-size="12" fill="#111111" font-weight="400" text-anchor="start">“Resume” on the Draft row continues where you stopped.</text>
+<circle cx="1404" cy="548" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="552" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<line x1="24" y1="790" x2="1416" y2="790" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="812" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74.0" y="833.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1196" y="812" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1246.0" y="833.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Back</text>
+<rect x="1308" y="812" width="108" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1362.0" y="833.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Next  Enter</text>
+</svg>
