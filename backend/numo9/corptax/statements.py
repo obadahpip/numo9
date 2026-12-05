@@ -192,12 +192,15 @@ def default_layout(report_id: str) -> dict[str, Any]:
 class Figures:
     """What a builder found for one book (or the merged view): ``values`` of the computed lines
     by key (one value per column), ``accounts`` — the rows under each section key — and
-    ``slots`` — the rows a builder puts at a ``slot`` (or after a computed line, by its key)."""
+    ``slots`` — the rows a builder puts at a ``slot`` (or after a computed line, by its key) —
+    and ``labels`` that replace a line's label for this run."""
 
     width: int
     values: dict[str, list[Decimal | None]] = field(default_factory=dict)
     accounts: dict[str, list[ReportRow]] = field(default_factory=dict)
     slots: dict[str, list[ReportRow]] = field(default_factory=dict)
+    #: A computed line's label for this run ("Income tax — draft estimate").
+    labels: dict[str, str] = field(default_factory=dict)
 
 
 def _summed(rows: Sequence[ReportRow], width: int) -> list[Decimal | None]:
@@ -243,7 +246,8 @@ def render(layout: Sequence[LayoutLine], figures: Figures) -> list[ReportRow]:
             if line.kind == "row":
                 continue  # a computed row a builder didn't fill (none in this view)
             values = [ZERO] * width
-        out.append(ReportRow(line.key, str(line.label), line.kind, list(values), level=line.level))
+        label = figures.labels.get(line.key) or str(line.label)
+        out.append(ReportRow(line.key, label, line.kind, list(values), level=line.level))
         out.extend(figures.slots.get(line.key, []))
     return out
 

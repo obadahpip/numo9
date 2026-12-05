@@ -13,6 +13,13 @@ accounting book, accounting net income (booked income taxes included, as Schedul
 category (K-07 ``schedule1``: additions and deductions by their effect on net income for tax,
 each with its journals) and says which accounts each category touches and by how much
 (``accounts``: account code → amount as the statement shows it on that line).
+
+**Income-tax line (K-08-T04).** ``income_tax`` is the G-08 computation's total tax (federal +
+provincial) through ``numo9.corptax.feed.tax_line``: the latest confirmed version of the tax year;
+without one, the latest draft — the line is then labelled "Income tax — draft estimate" and a
+``tax_statements.draft_estimate`` warning says so; without any computation, 0.00 with the info
+``tax_statements.no_computation``. **Net income after tax** = net income for tax − income tax.
+The summary behind the line (``extras["tax_line"]``) feeds the screen's info popover.
 """
 
 from __future__ import annotations
@@ -22,6 +29,8 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
+
+from django.utils.translation import gettext as _
 
 from numo9.reports.engine import ReportRow
 
@@ -199,13 +208,57 @@ def row_explanations(groups: list[AdjustmentGroup]) -> dict[str, list[dict[str, 
     return dict(out)
 
 
+def income_tax_values(figures: Figures, line: Any) -> None:
+    """The income-tax line and net income after tax on one book's figures (K-08-T04)."""
+    before = figures.values["net_income_for_tax"][0] or ZERO
+    figures.values["income_tax"] = [line.amount]
+    figures.values["net_income_after_tax"] = [before - line.amount]
+    if line.status == "draft":
+        figures.labels["income_tax"] = _("Income tax — draft estimate")
+    elif line.status == "none":
+        figures.labels["income_tax"] = _("Income tax — not computed yet")
+
+
+def tax_line_alerts(line: Any) -> list[dict[str, Any]]:
+    if line.status == "draft":
+        return [
+            {
+                "code": "tax_statements.draft_estimate",
+                "level": "warning",
+                "message": _(
+                    "Draft estimate — the %(year)s corporate tax computation isn't confirmed yet "
+                    "(version %(version)s). The income tax shown is an estimate for accountant "
+                    "review."
+                )
+                % {"year": line.tax_year, "version": line.version},
+            }
+        ]
+    if line.status == "none":
+        return [
+            {
+                "code": "tax_statements.no_computation",
+                "level": "info",
+                "message": _(
+                    "There's no corporate tax computation for %(year)s yet — the income tax line "
+                    "shows 0.00."
+                )
+                % {"year": line.tax_year},
+            }
+        ]
+    return []
+
+
 def build_income(
     organisation: Any, tax_year: int, view: str, start: dt.date, end: dt.date
 ) -> TaxStatement:
     from numo9.ledger.models import Book
 
+    from .feed import tax_line
+
     tax, signs = income_figures(Book.TAX, start, end)
     groups, schedule = adjustment_groups(organisation, start, end, signs)
+    line = tax_line(organisation, tax_year)
+    income_tax_values(tax, line)
     rows = render(IS_LAYOUT, tax)
     extras: dict[str, Any] = {
         "adjustments": [group.as_dict() for group in groups],
@@ -217,6 +270,8 @@ def build_income(
             "reconciled": schedule.difference == ZERO,
         },
         "explanations": row_explanations(groups),
+        "tax_line": line.as_dict(),
+        "alerts": tax_line_alerts(line),
     }
     return TaxStatement(TAX_IS, tax_year, view, start, end, rows, extras)
 
