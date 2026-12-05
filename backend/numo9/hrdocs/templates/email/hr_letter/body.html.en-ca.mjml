@@ -1,0 +1,5 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Hello {{ first_name }},</mj-text>
+        <mj-text padding="0 24px 12px">{{ organisation }} sent you a letter: <strong>{{ letter_name }}</strong>. It is attached as a PDF.</mj-text>
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px">Questions about this letter? Reply to this email.</mj-text>{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

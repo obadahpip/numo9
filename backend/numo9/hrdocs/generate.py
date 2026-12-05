@@ -1,0 +1,158 @@
+"""Generate a letter for a worker (M-05-T05).
+
+``generate_letter(worker, template, inputs=…, email=…, user=…)``, in the caller's transaction:
+
+1. the merge context (the worker, the values typed in — ``merge.INPUT_KEYS`` only — the user as
+   default signatory) in the template's language;
+2. the Letter PDF (``pdf.render_letter_pdf``);
+3. the PDF stored in the organisation's documents (``files.services.store_received`` — checked
+   and virus-scanned like any file, A-06) and **attached to the worker**
+   (``files.attachments.attach(document, "people.Worker", …)``): it appears in the worker's
+   Documents (``GET /files/attachments?record_type=people.Worker&record_id=…``);
+4. a ``GeneratedLetter`` row (template version, language, subject, values typed in — audited);
+5. optionally an email to the worker's address with the PDF attached (A-07 ``queue_email``, sent
+   when the transaction commits, from the organisation's verified domain; ``email/hr_letter``
+   template in the letter's language). A worker without an email address is refused
+   (``hrdocs.letter.no_email``) before anything is made.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+from django.utils import timezone
+from django.utils.text import slugify
+from django.utils.translation import gettext_lazy as _
+
+from .merge import INPUT_KEYS, MergeContext
+from .models import GeneratedLetter, HrDocsError, LetterTemplate
+from .pdf import render_letter_pdf
+
+WORKER_RECORD = "people.Worker"
+EMAIL_KIND = "hrdocs.letter"
+
+
+@dataclass(frozen=True)
+class Generated:
+    letter: GeneratedLetter
+    attachment: Any
+    email: Any = None
+
+
+def clean_inputs(inputs: dict[str, Any] | None) -> dict[str, str]:
+    """Only the typed-in keys of the registry, as stripped strings (empty ones dropped)."""
+    out: dict[str, str] = {}
+    for key, value in (inputs or {}).items():
+        if key not in INPUT_KEYS:
+            raise HrDocsError.on(
+                "inputs",
+                _("%(key)s can't be typed in for a letter.") % {"key": str(key)[:60]},
+                "hrdocs.letter.input",
+            )
+        text = str(value if value is not None else "").strip()[:200]
+        if text:
+            out[key] = text
+    return out
+
+
+def context_for(
+    worker: Any, template: LetterTemplate, inputs: dict[str, str], user: Any = None
+) -> MergeContext:
+    return MergeContext(
+        template.organisation,
+        worker,
+        language=template.language,
+        inputs=inputs,
+        user=user if getattr(user, "is_authenticated", False) else None,
+    )
+
+
+def file_name(template: LetterTemplate, worker: Any) -> str:
+    who = slugify(worker.employee_number or worker.legal_last_name) or "worker"
+    return f"{template.key.replace('_', '-')}-{who}-{timezone.localdate():%Y-%m-%d}.pdf"
+
+
+def generate_letter(
+    worker: Any,
+    template: LetterTemplate,
+    *,
+    inputs: dict[str, Any] | None = None,
+    email: bool = False,
+    user: Any = None,
+) -> Generated:
+    from numo9.files.attachments import attach
+    from numo9.files.models import DocumentSource
+    from numo9.files.services import store_received
+
+    typed = clean_inputs(inputs)
+    if email and not worker.email:
+        raise HrDocsError.on(
+            "email",
+            _("%(name)s has no email address: add one on the profile or don't email the letter.")
+            % {"name": worker.display_name},
+            "hrdocs.letter.no_email",
+        )
+    context = context_for(worker, template, typed, user)
+    rendered = render_letter_pdf(template, context)
+    name = file_name(template, worker)
+    document = store_received(
+        template.organisation, name, rendered.pdf, source=DocumentSource.UPLOAD
+    )
+    attachment = attach(document, WORKER_RECORD, worker.public_id, user=context.user)
+    letter = GeneratedLetter(
+        organisation=template.organisation,
+        worker=worker,
+        template=template,
+        template_version=template.version,
+        letter_type=template.letter_type,
+        language=template.language,
+        subject=rendered.subject[:300],
+        document=document,
+        file_name=name,
+        inputs=typed,
+        created_by=context.user,
+    )
+    sent = None
+    if email:
+        sent = _email(letter, worker, template, rendered.subject)
+        letter.emailed_to = worker.email
+        letter.email_message = sent.public_id
+    letter.save()
+    return Generated(letter, attachment, sent)
+
+
+def _email(letter: GeneratedLetter, worker: Any, template: LetterTemplate, subject: str) -> Any:
+    from numo9.notifications.mail import queue_email
+    from numo9.notifications.templating import render_email
+
+    organisation = template.organisation
+    email = render_email(
+        "hr_letter",
+        {
+            "subject": subject or template.name,
+            "first_name": worker.preferred_name or worker.legal_first_name,
+            "letter_name": template.name,
+        },
+        language=template.language,
+        organisation=organisation,
+    )
+    document = letter.document
+    if document is None:  # generate_letter always stores the PDF first
+        raise ValueError("A letter is emailed only after its PDF is stored.")
+    return queue_email(
+        worker.email,
+        email.subject,
+        email.text,
+        html=email.html,
+        organisation=organisation,
+        kind=EMAIL_KIND,
+        language=email.language,
+        attachments=[
+            {
+                "key": document.file_key,
+                "filename": letter.file_name,
+                "content_type": "application/pdf",
+            }
+        ],
+    )

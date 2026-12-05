@@ -26342,6 +26342,41 @@ msgstr "{{ %(tag)s }} n’est pas un champ de fusion. Choisissez-en un dans la l
 msgid "A merge tag isn't closed: write it as {{ group.field }}."
 msgstr "Une balise de fusion n’est pas fermée : écrivez-la sous la forme {{ group.field }}."
 
+msgid "See HR letter templates, merge fields and the letters generated for employees"
+msgstr "Voir les modèles de lettres RH, les champs de fusion et les lettres produites pour les employés"
+
+msgid "Edit HR letter templates and generate letters (saved to the employee's documents, optionally emailed)"
+msgstr "Modifier les modèles de lettres RH et produire des lettres (enregistrées dans les documents de l’employé, envoyées par courriel au besoin)"
+
+#, python-format
+msgid "%(key)s can't be typed in for a letter."
+msgstr "%(key)s ne peut pas être saisi pour une lettre."
+
+#, python-format
+msgid "%(name)s has no email address: add one on the profile or don't email the letter."
+msgstr "%(name)s n’a pas d’adresse courriel : ajoutez-en une au profil ou n’envoyez pas la lettre par courriel."
+
+msgid "values typed in"
+msgstr "valeurs saisies"
+
+msgid "emailed to"
+msgstr "envoyée par courriel à"
+
+msgid "generated letter"
+msgstr "lettre produite"
+
+msgid "generated letters"
+msgstr "lettres produites"
+
+msgid "See HR letter templates and the letters generated for employees"
+msgstr "Voir les modèles de lettres RH et les lettres produites pour les employés"
+
+msgid "Create and change HR letter templates"
+msgstr "Créer et modifier les modèles de lettres RH"
+
+msgid "Generate HR letters for employees and email them"
+msgstr "Produire des lettres RH pour les employés et les leur envoyer par courriel"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -24604,3 +24604,38 @@ msgstr ""
 
 msgid "A merge tag isn't closed: write it as {{ group.field }}."
 msgstr ""
+
+msgid "See HR letter templates, merge fields and the letters generated for employees"
+msgstr ""
+
+msgid "Edit HR letter templates and generate letters (saved to the employee's documents, optionally emailed)"
+msgstr ""
+
+#, python-format
+msgid "%(key)s can't be typed in for a letter."
+msgstr ""
+
+#, python-format
+msgid "%(name)s has no email address: add one on the profile or don't email the letter."
+msgstr ""
+
+msgid "values typed in"
+msgstr ""
+
+msgid "emailed to"
+msgstr ""
+
+msgid "generated letter"
+msgstr ""
+
+msgid "generated letters"
+msgstr ""
+
+msgid "See HR letter templates and the letters generated for employees"
+msgstr ""
+
+msgid "Create and change HR letter templates"
+msgstr ""
+
+msgid "Generate HR letters for employees and email them"
+msgstr ""

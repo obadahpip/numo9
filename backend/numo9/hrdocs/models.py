@@ -148,3 +148,57 @@ class LetterTemplate(AuditedModel, OrgOwnedModel):
                 % {"name": self.name},
                 "hrdocs.template.name_taken",
             )
+
+
+class GeneratedLetter(AuditedModel, OrgOwnedModel):
+    """A letter generated for a worker (M-05-T05): the template and the version it used, the
+    language, the rendered subject, the PDF stored in the organisation's documents (A-06) and
+    attached to the worker, the values typed in, and the email it went out with (A-07), if any.
+    """
+
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="hr_letters",
+        verbose_name=_("worker"),
+    )
+    template = models.ForeignKey(
+        LetterTemplate,
+        on_delete=models.PROTECT,
+        related_name="letters",
+        verbose_name=_("template"),
+    )
+    template_version = models.PositiveIntegerField(_("template version"))
+    letter_type = models.CharField(_("letter type"), max_length=32, choices=LetterType.choices)
+    language = models.CharField(_("language"), max_length=5, choices=Locale.choices)
+    subject = models.CharField(_("subject"), max_length=300, blank=True)
+    document = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("PDF"),
+    )
+    file_name = models.CharField(_("file name"), max_length=200)
+    inputs = models.JSONField(_("values typed in"), default=dict, blank=True)
+    emailed_to = models.EmailField(_("emailed to"), blank=True)
+    email_message = models.UUIDField(_("email message"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("generated letter")
+        verbose_name_plural = _("generated letters")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(language__in=Locale.values),
+                name="hrdocs_letter_language_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(letter_type__in=LetterType.values),
+                name="hrdocs_letter_type_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.file_name

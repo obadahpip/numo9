@@ -1,0 +1,9 @@
+{% autoescape off %}Hello {{ first_name }},
+
+{{ organisation }} sent you a letter: {{ letter_name }}. It is attached as a PDF.
+
+Questions about this letter? Reply to this email.
+
+--
+{{ organisation }}
+{% endautoescape %}

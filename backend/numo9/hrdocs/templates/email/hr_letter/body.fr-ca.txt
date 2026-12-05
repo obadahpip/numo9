@@ -1,0 +1,9 @@
+{% autoescape off %}Bonjour {{ first_name }},
+
+{{ organisation }} vous a envoyé une lettre : {{ letter_name }}. Elle est jointe en PDF.
+
+Des questions sur cette lettre? Répondez à ce courriel.
+
+--
+{{ organisation }}
+{% endautoescape %}
