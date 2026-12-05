@@ -13,7 +13,7 @@ from numo9.tenancy.rls import EnableOrgRLS
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("inventory", "0029_eoq_default_formulas"),
+        ("inventory", "0031_eoq_digest_last_sent"),
         ("items", "0011_item_tracking_mode"),
         ("ledger", "0030_disposal_roles"),
         ("tenancy", "0007_organisation_demo_fields"),

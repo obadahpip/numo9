@@ -12,7 +12,7 @@ from numo9.inventory.pricing_formulas import DEFAULTS
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("inventory", "0030_variable_cost_rule"),
+        ("inventory", "0032_variable_cost_rule"),
         ("formulas", "0001_formulas"),
     ]
 

@@ -10,7 +10,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("inventory", "0032_price_scenario"),
+        ("inventory", "0034_price_scenario"),
         ("tenancy", "0007_organisation_demo_fields"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]

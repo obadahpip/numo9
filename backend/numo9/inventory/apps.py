@@ -48,7 +48,7 @@ class InventoryConfig(AppConfig):
         from .pricing_formulas import DEFAULTS as MARGIN_DEFAULT_FORMULAS
 
         declare(*EOQ_DEFAULT_FORMULAS)
-        # … and the margin formulas of H-12-T03 (migration 0031 seeds them first).
+        # … and the margin formulas of H-12-T03 (migration 0033 seeds them first).
         declare(*MARGIN_DEFAULT_FORMULAS)
 
         # The EOQ engine answers the reorder suggestions' "use EOQ" rules (H-11-T10).

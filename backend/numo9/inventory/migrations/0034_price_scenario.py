@@ -15,7 +15,7 @@ from numo9.tenancy.rls import EnableOrgRLS
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("inventory", "0031_margin_default_formulas"),
+        ("inventory", "0033_margin_default_formulas"),
         ("items", "0011_item_tracking_mode"),
         ("tenancy", "0007_organisation_demo_fields"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),

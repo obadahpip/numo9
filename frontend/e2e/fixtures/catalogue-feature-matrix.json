@@ -46,7 +46,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 40,
-      "feature_count": 6
+      "feature_count": 8
     },
     {
       "code": "finance",
@@ -883,10 +883,32 @@
       "packages": []
     },
     {
+      "key": "inventory.pricing.read",
+      "description": "See margins and contribution margin, variable cost rules and price scenarios",
+      "description_i18n_key": "catalogue.feature.inventory.pricing.read",
+      "area": "pricing",
+      "action": "read",
+      "is_read_only": true,
+      "product": "inventory",
+      "product_name": "Inventory",
+      "packages": []
+    },
+    {
       "key": "inventory.eoq.write",
       "description": "Edit EOQ parameters, derive them from sales history and change the EOQ settings",
       "description_i18n_key": "catalogue.feature.inventory.eoq.write",
       "area": "eoq",
+      "action": "write",
+      "is_read_only": false,
+      "product": "inventory",
+      "product_name": "Inventory",
+      "packages": []
+    },
+    {
+      "key": "inventory.pricing.write",
+      "description": "Create, edit and apply price scenarios, and manage variable cost rules",
+      "description_i18n_key": "catalogue.feature.inventory.pricing.write",
+      "area": "pricing",
       "action": "write",
       "is_read_only": false,
       "product": "inventory",
