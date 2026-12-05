@@ -65,6 +65,9 @@ import {
 } from "./engine/cells";
 import { ErrorValue, type JsonValue, type Scalar } from "./engine/values";
 import { FormulaBar, type CommitMove } from "./FormulaBar";
+import { isLedgerCell } from "./ledger";
+import { LedgerDialog } from "./LedgerDialog";
+import { lm } from "./ledgerMessages";
 import { SheetTabs } from "./SheetTabs";
 import { parsed } from "./engine/workbook";
 import { ParseError, references } from "./engine/parser";
@@ -113,6 +116,13 @@ export function storedCell(parts: CellObject): StoredCell | undefined {
 
 /** The reason of an error value, for its cell's description. */
 export function errorReason(fm: FormatMessage, value: Scalar | JsonValue | undefined): string {
+  const code =
+    value instanceof ErrorValue
+      ? value.code
+      : value && typeof value === "object" && "error" in value
+        ? value.error
+        : null;
+  if (code === "#NOACCESS") return fm(lm.noAccess);
   if (value instanceof ErrorValue) {
     if (value.code === "#CIRC") return fm(sm.circular, { path: (value.path ?? []).join(" → ") });
     return fm(sm.errorReason, { code: ERROR_KEYS[value.code] ?? "other" });
@@ -211,6 +221,7 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
   const [commenting, setCommenting] = useState<{ cell: string; text: string } | null>(null);
   const [tabError, setTabError] = useState("");
   const [showKeys, setShowKeys] = useState(false);
+  const [inserting, setInserting] = useState(false);
   const savers = useRef(new Map<string, Autosave>());
   const readOnly = Boolean(workbook?.read_only);
 
@@ -371,7 +382,8 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
       const object = asObject(cell);
       const value = valueOf(where);
       const shown = displayValue(value, object?.z, locale);
-      const notes = [errorReason(fm, value), object?.c?.text ?? ""];
+      const linked = isLedgerCell(cell);
+      const notes = [linked ? fm(lm.linked) : "", errorReason(fm, value), object?.c?.text ?? ""];
       if (conflict) {
         notes.push(fm(sm.conflictCell, { name: conflict.by || fm(sm.conflictSomeone) }));
       }
@@ -381,6 +393,7 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         tone: shown.tone,
         commented: Boolean(object?.c),
         conflict: Boolean(conflict),
+        linked,
         description: notes.filter(Boolean).join(". ") || undefined,
       };
     },
@@ -595,6 +608,22 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
   // ---- conflicts --------------------------------------------------------------------------------
   const activeWhere = address(selection.anchor.row + 1, selection.anchor.col + 1);
   const activeConflict = tabConflicts[activeWhere];
+
+  // ---- Insert ledger value (L-02-T07) -------------------------------------------------------------
+  const insertLedger = (formula: string) => {
+    setInserting(false);
+    if (readOnly) return;
+    const object = asObject(doc.cell(active, activeWhere));
+    doc.edit(active, [
+      {
+        cell: activeWhere,
+        value: storedCell({ f: formula, z: object?.z ?? "currency", c: object?.c }),
+      },
+    ]);
+    setAnnouncement(fm(sm.announceFormula, { cell: activeWhere, value: "", formula }));
+    document.querySelector<HTMLElement>("[data-sheet-scroller]")?.focus();
+  };
+
   const resolve = (keep: "mine" | "theirs") => {
     const saver = savers.current.get(active);
     if (!activeConflict || !saver) return;
@@ -783,6 +812,14 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         ) : null}
         <Button variant="secondary" onClick={openComment} disabled={readOnly}>
           {fm(sm.comment)}
+        </Button>
+        <Button
+          variant="secondary"
+          onClick={() => setInserting(true)}
+          disabled={readOnly}
+          data-insert-ledger=""
+        >
+          {fm(lm.insert)}
         </Button>
         <Button variant="secondary" onClick={() => setShowKeys(true)}>
           {fm(KEYS_MESSAGES.title)}
@@ -1008,6 +1045,15 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         </table>
         <p className="mt-2 text-xs text-fg-muted">{fm(KEYS_MESSAGES.mac)}</p>
       </Dialog>
+      {inserting ? (
+        <LedgerDialog
+          org={org}
+          open={inserting}
+          cell={activeWhere}
+          onClose={() => setInserting(false)}
+          onInsert={insertLedger}
+        />
+      ) : null}
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>

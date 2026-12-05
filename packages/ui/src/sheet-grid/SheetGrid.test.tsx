@@ -161,6 +161,28 @@ describe("SheetGrid (L-01-T06)", () => {
     expect(within(grid).getByText("Account 1000")).toBeInTheDocument();
   });
 
+  it("marks ledger values with a link marker and stale ones in muted italics (L-02)", () => {
+    render(
+      <DemoSheet
+        rows={4}
+        cols={3}
+        getCell={(row, col) =>
+          row === 0 && col === 1
+            ? { text: "2,400.00", align: "end", linked: true, description: "Ledger value" }
+            : row === 1 && col === 1
+              ? { text: "315.40", align: "end", linked: true, stale: true }
+              : null
+        }
+      />,
+    );
+    const fresh = screen.getByText("2,400.00");
+    expect(fresh.querySelector("[data-linked]")).not.toBeNull();
+    expect(fresh).not.toHaveClass("italic");
+    expect(fresh).toHaveAccessibleDescription("Ledger value");
+    const stale = screen.getByText("315.40");
+    expect(stale).toHaveClass("italic", "text-fg-muted");
+  });
+
   it("has no axe violations", async () => {
     const { container } = render(<DemoSheet rows={8} cols={4} values={sampleValues(8, 4)} />);
     await expectNoAxeViolations(container);

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1571   Remaining: 1216   Progress: 56.37%
+TOTAL ATOMIC TASKS: 2787   Completed: 1572   Remaining: 1215   Progress: 56.40%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1861,7 +1861,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ L-02-T04 — Implement GL, GLBAL, TB, GLTAX, ASSETNBV in evaluator
 ✅ L-02-T05 — Batch evaluation endpoint (one request per sheet refresh) + cache keyed by ledger version
 ✅ L-02-T06 — Permission filtering (hidden accounts → #NOACCESS)
-❌ L-02-T07 — "Insert ledger value" dialog
+✅ L-02-T07 — "Insert ledger value" dialog
 ❌ L-02-T08 — Drill-down from GL cell to account transactions
 ❌ L-02-T09 — Stale indicator + Refresh all
 ❌ L-02-T10 — Test: lead schedule in tax book = tax-book TB

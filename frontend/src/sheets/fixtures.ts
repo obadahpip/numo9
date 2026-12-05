@@ -3,6 +3,7 @@
  * the same answers as backend/numo9/sheets/api.py, with the same cell-level merge (simplified).
  */
 import type { Cells, StoredCell } from "./engine/cells";
+import type { JsonValue } from "./engine/values";
 import type { PatchAnswer, PatchChange, TabData, TabSummary, Workbook } from "./api";
 
 export const ORG = "maple";
@@ -116,6 +117,13 @@ export class FakeSheetsServer {
   readonly tabs = new Map<string, FakeTab>();
   readonly patches: { tab: string; base: number; changes: PatchChange[] }[] = [];
   workbook = workbookBody();
+  /** The server's value of ledger formulas (L-02): formula text → value. */
+  ledger: Record<string, JsonValue> = {
+    '=GL("5000","2026-01-01","2026-12-31")': 2400,
+    '=GL("5000","2026-01-01","2026-12-31","tax")': 2400,
+    '=GLBAL("1000","2026-12-31")': 2584.6,
+  };
+  ledgerVersion = "12.0.445.v1";
 
   constructor(lead: Cells = LEAD_CELLS) {
     this.tabs.set(LEAD_TAB, {
@@ -253,6 +261,11 @@ export class FakeSheetsServer {
       if (change.set === null) delete fake.cells[change.cell];
       else fake.cells[change.cell] = change.set;
       answer.applied.push(change.cell);
+      const set = change.set;
+      if (set && typeof set === "object" && set.f && set.f in this.ledger) {
+        fake.cells[change.cell] = { ...set, v: this.ledger[set.f]! };
+        answer.values[change.cell] = this.ledger[set.f]!;
+      }
     }
     if (answer.applied.length) {
       fake.version += 1;

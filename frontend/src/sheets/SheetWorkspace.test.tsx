@@ -6,6 +6,7 @@ import { renderWithIntl } from "@/test/intl";
 
 import { expectNoAxeViolations } from "../../../packages/ui/src/test/axe";
 import { FakeSheetsServer, LEAD_TAB, ORG, WORKBOOK_ID } from "./fixtures";
+import { presetRange } from "./ledger";
 import { SheetWorkspace } from "./SheetWorkspace";
 
 function serve(server: FakeSheetsServer) {
@@ -221,5 +222,26 @@ describe("SheetWorkspace — keyboard shortcuts (L-01-T16)", () => {
     await user.keyboard("{Escape}");
     await user.click(screen.getByRole("button", { name: "Keyboard shortcuts" }));
     expect(screen.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeInTheDocument();
+  });
+  it("inserts a ledger value from the dialog into the active cell and saves the formula (L-02-T07)", async () => {
+    const { grid, user, server } = await open();
+    fireEvent.mouseDown(cellOf(grid, "F2"), { button: 0 });
+    await user.click(screen.getByRole("button", { name: "Insert ledger value" }));
+    const dialog = await screen.findByRole("dialog", { name: "Insert ledger value in F2" });
+    await user.click(
+      within(dialog).getByRole("radio", { name: "Trial balance of a range of codes (TB)" }),
+    );
+    await user.type(within(dialog).getByRole("textbox", { name: "From code" }), "5000");
+    await user.type(within(dialog).getByRole("textbox", { name: "To code" }), "5999");
+    await user.click(within(dialog).getByRole("radio", { name: "Tax book" }));
+    const { to } = presetRange("this_year", new Date())!;
+    const formula = `=TB("5000:5999","${to}","tax")`;
+    expect(within(dialog).getByText(formula)).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: "Insert" }));
+    await waitFor(() => expect(server.patches).toHaveLength(1), { timeout: 3000 });
+    expect(server.patches[0]!.changes).toEqual([
+      { cell: "F2", set: { f: formula, z: "currency" } },
+    ]);
+    expect(cellOf(grid, "F2")).toHaveAccessibleDescription(/Ledger value/);
   });
 });
