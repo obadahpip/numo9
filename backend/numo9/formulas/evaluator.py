@@ -26,8 +26,8 @@ by default) checked at every node (``formulas.timeout``). Runtime refusals:
 computation (``statistics.NormalDist``), rounded to 12 decimals. ``round(x[, places])`` rounds half
 up; ``ceil`` / ``floor`` to integers.
 
-The module is pure (no Django, no database): ``parse`` / ``variables`` for validation,
-``evaluate`` for figures.
+The module is pure (no database; messages through gettext): ``parse`` / ``variables`` for
+validation, ``evaluate`` for figures.
 """
 
 from __future__ import annotations
@@ -51,6 +51,8 @@ from decimal import (
 from statistics import NormalDist
 from typing import Any
 
+from django.utils.translation import gettext as _
+
 MAX_LENGTH = 1_000
 MAX_NODES = 200
 MAX_DEPTH = 32
@@ -72,7 +74,7 @@ CONTEXT = Context(
 
 class FormulaError(ValueError):
     """A refused formula or evaluation: ``code`` is stable (``formulas.…``), ``message`` is for
-    people (English; the API translates by code), ``params`` fill it."""
+    people (translated with gettext), ``params`` fill it."""
 
     def __init__(self, code: str, message: str, **params: Any) -> None:
         self.code = code
@@ -111,7 +113,7 @@ def _power(base: Decimal, exponent: Decimal) -> Decimal:
     if abs(exponent) > MAX_EXPONENT:
         raise FormulaError(
             "formulas.exponent",
-            "An exponent can be at most %(max)s in absolute value.",
+            _("An exponent can be at most %(max)s in absolute value."),
             max=str(MAX_EXPONENT),
         )
     if exponent == exponent.to_integral_value():
@@ -124,7 +126,7 @@ def _round(value: Decimal, places: Decimal | None = None) -> Decimal:
     if digits != digits.to_integral_value() or abs(digits) > MAX_ROUND_PLACES:
         raise FormulaError(
             "formulas.arguments",
-            "round() takes a whole number of places between -%(max)s and %(max)s.",
+            _("round() takes a whole number of places between -%(max)s and %(max)s."),
             max=MAX_ROUND_PLACES,
         )
     return value.quantize(Decimal(1).scaleb(-int(digits)), rounding=ROUND_HALF_UP)
@@ -133,7 +135,8 @@ def _round(value: Decimal, places: Decimal | None = None) -> Decimal:
 def _norm_ppf(p: Decimal) -> Decimal:
     if not Decimal(0) < p < Decimal(1):
         raise FormulaError(
-            "formulas.domain", "norm_ppf(p) needs 0 < p < 1 (a service level of 95 %% is 0.95)."
+            "formulas.domain",
+            _("norm_ppf(p) needs 0 < p < 1 (a service level of 95 percent is 0.95)."),
         )
     return Decimal(repr(NormalDist().inv_cdf(float(p)))).quantize(PPF_PLACES)
 
@@ -191,24 +194,24 @@ def _depth(tree: ast.AST) -> int:
 def parse(expression: str) -> Parsed:
     """Parse and check ``expression`` against the allow-list (module docstring)."""
     if not isinstance(expression, str) or not expression.strip():
-        raise FormulaError("formulas.syntax", "Enter a formula, e.g. sqrt(2*D*S/H).")
+        raise FormulaError("formulas.syntax", _("Enter a formula, e.g. sqrt(2*D*S/H)."))
     if len(expression) > MAX_LENGTH:
         raise FormulaError(
-            "formulas.too_long", "A formula can be at most %(max)s characters.", max=MAX_LENGTH
+            "formulas.too_long", _("A formula can be at most %(max)s characters."), max=MAX_LENGTH
         )
     try:
         tree = ast.parse(expression.strip(), mode="eval")
     except (SyntaxError, ValueError, RecursionError, MemoryError) as error:
         raise FormulaError(
             "formulas.syntax",
-            "The formula isn't valid: %(detail)s.",
+            _("The formula isn't valid: %(detail)s."),
             detail=getattr(error, "msg", None) or "check brackets and operators",
         ) from None
     nodes = list(ast.walk(tree))
     if len(nodes) > MAX_NODES or _depth(tree) > MAX_DEPTH:
         raise FormulaError(
             "formulas.too_complex",
-            "The formula is too complex (at most %(nodes)s parts nested %(depth)s deep).",
+            _("The formula is too complex (at most %(nodes)s parts nested %(depth)s deep)."),
             nodes=MAX_NODES,
             depth=MAX_DEPTH,
         )
@@ -219,15 +222,17 @@ def parse(expression: str) -> Parsed:
         if not isinstance(node, _ALLOWED_NODES):
             raise FormulaError(
                 "formulas.node",
-                "%(construct)s isn't allowed in a formula: use numbers, inputs, + - * / ** "
-                "and the listed functions.",
+                _(
+                    "%(construct)s isn't allowed in a formula: use numbers, inputs, + - * / ** "
+                    "and the listed functions."
+                ),
                 construct=_node_name(node),
             )
     for node in nodes:
         if isinstance(node, ast.Constant):
             if type(node.value) not in (int, float):
                 raise FormulaError(
-                    "formulas.node", "Only numbers can be written in a formula, not %(value)r.",
+                    "formulas.node", _("Only numbers can be written in a formula, not %(value)r."),
                     value=node.value,
                 )  # fmt: skip
         elif isinstance(node, ast.Call):
@@ -235,19 +240,19 @@ def parse(expression: str) -> Parsed:
             if not isinstance(func, ast.Name) or func.id not in FUNCTIONS:
                 raise FormulaError(
                     "formulas.function",
-                    "%(name)s isn't a formula function: use %(allowed)s.",
+                    _("%(name)s isn't a formula function: use %(allowed)s."),
                     name=func.id if isinstance(func, ast.Name) else _node_name(func),
                     allowed=", ".join(FUNCTIONS),
                 )
             spec = FUNCTIONS[func.id]
             if node.keywords or any(isinstance(arg, ast.Starred) for arg in node.args):
                 raise FormulaError(
-                    "formulas.arguments", "%(name)s() takes plain arguments only.", name=func.id
+                    "formulas.arguments", _("%(name)s() takes plain arguments only."), name=func.id
                 )
             if not spec.min_args <= len(node.args) <= spec.max_args:
                 raise FormulaError(
                     "formulas.arguments",
-                    "%(name)s() takes %(min)s to %(max)s arguments.",
+                    _("%(name)s() takes %(min)s to %(max)s arguments."),
                     name=func.id,
                     min=spec.min_args,
                     max=spec.max_args,
@@ -258,7 +263,7 @@ def parse(expression: str) -> Parsed:
         if isinstance(node, ast.Name) and id(node) not in callees:
             if node.id.startswith("_") or node.id in FUNCTIONS:
                 raise FormulaError(
-                    "formulas.name", "%(name)s can't be used as an input name.", name=node.id
+                    "formulas.name", _("%(name)s can't be used as an input name."), name=node.id
                 )
             names.add(node.id)
     assert isinstance(tree, ast.Expression)  # noqa: S101 — mode="eval"
@@ -290,7 +295,10 @@ def to_decimal(name: str, value: Any) -> Decimal:
         number = None
     if number is None or not number.is_finite():
         raise FormulaError(
-            "formulas.input", "%(name)s must be a number (got %(value)r).", name=name, value=value
+            "formulas.input",
+            _("%(name)s must be a number (got %(value)r)."),
+            name=name,
+            value=value,
         )
     return number
 
@@ -303,11 +311,11 @@ class _Evaluator:
 
     def run(self, node: ast.AST) -> Decimal:
         if time.monotonic() > self.deadline:
-            raise FormulaError("formulas.timeout", "The formula took too long to calculate.")
+            raise FormulaError("formulas.timeout", _("The formula took too long to calculate."))
         result = self._value(node)
         if not result.is_finite():
             raise FormulaError(
-                "formulas.domain", "The formula gives no number for these inputs (not finite)."
+                "formulas.domain", _("The formula gives no number for these inputs (not finite).")
             )
         return result
 
@@ -320,7 +328,7 @@ class _Evaluator:
         if isinstance(node, ast.Name):
             if node.id not in self.values:
                 raise FormulaError(
-                    "formulas.missing_input", "Enter a value for %(name)s.", name=node.id
+                    "formulas.missing_input", _("Enter a value for %(name)s."), name=node.id
                 )
             return self.values[node.id]
         if isinstance(node, ast.BinOp):
@@ -331,7 +339,7 @@ class _Evaluator:
             assert isinstance(node.func, ast.Name)  # noqa: S101 — checked by parse
             args = [self.run(arg) for arg in node.args]
             return FUNCTIONS[node.func.id].run(*args)
-        raise FormulaError("formulas.node", "%(construct)s isn't allowed.", construct=node)
+        raise FormulaError("formulas.node", _("%(construct)s isn't allowed."), construct=node)
 
 
 def evaluate(
@@ -350,15 +358,17 @@ def evaluate(
             raise
         except DivisionByZero:
             raise FormulaError(
-                "formulas.division_by_zero", "The formula divides by zero."
+                "formulas.division_by_zero", _("The formula divides by zero.")
             ) from None
         except Overflow:
-            raise FormulaError("formulas.overflow", "The result is too large.") from None
+            raise FormulaError("formulas.overflow", _("The result is too large.")) from None
         except (InvalidOperation, ArithmeticError, ValueError):
             raise FormulaError(
                 "formulas.domain",
-                "The formula gives no number for these inputs (e.g. the square root of a "
-                "negative number).",
+                _(
+                    "The formula gives no number for these inputs (e.g. the square root of a "
+                    "negative number)."
+                ),
             ) from None
 
 
