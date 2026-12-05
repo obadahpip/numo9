@@ -151,6 +151,7 @@ def test_dispatch_starts_one_job_per_organisation_and_year(
     w = employee(org, hire_date=d(2020, 1, 6))
     p = policy(org, carry_over_cap_days=D("5"))
     accrue(org, w, p, "8")
+    sent.clear()  # the hire's onboarding-checklist job (M-04-T03) is not part of this test
     assert dispatch(NOW)["started"] == 1
     assert dispatch(NOW)["duplicate"] == 1  # the next tick: same key, nothing sent
     assert len(sent) == 1
