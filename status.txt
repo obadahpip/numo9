@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1593   Remaining: 1194   Progress: 57.16%
+TOTAL ATOMIC TASKS: 2787   Completed: 1594   Remaining: 1193   Progress: 57.19%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1923,7 +1923,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-12-T01 — Wireframes: margins pivot, waterfall, scenario editor, compare view, apply step
 ✅ H-12-T02 — VariableCostRule model (scope item/category/org, type amount/%-of-revenue/%-of-cost, account mapping optional, effective dates)
 ✅ H-12-T03 — Register formula keys inventory.contribution_margin, inventory.cm_ratio, inventory.gross_margin_pct in Formula Registry (defaults; replaceable by client)
-❌ H-12-T04 — Margin service: aggregates from SalesItemFact + variable cost rules → GP, GM %, CM, CM %, per-unit; grouping by SKU/category/location/customer
+✅ H-12-T04 — Margin service: aggregates from SalesItemFact + variable cost rules → GP, GM %, CM, CM %, per-unit; grouping by SKU/category/location/customer
 ❌ H-12-T05 — PriceScenario model (name, baseline period, status draft/applied/discarded, lines: item, current price, change type, change value, elasticity, rounding rule, projected price/units/revenue/CM)
 ❌ H-12-T06 — Scenario projection engine (price change → units via elasticity → revenue/variable cost/CM/profit; floor units at 0; rounding to price points)
 ❌ H-12-T07 — Guard-rail checks (below landed cost, below min margin setting) returning warnings per line
