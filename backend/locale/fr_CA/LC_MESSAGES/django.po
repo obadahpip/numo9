@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:14-0500\n"
+"POT-Creation-Date: 2026-12-05 14:15-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2694,6 +2694,9 @@ msgstr "Opération groupée"
 msgid "Audit log exported"
 msgstr "Journal d’audit exporté"
 
+msgid "Hidden value revealed"
+msgstr "Valeur masquée affichée"
+
 msgid "Signed in"
 msgstr "Connexion"
 
@@ -5231,6 +5234,12 @@ msgstr "Voir les paramètres de QEC, la quantité économique de commande, le st
 msgid "Edit EOQ parameters, derive them from sales history and change the EOQ settings"
 msgstr "Modifier les paramètres de QEC, les calculer selon l’historique des ventes et changer les paramètres de QEC de l’organisation"
 
+msgid "See margins and contribution margin, variable cost rules and price scenarios"
+msgstr "Voir les marges et la marge sur coûts variables, les règles de coûts variables et les scénarios de prix"
+
+msgid "Create, edit and apply price scenarios, and manage variable cost rules"
+msgstr "Créer, modifier et appliquer des scénarios de prix, et gérer les règles de coûts variables"
+
 msgid "Open working papers (sheets): the list, tabs, cells and formula values"
 msgstr "Ouvrir les feuilles de travail : la liste, les onglets, les cellules et les valeurs des formules"
 
@@ -5257,6 +5266,12 @@ msgstr "Créer les écritures d’ajustement fiscal provisoires suggérées par 
 
 msgid "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date"
 msgstr "Voir les tables de paie en vigueur : données du RPC, de l’AE, du RRQ, du RQAP et de l’impôt sur le revenu selon la date de paie"
+
+msgid "See employees and contractors, their employment and province history (SIN and bank numbers masked)"
+msgstr "Voir les employés et les entrepreneurs, leur historique d'emploi et de province (NAS et numéros bancaires masqués)"
+
+msgid "Add, change, import and archive employees and contractors and change their status"
+msgstr "Ajouter, modifier, importer et archiver des employés et des entrepreneurs, et changer leur statut"
 
 msgid "See GST/HST, QST and PST tax codes and rates"
 msgstr ""
@@ -5289,6 +5304,12 @@ msgstr "Voir les correspondances IGRF et l’exportation IGRF de la T2, et la t�
 
 msgid "Map accounts to GIFI codes and answer Schedule 141"
 msgstr "Associer les comptes aux codes IGRF et répondre à l’annexe 141"
+
+msgid "See the corporate tax computation, its versions and the provision preview"
+msgstr "Voir le calcul de l’impôt des sociétés, ses versions et l’aperçu de la provision"
+
+msgid "Compute the corporate tax, change its inputs and confirm it with the provision journal"
+msgstr "Calculer l’impôt des sociétés, modifier ses données et le confirmer avec l’écriture de provision"
 
 #, fuzzy
 #| msgid "See the organisation's users"
@@ -6834,6 +6855,810 @@ msgstr "%(account)s a des sous-comptes : choisissez-en un."
 msgid "%(code)s is already on row %(row)d."
 msgstr "%(name)s est déjà téléversé."
 
+#, python-format
+msgid "There is nothing to compute for the tax year %(year)s."
+msgstr "Il n’y a rien à calculer pour l’année d’imposition %(year)s."
+
+msgid "Enter an amount, e.g. 8500.00."
+msgstr "Entrez un montant, p. ex. 8500.00."
+
+msgid "Enter a version number."
+msgstr "Entrez un numéro de version."
+
+msgid "Corporate tax"
+msgstr "Impôt des sociétés"
+
+#, python-format
+msgid "The CCA claim of %(amount)s isn't posted yet: it is deducted here; post it so the tax book shows it."
+msgstr "La demande de DPA de %(amount)s n’est pas encore comptabilisée : elle est déduite ici; comptabilisez-la pour qu’elle figure dans le livre fiscal."
+
+msgid "The two books don't reconcile: check the Book reconciliation report first."
+msgstr "Les deux livres ne concordent pas : vérifiez d’abord le rapport de rapprochement des livres."
+
+msgid "Some losses carried forward have expired and are not applied."
+msgstr "Certaines pertes reportées sont expirées et ne sont pas appliquées."
+
+msgid "About this computation"
+msgstr "À propos de ce calcul"
+
+msgid "Numo9 is accounting software; it does not give tax advice. This computation applies published rates and the rules described in the accountant guide to the figures in your books. Until an accountant confirms it, it is an estimate for accountant review and must not be filed or relied on as a tax return."
+msgstr "Numo9 est un logiciel de comptabilité; il ne donne pas de conseils fiscaux. Ce calcul applique les taux publiés et les règles décrites dans le guide du comptable aux chiffres de vos livres. Tant qu’un comptable ne l’a pas confirmé, il s’agit d’une estimation à faire réviser par le comptable; il ne doit pas être produit ni utilisé comme déclaration de revenus."
+
+msgid "Federal and provincial rates and business limits are stored as data with their source and effective dates; they were seeded from published tables and are waiting for the client's confirmation."
+msgstr "Les taux fédéraux et provinciaux et les plafonds des affaires sont enregistrés comme données, avec leur source et leurs dates d’entrée en vigueur; ils proviennent de tableaux publiés et attendent la confirmation du client."
+
+msgid "Not included: refundable taxes on investment income (Part I refundable portion, Part IV), the general rate income pool and dividend refunds, tax credits (for example SR&ED and the Ontario credits), minimum taxes, capital taxes, the Quebec 5,500-hour test, the manufacturing and processing deduction, other provincial surtaxes, and amounts the books don't hold (associated corporations' income, taxable capital)."
+msgstr "Non inclus : l’impôt remboursable sur le revenu de placement (partie remboursable de la partie I, partie IV), le compte de revenu à taux général et les remboursements au titre de dividendes, les crédits d’impôt (par exemple RS&DE et les crédits de l’Ontario), les impôts minimaux, les impôts sur le capital, le critère des 5 500 heures du Québec, la déduction pour fabrication et transformation, les autres surtaxes provinciales et les montants que les livres ne contiennent pas (revenu des sociétés associées, capital imposable)."
+
+msgid "I reviewed this computation and its inputs. Numo9 provides software, not tax advice; I confirm it as the accountant responsible."
+msgstr "J’ai révisé ce calcul et ses données. Numo9 fournit un logiciel, pas des conseils fiscaux; je le confirme à titre de comptable responsable."
+
+msgid "Capital cost allowance (claim not posted)"
+msgstr "Déduction pour amortissement (demande non comptabilisée)"
+
+#, python-format
+msgid "%(applied)s of the tax year %(year)s's loss has been applied in a later year: reconfirm that year with less applied first."
+msgstr "%(applied)s de la perte de l’année d’imposition %(year)s a été appliqué dans une année ultérieure : reconfirmez d’abord cette année en appliquant moins."
+
+msgid "Federal"
+msgstr "Fédéral"
+
+msgid "Alberta"
+msgstr "Alberta"
+
+msgid "British Columbia"
+msgstr "Colombie-Britannique"
+
+msgid "Manitoba"
+msgstr "Manitoba"
+
+msgid "New Brunswick"
+msgstr "Nouveau-Brunswick"
+
+msgid "Newfoundland and Labrador"
+msgstr "Terre-Neuve-et-Labrador"
+
+msgid "Nova Scotia"
+msgstr "Nouvelle-Écosse"
+
+msgid "Northwest Territories"
+msgstr "Territoires du Nord-Ouest"
+
+msgid "Nunavut"
+msgstr "Nunavut"
+
+msgid "Ontario"
+msgstr "Ontario"
+
+msgid "Prince Edward Island"
+msgstr "Île-du-Prince-Édouard"
+
+msgid "Quebec"
+msgstr "Québec"
+
+msgid "Saskatchewan"
+msgstr "Saskatchewan"
+
+msgid "Yukon"
+msgstr "Yukon"
+
+msgid "Small business rate"
+msgstr "Taux des petites entreprises"
+
+msgid "General rate"
+msgstr "Taux général"
+
+msgid "Federal abatement"
+msgstr "Abattement fédéral"
+
+msgid "jurisdiction"
+msgstr "administration"
+
+msgid "rate type"
+msgstr "type de taux"
+
+msgid "Percent of taxable income, e.g. 9.0000."
+msgstr "Pourcentage du revenu imposable, p. ex. 9.0000."
+
+msgid "business limit"
+msgstr "plafond des affaires"
+
+msgid "Small business rows: income eligible for the small business rate."
+msgstr "Lignes des petites entreprises : revenu admissible au taux des petites entreprises."
+
+msgid "confirmed by the client"
+msgstr "confirmée par le client"
+
+msgid "corporate tax rate"
+msgstr "taux d’impôt des sociétés"
+
+msgid "corporate tax rates"
+msgstr "taux d’impôt des sociétés"
+
+msgid "Canadian-controlled private corporation (CCPC)"
+msgstr "Société privée sous contrôle canadien (SPCC)"
+
+msgid "share of the business limit (%)"
+msgstr "part du plafond des affaires (%)"
+
+msgid "business limit reduction (%)"
+msgstr "réduction du plafond des affaires (%)"
+
+msgid "Grind for taxable capital over $10M or passive income over $50,000."
+msgstr "Réduction pour un capital imposable de plus de 10 M$ ou un revenu passif de plus de 50 000 $."
+
+msgid "associated group note"
+msgstr "note sur le groupe associé"
+
+msgid "first day of a short first tax year"
+msgstr "premier jour d’une première année d’imposition abrégée"
+
+msgid "income tax expense account"
+msgstr "compte de charge d’impôts sur le revenu"
+
+msgid "income tax payable account"
+msgstr "compte d’impôts sur le revenu à payer"
+
+msgid "corporate tax profile"
+msgstr "profil fiscal de la société"
+
+msgid "corporate tax profiles"
+msgstr "profils fiscaux de société"
+
+msgid "Corporate tax profile"
+msgstr "Profil fiscal de la société"
+
+msgid "tax profile"
+msgstr "profil fiscal"
+
+msgid "province"
+msgstr "province"
+
+msgid "allocation (%)"
+msgstr "répartition (%)"
+
+msgid "province allocation"
+msgstr "répartition par province"
+
+msgid "province allocations"
+msgstr "répartitions par province"
+
+msgid "non-capital loss to apply"
+msgstr "perte autre qu’en capital à appliquer"
+
+msgid "Empty: the most that can be applied."
+msgstr "Vide : le maximum applicable."
+
+msgid "last version number"
+msgstr "dernier numéro de version"
+
+msgid "confirmed version"
+msgstr "version confirmée"
+
+msgid "out of date because"
+msgstr "périmé parce que"
+
+msgid "marked out of date at"
+msgstr "marqué périmé le"
+
+msgid "ledger version checked"
+msgstr "version du grand livre vérifiée"
+
+msgid "CCA data version checked"
+msgstr "version des données de DPA vérifiée"
+
+msgid "last computed at"
+msgstr "dernier calcul le"
+
+msgid "corporate tax computation"
+msgstr "calcul de l’impôt des sociétés"
+
+msgid "corporate tax computations"
+msgstr "calculs de l’impôt des sociétés"
+
+#, python-format
+msgid "Corporate tax, tax year %(year)s"
+msgstr "Impôt des sociétés, année d’imposition %(year)s"
+
+msgid "computation"
+msgstr "calcul"
+
+msgid "inputs snapshot"
+msgstr "instantané des données"
+
+msgid "step results"
+msgstr "résultats des étapes"
+
+msgid "net income for tax"
+msgstr "revenu net aux fins de l’impôt"
+
+msgid "taxable income"
+msgstr "revenu imposable"
+
+msgid "federal tax"
+msgstr "impôt fédéral"
+
+msgid "provincial tax"
+msgstr "impôt provincial"
+
+msgid "total tax"
+msgstr "impôt total"
+
+msgid "instalments and credits paid"
+msgstr "acomptes et crédits versés"
+
+msgid "balance owing (refund when negative)"
+msgstr "solde dû (remboursement si négatif)"
+
+msgid "non-capital loss of the year"
+msgstr "perte autre qu’en capital de l’année"
+
+msgid "ledger version"
+msgstr "version du grand livre"
+
+msgid "CCA data version"
+msgstr "version des données de DPA"
+
+msgid "computed by"
+msgstr "calculé par"
+
+msgid "provision journal"
+msgstr "écriture de provision"
+
+msgid "provision posted (difference from the last confirmed)"
+msgstr "provision comptabilisée (écart par rapport à la dernière confirmée)"
+
+msgid "corporate tax computation version"
+msgstr "version du calcul de l’impôt des sociétés"
+
+msgid "corporate tax computation versions"
+msgstr "versions du calcul de l’impôt des sociétés"
+
+#, python-format
+msgid "Version %(number)s is confirmed and can't change: recompute to make a new version."
+msgstr "La version %(number)s est confirmée et ne peut pas changer : recalculez pour créer une nouvelle version."
+
+msgid "Manual entry"
+msgstr "Saisie manuelle"
+
+msgid "Tax payments (G-09)"
+msgstr "Paiements d’impôt (G-09)"
+
+msgid "paid on"
+msgstr "payé le"
+
+msgid "instalment paid"
+msgstr "acompte versé"
+
+msgid "instalments paid"
+msgstr "acomptes versés"
+
+#, python-format
+msgid "Instalment of %(amount)s on %(day)s"
+msgstr "Acompte de %(amount)s le %(day)s"
+
+msgid "Accepted"
+msgstr "Acceptée"
+
+msgid "Rejected"
+msgstr "Refusée"
+
+msgid "why (source)"
+msgstr "motif (source)"
+
+msgid "decision note"
+msgstr "note de décision"
+
+msgid "rate added"
+msgstr "taux ajouté"
+
+msgid "rate proposal"
+msgstr "proposition de taux"
+
+msgid "rate proposals"
+msgstr "propositions de taux"
+
+msgid "Enter an amount greater than 0."
+msgstr "Entrez un montant supérieur à 0."
+
+msgid "This payment comes from tax payments: change it there."
+msgstr "Ce paiement provient des paiements d’impôt : modifiez-le à cet endroit."
+
+msgid "See the corporate tax computation, its versions, the provision preview and the tax profile"
+msgstr "Voir le calcul de l’impôt des sociétés, ses versions, l’aperçu de la provision et le profil fiscal"
+
+msgid "Compute the corporate tax, change its inputs (loss to apply, instalments paid) and the tax profile"
+msgstr "Calculer l’impôt des sociétés, modifier ses données (perte à appliquer, acomptes versés) et le profil fiscal"
+
+msgid "Confirm the corporate tax computation as the accountant (posts the provision journal to the accounting book)"
+msgstr "Confirmer le calcul de l’impôt des sociétés à titre de comptable (comptabilise l’écriture de provision dans le livre comptable)"
+
+msgid "Add and confirm corporate tax rates and business limits, and accept or reject rate proposals"
+msgstr "Ajouter et confirmer les taux d’impôt des sociétés et les plafonds des affaires, et accepter ou refuser les propositions de taux"
+
+#, python-format
+msgid "%(code)s isn't a province or territory."
+msgstr "%(code)s n’est pas une province ni un territoire."
+
+#, python-format
+msgid "%(code)s is listed twice."
+msgstr "%(code)s figure deux fois."
+
+msgid "Each allocation must be more than 0 % and at most 100 %."
+msgstr "Chaque répartition doit être supérieure à 0 % et d’au plus 100 %."
+
+#, python-format
+msgid "Allocation must total 100 %% (now %(total)s %%)."
+msgstr "La répartition doit totaliser 100 %% (actuellement %(total)s %%)."
+
+#, python-format
+msgid "Choose an account of type %(type)s."
+msgstr "Choisissez un compte de type %(type)s."
+
+msgid "Enter a percentage from 0 to 100."
+msgstr "Entrez un pourcentage de 0 à 100."
+
+msgid "There is no such version."
+msgstr "Cette version n’existe pas."
+
+#, python-format
+msgid "%(module)s locked to %(lock)s: the provision for the tax year ending %(date)s can't be posted. Ask someone who manages lock dates."
+msgstr "%(module)s verrouillé au %(lock)s : la provision de l’année d’imposition se terminant le %(date)s ne peut pas être comptabilisée. Demandez à une personne qui gère les dates de verrouillage."
+
+msgid "Choose the income tax expense and payable accounts in the tax profile first."
+msgstr "Choisissez d’abord les comptes de charge et d’impôts à payer dans le profil fiscal."
+
+#, python-format
+msgid "Provision for income taxes — tax year ending %(date)s (version %(number)s)"
+msgstr "Provision pour impôts sur le revenu — année d’imposition se terminant le %(date)s (version %(number)s)"
+
+#, python-format
+msgid "The provision dated %(date)s can't be posted: %(reason)s"
+msgstr "La provision datée du %(date)s ne peut pas être comptabilisée : %(reason)s"
+
+msgid "Tick that you reviewed the computation before confirming it."
+msgstr "Cochez que vous avez révisé le calcul avant de le confirmer."
+
+msgid "Compute the tax year first."
+msgstr "Calculez d’abord l’année d’imposition."
+
+#, python-format
+msgid "Only the latest version (%(latest)s) can be confirmed."
+msgstr "Seule la dernière version (%(latest)s) peut être confirmée."
+
+#, python-format
+msgid "Version %(number)s is already confirmed."
+msgstr "La version %(number)s est déjà confirmée."
+
+msgid "The books changed after this version was computed: recompute, then confirm."
+msgstr "Les livres ont changé après le calcul de cette version : recalculez, puis confirmez."
+
+#, python-format
+msgid "No %(type)s for %(jurisdiction)s on %(day)s: add the rate in the rates screen before computing."
+msgstr "Aucun %(type)s pour %(jurisdiction)s le %(day)s : ajoutez le taux à l’écran des taux avant de calculer."
+
+#, python-format
+msgid "This period overlaps the rate in force from %(start)s: end that rate the day before first."
+msgstr "Cette période chevauche le taux en vigueur depuis le %(start)s : terminez d’abord ce taux la veille."
+
+msgid "Only a small business rate has a business limit."
+msgstr "Seul un taux des petites entreprises a un plafond des affaires."
+
+msgid "Enter a rate from 0 to 100."
+msgstr "Entrez un taux de 0 à 100."
+
+msgid "The last day can't be before the first."
+msgstr "Le dernier jour ne peut pas précéder le premier."
+
+msgid "Say why (the source of the rate)."
+msgstr "Indiquez le motif (la source du taux)."
+
+msgid "This proposal was already decided."
+msgstr "Cette proposition a déjà été tranchée."
+
+msgid "Say why the proposal is rejected."
+msgstr "Indiquez pourquoi la proposition est refusée."
+
+#, python-format
+msgid "Proposed by %(org)s"
+msgstr "Proposé par %(org)s"
+
+msgid "Income tax — draft estimate"
+msgstr "Impôt sur le revenu — estimation provisoire"
+
+msgid "Income tax — not computed yet"
+msgstr "Impôt sur le revenu — pas encore calculé"
+
+#, python-format
+msgid "Draft estimate — the %(year)s corporate tax computation isn't confirmed yet (version %(version)s). The income tax shown is an estimate for accountant review."
+msgstr "Estimation provisoire — le calcul de l’impôt des sociétés de %(year)s n’est pas encore confirmé (version %(version)s). L’impôt sur le revenu affiché est une estimation à faire réviser par le comptable."
+
+#, python-format
+msgid "There's no corporate tax computation for %(year)s yet — the income tax line shows 0.00."
+msgstr "Il n’y a pas encore de calcul de l’impôt des sociétés pour %(year)s — la ligne de l’impôt sur le revenu indique 0,00."
+
+msgid "entries were posted after the corporate tax was computed"
+msgstr "des écritures ont été comptabilisées après le calcul de l’impôt des sociétés"
+
+msgid "the CCA claim changed after the corporate tax was computed"
+msgstr "la demande de DPA a changé après le calcul de l’impôt des sociétés"
+
+msgid "an input of the corporate tax computation changed"
+msgstr "une donnée du calcul de l’impôt des sociétés a changé"
+
+msgid "a newer draft computation exists than the confirmed one"
+msgstr "un calcul provisoire plus récent que le calcul confirmé existe"
+
+#, python-format
+msgid "Out of date — %(reasons)s (version %(version)s). The income tax shown may no longer match the books: recompute the corporate tax."
+msgstr "Pas à jour — %(reasons)s (version %(version)s). L’impôt sur le revenu affiché peut ne plus correspondre aux livres : recalculez l’impôt des sociétés."
+
+#, python-format
+msgid "Loss year — net income for tax is a loss of %(loss)s: income tax 0.00, the loss is carried forward (see the loss carry-forward disclosure)."
+msgstr "Année de perte — le revenu net aux fins de l’impôt est une perte de %(loss)s : impôt sur le revenu 0,00, la perte est reportée (voir les pertes reportées)."
+
+#, python-format
+msgid "No CCA claimed for %(year)s yet — amortization is added back and CCA is 0.00. The claim of %(claim)s isn't posted: net income for tax will drop when it is."
+msgstr "Aucune DPA demandée pour %(year)s pour l’instant — l’amortissement est rajouté et la DPA est de 0,00. La demande de %(claim)s n’est pas comptabilisée : le revenu net aux fins de l’impôt baissera quand elle le sera."
+
+#, python-format
+msgid "No CCA claimed for %(year)s yet — amortization is added back and CCA is 0.00. Claim CCA on the CCA schedule if the corporation has depreciable property."
+msgstr "Aucune DPA demandée pour %(year)s pour l’instant — l’amortissement est rajouté et la DPA est de 0,00. Demandez la DPA dans le tableau de la DPA si la société a des biens amortissables."
+
+#, python-format
+msgid "%(class)s — closing UCC"
+msgstr "%(class)s — FNACC de clôture"
+
+msgid "Carrying amount not in a CCA pool"
+msgstr "Valeur comptable hors des catégories de DPA"
+
+#, python-format
+msgid "The tax book carries %(carrying)s on capital asset accounts but the CCA pools hold %(ucc)s: %(difference)s isn't in a CCA pool (land, goodwill, an opening UCC without its ledger or a claim not posted yet). Review the CCA schedule."
+msgstr "Le livre fiscal porte %(carrying)s dans les comptes d’immobilisations, mais les catégories de DPA contiennent %(ucc)s : %(difference)s n’est dans aucune catégorie (terrain, achalandage, FNACC d’ouverture sans ses écritures ou demande pas encore comptabilisée). Vérifiez le tableau de la DPA."
+
+#, python-format
+msgid "%(column)s: assets %(assets)s don't equal liabilities and equity %(other)s."
+msgstr "%(column)s : l’actif de %(assets)s n’est pas égal au passif et aux capitaux propres de %(other)s."
+
+msgid "Adjustments"
+msgstr "Ajustements"
+
+msgid "Amortization added back"
+msgstr "Amortissement rajouté"
+
+msgid "Amortization in the books isn't deductible for tax — it is added back, and tax uses capital cost allowance (CCA) instead."
+msgstr "L’amortissement comptable n’est pas déductible aux fins de l’impôt — il est rajouté, et l’impôt utilise plutôt la déduction pour amortissement (DPA)."
+
+msgid "Capital cost allowance claimed"
+msgstr "Déduction pour amortissement demandée"
+
+msgid "Tax allows capital cost allowance (CCA) on the asset classes instead of book amortization; the claim reduces net income for tax."
+msgstr "L’impôt accorde la déduction pour amortissement (DPA) par catégorie de biens au lieu de l’amortissement comptable; la demande réduit le revenu net aux fins de l’impôt."
+
+msgid "Half of meals and entertainment removed"
+msgstr "Moitié des repas et frais de représentation retirée"
+
+msgid "Only half of meals and entertainment is deductible for tax, so the other half is removed from the expense."
+msgstr "Seule la moitié des repas et frais de représentation est déductible aux fins de l’impôt; l’autre moitié est donc retirée de la dépense."
+
+msgid "Fines and penalties removed"
+msgstr "Amendes et pénalités retirées"
+
+msgid "Fines and penalties are never deductible for tax, so they are removed."
+msgstr "Les amendes et pénalités ne sont jamais déductibles aux fins de l’impôt; elles sont donc retirées."
+
+msgid "Income tax booked, added back"
+msgstr "Impôt comptabilisé, rajouté"
+
+msgid "Income tax recorded in the books isn't an expense for tax — it is added back; the income tax for the year is computed below from net income for tax."
+msgstr "L’impôt sur le revenu inscrit aux livres n’est pas une dépense aux fins de l’impôt — il est rajouté; l’impôt de l’année est calculé plus bas à partir du revenu net aux fins de l’impôt."
+
+msgid "Donations added back"
+msgstr "Dons rajoutés"
+
+msgid "Charitable donations aren't an expense for tax — they are added back and claimed as a deduction from taxable income (Schedule 2) instead."
+msgstr "Les dons de bienfaisance ne sont pas une dépense aux fins de l’impôt — ils sont rajoutés et demandés plutôt en déduction du revenu imposable (Annexe 2)."
+
+msgid "Reserve at year end added back"
+msgstr "Provision de fin d’exercice rajoutée"
+
+msgid "A reserve set up in the books (for example for warranties) isn't deductible until it is actually paid, so the year-end reserve is added back."
+msgstr "Une provision constituée aux livres (par exemple pour garanties) n’est déductible qu’une fois réellement payée; la provision de fin d’exercice est donc rajoutée."
+
+msgid "Reserve at start of year deducted"
+msgstr "Provision de début d’exercice déduite"
+
+msgid "Last year's reserve was added back then; it is deducted this year so the same amount isn't taxed twice."
+msgstr "La provision de l’an dernier a été rajoutée à ce moment-là; elle est déduite cette année pour que le même montant ne soit pas imposé deux fois."
+
+msgid "Other amount added"
+msgstr "Autre montant rajouté"
+
+msgid "Another amount the accountant added to net income for tax (see the journal)."
+msgstr "Autre montant que le comptable a ajouté au revenu net aux fins de l’impôt (voir l’écriture)."
+
+msgid "Other amount deducted"
+msgstr "Autre montant déduit"
+
+msgid "Another amount the accountant deducted from net income for tax (see the journal)."
+msgstr "Autre montant que le comptable a déduit du revenu net aux fins de l’impôt (voir l’écriture)."
+
+msgid "Entries in the accounting book only"
+msgstr "Écritures dans le livre comptable seulement"
+
+msgid "Entries recorded only in the accounting book without a tax category — review them and choose a Schedule 1 category."
+msgstr "Écritures inscrites seulement dans le livre comptable, sans catégorie fiscale — vérifiez-les et choisissez une catégorie de l’Annexe 1."
+
+msgid "Entries in the tax book only"
+msgstr "Écritures dans le livre fiscal seulement"
+
+msgid "Tax adjustments recorded without a Schedule 1 category — review them and choose one."
+msgstr "Ajustements fiscaux inscrits sans catégorie de l’Annexe 1 — vérifiez-les et choisissez-en une."
+
+msgid "Assets at undepreciated capital cost"
+msgstr "Biens à la fraction non amortie du coût en capital"
+
+msgid "Tax shows capital assets at their undepreciated capital cost (UCC) by CCA class instead of cost less book amortization."
+msgstr "L’impôt présente les immobilisations à leur fraction non amortie du coût en capital (FNACC) par catégorie de DPA au lieu du coût moins l’amortissement comptable."
+
+msgid "Income tax for the year added"
+msgstr "Impôt de l’année ajouté"
+
+msgid "The income tax computed for the year (and any earlier year's tax not yet paid) is owed to the government; the books hold it only once it is confirmed and posted."
+msgstr "L’impôt sur le revenu calculé pour l’année (et l’impôt d’années antérieures non encore payé) est dû au gouvernement; les livres ne le contiennent qu’une fois confirmé et comptabilisé."
+
+msgid "Income tax for the year deducted"
+msgstr "Impôt de l’année déduit"
+
+msgid "This year's earnings are shown after the income tax computed for the year."
+msgstr "Les bénéfices de l’année sont présentés après l’impôt sur le revenu calculé pour l’année."
+
+msgid "Earlier years' income tax deducted"
+msgstr "Impôt des années antérieures déduit"
+
+msgid "Earnings of earlier years are shown after the income tax provided for those years."
+msgstr "Les bénéfices des années antérieures sont présentés après l’impôt constaté pour ces années."
+
+msgid "Entries in one book only"
+msgstr "Écritures dans un seul livre"
+
+msgid "Entries recorded only in the accounting book or only in the tax book (tax adjustments) — open the book reconciliation to see them."
+msgstr "Écritures inscrites seulement dans le livre comptable ou seulement dans le livre fiscal (ajustements fiscaux) — ouvrez le rapprochement des livres pour les voir."
+
+msgid "Net income for tax"
+msgstr "Revenu net aux fins de l’impôt"
+
+msgid "Accounting net income plus the amounts tax doesn't allow, minus the deductions tax allows — Schedule 1 of the T2 return."
+msgstr "Le bénéfice net comptable plus les montants que l’impôt n’accepte pas, moins les déductions que l’impôt accorde — l’Annexe 1 de la déclaration T2."
+
+msgid "Income tax computed"
+msgstr "Impôt sur le revenu calculé"
+
+msgid "Federal and provincial income tax on taxable income, from the corporate tax computation (small business deduction applied where eligible)."
+msgstr "Impôt fédéral et provincial sur le revenu imposable, tiré du calcul de l’impôt des sociétés (déduction accordée aux petites entreprises appliquée s’il y a lieu)."
+
+msgid "Net income after tax"
+msgstr "Bénéfice net après impôt"
+
+msgid "Net income for tax less the income tax computed for the year."
+msgstr "Le revenu net aux fins de l’impôt moins l’impôt sur le revenu calculé pour l’année."
+
+#, python-format
+msgid "%(line)s doesn't reconcile: %(detail)s %(found)s, expected %(wanted)s."
+msgstr "%(line)s ne concorde pas : %(detail)s %(found)s, attendu %(wanted)s."
+
+msgid "accounting + adjustments ="
+msgstr "comptable + ajustements ="
+
+msgid "Cost of sales"
+msgstr "Coût des ventes"
+
+msgid "Total cost of sales"
+msgstr "Total du coût des ventes"
+
+msgid "Gross profit"
+msgstr "Marge brute"
+
+msgid "Operating expenses"
+msgstr "Charges d’exploitation"
+
+msgid "Total operating expenses"
+msgstr "Total des charges d’exploitation"
+
+msgid "Other income"
+msgstr "Autres produits"
+
+msgid "Total other income"
+msgstr "Total des autres produits"
+
+msgid "Other expenses"
+msgstr "Autres charges"
+
+msgid "Total other expenses"
+msgstr "Total des autres charges"
+
+msgid "Income taxes recorded in the books"
+msgstr "Impôts sur le revenu inscrits aux livres"
+
+msgid "Total income taxes recorded in the books"
+msgstr "Total des impôts sur le revenu inscrits aux livres"
+
+msgid "Income tax (computed)"
+msgstr "Impôt sur le revenu (calculé)"
+
+msgid "Assets"
+msgstr "Actif"
+
+msgid "Current assets"
+msgstr "Actif à court terme"
+
+msgid "Total current assets"
+msgstr "Total de l’actif à court terme"
+
+msgid "Capital assets at UCC"
+msgstr "Immobilisations à la FNACC"
+
+msgid "Total capital assets"
+msgstr "Total des immobilisations"
+
+msgid "Other non-current assets"
+msgstr "Autres actifs à long terme"
+
+msgid "Total other non-current assets"
+msgstr "Total des autres actifs à long terme"
+
+msgid "Total assets"
+msgstr "Total de l’actif"
+
+msgid "Liabilities"
+msgstr "Passif"
+
+msgid "Current liabilities"
+msgstr "Passif à court terme"
+
+msgid "Current income tax payable"
+msgstr "Impôt sur le revenu exigible"
+
+msgid "Total current liabilities"
+msgstr "Total du passif à court terme"
+
+msgid "Long-term liabilities"
+msgstr "Passif à long terme"
+
+msgid "Total long-term liabilities"
+msgstr "Total du passif à long terme"
+
+msgid "Total liabilities"
+msgstr "Total du passif"
+
+msgid "Equity"
+msgstr "Capitaux propres"
+
+msgid "Retained earnings"
+msgstr "Bénéfices non répartis"
+
+msgid "Current year earnings after tax"
+msgstr "Bénéfices de l’exercice après impôt"
+
+msgid "Total equity"
+msgstr "Total des capitaux propres"
+
+msgid "Total liabilities and equity"
+msgstr "Total du passif et des capitaux propres"
+
+msgid "Income statement for tax purposes"
+msgstr "État des résultats aux fins de l’impôt"
+
+msgid "The tax book's income statement — CCA instead of amortization, non-deductible amounts removed — with net income for tax, the income tax computed by the corporate tax computation and net income after tax, alone or beside the accounting book."
+msgstr "L’état des résultats du livre fiscal — DPA au lieu de l’amortissement, montants non déductibles retirés — avec le revenu net aux fins de l’impôt, l’impôt sur le revenu tiré du calcul de l’impôt des sociétés et le bénéfice net après impôt, seul ou à côté du livre comptable."
+
+msgid "tax income statement"
+msgstr "état des résultats fiscal"
+
+msgid "Schedule 1"
+msgstr "Annexe 1"
+
+msgid "Balance sheet for tax purposes"
+msgstr "Bilan aux fins de l’impôt"
+
+msgid "The tax book's balance sheet at the tax year end — capital assets at UCC, current income tax payable, the loss carry-forward disclosure — alone or beside the accounting book."
+msgstr "Le bilan du livre fiscal à la fin de l’année d’imposition — immobilisations à la FNACC, impôt sur le revenu exigible, pertes reportées — seul ou à côté du livre comptable."
+
+msgid "tax balance sheet"
+msgstr "bilan fiscal"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "du %(start)s au %(end)s"
+
+msgid "Choose a tax year."
+msgstr "Choisissez une année d’imposition."
+
+msgid "Capital assets — book value to UCC"
+msgstr "Immobilisations — de la valeur comptable à la FNACC"
+
+msgid "Accounting net book value"
+msgstr "Valeur comptable nette"
+
+msgid "+ Book amortization removed"
+msgstr "+ Amortissement comptable retiré"
+
+msgid "+ Capital cost allowance claimed"
+msgstr "+ Déduction pour amortissement demandée"
+
+msgid "= Tax-book carrying amount"
+msgstr "= Valeur dans le livre fiscal"
+
+msgid "UCC at year end (Schedule 8)"
+msgstr "FNACC à la fin de l’année (Annexe 8)"
+
+msgid "Difference (not in a CCA pool)"
+msgstr "Écart (hors des catégories de DPA)"
+
+msgid "Non-capital losses carried forward"
+msgstr "Pertes autres qu’en capital reportées"
+
+#, python-format
+msgid "%(year)s: created %(created)s, applied %(applied)s, expires %(expires)s"
+msgstr "%(year)s : subie %(created)s, appliquée %(applied)s, expire en %(expires)s"
+
+msgid "Available at the year end"
+msgstr "Disponible à la fin de l’année"
+
+msgid "Numo9 provides software, not tax advice: the income tax comes from the corporate tax computation your accountant confirms."
+msgstr "Numo9 fournit un logiciel, pas des conseils fiscaux : l’impôt sur le revenu provient du calcul de l’impôt des sociétés que votre comptable confirme."
+
+msgid "There's no such report layout."
+msgstr "Cette mise en page de rapport n’existe pas."
+
+#, python-format
+msgid "You can apply at most %(maximum)s (available losses and net income for tax)."
+msgstr "Vous pouvez appliquer au plus %(maximum)s (pertes disponibles et revenu net aux fins de l’impôt)."
+
+msgid "Accounting net income"
+msgstr "Bénéfice net comptable"
+
+#, python-format
+msgid "Schedule 1 — %(label)s"
+msgstr "Annexe 1 — %(label)s"
+
+msgid "Non-capital loss applied"
+msgstr "Perte autre qu’en capital appliquée"
+
+msgid "Non-capital loss of the year"
+msgstr "Perte autre qu’en capital de l’année"
+
+msgid "Taxable income"
+msgstr "Revenu imposable"
+
+msgid "Business limit"
+msgstr "Plafond des affaires"
+
+msgid "Federal tax — small business"
+msgstr "Impôt fédéral — petites entreprises"
+
+msgid "Federal tax — general"
+msgstr "Impôt fédéral — taux général"
+
+msgid "Federal tax"
+msgstr "Impôt fédéral"
+
+#, python-format
+msgid "Provincial tax — %(province)s"
+msgstr "Impôt provincial — %(province)s"
+
+msgid "Total tax"
+msgstr "Impôt total"
+
+msgid "Instalments paid"
+msgstr "Acomptes versés"
+
+msgid "Balance owing (refund)"
+msgstr "Solde dû (remboursement)"
+
+msgid "Next-year instalments"
+msgstr "Acomptes de l’an prochain"
+
 msgid "This field is required."
 msgstr "Ce champ est obligatoire."
 
@@ -8123,9 +8948,6 @@ msgstr "Dette moyenne"
 msgid "Borrowed loans' balance before the period plus at its end, divided by 2."
 msgstr "Solde des emprunts avant la période plus à sa fin, divisé par 2."
 
-msgid "Equity"
-msgstr "Capitaux propres"
-
 msgid "Total equity at the period end (assets less liabilities)."
 msgstr "Total des capitaux propres à la fin de la période (actif moins passif)."
 
@@ -8403,9 +9225,6 @@ msgstr "taux d’intérêt annuel (%)"
 
 msgid "The nominal annual rate as a percentage, e.g. 6.99."
 msgstr "Le taux annuel nominal en pourcentage, p. ex. 6,99."
-
-msgid "rate type"
-msgstr "type de taux"
 
 msgid "compounding"
 msgstr "capitalisation"
@@ -9287,9 +10106,6 @@ msgstr "Entrez le nom anglais."
 #| msgid "Enter a percentage from 1 to 100."
 msgid "Enter a rate from 0 % to 100 %."
 msgstr "Entrez un pourcentage de 1 à 100."
-
-msgid "Enter a version number."
-msgstr "Entrez un numéro de version."
 
 #, fuzzy
 #| msgid "Enter an amount (0 or more)."
@@ -10859,6 +11675,9 @@ msgstr "période d’analyse par défaut (jours)"
 msgid "exclude stock-out days by default"
 msgstr "exclure par défaut les jours de rupture de stock"
 
+msgid "minimum contribution margin for prices (%)"
+msgstr "marge minimale sur coûts variables pour les prix (%)"
+
 msgid "analytics settings"
 msgstr "paramètres d’analyse"
 
@@ -12180,6 +12999,359 @@ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC, r
 msgid "Change the inventory analytics settings (ABC and movement class thresholds)"
 msgstr "Modifier les paramètres d’analyse des stocks (seuils des classes ABC et de rotation)"
 
+msgid "Create, edit, project and discard price scenarios, and manage variable cost rules"
+msgstr "Créer, modifier, projeter et abandonner des scénarios de prix, et gérer les règles de coûts variables"
+
+msgid "Apply price scenarios to price lists (new effective-dated prices)"
+msgstr "Appliquer des scénarios de prix aux listes de prix (nouveaux prix datés)"
+
+#, python-format
+msgid "A scenario holds at most %(max)s items."
+msgstr "Un scénario contient au plus %(max)s articles."
+
+#, python-format
+msgid "This scenario is %(status)s: only a draft can change."
+msgstr "Ce scénario a le statut « %(status)s » : seul un brouillon peut être modifié."
+
+msgid "Projections are estimates based on the baseline period, your elasticity and today's costs and variable cost rules. They are not forecasts, and no price changes until the scenario is applied."
+msgstr "Les projections sont des estimations fondées sur la période de référence, votre élasticité ainsi que les coûts et règles de coûts variables d’aujourd’hui. Ce ne sont pas des prévisions, et aucun prix ne change tant que le scénario n’est pas appliqué."
+
+#, python-format
+msgid "Choose one of: %(groups)s."
+msgstr "Choisissez parmi : %(groups)s."
+
+msgid "There's no price scenario with this id."
+msgstr "Il n’y a aucun scénario de prix avec cet identifiant."
+
+msgid "Choose both dates of the baseline period."
+msgstr "Choisissez les deux dates de la période de référence."
+
+msgid "This item isn't in the scenario."
+msgstr "Cet article ne fait pas partie du scénario."
+
+msgid "Choose the scenarios to compare."
+msgstr "Choisissez les scénarios à comparer."
+
+#, python-format
+msgid "Compare at most %(max)s scenarios at a time."
+msgstr "Comparez au plus %(max)s scénarios à la fois."
+
+msgid "Nothing found for one of the scenarios."
+msgstr "Aucun résultat pour l’un des scénarios."
+
+msgid "There's no apply job with this id."
+msgstr "Il n’y a aucune tâche d’application avec cet identifiant."
+
+msgid "There's no variable cost rule with this id."
+msgstr "Il n’y a aucune règle de coût variable avec cet identifiant."
+
+#, python-format
+msgid "Applying price scenarios needs the permission %(key)s."
+msgstr "Appliquer des scénarios de prix exige la permission %(key)s."
+
+#, python-format
+msgid "This scenario is %(status)s: only a draft can be applied."
+msgstr "Ce scénario a le statut « %(status)s » : seul un brouillon peut être appliqué."
+
+msgid "Choose a price list of this organisation."
+msgstr "Choisissez une liste de prix de cette organisation."
+
+#, python-format
+msgid "%(list)s is in %(list_currency)s but the scenario's prices are in %(currency)s: choose a list in %(currency)s."
+msgstr "%(list)s est en %(list_currency)s, mais les prix du scénario sont en %(currency)s : choisissez une liste en %(currency)s."
+
+#, python-format
+msgid "Choose an effective date of today (%(today)s) or later: past prices stay as they were."
+msgstr "Choisissez une date d’entrée en vigueur à partir d’aujourd’hui (%(today)s) : les prix passés restent tels quels."
+
+msgid "No projected price."
+msgstr "Aucun prix projeté."
+
+#, python-format
+msgid "A price already starts on %(date)s: it is left as it is."
+msgstr "Un prix commence déjà le %(date)s : il est laissé tel quel."
+
+msgid "Price unchanged."
+msgstr "Prix inchangé."
+
+#, python-format
+msgid "Price scenario %(name)s applied to %(list)s from %(date)s"
+msgstr "Scénario de prix %(name)s appliqué à %(list)s à compter du %(date)s"
+
+#, python-format
+msgid "Below landed cost: %(price)s is under the unit cost %(cost)s."
+msgstr "Sous le coût rendu : %(price)s est inférieur au coût unitaire %(cost)s."
+
+#, python-format
+msgid "Below the minimum margin: %(margin)s %% contribution margin, minimum %(minimum)s %%."
+msgstr "Sous la marge minimale : marge sur coûts variables de %(margin)s %%, minimum %(minimum)s %%."
+
+msgid "The elasticity takes units below 0: shown as 0."
+msgstr "L’élasticité ferait passer les unités sous 0 : affiché 0."
+
+msgid "This item is archived."
+msgstr "Cet article est archivé."
+
+msgid "No sales in the baseline period: enter expected units to project this item."
+msgstr "Aucune vente pendant la période de référence : saisissez des unités prévues pour projeter cet article."
+
+msgid "No current price for this item: set a target price."
+msgstr "Aucun prix actuel pour cet article : indiquez un prix visé."
+
+msgid "No landed cost for this item: a target margin can't be worked out."
+msgstr "Aucun coût rendu pour cet article : une marge visée ne peut pas être calculée."
+
+#, python-format
+msgid "Projected from %(units)s expected units (no baseline sales)."
+msgstr "Projeté à partir de %(units)s unités prévues (aucune vente de référence)."
+
+#, python-format
+msgid "Markdown %(date)s"
+msgstr "Démarque %(date)s"
+
+msgid "Amount per unit"
+msgstr "Montant par unité"
+
+#, python-format
+msgid "% of revenue"
+msgstr "% des produits"
+
+#, python-format
+msgid "% of cost"
+msgstr "% du coût"
+
+msgid "Freight-out"
+msgstr "Transport sur ventes"
+
+msgid "Commissions"
+msgstr "Commissions"
+
+msgid "Payment processing"
+msgstr "Traitement des paiements"
+
+msgid "Packaging"
+msgstr "Emballage"
+
+msgid "Other variable cost"
+msgstr "Autre coût variable"
+
+msgid "no end date"
+msgstr "sans date de fin"
+
+msgid "expense account"
+msgstr "compte de charges"
+
+msgid "variable cost rule"
+msgstr "règle de coût variable"
+
+msgid "variable cost rules"
+msgstr "règles de coûts variables"
+
+#, python-format
+msgid "Variable cost rule: %(kind)s"
+msgstr "Règle de coût variable : %(kind)s"
+
+msgid "Choose item, category or organisation."
+msgstr "Choisissez article, catégorie ou organisation."
+
+msgid "Choose the kind of cost."
+msgstr "Choisissez le type de coût."
+
+#, python-format
+msgid "Choose an amount per unit, a % of revenue or a % of cost."
+msgstr "Choisissez un montant par unité, un % des produits ou un % du coût."
+
+msgid "Choose the item."
+msgstr "Choisissez l’article."
+
+msgid "Choose the category."
+msgstr "Choisissez la catégorie."
+
+msgid "Choose a category of this organisation."
+msgstr "Choisissez une catégorie de cette organisation."
+
+msgid "Enter a value of zero or more."
+msgstr "Saisissez une valeur de zéro ou plus."
+
+msgid "Enter a percentage between 0 and 100."
+msgstr "Saisissez un pourcentage entre 0 et 100."
+
+msgid "Enter the date the rule starts."
+msgstr "Saisissez la date de début de la règle."
+
+#, python-format
+msgid "The rule can't end before it starts: choose an end date on or after %(start)s."
+msgstr "La règle ne peut pas se terminer avant de commencer : choisissez une date de fin le %(start)s ou après."
+
+#, python-format
+msgid "A %(kind)s rule for the same scope is already in force from %(start)s to %(end)s. End that rule first or choose dates that don't overlap."
+msgstr "Une règle « %(kind)s » pour la même portée est déjà en vigueur du %(start)s au %(end)s. Terminez d’abord cette règle ou choisissez des dates qui ne se chevauchent pas."
+
+msgid "Created by hand"
+msgstr "Créé manuellement"
+
+msgid "Markdown from Movement & cover"
+msgstr "Démarque depuis Rotation et couverture"
+
+msgid "Change by %"
+msgstr "Variation en %"
+
+msgid "Change by amount"
+msgstr "Variation en montant"
+
+msgid "Target margin %"
+msgstr "Marge visée (%)"
+
+msgid "Target price"
+msgstr "Prix visé"
+
+msgid "To the cent"
+msgstr "Au cent près"
+
+msgid "End in .99"
+msgstr "Se terminant par ,99"
+
+msgid "End in .95"
+msgstr "Se terminant par ,95"
+
+msgid "To the nickel (.05)"
+msgstr "Aux 5 cents près (,05)"
+
+msgid "Whole dollar"
+msgstr "Dollar entier"
+
+msgid "created from"
+msgstr "créé depuis"
+
+msgid "baseline from"
+msgstr "période de référence du"
+
+msgid "baseline to"
+msgstr "période de référence au"
+
+msgid "projected on"
+msgstr "projeté le"
+
+msgid "projected totals"
+msgstr "totaux projetés"
+
+msgid "applied to price list"
+msgstr "appliqué à la liste de prix"
+
+msgid "applied from"
+msgstr "appliqué à compter du"
+
+msgid "applied by"
+msgstr "appliqué par"
+
+msgid "price scenario"
+msgstr "scénario de prix"
+
+msgid "price scenarios"
+msgstr "scénarios de prix"
+
+#, python-format
+msgid "Price scenario %(name)s"
+msgstr "Scénario de prix %(name)s"
+
+msgid "Give the scenario a name."
+msgstr "Donnez un nom au scénario."
+
+msgid "Choose the baseline period."
+msgstr "Choisissez la période de référence."
+
+msgid "The baseline period ends before it starts."
+msgstr "La période de référence se termine avant de commencer."
+
+msgid "scenario"
+msgstr "scénario"
+
+msgid "current price"
+msgstr "prix actuel"
+
+msgid "change type"
+msgstr "type de variation"
+
+msgid "change value"
+msgstr "valeur de la variation"
+
+msgid "elasticity"
+msgstr "élasticité"
+
+msgid "rounding"
+msgstr "arrondi"
+
+msgid "expected units"
+msgstr "unités prévues"
+
+msgid "baseline units"
+msgstr "unités de référence"
+
+msgid "baseline revenue"
+msgstr "produits de référence"
+
+msgid "baseline COGS"
+msgstr "CMV de référence"
+
+msgid "baseline variable costs"
+msgstr "coûts variables de référence"
+
+msgid "baseline contribution margin"
+msgstr "marge sur coûts variables de référence"
+
+msgid "landed unit cost"
+msgstr "coût unitaire rendu"
+
+msgid "projected price"
+msgstr "prix projeté"
+
+msgid "projected units"
+msgstr "unités projetées"
+
+msgid "projected revenue"
+msgstr "produits projetés"
+
+msgid "projected COGS"
+msgstr "CMV projeté"
+
+msgid "projected variable costs"
+msgstr "coûts variables projetés"
+
+msgid "projected contribution margin"
+msgstr "marge sur coûts variables projetée"
+
+msgid "warnings"
+msgstr "avertissements"
+
+msgid "price scenario line"
+msgstr "ligne de scénario de prix"
+
+msgid "price scenario lines"
+msgstr "lignes de scénario de prix"
+
+msgid "Choose + / − %, + / − amount, target margin % or target price."
+msgstr "Choisissez + / − %, + / − montant, marge visée (%) ou prix visé."
+
+#, python-format
+msgid "A price can't fall by 100 % or more."
+msgstr "Un prix ne peut pas baisser de 100 % ou plus."
+
+msgid "Enter a target margin below 100 %."
+msgstr "Saisissez une marge visée inférieure à 100 %."
+
+msgid "Enter a target price of zero or more."
+msgstr "Saisissez un prix visé de zéro ou plus."
+
+#, python-format
+msgid "Enter an elasticity between −%(max)s and %(max)s (0 = units unchanged)."
+msgstr "Saisissez une élasticité entre −%(max)s et %(max)s (0 = unités inchangées)."
+
+msgid "Choose a rounding rule."
+msgstr "Choisissez une règle d’arrondi."
+
+msgid "Enter expected units of zero or more."
+msgstr "Saisissez des unités prévues de zéro ou plus."
+
 #, python-format
 msgid "%(name)s isn't a supplier of this organisation: add the supplier role first."
 msgstr "%(name)s n’est pas un fournisseur de cette organisation : ajoutez d’abord le rôle de fournisseur."
@@ -12456,9 +13628,6 @@ msgstr "Réceptions"
 
 msgid "Issues"
 msgstr "Sorties"
-
-msgid "Adjustments"
-msgstr "Ajustements"
 
 msgid "Transfers"
 msgstr "Transferts"
@@ -12920,9 +14089,6 @@ msgstr "Un groupe ne peut pas être déplacé dans lui-même ni dans l’un de s
 msgid "Customers buy from %(name)s. Assign them another list first, then delete it."
 msgstr ""
 
-msgid "Choose the item."
-msgstr "Choisissez l’article."
-
 #, fuzzy
 #| msgid "Enter the number."
 msgid "Enter the price."
@@ -13019,9 +14185,6 @@ msgstr ""
 #| msgid "Give the tag a name."
 msgid "Give the category a name."
 msgstr "Donnez un nom à l’étiquette."
-
-msgid "Choose a category of this organisation."
-msgstr "Choisissez une catégorie de cette organisation."
 
 #, fuzzy, python-format
 #| msgid "A group can't move inside itself or one of its sub-groups."
@@ -13318,9 +14481,6 @@ msgstr "vue de liste enregistrée"
 #| msgid "saved list views"
 msgid "price list items"
 msgstr "vues de liste enregistrées"
-
-msgid "Choose a price list of this organisation."
-msgstr "Choisissez une liste de prix de cette organisation."
 
 #, fuzzy
 #| msgid "Contacts"
@@ -13878,10 +15038,6 @@ msgstr "Voir le tableau de bord des indicateurs de gestion, ses explications et 
 msgid "Change KPI thresholds and which accounts are fixed and variable costs"
 msgstr "Modifier les seuils des indicateurs et les comptes de coûts fixes et variables"
 
-#, python-format
-msgid "Choose one of: %(groups)s."
-msgstr "Choisissez parmi : %(groups)s."
-
 msgid "Choose a period of at most three years."
 msgstr "Choisissez une période d’au plus trois ans."
 
@@ -13915,9 +15071,6 @@ msgstr "Les comptes de coûts fixes ne sont pas encore associés."
 
 msgid "Revenue section of the profit and loss for the period."
 msgstr "Section Produits de l’état des résultats pour la période."
-
-msgid "Cost of sales"
-msgstr "Coût des ventes"
 
 msgid "Cost of sales section of the profit and loss for the period."
 msgstr "Section Coût des ventes de l’état des résultats pour la période."
@@ -14018,45 +15171,6 @@ msgstr "Congés"
 msgid "Federal (Canada Labour Code)"
 msgstr "Fédéral (Code canadien du travail)"
 
-msgid "Alberta"
-msgstr "Alberta"
-
-msgid "British Columbia"
-msgstr "Colombie-Britannique"
-
-msgid "Manitoba"
-msgstr "Manitoba"
-
-msgid "New Brunswick"
-msgstr "Nouveau-Brunswick"
-
-msgid "Newfoundland and Labrador"
-msgstr "Terre-Neuve-et-Labrador"
-
-msgid "Nova Scotia"
-msgstr "Nouvelle-Écosse"
-
-msgid "Northwest Territories"
-msgstr "Territoires du Nord-Ouest"
-
-msgid "Nunavut"
-msgstr "Nunavut"
-
-msgid "Ontario"
-msgstr "Ontario"
-
-msgid "Prince Edward Island"
-msgstr "Île-du-Prince-Édouard"
-
-msgid "Quebec"
-msgstr "Québec"
-
-msgid "Saskatchewan"
-msgstr "Saskatchewan"
-
-msgid "Yukon"
-msgstr "Yukon"
-
 msgid "Vacation"
 msgstr "Vacances"
 
@@ -14077,9 +15191,6 @@ msgstr "Congé sans solde"
 
 msgid "Statutory holiday"
 msgstr "Jour férié"
-
-msgid "jurisdiction"
-msgstr "administration"
 
 msgid "leave type"
 msgstr "type de congé"
@@ -14107,9 +15218,6 @@ msgstr "jours payés"
 
 msgid "The statute or official page the rule is from."
 msgstr "La loi ou la page officielle d’où provient la règle."
-
-msgid "confirmed by the client"
-msgstr "confirmée par le client"
 
 msgid "Seeded rules stay unconfirmed until the client confirms them."
 msgstr "Les règles préchargées restent non confirmées jusqu’à ce que le client les confirme."
@@ -14441,9 +15549,6 @@ msgstr ""
 msgid "Share capital"
 msgstr ""
 
-msgid "Retained earnings"
-msgstr "Bénéfices non répartis"
-
 msgid "Current year earnings"
 msgstr ""
 
@@ -14452,9 +15557,6 @@ msgstr ""
 
 msgid "Other equity"
 msgstr ""
-
-msgid "Other income"
-msgstr "Autres produits"
 
 msgid "Operating expense"
 msgstr ""
@@ -14556,9 +15658,6 @@ msgstr "Compte d’attente – produit de disposition d’immobilisations"
 msgid "Gain or loss on disposal of assets"
 msgstr "Gain ou perte sur disposition d’immobilisations"
 
-msgid "Current assets"
-msgstr "Actif à court terme"
-
 msgid "Tangible capital assets"
 msgstr ""
 
@@ -14568,12 +15667,6 @@ msgstr ""
 msgid "Long-term assets"
 msgstr ""
 
-msgid "Current liabilities"
-msgstr "Passif à court terme"
-
-msgid "Long-term liabilities"
-msgstr "Passif à long terme"
-
 msgid "Shareholder equity"
 msgstr ""
 
@@ -14582,9 +15675,6 @@ msgstr ""
 
 msgid "Other comprehensive income"
 msgstr ""
-
-msgid "Operating expenses"
-msgstr "Charges d’exploitation"
 
 msgid "Farming revenue"
 msgstr ""
@@ -14825,9 +15915,6 @@ msgstr "dérogation d'écriture"
 
 msgid "journal overrides"
 msgstr "dérogations d'écriture"
-
-msgid "Rejected"
-msgstr "Refusée"
 
 msgid "Withdrawn"
 msgstr "Retirée"
@@ -16703,10 +17790,6 @@ msgstr "Avis au lecteur (ancien), rapport de mission de compilation ou d'examen,
 msgid "The book is accounting or tax."
 msgstr "Le livre est comptable ou fiscal."
 
-#, python-format
-msgid "%(start)s to %(end)s"
-msgstr "du %(start)s au %(end)s"
-
 msgid "The organisation's legal name is missing: add it in the organisation settings, then generate the pack again."
 msgstr "La dénomination sociale de l'organisation est manquante : ajoutez-la dans les paramètres de l'organisation, puis générez de nouveau le dossier."
 
@@ -16748,9 +17831,6 @@ msgstr "contenu de la section"
 
 msgid "ledger snapshot at"
 msgstr "instantané du grand livre au"
-
-msgid "ledger version"
-msgstr "version du grand livre"
 
 msgid "file size"
 msgstr "taille du fichier"
@@ -16917,9 +17997,6 @@ msgstr "Seules les données d’une édition à l’état de brouillon peuvent �
 
 msgid "Only a draft edition is validated."
 msgstr "Seule une édition à l’état de brouillon est validée."
-
-msgid "Federal"
-msgstr "Fédéral"
 
 msgid "Validated"
 msgstr "Validée"
@@ -17264,12 +18341,404 @@ msgid "%(code)s isn't a code of the template (check the spelling)."
 msgstr "%(code)s n’est pas un code du modèle (vérifiez l’orthographe)."
 
 #, python-format
-msgid "%(code)s is listed twice."
-msgstr "%(code)s figure deux fois."
-
-#, python-format
 msgid "A rate is a fraction from 0 to 1 (%(value)s isn't)."
 msgstr "Un taux est une fraction de 0 à 1 (%(value)s n’en est pas une)."
+
+#, python-format
+msgid "Import at most %(max)d workers at a time."
+msgstr "Importez au plus %(max)d travailleurs à la fois."
+
+msgid "Change the status with an action (activate, terminate…)."
+msgstr "Changez le statut au moyen d'une action (activer, mettre fin à l'emploi…)."
+
+msgid "Workers"
+msgstr "Travailleurs"
+
+#, python-format
+msgid "A change can't start before the current assignment (%(start)s)."
+msgstr "Un changement ne peut pas commencer avant l'affectation actuelle (%(start)s)."
+
+msgid "A worker can't be their own manager."
+msgstr "Un travailleur ne peut pas être son propre gestionnaire."
+
+#, python-format
+msgid "%(manager)s reports to %(worker)s — choosing them as manager would make a loop."
+msgstr "%(manager)s relève de %(worker)s — le choisir comme gestionnaire créerait une boucle."
+
+msgid "Employee number"
+msgstr "Numéro d'employé"
+
+msgid "Legal last name"
+msgstr "Nom de famille légal"
+
+msgid "Legal first name"
+msgstr "Prénom légal"
+
+msgid "Preferred name"
+msgstr "Nom usuel"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Province of employment"
+msgstr "Province d'emploi"
+
+msgid "Hire date"
+msgstr "Date d'embauche"
+
+msgid "Termination date"
+msgstr "Date de fin d'emploi"
+
+msgid "Pay method"
+msgstr "Mode de paie"
+
+msgid "City"
+msgstr "Ville"
+
+msgid "Province"
+msgstr "Province"
+
+msgid "Postal code"
+msgstr "Code postal"
+
+msgid "Date of birth"
+msgstr "Date de naissance"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Address line 2"
+msgstr "Adresse (ligne 2)"
+
+msgid "SIN"
+msgstr "NAS"
+
+msgid "SIN expiry"
+msgstr "Expiration du NAS"
+
+msgid "Use employee or contractor."
+msgstr "Indiquez employé ou entrepreneur."
+
+msgid "Use en or fr."
+msgstr "Indiquez en ou fr."
+
+msgid "Use a province code like ON or QC."
+msgstr "Indiquez un code de province comme ON ou QC."
+
+msgid "Use direct deposit or cheque."
+msgstr "Indiquez dépôt direct ou chèque."
+
+msgid "Use draft or active."
+msgstr "Indiquez brouillon ou actif."
+
+msgid "Write the date as 2026-07-01."
+msgstr "Écrivez la date sous la forme 2026-07-01."
+
+#, python-format
+msgid "A new worker needs %(field)s."
+msgstr "Un nouveau travailleur doit avoir : %(field)s."
+
+msgid "Change an existing worker's status on their profile (status actions)."
+msgstr "Changez le statut d'un travailleur existant dans son dossier (actions de statut)."
+
+#, python-format
+msgid "Row %(row)s of this file already has this SIN."
+msgstr "La ligne %(row)s de ce fichier a déjà ce NAS."
+
+#, python-format
+msgid "Workers import: %(file)s"
+msgstr "Importation de travailleurs : %(file)s"
+
+#, python-format
+msgid "Row %(row)s already has this worker."
+msgstr "La ligne %(row)s contient déjà ce travailleur."
+
+#, python-format
+msgid "A worker can't go from %(current)s to %(target)s."
+msgstr "Un travailleur ne peut pas passer de %(current)s à %(target)s."
+
+msgid "Only a draft worker is activated."
+msgstr "Seul un travailleur au statut brouillon peut être activé."
+
+#, python-format
+msgid "The termination date can't be before the hire date (%(hire)s)."
+msgstr "La date de fin d'emploi ne peut pas précéder la date d'embauche (%(hire)s)."
+
+msgid "Only a terminated worker can be rehired."
+msgstr "Seul un travailleur dont l'emploi a pris fin peut être réembauché."
+
+#, python-format
+msgid "A rehire starts after the last day of employment (%(end)s)."
+msgstr "Une réembauche commence après le dernier jour d'emploi (%(end)s)."
+
+msgid "Unknown status action."
+msgstr "Action de statut inconnue."
+
+msgid "On leave"
+msgstr "En congé"
+
+msgid "Terminated"
+msgstr "Fin d'emploi"
+
+msgid "Direct deposit"
+msgstr "Dépôt direct"
+
+msgid "Cheque"
+msgstr "Chèque"
+
+msgid "employee number"
+msgstr "numéro d'employé"
+
+msgid "Stable id from the previous payroll system; imports match on it."
+msgstr "Identifiant stable de l'ancien système de paie; les importations s'en servent pour faire la correspondance."
+
+msgid "legal first name"
+msgstr "prénom légal"
+
+msgid "legal last name"
+msgstr "nom de famille légal"
+
+msgid "preferred name"
+msgstr "nom usuel"
+
+msgid "date of birth"
+msgstr "date de naissance"
+
+msgid "email"
+msgstr "courriel"
+
+msgid "address line 1"
+msgstr "adresse (ligne 1)"
+
+msgid "province of employment"
+msgstr "province d'emploi"
+
+msgid "hire date"
+msgstr "date d'embauche"
+
+msgid "termination date"
+msgstr "date de fin d'emploi"
+
+msgid "pay method"
+msgstr "mode de paie"
+
+msgid "SIN expiry date"
+msgstr "date d'expiration du NAS"
+
+msgid "SIN last three digits"
+msgstr "trois derniers chiffres du NAS"
+
+msgid "bank institution number"
+msgstr "numéro d'institution bancaire"
+
+msgid "bank transit number"
+msgstr "numéro de succursale bancaire"
+
+msgid "bank account number"
+msgstr "numéro de compte bancaire"
+
+msgid "linked contact"
+msgstr "contact lié"
+
+msgctxt "people"
+msgid "worker"
+msgstr "travailleur"
+
+msgctxt "people"
+msgid "workers"
+msgstr "travailleurs"
+
+msgid "Enter the legal first name."
+msgstr "Entrez le prénom légal."
+
+msgid "Enter the legal last name."
+msgstr "Entrez le nom de famille légal."
+
+msgid "Choose the province of employment: it selects the tax tables."
+msgstr "Choisissez la province d'emploi : elle détermine les tables d'impôt."
+
+#, python-format
+msgid "Employee number %(number)s is already used in this organisation."
+msgstr "Le numéro d'employé %(number)s est déjà utilisé dans cette organisation."
+
+msgid "Enter all three bank numbers."
+msgstr "Entrez les trois numéros bancaires."
+
+#, python-format
+msgid "Use %(low)s to %(high)s digits."
+msgstr "Utilisez de %(low)s à %(high)s chiffres."
+
+#, python-format
+msgid "Use %(low)s digits."
+msgstr "Utilisez %(low)s chiffres."
+
+msgid "provinces of employment"
+msgstr "provinces d'emploi"
+
+msgid "Another province of employment is already in force on some of these days."
+msgstr "Une autre province d'emploi est déjà en vigueur pour certains de ces jours."
+
+msgid "termination reason"
+msgstr "motif de fin d'emploi"
+
+msgid "employment period"
+msgstr "période d'emploi"
+
+msgid "employment periods"
+msgstr "périodes d'emploi"
+
+msgid "Employment periods of a worker can't overlap."
+msgstr "Les périodes d'emploi d'un travailleur ne peuvent pas se chevaucher."
+
+msgid "parent department"
+msgstr "service parent"
+
+msgid "cost centre (tracking option)"
+msgstr "centre de coûts (option de suivi)"
+
+msgid "Payroll journal lines carry department = this value; the code when empty."
+msgstr "Les lignes d'écritures de paie portent service = cette valeur; le code si le champ est vide."
+
+msgid "department"
+msgstr "service"
+
+msgid "departments"
+msgstr "services"
+
+msgid "Use up to 20 letters, digits, _ . or -, starting with a letter or digit."
+msgstr "Utilisez jusqu'à 20 lettres, chiffres, _ . ou -, en commençant par une lettre ou un chiffre."
+
+#, python-format
+msgid "Department code %(code)s is already used."
+msgstr "Le code de service %(code)s est déjà utilisé."
+
+msgid "Give the department a name."
+msgstr "Donnez un nom au service."
+
+#, python-format
+msgid "Journal lines already carry department %(option)s: the cost centre can't change (the code and name can)."
+msgstr "Des lignes d'écritures portent déjà le service %(option)s : le centre de coûts ne peut pas changer (le code et le nom, oui)."
+
+msgid "title"
+msgstr "titre"
+
+msgid "FTE"
+msgstr "ETP"
+
+msgid "pay grade minimum"
+msgstr "minimum de l'échelle salariale"
+
+msgid "pay grade maximum"
+msgstr "maximum de l'échelle salariale"
+
+msgctxt "people"
+msgid "position"
+msgstr "poste"
+
+msgid "positions"
+msgstr "postes"
+
+msgid "Give the position a title."
+msgstr "Donnez un titre au poste."
+
+#, python-format
+msgid "This department already has a position called %(title)s."
+msgstr "Ce service a déjà un poste nommé %(title)s."
+
+msgid "Choose a live department."
+msgstr "Choisissez un service actif."
+
+msgid "FTE is above zero, e.g. 1.0 or 0.5."
+msgstr "L'ETP est supérieur à zéro, par exemple 1,0 ou 0,5."
+
+#, python-format
+msgid "The maximum (%(max)s) is below the minimum (%(min)s)."
+msgstr "Le maximum (%(max)s) est inférieur au minimum (%(min)s)."
+
+msgid "manager"
+msgstr "gestionnaire"
+
+msgid "primary"
+msgstr "principale"
+
+msgid "assignment"
+msgstr "affectation"
+
+msgid "assignments"
+msgstr "affectations"
+
+msgid "The worker already has a primary assignment on some of these days."
+msgstr "Le travailleur a déjà une affectation principale pour certains de ces jours."
+
+msgid "The end can't be before the start."
+msgstr "La fin ne peut pas précéder le début."
+
+msgid "Choose a live position."
+msgstr "Choisissez un poste actif."
+
+msgid "See employees and contractors (SIN and bank numbers stay masked)"
+msgstr "Voir les employés et les entrepreneurs (le NAS et les numéros bancaires restent masqués)"
+
+msgid "Add, change, import and archive employees and contractors"
+msgstr "Ajouter, modifier, importer et archiver des employés et des entrepreneurs"
+
+msgid "Reveal a worker's full SIN (password confirmed, logged)"
+msgstr "Afficher le NAS complet d'un travailleur (mot de passe confirmé, consigné)"
+
+msgid "Reveal a worker's full bank account number (password confirmed, logged)"
+msgstr "Afficher le numéro de compte bancaire complet d'un travailleur (mot de passe confirmé, consigné)"
+
+#, python-format
+msgid "The province can't change before the hire date (%(hire)s)."
+msgstr "La province ne peut pas changer avant la date d'embauche (%(hire)s)."
+
+#, python-format
+msgid "A move can't start before the latest province change (%(start)s)."
+msgstr "Un changement ne peut pas commencer avant le dernier changement de province (%(start)s)."
+
+msgid "A SIN has 9 digits, like 123 456 789."
+msgstr "Un NAS compte 9 chiffres, par exemple 123 456 789."
+
+msgid "This SIN doesn't pass the CRA check-digit test. Please re-check the number on the employee's SIN letter."
+msgstr "Ce NAS ne passe pas le test du chiffre de contrôle de l'ARC. Vérifiez le numéro sur la lettre de NAS de l'employé."
+
+msgid "Only a temporary SIN (starting with 9) has an expiry date."
+msgstr "Seul un NAS temporaire (qui commence par 9) a une date d'expiration."
+
+msgid "A temporary SIN (starting with 9) needs its expiry date."
+msgstr "Un NAS temporaire (qui commence par 9) doit avoir sa date d'expiration."
+
+#, python-format
+msgid "%(name)s (%(number)s) already has this SIN in this organisation."
+msgstr "%(name)s (%(number)s) a déjà ce NAS dans cette organisation."
+
+msgid "Choose a live department of this organisation."
+msgstr "Choisissez un service actif de cette organisation."
+
+#, python-format
+msgid "%(department)s can't move under %(parent)s: that would make a loop."
+msgstr "%(department)s ne peut pas être placé sous %(parent)s : cela créerait une boucle."
+
+msgid "There's no such record."
+msgstr "Cet enregistrement n'existe pas."
+
+#, python-format
+msgid "People are assigned to %(department)s: reassign them first."
+msgstr "Des personnes sont affectées à %(department)s : réaffectez-les d'abord."
+
+#, python-format
+msgid "%(department)s has sub-departments: move or archive them first."
+msgstr "%(department)s a des sous-services : déplacez-les ou archivez-les d'abord."
+
+msgid "Choose a department."
+msgstr "Choisissez un service."
+
+#, python-format
+msgid "People hold %(position)s: reassign them first."
+msgstr "Des personnes occupent le poste %(position)s : réaffectez-les d'abord."
+
+msgid "Write the date as 2026-12-05."
+msgstr "Écrivez la date sous la forme 2026-12-05."
 
 msgid "MRR (CAD cents)"
 msgstr "RMR (cents CAD)"
@@ -18112,9 +19581,6 @@ msgstr "Pourcentage de rabais"
 msgid "supplier invoice number"
 msgstr "numéro de facture"
 
-msgid "department"
-msgstr "service"
-
 msgid "holdback"
 msgstr ""
 
@@ -18312,9 +19778,6 @@ msgstr "demandeur"
 msgid "employee contact"
 msgstr "contact de l’employé"
 
-msgid "title"
-msgstr "titre"
-
 msgid "approved or rejected by"
 msgstr "approuvée ou refusée par"
 
@@ -18356,9 +19819,6 @@ msgstr "lignes de note de frais"
 
 msgid "EFT (CPA 005 file)"
 msgstr "TEF (fichier CPA 005)"
-
-msgid "Cheque"
-msgstr "Chèque"
 
 msgid "Bank payment"
 msgstr "Paiement bancaire"
@@ -19188,9 +20648,6 @@ msgstr "Choisissez un contact."
 msgid "There's no such report."
 msgstr ""
 
-msgid "There's no such report layout."
-msgstr "Cette mise en page de rapport n’existe pas."
-
 #, fuzzy
 #| msgid "Choose one of the practice's groups."
 msgid "Choose one of the report's books."
@@ -19220,9 +20677,6 @@ msgstr "Ventes seulement"
 #| msgid "Balance"
 msgid "Balance sheet"
 msgstr "Solde"
-
-msgid "Accounting net income"
-msgstr "Bénéfice net comptable"
 
 #, fuzzy
 #| msgid "error code"
@@ -19470,9 +20924,6 @@ msgstr ""
 msgid "Total %(section)s"
 msgstr "Montant dû (%(currency)s)"
 
-msgid "Gross profit"
-msgstr "Marge brute"
-
 #, fuzzy
 #| msgid "Opening balance"
 msgid "Operating income"
@@ -19495,28 +20946,10 @@ msgstr "Découvert bancaire — %(name)s"
 msgid "Current portion of long-term debt — %(name)s"
 msgstr "Partie courante de la dette à long terme — %(name)s"
 
-msgid "Assets"
-msgstr "Actif"
-
 #, fuzzy
 #| msgid "currency"
 msgid "Non-current assets"
 msgstr "devise"
-
-msgid "Total assets"
-msgstr "Total de l’actif"
-
-msgid "Liabilities"
-msgstr "Passif"
-
-msgid "Total liabilities"
-msgstr "Total du passif"
-
-msgid "Total equity"
-msgstr "Total des capitaux propres"
-
-msgid "Total liabilities and equity"
-msgstr "Total du passif et des capitaux propres"
 
 #, fuzzy
 #| msgid "cancels at the end of the period"
@@ -19957,9 +21390,6 @@ msgstr "Note de crédit"
 msgid "exchange journal"
 msgstr "écriture de change"
 
-msgid "applied by"
-msgstr "appliqué par"
-
 #, fuzzy
 #| msgid "applied at"
 msgid "removed at"
@@ -19988,9 +21418,6 @@ msgstr "remboursements de notes de crédit"
 
 msgid "Viewed"
 msgstr "Consultée"
-
-msgid "Accepted"
-msgstr "Acceptée"
 
 msgid "Invoiced"
 msgstr "Facturée"
@@ -20864,9 +22291,6 @@ msgstr "(option %(group)s)"
 msgid "Optional lines and options not chosen are shown in grey and aren't in the total."
 msgstr "Les lignes facultatives et les options non choisies sont en gris et ne sont pas comprises dans le total."
 
-msgid "Total tax"
-msgstr "Impôt total"
-
 msgid "Deposit on acceptance"
 msgstr "Acompte à l’acceptation"
 
@@ -21104,6 +22528,9 @@ msgstr "Ce modèle n'existe pas."
 msgid "There's no such version."
 msgstr "Cette version n'existe pas."
 
+msgid "Choose an Excel file (.xlsx)."
+msgstr "Choisissez un fichier Excel (.xlsx)."
+
 msgid "Sheets"
 msgstr "Feuilles"
 
@@ -21202,6 +22629,9 @@ msgstr "colonnes figées"
 msgid "column widths"
 msgstr "largeurs de colonnes"
 
+msgid "merged cells"
+msgstr "cellules fusionnées"
+
 msgid "worksheet"
 msgstr "onglet"
 
@@ -21217,6 +22647,9 @@ msgstr "Ce classeur a déjà un onglet nommé %(name)s."
 
 msgid "Freeze panes must stay inside the sheet."
 msgstr "Les volets figés doivent rester dans la feuille."
+
+msgid "Merged cells are ranges like A1:C1."
+msgstr "Les cellules fusionnées sont des plages comme A1:C1."
 
 msgid "Column widths are 24 to 1,000 pixels."
 msgstr "Les largeurs de colonnes vont de 24 à 1 000 pixels."
@@ -21344,6 +22777,18 @@ msgstr "Un modèle compte de 1 à %(max)s onglets."
 msgid "Tab names must be valid and unique."
 msgstr "Les noms d'onglets doivent être valides et uniques."
 
+#, python-format
+msgid "%(name)s isn't an Excel workbook: choose an .xlsx file."
+msgstr "%(name)s n'est pas un classeur Excel : choisissez un fichier .xlsx."
+
+#, python-format
+msgid "%(name)s can't be checked for viruses right now, so it wasn't imported. Try again in a few minutes."
+msgstr "%(name)s ne peut pas être vérifié contre les virus pour le moment, il n'a donc pas été importé. Réessayez dans quelques minutes."
+
+#, python-format
+msgid "%(name)s contains a virus (%(signature)s) and wasn't imported."
+msgstr "%(name)s contient un virus (%(signature)s) et n'a pas été importé."
+
 msgid "Say why you're saving this version."
 msgstr "Indiquez pourquoi vous enregistrez cette version."
 
@@ -21353,6 +22798,33 @@ msgstr "Une raison compte au plus %(max)s caractères."
 
 msgid "This version has no tabs."
 msgstr "Cette version n'a aucun onglet."
+
+msgid "This template doesn't exist or has no published version."
+msgstr "Ce modèle n'existe pas ou n'a aucune version publiée."
+
+#, python-format
+msgid "%(template)s — %(start)s to %(end)s (%(book)s)"
+msgstr "%(template)s — du %(start)s au %(end)s (%(book)s)"
+
+#, python-format
+msgid "%(name)s has no worksheet."
+msgstr "%(name)s n'a aucune feuille de calcul."
+
+#, python-format
+msgid "Only the first %(max)s worksheets were imported."
+msgstr "Seules les %(max)s premières feuilles de calcul ont été importées."
+
+#, python-format
+msgid "Imported from Excel: %(formula)s isn't supported, its value is kept."
+msgstr "Importé d'Excel : %(formula)s n'est pas prise en charge, sa valeur est conservée."
+
+#, python-format
+msgid "%(tab)s: %(count)s cells outside 10,000 rows × 200 columns or past 50,000 cells"
+msgstr "%(tab)s : %(count)s cellules hors des 10 000 lignes × 200 colonnes ou au-delà de 50 000 cellules"
+
+#, python-format
+msgid "Numo9 ledger formula (value as exported): %(formula)s"
+msgstr "Formule du grand livre Numo9 (valeur au moment de l'exportation) : %(formula)s"
 
 #, python-format
 msgid "%(name)s hasn't signed in for %(days)s days"
@@ -21656,9 +23128,6 @@ msgstr "Hors champ"
 msgid "side"
 msgstr "côté"
 
-msgid "province"
-msgstr "province"
-
 msgid "tax codes"
 msgstr "codes de taxe"
 
@@ -21719,9 +23188,6 @@ msgstr "Documents"
 #| msgid "tax behaviour"
 msgid "tax basis"
 msgstr "traitement des taxes"
-
-msgid "rounding"
-msgstr "arrondi"
 
 msgid "quick method elected"
 msgstr ""
@@ -23375,9 +24841,6 @@ msgstr "Relevé des opérations"
 #~ msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
 #~ msgstr "Bénéfices non répartis d'ouverture, résultat net, dividendes, autres variations et bénéfices non répartis de clôture d'une période, avec comparaisons."
 
-#~ msgid "Other expenses"
-#~ msgstr "Autres charges"
-
 #~ msgid "income statement"
 #~ msgstr "état des résultats"
 
@@ -23410,1469 +24873,3 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
-
-msgid "Choose an Excel file (.xlsx)."
-msgstr "Choisissez un fichier Excel (.xlsx)."
-
-msgid "merged cells"
-msgstr "cellules fusionnées"
-
-msgid "Merged cells are ranges like A1:C1."
-msgstr "Les cellules fusionnées sont des plages comme A1:C1."
-
-#, python-format
-msgid "%(name)s isn't an Excel workbook: choose an .xlsx file."
-msgstr "%(name)s n'est pas un classeur Excel : choisissez un fichier .xlsx."
-
-#, python-format
-msgid "%(name)s can't be checked for viruses right now, so it wasn't imported. Try again in a few minutes."
-msgstr "%(name)s ne peut pas être vérifié contre les virus pour le moment, il n'a donc pas été importé. Réessayez dans quelques minutes."
-
-#, python-format
-msgid "%(name)s contains a virus (%(signature)s) and wasn't imported."
-msgstr "%(name)s contient un virus (%(signature)s) et n'a pas été importé."
-
-#, python-format
-msgid "%(name)s has no worksheet."
-msgstr "%(name)s n'a aucune feuille de calcul."
-
-#, python-format
-msgid "Only the first %(max)s worksheets were imported."
-msgstr "Seules les %(max)s premières feuilles de calcul ont été importées."
-
-#, python-format
-msgid "Imported from Excel: %(formula)s isn't supported, its value is kept."
-msgstr "Importé d'Excel : %(formula)s n'est pas prise en charge, sa valeur est conservée."
-
-#, python-format
-msgid "%(tab)s: %(count)s cells outside 10,000 rows × 200 columns or past 50,000 cells"
-msgstr "%(tab)s : %(count)s cellules hors des 10 000 lignes × 200 colonnes ou au-delà de 50 000 cellules"
-
-#, python-format
-msgid "Numo9 ledger formula (value as exported): %(formula)s"
-msgstr "Formule du grand livre Numo9 (valeur au moment de l'exportation) : %(formula)s"
-
-msgid "This template doesn't exist or has no published version."
-msgstr "Ce modèle n'existe pas ou n'a aucune version publiée."
-
-#, python-format
-msgid "%(template)s — %(start)s to %(end)s (%(book)s)"
-msgstr "%(template)s — du %(start)s au %(end)s (%(book)s)"
-
-msgid "See margins and contribution margin, variable cost rules and price scenarios"
-msgstr "Voir les marges et la marge sur coûts variables, les règles de coûts variables et les scénarios de prix"
-
-msgid "Create, edit and apply price scenarios, and manage variable cost rules"
-msgstr "Créer, modifier et appliquer des scénarios de prix, et gérer les règles de coûts variables"
-
-msgid "minimum contribution margin for prices (%)"
-msgstr "marge minimale sur coûts variables pour les prix (%)"
-
-msgid "Create, edit, project and discard price scenarios, and manage variable cost rules"
-msgstr "Créer, modifier, projeter et abandonner des scénarios de prix, et gérer les règles de coûts variables"
-
-msgid "Apply price scenarios to price lists (new effective-dated prices)"
-msgstr "Appliquer des scénarios de prix aux listes de prix (nouveaux prix datés)"
-
-#, python-format
-msgid "A scenario holds at most %(max)s items."
-msgstr "Un scénario contient au plus %(max)s articles."
-
-#, python-format
-msgid "This scenario is %(status)s: only a draft can change."
-msgstr "Ce scénario a le statut « %(status)s » : seul un brouillon peut être modifié."
-
-msgid "Projections are estimates based on the baseline period, your elasticity and today's costs and variable cost rules. They are not forecasts, and no price changes until the scenario is applied."
-msgstr "Les projections sont des estimations fondées sur la période de référence, votre élasticité ainsi que les coûts et règles de coûts variables d’aujourd’hui. Ce ne sont pas des prévisions, et aucun prix ne change tant que le scénario n’est pas appliqué."
-
-msgid "There's no price scenario with this id."
-msgstr "Il n’y a aucun scénario de prix avec cet identifiant."
-
-msgid "Choose both dates of the baseline period."
-msgstr "Choisissez les deux dates de la période de référence."
-
-msgid "This item isn't in the scenario."
-msgstr "Cet article ne fait pas partie du scénario."
-
-msgid "Choose the scenarios to compare."
-msgstr "Choisissez les scénarios à comparer."
-
-#, python-format
-msgid "Compare at most %(max)s scenarios at a time."
-msgstr "Comparez au plus %(max)s scénarios à la fois."
-
-msgid "Nothing found for one of the scenarios."
-msgstr "Aucun résultat pour l’un des scénarios."
-
-msgid "There's no variable cost rule with this id."
-msgstr "Il n’y a aucune règle de coût variable avec cet identifiant."
-
-#, python-format
-msgid "Applying price scenarios needs the permission %(key)s."
-msgstr "Appliquer des scénarios de prix exige la permission %(key)s."
-
-#, python-format
-msgid "This scenario is %(status)s: only a draft can be applied."
-msgstr "Ce scénario a le statut « %(status)s » : seul un brouillon peut être appliqué."
-
-#, python-format
-msgid "%(list)s is in %(list_currency)s but the scenario's prices are in %(currency)s: choose a list in %(currency)s."
-msgstr "%(list)s est en %(list_currency)s, mais les prix du scénario sont en %(currency)s : choisissez une liste en %(currency)s."
-
-#, python-format
-msgid "Choose an effective date of today (%(today)s) or later: past prices stay as they were."
-msgstr "Choisissez une date d’entrée en vigueur à partir d’aujourd’hui (%(today)s) : les prix passés restent tels quels."
-
-msgid "No projected price."
-msgstr "Aucun prix projeté."
-
-#, python-format
-msgid "A price already starts on %(date)s: it is left as it is."
-msgstr "Un prix commence déjà le %(date)s : il est laissé tel quel."
-
-msgid "Price unchanged."
-msgstr "Prix inchangé."
-
-#, python-format
-msgid "Price scenario %(name)s applied to %(list)s from %(date)s"
-msgstr "Scénario de prix %(name)s appliqué à %(list)s à compter du %(date)s"
-
-#, python-format
-msgid "Below landed cost: %(price)s is under the unit cost %(cost)s."
-msgstr "Sous le coût rendu : %(price)s est inférieur au coût unitaire %(cost)s."
-
-#, python-format
-msgid "Below the minimum margin: %(margin)s %% contribution margin, minimum %(minimum)s %%."
-msgstr "Sous la marge minimale : marge sur coûts variables de %(margin)s %%, minimum %(minimum)s %%."
-
-msgid "The elasticity takes units below 0: shown as 0."
-msgstr "L’élasticité ferait passer les unités sous 0 : affiché 0."
-
-msgid "This item is archived."
-msgstr "Cet article est archivé."
-
-msgid "No sales in the baseline period: enter expected units to project this item."
-msgstr "Aucune vente pendant la période de référence : saisissez des unités prévues pour projeter cet article."
-
-msgid "No current price for this item: set a target price."
-msgstr "Aucun prix actuel pour cet article : indiquez un prix visé."
-
-msgid "No landed cost for this item: a target margin can't be worked out."
-msgstr "Aucun coût rendu pour cet article : une marge visée ne peut pas être calculée."
-
-#, python-format
-msgid "Projected from %(units)s expected units (no baseline sales)."
-msgstr "Projeté à partir de %(units)s unités prévues (aucune vente de référence)."
-
-#, python-format
-msgid "Markdown %(date)s"
-msgstr "Démarque %(date)s"
-
-msgid "Amount per unit"
-msgstr "Montant par unité"
-
-#, python-format
-msgid "% of revenue"
-msgstr "% des produits"
-
-#, python-format
-msgid "% of cost"
-msgstr "% du coût"
-
-msgid "Freight-out"
-msgstr "Transport sur ventes"
-
-msgid "Commissions"
-msgstr "Commissions"
-
-msgid "Payment processing"
-msgstr "Traitement des paiements"
-
-msgid "Packaging"
-msgstr "Emballage"
-
-msgid "Other variable cost"
-msgstr "Autre coût variable"
-
-msgid "no end date"
-msgstr "sans date de fin"
-
-msgid "expense account"
-msgstr "compte de charges"
-
-msgid "variable cost rule"
-msgstr "règle de coût variable"
-
-msgid "variable cost rules"
-msgstr "règles de coûts variables"
-
-#, python-format
-msgid "Variable cost rule: %(kind)s"
-msgstr "Règle de coût variable : %(kind)s"
-
-msgid "Choose item, category or organisation."
-msgstr "Choisissez article, catégorie ou organisation."
-
-msgid "Choose the kind of cost."
-msgstr "Choisissez le type de coût."
-
-#, python-format
-msgid "Choose an amount per unit, a % of revenue or a % of cost."
-msgstr "Choisissez un montant par unité, un % des produits ou un % du coût."
-
-msgid "Choose the category."
-msgstr "Choisissez la catégorie."
-
-msgid "Enter a value of zero or more."
-msgstr "Saisissez une valeur de zéro ou plus."
-
-msgid "Enter a percentage between 0 and 100."
-msgstr "Saisissez un pourcentage entre 0 et 100."
-
-msgid "Enter the date the rule starts."
-msgstr "Saisissez la date de début de la règle."
-
-#, python-format
-msgid "The rule can't end before it starts: choose an end date on or after %(start)s."
-msgstr "La règle ne peut pas se terminer avant de commencer : choisissez une date de fin le %(start)s ou après."
-
-#, python-format
-msgid "A %(kind)s rule for the same scope is already in force from %(start)s to %(end)s. End that rule first or choose dates that don't overlap."
-msgstr "Une règle « %(kind)s » pour la même portée est déjà en vigueur du %(start)s au %(end)s. Terminez d’abord cette règle ou choisissez des dates qui ne se chevauchent pas."
-
-msgid "Created by hand"
-msgstr "Créé manuellement"
-
-msgid "Markdown from Movement & cover"
-msgstr "Démarque depuis Rotation et couverture"
-
-msgid "Change by %"
-msgstr "Variation en %"
-
-msgid "Change by amount"
-msgstr "Variation en montant"
-
-msgid "Target margin %"
-msgstr "Marge visée (%)"
-
-msgid "Target price"
-msgstr "Prix visé"
-
-msgid "To the cent"
-msgstr "Au cent près"
-
-msgid "End in .99"
-msgstr "Se terminant par ,99"
-
-msgid "End in .95"
-msgstr "Se terminant par ,95"
-
-msgid "To the nickel (.05)"
-msgstr "Aux 5 cents près (,05)"
-
-msgid "Whole dollar"
-msgstr "Dollar entier"
-
-msgid "created from"
-msgstr "créé depuis"
-
-msgid "baseline from"
-msgstr "période de référence du"
-
-msgid "baseline to"
-msgstr "période de référence au"
-
-msgid "projected on"
-msgstr "projeté le"
-
-msgid "projected totals"
-msgstr "totaux projetés"
-
-msgid "applied to price list"
-msgstr "appliqué à la liste de prix"
-
-msgid "applied from"
-msgstr "appliqué à compter du"
-
-msgid "price scenario"
-msgstr "scénario de prix"
-
-msgid "price scenarios"
-msgstr "scénarios de prix"
-
-#, python-format
-msgid "Price scenario %(name)s"
-msgstr "Scénario de prix %(name)s"
-
-msgid "Give the scenario a name."
-msgstr "Donnez un nom au scénario."
-
-msgid "Choose the baseline period."
-msgstr "Choisissez la période de référence."
-
-msgid "The baseline period ends before it starts."
-msgstr "La période de référence se termine avant de commencer."
-
-msgid "scenario"
-msgstr "scénario"
-
-msgid "current price"
-msgstr "prix actuel"
-
-msgid "change type"
-msgstr "type de variation"
-
-msgid "change value"
-msgstr "valeur de la variation"
-
-msgid "elasticity"
-msgstr "élasticité"
-
-msgid "expected units"
-msgstr "unités prévues"
-
-msgid "baseline units"
-msgstr "unités de référence"
-
-msgid "baseline revenue"
-msgstr "produits de référence"
-
-msgid "baseline COGS"
-msgstr "CMV de référence"
-
-msgid "baseline variable costs"
-msgstr "coûts variables de référence"
-
-msgid "baseline contribution margin"
-msgstr "marge sur coûts variables de référence"
-
-msgid "landed unit cost"
-msgstr "coût unitaire rendu"
-
-msgid "projected price"
-msgstr "prix projeté"
-
-msgid "projected units"
-msgstr "unités projetées"
-
-msgid "projected revenue"
-msgstr "produits projetés"
-
-msgid "projected COGS"
-msgstr "CMV projeté"
-
-msgid "projected variable costs"
-msgstr "coûts variables projetés"
-
-msgid "projected contribution margin"
-msgstr "marge sur coûts variables projetée"
-
-msgid "warnings"
-msgstr "avertissements"
-
-msgid "price scenario line"
-msgstr "ligne de scénario de prix"
-
-msgid "price scenario lines"
-msgstr "lignes de scénario de prix"
-
-msgid "Choose + / − %, + / − amount, target margin % or target price."
-msgstr "Choisissez + / − %, + / − montant, marge visée (%) ou prix visé."
-
-#, python-format
-msgid "A price can't fall by 100 % or more."
-msgstr "Un prix ne peut pas baisser de 100 % ou plus."
-
-msgid "Enter a target margin below 100 %."
-msgstr "Saisissez une marge visée inférieure à 100 %."
-
-msgid "Enter a target price of zero or more."
-msgstr "Saisissez un prix visé de zéro ou plus."
-
-#, python-format
-msgid "Enter an elasticity between −%(max)s and %(max)s (0 = units unchanged)."
-msgstr "Saisissez une élasticité entre −%(max)s et %(max)s (0 = unités inchangées)."
-
-msgid "Choose a rounding rule."
-msgstr "Choisissez une règle d’arrondi."
-
-msgid "Enter expected units of zero or more."
-msgstr "Saisissez des unités prévues de zéro ou plus."
-
-msgid "There's no apply job with this id."
-msgstr "Il n’y a aucune tâche d’application avec cet identifiant."
-
-msgid "Hidden value revealed"
-msgstr "Valeur masquée affichée"
-
-msgid "See employees and contractors, their employment and province history (SIN and bank numbers masked)"
-msgstr "Voir les employés et les entrepreneurs, leur historique d'emploi et de province (NAS et numéros bancaires masqués)"
-
-msgid "Add, change, import and archive employees and contractors and change their status"
-msgstr "Ajouter, modifier, importer et archiver des employés et des entrepreneurs, et changer leur statut"
-
-#, python-format
-msgid "Import at most %(max)d workers at a time."
-msgstr "Importez au plus %(max)d travailleurs à la fois."
-
-msgid "Change the status with an action (activate, terminate…)."
-msgstr "Changez le statut au moyen d'une action (activer, mettre fin à l'emploi…)."
-
-msgid "Workers"
-msgstr "Travailleurs"
-
-msgid "Employee number"
-msgstr "Numéro d'employé"
-
-msgid "Legal last name"
-msgstr "Nom de famille légal"
-
-msgid "Legal first name"
-msgstr "Prénom légal"
-
-msgid "Preferred name"
-msgstr "Nom usuel"
-
-msgid "Type"
-msgstr "Type"
-
-msgid "Province of employment"
-msgstr "Province d'emploi"
-
-msgid "Hire date"
-msgstr "Date d'embauche"
-
-msgid "Termination date"
-msgstr "Date de fin d'emploi"
-
-msgid "Pay method"
-msgstr "Mode de paie"
-
-msgid "City"
-msgstr "Ville"
-
-msgid "Province"
-msgstr "Province"
-
-msgid "Postal code"
-msgstr "Code postal"
-
-msgid "Date of birth"
-msgstr "Date de naissance"
-
-msgid "Address"
-msgstr "Adresse"
-
-msgid "Address line 2"
-msgstr "Adresse (ligne 2)"
-
-msgid "SIN"
-msgstr "NAS"
-
-msgid "SIN expiry"
-msgstr "Expiration du NAS"
-
-msgid "Use employee or contractor."
-msgstr "Indiquez employé ou entrepreneur."
-
-msgid "Use en or fr."
-msgstr "Indiquez en ou fr."
-
-msgid "Use a province code like ON or QC."
-msgstr "Indiquez un code de province comme ON ou QC."
-
-msgid "Use direct deposit or cheque."
-msgstr "Indiquez dépôt direct ou chèque."
-
-msgid "Use draft or active."
-msgstr "Indiquez brouillon ou actif."
-
-msgid "Write the date as 2026-07-01."
-msgstr "Écrivez la date sous la forme 2026-07-01."
-
-#, python-format
-msgid "A new worker needs %(field)s."
-msgstr "Un nouveau travailleur doit avoir : %(field)s."
-
-msgid "Change an existing worker's status on their profile (status actions)."
-msgstr "Changez le statut d'un travailleur existant dans son dossier (actions de statut)."
-
-#, python-format
-msgid "Row %(row)s of this file already has this SIN."
-msgstr "La ligne %(row)s de ce fichier a déjà ce NAS."
-
-#, python-format
-msgid "Workers import: %(file)s"
-msgstr "Importation de travailleurs : %(file)s"
-
-#, python-format
-msgid "Row %(row)s already has this worker."
-msgstr "La ligne %(row)s contient déjà ce travailleur."
-
-#, python-format
-msgid "A worker can't go from %(current)s to %(target)s."
-msgstr "Un travailleur ne peut pas passer de %(current)s à %(target)s."
-
-msgid "Only a draft worker is activated."
-msgstr "Seul un travailleur au statut brouillon peut être activé."
-
-#, python-format
-msgid "The termination date can't be before the hire date (%(hire)s)."
-msgstr "La date de fin d'emploi ne peut pas précéder la date d'embauche (%(hire)s)."
-
-msgid "Only a terminated worker can be rehired."
-msgstr "Seul un travailleur dont l'emploi a pris fin peut être réembauché."
-
-#, python-format
-msgid "A rehire starts after the last day of employment (%(end)s)."
-msgstr "Une réembauche commence après le dernier jour d'emploi (%(end)s)."
-
-msgid "Unknown status action."
-msgstr "Action de statut inconnue."
-
-msgid "On leave"
-msgstr "En congé"
-
-msgid "Terminated"
-msgstr "Fin d'emploi"
-
-msgid "Direct deposit"
-msgstr "Dépôt direct"
-
-msgid "employee number"
-msgstr "numéro d'employé"
-
-msgid "Stable id from the previous payroll system; imports match on it."
-msgstr "Identifiant stable de l'ancien système de paie; les importations s'en servent pour faire la correspondance."
-
-msgid "legal first name"
-msgstr "prénom légal"
-
-msgid "legal last name"
-msgstr "nom de famille légal"
-
-msgid "preferred name"
-msgstr "nom usuel"
-
-msgid "date of birth"
-msgstr "date de naissance"
-
-msgid "email"
-msgstr "courriel"
-
-msgid "address line 1"
-msgstr "adresse (ligne 1)"
-
-msgid "province of employment"
-msgstr "province d'emploi"
-
-msgid "hire date"
-msgstr "date d'embauche"
-
-msgid "termination date"
-msgstr "date de fin d'emploi"
-
-msgid "pay method"
-msgstr "mode de paie"
-
-msgid "SIN expiry date"
-msgstr "date d'expiration du NAS"
-
-msgid "SIN last three digits"
-msgstr "trois derniers chiffres du NAS"
-
-msgid "bank institution number"
-msgstr "numéro d'institution bancaire"
-
-msgid "bank transit number"
-msgstr "numéro de succursale bancaire"
-
-msgid "bank account number"
-msgstr "numéro de compte bancaire"
-
-msgid "linked contact"
-msgstr "contact lié"
-
-msgctxt "people"
-msgid "worker"
-msgstr "travailleur"
-
-msgctxt "people"
-msgid "workers"
-msgstr "travailleurs"
-
-msgid "Enter the legal first name."
-msgstr "Entrez le prénom légal."
-
-msgid "Enter the legal last name."
-msgstr "Entrez le nom de famille légal."
-
-msgid "Choose the province of employment: it selects the tax tables."
-msgstr "Choisissez la province d'emploi : elle détermine les tables d'impôt."
-
-#, python-format
-msgid "Employee number %(number)s is already used in this organisation."
-msgstr "Le numéro d'employé %(number)s est déjà utilisé dans cette organisation."
-
-msgid "Enter all three bank numbers."
-msgstr "Entrez les trois numéros bancaires."
-
-#, python-format
-msgid "Use %(low)s to %(high)s digits."
-msgstr "Utilisez de %(low)s à %(high)s chiffres."
-
-#, python-format
-msgid "Use %(low)s digits."
-msgstr "Utilisez %(low)s chiffres."
-
-msgid "provinces of employment"
-msgstr "provinces d'emploi"
-
-msgid "Another province of employment is already in force on some of these days."
-msgstr "Une autre province d'emploi est déjà en vigueur pour certains de ces jours."
-
-msgid "termination reason"
-msgstr "motif de fin d'emploi"
-
-msgid "employment period"
-msgstr "période d'emploi"
-
-msgid "employment periods"
-msgstr "périodes d'emploi"
-
-msgid "Employment periods of a worker can't overlap."
-msgstr "Les périodes d'emploi d'un travailleur ne peuvent pas se chevaucher."
-
-msgid "See employees and contractors (SIN and bank numbers stay masked)"
-msgstr "Voir les employés et les entrepreneurs (le NAS et les numéros bancaires restent masqués)"
-
-msgid "Add, change, import and archive employees and contractors"
-msgstr "Ajouter, modifier, importer et archiver des employés et des entrepreneurs"
-
-msgid "Reveal a worker's full SIN (password confirmed, logged)"
-msgstr "Afficher le NAS complet d'un travailleur (mot de passe confirmé, consigné)"
-
-msgid "Reveal a worker's full bank account number (password confirmed, logged)"
-msgstr "Afficher le numéro de compte bancaire complet d'un travailleur (mot de passe confirmé, consigné)"
-
-#, python-format
-msgid "The province can't change before the hire date (%(hire)s)."
-msgstr "La province ne peut pas changer avant la date d'embauche (%(hire)s)."
-
-#, python-format
-msgid "A move can't start before the latest province change (%(start)s)."
-msgstr "Un changement ne peut pas commencer avant le dernier changement de province (%(start)s)."
-
-msgid "A SIN has 9 digits, like 123 456 789."
-msgstr "Un NAS compte 9 chiffres, par exemple 123 456 789."
-
-msgid "This SIN doesn't pass the CRA check-digit test. Please re-check the number on the employee's SIN letter."
-msgstr "Ce NAS ne passe pas le test du chiffre de contrôle de l'ARC. Vérifiez le numéro sur la lettre de NAS de l'employé."
-
-msgid "Only a temporary SIN (starting with 9) has an expiry date."
-msgstr "Seul un NAS temporaire (qui commence par 9) a une date d'expiration."
-
-msgid "A temporary SIN (starting with 9) needs its expiry date."
-msgstr "Un NAS temporaire (qui commence par 9) doit avoir sa date d'expiration."
-
-#, python-format
-msgid "%(name)s (%(number)s) already has this SIN in this organisation."
-msgstr "%(name)s (%(number)s) a déjà ce NAS dans cette organisation."
-
-#, python-format
-msgid "A change can't start before the current assignment (%(start)s)."
-msgstr "Un changement ne peut pas commencer avant l'affectation actuelle (%(start)s)."
-
-msgid "A worker can't be their own manager."
-msgstr "Un travailleur ne peut pas être son propre gestionnaire."
-
-#, python-format
-msgid "%(manager)s reports to %(worker)s — choosing them as manager would make a loop."
-msgstr "%(manager)s relève de %(worker)s — le choisir comme gestionnaire créerait une boucle."
-
-msgid "parent department"
-msgstr "service parent"
-
-msgid "cost centre (tracking option)"
-msgstr "centre de coûts (option de suivi)"
-
-msgid "Payroll journal lines carry department = this value; the code when empty."
-msgstr "Les lignes d'écritures de paie portent service = cette valeur; le code si le champ est vide."
-
-msgid "departments"
-msgstr "services"
-
-msgid "Use up to 20 letters, digits, _ . or -, starting with a letter or digit."
-msgstr "Utilisez jusqu'à 20 lettres, chiffres, _ . ou -, en commençant par une lettre ou un chiffre."
-
-#, python-format
-msgid "Department code %(code)s is already used."
-msgstr "Le code de service %(code)s est déjà utilisé."
-
-msgid "Give the department a name."
-msgstr "Donnez un nom au service."
-
-#, python-format
-msgid "Journal lines already carry department %(option)s: the cost centre can't change (the code and name can)."
-msgstr "Des lignes d'écritures portent déjà le service %(option)s : le centre de coûts ne peut pas changer (le code et le nom, oui)."
-
-msgid "FTE"
-msgstr "ETP"
-
-msgid "pay grade minimum"
-msgstr "minimum de l'échelle salariale"
-
-msgid "pay grade maximum"
-msgstr "maximum de l'échelle salariale"
-
-msgctxt "people"
-msgid "position"
-msgstr "poste"
-
-msgid "positions"
-msgstr "postes"
-
-msgid "Give the position a title."
-msgstr "Donnez un titre au poste."
-
-#, python-format
-msgid "This department already has a position called %(title)s."
-msgstr "Ce service a déjà un poste nommé %(title)s."
-
-msgid "Choose a live department."
-msgstr "Choisissez un service actif."
-
-msgid "FTE is above zero, e.g. 1.0 or 0.5."
-msgstr "L'ETP est supérieur à zéro, par exemple 1,0 ou 0,5."
-
-#, python-format
-msgid "The maximum (%(max)s) is below the minimum (%(min)s)."
-msgstr "Le maximum (%(max)s) est inférieur au minimum (%(min)s)."
-
-msgid "manager"
-msgstr "gestionnaire"
-
-msgid "primary"
-msgstr "principale"
-
-msgid "assignment"
-msgstr "affectation"
-
-msgid "assignments"
-msgstr "affectations"
-
-msgid "The worker already has a primary assignment on some of these days."
-msgstr "Le travailleur a déjà une affectation principale pour certains de ces jours."
-
-msgid "The end can't be before the start."
-msgstr "La fin ne peut pas précéder le début."
-
-msgid "Choose a live position."
-msgstr "Choisissez un poste actif."
-
-msgid "Choose a live department of this organisation."
-msgstr "Choisissez un service actif de cette organisation."
-
-#, python-format
-msgid "%(department)s can't move under %(parent)s: that would make a loop."
-msgstr "%(department)s ne peut pas être placé sous %(parent)s : cela créerait une boucle."
-
-msgid "There's no such record."
-msgstr "Cet enregistrement n'existe pas."
-
-#, python-format
-msgid "People are assigned to %(department)s: reassign them first."
-msgstr "Des personnes sont affectées à %(department)s : réaffectez-les d'abord."
-
-#, python-format
-msgid "%(department)s has sub-departments: move or archive them first."
-msgstr "%(department)s a des sous-services : déplacez-les ou archivez-les d'abord."
-
-msgid "Choose a department."
-msgstr "Choisissez un service."
-
-#, python-format
-msgid "People hold %(position)s: reassign them first."
-msgstr "Des personnes occupent le poste %(position)s : réaffectez-les d'abord."
-
-msgid "Write the date as 2026-12-05."
-msgstr "Écrivez la date sous la forme 2026-12-05."
-
-msgid "See the corporate tax computation, its versions and the provision preview"
-msgstr "Voir le calcul de l’impôt des sociétés, ses versions et l’aperçu de la provision"
-
-msgid "Compute the corporate tax, change its inputs and confirm it with the provision journal"
-msgstr "Calculer l’impôt des sociétés, modifier ses données et le confirmer avec l’écriture de provision"
-
-#, python-format
-msgid "There is nothing to compute for the tax year %(year)s."
-msgstr "Il n’y a rien à calculer pour l’année d’imposition %(year)s."
-
-msgid "Enter an amount, e.g. 8500.00."
-msgstr "Entrez un montant, p. ex. 8500.00."
-
-msgid "Corporate tax"
-msgstr "Impôt des sociétés"
-
-#, python-format
-msgid "The CCA claim of %(amount)s isn't posted yet: it is deducted here; post it so the tax book shows it."
-msgstr "La demande de DPA de %(amount)s n’est pas encore comptabilisée : elle est déduite ici; comptabilisez-la pour qu’elle figure dans le livre fiscal."
-
-msgid "The two books don't reconcile: check the Book reconciliation report first."
-msgstr "Les deux livres ne concordent pas : vérifiez d’abord le rapport de rapprochement des livres."
-
-msgid "Some losses carried forward have expired and are not applied."
-msgstr "Certaines pertes reportées sont expirées et ne sont pas appliquées."
-
-msgid "About this computation"
-msgstr "À propos de ce calcul"
-
-msgid "Numo9 is accounting software; it does not give tax advice. This computation applies published rates and the rules described in the accountant guide to the figures in your books. Until an accountant confirms it, it is an estimate for accountant review and must not be filed or relied on as a tax return."
-msgstr "Numo9 est un logiciel de comptabilité; il ne donne pas de conseils fiscaux. Ce calcul applique les taux publiés et les règles décrites dans le guide du comptable aux chiffres de vos livres. Tant qu’un comptable ne l’a pas confirmé, il s’agit d’une estimation à faire réviser par le comptable; il ne doit pas être produit ni utilisé comme déclaration de revenus."
-
-msgid "Federal and provincial rates and business limits are stored as data with their source and effective dates; they were seeded from published tables and are waiting for the client's confirmation."
-msgstr "Les taux fédéraux et provinciaux et les plafonds des affaires sont enregistrés comme données, avec leur source et leurs dates d’entrée en vigueur; ils proviennent de tableaux publiés et attendent la confirmation du client."
-
-msgid "Not included: refundable taxes on investment income (Part I refundable portion, Part IV), the general rate income pool and dividend refunds, tax credits (for example SR&ED and the Ontario credits), minimum taxes, capital taxes, the Quebec 5,500-hour test, the manufacturing and processing deduction, other provincial surtaxes, and amounts the books don't hold (associated corporations' income, taxable capital)."
-msgstr "Non inclus : l’impôt remboursable sur le revenu de placement (partie remboursable de la partie I, partie IV), le compte de revenu à taux général et les remboursements au titre de dividendes, les crédits d’impôt (par exemple RS&DE et les crédits de l’Ontario), les impôts minimaux, les impôts sur le capital, le critère des 5 500 heures du Québec, la déduction pour fabrication et transformation, les autres surtaxes provinciales et les montants que les livres ne contiennent pas (revenu des sociétés associées, capital imposable)."
-
-msgid "I reviewed this computation and its inputs. Numo9 provides software, not tax advice; I confirm it as the accountant responsible."
-msgstr "J’ai révisé ce calcul et ses données. Numo9 fournit un logiciel, pas des conseils fiscaux; je le confirme à titre de comptable responsable."
-
-msgid "Capital cost allowance (claim not posted)"
-msgstr "Déduction pour amortissement (demande non comptabilisée)"
-
-#, python-format
-msgid "%(applied)s of the tax year %(year)s's loss has been applied in a later year: reconfirm that year with less applied first."
-msgstr "%(applied)s de la perte de l’année d’imposition %(year)s a été appliqué dans une année ultérieure : reconfirmez d’abord cette année en appliquant moins."
-
-msgid "Small business rate"
-msgstr "Taux des petites entreprises"
-
-msgid "General rate"
-msgstr "Taux général"
-
-msgid "Federal abatement"
-msgstr "Abattement fédéral"
-
-msgid "Percent of taxable income, e.g. 9.0000."
-msgstr "Pourcentage du revenu imposable, p. ex. 9.0000."
-
-msgid "business limit"
-msgstr "plafond des affaires"
-
-msgid "Small business rows: income eligible for the small business rate."
-msgstr "Lignes des petites entreprises : revenu admissible au taux des petites entreprises."
-
-msgid "corporate tax rate"
-msgstr "taux d’impôt des sociétés"
-
-msgid "corporate tax rates"
-msgstr "taux d’impôt des sociétés"
-
-msgid "Canadian-controlled private corporation (CCPC)"
-msgstr "Société privée sous contrôle canadien (SPCC)"
-
-msgid "share of the business limit (%)"
-msgstr "part du plafond des affaires (%)"
-
-msgid "business limit reduction (%)"
-msgstr "réduction du plafond des affaires (%)"
-
-msgid "Grind for taxable capital over $10M or passive income over $50,000."
-msgstr "Réduction pour un capital imposable de plus de 10 M$ ou un revenu passif de plus de 50 000 $."
-
-msgid "associated group note"
-msgstr "note sur le groupe associé"
-
-msgid "first day of a short first tax year"
-msgstr "premier jour d’une première année d’imposition abrégée"
-
-msgid "income tax expense account"
-msgstr "compte de charge d’impôts sur le revenu"
-
-msgid "income tax payable account"
-msgstr "compte d’impôts sur le revenu à payer"
-
-msgid "corporate tax profile"
-msgstr "profil fiscal de la société"
-
-msgid "corporate tax profiles"
-msgstr "profils fiscaux de société"
-
-msgid "Corporate tax profile"
-msgstr "Profil fiscal de la société"
-
-msgid "tax profile"
-msgstr "profil fiscal"
-
-msgid "allocation (%)"
-msgstr "répartition (%)"
-
-msgid "province allocation"
-msgstr "répartition par province"
-
-msgid "province allocations"
-msgstr "répartitions par province"
-
-msgid "non-capital loss to apply"
-msgstr "perte autre qu’en capital à appliquer"
-
-msgid "Empty: the most that can be applied."
-msgstr "Vide : le maximum applicable."
-
-msgid "last version number"
-msgstr "dernier numéro de version"
-
-msgid "confirmed version"
-msgstr "version confirmée"
-
-msgid "out of date because"
-msgstr "périmé parce que"
-
-msgid "marked out of date at"
-msgstr "marqué périmé le"
-
-msgid "ledger version checked"
-msgstr "version du grand livre vérifiée"
-
-msgid "CCA data version checked"
-msgstr "version des données de DPA vérifiée"
-
-msgid "last computed at"
-msgstr "dernier calcul le"
-
-msgid "corporate tax computation"
-msgstr "calcul de l’impôt des sociétés"
-
-msgid "corporate tax computations"
-msgstr "calculs de l’impôt des sociétés"
-
-#, python-format
-msgid "Corporate tax, tax year %(year)s"
-msgstr "Impôt des sociétés, année d’imposition %(year)s"
-
-msgid "computation"
-msgstr "calcul"
-
-msgid "inputs snapshot"
-msgstr "instantané des données"
-
-msgid "step results"
-msgstr "résultats des étapes"
-
-msgid "net income for tax"
-msgstr "revenu net aux fins de l’impôt"
-
-msgid "taxable income"
-msgstr "revenu imposable"
-
-msgid "federal tax"
-msgstr "impôt fédéral"
-
-msgid "provincial tax"
-msgstr "impôt provincial"
-
-msgid "total tax"
-msgstr "impôt total"
-
-msgid "instalments and credits paid"
-msgstr "acomptes et crédits versés"
-
-msgid "balance owing (refund when negative)"
-msgstr "solde dû (remboursement si négatif)"
-
-msgid "non-capital loss of the year"
-msgstr "perte autre qu’en capital de l’année"
-
-msgid "CCA data version"
-msgstr "version des données de DPA"
-
-msgid "computed by"
-msgstr "calculé par"
-
-msgid "provision journal"
-msgstr "écriture de provision"
-
-msgid "provision posted (difference from the last confirmed)"
-msgstr "provision comptabilisée (écart par rapport à la dernière confirmée)"
-
-msgid "corporate tax computation version"
-msgstr "version du calcul de l’impôt des sociétés"
-
-msgid "corporate tax computation versions"
-msgstr "versions du calcul de l’impôt des sociétés"
-
-#, python-format
-msgid "Version %(number)s is confirmed and can't change: recompute to make a new version."
-msgstr "La version %(number)s est confirmée et ne peut pas changer : recalculez pour créer une nouvelle version."
-
-msgid "Manual entry"
-msgstr "Saisie manuelle"
-
-msgid "Tax payments (G-09)"
-msgstr "Paiements d’impôt (G-09)"
-
-msgid "paid on"
-msgstr "payé le"
-
-msgid "instalment paid"
-msgstr "acompte versé"
-
-msgid "instalments paid"
-msgstr "acomptes versés"
-
-#, python-format
-msgid "Instalment of %(amount)s on %(day)s"
-msgstr "Acompte de %(amount)s le %(day)s"
-
-msgid "why (source)"
-msgstr "motif (source)"
-
-msgid "decision note"
-msgstr "note de décision"
-
-msgid "rate added"
-msgstr "taux ajouté"
-
-msgid "rate proposal"
-msgstr "proposition de taux"
-
-msgid "rate proposals"
-msgstr "propositions de taux"
-
-msgid "Enter an amount greater than 0."
-msgstr "Entrez un montant supérieur à 0."
-
-msgid "This payment comes from tax payments: change it there."
-msgstr "Ce paiement provient des paiements d’impôt : modifiez-le à cet endroit."
-
-msgid "See the corporate tax computation, its versions, the provision preview and the tax profile"
-msgstr "Voir le calcul de l’impôt des sociétés, ses versions, l’aperçu de la provision et le profil fiscal"
-
-msgid "Compute the corporate tax, change its inputs (loss to apply, instalments paid) and the tax profile"
-msgstr "Calculer l’impôt des sociétés, modifier ses données (perte à appliquer, acomptes versés) et le profil fiscal"
-
-msgid "Confirm the corporate tax computation as the accountant (posts the provision journal to the accounting book)"
-msgstr "Confirmer le calcul de l’impôt des sociétés à titre de comptable (comptabilise l’écriture de provision dans le livre comptable)"
-
-msgid "Add and confirm corporate tax rates and business limits, and accept or reject rate proposals"
-msgstr "Ajouter et confirmer les taux d’impôt des sociétés et les plafonds des affaires, et accepter ou refuser les propositions de taux"
-
-#, python-format
-msgid "%(code)s isn't a province or territory."
-msgstr "%(code)s n’est pas une province ni un territoire."
-
-msgid "Each allocation must be more than 0 % and at most 100 %."
-msgstr "Chaque répartition doit être supérieure à 0 % et d’au plus 100 %."
-
-#, python-format
-msgid "Allocation must total 100 %% (now %(total)s %%)."
-msgstr "La répartition doit totaliser 100 %% (actuellement %(total)s %%)."
-
-#, python-format
-msgid "Choose an account of type %(type)s."
-msgstr "Choisissez un compte de type %(type)s."
-
-msgid "Enter a percentage from 0 to 100."
-msgstr "Entrez un pourcentage de 0 à 100."
-
-msgid "There is no such version."
-msgstr "Cette version n’existe pas."
-
-#, python-format
-msgid "%(module)s locked to %(lock)s: the provision for the tax year ending %(date)s can't be posted. Ask someone who manages lock dates."
-msgstr "%(module)s verrouillé au %(lock)s : la provision de l’année d’imposition se terminant le %(date)s ne peut pas être comptabilisée. Demandez à une personne qui gère les dates de verrouillage."
-
-msgid "Choose the income tax expense and payable accounts in the tax profile first."
-msgstr "Choisissez d’abord les comptes de charge et d’impôts à payer dans le profil fiscal."
-
-#, python-format
-msgid "Provision for income taxes — tax year ending %(date)s (version %(number)s)"
-msgstr "Provision pour impôts sur le revenu — année d’imposition se terminant le %(date)s (version %(number)s)"
-
-#, python-format
-msgid "The provision dated %(date)s can't be posted: %(reason)s"
-msgstr "La provision datée du %(date)s ne peut pas être comptabilisée : %(reason)s"
-
-msgid "Tick that you reviewed the computation before confirming it."
-msgstr "Cochez que vous avez révisé le calcul avant de le confirmer."
-
-msgid "Compute the tax year first."
-msgstr "Calculez d’abord l’année d’imposition."
-
-#, python-format
-msgid "Only the latest version (%(latest)s) can be confirmed."
-msgstr "Seule la dernière version (%(latest)s) peut être confirmée."
-
-#, python-format
-msgid "Version %(number)s is already confirmed."
-msgstr "La version %(number)s est déjà confirmée."
-
-msgid "The books changed after this version was computed: recompute, then confirm."
-msgstr "Les livres ont changé après le calcul de cette version : recalculez, puis confirmez."
-
-#, python-format
-msgid "No %(type)s for %(jurisdiction)s on %(day)s: add the rate in the rates screen before computing."
-msgstr "Aucun %(type)s pour %(jurisdiction)s le %(day)s : ajoutez le taux à l’écran des taux avant de calculer."
-
-#, python-format
-msgid "This period overlaps the rate in force from %(start)s: end that rate the day before first."
-msgstr "Cette période chevauche le taux en vigueur depuis le %(start)s : terminez d’abord ce taux la veille."
-
-msgid "Only a small business rate has a business limit."
-msgstr "Seul un taux des petites entreprises a un plafond des affaires."
-
-msgid "Enter a rate from 0 to 100."
-msgstr "Entrez un taux de 0 à 100."
-
-msgid "The last day can't be before the first."
-msgstr "Le dernier jour ne peut pas précéder le premier."
-
-msgid "Say why (the source of the rate)."
-msgstr "Indiquez le motif (la source du taux)."
-
-msgid "This proposal was already decided."
-msgstr "Cette proposition a déjà été tranchée."
-
-msgid "Say why the proposal is rejected."
-msgstr "Indiquez pourquoi la proposition est refusée."
-
-#, python-format
-msgid "Proposed by %(org)s"
-msgstr "Proposé par %(org)s"
-
-#, python-format
-msgid "You can apply at most %(maximum)s (available losses and net income for tax)."
-msgstr "Vous pouvez appliquer au plus %(maximum)s (pertes disponibles et revenu net aux fins de l’impôt)."
-
-#, python-format
-msgid "Schedule 1 — %(label)s"
-msgstr "Annexe 1 — %(label)s"
-
-msgid "Net income for tax"
-msgstr "Revenu net aux fins de l’impôt"
-
-msgid "Non-capital loss applied"
-msgstr "Perte autre qu’en capital appliquée"
-
-msgid "Non-capital loss of the year"
-msgstr "Perte autre qu’en capital de l’année"
-
-msgid "Taxable income"
-msgstr "Revenu imposable"
-
-msgid "Business limit"
-msgstr "Plafond des affaires"
-
-msgid "Federal tax — small business"
-msgstr "Impôt fédéral — petites entreprises"
-
-msgid "Federal tax — general"
-msgstr "Impôt fédéral — taux général"
-
-msgid "Federal tax"
-msgstr "Impôt fédéral"
-
-#, python-format
-msgid "Provincial tax — %(province)s"
-msgstr "Impôt provincial — %(province)s"
-
-msgid "Instalments paid"
-msgstr "Acomptes versés"
-
-msgid "Balance owing (refund)"
-msgstr "Solde dû (remboursement)"
-
-msgid "Next-year instalments"
-msgstr "Acomptes de l’an prochain"
-
-msgid "Income tax — draft estimate"
-msgstr "Impôt sur le revenu — estimation provisoire"
-
-msgid "Income tax — not computed yet"
-msgstr "Impôt sur le revenu — pas encore calculé"
-
-#, python-format
-msgid "Draft estimate — the %(year)s corporate tax computation isn't confirmed yet (version %(version)s). The income tax shown is an estimate for accountant review."
-msgstr "Estimation provisoire — le calcul de l’impôt des sociétés de %(year)s n’est pas encore confirmé (version %(version)s). L’impôt sur le revenu affiché est une estimation à faire réviser par le comptable."
-
-#, python-format
-msgid "There's no corporate tax computation for %(year)s yet — the income tax line shows 0.00."
-msgstr "Il n’y a pas encore de calcul de l’impôt des sociétés pour %(year)s — la ligne de l’impôt sur le revenu indique 0,00."
-
-msgid "entries were posted after the corporate tax was computed"
-msgstr "des écritures ont été comptabilisées après le calcul de l’impôt des sociétés"
-
-msgid "the CCA claim changed after the corporate tax was computed"
-msgstr "la demande de DPA a changé après le calcul de l’impôt des sociétés"
-
-msgid "an input of the corporate tax computation changed"
-msgstr "une donnée du calcul de l’impôt des sociétés a changé"
-
-msgid "a newer draft computation exists than the confirmed one"
-msgstr "un calcul provisoire plus récent que le calcul confirmé existe"
-
-#, python-format
-msgid "Out of date — %(reasons)s (version %(version)s). The income tax shown may no longer match the books: recompute the corporate tax."
-msgstr "Pas à jour — %(reasons)s (version %(version)s). L’impôt sur le revenu affiché peut ne plus correspondre aux livres : recalculez l’impôt des sociétés."
-
-#, python-format
-msgid "Loss year — net income for tax is a loss of %(loss)s: income tax 0.00, the loss is carried forward (see the loss carry-forward disclosure)."
-msgstr "Année de perte — le revenu net aux fins de l’impôt est une perte de %(loss)s : impôt sur le revenu 0,00, la perte est reportée (voir les pertes reportées)."
-
-#, python-format
-msgid "No CCA claimed for %(year)s yet — amortization is added back and CCA is 0.00. The claim of %(claim)s isn't posted: net income for tax will drop when it is."
-msgstr "Aucune DPA demandée pour %(year)s pour l’instant — l’amortissement est rajouté et la DPA est de 0,00. La demande de %(claim)s n’est pas comptabilisée : le revenu net aux fins de l’impôt baissera quand elle le sera."
-
-#, python-format
-msgid "No CCA claimed for %(year)s yet — amortization is added back and CCA is 0.00. Claim CCA on the CCA schedule if the corporation has depreciable property."
-msgstr "Aucune DPA demandée pour %(year)s pour l’instant — l’amortissement est rajouté et la DPA est de 0,00. Demandez la DPA dans le tableau de la DPA si la société a des biens amortissables."
-
-#, python-format
-msgid "%(class)s — closing UCC"
-msgstr "%(class)s — FNACC de clôture"
-
-msgid "Carrying amount not in a CCA pool"
-msgstr "Valeur comptable hors des catégories de DPA"
-
-#, python-format
-msgid "The tax book carries %(carrying)s on capital asset accounts but the CCA pools hold %(ucc)s: %(difference)s isn't in a CCA pool (land, goodwill, an opening UCC without its ledger or a claim not posted yet). Review the CCA schedule."
-msgstr "Le livre fiscal porte %(carrying)s dans les comptes d’immobilisations, mais les catégories de DPA contiennent %(ucc)s : %(difference)s n’est dans aucune catégorie (terrain, achalandage, FNACC d’ouverture sans ses écritures ou demande pas encore comptabilisée). Vérifiez le tableau de la DPA."
-
-#, python-format
-msgid "%(column)s: assets %(assets)s don't equal liabilities and equity %(other)s."
-msgstr "%(column)s : l’actif de %(assets)s n’est pas égal au passif et aux capitaux propres de %(other)s."
-
-msgid "Amortization added back"
-msgstr "Amortissement rajouté"
-
-msgid "Amortization in the books isn't deductible for tax — it is added back, and tax uses capital cost allowance (CCA) instead."
-msgstr "L’amortissement comptable n’est pas déductible aux fins de l’impôt — il est rajouté, et l’impôt utilise plutôt la déduction pour amortissement (DPA)."
-
-msgid "Capital cost allowance claimed"
-msgstr "Déduction pour amortissement demandée"
-
-msgid "Tax allows capital cost allowance (CCA) on the asset classes instead of book amortization; the claim reduces net income for tax."
-msgstr "L’impôt accorde la déduction pour amortissement (DPA) par catégorie de biens au lieu de l’amortissement comptable; la demande réduit le revenu net aux fins de l’impôt."
-
-msgid "Half of meals and entertainment removed"
-msgstr "Moitié des repas et frais de représentation retirée"
-
-msgid "Only half of meals and entertainment is deductible for tax, so the other half is removed from the expense."
-msgstr "Seule la moitié des repas et frais de représentation est déductible aux fins de l’impôt; l’autre moitié est donc retirée de la dépense."
-
-msgid "Fines and penalties removed"
-msgstr "Amendes et pénalités retirées"
-
-msgid "Fines and penalties are never deductible for tax, so they are removed."
-msgstr "Les amendes et pénalités ne sont jamais déductibles aux fins de l’impôt; elles sont donc retirées."
-
-msgid "Income tax booked, added back"
-msgstr "Impôt comptabilisé, rajouté"
-
-msgid "Income tax recorded in the books isn't an expense for tax — it is added back; the income tax for the year is computed below from net income for tax."
-msgstr "L’impôt sur le revenu inscrit aux livres n’est pas une dépense aux fins de l’impôt — il est rajouté; l’impôt de l’année est calculé plus bas à partir du revenu net aux fins de l’impôt."
-
-msgid "Donations added back"
-msgstr "Dons rajoutés"
-
-msgid "Charitable donations aren't an expense for tax — they are added back and claimed as a deduction from taxable income (Schedule 2) instead."
-msgstr "Les dons de bienfaisance ne sont pas une dépense aux fins de l’impôt — ils sont rajoutés et demandés plutôt en déduction du revenu imposable (Annexe 2)."
-
-msgid "Reserve at year end added back"
-msgstr "Provision de fin d’exercice rajoutée"
-
-msgid "A reserve set up in the books (for example for warranties) isn't deductible until it is actually paid, so the year-end reserve is added back."
-msgstr "Une provision constituée aux livres (par exemple pour garanties) n’est déductible qu’une fois réellement payée; la provision de fin d’exercice est donc rajoutée."
-
-msgid "Reserve at start of year deducted"
-msgstr "Provision de début d’exercice déduite"
-
-msgid "Last year's reserve was added back then; it is deducted this year so the same amount isn't taxed twice."
-msgstr "La provision de l’an dernier a été rajoutée à ce moment-là; elle est déduite cette année pour que le même montant ne soit pas imposé deux fois."
-
-msgid "Other amount added"
-msgstr "Autre montant rajouté"
-
-msgid "Another amount the accountant added to net income for tax (see the journal)."
-msgstr "Autre montant que le comptable a ajouté au revenu net aux fins de l’impôt (voir l’écriture)."
-
-msgid "Other amount deducted"
-msgstr "Autre montant déduit"
-
-msgid "Another amount the accountant deducted from net income for tax (see the journal)."
-msgstr "Autre montant que le comptable a déduit du revenu net aux fins de l’impôt (voir l’écriture)."
-
-msgid "Entries in the accounting book only"
-msgstr "Écritures dans le livre comptable seulement"
-
-msgid "Entries recorded only in the accounting book without a tax category — review them and choose a Schedule 1 category."
-msgstr "Écritures inscrites seulement dans le livre comptable, sans catégorie fiscale — vérifiez-les et choisissez une catégorie de l’Annexe 1."
-
-msgid "Entries in the tax book only"
-msgstr "Écritures dans le livre fiscal seulement"
-
-msgid "Tax adjustments recorded without a Schedule 1 category — review them and choose one."
-msgstr "Ajustements fiscaux inscrits sans catégorie de l’Annexe 1 — vérifiez-les et choisissez-en une."
-
-msgid "Assets at undepreciated capital cost"
-msgstr "Biens à la fraction non amortie du coût en capital"
-
-msgid "Tax shows capital assets at their undepreciated capital cost (UCC) by CCA class instead of cost less book amortization."
-msgstr "L’impôt présente les immobilisations à leur fraction non amortie du coût en capital (FNACC) par catégorie de DPA au lieu du coût moins l’amortissement comptable."
-
-msgid "Income tax for the year added"
-msgstr "Impôt de l’année ajouté"
-
-msgid "The income tax computed for the year (and any earlier year's tax not yet paid) is owed to the government; the books hold it only once it is confirmed and posted."
-msgstr "L’impôt sur le revenu calculé pour l’année (et l’impôt d’années antérieures non encore payé) est dû au gouvernement; les livres ne le contiennent qu’une fois confirmé et comptabilisé."
-
-msgid "Income tax for the year deducted"
-msgstr "Impôt de l’année déduit"
-
-msgid "This year's earnings are shown after the income tax computed for the year."
-msgstr "Les bénéfices de l’année sont présentés après l’impôt sur le revenu calculé pour l’année."
-
-msgid "Earlier years' income tax deducted"
-msgstr "Impôt des années antérieures déduit"
-
-msgid "Earnings of earlier years are shown after the income tax provided for those years."
-msgstr "Les bénéfices des années antérieures sont présentés après l’impôt constaté pour ces années."
-
-msgid "Entries in one book only"
-msgstr "Écritures dans un seul livre"
-
-msgid "Entries recorded only in the accounting book or only in the tax book (tax adjustments) — open the book reconciliation to see them."
-msgstr "Écritures inscrites seulement dans le livre comptable ou seulement dans le livre fiscal (ajustements fiscaux) — ouvrez le rapprochement des livres pour les voir."
-
-msgid "Accounting net income plus the amounts tax doesn't allow, minus the deductions tax allows — Schedule 1 of the T2 return."
-msgstr "Le bénéfice net comptable plus les montants que l’impôt n’accepte pas, moins les déductions que l’impôt accorde — l’Annexe 1 de la déclaration T2."
-
-msgid "Income tax computed"
-msgstr "Impôt sur le revenu calculé"
-
-msgid "Federal and provincial income tax on taxable income, from the corporate tax computation (small business deduction applied where eligible)."
-msgstr "Impôt fédéral et provincial sur le revenu imposable, tiré du calcul de l’impôt des sociétés (déduction accordée aux petites entreprises appliquée s’il y a lieu)."
-
-msgid "Net income after tax"
-msgstr "Bénéfice net après impôt"
-
-msgid "Net income for tax less the income tax computed for the year."
-msgstr "Le revenu net aux fins de l’impôt moins l’impôt sur le revenu calculé pour l’année."
-
-#, python-format
-msgid "%(line)s doesn't reconcile: %(detail)s %(found)s, expected %(wanted)s."
-msgstr "%(line)s ne concorde pas : %(detail)s %(found)s, attendu %(wanted)s."
-
-msgid "accounting + adjustments ="
-msgstr "comptable + ajustements ="
-
-msgid "Total cost of sales"
-msgstr "Total du coût des ventes"
-
-msgid "Total operating expenses"
-msgstr "Total des charges d’exploitation"
-
-msgid "Total other income"
-msgstr "Total des autres produits"
-
-msgid "Other expenses"
-msgstr "Autres charges"
-
-msgid "Total other expenses"
-msgstr "Total des autres charges"
-
-msgid "Income taxes recorded in the books"
-msgstr "Impôts sur le revenu inscrits aux livres"
-
-msgid "Total income taxes recorded in the books"
-msgstr "Total des impôts sur le revenu inscrits aux livres"
-
-msgid "Income tax (computed)"
-msgstr "Impôt sur le revenu (calculé)"
-
-msgid "Total current assets"
-msgstr "Total de l’actif à court terme"
-
-msgid "Capital assets at UCC"
-msgstr "Immobilisations à la FNACC"
-
-msgid "Total capital assets"
-msgstr "Total des immobilisations"
-
-msgid "Other non-current assets"
-msgstr "Autres actifs à long terme"
-
-msgid "Total other non-current assets"
-msgstr "Total des autres actifs à long terme"
-
-msgid "Current income tax payable"
-msgstr "Impôt sur le revenu exigible"
-
-msgid "Total current liabilities"
-msgstr "Total du passif à court terme"
-
-msgid "Total long-term liabilities"
-msgstr "Total du passif à long terme"
-
-msgid "Current year earnings after tax"
-msgstr "Bénéfices de l’exercice après impôt"
-
-msgid "Income statement for tax purposes"
-msgstr "État des résultats aux fins de l’impôt"
-
-msgid "The tax book's income statement — CCA instead of amortization, non-deductible amounts removed — with net income for tax, the income tax computed by the corporate tax computation and net income after tax, alone or beside the accounting book."
-msgstr "L’état des résultats du livre fiscal — DPA au lieu de l’amortissement, montants non déductibles retirés — avec le revenu net aux fins de l’impôt, l’impôt sur le revenu tiré du calcul de l’impôt des sociétés et le bénéfice net après impôt, seul ou à côté du livre comptable."
-
-msgid "tax income statement"
-msgstr "état des résultats fiscal"
-
-msgid "Schedule 1"
-msgstr "Annexe 1"
-
-msgid "Balance sheet for tax purposes"
-msgstr "Bilan aux fins de l’impôt"
-
-msgid "The tax book's balance sheet at the tax year end — capital assets at UCC, current income tax payable, the loss carry-forward disclosure — alone or beside the accounting book."
-msgstr "Le bilan du livre fiscal à la fin de l’année d’imposition — immobilisations à la FNACC, impôt sur le revenu exigible, pertes reportées — seul ou à côté du livre comptable."
-
-msgid "tax balance sheet"
-msgstr "bilan fiscal"
-
-msgid "Choose a tax year."
-msgstr "Choisissez une année d’imposition."
-
-msgid "Capital assets — book value to UCC"
-msgstr "Immobilisations — de la valeur comptable à la FNACC"
-
-msgid "Accounting net book value"
-msgstr "Valeur comptable nette"
-
-msgid "+ Book amortization removed"
-msgstr "+ Amortissement comptable retiré"
-
-msgid "+ Capital cost allowance claimed"
-msgstr "+ Déduction pour amortissement demandée"
-
-msgid "= Tax-book carrying amount"
-msgstr "= Valeur dans le livre fiscal"
-
-msgid "UCC at year end (Schedule 8)"
-msgstr "FNACC à la fin de l’année (Annexe 8)"
-
-msgid "Difference (not in a CCA pool)"
-msgstr "Écart (hors des catégories de DPA)"
-
-msgid "Non-capital losses carried forward"
-msgstr "Pertes autres qu’en capital reportées"
-
-#, python-format
-msgid "%(year)s: created %(created)s, applied %(applied)s, expires %(expires)s"
-msgstr "%(year)s : subie %(created)s, appliquée %(applied)s, expire en %(expires)s"
-
-msgid "Available at the year end"
-msgstr "Disponible à la fin de l’année"
-
-msgid "Numo9 provides software, not tax advice: the income tax comes from the corporate tax computation your accountant confirms."
-msgstr "Numo9 fournit un logiciel, pas des conseils fiscaux : l’impôt sur le revenu provient du calcul de l’impôt des sociétés que votre comptable confirme."

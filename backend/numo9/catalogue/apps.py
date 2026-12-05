@@ -24,11 +24,11 @@ def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
 
     # The migration state's (historical) models, like the data migration itself: seeding is not
     # an audited change (U-01-T14 audits changes made to the catalogue afterwards). Later phases'
-    # keys (0004 items, H-01; 0005 finance loans, FN-01; 0006 project time, J-02; 0007 fixed
-    # assets, I-01; 0008 budgets, K-04; 0009 the CCA claim, I-03; 0010 inventory analytics, H-09;
-    # 0011 sheets, L-01; 0012 finance credit terms, FN-04; 0013 the EOQ engine, H-11; 0014 GIFI
-    # export, G-07; 0015 payroll core, N-01; 0016 finance reports, FN-05) are re-seeded the same
-    # way.
+    # keys (0004 items, H-01; 0005 finance loans, FN-01; 0006 project time, J-02; 0007 fixed assets,
+    # I-01; 0008 budgets, K-04; 0009 the CCA claim, I-03; 0010 inventory analytics, H-09; 0011
+    # sheets, L-01; 0012 finance credit terms, FN-04; 0013 the EOQ engine, H-11; 0014 GIFI export,
+    # G-07; 0015 payroll core, N-01; 0016 finance reports, FN-05; 0017 inventory pricing, H-12; 0018
+    # HR core, M-01; 0019 corporate tax, G-08) are re-seeded the same way.
     for module in (
         "0003_seed_catalogue",
         "0004_items_feature_keys",
