@@ -25,6 +25,8 @@ ignored, like ``v``.
 A comment (``c``) whose text is new or changed is stamped with the saver's name and the time; an
 unchanged comment keeps its stamp.
 
+A saved change clears the workbook's sign-offs (L-03-T05, ``signoffs_cleared``).
+
 A read-only workbook (L-03 period lock; a deleted workbook) refuses patches.
 """
 
@@ -43,6 +45,7 @@ from .cells import is_blank, validate_cell
 from .ledger import Chart
 from .models import CellChange, CellData, SheetsError, Worksheet
 from .recalc import formula_values, workbook_cells
+from .signoff import clear_signoffs
 
 MAX_CHANGES = 20_000
 
@@ -62,6 +65,8 @@ class PatchResult:
     conflicts: list[Conflict] = field(default_factory=list)
     remote: dict[str, Any] = field(default_factory=dict)
     values: dict[str, Any] = field(default_factory=dict)
+    #: The change cleared the workbook's sign-offs (L-03-T05).
+    signoffs_cleared: bool = False
 
 
 class PatchError(ValidationError):
@@ -219,6 +224,7 @@ def apply_patch(
             ).save()
             type(workbook)._base_manager.filter(pk=workbook.pk).update(updated_by=user)
             result.version = data.version
+            result.signoffs_cleared = clear_signoffs(workbook, user)
         mine = set(result.applied)
         result.remote = {
             where: data.cells.get(where)

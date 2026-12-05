@@ -100,6 +100,25 @@ class Workbook(AuditedModel, OrgOwnedModel):
         related_name="+",
         verbose_name=_("updated by"),
     )
+    # Sign-off (L-03-T05): prepared, then reviewed by someone else; cleared by any later change.
+    prepared_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("prepared by"),
+    )
+    prepared_at = models.DateTimeField(_("prepared at"), null=True, blank=True)
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reviewed by"),
+    )
+    reviewed_at = models.DateTimeField(_("reviewed at"), null=True, blank=True)
 
     audit_exclude: ClassVar[frozenset[str]] = frozenset({"version", "updated_by"})
 
@@ -119,6 +138,16 @@ class Workbook(AuditedModel, OrgOwnedModel):
                 | models.Q(period_end__isnull=True)
                 | models.Q(period_end__gte=models.F("period_start")),
                 name="sheets_workbook_period_order",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(reviewed_at__isnull=True) | models.Q(prepared_at__isnull=False),
+                name="sheets_workbook_reviewed_after_prepared",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(reviewed_by__isnull=True)
+                | models.Q(prepared_by__isnull=True)
+                | ~models.Q(reviewed_by=models.F("prepared_by")),
+                name="sheets_workbook_reviewer_not_preparer",
             ),
         ]
         indexes: ClassVar[list[models.Index]] = [

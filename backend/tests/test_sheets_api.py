@@ -222,9 +222,8 @@ def test_in_openapi_schema(ctx: dict[str, Any]) -> None:
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.sheets_sweep_urls")
-    assert (
-        len(results) == 12
-    )  # L-02: refresh, ledger-status; L-03: templates, instantiate, versions, restore
+    # L-02: refresh, ledger-status; L-03: templates, instantiate, versions, restore, signoff
+    assert len(results) == 13
     assert [r.problems for r in results if not r.ok] == []
 
 

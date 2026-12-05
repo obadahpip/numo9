@@ -20,6 +20,7 @@ urlpatterns = [
     path(f"{WORKBOOK}/tabs", api.TabListView.as_view(), name="sheet-tabs"),
     path(f"{WORKBOOK}/refresh", api.WorkbookRefreshView.as_view(), name="sheet-refresh"),
     path(f"{WORKBOOK}/versions", api.VersionListView.as_view(), name="sheet-versions"),
+    path(f"{WORKBOOK}/signoff", api.SignOffView.as_view(), name="sheet-signoff"),
     path(
         f"{ORG}sheets/<uuid:workbook_public_id>/versions/<uuid:public_id>/restore",
         api.VersionRestoreView.as_view(),

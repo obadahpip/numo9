@@ -649,6 +649,7 @@ row-level security; workbooks and tabs are soft-deleted. Workbook changes are au
 | `template_origin`, `template_ref` | varchar(200), uuid | no, yes | The template (name, version id) it was made from; empty = a blank sheet (filled by L-03) |
 | `version` | integer | no | Structure version: +1 when a tab is added, renamed, moved or deleted |
 | `updated_by_id` | bigint → user | yes | Who saved last |
+| `prepared_by_id`, `prepared_at`, `reviewed_by_id`, `reviewed_at` | bigint → user, timestamptz | yes | Sign-off (L-03-T05): reviewed only after prepared (`sheets_workbook_reviewed_after_prepared`), reviewer ≠ preparer (`sheets_workbook_reviewer_not_preparer`); cleared by any later change |
 
 ### `sheets_worksheet` — Worksheet (tab) {#sheets-worksheet}
 
