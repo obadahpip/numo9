@@ -62,6 +62,7 @@ from django.utils.translation import gettext as _
 
 from numo9.reports.engine import ReportRow
 
+from .statement_explanations import annotate, explain
 from .statement_side import assert_reconciled, side_by_side
 from .statements import (
     IS_LAYOUT,
@@ -320,6 +321,14 @@ def build_income(
     income_tax_values(tax, line)
     rows = render(IS_LAYOUT, tax)
     explanations = row_explanations(groups)
+    # K-08-T09: the computed lines explain themselves too.
+    explanations["net_income_for_tax"] = [
+        {
+            "category": "net_income_for_tax",
+            "amount": f"{schedule.total_additions - schedule.total_deductions:.2f}",
+        }
+    ]
+    explanations["income_tax"] = [{"category": "income_tax", "amount": f"{line.amount:.2f}"}]
     problems: list[dict[str, Any]] = []
     if view == SIDE_BY_SIDE:
         # K-08-T08: the accounting book beside it — booked income taxes above net income (added
@@ -337,8 +346,11 @@ def build_income(
         expected["net_income_for_tax"] = schedule.total_additions - schedule.total_deductions
         expected["income_tax"] = line.amount
         problems = assert_reconciled(rows, expected, organisation)
+    adjustments = [group.as_dict() for group in groups]
+    for item in adjustments:
+        item["explanation"] = explain(item["key"])[1]
     extras: dict[str, Any] = {
-        "adjustments": [group.as_dict() for group in groups],
+        "adjustments": adjustments,
         "schedule1": {
             "accounting_net_income": f"{schedule.accounting_net_income:.2f}",
             "total_additions": f"{schedule.total_additions:.2f}",
@@ -346,7 +358,7 @@ def build_income(
             "tax_net_income": f"{schedule.tax_net_income:.2f}",
             "reconciled": schedule.difference == ZERO,
         },
-        "explanations": explanations,
+        "explanations": annotate(explanations),
         "tax_line": line.as_dict(),
         "loss_carry_forward": loss_carry_forward(organisation, tax_year).as_dict(),
         "alerts": [*problems, *tax_line_alerts(line), *loss_alerts(line)],
@@ -731,7 +743,7 @@ def build_balance(
         },
         "ucc_reconciliation": reconciliation.as_dict(),
         "loss_carry_forward": loss_carry_forward(organisation, tax_year).as_dict(),
-        "explanations": explanations,
+        "explanations": annotate(explanations),
         "alerts": [*alerts, *loss_alerts(line)],
         "reconciled": not problems,
     }
