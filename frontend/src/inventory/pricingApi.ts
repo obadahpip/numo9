@@ -215,7 +215,14 @@ export interface ApplyResult {
   counts: { changed: number; new: number; skipped: number; failed: number };
   rows: ApplyRow[];
   /** A large scenario applies as a background job (H-12-T15). */
-  job?: { id: string; status: string; done: boolean; progress: { done: number; total: number } };
+  job?: {
+    id: string;
+    status: string;
+    done: boolean;
+    progress: { done: number; total: number | null };
+    error?: string;
+  };
+  audit_batch?: string | null;
 }
 
 export interface Refusal {

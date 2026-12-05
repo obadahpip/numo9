@@ -350,6 +350,11 @@ urlpatterns += [
         name="inventory-scenario-apply",
     ),
     path(
+        f"{SCENARIO}/apply/<uuid:job_id>",
+        pricing_api.ScenarioApplyJobView.as_view(),
+        name="inventory-scenario-apply-job",
+    ),
+    path(
         f"{ORG}pricing/variable-costs",
         pricing_api.RuleListView.as_view(),
         name="inventory-variable-costs",

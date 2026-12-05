@@ -1,13 +1,15 @@
 """Celery tasks of the inventory app (found by Celery's autodiscovery of ``tasks`` modules): the
 costing recalculation (H-05-T09), the daily batch expiry alerts (H-06-T09), the nightly
 low-stock alerts (H-07-T03), the nightly rebuild of the analytics facts with its on-demand
-refresh (H-09-T05), the nightly daily stock snapshots (H-10-T02) and the weekly reorder digest
-(H-11-T16)."""
+refresh (H-09-T05), the nightly daily stock snapshots (H-10-T02), the weekly reorder digest
+(H-11-T16) and a price scenario applied in the background (H-12-T15)."""
 
 from __future__ import annotations
 
+from typing import Any
+
 from numo9.jobs.queues import DEFAULT
-from numo9.jobs.runtime import platform_job
+from numo9.jobs.runtime import org_job, platform_job
 
 from .analytics_refresh import NIGHTLY as REBUILD_SALES_FACTS
 from .analytics_refresh import nightly as rebuild_all_sales_facts
@@ -59,10 +61,25 @@ def stock_snapshots() -> dict[str, object]:
     return snapshots_nightly()
 
 
+@org_job(name="numo9.inventory.price_scenario_apply", queue=DEFAULT, max_retries=0, atomic=False)
+def run_scenario_apply(
+    *, org_id: str, scenario: str, price_list: str, effective_from: str
+) -> dict[str, Any]:
+    """A price scenario applied to a price list in the background, one result row per line
+    (``pricing_apply.run_apply_job``, H-12-T15)."""
+    from numo9.jobs.runtime import current_job
+
+    from .pricing_apply import run_apply_job
+
+    run = current_job()
+    return run_apply_job(scenario, price_list, effective_from, run.created_by if run else None)
+
+
 __all__ = [
     "expiry_alerts",
     "low_stock_alerts",
     "rebuild_sales_facts",
+    "run_scenario_apply",
     "recalculate_costs",
     "refresh_sales_facts",
     "reorder_digest",

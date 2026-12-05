@@ -17,7 +17,9 @@
 - ``price-scenarios/compare?ids=a,b,c`` — GET up to 3 scenarios side by side with their baselines
   and the one with the highest Δ CM named.
 - ``price-scenarios/<id>/apply`` — POST ``{price_list, effective_from, preview}``: the preview
-  (old → new, nothing written) or the apply (``numo9.inventory.pricing_apply``).
+  (old → new, nothing written) or the apply (``numo9.inventory.pricing_apply``); a scenario of more
+  than 200 lines applies as a background job (202 with the job; H-12-T15) and
+  ``price-scenarios/<id>/apply/<job>`` (GET) shows its progress and, once done, one row per line.
 - ``pricing/variable-costs`` (GET, POST) and ``pricing/variable-costs/<id>`` (PATCH, DELETE) — the
   variable cost rules.
 - ``pricing/settings`` — GET / PUT the minimum contribution margin of the guard rails.
@@ -651,16 +653,39 @@ class ApplySerializer(serializers.Serializer[Any]):
     preview = serializers.BooleanField(default=False)
 
 
+def job_body(run: Any) -> dict[str, Any]:
+    """An apply job (H-12-T15): status and progress; once done, the apply result (counts, one row
+    per line, audit batch)."""
+    result = run.result if isinstance(run.result, dict) else {}
+    done = run.status in ("succeeded", "failed", "dead")
+    return {
+        "applied": bool(result.get("applied")) and run.status == "succeeded",
+        "counts": result.get("counts"),
+        "rows": result.get("rows", []),
+        "audit_batch": result.get("audit_batch"),
+        "job": {
+            "id": str(run.public_id),
+            "status": run.status,
+            "done": done,
+            "progress": {"done": run.progress_done, "total": run.progress_total},
+            "error": run.error_message,
+        },
+    }
+
+
 def apply_body(
     organisation: Any, scenario: PriceScenario, data: dict[str, Any], user: Any
 ) -> Response:
     from numo9.items.models import PriceList
 
-    from .pricing_apply import apply_preview, apply_scenario
+    from .pricing_apply import apply_preview, apply_scenario, start_apply_job
 
     price_list = _found(PriceList, organisation, data["price_list"], "price_list")
     if data["preview"]:
         return Response(apply_preview(scenario, price_list, data["effective_from"], user))
+    if scenario.lines.count() > SYNC_APPLY_LINES:
+        run = start_apply_job(scenario, price_list, data["effective_from"], user)
+        return Response(job_body(run), status=202)
     return Response(apply_scenario(scenario, price_list, data["effective_from"], user))
 
 
@@ -680,6 +705,33 @@ class ScenarioApplyView(APIView):
         scenario = _scenario(organisation, public_id)
         data = _valid(ApplySerializer, request.data)
         return _guard(lambda: apply_body(organisation, scenario, data, request.user))
+
+
+class ScenarioApplyJobView(APIView):
+    queryset = PriceScenario._base_manager.none()
+
+    @requires_permission(PRICING_APPLY.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="inventory_price_scenario_apply_job",
+        summary="Progress and per-row result of a scenario applied in the background",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any, job_id: Any) -> Response:
+        from numo9.jobs.models import JobRun
+
+        from .pricing_apply import JOB
+
+        scenario = _scenario(current_org(), public_id)
+        run = JobRun.objects.filter(
+            public_id=job_id,
+            task_name=JOB,
+            created_by=request.user,
+            payload__scenario=str(scenario.public_id),
+        ).first()
+        if run is None:
+            raise NotFound(_("There's no apply job with this id."))
+        return Response(job_body(run))
 
 
 # ---- variable cost rules and settings ------------------------------------------------------------

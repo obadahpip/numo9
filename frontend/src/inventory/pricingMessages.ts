@@ -896,6 +896,17 @@ export const pa = defineMessages({
       "Applied to {list} from {date}: {changed} changed, {added} added, {skipped} skipped, {failed} failed. The scenario is now applied.",
     description: "Result",
   },
+  background: {
+    id: "inventory.pricing.apply.background",
+    defaultMessage: "Applying in the background: {done} of {total} lines…",
+    description: "Progress of a large apply (a job)",
+  },
+  jobFailed: {
+    id: "inventory.pricing.apply.jobFailed",
+    defaultMessage:
+      "The background apply stopped. Prices already changed stay; run it again to finish.",
+    description: "A failed apply job",
+  },
   audit: {
     id: "inventory.pricing.apply.audit",
     defaultMessage: "Open the audit log",

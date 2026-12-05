@@ -6,7 +6,9 @@
  * before), "Preview" → one row per line, price now → new price, from, old price ends and what will
  * happen (will change / new price / skipped with the reason), the guard-rail warnings repeated
  * and the permission named; "Apply n prices" → the result with the counts and a link to the audit
- * log of the apply (its audit batch). Live prices are unchanged until "Apply".
+ * log of the apply (its audit batch). Live prices are unchanged until "Apply". A scenario of more
+ * than 200 lines applies in the background (H-12-T15): the step follows the job's progress, then
+ * shows the same result with one row per line.
  */
 import { Badge, Button, Dialog, formatMoney, Input, Select, type AppLocale } from "@numo9/ui";
 import { useLocale } from "next-intl";
@@ -41,12 +43,15 @@ export function addDays(day: string, days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export function ApplyStep({
   org,
   scenario,
   onApplied,
   today,
   defaultOpen = false,
+  pollMs = 1000,
 }: Readonly<{
   org: string;
   scenario: Scenario;
@@ -54,6 +59,8 @@ export function ApplyStep({
   /** Today's date (YYYY-MM-DD); the default effective date is the day after. */
   today?: string;
   defaultOpen?: boolean;
+  /** How often a background apply is polled (ms). */
+  pollMs?: number;
 }>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -64,9 +71,10 @@ export function ApplyStep({
   const [priceList, setPriceList] = useState(scenario.price_list?.id ?? "");
   const [date, setDate] = useState(addDays(start, 1));
   const [preview, setPreview] = useState<ApplyResult | null>(null);
-  const [result, setResult] = useState<(ApplyResult & { audit_batch?: string }) | null>(null);
+  const [result, setResult] = useState<ApplyResult | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<{ done: number; total: number | null } | null>(null);
 
   useEffect(() => {
     if (!open || lists.length) return;
@@ -87,6 +95,11 @@ export function ApplyStep({
       effective_from: date,
       preview: asPreview,
     });
+    if (response.status === 202) {
+      // H-12-T15: a large scenario applies as a background job — follow its progress.
+      await follow((response.body as ApplyResult).job!.id);
+      return;
+    }
     setBusy(false);
     if (response.status !== 200) {
       setError((response.body as Refusal | null)?.detail || fm(pm.failed));
@@ -98,6 +111,30 @@ export function ApplyStep({
       setResult(body);
       const next = await pricingApi.scenario(org, scenario.id);
       if (next.status === 200) onApplied(next.body);
+    }
+  };
+  const follow = async (job: string) => {
+    for (;;) {
+      const polled = await pricingApi.applyJob(org, scenario.id, job);
+      if (polled.status !== 200) {
+        setBusy(false);
+        setError((polled.body as Refusal | null)?.detail || fm(pm.failed));
+        return;
+      }
+      const body = polled.body as ApplyResult;
+      setProgress(body.job?.progress ?? null);
+      if (body.job?.done) {
+        setBusy(false);
+        if (!body.applied) {
+          setError(body.job.error || fm(pa.jobFailed));
+          return;
+        }
+        setResult(body);
+        const next = await pricingApi.scenario(org, scenario.id);
+        if (next.status === 200) onApplied(next.body);
+        return;
+      }
+      await wait(pollMs);
     }
   };
   const rows = (result ?? preview)?.rows ?? [];
@@ -248,6 +285,11 @@ export function ApplyStep({
           </p>
         ) : null}
         {!result ? <p className="text-xs text-fg-muted">{fm(pa.permission)}</p> : null}
+        {progress && !result && !error ? (
+          <p role="status" className="text-sm" data-testid="apply-progress">
+            {fm(pa.background, { done: progress.done, total: progress.total ?? 0 })}
+          </p>
+        ) : null}
         {result ? (
           <div
             role="status"

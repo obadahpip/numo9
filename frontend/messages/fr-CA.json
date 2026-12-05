@@ -5686,7 +5686,9 @@
         "preview": "Aperçu",
         "priceList": "Liste de prix",
         "title": "Appliquer le scénario à une liste de prix",
-        "warned": "{count, plural, one {# ligne a} other {# lignes ont}} des avertissements de garde-fou. L’application est permise; les avertissements restent dans le scénario."
+        "warned": "{count, plural, one {# ligne a} other {# lignes ont}} des avertissements de garde-fou. L’application est permise; les avertissements restent dans le scénario.",
+        "background": "Application en arrière-plan : {done} lignes sur {total}…",
+        "jobFailed": "L’application en arrière-plan s’est arrêtée. Les prix déjà modifiés restent; relancez-la pour terminer."
       },
       "compare": {
         "apply": "Appliquer {name}…",

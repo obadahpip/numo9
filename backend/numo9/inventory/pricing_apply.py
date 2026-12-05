@@ -294,3 +294,56 @@ def apply_scenario(
         result = execute(locked, price_list, effective_from, user)
     scenario.refresh_from_db()
     return result
+
+
+# ---- the bulk update as a background job (H-12-T15) ---------------------------------------------
+
+#: The job's name (``numo9.inventory.tasks.run_scenario_apply``).
+JOB = "numo9.inventory.price_scenario_apply"
+#: Progress is reported every so many lines.
+PROGRESS_EVERY = 50
+
+
+def start_apply_job(
+    scenario: PriceScenario, price_list: Any, effective_from: dt.date, user: Any
+) -> Any:
+    """Check now (the same refusals as an immediate apply), then apply in the background: one
+    ``JobRun`` per scenario (a second request returns the same run). The job's result is the apply
+    result — counts and one row per line (changed / new / skipped / failed with the reason)."""
+    from numo9.jobs.runtime import start_job
+
+    from .tasks import run_scenario_apply
+
+    with org_context(scenario.organisation):
+        check(scenario, price_list, effective_from, user)
+    return start_job(
+        run_scenario_apply,
+        organisation=scenario.organisation,
+        key=f"apply:{scenario.public_id}",
+        created_by=user,
+        scenario=str(scenario.public_id),
+        price_list=str(price_list.public_id),
+        effective_from=effective_from.isoformat(),
+    )
+
+
+def run_apply_job(
+    scenario_ref: str, price_list_ref: str, effective_from: str, user: Any
+) -> dict[str, Any]:
+    """The job's body: the checks again (the scenario may have changed meanwhile), then every line
+    in its own transaction with progress every 50 lines (visible while it runs); the scenario
+    becomes applied at the end. Safe to repeat: a line already applied on the date is skipped
+    ("a price already starts on …")."""
+    from numo9.items.models import PriceList
+    from numo9.jobs.runtime import current_job, report_progress
+
+    scenario = PriceScenario.objects.get(public_id=scenario_ref)
+    price_list = PriceList.objects.get(public_id=price_list_ref)
+    day = dt.date.fromisoformat(effective_from)
+    check(scenario, price_list, day, user)
+
+    def progress(done: int, total: int) -> None:
+        if current_job() is not None and (done % PROGRESS_EVERY == 0 or done == total):
+            report_progress(done, total)
+
+    return execute(scenario, price_list, day, user, progress=progress)

@@ -252,7 +252,8 @@ def test_openapi_and_tenant_sweep(ctx: dict[str, Any]) -> None:
     routes = (
         "analytics/margins", "price-scenarios", "price-scenarios/compare",
         "price-scenarios/{public_id}", "price-scenarios/{public_id}/project",
-        "price-scenarios/{public_id}/apply", "pricing/variable-costs",
+        "price-scenarios/{public_id}/apply", "price-scenarios/{public_id}/apply/{job_id}",
+        "pricing/variable-costs",
         "pricing/variable-costs/{public_id}", "pricing/settings",
     )  # fmt: skip
     for route in routes:

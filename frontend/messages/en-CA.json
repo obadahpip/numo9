@@ -5686,7 +5686,9 @@
         "preview": "Preview",
         "priceList": "Price list",
         "title": "Apply scenario to a price list",
-        "warned": "{count, plural, one {# line has} other {# lines have}} guard-rail warnings. Applying is allowed; the warnings stay in the scenario."
+        "warned": "{count, plural, one {# line has} other {# lines have}} guard-rail warnings. Applying is allowed; the warnings stay in the scenario.",
+        "background": "Applying in the background: {done} of {total} lines…",
+        "jobFailed": "The background apply stopped. Prices already changed stay; run it again to finish."
       },
       "compare": {
         "apply": "Apply {name}…",

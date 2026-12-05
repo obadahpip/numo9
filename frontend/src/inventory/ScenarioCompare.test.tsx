@@ -174,3 +174,64 @@ describe("ApplyStep (H-12-T13)", () => {
     expect(onApplied).toHaveBeenCalled();
   });
 });
+
+describe("ApplyStep background job (H-12-T15)", () => {
+  it("follows a large apply's job to its per-row result", async () => {
+    let polls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        serveJson((url) => {
+          if (url.endsWith("/price-lists"))
+            return {
+              body: {
+                results: [{ id: "pl-retail", name: "Retail", currency: "CAD", is_default: true }],
+              },
+            };
+          if (url.endsWith("/apply"))
+            return {
+              status: 202,
+              body: { applied: false, counts: null, rows: [],
+                job: { id: "job-1", status: "queued", done: false, progress: { done: 0, total: null } } },
+            }; // prettier-ignore
+          if (url.includes("/apply/job-1")) {
+            polls += 1;
+            const done = polls > 1;
+            return {
+              body: {
+                applied: done, audit_batch: done ? "batch-9" : null,
+                counts: done ? { changed: 999, new: 0, skipped: 1, failed: 0 } : null,
+                rows: [],
+                job: { id: "job-1", status: done ? "succeeded" : "running", done,
+                  progress: { done: done ? 1000 : 450, total: 1000 } },
+              },
+            }; // prettier-ignore
+          }
+          return { body: scenario({ status: "applied" }) };
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderWithIntl(
+      <ApplyStep
+        org={ORG}
+        scenario={scenario()}
+        onApplied={vi.fn()}
+        today="2027-01-03"
+        pollMs={1}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Apply…" }));
+    const dialog = await screen.findByRole("dialog", { name: "Apply scenario to a price list" });
+    // A preview first (the mock answers 202 for every apply call: the job path).
+    await user.click(within(dialog).getByRole("button", { name: "Preview" }));
+    expect(await within(dialog).findByTestId("apply-done")).toHaveTextContent(
+      "999 changed, 0 added, 1 skipped, 0 failed",
+    );
+    expect(polls).toBe(2);
+    expect(within(dialog).getByRole("link", { name: "Open the audit log" })).toHaveAttribute(
+      "href",
+      `/o/${ORG}/settings/audit-log?batch=batch-9`,
+    );
+  });
+});
