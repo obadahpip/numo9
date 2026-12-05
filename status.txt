@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1732   Remaining: 1055   Progress: 62.15%
+TOTAL ATOMIC TASKS: 2787   Completed: 1733   Remaining: 1054   Progress: 62.18%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2189,7 +2189,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-05-T13 — Docs
 
 [M-04]
-❌ M-04-T08 — Acknowledgement model (worker, document version, acknowledged_at, IP)
+✅ M-04-T08 — Acknowledgement model (worker, document version, acknowledged_at, IP)
 
 [N-02]
 ❌ N-02-T06 — Pre-flight checks service (TD1 missing, bank missing for DD, invalid SIN, terminated with hours, province change, negative net, missing GL mapping)

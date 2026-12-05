@@ -24996,3 +24996,58 @@ msgstr ""
 #, python-format
 msgid "%(name)s has no %(year)s %(forms)s. The basic personal amount is used until one is entered."
 msgstr ""
+
+msgid "Sign in to acknowledge."
+msgstr ""
+
+msgid "Choose how it was acknowledged."
+msgstr ""
+
+#, python-format
+msgid "Only %(name)s can acknowledge this in self-service."
+msgstr ""
+
+msgid "A newer version replaced this one: acknowledge the current version."
+msgstr ""
+
+msgid "Waiting for acknowledgement"
+msgstr ""
+
+msgid "Replaced by a newer version"
+msgstr ""
+
+msgid "In self-service"
+msgstr ""
+
+msgid "Recorded by HR (signed on paper)"
+msgstr ""
+
+msgid "document version ID"
+msgstr ""
+
+msgid "document version"
+msgstr ""
+
+msgid "document title"
+msgstr ""
+
+msgid "requested at"
+msgstr ""
+
+msgid "how"
+msgstr ""
+
+msgid "reminders sent"
+msgstr ""
+
+msgid "last reminded at"
+msgstr ""
+
+msgid "acknowledgement"
+msgstr ""
+
+msgid "acknowledgements"
+msgstr ""
+
+msgid "An acknowledgement can't be changed once given."
+msgstr ""

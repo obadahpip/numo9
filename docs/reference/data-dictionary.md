@@ -2713,3 +2713,21 @@ row-level security.
 | `inputs` | jsonb | no | Values typed in (registry input keys only) |
 | `emailed_to`, `email_message` | varchar, uuid | no / yes | Address and `notifications_emailmessage.public_id` when emailed |
 | `created_by_id`, `created_at`, `updated_at`, `deleted_at` | | | `OrgOwnedModel` |
+
+### `hrdocs_acknowledgement` — Acknowledgement {#hrdocs-acknowledgement}
+
+A worker's acknowledgement of one version of a document — a policy version (M-04-T08, M-05-T07).
+Business record: `OrgOwnedModel` + `AuditedModel`, row-level security. An acknowledged row never
+changes (`hrdocs.ack.locked`); a new version asks again with a new row.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint | no | → `people_worker` (protected) |
+| `document_type`, `document_id` | varchar(100), uuid | no | The version's model label (`hrdocs.PolicyVersion`) and public id; one live row per worker and version (`hrdocs_ack_once_per_version`) |
+| `document_version`, `document_title` | integer, varchar(200) | no | Version number (≥ 1) and title as acknowledged |
+| `status` | varchar(12) | no | `pending`, `acknowledged` (needs `acknowledged_at` and `method` — `hrdocs_ack_acknowledged_complete`), `superseded` |
+| `requested_at` | timestamptz | yes | When the worker was asked (publication) |
+| `acknowledged_at`, `acknowledged_by_id` | timestamptz, bigint → user | yes | When and by whom |
+| `method` | varchar(12) | no | `self_service`, `recorded` (HR, signed paper copy) |
+| `ip_address`, `user_agent` | inet, varchar(300) | yes, no | From the request (audit context) |
+| `reminder_count`, `last_reminded_at` | smallint, timestamptz | no, yes | Reminders sent (M-05-T09) |

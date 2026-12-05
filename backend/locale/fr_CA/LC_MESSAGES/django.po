@@ -26734,6 +26734,61 @@ msgstr "%(first)s ou %(second)s"
 msgid "%(name)s has no %(year)s %(forms)s. The basic personal amount is used until one is entered."
 msgstr "%(name)s n’a pas de %(forms)s pour %(year)s. Le montant personnel de base s’applique jusqu’à ce qu’un formulaire soit saisi."
 
+msgid "Sign in to acknowledge."
+msgstr "Connectez-vous pour confirmer la prise de connaissance."
+
+msgid "Choose how it was acknowledged."
+msgstr "Choisissez comment la prise de connaissance a été faite."
+
+#, python-format
+msgid "Only %(name)s can acknowledge this in self-service."
+msgstr "Seule la personne concernée (%(name)s) peut confirmer la prise de connaissance en libre-service."
+
+msgid "A newer version replaced this one: acknowledge the current version."
+msgstr "Une version plus récente a remplacé celle-ci : confirmez la prise de connaissance de la version en vigueur."
+
+msgid "Waiting for acknowledgement"
+msgstr "En attente de confirmation"
+
+msgid "Replaced by a newer version"
+msgstr "Remplacée par une version plus récente"
+
+msgid "In self-service"
+msgstr "En libre-service"
+
+msgid "Recorded by HR (signed on paper)"
+msgstr "Consignée par les RH (signée sur papier)"
+
+msgid "document version ID"
+msgstr "identifiant de la version du document"
+
+msgid "document version"
+msgstr "version du document"
+
+msgid "document title"
+msgstr "titre du document"
+
+msgid "requested at"
+msgstr "demandée le"
+
+msgid "how"
+msgstr "mode"
+
+msgid "reminders sent"
+msgstr "rappels envoyés"
+
+msgid "last reminded at"
+msgstr "dernier rappel le"
+
+msgid "acknowledgement"
+msgstr "prise de connaissance"
+
+msgid "acknowledgements"
+msgstr "prises de connaissance"
+
+msgid "An acknowledgement can't be changed once given."
+msgstr "Une prise de connaissance ne peut plus être modifiée une fois donnée."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

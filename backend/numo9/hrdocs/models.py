@@ -202,3 +202,129 @@ class GeneratedLetter(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return self.file_name
+
+
+# ---- acknowledgements (M-04-T08) ----------------------------------------------------------------
+
+
+class AcknowledgementStatus(models.TextChoices):
+    PENDING = "pending", _("Waiting for acknowledgement")
+    ACKNOWLEDGED = "acknowledged", _("Acknowledged")
+    SUPERSEDED = "superseded", _("Replaced by a newer version")
+
+
+class AcknowledgementMethod(models.TextChoices):
+    SELF_SERVICE = "self_service", _("In self-service")
+    RECORDED = "recorded", _("Recorded by HR (signed on paper)")
+
+
+class Acknowledgement(AuditedModel, OrgOwnedModel):
+    """A worker's acknowledgement of one **version** of a document (M-04-T08): who (``worker``,
+    ``acknowledged_by``), which document version (``document_type`` — the version's model label,
+    ``hrdocs.PolicyVersion`` for policies, M-05-T07 —, ``document_id`` — its public id —,
+    ``document_version``, ``document_title`` as it read then), when (``acknowledged_at``) and from
+    where (``ip_address``, ``user_agent``), and how (``method``: in self-service or recorded by
+    HR from a signed paper copy).
+
+    The row exists from the request (``requested_at``, ``status`` pending — publishing a version
+    asks every worker it applies to) and is completed once; an acknowledged row never changes
+    (evidence) and a new version asks again with a new row (``superseded`` for the old pending
+    ones), so the history shows what each person acknowledged. Reminders count on the row.
+    Service: ``numo9.hrdocs.acknowledgements``."""
+
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="acknowledgements",
+        verbose_name=_("worker"),
+    )
+    document_type = models.CharField(_("document type"), max_length=100)
+    document_id = models.UUIDField(_("document version ID"))
+    document_version = models.PositiveIntegerField(_("document version"))
+    document_title = models.CharField(_("document title"), max_length=200)
+    status = models.CharField(
+        _("status"),
+        max_length=12,
+        choices=AcknowledgementStatus.choices,
+        default=AcknowledgementStatus.PENDING,
+    )
+    requested_at = models.DateTimeField(_("requested at"), null=True, blank=True)
+    acknowledged_at = models.DateTimeField(_("acknowledged at"), null=True, blank=True)
+    acknowledged_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("acknowledged by"),
+    )
+    method = models.CharField(
+        _("how"), max_length=12, choices=AcknowledgementMethod.choices, blank=True
+    )
+    ip_address = models.GenericIPAddressField(_("IP address"), null=True, blank=True)
+    user_agent = models.CharField(_("device"), max_length=300, blank=True)
+    reminder_count = models.PositiveSmallIntegerField(_("reminders sent"), default=0)
+    last_reminded_at = models.DateTimeField(_("last reminded at"), null=True, blank=True)
+
+    #: Fields an acknowledged row never changes.
+    EVIDENCE: ClassVar[tuple[str, ...]] = (
+        "worker_id",
+        "document_type",
+        "document_id",
+        "document_version",
+        "document_title",
+        "acknowledged_at",
+        "acknowledged_by_id",
+        "method",
+        "ip_address",
+        "user_agent",
+    )
+
+    class Meta:
+        ordering = ("-requested_at", "-id")
+        verbose_name = _("acknowledgement")
+        verbose_name_plural = _("acknowledgements")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("worker", "document_type", "document_id"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="hrdocs_ack_once_per_version",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=AcknowledgementStatus.values),
+                name="hrdocs_ack_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(method__in=("", *AcknowledgementMethod.values)),
+                name="hrdocs_ack_method_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status="acknowledged")
+                | (models.Q(acknowledged_at__isnull=False) & ~models.Q(method="")),
+                name="hrdocs_ack_acknowledged_complete",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(document_version__gte=1), name="hrdocs_ack_version_min"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("document_type", "document_id", "status"), name="hrdocs_ack_doc"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.worker} — {self.document_title} v{self.document_version}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.pk is not None:
+            before = (
+                type(self)._base_manager.filter(pk=self.pk).values("status", *self.EVIDENCE).first()
+            )
+            if before is not None and before["status"] == AcknowledgementStatus.ACKNOWLEDGED:
+                changed = [f for f in self.EVIDENCE if getattr(self, f) != before[f]]
+                if changed or self.status != AcknowledgementStatus.ACKNOWLEDGED:
+                    raise HrDocsError.on(
+                        "acknowledged_at",
+                        _("An acknowledgement can't be changed once given."),
+                        "hrdocs.ack.locked",
+                    )
+        super().save(*args, **kwargs)
