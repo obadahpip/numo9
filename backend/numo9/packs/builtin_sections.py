@@ -184,3 +184,65 @@ register_section(
         ),
     )
 )
+
+
+# ---- the engagement report (K-06-T05) -----------------------------------------------------------
+
+
+class SectionUnavailable(Exception):
+    """A section can't be rendered (``code`` names why); the run fails with the reason."""
+
+    def __init__(self, message: str, *, code: str) -> None:
+        super().__init__(message)
+        self.code = code
+
+
+def render_engagement(context: SectionContext) -> SectionContent:
+    from .placeholders import render, values_for
+    from .templates import resolve
+
+    kind = context.options["type"]
+    template = resolve(context.organisation, kind, context.language) or resolve(
+        context.organisation, kind, "en-ca"
+    )
+    if template is None:
+        raise SectionUnavailable(
+            _("There's no published engagement template of this type."),
+            code="packs.section.no_template",
+        )
+    values = values_for(context.organisation, context.params, context.options, context.language)
+    rendered = render(template.body, values)
+    return SectionContent(
+        "letter",
+        template.name,
+        {
+            **rendered.as_dict(),
+            "template": {
+                "id": str(template.public_id),
+                "type": template.type,
+                "scope": template.scope,
+                "version": template.version,
+                "label": template.label,
+                "review_status": template.review_status,
+            },
+        },
+    )
+
+
+register_section(
+    SectionType(
+        key="engagement_report",
+        label=gettext_lazy("Engagement report"),
+        description=gettext_lazy(
+            "Notice to reader (legacy), compilation or review engagement report, from the "
+            "practice's published template (else Numo9's wording)."
+        ),
+        render=render_engagement,
+        options=(
+            OptionSpec("type", "choice", choices=("compilation", "review", "ntr"), required=True),
+            OptionSpec("signing_accountant", "text", max_length=200),
+            OptionSpec("report_date", "date"),
+            OptionSpec("framework", "text", max_length=200),
+        ),
+    )
+)

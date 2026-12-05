@@ -93,8 +93,11 @@ def edit_draft(
 
 
 def publish(template: EngagementTemplate, user: Any = None) -> EngagementTemplate:
+    from .placeholders import assert_publishable
+
     if template.status != TemplateStatus.DRAFT:
         raise TemplateImmutable()
+    assert_publishable(template.body)
     with transaction.atomic():
         current = (
             EngagementTemplate.objects.select_for_update()

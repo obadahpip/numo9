@@ -30,8 +30,9 @@ analytics) and FN-05 (financing) add their sections without changing K-06:
   re-rendered on publishing, K-06-T07, so it must not need the ledger again). Kinds the PDF
   understands: ``report`` (``body`` = a report body: ``columns``, ``rows``, ``totals``,
   ``header`` — ``numo9.reports.runner.report_body``), ``text`` (``paragraphs``: [str]),
-  ``letter`` (``paragraphs`` and ``signature``: [str]), ``metrics`` (``metrics``: [{``label``,
-  ``value``, ``format``: money / ratio / percent / number}]).
+  ``letter`` (``blocks``: [{``type``: heading / paragraph / signature, ``text``}]),
+  ``metrics`` (``metrics``: [{``label``, ``value``, ``format``: money / ratio / percent /
+  number}]).
 
 Options are described by ``OptionSpec`` (``text``, ``longtext``, ``choice``, ``bool``, ``int``,
 ``date``) and cleaned by ``SectionType.clean_options``; ``validate_sections(raw)`` checks a
