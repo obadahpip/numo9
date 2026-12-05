@@ -1,0 +1,64 @@
+# H-13-T12 — client KPI acceptance fixtures ("each KPI matches the client's source formula on a
+# fixture", Project_Phases.md). Transcribed from the client's management-accounting material
+# (Agreement 9.1(b)); procedure: docs/analytics/client-kpis.md § Loading procedure.
+#
+# STATUS: NOT YET RECEIVED (recorded 2026-12-05). Until material.status is "received" every case
+# below is reported xfail (strict) by tests/test_kpis_client_fixtures.py — never passed.
+# When the material arrives:
+#   1. set material.status: received, received_on and reference;
+#   2. add the client's formulas under `formulas:` (kpi, expression verbatim, source = page);
+#   3. fill each case: source (document, page, example), inputs {symbol: value}, expected (the
+#      worked example's result, as many decimals as the client shows) — add cases as needed;
+#   4. run `manage.py load_client_kpis` (author + another approver) on the real database, and
+#      pytest tests/test_kpis_client_fixtures.py (the test loads the same formulas itself).
+material:
+  status: not_yet_received
+  received_on: null
+  reference: null
+formulas: []
+cases:
+  - id: client-gross-margin-pct-1
+    kpi: kpi.inventory.gross_margin_pct
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-contribution-margin-pct-1
+    kpi: kpi.inventory.contribution_margin_pct
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-gmroi-1
+    kpi: kpi.inventory.gmroi
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-inventory-turnover-1
+    kpi: kpi.inventory.inventory_turnover
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-dio-1
+    kpi: kpi.inventory.dio
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-sell-through-pct-1
+    kpi: kpi.inventory.sell_through_pct
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-stockout-rate-pct-1
+    kpi: kpi.inventory.stockout_rate_pct
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-break-even-units-1
+    kpi: kpi.inventory.break_even_units
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result
+  - id: client-margin-of-safety-pct-1
+    kpi: kpi.inventory.margin_of_safety_pct
+    source: null        # document, page and example number
+    inputs: null        # {symbol: value} from the worked example
+    expected: null      # the client's result

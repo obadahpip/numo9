@@ -6,7 +6,7 @@ WAIT_TIMEOUT ?= 900
 PYTHON ?= python
 MAKEMESSAGES := python manage.py makemessages -l en_CA -l fr_CA --no-location --no-wrap
 
-.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance perf-sku-rankings perf-movement-analysis fixtures-phase1
+.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance perf-sku-rankings perf-movement-analysis perf-kpi-dashboard fixtures-phase1
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -94,6 +94,12 @@ perf-movement-analysis: ## k6: movement & cover p95 < 1.5 s over 800 item × loc
 	$(COMPOSE_DEV) exec -T backend python manage.py seed_sales_facts --lines 100000 --password "$${SEED_PASSWORD:?set SEED_PASSWORD}"
 	$(COMPOSE_DEV) exec -T backend python manage.py seed_stock_movements
 	k6 run -e BASE_URL=$${BASE_URL:-http://127.0.0.1:8000} -e PASSWORD="$$SEED_PASSWORD" tools/perf/k6/movement-analysis.js
+
+perf-kpi-dashboard: ## k6: KPI grid p95 < 1.5 s on the analytics seed (100k lines, 320k snapshots) with its ledger (H-13-T13; needs k6)
+	$(COMPOSE_DEV) exec -T backend python manage.py seed_sales_facts --lines 100000 --password "$${SEED_PASSWORD:?set SEED_PASSWORD}"
+	$(COMPOSE_DEV) exec -T backend python manage.py seed_stock_movements
+	$(COMPOSE_DEV) exec -T backend python manage.py seed_kpi_books
+	k6 run -e BASE_URL=$${BASE_URL:-http://127.0.0.1:8000} -e PASSWORD="$$SEED_PASSWORD" tools/perf/k6/kpi-dashboard.js
 
 fixtures-phase1: ## Load the Phase 1 fixtures: REFINED's teardown journals + negative-cash scenarios (C-03-T16)
 	$(COMPOSE_DEV) exec -T backend python manage.py load_phase1_fixtures
