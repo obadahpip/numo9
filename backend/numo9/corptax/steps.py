@@ -19,6 +19,12 @@ so the steps are tested without a database and the same figures are stored in a 
     reduction %) × days / 365 for a **short tax year**; a CCPC's taxable income up to that limit
     at the small business rate, the rest at the general rate (both data, pro-rated by days); a
     non-CCPC has no small business deduction. Each part's tax is rounded to the cent.
+6   ``provincial_steps`` (G-08-T08) — taxable income allocated to each province of permanent
+    establishment by its allocation % (the last province takes the rounding cent, so the parts add
+    up to taxable income). In each province the small business part is the income eligible under
+    **that province's** limit (data: e.g. Saskatchewan 600,000, Nova Scotia 700,000; shared,
+    reduced and pro-rated like the federal one) × the allocation %, never more than the province's
+    allocated income; the rest is at the provincial general rate. A non-CCPC pays the general rate.
 """
 
 from __future__ import annotations
@@ -327,8 +333,100 @@ def federal_steps(
     )
 
 
+@dataclass(frozen=True)
+class ProvinceTax:
+    province: str
+    percent: Decimal
+    allocated_income: Decimal
+    limit: Decimal
+    small: PeriodRate
+    general: PeriodRate
+    small_income: Decimal
+    general_income: Decimal
+    small_tax: Decimal
+    general_tax: Decimal
+
+    @property
+    def total(self) -> Decimal:
+        return self.small_tax + self.general_tax
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "province": self.province,
+            "percent": cents(self.percent),
+            "allocated_income": cents(self.allocated_income),
+            "business_limit": cents(self.limit),
+            "small_business": {
+                "income": cents(self.small_income),
+                "rate": format_percent(self.small.percent),
+                "tax": cents(self.small_tax),
+                "rate_detail": self.small.as_dict(),
+            },
+            "general": {
+                "income": cents(self.general_income),
+                "rate": format_percent(self.general.percent),
+                "tax": cents(self.general_tax),
+                "rate_detail": self.general.as_dict(),
+            },
+            "total": cents(self.total),
+        }
+
+
+@dataclass(frozen=True)
+class ProvincialSteps:
+    provinces: tuple[ProvinceTax, ...]
+
+    @property
+    def total(self) -> Decimal:
+        return sum((p.total for p in self.provinces), ZERO)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {"provinces": [p.as_dict() for p in self.provinces], "total": cents(self.total)}
+
+
+def provincial_steps(
+    taxable_income: Decimal,
+    *,
+    ccpc: bool,
+    allocations: list[tuple[str, Decimal]],
+    rates: dict[str, tuple[PeriodRate, PeriodRate]],
+    terms: LimitTerms,
+) -> ProvincialSteps:
+    """Step 6 (module docstring). ``rates`` — province → (small business, general)."""
+    income = max(ZERO, Decimal(taxable_income))
+    results: list[ProvinceTax] = []
+    given = ZERO
+    for index, (province, percent) in enumerate(allocations):
+        share = Fraction(Decimal(percent)) / 100
+        last = index == len(allocations) - 1
+        allocated = income - given if last else to_money(Fraction(income) * share)
+        given += allocated
+        small_rate, general_rate = rates[province]
+        limit = business_limit(small_rate.business_limit, terms) if ccpc else ZERO
+        small_income = min(allocated, to_money(Fraction(min(income, limit)) * share))
+        general_income = allocated - small_income
+        results.append(
+            ProvinceTax(
+                province=province,
+                percent=Decimal(percent),
+                allocated_income=allocated,
+                limit=limit,
+                small=small_rate,
+                general=general_rate,
+                small_income=small_income,
+                general_income=general_income,
+                small_tax=tax_at(small_income, small_rate),
+                general_tax=tax_at(general_income, general_rate),
+            )
+        )
+    return ProvincialSteps(tuple(results))
+
+
 __all__ = [
     "ZERO",
+    "ProvinceTax",
+    "ProvincialSteps",
+    "provincial_steps",
     "FederalSteps",
     "LimitTerms",
     "business_limit",
