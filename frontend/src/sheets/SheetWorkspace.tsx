@@ -69,6 +69,7 @@ import { drillHref, drillTarget, isLedgerCell } from "./ledger";
 import { LedgerDialog } from "./LedgerDialog";
 import { lm } from "./ledgerMessages";
 import { tm } from "./templateMessages";
+import { SignOffChips, VersionPanel } from "./VersionPanel";
 import { SheetTabs } from "./SheetTabs";
 import { parsed } from "./engine/workbook";
 import { ParseError, references } from "./engine/parser";
@@ -229,6 +230,8 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
   const [ledgerVersion, setLedgerVersion] = useState<string | null>(null);
   const [stale, setStale] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [showVersions, setShowVersions] = useState(false);
+  const [signoffsCleared, setSignoffsCleared] = useState(false);
   const savers = useRef(new Map<string, Autosave>());
   const readOnly = Boolean(workbook?.read_only);
 
@@ -243,6 +246,12 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
           send: (base, changes) => sheetsApi.patch(org, id, data.id, base, changes),
           onState: (state) => setSaveStates((all) => ({ ...all, [data.id]: state })),
           onAnswer: (answer) => {
+            if (answer.signoffs_cleared) {
+              setSignoffsCleared(true);
+              setWorkbook((book) =>
+                book ? { ...book, signoffs: { prepared: null, reviewed: null } } : book,
+              );
+            }
             doc.merge(data.id, answer.remote);
             const stale: Record<string, StoredCell> = {};
             for (const [where, value] of Object.entries(answer.values)) {
@@ -803,6 +812,14 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
             </span>
           ))}
           <SaveIndicator state={save} readOnly={readOnly} />
+          <SignOffChips
+            org={org}
+            workbook={workbook}
+            onChange={(next) => {
+              setSignoffsCleared(false);
+              setWorkbook((book) => (book ? { ...book, signoffs: next.signoffs } : book));
+            }}
+          />
         </div>
         <Link className="text-sm text-fg-link underline" href={`/o/${org}/accounting/sheets`}>
           {fm(sm.backToList)}
@@ -907,10 +924,22 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
             {fm(lm.drill)}
           </Link>
         ) : null}
+        <Button
+          variant="secondary"
+          aria-pressed={showVersions}
+          onClick={() => setShowVersions((open) => !open)}
+        >
+          {fm(tm.versionsButton)}
+        </Button>
         <Button variant="secondary" onClick={() => setShowKeys(true)}>
           {fm(KEYS_MESSAGES.title)}
         </Button>
       </div>
+      {signoffsCleared ? (
+        <p role="status" className="text-sm font-semibold text-fg-warning" data-signoffs-cleared="">
+          {fm(tm.cleared)}
+        </p>
+      ) : null}
       {workbook.lock ? (
         <div
           role="status"
@@ -1009,55 +1038,63 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         </div>
       ) : null}
 
-      <SheetGrid
-        key={active}
-        rowCount={extent.rows}
-        colCount={extent.cols}
-        getCell={getCell}
-        getEditText={getEditText}
-        isFilled={(row, col) => doc.cell(active, address(row + 1, col + 1)) !== undefined}
-        selection={selection}
-        onSelectionChange={(next) => {
-          setSelection(next);
-          if (edit && (next.anchor.row !== edit.row || next.anchor.col !== edit.col)) setEdit(null);
-        }}
-        edit={edit}
-        onEditChange={setEdit}
-        onCommit={commitText}
-        onClear={clearRange}
-        onUndo={() => undoRedo("undo")}
-        onRedo={() => undoRedo("redo")}
-        onCopy={(target, cut) => {
-          const payload = copyRange(doc, active, target, locale);
-          if (cut) clearRange(target);
-          return payload;
-        }}
-        onPaste={(data, at) => {
-          const plan = planPaste(data, at, locale, (where) => doc.cell(active, where));
-          doc.edit(active, plan.cells);
-          setSelection({
-            anchor: at,
-            head: {
-              row: Math.min(MAX_ROWS - 1, at.row + Math.max(0, plan.rows - 1)),
-              col: Math.min(MAX_COLS - 1, at.col + Math.max(0, plan.cols - 1)),
-            },
-          });
-          setAnnouncement(
-            fm(plan.clipped ? sm.pasteClipped : sm.pasted, { count: plan.cells.length }),
-          );
-        }}
-        onKeyCommand={onKeyCommand}
-        frozenRows={tab.frozen_rows}
-        frozenCols={tab.frozen_cols}
-        colWidth={colWidth}
-        height={height}
-        readOnly={readOnly}
-        labels={{
-          grid: tab.name,
-          corner: fm(sm.corner),
-          editor: (cell) => fm(sm.editCell, { cell }),
-        }}
-      />
+      <div className="flex flex-col gap-3 lg:flex-row">
+        <div className="min-w-0 flex-1">
+          <SheetGrid
+            key={active}
+            rowCount={extent.rows}
+            colCount={extent.cols}
+            getCell={getCell}
+            getEditText={getEditText}
+            isFilled={(row, col) => doc.cell(active, address(row + 1, col + 1)) !== undefined}
+            selection={selection}
+            onSelectionChange={(next) => {
+              setSelection(next);
+              if (edit && (next.anchor.row !== edit.row || next.anchor.col !== edit.col))
+                setEdit(null);
+            }}
+            edit={edit}
+            onEditChange={setEdit}
+            onCommit={commitText}
+            onClear={clearRange}
+            onUndo={() => undoRedo("undo")}
+            onRedo={() => undoRedo("redo")}
+            onCopy={(target, cut) => {
+              const payload = copyRange(doc, active, target, locale);
+              if (cut) clearRange(target);
+              return payload;
+            }}
+            onPaste={(data, at) => {
+              const plan = planPaste(data, at, locale, (where) => doc.cell(active, where));
+              doc.edit(active, plan.cells);
+              setSelection({
+                anchor: at,
+                head: {
+                  row: Math.min(MAX_ROWS - 1, at.row + Math.max(0, plan.rows - 1)),
+                  col: Math.min(MAX_COLS - 1, at.col + Math.max(0, plan.cols - 1)),
+                },
+              });
+              setAnnouncement(
+                fm(plan.clipped ? sm.pasteClipped : sm.pasted, { count: plan.cells.length }),
+              );
+            }}
+            onKeyCommand={onKeyCommand}
+            frozenRows={tab.frozen_rows}
+            frozenCols={tab.frozen_cols}
+            colWidth={colWidth}
+            height={height}
+            readOnly={readOnly}
+            labels={{
+              grid: tab.name,
+              corner: fm(sm.corner),
+              editor: (cell) => fm(sm.editCell, { cell }),
+            }}
+          />
+        </div>
+        {showVersions ? (
+          <VersionPanel org={org} workbook={workbook} onClose={() => setShowVersions(false)} />
+        ) : null}
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SheetTabs

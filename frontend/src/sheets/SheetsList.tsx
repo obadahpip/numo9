@@ -28,6 +28,7 @@ import { useFormatMessage } from "@/i18n";
 
 import { refusalMessage, sheetsApi, type Workbook, type WorkbookFilters } from "./api";
 import { sm } from "./messages";
+import { tm } from "./templateMessages";
 
 type Row = Workbook & { tab_count?: number };
 
@@ -84,7 +85,15 @@ export function SheetsList({ org }: { org: string }) {
         <h1 id="sheets-title" className="text-2xl font-bold">
           {fm(sm.listTitle)}
         </h1>
-        <Button onClick={() => setCreating(true)}>{fm(sm.newSheet)}</Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            className="text-sm font-semibold text-fg-link underline"
+            href={`/o/${org}/accounting/sheets/templates`}
+          >
+            {fm(tm.fromTemplate)}
+          </Link>
+          <Button onClick={() => setCreating(true)}>{fm(sm.newSheet)}</Button>
+        </div>
       </div>
       <div className="flex flex-wrap items-end gap-3" role="search">
         <label className={field}>
