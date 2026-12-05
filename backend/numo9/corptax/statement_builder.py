@@ -1,18 +1,40 @@
 """Building the tax-purpose statements (K-08): the figures of each book, rendered through the
 layouts of ``numo9.corptax.statements``.
 
-``build(organisation, report_id, tax_year, view)`` → ``TaxStatement`` (rows in the layout's order
-and what the screen shows beside them)."""
+``build(organisation, report_id, tax_year, view)`` → ``TaxStatement``: the rows in the layout's
+order and, in ``extras``, what the screen shows beside them.
+
+**Income statement (K-08-T03).** ``income_figures(book, start, end)`` reads the book's income
+statement for the tax year (K-02 ``pnl_figures``, read through the book-aware layer): one row
+per account under its section, gross profit and **net income for tax** — in the tax book, its net
+income (= K-07's tax NI: CCA instead of amortization, non-deductible amounts removed); in the
+accounting book, accounting net income (booked income taxes included, as Schedule 1 starts).
+``adjustment_groups(start, end)`` groups the book-tax differences of the year by Schedule 1
+category (K-07 ``schedule1``: additions and deductions by their effect on net income for tax,
+each with its journals) and says which accounts each category touches and by how much
+(``accounts``: account code → amount as the statement shows it on that line).
+"""
 
 from __future__ import annotations
 
 import datetime as dt
+from collections import defaultdict
 from dataclasses import dataclass, field
+from decimal import Decimal
 from typing import Any
 
 from numo9.reports.engine import ReportRow
 
-from .statements import SIDE_BY_SIDE, Figures, layout_of, render
+from .statements import (
+    IS_LAYOUT,
+    SIDE_BY_SIDE,
+    TAX_IS,
+    ZERO,
+    Figures,
+    LayoutLine,
+    layout_of,
+    render,
+)
 
 
 @dataclass
@@ -26,10 +48,188 @@ class TaxStatement:
     extras: dict[str, Any] = field(default_factory=dict)
 
 
+def _label(account: Any) -> str:
+    return f"{account.code} · {account.name}"
+
+
+def _sections(layout: tuple[LayoutLine, ...]) -> list[LayoutLine]:
+    return [line for line in layout if line.kind == "section" and line.subtypes]
+
+
+# ---- income statement (K-08-T03) ------------------------------------------------------------
+
+
+def income_figures(book: str, start: dt.date, end: dt.date) -> tuple[Figures, dict[str, int]]:
+    """The book's income statement as layout figures, and each account row's sign (inside the
+    organisation's context)."""
+    from numo9.reports.parameters import DateRange
+    from numo9.reports.statements import net_income, pnl_figures
+
+    data = pnl_figures([DateRange(start, end)], book)
+    by_account: dict[int, list[Decimal]] = {}
+    for rows in data.sections.values():
+        for account, values in rows:
+            by_account[account.pk] = values
+    accounts = sorted(
+        {account.pk: account for rows in data.sections.values() for account, _v in rows}.values(),
+        key=lambda a: a.code,
+    )
+    figures = Figures(1)
+    signs: dict[str, int] = {}
+    drill_columns = [{"from": start, "to": end}]
+    totals: dict[str, Decimal] = {}
+    for line in _sections(IS_LAYOUT):
+        members = [a for a in accounts if a.subtype in line.subtypes]
+        rows_out = []
+        for account in members:
+            key = f"account:{account.code}"
+            signs[key] = line.sign
+            rows_out.append(
+                ReportRow(
+                    key,
+                    _label(account),
+                    values=list(by_account[account.pk]),
+                    level=1,
+                    drill={"account": account.code, "book": book, "columns": drill_columns},
+                )
+            )
+        figures.accounts[line.key] = rows_out
+        totals[line.key] = sum((r.values[0] or ZERO for r in rows_out), ZERO)
+    gross = totals["section:revenue"] - totals["section:cost_of_sales"]
+    figures.values["gross_profit"] = [gross]
+    figures.values["net_income_for_tax"] = [net_income(data)[0]]
+    return figures, signs
+
+
+@dataclass
+class AdjustmentGroup:
+    """One Schedule 1 category's book-tax differences of the year."""
+
+    key: str
+    label: str
+    schedule1_line: str
+    kind: str  # addition | deduction (its effect on net income for tax)
+    amount: Decimal  # positive
+    journals: list[dict[str, Any]]
+    #: account code → the difference on that statement line (tax − accounting, as shown).
+    accounts: dict[str, Decimal] = field(default_factory=dict)
+
+    @property
+    def effect(self) -> Decimal:
+        return self.amount if self.kind == "addition" else -self.amount
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "key": self.key,
+            "label": self.label,
+            "schedule1_line": self.schedule1_line,
+            "kind": self.kind,
+            "amount": f"{self.amount:.2f}",
+            "journals": list(self.journals),
+            "accounts": {code: f"{value:.2f}" for code, value in self.accounts.items()},
+        }
+
+
+def account_effects(start: dt.date, end: dt.date) -> dict[str, dict[str, Decimal]]:
+    """Category key → account code → effect on net income for tax of the one-book P&L lines (an
+    accounting-only debit adds back, a tax-only debit deducts — as K-07 ``schedule1``)."""
+    from numo9.ledger import balances
+    from numo9.ledger.models import Account, Book
+    from numo9.reports.book_reconciliation import PL_TYPES, UNCATEGORISED
+
+    pl = list(
+        Account.objects.filter(deleted_at__isnull=True, type__in=PL_TYPES).values_list(
+            "pk", flat=True
+        )
+    )
+    out: dict[str, dict[str, Decimal]] = defaultdict(lambda: defaultdict(lambda: ZERO))
+    for book, sign in ((Book.ACCOUNTING, 1), (Book.TAX, -1)):
+        lines = balances.posted_lines(
+            book, date_from=start, date_to=end, accounts=pl, one_book_only=True
+        ).values_list("tax_category__key", "account__code", "debit", "credit")
+        for key, code, debit, credit in lines:
+            out[key or UNCATEGORISED[book]][code] += sign * (debit - credit)
+    return {key: dict(codes) for key, codes in out.items()}
+
+
+def adjustment_groups(
+    organisation: Any, start: dt.date, end: dt.date, signs: dict[str, int]
+) -> tuple[list[AdjustmentGroup], Any]:
+    """The year's Schedule 1 categories with their accounts (module docstring) and the K-07
+    ``Schedule1`` they come from (inside the organisation's context)."""
+    from numo9.reports.book_reconciliation import schedule1
+
+    schedule = schedule1(organisation, date_from=start, date_to=end)
+    effects = account_effects(start, end)
+    groups: list[AdjustmentGroup] = []
+    for kind, lines in (("addition", schedule.additions), ("deduction", schedule.deductions)):
+        for line in lines:
+            accounts = {
+                code: -signs.get(f"account:{code}", 1) * effect
+                for code, effect in sorted(effects.get(line.key, {}).items())
+                if effect != ZERO
+            }
+            groups.append(
+                AdjustmentGroup(
+                    key=line.key,
+                    label=line.label,
+                    schedule1_line=line.schedule1_line,
+                    kind=kind,
+                    amount=Decimal(line.amount),
+                    journals=[cause.as_dict() for cause in line.causes],
+                    accounts=accounts,
+                )
+            )
+    return groups, schedule
+
+
+def row_explanations(groups: list[AdjustmentGroup]) -> dict[str, list[dict[str, Any]]]:
+    """Statement row key → the categories that explain its adjustment."""
+    out: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for group in groups:
+        for code, amount in group.accounts.items():
+            out[f"account:{code}"].append(
+                {
+                    "category": group.key,
+                    "label": group.label,
+                    "schedule1_line": group.schedule1_line,
+                    "amount": f"{amount:.2f}",
+                }
+            )
+    return dict(out)
+
+
+def build_income(
+    organisation: Any, tax_year: int, view: str, start: dt.date, end: dt.date
+) -> TaxStatement:
+    from numo9.ledger.models import Book
+
+    tax, signs = income_figures(Book.TAX, start, end)
+    groups, schedule = adjustment_groups(organisation, start, end, signs)
+    rows = render(IS_LAYOUT, tax)
+    extras: dict[str, Any] = {
+        "adjustments": [group.as_dict() for group in groups],
+        "schedule1": {
+            "accounting_net_income": f"{schedule.accounting_net_income:.2f}",
+            "total_additions": f"{schedule.total_additions:.2f}",
+            "total_deductions": f"{schedule.total_deductions:.2f}",
+            "tax_net_income": f"{schedule.tax_net_income:.2f}",
+            "reconciled": schedule.difference == ZERO,
+        },
+        "explanations": row_explanations(groups),
+    }
+    return TaxStatement(TAX_IS, tax_year, view, start, end, rows, extras)
+
+
 def build(organisation: Any, report_id: str, tax_year: int, view: str) -> TaxStatement:
+    from numo9.tenancy.context import org_context
+
     from .computation import year_dates
 
     dates = year_dates(organisation, tax_year)
-    width = 3 if view == SIDE_BY_SIDE else 1
-    rows = render(layout_of(report_id), Figures(width))
+    with org_context(organisation):
+        if report_id == TAX_IS:
+            return build_income(organisation, tax_year, view, dates.start, dates.end)
+        width = 3 if view == SIDE_BY_SIDE else 1
+        rows = render(layout_of(report_id), Figures(width))
     return TaxStatement(report_id, tax_year, view, dates.start, dates.end, rows)
