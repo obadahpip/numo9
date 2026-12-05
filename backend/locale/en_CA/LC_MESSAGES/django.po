@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:35-0500\n"
+"POT-Creation-Date: 2026-12-05 12:54-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21582,4 +21582,11 @@ msgstr ""
 
 #, python-format
 msgid "Numo9 ledger formula (value as exported): %(formula)s"
+msgstr ""
+
+msgid "This template doesn't exist or has no published version."
+msgstr ""
+
+#, python-format
+msgid "%(template)s — %(start)s to %(end)s (%(book)s)"
 msgstr ""

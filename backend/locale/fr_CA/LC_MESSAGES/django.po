@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:35-0500\n"
+"POT-Creation-Date: 2026-12-05 12:54-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23476,3 +23476,10 @@ msgstr "%(tab)s : %(count)s cellules hors des 10 000 lignes × 200 colonnes ou a
 #, python-format
 msgid "Numo9 ledger formula (value as exported): %(formula)s"
 msgstr "Formule du grand livre Numo9 (valeur au moment de l'exportation) : %(formula)s"
+
+msgid "This template doesn't exist or has no published version."
+msgstr "Ce modèle n'existe pas ou n'a aucune version publiée."
+
+#, python-format
+msgid "%(template)s — %(start)s to %(end)s (%(book)s)"
+msgstr "%(template)s — du %(start)s au %(end)s (%(book)s)"

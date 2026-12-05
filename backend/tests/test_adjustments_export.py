@@ -60,9 +60,12 @@ def ctx() -> dict[str, Any]:
 
 @pytest.fixture(autouse=True)
 def _no_target() -> Iterator[None]:
+    # The sheets register the L-03 target at start-up (numo9.sheets.working_paper); these tests
+    # control the target themselves and put the registered one back afterwards.
+    registered = working_paper._target
     working_paper.unregister_target()
     yield
-    working_paper.unregister_target()
+    working_paper._target = registered
 
 
 def screen(ctx: dict[str, Any], **query: str) -> dict[str, Any]:
@@ -209,6 +212,36 @@ def test_send_to_working_paper_hands_the_run_to_the_target(ctx: dict[str, Any]) 
     assert [D(v or "0") for v in request.body["totals"][0]["values"]] == [
         D(v) for v in screen(ctx)["totals"]
     ]
+
+
+def test_send_to_working_paper_makes_a_sheet_from_the_l03_lead_schedule(
+    ctx: dict[str, Any],
+) -> None:
+    """The real target (numo9.sheets.working_paper): the built-in lead schedule is offered first
+    and is the default; the working paper is a workbook of the run's period and book."""
+    from numo9.sheets.models import Workbook
+    from numo9.sheets.working_paper import SheetTemplatesTarget
+
+    working_paper.register_target(SheetTemplatesTarget())
+    url = f"{ctx['base']}/adjusted-tb/working-paper"
+    options = ctx["client"].get(url).json()
+    assert options["available"] is True
+    assert options["templates"][0]["name"] == "Lead schedule"
+    response = ctx["client"].post(url, {**PERIOD, "book": "tax"}, content_type="application/json")
+    assert response.status_code == 201, response.json()
+    made = response.json()
+    with org_context(ctx["org"]):
+        workbook = Workbook.objects.get(public_id=made["id"])
+    assert made["url"] == f"/o/{ctx['org'].public_id}/accounting/sheets/{workbook.public_id}"
+    assert workbook.name == made["name"]
+    assert "2026-01-01" in workbook.name and "tax" in workbook.name
+    unknown = ctx["client"].post(
+        url,
+        {**PERIOD, "template": "00000000-0000-0000-0000-000000000000"},
+        content_type="application/json",
+    )
+    assert unknown.status_code == 400
+    assert unknown.json()["code"] == "sheets.template.not_found"
 
 
 def test_working_paper_needs_the_sheets_permission(ctx: dict[str, Any]) -> None:
