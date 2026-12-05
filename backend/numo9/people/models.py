@@ -816,6 +816,11 @@ class WorkerAssignment(AuditedModel, OrgOwnedModel):
 
 
 # Worker classification (N-11): models in their own module, registered with the app here.
+# Onboarding / offboarding checklists (M-04).
+from .checklist_models import (  # noqa: E402, F401
+    ChecklistTask,
+    ChecklistTemplate,
+)
 from .classification_models import (  # noqa: E402, F401
     ClassificationAssessment,
     ClassificationFactorSet,

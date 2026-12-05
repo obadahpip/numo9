@@ -24250,3 +24250,61 @@ msgstr ""
 
 msgid "The work isn't part of a business of the worker's own."
 msgstr ""
+
+msgid "Onboarding"
+msgstr ""
+
+msgid "Offboarding"
+msgstr ""
+
+msgid "IT"
+msgstr ""
+
+msgid "Set on the seeded default templates, e.g. standard_onboarding."
+msgstr ""
+
+msgid "Used automatically on hire or termination."
+msgstr ""
+
+msgid "checklist template"
+msgstr ""
+
+msgid "checklist templates"
+msgstr ""
+
+msgid "Give the template a name."
+msgstr ""
+
+#, python-format
+msgid "There is already a checklist template called %(name)s."
+msgstr ""
+
+#, python-format
+msgid "Another %(kind)s template is the default: unset it first."
+msgstr ""
+
+msgid "due (days from the anchor date)"
+msgstr ""
+
+msgid "Calendar days from the hire date or the last day; negative = before."
+msgstr ""
+
+msgid "checklist task"
+msgstr ""
+
+msgid "checklist tasks"
+msgstr ""
+
+msgid "Give the task a title."
+msgstr ""
+
+#, python-format
+msgid "Use %(min)s to %(max)s days from the anchor date."
+msgstr ""
+
+msgid "Choose a template of this organisation."
+msgstr ""
+
+#, python-format
+msgid "This template already has a task with the code %(task)s."
+msgstr ""

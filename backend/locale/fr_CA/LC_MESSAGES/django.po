@@ -25988,6 +25988,64 @@ msgstr "Le travail fait partie de la propre entreprise du travailleur."
 msgid "The work isn't part of a business of the worker's own."
 msgstr "Le travail ne fait pas partie d’une entreprise appartenant au travailleur."
 
+msgid "Onboarding"
+msgstr "Accueil"
+
+msgid "Offboarding"
+msgstr "Départ"
+
+msgid "IT"
+msgstr "TI"
+
+msgid "Set on the seeded default templates, e.g. standard_onboarding."
+msgstr "Défini sur les modèles par défaut préchargés, p. ex. standard_onboarding."
+
+msgid "Used automatically on hire or termination."
+msgstr "Utilisé automatiquement à l’embauche ou à la cessation d’emploi."
+
+msgid "checklist template"
+msgstr "modèle de liste de contrôle"
+
+msgid "checklist templates"
+msgstr "modèles de liste de contrôle"
+
+msgid "Give the template a name."
+msgstr "Donnez un nom au modèle."
+
+#, python-format
+msgid "There is already a checklist template called %(name)s."
+msgstr "Il existe déjà un modèle de liste de contrôle nommé %(name)s."
+
+#, python-format
+msgid "Another %(kind)s template is the default: unset it first."
+msgstr "Un autre modèle (%(kind)s) est celui par défaut : retirez-lui d’abord ce statut."
+
+msgid "due (days from the anchor date)"
+msgstr "échéance (jours depuis la date de référence)"
+
+msgid "Calendar days from the hire date or the last day; negative = before."
+msgstr "Jours civils depuis la date d’embauche ou le dernier jour; négatif = avant."
+
+msgid "checklist task"
+msgstr "tâche de liste de contrôle"
+
+msgid "checklist tasks"
+msgstr "tâches de liste de contrôle"
+
+msgid "Give the task a title."
+msgstr "Donnez un titre à la tâche."
+
+#, python-format
+msgid "Use %(min)s to %(max)s days from the anchor date."
+msgstr "Utilisez de %(min)s à %(max)s jours depuis la date de référence."
+
+msgid "Choose a template of this organisation."
+msgstr "Choisissez un modèle de cette organisation."
+
+#, python-format
+msgid "This template already has a task with the code %(task)s."
+msgstr "Ce modèle a déjà une tâche avec le code %(task)s."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
