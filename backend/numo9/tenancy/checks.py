@@ -141,6 +141,9 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "staff.DormantAlert",
         # Staff activity (V-05-T07): a person's daily audit-event counts, across organisations.
         "staff.StaffActivityDaily",
+        # CRA payroll tables (N-12-T02): T4127 / RQ editions, effective-dated, the same for every
+        # organisation; uploaded and activated by the Platform Owner (ADR-0014).
+        "payroll.PayrollEdition",
     }
 )
 

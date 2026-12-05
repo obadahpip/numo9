@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:12-0500\n"
+"POT-Creation-Date: 2026-12-05 10:32-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14970,6 +14970,74 @@ msgstr ""
 msgid "No activity in this period"
 msgstr ""
 
+msgid "Validated"
+msgstr ""
+
+msgid "Only a draft edition can be deleted. A validated edition can be reopened as a draft first; an active or superseded edition is kept for good."
+msgstr ""
+
+msgid "edition"
+msgstr ""
+
+msgid "e.g. 'T4127 January 2026'."
+msgstr ""
+
+msgid "in force until (exclusive)"
+msgstr ""
+
+msgid "The first day a later edition applies; empty while it is the latest."
+msgstr ""
+
+msgid "file format"
+msgstr ""
+
+msgid "SHA-256 of the file"
+msgstr ""
+
+msgid "Prevents re-uploads."
+msgstr ""
+
+msgid "parsed figures"
+msgstr ""
+
+msgid "validation report"
+msgstr ""
+
+msgid "uploaded by"
+msgstr ""
+
+msgid "validated at"
+msgstr ""
+
+msgid "activated by"
+msgstr ""
+
+msgid "activated at"
+msgstr ""
+
+msgid "payroll edition"
+msgstr ""
+
+msgid "payroll editions"
+msgstr ""
+
+msgid "A new edition starts as a draft."
+msgstr ""
+
+#, python-format
+msgid "An edition can't go from %(current)s to %(target)s."
+msgstr ""
+
+#, python-format
+msgid "The effective date must be in the edition's tax year (%(year)s)."
+msgstr ""
+
+msgid "An edition can't end before it starts."
+msgstr ""
+
+msgid "An active or superseded edition is never edited. Upload a corrected edition and activate it instead."
+msgstr ""
+
 msgid "MRR (CAD cents)"
 msgstr ""
 
@@ -18917,9 +18985,6 @@ msgid "form"
 msgstr ""
 
 msgid "registration type"
-msgstr ""
-
-msgid "edition"
 msgstr ""
 
 msgid "title (English)"

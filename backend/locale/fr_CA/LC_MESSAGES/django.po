@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:13-0500\n"
+"POT-Creation-Date: 2026-12-05 10:32-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16009,6 +16009,74 @@ msgstr "Table des matières"
 msgid "No activity in this period"
 msgstr ""
 
+msgid "Validated"
+msgstr "Validée"
+
+msgid "Only a draft edition can be deleted. A validated edition can be reopened as a draft first; an active or superseded edition is kept for good."
+msgstr "Seule une édition à l’état de brouillon peut être supprimée. Une édition validée peut d’abord être rouverte comme brouillon; une édition en vigueur ou remplacée est conservée définitivement."
+
+msgid "edition"
+msgstr "édition"
+
+msgid "e.g. 'T4127 January 2026'."
+msgstr "p. ex. « T4127 janvier 2026 »."
+
+msgid "in force until (exclusive)"
+msgstr "en vigueur jusqu’au (exclu)"
+
+msgid "The first day a later edition applies; empty while it is the latest."
+msgstr "Le premier jour où une édition plus récente s’applique; vide tant qu’elle est la plus récente."
+
+msgid "file format"
+msgstr "format du fichier"
+
+msgid "SHA-256 of the file"
+msgstr "SHA-256 du fichier"
+
+msgid "Prevents re-uploads."
+msgstr "Empêche de téléverser le même fichier deux fois."
+
+msgid "parsed figures"
+msgstr "données lues"
+
+msgid "validation report"
+msgstr "rapport de validation"
+
+msgid "uploaded by"
+msgstr "téléversée par"
+
+msgid "validated at"
+msgstr "validée le"
+
+msgid "activated by"
+msgstr "activée par"
+
+msgid "activated at"
+msgstr "activée le"
+
+msgid "payroll edition"
+msgstr "édition des tables de paie"
+
+msgid "payroll editions"
+msgstr "éditions des tables de paie"
+
+msgid "A new edition starts as a draft."
+msgstr "Une nouvelle édition commence à l’état de brouillon."
+
+#, python-format
+msgid "An edition can't go from %(current)s to %(target)s."
+msgstr "Une édition ne peut pas passer de %(current)s à %(target)s."
+
+#, python-format
+msgid "The effective date must be in the edition's tax year (%(year)s)."
+msgstr "La date d’entrée en vigueur doit être dans l’année d’imposition de l’édition (%(year)s)."
+
+msgid "An edition can't end before it starts."
+msgstr "Une édition ne peut pas se terminer avant de commencer."
+
+msgid "An active or superseded edition is never edited. Upload a corrected edition and activate it instead."
+msgstr "Une édition en vigueur ou remplacée n’est jamais modifiée. Téléversez plutôt une édition corrigée et activez-la."
+
 msgid "MRR (CAD cents)"
 msgstr "RMR (cents CAD)"
 
@@ -20618,9 +20686,6 @@ msgstr "formulaire"
 
 msgid "registration type"
 msgstr "type d’inscription"
-
-msgid "edition"
-msgstr "édition"
 
 msgid "title (English)"
 msgstr "titre (anglais)"

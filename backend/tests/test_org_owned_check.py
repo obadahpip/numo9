@@ -131,6 +131,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # rates, the same for every tenant (an organisation's own rates are OrgOwned).
                 "currencies.Currency",
                 "currencies.FeedRate",
+                # CRA payroll tables (N-12-T02): reviewed — T4127 / RQ editions, the same for
+                # every organisation.
+                "payroll.PayrollEdition",
             }
         )
         == PLATFORM_MODELS
