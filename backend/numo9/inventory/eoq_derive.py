@@ -90,18 +90,32 @@ class Derived:
     details: dict[str, Any] = field(default_factory=dict)
 
 
-def demand(organisation: Any, item: Any, location: Any, *, as_at: dt.date, window: int) -> Demand:
-    """D and σ_d from the H-10 velocity of the window (module docstring)."""
+def window_velocities(organisation: Any, *, as_at: dt.date, window: int) -> dict[Any, Any]:
+    """H-10 velocity and σ of every item × location of the window (one query; engines reuse it)."""
     from .analytics_movement import MovementQuery, velocities
 
-    query = MovementQuery(
-        as_at=as_at, window=window, location_id=location.pk if location is not None else None
-    )
-    pairs = [
-        v
-        for (item_id, _location), v in velocities(organisation, query).items()
-        if item_id == item.pk
-    ]
+    return velocities(organisation, MovementQuery(as_at=as_at, window=window))
+
+
+def demand(
+    organisation: Any,
+    item: Any,
+    location: Any,
+    *,
+    as_at: dt.date,
+    window: int,
+    pairs_map: dict[Any, Any] | None = None,
+) -> Demand:
+    """D and σ_d from the H-10 velocity of the window (module docstring); ``pairs_map`` — the
+    window's velocities already computed (``window_velocities``)."""
+    if pairs_map is None:
+        from .analytics_movement import MovementQuery, velocities
+
+        query = MovementQuery(
+            as_at=as_at, window=window, location_id=location.pk if location is not None else None
+        )
+        pairs_map = velocities(organisation, query)
+    pairs = [v for (item_id, _where), v in pairs_map.items() if item_id == item.pk]
     if location is not None:
         pairs = [v for v in pairs if v.location_id == location.pk]
     daily = sum((v.velocity for v in pairs), ZERO)
@@ -159,13 +173,16 @@ def derive(
     as_at: dt.date | None = None,
     settings: EoqSettings | None = None,
     demand_from_history: bool = True,
+    pairs_map: dict[Any, Any] | None = None,
 ) -> Derived:
     """See the module docstring."""
     found = settings or settings_of(organisation)
     day = as_at or today_of(organisation)
     window = int(found.derive_window)
     if demand_from_history:
-        history = demand(organisation, item, location, as_at=day, window=window)
+        history = demand(
+            organisation, item, location, as_at=day, window=window, pairs_map=pairs_map
+        )
     else:
         history = Demand(ZERO, ZERO, ZERO, 0, window, True)
     link = preferred_link(organisation, item)

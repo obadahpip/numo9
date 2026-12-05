@@ -86,11 +86,17 @@ class FormulaResult:
 
 
 def version_ref(formula: Formula) -> dict[str, Any]:
+    """What a consumer stores next to a figure and shows in a version banner ("Using EOQ formula
+    v2 — Profitex, approved 12 Nov 2026"): id, key, version, name, level, owner's name (None for
+    Numo9's), whether it is Numo9's default, approval time."""
+    owner = formula.owner
     return {
         "id": str(formula.public_id),
         "key": formula.key,
         "version": formula.version,
+        "name": formula.name,
         "scope": formula.scope,
+        "owner": (str(getattr(owner, "name", "")) or None) if owner is not None else None,
         "is_default": formula.is_default,
         "approved_at": formula.approved_at.isoformat() if formula.approved_at else None,
     }
