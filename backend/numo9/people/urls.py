@@ -2,12 +2,31 @@
 
 from django.urls import path
 
-from . import api, reveal_api
+from . import api, reveal_api, structure_api
 
 ORG = "o/<uuid:org>/"
 WORKER = f"{ORG}people/workers/<uuid:public_id>"
 
+DEPARTMENT = f"{ORG}people/departments/<uuid:public_id>"
+POSITION = f"{ORG}people/positions/<uuid:public_id>"
+ASSIGNMENT = f"{ORG}people/assignments/<uuid:public_id>"
+S = structure_api
+
 urlpatterns = [
+    # Structure (M-02-T08).
+    path(f"{ORG}people/departments", S.DepartmentListView.as_view(), name="people-departments"),
+    path(DEPARTMENT, S.DepartmentDetailView.as_view(), name="people-department"),
+    path(
+        f"{DEPARTMENT}/restore",
+        S.DepartmentRestoreView.as_view(),
+        name="people-department-restore",
+    ),
+    path(f"{ORG}people/positions", S.PositionListView.as_view(), name="people-positions"),
+    path(POSITION, S.PositionDetailView.as_view(), name="people-position"),
+    path(f"{ORG}people/assignments", S.AssignmentListView.as_view(), name="people-assignments"),
+    path(ASSIGNMENT, S.AssignmentDetailView.as_view(), name="people-assignment"),
+    path(f"{ORG}people/org-chart", S.OrgChartView.as_view(), name="people-org-chart"),
+    # Workers (M-01).
     path(f"{ORG}people/workers", api.WorkerListView.as_view(), name="people-workers"),
     path(f"{ORG}people/workers/export", api.WorkerExportView.as_view(), name="people-export"),
     path(f"{ORG}people/workers/import", api.WorkerImportView.as_view(), name="people-import"),
