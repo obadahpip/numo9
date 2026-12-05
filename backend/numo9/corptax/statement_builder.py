@@ -20,6 +20,18 @@ without one, the latest draft — the line is then labelled "Income tax — draf
 ``tax_statements.draft_estimate`` warning says so; without any computation, 0.00 with the info
 ``tax_statements.no_computation``. **Net income after tax** = net income for tax − income tax.
 The summary behind the line (``extras["tax_line"]``) feeds the screen's info popover.
+
+**Balance sheet (K-08-T05).** ``balance_figures_for(book, end, …)`` reads the book's balances at
+the tax year end (K-02 ``balance_figures``: retained earnings = the account + earnings before the
+financial year, current-year earnings computed) and lays them out. The provision journals G-08
+posts are accounting-book only, so the **tax** book carries no income tax: the tax balance sheet
+adds it back where the accounting book has it — **current income tax payable** = the income-tax
+payable account (G-08's provision account, default 2150) + the year's income tax (the T04 line)
++ the provisions of earlier years; **current year earnings after tax** = the tax book's
+current-year earnings − the year's income tax; **retained earnings** − the earlier years'
+provisions. Both sides move by the same amounts, so the tax balance sheet balances whenever the
+tax book does (``total:assets`` = ``total:liabilities_and_equity``; an imbalance is the error
+``tax_statements.bs_out_of_balance``). The accounting column shows the payable account as booked.
 """
 
 from __future__ import annotations
@@ -36,7 +48,6 @@ from numo9.reports.engine import ReportRow
 
 from .statements import (
     IS_LAYOUT,
-    SIDE_BY_SIDE,
     TAX_IS,
     ZERO,
     Figures,
@@ -276,6 +287,168 @@ def build_income(
     return TaxStatement(TAX_IS, tax_year, view, start, end, rows, extras)
 
 
+# ---- balance sheet (K-08-T05) ---------------------------------------------------------------
+
+
+@dataclass
+class IncomeTaxOnBalanceSheet:
+    """What the tax balance sheet adds for income tax (module docstring)."""
+
+    payable_account: Any
+    current_year: Decimal  # the year's income tax (the T04 line)
+    earlier_years: Decimal  # provisions posted for earlier years (accounting book)
+
+
+def earlier_provisions(organisation: Any, start: dt.date) -> Decimal:
+    """Σ of the provision journals G-08 posted (accounting book) dated before ``start``."""
+    from .feed import provision_posted_total
+
+    return provision_posted_total(organisation, dt.date(1900, 1, 1), start - dt.timedelta(days=1))
+
+
+def balance_figures_for(
+    organisation: Any, book: str, end: dt.date, income_tax: IncomeTaxOnBalanceSheet
+) -> Figures:
+    """The book's balance sheet at ``end`` as layout figures (module docstring)."""
+    from numo9.reports.statements import balance_figures
+
+    from .statements import BS_LAYOUT
+
+    data = balance_figures(organisation, [end], book)
+    payable = income_tax.payable_account
+    figures = Figures(1)
+    drill_columns = [{"to": end}]
+
+    def balance(account: Any) -> Decimal:
+        return data.balances.get(account.pk, [ZERO])[0]
+
+    for line in _sections(BS_LAYOUT):
+        rows_out = []
+        for account in data.accounts:
+            if account.subtype not in line.subtypes:
+                continue
+            if payable is not None and account.pk == payable.pk:
+                continue  # shown as the current income tax payable line
+            value = line.sign * balance(account)
+            if value == ZERO:
+                continue
+            nested = account.subtype == "accumulated_amortisation"
+            rows_out.append(
+                ReportRow(
+                    f"account:{account.code}",
+                    _label(account),
+                    values=[value],
+                    level=line.level + (2 if nested else 1),
+                    drill={"account": account.code, "book": book, "columns": drill_columns},
+                )
+            )
+        figures.accounts[line.key] = rows_out
+    on_books = -balance(payable) if payable is not None else ZERO
+    added = income_tax.current_year + income_tax.earlier_years if book == "tax" else ZERO
+    figures.values["current_tax_payable"] = [on_books + added]
+    re_accounts = [a for a in data.accounts if a.subtype == "retained_earnings"]
+    cye_accounts = [a for a in data.accounts if a.subtype == "current_year_earnings"]
+    retained = data.retained[0] - sum((balance(a) for a in re_accounts), ZERO)
+    current = data.current_year[0] - sum((balance(a) for a in cye_accounts), ZERO)
+    if book == "tax":
+        retained -= income_tax.earlier_years
+        current -= income_tax.current_year
+    figures.values["retained_earnings"] = [retained]
+    figures.values["current_year_earnings"] = [current]
+    return figures
+
+
+def balance_totals(rows: list[ReportRow]) -> list[ReportRow]:
+    """Fill the grand totals (assets, liabilities, liabilities and equity) from the section
+    totals the layout rendered."""
+    by_key = {row.key: row for row in rows}
+    width = max((len(r.values) for r in rows), default=1)
+
+    def get(key: str) -> list[Decimal]:
+        row = by_key.get(key)
+        return [(v or ZERO) for v in row.values] if row is not None else [ZERO] * width
+
+    def add(*keys: str) -> list[Decimal | None]:
+        found = [get(key) for key in keys]
+        return [sum((f[i] for f in found), ZERO) for i in range(width)]
+
+    grand = {
+        "total:assets": add(
+            "total:current_assets", "total:capital_assets", "total:other_non_current_assets"
+        ),
+        "total:liabilities": add("total:current_liabilities", "total:long_term_liabilities"),
+    }
+    grand["total:liabilities_and_equity"] = [
+        (a or ZERO) + (b or ZERO)
+        for a, b in zip(grand["total:liabilities"], get("total:equity"), strict=True)
+    ]
+    for row in rows:
+        if row.key in grand:
+            row.values = list(grand[row.key])
+    return rows
+
+
+def balance_alerts(rows: list[ReportRow], labels: list[str]) -> list[dict[str, Any]]:
+    by_key = {row.key: row for row in rows}
+    found = []
+    assets = by_key["total:assets"].values
+    other = by_key["total:liabilities_and_equity"].values
+    for label, a, b in zip(labels, assets, other, strict=True):
+        if (a or ZERO) != (b or ZERO):
+            found.append(
+                {
+                    "code": "tax_statements.bs_out_of_balance",
+                    "level": "error",
+                    "message": _(
+                        "%(column)s: assets %(assets)s don't equal liabilities and equity "
+                        "%(other)s."
+                    )
+                    % {"column": label, "assets": f"{a:.2f}", "other": f"{b:.2f}"},
+                    "detail": {"difference": f"{(a or ZERO) - (b or ZERO):.2f}"},
+                }
+            )
+    return found
+
+
+def income_tax_on_balance_sheet(
+    organisation: Any, line: Any, start: dt.date
+) -> IncomeTaxOnBalanceSheet:
+    from .provision import default_accounts
+
+    _expense, payable = default_accounts(organisation)
+    return IncomeTaxOnBalanceSheet(payable, line.amount, earlier_provisions(organisation, start))
+
+
+def build_balance(
+    organisation: Any, tax_year: int, view: str, start: dt.date, end: dt.date
+) -> TaxStatement:
+    from numo9.ledger.models import Book
+
+    from .feed import tax_line
+    from .statements import BS_LAYOUT, TAX_BS
+
+    line = tax_line(organisation, tax_year)
+    income_tax = income_tax_on_balance_sheet(organisation, line, start)
+    tax = balance_figures_for(organisation, Book.TAX, end, income_tax)
+    rows = balance_totals(render(BS_LAYOUT, tax))
+    alerts = [*tax_line_alerts(line), *balance_alerts(rows, [str(_("Tax"))])]
+    extras: dict[str, Any] = {
+        "tax_line": line.as_dict(),
+        "income_tax": {
+            "payable_account": None
+            if income_tax.payable_account is None
+            else {
+                "code": income_tax.payable_account.code,
+                "name": str(income_tax.payable_account.name),
+            },
+            "current_year": f"{income_tax.current_year:.2f}",
+            "earlier_years": f"{income_tax.earlier_years:.2f}",
+        },
+        "alerts": alerts,
+    }
+    return TaxStatement(TAX_BS, tax_year, view, start, end, rows, extras)
+
+
 def build(organisation: Any, report_id: str, tax_year: int, view: str) -> TaxStatement:
     from numo9.tenancy.context import org_context
 
@@ -285,6 +458,5 @@ def build(organisation: Any, report_id: str, tax_year: int, view: str) -> TaxSta
     with org_context(organisation):
         if report_id == TAX_IS:
             return build_income(organisation, tax_year, view, dates.start, dates.end)
-        width = 3 if view == SIDE_BY_SIDE else 1
-        rows = render(layout_of(report_id), Figures(width))
-    return TaxStatement(report_id, tax_year, view, dates.start, dates.end, rows)
+        layout_of(report_id)  # an unknown statement is refused
+        return build_balance(organisation, tax_year, view, dates.start, dates.end)
