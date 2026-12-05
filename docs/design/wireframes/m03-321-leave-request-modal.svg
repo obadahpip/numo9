@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Leave request modal with live balance preview">
+<title>Numo9 wireframe — Leave request modal with live balance preview</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Leave › Calendar</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Leave</text>
+<rect x="0" y="56" width="1440" height="844" rx="0" fill="#111111" stroke="#111111" stroke-width="1" fill-opacity="0.35"/>
+<rect x="380" y="110" width="680" height="740" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="408" y="150" font-size="20" fill="#111111" font-weight="700" text-anchor="start">Request leave</text>
+<text x="1032" y="150" font-size="16" fill="#5B6472" font-weight="600" text-anchor="middle">✕</text>
+<text x="408" y="186" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Type</text>
+<rect x="408" y="194" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="418" y="215" font-size="13" fill="#111111" font-weight="400" text-anchor="start">☀ Vacation  ▾</text>
+<circle cx="720" cy="210" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="720" y="214" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="408" y="254" font-size="12" fill="#111111" font-weight="600" text-anchor="start">First day</text>
+<rect x="408" y="262" width="190" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="418" y="283" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2026-12-21</text>
+<text x="614" y="254" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Last day</text>
+<rect x="614" y="262" width="190" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="624" y="283" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2027-01-01</text>
+<circle cx="816" cy="278" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="816" y="282" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="408" y="320" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Part day</text>
+<rect x="408" y="330" width="144" height="30" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="480" y="350" font-size="11" fill="#FFFFFF" font-weight="600" text-anchor="middle">Full days</text>
+<rect x="558" y="330" width="144" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="630" y="350" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">First day: afternoon</text>
+<rect x="708" y="330" width="144" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="780" y="350" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Last day: morning</text>
+<rect x="858" y="330" width="144" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="930" y="350" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Hours…</text>
+<circle cx="1020" cy="345" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1020" y="349" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="408" y="382" width="624" height="96" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="424" y="406" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Working days counted: 7</text>
+<text x="424" y="428" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">12 calendar days − 2 weekend days − 3 Ontario statutory holidays (Christmas Day Dec 25,</text>
+<text x="424" y="448" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Boxing Day Dec 26 observed Mon Dec 28, New Year's Day Jan 1) = 7 days × 7.5 h = 52.5 h</text>
+<text x="424" y="468" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">All 7 days fall in 2026 (Jan 1 is a holiday); a request spanning the year end is split by year.</text>
+<circle cx="1044" cy="430" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="434" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="408" y="508" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Balance preview — Vacation (4 % of earnings, &lt; 5 years)</text>
+<circle cx="860" cy="503" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="860" y="507" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="408" y="520" width="200" height="70" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="420" y="544" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Available now</text>
+<text x="420" y="574" font-size="20" fill="#111111" font-weight="700" text-anchor="start">5.0 days</text>
+<rect x="624" y="520" width="200" height="70" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="636" y="544" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">This request</text>
+<text x="636" y="574" font-size="20" fill="#111111" font-weight="700" text-anchor="start">− 7.0 days</text>
+<rect x="840" y="520" width="192" height="70" rx="8" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="852" y="544" font-size="11" fill="#B42318" font-weight="600" text-anchor="start">After</text>
+<text x="852" y="574" font-size="20" fill="#B42318" font-weight="700" text-anchor="start">− 2.0 days</text>
+<rect x="408" y="606" width="624" height="64" rx="8" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="424" y="630" font-size="13" fill="#B54708" font-weight="700" text-anchor="start">⚠ Check: this request is 2.0 days more than the balance.</text>
+<text x="424" y="652" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">Your policy allows a negative balance down to −5 days, so you can still submit. Your manager will see it.</text>
+<circle cx="1044" cy="636" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="640" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="408" y="680" width="624" height="40" rx="8" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="424" y="705" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">✕ Fix before continuing (no negative balance allowed): shorten it or choose Unpaid leave.</text>
+<circle cx="1044" cy="700" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="704" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="408" y="748" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Note to your manager (optional)</text>
+<rect x="408" y="756" width="624" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="418" y="777" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Family trip — back Jan 4</text>
+<text x="408" y="812" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Goes to: Omar Haddad (manager) · HR if no manager</text>
+<circle cx="740" cy="808" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="740" y="812" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="820" y="796" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="870.0" y="817" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="932" y="796" width="100" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="982.0" y="817" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Submit</text>
+</svg>
