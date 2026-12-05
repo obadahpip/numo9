@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:29-0500\n"
+"POT-Creation-Date: 2026-12-05 12:32-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15773,6 +15773,242 @@ msgstr "utilisation d’un code promotionnel"
 msgid "promo code redemptions"
 msgstr "utilisations de codes promotionnels"
 
+msgid "There's no such pack."
+msgstr "Ce dossier n'existe pas."
+
+msgid "There's no such pack run."
+msgstr "Cette exécution de dossier n'existe pas."
+
+msgid "A pack with this name already exists."
+msgstr "Un dossier portant ce nom existe déjà."
+
+msgid "This pack run has no file yet."
+msgstr "Cette exécution de dossier n'a pas encore de fichier."
+
+msgid "There's no such engagement template."
+msgstr "Ce modèle de rapport de mission n'existe pas."
+
+msgid "Work through your practice to edit its engagement templates."
+msgstr "Passez par votre cabinet pour modifier ses modèles de rapports de mission."
+
+msgid "edit the practice's engagement templates"
+msgstr "modifier les modèles de rapports de mission du cabinet"
+
+msgid "Management packs"
+msgstr "Dossiers de gestion"
+
+msgid "Cash and bank"
+msgstr "Encaisse et banque"
+
+msgid "Current ratio"
+msgstr "Ratio du fonds de roulement"
+
+msgid "Key figures"
+msgstr "Chiffres clés"
+
+msgid "Commentary"
+msgstr "Commentaires"
+
+msgid "Report"
+msgstr "Rapport"
+
+msgid "One of the reports, for the pack's period and book."
+msgstr "L'un des rapports, pour la période et le livre du dossier."
+
+msgid "Revenue, expenses, net income, cash, receivables, payables and the current ratio."
+msgstr "Produits, charges, résultat net, encaisse, débiteurs, créditeurs et ratio du fonds de roulement."
+
+msgid "Your own text: results, outlook, recommendations."
+msgstr "Votre propre texte : résultats, perspectives, recommandations."
+
+msgid "There's no published engagement template of this type."
+msgstr "Il n'existe aucun modèle de rapport de mission publié de ce type."
+
+msgid "Engagement report"
+msgstr "Rapport de mission"
+
+msgid "Notice to reader (legacy), compilation or review engagement report, from the practice's published template (else Numo9's wording)."
+msgstr "Avis au lecteur (ancien), rapport de mission de compilation ou d'examen, d'après le modèle publié du cabinet (sinon le libellé de Numo9)."
+
+msgid "The book is accounting or tax."
+msgstr "Le livre est comptable ou fiscal."
+
+#, fuzzy, python-format
+#| msgid "%(start)s to %(end)s · times in %(zone)s"
+msgid "%(start)s to %(end)s"
+msgstr "Du %(start)s au %(end)s · heures en %(zone)s"
+
+msgid "The organisation's legal name is missing: add it in the organisation settings, then generate the pack again."
+msgstr "La dénomination sociale de l'organisation est manquante : ajoutez-la dans les paramètres de l'organisation, puis générez de nouveau le dossier."
+
+msgid "Queued"
+msgstr "En file d'attente"
+
+msgid "Generating"
+msgstr "Génération en cours"
+
+msgid "This pack is published: it can't be changed. Generate a new run instead."
+msgstr "Ce dossier est publié : il ne peut pas être modifié. Générez plutôt une nouvelle exécution."
+
+msgid "sections"
+msgstr "sections"
+
+msgid "pack options"
+msgstr "options du dossier"
+
+msgid "default parameters"
+msgstr "paramètres par défaut"
+
+msgid "pack definition"
+msgstr "définition de dossier"
+
+msgid "pack definitions"
+msgstr "définitions de dossiers"
+
+msgid "Pack options: cover, contents, title, subtitle, branding."
+msgstr "Options du dossier : couverture, table des matières, titre, sous-titre, image de marque."
+
+msgid "pack"
+msgstr "dossier"
+
+msgid "state"
+msgstr "état"
+
+msgid "section content"
+msgstr "contenu de la section"
+
+msgid "ledger snapshot at"
+msgstr "instantané du grand livre au"
+
+msgid "ledger version"
+msgstr "version du grand livre"
+
+msgid "file size"
+msgstr "taille du fichier"
+
+msgid "pages"
+msgstr "pages"
+
+msgid "pack run"
+msgstr "exécution de dossier"
+
+msgid "pack runs"
+msgstr "exécutions de dossiers"
+
+msgid "Period start"
+msgstr "Début de la période"
+
+msgid "Period end"
+msgstr "Fin de la période"
+
+msgid "Signing accountant"
+msgstr "Comptable signataire"
+
+msgid "Report date"
+msgstr "Date du rapport"
+
+msgid "Financial reporting framework"
+msgstr "Référentiel d'information financière"
+
+msgid "The template has no text."
+msgstr "Le modèle ne contient aucun texte."
+
+#, python-format
+msgid "The template is longer than %(max)d characters."
+msgstr "Le modèle dépasse %(max)d caractères."
+
+#, python-format
+msgid "Unknown placeholder “%(name)s” on line %(line)d."
+msgstr "Champ variable inconnu « %(name)s » à la ligne %(line)d."
+
+msgid "Only a pack that was generated successfully can be published."
+msgstr "Seul un dossier généré avec succès peut être publié."
+
+msgid "The organisation's legal name is missing: add it before publishing."
+msgstr "La dénomination sociale de l'organisation est manquante : ajoutez-la avant de publier."
+
+msgid "Draft — not for distribution"
+msgstr "Brouillon — ne pas distribuer"
+
+#, python-format
+msgid "%(option)s is required."
+msgstr "%(option)s est obligatoire."
+
+#, python-format
+msgid "%(option)s must be one of %(choices)s."
+msgstr "%(option)s doit être l'une des valeurs suivantes : %(choices)s."
+
+# K-06 management packs and engagement templates
+#, python-format
+msgid "%(option)s is longer than %(max)d characters."
+msgstr "%(option)s dépasse %(max)d caractères."
+
+#, python-format
+msgid "Unknown option(s): %(names)s."
+msgstr "Option(s) inconnue(s) : %(names)s."
+
+msgid "Sections are a list."
+msgstr "Les sections forment une liste."
+
+#, python-format
+msgid "A pack has at most %(max)d sections."
+msgstr "Un dossier compte au plus %(max)d sections."
+
+#, python-format
+msgid "Section %(n)d has no type."
+msgstr "La section %(n)d n'a pas de type."
+
+#, python-format
+msgid "Section %(n)d: there's no section type %(key)s."
+msgstr "Section %(n)d : il n'existe aucun type de section %(key)s."
+
+#, python-format
+msgid "Section %(n)d: %(reason)s"
+msgstr "Section %(n)d : %(reason)s"
+
+msgid "A published engagement template can't be changed: edit it to start a new draft."
+msgstr "Un modèle de rapport de mission publié ne peut pas être modifié : modifiez-le pour commencer un nouveau brouillon."
+
+msgid "Notice to Reader (legacy)"
+msgstr "Avis au lecteur (ancien)"
+
+msgid "Compilation engagement report (CSRS 4200)"
+msgstr "Rapport de mission de compilation (NCSC 4200)"
+
+msgid "Review engagement report"
+msgstr "Rapport de mission d’examen"
+
+msgid "Not applicable"
+msgstr "Sans objet"
+
+msgid "Pending client review"
+msgstr "En attente de l'examen du client"
+
+msgid "Approved by the client"
+msgstr "Approuvé par le client"
+
+msgid "engagement type"
+msgstr "type de mission"
+
+msgid "based on"
+msgstr "fondé sur"
+
+msgid "engagement template"
+msgstr "modèle de rapport de mission"
+
+msgid "engagement templates"
+msgstr "modèles de rapports de mission"
+
+#, python-format
+msgid "Prepared by %(practice)s"
+msgstr "Préparé par %(practice)s"
+
+msgid "Contents"
+msgstr "Table des matières"
+
+msgid "No activity in this period"
+msgstr ""
+
 msgid "MRR (CAD cents)"
 msgstr "RMR (cents CAD)"
 
@@ -17822,11 +18058,6 @@ msgid "Net exchange gain (loss)"
 msgstr "Gain (perte) de change net"
 
 #, fuzzy, python-format
-#| msgid "%(start)s to %(end)s · times in %(zone)s"
-msgid "%(start)s to %(end)s"
-msgstr "Du %(start)s au %(end)s · heures en %(zone)s"
-
-#, fuzzy, python-format
 #| msgid "conversion rate (30 days)"
 msgid "As at %(date)s"
 msgstr "taux de conversion (30 jours)"
@@ -18055,9 +18286,6 @@ msgstr ""
 
 #, python-format
 msgid "Net income for %(period)s (%(income)s) doesn't equal the change in retained and current year earnings (%(change)s) — the books need a look before this is used."
-msgstr ""
-
-msgid "No activity in this period"
 msgstr ""
 
 msgid "A void payment can't be allocated."
@@ -19922,9 +20150,6 @@ msgstr "Le compte appartient à une autre organisation."
 
 msgid "Audit report"
 msgstr "Rapport d’audit"
-
-msgid "Review engagement report"
-msgstr "Rapport de mission d’examen"
 
 msgid "Compilation engagement (formerly Notice to Reader)"
 msgstr "Mission de compilation (anciennement avis au lecteur)"
@@ -21833,234 +22058,3 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
-
-# K-06 management packs and engagement templates
-#, python-format
-msgid "%(option)s is longer than %(max)d characters."
-msgstr "%(option)s dépasse %(max)d caractères."
-
-#, python-format
-msgid "%(option)s is required."
-msgstr "%(option)s est obligatoire."
-
-#, python-format
-msgid "%(option)s must be one of %(choices)s."
-msgstr "%(option)s doit être l'une des valeurs suivantes : %(choices)s."
-
-#, python-format
-msgid "A pack has at most %(max)d sections."
-msgstr "Un dossier compte au plus %(max)d sections."
-
-msgid "A pack with this name already exists."
-msgstr "Un dossier portant ce nom existe déjà."
-
-msgid "A published engagement template can't be changed: edit it to start a new draft."
-msgstr "Un modèle de rapport de mission publié ne peut pas être modifié : modifiez-le pour commencer un nouveau brouillon."
-
-msgid "Approved by the client"
-msgstr "Approuvé par le client"
-
-msgid "Cash and bank"
-msgstr "Encaisse et banque"
-
-msgid "Commentary"
-msgstr "Commentaires"
-
-msgid "Compilation engagement report (CSRS 4200)"
-msgstr "Rapport de mission de compilation (NCSC 4200)"
-
-msgid "Contents"
-msgstr "Table des matières"
-
-msgid "Current ratio"
-msgstr "Ratio du fonds de roulement"
-
-msgid "Draft — not for distribution"
-msgstr "Brouillon — ne pas distribuer"
-
-msgid "Engagement report"
-msgstr "Rapport de mission"
-
-msgid "Financial reporting framework"
-msgstr "Référentiel d'information financière"
-
-msgid "Generating"
-msgstr "Génération en cours"
-
-msgid "Key figures"
-msgstr "Chiffres clés"
-
-msgid "Management packs"
-msgstr "Dossiers de gestion"
-
-msgid "Not applicable"
-msgstr "Sans objet"
-
-msgid "Notice to Reader (legacy)"
-msgstr "Avis au lecteur (ancien)"
-
-msgid "Notice to reader (legacy), compilation or review engagement report, from the practice's published template (else Numo9's wording)."
-msgstr "Avis au lecteur (ancien), rapport de mission de compilation ou d'examen, d'après le modèle publié du cabinet (sinon le libellé de Numo9)."
-
-msgid "One of the reports, for the pack's period and book."
-msgstr "L'un des rapports, pour la période et le livre du dossier."
-
-msgid "Only a pack that was generated successfully can be published."
-msgstr "Seul un dossier généré avec succès peut être publié."
-
-msgid "Pack options: cover, contents, title, subtitle, branding."
-msgstr "Options du dossier : couverture, table des matières, titre, sous-titre, image de marque."
-
-msgid "Pending client review"
-msgstr "En attente de l'examen du client"
-
-msgid "Period end"
-msgstr "Fin de la période"
-
-msgid "Period start"
-msgstr "Début de la période"
-
-#, python-format
-msgid "Prepared by %(practice)s"
-msgstr "Préparé par %(practice)s"
-
-msgid "Queued"
-msgstr "En file d'attente"
-
-msgid "Report"
-msgstr "Rapport"
-
-msgid "Report date"
-msgstr "Date du rapport"
-
-msgid "Revenue, expenses, net income, cash, receivables, payables and the current ratio."
-msgstr "Produits, charges, résultat net, encaisse, débiteurs, créditeurs et ratio du fonds de roulement."
-
-msgid "Review engagement report"
-msgstr "Rapport de mission d'examen"
-
-#, python-format
-msgid "Section %(n)d has no type."
-msgstr "La section %(n)d n'a pas de type."
-
-#, python-format
-msgid "Section %(n)d: %(reason)s"
-msgstr "Section %(n)d : %(reason)s"
-
-#, python-format
-msgid "Section %(n)d: there's no section type %(key)s."
-msgstr "Section %(n)d : il n'existe aucun type de section %(key)s."
-
-msgid "Sections are a list."
-msgstr "Les sections forment une liste."
-
-msgid "Signing accountant"
-msgstr "Comptable signataire"
-
-msgid "The book is accounting or tax."
-msgstr "Le livre est comptable ou fiscal."
-
-msgid "The organisation's legal name is missing: add it before publishing."
-msgstr "La dénomination sociale de l'organisation est manquante : ajoutez-la avant de publier."
-
-msgid "The organisation's legal name is missing: add it in the organisation settings, then generate the pack again."
-msgstr "La dénomination sociale de l'organisation est manquante : ajoutez-la dans les paramètres de l'organisation, puis générez de nouveau le dossier."
-
-msgid "The template has no text."
-msgstr "Le modèle ne contient aucun texte."
-
-#, python-format
-msgid "The template is longer than %(max)d characters."
-msgstr "Le modèle dépasse %(max)d caractères."
-
-msgid "There's no published engagement template of this type."
-msgstr "Il n'existe aucun modèle de rapport de mission publié de ce type."
-
-msgid "There's no such engagement template."
-msgstr "Ce modèle de rapport de mission n'existe pas."
-
-msgid "There's no such organisation."
-msgstr "Cette organisation n'existe pas."
-
-msgid "There's no such pack run."
-msgstr "Cette exécution de dossier n'existe pas."
-
-msgid "There's no such pack."
-msgstr "Ce dossier n'existe pas."
-
-msgid "This pack is published: it can't be changed. Generate a new run instead."
-msgstr "Ce dossier est publié : il ne peut pas être modifié. Générez plutôt une nouvelle exécution."
-
-msgid "This pack run has no file yet."
-msgstr "Cette exécution de dossier n'a pas encore de fichier."
-
-#, python-format
-msgid "Unknown option(s): %(names)s."
-msgstr "Option(s) inconnue(s) : %(names)s."
-
-#, python-format
-msgid "Unknown placeholder “%(name)s” on line %(line)d."
-msgstr "Champ variable inconnu « %(name)s » à la ligne %(line)d."
-
-msgid "Work through your practice to edit its engagement templates."
-msgstr "Passez par votre cabinet pour modifier ses modèles de rapports de mission."
-
-msgid "Your own text: results, outlook, recommendations."
-msgstr "Votre propre texte : résultats, perspectives, recommandations."
-
-msgid "based on"
-msgstr "fondé sur"
-
-msgid "default parameters"
-msgstr "paramètres par défaut"
-
-msgid "edit the practice's engagement templates"
-msgstr "modifier les modèles de rapports de mission du cabinet"
-
-msgid "engagement template"
-msgstr "modèle de rapport de mission"
-
-msgid "engagement templates"
-msgstr "modèles de rapports de mission"
-
-msgid "engagement type"
-msgstr "type de mission"
-
-msgid "file size"
-msgstr "taille du fichier"
-
-msgid "ledger snapshot at"
-msgstr "instantané du grand livre au"
-
-msgid "ledger version"
-msgstr "version du grand livre"
-
-msgid "pack"
-msgstr "dossier"
-
-msgid "pack definition"
-msgstr "définition de dossier"
-
-msgid "pack definitions"
-msgstr "définitions de dossiers"
-
-msgid "pack options"
-msgstr "options du dossier"
-
-msgid "pack run"
-msgstr "exécution de dossier"
-
-msgid "pack runs"
-msgstr "exécutions de dossiers"
-
-msgid "pages"
-msgstr "pages"
-
-msgid "section content"
-msgstr "contenu de la section"
-
-msgid "sections"
-msgstr "sections"
-
-msgid "state"
-msgstr "état"
