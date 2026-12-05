@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from django.utils.translation import gettext_noop as N_
+from django.utils.translation import gettext_noop
 
 from numo9.formulas.seeding import DefaultFormula
 
@@ -103,48 +103,50 @@ UP, DOWN = "higher_better", "lower_better"
 
 STARTER: tuple[tuple[DefaultFormula, KpiSpec], ...] = (
     _kpi(
-        "gross_margin_pct", "profitability", 10, N_("Gross margin"),
-        N_("Revenue less cost of sales, as a share of revenue."),
+        "gross_margin_pct", "profitability", 10, gettext_noop("Gross margin"),
+        gettext_noop("Revenue less cost of sales, as a share of revenue."),
         "(R - C) / R * 100", ("R", "C"), "percent", 1, UP, "%",
     ),
     _kpi(
-        "contribution_margin_pct", "profitability", 20, N_("Contribution margin"),
-        N_("Revenue less variable costs, as a share of revenue."),
+        "contribution_margin_pct", "profitability", 20, gettext_noop("Contribution margin"),
+        gettext_noop("Revenue less variable costs, as a share of revenue."),
         "(R - V) / R * 100", ("R", "V"), "percent", 1, UP, "%",
     ),
     _kpi(
-        "gmroi", "profitability", 30, N_("GMROI"),
-        N_("Gross margin return on inventory: gross margin ÷ average inventory value at cost."),
+        "gmroi", "profitability", 30, gettext_noop("GMROI"),
+        gettext_noop("Gross margin return on inventory: gross margin ÷ average inventory value "
+                     "at cost."),
         "(R - C) / AI", ("R", "C", "AI"), "ratio", 2, UP, "ratio",
     ),
     _kpi(
-        "inventory_turnover", "efficiency", 40, N_("Inventory turnover"),
-        N_("Cost of sales ÷ average inventory value, for the period (not annualised)."),
+        "inventory_turnover", "efficiency", 40, gettext_noop("Inventory turnover"),
+        gettext_noop("Cost of sales ÷ average inventory value, for the period (not annualised)."),
         "C / AI", ("C", "AI"), "ratio", 2, UP, "ratio",
     ),
     _kpi(
-        "dio", "efficiency", 50, N_("Days inventory outstanding"),
-        N_("Average inventory value ÷ cost of sales × days in the period."),
+        "dio", "efficiency", 50, gettext_noop("Days inventory outstanding"),
+        gettext_noop("Average inventory value ÷ cost of sales × days in the period."),
         "AI / C * N", ("AI", "C", "N"), "days", 1, DOWN, "days",
     ),
     _kpi(
-        "sell_through_pct", "efficiency", 60, N_("Sell-through"),
-        N_("Units sold ÷ (units on hand at the start + units received), as a percentage."),
+        "sell_through_pct", "efficiency", 60, gettext_noop("Sell-through"),
+        gettext_noop("Units sold ÷ (units on hand at the start + units received), as a "
+                     "percentage."),
         "U / (O + RU) * 100", ("U", "O", "RU"), "percent", 1, UP, "%",
     ),
     _kpi(
-        "stockout_rate_pct", "risk", 70, N_("Stock-out rate"),
-        N_("Item × location days with nothing on hand ÷ days counted, as a percentage."),
+        "stockout_rate_pct", "risk", 70, gettext_noop("Stock-out rate"),
+        gettext_noop("Item × location days with nothing on hand ÷ days counted, as a percentage."),
         "S / T * 100", ("S", "T"), "percent", 1, DOWN, "%",
     ),
     _kpi(
-        "break_even_units", "risk", 80, N_("Break-even units"),
-        N_("Fixed costs ÷ contribution margin per unit sold."),
+        "break_even_units", "risk", 80, gettext_noop("Break-even units"),
+        gettext_noop("Fixed costs ÷ contribution margin per unit sold."),
         "F / ((R - V) / U)", ("F", "R", "V", "U"), "units", 0, DOWN, "units",
     ),
     _kpi(
-        "margin_of_safety_pct", "risk", 90, N_("Margin of safety"),
-        N_("Revenue above break-even revenue, as a share of revenue."),
+        "margin_of_safety_pct", "risk", 90, gettext_noop("Margin of safety"),
+        gettext_noop("Revenue above break-even revenue, as a share of revenue."),
         "(R - F * R / (R - V)) / R * 100", ("R", "F", "V"), "percent", 1, UP, "%",
     ),
 )  # fmt: skip

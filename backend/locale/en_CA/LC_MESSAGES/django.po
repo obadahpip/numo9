@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:37-0500\n"
+"POT-Creation-Date: 2026-12-05 12:36-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20713,4 +20713,385 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
+msgstr ""
+
+msgid "You don't have access to these KPIs."
+msgstr ""
+
+msgid "There's no such KPI."
+msgstr ""
+
+msgid "Choose xlsx or pdf."
+msgstr ""
+
+msgid "Management KPIs"
+msgstr ""
+
+msgid "Send the fixed and variable cost lists."
+msgstr ""
+
+msgid "Send a list."
+msgstr ""
+
+#, python-format
+msgid "%(account)s isn't an expense account."
+msgstr ""
+
+msgid "Choose an expense account or an account group."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is already a fixed cost."
+msgstr ""
+
+#, python-format
+msgid "%(item)s is already a variable cost."
+msgstr ""
+
+msgid "Gross margin"
+msgstr ""
+
+msgid "Revenue less cost of sales, as a share of revenue."
+msgstr ""
+
+msgid "Contribution margin"
+msgstr ""
+
+msgid "Revenue less variable costs, as a share of revenue."
+msgstr ""
+
+msgid "GMROI"
+msgstr ""
+
+msgid "Gross margin return on inventory: gross margin ÷ average inventory value at cost."
+msgstr ""
+
+msgid "Inventory turnover"
+msgstr ""
+
+msgid "Cost of sales ÷ average inventory value, for the period (not annualised)."
+msgstr ""
+
+msgid "Days inventory outstanding"
+msgstr ""
+
+msgid "Average inventory value ÷ cost of sales × days in the period."
+msgstr ""
+
+msgid "Sell-through"
+msgstr ""
+
+msgid "Units sold ÷ (units on hand at the start + units received), as a percentage."
+msgstr ""
+
+msgid "Stock-out rate"
+msgstr ""
+
+msgid "Item × location days with nothing on hand ÷ days counted, as a percentage."
+msgstr ""
+
+msgid "Break-even units"
+msgstr ""
+
+msgid "Fixed costs ÷ contribution margin per unit sold."
+msgstr ""
+
+msgid "Margin of safety"
+msgstr ""
+
+msgid "Revenue above break-even revenue, as a share of revenue."
+msgstr ""
+
+msgid "No approved formula applies to this period."
+msgstr ""
+
+#, python-format
+msgid "The formula's input %(name)s isn't bound to a data source."
+msgstr ""
+
+msgid "No data for this period."
+msgstr ""
+
+msgid "an input"
+msgstr ""
+
+#, python-format
+msgid "Can't be calculated: %(inputs)s is 0 for this period."
+msgstr ""
+
+msgid "n/a"
+msgstr ""
+
+msgid "No formula"
+msgstr ""
+
+msgid "Client formula"
+msgstr ""
+
+#, python-format
+msgid "%(kind)s · version %(version)s"
+msgstr ""
+
+#, python-format
+msgid "Period: %(start)s to %(end)s"
+msgstr ""
+
+#, python-format
+msgid "Compared with: %(start)s to %(end)s"
+msgstr ""
+
+msgid "KPIs"
+msgstr ""
+
+msgid "Section"
+msgstr ""
+
+msgid "KPI"
+msgstr ""
+
+msgid "Compare"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Target"
+msgstr ""
+
+msgid "Alert level"
+msgstr ""
+
+msgid "Formula key"
+msgstr ""
+
+msgid "Formula"
+msgstr ""
+
+msgid "Expression"
+msgstr ""
+
+msgid "Inputs"
+msgstr ""
+
+msgid "Symbol"
+msgstr ""
+
+msgid "Data source"
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+#, python-format
+msgid "Management KPIs — %(group)s"
+msgstr ""
+
+#, python-format
+msgid "Figures as of %(time)s"
+msgstr ""
+
+msgid "Detail"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "This period"
+msgstr ""
+
+msgid "Trend"
+msgstr ""
+
+msgid "Fixed cost"
+msgstr ""
+
+msgid "Variable cost"
+msgstr ""
+
+msgid "cost kind"
+msgstr ""
+
+msgid "account group (sub-type)"
+msgstr ""
+
+msgid "KPI cost account"
+msgstr ""
+
+msgid "KPI cost accounts"
+msgstr ""
+
+msgid "Ratio (×)"
+msgstr ""
+
+msgid "Units"
+msgstr ""
+
+msgid "Higher is better"
+msgstr ""
+
+msgid "Lower is better"
+msgstr ""
+
+msgid "formula key"
+msgstr ""
+
+msgid "data-source bindings"
+msgstr ""
+
+msgid "display unit"
+msgstr ""
+
+msgid "KPI definition"
+msgstr ""
+
+msgid "KPI definitions"
+msgstr ""
+
+msgid "target"
+msgstr ""
+
+msgid "alert level"
+msgstr ""
+
+msgid "KPI threshold"
+msgstr ""
+
+msgid "KPI thresholds"
+msgstr ""
+
+msgid "See the management KPI dashboard, its explanations and exports"
+msgstr ""
+
+msgid "Change KPI thresholds and which accounts are fixed and variable costs"
+msgstr ""
+
+#, python-format
+msgid "Choose one of: %(groups)s."
+msgstr ""
+
+msgid "Choose a period of at most three years."
+msgstr ""
+
+#, python-format
+msgid "Choose one of: %(modes)s."
+msgstr ""
+
+msgid "Enter a number from 0 to 12."
+msgstr ""
+
+msgid "On target"
+msgstr ""
+
+msgid "Watch"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+msgid "Profitability"
+msgstr ""
+
+msgid "Efficiency"
+msgstr ""
+
+msgid "Risk"
+msgstr ""
+
+msgid "Fixed-cost accounts aren't mapped yet."
+msgstr ""
+
+msgid "Revenue section of the profit and loss for the period."
+msgstr ""
+
+msgid "Cost of sales section of the profit and loss for the period."
+msgstr ""
+
+msgid "Item revenue"
+msgstr ""
+
+msgid "Net revenue of sales lines with an item in the period."
+msgstr ""
+
+msgid "Item cost of goods sold"
+msgstr ""
+
+msgid "Cost of goods sold of sales lines with an item, cost corrections included."
+msgstr ""
+
+msgid "Units sold"
+msgstr ""
+
+msgid "Net quantity of tracked stock sold, in base units, net of returns."
+msgstr ""
+
+msgid "Average inventory value"
+msgstr ""
+
+msgid "Average of the daily closing stock values over the period."
+msgstr ""
+
+msgid "Stock value on hand"
+msgstr ""
+
+msgid "Closing stock value on the last day of the period."
+msgstr ""
+
+msgid "Opening units on hand"
+msgstr ""
+
+msgid "Tracked stock on hand at the close of the day before the period."
+msgstr ""
+
+msgid "Units received"
+msgstr ""
+
+msgid "Receipts and assembly receipts in the period, net of reversals."
+msgstr ""
+
+msgid "Stock-out days"
+msgstr ""
+
+msgid "Item × location days with nothing on hand in the period."
+msgstr ""
+
+msgid "Item × location days"
+msgstr ""
+
+msgid "Item × location days counted for the stock-out rate."
+msgstr ""
+
+msgid "Days in the period"
+msgstr ""
+
+msgid "Calendar days of the period."
+msgstr ""
+
+msgid "Fixed costs"
+msgstr ""
+
+msgid "Net movement of the accounts mapped as fixed costs."
+msgstr ""
+
+msgid "Variable costs"
+msgstr ""
+
+msgid "Cost of sales plus the accounts mapped as variable costs."
+msgstr ""
+
+msgid "Use at most four decimals."
+msgstr ""
+
+msgid "Enter the target."
+msgstr ""
+
+msgid "Enter the alert level."
+msgstr ""
+
+msgid "The alert level must be below the target when higher is better."
+msgstr ""
+
+msgid "The alert level must be above the target when lower is better."
+msgstr ""
+
+msgid "Up to four management KPIs, month or year to date, with their threshold status."
 msgstr ""

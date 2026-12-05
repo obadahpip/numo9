@@ -145,8 +145,8 @@ Risk: low · medium · high · critical (what misuse could do). Scope: where it 
 
 | Key | Permission (en-CA) | Permission (fr-CA) | Risk | Scope | Given by system roles |
 |---|---|---|---|---|---|
-| `reports.kpis.manage` | Change KPI thresholds and which accounts are fixed and variable costs | Change KPI thresholds and which accounts are fixed and variable costs | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
-| `reports.kpis.view` | See the management KPI dashboard, its explanations and exports | See the management KPI dashboard, its explanations and exports | low | organisation | Practice admin, Accountant, Reviewer, Payroll specialist, Read-only staff, Owner, Admin, Accountant delegate, Sales, Purchasing, Payroll |
+| `reports.kpis.manage` | Change KPI thresholds and which accounts are fixed and variable costs | Modifier les seuils des indicateurs et les comptes de coûts fixes et variables | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
+| `reports.kpis.view` | See the management KPI dashboard, its explanations and exports | Voir le tableau de bord des indicateurs de gestion, ses explications et ses exportations | low | organisation | Practice admin, Accountant, Reviewer, Payroll specialist, Read-only staff, Owner, Admin, Accountant delegate, Sales, Purchasing, Payroll |
 | `reports.layouts.manage` | Edit, publish and save report layouts and notes | Edit, publish and save report layouts and notes | medium | organisation | Practice admin, Accountant, Owner, Admin, Accountant delegate |
 | `reports.reports.view` | Run reports and drill down to their lines | Run reports and drill down to their lines | low | organisation | Practice admin, Accountant, Reviewer, Payroll specialist, Read-only staff, Owner, Admin, Accountant delegate, Sales, Purchasing, Payroll |
 

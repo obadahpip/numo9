@@ -182,6 +182,7 @@ nav:
       - "Payroll edition template": payroll/edition-template.md
   - Analytics:
       - "Metric definitions": analytics/metrics.md
+      - "KPI glossary (H-13)": analytics/kpis.md
       - "Client KPIs (H-13)": analytics/client-kpis.md
   - Design:
       - "Brand tokens": design/brand-tokens.md

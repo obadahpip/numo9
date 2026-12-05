@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:37-0500\n"
+"POT-Creation-Date: 2026-12-05 12:36-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4383,7 +4383,7 @@ msgid "Previous period actual"
 msgstr "Réel de la période précédente"
 
 msgid "Revenue"
-msgstr ""
+msgstr "Produits"
 
 msgid "Total revenue"
 msgstr "Total des produits"
@@ -10715,10 +10715,8 @@ msgstr "Une autre version est déjà en vigueur à partir du %(date)s."
 msgid "Version %(version)s is already archived."
 msgstr "La version %(version)s est déjà archivée."
 
-#, fuzzy
-#| msgid "Enter the number."
 msgid "Enter a number."
-msgstr "Entrez le numéro."
+msgstr "Entrez un nombre."
 
 msgid "Use draft, active or archived."
 msgstr "Utilisez brouillon, actif ou archivé."
@@ -13749,7 +13747,7 @@ msgid "Other income"
 msgstr ""
 
 msgid "Cost of sales"
-msgstr ""
+msgstr "Coût des ventes"
 
 msgid "Operating expense"
 msgstr ""
@@ -13896,10 +13894,8 @@ msgstr "Annexe 100 — Bilan"
 msgid "Schedule 125 — Income statement"
 msgstr "Annexe 125 — État des résultats"
 
-#, fuzzy
-#| msgid "Action"
 msgid "section"
-msgstr "Action"
+msgstr "section"
 
 msgid "total line"
 msgstr ""
@@ -20139,7 +20135,7 @@ msgid "Payment advice — detach and return with your payment"
 msgstr ""
 
 msgid "To"
-msgstr ""
+msgstr "Au"
 
 #, fuzzy, python-format
 #| msgid "Valid until"
@@ -22337,7 +22333,7 @@ msgid "organisation groups"
 msgstr "groupes d’organisations"
 
 msgid "group"
-msgstr ""
+msgstr "groupe"
 
 msgid "organisation in a group"
 msgstr "organisation dans un groupe"
@@ -22615,3 +22611,384 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+msgid "You don't have access to these KPIs."
+msgstr "Vous n’avez pas accès à ces indicateurs."
+
+msgid "There's no such KPI."
+msgstr "Cet indicateur n’existe pas."
+
+msgid "Choose xlsx or pdf."
+msgstr "Choisissez xlsx ou pdf."
+
+msgid "Management KPIs"
+msgstr "Indicateurs de gestion"
+
+msgid "Send the fixed and variable cost lists."
+msgstr "Envoyez les listes des coûts fixes et variables."
+
+msgid "Send a list."
+msgstr "Envoyez une liste."
+
+#, python-format
+msgid "%(account)s isn't an expense account."
+msgstr "%(account)s n’est pas un compte de charges."
+
+msgid "Choose an expense account or an account group."
+msgstr "Choisissez un compte de charges ou un groupe de comptes."
+
+#, python-format
+msgid "%(item)s is already a fixed cost."
+msgstr "%(item)s est déjà un coût fixe."
+
+#, python-format
+msgid "%(item)s is already a variable cost."
+msgstr "%(item)s est déjà un coût variable."
+
+msgid "Gross margin"
+msgstr "Marge brute"
+
+msgid "Revenue less cost of sales, as a share of revenue."
+msgstr "Produits moins le coût des ventes, en proportion des produits."
+
+msgid "Contribution margin"
+msgstr "Marge sur coûts variables"
+
+msgid "Revenue less variable costs, as a share of revenue."
+msgstr "Produits moins les coûts variables, en proportion des produits."
+
+msgid "GMROI"
+msgstr "RMBI"
+
+msgid "Gross margin return on inventory: gross margin ÷ average inventory value at cost."
+msgstr "Rendement de la marge brute sur les stocks : marge brute ÷ valeur moyenne des stocks au coût."
+
+msgid "Inventory turnover"
+msgstr "Rotation des stocks"
+
+msgid "Cost of sales ÷ average inventory value, for the period (not annualised)."
+msgstr "Coût des ventes ÷ valeur moyenne des stocks, pour la période (non annualisé)."
+
+msgid "Days inventory outstanding"
+msgstr "Délai de rotation des stocks"
+
+msgid "Average inventory value ÷ cost of sales × days in the period."
+msgstr "Valeur moyenne des stocks ÷ coût des ventes × jours de la période."
+
+msgid "Sell-through"
+msgstr "Taux d’écoulement"
+
+msgid "Units sold ÷ (units on hand at the start + units received), as a percentage."
+msgstr "Unités vendues ÷ (unités en stock au début + unités reçues), en pourcentage."
+
+msgid "Stock-out rate"
+msgstr "Taux de rupture"
+
+msgid "Item × location days with nothing on hand ÷ days counted, as a percentage."
+msgstr "Jours article × emplacement sans stock ÷ jours comptés, en pourcentage."
+
+msgid "Break-even units"
+msgstr "Unités au seuil de rentabilité"
+
+msgid "Fixed costs ÷ contribution margin per unit sold."
+msgstr "Coûts fixes ÷ marge sur coûts variables par unité vendue."
+
+msgid "Margin of safety"
+msgstr "Marge de sécurité"
+
+msgid "Revenue above break-even revenue, as a share of revenue."
+msgstr "Produits au-delà du seuil de rentabilité, en proportion des produits."
+
+msgid "No approved formula applies to this period."
+msgstr "Aucune formule approuvée ne s’applique à cette période."
+
+#, python-format
+msgid "The formula's input %(name)s isn't bound to a data source."
+msgstr "La donnée d’entrée %(name)s de la formule n’est liée à aucune source de données."
+
+msgid "No data for this period."
+msgstr "Aucune donnée pour cette période."
+
+msgid "an input"
+msgstr "une donnée d’entrée"
+
+#, python-format
+msgid "Can't be calculated: %(inputs)s is 0 for this period."
+msgstr "Calcul impossible : %(inputs)s est à 0 pour cette période."
+
+msgid "n/a"
+msgstr "s. o."
+
+msgid "No formula"
+msgstr "Aucune formule"
+
+msgid "Client formula"
+msgstr "Formule du client"
+
+#, python-format
+msgid "%(kind)s · version %(version)s"
+msgstr "%(kind)s · version %(version)s"
+
+#, python-format
+msgid "Period: %(start)s to %(end)s"
+msgstr "Période : du %(start)s au %(end)s"
+
+#, python-format
+msgid "Compared with: %(start)s to %(end)s"
+msgstr "Comparé avec : du %(start)s au %(end)s"
+
+msgid "KPIs"
+msgstr "Indicateurs"
+
+msgid "Section"
+msgstr "Section"
+
+msgid "KPI"
+msgstr "Indicateur"
+
+msgid "Compare"
+msgstr "Comparaison"
+
+msgid "Change"
+msgstr "Variation"
+
+msgid "Target"
+msgstr "Cible"
+
+msgid "Alert level"
+msgstr "Niveau d’alerte"
+
+msgid "Formula key"
+msgstr "Clé de formule"
+
+msgid "Formula"
+msgstr "Formule"
+
+msgid "Expression"
+msgstr "Expression"
+
+msgid "Inputs"
+msgstr "Données d’entrée"
+
+msgid "Symbol"
+msgstr "Symbole"
+
+msgid "Data source"
+msgstr "Source des données"
+
+msgid "Label"
+msgstr "Libellé"
+
+#, python-format
+msgid "Management KPIs — %(group)s"
+msgstr "Indicateurs de gestion — %(group)s"
+
+#, python-format
+msgid "Figures as of %(time)s"
+msgstr "Chiffres au %(time)s"
+
+msgid "Detail"
+msgstr "Détail"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "This period"
+msgstr "Cette période"
+
+msgid "Trend"
+msgstr "Tendance"
+
+msgid "Fixed cost"
+msgstr "Coût fixe"
+
+msgid "Variable cost"
+msgstr "Coût variable"
+
+msgid "cost kind"
+msgstr "nature du coût"
+
+msgid "account group (sub-type)"
+msgstr "groupe de comptes (sous-type)"
+
+msgid "KPI cost account"
+msgstr "Compte de coûts d’indicateur"
+
+msgid "KPI cost accounts"
+msgstr "Comptes de coûts d’indicateur"
+
+msgid "Ratio (×)"
+msgstr "Ratio (×)"
+
+msgid "Units"
+msgstr "Unités"
+
+msgid "Higher is better"
+msgstr "Plus c’est élevé, mieux c’est"
+
+msgid "Lower is better"
+msgstr "Plus c’est bas, mieux c’est"
+
+msgid "formula key"
+msgstr "clé de formule"
+
+msgid "data-source bindings"
+msgstr "liens aux sources de données"
+
+msgid "display unit"
+msgstr "unité d’affichage"
+
+msgid "KPI definition"
+msgstr "Définition d’indicateur"
+
+msgid "KPI definitions"
+msgstr "Définitions d’indicateurs"
+
+msgid "target"
+msgstr "cible"
+
+msgid "alert level"
+msgstr "niveau d’alerte"
+
+msgid "KPI threshold"
+msgstr "Seuil d’indicateur"
+
+msgid "KPI thresholds"
+msgstr "Seuils d’indicateurs"
+
+msgid "See the management KPI dashboard, its explanations and exports"
+msgstr "Voir le tableau de bord des indicateurs de gestion, ses explications et ses exportations"
+
+msgid "Change KPI thresholds and which accounts are fixed and variable costs"
+msgstr "Modifier les seuils des indicateurs et les comptes de coûts fixes et variables"
+
+#, python-format
+msgid "Choose one of: %(groups)s."
+msgstr "Choisissez parmi : %(groups)s."
+
+msgid "Choose a period of at most three years."
+msgstr "Choisissez une période d’au plus trois ans."
+
+#, python-format
+msgid "Choose one of: %(modes)s."
+msgstr "Choisissez parmi : %(modes)s."
+
+msgid "Enter a number from 0 to 12."
+msgstr "Entrez un nombre de 0 à 12."
+
+msgid "On target"
+msgstr "Dans la cible"
+
+msgid "Watch"
+msgstr "À surveiller"
+
+msgid "Alert"
+msgstr "Alerte"
+
+msgid "Profitability"
+msgstr "Rentabilité"
+
+msgid "Efficiency"
+msgstr "Efficacité"
+
+msgid "Risk"
+msgstr "Risque"
+
+msgid "Fixed-cost accounts aren't mapped yet."
+msgstr "Les comptes de coûts fixes ne sont pas encore associés."
+
+msgid "Revenue section of the profit and loss for the period."
+msgstr "Section Produits de l’état des résultats pour la période."
+
+msgid "Cost of sales section of the profit and loss for the period."
+msgstr "Section Coût des ventes de l’état des résultats pour la période."
+
+msgid "Item revenue"
+msgstr "Produits des articles"
+
+msgid "Net revenue of sales lines with an item in the period."
+msgstr "Produits nets des lignes de vente avec un article dans la période."
+
+msgid "Item cost of goods sold"
+msgstr "Coût des marchandises vendues des articles"
+
+msgid "Cost of goods sold of sales lines with an item, cost corrections included."
+msgstr "Coût des marchandises vendues des lignes de vente avec un article, corrections de coût comprises."
+
+msgid "Units sold"
+msgstr "Unités vendues"
+
+msgid "Net quantity of tracked stock sold, in base units, net of returns."
+msgstr "Quantité nette de stock suivi vendue, en unités de base, déduction faite des retours."
+
+msgid "Average inventory value"
+msgstr "Valeur moyenne des stocks"
+
+msgid "Average of the daily closing stock values over the period."
+msgstr "Moyenne des valeurs de stock de clôture quotidiennes sur la période."
+
+msgid "Stock value on hand"
+msgstr "Valeur du stock disponible"
+
+msgid "Closing stock value on the last day of the period."
+msgstr "Valeur du stock à la clôture du dernier jour de la période."
+
+msgid "Opening units on hand"
+msgstr "Unités en stock à l’ouverture"
+
+msgid "Tracked stock on hand at the close of the day before the period."
+msgstr "Stock suivi disponible à la clôture de la veille de la période."
+
+msgid "Units received"
+msgstr "Unités reçues"
+
+msgid "Receipts and assembly receipts in the period, net of reversals."
+msgstr "Réceptions et réceptions d’assemblage de la période, déduction faite des annulations."
+
+msgid "Stock-out days"
+msgstr "Jours de rupture"
+
+msgid "Item × location days with nothing on hand in the period."
+msgstr "Jours article × emplacement sans stock disponible dans la période."
+
+msgid "Item × location days"
+msgstr "Jours article × emplacement"
+
+msgid "Item × location days counted for the stock-out rate."
+msgstr "Jours article × emplacement comptés pour le taux de rupture."
+
+msgid "Days in the period"
+msgstr "Jours de la période"
+
+msgid "Calendar days of the period."
+msgstr "Jours civils de la période."
+
+msgid "Fixed costs"
+msgstr "Coûts fixes"
+
+msgid "Net movement of the accounts mapped as fixed costs."
+msgstr "Mouvement net des comptes associés aux coûts fixes."
+
+msgid "Variable costs"
+msgstr "Coûts variables"
+
+msgid "Cost of sales plus the accounts mapped as variable costs."
+msgstr "Coût des ventes plus les comptes associés aux coûts variables."
+
+msgid "Use at most four decimals."
+msgstr "Utilisez au plus quatre décimales."
+
+msgid "Enter the target."
+msgstr "Entrez la cible."
+
+msgid "Enter the alert level."
+msgstr "Entrez le niveau d’alerte."
+
+msgid "The alert level must be below the target when higher is better."
+msgstr "Le niveau d’alerte doit être inférieur à la cible quand plus c’est élevé, mieux c’est."
+
+msgid "The alert level must be above the target when lower is better."
+msgstr "Le niveau d’alerte doit être supérieur à la cible quand plus c’est bas, mieux c’est."
+
+msgid "Up to four management KPIs, month or year to date, with their threshold status."
+msgstr "Jusqu’à quatre indicateurs de gestion, depuis le début du mois ou de l’exercice, avec leur état par rapport au seuil."

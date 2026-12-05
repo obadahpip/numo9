@@ -2060,6 +2060,50 @@ An address not emailed after a bounce or complaint (A-07-T08). Platform model: `
 
 Delivery flags added by A-07-T08: `contacts_contactperson.email_status` / `email_status_at` and `accounts_user.email_status` / `email_status_at` — `bounced`, `complained` or empty.
 
+## Management KPIs (`kpis`) {#kpis}
+
+H-13 — management-accounting KPIs on the Formula Registry (glossary: [KPI glossary](../analytics/kpis.md)).
+
+### `kpis_kpidefinition` — KPI definition {#kpis-kpidefinition}
+
+The platform catalogue of KPIs (H-13-T04): the same for every organisation (allow-listed platform
+model, like `formulas_formula`); organisations differ by the formula version that resolves for them,
+their thresholds and their cost-account mapping. Seeded by `kpis 0003` and after every migrate.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `public_id` | uuid | no | Unique |
+| `key` | varchar(120) | no | `kpi.<group>.<name>`, unique |
+| `group`, `section`, `position` | varchar(32), varchar(32), smallint | no | Where the tile shows (`inventory`: `profitability` / `efficiency` / `risk`) |
+| `name`, `description` | varchar(120), text | no | English source text, translated on display |
+| `formula_key` | varchar(120) | no | Formula Registry key (`formulas_formula.key`), resolved per organisation and date |
+| `bindings` | jsonb | no | `{input symbol: data-source code}` — codes of the fixed catalogue (`numo9.kpis.sources`) only |
+| `unit`, `decimals` | varchar(10), smallint | no | `percent` / `ratio` / `days` / `units` / `currency`; 0–4 (`kpis_definition_unit_valid`, `kpis_definition_decimals_valid`) |
+| `direction` | varchar(14) | no | `higher_better` / `lower_better` (`kpis_definition_direction_valid`) |
+| `is_default`, `active` | boolean | no | Numo9 starter set (display fields refreshed by the seed); shown on the dashboard |
+
+### `kpis_kpithreshold` — KPI threshold {#kpis-kpithreshold}
+
+An organisation's target and alert level for one KPI (H-13-T04, set through the API in T08).
+`AuditedModel` + `OrgOwnedModel`, row-level security, soft delete.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `kpi_id` | bigint → `kpis_kpidefinition` | no | `PROTECT`; one live threshold per organisation and KPI (`kpis_threshold_one_per_kpi`) |
+| `target`, `alert` | numeric(18, 4) | no | Different (`kpis_threshold_alert_differs`); alert below the target when higher is better, above when lower is better (service rule) — On target / Watch / Alert |
+
+### `kpis_kpicostaccount` — KPI cost account {#kpis-kpicostaccount}
+
+The cost-account mapping the `fixed_costs` and `variable_costs` sources read (H-13-T03, T07).
+`AuditedModel` + `OrgOwnedModel`, row-level security, soft delete.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `kind` | varchar(8) | no | `fixed` / `variable` (`kpis_costaccount_kind_valid`) |
+| `account_id` | bigint → `ledger_account` | yes | One account — a parent includes its sub-accounts; `PROTECT` |
+| `subtype` | varchar(32) | no | Or an account group: `cost_of_sales`, `operating_expense`, `amortisation`, `other_expense`; exactly one of account / sub-type (`kpis_costaccount_account_or_group`) |
+| | | | One live row per organisation and account (`kpis_costaccount_one_per_account`) and per sub-type (`kpis_costaccount_one_per_group`): fixed **or** variable, never both |
+
 ## Accountant workspace (`workspace`) {#workspace}
 
 Design: [Organisation directory](../architecture/directory.md).
