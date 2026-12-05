@@ -34,6 +34,11 @@ class PeopleConfig(AppConfig):
         register_entity(WORKER_IMPORT)
         register_runner(WORKER_IMPORT.key, import_workers)
 
+        from .search import register as register_search
+
+        # Workers in the global search: name, employee number, External ID — never SIN (T17).
+        register_search()
+
         # The workers' history in the audit viewer: ``?scope=people``.
         register_scope("people", PEOPLE_AUDIT_TYPES)
         SWEEP_FACTORIES["people.Worker"] = _sweep_worker
