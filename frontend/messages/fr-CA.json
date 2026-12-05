@@ -7987,7 +7987,8 @@
     "payrollSettings": "Paramètres de paie",
     "gifiMapping": "Correspondance IGRF et exportation T2",
     "settingsFormulas": "Paramètres : Registre des formules",
-    "eoqParameters": "Paramètres de QEC"
+    "eoqParameters": "Paramètres de QEC",
+    "hrDocuments": "Documents RH"
   },
   "sales": {
     "credit": {
@@ -10885,5 +10886,33 @@
     "meta": "Unité du résultat : {unit} · En vigueur le {date}",
     "minValue": "{exclusive, select, true {supérieur à {min}} other {au moins {min}}}",
     "none": "—"
+  },
+  "hrdocs": {
+    "editor": {
+      "body": "Texte de la lettre",
+      "bodyHint": "Texte simple avec des balises de fusion comme {example}. Une ligne vide commence un nouveau paragraphe.",
+      "discard": "Annuler les changements",
+      "error": "Les modèles n’ont pas pu être chargés.",
+      "fieldButton": "+ {field}{typed, select, yes { (saisi à la production)} other {}}",
+      "fields": "Champs de fusion",
+      "fix": "✕ À corriger avant d’enregistrer :",
+      "insert": "Insérer {field}",
+      "loading": "Chargement…",
+      "meta": "{language, select, fr {Français (Canada)} other {Anglais (Canada)}}{builtin, select, yes { · Intégré} other {}}",
+      "name": "Nom",
+      "noFields": "Aucun champ ne correspond.",
+      "preview": "Aperçu en direct — employé fictif",
+      "previewFrame": "Aperçu de la lettre",
+      "previewHint": "Format Lettre 8,5 × 11 po, marges de 0,75 po, à vos couleurs. Se met à jour pendant la saisie.",
+      "refused": "Non enregistré : {reason}",
+      "retry": "Réessayer",
+      "save": "Enregistrer (Ctrl+S)",
+      "saved": "Enregistré comme version {version, number}.",
+      "search": "Rechercher un champ",
+      "status": "Version {version, number} · {state, select, saved {Enregistré} dirty {Modifications non enregistrées} saving {Enregistrement…} other {Non enregistré}}",
+      "subject": "Objet du courriel",
+      "templates": "Modèles",
+      "title": "Modèles de lettres RH"
+    }
   }
 }

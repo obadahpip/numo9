@@ -90,6 +90,11 @@ const labels = defineMessages({
     defaultMessage: "Org chart",
     description: "Module name (M-02): the reporting tree",
   },
+  hrDocuments: {
+    id: "routes.hrDocuments",
+    defaultMessage: "HR documents",
+    description: "Module name (M-05): HR letter templates and letters",
+  },
   employees: {
     id: "routes.employees",
     defaultMessage: "Employees",
@@ -567,6 +572,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "payroll.hr_core.read",
     label: labels.orgChart,
     aliases: ["org-chart", "orgchart", "organisation-chart", "organization-chart"],
+  },
+  {
+    // M-05: People — HR letter templates (editor with merge fields and live preview).
+    path: "people/hr-documents",
+    feature: "payroll.hr_documents.read",
+    label: labels.hrDocuments,
+    aliases: ["hr-documents", "hr-letters", "letters", "letter-templates"],
   },
   {
     // L-01: working papers (Sheets) — spreadsheets with formulas inside the organisation.

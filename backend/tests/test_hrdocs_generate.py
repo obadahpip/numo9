@@ -157,8 +157,16 @@ def test_402_without_payroll(ctx: dict[str, Any]) -> None:
 
 def test_openapi_and_tenant_sweep(ctx: dict[str, Any]) -> None:
     paths = ctx["client"].get("/api/schema/", {"format": "json"}).json()["paths"]
-    for route in ("letters", "letters/check", "letters/{public_id}"):
+    for route in (
+        "letters",
+        "letters/check",
+        "letters/{public_id}",
+        "templates",
+        "templates/preview",
+        "templates/{public_id}",
+        "fields",
+    ):
         assert f"/api/v1/o/{{org}}/hr-documents/{route}" in paths
     results = run_sweep(urlconf="tests.hrdocs_sweep_urls")
-    assert len(results) == 3
+    assert len(results) == 7
     assert [r.problems for r in results if not r.ok] == []
