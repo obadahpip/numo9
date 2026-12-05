@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Management KPIs — KPI grid (desktop)">
+<title>Numo9 wireframe — Management KPIs — KPI grid (desktop)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Reports</text>
+<rect x="924" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reports › Management KPIs › Inventory</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Management KPIs</text>
+<text x="24" y="168" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Period</text>
+<rect x="76" y="150" width="170" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="88" y="170" font-size="12" fill="#111111" font-weight="400" text-anchor="start">This quarter ▾</text>
+<circle cx="262" cy="165" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="262" y="169" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="290" y="168" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Compare with</text>
+<rect x="380" y="150" width="170" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="392" y="170" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Previous period ▾</text>
+<circle cx="566" cy="165" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="566" y="169" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="596" y="170" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Group</text>
+<rect x="640" y="150" width="130" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="652" y="170" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Inventory ▾</text>
+<text x="800" y="170" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Figures as of Dec 5, 2026 9:14 a.m.</text>
+<rect x="1130" y="150" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1190.0" y="171" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">Cost accounts</text>
+<rect x="1262" y="150" width="70" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1297.0" y="171" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">PDF</text>
+<rect x="1340" y="150" width="76" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1378.0" y="171" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">XLSX</text>
+<circle cx="1118" cy="132" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1118" y="136" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="1250" cy="132" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1250" y="136" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="24" y="218" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Profitability</text>
+<rect x="24" y="230" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="256" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Gross margin</text>
+<text x="338" y="256" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="40" y="296" font-size="28" fill="#111111" font-weight="700" text-anchor="start">38.4 %</text>
+<text x="40" y="320" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▲ 2.1 pts vs 36.3 %</text>
+<polyline points="214.0,304.0 238.0,297.0 262.0,300.5 286.0,290.0 310.0,283.0 334.0,276.0" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="40" y="334" width="124" height="22" rx="11" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="102.0" y="349" font-size="11" fill="#067647" font-weight="700" text-anchor="middle">On target ≥ 35 %</text>
+<rect x="234" y="348" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="288.0" y="363" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="370" y="230" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="386" y="256" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Contribution margin</text>
+<text x="684" y="256" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="386" y="296" font-size="28" fill="#111111" font-weight="700" text-anchor="start">31.2 %</text>
+<text x="386" y="320" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▲ 0.8 pts vs 30.4 %</text>
+<polyline points="560.0,285.3 584.0,304.0 608.0,294.7 632.0,304.0 656.0,285.3 680.0,276.0" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="386" y="334" width="138" height="22" rx="11" fill="#FFFAEB" stroke="#B54708" stroke-width="1"/>
+<text x="455.0" y="349" font-size="11" fill="#B54708" font-weight="700" text-anchor="middle">Watch: target 33 %</text>
+<rect x="580" y="348" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="634.0" y="363" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="716" y="230" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="732" y="256" font-size="13" fill="#111111" font-weight="600" text-anchor="start">GMROI</text>
+<text x="1030" y="256" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="732" y="296" font-size="28" fill="#111111" font-weight="700" text-anchor="start">1.84 ×</text>
+<text x="732" y="320" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▼ 0.12 vs 1.96 ×</text>
+<polyline points="906.0,276.0 930.0,290.0 954.0,283.0 978.0,304.0 1002.0,297.0 1026.0,304.0" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="926" y="348" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="980.0" y="363" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<text x="24" y="414" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Efficiency</text>
+<rect x="24" y="426" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="452" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Inventory turnover</text>
+<text x="338" y="452" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="40" y="492" font-size="28" fill="#111111" font-weight="700" text-anchor="start">1.21 ×</text>
+<text x="40" y="516" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▲ 0.10 vs 1.11 ×</text>
+<polyline points="214.0,500.0 238.0,493.0 262.0,493.0 286.0,486.0 310.0,479.0 334.0,472.0" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="40" y="530" width="131" height="22" rx="11" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="105.5" y="545" font-size="11" fill="#067647" font-weight="700" text-anchor="middle">On target ≥ 1.2 ×</text>
+<rect x="234" y="544" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="288.0" y="559" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="370" y="426" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="386" y="452" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Days inventory outstanding</text>
+<text x="684" y="452" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="386" y="492" font-size="28" fill="#111111" font-weight="700" text-anchor="start">54.5 days</text>
+<text x="386" y="516" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▼ 3.1 days vs 57.6</text>
+<polyline points="560.0,472.0 584.0,481.3 608.0,481.3 632.0,490.7 656.0,500.0 680.0,500.0" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="386" y="530" width="145" height="22" rx="11" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="458.5" y="545" font-size="11" fill="#067647" font-weight="700" text-anchor="middle">On target ≤ 60 days</text>
+<rect x="580" y="544" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="634.0" y="559" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="716" y="426" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="732" y="452" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Sell-through</text>
+<text x="1030" y="452" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="732" y="492" font-size="28" fill="#111111" font-weight="700" text-anchor="start">47.9 %</text>
+<text x="732" y="516" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▲ 4.0 pts vs 43.9 %</text>
+<polyline points="906.0,500.0 930.0,495.3 954.0,490.7 978.0,486.0 1002.0,481.3 1026.0,472.0" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="926" y="544" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="980.0" y="559" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<text x="24" y="610" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Risk</text>
+<rect x="24" y="622" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="648" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Stock-out rate</text>
+<text x="338" y="648" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="40" y="688" font-size="28" fill="#111111" font-weight="700" text-anchor="start">6.2 %</text>
+<text x="40" y="712" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▲ 1.4 pts vs 4.8 %</text>
+<polyline points="214.0,696.0 238.0,692.5 262.0,689.0 286.0,682.0 310.0,675.0 334.0,668.0" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="40" y="726" width="124" height="22" rx="11" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="102.0" y="741" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle">Alert: above 5 %</text>
+<rect x="234" y="740" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="288.0" y="755" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="370" y="622" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="386" y="648" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Break-even units</text>
+<text x="684" y="648" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="386" y="688" font-size="28" fill="#5B6472" font-weight="700" text-anchor="start">n/a</text>
+<text x="386" y="714" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Fixed-cost accounts aren't mapped yet.</text>
+<text x="386" y="734" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Map cost accounts →</text>
+<rect x="580" y="740" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="634.0" y="755" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<rect x="716" y="622" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="732" y="648" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Margin of safety</text>
+<text x="1030" y="648" font-size="13" fill="#5B6472" font-weight="600" text-anchor="end">ⓘ</text>
+<text x="732" y="688" font-size="28" fill="#5B6472" font-weight="700" text-anchor="start">n/a</text>
+<text x="732" y="714" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Fixed-cost accounts aren't mapped yet.</text>
+<text x="732" y="734" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Map cost accounts →</text>
+<rect x="926" y="740" width="108" height="22" rx="11" fill="#F2F4F7" stroke="#344054" stroke-width="1"/>
+<text x="980.0" y="755" font-size="11" fill="#344054" font-weight="700" text-anchor="middle">Default formula</text>
+<circle cx="182" cy="345" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="182" y="349" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<circle cx="140" cy="214" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="140" y="218" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<circle cx="1046" cy="364" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1046" y="368" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<circle cx="1030" cy="690" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1030" y="694" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<circle cx="196" cy="262" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="196" y="266" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<rect x="1064" y="204" width="352" height="560" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="1080" y="230" font-size="13" fill="#111111" font-weight="700" text-anchor="start">How to read a tile</text>
+<text x="1080" y="256" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Value for the period, in the KPI's unit</text>
+<text x="1080" y="278" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Change against the compare period</text>
+<text x="1080" y="300" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Sparkline: the last 6 periods of the same length</text>
+<text x="1080" y="322" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Threshold chip: words + colour</text>
+<text x="1080" y="344" font-size="12" fill="#111111" font-weight="400" text-anchor="start">  (colour only repeats the words)</text>
+<text x="1080" y="366" font-size="12" fill="#111111" font-weight="400" text-anchor="start">No chip: no threshold set</text>
+<text x="1080" y="388" font-size="12" fill="#111111" font-weight="400" text-anchor="start">“Default formula”: Numo9 default until the</text>
+<text x="1080" y="410" font-size="12" fill="#111111" font-weight="400" text-anchor="start">  client's formula is approved</text>
+<text x="1080" y="432" font-size="12" fill="#111111" font-weight="400" text-anchor="start">n/a: the reason in words, with the action</text>
+<text x="1080" y="454" font-size="12" fill="#111111" font-weight="400" text-anchor="start">  that fixes it when there is one</text>
+<text x="1080" y="476" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Click or Enter on a tile: detail drawer (362)</text>
+<circle cx="1400" cy="230" r="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1400" y="234" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">10</text>
+<rect x="24" y="800" width="640" height="142" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="826" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 Period presets or custom dates (organisation's fiscal year for YTD)</text>
+<text x="40" y="850" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 Compare: previous period, same period last year, none</text>
+<text x="40" y="874" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3 Cost accounts: fixed / variable cost account mapping (frame 362)</text>
+<text x="40" y="898" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4 Export PDF (Letter) / XLSX of the tiles shown, with formulas and inputs</text>
+<text x="40" y="922" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5 Threshold chip in words; colour repeats it</text>
+<rect x="680" y="800" width="736" height="142" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="696" y="826" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6 Sections Profitability / Efficiency / Risk; 3 tiles a row on desktop</text>
+<text x="696" y="850" font-size="12" fill="#111111" font-weight="400" text-anchor="start">7 Default-formula badge until a client formula is approved</text>
+<text x="696" y="874" font-size="12" fill="#111111" font-weight="400" text-anchor="start">8 n/a with reason: fixed-cost mapping missing → prompt to map</text>
+<text x="696" y="898" font-size="12" fill="#111111" font-weight="400" text-anchor="start">9 Sparkline with the period values in the drawer's table (no chart-only data)</text>
+<text x="696" y="922" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10 Reading help (collapsed after the first visit)</text>
+</svg>

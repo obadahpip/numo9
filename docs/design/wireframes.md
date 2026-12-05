@@ -67,6 +67,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | K-10 | Adjusted trial balance — grid with proposed-adjustment and adjusted columns, AJE drawer, adjustments list with Post selected, export and Send to working paper | K-10-T01 | Sorted TB (opening / debits / credits / closing) then Adj. Dr / Cr and Adjusted Dr / Cr; AJE chips per row; drawer prefilled from the row with book (both / accounting / tax) and journal type; balance and error states; Post selected through approval; export = screen; working-paper hook for L-03 — **sign-off pending: review with project lead** |
 | K-06 | Management pack & engagement templates — pack builder with drag order and thumbnails, engagement template editor with placeholder chips, runs with draft watermark and publish | K-06-T01 | Section palette from the section registry (reports, KPIs, commentary, engagement report, app-registered sections such as FN-05 Financing and H-13 Inventory); drag / keyboard reorder; schematic page thumbnails; chips instead of raw placeholder syntax, unknown placeholder blocks publishing; published versions immutable; Draft — not for distribution watermark; published run frozen on its ledger snapshot; legal name required — **sign-off pending: review with project lead** |
 | M-03 | Leave management — leave calendar (month / team), request modal with live balance preview, employee Leave balances tab with ledger and adjustment, approval inbox with bulk approve / reject | M-03-T01 | Legend with icons and words (never colour alone); pending shown dashed + "pending"; working days exclude weekends and the province's statutory holidays; balance preview with "Check" (negative allowed by policy) vs "Fix before continuing"; append-only ledger, adjustments with a required reason (audited); bulk approve of 10 in one action, reject with reason, no self-approval — **sign-off pending: review with project lead** |
+| H-13 | Management KPIs — KPI grid, tile states, detail drawer with threshold editor and cost-account mapping, mobile, K-05 widget and K-06 pack section | H-13-T02 | Tiles grouped Profitability / Efficiency / Risk with value, change vs compare period, sparkline and threshold chip in words; "Default formula" badge until a client formula is approved; n/a with the reason and the action (map fixed costs); drawer with formula, version, inputs per data source, trend with table, threshold editor; audited cost-account mapping; 375 px column — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -3188,3 +3189,116 @@ Rules fixed here (binding for M-03-T02 … T17):
 | 4 | No self-approval | The approver's own requests never appear (they go to HR) |
 | 5 | Reject dialog | Reason required, sent to each employee in their language |
 | 6 | Keyboard | Space selects, `A` approves, `R` rejects, Shift+↓ extends |
+
+## H-13 · Management-accounting KPIs & dashboard (H-13-T02)
+
+Phase 2, deliverable H-13 [v2.1] (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`,
+H-13 card; beyond Xero, EXTRA X6). Low-fidelity frames for the **Management KPIs** screen (a grid of
+KPI tiles grouped Profitability / Efficiency / Risk), the tile states, the detail drawer with the
+explainer (formula, version, inputs, period) and the threshold editor, the cost-account mapping,
+the 375 px layout, the K-05 dashboard widget and the K-06 management-pack section. Same conventions
+as above (yellow numbered markers, legend under each frame, Canadian sample data continuing the
+H-03 … H-10 frames: Maple & Pine Supply Co.). Frames are numbered 360–363 (range assigned to H-13).
+The screen lives under Reports (`/reports/kpis`) and is built from `@numo9/ui`. The design is
+original: Xero has no management-accounting KPI dashboard, so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The KPI formulas are in the KPI glossary
+(`docs/analytics/kpis.md`, H-13-T14) and the client's own KPIs, when received, in
+`docs/analytics/client-kpis.md`.
+
+Rules fixed here (binding for H-13-T03 … T14):
+
+- **Groups and sections**: the screen shows one KPI group at a time (Inventory now; FN-05 adds
+  Finance), its tiles in sections (Profitability, Efficiency, Risk; FN-05 may add others), three
+  tiles a row on desktop, one column at 375 px.
+- **Period**: presets This month, Last month, This quarter (default), Last quarter, Year to date
+  (fiscal), Last 12 months, or custom dates. **Compare**: previous period of the same length
+  (default), same period last year, none.
+- **Tile**: KPI name with ⓘ, value in its unit (%, ×, days, units), the change against the
+  compare period in the KPI's unit (percentage points for %), a sparkline of the last 6 periods of
+  the same length (its numbers are in the drawer's table), the **threshold chip in words**
+  (On target / Watch / Alert — colour only repeats the words; no chip without a threshold) and the
+  **"Default formula"** badge while the Numo9 default applies.
+- **n/a** never shows 0 or ∞: the tile says why — an input is 0 ("Can't be calculated: revenue
+  is 0."), the fixed-cost accounts aren't mapped (with "Map cost accounts" for people with the
+  manage permission), no data in the period. A compare period that is n/a keeps the value and
+  replaces the change by the reason.
+- **Drawer** (tile click or Enter): formula with its key, version and source note, the period and
+  compare values, a 12-period trend chart with its table alternative, the **inputs table** (symbol,
+  data source with a link to its report, value this period and in the compare period), the
+  threshold editor and an XLSX export of the detail.
+- **Thresholds** per organisation and KPI: a target and an alert level; for higher-is-better KPIs
+  On target at or above the target, Alert at or below the alert level (alert below target), Watch
+  between; mirrored for lower-is-better KPIs. Saved with `reports.kpis.manage`, audited.
+- **Cost accounts**: fixed costs and variable costs (besides cost of sales) are chosen as accounts
+  or account groups (a parent account includes its sub-accounts; an account sub-type such as
+  Amortization); an account is fixed or variable, not both; audited.
+- **Export**: PDF (Letter) and XLSX of the tiles shown with formula, inputs and status.
+- **Gate**: without the group's product the screen shows the locked panel naming the product and
+  the packages that include it (402 behind it); the widget shows the gate, never an error.
+- **K-05 widget** "Management KPIs": up to four KPIs of a group, month or year to date, value and
+  threshold chip, link to the screen. **K-06 section** "Management KPIs": one row per KPI — value,
+  compare, change, status words, formula (default / client).
+
+### H-13.1 KPI grid (desktop)
+
+![KPI grid](wireframes/h13-360-kpi-grid.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Period | Presets or custom dates; YTD from the organisation's fiscal year |
+| 2 | Compare | Previous period, same period last year, none |
+| 3 | Cost accounts | Opens the cost-account mapping (frame 362) |
+| 4 | Export | PDF / XLSX of the tiles shown |
+| 5 | Threshold chip | Words first; colour repeats them |
+| 6 | Sections | Profitability / Efficiency / Risk |
+| 7 | Default badge | Until a client formula is approved |
+| 8 | n/a | The reason and the action that fixes it |
+| 9 | Sparkline | Last 6 periods; values in the drawer's table |
+| 10 | Reading help | How to read a tile |
+
+### H-13.2 Tile states
+
+![Tile states](wireframes/h13-361-tile-states.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1–3 | Threshold | On target / Watch / Alert |
+| 4 | No threshold | No chip |
+| 5 | Division by zero | n/a naming the input that is 0 |
+| 6 | Mapping missing | n/a with "Map cost accounts" |
+| 7 | No data | n/a for the period |
+| 8 | Compare n/a | Value kept, change replaced by the reason |
+| 9 | Loading | Skeleton |
+| 10 | Gated | Locked panel with the product and packages |
+
+### H-13.3 Detail drawer, threshold editor and cost-account mapping
+
+![Detail drawer, thresholds and mapping](wireframes/h13-362-detail-thresholds-mapping.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Formula version | Key, version, Default / client source note |
+| 2 | Trend | 12 periods with target line; table alternative |
+| 3 | Formula | Expression and plain-language description |
+| 4 | Inputs | Symbol, data source (link to its report), period and compare values |
+| 5 | Threshold | Target and alert; direction sentence; audited |
+| 6 | Refusal | In words beside the field; nothing saved |
+| 7 | Export | Detail XLSX; link to the Formula Registry |
+| 8 | Fixed costs | Accounts or account groups; parent includes children |
+| 9 | Save | Audited; `reports.kpis.manage` |
+
+### H-13.4 Mobile, dashboard widget and management-pack section
+
+![Mobile, widget and pack](wireframes/h13-363-mobile-widget-pack.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Controls | Period and compare in one control |
+| 2 | Tiles | One column, chips keep their words |
+| 3 | Bottom sheet | Formula, inputs, trend table, threshold |
+| 4 | K-05 widget | Up to 4 KPIs with status, link to the screen |
+| 5 | Widget settings | Group, period, KPIs |
+| 6 | Gated widget | The gate, never an error |
+| 7 | K-06 section | One row per KPI: value, compare, change, status, formula |
