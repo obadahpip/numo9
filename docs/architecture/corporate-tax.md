@@ -43,6 +43,11 @@ found.stale_reasons         # () | ("ledger", "cca", "marked", "newer_draft")
 is_stale(organisation, tax_year)  # True without a confirmed version or when anything moved on
 ```
 
+K-08 also reads two additions (K-08-T04, T07): `tax_line(organisation, tax_year)` — the
+income-tax line (the confirmed version, else the latest draft, else 0.00) with the computation
+summary and staleness — and `loss_carry_forward(organisation, tax_year)` — the losses carried
+forward as at the year end. See [Tax-purpose statements](tax-statements.md).
+
 `ConfirmedTax` also carries the year's dates, the version number, who confirmed it and when,
 federal and provincial tax, taxable income, net income for tax, the instalments paid and the sum
 of the provision journals posted for the year (equal to `income_tax` after every confirmation).

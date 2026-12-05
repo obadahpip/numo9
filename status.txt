@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1659   Remaining: 1128   Progress: 59.53%
+TOTAL ATOMIC TASKS: 2787   Completed: 1675   Remaining: 1112   Progress: 60.10%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1999,22 +1999,22 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ K-06-T12 — i18n keys (FR wording placeholders for Phase 6)
 
 [K-08]
-❌ K-08-T01 — Wireframes: tax IS/BS, side-by-side, explanation rows, tax popover, stale banner
-❌ K-08-T02 — Statement layout definitions for tax IS and tax BS (K-01 layout engine)
-❌ K-08-T03 — Tax IS builder: tax-book P&L + category grouping for adjustments
-❌ K-08-T04 — Income-tax line from confirmed G-08 computation (draft labelled)
-❌ K-08-T05 — Net income after tax and current-tax payable on tax BS
-❌ K-08-T06 — Tax BS: assets at UCC (from I-03 pools) with reconciliation to NBV
-❌ K-08-T07 — Loss carry-forward disclosure block
-❌ K-08-T08 — Side-by-side builder (accounting / adjustments / tax) with per-line reconciliation assertion
-❌ K-08-T09 — Plain-language explanation strings per adjustment category
-❌ K-08-T10 — Stale detection (ledger version > G-08 computed version)
-❌ K-08-T11 — API /api/v1/reports/tax-statements/{is,bs}/?tax_year=&view=
-❌ K-08-T12 — Tax statements screens (single and side-by-side) with expandable rows and popover
-❌ K-08-T13 — PDF/XLSX export (Letter, inch margins, legal name header)
-❌ K-08-T14 — T2 fixture end-to-end (accounting NI → adjustments → tax NI → tax)
-❌ K-08-T15 — Short-year and loss-year fixtures
-❌ K-08-T16 — i18n + guide
+✅ K-08-T01 — Wireframes: tax IS/BS, side-by-side, explanation rows, tax popover, stale banner
+✅ K-08-T02 — Statement layout definitions for tax IS and tax BS (K-01 layout engine)
+✅ K-08-T03 — Tax IS builder: tax-book P&L + category grouping for adjustments
+✅ K-08-T04 — Income-tax line from confirmed G-08 computation (draft labelled)
+✅ K-08-T05 — Net income after tax and current-tax payable on tax BS
+✅ K-08-T06 — Tax BS: assets at UCC (from I-03 pools) with reconciliation to NBV
+✅ K-08-T07 — Loss carry-forward disclosure block
+✅ K-08-T08 — Side-by-side builder (accounting / adjustments / tax) with per-line reconciliation assertion
+✅ K-08-T09 — Plain-language explanation strings per adjustment category
+✅ K-08-T10 — Stale detection (ledger version > G-08 computed version)
+✅ K-08-T11 — API /api/v1/reports/tax-statements/{is,bs}/?tax_year=&view=
+✅ K-08-T12 — Tax statements screens (single and side-by-side) with expandable rows and popover
+✅ K-08-T13 — PDF/XLSX export (Letter, inch margins, legal name header)
+✅ K-08-T14 — T2 fixture end-to-end (accounting NI → adjustments → tax NI → tax)
+✅ K-08-T15 — Short-year and loss-year fixtures
+✅ K-08-T16 — i18n + guide
 
 [FN-05]
 ✅ FN-05-T01 — Wireframes: loan continuity, interest report, side-by-side book view, finance KPI tiles

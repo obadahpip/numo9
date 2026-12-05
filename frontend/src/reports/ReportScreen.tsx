@@ -27,9 +27,25 @@ function Navigate({ href, onDone }: { href: string; onDone: () => void }) {
   return null;
 }
 
+/** K-08-T12: the tax-purpose statements have their own screen (explanation rows, tax popover). */
+const NOOP = () => undefined;
+const TAX_STATEMENTS: Record<string, string> = {
+  "tax-income-statement": "income-statement",
+  "tax-balance-sheet": "balance-sheet",
+};
+
 export function ReportScreen({ org, slug }: { org: string; slug: string }) {
   // K-10-T07: the adjusted trial balance has its own screen (drawer, chips, post selected).
   if (slug === ADJUSTED_TB_SLUG) return <AdjustedTrialBalance org={org} />;
+  const statement = TAX_STATEMENTS[slug];
+  if (statement) {
+    return (
+      <Navigate
+        href={`/o/${org}/reports/tax-statements/${statement}/${new Date().getFullYear()}`}
+        onDone={NOOP}
+      />
+    );
+  }
   return (
     <ReportRunner
       org={org}

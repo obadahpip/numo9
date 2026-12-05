@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Tax-purpose income statement side by side with explanation rows">
+<title>Numo9 wireframe — Tax-purpose income statement side by side with explanation rows</title>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Reports</text>
+<rect x="972" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reports › Tax statements › Income statement</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Income statement for tax purposes — side by side</text>
+<rect x="560" y="102" width="104" height="26" rx="13" fill="#F3E8F7" stroke="#7A2E8E" stroke-width="1.5"/>
+<text x="612" y="120" font-size="12" fill="#7A2E8E" font-weight="800" text-anchor="middle">TAX BOOK</text>
+<rect x="676" y="102" width="150" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="688" y="119" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Tax year 2026 ▾</text>
+<text x="24" y="150" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">1 Jan 2026 – 31 Dec 2026 · 365 days · aligned with the financial year</text>
+<circle cx="840" cy="115" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="840" y="119" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="1000" y="100" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="1000" y="100" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1055" y="121" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Tax</text>
+<text x="1185" y="121" font-size="12" fill="#FFD100" font-weight="700" text-anchor="middle">Side by side</text>
+<rect x="1110" y="100" width="150" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1185" y="121" font-size="12" fill="#FFD100" font-weight="700" text-anchor="middle">Side by side</text>
+<rect x="1272" y="100" width="70" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1307.0" y="121" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">PDF</text>
+<rect x="1350" y="100" width="70" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1385.0" y="121" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">XLSX</text>
+<circle cx="1260" cy="146" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1260" y="150" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="16" y="168" width="1408" height="700" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="196" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">1 Jan 2026 to 31 Dec 2026</text>
+<text x="980" y="196" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Accounting</text>
+<text x="1150" y="196" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Adjustments</text>
+<text x="1320" y="196" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Tax</text>
+<rect x="1180" y="180" width="156" height="26" rx="4" fill="#F3E8F7" stroke="#7A2E8E" stroke-width="1"/>
+<text x="1320" y="197" font-size="12" fill="#7A2E8E" font-weight="800" text-anchor="end">Tax</text>
+<line x1="32" y1="206" x2="1408" y2="206" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="236" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Revenue</text>
+<text x="56" y="270" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4000 · Sales</text>
+<text x="980" y="270" font-size="13" fill="#111111" font-weight="400" text-anchor="end">200,000.00</text>
+<text x="1150" y="270" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="1320" y="270" font-size="13" fill="#111111" font-weight="400" text-anchor="end">200,000.00</text>
+<text x="40" y="304" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Operating expenses</text>
+<text x="56" y="338" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▾ 6010 · Meals and entertainment</text>
+<text x="980" y="338" font-size="13" fill="#111111" font-weight="400" text-anchor="end">3,000.00</text>
+<text x="1150" y="338" font-size="13" fill="#111111" font-weight="400" text-anchor="end">(1,500.00)</text>
+<text x="1320" y="338" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,500.00</text>
+<rect x="64" y="354" width="1340" height="28" rx="4" fill="#F3E8F7" stroke="#D9C2E2" stroke-width="1"/>
+<text x="80" y="372" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Meals and entertainment (50 %) · line 121 — only half of meals and entertainment is deductible, so half is removed for tax.  JE-0041 ↗</text>
+<text x="56" y="408" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6080 · Office supplies</text>
+<text x="980" y="408" font-size="13" fill="#111111" font-weight="400" text-anchor="end">5,000.00</text>
+<text x="1150" y="408" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="1320" y="408" font-size="13" fill="#111111" font-weight="400" text-anchor="end">5,000.00</text>
+<text x="56" y="442" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▾ 6500 · Amortization of tangible assets</text>
+<text x="980" y="442" font-size="13" fill="#111111" font-weight="400" text-anchor="end">12,000.00</text>
+<text x="1150" y="442" font-size="13" fill="#111111" font-weight="400" text-anchor="end">(12,000.00)</text>
+<text x="1320" y="442" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="64" y="458" width="1340" height="28" rx="4" fill="#F3E8F7" stroke="#D9C2E2" stroke-width="1"/>
+<text x="80" y="476" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Amortization add-back · line 104 — amortization added back: tax uses capital cost allowance (CCA) instead.  JE-0040 ↗</text>
+<text x="56" y="512" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▸ 6520 · Capital cost allowance (tax book)</text>
+<text x="980" y="512" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="1150" y="512" font-size="13" fill="#111111" font-weight="400" text-anchor="end">15,000.00</text>
+<text x="1320" y="512" font-size="13" fill="#111111" font-weight="400" text-anchor="end">15,000.00</text>
+<text x="40" y="546" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Income taxes recorded in the books</text>
+<text x="56" y="580" font-size="13" fill="#111111" font-weight="400" text-anchor="start">▸ 7000 · Income taxes – current</text>
+<text x="980" y="580" font-size="13" fill="#111111" font-weight="400" text-anchor="end">19,883.01</text>
+<text x="1150" y="580" font-size="13" fill="#111111" font-weight="400" text-anchor="end">(19,883.01)</text>
+<text x="1320" y="580" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="40" y="614" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Net income for tax</text>
+<text x="980" y="614" font-size="13" fill="#111111" font-weight="700" text-anchor="end">160,116.99</text>
+<text x="1150" y="614" font-size="13" fill="#111111" font-weight="700" text-anchor="end">18,383.01</text>
+<text x="1320" y="614" font-size="13" fill="#111111" font-weight="700" text-anchor="end">178,500.00</text>
+<line x1="880" y1="598" x2="1336" y2="598" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="32" y="630" width="1372" height="28" rx="4" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="40" y="648" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Income tax (computed) ⓘ</text>
+<text x="980" y="648" font-size="13" fill="#111111" font-weight="700" text-anchor="end">0.00</text>
+<text x="1150" y="648" font-size="13" fill="#111111" font-weight="700" text-anchor="end">19,883.01</text>
+<text x="1320" y="648" font-size="13" fill="#111111" font-weight="700" text-anchor="end">19,883.01</text>
+<text x="40" y="682" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Net income after tax</text>
+<text x="980" y="682" font-size="13" fill="#111111" font-weight="700" text-anchor="end">160,116.99</text>
+<text x="1150" y="682" font-size="13" fill="#111111" font-weight="700" text-anchor="end">(1,500.00)</text>
+<text x="1320" y="682" font-size="13" fill="#111111" font-weight="700" text-anchor="end">158,616.99</text>
+<line x1="880" y1="666" x2="1336" y2="666" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="1396" cy="196" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="200" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="40" cy="316" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="40" y="320" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="1396" cy="353" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="357" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<circle cx="1396" cy="642" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="646" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="32" y="716" width="1372" height="40" rx="6" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="48" y="741" font-size="12" fill="#067647" font-weight="600" text-anchor="start">✓ Every line reconciles: accounting + adjustments = tax. Schedule 1 total 18,383.01 (additions 33,383.01 − deductions 15,000.00).</text>
+<circle cx="1396" cy="736" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="740" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+</svg>

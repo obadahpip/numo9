@@ -46,6 +46,9 @@ NO_BOOK = {
     "budget_vs_actual",  # K-04-T07: actuals come from the budget's own book (Budget.book)
     "cca_schedule",  # I-03-T22: the UCC pools — the tax book by definition
     "loan_schedule_summary",  # FN-05-T05: the loans' active schedules, not ledger lines
+    # K-08: the tax-purpose statements take ``view`` (tax / side_by_side), not a book.
+    "tax_income_statement",
+    "tax_balance_sheet",
 }
 
 
