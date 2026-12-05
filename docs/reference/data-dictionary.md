@@ -631,6 +631,75 @@ platform rows (Numo9's wording and practice versions — no organisation data).
 | `status` | varchar(10) | no | `draft`, `published`, `superseded`; one published per owner, type, language (`packs_template_one_published`); published versions immutable |
 | `review_status` | varchar(24) | no | `pending_client_review`, `approved` or empty |
 | `based_on_id` | bigint → self | yes | |
+## Corporate tax (`corptax`) {#corptax}
+
+G-08 ([architecture](../architecture/corporate-tax.md), [accountant guide](../user-guide/corporate-tax.md)).
+`corptax_corporatetaxrate` is platform data; every other table is organisation-owned with
+row-level security and audited (scope `corptax`).
+
+### `corptax_corporatetaxrate` — Corporate tax rate {#corptax-corporatetaxrate}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `jurisdiction` | varchar(2) | no | `CA` (federal) or a province / territory code (`corptax_rate_jurisdiction_valid`) |
+| `rate_type` | varchar(16) | no | `small_business`, `general`, `abatement` (`corptax_rate_type_valid`) |
+| `rate` | numeric(7, 4) | no | Percent, 0–100 (`corptax_rate_range`); federal rows are net rates |
+| `business_limit` | numeric(18, 2) | yes | Small-business rows only (`corptax_rate_limit_on_small_business`) |
+| `effective_from`, `effective_to` | date | no / yes | In force from … to (open when empty); ordered (`corptax_rate_dates_ordered`); unique (jurisdiction, type, first day) (`corptax_rate_unique_start`); no overlap (service) |
+| `source`, `note` | varchar | no | Where the figure comes from; what is uncertain |
+| `client_confirmed` | boolean | no | False until the client confirms the seeded value |
+
+### `corptax_taxprofile` — Corporate tax profile {#corptax-taxprofile}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `ccpc` | boolean | no | Canadian-controlled private corporation (SBD eligibility) |
+| `business_limit_share`, `business_limit_reduction` | numeric(5, 2) | no | Percent 0–100 (`corptax_profile_share_range`, `corptax_profile_reduction_range`) |
+| `associated_group_note` | varchar(500) | no | |
+| `first_tax_year_start` | date | yes | First day of a short first tax year |
+| `expense_account_id`, `payable_account_id` | bigint → `ledger_account` | yes | Provision accounts (empty = chart 7000 / 2150) |
+
+One live profile per organisation (`corptax_profile_one_per_org`).
+
+### `corptax_provinceallocation` — Province allocation {#corptax-provinceallocation}
+
+`profile_id` → `corptax_taxprofile`, `province` (never `CA`, `corptax_allocation_province_valid`),
+`percent` numeric(5, 2) > 0 and ≤ 100 (`corptax_allocation_percent_range`); one per province per
+profile (`corptax_allocation_one_per_province`); a profile's allocations total 100 % (service).
+
+### `corptax_taxcomputation` — Corporate tax computation {#corptax-taxcomputation}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `tax_year` | smallint | no | 1900–2999; one live row per organisation and year (`corptax_computation_one_per_year`) |
+| `year_start`, `year_end` | date | no | Ordered (`corptax_computation_dates_ordered`) |
+| `loss_to_apply` | numeric(18, 2) | yes | Empty = maximum; ≥ 0 (`corptax_computation_loss_not_negative`) |
+| `last_number` | integer | no | Last version number |
+| `confirmed_version_id` | bigint → `corptax_taxcomputationversion` | yes | |
+| `stale_reason`, `marked_stale_at` | varchar / timestamptz | no / yes | Set when an input changed |
+| `checked_ledger_version`, `checked_cca_version`, `checked_at` | varchar / integer / timestamptz | no / no / yes | Versions the latest figures were computed at |
+
+### `corptax_taxcomputationversion` — Computation version {#corptax-taxcomputationversion}
+
+`computation_id`, `number` (unique per computation), `status` `draft` / `confirmed`, `inputs`
+(jsonb snapshot), `steps` (jsonb results of steps 1–8), totals (`net_income_for_tax`,
+`taxable_income`, `federal_tax`, `provincial_tax`, `total_tax`, `paid`, `balance`,
+`loss_created`), `ledger_version`, `cca_feed_version`, `computed_by_id`, `confirmed_at` /
+`confirmed_by_id` (a confirmed row has `confirmed_at`, `corptax_version_confirmed_has_time`),
+`provision_journal_id` → `ledger_journalentry`, `provision_amount`. A confirmed row can't be
+updated or deleted (trigger `corptax_version_immutable`).
+
+### `corptax_instalmentpayment` — Instalment paid {#corptax-instalmentpayment}
+
+`tax_year`, `paid_on`, `amount` > 0 (`corptax_payment_positive`), `reference`, `source`
+`manual` / `tax_payments` (`corptax_payment_source_valid`); soft-deleted.
+
+### `corptax_rateproposal` — Rate proposal {#corptax-rateproposal}
+
+`practice_id` (optional), the proposed `jurisdiction`, `rate_type`, `rate`, `business_limit`,
+`effective_from` / `effective_to`, `note` (why), `status` `pending` / `accepted` / `rejected`,
+`decided_at` / `decided_by_id`, `decision_note`, `rate_row_id` → `corptax_corporatetaxrate` (the
+row an acceptance added).
 
 ## Sheets — working papers (`sheets`) {#sheets}
 

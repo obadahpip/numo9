@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:18-0500\n"
+"POT-Creation-Date: 2026-12-05 12:16-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -9290,10 +9290,8 @@ msgstr "Entrez le nom anglais."
 msgid "Enter a rate from 0 % to 100 %."
 msgstr "Entrez un pourcentage de 1 à 100."
 
-#, fuzzy
-#| msgid "Enter the number."
 msgid "Enter a version number."
-msgstr "Entrez le numéro."
+msgstr "Entrez un numéro de version."
 
 #, fuzzy
 #| msgid "Enter an amount (0 or more)."
@@ -19226,10 +19224,8 @@ msgstr "Ventes seulement"
 msgid "Balance sheet"
 msgstr "Solde"
 
-#, fuzzy
-#| msgid "net income"
 msgid "Accounting net income"
-msgstr "résultat net"
+msgstr "Bénéfice net comptable"
 
 #, fuzzy
 #| msgid "error code"
@@ -20876,7 +20872,7 @@ msgid "Optional lines and options not chosen are shown in grey and aren't in the
 msgstr "Les lignes facultatives et les options non choisies sont en gris et ne sont pas comprises dans le total."
 
 msgid "Total tax"
-msgstr "Total des taxes"
+msgstr "Impôt total"
 
 msgid "Deposit on acceptance"
 msgstr "Acompte à l’acceptation"
@@ -24208,3 +24204,392 @@ msgstr "Des personnes occupent le poste %(position)s : réaffectez-les d'abord."
 
 msgid "Write the date as 2026-12-05."
 msgstr "Écrivez la date sous la forme 2026-12-05."
+
+msgid "See the corporate tax computation, its versions and the provision preview"
+msgstr "Voir le calcul de l’impôt des sociétés, ses versions et l’aperçu de la provision"
+
+msgid "Compute the corporate tax, change its inputs and confirm it with the provision journal"
+msgstr "Calculer l’impôt des sociétés, modifier ses données et le confirmer avec l’écriture de provision"
+
+#, python-format
+msgid "There is nothing to compute for the tax year %(year)s."
+msgstr "Il n’y a rien à calculer pour l’année d’imposition %(year)s."
+
+msgid "Enter an amount, e.g. 8500.00."
+msgstr "Entrez un montant, p. ex. 8500.00."
+
+msgid "Corporate tax"
+msgstr "Impôt des sociétés"
+
+#, python-format
+msgid "The CCA claim of %(amount)s isn't posted yet: it is deducted here; post it so the tax book shows it."
+msgstr "La demande de DPA de %(amount)s n’est pas encore comptabilisée : elle est déduite ici; comptabilisez-la pour qu’elle figure dans le livre fiscal."
+
+msgid "The two books don't reconcile: check the Book reconciliation report first."
+msgstr "Les deux livres ne concordent pas : vérifiez d’abord le rapport de rapprochement des livres."
+
+msgid "Some losses carried forward have expired and are not applied."
+msgstr "Certaines pertes reportées sont expirées et ne sont pas appliquées."
+
+msgid "About this computation"
+msgstr "À propos de ce calcul"
+
+msgid "Numo9 is accounting software; it does not give tax advice. This computation applies published rates and the rules described in the accountant guide to the figures in your books. Until an accountant confirms it, it is an estimate for accountant review and must not be filed or relied on as a tax return."
+msgstr "Numo9 est un logiciel de comptabilité; il ne donne pas de conseils fiscaux. Ce calcul applique les taux publiés et les règles décrites dans le guide du comptable aux chiffres de vos livres. Tant qu’un comptable ne l’a pas confirmé, il s’agit d’une estimation à faire réviser par le comptable; il ne doit pas être produit ni utilisé comme déclaration de revenus."
+
+msgid "Federal and provincial rates and business limits are stored as data with their source and effective dates; they were seeded from published tables and are waiting for the client's confirmation."
+msgstr "Les taux fédéraux et provinciaux et les plafonds des affaires sont enregistrés comme données, avec leur source et leurs dates d’entrée en vigueur; ils proviennent de tableaux publiés et attendent la confirmation du client."
+
+msgid "Not included: refundable taxes on investment income (Part I refundable portion, Part IV), the general rate income pool and dividend refunds, tax credits (for example SR&ED and the Ontario credits), minimum taxes, capital taxes, the Quebec 5,500-hour test, the manufacturing and processing deduction, other provincial surtaxes, and amounts the books don't hold (associated corporations' income, taxable capital)."
+msgstr "Non inclus : l’impôt remboursable sur le revenu de placement (partie remboursable de la partie I, partie IV), le compte de revenu à taux général et les remboursements au titre de dividendes, les crédits d’impôt (par exemple RS&DE et les crédits de l’Ontario), les impôts minimaux, les impôts sur le capital, le critère des 5 500 heures du Québec, la déduction pour fabrication et transformation, les autres surtaxes provinciales et les montants que les livres ne contiennent pas (revenu des sociétés associées, capital imposable)."
+
+msgid "I reviewed this computation and its inputs. Numo9 provides software, not tax advice; I confirm it as the accountant responsible."
+msgstr "J’ai révisé ce calcul et ses données. Numo9 fournit un logiciel, pas des conseils fiscaux; je le confirme à titre de comptable responsable."
+
+msgid "Capital cost allowance (claim not posted)"
+msgstr "Déduction pour amortissement (demande non comptabilisée)"
+
+#, python-format
+msgid "%(applied)s of the tax year %(year)s's loss has been applied in a later year: reconfirm that year with less applied first."
+msgstr "%(applied)s de la perte de l’année d’imposition %(year)s a été appliqué dans une année ultérieure : reconfirmez d’abord cette année en appliquant moins."
+
+msgid "Small business rate"
+msgstr "Taux des petites entreprises"
+
+msgid "General rate"
+msgstr "Taux général"
+
+msgid "Federal abatement"
+msgstr "Abattement fédéral"
+
+msgid "Percent of taxable income, e.g. 9.0000."
+msgstr "Pourcentage du revenu imposable, p. ex. 9.0000."
+
+msgid "business limit"
+msgstr "plafond des affaires"
+
+msgid "Small business rows: income eligible for the small business rate."
+msgstr "Lignes des petites entreprises : revenu admissible au taux des petites entreprises."
+
+msgid "corporate tax rate"
+msgstr "taux d’impôt des sociétés"
+
+msgid "corporate tax rates"
+msgstr "taux d’impôt des sociétés"
+
+msgid "Canadian-controlled private corporation (CCPC)"
+msgstr "Société privée sous contrôle canadien (SPCC)"
+
+msgid "share of the business limit (%)"
+msgstr "part du plafond des affaires (%)"
+
+msgid "business limit reduction (%)"
+msgstr "réduction du plafond des affaires (%)"
+
+msgid "Grind for taxable capital over $10M or passive income over $50,000."
+msgstr "Réduction pour un capital imposable de plus de 10 M$ ou un revenu passif de plus de 50 000 $."
+
+msgid "associated group note"
+msgstr "note sur le groupe associé"
+
+msgid "first day of a short first tax year"
+msgstr "premier jour d’une première année d’imposition abrégée"
+
+msgid "income tax expense account"
+msgstr "compte de charge d’impôts sur le revenu"
+
+msgid "income tax payable account"
+msgstr "compte d’impôts sur le revenu à payer"
+
+msgid "corporate tax profile"
+msgstr "profil fiscal de la société"
+
+msgid "corporate tax profiles"
+msgstr "profils fiscaux de société"
+
+msgid "Corporate tax profile"
+msgstr "Profil fiscal de la société"
+
+msgid "tax profile"
+msgstr "profil fiscal"
+
+msgid "allocation (%)"
+msgstr "répartition (%)"
+
+msgid "province allocation"
+msgstr "répartition par province"
+
+msgid "province allocations"
+msgstr "répartitions par province"
+
+msgid "non-capital loss to apply"
+msgstr "perte autre qu’en capital à appliquer"
+
+msgid "Empty: the most that can be applied."
+msgstr "Vide : le maximum applicable."
+
+msgid "last version number"
+msgstr "dernier numéro de version"
+
+msgid "confirmed version"
+msgstr "version confirmée"
+
+msgid "out of date because"
+msgstr "périmé parce que"
+
+msgid "marked out of date at"
+msgstr "marqué périmé le"
+
+msgid "ledger version checked"
+msgstr "version du grand livre vérifiée"
+
+msgid "CCA data version checked"
+msgstr "version des données de DPA vérifiée"
+
+msgid "last computed at"
+msgstr "dernier calcul le"
+
+msgid "corporate tax computation"
+msgstr "calcul de l’impôt des sociétés"
+
+msgid "corporate tax computations"
+msgstr "calculs de l’impôt des sociétés"
+
+#, python-format
+msgid "Corporate tax, tax year %(year)s"
+msgstr "Impôt des sociétés, année d’imposition %(year)s"
+
+msgid "computation"
+msgstr "calcul"
+
+msgid "inputs snapshot"
+msgstr "instantané des données"
+
+msgid "step results"
+msgstr "résultats des étapes"
+
+msgid "net income for tax"
+msgstr "revenu net aux fins de l’impôt"
+
+msgid "taxable income"
+msgstr "revenu imposable"
+
+msgid "federal tax"
+msgstr "impôt fédéral"
+
+msgid "provincial tax"
+msgstr "impôt provincial"
+
+msgid "total tax"
+msgstr "impôt total"
+
+msgid "instalments and credits paid"
+msgstr "acomptes et crédits versés"
+
+msgid "balance owing (refund when negative)"
+msgstr "solde dû (remboursement si négatif)"
+
+msgid "non-capital loss of the year"
+msgstr "perte autre qu’en capital de l’année"
+
+msgid "CCA data version"
+msgstr "version des données de DPA"
+
+msgid "computed by"
+msgstr "calculé par"
+
+msgid "provision journal"
+msgstr "écriture de provision"
+
+msgid "provision posted (difference from the last confirmed)"
+msgstr "provision comptabilisée (écart par rapport à la dernière confirmée)"
+
+msgid "corporate tax computation version"
+msgstr "version du calcul de l’impôt des sociétés"
+
+msgid "corporate tax computation versions"
+msgstr "versions du calcul de l’impôt des sociétés"
+
+#, python-format
+msgid "Version %(number)s is confirmed and can't change: recompute to make a new version."
+msgstr "La version %(number)s est confirmée et ne peut pas changer : recalculez pour créer une nouvelle version."
+
+msgid "Manual entry"
+msgstr "Saisie manuelle"
+
+msgid "Tax payments (G-09)"
+msgstr "Paiements d’impôt (G-09)"
+
+msgid "paid on"
+msgstr "payé le"
+
+msgid "instalment paid"
+msgstr "acompte versé"
+
+msgid "instalments paid"
+msgstr "acomptes versés"
+
+#, python-format
+msgid "Instalment of %(amount)s on %(day)s"
+msgstr "Acompte de %(amount)s le %(day)s"
+
+msgid "why (source)"
+msgstr "motif (source)"
+
+msgid "decision note"
+msgstr "note de décision"
+
+msgid "rate added"
+msgstr "taux ajouté"
+
+msgid "rate proposal"
+msgstr "proposition de taux"
+
+msgid "rate proposals"
+msgstr "propositions de taux"
+
+msgid "Enter an amount greater than 0."
+msgstr "Entrez un montant supérieur à 0."
+
+msgid "This payment comes from tax payments: change it there."
+msgstr "Ce paiement provient des paiements d’impôt : modifiez-le à cet endroit."
+
+msgid "See the corporate tax computation, its versions, the provision preview and the tax profile"
+msgstr "Voir le calcul de l’impôt des sociétés, ses versions, l’aperçu de la provision et le profil fiscal"
+
+msgid "Compute the corporate tax, change its inputs (loss to apply, instalments paid) and the tax profile"
+msgstr "Calculer l’impôt des sociétés, modifier ses données (perte à appliquer, acomptes versés) et le profil fiscal"
+
+msgid "Confirm the corporate tax computation as the accountant (posts the provision journal to the accounting book)"
+msgstr "Confirmer le calcul de l’impôt des sociétés à titre de comptable (comptabilise l’écriture de provision dans le livre comptable)"
+
+msgid "Add and confirm corporate tax rates and business limits, and accept or reject rate proposals"
+msgstr "Ajouter et confirmer les taux d’impôt des sociétés et les plafonds des affaires, et accepter ou refuser les propositions de taux"
+
+#, python-format
+msgid "%(code)s isn't a province or territory."
+msgstr "%(code)s n’est pas une province ni un territoire."
+
+msgid "Each allocation must be more than 0 % and at most 100 %."
+msgstr "Chaque répartition doit être supérieure à 0 % et d’au plus 100 %."
+
+#, python-format
+msgid "Allocation must total 100 %% (now %(total)s %%)."
+msgstr "La répartition doit totaliser 100 %% (actuellement %(total)s %%)."
+
+#, python-format
+msgid "Choose an account of type %(type)s."
+msgstr "Choisissez un compte de type %(type)s."
+
+msgid "Enter a percentage from 0 to 100."
+msgstr "Entrez un pourcentage de 0 à 100."
+
+msgid "There is no such version."
+msgstr "Cette version n’existe pas."
+
+#, python-format
+msgid "%(module)s locked to %(lock)s: the provision for the tax year ending %(date)s can't be posted. Ask someone who manages lock dates."
+msgstr "%(module)s verrouillé au %(lock)s : la provision de l’année d’imposition se terminant le %(date)s ne peut pas être comptabilisée. Demandez à une personne qui gère les dates de verrouillage."
+
+msgid "Choose the income tax expense and payable accounts in the tax profile first."
+msgstr "Choisissez d’abord les comptes de charge et d’impôts à payer dans le profil fiscal."
+
+#, python-format
+msgid "Provision for income taxes — tax year ending %(date)s (version %(number)s)"
+msgstr "Provision pour impôts sur le revenu — année d’imposition se terminant le %(date)s (version %(number)s)"
+
+#, python-format
+msgid "The provision dated %(date)s can't be posted: %(reason)s"
+msgstr "La provision datée du %(date)s ne peut pas être comptabilisée : %(reason)s"
+
+msgid "Tick that you reviewed the computation before confirming it."
+msgstr "Cochez que vous avez révisé le calcul avant de le confirmer."
+
+msgid "Compute the tax year first."
+msgstr "Calculez d’abord l’année d’imposition."
+
+#, python-format
+msgid "Only the latest version (%(latest)s) can be confirmed."
+msgstr "Seule la dernière version (%(latest)s) peut être confirmée."
+
+#, python-format
+msgid "Version %(number)s is already confirmed."
+msgstr "La version %(number)s est déjà confirmée."
+
+msgid "The books changed after this version was computed: recompute, then confirm."
+msgstr "Les livres ont changé après le calcul de cette version : recalculez, puis confirmez."
+
+#, python-format
+msgid "No %(type)s for %(jurisdiction)s on %(day)s: add the rate in the rates screen before computing."
+msgstr "Aucun %(type)s pour %(jurisdiction)s le %(day)s : ajoutez le taux à l’écran des taux avant de calculer."
+
+#, python-format
+msgid "This period overlaps the rate in force from %(start)s: end that rate the day before first."
+msgstr "Cette période chevauche le taux en vigueur depuis le %(start)s : terminez d’abord ce taux la veille."
+
+msgid "Only a small business rate has a business limit."
+msgstr "Seul un taux des petites entreprises a un plafond des affaires."
+
+msgid "Enter a rate from 0 to 100."
+msgstr "Entrez un taux de 0 à 100."
+
+msgid "The last day can't be before the first."
+msgstr "Le dernier jour ne peut pas précéder le premier."
+
+msgid "Say why (the source of the rate)."
+msgstr "Indiquez le motif (la source du taux)."
+
+msgid "This proposal was already decided."
+msgstr "Cette proposition a déjà été tranchée."
+
+msgid "Say why the proposal is rejected."
+msgstr "Indiquez pourquoi la proposition est refusée."
+
+#, python-format
+msgid "Proposed by %(org)s"
+msgstr "Proposé par %(org)s"
+
+#, python-format
+msgid "You can apply at most %(maximum)s (available losses and net income for tax)."
+msgstr "Vous pouvez appliquer au plus %(maximum)s (pertes disponibles et revenu net aux fins de l’impôt)."
+
+#, python-format
+msgid "Schedule 1 — %(label)s"
+msgstr "Annexe 1 — %(label)s"
+
+msgid "Net income for tax"
+msgstr "Revenu net aux fins de l’impôt"
+
+msgid "Non-capital loss applied"
+msgstr "Perte autre qu’en capital appliquée"
+
+msgid "Non-capital loss of the year"
+msgstr "Perte autre qu’en capital de l’année"
+
+msgid "Taxable income"
+msgstr "Revenu imposable"
+
+msgid "Business limit"
+msgstr "Plafond des affaires"
+
+msgid "Federal tax — small business"
+msgstr "Impôt fédéral — petites entreprises"
+
+msgid "Federal tax — general"
+msgstr "Impôt fédéral — taux général"
+
+msgid "Federal tax"
+msgstr "Impôt fédéral"
+
+#, python-format
+msgid "Provincial tax — %(province)s"
+msgstr "Impôt provincial — %(province)s"
+
+msgid "Instalments paid"
+msgstr "Acomptes versés"
+
+msgid "Balance owing (refund)"
+msgstr "Solde dû (remboursement)"
+
+msgid "Next-year instalments"
+msgstr "Acomptes de l’an prochain"
