@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Adjusted trial balance">
+<title>Numo9 wireframe — Adjusted trial balance</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Refined Interiors Inc.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Reports</text>
+<rect x="972" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reports › Accountant › Adjusted trial balance</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Adjusted trial balance</text>
+<rect x="300" y="104" width="300" height="28" rx="14" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="302" y="106" width="96" height="24" rx="12" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="350" y="122" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Accounting</text>
+<text x="448" y="122" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Tax</text>
+<text x="540" y="122" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">(no side by side)</text>
+<circle cx="616" cy="118" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="616" y="122" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="24" y="160" font-size="12" fill="#111111" font-weight="600" text-anchor="start">From</text>
+<rect x="24" y="168" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="34" y="189.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Jan 2026</text>
+<text x="220" y="160" font-size="12" fill="#111111" font-weight="600" text-anchor="start">To</text>
+<rect x="220" y="168" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="230" y="189.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">31 Dec 2026</text>
+<rect x="416" y="168" width="90" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="461.0" y="188.0" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Update</text>
+<rect x="1032" y="168" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1087.0" y="188.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Export ▾</text>
+<rect x="1152" y="168" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1242.0" y="188.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Send to working paper</text>
+<circle cx="1350" cy="184" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1350" y="188" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="24" y="228" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Refined Interiors Inc. · For the year ending 31 Dec 2026 (year to date) · Accounting book · 2 proposed adjustments (draft)</text>
+<rect x="780" y="240" width="340" height="30" rx="0" fill="#FFF6CC" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="240" width="1392" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="260" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Account</text>
+<text x="430" y="260" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Opening</text>
+<text x="540" y="260" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Debits</text>
+<text x="650" y="260" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Credits</text>
+<text x="770" y="260" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Closing</text>
+<text x="800" y="260" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Adjustments</text>
+<text x="1010" y="260" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Adj. Dr</text>
+<text x="1110" y="260" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Adj. Cr</text>
+<text x="1260" y="260" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Adjusted Dr</text>
+<text x="1400" y="260" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Adjusted Cr</text>
+<rect x="780" y="240" width="340" height="30" rx="0" fill="none" stroke="#B38F00" stroke-width="1"/>
+<circle cx="1130" cy="255" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1130" y="259" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="270" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="295" font-size="13" fill="#111111" font-weight="500" text-anchor="start">1000 · Petty Cash</text>
+<text x="430" y="295" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="540" y="295" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="650" y="295" font-size="13" fill="#111111" font-weight="400" text-anchor="end">994.17</text>
+<text x="770" y="295" font-size="13" fill="#111111" font-weight="400" text-anchor="end">(994.17)</text>
+<rect x="800" y="280" width="51" height="20" rx="10" fill="#FFF6CC" stroke="#B38F00" stroke-width="1"/>
+<text x="825.5" y="294" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">AJE-1</text>
+<text x="1010" y="295" font-size="13" fill="#111111" font-weight="400" text-anchor="end">994.17</text>
+<text x="1110" y="295" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="1260" y="295" font-size="13" fill="#111111" font-weight="600" text-anchor="end">–</text>
+<text x="1400" y="295" font-size="13" fill="#111111" font-weight="600" text-anchor="end">–</text>
+<rect x="24" y="310" width="1392" height="40" rx="0" fill="#FCFCFD" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="335" font-size="13" fill="#111111" font-weight="500" text-anchor="start">1400 · Prepaid expenses</text>
+<text x="430" y="335" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="540" y="335" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="650" y="335" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="770" y="335" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<rect x="800" y="320" width="51" height="20" rx="10" fill="#FFF6CC" stroke="#B38F00" stroke-width="1"/>
+<text x="825.5" y="334" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">AJE-2</text>
+<text x="1010" y="335" font-size="13" fill="#111111" font-weight="400" text-anchor="end">120.00</text>
+<text x="1110" y="335" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="1260" y="335" font-size="13" fill="#111111" font-weight="600" text-anchor="end">120.00</text>
+<text x="1400" y="335" font-size="13" fill="#111111" font-weight="600" text-anchor="end">–</text>
+<rect x="24" y="350" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="375" font-size="13" fill="#111111" font-weight="500" text-anchor="start">2400 · Due to shareholder</text>
+<text x="430" y="375" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="540" y="375" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="650" y="375" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="770" y="375" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<rect x="800" y="360" width="51" height="20" rx="10" fill="#FFF6CC" stroke="#B38F00" stroke-width="1"/>
+<text x="825.5" y="374" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">AJE-1</text>
+<text x="1010" y="375" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="1110" y="375" font-size="13" fill="#111111" font-weight="400" text-anchor="end">994.17</text>
+<text x="1260" y="375" font-size="13" fill="#111111" font-weight="600" text-anchor="end">–</text>
+<text x="1400" y="375" font-size="13" fill="#111111" font-weight="600" text-anchor="end">994.17</text>
+<rect x="24" y="390" width="1392" height="40" rx="0" fill="#FCFCFD" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="415" font-size="13" fill="#111111" font-weight="500" text-anchor="start">5515 · Advertising &amp; Promotions</text>
+<text x="430" y="415" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="540" y="415" font-size="13" fill="#111111" font-weight="400" text-anchor="end">117.22</text>
+<text x="650" y="415" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="770" y="415" font-size="13" fill="#111111" font-weight="400" text-anchor="end">117.22</text>
+<text x="1010" y="415" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="1110" y="415" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="1260" y="415" font-size="13" fill="#111111" font-weight="600" text-anchor="end">117.22</text>
+<text x="1400" y="415" font-size="13" fill="#111111" font-weight="600" text-anchor="end">–</text>
+<rect x="24" y="430" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="455" font-size="13" fill="#111111" font-weight="500" text-anchor="start">5590 · Business Fees &amp; Licenses</text>
+<text x="430" y="455" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="540" y="455" font-size="13" fill="#111111" font-weight="400" text-anchor="end">300.00</text>
+<text x="650" y="455" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="770" y="455" font-size="13" fill="#111111" font-weight="400" text-anchor="end">300.00</text>
+<rect x="800" y="440" width="51" height="20" rx="10" fill="#FFF6CC" stroke="#B38F00" stroke-width="1"/>
+<text x="825.5" y="454" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">AJE-2</text>
+<text x="1010" y="455" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="1110" y="455" font-size="13" fill="#111111" font-weight="400" text-anchor="end">120.00</text>
+<text x="1260" y="455" font-size="13" fill="#111111" font-weight="600" text-anchor="end">180.00</text>
+<text x="1400" y="455" font-size="13" fill="#111111" font-weight="600" text-anchor="end">–</text>
+<rect x="700" y="439" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="711" y="455" font-size="14" fill="#111111" font-weight="700" text-anchor="middle">+</text>
+<circle cx="686" cy="450" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="686" y="454" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="470" width="1392" height="40" rx="0" fill="#FCFCFD" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="495" font-size="13" fill="#111111" font-weight="500" text-anchor="start">5920 · Travel</text>
+<text x="430" y="495" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="540" y="495" font-size="13" fill="#111111" font-weight="400" text-anchor="end">576.95</text>
+<text x="650" y="495" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="770" y="495" font-size="13" fill="#111111" font-weight="400" text-anchor="end">576.95</text>
+<text x="1010" y="495" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="1110" y="495" font-size="13" fill="#111111" font-weight="400" text-anchor="end">–</text>
+<text x="1260" y="495" font-size="13" fill="#111111" font-weight="600" text-anchor="end">576.95</text>
+<text x="1400" y="495" font-size="13" fill="#111111" font-weight="600" text-anchor="end">–</text>
+<circle cx="870" cy="290" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="870" y="294" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="510" width="1392" height="36" rx="0" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="36" y="533" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Total</text>
+<text x="540" y="533" font-size="13" fill="#111111" font-weight="700" text-anchor="end">994.17</text>
+<text x="650" y="533" font-size="13" fill="#111111" font-weight="700" text-anchor="end">994.17</text>
+<text x="770" y="533" font-size="13" fill="#111111" font-weight="700" text-anchor="end">0.00</text>
+<text x="1010" y="533" font-size="13" fill="#111111" font-weight="700" text-anchor="end">1,114.17</text>
+<text x="1110" y="533" font-size="13" fill="#111111" font-weight="700" text-anchor="end">1,114.17</text>
+<text x="1260" y="533" font-size="13" fill="#111111" font-weight="700" text-anchor="end">994.17</text>
+<text x="1400" y="533" font-size="13" fill="#111111" font-weight="700" text-anchor="end">994.17</text>
+<circle cx="1410" cy="502" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1410" y="506" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="566" width="1392" height="44" rx="6" fill="#ECFDF3" stroke="#12B76A" stroke-width="1"/>
+<text x="40" y="593" font-size="13" fill="#111111" font-weight="400" text-anchor="start">✓ Adjusted = trial balance + proposed adjustments on every line. Debits 994.17 = credits 994.17. Drafts are not in the ledger until posted.</text>
+<circle cx="1396" cy="588" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="592" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="24" y="630" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Opening, Debits, Credits and Closing come from posted journals only (accounting book: lines in Both + Accounting). Closing = Opening + Debits − Credits, signed: debit balance positive, credit balance in brackets.</text>
+<text x="24" y="650" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Rows are sorted by account code. Accounts with no balance, no movement and no adjustment are hidden (Show zero rows in the ⋯ menu).</text>
+</svg>

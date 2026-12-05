@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Adjusted trial balance — adjustments, post selected, export">
+<title>Numo9 wireframe — Adjusted trial balance — adjustments, post selected, export</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Refined Interiors Inc.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Reports</text>
+<rect x="972" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reports › Accountant › Adjusted trial balance</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Proposed adjustments</text>
+<rect x="24" y="150" width="1392" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="70" y="170" font-size="12" fill="#344054" font-weight="700" text-anchor="start">No.</text>
+<text x="150" y="170" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Date</text>
+<text x="260" y="170" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Description</text>
+<text x="640" y="170" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Type</text>
+<text x="780" y="170" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Book</text>
+<text x="920" y="170" font-size="12" fill="#344054" font-weight="700" text-anchor="end">Amount</text>
+<text x="960" y="170" font-size="12" fill="#344054" font-weight="700" text-anchor="start">State</text>
+<text x="1150" y="170" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Accounts</text>
+<rect x="24" y="180" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="40" y="192" width="16" height="16" rx="3" fill="#111111" stroke="#98A2B3" stroke-width="1"/>
+<text x="48" y="205" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">✓</text>
+<rect x="70" y="190" width="51" height="20" rx="10" fill="#FFF6CC" stroke="#B38F00" stroke-width="1"/>
+<text x="95.5" y="204" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">AJE-1</text>
+<text x="150" y="205" font-size="13" fill="#111111" font-weight="400" text-anchor="start">31 Dec 2026</text>
+<text x="260" y="205" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Reclass petty cash overdraft to shareholder</text>
+<text x="640" y="205" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Reclass</text>
+<text x="780" y="205" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Both</text>
+<text x="920" y="205" font-size="13" fill="#111111" font-weight="400" text-anchor="end">994.17</text>
+<text x="960" y="205" font-size="12" fill="#344054" font-weight="600" text-anchor="start">Draft · over approval limit</text>
+<text x="1150" y="205" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1000, 2400</text>
+<rect x="24" y="220" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="40" y="232" width="16" height="16" rx="3" fill="#111111" stroke="#98A2B3" stroke-width="1"/>
+<text x="48" y="245" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">✓</text>
+<rect x="70" y="230" width="51" height="20" rx="10" fill="#FFF6CC" stroke="#B38F00" stroke-width="1"/>
+<text x="95.5" y="244" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">AJE-2</text>
+<text x="150" y="245" font-size="13" fill="#111111" font-weight="400" text-anchor="start">31 Dec 2026</text>
+<text x="260" y="245" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Prepaid portion of 2027 business licence</text>
+<text x="640" y="245" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Adjusting</text>
+<text x="780" y="245" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Both</text>
+<text x="920" y="245" font-size="13" fill="#111111" font-weight="400" text-anchor="end">120.00</text>
+<text x="960" y="245" font-size="12" fill="#344054" font-weight="600" text-anchor="start">Draft</text>
+<text x="1150" y="245" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1400, 5590</text>
+<rect x="24" y="260" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="40" y="272" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="70" y="270" width="51" height="20" rx="10" fill="#FFF6CC" stroke="#B38F00" stroke-width="1"/>
+<text x="95.5" y="284" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">AJE-3</text>
+<text x="150" y="285" font-size="13" fill="#111111" font-weight="400" text-anchor="start">31 Dec 2026</text>
+<text x="260" y="285" font-size="13" fill="#111111" font-weight="400" text-anchor="start">50 % meals add-back</text>
+<text x="640" y="285" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Tax adjustment</text>
+<rect x="780" y="270" width="72" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="816.0" y="284" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Tax book</text>
+<text x="920" y="285" font-size="13" fill="#111111" font-weight="400" text-anchor="end">58.00</text>
+<text x="960" y="285" font-size="12" fill="#344054" font-weight="600" text-anchor="start">Awaiting approval (JE-000014)</text>
+<text x="1150" y="285" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5920, 3100</text>
+<rect x="24" y="300" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="40" y="312" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="70" y="310" width="51" height="20" rx="10" fill="#FFF6CC" stroke="#B38F00" stroke-width="1"/>
+<text x="95.5" y="324" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">AJE-4</text>
+<text x="150" y="325" font-size="13" fill="#111111" font-weight="400" text-anchor="start">30 Nov 2026</text>
+<text x="260" y="325" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Accrued bank fees (unbalanced)</text>
+<text x="640" y="325" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Adjusting</text>
+<text x="780" y="325" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Accounting</text>
+<text x="920" y="325" font-size="13" fill="#111111" font-weight="400" text-anchor="end">25.00</text>
+<text x="960" y="325" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">Draft · unbalanced</text>
+<text x="1150" y="325" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5600</text>
+<circle cx="32" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="32" y="174" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<circle cx="1136" cy="262" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1136" y="266" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="1136" cy="334" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1136" y="338" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="356" width="200" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="124.0" y="376.0" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Post selected (2)</text>
+<rect x="236" y="356" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="306.0" y="376.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Discard selected</text>
+<text x="392" y="377" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Only balanced drafts can be selected for posting; AJE-4 shows why it can't.</text>
+<circle cx="214" cy="352" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="214" y="356" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="412" width="680" height="270" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="44" y="444" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Post 2 adjustments?</text>
+<text x="44" y="472" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Each adjustment becomes a manual journal of its type, in its book, dated its date.</text>
+<text x="44" y="492" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Lock dates and closed periods are checked; journals at or above 500.00 need approval.</text>
+<text x="44" y="524" font-size="12" fill="#111111" font-weight="600" text-anchor="start">AJE-1 · 994.17 → sent for approval (JE stays out of the ledger until approved)</text>
+<text x="44" y="546" font-size="12" fill="#111111" font-weight="600" text-anchor="start">AJE-2 · 120.00 → posted as JE-000015</text>
+<text x="44" y="578" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">After posting: the TB movement includes them and they leave the Adjustments columns.</text>
+<rect x="470" y="630" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="520.0" y="650.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="580" y="630" width="104" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="632.0" y="650.0" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Post</text>
+<circle cx="690" cy="432" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="690" y="436" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="740" y="412" width="300" height="170" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="760" y="442" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Export</text>
+<text x="760" y="472" font-size="13" fill="#111111" font-weight="400" text-anchor="start">PDF — working paper (Letter)</text>
+<text x="760" y="500" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Excel (XLSX) — totals as formulas</text>
+<text x="760" y="528" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CSV</text>
+<text x="760" y="560" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Same rows and totals as the screen</text>
+<circle cx="1028" cy="432" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1028" y="436" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="1064" y="412" width="352" height="170" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1084" y="442" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Send to working paper</text>
+<text x="1084" y="470" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Template: Adjusted TB lead sheet ▾ (L-03)</text>
+<text x="1084" y="496" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Creates a working paper from this run:</text>
+<text x="1084" y="516" font-size="12" fill="#111111" font-weight="400" text-anchor="start">book, period, every row and the totals.</text>
+<text x="1084" y="546" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Until L-03 templates ship the button is</text>
+<text x="1084" y="562" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">disabled with "Working paper templates coming soon".</text>
+<circle cx="1404" cy="432" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="436" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+</svg>

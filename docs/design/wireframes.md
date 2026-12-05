@@ -64,6 +64,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | L-01 | Sheets — workspace (toolbar, formula bar, grid with frozen panes, tabs, status bar), formula bar autocomplete and argument hints, error / conflict / comment states, tab and freeze menus, save states, sheets list, keyboard shortcuts | L-01-T02 | Excel-familiar keyboard; virtualised grid; save state in words; #CIRC with the cell path; cell-level conflict with Keep mine / Use theirs; locale formats; list search and filters — [L-01 section](#l-01-sheets-grid-editor-l-01-t02) |
 | H-10 | Stock-movement analysis — movement & cover table, bulk actions and write-down draft, mobile cards, analytics settings | H-10-T01 | Window 30/90/180/365 with stock-out exclusion, traffic-light cover chips with words, class filter chips Fast / Normal / Slow / Dead, ⓘ explainers, badges for insufficient history and back-order, write-down drafts per location (never posted), markdown seam disabled until price scenarios, mobile cards, audited thresholds — **sign-off pending: review with project lead** |
 | FN-04 | Credit-terms interest — terms editor summary sentence, bill "pay now or later" banner, interest run preview, Credit terms & interest screen with account mapping | FN-04-T01 | Plain-language terms sentence (en-CA / fr-CA) with late-interest fields; discount banner with both payment dates and the cost of waiting; "interest included" bill lines; run preview per customer with skipped reasons and the posting; four tabs with GL tie-out; five mapped accounts, audited |
+| K-10 | Adjusted trial balance — grid with proposed-adjustment and adjusted columns, AJE drawer, adjustments list with Post selected, export and Send to working paper | K-10-T01 | Sorted TB (opening / debits / credits / closing) then Adj. Dr / Cr and Adjusted Dr / Cr; AJE chips per row; drawer prefilled from the row with book (both / accounting / tax) and journal type; balance and error states; Post selected through approval; export = screen; working-paper hook for L-03 — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -2950,3 +2951,78 @@ Rules fixed here (binding for FN-04-T02 … T18):
 | 7 | Accounts drawer | The five mapped accounts (FN-04-T11); empty = the chart default |
 | 8 | Validation | Account type checked per mapping; error names the expected type |
 | 9 | Audit | Last change and link to the history (audit log) |
+
+## K-10 · Adjusted trial balance (K-10-T01)
+
+Phase 2, deliverable K-10 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, K-10
+card; gap #57). Low-fidelity frames for the adjusted trial balance: the trial balance sorted by
+code with opening / debits / credits / closing, the proposed-adjustment columns and the adjusted
+balance, the AJE chips on the rows, the inline AJE drawer, and the adjustments list with Post
+selected, the export menu and Send to working paper. Same conventions as above (yellow numbered
+markers, legend under each frame); sample data continues the teardown books (Refined Interiors
+Inc.: Petty Cash credited 417.22 and 576.95). The layout is Numo9's own.
+
+**Sign-off: pending — review with project lead.** The SVG frames import into Figma as editable
+layers; they are approved when the project lead signs off the K-10 pull request.
+
+Rules fixed here (binding for K-10-T02 … T10):
+
+- **Columns**: Opening · Debits · Credits · Closing (posted journals of the chosen book only,
+  signed: debit positive), then Adj. Dr · Adj. Cr (draft adjustments), then Adjusted Dr ·
+  Adjusted Cr. Adjusted = Closing + Adj. Dr − Adj. Cr on every row; the totals of each pair are
+  equal when every adjustment balances.
+- **Book**: Accounting or Tax (no side by side). An adjustment in Both books shows in both runs;
+  Accounting only / Tax only in its own book. Tax only means journal type Tax adjustment, with the
+  K-07 Schedule 1 category on P&L lines.
+- **Adjustments** are numbered AJE-1, AJE-2 … per organisation (never reused), have a date, a
+  description, a journal type (Adjusting, Reclass, Tax adjustment) and a state: Draft, Awaiting
+  approval (its journal was sent for approval), Posted (journal number shown), Discarded.
+  Drafts never touch the ledger.
+- **Post selected** posts each selected balanced draft as a manual journal through C-02/C-04: lock
+  dates and closed periods are checked, a journal at or above the approval threshold is sent for
+  approval instead of posted, and it becomes Posted when the approver approves it.
+- **Export** PDF / XLSX / CSV is the screen (same rows and totals). **Send to working paper**
+  hands the run to the L-03 working-paper templates; until L-03 registers its target the button
+  is disabled with a "coming soon" note.
+
+### K-10.1 Adjusted trial balance grid
+
+![Adjusted trial balance](wireframes/k10-260-adjusted-tb-grid.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Book switch | Accounting (default) or Tax; remembered like other reports |
+| 2 | AJE chips | One chip per adjustment touching the row; click opens that adjustment in the drawer |
+| 3 | Adjustment columns | Draft adjustments only, highlighted band; Adj. Dr / Adj. Cr per account |
+| 4 | Row action | "+" on hover/focus of any row opens the AJE drawer with the row's account prefilled |
+| 5 | Totals | Every pair totals equal; Closing nets to 0.00 |
+| 6 | Check strip | Adjusted = TB + adjustments; red with the difference when an adjustment is unbalanced |
+| 7 | Export / working paper | Export menu (PDF, XLSX, CSV) and Send to working paper (L-03 hook) |
+
+### K-10.2 AJE drawer
+
+![AJE drawer](wireframes/k10-261-aje-drawer.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Title | Next number shown on a new adjustment; existing ones show their number and state |
+| 2 | Journal type | Adjusting, Reclass, Tax adjustment |
+| 3 | Book | Both books, Accounting only, Tax only (Tax only sets the type to Tax adjustment) |
+| 4 | Lines | Account picker (active leaf accounts), debit or credit, line note; the row's account prefilled |
+| 5 | Balance | Live: debits = credits per book |
+| 6 | Error state | The ledger's messages (unbalanced, archived account, book rules); saved as draft, never posted |
+| 7 | Actions | Discard (state Discarded, number kept), Save draft, Save & next (blank drawer) |
+
+### K-10.3 Adjustments list, Post selected, export and working paper
+
+![Adjustments, post, export](wireframes/k10-262-adjustments-post-export.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Selection | Checkbox per draft; posted and discarded rows can't be selected |
+| 2 | Awaiting approval | Its journal number and state; stays in the Adjustments columns until approved |
+| 3 | Problem | An unbalanced or invalid draft says why and can't be posted |
+| 4 | Bulk actions | Post selected (count), Discard selected |
+| 5 | Confirmation | What happens to each: posted with its journal number, or sent for approval |
+| 6 | Export | PDF (Letter working paper), XLSX (totals as formulas), CSV — same as the screen |
+| 7 | Send to working paper | L-03 template picker; disabled until the L-03 target is registered |

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:28-0500\n"
+"POT-Creation-Date: 2026-12-05 12:29-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -203,6 +203,207 @@ msgstr "Ce mot de passe est apparu dans une fuite de données : les attaquants l
 msgid "Your password can't be one that has appeared in a known data breach."
 msgstr "Votre mot de passe ne peut pas être un mot de passe apparu dans une fuite de données connue."
 
+msgid "There's no such organisation."
+msgstr "Cette organisation n'existe pas."
+
+msgid "book must be accounting or tax."
+msgstr "book doit être accounting ou tax."
+
+msgid "date_from and date_to are dates (YYYY-MM-DD)."
+msgstr "date_from et date_to sont des dates (AAAA-MM-JJ)."
+
+msgid "date_from must be on or before date_to."
+msgstr "date_from doit être antérieure ou égale à date_to."
+
+msgid "There's no account with this id in this organisation."
+msgstr "Aucun compte ne porte cet identifiant dans cette organisation."
+
+#, python-format
+msgid "There's no tax adjustment category %(key)s."
+msgstr "Il n'existe aucune catégorie d'ajustement fiscal %(key)s."
+
+msgid "There's no such adjustment."
+msgstr "Cet ajustement n'existe pas."
+
+msgid "status: draft, posted or discarded."
+msgstr "status : draft, posted ou discarded."
+
+msgid "One of the adjustments isn't in this organisation."
+msgstr "L'un des ajustements n'appartient pas à cette organisation."
+
+msgid "Proposed adjustments"
+msgstr "Ajustements proposés"
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Posted"
+msgstr "Comptabilisée"
+
+msgid "Discarded"
+msgstr "Abandonné"
+
+msgid "Adjusting"
+msgstr "Ajustement"
+
+msgid "Reclass"
+msgstr "Reclassement"
+
+msgid "Tax adjustment"
+msgstr "Ajustement fiscal"
+
+msgid "number"
+msgstr "numéro"
+
+#, fuzzy
+#| msgid "Due date"
+msgid "date"
+msgstr "Date d’échéance"
+
+msgid "description"
+msgstr "description"
+
+msgid "book"
+msgstr ""
+
+#, fuzzy
+#| msgid "job type"
+msgid "journal type"
+msgstr "type de tâche"
+
+msgid "status"
+msgstr "statut"
+
+msgid "journal"
+msgstr "écriture"
+
+msgid "posted at"
+msgstr "comptabilisée le"
+
+msgid "discarded at"
+msgstr "abandonné le"
+
+msgid "proposed adjustment"
+msgstr "ajustement proposé"
+
+msgid "proposed adjustments"
+msgstr "ajustements proposés"
+
+#, fuzzy
+#| msgid "Documents"
+msgid "adjustment"
+msgstr "Documents"
+
+msgid "line"
+msgstr ""
+
+msgid "account"
+msgstr "compte"
+
+msgid "debit"
+msgstr "débit"
+
+msgid "credit"
+msgstr "crédit"
+
+msgid "line note"
+msgstr "note de ligne"
+
+#, fuzzy
+#| msgid "Tax adjustment"
+msgid "tax adjustment category"
+msgstr "Ajustement fiscal"
+
+msgid "proposed adjustment line"
+msgstr "ligne d'ajustement proposé"
+
+msgid "proposed adjustment lines"
+msgstr "lignes d'ajustement proposé"
+
+#, python-format
+msgid "%(adjustment)s is %(status)s: only draft adjustments can be posted."
+msgstr "%(adjustment)s est à l'état « %(status)s » : seuls les ajustements en brouillon peuvent être reportés."
+
+#, python-format
+msgid "%(adjustment)s is already waiting for approval."
+msgstr "%(adjustment)s est déjà en attente d'approbation."
+
+#, fuzzy
+#| msgid "Opening balance"
+msgid "Opening debit"
+msgstr "Solde d’ouverture"
+
+#, fuzzy
+#| msgid "Opening balance"
+msgid "Opening credit"
+msgstr "Solde d’ouverture"
+
+#, fuzzy
+#| msgid "Debit"
+msgid "Debits"
+msgstr "Débit"
+
+#, fuzzy
+#| msgid "Credit"
+msgid "Credits"
+msgstr "Crédit"
+
+#, fuzzy
+#| msgid "Closing"
+msgid "Closing debit"
+msgstr "Clôture"
+
+#, fuzzy
+#| msgid "Closing"
+msgid "Closing credit"
+msgstr "Clôture"
+
+msgid "Adjustments debit"
+msgstr "Débit des ajustements"
+
+msgid "Adjustments credit"
+msgstr "Crédit des ajustements"
+
+msgid "Adjusted debit"
+msgstr "Débit ajusté"
+
+msgid "Adjusted credit"
+msgstr "Crédit ajusté"
+
+msgid "Adjusted trial balance"
+msgstr "Balance de vérification ajustée"
+
+msgid "The trial balance with proposed adjustments (AJE-1, AJE-2 …) and the adjusted balances."
+msgstr "La balance de vérification avec les ajustements proposés (AJE-1, AJE-2 …) et les soldes ajustés."
+
+msgid "AJE"
+msgstr "AJE"
+
+msgid "adjusting entries"
+msgstr "écritures d'ajustement"
+
+msgid "working trial balance"
+msgstr "balance de vérification de travail"
+
+msgid "Total"
+msgstr "Total"
+
+# K-10 proposed adjustments / adjusted trial balance
+#, python-format
+msgid "%(adjustment)s is %(status)s: it can't be changed."
+msgstr "%(adjustment)s est à l'état « %(status)s » : il ne peut pas être modifié."
+
+#, python-format
+msgid "%(adjustment)s is waiting for approval: it can be changed once the approver sends it back or it is withdrawn."
+msgstr "%(adjustment)s est en attente d'approbation : il pourra être modifié lorsque l'approbateur le renverra ou qu'il sera retiré."
+
+#, python-format
+msgid "An adjustment has at most %(max)d lines."
+msgstr "Un ajustement compte au plus %(max)d lignes."
+
+msgid "Working paper templates aren't available yet: export the adjusted trial balance to Excel or PDF instead."
+msgstr "Les modèles de feuilles de travail ne sont pas encore offerts : exportez plutôt la balance de vérification ajustée en Excel ou en PDF."
+
 msgid "Use a whole number."
 msgstr "Utilisez un nombre entier."
 
@@ -334,12 +535,6 @@ msgstr ""
 msgid "Claim between 0.00 and the class's maximum CCA, %(max)s."
 msgstr "Demandez entre 0,00 et la DPA maximale de la catégorie, %(max)s."
 
-msgid "Draft"
-msgstr "Brouillon"
-
-msgid "Posted"
-msgstr "Comptabilisée"
-
 msgid "Reopened"
 msgstr "Rouverte"
 
@@ -349,17 +544,8 @@ msgstr "premier jour de l'année d'imposition"
 msgid "last day of the tax year"
 msgstr "dernier jour de l'année d'imposition"
 
-msgid "status"
-msgstr "statut"
-
 msgid "claim maximum even if it creates or increases a loss"
 msgstr "demander le maximum même si cela crée ou augmente une perte"
-
-msgid "journal"
-msgstr "écriture"
-
-msgid "posted at"
-msgstr "comptabilisée le"
 
 msgid "posted by"
 msgstr "comptabilisée par"
@@ -546,9 +732,6 @@ msgstr "Récupération"
 
 msgid "Terminal loss"
 msgstr "Perte finale"
-
-msgid "Total"
-msgstr "Total"
 
 msgid "Fixed asset continuity"
 msgstr "Continuité des immobilisations"
@@ -1092,9 +1275,6 @@ msgstr ""
 msgid "class"
 msgstr "Reclassement"
 
-msgid "description"
-msgstr "description"
-
 msgid "rate (%)"
 msgstr "taux (%)"
 
@@ -1279,9 +1459,6 @@ msgstr "mois"
 msgid "Half month"
 msgstr "mois"
 
-msgid "number"
-msgstr "numéro"
-
 #, fuzzy
 #| msgid "Number"
 msgid "serial number"
@@ -1436,9 +1613,6 @@ msgstr "Calcul d’amortissement au %(date)s"
 
 msgid "run"
 msgstr "calcul"
-
-msgid "book"
-msgstr ""
 
 msgid "last day charged"
 msgstr "dernier jour amorti"
@@ -2939,11 +3113,6 @@ msgstr "Annulée"
 msgid "kind"
 msgstr "type"
 
-#, fuzzy
-#| msgid "Due date"
-msgid "date"
-msgstr "Date d’échéance"
-
 msgid "contact"
 msgstr "contact"
 
@@ -2964,12 +3133,6 @@ msgstr "annulée le"
 
 msgid "bank transaction"
 msgstr "opération bancaire"
-
-msgid "line"
-msgstr ""
-
-msgid "account"
-msgstr "compte"
 
 msgid "net"
 msgstr "net"
@@ -6557,12 +6720,6 @@ msgstr "version"
 msgid "This organisation already has a conversion: continue that one."
 msgstr "Cette organisation a déjà un propriétaire. Demandez au propriétaire de vous inviter ou d’ajouter des utilisateurs."
 
-msgid "debit"
-msgstr "débit"
-
-msgid "credit"
-msgstr "crédit"
-
 msgid "For an account that requires a contact (a shareholder loan…)."
 msgstr "Pour un compte qui exige un contact (un prêt d’actionnaire…)."
 
@@ -7797,9 +7954,6 @@ msgstr "Choisissez le compte de %(role)s dans les paramètres des conditions de 
 #, python-format
 msgid "Interest can't post to %(account)s: it is an early-payment discount account. Choose another %(role)s account."
 msgstr "Les intérêts ne peuvent pas être comptabilisés dans %(account)s : c’est un compte d’escomptes pour paiement anticipé. Choisissez un autre compte de %(role)s."
-
-msgid "There's no account with this id in this organisation."
-msgstr "Aucun compte ne porte cet identifiant dans cette organisation."
 
 msgid "The end date can't be before the start date."
 msgstr "La date de fin ne peut pas précéder la date de début."
@@ -11341,11 +11495,6 @@ msgid "stock adjustments"
 msgstr "ajustements de stock"
 
 #, fuzzy
-#| msgid "Documents"
-msgid "adjustment"
-msgstr "Documents"
-
-#, fuzzy
 #| msgid "statement line"
 msgid "stock adjustment line"
 msgstr "ligne de relevé"
@@ -13669,15 +13818,6 @@ msgstr "Disposition d’immobilisation"
 msgid "General"
 msgstr "Général"
 
-msgid "Adjusting"
-msgstr "Ajustement"
-
-msgid "Reclass"
-msgstr "Reclassement"
-
-msgid "Tax adjustment"
-msgstr "Ajustement fiscal"
-
 msgid "Depreciation"
 msgstr "Amortissement"
 
@@ -13689,11 +13829,6 @@ msgstr ""
 #| msgid "Number"
 msgid "journal number"
 msgstr "Numéro"
-
-#, fuzzy
-#| msgid "job type"
-msgid "journal type"
-msgstr "type de tâche"
 
 #, fuzzy
 #| msgid "duration"
@@ -13742,11 +13877,6 @@ msgstr ""
 #| msgid "selection"
 msgid "usual direction"
 msgstr "sélection"
-
-#, fuzzy
-#| msgid "Tax adjustment"
-msgid "tax adjustment category"
-msgstr "Ajustement fiscal"
 
 #, fuzzy
 #| msgid "Tax adjustment"
@@ -17827,36 +17957,6 @@ msgstr ""
 #| msgid "Balance"
 msgid "balances"
 msgstr "Solde"
-
-#, fuzzy
-#| msgid "Opening balance"
-msgid "Opening debit"
-msgstr "Solde d’ouverture"
-
-#, fuzzy
-#| msgid "Opening balance"
-msgid "Opening credit"
-msgstr "Solde d’ouverture"
-
-#, fuzzy
-#| msgid "Debit"
-msgid "Debits"
-msgstr "Débit"
-
-#, fuzzy
-#| msgid "Credit"
-msgid "Credits"
-msgstr "Crédit"
-
-#, fuzzy
-#| msgid "Closing"
-msgid "Closing debit"
-msgstr "Clôture"
-
-#, fuzzy
-#| msgid "Closing"
-msgid "Closing credit"
-msgstr "Clôture"
 
 #, fuzzy
 #| msgid "Accountant"
