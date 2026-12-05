@@ -9,6 +9,7 @@ from . import (
     assembly_api,
     costing_api,
     documents_api,
+    eoq_api,
     reorder_api,
     stocktake_api,
     tracking_api,
@@ -312,4 +313,13 @@ urlpatterns += [
         analytics_movement_api.MarkdownView.as_view(),
         name="inventory-analytics-movement-markdown",
     ),
+    # H-11-T11: EOQ parameters, derivation, the engine's suggestion and the EOQ settings.
+    path(f"{ORG}eoq-parameters", eoq_api.EoqParametersView.as_view(), name="inventory-eoq-params"),
+    path(
+        f"{ORG}eoq-parameters/derive",
+        eoq_api.EoqDeriveView.as_view(),
+        name="inventory-eoq-params-derive",
+    ),
+    path(f"{ORG}eoq/suggest", eoq_api.EoqSuggestView.as_view(), name="inventory-eoq-suggest"),
+    path(f"{ORG}eoq-settings", eoq_api.EoqSettingsView.as_view(), name="inventory-eoq-settings"),
 ]

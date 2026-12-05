@@ -157,6 +157,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.inventory.analytics.write": _(
         "Change the inventory analytics settings (ABC class thresholds)"
     ),
+    "catalogue.feature.inventory.eoq.read": _(
+        "See EOQ parameters, the economic order quantity, safety stock and reorder point with "
+        "their explanation"
+    ),
+    "catalogue.feature.inventory.eoq.write": _(
+        "Edit EOQ parameters, derive them from sales history and change the EOQ settings"
+    ),
     # L-01 sheets (catalogue 0011): working papers, part of Accounting.
     "catalogue.feature.accounting.sheets.read": _(
         "Open working papers (sheets): the list, tabs, cells and formula values"

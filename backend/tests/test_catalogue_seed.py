@@ -62,7 +62,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     # accounting.fixed_assets; budgets (catalogue 0008, K-04-T05): accounting.budgets; the CCA
     # claim (catalogue 0009, I-03-T19): tax.cca; sheets (catalogue 0011, L-01-T13):
     # accounting.sheets; credit terms (catalogue 0012, FN-04-T11):
-    # finance.credit_terms.
+    # finance.credit_terms; the EOQ engine (catalogue 0013, H-11-T11): inventory.eoq.
     assert prefixes == {"accounting", "tax", "practice", "portal", "inventory", "finance"}
     for feature in keys:
         product, _area, action = split_key(feature.key)
@@ -83,7 +83,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "tax.returns.approve",
         "tax.cca.write",
     } <= seeded
-    assert len(seeded) == len(keys) == 80
+    assert len(seeded) == len(keys) == 82
 
 
 def test_seed_is_idempotent() -> None:

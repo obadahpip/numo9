@@ -93,6 +93,8 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.SalesItemFact"] = _sweep_fact
         SWEEP_FACTORIES["inventory.AnalyticsSettings"] = _sweep_analytics_settings
         SWEEP_FACTORIES["inventory.StockDailySnapshot"] = _sweep_snapshot  # H-10 analytics
+        SWEEP_FACTORIES["inventory.EoqParameters"] = _sweep_eoq_parameters  # H-11 EOQ
+        SWEEP_FACTORIES["inventory.EoqSettings"] = _sweep_eoq_settings
 
         from numo9.items.guards import TRACKING_PROBES
 
@@ -308,6 +310,20 @@ def _sweep_line_tracking(organisation: Any) -> Any:
     )
     made.save()
     return made
+
+
+def _sweep_eoq_parameters(organisation: Any) -> Any:
+    from .models import EoqParameters
+
+    made = EoqParameters(organisation=organisation, item=_sweep_tracked_item(organisation, "none"))
+    made.save()
+    return made
+
+
+def _sweep_eoq_settings(organisation: Any) -> Any:
+    from .eoq_derive import settings_of
+
+    return settings_of(organisation)
 
 
 def _sweep_reorder_rule(organisation: Any) -> Any:
