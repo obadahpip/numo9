@@ -168,6 +168,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "people.ClassificationFactorSet",
                 "people.Factor",
                 "people.FactorQuestion",
+                # Remittance rules (N-07-T03): reviewed — CRA periods and due dates per remitter
+                # type, the same for every organisation.
+                "remittances.RemittanceRule",
             }
         )
         == PLATFORM_MODELS

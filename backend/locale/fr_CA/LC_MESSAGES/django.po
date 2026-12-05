@@ -28316,3 +28316,58 @@ msgstr "Un autre profil d’auteur de versement est en vigueur pour certains de 
 
 msgid "A remitter profile already starts on %(date)s. Change or archive it instead."
 msgstr "Un profil d’auteur de versement commence déjà le %(date)s. Modifiez-le ou archivez-le plutôt."
+
+msgid "A day of the month"
+msgstr "Un jour du mois"
+
+msgid "Working days after the period"
+msgstr "Jours ouvrables après la période"
+
+msgid "segment"
+msgstr "segment"
+
+msgid "months per period"
+msgstr "mois par période"
+
+msgid "1, or 3 for one period per quarter."
+msgstr "1, ou 3 pour une période par trimestre."
+
+msgid "Empty: the last day of the month."
+msgstr "Vide : le dernier jour du mois."
+
+msgid "due date rule"
+msgstr "règle de la date d’échéance"
+
+msgid "months after the period"
+msgstr "mois après la période"
+
+msgid "due day of the month"
+msgstr "jour d’échéance du mois"
+
+msgid "working days after the period"
+msgstr "jours ouvrables après la période"
+
+msgid "remittance rule"
+msgstr "règle de versement"
+
+msgid "remittance rules"
+msgstr "règles de versement"
+
+msgid "A period is 1 month (or part of it), or a whole calendar quarter (3 months)."
+msgstr "Une période dure 1 mois (ou une partie de mois), ou un trimestre civil complet (3 mois)."
+
+msgid "Segments run from day 1–28 to a later day up to the 28th, or to month end."
+msgstr "Un segment va d’un jour entre le 1er et le 28 jusqu’à un jour suivant, au plus tard le 28, ou jusqu’à la fin du mois."
+
+msgid "Give the due day and how many months after the period it is."
+msgstr "Indiquez le jour d’échéance et le nombre de mois après la période."
+
+msgid "Give how many working days after the period the remittance is due."
+msgstr "Indiquez combien de jours ouvrables après la période le versement est exigible."
+
+msgid "Choose a due date rule."
+msgstr "Choisissez une règle de date d’échéance."
+
+#, python-format
+msgid "The remittance rules for %(type)s on %(date)s are missing or don't cover the whole month. The Platform Owner must fix them in the console."
+msgstr "Les règles de versement pour %(type)s au %(date)s sont absentes ou ne couvrent pas tout le mois. Le propriétaire de la plateforme doit les corriger dans la console."

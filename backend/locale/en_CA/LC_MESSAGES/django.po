@@ -26452,3 +26452,58 @@ msgstr ""
 #, python-format
 msgid "A remitter profile already starts on %(date)s. Change or archive it instead."
 msgstr ""
+
+msgid "A day of the month"
+msgstr ""
+
+msgid "Working days after the period"
+msgstr ""
+
+msgid "segment"
+msgstr ""
+
+msgid "months per period"
+msgstr ""
+
+msgid "1, or 3 for one period per quarter."
+msgstr ""
+
+msgid "Empty: the last day of the month."
+msgstr ""
+
+msgid "due date rule"
+msgstr ""
+
+msgid "months after the period"
+msgstr ""
+
+msgid "due day of the month"
+msgstr ""
+
+msgid "working days after the period"
+msgstr ""
+
+msgid "remittance rule"
+msgstr ""
+
+msgid "remittance rules"
+msgstr ""
+
+msgid "A period is 1 month (or part of it), or a whole calendar quarter (3 months)."
+msgstr ""
+
+msgid "Segments run from day 1–28 to a later day up to the 28th, or to month end."
+msgstr ""
+
+msgid "Give the due day and how many months after the period it is."
+msgstr ""
+
+msgid "Give how many working days after the period the remittance is due."
+msgstr ""
+
+msgid "Choose a due date rule."
+msgstr ""
+
+#, python-format
+msgid "The remittance rules for %(type)s on %(date)s are missing or don't cover the whole month. The Platform Owner must fix them in the console."
+msgstr ""

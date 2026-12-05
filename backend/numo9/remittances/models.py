@@ -19,6 +19,25 @@ for two payroll groups — is a later extension: the profile is then chosen per 
 A remitter-type change (normally on 1 January, when the CRA reassesses the AMWA) ends the profile
 in force the day before and starts a new one (``numo9.remittances.profiles``). Changes are audited
 (A-04); a profile is ended or archived, never deleted.
+
+``RemittanceRule`` (N-07-T03, **platform data**, the same for every organisation) — the remitting
+periods and due dates of each remitter type, as data (seeded from the CRA's T4001 Employers'
+Guide, chapter 8; editable by the Platform Owner, effective-dated). One row per **segment** of a
+month (or quarter):
+
+- ``remitter_type`` + ``sequence``; ``months`` — 1 (the segment repeats every month) or 3 (one
+  period per calendar quarter, quarterly remitters); ``start_day`` / ``end_day`` — the segment's
+  days in the month (``end_day`` empty = the month's last day);
+- the due date: ``due_kind`` ``day_of_month`` — ``due_day`` of the month ``due_months_after``
+  months after the month the period ends (regular: the 15th of the next month; accelerated
+  threshold 1: the 25th of the same month for the 1st–15th, the 10th of the next month for the
+  16th–end), or ``working_days_after`` — the ``due_working_days``-th working day after the period
+  ends (threshold 2: the 3rd working day after the 7th, 14th, 21st and month end);
+- ``effective_from`` / ``effective_to``, ``source``, ``note``, ``client_confirmed`` (seeded rules
+  stay unconfirmed until the client confirms them, phase plan §1.5).
+
+``rule_set(remitter_type, day)`` returns the segments in force on ``day``, checked to cover the
+month without gaps or overlaps (``RemittanceRuleError``, code ``remittances.rule.set``).
 """
 
 from __future__ import annotations
@@ -203,3 +222,193 @@ class RemitterProfile(AuditedModel, OrgOwnedModel):
         if self.effective_to is not None:
             others = others.filter(effective_from__lte=self.effective_to)
         return others
+
+
+# ---- remittance rules (N-07-T03, platform data) ------------------------------------------------
+
+
+class DueKind(models.TextChoices):
+    DAY_OF_MONTH = "day_of_month", _("A day of the month")
+    WORKING_DAYS_AFTER = "working_days_after", _("Working days after the period")
+
+
+class RemittanceRuleError(ValidationError):
+    """A refused or inconsistent remittance rule (``remittances.rule.…`` codes)."""
+
+
+class RemittanceRule(models.Model):
+    """One remitting-period segment of a remitter type and its due-date rule (module docstring)."""
+
+    remitter_type = models.CharField(
+        _("remitter type"), max_length=16, choices=RemitterType.choices
+    )
+    sequence = models.PositiveSmallIntegerField(_("segment"))
+    months = models.PositiveSmallIntegerField(
+        _("months per period"), default=1, help_text=_("1, or 3 for one period per quarter.")
+    )
+    start_day = models.PositiveSmallIntegerField(_("first day"))
+    end_day = models.PositiveSmallIntegerField(
+        _("last day"), null=True, blank=True, help_text=_("Empty: the last day of the month.")
+    )
+    due_kind = models.CharField(_("due date rule"), max_length=20, choices=DueKind.choices)
+    due_months_after = models.PositiveSmallIntegerField(
+        _("months after the period"), null=True, blank=True
+    )
+    due_day = models.PositiveSmallIntegerField(_("due day of the month"), null=True, blank=True)
+    due_working_days = models.PositiveSmallIntegerField(
+        _("working days after the period"), null=True, blank=True
+    )
+    effective_from = models.DateField(_("effective from"))
+    effective_to = models.DateField(_("effective to"), null=True, blank=True)
+    source = models.CharField(_("source"), max_length=300)
+    note = models.CharField(_("note"), max_length=500, blank=True)
+    client_confirmed = models.BooleanField(
+        _("confirmed by the client"),
+        default=False,
+        help_text=_("Seeded rules stay unconfirmed until the client confirms them."),
+    )
+    updated_at = models.DateTimeField(_("updated at"), auto_now=True)
+
+    class Meta:
+        ordering = ("remitter_type", "effective_from", "sequence")
+        verbose_name = _("remittance rule")
+        verbose_name_plural = _("remittance rules")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("remitter_type", "sequence", "effective_from"),
+                name="remittances_rule_unique_segment",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(remitter_type__in=RemitterType.values),
+                name="remittances_rule_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(due_kind__in=DueKind.values),
+                name="remittances_rule_due_kind_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(months__in=(1, 3)), name="remittances_rule_months_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(start_day__gte=1, start_day__lte=28),
+                name="remittances_rule_start_day",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(end_day__isnull=True)
+                | models.Q(end_day__gte=models.F("start_day"), end_day__lte=28),
+                name="remittances_rule_end_day",
+            ),
+            # A quarterly (3-month) period is whole months.
+            models.CheckConstraint(
+                condition=models.Q(months=1) | models.Q(start_day=1, end_day__isnull=True),
+                name="remittances_rule_quarter_whole_months",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    due_kind=DueKind.DAY_OF_MONTH,
+                    due_day__gte=1,
+                    due_day__lte=31,
+                    due_months_after__lte=3,
+                    due_working_days__isnull=True,
+                )
+                | models.Q(
+                    due_kind=DueKind.WORKING_DAYS_AFTER,
+                    due_working_days__gte=1,
+                    due_working_days__lte=20,
+                    due_day__isnull=True,
+                    due_months_after__isnull=True,
+                ),
+                name="remittances_rule_due_fields",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_to__gte=models.F("effective_from")),
+                name="remittances_rule_period_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.remitter_type} #{self.sequence} ({self.effective_from.isoformat()})"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        super().clean()
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            raise RemittanceRuleError({field: [ValidationError(message, code=code)]})
+
+        if self.remitter_type not in RemitterType.values:
+            refuse(
+                "remitter_type",
+                _("Choose regular, quarterly, accelerated threshold 1 or threshold 2."),
+                "remittances.rule.type",
+            )
+        if self.months not in (1, 3) or (
+            self.months == 3 and (self.start_day != 1 or self.end_day is not None)
+        ):
+            refuse(
+                "months",
+                _("A period is 1 month (or part of it), or a whole calendar quarter (3 months)."),
+                "remittances.rule.months",
+            )
+        if not 1 <= (self.start_day or 0) <= 28 or (
+            self.end_day is not None and not self.start_day <= self.end_day <= 28
+        ):
+            refuse(
+                "end_day",
+                _("Segments run from day 1–28 to a later day up to the 28th, or to month end."),
+                "remittances.rule.days",
+            )
+        if self.due_kind == DueKind.DAY_OF_MONTH:
+            if self.due_day is None or self.due_months_after is None or self.due_working_days:
+                refuse(
+                    "due_day",
+                    _("Give the due day and how many months after the period it is."),
+                    "remittances.rule.due",
+                )
+        elif self.due_kind == DueKind.WORKING_DAYS_AFTER:
+            if not self.due_working_days or self.due_day is not None:
+                refuse(
+                    "due_working_days",
+                    _("Give how many working days after the period the remittance is due."),
+                    "remittances.rule.due",
+                )
+        else:
+            refuse("due_kind", _("Choose a due date rule."), "remittances.rule.due")
+
+
+def rule_set(remitter_type: str, day: dt.date) -> list[RemittanceRule]:
+    """The segments of ``remitter_type`` in force on ``day``, ordered; they must cover the month
+    (or quarter) from day 1 to month end without gaps or overlaps."""
+    rules = list(
+        RemittanceRule.objects.filter(remitter_type=remitter_type, effective_from__lte=day)
+        .exclude(effective_to__lt=day)
+        .order_by("start_day", "sequence")
+    )
+    latest = max((r.effective_from for r in rules), default=None)
+    rules = [r for r in rules if r.effective_from == latest]
+    expected = 1
+    for index, rule in enumerate(rules):
+        last = index == len(rules) - 1
+        if (
+            rule.start_day != expected
+            or (rule.end_day is None) != last
+            or len({r.months for r in rules}) != 1
+        ):
+            rules = []
+            break
+        expected = (rule.end_day or 0) + 1
+    if not rules:
+        raise RemittanceRuleError(
+            _(
+                "The remittance rules for %(type)s on %(date)s are missing or don't cover the "
+                "whole month. The Platform Owner must fix them in the console."
+            ),
+            code="remittances.rule.set",
+            params={"type": str(RemitterType(remitter_type).label), "date": day.isoformat()},
+        )
+    return rules
