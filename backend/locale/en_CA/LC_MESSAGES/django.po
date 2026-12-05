@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:51-0500\n"
+"POT-Creation-Date: 2026-12-05 14:06-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19508,6 +19508,10 @@ msgstr ""
 
 #, python-format
 msgid "%(cell)s: a formula is limited to %(max)s characters."
+msgstr ""
+
+#, python-format
+msgid "%(cell)s: unknown account references."
 msgstr ""
 
 #, python-format
