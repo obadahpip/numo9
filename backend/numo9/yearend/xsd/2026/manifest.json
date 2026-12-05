@@ -1,0 +1,30 @@
+{
+  "tax_year": 2026,
+  "status": "missing",
+  "note": "Official CRA schemas for slips of tax year 2026, filed from January 2027. The .xsd files are not committed yet: the official package could not be downloaded in the build environment (canada.ca blocked). Install it with manage.py yearend_xsd 2026 --install <zip>; see README.md.",
+  "package": {
+    "file": "xmlschm1-27-1.zip",
+    "version": "1-27-1",
+    "url": "https://www.canada.ca/content/dam/cra-arc/serv-info/eservices/xmlschm1-27-1.zip",
+    "published": "2026-09-23",
+    "size_note": "185 KB (as listed by the CRA)",
+    "filing_window": "T619 2027 version: accepted from 2027-01-11",
+    "source_page": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/filing-information-returns-electronically-t4-t5-other-types-returns-what-you-should-know-before.html"
+  },
+  "previous_package": {
+    "file": "xmlschm1-26-3.zip",
+    "version": "1-26-3",
+    "url": "https://www.canada.ca/content/dam/cra-arc/serv-info/eservices/xmlschm1-26-3.zip",
+    "use": "Returns filed in 2026 (tax year 2025 and its amendments), accepted until 2026-12-22. Not used for tax year 2026."
+  },
+  "spec_pages": {
+    "index": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/xml-specs.html",
+    "T619": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/t619-2027.html",
+    "T4": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/t619-2027/t4-2027.html",
+    "T4A": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/t619-2027/t4a-2027.html",
+    "T5": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/t619-2027/t5-2027.html"
+  },
+  "returns": ["T619", "T4", "T4 Summary", "T4A", "T4A Summary", "T5", "T5 Summary"],
+  "root": "",
+  "files": []
+}
