@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:40-0500\n"
+"POT-Creation-Date: 2026-12-05 10:44-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16260,6 +16260,101 @@ msgstr "« %(column)s » n’est pas une colonne du modèle."
 #, python-format
 msgid "The file has no %(sheet)s sheet."
 msgstr "Le fichier n’a pas de feuille %(sheet)s."
+
+#, python-format
+msgid "%(jurisdiction)s has no tax brackets: every province and territory needs its brackets."
+msgstr "%(jurisdiction)s n’a pas de tranches d’imposition : chaque province et territoire a besoin des siennes."
+
+#, python-format
+msgid "The effective date %(date)s isn't in tax year %(year)s."
+msgstr "La date d’entrée en vigueur %(date)s n’est pas dans l’année d’imposition %(year)s."
+
+#, python-format
+msgid "%(where)s has no tax brackets."
+msgstr "%(where)s n’a pas de tranches d’imposition."
+
+#, python-format
+msgid "%(where)s: the first bracket must start at 0, not %(lower)s."
+msgstr "%(where)s : la première tranche doit commencer à 0, et non à %(lower)s."
+
+#, python-format
+msgid "%(where)s: the first bracket's constant must be 0."
+msgstr "%(where)s : la constante de la première tranche doit être 0."
+
+#, python-format
+msgid "%(where)s: leave the last bracket's upper limit empty (it has no top)."
+msgstr "%(where)s : laissez vide la limite supérieure de la dernière tranche (elle n’a pas de plafond)."
+
+#, python-format
+msgid "%(where)s: only the last bracket can be open-ended."
+msgstr "%(where)s : seule la dernière tranche peut être sans limite supérieure."
+
+#, python-format
+msgid "%(where)s: brackets must go up — %(lower)s comes after %(previous)s."
+msgstr "%(where)s : les tranches doivent être croissantes — %(lower)s vient après %(previous)s."
+
+#, python-format
+msgid "%(where)s: brackets must be contiguous — this one starts at %(lower)s but the previous one ends at %(upper)s."
+msgstr "%(where)s : les tranches doivent se suivre — celle-ci commence à %(lower)s, mais la précédente se termine à %(upper)s."
+
+#, python-format
+msgid "%(where)s: the constant should be about %(expected)s (previous constant + rate difference × lower limit), not %(found)s."
+msgstr "%(where)s : la constante devrait être d’environ %(expected)s (constante précédente + écart de taux × limite inférieure), et non %(found)s."
+
+#, python-format
+msgid "%(jurisdiction)s has no %(code)s."
+msgstr "%(jurisdiction)s n’a pas de %(code)s."
+
+#, python-format
+msgid "The federal figure %(code)s is missing."
+msgstr "La donnée fédérale %(code)s est manquante."
+
+#, python-format
+msgid "The minimum basic personal amount (%(low)s) is above the maximum (%(high)s)."
+msgstr "Le montant personnel de base minimal (%(low)s) dépasse le maximum (%(high)s)."
+
+#, python-format
+msgid "%(plan)s %(code)s is missing."
+msgstr "%(plan)s %(code)s est manquant."
+
+#, python-format
+msgid "%(plan)s %(code)s should be %(expected)s (%(formula)s), not %(found)s."
+msgstr "%(plan)s %(code)s devrait être %(expected)s (%(formula)s), et non %(found)s."
+
+#, python-format
+msgid "%(plan)s: the YAMPE (%(yampe)s) must be above the YMPE (%(ympe)s)."
+msgstr "%(plan)s : le MSGAP (%(yampe)s) doit dépasser le MGAP (%(ympe)s)."
+
+msgid "Claim codes go from 0 to 10."
+msgstr "Les codes de demande vont de 0 à 10."
+
+#, python-format
+msgid "%(jurisdiction)s claim code %(code)s ends before it starts."
+msgstr "Le code de demande %(code)s de %(jurisdiction)s se termine avant de commencer."
+
+#, python-format
+msgid "%(jurisdiction)s: only the last claim code can be open-ended."
+msgstr "%(jurisdiction)s : seul le dernier code de demande peut être sans limite supérieure."
+
+#, python-format
+msgid "%(jurisdiction)s: list the claim codes in order."
+msgstr "%(jurisdiction)s : inscrivez les codes de demande dans l’ordre."
+
+#, python-format
+msgid "%(jurisdiction)s claim code %(code)s should start where code %(previous)s ends (%(end)s)."
+msgstr "Le code de demande %(code)s de %(jurisdiction)s devrait commencer là où se termine le code %(previous)s (%(end)s)."
+
+#, python-format
+msgid "%(code)s isn't a code of the template (check the spelling)."
+msgstr "%(code)s n’est pas un code du modèle (vérifiez l’orthographe)."
+
+#, python-format
+msgid "%(code)s is listed twice."
+msgstr "%(code)s figure deux fois."
+
+#, python-format
+msgid "A rate is a fraction from 0 to 1 (%(value)s isn't)."
+msgstr "Un taux est une fraction de 0 à 1 (%(value)s n’en est pas une)."
 
 msgid "MRR (CAD cents)"
 msgstr "RMR (cents CAD)"

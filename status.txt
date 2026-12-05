@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1516   Remaining: 1271   Progress: 54.40%
+TOTAL ATOMIC TASKS: 2787   Completed: 1517   Remaining: 1270   Progress: 54.43%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2079,7 +2079,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-12-T02 — PayrollEdition model + status machine (draft→validated→active→superseded)
 ✅ N-12-T03 — Child tables: FederalBracket, ProvincialBracket, ProvincialConstant, StatutoryConstant (CPP/CPP2/EI/QPP/QPP2/QPIP), ClaimCode, MiscConstant keyed by edition
 ✅ N-12-T04 — Parser (openpyxl/CSV/JSON) → pydantic rows with row-level errors
-❌ N-12-T05 — Semantic validators: brackets ascending & contiguous, rates 0–1, YMPE < YAMPE, max contribution = rate × (YMPE − exemption) within 0.01, all 13 jurisdictions present
+✅ N-12-T05 — Semantic validators: brackets ascending & contiguous, rates 0–1, YMPE < YAMPE, max contribution = rate × (YMPE − exemption) within 0.01, all 13 jurisdictions present
 ❌ N-12-T06 — Checksum + duplicate-upload guard
 ❌ N-12-T07 — Diff service (edition vs previous active)
 ❌ N-12-T08 — Activation service: effective_from, no overlap, supersede previous, audit
