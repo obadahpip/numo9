@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1739   Remaining: 1048   Progress: 62.40%
+TOTAL ATOMIC TASKS: 2787   Completed: 1740   Remaining: 1047   Progress: 62.43%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2214,7 +2214,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-02-T03 — Period generator (dateutil rrule) incl. holiday adjustment and 27-period year detection
 ✅ N-02-T13 — APIs /payroll/schedules/, /payroll/runs/ (+ /calculate/, /submit/, /approve/, /post/, /reverse/) feature payroll.core
 ✅ N-02-T14 — Schedules settings UI with period preview list
-❌ N-02-T15 — Wizard step 1 (period, pay date, pre-flight checklist with fix links)
+✅ N-02-T15 — Wizard step 1 (period, pay date, pre-flight checklist with fix links)
 ❌ N-02-T16 — Wizard step 2 hours & earnings grid (virtualised, keyboard, changed-cell highlight, import timesheets J-02)
 ❌ N-02-T19 — Pay-runs list (status chips, filters, saved views) + quick-create Alt+P
 

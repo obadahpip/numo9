@@ -9,13 +9,17 @@ import { LeaveBalancesTab } from "@/leave/LeaveBalancesTab";
 
 import { AssignmentPanel } from "./AssignmentPanel";
 import { SensitiveField } from "./SensitiveField";
-import { WorkerProfile } from "./WorkerProfile";
+import { TABS, WorkerProfile, type ProfileTab } from "./WorkerProfile";
 
-export function WorkerProfileScreen({ org, id }: { org: string; id: string }) {
+export function WorkerProfileScreen({ org, id, tab }: { org: string; id: string; tab?: string }) {
+  const initialTab = (TABS as readonly string[]).includes(tab ?? "")
+    ? (tab as ProfileTab)
+    : undefined;
   return (
     <WorkerProfile
       org={org}
       id={id}
+      initialTab={initialTab}
       renderSin={(worker) => (
         <SensitiveField org={org} workerId={worker.id} kind="sin" value={worker.sin} />
       )}

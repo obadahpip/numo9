@@ -1,6 +1,7 @@
 /**
- * Client for the pay-run endpoints of wizard steps 4–5 (N-02-T18): `GET
- * /api/v1/o/<org>/payroll/runs/<id>`, `POST …/approve`, `POST …/post`. Money arrives as plain
+ * Client for the pay-run endpoints: steps 4–5 (N-02-T18) — `GET /api/v1/o/<org>/payroll/runs/<id>`,
+ * `POST …/approve`, `POST …/post` — and the full run API (N-02-T13): list and create, discard,
+ * the pre-flight checklist, the hours & earnings grid, calculate, submit. Money arrives as plain
  * text ("24850.12"); every call resolves (never throws on an HTTP error).
  */
 import { apiRequest, type ApiResult } from "@/auth/client";
@@ -46,6 +47,15 @@ export interface PayRunSummary {
   period_start: string;
   period_end: string;
   pay_date: string;
+  /** A regular run's period: its rank among the year's pay dates (N-02-T13). */
+  period?: {
+    number: number;
+    pay_dates_in_year: number;
+    periods_per_year: number;
+    extra: boolean;
+    scheduled_pay_date: string;
+  } | null;
+  note?: string;
   employees: number;
   totals: {
     gross: string;
@@ -74,7 +84,7 @@ export interface PayRunSummary {
   reverses: { id: string; number: string } | null;
   reversal: { id: string; number: string } | null;
   allowed_actions: string[];
-  can: { approve: boolean; post: boolean };
+  can: { approve: boolean; post: boolean; prepare?: boolean };
   /** Post answers only: false when the run was already posted (a repeated request). */
   created?: boolean;
 }
@@ -111,6 +121,57 @@ export const payRunApi = {
       body: { confirmation, idempotency_key: idempotencyKey },
     }),
 };
+
+export type RunType = PayRunSummary["run_type"];
+export type Severity = "fix" | "check" | "passed";
+
+/** One pre-flight check (N-02-T06): stable code, severity, message, the screen that fixes it. */
+export interface PreflightCheck {
+  code: string;
+  severity: Severity;
+  message: string;
+  fix_url: string | null;
+  worker: { id: string; name: string } | null;
+  params: Record<string, unknown>;
+}
+
+export interface Preflight {
+  ok: boolean;
+  blocking: number;
+  warnings: number;
+  checks: PreflightCheck[];
+}
+
+export interface NewRun {
+  run_type: Exclude<RunType, "reversal">;
+  schedule?: string | null;
+  period_start?: string | null;
+  pay_date?: string | null;
+  workers?: string[];
+  note?: string;
+}
+
+export const payRunsApi = {
+  create: (org: string, body: NewRun): Promise<ApiResult<PayRunSummary | RunRefusal>> =>
+    apiRequest<PayRunSummary | RunRefusal>(`/api/v1/o/${encodeURIComponent(org)}/payroll/runs`, {
+      method: "POST",
+      body,
+    }),
+  preflight: (org: string, id: string): Promise<ApiResult<Preflight>> =>
+    apiRequest<Preflight>(runUrl(org, id, "preflight")),
+  action: (
+    org: string,
+    id: string,
+    action: "calculate" | "submit",
+  ): Promise<ApiResult<PayRunSummary | RunRefusal>> =>
+    apiRequest<PayRunSummary | RunRefusal>(runUrl(org, id, action), { method: "POST" }),
+  discard: (org: string, id: string): Promise<ApiResult<unknown>> =>
+    apiRequest(runUrl(org, id), { method: "DELETE" }),
+};
+
+export function isSummary(body: unknown): body is PayRunSummary {
+  return typeof body === "object" && body !== null && "totals" in body && "number" in body;
+}
 
 /** The person-readable message of a refusal: `detail`, else the first field message. */
 export function refusalMessage(body: unknown): string {

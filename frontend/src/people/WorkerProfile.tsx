@@ -209,6 +209,8 @@ export interface WorkerProfileProps {
   renderJob?: SinSlot;
   /** Renders the Leave tab (M-03-T14: balances, ledger, adjustment). */
   renderLeave?: SinSlot;
+  /** The tab opened first (`?tab=tax` — pay-run pre-flight fix links, N-02-T15). */
+  initialTab?: ProfileTab;
 }
 
 export function WorkerProfile({
@@ -220,6 +222,7 @@ export function WorkerProfile({
   renderBank,
   renderJob,
   renderLeave,
+  initialTab = "overview",
 }: Readonly<WorkerProfileProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -231,7 +234,7 @@ export function WorkerProfile({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
-  const [tab, setTab] = useState<ProfileTab>("overview");
+  const [tab, setTab] = useState<ProfileTab>(initialTab);
   const [pendingAction, setPendingAction] = useState<StatusAction | null>(null);
   const [move, setMove] = useState<{ province: Province | ""; from: string }>({
     province: "",
