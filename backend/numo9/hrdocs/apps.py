@@ -72,14 +72,32 @@ def _sweep_acknowledgement(organisation: Any) -> Any:
         return row
 
 
+def _sweep_policy(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .policies import create_policy
+
+    with org_context(organisation):
+        return create_policy(organisation, f"Sweep policy {uuid.uuid4().hex[:8]}", body="Text.")
+
+
+def _sweep_policy_version(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    policy = _sweep_policy(organisation)
+    with org_context(organisation):
+        return policy.versions.get()
+
+
 class HrdocsConfig(AppConfig):
     """HR documents & letters (M-05, People: HR).
 
     ``LetterTemplate`` (M-05-T02) — an organisation's letter templates (five built-ins seeded per
     organisation, English with French slots); merge-field registry and sandboxed rendering
     (M-05-T03); Letter PDFs (M-05-T04); generated letters attached to the worker's documents and
-    optionally emailed (M-05-T05); acknowledgements of document versions (M-04-T08). Kept apart
-    from ``numo9.people`` (the worker master)."""
+    optionally emailed (M-05-T05); acknowledgements of document versions (M-04-T08); the policy
+    library with versions and acknowledgement requests (M-05-T07). Kept apart from
+    ``numo9.people`` (the worker master)."""
 
     name = "numo9.hrdocs"
     label = "hrdocs"
@@ -88,6 +106,10 @@ class HrdocsConfig(AppConfig):
     def ready(self) -> None:
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
+        from . import policies  # noqa: F401  (policy publication notification event, M-05-T07)
+
         SWEEP_FACTORIES["hrdocs.LetterTemplate"] = _sweep_template
         SWEEP_FACTORIES["hrdocs.GeneratedLetter"] = _sweep_letter
         SWEEP_FACTORIES["hrdocs.Acknowledgement"] = _sweep_acknowledgement
+        SWEEP_FACTORIES["hrdocs.Policy"] = _sweep_policy
+        SWEEP_FACTORIES["hrdocs.PolicyVersion"] = _sweep_policy_version

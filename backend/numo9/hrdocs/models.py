@@ -21,6 +21,7 @@ from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models.functions import Lower
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
@@ -29,6 +30,7 @@ from numo9.audit.mixins import AuditedModel
 from numo9.tenancy.models import OrgOwnedModel
 
 MAX_BODY = 20_000
+MAX_POLICY_BODY = 100_000
 
 
 class HrDocsError(ValidationError):
@@ -327,4 +329,211 @@ class Acknowledgement(AuditedModel, OrgOwnedModel):
                         _("An acknowledgement can't be changed once given."),
                         "hrdocs.ack.locked",
                     )
+        super().save(*args, **kwargs)
+
+
+# ---- policy library (M-05-T07) ------------------------------------------------------------------
+
+
+class PolicyAudience(models.TextChoices):
+    ALL_EMPLOYEES = "all_employees", _("All employees")
+    DEPARTMENTS = "departments", _("Employees of some departments")
+
+
+class PolicyVersionStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    PUBLISHED = "published", _("Published")
+    RETIRED = "retired", _("Replaced by a newer version")
+
+
+class Policy(AuditedModel, OrgOwnedModel):
+    """An HR policy employees must read and acknowledge (M-05-T07): ``title``, ``description``
+    and who it applies to (``audience``: all employees, or the employees of some
+    ``departments`` — their primary assignment's department, M-02). Its text lives in versions;
+    the published one is current (``current_version``). Service: ``numo9.hrdocs.policies``."""
+
+    title = models.CharField(_("title"), max_length=200)
+    description = models.CharField(_("description"), max_length=500, blank=True)
+    audience = models.CharField(
+        _("applies to"),
+        max_length=16,
+        choices=PolicyAudience.choices,
+        default=PolicyAudience.ALL_EMPLOYEES,
+    )
+    departments = models.ManyToManyField(
+        "people.Department", blank=True, related_name="+", verbose_name=_("departments")
+    )
+    active = models.BooleanField(_("active"), default=True)
+
+    class Meta:
+        ordering = ("title",)
+        verbose_name = _("policy")
+        verbose_name_plural = _("policies")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("title"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="hrdocs_policy_title_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(audience__in=PolicyAudience.values),
+                name="hrdocs_policy_audience_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.title
+
+    def clean(self) -> None:
+        super().clean()
+        self.title = " ".join((self.title or "").split())
+        if not self.title:
+            raise HrDocsError.on("title", _("Give the policy a title."), "hrdocs.policy.title")
+        if self.audience not in PolicyAudience.values:
+            raise HrDocsError.on(
+                "audience", _("Choose who the policy applies to."), "hrdocs.policy.audience"
+            )
+        taken = (
+            Policy.objects.unscoped(reason="policy title check")
+            .filter(
+                organisation_id=self.organisation_id,
+                title__iexact=self.title,
+                deleted_at__isnull=True,
+            )
+            .exclude(pk=self.pk)
+        )
+        if self.organisation_id and taken.exists():
+            raise HrDocsError.on(
+                "title",
+                _("There is already a policy called %(title)s.") % {"title": self.title},
+                "hrdocs.policy.title_taken",
+            )
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    @property
+    def current_version(self) -> PolicyVersion | None:
+        found: PolicyVersion | None = (
+            self.versions.filter(status=PolicyVersionStatus.PUBLISHED, deleted_at__isnull=True)
+            .order_by("-version")
+            .first()
+        )
+        return found
+
+    @property
+    def draft(self) -> PolicyVersion | None:
+        found: PolicyVersion | None = self.versions.filter(
+            status=PolicyVersionStatus.DRAFT, deleted_at__isnull=True
+        ).first()
+        return found
+
+
+class PolicyVersion(AuditedModel, OrgOwnedModel):
+    """One version of a policy: ``version`` (1, 2, …), ``body`` (the text employees read) and/or
+    the policy ``document`` (an A-06 file), a ``change_note``, ``status`` draft → published →
+    retired. Publishing (``numo9.hrdocs.policies.publish``) asks every employee the policy applies
+    to for an acknowledgement (``Acknowledgement`` rows with ``document_type`` =
+    ``hrdocs.PolicyVersion``) and notifies them (A-07); the previous version is retired and its
+    unanswered requests superseded — a new version resets the acknowledgements, the history stays.
+    A published version never changes."""
+
+    policy = models.ForeignKey(
+        Policy, on_delete=models.PROTECT, related_name="versions", verbose_name=_("policy")
+    )
+    version = models.PositiveIntegerField(_("version"))
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=PolicyVersionStatus.choices,
+        default=PolicyVersionStatus.DRAFT,
+    )
+    body = models.TextField(_("text"), blank=True)
+    document = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("policy document"),
+    )
+    change_note = models.CharField(_("what changed"), max_length=500, blank=True)
+    published_at = models.DateTimeField(_("published at"), null=True, blank=True)
+    published_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("published by"),
+    )
+
+    #: What a published version never changes.
+    FROZEN: ClassVar[tuple[str, ...]] = ("policy_id", "version", "body", "document_id")
+
+    class Meta:
+        ordering = ("policy", "-version")
+        verbose_name = _("policy version")
+        verbose_name_plural = _("policy versions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("policy", "version"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="hrdocs_policy_version_unique",
+            ),
+            models.UniqueConstraint(
+                fields=("policy",),
+                condition=models.Q(status="draft", deleted_at__isnull=True),
+                name="hrdocs_policy_one_draft",
+            ),
+            models.UniqueConstraint(
+                fields=("policy",),
+                condition=models.Q(status="published", deleted_at__isnull=True),
+                name="hrdocs_policy_one_published",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=PolicyVersionStatus.values),
+                name="hrdocs_policy_version_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(version__gte=1), name="hrdocs_policy_version_min"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status="draft") | models.Q(published_at__isnull=False),
+                name="hrdocs_policy_version_published_at",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.policy.title} v{self.version}"
+
+    @property
+    def acknowledgement_title(self) -> str:
+        """The title stored on acknowledgements (``Acknowledgement.document_title``)."""
+        return self.policy.title
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.pk is not None:
+            before = (
+                type(self)._base_manager.filter(pk=self.pk).values("status", *self.FROZEN).first()
+            )
+            published = before is not None and before["status"] != PolicyVersionStatus.DRAFT
+            if published and any(getattr(self, f) != before[f] for f in self.FROZEN):
+                raise HrDocsError.on(
+                    "body",
+                    _("A published version can't be changed: start a new version."),
+                    "hrdocs.policy.version_locked",
+                )
+        if kwargs.get("update_fields") is None:
+            self.body = (self.body or "").replace("\r\n", "\n").strip()
+            if len(self.body) > MAX_POLICY_BODY:
+                raise HrDocsError.on(
+                    "body",
+                    _("The policy text is too long (at most %(max)s characters).")
+                    % {"max": MAX_POLICY_BODY},
+                    "hrdocs.policy.too_long",
+                )
         super().save(*args, **kwargs)

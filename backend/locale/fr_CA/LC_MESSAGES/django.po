@@ -26789,6 +26789,70 @@ msgstr "prises de connaissance"
 msgid "An acknowledgement can't be changed once given."
 msgstr "Une prise de connaissance ne peut plus être modifiée une fois donnée."
 
+msgid "All employees"
+msgstr "Tous les employés"
+
+msgid "Employees of some departments"
+msgstr "Employés de certains services"
+
+msgid "applies to"
+msgstr "s’applique à"
+
+msgid "policy"
+msgstr "politique"
+
+msgid "policies"
+msgstr "politiques"
+
+msgid "Give the policy a title."
+msgstr "Donnez un titre à la politique."
+
+msgid "Choose who the policy applies to."
+msgstr "Choisissez à qui la politique s’applique."
+
+#, python-format
+msgid "There is already a policy called %(title)s."
+msgstr "Il existe déjà une politique intitulée %(title)s."
+
+msgid "policy document"
+msgstr "document de la politique"
+
+msgid "what changed"
+msgstr "ce qui a changé"
+
+msgid "policy version"
+msgstr "version de la politique"
+
+msgid "policy versions"
+msgstr "versions de la politique"
+
+msgid "A published version can't be changed: start a new version."
+msgstr "Une version publiée ne peut pas être modifiée : commencez une nouvelle version."
+
+#, python-format
+msgid "The policy text is too long (at most %(max)s characters)."
+msgstr "Le texte de la politique est trop long (au plus %(max)s caractères)."
+
+#, python-format
+msgid "Please read and acknowledge: %(policy)s"
+msgstr "À lire et à confirmer : %(policy)s"
+
+#, python-format
+msgid "%(organisation)s published version %(version)s of %(policy)s. Read it and acknowledge it."
+msgstr "%(organisation)s a publié la version %(version)s de %(policy)s. Lisez-la et confirmez-en la prise de connaissance."
+
+msgid "Choose at least one department, or apply the policy to all employees."
+msgstr "Choisissez au moins un service, ou appliquez la politique à tous les employés."
+
+msgid "Only a draft version can be published."
+msgstr "Seule une version brouillon peut être publiée."
+
+msgid "Add the policy text or attach its document before publishing."
+msgstr "Ajoutez le texte de la politique ou joignez son document avant de publier."
+
+msgid "Sign in to publish."
+msgstr "Connectez-vous pour publier."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

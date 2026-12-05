@@ -2731,3 +2731,25 @@ changes (`hrdocs.ack.locked`); a new version asks again with a new row.
 | `method` | varchar(12) | no | `self_service`, `recorded` (HR, signed paper copy) |
 | `ip_address`, `user_agent` | inet, varchar(300) | yes, no | From the request (audit context) |
 | `reminder_count`, `last_reminded_at` | smallint, timestamptz | no, yes | Reminders sent (M-05-T09) |
+
+### `hrdocs_policy` — Policy {#hrdocs-policy}
+
+An HR policy employees acknowledge (M-05-T07). `OrgOwnedModel` + `AuditedModel`, row-level
+security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `title` | varchar(200) | no | Unique per organisation among live policies, case ignored (`hrdocs_policy_title_unique`) |
+| `description` | varchar(500) | no | |
+| `audience` | varchar(16) | no | `all_employees`, `departments` (`hrdocs_policy_audience_valid`); departments in `hrdocs_policy_departments` (→ `people_department`) |
+| `active` | boolean | no | |
+
+### `hrdocs_policyversion` — Policy version {#hrdocs-policyversion}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `policy_id`, `version` | bigint, integer | no | → `hrdocs_policy` (protected); unique per policy (`hrdocs_policy_version_unique`), ≥ 1 |
+| `status` | varchar(10) | no | `draft`, `published`, `retired`; one draft and one published per policy (`hrdocs_policy_one_draft`, `hrdocs_policy_one_published`) |
+| `body`, `document_id` | text, bigint → `files_document` | no, yes | The text (≤ 100,000 characters) and/or the policy file; frozen once published |
+| `change_note` | varchar(500) | no | What changed |
+| `published_at`, `published_by_id` | timestamptz, bigint → user | yes | Required once published (`hrdocs_policy_version_published_at`) |

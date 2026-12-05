@@ -71,6 +71,23 @@ address, telephone and email from organisation settings. `letter_html` is the li
 
 `check_letter` runs steps 1–3 without making anything.
 
+## Policies and acknowledgements (`numo9.hrdocs.policies`, `numo9.hrdocs.acknowledgements`)
+
+- `Policy` (title unique per organisation, description, audience: all employees or some
+  departments) and `PolicyVersion` (number, text and/or an A-06 document, what changed, status
+  draft → published → retired; one draft and one published version per policy; a published
+  version never changes — `hrdocs.policy.version_locked`).
+- `publish(version, user)`: retires the previous version and supersedes its unanswered
+  requests, then creates a pending `Acknowledgement` (M-04-T08) for every employee the policy
+  applies to that day — active or on leave, employees only, by primary-assignment department for a
+  department policy — and notifies their users after commit (A-07 event
+  `hrdocs.policy_published`, category Documents; texts render in the reader's language). A new
+  version therefore resets the percentage; earlier acknowledgements stay as history.
+- `Acknowledgement` is generic (`document_type` + `document_id` of the version), stores who, when,
+  IP and device, self-service or recorded by HR, and never changes once given.
+- `summary(policy)`: acknowledged ÷ audience of the current version, whole percent rounded half
+  up, 100 % only when everyone acknowledged.
+
 ## API — `/api/v1/o/<org>/hr-documents/`
 
 | Route | Methods | Permission | Feature key |
@@ -99,4 +116,6 @@ tag problems blocking Save, French slot note.
   files `AttachmentsPanel` — generated letters appear there.
 - **Generate dialog** on the profile (wireframe m05-481): `letters/check` then `letters`.
 - **Compensation provider** from payroll (above).
-- **Policies** (M-05-T07 / T09) wait for acknowledgements (M-04-T08).
+- **Self-service** (M-06): employees read a published policy and call
+  `numo9.hrdocs.acknowledgements.acknowledge(worker, version, user)` (IP and device from the
+  request); the notification link (`policies.link`) moves to the self-service page.
