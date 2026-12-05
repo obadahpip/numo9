@@ -91,6 +91,12 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "assets.DepreciationTemplate",
         "assets.TemplateVersion",
         "assets.TemplateRow",
+        # Formula Registry (H-11-T02, ADR-0014): versioned equations of the platform, a practice or
+        # an organisation — platform and practice versions belong to no organisation, so they
+        # can't be OrgOwned; no business records. Read and written only through
+        # numo9.formulas.services, limited to the request's organisation, the practices serving it
+        # and the platform (tests/test_formulas_api.py).
+        "formulas.Formula",
         # Return form editions (G-04-T01): the CRA GST34 and Revenu Québec FPZ-500 line
         # definitions, effective-dated, the same for everyone; returns themselves are OrgOwned.
         "tax.ReturnForm",

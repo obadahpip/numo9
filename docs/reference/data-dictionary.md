@@ -1752,6 +1752,37 @@ posts from it. Both `OrgOwnedModel` with row-level security; the statement is au
 | line: `statement_id`, `row`, `date` | bigint, integer, date | no | One per row (`finance_lender_statement_row_unique`) |
 | line: `payment`, `interest`, `principal`, `balance` | numeric(18, 2) | yes | The lender's figures (empty = not on the statement) |
 
+## Formula Registry (`formulas`) {#formulas}
+
+Design: [ADR-0014 Formula Registry](../adr/0014-formula-registry.md) (H-11, the plan's "ADR-006").
+A **platform model** (allow-listed in `tenancy.checks`): platform and practice versions belong to
+no organisation; read and written only through `numo9.formulas.services`.
+
+### `formulas_formula` — Formula version {#formulas-formula}
+
+One version of a formula (H-11-T02) for one owner. Approved and retired versions are immutable
+(`formulas.immutable`); only a draft can be deleted.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `public_id` | uuid | no | Unique |
+| `key` | varchar(100) | no | Dotted lower-case key (`inventory.eoq`, `kpi.inventory.dio`) |
+| `scope` | varchar(12) | no | `platform`, `practice` or `organisation` |
+| `organisation_id` | bigint → `tenancy_organisation` | yes | Owner when `scope = organisation`; `PROTECT` |
+| `practice_id` | bigint → `tenancy_practice` | yes | Owner when `scope = practice`; exactly the owner of the scope (`formulas_formula_one_owner`); `PROTECT` |
+| `version` | integer | no | 1, 2, 3… unique per key and owner (`formulas_formula_version_unique`, NULLs equal) |
+| `name`, `description` | varchar(200), text | no | What the formula computes |
+| `expression` | text | no | Safe expression (ADR-0014 §1), e.g. `sqrt(2*D*S/H)` |
+| `inputs` | jsonb | no | Inputs schema: `[{"name", "label", "unit", "min", "max", "sample"}]` |
+| `output_unit` | varchar(40) | no | Unit label of the result |
+| `status` | varchar(10) | no | `draft`, `approved`, `retired` (`formulas_formula_status_valid`); at most one approved version per key, owner and `effective_from` (`formulas_formula_one_approved_per_date`) |
+| `effective_from` | date | no | First calculation date the version applies to |
+| `source_note`, `is_default` | text, boolean | no | Where it comes from; Numo9's seeded defaults say "Numo9 default — replace with client formula" |
+| `created_by_id` | bigint → `accounts_user` | yes | Author (empty for seeded defaults) |
+| `approved_by_id`, `approved_at` | bigint → `accounts_user`, timestamptz | yes | Approver (never the author) and when; `approved_at` set unless draft (`formulas_formula_approved_dated`) |
+| `retired_at` | timestamptz | yes | Set when retired (`formulas_formula_retired_dated`) |
+| `created_at`, `updated_at` | timestamptz | no | |
+
 ## Notifications (`notifications`) {#notifications}
 
 The notification centre (A-07); see [Notifications and email](../architecture/notifications.md).

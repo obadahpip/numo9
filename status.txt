@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1453   Remaining: 1334   Progress: 52.13%
+TOTAL ATOMIC TASKS: 2787   Completed: 1454   Remaining: 1333   Progress: 52.17%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1868,7 +1868,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 
 [H-11]
 ✅ H-11-T01 — ADR-006 Formula Registry (expression language, whitelist, versioning, approval, units)
-❌ H-11-T02 — Formula model (scope platform/practice/org, key e.g. inventory.eoq, version, expression, inputs schema JSON, output unit, status draft/approved/retired, effective_from, source note, approved_by)
+✅ H-11-T02 — Formula model (scope platform/practice/org, key e.g. inventory.eoq, version, expression, inputs schema JSON, output unit, status draft/approved/retired, effective_from, source note, approved_by)
 ❌ H-11-T03 — Safe evaluator numo9.formulas.evaluate(expr, inputs) on Python ast with operator/function whitelist (+ - * / ** sqrt ln exp min max abs round ceil floor norm_ppf), Decimal arithmetic, depth/size limits, timeout
 ❌ H-11-T04 — Formula validation on save: parse, unknown-variable check against inputs schema, dry-run on sample inputs; approval workflow (approver ≠ author) with audit
 ❌ H-11-T05 — Seed default formulas: inventory.eoq = sqrt(2*D*S/H), inventory.safety_stock = z*sigma_d*sqrt(L), inventory.reorder_point = d*L + SS, labelled "Numo9 default — replace with client formula"
