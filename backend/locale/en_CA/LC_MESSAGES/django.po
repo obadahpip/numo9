@@ -23563,3 +23563,59 @@ msgstr ""
 
 msgid "Choose salary or hourly."
 msgstr ""
+
+#, python-format
+msgid "%(run)s is waiting for your approval"
+msgstr ""
+
+#, python-format
+msgid "%(person)s submitted a pay run of %(amount)s paid on %(pay_date)s (%(period)s)."
+msgstr ""
+
+#, python-format
+msgid "%(run)s was sent to you for approval"
+msgstr ""
+
+#, python-format
+msgid "%(person)s can approve pay runs up to %(limit)s; this one is %(amount)s, paid on %(pay_date)s. Please review and approve it."
+msgstr ""
+
+#, python-format
+msgid "%(run)s was approved"
+msgstr ""
+
+#, python-format
+msgid "%(person)s approved your pay run of %(amount)s. It can be posted now."
+msgstr ""
+
+#, python-format
+msgid "%(run)s was sent back"
+msgstr ""
+
+#, python-format
+msgid "%(person)s sent your pay run back: %(reason)s"
+msgstr ""
+
+msgid "Submitted for approval"
+msgstr ""
+
+msgid "Sent to the next approver"
+msgstr ""
+
+msgid "Sent back"
+msgstr ""
+
+msgid "approval amount"
+msgstr ""
+
+msgid "their limit"
+msgstr ""
+
+msgid "approvers named"
+msgstr ""
+
+msgid "pay run approval step"
+msgstr ""
+
+msgid "pay run approval steps"
+msgstr ""

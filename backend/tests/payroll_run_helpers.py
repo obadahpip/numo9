@@ -128,3 +128,53 @@ def employee(org: Organisation, sched: PaySchedule, first: str, last: str, **fie
     )
     worker_pay(org, person, sched, **pay_fields)
     return person
+
+
+def payroll_team(org: Organisation) -> dict[str, Any]:
+    """Dana Lee (Payroll, prepares runs, limit 30,000), Omar Haddad (Owner, limit 50,000), Sam
+    Patel (Admin, limit 20,000) and Noor Ali (Admin, no pay-run limit)."""
+    from numo9.accounts.models import User
+    from numo9.rbac.models import ApprovalLimit
+    from numo9.tenancy.models import OrganisationMember
+
+    team: dict[str, Any] = {}
+    for key, name, role, limit in (
+        ("dana", "Dana Lee", "payroll", "30000"),
+        ("omar", "Omar Haddad", "owner", "50000"),
+        ("sam", "Sam Patel", "admin", "20000"),
+        ("noor", "Noor Ali", "admin", None),
+    ):
+        user = User.objects.create_user(f"{key}@mapleandpine.ca", name=name)
+        OrganisationMember.objects.create(organisation=org, user=user, role=role)
+        if limit is not None:
+            with org_context(org):
+                ApprovalLimit.objects.create(
+                    organisation=org, user=user, doc_type="pay_run", max_amount=Decimal(limit)
+                )
+        team[key] = user
+    return team
+
+
+def priced_run(org: Organisation, gross: str, employer: str = "0.00", **fields: Any) -> PayRun:
+    """A draft run with one line: ``gross`` salary and ``employer`` employer CPP."""
+    from tests.people_helpers import worker
+
+    sched = fields.pop("sched", None)
+    if sched is None and fields.get("run_type", "regular") == "regular":
+        with org_context(org):
+            sched = PaySchedule.objects.filter(name="Bi-weekly staff").first()
+        if sched is None:
+            sched = schedule(org)
+        if "period_start" not in fields:  # one regular run per period: use the next free one
+            with org_context(org):
+                taken = PayRun.objects.filter(schedule=sched, run_type="regular").count()
+            fields["period_start"] = PERIOD[0] - dt.timedelta(days=14 * taken)
+            fields["period_end"] = PERIOD[1] - dt.timedelta(days=14 * taken)
+    pay_run = run(org, sched, **fields)
+    items = [(PayItemKind.EARNING, "salary", gross)]
+    if Decimal(employer):
+        items.append((PayItemKind.EMPLOYER, "cpp_employer", employer))
+        items.append((PayItemKind.STATUTORY, "cpp", employer))
+    line(pay_run, worker(org, status="active"), items)
+    pay_run.refresh_from_db()
+    return pay_run

@@ -4,8 +4,9 @@ from django.utils.translation import gettext_lazy as _
 
 class PayrollConfig(AppConfig):
     """Payroll — Canada (Component N). N-12 adds the CRA payroll tables as versioned data: the
-    edition template, ``PayrollEdition`` and its figures, the upload parser and validators, the
-    activation service and the edition resolver (ADR-0015)."""
+        edition template, ``PayrollEdition`` and its figures, the upload parser and validators, the
+        activation service and the edition resolver (ADR-0015). N-02 adds pay schedules and pay
+    runs: the state machine, population, approval, GL mapping, posting and reversal."""
 
     name = "numo9.payroll"
     label = "payroll"
@@ -14,6 +15,7 @@ class PayrollConfig(AppConfig):
     def ready(self) -> None:
         from django.db.models.signals import post_delete, post_save
 
+        from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
         from .models import PayrollEdition
         from .resolver import on_edition_change
 

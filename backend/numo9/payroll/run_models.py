@@ -780,3 +780,46 @@ class WorkerPay(AuditedModel, OrgOwnedModel):
             )
         if errors:
             raise PayRunError(errors)
+
+
+# ---- approval history (N-02-T08) ----------------------------------------------------------------
+
+
+class ApprovalAction(models.TextChoices):
+    SUBMITTED = "submitted", _("Submitted for approval")
+    APPROVED = "approved", _("Approved")
+    ROUTED = "routed", _("Sent to the next approver")
+    SENT_BACK = "sent_back", _("Sent back")
+
+
+class PayRunApproval(OrgOwnedModel):
+    """One step of a run's approval (N-02-T08), append-only: who did what, for which amount,
+    with which limit; ``approvers`` — the people the step named (those who may approve the
+    amount, for a submission or a routing: ``[{"id", "name", "limit"}]``); ``reason`` for a send
+    back. Never edited: a correction is the next step."""
+
+    run = models.ForeignKey(
+        PayRun, on_delete=models.CASCADE, related_name="approvals", verbose_name=_("pay run")
+    )
+    action = models.CharField(_("action"), max_length=10, choices=ApprovalAction.choices)
+    actor = _person_field(_("by"))
+    amount = money_field(_("approval amount"))
+    limit = models.DecimalField(
+        _("their limit"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
+    approvers = models.JSONField(_("approvers named"), default=list, blank=True)
+    reason = models.TextField(_("reason"), blank=True)
+
+    class Meta:
+        ordering = ("run", "created_at", "id")
+        verbose_name = _("pay run approval step")
+        verbose_name_plural = _("pay run approval steps")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(action__in=ApprovalAction.values),
+                name="payroll_approval_action_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.run} · {self.get_action_display()}"

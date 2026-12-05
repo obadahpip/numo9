@@ -25301,6 +25301,62 @@ msgstr "Saisissez le taux horaire."
 msgid "Choose salary or hourly."
 msgstr "Choisissez salaire ou taux horaire."
 
+#, python-format
+msgid "%(run)s is waiting for your approval"
+msgstr "%(run)s attend votre approbation"
+
+#, python-format
+msgid "%(person)s submitted a pay run of %(amount)s paid on %(pay_date)s (%(period)s)."
+msgstr "%(person)s a soumis une paie de %(amount)s versée le %(pay_date)s (%(period)s)."
+
+#, python-format
+msgid "%(run)s was sent to you for approval"
+msgstr "%(run)s vous a été envoyée pour approbation"
+
+#, python-format
+msgid "%(person)s can approve pay runs up to %(limit)s; this one is %(amount)s, paid on %(pay_date)s. Please review and approve it."
+msgstr "%(person)s peut approuver des paies jusqu’à %(limit)s; celle-ci s’élève à %(amount)s et est versée le %(pay_date)s. Veuillez la vérifier et l’approuver."
+
+#, python-format
+msgid "%(run)s was approved"
+msgstr "%(run)s a été approuvée"
+
+#, python-format
+msgid "%(person)s approved your pay run of %(amount)s. It can be posted now."
+msgstr "%(person)s a approuvé votre paie de %(amount)s. Elle peut maintenant être comptabilisée."
+
+#, python-format
+msgid "%(run)s was sent back"
+msgstr "%(run)s a été renvoyée"
+
+#, python-format
+msgid "%(person)s sent your pay run back: %(reason)s"
+msgstr "%(person)s a renvoyé votre paie : %(reason)s"
+
+msgid "Submitted for approval"
+msgstr "Soumise pour approbation"
+
+msgid "Sent to the next approver"
+msgstr "Envoyée à l’approbateur suivant"
+
+msgid "Sent back"
+msgstr "Renvoyée"
+
+msgid "approval amount"
+msgstr "montant à approuver"
+
+msgid "their limit"
+msgstr "sa limite"
+
+msgid "approvers named"
+msgstr "approbateurs désignés"
+
+msgid "pay run approval step"
+msgstr "étape d’approbation de la paie"
+
+msgid "pay run approval steps"
+msgstr "étapes d’approbation de la paie"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
