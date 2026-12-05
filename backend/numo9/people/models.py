@@ -8,6 +8,8 @@
 - contact and home address: ``email``, ``phone`` (E.164), ``address_line1`` / ``address_line2``,
   ``city``, ``province`` and ``postal_code`` (Canada Post format; the first letter must belong to
   the province — never "State" / "ZIP");
+- ``external_id`` — the stable id from the previous payroll system (unique in the organisation
+  among live workers; the import matches on it first, M-01-T15);
 - employment: ``employee_number`` (unique in the organisation among live workers; the next
   ``E-0001``-style number when left empty), ``province_of_employment`` (required: it selects the
   provincial tax tables and, for Québec, QPP / QPIP — its effective-dated history is
@@ -94,6 +96,14 @@ class Worker(AuditedModel, OrgOwnedModel):
         blank=True,
         help_text=_("Unique in the organisation; the next number is used when left empty."),
     )
+    external_id = models.CharField(
+        _("external ID"),
+        max_length=100,
+        blank=True,
+        default="",
+        db_default="",
+        help_text=_("Stable id from the previous payroll system; imports match on it."),
+    )
     legal_first_name = models.CharField(_("legal first name"), max_length=100)
     legal_last_name = models.CharField(_("legal last name"), max_length=100)
     preferred_name = models.CharField(_("preferred name"), max_length=100, blank=True)
@@ -159,6 +169,12 @@ class Worker(AuditedModel, OrgOwnedModel):
                 Lower("employee_number"),
                 condition=models.Q(deleted_at__isnull=True) & ~models.Q(employee_number=""),
                 name="people_worker_number_unique",
+            ),
+            models.UniqueConstraint(
+                "organisation",
+                Lower("external_id"),
+                condition=models.Q(deleted_at__isnull=True) & ~models.Q(external_id=""),
+                name="people_worker_external_id_unique",
             ),
             models.CheckConstraint(
                 condition=models.Q(termination_date__isnull=True)

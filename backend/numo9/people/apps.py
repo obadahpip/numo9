@@ -25,6 +25,15 @@ class PeopleConfig(AppConfig):
         # Saved views of the worker list (M-01-T11).
         register_list("people.workers", _("Workers"))
 
+        from numo9.imports.fields import register_entity
+        from numo9.imports.runs import register_runner
+
+        from .importing import WORKER_IMPORT, import_workers
+
+        # Worker import (M-01-T15) on the B-03 framework (stored runs, template).
+        register_entity(WORKER_IMPORT)
+        register_runner(WORKER_IMPORT.key, import_workers)
+
         # The workers' history in the audit viewer: ``?scope=people``.
         register_scope("people", PEOPLE_AUDIT_TYPES)
         SWEEP_FACTORIES["people.Worker"] = _sweep_worker

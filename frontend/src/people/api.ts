@@ -202,3 +202,33 @@ export const workersApi = {
   ): Promise<ApiResult<{ institution: string; transit: string; account: string }>> =>
     apiRequest(`${base(org)}/${encodeURIComponent(id)}/reveal-bank`, { method: "POST" }),
 };
+
+/** The worker import's answer (M-01-T15): mapping used, fields and the per-row report. */
+export interface ImportAnswer {
+  headers: string[];
+  columns: Record<string, string>;
+  fields: { key: string; label: string; match_key: boolean; required: boolean }[];
+  applied: boolean;
+  counts: Record<"create" | "update" | "unchanged" | "error", number>;
+  rows: {
+    row: number;
+    key: string;
+    action: "create" | "update" | "unchanged" | "error";
+    label: string;
+    changes: Record<string, unknown[]>;
+    errors: { field: string; code: string; message: string }[];
+  }[];
+}
+
+export function importWorkers(
+  org: string,
+  file: File,
+  columns: Record<string, string> | null,
+  apply: boolean,
+): Promise<ApiResult<ImportAnswer>> {
+  const form = new FormData();
+  form.append("file", file);
+  if (columns) form.append("columns", JSON.stringify(columns));
+  if (apply) form.append("apply", "true");
+  return apiRequest(`${base(org)}/import`, { method: "POST", body: form });
+}

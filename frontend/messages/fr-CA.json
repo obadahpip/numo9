@@ -10226,6 +10226,30 @@
       "td1Body": "Until earnings and deductions arrive (N-03), the employee is set up with the basic personal amount (claim code 1). You can record the signed TD1 later.",
       "title": "New employee",
       "type": "Type"
+    },
+    "import": {
+      "action": "What happens",
+      "actionName": "{action, select, create {New} update {Update} unchanged {No change} error {Error} other {{action}}}",
+      "appliedNote": "Imported. Rows with errors were skipped.",
+      "apply": "Import {count, plural, one {# worker} other {# workers}}",
+      "back": "Back to employees",
+      "changed": "Changes: {fields}",
+      "check": "Check the file (dry run)",
+      "column": "Column in the file",
+      "counts": "{create, number} new · {update, number} updated · {unchanged, number} unchanged · {error, number} with errors",
+      "details": "Details",
+      "dryRunNote": "Nothing has been written yet.",
+      "failed": "The file couldn't be read: {reason}",
+      "field": "Numo9 field",
+      "fieldError": "{field}: {message}",
+      "file": "File",
+      "ignore": "Don't import",
+      "intro": "CSV or Excel. Rows match existing workers by External ID, then employee number — never by name. A blank cell keeps the current value; __CLEAR__ empties it. SINs are checked; bank details aren't imported.",
+      "mapping": "Columns",
+      "recheck": "Check again with this mapping",
+      "row": "Row",
+      "title": "Import workers",
+      "worker": "Worker"
     }
   },
   "kpis": {

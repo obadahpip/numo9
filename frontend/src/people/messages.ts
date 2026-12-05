@@ -639,3 +639,88 @@ export const wzm = defineMessages({
     description: "Invitation failed",
   },
 });
+
+/** The worker import (M-01-T15). */
+export const imm = defineMessages({
+  title: { id: "people.import.title", defaultMessage: "Import workers", description: "Heading" },
+  intro: {
+    id: "people.import.intro",
+    defaultMessage:
+      "CSV or Excel. Rows match existing workers by External ID, then employee number — never by name. A blank cell keeps the current value; __CLEAR__ empties it. SINs are checked; bank details aren't imported.",
+    description: "Intro",
+  },
+  file: { id: "people.import.file", defaultMessage: "File", description: "File input label" },
+  check: {
+    id: "people.import.check",
+    defaultMessage: "Check the file (dry run)",
+    description: "Runs the dry run: nothing is written",
+  },
+  mapping: {
+    id: "people.import.mapping",
+    defaultMessage: "Columns",
+    description: "Heading of the mapping table",
+  },
+  column: { id: "people.import.column", defaultMessage: "Column in the file", description: "Th" },
+  field: { id: "people.import.field", defaultMessage: "Numo9 field", description: "Th" },
+  ignore: {
+    id: "people.import.ignore",
+    defaultMessage: "Don't import",
+    description: "Mapping option",
+  },
+  recheck: {
+    id: "people.import.recheck",
+    defaultMessage: "Check again with this mapping",
+    description: "Button",
+  },
+  counts: {
+    id: "people.import.counts",
+    defaultMessage:
+      "{create, number} new · {update, number} updated · {unchanged, number} unchanged · {error, number} with errors",
+    description: "Dry-run totals",
+  },
+  dryRunNote: {
+    id: "people.import.dryRunNote",
+    defaultMessage: "Nothing has been written yet.",
+    description: "Under the dry-run totals",
+  },
+  appliedNote: {
+    id: "people.import.appliedNote",
+    defaultMessage: "Imported. Rows with errors were skipped.",
+    description: "After applying",
+  },
+  apply: {
+    id: "people.import.apply",
+    defaultMessage: "Import {count, plural, one {# worker} other {# workers}}",
+    description: "Applies the import",
+  },
+  row: { id: "people.import.row", defaultMessage: "Row", description: "Th" },
+  worker: { id: "people.import.worker", defaultMessage: "Worker", description: "Th" },
+  action: { id: "people.import.action", defaultMessage: "What happens", description: "Th" },
+  details: { id: "people.import.details", defaultMessage: "Details", description: "Th" },
+  actionName: {
+    id: "people.import.actionName",
+    defaultMessage:
+      "{action, select, create {New} update {Update} unchanged {No change} error {Error} other {{action}}}",
+    description: "Row action",
+  },
+  changed: {
+    id: "people.import.changed",
+    defaultMessage: "Changes: {fields}",
+    description: "Changed fields of a row (SIN shown as masked)",
+  },
+  fieldError: {
+    id: "people.import.fieldError",
+    defaultMessage: "{field}: {message}",
+    description: "A row error with its column",
+  },
+  failed: {
+    id: "people.import.failed",
+    defaultMessage: "The file couldn't be read: {reason}",
+    description: "Upload refused",
+  },
+  back: {
+    id: "people.import.back",
+    defaultMessage: "Back to employees",
+    description: "Link",
+  },
+});

@@ -215,5 +215,5 @@ def test_openapi_documents_the_routes(ctx: dict[str, Any]) -> None:
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.people_sweep_urls")
-    assert len(results) == 5
+    assert len(results) == 7  # list, export (T11), import (T15), detail, status, 2 reveals
     assert [r.problems for r in results if not r.ok] == []

@@ -23,6 +23,7 @@ Value = Callable[[Worker], Any]
 
 #: Exportable columns in list order: id → (label, value). No SIN, no bank details.
 COLUMNS: dict[str, tuple[Any, Value]] = {
+    "external_id": (gettext_lazy("External ID"), lambda w: w.external_id),
     "employee_number": (gettext_lazy("Employee number"), lambda w: w.employee_number),
     "legal_last_name": (gettext_lazy("Legal last name"), lambda w: w.legal_last_name),
     "legal_first_name": (gettext_lazy("Legal first name"), lambda w: w.legal_first_name),

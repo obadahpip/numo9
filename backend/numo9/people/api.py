@@ -6,6 +6,9 @@
   ``-name``, ``number``, ``hire_date``, ``-hire_date``; pages of ``limit`` 1–1,000 (200) from
   ``offset``), with counts by type for the list's tabs; ``POST`` a worker (Draft unless
   ``status`` says otherwise; ``sin`` / ``bank`` accepted, validated, never returned);
+- ``workers/import`` — ``POST`` (multipart ``file``, ``columns`` JSON mapping or the suggested
+  one, ``apply``): dry run by default — the rows' actions, changes (SIN as ``{"masked": true}``)
+  and errors per column (M-01-T15, ``numo9.people.importing``);
 - ``workers/<id>`` — ``GET`` the profile: every field, masked SIN / bank (``*** *** 286``),
   province-of-employment history, employment periods, the status actions allowed now; ``PATCH``
   any field (``province_of_employment`` with ``province_effective_from`` records a move, M-01-T04);
@@ -24,6 +27,7 @@ organisation's worker is a 404. The department filter arrives with departments (
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
@@ -35,19 +39,25 @@ from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
+from rest_framework.exceptions import ValidationError
+from rest_framework.parsers import MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.accounts.models import Locale
+from numo9.assets.import_api import report_json
 from numo9.catalogue.drf import requires_feature
 from numo9.contacts.api import drf_errors
 from numo9.contacts.models import Contact
+from numo9.imports.mapping import as_columns, suggest
+from numo9.imports.parser import parse_file
 from numo9.orgsettings.validators import Province
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
 from . import export, lifecycle, pii, provinces
+from .importing import WORKER_IMPORT, import_workers
 from .models import PayMethod, Worker, WorkerStatus, WorkerType
 from .permissions import WORKER_EDIT, WORKER_VIEW
 from .reveal_api import live_worker
@@ -55,9 +65,11 @@ from .reveal_api import live_worker
 READ = "payroll.hr_core.read"
 WRITE = "payroll.hr_core.write"
 DEFAULT_LIMIT, MAX_LIMIT = 200, 1000
+MAX_IMPORT_ROWS = 10_000
 #: The encrypted columns: never loaded for lists (masks come from sin_last3).
 ENCRYPTED = ("sin", "bank_institution", "bank_transit", "bank_account")
 PLAIN_FIELDS = (
+    "external_id",
     "type",
     "employee_number",
     "legal_first_name",
@@ -178,6 +190,7 @@ class BankInput(serializers.Serializer[Any]):
 
 class WorkerInput(serializers.Serializer[Any]):
     type = serializers.ChoiceField(WorkerType.choices, required=False)
+    external_id = serializers.CharField(max_length=100, allow_blank=True, required=False)
     employee_number = serializers.CharField(max_length=20, allow_blank=True, required=False)
     legal_first_name = serializers.CharField(max_length=100, required=False)
     legal_last_name = serializers.CharField(max_length=100, required=False)
@@ -394,6 +407,70 @@ class WorkerExportView(APIView):
             name = f"workers-{stamp}.csv"
         response["Content-Disposition"] = f'attachment; filename="{name}"'
         return response
+
+
+class WorkerImportView(APIView):
+    """``POST workers/import`` (multipart ``file``, ``columns`` JSON, ``apply``) — M-01-T15."""
+
+    queryset = Worker._base_manager.none()
+    parser_classes = [MultiPartParser]
+
+    @requires_permission(WORKER_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="people_workers_import",
+        summary="Import workers from CSV / XLSX: dry run (default) or apply",
+        request={"multipart/form-data": OpenApiTypes.OBJECT},
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        upload = request.FILES.get("file")
+        if upload is None:
+            raise ValidationError({"file": [_("Choose a CSV or Excel file.")]})
+        try:
+            sheet = parse_file(upload.read(), upload.name or "workers.csv").sheet
+        except DjangoValidationError as error:
+            raise ValidationError({"file": list(error.messages)}) from None
+        if len(sheet.rows) > MAX_IMPORT_ROWS:
+            raise ValidationError(
+                {
+                    "file": [
+                        _("Import at most %(max)d workers at a time.") % {"max": MAX_IMPORT_ROWS}
+                    ]
+                }
+            )
+        form: Any = request.data
+        raw = form.get("columns")
+        if raw:
+            try:
+                columns = json.loads(raw)
+            except ValueError:
+                raise ValidationError({"columns": [_("The mapping isn't readable.")]}) from None
+        else:
+            columns = as_columns(suggest(WORKER_IMPORT.key, sheet.headers))
+        apply_it = str(form.get("apply", "")).lower() in ("1", "true", "yes")
+        try:
+            report = import_workers(
+                sheet, columns, apply=apply_it, actor=request.user, filename=upload.name or ""
+            )
+        except DjangoValidationError as error:
+            raise drf_errors(error) from None
+        return Response(
+            {
+                "headers": list(sheet.headers),
+                "columns": columns,
+                "fields": [
+                    {
+                        "key": f.key,
+                        "label": str(f.label),
+                        "match_key": f.match_key,
+                        "required": f.required,
+                    }
+                    for f in WORKER_IMPORT.fields
+                ],
+                **report_json(report),
+            }
+        )
 
 
 class WorkerDetailView(APIView):
