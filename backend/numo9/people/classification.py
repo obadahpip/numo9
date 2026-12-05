@@ -39,7 +39,7 @@ from .models import PeopleError, Worker
 EVIDENCE_RECORD = "people.FactorAnswer"
 
 
-def _locked() -> PeopleError:
+def locked_error() -> PeopleError:
     return PeopleError.on(
         "assessment",
         _("This assessment is determined: start a new assessment to change answers."),
@@ -104,7 +104,7 @@ def answer(
     note: str = "",
 ) -> FactorAnswer:
     if assessment.locked:
-        raise _locked()
+        raise locked_error()
     if value not in Answer.values:
         raise PeopleError.on(
             "answer", _("Answer Yes, No or Not sure."), "people.classification.answer"
@@ -128,7 +128,7 @@ def answer(
 @transaction.atomic
 def clear_answer(assessment: ClassificationAssessment, question: FactorQuestion | str) -> None:
     if assessment.locked:
-        raise _locked()
+        raise locked_error()
     asked = _question(assessment, question)
     for row in FactorAnswer.objects.filter(
         assessment=assessment, question=asked, deleted_at__isnull=True
@@ -149,7 +149,7 @@ def attach_evidence(row: FactorAnswer, document: Any, user: Any = None) -> Any:
     from numo9.files.attachments import attach
 
     if row.assessment.locked:
-        raise _locked()
+        raise locked_error()
     return attach(document, EVIDENCE_RECORD, row.public_id, user=user)
 
 
