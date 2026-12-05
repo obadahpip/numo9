@@ -29,6 +29,7 @@ from numo9.inventory.pricing_models import VariableCostRule
 from numo9.items.models import ItemCategory
 from numo9.tenancy.context import org_context
 from tests.contact_helpers import contact
+from tests.inventory_helpers import tracked_item
 from tests.movement_helpers import movement_books
 
 D = Decimal
@@ -150,4 +151,35 @@ def october_margins(name: str = "Maple & Pine Supply Co.") -> dict[str, Any]:
         books, scope="category", category="lighting", kind="freight_out", basis="pct_cost",
         value=D("10"),
     )  # fmt: skip
+    return books
+
+
+def retail_list(books: dict[str, Any], prices: dict[str, str], **fields: Any) -> Any:
+    """The default "Retail" list (CAD) with quantity-1 prices open from the start."""
+    from numo9.items.models import PriceList, PriceListItem
+
+    org = books["org"]
+    with org_context(org):
+        made = PriceList(organisation=org, name=fields.pop("name", "Retail"), **fields)
+        if "is_default" not in fields:
+            made.is_default = True
+        made.save()
+        for key, price in prices.items():
+            PriceListItem(organisation=org, price_list=made, item=books[key], price=D(price)).save()
+    return made
+
+
+def scenario_books() -> dict[str, Any]:
+    """The October margins with a Retail list (chair 120, table 900, lamp 90, set 1,800 — the
+    delivery service has no list price: its base price 50 applies) and an oak dining set never
+    sold, 2 received at 900.00 (its landed unit cost)."""
+    from numo9.inventory.models import MovementType
+    from tests.movement_helpers import move
+
+    books = october_margins()
+    books["set"] = tracked_item(books["org"], "SET-5", name="Oak dining set")
+    move(books, dt.date(2026, 9, 1), ("set", "main", "2", MovementType.RECEIPT), cost="900.00")
+    books["retail"] = retail_list(
+        books, {"chair": "120.00", "table": "900.00", "lamp": "90.00", "set": "1800.00"}
+    )
     return books
