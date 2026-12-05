@@ -172,6 +172,9 @@ class TD1Claim(AuditedModel, OrgOwnedModel):
     def save(self, *args: Any, **kwargs: Any) -> None:
         if kwargs.get("update_fields") is None:
             self.clean()
+            from .td1 import stamp_code
+
+            stamp_code(self)  # M-04-T05: the code of the edition in force on effective_from
         super().save(*args, **kwargs)
 
     def clean(self) -> None:

@@ -26722,6 +26722,10 @@ msgstr "Les lignes totalisent %(sum)s, et non %(total)s."
 msgid "%(form)s is for %(province)s, where the worker isn't employed in %(year)s."
 msgstr "Le %(form)s vise %(province)s, où la personne ne travaille pas en %(year)s."
 
+#, python-format
+msgid "No %(year)s payroll tables are in force: the claim code can't be worked out yet."
+msgstr "Aucune table de paie de %(year)s n’est en vigueur : le code de demande ne peut pas encore être établi."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
