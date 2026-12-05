@@ -719,6 +719,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.inventory.low_stock_alerts",
         "schedule": crontab(minute=37, hour=7),  # 07:37 UTC = 02:37 / 03:37 Toronto
     },
+    # Weekly reorder digest (H-11-T16): one notification per organisation with items still to
+    # order (EOQ quantities), once per ISO week.
+    "numo9.inventory.reorder_digest": {
+        "task": "numo9.inventory.reorder_digest",
+        "schedule": crontab(minute=43, hour=12, day_of_week=1),  # Mon 12:43 UTC = 07:43 Toronto
+    },
     # Inventory analytics (H-09-T05): every organisation's sales facts rebuilt in full (idempotent),
     # the "as of" stamp of the best-sellers figures.
     "numo9.inventory.rebuild_sales_facts": {

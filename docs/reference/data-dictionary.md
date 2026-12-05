@@ -1565,7 +1565,8 @@ The EOQ reorder engine's inputs (H-11-T07); formulas come from the
   `default_lead_time_days` (14), `default_service_level` (95 %), `default_ordering_cost`
   (nullable), `default_holding_pct` (25 % of unit cost a year, > 0), `derive_window` (90 / 180 /
   365 days, default 365), `auto_draft` (draft POs from suggestions nightly, never submitted;
-  default off), `digest_enabled` (weekly reorder digest, default on).
+  default off), `digest_enabled` (weekly reorder digest, default on), `last_digest_on` (date
+  the weekly digest last ran — once per ISO week, H-11-T16).
 
 ## Finance (`finance`) {#finance}
 

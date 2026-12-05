@@ -24,7 +24,7 @@ value). Quantities in the item's base unit. Audited.
 ``EoqSettings`` — one per organisation: default lead time (days), service level (%), ordering
 cost, holding cost (% of unit cost a year), the H-10 window D and σ are derived over, **auto-draft**
 (the H-07 nightly evaluator creates draft POs — drafts only, never submitted) and the weekly
-reorder digest switch (H-11-T16).
+reorder digest switch with the day it last ran (H-11-T16).
 """
 
 from __future__ import annotations
@@ -253,6 +253,8 @@ class EoqSettings(AuditedModel, OrgOwnedModel):
         _("auto-draft purchase orders"), default=False, db_default=False
     )
     digest_enabled = models.BooleanField(_("weekly reorder digest"), default=True, db_default=True)
+    #: H-11-T16: the day the weekly digest last ran (once per ISO week).
+    last_digest_on = models.DateField(_("reorder digest last sent"), null=True, blank=True)
 
     class Meta:
         verbose_name = _("EOQ settings")

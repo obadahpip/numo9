@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1467   Remaining: 1320   Progress: 52.64%
+TOTAL ATOMIC TASKS: 2787   Completed: 1468   Remaining: 1319   Progress: 52.67%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1893,7 +1893,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-11-T13 — Suggestions screen extension: EOQ/ROP/SS columns, explainer popover, version banner, one-click "Create PO" per row and grouped
 ✅ H-11-T14 — Client-formula acceptance fixture tests/fixtures/inventory/eoq/client_example.yaml + test marked xfail(reason="awaiting client EOQ worked example"); checklist to load the client formula as a new approved version and flip the test
 ✅ H-11-T15 — Edge-case tests (D=0, H=0, missing L, NaN guard, negative guard) with user messages
-❌ H-11-T16 — Notification: weekly "reorder digest" email/in-app per org (A-07)
+✅ H-11-T16 — Notification: weekly "reorder digest" email/in-app per org (A-07)
 ❌ H-11-T17 — i18n keys, docs (EOQ guide, how to replace the formula)
 
 [L-03]
