@@ -249,6 +249,12 @@ def test_openapi_and_tenant_sweep(ctx: dict[str, Any]) -> None:
     for route in routes:
         assert f"/api/v1/o/{{org}}/inventory/{route}" in paths, route
     results = run_sweep(urlconf=__name__)
-    mine = [r for r in results if "analytics" in r.route and "analytics/movement" not in r.route]
+    mine = [
+        r
+        for r in results
+        if "analytics" in r.route
+        and "analytics/movement" not in r.route  # H-10's routes
+        and "analytics/margins" not in r.route  # H-12's margins (test_inventory_pricing_api)
+    ]
     assert len(mine) == len(routes)
     assert [(r.route, r.problems) for r in mine if r.problems] == []
