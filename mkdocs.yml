@@ -198,6 +198,7 @@ nav:
       - "Capture field accuracy (generated)": reference/capture-accuracy.md
       - "Payroll edition template": payroll/edition-template.md
       - "Pay item treatment table": payroll/pay-item-treatment.md
+      - "CPA 005 EFT file layout": payments/cpa005.md
   - Analytics:
       - "Metric definitions": analytics/metrics.md
       - "KPI glossary (H-13)": analytics/kpis.md
