@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:27-0500\n"
+"POT-Creation-Date: 2026-12-05 12:30-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22532,3 +22532,86 @@ msgstr "Indiquez les jours par année de ce congé."
 
 msgid "Paid days can't be more than the days per year."
 msgstr "Les jours payés ne peuvent pas dépasser les jours par année."
+
+msgid "Each pay period, a percentage of earnings"
+msgstr "À chaque période de paie, un pourcentage de la rémunération"
+
+msgid "Per hour worked"
+msgstr "Par heure travaillée"
+
+msgid "Yearly grant"
+msgstr "Attribution annuelle"
+
+msgid "No accrual"
+msgstr "Aucune accumulation"
+
+msgid "accrual"
+msgstr "accumulation"
+
+msgid "follows the employment-standards rule"
+msgstr "suit la règle des normes du travail"
+
+msgid "Take the entitlement from the jurisdiction's rule for the years of service."
+msgstr "Prendre le droit selon la règle de l’administration pour les années de service."
+
+msgid "accrual rate"
+msgstr "taux d’accumulation"
+
+msgid "Percentage of earnings, or hours of leave per hour worked."
+msgstr "Pourcentage de la rémunération, ou heures de congé par heure travaillée."
+
+msgid "carry-over cap (days)"
+msgstr "plafond de report (jours)"
+
+msgid "Empty: everything is carried over; 0: nothing is."
+msgstr "Vide : tout est reporté; 0 : rien ne l’est."
+
+msgid "carried days expire after (months)"
+msgstr "les jours reportés expirent après (mois)"
+
+msgid "negative balance allowed"
+msgstr "solde négatif permis"
+
+msgid "lowest balance (days below zero)"
+msgstr "solde le plus bas (jours sous zéro)"
+
+msgid "rehire keeps earlier service"
+msgstr "la réembauche conserve le service antérieur"
+
+msgid "leave policy"
+msgstr "politique de congé"
+
+msgid "leave policies"
+msgstr "politiques de congé"
+
+msgid "Give the policy a name."
+msgstr "Donnez un nom à la politique."
+
+#, python-format
+msgid "There is already a leave policy called %(name)s."
+msgstr "Il existe déjà une politique de congé appelée %(name)s."
+
+msgid "Unpaid leave and statutory holidays don't build a balance: choose No accrual."
+msgstr "Les congés sans solde et les jours fériés ne créent pas de solde : choisissez Aucune accumulation."
+
+msgid "Choose the province, territory or federal rules the policy follows."
+msgstr "Choisissez les règles provinciales, territoriales ou fédérales que suit la politique."
+
+#, python-format
+msgid "There is no %(type)s rule for %(jurisdiction)s yet: enter the entitlement on the policy instead."
+msgstr "Il n’y a pas encore de règle « %(type)s » pour %(jurisdiction)s : entrez plutôt le droit dans la politique."
+
+msgid "Enter the accrual rate, or let the policy follow the rule."
+msgstr "Entrez le taux d’accumulation, ou laissez la politique suivre la règle."
+
+msgid "Enter the days granted each year, or let the policy follow the rule."
+msgstr "Entrez les jours accordés chaque année, ou laissez la politique suivre la règle."
+
+msgid "A percentage is at most 100."
+msgstr "Un pourcentage est d’au plus 100."
+
+msgid "Allow a negative balance before setting its limit."
+msgstr "Permettez un solde négatif avant d’en fixer la limite."
+
+msgid "Carried days expire after 1 to 60 months."
+msgstr "Les jours reportés expirent après 1 à 60 mois."

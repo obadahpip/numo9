@@ -15,6 +15,9 @@ flagged ``client_confirmed = False``).
 The rule that applies to an employee is the one with the **highest service threshold not above
 their years of service**, in force on the day (``rule_for``). Versions of the same (jurisdiction,
 type, threshold) never overlap in time (``leave_rule_no_overlap``).
+
+``LeavePolicy`` (M-03-T03) — an organisation's policy for one leave type, linked to the rule of
+a jurisdiction or with its own entitlement (class docstring).
 """
 
 from __future__ import annotations
@@ -27,6 +30,9 @@ from django.contrib.postgres.fields import DateRangeField, RangeOperators
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+
+from numo9.audit.mixins import AuditedModel
+from numo9.tenancy.models import OrgOwnedModel
 
 FEDERAL = "FED"
 
@@ -239,3 +245,228 @@ def rule_for(
         .order_by("-service_years")
         .first()
     )
+
+
+# ---- leave policies (M-03-T03) -----------------------------------------------------------------
+
+
+class AccrualMethod(models.TextChoices):
+    PER_PERIOD_PCT = "per_period_pct", _("Each pay period, a percentage of earnings")
+    PER_HOUR = "per_hour", _("Per hour worked")
+    ANNUAL_GRANT = "annual_grant", _("Yearly grant")
+    NONE = "none", _("No accrual")
+
+
+#: Leave types that never accrue a balance.
+NO_BALANCE_TYPES: frozenset[str] = frozenset({LeaveType.UNPAID, LeaveType.STATUTORY})
+
+
+class LeavePolicy(AuditedModel, OrgOwnedModel):
+    """An organisation's leave policy for one leave type (M-03-T03).
+
+    - ``accrual_method`` — a percentage of each pay period's earnings (vacation pay), hours per
+      hour worked, a yearly grant of days, or no accrual (unpaid leave, statutory holidays);
+    - ``follows_rule`` — the entitlement comes from the employment-standards rule of
+      ``jurisdiction`` for the employee's years of service (``ProvincialLeaveRule``, M-03-T02):
+      the vacation % / weeks or the days per year; otherwise ``accrual_rate`` (% of earnings, or
+      hours per hour worked) or ``annual_days`` set the entitlement. A policy may be more generous
+      than the rule (the accrual service, M-03-T05, never goes below the minimum);
+    - carry-over: ``carry_over_cap_days`` (empty = no cap, 0 = nothing carried) and
+      ``carry_over_expiry_months`` (carried days lapse after so many months);
+    - ``allow_negative`` with ``negative_limit_days`` — a request may take the balance below zero
+      down to the limit (the request modal's amber "Check");
+    - ``keep_service_on_rehire`` — whether a rehired employee's earlier service counts.
+    """
+
+    name = models.CharField(_("name"), max_length=100)
+    leave_type = models.CharField(_("leave type"), max_length=24, choices=LeaveType.choices)
+    accrual_method = models.CharField(
+        _("accrual"), max_length=16, choices=AccrualMethod.choices, default=AccrualMethod.NONE
+    )
+    jurisdiction = models.CharField(
+        _("jurisdiction"), max_length=3, choices=Jurisdiction.choices, blank=True
+    )
+    follows_rule = models.BooleanField(
+        _("follows the employment-standards rule"),
+        default=False,
+        help_text=_("Take the entitlement from the jurisdiction's rule for the years of service."),
+    )
+    accrual_rate = models.DecimalField(
+        _("accrual rate"),
+        max_digits=8,
+        decimal_places=4,
+        null=True,
+        blank=True,
+        help_text=_("Percentage of earnings, or hours of leave per hour worked."),
+    )
+    annual_days = models.DecimalField(
+        _("days per year"), max_digits=6, decimal_places=2, null=True, blank=True
+    )
+    carry_over_cap_days = models.DecimalField(
+        _("carry-over cap (days)"),
+        max_digits=6,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        help_text=_("Empty: everything is carried over; 0: nothing is."),
+    )
+    carry_over_expiry_months = models.PositiveSmallIntegerField(
+        _("carried days expire after (months)"), null=True, blank=True
+    )
+    allow_negative = models.BooleanField(_("negative balance allowed"), default=False)
+    negative_limit_days = models.DecimalField(
+        _("lowest balance (days below zero)"),
+        max_digits=6,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
+    keep_service_on_rehire = models.BooleanField(_("rehire keeps earlier service"), default=False)
+    active = models.BooleanField(_("active"), default=True)
+
+    class Meta:
+        ordering = ("leave_type", "name")
+        verbose_name = _("leave policy")
+        verbose_name_plural = _("leave policies")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "name"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="leave_policy_name_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(leave_type__in=LeaveType.values),
+                name="leave_policy_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(accrual_method__in=AccrualMethod.values),
+                name="leave_policy_method_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(jurisdiction="")
+                | models.Q(jurisdiction__in=Jurisdiction.values),
+                name="leave_policy_jurisdiction_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(follows_rule=True, jurisdiction=""),
+                name="leave_policy_rule_needs_jurisdiction",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(accrual_rate__isnull=True) | models.Q(accrual_rate__gt=0),
+                name="leave_policy_rate_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(annual_days__isnull=True) | models.Q(annual_days__gte=0),
+                name="leave_policy_days_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(carry_over_cap_days__isnull=True)
+                | models.Q(carry_over_cap_days__gte=0),
+                name="leave_policy_cap_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(negative_limit_days__isnull=True)
+                | models.Q(allow_negative=True, negative_limit_days__gte=0),
+                name="leave_policy_negative_limit",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        super().clean()
+        self.name = (self.name or "").strip()
+        if not self.name:
+            raise LeaveError.on("name", _("Give the policy a name."), "leave.policy.name")
+        duplicate = (
+            LeavePolicy.objects.unscoped(reason="leave policy name check")
+            .filter(organisation_id=self.organisation_id, name__iexact=self.name)
+            .filter(deleted_at__isnull=True)
+            .exclude(pk=self.pk)
+        )
+        if self.organisation_id and duplicate.exists():
+            raise LeaveError.on(
+                "name",
+                _("There is already a leave policy called %(name)s.") % {"name": self.name},
+                "leave.policy.name_taken",
+            )
+        method = self.accrual_method
+        if self.leave_type in NO_BALANCE_TYPES and method != AccrualMethod.NONE:
+            raise LeaveError.on(
+                "accrual_method",
+                _("Unpaid leave and statutory holidays don't build a balance: choose No accrual."),
+                "leave.policy.no_balance_type",
+            )
+        if self.follows_rule:
+            if not self.jurisdiction:
+                raise LeaveError.on(
+                    "jurisdiction",
+                    _("Choose the province, territory or federal rules the policy follows."),
+                    "leave.policy.jurisdiction",
+                )
+            if not ProvincialLeaveRule.objects.filter(
+                jurisdiction=self.jurisdiction, leave_type=self.leave_type
+            ).exists():
+                raise LeaveError.on(
+                    "follows_rule",
+                    _(
+                        "There is no %(type)s rule for %(jurisdiction)s yet: enter the "
+                        "entitlement on the policy instead."
+                    )
+                    % {
+                        "type": LeaveType(self.leave_type).label,
+                        "jurisdiction": Jurisdiction(self.jurisdiction).label,
+                    },
+                    "leave.policy.no_rule",
+                )
+        else:
+            if method in (AccrualMethod.PER_PERIOD_PCT, AccrualMethod.PER_HOUR) and (
+                self.accrual_rate is None
+            ):
+                raise LeaveError.on(
+                    "accrual_rate",
+                    _("Enter the accrual rate, or let the policy follow the rule."),
+                    "leave.policy.rate",
+                )
+            if method == AccrualMethod.ANNUAL_GRANT and self.annual_days is None:
+                raise LeaveError.on(
+                    "annual_days",
+                    _("Enter the days granted each year, or let the policy follow the rule."),
+                    "leave.policy.days",
+                )
+        if (
+            method == AccrualMethod.PER_PERIOD_PCT
+            and self.accrual_rate is not None
+            and self.accrual_rate > 100
+        ):
+            raise LeaveError.on(
+                "accrual_rate", _("A percentage is at most 100."), "leave.policy.rate_range"
+            )
+        if self.negative_limit_days is not None and not self.allow_negative:
+            raise LeaveError.on(
+                "negative_limit_days",
+                _("Allow a negative balance before setting its limit."),
+                "leave.policy.negative",
+            )
+        if (
+            self.carry_over_expiry_months is not None
+            and not 1 <= self.carry_over_expiry_months <= 60
+        ):
+            raise LeaveError.on(
+                "carry_over_expiry_months",
+                _("Carried days expire after 1 to 60 months."),
+                "leave.policy.expiry",
+            )
+
+    def rule(self, years_of_service: int, on: dt.date) -> ProvincialLeaveRule | None:
+        """The employment-standards rule for an employee with this service (None when the
+        policy doesn't follow a rule, or none is in force)."""
+        if not self.follows_rule or not self.jurisdiction:
+            return None
+        return rule_for(self.jurisdiction, self.leave_type, years_of_service, on)
