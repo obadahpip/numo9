@@ -44,6 +44,15 @@ so. ``ucc_reconciliation`` explains the difference: accounting net book value + 
 removed (accounting-only lines) + CCA claimed (tax-only lines) = tax-book carrying amount; UCC;
 difference.
 
+**Out of date (K-08-T10).** ``stale_block(organisation, line)`` → ``extras["stale"]``: the
+computation behind the income-tax line is out of date when the ledger version moved on since it
+was computed (``numo9.reports.cache.ledger_version`` ≠ the version G-08 checked — anything posted
+after it), the CCA claim changed, an input was saved or (for a confirmed version) a newer draft
+exists. Then ``stale`` is true with the reasons, the version the figures belong to and the
+current ledger version, and a ``tax_statements.stale`` warning says it in words with each reason
+— the screen's out-of-date banner. A year without a computation is never "stale" (its banner is
+"no computation").
+
 **Loss carry-forward (K-08-T07).** Both statements carry ``extras["loss_carry_forward"]``
 (``feed.loss_carry_forward``): the non-capital losses carried forward at the year end — the
 disclosure block under the tax balance sheet, and the "loss year" information on the income
@@ -292,6 +301,45 @@ def tax_line_alerts(line: Any) -> list[dict[str, Any]]:
     return []
 
 
+def stale_reason_text(reason: str) -> str:
+    texts = {
+        "ledger": _("entries were posted after the corporate tax was computed"),
+        "cca": _("the CCA claim changed after the corporate tax was computed"),
+        "marked": _("an input of the corporate tax computation changed"),
+        "newer_draft": _("a newer draft computation exists than the confirmed one"),
+    }
+    return str(texts.get(reason, reason))
+
+
+def stale_block(organisation: Any, line: Any) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """The out-of-date information and its alert (module docstring)."""
+    from .versions import ledger_version_now
+
+    reasons = list(line.stale_reasons) if line.status != "none" else []
+    block = {
+        "stale": bool(reasons),
+        "reasons": [{"code": r, "text": stale_reason_text(r)} for r in reasons],
+        "computed_ledger_version": line.ledger_version or None,
+        "ledger_version": ledger_version_now(organisation),
+        "version": line.version,
+        "status": line.status,
+    }
+    if not reasons:
+        return block, []
+    message = _(
+        "Out of date — %(reasons)s (version %(version)s). The income tax shown may no longer "
+        "match the books: recompute the corporate tax."
+    ) % {"reasons": "; ".join(stale_reason_text(r) for r in reasons), "version": line.version}
+    return block, [
+        {
+            "code": "tax_statements.stale",
+            "level": "warning",
+            "message": message,
+            "detail": {"reasons": reasons},
+        }
+    ]
+
+
 def loss_alerts(line: Any) -> list[dict[str, Any]]:
     if line.loss_created <= ZERO:
         return []
@@ -346,6 +394,7 @@ def build_income(
         expected["net_income_for_tax"] = schedule.total_additions - schedule.total_deductions
         expected["income_tax"] = line.amount
         problems = assert_reconciled(rows, expected, organisation)
+    stale, stale_alerts = stale_block(organisation, line)
     adjustments = [group.as_dict() for group in groups]
     for item in adjustments:
         item["explanation"] = explain(item["key"])[1]
@@ -361,7 +410,8 @@ def build_income(
         "explanations": annotate(explanations),
         "tax_line": line.as_dict(),
         "loss_carry_forward": loss_carry_forward(organisation, tax_year).as_dict(),
-        "alerts": [*problems, *tax_line_alerts(line), *loss_alerts(line)],
+        "stale": stale,
+        "alerts": [*problems, *stale_alerts, *tax_line_alerts(line), *loss_alerts(line)],
         "reconciled": not problems,
     }
     return TaxStatement(TAX_IS, tax_year, view, start, end, rows, extras)
@@ -723,8 +773,10 @@ def build_balance(
         expected = balance_expected(rows, end)
         problems = assert_reconciled(rows, expected, organisation)
         explanations = balance_explanations(rows, income_tax)
+    stale, stale_alerts = stale_block(organisation, line)
     alerts = [
         *problems,
+        *stale_alerts,
         *tax_line_alerts(line),
         *ucc_alerts(reconciliation),
         *balance_alerts(rows, labels),
@@ -744,6 +796,7 @@ def build_balance(
         "ucc_reconciliation": reconciliation.as_dict(),
         "loss_carry_forward": loss_carry_forward(organisation, tax_year).as_dict(),
         "explanations": annotate(explanations),
+        "stale": stale,
         "alerts": [*alerts, *loss_alerts(line)],
         "reconciled": not problems,
     }
