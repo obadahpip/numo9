@@ -464,6 +464,42 @@ def data_version_part(organisation: Any) -> Any:
     return found.isoformat() if isinstance(found, dt.datetime) else found
 
 
+WIDGET = "finance_kpis"
+#: The widget's KPIs unless the person chose others.
+WIDGET_KPIS = (
+    "kpi.finance.debt_to_equity",
+    "kpi.finance.dscr",
+    "kpi.finance.interest_coverage",
+    "kpi.finance.discounts_captured_pct",
+)
+
+
+def finance_kpis_widget(
+    organisation: Any, user: Any, settings: dict[str, Any], today: dt.date
+) -> dict[str, Any]:
+    """The K-05 widget "Finance KPIs" (FN-05-T13): H-13's "Management KPIs" service on the finance
+    group — up to four KPIs, month or year to date, with their threshold status and the link."""
+    from numo9.kpis.widget import management_kpis
+
+    chosen = {"kpis": list(WIDGET_KPIS), **settings, "group": FINANCE}
+    return management_kpis(organisation, user, chosen, today)
+
+
+def register_widget() -> None:
+    from numo9.dashboard.data import register_service
+    from numo9.dashboard.widgets import LIBRARY, WidgetType
+    from numo9.kpis.widget import _kpis, _period
+
+    LIBRARY[WIDGET] = WidgetType(
+        WIDGET,
+        gettext_lazy("Finance KPIs"),
+        gettext_lazy("Up to four finance KPIs (debt, coverage, discounts), month or year to date."),
+        FEATURE,
+        {"period": ("mtd", _period), "kpis": (None, _kpis)},
+    )
+    register_service(WIDGET, finance_kpis_widget)
+
+
 def register() -> None:
     """Declare the group, its sources, default formulas and KPI specs (``FinanceConfig.ready``)."""
     from numo9.formulas.seeding import declare
@@ -478,6 +514,7 @@ def register() -> None:
     register_sources()
     if data_version_part not in VERSION_PARTS:
         VERSION_PARTS.append(data_version_part)
+    register_widget()  # FN-05-T13
     declare(*FORMULAS)
     declare_kpis(*SPECS)
 

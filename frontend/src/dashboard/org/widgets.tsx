@@ -283,6 +283,7 @@ export function WidgetBody(props: BodyProps): ReactNode {
         />
       );
     case "management_kpis": // H-13-T10
+    case "finance_kpis": // FN-05-T13: the same tiles on the finance group
       return (
         <ManagementKpisBody
           data={props.data as ManagementKpisData}
