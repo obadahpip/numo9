@@ -25421,3 +25421,33 @@ msgstr ""
 
 msgid "vacationable"
 msgstr ""
+
+msgid "Box"
+msgstr ""
+
+msgid "Other-information code"
+msgstr ""
+
+msgid "RL-1"
+msgstr ""
+
+msgid "T4"
+msgstr ""
+
+msgid "T4A"
+msgstr ""
+
+msgid "description (French)"
+msgstr ""
+
+msgid "included in box"
+msgstr ""
+
+msgid "slip"
+msgstr ""
+
+msgid "slip box or code"
+msgstr ""
+
+msgid "slip boxes and codes"
+msgstr ""

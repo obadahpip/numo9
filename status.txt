@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1744   Remaining: 1043   Progress: 62.58%
+TOTAL ATOMIC TASKS: 2787   Completed: 1745   Remaining: 1042   Progress: 62.61%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2161,7 +2161,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 [N-03]
 ✅ N-03-T01 — Wireframes: types grid, box/code picker, worker benefits tab, automobile calculator
 ✅ N-03-T02 — PayItemType model with category, flags, calc method, GL account, T4 box/code, RL-1 box
-❌ N-03-T03 — T4BoxCode reference table seeded (boxes and other-information codes with descriptions, slip type T4/T4A/RL-1)
+✅ N-03-T03 — T4BoxCode reference table seeded (boxes and other-information codes with descriptions, slip type T4/T4A/RL-1)
 ❌ N-03-T04 — Seed system item types (list above) with tax treatment flags
 ❌ N-03-T05 — Validation: each taxable benefit has box/code; flag combinations sane (e.g., reimbursement cannot be taxable)
 ❌ N-03-T06 — WorkerPayItem assignment (amount/rate, start/end dates, frequency)

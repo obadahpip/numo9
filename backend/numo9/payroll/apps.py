@@ -8,14 +8,15 @@ class PayrollConfig(AppConfig):
     """Payroll — Canada (Component N). N-12 adds the CRA payroll tables as versioned data: the
         edition template, ``PayrollEdition`` and its figures, the upload parser and validators, the
         activation service and the edition resolver (ADR-0015). N-02 adds pay schedules and pay
-    runs: the state machine, population, approval, GL mapping, posting and reversal."""
+    runs: the state machine, population, approval, GL mapping, posting and reversal. N-03 adds
+    pay item types, the slip box / code table, pay items per worker and their calculation."""
 
     name = "numo9.payroll"
     label = "payroll"
     verbose_name = _("Payroll")
 
     def ready(self) -> None:
-        from django.db.models.signals import post_delete, post_save
+        from django.db.models.signals import post_delete, post_migrate, post_save
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
@@ -58,6 +59,24 @@ class PayrollConfig(AppConfig):
         from .constants import on_edition_activated
 
         edition_activated.connect(on_edition_activated, dispatch_uid="payroll_constants_cache")
+
+        # The T4 / T4A / RL-1 box and code reference table (N-03-T03), re-seeded after every
+        # migrate and flush (migration 0010 seeds it first).
+        post_migrate.connect(_seed_box_codes, sender=self, dispatch_uid="payroll_box_codes")
+
+
+def _seed_box_codes(sender: AppConfig, **kwargs: Any) -> None:
+    from django.apps import apps as global_apps
+
+    from .box_codes import seed_box_codes
+
+    # The migration state's model, like the data migration (no audit: platform reference data).
+    state = kwargs.get("apps") or global_apps
+    try:
+        model = state.get_model("payroll", "T4BoxCode")
+    except LookupError:  # migrated to a state before 0010
+        return
+    seed_box_codes(model)
 
 
 def _sweep_run(organisation: Any) -> Any:

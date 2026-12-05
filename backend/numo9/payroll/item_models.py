@@ -323,3 +323,71 @@ class PayItemType(AuditedModel, OrgOwnedModel):
         if self.pk:
             others = others.exclude(pk=self.pk)
         return others.exists()
+
+
+# ---- slip boxes and codes (N-03-T03) -------------------------------------------------------------
+
+
+class SlipType(models.TextChoices):
+    T4 = "T4", _("T4")
+    T4A = "T4A", _("T4A")
+    RL1 = "RL1", _("RL-1")
+
+
+class BoxKind(models.TextChoices):
+    BOX = "box", _("Box")
+    CODE = "code", _("Other-information code")
+
+
+class T4BoxCode(models.Model):
+    """A box or other-information code of a T4, T4A or RL-1 slip (N-03-T03) — platform reference
+    data, the same for every organisation, seeded from ``data/slip_box_codes.json``
+    (``numo9.payroll.box_codes``):
+
+    - ``slip`` / ``kind`` (box or other-information code) / ``code`` (``14``, ``40``, ``048``,
+      ``A``): unique per slip;
+    - ``title`` and ``description`` in English with their French text (``title_fr``,
+      ``description_fr``) — the picker shows the user's language and searches both;
+    - ``included_in`` — the box that already includes the amount (T4 code 40 → box 14, RL-1 box
+      W → box A); ``active`` — retired codes stay for history but aren't offered.
+    """
+
+    slip = models.CharField(_("slip"), max_length=4, choices=SlipType.choices)
+    kind = models.CharField(_("kind"), max_length=4, choices=BoxKind.choices)
+    code = models.CharField(_("code"), max_length=6)
+    title = models.CharField(_("title"), max_length=200)
+    title_fr = models.CharField(_("title (French)"), max_length=200)
+    description = models.CharField(_("description"), max_length=300, blank=True)
+    description_fr = models.CharField(_("description (French)"), max_length=300, blank=True)
+    included_in = models.CharField(_("included in box"), max_length=4, blank=True)
+    sort = models.PositiveSmallIntegerField(_("order"), default=0)
+    active = models.BooleanField(_("active"), default=True)
+
+    class Meta:
+        ordering = ("slip", "kind", "sort", "code")
+        verbose_name = _("slip box or code")
+        verbose_name_plural = _("slip boxes and codes")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=("slip", "code"), name="payroll_boxcode_unique"),
+            models.CheckConstraint(
+                condition=models.Q(slip__in=SlipType.values), name="payroll_boxcode_slip_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=BoxKind.values), name="payroll_boxcode_kind_valid"
+            ),
+            # Only T4 has other-information codes.
+            models.CheckConstraint(
+                condition=models.Q(kind=BoxKind.BOX) | models.Q(slip=SlipType.T4),
+                name="payroll_boxcode_codes_on_t4",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.get_slip_display()} {self.code} — {self.title}"
+
+    def title_in(self, language: str | None) -> str:
+        return self.title_fr if (language or "").lower().startswith("fr") else self.title
+
+    def description_in(self, language: str | None) -> str:
+        french = (language or "").lower().startswith("fr")
+        return self.description_fr if french else self.description

@@ -27159,6 +27159,36 @@ msgstr "imposable — provincial"
 msgid "vacationable"
 msgstr "ouvre droit à la paie de vacances"
 
+msgid "Box"
+msgstr "Case"
+
+msgid "Other-information code"
+msgstr "Code « Autres renseignements »"
+
+msgid "RL-1"
+msgstr "Relevé 1"
+
+msgid "T4"
+msgstr "T4"
+
+msgid "T4A"
+msgstr "T4A"
+
+msgid "description (French)"
+msgstr "description (français)"
+
+msgid "included in box"
+msgstr "comprise dans la case"
+
+msgid "slip"
+msgstr "feuillet"
+
+msgid "slip box or code"
+msgstr "case ou code de feuillet"
+
+msgid "slip boxes and codes"
+msgstr "cases et codes de feuillets"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
