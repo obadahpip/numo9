@@ -56,6 +56,12 @@ class FinanceConfig(AppConfig):
 
         declare(*CREDIT_TERMS_DEFAULT_FORMULAS)
 
+        # The finance KPIs: group "finance", data sources, default formulas and KPI specs, re-seeded
+        # after every migrate / flush (FN-05-T10; migration 0021 seeds them first).
+        from .kpis import register as register_kpis
+
+        register_kpis()
+
         # The dashboard tile "Loan payments" (FN-03-T17, K-05 widget library).
         from .widget import register as register_widget
 
