@@ -14,13 +14,21 @@ so the steps are tested without a database and the same figures are stored in a 
     than the carry-forward period (``rules()``: 20 years, data) are expired and not offered. A loss
     year (net income for tax ≤ 0) applies nothing and creates a loss of −NI for tax.
     **Taxable income** = NI for tax − loss applied (never below 0).
+5   ``federal_steps`` (G-08-T07) — the business limit = the federal limit (data, pro-rated by days
+    when it changes in the year) × the corporation's share (associated group) × (1 − the entered
+    reduction %) × days / 365 for a **short tax year**; a CCPC's taxable income up to that limit
+    at the small business rate, the rest at the general rate (both data, pro-rated by days); a
+    non-CCPC has no small business deduction. Each part's tax is rounded to the cent.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from decimal import Decimal
+from fractions import Fraction
 from typing import Any
+
+from .rates import DAYS_IN_YEAR, PeriodRate, format_percent, to_money
 
 ZERO = Decimal("0.00")
 
@@ -211,8 +219,121 @@ def loss_steps(
     )
 
 
+@dataclass(frozen=True)
+class LimitTerms:
+    """How the business limit is shared, reduced and pro-rated for the year."""
+
+    share: Decimal = Decimal("100")  # % of the associated group's limit
+    reduction: Decimal = Decimal("0")  # % ground down (taxable capital / passive income)
+    days: int = DAYS_IN_YEAR
+    is_short: bool = False
+
+    @property
+    def factor(self) -> Fraction:
+        value = Fraction(self.share) / 100 * (1 - Fraction(self.reduction) / 100)
+        if self.is_short:
+            value *= Fraction(min(self.days, DAYS_IN_YEAR), DAYS_IN_YEAR)
+        return value
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "share": cents(self.share),
+            "reduction": cents(self.reduction),
+            "days": self.days,
+            "is_short": self.is_short,
+            "fraction": f"{min(self.days, DAYS_IN_YEAR)}/{DAYS_IN_YEAR}" if self.is_short else "1",
+        }
+
+
+def business_limit(base: Fraction | None, terms: LimitTerms) -> Decimal:
+    """The year's business limit from the data limit and the terms (module docstring)."""
+    if base is None:
+        return ZERO
+    return to_money(base * terms.factor)
+
+
+def tax_at(income: Decimal, rate: PeriodRate) -> Decimal:
+    """``income × rate``, half-up to the cent (the rate is exact, pro-rated by days)."""
+    return to_money(Fraction(income) * rate.percent / 100)
+
+
+@dataclass(frozen=True)
+class FederalSteps:
+    taxable_income: Decimal
+    ccpc: bool
+    terms: LimitTerms
+    limit: Decimal
+    small: PeriodRate
+    general: PeriodRate
+    small_income: Decimal
+    general_income: Decimal
+    small_tax: Decimal
+    general_tax: Decimal
+
+    @property
+    def total(self) -> Decimal:
+        return self.small_tax + self.general_tax
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "ccpc": self.ccpc,
+            "terms": self.terms.as_dict(),
+            "base_limit": (
+                None
+                if self.small.business_limit is None
+                else cents(to_money(self.small.business_limit))
+            ),
+            "business_limit": cents(self.limit),
+            "small_business": {
+                "income": cents(self.small_income),
+                "rate": format_percent(self.small.percent),
+                "tax": cents(self.small_tax),
+                "rate_detail": self.small.as_dict(),
+            },
+            "general": {
+                "income": cents(self.general_income),
+                "rate": format_percent(self.general.percent),
+                "tax": cents(self.general_tax),
+                "rate_detail": self.general.as_dict(),
+            },
+            "total": cents(self.total),
+        }
+
+
+def federal_steps(
+    taxable_income: Decimal,
+    *,
+    ccpc: bool,
+    small: PeriodRate,
+    general: PeriodRate,
+    terms: LimitTerms,
+) -> FederalSteps:
+    """Step 5 (module docstring)."""
+    income = max(ZERO, Decimal(taxable_income))
+    limit = business_limit(small.business_limit, terms) if ccpc else ZERO
+    small_income = min(income, limit)
+    general_income = income - small_income
+    return FederalSteps(
+        taxable_income=income,
+        ccpc=ccpc,
+        terms=terms,
+        limit=limit,
+        small=small,
+        general=general,
+        small_income=small_income,
+        general_income=general_income,
+        small_tax=tax_at(small_income, small),
+        general_tax=tax_at(general_income, general),
+    )
+
+
 __all__ = [
     "ZERO",
+    "FederalSteps",
+    "LimitTerms",
+    "business_limit",
+    "federal_steps",
+    "tax_at",
     "Adjustment",
     "AvailableLoss",
     "IncomeSteps",

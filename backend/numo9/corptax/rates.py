@@ -35,6 +35,8 @@ from typing import Any
 from django.utils.translation import gettext as _
 
 SEED_PATH = Path(__file__).parent / "data" / "corporate_tax_rates_ca.json"
+#: The denominator of the short-year pro-ration (as for CCA: always 365).
+DAYS_IN_YEAR = 365
 
 
 @cache
@@ -259,6 +261,7 @@ def check_overlap(row: Any) -> None:
 
 
 __all__ = [
+    "DAYS_IN_YEAR",
     "PeriodRate",
     "RateMissing",
     "Segment",
