@@ -560,3 +560,19 @@ FIGURE_MODELS: tuple[type[EditionRow], ...] = (
     MiscConstant,
     ClaimCode,
 )
+
+
+# Pay schedules and pay runs (N-02): their own module, registered with the app here.
+from .run_models import (  # noqa: E402
+    HolidayRule,
+    PayFrequency,
+    PaySchedule,
+    PayScheduleError,
+)
+
+__all__ = [
+    "HolidayRule",
+    "PayFrequency",
+    "PaySchedule",
+    "PayScheduleError",
+]

@@ -23302,3 +23302,71 @@ msgstr ""
 #, python-format
 msgid "There is no %(year)s statutory holiday calendar for %(jurisdiction)s yet."
 msgstr ""
+
+msgid "Bi-weekly"
+msgstr ""
+
+msgid "Semi-monthly"
+msgstr ""
+
+msgid "Previous business day"
+msgstr ""
+
+msgid "Next business day"
+msgstr ""
+
+msgid "No adjustment"
+msgstr ""
+
+msgid "pay periods a year"
+msgstr ""
+
+msgid "Used to annualise pay for income tax (T4127 factor P)."
+msgstr ""
+
+msgid "first day of a pay period"
+msgstr ""
+
+msgid "Pay periods repeat from this day."
+msgstr ""
+
+msgid "days from period end to pay date"
+msgstr ""
+
+msgid "0 pays on the last day of the period; 6 pays six days after it."
+msgstr ""
+
+msgid "pay date on a holiday or weekend"
+msgstr ""
+
+msgid "statutory holidays of"
+msgstr ""
+
+msgid "Empty: the organisation's province."
+msgstr ""
+
+msgid "pay schedule"
+msgstr ""
+
+msgid "pay schedules"
+msgstr ""
+
+msgid "Give the pay schedule a name."
+msgstr ""
+
+#, python-format
+msgid "There's already a pay schedule called %(name)s."
+msgstr ""
+
+msgid "Choose weekly, bi-weekly, semi-monthly or monthly."
+msgstr ""
+
+msgid "Semi-monthly periods run from the 1st to the 15th and from the 16th to the end of the month: start on the 1st or the 16th."
+msgstr ""
+
+msgid "Monthly periods start on the 1st to the 28th, so every month has one."
+msgstr ""
+
+#, python-format
+msgid "The pay date is from %(min)s to %(max)s days after the last day of the period."
+msgstr ""

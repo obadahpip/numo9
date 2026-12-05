@@ -23456,7 +23456,7 @@ msgid "registration"
 msgstr "inscription fiscale"
 
 msgid "frequency"
-msgstr ""
+msgstr "fréquence"
 
 #, fuzzy
 #| msgid "CRA approval reference"
@@ -25039,6 +25039,74 @@ msgstr "Ajoutez ou masquez un jour férié."
 #, python-format
 msgid "There is no %(year)s statutory holiday calendar for %(jurisdiction)s yet."
 msgstr "Il n’y a pas encore de calendrier des jours fériés %(year)s pour %(jurisdiction)s."
+
+msgid "Bi-weekly"
+msgstr "Aux deux semaines"
+
+msgid "Semi-monthly"
+msgstr "Bimensuel"
+
+msgid "Previous business day"
+msgstr "Jour ouvrable précédent"
+
+msgid "Next business day"
+msgstr "Jour ouvrable suivant"
+
+msgid "No adjustment"
+msgstr "Aucun ajustement"
+
+msgid "pay periods a year"
+msgstr "périodes de paie par année"
+
+msgid "Used to annualise pay for income tax (T4127 factor P)."
+msgstr "Sert à annualiser la paie pour l’impôt sur le revenu (facteur P de la T4127)."
+
+msgid "first day of a pay period"
+msgstr "premier jour d’une période de paie"
+
+msgid "Pay periods repeat from this day."
+msgstr "Les périodes de paie se répètent à partir de ce jour."
+
+msgid "days from period end to pay date"
+msgstr "jours entre la fin de la période et la date de paie"
+
+msgid "0 pays on the last day of the period; 6 pays six days after it."
+msgstr "0 paie le dernier jour de la période; 6 paie six jours après."
+
+msgid "pay date on a holiday or weekend"
+msgstr "date de paie un jour férié ou une fin de semaine"
+
+msgid "statutory holidays of"
+msgstr "jours fériés de"
+
+msgid "Empty: the organisation's province."
+msgstr "Vide : la province de l’organisation."
+
+msgid "pay schedule"
+msgstr "calendrier de paie"
+
+msgid "pay schedules"
+msgstr "calendriers de paie"
+
+msgid "Give the pay schedule a name."
+msgstr "Donnez un nom au calendrier de paie."
+
+#, python-format
+msgid "There's already a pay schedule called %(name)s."
+msgstr "Il existe déjà un calendrier de paie nommé %(name)s."
+
+msgid "Choose weekly, bi-weekly, semi-monthly or monthly."
+msgstr "Choisissez hebdomadaire, aux deux semaines, bimensuel ou mensuel."
+
+msgid "Semi-monthly periods run from the 1st to the 15th and from the 16th to the end of the month: start on the 1st or the 16th."
+msgstr "Les périodes bimensuelles vont du 1er au 15 et du 16 à la fin du mois : commencez le 1er ou le 16."
+
+msgid "Monthly periods start on the 1st to the 28th, so every month has one."
+msgstr "Les périodes mensuelles commencent entre le 1er et le 28, pour que chaque mois en ait une."
+
+#, python-format
+msgid "The pay date is from %(min)s to %(max)s days after the last day of the period."
+msgstr "La date de paie se situe de %(min)s à %(max)s jours après le dernier jour de la période."
 
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
