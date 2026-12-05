@@ -1,15 +1,29 @@
-"""Corporate tax routes, under /api/v1/ (G-08-T14): ``o/<org>/tax/corporate/…`` (``api``).
+"""Corporate tax routes, under /api/v1/ (G-08-T14): ``o/<org>/tax/corporate/…`` (``api``), and
+the tax-purpose statements ``o/<org>/reports/tax-statements/{is,bs}`` (K-08, ``statements_api``).
 Included from ``numo9.urls`` beside the tax engine's and the CCA claim's routes; the tax year is a
 number, so ``tax/corporate/profile`` never meets it."""
 
 from django.urls import path
 
-from . import api, rates_api
+from . import api, rates_api, statements_api
 
 BASE = "o/<uuid:org>/tax/corporate"
 YEAR = f"{BASE}/<int:tax_year>"
 
 urlpatterns = [
+    # K-08: the tax-purpose statements, beside the other reports.
+    path(
+        "o/<uuid:org>/reports/tax-statements/is",
+        statements_api.TaxStatementView.as_view(),
+        {"kind": "is"},
+        name="report-tax-income-statement",
+    ),
+    path(
+        "o/<uuid:org>/reports/tax-statements/bs",
+        statements_api.TaxStatementView.as_view(),
+        {"kind": "bs"},
+        name="report-tax-balance-sheet",
+    ),
     path(f"{BASE}/profile", api.ProfileView.as_view(), name="tax-corporate-profile"),
     path(f"{BASE}/rates", rates_api.OrgRatesView.as_view(), name="tax-corporate-rates"),
     path(

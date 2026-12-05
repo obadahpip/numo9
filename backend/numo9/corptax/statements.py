@@ -34,6 +34,7 @@ from numo9.reports.engine import (
     ParamSpec,
     ReportDefinition,
     ReportError,
+    ReportResult,
     ReportRow,
     register,
 )
@@ -331,8 +332,26 @@ class _TaxStatement(ReportDefinition):
     def totals(self, rows: Sequence[ReportRow], params: dict[str, Any]) -> list[ReportRow]:
         return []
 
-    def alerts(self, organisation: Any, result: Any) -> list[dict[str, Any]]:
-        return []
+    def run_with_extras(self, organisation: Any, raw: Any = None) -> tuple[ReportResult, Any]:
+        """The run and the builder's ``TaxStatement`` (its extras: tax line, explanations, UCC
+        reconciliation, loss carry-forward, staleness); the alerts are the builder's."""
+        from numo9.tenancy.context import org_context
+
+        with org_context(organisation):
+            params = self.clean_params(raw)
+            data = self.query(organisation, params)
+        result = ReportResult(
+            self,
+            params,
+            self.columns(params),
+            self.rows(data, params),
+            [],
+            list(data.extras.get("alerts", [])),
+        )
+        return result, data
+
+    def run(self, organisation: Any, raw: Any = None) -> ReportResult:
+        return self.run_with_extras(organisation, raw)[0]
 
 
 @register
