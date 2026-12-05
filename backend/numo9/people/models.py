@@ -547,6 +547,8 @@ class Department(AuditedModel, OrgOwnedModel):
             errors.setdefault("name", []).append(
                 ValidationError(_("Give the department a name."), code="people.department.name")
             )
+        if self.pk and self.tracking_option:
+            self._check_tracking_change(errors)
         if self.parent_id is not None:
             from .structure import check_parent
 
@@ -557,6 +559,31 @@ class Department(AuditedModel, OrgOwnedModel):
                     errors.setdefault(field, []).extend(problems)
         if errors:
             raise PeopleError(errors)
+
+    def _check_tracking_change(self, errors: dict[str, list[ValidationError]]) -> None:
+        """M-02-T07: an option journal lines already carry stays (reports group by it)."""
+        from .tracking import option_in_use
+
+        before = (
+            Department._base_manager.filter(pk=self.pk)
+            .values_list("tracking_option", flat=True)
+            .first()
+        )
+        if (
+            before
+            and before != self.tracking_option
+            and option_in_use(self.organisation_id, before)
+        ):
+            errors.setdefault("tracking_option", []).append(
+                ValidationError(
+                    _(
+                        "Journal lines already carry department %(option)s: the cost centre "
+                        "can't change (the code and name can)."
+                    ),
+                    code="people.department.tracking_in_use",
+                    params={"option": before},
+                )
+            )
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         if not self.tracking_option:
