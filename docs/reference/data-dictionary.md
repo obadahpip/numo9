@@ -1914,6 +1914,47 @@ One version of a formula (H-11-T02) for one owner. Approved and retired versions
 | `approved_by_id`, `approved_at` | bigint → `accounts_user`, timestamptz | yes | Approver (never the author) and when; `approved_at` set unless draft (`formulas_formula_approved_dated`) |
 | `retired_at` | timestamptz | yes | Set when retired (`formulas_formula_retired_dated`) |
 | `created_at`, `updated_at` | timestamptz | no | |
+## Payroll — CRA tables (`payroll`) {#payroll}
+
+Statutory payroll figures as versioned platform data (N-12, N-01; [ADR-0014](../adr/0014-payroll-constants-as-versioned-data.md),
+[edition template](../payroll/edition-template.md)). Platform models (tenancy allow-list): the
+same for every organisation, no organisation data.
+
+### `payroll_payrolledition` — Payroll edition {#payroll-payrolledition}
+
+One CRA / Revenu Québec publication ("T4127 July 2026") covering FED + the 13 provinces and
+territories. `PlatformAudited` (platform audit log; payload and report excluded from diffs).
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `public_id` | uuid | no | API id |
+| `tax_year` | smallint | no | 2000–2999 (`payroll_edition_tax_year_range`); `effective_from` is in it |
+| `name` | varchar(120) | no | Edition name |
+| `effective_from`, `effective_until` | date | no / yes | In force from; until (exclusive) — the day a later edition takes over (`payroll_edition_dates_ordered`) |
+| `status` | varchar(12) | no | `draft` → `validated` → `active` → `superseded` (`validated` → `draft` reopen); figures frozen from `validated`; in-force editions never edited; only drafts deleted |
+| `source_name`, `source_format` | varchar(255), varchar(4) | no | Uploaded file; `xlsx`, `csv`, `json` |
+| `checksum` | varchar(64) | no | SHA-256 of the file, unique (duplicate-upload guard) |
+| `source_payload`, `metadata`, `validation_report` | jsonb | no | Parsed figures; source / confirmation ("as confirmed by client/CRA T4127") / `confirmed`; semantic-check problems |
+| `uploaded_by_id`, `activated_by_id` | bigint → `accounts_user` | yes | Two-person rule: uploader ≠ activator |
+| `validated_at`, `activated_at`, `superseded_at` | timestamptz | yes | Lifecycle stamps |
+
+Constraint `payroll_edition_no_overlap`: GiST exclusion on `daterange(effective_from,
+effective_until, '[)')` for `active` / `superseded` — exactly one edition in force per day. Audit
+action `payroll.edition.activated` (meta: superseded editions).
+
+### Edition figures {#payroll-figures}
+
+Child tables keyed by `edition_id` (→ `payroll_payrolledition`, `CASCADE` — only drafts can be
+deleted); written only while the edition is a draft; every row has a `note` (provenance).
+
+| Table | Columns | Unique |
+|---|---|---|
+| `payroll_federalbracket` | `lower`, `upper` (null = last), `rate` (R, numeric(9, 6) 0–1), `constant` (K) | edition, lower |
+| `payroll_provincialbracket` | `jurisdiction` (AB … YT), `lower`, `upper`, `rate` (V), `constant` (KP) | edition, jurisdiction, lower |
+| `payroll_provincialconstant` | `jurisdiction`, `code` (`bpa`, `surtax_threshold_1` …), `value` numeric(16, 6) | edition, jurisdiction, code |
+| `payroll_statutoryconstant` | `plan` (CPP, CPP2, EI, EI_QC, QPP, QPP2, QPIP), `code`, `value` ≥ 0 | edition, plan, code |
+| `payroll_miscconstant` | `code` (`bpaf_max`, `cea`, `quebec_abatement` …), `value` | edition, code |
+| `payroll_claimcode` | `jurisdiction` (FED or province), `code` 0–10, `claim_from`, `claim_to`, `tc` | edition, jurisdiction, code |
 
 ## Notifications (`notifications`) {#notifications}
 
