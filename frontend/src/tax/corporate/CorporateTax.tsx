@@ -19,6 +19,10 @@
  * the chips; Confirm… (disabled while out of date) opens the dialog with the provision journal
  * preview and the attestation, and after confirming the label names who confirmed it with a link
  * to the posted journal.
+ *
+ * G-08-T20 (wireframe G-08.1 marker 9): the disclaimer under the computation — software, not tax
+ * advice; rates as data awaiting the client's confirmation; what isn't included — in the server's
+ * words (``numo9.corptax.disclaimer``), shown whether or not the year was computed.
  */
 import {
   Badge,
@@ -375,6 +379,20 @@ export function CorporateTaxScreen({ org, year }: { org: string; year: number })
               </aside>
             </div>
           </>
+        ) : null}
+        {data.disclaimer ? (
+          <aside
+            aria-labelledby="corporate-disclaimer"
+            className="flex flex-col gap-1 rounded-md border border-border bg-surface-muted p-4 text-sm"
+            data-testid="corporate-disclaimer"
+          >
+            <h2 id="corporate-disclaimer" className="text-base font-semibold">
+              {data.disclaimer.title}
+            </h2>
+            <p>{data.disclaimer.body}</p>
+            <p>{data.disclaimer.rates}</p>
+            <p className="text-fg-muted">{data.disclaimer.not_included}</p>
+          </aside>
         ) : null}
         {dialog === "profile" ? (
           <ProfileDialog

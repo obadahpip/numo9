@@ -199,6 +199,16 @@ export interface Computation {
   confirmed?: Version | null;
   changes_since_confirmed?: Diff | null;
   provision_preview?: Preview | null;
+  /** G-08-T20: the disclaimer (server copy, translated). */
+  disclaimer?: Disclaimer;
+}
+
+export interface Disclaimer {
+  version: string;
+  title: string;
+  body: string;
+  rates: string;
+  not_included: string;
 }
 
 export interface Profile {

@@ -82,6 +82,9 @@ it("shows the eight sourced steps, the chips and the estimate label", async () =
   ]) {
     expect(within(chips).getByRole("button", { name: text })).toBeInTheDocument();
   }
+  expect(screen.getByTestId("corporate-disclaimer")).toHaveTextContent(
+    "Numo9 is accounting software; it does not give tax advice.",
+  );
   await expectNoAxeViolations(container);
 });
 

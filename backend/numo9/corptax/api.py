@@ -141,9 +141,17 @@ def version_json(version: TaxComputationVersion | None, *, full: bool = True) ->
 
 
 def computation_json(organisation: Organisation, tax_year: int) -> dict[str, Any]:
+    from .disclaimer import disclaimer
+
     computation = computation_of(organisation, tax_year)
     if computation is None:
-        return {"tax_year": tax_year, "computed": False, "version": None, "label": "estimate"}
+        return {
+            "tax_year": tax_year,
+            "computed": False,
+            "version": None,
+            "label": "estimate",
+            "disclaimer": disclaimer(),
+        }
     current = latest(computation)
     confirmed = (
         version_of(computation, _number(computation, computation.confirmed_version_id))
@@ -169,6 +177,7 @@ def computation_json(organisation: Organisation, tax_year: int) -> dict[str, Any
         "provision_preview": (
             preview_of(computation, current) if current is not None and not is_confirmed else None
         ),
+        "disclaimer": disclaimer(),
     }
 
 

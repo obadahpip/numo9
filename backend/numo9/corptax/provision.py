@@ -38,6 +38,7 @@ from django.utils.translation import gettext as _
 
 from numo9.tenancy.context import org_context
 
+from .disclaimer import DISCLAIMER_VERSION, attestation_text
 from .figures import PROVISION_CATEGORY, PROVISION_SOURCE
 from .models import TaxComputation, TaxComputationVersion, VersionStatus
 from .steps import ZERO, cents
@@ -159,16 +160,6 @@ def preview(organisation: Any, tax_year: int, number: int) -> dict[str, Any]:
 
 
 # ---- confirm ----------------------------------------------------------------------------------
-
-
-#: What the accountant attests (stored with the audit event, G-08-T20).
-def attestation_text() -> str:
-    return str(
-        _(
-            "I reviewed this computation and its inputs. Numo9 provides software, not tax advice; "
-            "I confirm it as the accountant responsible."
-        )
-    )
 
 
 def lock_refusal(organisation: Any, day: dt.date, user: Any) -> ConfirmRefused | None:
@@ -352,6 +343,8 @@ def confirm(
                 "journal": None if entry is None else str(entry.public_id),
                 "loss_created": cents(version.loss_created),
                 "attestation": attestation_text(),
+                "disclaimer_version": DISCLAIMER_VERSION,
+                "confirmed_by": (person.name or person.email) if person is not None else None,
             },
             actor=person,
         )

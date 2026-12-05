@@ -235,8 +235,17 @@ export function diff(values: Partial<Diff> = {}): Diff {
   };
 }
 
+export const DISCLAIMER = {
+  version: "2026-12-1",
+  title: "About this computation",
+  body: "Numo9 is accounting software; it does not give tax advice. Until an accountant confirms it, it is an estimate for accountant review.",
+  rates: "Rates are data with their source and effective dates (client to confirm).",
+  not_included: "Not included: refundable taxes, credits, minimum taxes.",
+};
+
 export function computation(values: Partial<Computation> = {}): Computation {
   return {
+    disclaimer: DISCLAIMER,
     tax_year: YEAR,
     computed: true,
     year: { start: "2026-01-01", end: "2026-12-31" },
