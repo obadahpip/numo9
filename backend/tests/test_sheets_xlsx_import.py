@@ -60,8 +60,8 @@ def test_the_fixture_workbook_imports(org: Organisation) -> None:
     assert sheet.col_widths == {"A": 215}
     assert (sheet.frozen_rows, sheet.frozen_cols) == (1, 1)
     # unsupported formulas keep Excel's value (reported by L-04-T02)
-    assert cells["G2"] == 1234.5
-    assert cells["H2"] == 3234.5
+    assert cells["G2"]["v"] == 1234.5 and "f" not in cells["G2"]
+    assert cells["H2"]["v"] == 3234.5 and "f" not in cells["H2"]
     rates = tabs["Rates 2026"][1]
     assert rates["A2"] == {"f": "=A1*2", "v": 0.1}
 

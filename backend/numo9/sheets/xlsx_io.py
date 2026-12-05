@@ -12,9 +12,11 @@
 - number formats map to Numo9's (``currency`` for a currency symbol, ``percent``, ``date`` for a
   date format, ``text`` for ``@``, ``number`` for a numeric pattern, otherwise ``general``);
   comments, merged ranges, column widths (Excel characters → pixels) and freeze panes are kept;
-- a formula Numo9 can't run — one that doesn't parse (array formulas, ``A:A`` columns, 3-D
-  references, defined names…) or calls a function Numo9 doesn't have — keeps the value Excel
-  cached (L-04-T02 reports it);
+- **unsupported formulas are reported, never silently dropped** (L-04-T02): a formula that doesn't
+  parse (array formulas, ``A:A`` columns, 3-D references, defined names…) or calls a function
+  Numo9 doesn't have keeps the value Excel cached, gets a comment naming the original formula, and
+  is listed in the report (tab, cell, formula, ``reason`` — ``functions`` with the missing names,
+  ``syntax``, ``array`` or ``too_long``);
 - limits: 50 tabs, 10,000 rows × 200 columns, 50,000 filled cells per tab — anything beyond is
   left out and listed in ``truncated``.
 
@@ -232,6 +234,11 @@ def import_xlsx(organisation: Any, data: bytes, name: str, user: Any = None) -> 
             notes = []
             if comment is not None and str(comment.text or "").strip():
                 notes.append(str(comment.text).strip())
+            if formula and reason is not None:
+                notes.append(
+                    _("Imported from Excel: %(formula)s isn't supported, its value is kept.")
+                    % {"formula": formula[:500]}
+                )
             if notes:
                 author = str(getattr(comment, "author", "") or "") if comment is not None else ""
                 stored["c"] = {"text": "\n".join(notes)[:MAX_COMMENT], "by": author[:100]}

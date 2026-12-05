@@ -835,7 +835,8 @@ class SignOffView(LedgerScoped):
 
 class WorkbookImportView(LedgerScoped):
     """``POST sheets/import`` (multipart ``file``) — a new sheet from an Excel workbook (L-04):
-    tabs, values, formulas, formats, comments, merges, column widths, freeze panes."""
+    tabs, values, formulas, formats, comments, merges, column widths, freeze panes; ``report``
+    lists the unsupported formulas (values kept) and anything left out (L-04-T02)."""
 
     queryset = Workbook._base_manager.none()
     parser_classes = [MultiPartParser]
@@ -863,7 +864,7 @@ class WorkbookImportView(LedgerScoped):
             )
         except DjangoValidationError as error:
             return _refused(error)
-        return Response(workbook_body(made.workbook), status=201)
+        return Response({**workbook_body(made.workbook), "report": made.report()}, status=201)
 
 
 __all__ = ["SheetsError"]
