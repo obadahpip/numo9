@@ -542,8 +542,24 @@
       "status_label": "Active",
       "billable": true,
       "sort": 30,
-      "feature_count": 1,
+      "feature_count": 3,
       "features": [
+        {
+          "key": "payroll.hr_core.read",
+          "description": "See employees and contractors, their employment and province history (SIN and bank numbers masked)",
+          "description_i18n_key": "catalogue.feature.payroll.hr_core.read",
+          "area": "hr_core",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "payroll.hr_core.write",
+          "description": "Add, change, import and archive employees and contractors and change their status",
+          "description_i18n_key": "catalogue.feature.payroll.hr_core.write",
+          "area": "hr_core",
+          "action": "write",
+          "is_read_only": false
+        },
         {
           "key": "payroll.core.read",
           "description": "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date",
