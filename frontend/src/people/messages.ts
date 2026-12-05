@@ -536,3 +536,106 @@ export const mfm = defineMessages({
     description: "Reveal failed",
   },
 });
+
+/** The add-employee wizard (M-01-T14). */
+export const wzm = defineMessages({
+  title: {
+    id: "people.wizard.title",
+    defaultMessage: "New employee",
+    description: "Wizard heading",
+  },
+  steps: {
+    id: "people.wizard.steps",
+    defaultMessage: "Steps",
+    description: "Accessible name of the stepper",
+  },
+  step: {
+    id: "people.wizard.step",
+    defaultMessage:
+      "{step, select, essentials {Essentials} td1 {TD1 (placeholder)} bank {Bank (optional)} invite {Invite to self-service} other {{step}}}",
+    description: "Step names",
+  },
+  progress: {
+    id: "people.wizard.progress",
+    defaultMessage: "Step {current, number} of {total, number}: {name}",
+    description: "Announced when the step changes",
+  },
+  intro: {
+    id: "people.wizard.intro",
+    defaultMessage: "Only what is needed now — about 3 minutes. Everything else can wait.",
+    description: "Essentials step intro",
+  },
+  type: { id: "people.wizard.type", defaultMessage: "Type", description: "Field" },
+  sinHint: {
+    id: "people.wizard.sinHint",
+    defaultMessage: "Optional now. Formats as 123 456 789 and is checked as you type.",
+    description: "Hint under the SIN field",
+  },
+  sinInvalid: {
+    id: "people.wizard.sinInvalid",
+    defaultMessage:
+      "This SIN doesn't pass the CRA check-digit test. Please re-check the number on the employee's SIN letter.",
+    description: "Inline SIN error",
+  },
+  sinValid: {
+    id: "people.wizard.sinValid",
+    defaultMessage: "Check digit OK.",
+    description: "Inline SIN confirmation",
+  },
+  sinExpiry: {
+    id: "people.wizard.sinExpiry",
+    defaultMessage: "SIN expiry date",
+    description: "Field shown for a temporary SIN (starts with 9)",
+  },
+  sinExpiryHint: {
+    id: "people.wizard.sinExpiryHint",
+    defaultMessage: "A temporary SIN (starting with 9) needs its expiry date.",
+    description: "Hint",
+  },
+  td1Body: {
+    id: "people.wizard.td1Body",
+    defaultMessage:
+      "Until earnings and deductions arrive (N-03), the employee is set up with the basic personal amount (claim code 1). You can record the signed TD1 later.",
+    description: "TD1 placeholder step",
+  },
+  bankBody: {
+    id: "people.wizard.bankBody",
+    defaultMessage:
+      "Optional. Skip it and the employee is paid by cheque until bank details are entered — the employee can add them in self-service.",
+    description: "Bank step intro",
+  },
+  inviteLabel: {
+    id: "people.wizard.inviteLabel",
+    defaultMessage: "Send {email} an invitation to self-service (Employee role)",
+    description: "Checkbox",
+  },
+  inviteNoEmail: {
+    id: "people.wizard.inviteNoEmail",
+    defaultMessage: "Add an email address to invite the employee to self-service.",
+    description: "Invite step without an email",
+  },
+  draftNote: {
+    id: "people.wizard.draftNote",
+    defaultMessage: "Saved as a draft. You can leave and resume from the employee list.",
+    description: "Shown after the first step",
+  },
+  back: { id: "people.wizard.back", defaultMessage: "Back", description: "Button" },
+  next: { id: "people.wizard.next", defaultMessage: "Next", description: "Button (Enter)" },
+  skip: { id: "people.wizard.skip", defaultMessage: "Skip", description: "Button" },
+  finish: {
+    id: "people.wizard.finish",
+    defaultMessage: "Add employee",
+    description: "Last step: activates the employee",
+  },
+  cancel: { id: "people.wizard.cancel", defaultMessage: "Cancel", description: "Link" },
+  failed: {
+    id: "people.wizard.failed",
+    defaultMessage: "Some details need attention.",
+    description: "Error summary",
+  },
+  inviteFailed: {
+    id: "people.wizard.inviteFailed",
+    defaultMessage: "The employee was added, but the invitation couldn't be sent.",
+    description: "Invitation failed",
+  },
+});

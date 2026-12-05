@@ -10201,6 +10201,31 @@
       "revealing": "Checking…",
       "sin": "SIN",
       "wrongPassword": "That password isn't right. Try again."
+    },
+    "wizard": {
+      "back": "Back",
+      "bankBody": "Optional. Skip it and the employee is paid by cheque until bank details are entered — the employee can add them in self-service.",
+      "cancel": "Cancel",
+      "draftNote": "Saved as a draft. You can leave and resume from the employee list.",
+      "failed": "Some details need attention.",
+      "finish": "Add employee",
+      "intro": "Only what is needed now — about 3 minutes. Everything else can wait.",
+      "inviteFailed": "The employee was added, but the invitation couldn't be sent.",
+      "inviteLabel": "Send {email} an invitation to self-service (Employee role)",
+      "inviteNoEmail": "Add an email address to invite the employee to self-service.",
+      "next": "Next",
+      "progress": "Step {current, number} of {total, number}: {name}",
+      "sinExpiry": "SIN expiry date",
+      "sinExpiryHint": "A temporary SIN (starting with 9) needs its expiry date.",
+      "sinHint": "Optional now. Formats as 123 456 789 and is checked as you type.",
+      "sinInvalid": "This SIN doesn't pass the CRA check-digit test. Please re-check the number on the employee's SIN letter.",
+      "sinValid": "Check digit OK.",
+      "skip": "Skip",
+      "step": "{step, select, essentials {Essentials} td1 {TD1 (placeholder)} bank {Bank (optional)} invite {Invite to self-service} other {{step}}}",
+      "steps": "Steps",
+      "td1Body": "Until earnings and deductions arrive (N-03), the employee is set up with the basic personal amount (claim code 1). You can record the signed TD1 later.",
+      "title": "New employee",
+      "type": "Type"
     }
   },
   "kpis": {
