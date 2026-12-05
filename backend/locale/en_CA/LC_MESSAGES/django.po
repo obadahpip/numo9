@@ -25129,3 +25129,68 @@ msgstr ""
 
 msgid "Sign in to send reminders."
 msgstr ""
+
+#, python-format
+msgid "%(worker)s has no TD1 claim amounts. Enter their federal and provincial TD1 before calculating income tax."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s has no SIN. Slips, the ROE and remittances need it."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s's SIN doesn't pass the CRA check digit. Re-check the number."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s's temporary SIN expired on %(expiry)s. Ask for their new SIN or a renewed permit."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s was terminated on %(date)s, before this period, but has hours or earnings in it. Remove them, or pay them in a termination run."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s's net pay is negative (%(net)s). Reduce the deductions or add earnings."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s is paid by direct deposit but has no bank details."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s's province of employment changed on %(date)s (%(before)s → %(after)s). This run uses %(used)s, the province on the pay date."
+msgstr ""
+
+msgid "No terminated employee has hours in this period."
+msgstr ""
+
+msgid "No employee has a negative net pay."
+msgstr ""
+
+msgid "Every account the payroll journal needs is mapped."
+msgstr ""
+
+msgid "Everyone paid by direct deposit has bank details."
+msgstr ""
+
+msgid "No province of employment changed during the period."
+msgstr ""
+
+#, python-format
+msgid "TD1 claim amounts are on file (%(count)d employee)."
+msgid_plural "TD1 claim amounts are on file (%(count)d employees)."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "Every employee has a SIN (%(count)d employee)."
+msgid_plural "Every employee has a SIN (%(count)d employees)."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "SINs pass the CRA check digit (%(count)d employee)."
+msgid_plural "SINs pass the CRA check digit (%(count)d employees)."
+msgstr[0] ""
+msgstr[1] ""
