@@ -11,6 +11,7 @@ TAB = f"{ORG}sheets/<uuid:workbook_public_id>/tabs/<uuid:public_id>"
 urlpatterns = [
     path(f"{ORG}sheets", api.WorkbookListView.as_view(), name="sheets"),
     path(f"{ORG}sheets/templates", api.TemplateListView.as_view(), name="sheet-templates"),
+    path(f"{ORG}sheets/import", api.WorkbookImportView.as_view(), name="sheets-import"),
     path(
         f"{ORG}sheets/templates/<uuid:public_id>/instantiate",
         api.TemplateInstantiateView.as_view(),

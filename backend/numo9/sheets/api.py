@@ -49,6 +49,7 @@ from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound, ValidationError
+from rest_framework.parsers import MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -827,6 +828,42 @@ class SignOffView(LedgerScoped):
         except DjangoValidationError as error:
             return _refused(error)
         return Response(workbook_body(_workbook(public_id)))
+
+
+# ---- XLSX import / export (L-04) -----------------------------------------------------------------
+
+
+class WorkbookImportView(LedgerScoped):
+    """``POST sheets/import`` (multipart ``file``) — a new sheet from an Excel workbook (L-04):
+    tabs, values, formulas, formats, comments, merges, column widths, freeze panes."""
+
+    queryset = Workbook._base_manager.none()
+    parser_classes = [MultiPartParser]
+
+    @requires_permission(SHEETS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="sheets_import",
+        request={"multipart/form-data": OpenApiTypes.OBJECT},
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        from numo9.files.models import MAX_FILE_SIZE
+
+        from .xlsx_io import import_xlsx
+
+        upload = request.FILES.get("file")
+        if upload is None:
+            raise ValidationError({"file": [_("Choose an Excel file (.xlsx).")]})
+        if upload.size and upload.size > MAX_FILE_SIZE:
+            raise ValidationError({"file": [_("Files are limited to 25 MB.")]})
+        try:
+            made = import_xlsx(
+                current_org(), upload.read(), upload.name or "sheet.xlsx", _user(request)
+            )
+        except DjangoValidationError as error:
+            return _refused(error)
+        return Response(workbook_body(made.workbook), status=201)
 
 
 __all__ = ["SheetsError"]

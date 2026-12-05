@@ -46,6 +46,8 @@ TAG_MAX = 40
 MAX_TABS = 50
 #: A tab name: Excel's rules (31 characters, no : \ / ? * [ ], no leading / trailing quote).
 TAB_NAME = re.compile(r"^(?!')[^:\\/?*\[\]]{1,31}(?<!')$")
+#: A merged range (L-04): two cell addresses.
+MERGE = re.compile(r"^[A-Z]{1,3}[1-9][0-9]{0,4}:[A-Z]{1,3}[1-9][0-9]{0,4}$")
 
 
 class SheetsError(ValidationError):
@@ -236,6 +238,8 @@ class Worksheet(OrgOwnedModel):
     frozen_rows = models.PositiveSmallIntegerField(_("frozen rows"), default=0)
     frozen_cols = models.PositiveSmallIntegerField(_("frozen columns"), default=0)
     col_widths = models.JSONField(_("column widths"), default=dict, blank=True)
+    #: Merged ranges (``["A1:C1"]``) kept from an XLSX import and written back on export (L-04).
+    merges = models.JSONField(_("merged cells"), default=list, blank=True)
 
     class Meta:
         ordering = ("workbook", "position", "id")
@@ -293,6 +297,12 @@ class Worksheet(OrgOwnedModel):
         if self.frozen_rows > MAX_ROWS or self.frozen_cols > MAX_COLS:
             raise SheetsError.on(
                 "frozen_rows", _("Freeze panes must stay inside the sheet."), "sheets.sheet.frozen"
+            )
+        if not isinstance(self.merges, list) or not all(
+            isinstance(m, str) and MERGE.match(m) for m in self.merges
+        ):
+            raise SheetsError.on(
+                "merges", _("Merged cells are ranges like A1:C1."), "sheets.sheet.merges"
             )
         if not isinstance(self.col_widths, dict) or not all(
             isinstance(w, int) and 24 <= w <= 1000 for w in self.col_widths.values()
