@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Management pack builder">
+<title>Numo9 wireframe — Management pack builder</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Refined Interiors Inc.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Reports</text>
+<rect x="972" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reports › Management packs › Year-end pack 2026</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Year-end pack 2026</text>
+<rect x="250" y="108" width="120" height="20" rx="10" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="310.0" y="122" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Draft definition</text>
+<rect x="1100" y="104" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1170.0" y="124.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Save definition</text>
+<rect x="1252" y="104" width="164" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1334.0" y="124.0" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Generate pack</text>
+<circle cx="1404" cy="96" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="100" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="150" width="300" height="720" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="178" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Add a section</text>
+<circle cx="310" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="310" y="174" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="40" y="214" font-size="10" fill="#5B6472" font-weight="700" text-anchor="start">REPORTS</text>
+<rect x="40" y="224" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="245" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Profit and loss</text>
+<rect x="40" y="262" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="283" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Balance sheet</text>
+<rect x="40" y="300" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="321" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Cash flow</text>
+<rect x="40" y="338" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="359" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Aged receivables</text>
+<rect x="40" y="376" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="397" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Aged payables</text>
+<rect x="40" y="414" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="435" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Budget vs actual</text>
+<rect x="40" y="452" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="473" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Book reconciliation</text>
+<text x="40" y="504" font-size="10" fill="#5B6472" font-weight="700" text-anchor="start">OTHER</text>
+<rect x="40" y="514" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="535" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  KPIs</text>
+<rect x="40" y="552" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="573" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Commentary</text>
+<rect x="40" y="590" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="611" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Engagement report</text>
+<rect x="40" y="628" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="649" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Financing (FN-05)</text>
+<text x="296" y="649" font-size="10" fill="#5B6472" font-weight="400" text-anchor="end">registered by app</text>
+<rect x="40" y="666" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="687" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+  Inventory (H-13)</text>
+<text x="296" y="687" font-size="10" fill="#5B6472" font-weight="400" text-anchor="end">registered by app</text>
+<text x="40" y="724" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Sections outside the package are</text>
+<text x="40" y="740" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">greyed with the product they need.</text>
+<rect x="340" y="150" width="560" height="720" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="356" y="178" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Pack contents (drag to reorder)</text>
+<circle cx="886" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="886" y="174" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="356" y="196" width="528" height="44" rx="6" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="370" y="223" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Cover · Contents · Practice branding</text>
+<text x="870" y="223" font-size="11" fill="#5B6472" font-weight="400" text-anchor="end">always first</text>
+<rect x="356" y="252" width="528" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="372" y="283" font-size="14" fill="#5B6472" font-weight="700" text-anchor="start">⋮⋮</text>
+<text x="398" y="283" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1.  Engagement report — Compilation (CSRS 4200)</text>
+<text x="808" y="283" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">↑ ↓</text>
+<text x="866" y="283" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">✕</text>
+<rect x="356" y="312" width="528" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="372" y="343" font-size="14" fill="#5B6472" font-weight="700" text-anchor="start">⋮⋮</text>
+<text x="398" y="343" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2.  Profit and loss</text>
+<text x="808" y="343" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">↑ ↓</text>
+<text x="866" y="343" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">✕</text>
+<rect x="356" y="372" width="528" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="372" y="403" font-size="14" fill="#5B6472" font-weight="700" text-anchor="start">⋮⋮</text>
+<text x="398" y="403" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3.  Balance sheet</text>
+<text x="808" y="403" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">↑ ↓</text>
+<text x="866" y="403" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">✕</text>
+<rect x="356" y="432" width="528" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="372" y="463" font-size="14" fill="#5B6472" font-weight="700" text-anchor="start">⋮⋮</text>
+<text x="398" y="463" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4.  Cash flow</text>
+<text x="808" y="463" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">↑ ↓</text>
+<text x="866" y="463" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">✕</text>
+<rect x="356" y="492" width="528" height="52" rx="6" fill="#FFF6CC" stroke="#B38F00" stroke-width="1"/>
+<text x="372" y="523" font-size="14" fill="#5B6472" font-weight="700" text-anchor="start">⋮⋮</text>
+<text x="398" y="523" font-size="13" fill="#111111" font-weight="600" text-anchor="start">5.  Commentary — Results for the year</text>
+<text x="808" y="523" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">↑ ↓</text>
+<text x="866" y="523" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">✕</text>
+<rect x="356" y="552" width="528" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="372" y="583" font-size="14" fill="#5B6472" font-weight="700" text-anchor="start">⋮⋮</text>
+<text x="398" y="583" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6.  Aged receivables</text>
+<text x="808" y="583" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">↑ ↓</text>
+<text x="866" y="583" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">✕</text>
+<rect x="356" y="612" width="528" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="372" y="643" font-size="14" fill="#5B6472" font-weight="700" text-anchor="start">⋮⋮</text>
+<text x="398" y="643" font-size="13" fill="#111111" font-weight="400" text-anchor="start">7.  Book reconciliation</text>
+<text x="808" y="643" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">↑ ↓</text>
+<text x="866" y="643" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">✕</text>
+<circle cx="346" cy="560" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="346" y="564" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="356" y="696" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Keyboard: focus a section, Alt+↑ / Alt+↓ moves it (announced).</text>
+<rect x="356" y="712" width="528" height="110" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="370" y="734" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Section 5 · Commentary</text>
+<text x="370" y="756" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Title: Results for the year</text>
+<text x="370" y="776" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Revenue grew 12 % on the new trade accounts; travel costs …</text>
+<circle cx="870" cy="724" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="870" y="728" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="916" y="150" width="500" height="720" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="932" y="178" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Preview</text>
+<circle cx="1402" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1402" y="174" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="932" y="196" width="140" height="180" rx="2" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="942" y="208" width="50" height="10" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<line x1="942" y1="236" x2="1062" y2="236" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="254" x2="1062" y2="254" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="272" x2="1062" y2="272" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="290" x2="1062" y2="290" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="308" x2="1062" y2="308" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="326" x2="1062" y2="326" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1002" y="366" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Cover</text>
+<rect x="1090" y="196" width="140" height="180" rx="2" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="1100" y="208" width="50" height="10" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<line x1="1100" y1="236" x2="1220" y2="236" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="254" x2="1220" y2="254" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="272" x2="1220" y2="272" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="290" x2="1220" y2="290" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="308" x2="1220" y2="308" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="326" x2="1220" y2="326" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1160" y="366" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Contents</text>
+<rect x="1248" y="196" width="140" height="180" rx="2" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="1258" y="208" width="50" height="10" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<line x1="1258" y1="236" x2="1378" y2="236" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="254" x2="1378" y2="254" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="272" x2="1378" y2="272" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="290" x2="1378" y2="290" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="308" x2="1378" y2="308" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="326" x2="1378" y2="326" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1318" y="366" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Compilation</text>
+<rect x="932" y="406" width="140" height="180" rx="2" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="942" y="418" width="50" height="10" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<line x1="942" y1="446" x2="1062" y2="446" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="464" x2="1062" y2="464" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="482" x2="1062" y2="482" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="500" x2="1062" y2="500" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="518" x2="1062" y2="518" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="536" x2="1062" y2="536" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1002" y="576" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">P&amp;L</text>
+<rect x="1090" y="406" width="140" height="180" rx="2" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="1100" y="418" width="50" height="10" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<line x1="1100" y1="446" x2="1220" y2="446" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="464" x2="1220" y2="464" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="482" x2="1220" y2="482" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="500" x2="1220" y2="500" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="518" x2="1220" y2="518" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="536" x2="1220" y2="536" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1160" y="576" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Balance sheet</text>
+<rect x="1248" y="406" width="140" height="180" rx="2" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="1258" y="418" width="50" height="10" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<line x1="1258" y1="446" x2="1378" y2="446" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="464" x2="1378" y2="464" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="482" x2="1378" y2="482" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="500" x2="1378" y2="500" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="518" x2="1378" y2="518" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="536" x2="1378" y2="536" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1318" y="576" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Cash flow</text>
+<rect x="932" y="616" width="140" height="180" rx="2" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="942" y="628" width="50" height="10" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<line x1="942" y1="656" x2="1062" y2="656" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="674" x2="1062" y2="674" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="692" x2="1062" y2="692" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="710" x2="1062" y2="710" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="728" x2="1062" y2="728" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="942" y1="746" x2="1062" y2="746" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1002" y="786" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Commentary</text>
+<rect x="930" y="614" width="144" height="184" rx="2" fill="none" stroke="#B38F00" stroke-width="2"/>
+<rect x="1090" y="616" width="140" height="180" rx="2" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="1100" y="628" width="50" height="10" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<line x1="1100" y1="656" x2="1220" y2="656" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="674" x2="1220" y2="674" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="692" x2="1220" y2="692" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="710" x2="1220" y2="710" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="728" x2="1220" y2="728" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1100" y1="746" x2="1220" y2="746" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1160" y="786" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Aged AR</text>
+<rect x="1248" y="616" width="140" height="180" rx="2" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="1258" y="628" width="50" height="10" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<line x1="1258" y1="656" x2="1378" y2="656" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="674" x2="1378" y2="674" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="692" x2="1378" y2="692" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="710" x2="1378" y2="710" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="728" x2="1378" y2="728" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1258" y1="746" x2="1378" y2="746" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1318" y="786" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Book rec.</text>
+<text x="932" y="846" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Period: 1 Jan – 31 Dec 2026 · Accounting book · Draft — not for distribution</text>
+</svg>

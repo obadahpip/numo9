@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1500   Remaining: 1287   Progress: 53.82%
+TOTAL ATOMIC TASKS: 2787   Completed: 1501   Remaining: 1286   Progress: 53.86%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1985,7 +1985,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ❌ H-13-T14 — i18n keys, docs (KPI glossary with formulas)
 
 [K-06]
-❌ K-06-T01 — Wireframes: pack builder, template editor
+✅ K-06-T01 — Wireframes: pack builder, template editor
 ❌ K-06-T02 — PackDefinition (sections ordered, options) + PackRun (snapshot ts, status, file)
 ❌ K-06-T03 — EngagementTemplate (type NTR/Compilation/Review, scope practice, body with placeholders, version)
 ❌ K-06-T04 — Write original Numo9 wording for Compilation (CSRS 4200), NTR legacy variant, Review templates; client review

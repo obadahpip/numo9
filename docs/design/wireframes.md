@@ -65,6 +65,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | H-10 | Stock-movement analysis — movement & cover table, bulk actions and write-down draft, mobile cards, analytics settings | H-10-T01 | Window 30/90/180/365 with stock-out exclusion, traffic-light cover chips with words, class filter chips Fast / Normal / Slow / Dead, ⓘ explainers, badges for insufficient history and back-order, write-down drafts per location (never posted), markdown seam disabled until price scenarios, mobile cards, audited thresholds — **sign-off pending: review with project lead** |
 | FN-04 | Credit-terms interest — terms editor summary sentence, bill "pay now or later" banner, interest run preview, Credit terms & interest screen with account mapping | FN-04-T01 | Plain-language terms sentence (en-CA / fr-CA) with late-interest fields; discount banner with both payment dates and the cost of waiting; "interest included" bill lines; run preview per customer with skipped reasons and the posting; four tabs with GL tie-out; five mapped accounts, audited |
 | K-10 | Adjusted trial balance — grid with proposed-adjustment and adjusted columns, AJE drawer, adjustments list with Post selected, export and Send to working paper | K-10-T01 | Sorted TB (opening / debits / credits / closing) then Adj. Dr / Cr and Adjusted Dr / Cr; AJE chips per row; drawer prefilled from the row with book (both / accounting / tax) and journal type; balance and error states; Post selected through approval; export = screen; working-paper hook for L-03 — **sign-off pending: review with project lead** |
+| K-06 | Management pack & engagement templates — pack builder with drag order and thumbnails, engagement template editor with placeholder chips, runs with draft watermark and publish | K-06-T01 | Section palette from the section registry (reports, KPIs, commentary, engagement report, app-registered sections such as FN-05 Financing and H-13 Inventory); drag / keyboard reorder; schematic page thumbnails; chips instead of raw placeholder syntax, unknown placeholder blocks publishing; published versions immutable; Draft — not for distribution watermark; published run frozen on its ledger snapshot; legal name required — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -3026,3 +3027,74 @@ Rules fixed here (binding for K-10-T02 … T10):
 | 5 | Confirmation | What happens to each: posted with its journal number, or sent for approval |
 | 6 | Export | PDF (Letter working paper), XLSX (totals as formulas), CSV — same as the screen |
 | 7 | Send to working paper | L-03 template picker; disabled until the L-03 target is registered |
+
+## K-06 · Management pack & adviser templates (K-06-T01)
+
+Phase 2, deliverable K-06 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, K-06
+card). Low-fidelity frames for the management pack builder, the engagement template editor and the
+pack runs with the draft watermark and publishing. Same conventions as above (yellow numbered
+markers, legend under each frame; teardown sample organisation Refined Interiors Inc., practice
+North Star CPA). The layout and the sample wording are Numo9's own.
+
+**Sign-off: pending — review with project lead.** The SVG frames import into Figma as editable
+layers; they are approved when the project lead signs off the K-06 pull request.
+
+Rules fixed here (binding for K-06-T02 … T12):
+
+- **Sections come from a registry.** A pack definition is an ordered list of sections, each a key
+  of the section registry with its options. K-06 registers report sections (any engine report:
+  P&L, balance sheet, cash flow, aged receivables / payables, budget vs actual, book
+  reconciliation…), KPIs, commentary and the engagement report; other apps register theirs
+  (H-13 inventory, FN-05 financing) without changing K-06. Cover, contents and branding are pack
+  options, always first.
+- **Generation** runs in the background (job tray), reads every section from one ledger version
+  (the run records its snapshot time) and renders one Letter PDF, 1 in margins. The organisation's
+  legal name is required (gap #55): a run without it fails with the reason.
+- **Draft / Published.** A run is a draft until published: every page carries "Draft — not for
+  distribution". Publishing re-renders the run's stored section content (never the ledger) without
+  the watermark and freezes the file: later postings never change it.
+- **Engagement templates** (Notice to Reader legacy, Compilation under CSRS 4200, Review) start
+  from Numo9's own wording, marked pending client review; a practice copies one, edits it with
+  placeholder chips (legal name, period start / end, practice name, signing accountant, report
+  date — never raw syntax) and publishes versions; a published version never changes. An unknown
+  placeholder blocks publishing. French wording comes in Phase 6.
+
+### K-06.1 Pack builder
+
+![Pack builder](wireframes/k06-263-pack-builder.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Section palette | From the section registry; sections outside the package are greyed with the product they need; app-registered sections listed with the rest |
+| 2 | Pack contents | Ordered sections; cover / contents / branding fixed first |
+| 3 | Reorder | Drag handle, ↑ / ↓ buttons and Alt+↑ / Alt+↓ (announced to screen readers); ✕ removes |
+| 4 | Section options | The selected section's options (commentary title and text, report, template) |
+| 5 | Preview | One schematic page thumbnail per section in pack order; the selected one outlined |
+| 6 | Actions | Save definition; Generate pack (period and book, background job) |
+
+### K-06.2 Engagement template editor
+
+![Template editor](wireframes/k06-264-template-editor.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Status | Level (Numo9 / practice), version and state; the Numo9 wording's "pending client review" label |
+| 2 | Placeholders | Chips with this organisation's current value; click or drag inserts one |
+| 3 | Text | Paragraphs with chips in the text; no raw placeholder syntax shown |
+| 4 | Unknown placeholder | Named with its line; publishing blocked until fixed |
+| 5 | Versions | Draft, published, the Numo9 wording it is based on; a published version can't change |
+| 6 | Language | English (Canada) now; French wording in Phase 6 |
+| 7 | Actions | Preview (rendered for this organisation) and Publish |
+
+### K-06.3 Runs, draft watermark and publish
+
+![Pack runs and publish](wireframes/k06-265-pack-runs-publish.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Runs | Generated, period, book, ledger snapshot time, status, pages, Download / Publish |
+| 2 | In progress | Job progress (sections done / total) from the job tray |
+| 3 | Failed | The reason (legal name missing) and where to fix it |
+| 4 | Draft PDF | "Draft — not for distribution" on every page; Letter, 1 in margins |
+| 5 | Publish | Re-rendered from the stored snapshot without the watermark, then frozen |
+| 6 | Generate | Period and book; under 10 s for the standard sections |

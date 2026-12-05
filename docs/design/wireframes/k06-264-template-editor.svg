@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Engagement template editor">
+<title>Numo9 wireframe — Engagement template editor</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Refined Interiors Inc.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Reports</text>
+<rect x="972" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Practice settings › Engagement templates › Compilation engagement report</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Compilation engagement report (CSRS 4200)</text>
+<rect x="520" y="108" width="130" height="20" rx="10" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="585.0" y="122" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Practice · v2 draft</text>
+<rect x="660" y="108" width="300" height="20" rx="10" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="810.0" y="122" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Based on Numo9 wording v1 · pending client review</text>
+<circle cx="976" cy="118" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="976" y="122" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="1132" y="104" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1192.0" y="124.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Preview</text>
+<rect x="1264" y="104" width="152" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1340.0" y="124.0" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Publish v2</text>
+<circle cx="1404" cy="96" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="100" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="24" y="150" width="280" height="700" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="178" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Placeholders</text>
+<circle cx="290" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="290" y="174" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="40" y="196" width="248" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="50" y="204" width="86" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="93.0" y="218" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Legal name</text>
+<text x="52" y="240" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Refined Interiors Inc.</text>
+<rect x="40" y="256" width="248" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="50" y="264" width="100" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="100.0" y="278" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Period start</text>
+<text x="52" y="300" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">1 January 2026</text>
+<rect x="40" y="316" width="248" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="50" y="324" width="86" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="93.0" y="338" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Period end</text>
+<text x="52" y="360" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">31 December 2026</text>
+<rect x="40" y="376" width="248" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="50" y="384" width="107" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="103.5" y="398" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Practice name</text>
+<text x="52" y="420" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">North Star CPA</text>
+<rect x="40" y="436" width="248" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="50" y="444" width="142" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="121.0" y="458" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Signing accountant</text>
+<text x="52" y="480" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Sam Patel, CPA</text>
+<rect x="40" y="496" width="248" height="52" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="50" y="504" width="93" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="96.5" y="518" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Report date</text>
+<text x="52" y="540" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">15 February 2027</text>
+<text x="40" y="572" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Click or drag a chip into the text.</text>
+<text x="40" y="588" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">No raw syntax is shown.</text>
+<rect x="320" y="150" width="700" height="700" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="336" y="178" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Text</text>
+<circle cx="1006" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1006" y="174" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="336" y="210" font-size="13" fill="#111111" font-weight="400" text-anchor="start">To the management of </text>
+<rect x="484.79999999999995" y="196" width="86" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="527.8" y="210" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Legal name</text>
+<text x="336" y="250" font-size="13" fill="#111111" font-weight="400" text-anchor="start">At your request, our practice </text>
+<rect x="546.0" y="236" width="107" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="599.5" y="250" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Practice name</text>
+<text x="336" y="276" font-size="13" fill="#111111" font-weight="400" text-anchor="start">assembled the financial statements of </text>
+<rect x="600.4" y="262" width="86" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="643.4" y="276" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Legal name</text>
+<text x="336" y="302" font-size="13" fill="#111111" font-weight="400" text-anchor="start">for the period ended </text>
+<rect x="484.79999999999995" y="288" width="86" height="20" rx="10" fill="#EEF4FF" stroke="#3E63DD" stroke-width="1"/>
+<text x="527.8" y="302" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Period end</text>
+<text x="336" y="328" font-size="13" fill="#111111" font-weight="400" text-anchor="start">from the records and explanations your management supplied.</text>
+<text x="336" y="368" font-size="13" fill="#111111" font-weight="400" text-anchor="start">…</text>
+<rect x="336" y="470" width="668" height="64" rx="6" fill="#FEF3F2" stroke="#F04438" stroke-width="1"/>
+<text x="350" y="494" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Unknown placeholder “client_city” on line 9 — remove it or choose a placeholder.</text>
+<text x="350" y="516" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">It would print as-is; publishing is blocked until it's fixed.</text>
+<circle cx="990" cy="482" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="990" y="486" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="336" y="566" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Toolbar: Bold · Italic · Paragraph · Signature block · Undo / Redo</text>
+<rect x="1036" y="150" width="380" height="700" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1052" y="178" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Versions</text>
+<circle cx="1402" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1402" y="174" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="1052" y="196" width="348" height="56" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1064" y="220" font-size="13" fill="#111111" font-weight="600" text-anchor="start">v2 · Draft</text>
+<text x="1064" y="240" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Practice · edited 4 Dec 2026</text>
+<rect x="1052" y="260" width="348" height="56" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1064" y="284" font-size="13" fill="#111111" font-weight="600" text-anchor="start">v1 · Published</text>
+<text x="1064" y="304" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Practice · used by 14 clients</text>
+<rect x="1052" y="324" width="348" height="56" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1064" y="348" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Numo9 v1</text>
+<text x="1064" y="368" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Numo9 wording · pending client review</text>
+<text x="1052" y="408" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Published versions can't change:</text>
+<text x="1052" y="428" font-size="12" fill="#111111" font-weight="400" text-anchor="start">editing creates the next draft.</text>
+<text x="1052" y="464" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Language: English (Canada) ▾</text>
+<text x="1052" y="484" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">French wording: Phase 6</text>
+<circle cx="1402" cy="458" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1402" y="462" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>
