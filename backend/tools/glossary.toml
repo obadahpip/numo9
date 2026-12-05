@@ -199,3 +199,52 @@ instead_of = "capital allowance, tax depreciation"
 term = "undepreciated capital cost (UCC)"
 meaning = "A CCA class's balance for tax: opening UCC + additions − dispositions − CCA claimed (FNACC, fraction non amortie du coût en capital, in French)"
 instead_of = "written-down value, WDV, tax book value"
+
+# ---- M-03-T16: leave and payroll — Canadian terms (gap-31) ---------------------------------
+
+[[banned]]
+term = "PTO / paid time off"
+pattern = '\bPTO\b|(?i:\bpaid time off\b)'
+case_sensitive = true
+use = "vacation (vacation pay), or the leave type: sick leave, personal leave…"
+gap = "gap-31"
+
+[[banned]]
+term = "annual holidays"
+pattern = '\bannual holidays?\b'
+use = "vacation (vacation pay)"
+gap = "gap-31"
+
+[[banned]]
+term = "bank holiday"
+pattern = '\bbank holidays?\b'
+use = "statutory holiday"
+gap = "gap-31"
+
+[[banned]]
+term = "PAYE"
+pattern = '\bPAYE\b'
+case_sensitive = true
+use = "source deductions"
+gap = "gap-31"
+
+[[banned]]
+term = "superannuation"
+pattern = '\bsuperannuation\b'
+use = "Canada Pension Plan (CPP) — or QPP in Québec"
+gap = "gap-31"
+
+[[preferred]]
+term = "statutory holiday"
+meaning = "A public holiday under the province's (or the Canada Labour Code's) employment standards; statutory holiday pay is paid for it"
+instead_of = "bank holiday"
+
+[[preferred]]
+term = "source deductions"
+meaning = "CPP / QPP, EI / QPIP and income tax withheld from pay and remitted to the CRA (Revenu Québec for QPP, QPIP and Quebec tax)"
+instead_of = "PAYE, payroll withholding"
+
+[[preferred]]
+term = "Canada Pension Plan (CPP)"
+meaning = "The federal pension plan contributions (QPP, Quebec Pension Plan, in Québec)"
+instead_of = "superannuation"

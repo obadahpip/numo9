@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1681   Remaining: 1106   Progress: 60.32%
+TOTAL ATOMIC TASKS: 2787   Completed: 1682   Remaining: 1105   Progress: 60.35%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2122,7 +2122,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-03-T07 — LeaveRequest model + state machine (draft/submitted/approved/rejected/cancelled)
 ✅ M-03-T09 — Approval routing (manager → HR fallback) + notifications
 ✅ M-03-T15 — Provincial accrual fixtures (ON, BC, AB, QC, NS, federal)
-❌ M-03-T16 — i18n keys; Canadian terms ("vacation", not "annual leave")
+✅ M-03-T16 — i18n keys; Canadian terms ("vacation", not "annual leave")
 ❌ M-03-T17 — Docs: leave policy configuration guide
 
 [N-02]
