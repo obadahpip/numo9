@@ -105,12 +105,26 @@ Executed when the material arrives (see also `manage.py load_client_kpis --help`
 2. Write the worked examples into `backend/tests/fixtures/analytics/client_kpis.yaml`: set
    `material.status: received`, `material.received_on`, the source of each case, its inputs and
    the expected result.
-3. Load every client formula as a **new version** of its `kpi.inventory.*` key with
-   `manage.py load_client_kpis backend/tests/fixtures/analytics/client_kpis.yaml --author <email>`:
-   the command creates drafts (validated: syntax, unknown variables, dry run) with the source note
-   from the fixture, and prints what it did. A second person approves each draft in the formula
-   admin (approver ≠ author, audited). Approved client versions win over the Numo9 default by the
-   registry's resolution order; the tiles lose their "Default formula" badge.
+3. Add the client's formulas under `formulas:` in the same file (one entry per KPI: `kpi`,
+   `expression` as written in the material, `source` = document and page, optional
+   `effective_from` and `inputs`). Every input symbol must be bound to a data source of the KPI;
+   a formula needing a figure outside the catalogue is refused — add the source as a task first.
+   Check the file, then load it:
+
+    ```
+    python manage.py load_client_kpis tests/fixtures/analytics/client_kpis.yaml \
+        --author <email> --approver <another person's email> --dry-run
+    python manage.py load_client_kpis tests/fixtures/analytics/client_kpis.yaml \
+        --author <email> --approver <another person's email>
+    ```
+
+    Each formula becomes a new version of its `kpi.inventory.*` key, validated by the Formula
+    Registry (syntax, allowed functions, unknown variables, dry run), with the source note
+    "Client formula — <document, page>", and is approved by the second person (approver ≠
+    author, audited). Without `--approver` the drafts wait in the formula admin. `--organisation`
+    / `--practice` load versions for one organisation or practice instead of the platform.
+    Approved client versions win over the Numo9 default by the registry's resolution order; the
+    tiles lose their "Default formula" badge.
 4. Run `pytest tests/test_kpis_client_fixtures.py`: once `material.status` is `received`, the
    client cases are no longer expected to fail — each must match its worked example exactly.
    A case that does not match is a loading error (or a question for the client), never a
