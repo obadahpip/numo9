@@ -72,6 +72,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | FN-05 | Finance reports — loan continuity with drill-down, interest by loan (accrued vs paid), side-by-side books with tax-adjustment suggestions and balance-sheet current portion, Finance KPI tiles with widget and pack section | FN-05-T01 | K-01 runner with book switch; current / long-term split from the active schedule; GL tie-out strips; draft K-07 journal for not-deductible penalties; presentation-only reclassification; seven Numo9-default finance KPIs — **sign-off pending: review with project lead** |
 | H-12 | Margins & pricing — margins pivot with drill, contribution waterfall with table alternative, price scenario editor, compare view, apply step | H-12-T01 | Group by SKU / category / location / customer with sticky totals; CM = revenue − (COGS + other variable costs), fixed costs excluded; waterfall with a table alternative and “−” labels; scenario editor side by side with signed deltas, elasticity explainer (default 0), rounding to price points, guard rails per line, “Estimate” label and projection disclaimer; compare up to 3; apply with explicit price list + effective date + preview, old prices end the day before, permission and audit, bulk job with per-row results — **sign-off pending: review with project lead** |
 | M-01 | Employee & contractor master — employee list, profile with tabs, add-employee wizard, MaskedField states | M-01-T01 | List with Employees / Contractors tabs, saved views, filter chips, column chooser, export without SIN, empty and gated states; profile header with status chip, nine tabs on `Alt+1..9`, unsaved-changes guard, province-of-employment history; four-step wizard (essentials → TD1 placeholder → bank optional → invite) with inline SIN errors; masked / re-authentication / revealed-with-countdown / no-permission / empty / error states and the reveal audit — [M-01 section](#m-01-employee-contractor-master-m-01-t01) |
+| M-02 | Departments, positions & org chart — department tree editor, org chart (chart and list views), assignment panel | M-02-T01 | Tree with drag handles and keyboard move, loop refusal, cost-centre (tracking) field, positions with FTE and pay grade, archive blocked while assigned, undo toast; zoomable chart with search, as-of date, collapse over 50, dashed secondary manager, list alternative; primary / secondary assignments with effective dates, manager-loop refusal, history — [M-02 section](#m-02-departments-positions-org-chart-m-02-t01) |
 
 ## 1. Application shell
 
@@ -3684,3 +3685,75 @@ Rules fixed here (binding for M-01-T02 … T19):
 | 7 | Bank | Same component, bank permission |
 | 8 | Dialog | Password or authenticator code; stays confirmed for 5 minutes |
 | 9 | Audit | Reveal entry with user, time and IP; changes masked |
+
+## M-02 · Departments, positions & org chart (M-02-T01)
+
+Phase 3, deliverable M-02 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, M-02 card; gap 46
+— departments become a tracking dimension on payroll lines). Low-fidelity frames for the department
+tree editor with positions, the org chart with its list alternative, and the assignment panel on
+the employee profile. Same conventions as above (yellow numbered markers, legend under each frame,
+sample data continuing M-01: Maple & Pine Supply Co.). Xero has no HR structure, so the design is
+original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+Rules fixed here (binding for M-02-T02 … T13):
+
+- **Departments** form a tree (parent, code unique in the organisation, name). A department can't
+  move under itself or one of its sub-departments (loop refused with the plan's message); archiving
+  is blocked while positions have people assigned (reassign first); moves have an Undo toast.
+- **Cost centre**: every department carries a tracking option (default: its code); payroll journal
+  lines carry the tracking category `department` with that option, from the worker's primary
+  position on the pay date.
+- **Positions** belong to a department: title, FTE, pay grade minimum and maximum (min ≤ max).
+- **Assignments** are effective-dated: worker, position, manager, primary flag; one primary
+  assignment per worker per day; secondary (matrix) assignments are allowed and drawn dashed. A
+  manager can't report, directly or not, to the employee (loop refused).
+- **Org chart** as of a date, from the primary assignments' managers; people without a manager are
+  roots; a node with more than 50 direct reports starts collapsed; search highlights and scrolls;
+  zoom and pan with mouse and keys; the **List** view is the accessible alternative (a nested list
+  reachable by keyboard).
+
+### M-02.1 Department tree editor and positions
+
+![Department tree editor](wireframes/m02-304-department-tree-editor.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Actions | Org chart link; + Department |
+| 2 | Tree | Code, name, people and positions per department; expand / collapse; filter and Show archived |
+| 3 | Drag and drop | Drag a row onto its new parent (drop line shows where) |
+| 4 | Loop refused | Moving a department under its own sub-department is refused with the reason |
+| 5 | Keyboard | Ctrl+X / Ctrl+V or "Move to…"; handles work with Space and arrows |
+| 6 | Detail | Code, name, parent, cost centre (tracking option for payroll lines) |
+| 7 | Positions | Title, FTE, pay grade range, people; + Add position |
+| 8 | Archive | Blocked while people are assigned |
+| 9 | Undo | Toast after a move or an archive |
+
+### M-02.2 Org chart
+
+![Org chart](wireframes/m02-305-org-chart.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Search and date | Find a person or position (highlight + scroll); the chart as of a date |
+| 2 | Chart / List | Toggle; List is the accessible alternative |
+| 3 | Zoom | − / + / Fit; wheel and drag pan |
+| 4 | Highlight | The found card; Enter or click opens the profile |
+| 5 | Collapse | More than 50 direct reports start collapsed with a count |
+| 6 | Matrix | Secondary manager as a dashed line |
+| 7 | Hints | Mouse and keyboard help |
+| 8 | List view | Nested list by manager, keyboard reachable |
+
+### M-02.3 Assignment panel on the profile
+
+![Assignment panel](wireframes/m02-306-assignment-panel.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Panel | On the profile's Job & pay tab |
+| 2 | Current | Primary position, department, manager, FTE, since; secondary assignments |
+| 3 | Change | Position, manager, effective date, primary; manager loop refused |
+| 4 | History | Every assignment with its dates and kind |
+| 5 | Rules | One primary per day; payroll lines use the primary position's department |

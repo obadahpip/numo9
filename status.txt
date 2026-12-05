@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1625   Remaining: 1162   Progress: 58.31%
+TOTAL ATOMIC TASKS: 2787   Completed: 1626   Remaining: 1161   Progress: 58.34%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2089,7 +2089,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-12-T17 — ADR-005 "Payroll constants as versioned data"
 
 [M-02]
-❌ M-02-T01 — Wireframes: department tree editor, org chart, assignment panel
+✅ M-02-T01 — Wireframes: department tree editor, org chart, assignment panel
 ❌ M-02-T02 — Department model (parent FK, code, name, cost-centre link to tracking option)
 ❌ M-02-T03 — Cycle-prevention validator for department tree
 ❌ M-02-T04 — Position model (title, department, FTE, pay grade min/max)
