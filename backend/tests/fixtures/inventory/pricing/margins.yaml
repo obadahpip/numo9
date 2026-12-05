@@ -1,0 +1,90 @@
+# H-12-T14 — margins (COGS-to-profit): fixtures with known answers, worked by hand.
+# Read by tests/test_inventory_pricing_fixtures.py through the real margin service
+# (numo9.inventory.margins: SalesItemFact + variable cost rules + the Formula Registry defaults).
+# Books: tests/pricing_helpers.pricing_books — chair (category Chairs ⊂ Dining), table (Dining),
+# lamp (Lighting), delivery (a service, no category); Main and the Montréal Store (store);
+# customers Lakeview (customer) and Rideau (rideau).
+# facts: [item, day, qty, revenue, cogs, where (main / store / null), customer, kind].
+# rules: VariableCostRule fields (scope organisation unless given; effective_from 2026-01-01).
+# expect: per row label (SKU code, category name, location code or customer name; "-" = the
+# empty group) and "totals"; every listed figure must match, and on every row and the totals
+# CM = revenue − COGS − variable costs (the deliverable's acceptance).
+review: pending — accountant sign-off with the H-12 pull request
+scenarios:
+  - name: M1 one item, commissions 5 % of revenue
+    query: {from: 2026-10-01, to: 2026-10-31, group: sku}
+    facts:
+      - [chair, 2026-10-05, "10", "1000.00", "400.00", main, customer, invoice]
+    rules:
+      - {kind: commission, basis: pct_revenue, value: "5"}
+    # GP 1,000 − 400 = 600; commissions 5 % × 1,000 = 50; CM 600 − 50 = 550 → 55.0 %, 55.00 a unit.
+    expect:
+      CH-100: {units: "10", revenue: "1000.00", cogs: "400.00", gross_profit: "600.00",
+               gm_pct: "60.0", variable_costs: "50.00", cm: "550.00", cm_pct: "55.0",
+               cm_per_unit: "55.00", costs: {commission: "50.00"}}
+  - name: M2 amount per unit with a credit note
+    query: {from: 2026-10-01, to: 2026-10-31, group: sku}
+    facts:
+      - [chair, 2026-10-05, "8", "960.00", "480.00", main, customer, invoice]
+      - [chair, 2026-10-12, "-2", "-240.00", "-120.00", main, customer, credit_note]
+    rules:
+      - {kind: packaging, basis: amount, value: "1.25"}
+    # Net 6 units, 720.00 / 360.00; packaging 1.25 × 6 = 7.50 (the credit note gives back 2.50);
+    # CM 720 − 360 − 7.50 = 352.50 → 352.50 ÷ 720 = 48.96 → 49.0 %; 58.75 a unit.
+    expect:
+      CH-100: {units: "6", revenue: "720.00", cogs: "360.00", gross_profit: "360.00",
+               gm_pct: "50.0", variable_costs: "7.50", cm: "352.50", cm_pct: "49.0",
+               cm_per_unit: "58.75"}
+  - name: M3 % of cost — the item's rule over its category's, the parent category's for a child
+    query: {from: 2026-10-01, to: 2026-10-31, group: sku}
+    facts:
+      - [chair, 2026-10-05, "5", "600.00", "300.00", main, customer, invoice]
+      - [table, 2026-10-06, "2", "1800.00", "1000.00", main, customer, invoice]
+    rules:
+      - {scope: category, category: dining, kind: freight_out, basis: pct_cost, value: "10"}
+      - {scope: item, item: table, kind: freight_out, basis: pct_cost, value: "4"}
+    # Chair (Chairs ⊂ Dining): 10 % × 300 = 30.00; table: its own 4 % × 1,000 = 40.00.
+    # Totals 2,400 / 1,300, V 70.00, CM 1,030.00 → 42.9 %; GM 1,100 ÷ 2,400 = 45.8 %.
+    expect:
+      CH-100: {variable_costs: "30.00", cm: "270.00", cm_pct: "45.0"}
+      TB-200: {variable_costs: "40.00", cm: "760.00", cm_pct: "42.2", cm_per_unit: "380.00"}
+      totals: {revenue: "2400.00", cogs: "1300.00", variable_costs: "70.00", cm: "1030.00",
+               cm_pct: "42.9", gm_pct: "45.8"}
+  - name: M4 effective dates — payment processing 2 % to Oct 15, 3 % from Oct 16
+    query: {from: 2026-10-01, to: 2026-10-31, group: sku}
+    facts:
+      - [chair, 2026-10-10, "10", "1000.00", "500.00", main, customer, invoice]
+      - [chair, 2026-10-20, "10", "1100.00", "500.00", main, customer, invoice]
+    rules:
+      - {kind: payment_processing, basis: pct_revenue, value: "2", effective_to: 2026-10-15}
+      - {kind: payment_processing, basis: pct_revenue, value: "3", effective_from: 2026-10-16}
+    # 2 % × 1,000 = 20.00 + 3 % × 1,100 = 33.00 → 53.00; CM 2,100 − 1,000 − 53 = 1,047.00 → 49.9 %.
+    expect:
+      CH-100: {units: "20", revenue: "2100.00", variable_costs: "53.00", cm: "1047.00",
+               cm_pct: "49.9", cm_per_unit: "52.35", price_per_unit: "105.00"}
+  - name: M5 grouped by customer, with a service (no COGS)
+    query: {from: 2026-10-01, to: 2026-10-31, group: customer}
+    facts:
+      - [delivery, 2026-10-07, "2", "100.00", "0.00", null, customer, invoice]
+      - [chair, 2026-10-08, "4", "480.00", "240.00", store, rideau, invoice]
+    rules:
+      - {kind: commission, basis: pct_revenue, value: "6"}
+    # Lakeview: 100 − 0 − 6.00 = 94.00 (94.0 %); Rideau: 480 − 240 − 28.80 = 211.20 (44.0 %);
+    # totals CM 305.20 of 580.00 → 52.6 %.
+    expect:
+      Lakeview Hotel: {revenue: "100.00", cogs: "0.00", variable_costs: "6.00", cm: "94.00",
+                       cm_pct: "94.0"}
+      Rideau Interiors: {revenue: "480.00", variable_costs: "28.80", cm: "211.20", cm_pct: "44.0"}
+      totals: {units: "6", cm: "305.20", cm_pct: "52.6"}
+  - name: M6 a cost correction alone — no revenue, ratios not defined
+    query: {from: 2026-10-01, to: 2026-10-31, group: sku}
+    facts:
+      - [chair, 2026-10-09, "0", "0.00", "15.00", main, customer, cost_adjustment]
+    rules:
+      - {kind: commission, basis: pct_revenue, value: "6"}
+    # COGS 15.00 only: GP −15.00, no variable cost (no revenue, no units), CM −15.00; GM %, CM % and
+    # CM per unit not defined.
+    expect:
+      CH-100: {units: "0", revenue: "0.00", cogs: "15.00", gross_profit: "-15.00",
+               variable_costs: "0.00", cm: "-15.00", cm_pct: null, gm_pct: null,
+               cm_per_unit: null}
