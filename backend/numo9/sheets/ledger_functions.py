@@ -13,7 +13,10 @@ opens a system scope when none is open):
   (organisation, function, arguments, book, **ledger version**) (T05); on the first miss the
   accounts every pending formula names are prefetched (``collect_accounts``: one grouped query per
   book). ASSETNBV is memoised only (the register and the CCA pools change without a posting).
-- T06 adds the person's permissions (``#NOACCESS``), checked before the cache.
+- the person's permissions (L-02-T06), checked **before** the cache: GL / GLBAL / TB need
+  ``accounting.accounts.view`` and every account visible (``register_visibility`` rules), GLTAX
+  ``tax.returns.view``, ASSETNBV ``assets.view`` (accounting) / ``tax.cca.view`` (tax); otherwise
+  the value is ``#NOACCESS``. A system scope (internal recalculations) sees everything.
 
 Arguments (spec §2): account text (a number is its text form) — a code, ``"low:high"`` or ``"*"``
 (TB); dates as serials or ISO text; book accounting (default, also blank) / tax / both. A code
@@ -55,6 +58,7 @@ EXCEL_EPOCH = dt.date(1899, 12, 30)
 MAX_SERIAL = (dt.date(9999, 12, 31) - EXCEL_EPOCH).days
 MIN_SERIAL = (dt.date(1900, 1, 1) - EXCEL_EPOCH).days
 TAX_KINDS = {"gst_hst": ("gst", "hst"), "qst": ("qst",), "pst": ("pst",)}
+ACCOUNTS_VIEW = "accounting.accounts.view"
 #: Cross-request cache of results; the key holds the ledger version, so this only bounds memory.
 CACHE_SECONDS = 60 * 60
 
@@ -75,6 +79,7 @@ class LedgerScope:
         self.cache_hits = 0
         self._shared: dict[str, Any] | None = None
         self._dirty = False
+        self._permissions: frozenset[str] | None = None
 
     @property
     def chart(self) -> Chart:
@@ -138,15 +143,49 @@ class LedgerScope:
         for book, ids in collect_accounts(sheets, self.chart).items():
             self.queries.prefetch(book, ids)
 
-    # ---- permissions (L-02-T06 fills these in) -----------------------------------------------
-    def can_see_accounts(self, accounts: list[ChartAccount]) -> bool:
-        return True
+    # ---- permissions (L-02-T06) ---------------------------------------------------------------
+    @property
+    def permissions(self) -> frozenset[str]:
+        if self._permissions is None:
+            from numo9.rbac.resolver import organisation_permissions
+
+            if self.user is None or not getattr(self.user, "is_authenticated", False):
+                self._permissions = frozenset()
+            else:
+                self._permissions = organisation_permissions(self.user, self.organisation)
+        return self._permissions
 
     def can(self, key: str) -> bool:
-        return True
+        """Whether the person holds permission ``key`` here (a system scope holds every one)."""
+        return self.system or key in self.permissions
+
+    def can_see_accounts(self, accounts: list[ChartAccount]) -> bool:
+        """Every account visible to the person: ``accounting.accounts.view`` and no registered
+        visibility rule hiding one of them (spec §3)."""
+        if self.system:
+            return True
+        if not self.can(ACCOUNTS_VIEW):
+            return False
+        return all(rule(self, account) for rule in _VISIBILITY for account in accounts)
 
 
 _SCOPE: ContextVar[LedgerScope | None] = ContextVar("numo9_sheets_ledger_scope", default=None)
+
+#: Rules that hide single accounts from a person: ``rule(scope, account)`` → visible.
+VisibilityRule = Callable[[LedgerScope, ChartAccount], bool]
+_VISIBILITY: list[VisibilityRule] = []
+
+
+def register_visibility(rule: VisibilityRule) -> VisibilityRule:
+    """Hide accounts from some people (e.g. payroll accounts once payroll permissions exist):
+    a ledger function over a hidden account shows ``#NOACCESS``."""
+    _VISIBILITY.append(rule)
+    return rule
+
+
+def unregister_visibility(rule: VisibilityRule) -> None:
+    if rule in _VISIBILITY:
+        _VISIBILITY.remove(rule)
 
 
 def open_scope(organisation: Any, user: Any = None) -> Token[LedgerScope | None]:

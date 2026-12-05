@@ -50,7 +50,7 @@ def ledger(org: Organisation) -> Ledger:
 
 def value(org: Organisation, formula: str, cells: dict[str, Any] | None = None) -> Any:
     sheet = {**(cells or {}), "Z1": {"f": formula}} if formula else dict(cells or {})
-    with ledger_scope(org):
+    with ledger_scope(org, system=True):
         found = recalculate({"Sheet1": sheet})
     return to_json(found[("Sheet1", "Z1")])
 
