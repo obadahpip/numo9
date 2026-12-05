@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1600   Remaining: 1187   Progress: 57.41%
+TOTAL ATOMIC TASKS: 2787   Completed: 1601   Remaining: 1186   Progress: 57.45%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1930,7 +1930,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ H-12-T08 — Apply service: create effective-dated PriceListItem rows, end previous, audit, permission check
 ✅ H-12-T09 — Hook from H-10 action "markdown scenario" (replace stub)
 ✅ H-12-T10 — APIs: /inventory/analytics/margins, /inventory/price-scenarios/ (CRUD, project, compare, apply) feature key inventory.pricing
-❌ H-12-T11 — Margins & pricing screen (pivot, waterfall chart + table alternative, drill)
+✅ H-12-T11 — Margins & pricing screen (pivot, waterfall chart + table alternative, drill)
 ❌ H-12-T12 — Scenario editor (side-by-side, deltas, guard rails, elasticity input with explainer, rounding rule)
 ❌ H-12-T13 — Compare view (up to 3 scenarios) and apply step (price list, effective date, preview)
 ❌ H-12-T14 — Fixture set for margins and scenarios with expected values; acceptance tests
