@@ -293,6 +293,13 @@ TYPE_GIFI_SECTIONS: dict[str, frozenset[str]] = {
 }
 
 
+class GifiSchedule(models.IntegerChoices):
+    """The T2 schedules a GIFI line is reported on (G-07-T01)."""
+
+    BALANCE_SHEET = 100, _("Schedule 100 — Balance sheet")
+    INCOME_STATEMENT = 125, _("Schedule 125 — Income statement")
+
+
 class GifiCode(models.Model):
     """One line of the CRA General Index of Financial Information (platform data, C-01-T04).
 
@@ -310,6 +317,14 @@ class GifiCode(models.Model):
         default=False,
         help_text=_("Totals and computed lines (e.g. 1599 Total current assets): never mapped."),
     )
+    #: The T2 schedule the line belongs to (G-07-T01): 100 balance sheet (1000–3849), 125 income
+    #: statement incl. other comprehensive income (7000–9999).
+    schedule = models.PositiveSmallIntegerField(
+        _("schedule"), choices=GifiSchedule.choices, default=0, db_default=0
+    )
+    #: How a ledger balance is reported on the line (G-07-T01): +1 the debit balance is positive
+    #: (assets, expenses), −1 the credit balance is positive (liabilities, equity, revenue).
+    sign = models.SmallIntegerField(_("sign"), default=1, db_default=1)
     list_version = models.CharField(_("list version"), max_length=40)
     published_on = models.DateField(_("published on"))
     retired_in = models.CharField(_("retired in list version"), max_length=40, blank=True)
@@ -325,6 +340,9 @@ class GifiCode(models.Model):
             models.CheckConstraint(
                 condition=models.Q(section__in=GifiSection.values),
                 name="ledger_gifi_section_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(sign__in=(1, -1)), name="ledger_gifi_sign_valid"
             ),
         ]
 

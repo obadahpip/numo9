@@ -52,6 +52,8 @@ every organisation; allow-listed in `tenancy.checks.PLATFORM_MODELS`), seeded by
 | `description` | varchar(200) | no | CRA description (English; French with Phase 6) |
 | `section` | varchar(40) | no | `current_assets`, `tangible_capital_assets`, `intangible_capital_assets`, `long_term_assets`, `current_liabilities`, `long_term_liabilities`, `shareholder_equity`, `partners_capital`, `retained_earnings`, `other_comprehensive_income`, `revenue`, `cost_of_sales`, `operating_expenses`, `farm_revenue`, `farm_expenses`, `extraordinary_items_and_taxes` |
 | `is_summary` | boolean | no | Total or computed line (e.g. 1599, 3620, 9367); never mapped to an account |
+| `schedule` | smallint | no | T2 schedule (G-07-T01): `100` balance sheet (1000–3849), `125` income statement incl. other comprehensive income (7000–9999) |
+| `sign` | smallint | no | `1` = a debit balance is reported positive (assets, cost of sales, expenses, taxes, dividends 3700–3702, 3741), `-1` = a credit balance is reported positive (liabilities, equity, revenue, OCI, profit lines 8519/9369/9899/9970/9998/9999); `ledger_gifi_sign_valid` |
 | `list_version` | varchar(40) | no | CRA list the row comes from: `RC4088(E) Rev. 23` |
 | `published_on` | date | no | Publication date of that list: 2023-08-23 |
 | `retired_in` | varchar(40) | no | Empty, or the list version that dropped the code (kept for history) |
