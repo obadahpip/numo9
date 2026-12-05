@@ -638,3 +638,26 @@ class LeaveEntry(AuditedModel, OrgOwnedModel):
             _("A leave entry can't be deleted: add an adjustment instead."),
             "leave.entry.append_only",
         )
+
+
+# ---- year end (M-03-T06) -----------------------------------------------------------------------
+
+
+class LeaveYearEnd(OrgOwnedModel):
+    """The organisation's leave year ``year`` (calendar year) has been closed by the year-end
+    job (M-03-T06): carry-over applied, next year's grants made. One row per organisation and
+    year — the job's "already done" mark; ``result`` keeps its counts."""
+
+    year = models.PositiveSmallIntegerField(_("year"))
+    result = models.JSONField(_("result"), default=dict, blank=True)
+
+    class Meta:
+        ordering = ("-year",)
+        verbose_name = _("leave year end")
+        verbose_name_plural = _("leave year ends")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=("organisation", "year"), name="leave_year_end_once"),
+        ]
+
+    def __str__(self) -> str:
+        return str(self.year)

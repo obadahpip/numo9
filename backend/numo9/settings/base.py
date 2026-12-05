@@ -750,6 +750,13 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.timesheets.timer_reminders",
         "schedule": crontab(minute="2,17,32,47"),
     },
+    # Leave year end (M-03-T06): daily — on each organisation's local 1 January the year that
+    # ended is closed once (carry-over cap, next year's grants; LeaveYearEnd mark); carried days
+    # past their expiry date lapse.
+    "numo9.leave.year_end": {
+        "task": "numo9.leave.year_end",
+        "schedule": crontab(minute=31, hour=8),  # 08:31 UTC = 03:31 / 04:31 Toronto
+    },
 }
 
 # ---- File storage and documents inbox (A-06, docs/architecture/files.md) ------------------------

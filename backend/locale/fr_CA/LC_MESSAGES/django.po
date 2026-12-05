@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 16:22-0500\n"
+"POT-Creation-Date: 2026-12-05 16:27-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15426,6 +15426,15 @@ msgstr "Une écriture de congé ne peut pas être modifiée : ajoutez plutôt un
 
 msgid "A leave entry can't be deleted: add an adjustment instead."
 msgstr "Une écriture de congé ne peut pas être supprimée : ajoutez plutôt un ajustement."
+
+msgid "year"
+msgstr "année"
+
+msgid "leave year end"
+msgstr "fin d’année des congés"
+
+msgid "leave year ends"
+msgstr "fins d’année des congés"
 
 msgid "The parent account doesn't exist."
 msgstr ""
