@@ -1,0 +1,28 @@
+# H-11-T08 — parameter derivation fixture (tests/test_inventory_eoq_derive.py).
+# Chair (CH-100): 100 received at Main on 2026-09-01 at 5.00, 40 at the Montréal Store; sales at
+# Main 10 (Oct 5) and 8 (Nov 10), at the store 9 (Oct 20). Window 90 days ending 2026-11-29
+# (Sep 1 … Nov 29, full history).
+as_at: "2026-11-29"
+window: 90
+main:
+  sold: "18"
+  velocity: "0.2000"          # 18 / 90
+  annual_demand: "73.0000"    # 0.2 × 365
+  # STDEV.S of 90 daily values (10, 8, 88 zeros): sqrt((164 − 18²/90) / 89)
+  sigma: "1.3425"
+store:
+  velocity: "0.1000"          # 9 / 90
+  sigma: "0.9487"             # sqrt((81 − 81/90) / 89)
+every_location:
+  velocity: "0.3000"
+  annual_demand: "109.5000"
+  sigma: "1.6439"             # sqrt(1.3425² + 0.9487²) of the pairs' 4-dp σ (H-10)
+lead_time:
+  supplier: 9                 # preferred supplier's lead time
+  default: 14                 # organisation default when no supplier lead time
+  parameters: 5               # the parameters' own value wins
+holding:
+  unit_cost: "5.000000"       # moving average after the receipt
+  percent_20: "1.0000"        # 20 % × 5.00
+  default_25: "1.2500"        # organisation default 25 %
+  amount: "2.5000"

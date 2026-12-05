@@ -1,0 +1,33 @@
+# H-11-T14 — the client's EOQ formula and worked example (Agreement 9.1(b)).
+#
+# STATUS: awaiting client material. Until the client sends its EOQ equation and a worked example,
+# `formula.expression` and the `example` figures stay empty and
+# tests/test_inventory_eoq_client_example.py is reported as XFAIL ("awaiting client EOQ worked
+# example") — never as a pass.
+#
+# Checklist when the material arrives (docs/specs/eoq-client-formula.md):
+#  1. Fill `formula` (key inventory.eoq, the client's expression with its inputs, units, samples,
+#     effective date, source note naming the document) and `example` (the inputs and the client's
+#     own EOQ / suggested quantity, as printed in the worked example). Set `status: received`.
+#  2. Run the test with the xfail marker still on: it must XPASS (strict → reported as a failure,
+#     which proves the figures match). Remove the xfail marker; it now passes.
+#  3. Load the formula into the registry as a new approved version:
+#       python manage.py load_formula tests/fixtures/inventory/eoq/client_example.yaml \
+#           --author <who keyed it> --approver <a different person> [--practice <id>]
+#     (or Settings → Formula Registry → New version, then another person approves).
+#  4. Check Inventory → Reorder: the banner says "Using EOQ formula v2 — <owner>, approved …".
+status: awaiting_client
+source: "Client EOQ worked example — Agreement 9.1(b) (not yet received)"
+formula:
+  key: inventory.eoq
+  name: "Client EOQ"
+  expression: null          # the client's equation, e.g. sqrt(2*D*S/H) with their adjustments
+  inputs: []                # [{name, label, unit, min, max, exclusive_min, sample}]
+  output_unit: units/order
+  effective_from: null      # first day the client's formula applies
+  source_note: null         # e.g. "Client EOQ memo, 12 Nov 2026"
+example:
+  inputs: {}                # {D: …, S: …, H: …} as in the worked example
+  moq: null                 # pack / MOQ used in the example, if any
+  expected_eoq: null        # the client's EOQ, to the decimals printed
+  expected_qty: null        # the client's suggested order quantity

@@ -1545,6 +1545,29 @@ Inventory analytics (H-09, H-10; definitions in `docs/analytics/metrics.md`):
   changed by a stock movement since the last build, set in the movement's transaction),
   `built_at`, `rows`, `duration_ms`. Forced RLS.
 
+### EOQ parameters and settings (H-11) {#inventory-eoq}
+
+The EOQ reorder engine's inputs (H-11-T07); formulas come from the
+[Formula Registry](#formulas). Organisation-owned tables with row-level security, both audited.
+
+- `inventory_eoqparameters` — `item_id` (tracked items only), `location_id` (nullable: every
+  location; a location's own row wins); `annual_demand` D (units/year) with `demand_source`
+  (`manual` / `derived` from H-10 velocity × 365), `demand_sigma` σ of daily demand (units/day),
+  `ordering_cost` S (CAD/order), `holding_mode` (`amount` CAD/unit/year or `percent` of the unit
+  cost a year, default `percent`) with `holding_cost` H — Decimal(18, 4), all nullable (empty =
+  the organisation default; no D = no suggestion), ≥ 0 by database check and H > 0 by
+  validation (`inventory.eoq.holding_zero`); `service_level` % (50 – 99.99), `safety_stock`
+  (typed, base unit, Decimal(24, 6)), `lead_time_days` (≤ 730; empty = preferred supplier's, else
+  the default); `derived_at`, `derivation` (JSON: window, velocity, σ, cost — not in the audit
+  diff). One live row per item × location, an empty location counting once
+  (`inventory_eoqparameters_item_location`, NULLS NOT DISTINCT).
+- `inventory_eoqsettings` — one per organisation (`inventory_eoqsettings_one_per_org`):
+  `default_lead_time_days` (14), `default_service_level` (95 %), `default_ordering_cost`
+  (nullable), `default_holding_pct` (25 % of unit cost a year, > 0), `derive_window` (90 / 180 /
+  365 days, default 365), `auto_draft` (draft POs from suggestions nightly, never submitted;
+  default off), `digest_enabled` (weekly reorder digest, default on), `last_digest_on` (date
+  the weekly digest last ran — once per ISO week, H-11-T16).
+
 ## Finance (`finance`) {#finance}
 
 Design: [ADR-0010 loan engine](../adr/0010-loan-engine.md) (FN-01, the plan's "ADR-007"); user
@@ -1751,6 +1774,37 @@ posts from it. Both `OrgOwnedModel` with row-level security; the statement is au
 | `reviewed_at`, `reviewed_by_id` | timestamptz, bigint → `accounts_user` | yes | Marked reviewed |
 | line: `statement_id`, `row`, `date` | bigint, integer, date | no | One per row (`finance_lender_statement_row_unique`) |
 | line: `payment`, `interest`, `principal`, `balance` | numeric(18, 2) | yes | The lender's figures (empty = not on the statement) |
+
+## Formula Registry (`formulas`) {#formulas}
+
+Design: [ADR-0014 Formula Registry](../adr/0014-formula-registry.md) (H-11, the plan's "ADR-006").
+A **platform model** (allow-listed in `tenancy.checks`): platform and practice versions belong to
+no organisation; read and written only through `numo9.formulas.services`.
+
+### `formulas_formula` — Formula version {#formulas-formula}
+
+One version of a formula (H-11-T02) for one owner. Approved and retired versions are immutable
+(`formulas.immutable`); only a draft can be deleted.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `public_id` | uuid | no | Unique |
+| `key` | varchar(100) | no | Dotted lower-case key (`inventory.eoq`, `kpi.inventory.dio`) |
+| `scope` | varchar(12) | no | `platform`, `practice` or `organisation` |
+| `organisation_id` | bigint → `tenancy_organisation` | yes | Owner when `scope = organisation`; `PROTECT` |
+| `practice_id` | bigint → `tenancy_practice` | yes | Owner when `scope = practice`; exactly the owner of the scope (`formulas_formula_one_owner`); `PROTECT` |
+| `version` | integer | no | 1, 2, 3… unique per key and owner (`formulas_formula_version_unique`, NULLs equal) |
+| `name`, `description` | varchar(200), text | no | What the formula computes |
+| `expression` | text | no | Safe expression (ADR-0014 §1), e.g. `sqrt(2*D*S/H)` |
+| `inputs` | jsonb | no | Inputs schema: `[{"name", "label", "unit", "min", "max", "sample"}]` |
+| `output_unit` | varchar(40) | no | Unit label of the result |
+| `status` | varchar(10) | no | `draft`, `approved`, `retired` (`formulas_formula_status_valid`); at most one approved version per key, owner and `effective_from` (`formulas_formula_one_approved_per_date`) |
+| `effective_from` | date | no | First calculation date the version applies to |
+| `source_note`, `is_default` | text, boolean | no | Where it comes from; Numo9's seeded defaults say "Numo9 default — replace with client formula" |
+| `created_by_id` | bigint → `accounts_user` | yes | Author (empty for seeded defaults) |
+| `approved_by_id`, `approved_at` | bigint → `accounts_user`, timestamptz | yes | Approver (never the author) and when; `approved_at` set unless draft (`formulas_formula_approved_dated`) |
+| `retired_at` | timestamptz | yes | Set when retired (`formulas_formula_retired_dated`) |
+| `created_at`, `updated_at` | timestamptz | no | |
 
 ## Notifications (`notifications`) {#notifications}
 

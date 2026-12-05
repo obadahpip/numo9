@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:11-0500\n"
+"POT-Creation-Date: 2026-12-05 12:09-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5064,6 +5064,12 @@ msgstr "Voir les meilleurs vendeurs par quantité, produits et marge, les classe
 msgid "Change the inventory analytics settings (ABC class thresholds)"
 msgstr "Modifier les paramètres d’analyse des stocks (seuils des classes ABC)"
 
+msgid "See EOQ parameters, the economic order quantity, safety stock and reorder point with their explanation"
+msgstr "Voir les paramètres de QEC, la quantité économique de commande, le stock de sécurité et le point de commande avec leur explication"
+
+msgid "Edit EOQ parameters, derive them from sales history and change the EOQ settings"
+msgstr "Modifier les paramètres de QEC, les calculer selon l’historique des ventes et changer les paramètres de QEC de l’organisation"
+
 msgid "Open working papers (sheets): the list, tabs, cells and formula values"
 msgstr "Ouvrir les feuilles de travail : la liste, les onglets, les cellules et les valeurs des formules"
 
@@ -9072,6 +9078,205 @@ msgstr "Paiements de prêts"
 msgid "Loan payments due this week and overdue."
 msgstr "Paiements de prêts dus cette semaine et en retard."
 
+#, python-format
+msgid "This version belongs to %(owner)s: create a new version for this organisation instead."
+msgstr "Cette version appartient à %(owner)s : créez plutôt une nouvelle version pour cette organisation."
+
+msgid "Formula Registry"
+msgstr "Registre des formules"
+
+#, python-format
+msgid "An exponent can be at most %(max)s in absolute value."
+msgstr "Un exposant peut valoir au plus %(max)s en valeur absolue."
+
+#, python-format
+msgid "round() takes a whole number of places between -%(max)s and %(max)s."
+msgstr "round() prend un nombre entier de décimales entre -%(max)s et %(max)s."
+
+msgid "norm_ppf(p) needs 0 < p < 1 (a service level of 95 percent is 0.95)."
+msgstr "norm_ppf(p) exige 0 < p < 1 (un niveau de service de 95 pour cent vaut 0,95)."
+
+msgid "Enter a formula, e.g. sqrt(2*D*S/H)."
+msgstr "Entrez une formule, p. ex. sqrt(2*D*S/H)."
+
+#, python-format
+msgid "A formula can be at most %(max)s characters."
+msgstr "Une formule peut compter au plus %(max)s caractères."
+
+#, python-format
+msgid "The formula isn't valid: %(detail)s."
+msgstr "La formule n’est pas valide : %(detail)s."
+
+#, python-format
+msgid "The formula is too complex (at most %(nodes)s parts nested %(depth)s deep)."
+msgstr "La formule est trop complexe (au plus %(nodes)s éléments imbriqués sur %(depth)s niveaux)."
+
+#, python-format
+msgid "%(construct)s isn't allowed in a formula: use numbers, inputs, + - * / ** and the listed functions."
+msgstr "%(construct)s n’est pas permis dans une formule : utilisez des nombres, des variables, + - * / ** et les fonctions listées."
+
+#, python-format
+msgid "Only numbers can be written in a formula, not %(value)r."
+msgstr "Seuls des nombres peuvent être écrits dans une formule, pas %(value)r."
+
+#, python-format
+msgid "%(name)s isn't a formula function: use %(allowed)s."
+msgstr "%(name)s n’est pas une fonction de formule : utilisez %(allowed)s."
+
+#, python-format
+msgid "%(name)s() takes plain arguments only."
+msgstr "%(name)s() n’accepte que des arguments simples."
+
+#, python-format
+msgid "%(name)s() takes %(min)s to %(max)s arguments."
+msgstr "%(name)s() prend de %(min)s à %(max)s arguments."
+
+#, python-format
+msgid "%(name)s can't be used as an input name."
+msgstr "%(name)s ne peut pas servir de nom de variable."
+
+#, python-format
+msgid "%(name)s must be a number (got %(value)r)."
+msgstr "%(name)s doit être un nombre (reçu : %(value)r)."
+
+msgid "The formula took too long to calculate."
+msgstr "Le calcul de la formule a pris trop de temps."
+
+msgid "The formula gives no number for these inputs (not finite)."
+msgstr "La formule ne donne aucun nombre pour ces valeurs (résultat non fini)."
+
+#, python-format
+msgid "Enter a value for %(name)s."
+msgstr "Entrez une valeur pour %(name)s."
+
+#, python-format
+msgid "%(construct)s isn't allowed."
+msgstr "%(construct)s n’est pas permis."
+
+msgid "The formula divides by zero."
+msgstr "La formule divise par zéro."
+
+msgid "The result is too large."
+msgstr "Le résultat est trop grand."
+
+msgid "The formula gives no number for these inputs (e.g. the square root of a negative number)."
+msgstr "La formule ne donne aucun nombre pour ces valeurs (p. ex. la racine carrée d’un nombre négatif)."
+
+msgid "An approved formula can't be changed: create a new version instead."
+msgstr "Une formule approuvée ne peut pas être modifiée : créez plutôt une nouvelle version."
+
+msgid "Numo9 (all organisations)"
+msgstr "Numo9 (toutes les organisations)"
+
+msgid "Use dotted lower-case words, e.g. inventory.eoq."
+msgstr "Utilisez des mots en minuscules séparés par des points, p. ex. inventory.eoq."
+
+msgid "expression"
+msgstr "expression"
+
+msgid "inputs"
+msgstr "variables"
+
+msgid "output unit"
+msgstr "unité du résultat"
+
+msgid "Numo9 default"
+msgstr "valeur par défaut de Numo9"
+
+msgid "author"
+msgstr "auteur"
+
+msgid "approved by"
+msgstr "approuvé par"
+
+msgid "approved at"
+msgstr "approuvé le"
+
+msgid "formula"
+msgstr "formule"
+
+msgid "formulas"
+msgstr "formules"
+
+msgid "See the formulas Numo9 calculates with (EOQ, safety stock…) and try them"
+msgstr "Voir les formules avec lesquelles Numo9 calcule (QEC, stock de sécurité…) et les essayer"
+
+msgid "Write draft formulas and new versions, and retire the organisation's formulas"
+msgstr "Rédiger des brouillons de formules et de nouvelles versions, et retirer les formules de l’organisation"
+
+msgid "Approve a formula version someone else wrote (it then changes calculated figures)"
+msgstr "Approuver une version de formule rédigée par une autre personne (elle modifie alors les chiffres calculés)"
+
+msgid "Only a draft can be edited: create a new version instead."
+msgstr "Seul un brouillon peut être modifié : créez plutôt une nouvelle version."
+
+msgid "Only a draft can be approved."
+msgstr "Seul un brouillon peut être approuvé."
+
+msgid "Sign in to approve a formula."
+msgstr "Connectez-vous pour approuver une formule."
+
+msgid "You wrote this version: another person must approve it."
+msgstr "Vous avez rédigé cette version : une autre personne doit l’approuver."
+
+msgid "Only an approved version can be retired."
+msgstr "Seule une version approuvée peut être retirée."
+
+msgid "Inputs must be a list of named inputs."
+msgstr "Les variables doivent former une liste de variables nommées."
+
+#, python-format
+msgid "A formula can have at most %(max)s inputs."
+msgstr "Une formule peut avoir au plus %(max)s variables."
+
+#, python-format
+msgid "Input %(n)s must be an object with name, label, unit, min, max and sample."
+msgstr "La variable %(n)s doit être un objet avec nom, libellé, unité, min., max. et exemple."
+
+#, python-format
+msgid "Input %(n)s: “%(name)s” isn't a valid name — use letters, digits and _ (starting with a letter), not a function name."
+msgstr "Variable %(n)s : « %(name)s » n’est pas un nom valide — utilisez des lettres, des chiffres et _ (en commençant par une lettre), pas un nom de fonction."
+
+#, python-format
+msgid "The input name %(name)s is used twice."
+msgstr "Le nom de variable %(name)s est utilisé deux fois."
+
+#, python-format
+msgid "Input %(name)s: min, max and sample must be numbers."
+msgstr "Variable %(name)s : le min., le max. et l’exemple doivent être des nombres."
+
+#, python-format
+msgid "Input %(name)s: the minimum is above the maximum."
+msgstr "Variable %(name)s : le minimum est supérieur au maximum."
+
+#, python-format
+msgid "Input %(name)s needs a sample value for the test run."
+msgstr "La variable %(name)s a besoin d’une valeur d’exemple pour l’essai."
+
+#, python-format
+msgid "Input %(name)s: the sample %(problem)s."
+msgstr "Variable %(name)s : l’exemple %(problem)s."
+
+#, python-format
+msgid "must be above %(min)s"
+msgstr "doit être supérieur à %(min)s"
+
+#, python-format
+msgid "must be at least %(min)s"
+msgstr "doit être d’au moins %(min)s"
+
+#, python-format
+msgid "must be at most %(max)s"
+msgstr "doit être d’au plus %(max)s"
+
+#, python-format
+msgid "Unknown variable(s) %(names)s: declare them as inputs or fix the formula."
+msgstr "Variable(s) inconnue(s) %(names)s : déclarez-les comme variables ou corrigez la formule."
+
+#, python-format
+msgid "The test run on the sample inputs failed: %(reason)s"
+msgstr "L’essai avec les valeurs d’exemple a échoué : %(reason)s"
+
 msgid "No founding slot with this number."
 msgstr ""
 
@@ -9932,10 +10137,6 @@ msgstr "Choisissez parmi : %(types)s."
 msgid "Choose one of: %(metrics)s."
 msgstr "Choisissez parmi : %(metrics)s."
 
-#, fuzzy
-#| msgid "A tax code can't end before it starts."
-msgid "The period ends before it starts."
-msgstr "Un code de taxe ne peut pas se terminer avant de commencer."
 msgid "The period ends before it starts."
 msgstr "La période se termine avant de commencer."
 
@@ -10057,15 +10258,6 @@ msgstr "Correction de coût"
 msgid "fact ID"
 msgstr "ID du fait"
 
-#, fuzzy
-#| msgid "Stripe customer"
-msgid "customer"
-msgstr "Client Stripe"
-
-#, fuzzy
-#| msgid "Export the list"
-msgid "price list"
-msgstr "Exporter la liste"
 msgid "customer"
 msgstr "client"
 
@@ -10075,10 +10267,6 @@ msgstr "liste de prix"
 msgid "item type"
 msgstr "type d’article"
 
-#, fuzzy
-#| msgid "base unit"
-msgid "quantity (base unit)"
-msgstr "unité de base"
 msgid "quantity (base unit)"
 msgstr "quantité (unité de base)"
 
@@ -10088,10 +10276,6 @@ msgstr "produits nets (monnaie de base)"
 msgid "cost of goods sold (base currency)"
 msgstr "coût des marchandises vendues (monnaie de base)"
 
-#, fuzzy
-#| msgid "decision"
-msgid "revision"
-msgstr "décision"
 msgid "revision"
 msgstr "révision"
 
@@ -10562,6 +10746,190 @@ msgstr "Seul un bon de commande en brouillon peut être supprimé : annulez-le p
 msgid "Not a valid id."
 msgstr "ID non valide."
 
+#, python-format
+msgid "The formula gave a negative result (%(value)s)."
+msgstr "La formule a donné un résultat négatif (%(value)s)."
+
+#, python-format
+msgid "No approved %(key)s formula applies on %(date)s: approve one in the Formula Registry."
+msgstr "Aucune formule %(key)s approuvée ne s’applique le %(date)s : approuvez-en une dans le Registre des formules."
+
+#, python-format
+msgid "The suggestion is withheld: the formula gave no usable result for %(item)s (%(reason)s). Review its parameters or the formula."
+msgstr "La suggestion est retenue : la formule n’a donné aucun résultat utilisable pour %(item)s (%(reason)s). Vérifiez ses paramètres ou la formule."
+
+#, python-format
+msgid "Annual demand from the last %(days)s days of sales × 365."
+msgstr "Demande annuelle selon les ventes des %(days)s derniers jours × 365."
+
+msgid "Less sales history than the window: demand may be off."
+msgstr "Historique des ventes plus court que la période : la demande peut être imprécise."
+
+msgid "Annual demand derived from history."
+msgstr "Demande annuelle calculée selon l’historique."
+
+#, python-format
+msgid "No supplier lead time: the organisation default of %(days)s days is used."
+msgstr "Aucun délai fournisseur : le délai par défaut de l’organisation de %(days)s jours est utilisé."
+
+#, python-format
+msgid "Holding cost = %(pct)s %% of the unit cost %(cost)s a year."
+msgstr "Coût de possession = %(pct)s %% du coût unitaire %(cost)s par an."
+
+msgid "Safety stock typed by hand."
+msgstr "Stock de sécurité saisi à la main."
+
+#, python-format
+msgid "No demand for %(item)s (D = 0): there is no order quantity to suggest. Enter an annual demand or wait for sales history."
+msgstr "Aucune demande pour %(item)s (D = 0) : il n’y a pas de quantité à suggérer. Entrez une demande annuelle ou attendez l’historique des ventes."
+
+#, python-format
+msgid "The holding cost of %(item)s is unknown: enter it, or a unit cost so a %% of it can be used."
+msgstr "Le coût de possession de %(item)s est inconnu : entrez-le, ou un coût unitaire pour qu’un %% de celui-ci soit utilisé."
+
+#, python-format
+msgid "The holding cost of %(item)s is 0: the EOQ divides by it. Enter a holding cost above 0."
+msgstr "Le coût de possession de %(item)s est de 0 : la QEC le divise. Entrez un coût de possession supérieur à 0."
+
+#, python-format
+msgid "Enter an ordering cost (S) for %(item)s, or a default in the EOQ settings."
+msgstr "Entrez un coût de commande (S) pour %(item)s, ou une valeur par défaut dans les paramètres de QEC."
+
+#, python-format
+msgid "The EOQ formula gave %(value)s."
+msgstr "La formule de QEC a donné %(value)s."
+
+msgid "Enter whole numbers for limit and offset."
+msgstr "Entrez des nombres entiers pour la limite et le décalage."
+
+msgid "That item doesn't exist."
+msgstr "Cet article n’existe pas."
+
+msgid "Each item and location can appear once."
+msgstr "Chaque article et emplacement ne peut apparaître qu’une fois."
+
+msgid "Choose tracked items to derive."
+msgstr "Choisissez des articles stockés à calculer."
+
+#, python-format
+msgid "Reorder digest: %(count)s items to order"
+msgstr "Résumé de réapprovisionnement : %(count)s articles à commander"
+
+#, python-format
+msgid "%(count)s items are below their reorder point and still need ordering (%(items)s); %(eoq)s use the economic order quantity. Open the reorder suggestions to create the purchase orders."
+msgstr "%(count)s articles sont sous leur point de commande et doivent encore être commandés (%(items)s); %(eoq)s utilisent la quantité économique de commande. Ouvrez les suggestions de réapprovisionnement pour créer les bons de commande."
+
+msgid "Typed"
+msgstr "Saisie"
+
+msgid "Derived from sales history"
+msgstr "Calculée selon l’historique des ventes"
+
+msgid "Amount per unit per year"
+msgstr "Montant par unité par an"
+
+msgid "Percent of unit cost per year"
+msgstr "Pourcentage du coût unitaire par an"
+
+msgid "annual demand (D)"
+msgstr "demande annuelle (D)"
+
+msgid "demand source"
+msgstr "source de la demande"
+
+msgid "σ of daily demand"
+msgstr "σ de la demande quotidienne"
+
+msgid "ordering cost (S)"
+msgstr "coût de commande (S)"
+
+msgid "holding cost as"
+msgstr "coût de possession en"
+
+msgid "holding cost (H)"
+msgstr "coût de possession (H)"
+
+msgid "service level (%)"
+msgstr "niveau de service (%)"
+
+msgid "safety stock (typed)"
+msgstr "stock de sécurité (saisi)"
+
+msgid "lead time (days)"
+msgstr "délai d’approvisionnement (jours)"
+
+msgid "derived at"
+msgstr "calculé le"
+
+msgid "derivation"
+msgstr "calcul"
+
+msgid "EOQ parameters"
+msgstr "paramètres de QEC"
+
+msgid "Choose an item of this organisation."
+msgstr "Choisissez un article de cette organisation."
+
+#, python-format
+msgid "%(item)s isn't tracked stock: only tracked items have EOQ parameters."
+msgstr "%(item)s n’est pas un article stocké : seuls les articles stockés ont des paramètres de QEC."
+
+msgid "Choose a location of this organisation."
+msgstr "Choisissez un emplacement de cette organisation."
+
+msgid "Annual demand"
+msgstr "La demande annuelle"
+
+msgid "The σ of daily demand"
+msgstr "Le σ de la demande quotidienne"
+
+msgid "The ordering cost"
+msgstr "Le coût de commande"
+
+msgid "The safety stock"
+msgstr "Le stock de sécurité"
+
+#, python-format
+msgid "%(field)s can't be negative."
+msgstr "%(field)s ne peut pas être négatif."
+
+msgid "The holding cost must be above 0: the EOQ divides by it. Enter the yearly cost of keeping one unit, or a percentage of its cost."
+msgstr "Le coût de possession doit être supérieur à 0 : la QEC le divise. Entrez le coût annuel de garder une unité, ou un pourcentage de son coût."
+
+msgid "Enter a service level between 50 and 99.99 %."
+msgstr "Entrez un niveau de service entre 50 et 99,99 %."
+
+#, python-format
+msgid "Enter a lead time of at most %(max)s days."
+msgstr "Entrez un délai d’au plus %(max)s jours."
+
+msgid "default lead time (days)"
+msgstr "délai par défaut (jours)"
+
+msgid "default service level (%)"
+msgstr "niveau de service par défaut (%)"
+
+msgid "default ordering cost"
+msgstr "coût de commande par défaut"
+
+msgid "default holding cost (percent of unit cost a year)"
+msgstr "coût de possession par défaut (pourcentage du coût unitaire par an)"
+
+msgid "history window for derived demand (days)"
+msgstr "période d’historique pour la demande calculée (jours)"
+
+msgid "auto-draft purchase orders"
+msgstr "brouillons automatiques de bons de commande"
+
+msgid "weekly reorder digest"
+msgstr "résumé hebdomadaire de réapprovisionnement"
+
+msgid "reorder digest last sent"
+msgstr "dernier envoi du résumé de réapprovisionnement"
+
+msgid "EOQ settings"
+msgstr "paramètres de QEC de l’organisation"
+
 #, fuzzy, python-format
 #| msgid "Enter the weight of %(item)s received on %(date)s."
 msgid "Batch %(batch)s of %(item)s expires %(date)s"
@@ -10749,9 +11117,6 @@ msgstr "%(name)s (%(code)s) a du stock de %(count)s articles, dont une partie en
 msgid "%(inside)s is inside %(name)s and still active: archive the locations inside it first, or archive %(name)s with everything inside it."
 msgstr "%(inside)s se trouve dans %(name)s et est encore actif : archivez d’abord les emplacements qu’il contient, ou archivez %(name)s avec tout ce qu’il contient."
 
-msgid "Choose a location of this organisation."
-msgstr "Choisissez un emplacement de cette organisation."
-
 #, python-format
 msgid "%(name)s can't be inside itself or inside a location within it."
 msgstr "%(name)s ne peut pas se trouver dans lui-même ni dans un emplacement qu’il contient."
@@ -10778,11 +11143,6 @@ msgstr "niveau de stock"
 
 msgid "stock levels"
 msgstr "niveaux de stock"
-
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
-msgid "Choose an item of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
 
 msgid "Issue"
 msgstr "Sortie"
@@ -11280,8 +11640,6 @@ msgstr "Ajouter et modifier des emplacements, et préparer des ajustements et de
 msgid "Post and reverse stock adjustments and transfers (they post journals)"
 msgstr "Comptabiliser et contrepasser des ajustements et des transferts de stock (ils passent des écritures)"
 
-msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
-msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 msgid "See inventory analytics (best sellers, margins, ABC classes, stock movement and cover), export their lines and refresh them"
 msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC, rotation et couverture), exporter leurs lignes et les actualiser"
 
@@ -11295,6 +11653,9 @@ msgstr "%(name)s n’est pas un fournisseur de cette organisation : ajoutez d’
 msgid "Choose at least one suggestion to order."
 msgstr "Choisissez au moins une suggestion à commander."
 
+msgid "Reorder suggestions"
+msgstr "Suggestions de réapprovisionnement"
+
 msgid "That reorder rule no longer exists: refresh the suggestions."
 msgstr "Cette règle de réapprovisionnement n’existe plus : actualisez les suggestions."
 
@@ -11305,9 +11666,6 @@ msgstr "Choisissez d’abord un fournisseur pour %(item)s : il n’a pas de four
 #, python-format
 msgid "Enter a quantity above zero to order %(item)s."
 msgstr "Entrez une quantité supérieure à zéro pour commander %(item)s."
-
-msgid "Reorder suggestions"
-msgstr "Suggestions de réapprovisionnement"
 
 #, python-format
 msgid "back-dated change of %(date)s"
@@ -11682,9 +12040,6 @@ msgstr "Compte %(number)s"
 msgid "Blind count is chosen before the count starts."
 msgstr "Le comptage à l’aveugle se choisit avant le début du compte."
 
-msgid "That item doesn't exist."
-msgstr "Cet article n’existe pas."
-
 msgid "Counting"
 msgstr "Comptage"
 
@@ -11705,9 +12060,6 @@ msgstr "soumise par"
 
 msgid "approved"
 msgstr "approuvée"
-
-msgid "approved by"
-msgstr "approuvé par"
 
 msgid "cancelled"
 msgstr "annulé"
@@ -12340,9 +12692,6 @@ msgstr "fournisseur"
 #| msgid "last seen"
 msgid "last cost"
 msgstr "vu pour la dernière fois"
-
-msgid "lead time (days)"
-msgstr ""
 
 #, fuzzy
 #| msgid "Minimum amount"
@@ -15986,11 +16335,6 @@ msgstr "événement de livraison le"
 #| msgid "delivery event at"
 msgid "delivery instructions"
 msgstr "événement de livraison le"
-
-#, fuzzy
-#| msgid "applied at"
-msgid "approved at"
-msgstr "appliqué le"
 
 msgid "total when approved"
 msgstr ""
@@ -19790,9 +20134,6 @@ msgstr "éditions du formulaire de déclaration"
 msgid "calculator"
 msgstr "calculateur"
 
-msgid "formula"
-msgstr "formule"
-
 msgid "accepts an amount entered on the return"
 msgstr "accepte un montant saisi dans la déclaration"
 
@@ -21035,6 +21376,9 @@ msgstr ""
 #| msgid "Statement of activity"
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
+
+#~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
+#~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
 #~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
 #~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."

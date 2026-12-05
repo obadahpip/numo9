@@ -40,6 +40,20 @@ class InventoryConfig(AppConfig):
         # … and the six system adjustment reasons with their accounts (H-04-T04).
         on_activation(INVENTORY_PRODUCT, _seed_reasons)
 
+        # The default reorder formulas of the Formula Registry, re-seeded after every migrate
+        # and flush (H-11-T05; migration 0029 seeds them first).
+        from numo9.formulas.seeding import declare
+
+        from .eoq_formulas import DEFAULTS as EOQ_DEFAULT_FORMULAS
+
+        declare(*EOQ_DEFAULT_FORMULAS)
+
+        # The EOQ engine answers the reorder suggestions' "use EOQ" rules (H-11-T10).
+        from .eoq import engine_scope, eoq_for_rule
+        from .suggestions import set_eoq_provider
+
+        set_eoq_provider(eoq_for_rule, engine_scope)
+
         from numo9.audit.query import register_scope
 
         # The locations' history in the audit viewer: ``?scope=locations`` (H-03-T14).
@@ -79,6 +93,8 @@ class InventoryConfig(AppConfig):
         SWEEP_FACTORIES["inventory.SalesItemFact"] = _sweep_fact
         SWEEP_FACTORIES["inventory.AnalyticsSettings"] = _sweep_analytics_settings
         SWEEP_FACTORIES["inventory.StockDailySnapshot"] = _sweep_snapshot  # H-10 analytics
+        SWEEP_FACTORIES["inventory.EoqParameters"] = _sweep_eoq_parameters  # H-11 EOQ
+        SWEEP_FACTORIES["inventory.EoqSettings"] = _sweep_eoq_settings
 
         from numo9.items.guards import TRACKING_PROBES
 
@@ -294,6 +310,20 @@ def _sweep_line_tracking(organisation: Any) -> Any:
     )
     made.save()
     return made
+
+
+def _sweep_eoq_parameters(organisation: Any) -> Any:
+    from .models import EoqParameters
+
+    made = EoqParameters(organisation=organisation, item=_sweep_tracked_item(organisation, "none"))
+    made.save()
+    return made
+
+
+def _sweep_eoq_settings(organisation: Any) -> Any:
+    from .eoq_derive import settings_of
+
+    return settings_of(organisation)
 
 
 def _sweep_reorder_rule(organisation: Any) -> Any:

@@ -242,4 +242,27 @@ def nightly() -> dict[str, int]:
         totals["opened"] += counts["opened"]
         totals["resolved"] += counts["resolved"]
         totals["notified"] += digest(organisation)
+        _auto_draft(organisation)  # H-11: only with the auto-draft setting on
     return totals
+
+
+def _auto_draft(organisation: Any) -> int:
+    """H-11: draft POs from the suggestions when the organisation's auto-draft setting is on
+    (``eoq.auto_draft``; drafts only). A failure is logged and never stops the nightly run."""
+    from .eoq import auto_draft
+
+    try:
+        made = len(auto_draft(organisation))
+        if made:
+            log.info(
+                "inventory.reorder.auto_drafted",
+                organisation=str(getattr(organisation, "public_id", "")),
+                orders=made,
+            )
+        return made
+    except Exception:  # noqa: BLE001 — one organisation's refusal never stops the others
+        log.exception(
+            "inventory.reorder.auto_draft_failed",
+            organisation=str(getattr(organisation, "public_id", "")),
+        )
+        return 0

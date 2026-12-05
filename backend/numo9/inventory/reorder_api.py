@@ -330,6 +330,11 @@ def _supplier_ref(supplier: Any) -> dict[str, Any] | None:
     return {"id": str(supplier.public_id), "name": supplier.display_name}
 
 
+def _detail_figure(s: Suggestion, name: str) -> str | None:
+    value = getattr(s.eoq_detail, name, None) if s.eoq_detail is not None else None
+    return num(value) if value is not None else None
+
+
 def suggestion_row(s: Suggestion) -> dict[str, Any]:
     return {
         "rule": str(s.rule.public_id),
@@ -344,6 +349,12 @@ def suggestion_row(s: Suggestion) -> dict[str, Any]:
         "alert_on": s.rule.alert_on,
         "eoq": num(s.eoq) if s.eoq is not None else None,
         "eoq_status": s.eoq_status,
+        "eoq_message": s.eoq_message,
+        # H-11-T10: the EOQ engine's figures, explanation and the formula versions used.
+        "safety_stock": _detail_figure(s, "safety_stock"),
+        "eoq_reorder_point": _detail_figure(s, "reorder_point"),
+        "formula_versions": s.formula_versions,
+        "explanation": s.eoq_detail.explanation() if s.eoq_detail is not None else None,
         "moq": num(s.moq) if s.moq is not None else None,
         "base_qty": num(s.base_qty),
         "qty": num(s.qty),

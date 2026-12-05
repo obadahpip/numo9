@@ -7,7 +7,7 @@ Fixture (the expected column is the acceptance table):
 |---|---|---|---|---|---|---|---|---|
 | CH-100 | Main | 12 | 6 | 20 | 48 | 120 | Cedar | 102 = 120 − (12 + 6) |
 | TB-200 | Main | 3 | 0 | 4 | 30 | — | Cedar (12) | 36 (30 up to a multiple of 12) |
-| PT-500 | Main | 2 | 0 | 12 | 24, use EOQ | — | Maple | 24 (EOQ unavailable → reorder qty) |
+| PT-500 | Main | 2 | 0 | 12 | 24, use EOQ | — | Maple | 24 (EOQ withheld → reorder qty) |
 | VN-100 | Main | 1 | 4 | 4 | 6 | — | Maple | 0 — covered by the open PO |
 | GL-100 | Montréal | 0 | — | 10 | 20 | — | none | 20, "Choose supplier" |
 | SH-010 | Main | 50 | 0 | 10 | 100 | — | Cedar | not listed (healthy) |
@@ -96,7 +96,9 @@ def test_fixture_suggestions_match_expected(books: dict[str, Any]) -> None:
     table = found[("TB-200", "MAIN")]
     assert (table.moq, table.base_qty, table.qty) == (D(12), D(30), D(36))
     stain = found[("PT-500", "MAIN")]
-    assert (stain.eoq_status, stain.eoq, stain.qty) == ("unavailable", None, D(24))
+    # H-11 installed the EOQ engine: no demand → the EOQ is withheld (explained), reorder qty used.
+    assert (stain.eoq_status, stain.eoq, stain.qty) == ("withheld", None, D(24))
+    assert "No demand for PT-500" in stain.eoq_message
     assert stain.unit_cost == D("7.80")  # no supplier last cost → the item's purchase price
     varnish = found[("VN-100", "MAIN")]
     assert (varnish.on_order, varnish.covered, varnish.qty) == (D(4), True, D(0))

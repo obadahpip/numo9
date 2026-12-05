@@ -76,6 +76,7 @@ nav:
       - "ADR-0011 — Inventory costing model": adr/0011-inventory-costing-model.md
       - "ADR-0012 — Document extraction provider": adr/0012-document-extraction-provider.md
       - "ADR-0013 — Sheets grid and formula engine": adr/0013-sheets-grid-and-formula-engine.md
+      - "ADR-0014 — Formula Registry": adr/0014-formula-registry.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
@@ -108,6 +109,7 @@ nav:
       - "Find and recode with undo": architecture/find-and-recode.md
       - "Currencies and exchange rates": architecture/currencies.md
       - "Sheets formula language": architecture/sheets-formula-language.md
+      - "Formula Registry": architecture/formula-registry.md
   - Operations:
       - "Operations runbook": operations/runbook.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md
@@ -134,6 +136,7 @@ nav:
       - "Inventory costing: average, FIFO, landed cost": user-guide/inventory-costing.md
       - "Batches, serial numbers and expiry": user-guide/batches-and-serial-numbers.md
       - "Reorder points, suggestions and stock takes": user-guide/reorder-and-stock-takes.md
+      - "EOQ: how much to order and when": user-guide/eoq.md
       - "Assemblies and bills of materials": user-guide/assemblies-and-bills-of-materials.md
       - "Which products make money? (best sellers)": user-guide/which-products-make-money.md
       - "Currencies and exchange rates": user-guide/currencies-and-exchange-rates.md

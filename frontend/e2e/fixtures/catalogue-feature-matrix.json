@@ -46,7 +46,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 40,
-      "feature_count": 4
+      "feature_count": 6
     },
     {
       "code": "finance",
@@ -832,6 +832,28 @@
       "description": "Change the inventory analytics settings (ABC class thresholds)",
       "description_i18n_key": "catalogue.feature.inventory.analytics.write",
       "area": "analytics",
+      "action": "write",
+      "is_read_only": false,
+      "product": "inventory",
+      "product_name": "Inventory",
+      "packages": []
+    },
+    {
+      "key": "inventory.eoq.read",
+      "description": "See EOQ parameters, the economic order quantity, safety stock and reorder point with their explanation",
+      "description_i18n_key": "catalogue.feature.inventory.eoq.read",
+      "area": "eoq",
+      "action": "read",
+      "is_read_only": true,
+      "product": "inventory",
+      "product_name": "Inventory",
+      "packages": []
+    },
+    {
+      "key": "inventory.eoq.write",
+      "description": "Edit EOQ parameters, derive them from sales history and change the EOQ settings",
+      "description_i18n_key": "catalogue.feature.inventory.eoq.write",
+      "area": "eoq",
       "action": "write",
       "is_read_only": false,
       "product": "inventory",

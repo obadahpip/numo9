@@ -145,6 +145,11 @@ const labels = defineMessages({
     defaultMessage: "Movement & cover",
     description: "Inventory analytics: velocity, days of cover, slow and dead stock (H-10)",
   },
+  eoqParameters: {
+    id: "routes.eoqParameters",
+    defaultMessage: "EOQ parameters",
+    description: "Route label (H-11): economic order quantity inputs per item",
+  },
   reorderSuggestions: {
     id: "routes.reorderSuggestions",
     defaultMessage: "Reorder suggestions",
@@ -209,6 +214,12 @@ const labels = defineMessages({
     id: "routes.settingsTaxCodes",
     defaultMessage: "Settings: Tax codes",
     description: "Settings section: GST/HST, QST and PST codes and rates (G-01)",
+  },
+  settingsFormulas: {
+    id: "routes.settingsFormulas",
+    defaultMessage: "Settings: Formula Registry",
+    description:
+      "Settings section: versioned formulas (EOQ, safety stock…) and their approval (H-11)",
   },
   settingsCurrencies: {
     id: "routes.settingsCurrencies",
@@ -282,6 +293,11 @@ const sectionLabels = defineMessages({
     id: "settings.nav.taxCodes",
     defaultMessage: "Tax codes",
     description: "Settings section: GST/HST, QST and PST codes and rates",
+  },
+  formulas: {
+    id: "settings.nav.formulas",
+    defaultMessage: "Formula Registry",
+    description: "Settings section: versioned formulas and their approval (H-11)",
   },
   currencies: {
     id: "settings.nav.currencies",
@@ -650,6 +666,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     aliases: ["reorder", "reorder-suggestions", "low-stock", "replenish"],
   },
   {
+    // H-11-T12: EOQ parameters — the economic order quantity inputs per item (Inventory product).
+    path: "inventory/eoq",
+    feature: "inventory.eoq.read",
+    label: labels.eoqParameters,
+    aliases: ["eoq", "eoq-parameters", "economic-order-quantity", "safety-stock"],
+  },
+  {
     // H-07-T14: stock takes — count a location, approve the variances (Inventory product).
     path: "inventory/stock-takes",
     feature: "inventory.items.read",
@@ -779,6 +802,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.settingsTaxCodes,
     sectionLabel: sectionLabels.taxCodes,
     aliases: ["tax-codes", "tax-rates", "settings/tax-rates", "setup/taxrates.aspx"],
+  },
+  {
+    // H-11-T06: the Formula Registry (ADR-0014) — part of every organisation's settings.
+    path: "settings/formulas",
+    feature: CORE,
+    label: labels.settingsFormulas,
+    sectionLabel: sectionLabels.formulas,
+    aliases: ["formulas", "formula-registry", "settings/formula-registry", "eoq-formula"],
   },
   {
     // R-01-T09: multi-currency is part of the Accounting product (gap-11).

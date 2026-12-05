@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1452   Remaining: 1335   Progress: 52.10%
+TOTAL ATOMIC TASKS: 2787   Completed: 1469   Remaining: 1318   Progress: 52.71%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1867,11 +1867,11 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ❌ L-02-T10 — Test: lead schedule in tax book = tax-book TB
 
 [H-11]
-❌ H-11-T01 — ADR-006 Formula Registry (expression language, whitelist, versioning, approval, units)
-❌ H-11-T02 — Formula model (scope platform/practice/org, key e.g. inventory.eoq, version, expression, inputs schema JSON, output unit, status draft/approved/retired, effective_from, source note, approved_by)
-❌ H-11-T03 — Safe evaluator numo9.formulas.evaluate(expr, inputs) on Python ast with operator/function whitelist (+ - * / ** sqrt ln exp min max abs round ceil floor norm_ppf), Decimal arithmetic, depth/size limits, timeout
-❌ H-11-T04 — Formula validation on save: parse, unknown-variable check against inputs schema, dry-run on sample inputs; approval workflow (approver ≠ author) with audit
-❌ H-11-T05 — Seed default formulas: inventory.eoq = sqrt(2*D*S/H), inventory.safety_stock = z*sigma_d*sqrt(L), inventory.reorder_point = d*L + SS, labelled "Numo9 default — replace with client formula"
+✅ H-11-T01 — ADR-006 Formula Registry (expression language, whitelist, versioning, approval, units)
+✅ H-11-T02 — Formula model (scope platform/practice/org, key e.g. inventory.eoq, version, expression, inputs schema JSON, output unit, status draft/approved/retired, effective_from, source note, approved_by)
+✅ H-11-T03 — Safe evaluator numo9.formulas.evaluate(expr, inputs) on Python ast with operator/function whitelist (+ - * / ** sqrt ln exp min max abs round ceil floor norm_ppf), Decimal arithmetic, depth/size limits, timeout
+✅ H-11-T04 — Formula validation on save: parse, unknown-variable check against inputs schema, dry-run on sample inputs; approval workflow (approver ≠ author) with audit
+✅ H-11-T05 — Seed default formulas: inventory.eoq = sqrt(2*D*S/H), inventory.safety_stock = z*sigma_d*sqrt(L), inventory.reorder_point = d*L + SS, labelled "Numo9 default — replace with client formula"
 
 [FN-04]
 ❌ FN-04-T04 — Register finance.cost_of_forgoing_discount default formula (d/(1-d))*(365/(N-D)) in Formula Registry
@@ -1883,18 +1883,18 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ❌ FN-04-T17 — Client-formula placeholder fixture (xfail until client finance material supplies its version)
 
 [H-11]
-❌ H-11-T06 — Formula Registry admin UI (list, edit with syntax highlighting, inputs schema editor, test console with sample inputs, approve, version history diff)
-❌ H-11-T07 — EoqParameters model (item, location nullable, D, D_source manual/derived, S, H, H_mode amount/% of cost, service_level %, safety_stock manual nullable, lead_time_days nullable)
-❌ H-11-T08 — Parameter derivation service (D from H-10 velocity × 365; σ_d from H-10; L from preferred supplier; H from % × current cost)
-❌ H-11-T09 — EoqEngine.suggest(item, location) → EOQ, safety stock, reorder point, suggested qty rounded to MOQ/pack, formula versions used, explanation payload
-❌ H-11-T10 — Integrate with H-07 suggestions (use_eoq flag) and store formula version on each suggestion
-❌ H-11-T11 — APIs: /formulas/, /formulas/{id}/test, /inventory/eoq-parameters/ (bulk), /inventory/eoq/suggest, derive action
-❌ H-11-T12 — EOQ parameters grid UI (bulk edit, derive from history, validation messages)
-❌ H-11-T13 — Suggestions screen extension: EOQ/ROP/SS columns, explainer popover, version banner, one-click "Create PO" per row and grouped
-❌ H-11-T14 — Client-formula acceptance fixture tests/fixtures/inventory/eoq/client_example.yaml + test marked xfail(reason="awaiting client EOQ worked example"); checklist to load the client formula as a new approved version and flip the test
-❌ H-11-T15 — Edge-case tests (D=0, H=0, missing L, NaN guard, negative guard) with user messages
-❌ H-11-T16 — Notification: weekly "reorder digest" email/in-app per org (A-07)
-❌ H-11-T17 — i18n keys, docs (EOQ guide, how to replace the formula)
+✅ H-11-T06 — Formula Registry admin UI (list, edit with syntax highlighting, inputs schema editor, test console with sample inputs, approve, version history diff)
+✅ H-11-T07 — EoqParameters model (item, location nullable, D, D_source manual/derived, S, H, H_mode amount/% of cost, service_level %, safety_stock manual nullable, lead_time_days nullable)
+✅ H-11-T08 — Parameter derivation service (D from H-10 velocity × 365; σ_d from H-10; L from preferred supplier; H from % × current cost)
+✅ H-11-T09 — EoqEngine.suggest(item, location) → EOQ, safety stock, reorder point, suggested qty rounded to MOQ/pack, formula versions used, explanation payload
+✅ H-11-T10 — Integrate with H-07 suggestions (use_eoq flag) and store formula version on each suggestion
+✅ H-11-T11 — APIs: /formulas/, /formulas/{id}/test, /inventory/eoq-parameters/ (bulk), /inventory/eoq/suggest, derive action
+✅ H-11-T12 — EOQ parameters grid UI (bulk edit, derive from history, validation messages)
+✅ H-11-T13 — Suggestions screen extension: EOQ/ROP/SS columns, explainer popover, version banner, one-click "Create PO" per row and grouped
+✅ H-11-T14 — Client-formula acceptance fixture tests/fixtures/inventory/eoq/client_example.yaml + test marked xfail(reason="awaiting client EOQ worked example"); checklist to load the client formula as a new approved version and flip the test
+✅ H-11-T15 — Edge-case tests (D=0, H=0, missing L, NaN guard, negative guard) with user messages
+✅ H-11-T16 — Notification: weekly "reorder digest" email/in-app per org (A-07)
+✅ H-11-T17 — i18n keys, docs (EOQ guide, how to replace the formula)
 
 [L-03]
 ❌ L-03-T01 — Wireframes: template gallery, version timeline, sign-off chips
