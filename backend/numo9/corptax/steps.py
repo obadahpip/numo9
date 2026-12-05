@@ -29,6 +29,12 @@ so the steps are tested without a database and the same figures are stored in a 
     (manual entries now, G-09 later); **balance = total − paid** (negative: a refund); the balance
     due day from the data rules (2 months after the year end, 3 for a CCPC claiming the small
     business deduction with taxable income within the limit in the rules).
+8   ``instalment_steps`` (G-08-T10) — the next tax year's instalment schedule from the data rules:
+    none when this year's total tax is at or below the threshold (3,000.00); **quarterly** for a
+    CCPC that claimed the small business deduction with taxable income within the quarterly limit
+    (the accountant checks taxable capital and compliance), otherwise **monthly**; the amount is
+    this year's total tax ÷ 4 or ÷ 12 (the "prior year" option; the last instalment takes the
+    rounding cents), due the last day of each complete month / quarter of the next tax year.
 """
 
 from __future__ import annotations
@@ -524,8 +530,86 @@ def balance_steps(
     )
 
 
+def month_end(day: dt.date) -> dt.date:
+    import calendar
+
+    return dt.date(day.year, day.month, calendar.monthrange(day.year, day.month)[1])
+
+
+@dataclass(frozen=True)
+class InstalmentSteps:
+    required: bool
+    frequency: str  # "monthly" | "quarterly" | "none"
+    basis: Decimal
+    schedule: tuple[tuple[dt.date, Decimal], ...]
+    threshold: Decimal
+
+    @property
+    def total(self) -> Decimal:
+        return sum((amount for _d, amount in self.schedule), ZERO)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "required": self.required,
+            "frequency": self.frequency,
+            "basis": cents(self.basis),
+            "threshold": cents(self.threshold),
+            "schedule": [
+                {"due_date": day.isoformat(), "amount": cents(amount)}
+                for day, amount in self.schedule
+            ],
+            "total": cents(self.total),
+        }
+
+
+def instalment_steps(
+    *,
+    total_tax: Decimal,
+    year_end: dt.date,
+    ccpc_small_business: bool,
+    taxable_income: Decimal,
+    rules: dict[str, Any],
+) -> InstalmentSteps:
+    """Step 8 (module docstring)."""
+    data = rules["instalments"]
+    threshold = Decimal(data["threshold"])
+    basis = Decimal(total_tax)
+    if basis <= threshold:
+        return InstalmentSteps(False, "none", basis, (), threshold)
+    quarterly = ccpc_small_business and Decimal(taxable_income) <= Decimal(
+        data["quarterly_taxable_income_max"]
+    )
+    step = 3 if quarterly else 1
+    start = year_end + dt.timedelta(days=1)
+    next_end = add_months(year_end, 12)
+    first = start if start.day == 1 else month_end(start) + dt.timedelta(days=1)
+    dates: list[dt.date] = []
+    k = 1
+    while True:
+        due = month_end(add_months(first, k * step - 1))
+        if due > next_end:
+            break
+        dates.append(due)
+        k += 1
+    count = 4 if quarterly else 12
+    each = to_money(Fraction(basis) / count)
+    amounts = [each] * len(dates)
+    if amounts:
+        amounts[-1] = basis - each * (len(dates) - 1)
+    return InstalmentSteps(
+        True,
+        "quarterly" if quarterly else "monthly",
+        basis,
+        tuple(zip(dates, amounts, strict=True)),
+        threshold,
+    )
+
+
 __all__ = [
     "ZERO",
+    "InstalmentSteps",
+    "instalment_steps",
+    "month_end",
     "BalanceSteps",
     "Payment",
     "add_months",
