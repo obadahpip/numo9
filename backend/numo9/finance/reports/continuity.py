@@ -224,7 +224,10 @@ def principal_due_after(loan: Any, day: dt.date) -> Decimal | None:
     return Decimal(found or ZERO)
 
 
-def _split(organisation: Any, roll: LoanRoll, date_to: dt.date, base: str, warn: Any) -> None:
+def split_current(
+    organisation: Any, roll: LoanRoll, date_to: dt.date, base: str, warn: Any
+) -> None:
+    """Set ``roll.current`` / ``roll.split`` (module docstring: the current portion)."""
     loan = roll.loan
     closing = roll.closing
     if closing <= 0:
@@ -372,7 +375,7 @@ def continuity(
         idle = not (roll.opening or roll.additions or roll.repaid or roll.interest_charged)
         if idle and not roll.interest_paid:
             continue
-        _split(organisation, roll, date_to, base, warn)
+        split_current(organisation, roll, date_to, base, warn)
         if book == "accounting":
             roll.schedule = schedule_balance_on(loan, date_to)
             if roll.schedule != roll.closing:
@@ -411,5 +414,6 @@ __all__ = [
     "principal_due_after",
     "report_loans",
     "schedule_balance_on",
+    "split_current",
     "start_of",
 ]

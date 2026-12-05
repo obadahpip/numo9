@@ -61,6 +61,11 @@ class FinanceConfig(AppConfig):
 
         register_widget()
 
+        # The balance sheet presents the current portion of long-term debt (FN-05-T08, K-02 hook).
+        from .reports.presentation import register as register_presentation
+
+        register_presentation()
+
         # The exceptions-engine rule LOAN_SCHEDULE_MISMATCH (FN-03-T12, K-09 registry).
         from . import rules  # noqa: F401
         from .search import register as register_search
