@@ -85,7 +85,9 @@ export interface LeaveRequest {
 export interface InboxFlags {
   department: { id: string; code: string; name: string } | null;
   overlap: string[];
-  negative: { after: string | null; verdict: Verdict; code: string } | null;
+  /** Balance after the request (null for leave without a balance). */
+  after: string | null;
+  negative: { after: string | null; verdict: Verdict; code: string; limit: string | null } | null;
   holidays: HolidayNotCounted[];
 }
 

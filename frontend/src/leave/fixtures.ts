@@ -249,8 +249,20 @@ export function inboxRows(count = 10): InboxRow[] {
     flags: {
       department: SALES,
       overlap: n === 1 ? ["Maya Chen", "Omar Haddad"] : [],
-      negative: n === 2 ? { after: "-2", verdict: "check" as const, code: "" } : null,
-      holidays: [],
+      after: n === 2 ? "-2" : String(5 - (n % 3)),
+      negative: n === 2 ? { after: "-2", verdict: "check" as const, code: "", limit: "5" } : null,
+      holidays:
+        n === 7
+          ? [
+              {
+                date: "2027-02-15",
+                name: "Family Day",
+                name_fr: "Jour de la famille",
+                observed: false,
+                jurisdiction: "ON",
+              },
+            ]
+          : [],
     },
   }));
 }

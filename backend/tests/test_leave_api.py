@@ -322,19 +322,35 @@ def test_bulk_approve_10_requests_in_one_action(t: dict[str, Any]) -> None:
 def test_inbox(t: dict[str, Any]) -> None:
     base = t["base"]
     maya = file(t, "w_maya", d(2026, 7, 13), d(2026, 7, 17)).json()
-    file(t, "w_lee", d(2026, 7, 15), d(2026, 7, 15))
+    lee = file(t, "w_lee", d(2026, 7, 15), d(2026, 7, 15)).json()
+    omar = file(t, "w_omar", d(2026, 8, 3), d(2026, 8, 4)).json()  # no manager → HR
+    assert omar["routed_to"] == "hr"
     omar_box = call(t["c_omar"], "get", f"{base}/inbox").json()
-    assert omar_box["is_hr"] is False and omar_box["counts"]["waiting"] == 2
+    assert omar_box["is_hr"] is False and omar_box["counts"] == {
+        "waiting": 2,
+        "all": 0,
+        "decided": 0,
+    }
     first = next(r for r in omar_box["results"] if r["id"] == maya["id"])
     assert first["flags"]["overlap"] == ["Lee Wong"]
     assert first["flags"]["department"]["code"] == "OPS"
     assert first["flags"]["negative"] is None and first["flags"]["holidays"] == []
+    assert first["flags"]["after"] == "5"  # 10 − 5 days
+    # "all" is HR's: someone else gets their own list
+    assert call(t["c_omar"], "get", f"{base}/inbox", tab="all").json()["tab"] == "waiting"
     hr_box = call(t["c_priya"], "get", f"{base}/inbox").json()
-    assert hr_box["is_hr"] is True and hr_box["counts"]["waiting"] == 2
+    assert hr_box["is_hr"] is True and hr_box["counts"] == {"waiting": 1, "all": 3, "decided": 0}
+    assert [r["id"] for r in hr_box["results"]] == [omar["id"]]
+    every = call(t["c_priya"], "get", f"{base}/inbox", tab="all").json()
+    assert {r["id"] for r in every["results"]} == {maya["id"], lee["id"], omar["id"]}
     assert call(t["c_maya"], "get", f"{base}/inbox").json()["counts"]["waiting"] == 0
+    # an approved colleague no longer in the list still counts as an overlap
+    call(t["c_omar"], "post", f"{base}/requests/{lee['id']}/decision", {"decision": "approve"})
+    again = call(t["c_omar"], "get", f"{base}/inbox").json()["results"]
+    assert [(r["id"], r["flags"]["overlap"]) for r in again] == [(maya["id"], ["Lee Wong"])]
     call(t["c_omar"], "post", f"{base}/requests/{maya['id']}/decision", {"decision": "approve"})
     decided = call(t["c_omar"], "get", f"{base}/inbox", tab="decided").json()
-    assert [r["id"] for r in decided["results"]] == [maya["id"]]
+    assert {r["id"] for r in decided["results"]} == {maya["id"], lee["id"]}
 
 
 def test_balances_statement_and_adjustment(t: dict[str, Any]) -> None:

@@ -2,16 +2,18 @@
 
 /**
  * The leave calendar page's client part (M-03-T11): the calendar, with the Request leave button
- * and `N` opening the request modal (M-03-T12); a filed request reloads the calendar.
+ * and `N` opening the request modal (M-03-T12) and a link to the approval inbox (M-03-T13); a filed
+ * request reloads the calendar.
  */
 import { Button } from "@numo9/ui";
+import Link from "next/link";
 import { useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
 
 import type { LeaveRequest } from "./api";
 import { LeaveCalendar } from "./LeaveCalendar";
-import { lrm } from "./messages";
+import { lim, lrm } from "./messages";
 import { RequestModal } from "./RequestModal";
 
 export function LeaveCalendarScreen({ org, initialDate }: { org: string; initialDate?: string }) {
@@ -40,9 +42,17 @@ export function LeaveCalendarScreen({ org, initialDate }: { org: string; initial
         reloadKey={reload}
         onNewRequest={() => setOpen(true)}
         actions={
-          <Button variant="primary" onClick={() => setOpen(true)} aria-keyshortcuts="N">
-            {fm(lrm.open)}
-          </Button>
+          <>
+            <Link
+              href={`/o/${org}/people/leave/approvals`}
+              className="inline-flex min-h-11 items-center px-2 text-sm text-fg underline"
+            >
+              {fm(lim.link)}
+            </Link>
+            <Button variant="primary" onClick={() => setOpen(true)} aria-keyshortcuts="N">
+              {fm(lrm.open)}
+            </Button>
+          </>
         }
       />
       <RequestModal org={org} open={open} onOpenChange={setOpen} onFiled={filed} />

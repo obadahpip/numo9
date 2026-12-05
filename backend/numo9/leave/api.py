@@ -18,9 +18,11 @@
 - ``requests/preview`` — ``GET`` the live balance preview of the request modal (M-03-T12):
   available, requested, after, verdict ``ok`` / ``check`` / ``fix`` with its code, the working
   dates and the statutory holidays not counted;
-- ``inbox`` — ``GET`` the requests waiting for the signed-in person (``tab=waiting``, default) or
-  decided by them (``tab=decided``), with the flags the inbox shows: overlap with a colleague of
-  the same department, balance going negative (allowed by the policy), holidays not counted;
+- ``inbox`` — ``GET`` the requests waiting for the signed-in person (``tab=waiting``, default:
+  sent to them as manager, or to HR), every pending request HR may decide (``tab=all``, HR only)
+  or decided by them (``tab=decided``), with the flags the inbox shows: overlap with a colleague
+  of the same department, the balance after (going negative within the policy), holidays not
+  counted;
 - ``balances`` — ``GET`` (``worker`` — one employee with entitlement detail —, else every active
   employee; ``policy``; ``as_of``): balance, pending (submitted) and available days per worker
   and applicable policy;
@@ -78,6 +80,7 @@ from .models import (
     LeaveRequest,
     LeaveType,
     RequestStatus,
+    RouteKind,
 )
 from .permissions import LEAVE_APPROVE, LEAVE_EDIT, LEAVE_VIEW
 
@@ -831,12 +834,12 @@ def _approver_preview(worker: Worker, start: dt.date) -> dict[str, Any]:
 
 
 def _flags(row: LeaveRequest, departments: dict[int, dict[str, str]]) -> dict[str, Any]:
-    """Inbox flags: colleagues of the same department off on some of the days, a balance going
-    below zero within the policy, and the holidays not counted."""
+    """Inbox flags: colleagues of the same department off on some of the days, the balance after
+    the request (and whether it goes below zero within the policy), the holidays not counted."""
     mine = departments.get(row.worker_id)
     overlap: list[str] = []
     if mine is not None:
-        others = (
+        others = list(
             _requests()
             .filter(
                 status__in=[S.SUBMITTED, S.APPROVED],
@@ -845,9 +848,18 @@ def _flags(row: LeaveRequest, departments: dict[int, dict[str, str]]) -> dict[st
             )
             .exclude(worker_id=row.worker_id)
         )
-        colleagues = [r for r in others if departments.get(r.worker_id, {}).get("id") == mine["id"]]
-        overlap = sorted({r.worker.display_name for r in colleagues})
+        unknown = [r.worker for r in others if r.worker_id not in departments]
+        if unknown:
+            departments.update(_department_ids(unknown, _today()))
+        overlap = sorted(
+            {
+                r.worker.display_name
+                for r in others
+                if departments.get(r.worker_id, {}).get("id") == mine["id"]
+            }
+        )
     negative = None
+    after = None
     if row.policy.leave_type not in NO_BALANCE_TYPES:
         seen = requests.preview(
             row.worker,
@@ -859,11 +871,18 @@ def _flags(row: LeaveRequest, departments: dict[int, dict[str, str]]) -> dict[st
             hours=row.hours,
             exclude=row,
         )
+        after = _num(seen.after)
         if seen.verdict != requests.OK:
-            negative = {"after": _num(seen.after), "verdict": seen.verdict, "code": seen.code}
+            negative = {
+                "after": after,
+                "verdict": seen.verdict,
+                "code": seen.code,
+                "limit": _num(row.policy.negative_limit_days),
+            }
     return {
         "department": mine,
         "overlap": overlap,
+        "after": after,
         "negative": negative,
         "holidays": holiday_bodies(
             row.worker, row.start_date, row.end_date, row.policy.jurisdiction
@@ -871,14 +890,22 @@ def _flags(row: LeaveRequest, departments: dict[int, dict[str, str]]) -> dict[st
     }
 
 
+TABS = ("waiting", "all", "decided")
+
+
 class InboxView(APIView):
+    """The approval inbox (M-03-T13): ``waiting`` — the requests sent to the signed-in person
+    (as manager, or to HR when they hold ``hr.leave.approve``); ``all`` — every pending request
+    HR may decide (HR only; someone else gets their own ``waiting`` list); ``decided`` — the
+    requests they approved or rejected. Their own requests are never listed (no self-approval)."""
+
     queryset = LeaveRequest._base_manager.none()
 
     @requires_permission(MEMBER)
     @requires_feature(READ)
     @extend_schema(
         operation_id="leave_inbox",
-        parameters=[OpenApiParameter("tab", OpenApiTypes.STR, enum=["waiting", "decided"])],
+        parameters=[OpenApiParameter("tab", OpenApiTypes.STR, enum=list(TABS))],
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any) -> Response:
@@ -887,18 +914,24 @@ class InboxView(APIView):
         user: Any = request.user
         organisation = current_org()
         hr = organisation is not None and has_perm(user, organisation, LEAVE_APPROVE.key)
-        waiting = _requests().filter(status=S.SUBMITTED)
+        pending = _requests().filter(status=S.SUBMITTED)
         if not hr:
-            waiting = waiting.filter(approver=user)
-        rows = list(waiting.order_by("start_date", "id")[:MAX_LIMIT])
-        mine = [r for r in rows if routing.can_decide(r, user)]
+            pending = pending.filter(approver=user)
+        rows = list(pending.order_by("start_date", "id")[:MAX_LIMIT])
+        everything = [r for r in rows if routing.can_decide(r, user)]
+        waiting = [
+            r
+            for r in everything
+            if r.approver_id == user.pk or (hr and r.routed_to == RouteKind.HR)
+        ]
         decided_rows = list(
             _requests()
             .filter(decided_by=user, status__in=[S.APPROVED, S.REJECTED])
             .order_by("-decided_at")[:MAX_LIMIT]
         )
         tab = request.query_params.get("tab") or "waiting"
-        shown = decided_rows if tab == "decided" else mine
+        tab = tab if tab in TABS and (tab != "all" or hr) else "waiting"
+        shown = {"waiting": waiting, "all": everything, "decided": decided_rows}[tab]
         departments = _department_ids([r.worker for r in shown], _today())
         results = []
         for row in shown:
@@ -909,7 +942,11 @@ class InboxView(APIView):
             {
                 "tab": tab,
                 "is_hr": hr,
-                "counts": {"waiting": len(mine), "decided": len(decided_rows)},
+                "counts": {
+                    "waiting": len(waiting),
+                    "all": len(everything) if hr else 0,
+                    "decided": len(decided_rows),
+                },
                 "results": results,
             }
         )

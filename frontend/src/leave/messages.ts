@@ -384,3 +384,213 @@ export const lrm = defineMessages({
     description: "Confirmation after submitting",
   },
 });
+
+/** The leave approval inbox (M-03-T13, wireframe m03-323). */
+export const lim = defineMessages({
+  title: {
+    id: "leave.inbox.title",
+    defaultMessage: "Leave approvals",
+    description: "Page heading",
+  },
+  link: {
+    id: "leave.inbox.link",
+    defaultMessage: "Approvals",
+    description: "Link from the leave calendar to the approval inbox",
+  },
+  calendarLink: {
+    id: "leave.inbox.calendarLink",
+    defaultMessage: "Leave calendar",
+    description: "Link back to the calendar",
+  },
+  tabs: {
+    id: "leave.inbox.tabs",
+    defaultMessage: "Requests",
+    description: "Accessible name of the tab list",
+  },
+  tab: {
+    id: "leave.inbox.tab",
+    defaultMessage:
+      "{tab, select, waiting {Waiting for me} all {All pending} other {Decided}}{count, select, none {} other { ({count})}}",
+    description: "Inbox tab with its count",
+  },
+  loading: {
+    id: "leave.inbox.loading",
+    defaultMessage: "Loading requests…",
+    description: "Loading",
+  },
+  failed: {
+    id: "leave.inbox.failed",
+    defaultMessage: "The requests couldn't be loaded.",
+    description: "Error state",
+  },
+  retry: { id: "leave.inbox.retry", defaultMessage: "Try again", description: "Button" },
+  empty: {
+    id: "leave.inbox.empty",
+    defaultMessage:
+      "{tab, select, decided {You haven't decided any leave request yet.} other {Nothing waiting: every leave request has been decided.}}",
+    description: "Empty state",
+  },
+  grid: {
+    id: "leave.inbox.grid",
+    defaultMessage: "Leave requests",
+    description: "Accessible name of the table",
+  },
+  selectAll: {
+    id: "leave.inbox.selectAll",
+    defaultMessage: "Select every request",
+    description: "Header checkbox",
+  },
+  selectRow: {
+    id: "leave.inbox.selectRow",
+    defaultMessage: "Select {name}, {dates}",
+    description: "Row checkbox",
+  },
+  employee: { id: "leave.inbox.employee", defaultMessage: "Employee", description: "Column" },
+  type: { id: "leave.inbox.type", defaultMessage: "Type", description: "Column" },
+  dates: { id: "leave.inbox.dates", defaultMessage: "Dates", description: "Column" },
+  workingDays: {
+    id: "leave.inbox.workingDays",
+    defaultMessage: "Working days",
+    description: "Column",
+  },
+  balanceAfter: {
+    id: "leave.inbox.balanceAfter",
+    defaultMessage: "Balance after",
+    description: "Column",
+  },
+  flags: { id: "leave.inbox.flags", defaultMessage: "Flags", description: "Column" },
+  submitted: { id: "leave.inbox.submitted", defaultMessage: "Submitted", description: "Column" },
+  decision: {
+    id: "leave.inbox.decision",
+    defaultMessage: "Decision",
+    description: "Column (Decided tab)",
+  },
+  range: {
+    id: "leave.inbox.range",
+    defaultMessage: "{start}{same, select, yes {} other { – {end}}}",
+    description: "Dates of a request",
+  },
+  noBalance: {
+    id: "leave.inbox.noBalance",
+    defaultMessage: "No balance",
+    description: "Balance after for leave without a balance",
+  },
+  overlap: {
+    id: "leave.inbox.overlap",
+    defaultMessage:
+      "Overlaps: {names} also away{department, select, none {} other { ({department})}}",
+    description: "Flag: colleagues of the same department away on some of the days",
+  },
+  negative: {
+    id: "leave.inbox.negative",
+    defaultMessage: "Negative balance{limit, select, none {} other { (policy allows −{limit})}}",
+    description: "Flag: the balance goes below zero, allowed by the policy",
+  },
+  beyond: {
+    id: "leave.inbox.beyond",
+    defaultMessage: "Over the balance: approving is refused until the balance allows it",
+    description: "Flag: the balance doesn't cover the request (policy allows no negative balance)",
+  },
+  holidayFlag: {
+    id: "leave.inbox.holidayFlag",
+    defaultMessage: "{name} ({date}) not counted",
+    description: "Flag: a statutory holiday inside the request is not counted",
+  },
+  decided: {
+    id: "leave.inbox.decided",
+    defaultMessage: "{status}{reason, select, none {} other { — {reason}}}",
+    description: "Decided tab: the decision and its reason",
+  },
+  selected: {
+    id: "leave.inbox.selected",
+    defaultMessage: "{count, plural, one {# selected} other {# selected}}",
+    description: "Bulk bar",
+  },
+  approve: {
+    id: "leave.inbox.approve",
+    defaultMessage: "Approve ({count})",
+    description: "Bulk approve button (keyboard: A)",
+  },
+  reject: {
+    id: "leave.inbox.reject",
+    defaultMessage: "Reject…",
+    description: "Opens the reject dialog (keyboard: R)",
+  },
+  rejectTitle: {
+    id: "leave.inbox.rejectTitle",
+    defaultMessage: "{count, plural, one {Reject # request} other {Reject # requests}}",
+    description: "Reject dialog title",
+  },
+  rejectWho: {
+    id: "leave.inbox.rejectWho",
+    defaultMessage: "{names}{more, plural, =0 {} other { and # more}} (the selection)",
+    description: "Reject dialog: whose requests",
+  },
+  reason: {
+    id: "leave.inbox.reason",
+    defaultMessage: "Reason (sent to each employee, required)",
+    description: "Reject dialog field",
+  },
+  reasonRequired: {
+    id: "leave.inbox.reasonRequired",
+    defaultMessage: "Say why the requests are rejected: each employee reads it.",
+    description: "Reject without a reason",
+  },
+  notified: {
+    id: "leave.inbox.notified",
+    defaultMessage: "The employees are notified (email and in the app) in their language.",
+    description: "Reject dialog note",
+  },
+  cancel: { id: "leave.inbox.cancel", defaultMessage: "Cancel", description: "Button" },
+  confirmReject: {
+    id: "leave.inbox.confirmReject",
+    defaultMessage: "Reject",
+    description: "Reject dialog primary button",
+  },
+  close: { id: "leave.inbox.close", defaultMessage: "Close", description: "Dialog × button" },
+  working: {
+    id: "leave.inbox.working",
+    defaultMessage: "Sending the decisions…",
+    description: "Bulk decision in progress",
+  },
+  done: {
+    id: "leave.inbox.done",
+    defaultMessage:
+      "{decision, select, approve {{count, plural, one {# request approved.} other {# requests approved.}}} other {{count, plural, one {# request rejected.} other {# requests rejected.}}}}",
+    description: "Bulk decision result",
+  },
+  someFailed: {
+    id: "leave.inbox.someFailed",
+    defaultMessage:
+      "{count, plural, one {# request wasn't decided:} other {# requests weren't decided:}}",
+    description: "Heading of the refusals of a bulk decision",
+  },
+  failedItem: {
+    id: "leave.inbox.failedItem",
+    defaultMessage: "{name}: {detail}",
+    description: "One refused request",
+  },
+  decideFailed: {
+    id: "leave.inbox.decideFailed",
+    defaultMessage: "The decisions weren't sent: {reason}",
+    description: "Bulk decision refused as a whole",
+  },
+  ownNote: {
+    id: "leave.inbox.ownNote",
+    defaultMessage:
+      "Your own requests aren't listed: nobody approves their own leave (they go to HR).",
+    description: "Note under the table",
+  },
+  approveNote: {
+    id: "leave.inbox.approveNote",
+    defaultMessage:
+      "Approving puts each request on the calendar and takes its days off the balance once.",
+    description: "Note under the table",
+  },
+  keyboard: {
+    id: "leave.inbox.keyboard",
+    defaultMessage:
+      "Keyboard: ↑ ↓ move between rows · Space selects a row · Shift+↓ extends the selection · A approves the selection · R rejects",
+    description: "Keyboard hint",
+  },
+});
