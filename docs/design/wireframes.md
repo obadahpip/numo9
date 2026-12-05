@@ -68,6 +68,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | K-06 | Management pack & engagement templates — pack builder with drag order and thumbnails, engagement template editor with placeholder chips, runs with draft watermark and publish | K-06-T01 | Section palette from the section registry (reports, KPIs, commentary, engagement report, app-registered sections such as FN-05 Financing and H-13 Inventory); drag / keyboard reorder; schematic page thumbnails; chips instead of raw placeholder syntax, unknown placeholder blocks publishing; published versions immutable; Draft — not for distribution watermark; published run frozen on its ledger snapshot; legal name required — **sign-off pending: review with project lead** |
 | M-03 | Leave management — leave calendar (month / team), request modal with live balance preview, employee Leave balances tab with ledger and adjustment, approval inbox with bulk approve / reject | M-03-T01 | Legend with icons and words (never colour alone); pending shown dashed + "pending"; working days exclude weekends and the province's statutory holidays; balance preview with "Check" (negative allowed by policy) vs "Fix before continuing"; append-only ledger, adjustments with a required reason (audited); bulk approve of 10 in one action, reject with reason, no self-approval — **sign-off pending: review with project lead** |
 | H-13 | Management KPIs — KPI grid, tile states, detail drawer with threshold editor and cost-account mapping, mobile, K-05 widget and K-06 pack section | H-13-T02 | Tiles grouped Profitability / Efficiency / Risk with value, change vs compare period, sparkline and threshold chip in words; "Default formula" badge until a client formula is approved; n/a with the reason and the action (map fixed costs); drawer with formula, version, inputs per data source, trend with table, threshold editor; audited cost-account mapping; 375 px column — **sign-off pending: review with project lead** |
+| FN-05 | Finance reports — loan continuity with drill-down, interest by loan (accrued vs paid), side-by-side books with tax-adjustment suggestions and balance-sheet current portion, Finance KPI tiles with widget and pack section | FN-05-T01 | K-01 runner with book switch; current / long-term split from the active schedule; GL tie-out strips; draft K-07 journal for not-deductible penalties; presentation-only reclassification; seven Numo9-default finance KPIs — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -3302,3 +3303,104 @@ Rules fixed here (binding for H-13-T03 … T14):
 | 5 | Widget settings | Group, period, KPIs |
 | 6 | Gated widget | The gate, never an error |
 | 7 | K-06 section | One row per KPI: value, compare, change, status, formula |
+
+## FN-05 · Loan & interest reports + finance KPIs (FN-05-T01)
+
+Phase 2, deliverable FN-05 [v2.1] (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`,
+FN-05 card; beyond Xero, EXTRA X14, supports K-02 presentation). Low-fidelity frames for the **loan
+continuity** report with its drill-down to schedule lines and journals, the **interest by loan and
+period** report (accrued vs paid), the **side-by-side book view** (Accounting · Adjustments · Tax)
+with the tax-adjustment suggestions and the balance-sheet current-portion presentation, and the
+**Finance** group of the Management KPIs screen with its dashboard widget and the management-pack
+"Financing" section. Same conventions as above (yellow numbered markers, legend under each frame,
+Canadian sample data: Maple & Pine Supply Co.). Frames are numbered 400–403 (range assigned to
+FN-05). The reports run in the shared K-01 runner (`/reports/<slug>`); the KPI tiles reuse the H-13
+components. The design is original: Xero has no loan continuity, two-book interest report or finance
+KPIs, so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. Client finance KPIs are not yet received
+(`docs/analytics/client-kpis.md`, Finance section): the tiles show the Numo9 defaults.
+
+Rules fixed here (binding for FN-05-T02 … T17):
+
+- **Runner**: every finance report is a K-01 report (category Finance) with the book switch
+  Accounting · Tax · Side by side; side by side gives each value column as Accounting ·
+  Adjustments · Tax (adjustments = tax − accounting, from K-07 tax-adjustment journals only).
+- **Loan continuity** (per loan, period): opening, additions (disbursements, draws), principal
+  repaid, interest charged, interest paid, closing, current portion, long-term portion; borrowed and
+  lent loans in separate sections. Closing = the loan account's balance in the book on the report
+  date (GL tie-out strip under the table, with the schedule balance after posted payments).
+- **Current portion** = Σ principal of the active schedule version's unposted lines due within 12
+  months after the report date, capped at the closing balance; a line of credit and a loan on a
+  current account (shareholder loans) are current in full; a loan starting after the report date is
+  left out; a foreign-currency loan's schedule is converted at the report-date rate (R-02).
+- **Interest** (accrued vs paid, by loan or by month): accrued = the P&L charge in the book
+  (payments' interest + accruals − reversals, FN-04 supplier interest, late interest charged);
+  paid = interest of the payments posted in the period; anything else on an interest account is a
+  visible "Other entries" row, so the totals always equal the GL interest accounts per book.
+- **Drill-down**: a loan figure opens the schedule lines (with status and journal) and the journal
+  lines of the loan account behind it; totals equal the figure.
+- **Tax adjustments**: not-deductible penalty interest (FN-04 flag) is offered as a **draft**
+  tax-adjustment journal (tax book only, category Fines and penalties, Schedule 1 line 128) per
+  period; never created twice for the same period; a person posts it (K-07).
+- **Balance sheet**: the current portion of long-term debt is reclassified under current
+  liabilities for display only ("Current portion of long-term debt — <loan>") with a note; nothing
+  posts and the trial balance is unchanged.
+- **Finance KPIs** (Formula Registry `kpi.finance.*`, "Default formula" badge until client formulas
+  are approved): Leverage — debt-to-equity, current portion ratio, average cost of debt; Debt
+  service — debt-service coverage, interest coverage; Credit terms — discounts captured, cost of
+  forgone discounts. Tiles, thresholds, n/a reasons, drawer and exports are H-13's.
+
+### FN-05.1 Loan continuity with drill-down
+
+![Loan continuity](wireframes/fn05-400-loan-continuity.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Runner | Period, book, grouping, export (PDF / XLSX with display and legal name) |
+| 2 | Book switch | Accounting · Tax · Side by side (K-07-T15), remembered per person |
+| 3 | Current / long-term | Split from the active schedule (12 months after the report date) |
+| 4 | Drill | Blue figures open the drill drawer |
+| 5 | GL tie-out | Closing vs loan accounts in the GL and vs the schedule after posted payments |
+| 6 | Drill drawer | Schedule lines with status and journal, then the loan account's journal lines; total = figure |
+| 7 | Empty state | A sentence and a link to the loans list |
+
+### FN-05.2 Interest by loan and period
+
+![Interest by loan](wireframes/fn05-401-interest-by-loan.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Grouping | By loan (default) or by month under each loan |
+| 2 | Accrued vs paid | P&L charge vs interest of posted payments; the difference is interest still owed |
+| 3 | Other sources | Supplier interest (FN-04) and "Other entries" keep the total equal to the GL |
+| 4 | GL tie-out | Interest expense and income accounts in the book; difference 0.00 |
+| 5 | Help | How each column is built |
+
+### FN-05.3 Side by side, tax adjustment suggestions and balance-sheet presentation
+
+![Side by side](wireframes/fn05-402-side-by-side-books.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Side by side | Accounting · Adjustments · Tax per column |
+| 2 | Adjustments row | Tax-only lines on interest accounts (K-07 journals) |
+| 3 | Suggestions | Not-deductible penalty interest of the period (FN-04 flag) |
+| 4 | Create draft | One draft tax-adjustment journal per period; a second click opens the existing draft |
+| 5 | Balance sheet | Current portion reclassified for display only; note; trial balance unchanged |
+
+### FN-05.4 Finance KPI tiles, widget and pack section
+
+![Finance KPI tiles](wireframes/fn05-403-finance-kpi-tiles.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Group | Inventory · Finance (H-13 group switch) |
+| 2 | Leverage | Debt-to-equity, current portion ratio, average cost of debt |
+| 3 | Debt service | Debt-service coverage, interest coverage; n/a with the reason |
+| 4 | Credit terms | Discounts captured, cost of forgone discounts |
+| 5 | Widget | K-05 "Management KPIs" with group Finance |
+| 6 | Pack section | K-06 "Financing" section and the KPI group sections in the builder |
+| 7 | Gate | Locked panel naming the Finance product (402 behind it) |
+| 8 | Formulas | Numo9 defaults until the client's finance KPIs are received |

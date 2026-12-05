@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:47-0500\n"
+"POT-Creation-Date: 2026-12-05 13:51-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3162,7 +3162,7 @@ msgid "Undone"
 msgstr ""
 
 msgid "file name"
-msgstr ""
+msgstr "nom du fichier"
 
 msgid "format"
 msgstr "format"
@@ -4398,7 +4398,7 @@ msgid "No project"
 msgstr "Aucun projet"
 
 msgid "Net income"
-msgstr ""
+msgstr "Résultat net"
 
 msgid "There's no budget yet: create one under Accounting › Budgets."
 msgstr "Il n’y a pas encore de budget : créez-en un dans Comptabilité › Budgets."
@@ -5251,6 +5251,12 @@ msgstr "Voir les intérêts et escomptes des conditions de crédit : aperçu du 
 msgid "Run late interest, record supplier interest and change the credit-terms accounts"
 msgstr "Calculer les intérêts de retard, inscrire les intérêts des fournisseurs et modifier les comptes des conditions de crédit"
 
+msgid "See the finance reports (loan continuity, interest, schedule summary, credit terms, shareholder loans), the finance KPIs and the tax-adjustment suggestions"
+msgstr "Voir les rapports de financement (continuité des prêts, intérêts, sommaire des échéanciers, modalités de crédit, prêts d’actionnaires), les indicateurs financiers et les suggestions d’ajustements fiscaux"
+
+msgid "Create the draft tax-adjustment journals the finance reports suggest"
+msgstr "Créer les écritures d’ajustement fiscal provisoires suggérées par les rapports de financement"
+
 msgid "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date"
 msgstr "Voir les tables de paie en vigueur : données du RPC, de l’AE, du RRQ, du RQAP et de l’impôt sur le revenu selon la date de paie"
 
@@ -5503,7 +5509,7 @@ msgid "Display name"
 msgstr ""
 
 msgid "Legal name"
-msgstr ""
+msgstr "Dénomination sociale"
 
 msgid "Roles"
 msgstr ""
@@ -7603,7 +7609,7 @@ msgid "Checking for viruses"
 msgstr ""
 
 msgid "Ready"
-msgstr ""
+msgstr "Prêt"
 
 msgid "Quarantined (virus found)"
 msgstr ""
@@ -7644,7 +7650,7 @@ msgid "size (bytes)"
 msgstr ""
 
 msgid "SHA-256"
-msgstr ""
+msgstr "SHA-256"
 
 msgid "sender"
 msgstr ""
@@ -8093,6 +8099,123 @@ msgstr "Les intérêts ont changé depuis l’aperçu (%(expected)s, maintenant 
 
 msgid "Interest charge"
 msgstr "Frais d’intérêts"
+
+msgid "Leverage"
+msgstr "Endettement"
+
+msgid "Debt service"
+msgstr "Service de la dette"
+
+msgid "No early-payment discount was missed in the period."
+msgstr "Aucun escompte pour paiement anticipé n’a été manqué dans la période."
+
+msgid "Total debt"
+msgstr "Dette totale"
+
+msgid "Closing balance of the borrowed loans at the period end."
+msgstr "Solde de clôture des emprunts à la fin de la période."
+
+msgid "Current portion of debt"
+msgstr "Partie courante de la dette"
+
+msgid "Principal of the borrowed loans due within 12 months of the period end."
+msgstr "Capital des emprunts exigible dans les 12 mois suivant la fin de la période."
+
+msgid "Average debt"
+msgstr "Dette moyenne"
+
+msgid "Borrowed loans' balance before the period plus at its end, divided by 2."
+msgstr "Solde des emprunts avant la période plus à sa fin, divisé par 2."
+
+msgid "Equity"
+msgstr "Capitaux propres"
+
+msgid "Total equity at the period end (assets less liabilities)."
+msgstr "Total des capitaux propres à la fin de la période (actif moins passif)."
+
+msgid "Interest expense"
+msgstr "Charge d’intérêts"
+
+msgid "Net movement of the interest expense accounts (loans and credit terms)."
+msgstr "Mouvement net des comptes de charge d’intérêts (prêts et modalités de crédit)."
+
+msgid "EBITDA"
+msgstr "BAIIA"
+
+msgid "Net income plus income taxes, amortization and interest expense."
+msgstr "Bénéfice net plus impôts sur le revenu, amortissement et charge d’intérêts."
+
+msgid "Principal and interest of the loan payments posted in the period."
+msgstr "Capital et intérêts des versements de prêts comptabilisés dans la période."
+
+msgid "Discounts captured"
+msgstr "Escomptes obtenus"
+
+msgid "Early-payment discounts taken on bills paid in the period."
+msgstr "Escomptes pour paiement anticipé pris sur les factures fournisseurs payées dans la période."
+
+msgid "Discounts available"
+msgstr "Escomptes offerts"
+
+msgid "Discounts captured plus discounts missed in the period."
+msgstr "Escomptes obtenus plus escomptes manqués dans la période."
+
+msgid "Discount rate missed"
+msgstr "Taux d’escompte manqué"
+
+msgid "Average discount rate of the bills whose discount was missed."
+msgstr "Taux d’escompte moyen des factures fournisseurs dont l’escompte a été manqué."
+
+msgid "Extra days of credit"
+msgstr "Jours de crédit supplémentaires"
+
+msgid "Average days from the end of the missed discount window to the due date."
+msgstr "Nombre moyen de jours entre la fin du délai d’escompte manqué et l’échéance."
+
+msgid "Debt-to-equity"
+msgstr "Ratio dette/capitaux propres"
+
+msgid "Total debt ÷ equity at the period end."
+msgstr "Dette totale ÷ capitaux propres à la fin de la période."
+
+msgid "Current portion ratio"
+msgstr "Ratio de la partie courante"
+
+msgid "Debt due within 12 months ÷ total debt, as a percentage."
+msgstr "Dette exigible dans les 12 mois ÷ dette totale, en pourcentage."
+
+msgid "Average cost of debt"
+msgstr "Coût moyen de la dette"
+
+msgid "Interest expense ÷ average debt, annualised (× 365 ÷ days), as a percentage."
+msgstr "Charge d’intérêts ÷ dette moyenne, annualisée (× 365 ÷ jours), en pourcentage."
+
+msgid "Debt-service coverage"
+msgstr "Couverture du service de la dette"
+
+msgid "EBITDA ÷ principal and interest paid on loans in the period."
+msgstr "BAIIA ÷ capital et intérêts versés sur les prêts dans la période."
+
+msgid "Interest coverage"
+msgstr "Couverture des intérêts"
+
+msgid "EBITDA ÷ interest expense."
+msgstr "BAIIA ÷ charge d’intérêts."
+
+msgid "Early-payment discounts taken ÷ discounts offered, as a percentage."
+msgstr "Escomptes pour paiement anticipé pris ÷ escomptes offerts, en pourcentage."
+
+msgid "Cost of forgone discounts"
+msgstr "Coût des escomptes manqués"
+
+msgid "Effective annual cost of the discounts missed: (d ÷ (1 − d)) × (365 ÷ extra days of credit), as a percentage."
+msgstr "Coût annuel effectif des escomptes manqués : (d ÷ (1 − d)) × (365 ÷ jours de crédit supplémentaires), en pourcentage."
+
+msgid "Finance KPIs"
+msgstr "Indicateurs financiers"
+
+msgid "Up to four finance KPIs (debt, coverage, discounts), month or year to date."
+msgstr "Jusqu’à quatre indicateurs financiers (dette, couverture, escomptes), pour le mois ou l’exercice à ce jour."
 
 #, python-format
 msgid "Row %(row)s: “%(value)s” in %(column)s isn't an amount. Enter it like 1,234.56."
@@ -8888,9 +9011,6 @@ msgstr "Prêts aux actionnaires"
 msgid "Loans receivable"
 msgstr "Prêts à recevoir"
 
-msgid "Interest expense"
-msgstr "Charge d’intérêts"
-
 msgid "Interest income"
 msgstr "Revenu d’intérêts"
 
@@ -8899,6 +9019,209 @@ msgstr "Intérêts courus à payer"
 
 msgid "Accrued interest receivable"
 msgstr "Intérêts courus à recevoir"
+
+#, python-format
+msgid "There's no %(currency)s rate on %(date)s: %(loan)s is shown as long-term."
+msgstr "Il n’y a aucun taux %(currency)s le %(date)s : %(loan)s est présenté à long terme."
+
+#, python-format
+msgid "%(loan)s uses the loan account of %(first)s: its figures are reported there."
+msgstr "%(loan)s utilise le compte de prêt de %(first)s : ses montants y sont présentés."
+
+#, python-format
+msgid "%(loan)s: the loan account shows %(ledger)s, the schedule %(schedule)s on %(date)s."
+msgstr "%(loan)s : le compte de prêt indique %(ledger)s, l’échéancier %(schedule)s au %(date)s."
+
+msgid "Discounts received (bills)"
+msgstr "Escomptes obtenus (factures fournisseurs)"
+
+msgid "Discounts allowed (invoices)"
+msgstr "Escomptes accordés (factures clients)"
+
+msgid "Interest charged to customers"
+msgstr "Intérêts facturés aux clients"
+
+msgid "Interest charged by suppliers"
+msgstr "Intérêts facturés par les fournisseurs"
+
+msgid "Opening"
+msgstr "Ouverture"
+
+msgid "Principal repaid"
+msgstr "Capital remboursé"
+
+msgid "Interest charged"
+msgstr "Intérêts imputés"
+
+msgid "Interest paid"
+msgstr "Intérêts versés"
+
+msgid "Closing"
+msgstr "Clôture"
+
+msgid "Current portion"
+msgstr "Partie courante"
+
+msgid "Long-term portion"
+msgstr "Partie à long terme"
+
+msgid "Loan continuity"
+msgstr "Continuité des prêts"
+
+msgid "Every loan rolled forward: opening, additions, principal repaid, interest, closing and the current / long-term split, tied to the GL."
+msgstr "Chaque prêt reporté : ouverture, ajouts, capital remboursé, intérêts, clôture et la répartition courante / à long terme, rapprochés du GL."
+
+msgid "loan roll-forward"
+msgstr "report des prêts"
+
+msgid "debt continuity"
+msgstr "continuité de la dette"
+
+msgid "current portion of long-term debt"
+msgstr "partie courante de la dette à long terme"
+
+#, python-format
+msgid "Total %(group)s"
+msgstr "Total — %(group)s"
+
+#, python-format
+msgid "The closing balance %(closing)s differs from the loan accounts in the GL (%(gl)s)."
+msgstr "Le solde de clôture %(closing)s diffère des comptes de prêt du GL (%(gl)s)."
+
+msgid "Accrued (P&L)"
+msgstr "Couru (résultats)"
+
+msgid "Accrued − paid"
+msgstr "Couru − versé"
+
+msgid "Interest by loan and period"
+msgstr "Intérêts par prêt et par période"
+
+msgid "Interest expense and income by loan (or by month): accrued vs paid, tied to the GL interest accounts in each book."
+msgstr "Charges et produits d’intérêts par prêt (ou par mois) : courus et versés, rapprochés des comptes d’intérêts du GL dans chaque livre."
+
+msgid "interest accrued"
+msgstr "intérêts courus"
+
+#, python-format
+msgid "Interest differs from the GL interest accounts by %(diff)s."
+msgstr "Les intérêts diffèrent des comptes d’intérêts du GL de %(diff)s."
+
+msgid "Next payment"
+msgstr "Prochain versement"
+
+msgid "Principal — next 12 months"
+msgstr "Capital — 12 prochains mois"
+
+msgid "Interest — next 12 months"
+msgstr "Intérêts — 12 prochains mois"
+
+msgid "Cash required — next 12 months"
+msgstr "Liquidités requises — 12 prochains mois"
+
+msgid "Loan schedule summary"
+msgstr "Sommaire des échéanciers de prêts"
+
+msgid "Every loan's balance, rate, next payment and the cash its schedule needs in the next 12 months, by loan or by month."
+msgstr "Le solde, le taux, le prochain versement de chaque prêt et les liquidités que son échéancier exige dans les 12 prochains mois, par prêt ou par mois."
+
+msgid "cash requirement"
+msgstr "besoins de liquidités"
+
+msgid "debt maturity"
+msgstr "échéance de la dette"
+
+#, python-format
+msgid "%(loan)s — next payment %(date)s"
+msgstr "%(loan)s — prochain versement le %(date)s"
+
+#, python-format
+msgid "%(count)s foreign-currency loan(s) have no rate and aren't in the totals."
+msgstr "%(count)s prêt(s) en devises n’ont pas de taux et ne sont pas dans les totaux."
+
+msgid "Tax share"
+msgstr "Part des taxes"
+
+msgid "GL"
+msgstr "GL"
+
+msgid "One-book entries"
+msgstr "Écritures d’un seul livre"
+
+msgid "Discounts captured and missed, interest charged and received, tied to the GL discount and interest accounts."
+msgstr "Escomptes obtenus et manqués, intérêts facturés et reçus, rapprochés des comptes d’escomptes et d’intérêts du GL."
+
+msgid "discounts captured"
+msgstr "escomptes obtenus"
+
+#, python-format
+msgid "%(row)s differs from the GL by %(diff)s."
+msgstr "%(row)s diffère du GL de %(diff)s."
+
+msgid "Amounts due to and from shareholders: balances, every movement and the interest, with review points for the tax return."
+msgstr "Sommes dues aux actionnaires et par eux : soldes, chaque mouvement et les intérêts, avec des points de révision pour la déclaration de revenus."
+
+msgid "due to shareholder"
+msgstr "dû à l’actionnaire"
+
+msgid "due from shareholder"
+msgstr "dû par l’actionnaire"
+
+msgid "due to the shareholder"
+msgstr "dû à l’actionnaire"
+
+msgid "due from the shareholder"
+msgstr "dû par l’actionnaire"
+
+msgid "Supplier interest (credit terms)"
+msgstr "Intérêts des fournisseurs (modalités de crédit)"
+
+msgid "Late interest charged to customers"
+msgstr "Intérêts de retard facturés aux clients"
+
+msgid "Tax adjustments (K-07)"
+msgstr "Ajustements fiscaux (K-07)"
+
+msgid "Other entries on interest accounts"
+msgstr "Autres écritures aux comptes d’intérêts"
+
+#, python-format
+msgid "Financing — %(report)s"
+msgstr "Financement — %(report)s"
+
+msgid "Financing"
+msgstr "Financement"
+
+msgid "Loans and interest: loan continuity, interest by loan, the next 12 months' payments, credit terms or shareholder loans, for the pack's period and book."
+msgstr "Prêts et intérêts : continuité des prêts, intérêts par prêt, versements des 12 prochains mois, modalités de crédit ou prêts d’actionnaires, pour la période et le livre de la trousse."
+
+#, python-format
+msgid "%(amount)s was already due from the shareholder at the start of the financial year (%(date)s): check when it must be repaid (ITA 15(2))."
+msgstr "%(amount)s était déjà dû par l’actionnaire au début de l’exercice (%(date)s) : vérifiez quand il doit être remboursé (LIR 15(2))."
+
+msgid "No interest is charged to the shareholder: a deemed interest benefit may apply (ITA 80.4)."
+msgstr "Aucun intérêt n’est facturé à l’actionnaire : un avantage réputé au titre des intérêts peut s’appliquer (LIR 80.4)."
+
+#, python-format
+msgid "%(amount)s of interest owed to the shareholder is not paid yet: check when it can be deducted (ITA 78)."
+msgstr "%(amount)s d’intérêts dus à l’actionnaire ne sont pas encore payés : vérifiez quand ils peuvent être déduits (LIR 78)."
+
+#, python-format
+msgid "There is no not-deductible penalty interest from %(start)s to %(end)s."
+msgstr "Il n’y a aucun intérêt de pénalité non déductible du %(start)s au %(end)s."
+
+msgid "The chart has no retained earnings account for the tax adjustment."
+msgstr "Le plan comptable n’a aucun compte de bénéfices non répartis pour l’ajustement fiscal."
+
+#, python-format
+msgid "Not-deductible penalty interest %(start)s to %(end)s (Schedule 1 line 128)"
+msgstr "Intérêts de pénalité non déductibles du %(start)s au %(end)s (annexe 1, ligne 128)"
+
+msgid "Fines and penalties — not deductible"
+msgstr "Amendes et pénalités — non déductibles"
+
+msgid "Enter a date (YYYY-MM-DD)."
+msgstr "Entrez une date (AAAA-MM-JJ)."
 
 #, python-format
 msgid "%(loan)s isn't a revolving line of credit: record its disbursement and payments instead of draws."
@@ -12134,9 +12457,6 @@ msgstr "Stock d’ouverture, réceptions, sorties, ajustements, transferts et st
 msgid "inventory roll-forward"
 msgstr "continuité des stocks"
 
-msgid "Opening"
-msgstr "Ouverture"
-
 msgid "Receipts"
 msgstr "Réceptions"
 
@@ -12151,9 +12471,6 @@ msgstr "Transferts"
 
 msgid "Assemblies"
 msgstr "Assemblages"
-
-msgid "Closing"
-msgstr "Clôture"
 
 msgid "Closing value"
 msgstr "Valeur de clôture"
@@ -13552,6 +13869,21 @@ msgstr "Seuil d’indicateur"
 msgid "KPI thresholds"
 msgstr "Seuils d’indicateurs"
 
+#, python-format
+msgid "Not included in your package: %(product)s."
+msgstr "Non inclus dans votre forfait : %(product)s."
+
+#, python-format
+msgid "compare %(value)s"
+msgstr "comparaison %(value)s"
+
+#, python-format
+msgid "change %(value)s"
+msgstr "variation %(value)s"
+
+msgid "The KPI group's tiles for the pack's period: value, compare, change, status and formula (Numo9 default or client)."
+msgstr "Les tuiles du groupe d’indicateurs pour la période de la trousse : valeur, comparaison, variation, statut et formule (par défaut Numo9 ou du client)."
+
 msgid "See the management KPI dashboard, its explanations and exports"
 msgstr "Voir le tableau de bord des indicateurs de gestion, ses explications et ses exportations"
 
@@ -14081,9 +14413,6 @@ msgid "Asset"
 msgstr ""
 
 msgid "Liability"
-msgstr ""
-
-msgid "Equity"
 msgstr ""
 
 msgid "Expense"
@@ -19172,14 +19501,16 @@ msgstr ""
 msgid "Overdrawn bank and cash accounts are presented as current liabilities (ASPE 1510)."
 msgstr "Les comptes bancaires et les caisses à découvert sont présentés dans les passifs à court terme (NCECF 1510)."
 
+msgid "The current portion of long-term debt (principal due within 12 months) is presented as a current liability; nothing is posted."
+msgstr "La partie courante de la dette à long terme (capital exigible dans les 12 mois) est présentée dans le passif à court terme; rien n’est comptabilisé."
+
 #, python-format
 msgid "Bank overdraft — %(name)s"
 msgstr "Découvert bancaire — %(name)s"
 
-#, fuzzy, python-format
-#| msgid "Amount due (%(currency)s)"
-msgid "Total %(group)s"
-msgstr "Montant dû (%(currency)s)"
+#, python-format
+msgid "Current portion of long-term debt — %(name)s"
+msgstr "Partie courante de la dette à long terme — %(name)s"
 
 msgid "Assets"
 msgstr ""
@@ -22929,9 +23260,6 @@ msgstr "Relevé des opérations"
 
 #~ msgid "The posted journals of a period with their lines."
 #~ msgstr "Les écritures inscrites d'une période avec leurs lignes."
-
-#~ msgid "GL"
-#~ msgstr "GL"
 
 #~ msgid "ledger detail"
 #~ msgstr "détail du grand livre"

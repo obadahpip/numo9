@@ -12,6 +12,10 @@
   hook) leaves current assets in that column and shows in current liabilities as "Bank
   overdraft — <name>" for the amount owed, with the note row ``note:overdraft`` (ASPE 1510) and
   an ``info`` alert ``reports.bs.overdraft_reclassified`` naming the accounts;
+  **current portion of long-term debt** (FN-05-T08): the part of a long-term loan due within 12
+  months (``CURRENT_PORTION_HOOKS``, the finance hook) shows in current liabilities as "Current
+  portion of long-term debt — <loan>" and leaves the account's long-term row, with the note row
+  ``note:current_portion`` — presentation only, totals unchanged;
 - ``integrity(organisation, as_of, book)`` (K-02-T05) — assets = liabilities + equity and net
   income = Δ retained earnings + Δ current-year earnings; a failure is a red banner on the run
   (``ReportResult.alerts``) and a ``reports.integrity_failed`` event for monitoring (S-04).
@@ -261,6 +265,12 @@ def fiscal_start(organisation: Any, day: dt.date) -> dt.date:
 #: ``hook(organisation, accounts, balances, dates) -> [Overdrawn(account, column, date, balance,
 #: account_type)]`` (``numo9.banking.presentation.overdrawn_accounts``, registered by banking).
 OVERDRAFT_HOOKS: list[Any] = []
+#: FN-05-T08: who says which part of a long-term liability is due within 12 months of each
+#: balance-sheet date — ``hook(organisation, accounts, balances, dates, book) -> [CurrentPortion(
+#: account, column, amount, label)]`` (``numo9.finance.reports.presentation.current_portions``,
+#: registered by finance). Presentation only: the amount moves from the account's long-term row to
+#: a current-liability row; nothing posts and totals are unchanged.
+CURRENT_PORTION_HOOKS: list[Any] = []
 
 
 @dataclass
@@ -272,6 +282,8 @@ class BalanceData:
     current_year: list[Decimal]
     #: F-07-T09: the overdrawn asset bank/cash accounts, per date (K-02-T04 reclassifies them).
     overdrawn: list[Any] = field(default_factory=list)
+    #: FN-05-T08: current portions of long-term liabilities, per date (reclassified for display).
+    current_portions: list[Any] = field(default_factory=list)
 
 
 def balance_figures(
@@ -295,13 +307,28 @@ def balance_figures(
     overdrawn = [
         found for hook in OVERDRAFT_HOOKS for found in hook(organisation, accounts, balances, dates)
     ]
-    return BalanceData(dates, accounts, balances, retained, current, overdrawn)
+    portions = [
+        found
+        for hook in CURRENT_PORTION_HOOKS
+        for found in hook(organisation, accounts, balances, dates, book)
+    ]
+    return BalanceData(dates, accounts, balances, retained, current, overdrawn, portions)
 
 
 def overdraft_note() -> str:
     """K-02-T04: the note under current liabilities when an overdraft was reclassified."""
     return str(
         _("Overdrawn bank and cash accounts are presented as current liabilities (ASPE 1510).")
+    )
+
+
+def current_portion_note() -> str:
+    """FN-05-T08: the note under current liabilities when a current portion was reclassified."""
+    return str(
+        _(
+            "The current portion of long-term debt (principal due within 12 months) is presented "
+            "as a current liability; nothing is posted."
+        )
     )
 
 
@@ -367,10 +394,23 @@ class BalanceSheetReport(ReportDefinition):
             owed.setdefault(found.account.pk, [ZERO] * width)[found.column] = -found.balance
             overdrawn_accounts[found.account.pk] = found.account
 
+        # FN-05-T08: the current portion of long-term debt moves from the account's long-term row
+        # to a current-liability row per loan, for display (nothing posts, totals unchanged).
+        portions: dict[tuple[int, str], list[Decimal]] = {}
+        portion_accounts: dict[int, Any] = {}
+        moved: dict[int, list[Decimal]] = {}
+        for found in data.current_portions:
+            row = portions.setdefault((found.account.pk, found.label), [ZERO] * width)
+            row[found.column] += found.amount
+            moved.setdefault(found.account.pk, [ZERO] * width)[found.column] += found.amount
+            portion_accounts[found.account.pk] = found.account
+
         def shown_figures(account: Any, sign: int, key: str) -> list[Decimal]:
             values = figures(account, sign)
             if key == "current_assets" and account.pk in owed:
                 return [ZERO if o else v for v, o in zip(values, owed[account.pk], strict=True)]
+            if key == "long_term_liabilities" and account.pk in moved:
+                return [v - m for v, m in zip(values, moved[account.pk], strict=True)]
             return values
 
         def group(
@@ -415,6 +455,23 @@ class BalanceSheetReport(ReportDefinition):
                             },
                         )
                     )
+            if key == "current_liabilities":
+                for (pk, label), values in portions.items():
+                    account = portion_accounts[pk]
+                    lines.append(values)
+                    rows.append(
+                        ReportRow(
+                            f"current_portion:{account.code}",
+                            _("Current portion of long-term debt — %(name)s") % {"name": label},
+                            values=_v(values),
+                            level=level + 1,
+                            drill={
+                                "account": account.code,
+                                "book": params["book"],
+                                "columns": drill_columns,
+                            },
+                        )
+                    )
             total = _sum(lines, width)
             rows.append(
                 ReportRow(
@@ -427,6 +484,10 @@ class BalanceSheetReport(ReportDefinition):
             )
             if key == "current_liabilities" and owed:
                 rows.append(ReportRow("note:overdraft", overdraft_note(), "text", level=level))
+            if key == "current_liabilities" and portions:
+                rows.append(
+                    ReportRow("note:current_portion", current_portion_note(), "text", level=level)
+                )
             return total
 
         rows.append(ReportRow("section:assets", _("Assets"), "section"))

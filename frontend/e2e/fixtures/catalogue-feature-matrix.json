@@ -58,7 +58,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 50,
-      "feature_count": 4
+      "feature_count": 6
     },
     {
       "code": "practice",
@@ -931,6 +931,28 @@
       "description": "Run late interest, record supplier interest and change the credit-terms accounts",
       "description_i18n_key": "catalogue.feature.finance.credit_terms.write",
       "area": "credit_terms",
+      "action": "write",
+      "is_read_only": false,
+      "product": "finance",
+      "product_name": "Finance",
+      "packages": []
+    },
+    {
+      "key": "finance.reports.read",
+      "description": "See the finance reports (loan continuity, interest, schedule summary, credit terms, shareholder loans), the finance KPIs and the tax-adjustment suggestions",
+      "description_i18n_key": "catalogue.feature.finance.reports.read",
+      "area": "reports",
+      "action": "read",
+      "is_read_only": true,
+      "product": "finance",
+      "product_name": "Finance",
+      "packages": []
+    },
+    {
+      "key": "finance.reports.write",
+      "description": "Create the draft tax-adjustment journals the finance reports suggest",
+      "description_i18n_key": "catalogue.feature.finance.reports.write",
+      "area": "reports",
       "action": "write",
       "is_read_only": false,
       "product": "finance",

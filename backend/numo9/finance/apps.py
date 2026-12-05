@@ -56,10 +56,33 @@ class FinanceConfig(AppConfig):
 
         declare(*CREDIT_TERMS_DEFAULT_FORMULAS)
 
+        # The finance KPIs: group "finance", data sources, default formulas and KPI specs, re-seeded
+        # after every migrate / flush (FN-05-T10; migration 0021 seeds them first).
+        from .kpis import register as register_kpis
+
+        register_kpis()
+
         # The dashboard tile "Loan payments" (FN-03-T17, K-05 widget library).
         from .widget import register as register_widget
 
         register_widget()
+
+        # The finance reports in the K-01 engine (FN-05-T11).
+        # The K-06 management-pack section "Financing" and the finance KPIs' pack section
+        # (FN-05-T16).
+        from numo9.kpis.pack import register_group_section
+
+        from .kpis import FINANCE
+        from .reports import definitions  # noqa: F401 — registers the reports
+        from .reports.pack import register as register_pack_section
+
+        register_pack_section()
+        register_group_section(FINANCE)
+
+        # The balance sheet presents the current portion of long-term debt (FN-05-T08, K-02 hook).
+        from .reports.presentation import register as register_presentation
+
+        register_presentation()
 
         # The exceptions-engine rule LOAN_SCHEDULE_MISMATCH (FN-03-T12, K-09 registry).
         from . import rules  # noqa: F401

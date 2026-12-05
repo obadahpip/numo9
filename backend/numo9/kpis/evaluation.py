@@ -98,6 +98,11 @@ def definitions(group: str) -> list[KpiDefinition]:
 # ---- data version --------------------------------------------------------------------------------
 
 
+#: Extra parts of the data version contributed by KPI groups (``fn(organisation) -> value``): what
+#: a group's sources read besides the ledger and the figures above (FN-05: loan schedule versions).
+VERSION_PARTS: list[Any] = []
+
+
 def data_version(organisation: Any) -> str:
     """Everything a KPI value depends on (module docstring), as one string."""
     from numo9.formulas.models import Formula
@@ -137,6 +142,7 @@ def data_version(organisation: Any) -> str:
         n=Count("pk"), m=Max("updated_at")
     )
     parts.extend((formulas["n"], formulas["m"]))
+    parts.extend(part(organisation) for part in VERSION_PARTS)
     raw = "|".join("" if p is None else str(p) for p in parts)
     return hashlib.sha256(raw.encode()).hexdigest()[:24]
 

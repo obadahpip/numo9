@@ -61,9 +61,55 @@ def test_pack_labels_in_french() -> None:
         assert gettext("Contents") == "Table des matières"
 
 
+GETTEXT_CALLS = {"_", "gettext", "gettext_lazy", "pgettext", "pgettext_lazy", "ngettext"}
+
+
+def _k06_msgids() -> set[str]:
+    """Every literal message of the K-06 code (numo9/packs): gettext calls found with ``ast``."""
+    import ast
+
+    found: set[str] = set()
+    for path in (Path(__file__).resolve().parents[1] / "numo9" / "packs").rglob("*.py"):
+        if "migrations" in path.parts:
+            continue
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if not (isinstance(node, ast.Call) and node.args):
+                continue
+            name = getattr(node.func, "id", getattr(node.func, "attr", ""))
+            arg = (
+                node.args[1] if name.startswith("pgettext") and len(node.args) > 1 else node.args[0]
+            )
+            if (
+                name in GETTEXT_CALLS
+                and isinstance(arg, ast.Constant)
+                and isinstance(arg.value, str)
+            ):
+                found.add(arg.value)
+    return found
+
+
+def _po_entries(text: str) -> dict[str, str]:
+    """msgid → msgstr of the live (not obsolete) singular entries, continuation lines joined."""
+    entries: dict[str, str] = {}
+    for block in text.split("\n\n"):
+        if block.lstrip().startswith("#~") or "msgid_plural" in block:
+            continue
+        match = re.search(r'^msgid ((?:".*"\n?)+)msgstr ((?:".*"\n?)+)', block + "\n", re.M)
+        if match:
+
+            def join(raw: str) -> str:
+                return "".join(re.findall(r'"(.*)"', raw)).encode().decode("unicode_escape")
+
+            entries[join(match.group(1))] = join(match.group(2))
+    return entries
+
+
 def test_every_k06_message_translated() -> None:
-    text = PO.read_text(encoding="utf-8")
-    block = text.split("# K-06 management packs and engagement templates", 1)[1]
-    pairs = re.findall(r'msgid "(.*?)"\nmsgstr "(.*?)"\n', block)
-    assert len(pairs) >= 70
-    assert all(fr for _en, fr in pairs)
+    # Looks the K-06 messages up by their source (numo9/packs) rather than by their place in the
+    # catalogue: makemessages orders the catalogue by source file, so other deliverables' entries
+    # (French for Phase 6) can sit between them.
+    entries = _po_entries(PO.read_text(encoding="utf-8"))
+    msgids = {m for m in _k06_msgids() if m in entries}
+    assert len(msgids) >= 70
+    missing = sorted(m for m in msgids if not entries[m])
+    assert not missing, missing

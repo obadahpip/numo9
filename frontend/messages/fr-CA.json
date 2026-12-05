@@ -6984,6 +6984,26 @@
     "valueTo": "and"
   },
   "reports": {
+    "finance": {
+      "createDraft": "Créer l'écriture provisoire",
+      "created": "Écriture provisoire créée. Une personne la révise et la comptabilise.",
+      "existing": "Déjà préparée pour cette période : {status, select, posted {écriture comptabilisée} other {écriture provisoire}} — l'ouvrir",
+      "failed": "La suggestion n'a pas pu être chargée.",
+      "interest": "Intérêts {amount}",
+      "journal": "Écriture {number}",
+      "openLoan": "Ouvrir le prêt",
+      "principal": "Capital {amount}",
+      "scheduleEmpty": "Aucune ligne d'échéancier dans cette période.",
+      "scheduleFailed": "L'échéancier n'a pas pu être chargé.",
+      "scheduleHeading": "Lignes de l'échéancier",
+      "scheduleLine": "N° {n} · {date}",
+      "status": "{status, select, posted {Comptabilisée} skipped {Sautée} other {Prévue}}",
+      "suggestionHeading": "Suggestions d'ajustements fiscaux",
+      "suggestionLine": "{side, select, debit {Dt} other {Ct}} {account} · {amount}",
+      "suggestionNone": "Aucun intérêt de pénalité non déductible dans cette période : rien à ajuster.",
+      "suggestionPenalty": "Intérêts de pénalité non déductibles — {amount}",
+      "suggestionWhat": "Écriture d'ajustement fiscal provisoire datée du {date}, livre fiscal seulement : amendes et pénalités (ligne {line} de l'annexe 1)."
+    },
     "aging": {
       "ageBy": "Classer selon",
       "ageByOption": "{basis, select, due_date {Date d'échéance} invoice_date {Date de facture} other {Paramètre de l'organisation}}",
@@ -7064,6 +7084,7 @@
       "rule": "Écart = réel − budget. Des produits supérieurs au budget et des charges inférieures au budget sont favorables; le mot est toujours affiché, la couleur ne fait que le répéter."
     },
     "category": {
+      "finance": "Finance",
       "banking": "Banking",
       "financial": "Financial",
       "inventory": "Inventory",

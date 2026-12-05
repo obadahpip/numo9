@@ -1,0 +1,19 @@
+# FN-05-T10 — Numo9 default finance KPI fixtures (these pass): each default formula of the finance
+# group (numo9/finance/kpis.py) on known inputs, with the expected value rounded half-up to the
+# KPI's decimals worked by hand, and the n/a cases (never 0 or ∞). Inputs: the quarter of the
+# FN-05 wireframes (Maple & Pine Supply Co., Q1 2027).
+formula_cases:
+  - {kpi: debt_to_equity, inputs: {TD: "218064.33", E: "153566.43"}, expected: "1.42"}          # 1.41999…
+  - {kpi: debt_to_equity, inputs: {TD: "1000", E: "-500"}, expected: "-2.00"}                   # negative equity shows negative
+  - {kpi: debt_to_equity, inputs: {TD: "1000", E: "0"}, na: division_by_zero}
+  - {kpi: current_portion_ratio_pct, inputs: {CD: "100471.40", TD: "218064.33"}, expected: "46.1"}  # 46.074
+  - {kpi: current_portion_ratio_pct, inputs: {CD: "0", TD: "0"}, na: no_data}                  # no debt at all
+  - {kpi: average_cost_of_debt_pct, inputs: {IE: "3018.48", AD: "220241.74", N: "90"}, expected: "5.56"}  # 0.013705 × 365 / 90 = 5.5583 %
+  - {kpi: average_cost_of_debt_pct, inputs: {IE: "0", AD: "0", N: "90"}, na: no_data}
+  - {kpi: dscr, inputs: {EB: "19016.40", DS: "18666.26"}, expected: "1.02"}                     # 1.01876
+  - {kpi: dscr, inputs: {EB: "19016.40", DS: "0"}, na: division_by_zero}                        # no loan payments
+  - {kpi: interest_coverage, inputs: {EB: "19016.40", IE: "3018.48"}, expected: "6.3"}          # 6.29999
+  - {kpi: discounts_captured_pct, inputs: {DC: "1284.50", DA: "1696.80"}, expected: "75.7"}     # 75.701
+  - {kpi: discounts_captured_pct, inputs: {DC: "0", DA: "0"}, na: no_data}                      # nothing offered
+  - {kpi: forgone_discount_cost_pct, inputs: {d: "0.02", W: "20"}, expected: "37.2"}            # 2/10 net 30: 0.0204 × 18.25 = 37.24 %
+  - {kpi: forgone_discount_cost_pct, inputs: {d: "0.01", W: "50"}, expected: "7.4"}             # 1/10 net 60: 0.010101 × 7.3 = 7.37 %

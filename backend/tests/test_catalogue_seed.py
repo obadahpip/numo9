@@ -64,7 +64,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     # accounting.sheets; credit terms (catalogue 0012, FN-04-T11):
     # finance.credit_terms; the EOQ engine (catalogue 0013, H-11-T11): inventory.eoq; the GIFI
     # export (catalogue 0014, G-07-T08): tax.gifi. Phase 3: the payroll constants (catalogue 0015,
-    # N-01-T06): payroll.core.
+    # N-01-T06): payroll.core; finance reports (catalogue 0016, FN-05-T11): finance.reports.
     assert prefixes == {
         "accounting",
         "tax",
@@ -95,7 +95,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "tax.gifi.write",
         "payroll.core.read",
     } <= seeded
-    assert len(seeded) == len(keys) == 85
+    assert len(seeded) == len(keys) == 87
 
 
 def test_seed_is_idempotent() -> None:

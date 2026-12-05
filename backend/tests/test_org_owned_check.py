@@ -81,6 +81,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # Engagement report templates (K-06-T03): reviewed — Numo9's wording and a
                 # practice's versions of it, no organisation records.
                 "packs.EngagementTemplate",
+                # KPI definitions (H-13-T04): reviewed — platform KPI formulas and bindings;
+                # thresholds and cost accounts are OrgOwned.
+                "kpis.KpiDefinition",
                 # Return form editions (G-04-T01): reviewed — GST34 / FPZ-500 line definitions.
                 "tax.ReturnForm",
                 "tax.ReturnLine",

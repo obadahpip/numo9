@@ -1,10 +1,11 @@
 """Finance routes, under /api/v1/: the loan register (FN-01-T11), its amortisation schedule
 (FN-02-T14), automatic posting (FN-03-T13), the credit-terms accounts (FN-04-T11) and the
-credit-terms interest endpoints (FN-04-T12)."""
+credit-terms interest endpoints (FN-04-T12) and the tax-adjustment suggestion of the finance
+reports (FN-05-T11)."""
 
 from django.urls import path
 
-from . import api, credit_terms_api, posting_api, schedule_api
+from . import api, credit_terms_api, posting_api, reports_api, schedule_api
 
 ORG = "o/<uuid:org>/finance/"
 LOAN = f"{ORG}loans/<uuid:public_id>"
@@ -158,5 +159,10 @@ urlpatterns = [
         f"{ORG}supplier-interest/accrual",
         credit_terms_api.SupplierAccrualView.as_view(),
         name="finance-supplier-interest-accrual",
+    ),
+    path(
+        f"{ORG}tax-adjustments/penalty-interest",
+        reports_api.PenaltyInterestAdjustmentView.as_view(),
+        name="finance-tax-adjustment-penalty-interest",
     ),
 ]

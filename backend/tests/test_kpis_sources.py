@@ -45,7 +45,7 @@ def test_catalogue_is_complete_and_fixed() -> None:
         "fixed_costs", "variable_costs",
     }  # fmt: skip
     for source in SOURCES.values():
-        assert source.unit in ("CAD", "units", "days", "item-days"), source.code
+        assert source.unit in ("CAD", "units", "days", "item-days", "ratio"), source.code
         assert str(source.label) and str(source.description)
     with pytest.raises(SourceError):
         get_source("select 1")
@@ -53,8 +53,8 @@ def test_catalogue_is_complete_and_fixed() -> None:
 
 def test_ledger_facts_and_snapshot_sources(books: dict[str, Any]) -> None:
     period = ctx(books)
-    values = {code: period.value(code).value for code in SOURCES if code != "fixed_costs"}
-    assert values == {
+    # The inventory group's sources (H-13); other groups (FN-05 finance) register their own.
+    expected = {
         "revenue": D("1000.00"),
         "cogs": D("85.00"),
         "item_revenue": D("320.00"),
@@ -69,6 +69,7 @@ def test_ledger_facts_and_snapshot_sources(books: dict[str, Any]) -> None:
         "days": D("31"),
         "variable_costs": D("85.00"),  # nothing mapped: cost of sales alone
     }
+    assert {code: period.value(code).value for code in expected} == expected
     link = str(get_source("revenue").link(period))
     assert link.endswith("date_from=2026-10-01&date_to=2026-10-31")
 

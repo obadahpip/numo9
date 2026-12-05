@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Finance reports — loan continuity with drill-down">
+<title>Numo9 wireframe — Finance reports — loan continuity with drill-down</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="404" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="508" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="612" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="716" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="820" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="924" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Reports</text>
+<rect x="924" y="52" width="64" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reports › Finance › Loan continuity</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Loan continuity</text>
+<text x="260" y="124" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Maple &amp; Pine Supply Co. · Maple &amp; Pine Supply Co. Ltd. · Accounting book</text>
+<text x="24" y="160" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Period</text>
+<rect x="24" y="168" width="220" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="34" y="189" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1 Jan 2027 – 31 Mar 2027  ▾</text>
+<text x="260" y="160" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Book</text>
+<rect x="260" y="168" width="110" height="32" rx="0" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="315.0" y="189" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Accounting</text>
+<rect x="370" y="168" width="110" height="32" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="425.0" y="189" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">Tax</text>
+<rect x="480" y="168" width="110" height="32" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="535.0" y="189" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">Side by side</text>
+<text x="610" y="160" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Show</text>
+<rect x="610" y="168" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="620" y="189" font-size="13" fill="#111111" font-weight="400" text-anchor="start">By loan  ▾</text>
+<rect x="1160" y="168" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1220.0" y="189" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Export ▾</text>
+<rect x="1292" y="168" width="124" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1354.0" y="189" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Run report</text>
+<circle cx="1428" cy="184" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1428" y="188" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<circle cx="596" cy="184" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="596" y="188" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="232" width="1148" height="30" rx="0" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="32" y="252" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Loan</text>
+<text x="374" y="252" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Opening</text>
+<text x="474" y="252" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Additions</text>
+<text x="594" y="252" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Principal repaid</text>
+<text x="712" y="252" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Interest charged</text>
+<text x="820" y="252" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Interest paid</text>
+<text x="932" y="252" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Closing</text>
+<text x="1052" y="252" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Current portion</text>
+<text x="1164" y="252" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Long-term</text>
+<line x1="24" y1="292" x2="1172" y2="292" stroke="#D0D5DD" stroke-width="1"/>
+<text x="32" y="282" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Borrowed</text>
+<text x="374" y="282" font-size="12" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="474" y="282" font-size="12" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="594" y="282" font-size="12" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="712" y="282" font-size="12" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="820" y="282" font-size="12" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="932" y="282" font-size="12" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="1052" y="282" font-size="12" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="1164" y="282" font-size="12" fill="#111111" font-weight="700" text-anchor="end"></text>
+<line x1="24" y1="322" x2="1172" y2="322" stroke="#D0D5DD" stroke-width="1"/>
+<text x="32" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="start">  Vehicle loan — RBC Royal Bank</text>
+<text x="374" y="312" font-size="12" fill="#175CD3" font-weight="400" text-anchor="end">34,019.15</text>
+<text x="474" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="594" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,042.32</text>
+<text x="712" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="end">586.64</text>
+<text x="820" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="end">586.64</text>
+<text x="932" y="312" font-size="12" fill="#175CD3" font-weight="400" text-anchor="end">32,976.83</text>
+<text x="1052" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="end">6,321.40</text>
+<text x="1164" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="end">26,655.43</text>
+<line x1="24" y1="352" x2="1172" y2="352" stroke="#D0D5DD" stroke-width="1"/>
+<text x="32" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="start">  Equipment loan — BDC</text>
+<text x="374" y="342" font-size="12" fill="#175CD3" font-weight="400" text-anchor="end">120,000.00</text>
+<text x="474" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="594" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="end">5,812.50</text>
+<text x="712" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,968.75</text>
+<text x="820" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,312.50</text>
+<text x="932" y="342" font-size="12" fill="#175CD3" font-weight="400" text-anchor="end">114,187.50</text>
+<text x="1052" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="end">23,250.00</text>
+<text x="1164" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="end">90,937.50</text>
+<line x1="24" y1="382" x2="1172" y2="382" stroke="#D0D5DD" stroke-width="1"/>
+<text x="32" y="372" font-size="12" fill="#111111" font-weight="400" text-anchor="start">  Line of credit — TD (current)</text>
+<text x="374" y="372" font-size="12" fill="#175CD3" font-weight="400" text-anchor="end">18,400.00</text>
+<text x="474" y="372" font-size="12" fill="#111111" font-weight="400" text-anchor="end">12,000.00</text>
+<text x="594" y="372" font-size="12" fill="#111111" font-weight="400" text-anchor="end">9,500.00</text>
+<text x="712" y="372" font-size="12" fill="#111111" font-weight="400" text-anchor="end">412.30</text>
+<text x="820" y="372" font-size="12" fill="#111111" font-weight="400" text-anchor="end">412.30</text>
+<text x="932" y="372" font-size="12" fill="#175CD3" font-weight="400" text-anchor="end">20,900.00</text>
+<text x="1052" y="372" font-size="12" fill="#111111" font-weight="400" text-anchor="end">20,900.00</text>
+<text x="1164" y="372" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<line x1="24" y1="412" x2="1172" y2="412" stroke="#D0D5DD" stroke-width="1"/>
+<text x="32" y="402" font-size="12" fill="#111111" font-weight="400" text-anchor="start">  Shareholder loan — J. Tremblay</text>
+<text x="374" y="402" font-size="12" fill="#175CD3" font-weight="400" text-anchor="end">50,000.00</text>
+<text x="474" y="402" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="594" y="402" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="712" y="402" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="820" y="402" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="932" y="402" font-size="12" fill="#175CD3" font-weight="400" text-anchor="end">50,000.00</text>
+<text x="1052" y="402" font-size="12" fill="#111111" font-weight="400" text-anchor="end">50,000.00</text>
+<text x="1164" y="402" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<line x1="24" y1="442" x2="1172" y2="442" stroke="#D0D5DD" stroke-width="1"/>
+<text x="32" y="432" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Total borrowed</text>
+<text x="374" y="432" font-size="12" fill="#111111" font-weight="700" text-anchor="end">222,419.15</text>
+<text x="474" y="432" font-size="12" fill="#111111" font-weight="700" text-anchor="end">12,000.00</text>
+<text x="594" y="432" font-size="12" fill="#111111" font-weight="700" text-anchor="end">16,354.82</text>
+<text x="712" y="432" font-size="12" fill="#111111" font-weight="700" text-anchor="end">2,967.69</text>
+<text x="820" y="432" font-size="12" fill="#111111" font-weight="700" text-anchor="end">2,311.44</text>
+<text x="932" y="432" font-size="12" fill="#111111" font-weight="700" text-anchor="end">218,064.33</text>
+<text x="1052" y="432" font-size="12" fill="#111111" font-weight="700" text-anchor="end">100,471.40</text>
+<text x="1164" y="432" font-size="12" fill="#111111" font-weight="700" text-anchor="end">117,592.93</text>
+<circle cx="1010" cy="220" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1010" y="224" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="360" cy="220" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="360" y="224" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="458" width="1248" height="40" rx="6" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="40" y="483" font-size="12" fill="#067647" font-weight="600" text-anchor="start">✓ Ties to the GL — closing 218,064.33 = loan accounts 218,064.33 (difference 0.00) · schedule after posted payments 218,064.33</text>
+<circle cx="1260" cy="478" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1260" y="482" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="24" y="532" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Rules</text>
+<text x="24" y="556" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Closing = opening + additions − principal repaid = the loan account's balance in the chosen book on the report date.</text>
+<text x="24" y="576" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Current portion = Σ principal of the active schedule version due within 12 months after the report date (a rate change inside</text>
+<text x="24" y="596" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">the window is already in the active version); a line of credit and a loan on a current account are current in full.</text>
+<text x="24" y="616" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">A loan that starts after the report date is left out. A foreign-currency loan's schedule is converted at the report-date rate (R-02).</text>
+<text x="24" y="636" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Interest charged = the loan's postings to its interest account in the book; interest paid = the interest of posted payments.</text>
+<rect x="1000" y="600" width="416" height="340" rx="8" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1016" y="628" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Equipment loan — BDC · principal repaid 5,812.50</text>
+<circle cx="1400" cy="624" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="628" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="1016" y="652" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Schedule lines (version 2)</text>
+<text x="1016" y="676" font-size="12" fill="#111111" font-weight="400" text-anchor="start">#13  31 Jan 2027</text>
+<text x="1236" y="676" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,937.50</text>
+<text x="1252" y="676" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Posted · JE 1042</text>
+<text x="1016" y="702" font-size="12" fill="#111111" font-weight="400" text-anchor="start">#14  28 Feb 2027</text>
+<text x="1236" y="702" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,937.50</text>
+<text x="1252" y="702" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Posted · JE 1077</text>
+<text x="1016" y="728" font-size="12" fill="#111111" font-weight="400" text-anchor="start">#15  31 Mar 2027</text>
+<text x="1236" y="728" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,937.50</text>
+<text x="1252" y="728" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Posted · JE 1110</text>
+<text x="1016" y="768" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Journal lines on 2690.02 Equipment loan — BDC</text>
+<text x="1016" y="792" font-size="12" fill="#175CD3" font-weight="400" text-anchor="start">JE 1042 · 31 Jan 2027 · Loan payment  Dr 1,937.50</text>
+<text x="1016" y="816" font-size="12" fill="#175CD3" font-weight="400" text-anchor="start">JE 1077 · 28 Feb 2027 · Loan payment  Dr 1,937.50</text>
+<text x="1016" y="840" font-size="12" fill="#175CD3" font-weight="400" text-anchor="start">JE 1110 · 31 Mar 2027 · Loan payment  Dr 1,937.50</text>
+<text x="1016" y="872" font-size="12" fill="#067647" font-weight="600" text-anchor="start">Total 5,812.50 = the figure</text>
+<rect x="1296" y="896" width="104" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1348.0" y="917" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Open loan</text>
+<text x="24" y="960" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Empty: “No loans in this period.” with a link to Finance › Loans — never a blank table.</text>
+<circle cx="560" cy="955" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="959" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+</svg>

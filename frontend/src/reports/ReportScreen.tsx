@@ -3,7 +3,8 @@
 /** One report's page (K-01-T13…T15): the runner, with the drill drawer and the layout editor.
  * A tax report's figure (G-05-T10) opens the tax detail for its code, or its document; a
  * Budget vs actual budget figure (K-04-T07) opens the budget lines behind it. The adjusted trial
- * balance (K-10-T07) has its own screen. */
+ * balance (K-10-T07) has its own screen. A loan figure of a finance report (FN-05-T12) shows the
+ * loan's schedule lines above its journal lines. */
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -11,6 +12,8 @@ import { AdjustedTrialBalance } from "./adjusted/AdjustedTrialBalance";
 import { ADJUSTED_TB_SLUG } from "./adjusted/api";
 import { BudgetLinesDrawer, budgetDrill } from "./budgets/BudgetPanel";
 import { DrillDrawer, drillQuery } from "./DrillDrawer";
+import { loanOf } from "./finance/api";
+import { LoanScheduleDrill } from "./finance/LoanScheduleDrill";
 import { LayoutEditor } from "./LayoutEditor";
 import { ReportRunner } from "./ReportRunner";
 import { taxDrillHref } from "./tax/TaxPanel";
@@ -43,10 +46,28 @@ export function ReportScreen({ org, slug }: { org: string; slug: string }) {
               onClose={close}
             />
           );
+        // FN-05-T12: a loan figure of a finance report also shows the loan's schedule lines.
+        const loan = loanOf(target.row.drill);
+        const query = drillQuery(target);
         return tax ? (
           <Navigate href={tax} onDone={close} />
         ) : (
-          <DrillDrawer org={org} report={slug} target={target} body={body} onClose={close} />
+          <DrillDrawer
+            org={org}
+            report={slug}
+            target={target}
+            body={body}
+            onClose={close}
+            extra={
+              loan ? (
+                <LoanScheduleDrill
+                  org={org}
+                  loan={loan}
+                  range={{ from: query.from, to: query.to }}
+                />
+              ) : undefined
+            }
+          />
         );
       }}
       renderLayoutEditor={({ report, body, params, close, reload }) => (

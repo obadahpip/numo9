@@ -18,7 +18,7 @@ import {
 } from "@numo9/ui";
 import Link from "next/link";
 import { useLocale } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { useFormatMessage } from "@/i18n";
 
@@ -28,7 +28,8 @@ import type { DrillTarget } from "./ReportRunner";
 
 const TIME_ZONE = "America/Toronto";
 
-const SKIP = new Set(["columns", "assessment", "assessment_label"]);
+// FN-05-T12: `loan` names the loan of a finance-report figure (the schedule drill), not a filter.
+const SKIP = new Set(["columns", "assessment", "assessment_label", "loan"]);
 
 /** The drill query of one figure: the row's drill keys, per column when the report gives them. */
 export function drillQuery(target: DrillTarget): Record<string, string> {
@@ -73,9 +74,11 @@ export interface DrillDrawerProps {
   target: DrillTarget;
   body: ReportBody;
   onClose: () => void;
+  /** Shown above the lines (FN-05-T12: a loan figure's schedule lines). */
+  extra?: ReactNode;
 }
 
-export function DrillDrawer({ org, report, target, body, onClose }: DrillDrawerProps) {
+export function DrillDrawer({ org, report, target, body, onClose, extra }: DrillDrawerProps) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const [page, setPage] = useState(1);
@@ -132,6 +135,7 @@ export function DrillDrawer({ org, report, target, body, onClose }: DrillDrawerP
         ) : undefined
       }
     >
+      {extra}
       {failed ? (
         <ErrorState
           title={fm(m.failed)}
