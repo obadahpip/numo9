@@ -55,6 +55,6 @@ def unseed(apps: Any, schema_editor: Any) -> None:
 
 
 class Migration(migrations.Migration):
-    dependencies = [("catalogue", "0019_tax_corporate_feature_keys")]
+    dependencies = [("catalogue", "0020_payroll_core_write_feature_key")]
 
     operations = [migrations.RunPython(seed, unseed)]
