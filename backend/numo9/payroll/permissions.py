@@ -1,4 +1,5 @@
-"""Permissions of the Payroll module (Component N). N-01-T06: see the constants in use."""
+"""Permissions of the Payroll module (Component N). N-01-T06: see the constants in use; N-02-T18:
+see, approve and post pay runs (approving also needs a pay-run approval limit, A-03)."""
 
 from __future__ import annotations
 
@@ -15,5 +16,34 @@ CONSTANTS_VIEW = register(
         ),
         "payroll",
         Risk.LOW,
+    )
+)
+
+# ---- pay runs (N-02-T18) ---------------------------------------------------------------------
+
+RUNS_VIEW = register(
+    Permission(
+        "payroll.runs.view",
+        _("See pay runs: totals, approval history and the payroll journal (never SIN or bank)"),
+        "payroll",
+        Risk.MEDIUM,
+    )
+)
+
+RUNS_APPROVE = register(
+    Permission(
+        "payroll.runs.approve",
+        _("Approve pay runs within your pay-run approval limit (never your own)"),
+        "payroll",
+        Risk.HIGH,
+    )
+)
+
+RUNS_POST = register(
+    Permission(
+        "payroll.runs.post",
+        _("Post approved pay runs to the ledger as payroll journals"),
+        "payroll",
+        Risk.HIGH,
     )
 )

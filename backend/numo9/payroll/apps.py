@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
@@ -15,7 +17,11 @@ class PayrollConfig(AppConfig):
     def ready(self) -> None:
         from django.db.models.signals import post_delete, post_save
 
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
         from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
+
+        SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
         from .models import PayrollEdition
         from .resolver import on_edition_change
 
@@ -32,3 +38,25 @@ class PayrollConfig(AppConfig):
         from .constants import on_edition_activated
 
         edition_activated.connect(on_edition_activated, dispatch_uid="payroll_constants_cache")
+
+
+def _sweep_run(organisation: Any) -> Any:
+    """A bonus run (no schedule needed) for the tenant sweep (N-02-T18)."""
+    import datetime as dt
+
+    from django.db import transaction
+
+    from numo9.tenancy.context import org_context
+
+    from .models import PayRun, PayRunType
+
+    with org_context(organisation), transaction.atomic():
+        run = PayRun(
+            organisation=organisation,
+            run_type=PayRunType.BONUS,
+            period_start=dt.date(2026, 12, 18),
+            period_end=dt.date(2026, 12, 18),
+            pay_date=dt.date(2026, 12, 18),
+        )
+        run.save()
+        return run

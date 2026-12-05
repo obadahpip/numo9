@@ -558,7 +558,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 30,
-      "feature_count": 3,
+      "feature_count": 4,
       "features": [
         {
           "key": "payroll.hr_core.read",
@@ -583,6 +583,14 @@
           "area": "core",
           "action": "read",
           "is_read_only": true
+        },
+        {
+          "key": "payroll.core.write",
+          "description": "Run payroll: approve pay runs within approval limits and post them to the ledger",
+          "description_i18n_key": "catalogue.feature.payroll.core.write",
+          "area": "core",
+          "action": "write",
+          "is_read_only": false
         }
       ]
     },

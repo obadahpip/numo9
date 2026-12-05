@@ -23721,3 +23721,22 @@ msgstr ""
 #, python-format
 msgid "%(worker)s has no termination date: a termination run pays final amounts to people who are leaving. Terminate them first."
 msgstr ""
+
+msgid "Run payroll: approve pay runs within approval limits and post them to the ledger"
+msgstr ""
+
+msgid "See pay runs: totals, approval history and the payroll journal (never SIN or bank)"
+msgstr ""
+
+msgid "Approve pay runs within your pay-run approval limit (never your own)"
+msgstr ""
+
+msgid "Post approved pay runs to the ledger as payroll journals"
+msgstr ""
+
+msgid "There's no pay run with this id in this organisation."
+msgstr ""
+
+#, python-format
+msgid "Type the run number %(number)s to confirm the posting."
+msgstr ""
