@@ -27356,6 +27356,65 @@ msgstr "La formule « %(formula)s » ne peut pas servir pour un élément de typ
 msgid "“EI insurable when cash pay is paid” is for a non-cash benefit such as board and lodging. Tick Non-cash, or untick it."
 msgstr "« Assurable AE lorsqu'une rémunération en espèces est versée » s'applique à un avantage non en espèces comme la pension et le logement. Cochez Non en espèces ou décochez cette case."
 
+#, python-format
+msgid "%(name)s is inactive: it takes no new pay items."
+msgstr "%(name)s est inactif : il ne prend aucun nouvel élément de paie."
+
+#, python-format
+msgid "%(worker)s already has %(name)s in force on some of these days. End the current one first: a change is a new row."
+msgstr "%(worker)s a déjà %(name)s en vigueur certains de ces jours. Mettez d'abord fin à l'élément actuel : un changement est une nouvelle ligne."
+
+msgid "Choose a pay item type of this organisation."
+msgstr "Choisissez un type d'élément de paie de cette organisation."
+
+msgid "Choose an employee of this organisation."
+msgstr "Choisissez un employé de cette organisation."
+
+msgid "Enter a positive amount: the category says whether it's paid or deducted."
+msgstr "Entrez un montant positif : la catégorie indique s'il est versé ou retenu."
+
+msgid "Enter the amount."
+msgstr "Entrez le montant."
+
+msgid "Enter the hours."
+msgstr "Entrez les heures."
+
+msgid "Enter the percentage (4 for 4 %)."
+msgstr "Entrez le pourcentage (4 pour 4 %)."
+
+msgid "Every pay"
+msgstr "Chaque paie"
+
+msgid "Hourly rate, or the percentage (4 for 4 %)."
+msgstr "Taux horaire, ou le pourcentage (4 pour 4 %)."
+
+msgid "Monthly (first pay of the month)"
+msgstr "Mensuel (première paie du mois)"
+
+msgid "The calculator inputs are a set of named values."
+msgstr "Les données du calculateur sont un ensemble de valeurs nommées."
+
+msgid "The item can't end before it starts."
+msgstr "L'élément ne peut pas se terminer avant de commencer."
+
+msgid "The percentage is above 0 and at most 100."
+msgstr "Le pourcentage est supérieur à 0 et d'au plus 100."
+
+msgid "calculator inputs"
+msgstr "données du calculateur"
+
+msgid "from the pay item"
+msgstr "provenant de l'élément de paie"
+
+msgid "hours or quantity"
+msgstr "heures ou quantité"
+
+msgid "pay item"
+msgstr "élément de paie"
+
+msgid "pay items"
+msgstr "éléments de paie"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

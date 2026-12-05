@@ -395,3 +395,207 @@ class T4BoxCode(models.Model):
     def description_in(self, language: str | None) -> str:
         french = (language or "").lower().startswith("fr")
         return self.description_fr if french else self.description
+
+
+# ---- pay items per worker (N-03-T06) -------------------------------------------------------------
+
+
+class PayItemFrequency(models.TextChoices):
+    EVERY_PAY = "every_pay", _("Every pay")
+    MONTHLY = "monthly", _("Monthly (first pay of the month)")
+    ONCE = "once", _("Once")
+
+
+class WorkerPayItemError(ValidationError):
+    """A refused pay item assignment: ``{field: [error]}`` with ``payroll.pay_item.…`` codes."""
+
+
+class WorkerPayItem(AuditedModel, OrgOwnedModel):
+    """A recurring earning, deduction, benefit or contribution of one worker (N-03-T06), in force
+    from ``effective_from`` to ``effective_to`` (both included; empty = until changed):
+
+    - ``item_type`` — its ``PayItemType`` (treatment, calculation, slip boxes);
+    - by the type's calculation: ``amount`` (fixed: per pay, per month or once), ``quantity`` ×
+      ``rate`` (hours × hourly rate — the worker's own hourly rate when empty — × the type's
+      multiplier), ``rate`` as a percentage (4 = 4 % of the type's base), or ``inputs`` of a
+      formula (the automobile calculator's cost, days, kilometres…) with ``amount`` as the
+      result per pay when it was worked out in advance;
+    - ``frequency`` — every pay, monthly (the first regular pay of each calendar month) or once
+      (the first pay in force, then never again);
+    - ``note``.
+
+    A change is a new row (the audit log keeps old → new, gap-37); rows of the same worker and
+    type never overlap, except one-off items. Archived (soft delete), never deleted.
+    """
+
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="pay_items",
+        verbose_name=_("employee"),
+    )
+    item_type = models.ForeignKey(
+        PayItemType,
+        on_delete=models.PROTECT,
+        related_name="assignments",
+        verbose_name=_("pay item type"),
+    )
+    amount = models.DecimalField(
+        _("amount"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
+    quantity = models.DecimalField(
+        _("hours or quantity"), max_digits=10, decimal_places=2, null=True, blank=True
+    )
+    rate = models.DecimalField(
+        _("rate"),
+        max_digits=14,
+        decimal_places=4,
+        null=True,
+        blank=True,
+        help_text=_("Hourly rate, or the percentage (4 for 4 %)."),
+    )
+    frequency = models.CharField(
+        _("frequency"),
+        max_length=10,
+        choices=PayItemFrequency.choices,
+        default=PayItemFrequency.EVERY_PAY,
+    )
+    effective_from = models.DateField(_("from"))
+    effective_to = models.DateField(_("to"), null=True, blank=True)
+    inputs = models.JSONField(_("calculator inputs"), default=dict, blank=True)
+    note = models.CharField(_("note"), max_length=300, blank=True)
+
+    class Meta:
+        ordering = ("worker", "item_type__sort", "effective_from", "id")
+        verbose_name = _("pay item")
+        verbose_name_plural = _("pay items")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_to__gte=models.F("effective_from")),
+                name="payroll_payitem_dates",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(frequency__in=PayItemFrequency.values),
+                name="payroll_payitem_frequency_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(quantity__isnull=True) | models.Q(quantity__gte=0),
+                name="payroll_payitem_quantity_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(rate__isnull=True) | models.Q(rate__gte=0),
+                name="payroll_payitem_rate_positive",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("worker", "effective_from"), name="payroll_payitem_worker_from"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.worker} · {self.item_type}"
+
+    def in_force(self, start: Any, end: Any | None = None) -> bool:
+        """In force on at least one day from ``start`` to ``end`` (both included)."""
+        end = end or start
+        return self.effective_from <= end and (
+            self.effective_to is None or self.effective_to >= start
+        )
+
+    def status_on(self, day: Any) -> str:
+        """``current``, ``scheduled`` (starts later) or ``ended`` on ``day``."""
+        if self.effective_from > day:
+            return "scheduled"
+        if self.effective_to is not None and self.effective_to < day:
+            return "ended"
+        return "current"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, rule: str, **params: Any) -> None:
+            errors.setdefault(field, []).append(
+                ValidationError(message, code=rule, params=params or None)
+            )
+
+        kind = self.item_type if self.item_type_id else None
+        if self.effective_from and self.effective_to and self.effective_to < self.effective_from:
+            refuse(
+                "effective_to", _("The item can't end before it starts."), "payroll.pay_item.dates"
+            )
+        if kind is not None:
+            if kind.organisation_id != self.organisation_id or kind.deleted_at is not None:
+                refuse(
+                    "item_type",
+                    _("Choose a pay item type of this organisation."),
+                    "payroll.pay_item.item_type",
+                )
+            elif not kind.active and self._state.adding:
+                refuse(
+                    "item_type",
+                    _("%(name)s is inactive: it takes no new pay items."),
+                    "payroll.pay_item.inactive_type",
+                    name=kind.name,
+                )
+            self._check_values(kind, refuse)
+        if self.worker_id and self.worker.organisation_id != self.organisation_id:
+            refuse(
+                "worker", _("Choose an employee of this organisation."), "payroll.pay_item.worker"
+            )
+        if not errors and kind is not None and self._overlaps():
+            refuse(
+                "effective_from",
+                _(
+                    "%(worker)s already has %(name)s in force on some of these days. End the "
+                    "current one first: a change is a new row."
+                ),
+                "payroll.pay_item.overlap",
+                worker=str(self.worker),
+                name=kind.name,
+            )
+        if errors:
+            raise WorkerPayItemError(errors)
+
+    def _check_values(self, kind: PayItemType, refuse: Any) -> None:
+        method = kind.calc_method
+        if method == CalcMethod.FIXED and self.amount is None:
+            refuse("amount", _("Enter the amount."), "payroll.pay_item.amount")
+        if method == CalcMethod.HOURS and self.quantity is None:
+            refuse("quantity", _("Enter the hours."), "payroll.pay_item.quantity")
+        if method == CalcMethod.PERCENT:
+            if self.rate is None:
+                refuse("rate", _("Enter the percentage (4 for 4 %)."), "payroll.pay_item.rate")
+            elif not Decimal("0") < Decimal(self.rate) <= Decimal("100"):
+                refuse(
+                    "rate",
+                    _("The percentage is above 0 and at most 100."),
+                    "payroll.pay_item.rate_range",
+                )
+        if self.amount is not None and self.amount < 0 and kind.category != PayItemCategory.EARNING:
+            refuse(
+                "amount",
+                _("Enter a positive amount: the category says whether it's paid or deducted."),
+                "payroll.pay_item.negative",
+            )
+        if not isinstance(self.inputs, dict):
+            refuse(
+                "inputs",
+                _("The calculator inputs are a set of named values."),
+                "payroll.pay_item.inputs",
+            )
+
+    def _overlaps(self) -> bool:
+        if self.frequency == PayItemFrequency.ONCE or self.effective_from is None:
+            return False
+        others = WorkerPayItem._base_manager.filter(
+            worker_id=self.worker_id,
+            item_type_id=self.item_type_id,
+            deleted_at__isnull=True,
+        ).exclude(frequency=PayItemFrequency.ONCE)
+        if self.pk:
+            others = others.exclude(pk=self.pk)
+        if self.effective_to is not None:
+            others = others.filter(effective_from__lte=self.effective_to)
+        return others.filter(
+            models.Q(effective_to__isnull=True) | models.Q(effective_to__gte=self.effective_from)
+        ).exists()

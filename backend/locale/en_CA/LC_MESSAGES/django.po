@@ -25618,3 +25618,62 @@ msgstr ""
 
 msgid "“EI insurable when cash pay is paid” is for a non-cash benefit such as board and lodging. Tick Non-cash, or untick it."
 msgstr ""
+
+#, python-format
+msgid "%(name)s is inactive: it takes no new pay items."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s already has %(name)s in force on some of these days. End the current one first: a change is a new row."
+msgstr ""
+
+msgid "Choose a pay item type of this organisation."
+msgstr ""
+
+msgid "Choose an employee of this organisation."
+msgstr ""
+
+msgid "Enter a positive amount: the category says whether it's paid or deducted."
+msgstr ""
+
+msgid "Enter the amount."
+msgstr ""
+
+msgid "Enter the hours."
+msgstr ""
+
+msgid "Enter the percentage (4 for 4 %)."
+msgstr ""
+
+msgid "Every pay"
+msgstr ""
+
+msgid "Hourly rate, or the percentage (4 for 4 %)."
+msgstr ""
+
+msgid "Monthly (first pay of the month)"
+msgstr ""
+
+msgid "The calculator inputs are a set of named values."
+msgstr ""
+
+msgid "The item can't end before it starts."
+msgstr ""
+
+msgid "The percentage is above 0 and at most 100."
+msgstr ""
+
+msgid "calculator inputs"
+msgstr ""
+
+msgid "from the pay item"
+msgstr ""
+
+msgid "hours or quantity"
+msgstr ""
+
+msgid "pay item"
+msgstr ""
+
+msgid "pay items"
+msgstr ""
