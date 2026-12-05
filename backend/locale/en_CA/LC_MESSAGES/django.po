@@ -24870,3 +24870,23 @@ msgstr ""
 #, python-format
 msgid "%(days)s days worked"
 msgstr ""
+
+msgid "Hours worked can't be negative."
+msgstr ""
+
+msgid "The regular rate can't be negative."
+msgstr ""
+
+msgid "Only an employee entitled to holiday pay can get a substitute day off."
+msgstr ""
+
+msgid "This province's rule doesn't allow a substitute day instead of premium pay."
+msgstr ""
+
+#, python-format
+msgid "+ holiday pay %(amount)s"
+msgstr ""
+
+#, python-format
+msgid "(holiday pay %(amount)s on the substitute day)"
+msgstr ""

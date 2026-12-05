@@ -26608,6 +26608,26 @@ msgstr "Type de gains inconnu : %(kind)s."
 msgid "%(days)s days worked"
 msgstr "%(days)s jours travaillés"
 
+msgid "Hours worked can't be negative."
+msgstr "Les heures travaillées ne peuvent pas être négatives."
+
+msgid "The regular rate can't be negative."
+msgstr "Le taux régulier ne peut pas être négatif."
+
+msgid "Only an employee entitled to holiday pay can get a substitute day off."
+msgstr "Seul un employé admissible à l’indemnité de jour férié peut obtenir un jour de congé de remplacement."
+
+msgid "This province's rule doesn't allow a substitute day instead of premium pay."
+msgstr "La règle de cette province ne permet pas un jour de remplacement au lieu de la majoration."
+
+#, python-format
+msgid "+ holiday pay %(amount)s"
+msgstr "+ indemnité de jour férié %(amount)s"
+
+#, python-format
+msgid "(holiday pay %(amount)s on the substitute day)"
+msgstr "(indemnité de jour férié de %(amount)s le jour de remplacement)"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
