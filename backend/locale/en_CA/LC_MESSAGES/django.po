@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:24-0500\n"
+"POT-Creation-Date: 2026-12-05 12:28-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4989,6 +4989,12 @@ msgstr ""
 msgid "Choose CCA claims, post them to the tax book and reopen them"
 msgstr ""
 
+msgid "See GIFI mappings and the T2 GIFI export and download it"
+msgstr ""
+
+msgid "Map accounts to GIFI codes and answer Schedule 141"
+msgstr ""
+
 msgid "See the practice's organisation directory"
 msgstr ""
 
@@ -6013,6 +6019,9 @@ msgid "Amount due (%(currency)s)"
 msgstr ""
 
 msgid "Please quote your account number with your payment."
+msgstr ""
+
+msgid "Use active, archived or all."
 msgstr ""
 
 msgid "due at the end of the month"
@@ -7434,6 +7443,67 @@ msgid "Interest can't post to %(account)s: it is an early-payment discount accou
 msgstr ""
 
 msgid "There's no account with this id in this organisation."
+msgstr ""
+
+msgid "The end date can't be before the start date."
+msgstr ""
+
+msgid "There's no contact with this id in this organisation."
+msgstr ""
+
+msgid "Use purchase or sales."
+msgstr ""
+
+msgid "Use contact or month."
+msgstr ""
+
+msgid "Use captured, missed, charged or received."
+msgstr ""
+
+msgid "Use csv or xlsx."
+msgstr ""
+
+msgid "There's no statement line with this id in this organisation."
+msgstr ""
+
+#, python-format
+msgid "The interest changed since the preview (%(expected)s, now %(total)s): preview the accrual again."
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Captured (count)"
+msgstr ""
+
+msgid "Captured"
+msgstr ""
+
+msgid "Missed (count)"
+msgstr ""
+
+msgid "Missed"
+msgstr ""
+
+msgid "Captured share (%)"
+msgstr ""
+
+msgid "Interest bills"
+msgstr ""
+
+msgid "Interest invoices"
+msgstr ""
+
+msgid "Records"
+msgstr ""
+
+msgid "Invoices charged"
+msgstr ""
+
+msgid "Not deductible"
+msgstr ""
+
+msgid "Credit terms"
 msgstr ""
 
 #, python-format
@@ -9851,9 +9921,6 @@ msgstr ""
 msgid "%(name)s is archived: choose an active location."
 msgstr ""
 
-msgid "Use active, archived or all."
-msgstr ""
-
 msgid "This item doesn't exist."
 msgstr ""
 
@@ -11667,9 +11734,6 @@ msgstr ""
 msgid "Import at most %(max)d items at a time."
 msgstr ""
 
-msgid "Use csv or xlsx."
-msgstr ""
-
 #, python-format
 msgid "Use tracked, untracked or service, not %(value)s."
 msgstr ""
@@ -12373,9 +12437,6 @@ msgstr ""
 msgid "No account has the code %(code)s (parent code)."
 msgstr ""
 
-msgid "There's no contact with this id in this organisation."
-msgstr ""
-
 msgid "There's no project with this id in this organisation."
 msgstr ""
 
@@ -12581,6 +12642,12 @@ msgstr ""
 msgid "Extraordinary items and income taxes"
 msgstr ""
 
+msgid "Schedule 100 — Balance sheet"
+msgstr ""
+
+msgid "Schedule 125 — Income statement"
+msgstr ""
+
 msgid "section"
 msgstr ""
 
@@ -12588,6 +12655,12 @@ msgid "total line"
 msgstr ""
 
 msgid "Totals and computed lines (e.g. 1599 Total current assets): never mapped."
+msgstr ""
+
+msgid "schedule"
+msgstr ""
+
+msgid "sign"
 msgstr ""
 
 msgid "list version"
@@ -12820,9 +12893,6 @@ msgid "Save as a draft"
 msgstr ""
 
 msgid "Post"
-msgstr ""
-
-msgid "schedule"
 msgstr ""
 
 msgid "An RFC 5545 recurrence rule, e.g. FREQ=MONTHLY;INTERVAL=1."
@@ -15068,9 +15138,6 @@ msgstr ""
 
 #, python-format
 msgid "Reprinted as %(number)s"
-msgstr ""
-
-msgid "Month"
 msgstr ""
 
 msgid "Open POs"
@@ -18064,6 +18131,120 @@ msgstr ""
 msgid "Unknown change."
 msgstr ""
 
+msgid "No such account."
+msgstr ""
+
+msgid "Unknown account type."
+msgstr ""
+
+msgid "Unknown account sub-type."
+msgstr ""
+
+msgid "Map every account with a tax-book balance and make the balance sheet balance before you export."
+msgstr ""
+
+msgid "Total assets (2599)"
+msgstr ""
+
+msgid "Total liabilities (3499)"
+msgstr ""
+
+msgid "Shareholder equity incl. the year's earnings (3620)"
+msgstr ""
+
+msgid "Net income incl. other comprehensive income (3680)"
+msgstr ""
+
+#, python-format
+msgid "%(code)s is an income-statement code: a balance-sheet account maps to a GIFI code from 1000 to 3849."
+msgstr ""
+
+#, python-format
+msgid "%(code)s is a balance-sheet code: a revenue or expense account maps to a GIFI code from 8000 to 9999 (7000–7020 for other comprehensive income)."
+msgstr ""
+
+#, python-format
+msgid "%(code)s can't be used: it is a total line or no longer on the CRA list."
+msgstr ""
+
+msgid "GIFI mapping"
+msgstr ""
+
+msgid "GIFI mappings"
+msgstr ""
+
+msgid "The account belongs to another organisation."
+msgstr ""
+
+msgid "Audit report"
+msgstr ""
+
+msgid "Review engagement report"
+msgstr ""
+
+msgid "Compilation engagement (formerly Notice to Reader)"
+msgstr ""
+
+msgid "No accountant's report (prepared by the corporation)"
+msgstr ""
+
+msgid "ASPE"
+msgstr ""
+
+msgid "IFRS"
+msgstr ""
+
+msgid "Other / disclosed basis"
+msgstr ""
+
+msgid "tax year end"
+msgstr ""
+
+msgid "type of involvement"
+msgstr ""
+
+msgid "prepared by the practice"
+msgstr ""
+
+msgid "accountant or firm"
+msgstr ""
+
+msgid "the accountant has a professional designation"
+msgstr ""
+
+msgid "the accountant is connected with the corporation"
+msgstr ""
+
+msgid "the report expresses a reservation"
+msgstr ""
+
+msgid "notes to the financial statements prepared"
+msgstr ""
+
+msgid "subsequent events disclosed"
+msgstr ""
+
+msgid "assets revalued"
+msgstr ""
+
+msgid "contingent liabilities disclosed"
+msgstr ""
+
+msgid "commitments disclosed"
+msgstr ""
+
+msgid "investments in joint ventures or partnerships"
+msgstr ""
+
+msgid "accounting standards"
+msgstr ""
+
+msgid "Schedule 141"
+msgstr ""
+
+msgid "Schedule 141 answers"
+msgstr ""
+
 msgid "tax authority"
 msgstr ""
 
@@ -18468,6 +18649,9 @@ msgstr ""
 msgid "Review, file and amend GST/HST returns (the reviewer isn't the preparer)"
 msgstr ""
 
+msgid "See GIFI mappings and the T2 export (Schedules 100, 125, 141) and download it"
+msgstr ""
+
 #, python-format
 msgid "%(registration)s wasn't registered on %(date)s (filing stopped after %(stop)s): this document shouldn't use its tax codes."
 msgstr ""
@@ -18771,6 +18955,45 @@ msgid "No open period after %(period)s can carry the adjustment."
 msgstr ""
 
 msgid "That period isn't a QST filing period."
+msgstr ""
+
+msgid "Accountant or firm"
+msgstr ""
+
+msgid "Prepared by the practice"
+msgstr ""
+
+msgid "Does the accountant have a professional designation?"
+msgstr ""
+
+msgid "Is the accountant connected with the corporation?"
+msgstr ""
+
+msgid "Type of involvement with the financial statements"
+msgstr ""
+
+msgid "Has the accountant expressed a reservation?"
+msgstr ""
+
+msgid "Were notes to the financial statements prepared?"
+msgstr ""
+
+msgid "Are subsequent events mentioned in the notes?"
+msgstr ""
+
+msgid "Is re-evaluation of asset information mentioned?"
+msgstr ""
+
+msgid "Is contingent liability information mentioned?"
+msgstr ""
+
+msgid "Is information regarding commitments mentioned?"
+msgstr ""
+
+msgid "Does the corporation have investments in joint ventures or partnerships?"
+msgstr ""
+
+msgid "Accounting standards used"
 msgstr ""
 
 #, python-format
@@ -19608,227 +19831,4 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
-msgstr ""
-
-msgid "The end date can't be before the start date."
-msgstr ""
-
-msgid "Use purchase or sales."
-msgstr ""
-
-msgid "Use contact or month."
-msgstr ""
-
-msgid "Use captured, missed, charged or received."
-msgstr ""
-
-msgid "There's no statement line with this id in this organisation."
-msgstr ""
-
-#, python-format
-msgid "The interest changed since the preview (%(expected)s, now %(total)s): preview the accrual again."
-msgstr ""
-
-msgid "Captured (count)"
-msgstr ""
-
-msgid "Captured"
-msgstr ""
-
-msgid "Missed (count)"
-msgstr ""
-
-msgid "Missed"
-msgstr ""
-
-msgid "Captured share (%)"
-msgstr ""
-
-msgid "Interest bills"
-msgstr ""
-
-msgid "Interest invoices"
-msgstr ""
-
-msgid "Records"
-msgstr ""
-
-msgid "Invoices charged"
-msgstr ""
-
-msgid "Not deductible"
-msgstr ""
-
-msgid "Credit terms"
-msgstr ""
-
-msgid "See GIFI mappings and the T2 GIFI export and download it"
-msgstr ""
-
-msgid "Map accounts to GIFI codes and answer Schedule 141"
-msgstr ""
-
-msgid "Schedule 100 — Balance sheet"
-msgstr ""
-
-msgid "Schedule 125 — Income statement"
-msgstr ""
-
-msgid "sign"
-msgstr ""
-
-msgid "No such account."
-msgstr ""
-
-msgid "Unknown account type."
-msgstr ""
-
-msgid "Unknown account sub-type."
-msgstr ""
-
-msgid "Map every account with a tax-book balance and make the balance sheet balance before you export."
-msgstr ""
-
-msgid "Total assets (2599)"
-msgstr ""
-
-msgid "Total liabilities (3499)"
-msgstr ""
-
-msgid "Shareholder equity incl. the year's earnings (3620)"
-msgstr ""
-
-msgid "Net income incl. other comprehensive income (3680)"
-msgstr ""
-
-#, python-format
-msgid "%(code)s is an income-statement code: a balance-sheet account maps to a GIFI code from 1000 to 3849."
-msgstr ""
-
-#, python-format
-msgid "%(code)s is a balance-sheet code: a revenue or expense account maps to a GIFI code from 8000 to 9999 (7000–7020 for other comprehensive income)."
-msgstr ""
-
-#, python-format
-msgid "%(code)s can't be used: it is a total line or no longer on the CRA list."
-msgstr ""
-
-msgid "GIFI mapping"
-msgstr ""
-
-msgid "GIFI mappings"
-msgstr ""
-
-msgid "The account belongs to another organisation."
-msgstr ""
-
-msgid "Audit report"
-msgstr ""
-
-msgid "Review engagement report"
-msgstr ""
-
-msgid "Compilation engagement (formerly Notice to Reader)"
-msgstr ""
-
-msgid "No accountant's report (prepared by the corporation)"
-msgstr ""
-
-msgid "ASPE"
-msgstr ""
-
-msgid "IFRS"
-msgstr ""
-
-msgid "Other / disclosed basis"
-msgstr ""
-
-msgid "tax year end"
-msgstr ""
-
-msgid "type of involvement"
-msgstr ""
-
-msgid "prepared by the practice"
-msgstr ""
-
-msgid "accountant or firm"
-msgstr ""
-
-msgid "the accountant has a professional designation"
-msgstr ""
-
-msgid "the accountant is connected with the corporation"
-msgstr ""
-
-msgid "the report expresses a reservation"
-msgstr ""
-
-msgid "notes to the financial statements prepared"
-msgstr ""
-
-msgid "subsequent events disclosed"
-msgstr ""
-
-msgid "assets revalued"
-msgstr ""
-
-msgid "contingent liabilities disclosed"
-msgstr ""
-
-msgid "commitments disclosed"
-msgstr ""
-
-msgid "investments in joint ventures or partnerships"
-msgstr ""
-
-msgid "accounting standards"
-msgstr ""
-
-msgid "Schedule 141"
-msgstr ""
-
-msgid "Schedule 141 answers"
-msgstr ""
-
-msgid "See GIFI mappings and the T2 export (Schedules 100, 125, 141) and download it"
-msgstr ""
-
-msgid "Accountant or firm"
-msgstr ""
-
-msgid "Prepared by the practice"
-msgstr ""
-
-msgid "Does the accountant have a professional designation?"
-msgstr ""
-
-msgid "Is the accountant connected with the corporation?"
-msgstr ""
-
-msgid "Type of involvement with the financial statements"
-msgstr ""
-
-msgid "Has the accountant expressed a reservation?"
-msgstr ""
-
-msgid "Were notes to the financial statements prepared?"
-msgstr ""
-
-msgid "Are subsequent events mentioned in the notes?"
-msgstr ""
-
-msgid "Is re-evaluation of asset information mentioned?"
-msgstr ""
-
-msgid "Is contingent liability information mentioned?"
-msgstr ""
-
-msgid "Is information regarding commitments mentioned?"
-msgstr ""
-
-msgid "Does the corporation have investments in joint ventures or partnerships?"
-msgstr ""
-
-msgid "Accounting standards used"
 msgstr ""
