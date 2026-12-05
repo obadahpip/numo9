@@ -145,6 +145,11 @@ const labels = defineMessages({
     defaultMessage: "Movement & cover",
     description: "Inventory analytics: velocity, days of cover, slow and dead stock (H-10)",
   },
+  eoqParameters: {
+    id: "routes.eoqParameters",
+    defaultMessage: "EOQ parameters",
+    description: "Route label (H-11): economic order quantity inputs per item",
+  },
   reorderSuggestions: {
     id: "routes.reorderSuggestions",
     defaultMessage: "Reorder suggestions",
@@ -659,6 +664,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "inventory.items.read",
     label: labels.reorderSuggestions,
     aliases: ["reorder", "reorder-suggestions", "low-stock", "replenish"],
+  },
+  {
+    // H-11-T12: EOQ parameters — the economic order quantity inputs per item (Inventory product).
+    path: "inventory/eoq",
+    feature: "inventory.eoq.read",
+    label: labels.eoqParameters,
+    aliases: ["eoq", "eoq-parameters", "economic-order-quantity", "safety-stock"],
   },
   {
     // H-07-T14: stock takes — count a location, approve the variances (Inventory product).
