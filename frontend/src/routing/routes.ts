@@ -226,6 +226,11 @@ const labels = defineMessages({
     description:
       "Module name (Tax, G-07): map accounts to GIFI codes and export Schedules 100/125/141",
   },
+  corporateTax: {
+    id: "routes.corporateTax",
+    defaultMessage: "Corporate tax",
+    description: "Module name (Tax, G-08): the corporate income tax computation from the tax book",
+  },
   assetContinuity: {
     id: "routes.assetContinuity",
     defaultMessage: "Fixed asset continuity",
@@ -897,6 +902,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: CORE,
     label: labels.kpiCostAccounts,
     aliases: ["kpi-cost-accounts", "fixed-costs", "reports/kpis/costs"],
+  },
+  {
+    // G-08-T15: the corporate tax computation per tax year, from the tax book (Tax product).
+    path: "tax/corporate",
+    feature: "tax.corporate.read",
+    label: labels.corporateTax,
+    aliases: ["corporate-tax", "income-tax", "t2", "tax-provision", "tax/income-tax"],
   },
   {
     // K-01: the report home lists every report, gated ones too (named, never hidden), so the
