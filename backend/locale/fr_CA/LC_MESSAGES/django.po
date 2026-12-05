@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:36-0500\n"
+"POT-Creation-Date: 2026-12-05 12:27-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22451,3 +22451,84 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+msgid "Leave"
+msgstr "Congés"
+
+msgid "Federal (Canada Labour Code)"
+msgstr "Fédéral (Code canadien du travail)"
+
+msgid "Vacation"
+msgstr "Vacances"
+
+msgid "Sick leave"
+msgstr "Congé de maladie"
+
+msgid "Personal leave"
+msgstr "Congé personnel"
+
+msgid "Bereavement leave"
+msgstr "Congé de décès"
+
+msgid "Family responsibility leave"
+msgstr "Congé pour obligations familiales"
+
+msgid "Unpaid leave"
+msgstr "Congé sans solde"
+
+msgid "Statutory holiday"
+msgstr "Jour férié"
+
+msgid "leave type"
+msgstr "type de congé"
+
+msgid "from years of service"
+msgstr "à partir des années de service"
+
+msgid "The rule applies from this many completed years of service."
+msgstr "La règle s’applique à partir de ce nombre d’années de service complètes."
+
+msgid "weeks of vacation"
+msgstr "semaines de vacances"
+
+msgid "vacation pay (%)"
+msgstr "indemnité de vacances (%)"
+
+msgid "Vacation pay as a percentage of gross wages, e.g. 4.00."
+msgstr "Indemnité de vacances en pourcentage du salaire brut, p. ex. 4,00."
+
+msgid "days per year"
+msgstr "jours par année"
+
+msgid "paid days"
+msgstr "jours payés"
+
+msgid "The statute or official page the rule is from."
+msgstr "La loi ou la page officielle d’où provient la règle."
+
+msgid "confirmed by the client"
+msgstr "confirmée par le client"
+
+msgid "Seeded rules stay unconfirmed until the client confirms them."
+msgstr "Les règles préchargées restent non confirmées jusqu’à ce que le client les confirme."
+
+msgid "provincial leave rule"
+msgstr "règle provinciale de congé"
+
+msgid "provincial leave rules"
+msgstr "règles provinciales de congé"
+
+msgid "Another version of this leave rule is already in force on some of these days."
+msgstr "Une autre version de cette règle de congé est déjà en vigueur pendant certains de ces jours."
+
+msgid "A rule can't end before it starts."
+msgstr "Une règle ne peut pas se terminer avant de commencer."
+
+msgid "A vacation rule needs its weeks of vacation and its vacation pay percentage."
+msgstr "Une règle de vacances doit indiquer ses semaines de vacances et son pourcentage d’indemnité de vacances."
+
+msgid "Give the days per year of this leave."
+msgstr "Indiquez les jours par année de ce congé."
+
+msgid "Paid days can't be more than the days per year."
+msgstr "Les jours payés ne peuvent pas dépasser les jours par année."

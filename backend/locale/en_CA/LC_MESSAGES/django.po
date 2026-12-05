@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:36-0500\n"
+"POT-Creation-Date: 2026-12-05 12:27-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20549,4 +20549,85 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
+msgstr ""
+
+msgid "Leave"
+msgstr ""
+
+msgid "Federal (Canada Labour Code)"
+msgstr ""
+
+msgid "Vacation"
+msgstr ""
+
+msgid "Sick leave"
+msgstr ""
+
+msgid "Personal leave"
+msgstr ""
+
+msgid "Bereavement leave"
+msgstr ""
+
+msgid "Family responsibility leave"
+msgstr ""
+
+msgid "Unpaid leave"
+msgstr ""
+
+msgid "Statutory holiday"
+msgstr ""
+
+msgid "leave type"
+msgstr ""
+
+msgid "from years of service"
+msgstr ""
+
+msgid "The rule applies from this many completed years of service."
+msgstr ""
+
+msgid "weeks of vacation"
+msgstr ""
+
+msgid "vacation pay (%)"
+msgstr ""
+
+msgid "Vacation pay as a percentage of gross wages, e.g. 4.00."
+msgstr ""
+
+msgid "days per year"
+msgstr ""
+
+msgid "paid days"
+msgstr ""
+
+msgid "The statute or official page the rule is from."
+msgstr ""
+
+msgid "confirmed by the client"
+msgstr ""
+
+msgid "Seeded rules stay unconfirmed until the client confirms them."
+msgstr ""
+
+msgid "provincial leave rule"
+msgstr ""
+
+msgid "provincial leave rules"
+msgstr ""
+
+msgid "Another version of this leave rule is already in force on some of these days."
+msgstr ""
+
+msgid "A rule can't end before it starts."
+msgstr ""
+
+msgid "A vacation rule needs its weeks of vacation and its vacation pay percentage."
+msgstr ""
+
+msgid "Give the days per year of this leave."
+msgstr ""
+
+msgid "Paid days can't be more than the days per year."
 msgstr ""
