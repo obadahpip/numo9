@@ -3,6 +3,7 @@
     manage.py load_payroll_edition edition-2026-01.json edition-2026-07.json --activate
     manage.py load_payroll_edition edition.xlsx --dry-run          # parse + validate only
     manage.py load_payroll_edition edition.xlsx --activate --effective-from 2026-07-15
+    manage.py load_payroll_edition --seed --activate   # the seeded 2026 editions (N-12-T12)
 
 Each file goes through the same path as an upload (N-12-T04…T08): parse → duplicate guard →
 draft with its figures → semantic validation → (``--activate``) activation. Files are loaded in
@@ -26,6 +27,7 @@ from numo9.payroll.activation import activate_edition
 from numo9.payroll.editions import checksum_of, upload_edition
 from numo9.payroll.models import EditionStatus, PayrollEdition
 from numo9.payroll.parser import RowError, parse_edition
+from numo9.payroll.seed import SEED_FILES
 from numo9.payroll.validators import validate_document
 
 
@@ -33,7 +35,12 @@ class Command(BaseCommand):
     help = "Load payroll edition files (XLSX/CSV/JSON), validate them and optionally activate."
 
     def add_arguments(self, parser: CommandParser) -> None:
-        parser.add_argument("files", nargs="+", help="Edition files, in date order.")
+        parser.add_argument("files", nargs="*", help="Edition files, in date order.")
+        parser.add_argument(
+            "--seed",
+            action="store_true",
+            help="Load the seeded 2026 January and July editions (unconfirmed figures).",
+        )
         parser.add_argument("--activate", action="store_true", help="Activate after loading.")
         parser.add_argument(
             "--effective-from",
@@ -46,7 +53,10 @@ class Command(BaseCommand):
 
     def handle(self, *args: Any, **options: Any) -> None:
         failed = False
-        for name in options["files"]:
+        names = [*options["files"], *((str(p) for p in SEED_FILES) if options["seed"] else ())]
+        if not names:
+            raise CommandError("Name at least one edition file, or use --seed.")
+        for name in names:
             path = Path(name)
             if not path.is_file():
                 raise CommandError(f"{name}: no such file.")

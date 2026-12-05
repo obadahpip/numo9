@@ -97,3 +97,29 @@ and one array of row objects per sheet:
 
 A valid upload becomes a **draft** edition, then **validated**; the Platform Owner reviews the
 diff against the edition in force and **activates** it with an effective date (ADR-0014).
+
+## Seeded 2026 editions (N-12-T12)
+
+`backend/numo9/payroll/data/editions/t4127-2026-01.json` (effective 1 January 2026) and
+`t4127-2026-07.json` (effective 1 July 2026) are loaded with
+`python manage.py load_payroll_edition --seed --activate` (idempotent; CI and demo use it).
+
+!!! warning "Unconfirmed seed — not for production pay runs"
+    Every figure's note and the edition metadata say **"as confirmed by client/CRA T4127"** and
+    `confirmed: no`. The client confirms or replaces them before production use
+    (Agreement 9.1(c)):
+
+    - **CPP, CPP2, EI, Quebec EI, QPP, QPP2, QPIP** — the Project Plan §1.7 (2026) figures; Quebec
+      EI and QPIP maxima and the QPP2 maximum are derived from them (rate × maximum).
+    - **Federal** — rates 14 / 20.5 / 26 / 29 / 33 %, thresholds 58,523 / 117,045 / 181,440 /
+      258,482, BPAF 16,452 (min 14,829), CEA 1,501: T4127 January 2026 as far as GMA knows; K
+      constants computed from the brackets.
+    - **AB, ON, YT** — 2026 figures to the best of GMA's knowledge (medium confidence);
+      **MB** — 2025 figures (indexation paused by Manitoba Budget 2025).
+    - **BC, NB, NL, NS, NT, NU, PE, SK** and **QC** (TP-1015.F) — **2025 figures carried
+      forward**: the 2026 indexed figures are *not* entered and must be replaced from T4127 /
+      TP-1015.F 2026.
+    - Not loaded: claim codes 2–10 (codes 0–1 only, none for Quebec), Ontario health premium,
+      Ontario and BC tax reductions, low-income reductions, LCF.
+    - The July edition copies the January figures: GMA has no confirmed list of the July 2026
+      T4127 changes.
