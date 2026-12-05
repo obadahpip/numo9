@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Year-end hub — tax year 2026">
+<title>Numo9 wireframe — Year-end hub — tax year 2026</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Year-end</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Year-end slips · 2026</text>
+<rect x="330" y="104" width="150" height="26" rx="13" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="405" y="122" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Tax year 2026  ▾</text>
+<rect x="492" y="105" width="90" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="537.0" y="121" font-size="11" fill="#5B6472" font-weight="600" text-anchor="middle">● Open</text>
+<circle cx="600" cy="117" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="600" y="121" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="140" width="240" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="144" y="161" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">1 Review</text>
+<rect x="272" y="140" width="240" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="392" y="161" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">2 Generate &amp; validate</text>
+<rect x="520" y="140" width="240" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="640" y="161" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">3 Issue to employees</text>
+<circle cx="770" cy="156" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="770" y="160" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="188" width="1000" height="56" rx="6" fill="#FFFAEB" stroke="#B54708" stroke-width="1"/>
+<text x="44" y="211" font-size="13" fill="#B54708" font-weight="700" text-anchor="start">! Due Mon Mar 1, 2027 — Feb 28 falls on a Sunday, so the next business day applies.</text>
+<text x="44" y="232" font-size="12" fill="#111111" font-weight="400" text-anchor="start">More than 5 slips of a type must be filed electronically. Numo9 prepares the XML; you upload it with CRA Internet File Transfer.</text>
+<circle cx="1010" cy="216" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1010" y="220" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="264" width="244" height="150" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="292" font-size="16" fill="#111111" font-weight="700" text-anchor="start">T4</text>
+<rect x="120" y="276" width="136" height="24" rx="12" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="188.0" y="292" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">! 3 to check</text>
+<text x="40" y="330" font-size="22" fill="#111111" font-weight="700" text-anchor="start">42 slips</text>
+<text x="40" y="356" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">39 ready · 3 need attention</text>
+<text x="40" y="396" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Review slips →</text>
+<rect x="276" y="264" width="244" height="150" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="292" y="292" font-size="16" fill="#111111" font-weight="700" text-anchor="start">T4A</text>
+<rect x="372" y="276" width="136" height="24" rx="12" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="440.0" y="292" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Ready</text>
+<text x="292" y="330" font-size="22" fill="#111111" font-weight="700" text-anchor="start">3 slips</text>
+<text x="292" y="356" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Box 048 fees from bills</text>
+<text x="292" y="396" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Review slips →</text>
+<rect x="528" y="264" width="244" height="150" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="544" y="292" font-size="16" fill="#111111" font-weight="700" text-anchor="start">T5</text>
+<rect x="624" y="276" width="136" height="24" rx="12" fill="#FEF3F2" stroke="#FDA29B" stroke-width="1"/>
+<text x="692.0" y="292" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">✕ 1 to fix</text>
+<text x="544" y="330" font-size="22" fill="#111111" font-weight="700" text-anchor="start">3 slips</text>
+<text x="544" y="356" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">1 recipient without SIN / BN</text>
+<text x="544" y="396" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Review slips →</text>
+<rect x="780" y="264" width="244" height="150" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="796" y="292" font-size="16" fill="#111111" font-weight="700" text-anchor="start">RL-1</text>
+<rect x="876" y="276" width="136" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="944.0" y="292" font-size="11" fill="#5B6472" font-weight="600" text-anchor="middle">Available after N-04</text>
+<text x="796" y="330" font-size="22" fill="#111111" font-weight="700" text-anchor="start">6 relevés</text>
+<text x="796" y="356" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Québec employees</text>
+<text x="796" y="396" font-size="12" fill="#98A2B3" font-weight="600" text-anchor="start">Export (later)</text>
+<circle cx="1020" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1020" y="304" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="432" width="1000" height="300" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="462" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Needs attention (4)</text>
+<circle cx="210" cy="457" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="210" y="461" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="44" y="480" width="96" height="24" rx="12" fill="#FEF3F2" stroke="#FDA29B" stroke-width="1"/>
+<text x="92.0" y="496" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">✕ Fix</text>
+<text x="156" y="496" font-size="13" fill="#111111" font-weight="400" text-anchor="start">T5 · Northern Holdings Inc. — no Business Number</text>
+<text x="1000" y="496" font-size="12" fill="#111111" font-weight="600" text-anchor="end">Add BN →</text>
+<line x1="44" y1="516" x2="1004" y2="516" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="44" y="532" width="96" height="24" rx="12" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="92.0" y="548" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">! Check</text>
+<text x="156" y="548" font-size="13" fill="#111111" font-weight="400" text-anchor="start">T4 · Priya Nair — CPP deducted 112.40 less than expected (PIER)</text>
+<text x="1000" y="548" font-size="12" fill="#111111" font-weight="600" text-anchor="end">Review →</text>
+<line x1="44" y1="568" x2="1004" y2="568" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="44" y="584" width="96" height="24" rx="12" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="92.0" y="600" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">! Check</text>
+<text x="156" y="600" font-size="13" fill="#111111" font-weight="400" text-anchor="start">T4 · Ana Souza — SIN missing: slip prints 000 000 000</text>
+<text x="1000" y="600" font-size="12" fill="#111111" font-weight="600" text-anchor="end">Open profile →</text>
+<line x1="44" y1="620" x2="1004" y2="620" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="44" y="636" width="96" height="24" rx="12" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="92.0" y="652" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">! Check</text>
+<text x="156" y="652" font-size="13" fill="#111111" font-weight="400" text-anchor="start">T4 · Omar Haddad — 2 provinces (ON, AB): 2 slips</text>
+<text x="1000" y="652" font-size="12" fill="#111111" font-weight="600" text-anchor="end">See slips →</text>
+<line x1="44" y1="672" x2="1004" y2="672" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="706" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Red items block Generate; amber items can be generated after a look.</text>
+<rect x="1040" y="188" width="376" height="544" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1060" y="220" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Transmitter</text>
+<text x="1060" y="248" font-size="12" fill="#111111" font-weight="400" text-anchor="start">MM123456 · Employer filing its own</text>
+<text x="1060" y="268" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Contact: Omar Haddad · 416-555-0100</text>
+<text x="1396" y="220" font-size="12" fill="#111111" font-weight="600" text-anchor="end">Edit →</text>
+<circle cx="1250" cy="214" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1250" y="218" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<line x1="1060" y1="290" x2="1396" y2="290" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1060" y="320" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Downloads</text>
+<rect x="1060" y="336" width="336" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1228.0" y="357" font-size="12" fill="#98A2B3" font-weight="600" text-anchor="middle">T4 return (XML) — after Generate</text>
+<rect x="1060" y="380" width="336" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1228.0" y="401" font-size="12" fill="#98A2B3" font-weight="600" text-anchor="middle">T4A return (XML) — after Generate</text>
+<rect x="1060" y="424" width="336" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1228.0" y="445" font-size="12" fill="#98A2B3" font-weight="600" text-anchor="middle">T5 return (XML) — after Generate</text>
+<rect x="1060" y="468" width="336" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1228.0" y="489" font-size="12" fill="#98A2B3" font-weight="600" text-anchor="middle">Employee slips (PDF) — after Generate</text>
+<circle cx="1404" cy="352" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="356" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<line x1="1060" y1="520" x2="1396" y2="520" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1060" y="550" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Validation</text>
+<text x="1060" y="576" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Not generated yet. Generate checks every</text>
+<text x="1060" y="594" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">return against the CRA schema for 2026.</text>
+<rect x="1060" y="620" width="336" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1228.0" y="641" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Generate slips (Ctrl+Enter)</text>
+<text x="1060" y="676" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">Blocked: fix 1 item first.</text>
+<circle cx="1404" cy="636" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="640" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+</svg>

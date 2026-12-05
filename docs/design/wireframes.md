@@ -81,6 +81,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | M-04 | Onboarding / offboarding — onboarding checklist on the profile with task drawer, TD1 helper (federal + provincial), offboarding wizard (last day, final pay, access, ROE, review) | M-04-T01 | Checklist created on hire / termination from the organisation's template (owner role, due = anchor date + offset, required flag), progress with icons and words, complete or skip with a note (audited); TD1 lines with guidance, totals and claim code from the payroll edition, flags (more than one employer, non-resident, exempt), signed copy upload, "TD1 missing" falls back to the basic personal amount; direct deposit verified by someone other than the submitter; offboarding creates the final-pay off-cycle run draft, ROE draft, offboarding checklist and ends self-service 90 days after the last day — **sign-off pending: review with project lead** |
 | M-05 | HR documents & letters — template editor (merge-field picker, live Letter preview, EN / FR slots, versions), generate dialog with the missing-field check and delivery, policy library with acknowledgement % | M-05-T01 | Merge tags only from the registry (unknown tag or SIN / bank refused with the tag named, never executed); preview on Letter with 0.75 in margins and the organisation's logo / accent; saving a changed body makes a new version, letters keep theirs; letter language = the employee's, French slot falls back to English with an amber "Check"; missing fields listed by name with fix links before anything is generated; PDF always saved to the employee's Documents, email optional; policy acknowledgement % = current version ÷ active employees, new version resets — [M-05 section](#m-05-hr-documents-letters-m-05-t01) — **sign-off pending: review with project lead** |
 | N-03 | Earnings, deductions & benefits — types grid with treatment chips, T4 / RL-1 box and code picker, employee Benefits & pay items tab with next-run preview, automobile benefit calculator | N-03-T01 | Category tabs; treatment flags as icon + word chips (Tax, QC, CPP/QPP, EI, QPIP, Vac); system types locked except name, account and box within the rules; refusals name the cause and the fix (non-cash benefit not insurable, reimbursement not taxable, taxable benefit needs a box or code, deduction not pensionable); picker searchable by box number and words, T4 / T4A / RL-1 tabs, "Not reported" chosen explicitly; effective-dated pay items (current / scheduled / ended) with the taxable / pensionable / insurable bases of the next run; calculator shows every step and takes its rates from the edition in force — [N-03 section](#n-03-earnings-deductions-benefits-n-03-t01) — **sign-off pending: review with project lead** |
+| N-08 | Year-end slips — year-end hub (tax year, status, stepper, due-date and e-file notice, readiness cards per slip type, needs-attention list with fix links, transmitter, downloads, Generate), readiness card states with the CPP / EI (PIER-style) review and an item drawer, slip review grid with totals = Summary and the Summary rail (deductions vs remittances, difference), amend / cancel a filed slip with the history | N-08-T01 | One slip per worker per province of employment; red "Fix before continuing" blocks Generate, amber "Check" doesn't; slip totals = Summary, remittances from N-07 with the difference shown; due date = last day of February moved to the next business day; > 5 slips of a type = e-file notice (Numo9 prepares the XML, never files); amended (A) / cancelled (C) slips with a required reason, the original kept read-only; SIN masked everywhere — [N-08 section](#n-08-year-end-slips-n-08-t01) — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -4370,6 +4371,15 @@ the T4 / RL-1 box and code picker, the employee's Benefits & pay items tab and t
 benefit calculator. Same conventions as above (yellow numbered markers, legend under each frame,
 sample data continuing M-01 / N-02: Maple & Pine Supply Co., Maya Chen, Ontario, bi-weekly). The
 design is original: Xero has no Canadian payroll (teardown §1), so nothing could be copied.
+## N-08 · Year-end slips (N-08-T01)
+
+Phase 3, deliverable N-08 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-08 card; gaps 31
+— Canadian terms, 43 — Letter slips). Low-fidelity frames 490–493 for the year-end hub, the
+readiness cards with the CPP / EI review, the slip review grid with its Summary, and the amendment
+flow. Same conventions as above (yellow numbered markers, legend under each frame, Canadian sample
+data continuing M-01 … N-13: Maple & Pine Supply Co., Ontario, tax year 2026, 2026 CPP / EI figures
+from the T4127 January 2026 edition). The design is original: Xero has no Canadian payroll or
+year-end slips (teardown §1, §5.6), so nothing could be copied.
 
 **Sign-off: pending — review with project lead.** No Figma access was available for this task; the
 SVG frames import into Figma as editable layers.
@@ -4454,3 +4464,83 @@ Rules fixed here (binding for N-03-T02 … T16):
 | 4 | Reporting | T4 box 14 + code 34, RL-1 W; taxable and pensionable, not insurable |
 | 5 | Rates | Named figures of the edition in force; none built in |
 | 6 | Use | Fills the pay item's amount per pay and keeps the inputs |
+Rules fixed here (binding for N-08-T02 … T25):
+
+- **Slip year** (`SlipYear`, N-08-T03): one per organisation and tax year, status Open → Reviewed →
+  Generated → Amended. Slips are T4, T4A, T5 (RL-1 is an export, N-08-T16); each slip keeps its box
+  values, its status Original / Amended / Cancelled and the slip it replaces; the Summary of each
+  type is the sum of its slips (shown as the grid's totals row, never typed).
+- **One slip per worker per province of employment** (T4): an employee who moved from Ontario to
+  Alberta gets two slips; CPP / EI maxima are checked on the combined year.
+- **Readiness**: a card per slip type with its count and state — Ready, *n* to check (amber, can be
+  generated), *n* to fix (red, blocks Generate), Nothing to issue, or Available after … (a part not
+  built yet is shown, never hidden). Every item names the cause and links to the fix (employee
+  profile, contact, run, T5 worksheet). A missing SIN is a "Check" (the slip prints `000 000 000`
+  per CRA); a T5 recipient without SIN or BN is a "Fix".
+- **CPP / EI review** (PIER-style, N-08-T07): expected vs deducted per employee from the edition in
+  force, with the arithmetic; shortfalls flagged, "Mark as reviewed" needs a reason (audited).
+- **Summary**: totals = Σ slips; for T4 the deductions reported (line 82) vs the remittances made
+  from the remittance schedule (N-07, line 84) and the **difference** (balance owing or
+  overpayment) — shown, never forced to zero.
+- **Due date**: the last day of February after the tax year, moved to the next business day when it
+  falls on a weekend (2026 slips: Mon Mar 1, 2027). More than 5 slips of a type: the e-file notice
+  (Numo9 prepares the CRA XML and validates it against the year's schema; the client uploads it with
+  Internet File Transfer — Numo9 never files).
+- **Transmitter** (N-08-T04): transmitter number (`MM` + 6 digits, or the employer's own BN / trust
+  account), transmitter type, and the technical contact (name, phone, email) are held in payroll
+  settings and printed on the T619.
+- **Amend / cancel** (N-08-T19): a change after generation makes an **amended (A)** slip with a
+  required reason; a slip that should not exist is **cancelled (C)**; the original stays read-only;
+  a new return XML holds only the amended / cancelled slips (and the amended Summary); employees'
+  copies in self-service are replaced. History is never deleted (six-year retention).
+- **Privacy**: SIN masked (`*** *** 286`) in grids, exports and the history; the full SIN appears
+  only in the XML and the employee's own slip.
+
+### N-08.1 Year-end hub
+
+![Year-end hub](wireframes/n08-490-yearend-hub.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tax year and status | Year picker; slip-year status chip in words (Open, Reviewed, Generated, Amended) |
+| 2 | Stepper | Review → Generate & validate → Issue to employees; numbers + words |
+| 3 | Due date and e-file | Due date with the weekend rule spelled out; > 5 slips of a type must be e-filed; Numo9 never files |
+| 4 | Readiness cards | One per slip type: count, state chip (icon + word), link to the review grid; RL-1 "Available after N-04" |
+| 5 | Needs attention | Red "Fix" items first, then amber "Check"; each with a fix link |
+| 6 | Transmitter | Number, type and contact from payroll settings; Edit opens the settings panel |
+| 7 | Downloads | XML per return and the employee PDFs, disabled with "after Generate" until generated |
+| 8 | Generate | Disabled while a red item remains (the reason is named); validates every return against the year's CRA schema |
+
+### N-08.2 Readiness cards and the CPP / EI review
+
+![Readiness cards](wireframes/n08-491-readiness-cards.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Card states | Ready · *n* to check · *n* to fix · Nothing to issue · Available after … |
+| 2 | CPP / EI review | Pensionable earnings, expected (edition figures), deducted, difference per employee and per province slip |
+| 3 | Item drawer | The arithmetic, why it can happen, the run to open |
+| 4 | Reviewed | "Mark as reviewed" with a reason (audited); the item stays in the history |
+
+### N-08.3 Slip review grid and Summary
+
+![Slip review grid](wireframes/n08-492-slip-review-grid.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Slip types | T4 · T4A · T5 · RL-1 tabs with counts; search by name or SIN last 3 |
+| 2 | Grid | Main boxes per slip type (T4: 14, 16, 16A, 18, 22, 24, 26; T4A: 048, 020, 028…; T5: 13, 24–26, 10–12), status chip per slip |
+| 3 | Two provinces | One row (slip) per province of employment |
+| 4 | Totals | The totals row is the Summary — computed, never typed |
+| 5 | Summary rail | Totals, remittances made (N-07) and the difference; export without the full SIN |
+
+### N-08.4 Amend or cancel a filed slip
+
+![Amendment flow](wireframes/n08-493-amendment-flow.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Changed boxes | Filed vs amended values; changed boxes highlighted (and named in text) |
+| 2 | Report type | A — amended, or C — cancelled |
+| 3 | What happens | New A slip, new return XML with report type A (amended slips + Summary), employee copy replaced; the client uploads it |
+| 4 | History | Original → issued → amended → XML, with who, when and the reason; never deleted |
