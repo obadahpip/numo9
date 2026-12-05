@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1471   Remaining: 1316   Progress: 52.78%
+TOTAL ATOMIC TASKS: 2787   Completed: 1472   Remaining: 1315   Progress: 52.82%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1876,7 +1876,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 [FN-04]
 ✅ FN-04-T04 — Register finance.cost_of_forgoing_discount default formula (d/(1-d))*(365/(N-D)) in Formula Registry
 ✅ FN-04-T05 — Cost-of-forgoing service per bill (uses terms, payment date choices)
-❌ FN-04-T12 — APIs: /finance/terms-interest/runs (preview/commit), /finance/discounts/analytics, /bills/{id}/cost-of-forgoing, supplier-interest endpoints; feature key finance.credit_terms
+✅ FN-04-T12 — APIs: /finance/terms-interest/runs (preview/commit), /finance/discounts/analytics, /bills/{id}/cost-of-forgoing, supplier-interest endpoints; feature key finance.credit_terms
 ❌ FN-04-T13 — Terms editor UI with summary sentence
 ❌ FN-04-T14 — Bill banner "pay now or later" (F5) and invoice "interest accrued" chip
 ❌ FN-04-T15 — Credit terms & interest screen (4 tabs, export) and interest run preview UI
