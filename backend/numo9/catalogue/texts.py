@@ -185,6 +185,9 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.finance.credit_terms.write": _(
         "Run late interest, record supplier interest and change the credit-terms accounts"
     ),
+    "catalogue.feature.payroll.core.read": _(
+        "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date"
+    ),
     "catalogue.feature.tax.codes.read": _("See GST/HST, QST and PST tax codes and rates"),
     "catalogue.feature.tax.codes.write": _("Add and edit tax codes and rates"),
     "catalogue.feature.tax.returns.read": _("See GST/HST and QST returns and filing periods"),

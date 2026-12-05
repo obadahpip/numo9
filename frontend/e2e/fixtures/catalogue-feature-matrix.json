@@ -22,7 +22,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 20,
-      "feature_count": 10
+      "feature_count": 8
     },
     {
       "code": "payroll",
@@ -34,7 +34,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 30,
-      "feature_count": 0
+      "feature_count": 1
     },
     {
       "code": "inventory",
@@ -46,7 +46,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 40,
-      "feature_count": 6
+      "feature_count": 4
     },
     {
       "code": "finance",
@@ -795,25 +795,14 @@
       "packages": []
     },
     {
-      "key": "tax.gifi.read",
-      "description": "See GIFI mappings and the T2 GIFI export and download it",
-      "description_i18n_key": "catalogue.feature.tax.gifi.read",
-      "area": "gifi",
+      "key": "payroll.core.read",
+      "description": "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date",
+      "description_i18n_key": "catalogue.feature.payroll.core.read",
+      "area": "core",
       "action": "read",
       "is_read_only": true,
-      "product": "tax",
-      "product_name": "Tax",
-      "packages": []
-    },
-    {
-      "key": "tax.gifi.write",
-      "description": "Map accounts to GIFI codes and answer Schedule 141",
-      "description_i18n_key": "catalogue.feature.tax.gifi.write",
-      "area": "gifi",
-      "action": "write",
-      "is_read_only": false,
-      "product": "tax",
-      "product_name": "Tax",
+      "product": "payroll",
+      "product_name": "Payroll",
       "packages": []
     },
     {
@@ -854,28 +843,6 @@
       "description": "Change the inventory analytics settings (ABC class thresholds)",
       "description_i18n_key": "catalogue.feature.inventory.analytics.write",
       "area": "analytics",
-      "action": "write",
-      "is_read_only": false,
-      "product": "inventory",
-      "product_name": "Inventory",
-      "packages": []
-    },
-    {
-      "key": "inventory.eoq.read",
-      "description": "See EOQ parameters, the economic order quantity, safety stock and reorder point with their explanation",
-      "description_i18n_key": "catalogue.feature.inventory.eoq.read",
-      "area": "eoq",
-      "action": "read",
-      "is_read_only": true,
-      "product": "inventory",
-      "product_name": "Inventory",
-      "packages": []
-    },
-    {
-      "key": "inventory.eoq.write",
-      "description": "Edit EOQ parameters, derive them from sales history and change the EOQ settings",
-      "description_i18n_key": "catalogue.feature.inventory.eoq.write",
-      "area": "eoq",
       "action": "write",
       "is_read_only": false,
       "product": "inventory",

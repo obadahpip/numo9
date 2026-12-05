@@ -174,6 +174,7 @@ def test_functional_roles_start_small() -> None:
         "reports.reports.view",
         "purchases.expenses.own",
         "accounting.time.own",
+        "payroll.constants.view",  # the payroll tables in use (N-01-T06)
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",

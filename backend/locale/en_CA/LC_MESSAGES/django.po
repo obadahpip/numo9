@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:14-0500\n"
+"POT-Creation-Date: 2026-12-05 11:32-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20540,4 +20540,13 @@ msgstr ""
 
 #, python-format
 msgid "The pay date %(date)s is in tax year %(year)s, but the tables in force are %(edition)s (%(edition_year)s). Load and activate the %(year)s edition first."
+msgstr ""
+
+msgid "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date"
+msgstr ""
+
+msgid "Choose the province or territory of employment (AB … YT)."
+msgstr ""
+
+msgid "See the payroll tables in use: the CRA edition, CPP, EI, QPP, QPIP and income tax figures for a pay date and province"
 msgstr ""
