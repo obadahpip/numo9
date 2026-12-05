@@ -169,6 +169,23 @@ The organisation's sales-tax settings (G-06-T02), one row per organisation
 | `quick_method` / `quick_method_from` | boolean / date | no / yes | GST/HST quick-method election; dated when elected (`tax_settings_quick_method_dated`) |
 | `default_codes` | jsonb | no | `{"sales": {"revenue": code}, "purchase": {"expense": code, …}}` — code keys of this organisation on that side |
 
+## GIFI & T2 export (`tax`) {#tax-gifi}
+
+### `tax_gifimapping` — GIFI mapping {#tax-gifimapping}
+
+A dated change of an account's GIFI code (G-07-T02): from `effective_from` on the account reports
+on `gifi_code`. The account's own `ledger_account.gifi_code` is the base mapping, in force when no
+dated mapping applies; a sub-account without either inherits its parent's mapping
+(`numo9.tax.gifi_mapping.resolve`). `OrgOwnedModel` and `AuditedModel`.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `account_id` | bigint → `ledger_account` | no | The account (by id: renumbering keeps the mapping); `PROTECT` |
+| `gifi_code` | varchar(4) → `ledger_gificode.code` | no | Must exist, not be a total line and fit the account (G-07-T04); `PROTECT` |
+| `effective_from` | date | no | First day the mapping is in force; one live row per account and date (`tax_gifimapping_one_per_account_date`) |
+| `note` | varchar(200) | no | Why the mapping changed (optional) |
+
 ## Conversion balances (`conversion`) {#conversion}
 
 ### `conversion_conversionsession` — Conversion {#conversion-conversionsession}

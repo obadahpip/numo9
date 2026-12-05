@@ -1213,3 +1213,8 @@ class ReturnLine(models.Model):
     def label(self) -> str:
         language = translation.get_language() or ""
         return self.label_fr if language.startswith("fr") else self.label_en
+
+
+# ---- GIFI mappings (G-07-T02): their own module, registered here ---------------------------------
+
+from .gifi_models import GifiMapping  # noqa: E402, F401
