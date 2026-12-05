@@ -820,6 +820,8 @@ class WorkerAssignment(AuditedModel, OrgOwnedModel):
 from .checklist_models import (  # noqa: E402, F401
     ChecklistTask,
     ChecklistTemplate,
+    WorkerChecklist,
+    WorkerChecklistItem,
 )
 from .classification_models import (  # noqa: E402, F401
     ClassificationAssessment,

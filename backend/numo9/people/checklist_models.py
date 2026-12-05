@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from typing import Any, ClassVar
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models.functions import Lower
@@ -208,3 +209,144 @@ class ChecklistTask(AuditedModel, OrgOwnedModel):
                 )
         if errors:
             raise ValidationError(errors)
+
+
+# ---- Worker checklists (M-04-T03) ---------------------------------------------------------------
+
+
+class ChecklistStatus(models.TextChoices):
+    OPEN = "open", _("Open")
+    COMPLETE = "complete", _("Complete")
+
+
+class ItemStatus(models.TextChoices):
+    OPEN = "open", _("Open")
+    DONE = "done", _("Done")
+    SKIPPED = "skipped", _("Skipped")
+
+
+class WorkerChecklist(AuditedModel, OrgOwnedModel):
+    """A worker's onboarding or offboarding checklist (M-04-T03): created from the default
+    template when the worker is hired (activation, rehire) or terminated, **once per event** —
+    one live checklist per worker, kind and anchor date (the hire date or the last day). Its items
+    are copies of the template's tasks, so later template edits don't change it. ``complete``
+    when every required item is done."""
+
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="checklists",
+        verbose_name=_("worker"),
+    )
+    template = models.ForeignKey(
+        ChecklistTemplate,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="checklists",
+        verbose_name=_("checklist template"),
+    )
+    kind = models.CharField(_("kind"), max_length=12, choices=ChecklistKind.choices)
+    name = models.CharField(_("name"), max_length=120)
+    anchor_date = models.DateField(
+        _("anchor date"), help_text=_("The hire date (onboarding) or the last day (offboarding).")
+    )
+    status = models.CharField(
+        _("status"), max_length=10, choices=ChecklistStatus.choices, default=ChecklistStatus.OPEN
+    )
+    completed_at = models.DateTimeField(_("completed at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("worker", "-anchor_date")
+        verbose_name = _("worker checklist")
+        verbose_name_plural = _("worker checklists")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("worker", "kind", "anchor_date"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="people_worker_checklist_once",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=ChecklistKind.values),
+                name="people_worker_checklist_kind_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=ChecklistStatus.values),
+                name="people_worker_checklist_status_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.name} — {self.anchor_date.isoformat()}"
+
+
+class WorkerChecklistItem(AuditedModel, OrgOwnedModel):
+    """One task of a worker checklist: a copy of the template task with its due date (anchor
+    date + offset), then done or skipped (a skip needs a note; required items can't be skipped)
+    by a user, with the note (scrubbed) — reopened when needed; every change is audited."""
+
+    checklist = models.ForeignKey(
+        WorkerChecklist,
+        on_delete=models.PROTECT,
+        related_name="items",
+        verbose_name=_("worker checklist"),
+    )
+    task = models.ForeignKey(
+        ChecklistTask,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("checklist task"),
+    )
+    code = models.SlugField(_("code"), max_length=40)
+    position = models.PositiveSmallIntegerField(_("position"), default=0)
+    title = models.CharField(_("title"), max_length=200)
+    description = models.TextField(_("description"), blank=True)
+    owner_role = models.CharField(_("owner"), max_length=10, choices=OwnerRole.choices)
+    required = models.BooleanField(_("required"), default=False)
+    due_date = models.DateField(_("due date"))
+    status = models.CharField(
+        _("status"), max_length=10, choices=ItemStatus.choices, default=ItemStatus.OPEN
+    )
+    note = models.CharField(_("note"), max_length=1000, blank=True)
+    completed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("completed by"),
+    )
+    completed_at = models.DateTimeField(_("completed at"), null=True, blank=True)
+
+    audit_scrub_text: ClassVar[bool] = True
+
+    class Meta:
+        ordering = ("checklist", "position", "id")
+        verbose_name = _("checklist item")
+        verbose_name_plural = _("checklist items")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("checklist", "code"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="people_checklist_item_code",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=ItemStatus.values),
+                name="people_checklist_item_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status=ItemStatus.SKIPPED, required=True),
+                name="people_checklist_item_required_not_skipped",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "owner_role", "status", "due_date"),
+                name="people_checklist_item_todo",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.title

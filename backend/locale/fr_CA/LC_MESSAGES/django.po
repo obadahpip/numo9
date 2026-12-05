@@ -26046,6 +26046,43 @@ msgstr "Choisissez un modèle de cette organisation."
 msgid "This template already has a task with the code %(task)s."
 msgstr "Ce modèle a déjà une tâche avec le code %(task)s."
 
+msgid "Complete"
+msgstr "Terminée"
+
+msgid "anchor date"
+msgstr "date de référence"
+
+msgid "The hire date (onboarding) or the last day (offboarding)."
+msgstr "La date d’embauche (accueil) ou le dernier jour (départ)."
+
+msgid "completed at"
+msgstr "terminé le"
+
+msgid "worker checklist"
+msgstr "liste de contrôle du travailleur"
+
+msgid "worker checklists"
+msgstr "listes de contrôle des travailleurs"
+
+msgid "completed by"
+msgstr "terminé par"
+
+msgid "checklist item"
+msgstr "élément de liste de contrôle"
+
+msgid "checklist items"
+msgstr "éléments de liste de contrôle"
+
+msgid "Sign in to complete checklist tasks."
+msgstr "Connectez-vous pour terminer les tâches de la liste de contrôle."
+
+#, python-format
+msgid "%(task)s is required: complete it instead of skipping it."
+msgstr "%(task)s est obligatoire : terminez-la au lieu de la passer."
+
+msgid "Say why the task is skipped."
+msgstr "Indiquez pourquoi la tâche est passée."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

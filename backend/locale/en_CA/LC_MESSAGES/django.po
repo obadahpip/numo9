@@ -24308,3 +24308,40 @@ msgstr ""
 #, python-format
 msgid "This template already has a task with the code %(task)s."
 msgstr ""
+
+msgid "Complete"
+msgstr ""
+
+msgid "anchor date"
+msgstr ""
+
+msgid "The hire date (onboarding) or the last day (offboarding)."
+msgstr ""
+
+msgid "completed at"
+msgstr ""
+
+msgid "worker checklist"
+msgstr ""
+
+msgid "worker checklists"
+msgstr ""
+
+msgid "completed by"
+msgstr ""
+
+msgid "checklist item"
+msgstr ""
+
+msgid "checklist items"
+msgstr ""
+
+msgid "Sign in to complete checklist tasks."
+msgstr ""
+
+#, python-format
+msgid "%(task)s is required: complete it instead of skipping it."
+msgstr ""
+
+msgid "Say why the task is skipped."
+msgstr ""
