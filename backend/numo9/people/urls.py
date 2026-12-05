@@ -2,12 +2,15 @@
 
 from django.urls import path
 
-from . import reveal_api
+from . import api, reveal_api
 
 ORG = "o/<uuid:org>/"
 WORKER = f"{ORG}people/workers/<uuid:public_id>"
 
 urlpatterns = [
+    path(f"{ORG}people/workers", api.WorkerListView.as_view(), name="people-workers"),
+    path(WORKER, api.WorkerDetailView.as_view(), name="people-worker"),
+    path(f"{WORKER}/status", api.WorkerStatusView.as_view(), name="people-worker-status"),
     path(
         f"{WORKER}/reveal-sin", reveal_api.RevealSinView.as_view(), name="people-worker-reveal-sin"
     ),

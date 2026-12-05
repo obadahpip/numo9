@@ -6,7 +6,7 @@ module never reads or writes those attributes (``tests/test_people_pii.py`` scan
 
 - ``set_sin`` / ``set_bank`` — normalise (digits only) and store; ``set_sin`` keeps
   ``sin_last3`` in step for masked lists;
-- ``sin_masked`` (``*** *** 286``), ``bank_masked`` (``003 · 12345 · •••• 4521``) — what screens,
+- ``sin_masked`` (``*** *** 286``), ``bank_masked`` (``•••• 4521``) — what screens,
   exports and serializers show;
 - ``has_sin`` / ``has_bank``;
 - ``plain_sin`` / ``plain_bank`` — the clear values, for the audited reveal endpoint (M-01-T08 /
@@ -78,9 +78,7 @@ def plain_bank(worker: Worker) -> Bank:
 
 
 def bank_masked(worker: Worker) -> str:
-    """``003 · 12345 · •••• 4521`` (institution and transit are not secret on a cheque, but they
-    stay encrypted at rest with the account); ``""`` without bank details."""
-    bank = plain_bank(worker)
-    if not bank.account:
-        return ""
-    return f"{bank.institution} · {bank.transit} · {ACCOUNT_MASK} {bank.account[-4:]}"
+    """``•••• 4521`` — the account's last four digits; ``""`` without bank details. Institution
+    and transit stay hidden too (they come with the account in the reveal)."""
+    account = worker.bank_account or ""
+    return f"{ACCOUNT_MASK} {account[-4:]}" if account else ""

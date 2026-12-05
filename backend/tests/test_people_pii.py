@@ -3,7 +3,7 @@
 
 Acceptance: the database column contains ciphertext; the plain value is read only through the
 service accessor (``numo9.people.pii``) — a scan of the people package finds no other reader.
-Also: digits normalised, masks (``*** *** 286``, ``003 · 12345 · •••• 4521``), clearing, the
+Also: digits normalised, masks (``*** *** 286``, ``•••• 4521``), clearing, the
 ciphertext is bound to its column (copied to another column it does not open), lookups other than
 isnull refused, bank format rules, audit records "changed" without values.
 """
@@ -73,7 +73,7 @@ def test_database_holds_ciphertext_and_accessor_returns_plain(org: Organisation)
 def test_masks(org: Organisation) -> None:
     maya = saved(org)
     assert pii.sin_masked(maya) == "*** *** 286"
-    assert pii.bank_masked(maya) == "003 · 12345 · •••• 4521"
+    assert pii.bank_masked(maya) == "•••• 4521"
     with org_context(org):
         # Lists read only the cached digits: the mask works with the SIN column deferred.
         listed = Worker.objects.defer(*SENSITIVE).get(pk=maya.pk)
