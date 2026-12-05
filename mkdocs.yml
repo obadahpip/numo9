@@ -112,6 +112,7 @@ nav:
       - "Sheets formula language": architecture/sheets-formula-language.md
       - "Formula Registry": architecture/formula-registry.md
       - "Sheets ledger functions": architecture/sheets-ledger-functions.md
+      - "People structure: departments, positions, org chart": architecture/people-structure.md
   - Operations:
       - "Operations runbook": operations/runbook.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md

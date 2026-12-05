@@ -2,8 +2,10 @@
 
 /**
  * The profile page's client part (M-01-T12): the profile with the SIN and bank account as
- * MaskedFields wired to the audited reveal (M-01-T13).
+ * MaskedFields wired to the audited reveal (M-01-T13), and the assignment panel on Job & pay
+ * (M-02-T11).
  */
+import { AssignmentPanel } from "./AssignmentPanel";
 import { SensitiveField } from "./SensitiveField";
 import { WorkerProfile } from "./WorkerProfile";
 
@@ -18,6 +20,7 @@ export function WorkerProfileScreen({ org, id }: { org: string; id: string }) {
       renderBank={(worker) => (
         <SensitiveField org={org} workerId={worker.id} kind="bank" value={worker.bank} />
       )}
+      renderJob={(worker) => <AssignmentPanel org={org} worker={worker} />}
     />
   );
 }

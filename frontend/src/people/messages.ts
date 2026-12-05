@@ -724,3 +724,366 @@ export const imm = defineMessages({
     description: "Link",
   },
 });
+
+/** The department tree editor (M-02-T09). */
+export const dtm = defineMessages({
+  title: {
+    id: "people.departments.title",
+    defaultMessage: "Departments & positions",
+    description: "Heading",
+  },
+  tree: {
+    id: "people.departments.tree",
+    defaultMessage: "Departments",
+    description: "Accessible name of the department tree",
+  },
+  add: { id: "people.departments.add", defaultMessage: "New department", description: "Button" },
+  orgChart: {
+    id: "people.departments.orgChart",
+    defaultMessage: "Org chart",
+    description: "Link to the org chart",
+  },
+  filter: {
+    id: "people.departments.filter",
+    defaultMessage: "Filter departments",
+    description: "Search box",
+  },
+  showArchived: {
+    id: "people.departments.showArchived",
+    defaultMessage: "Show archived",
+    description: "Checkbox",
+  },
+  counts: {
+    id: "people.departments.counts",
+    defaultMessage:
+      "{people, plural, one {# person} other {# people}} · {positions, plural, one {# position} other {# positions}}",
+    description: "Under a department in the tree",
+  },
+  archivedBadge: {
+    id: "people.departments.archivedBadge",
+    defaultMessage: "Archived",
+    description: "Badge",
+  },
+  dragHandle: {
+    id: "people.departments.dragHandle",
+    defaultMessage: "Move {name}",
+    description: "Drag handle (drag onto another department)",
+  },
+  moveTo: {
+    id: "people.departments.moveTo",
+    defaultMessage: "Move to…",
+    description: "Keyboard alternative to drag and drop: choose the new parent",
+  },
+  moveToLabel: {
+    id: "people.departments.moveToLabel",
+    defaultMessage: "Move {name} to…",
+    description: "Accessible name of a row's Move to… list",
+  },
+  topLevel: {
+    id: "people.departments.topLevel",
+    defaultMessage: "Top level",
+    description: "Parent option: no parent",
+  },
+  dropHint: {
+    id: "people.departments.dropHint",
+    defaultMessage:
+      "Drag a department onto another to move it under it, or use Move to… from the keyboard.",
+    description: "Hint under the tree",
+  },
+  empty: {
+    id: "people.departments.empty",
+    defaultMessage: "No departments yet. Add the first one — Operations, Sales, Finance…",
+    description: "Empty state",
+  },
+  failed: {
+    id: "people.departments.failed",
+    defaultMessage: "The departments couldn't be loaded.",
+    description: "Error state",
+  },
+  retry: { id: "people.departments.retry", defaultMessage: "Try again", description: "Button" },
+  code: { id: "people.departments.code", defaultMessage: "Code", description: "Field" },
+  name: { id: "people.departments.name", defaultMessage: "Name", description: "Field" },
+  parent: {
+    id: "people.departments.parent",
+    defaultMessage: "Parent department",
+    description: "Field",
+  },
+  tracking: {
+    id: "people.departments.tracking",
+    defaultMessage: "Cost centre (tracking)",
+    description: "Field: tracking option payroll journal lines carry",
+  },
+  trackingHint: {
+    id: "people.departments.trackingHint",
+    defaultMessage: "Payroll journal lines carry department = this value; the code when empty.",
+    description: "Hint",
+  },
+  save: { id: "people.departments.save", defaultMessage: "Save", description: "Button" },
+  create: {
+    id: "people.departments.create",
+    defaultMessage: "Add department",
+    description: "Button of the new-department form",
+  },
+  cancel: { id: "people.departments.cancel", defaultMessage: "Cancel", description: "Button" },
+  archive: {
+    id: "people.departments.archive",
+    defaultMessage: "Archive department",
+    description: "Button",
+  },
+  restore: {
+    id: "people.departments.restore",
+    defaultMessage: "Restore",
+    description: "Button for an archived department",
+  },
+  moved: {
+    id: "people.departments.moved",
+    defaultMessage: "{name} moved under {parent}.",
+    description: "Toast after a move",
+  },
+  movedTop: {
+    id: "people.departments.movedTop",
+    defaultMessage: "{name} moved to the top level.",
+    description: "Toast after a move to the top",
+  },
+  archived: {
+    id: "people.departments.archived",
+    defaultMessage: "{name} archived.",
+    description: "Toast after archiving",
+  },
+  undo: { id: "people.departments.undo", defaultMessage: "Undo", description: "Toast action" },
+  undoAlt: {
+    id: "people.departments.undoAlt",
+    defaultMessage: "Move it back with Move to…, or restore it from Show archived.",
+    description: "How to undo without the toast",
+  },
+  region: {
+    id: "people.departments.region",
+    defaultMessage: "Notifications ({hotkey})",
+    description: "Toast region",
+  },
+  close: { id: "people.departments.close", defaultMessage: "Close", description: "Toast ×" },
+  refused: {
+    id: "people.departments.refused",
+    defaultMessage: "Not done: {reason}",
+    description: "A refused move / save / archive",
+  },
+  positions: {
+    id: "people.departments.positions",
+    defaultMessage: "Positions",
+    description: "Heading",
+  },
+  positionTitle: {
+    id: "people.departments.positionTitle",
+    defaultMessage: "Title",
+    description: "Column / field",
+  },
+  fte: { id: "people.departments.fte", defaultMessage: "FTE", description: "Column / field" },
+  payGrade: {
+    id: "people.departments.payGrade",
+    defaultMessage: "Pay grade",
+    description: "Column",
+  },
+  gradeRange: {
+    id: "people.departments.gradeRange",
+    defaultMessage: "{min} – {max}",
+    description: "Pay grade range",
+  },
+  gradeMin: {
+    id: "people.departments.gradeMin",
+    defaultMessage: "Pay grade minimum",
+    description: "Field",
+  },
+  gradeMax: {
+    id: "people.departments.gradeMax",
+    defaultMessage: "Pay grade maximum",
+    description: "Field",
+  },
+  people: { id: "people.departments.people", defaultMessage: "People", description: "Column" },
+  addPosition: {
+    id: "people.departments.addPosition",
+    defaultMessage: "Add position",
+    description: "Button",
+  },
+  noPositions: {
+    id: "people.departments.noPositions",
+    defaultMessage: "No positions in this department yet.",
+    description: "Empty positions",
+  },
+  pick: {
+    id: "people.departments.pick",
+    defaultMessage: "Choose a department to see its details and positions.",
+    description: "Detail panel without a selection",
+  },
+});
+
+/** The org chart (M-02-T10) and its list view (M-02-T12). */
+export const ocm = defineMessages({
+  title: { id: "people.orgChart.title", defaultMessage: "Org chart", description: "Heading" },
+  search: {
+    id: "people.orgChart.search",
+    defaultMessage: "Find a person or position",
+    description: "Search box",
+  },
+  date: { id: "people.orgChart.date", defaultMessage: "As of", description: "Date field" },
+  views: {
+    id: "people.orgChart.views",
+    defaultMessage: "View",
+    description: "Accessible name of the Chart / List toggle",
+  },
+  chart: { id: "people.orgChart.chart", defaultMessage: "Chart", description: "Toggle" },
+  list: { id: "people.orgChart.list", defaultMessage: "List", description: "Toggle" },
+  zoomIn: { id: "people.orgChart.zoomIn", defaultMessage: "Zoom in", description: "Button (+)" },
+  zoomOut: { id: "people.orgChart.zoomOut", defaultMessage: "Zoom out", description: "Button (−)" },
+  fit: { id: "people.orgChart.fit", defaultMessage: "Fit", description: "Button: fit to screen" },
+  canvas: {
+    id: "people.orgChart.canvas",
+    defaultMessage: "Org chart as of {date}: {count, plural, one {# person} other {# people}}",
+    description: "Accessible name of the chart area",
+  },
+  card: {
+    id: "people.orgChart.card",
+    defaultMessage: "{name}, {title}",
+    description: "Accessible name of a person's card",
+  },
+  noTitle: {
+    id: "people.orgChart.noTitle",
+    defaultMessage: "No position on this date",
+    description: "Card subtitle for a manager without a position",
+  },
+  expand: {
+    id: "people.orgChart.expand",
+    defaultMessage: "Show {count, plural, one {# report} other {# reports}}",
+    description: "Expands a collapsed node",
+  },
+  collapse: {
+    id: "people.orgChart.collapse",
+    defaultMessage: "Hide reports",
+    description: "Collapses a node",
+  },
+  found: {
+    id: "people.orgChart.found",
+    defaultMessage: "{count, plural, =0 {No match} one {# match} other {# matches}}",
+    description: "Live region after a search",
+  },
+  empty: {
+    id: "people.orgChart.empty",
+    defaultMessage:
+      "Nobody has a position on this date yet. Assign positions and managers on each employee's Job & pay tab.",
+    description: "Empty state",
+  },
+  failed: {
+    id: "people.orgChart.failed",
+    defaultMessage: "The org chart couldn't be loaded.",
+    description: "Error state",
+  },
+  retry: { id: "people.orgChart.retry", defaultMessage: "Try again", description: "Button" },
+  hint: {
+    id: "people.orgChart.hint",
+    defaultMessage:
+      "Click a card to open the profile · drag to move around · wheel or + / − to zoom · dashed line = second manager",
+    description: "Help under the chart",
+  },
+  listItem: {
+    id: "people.orgChart.listItem",
+    defaultMessage: "{name} — {title}",
+    description: "A person in the list view",
+  },
+  departments: {
+    id: "people.orgChart.departments",
+    defaultMessage: "Departments & positions",
+    description: "Link",
+  },
+});
+
+/** The assignment panel on the profile's Job & pay tab (M-02-T11). */
+export const apm = defineMessages({
+  title: {
+    id: "people.assignment.title",
+    defaultMessage: "Position & reporting",
+    description: "Heading",
+  },
+  current: {
+    id: "people.assignment.current",
+    defaultMessage: "Current (primary)",
+    description: "Label",
+  },
+  none: {
+    id: "people.assignment.none",
+    defaultMessage: "No position yet. Choose one below — the org chart and payroll use it.",
+    description: "No assignment",
+  },
+  summary: {
+    id: "people.assignment.summary",
+    defaultMessage: "{position} · {department}",
+    description: "Position and department",
+  },
+  reportsTo: {
+    id: "people.assignment.reportsTo",
+    defaultMessage:
+      "{manager, select, none {No manager} other {Reports to {manager}}} · since {since}",
+    description: "Manager and start date",
+  },
+  secondary: {
+    id: "people.assignment.secondary",
+    defaultMessage: "Secondary: {position} · {department} — reports to {manager}",
+    description: "A secondary (matrix) assignment",
+  },
+  change: {
+    id: "people.assignment.change",
+    defaultMessage: "Change position or manager",
+    description: "Form heading",
+  },
+  position: { id: "people.assignment.position", defaultMessage: "Position", description: "Field" },
+  choosePosition: {
+    id: "people.assignment.choosePosition",
+    defaultMessage: "Choose a position…",
+    description: "Empty option",
+  },
+  manager: { id: "people.assignment.manager", defaultMessage: "Manager", description: "Field" },
+  noManager: {
+    id: "people.assignment.noManager",
+    defaultMessage: "No manager",
+    description: "Manager option",
+  },
+  from: {
+    id: "people.assignment.from",
+    defaultMessage: "Effective from",
+    description: "Field",
+  },
+  primary: {
+    id: "people.assignment.primary",
+    defaultMessage: "Primary assignment (drives the org chart and payroll department)",
+    description: "Checkbox",
+  },
+  save: { id: "people.assignment.save", defaultMessage: "Save assignment", description: "Button" },
+  saved: {
+    id: "people.assignment.saved",
+    defaultMessage: "Assignment saved.",
+    description: "Live region",
+  },
+  history: { id: "people.assignment.history", defaultMessage: "History", description: "Heading" },
+  colFrom: { id: "people.assignment.colFrom", defaultMessage: "From", description: "Column" },
+  colTo: { id: "people.assignment.colTo", defaultMessage: "To", description: "Column" },
+  colPosition: {
+    id: "people.assignment.colPosition",
+    defaultMessage: "Position",
+    description: "Column",
+  },
+  colManager: {
+    id: "people.assignment.colManager",
+    defaultMessage: "Manager",
+    description: "Column",
+  },
+  colKind: { id: "people.assignment.colKind", defaultMessage: "Kind", description: "Column" },
+  kind: {
+    id: "people.assignment.kind",
+    defaultMessage: "{primary, select, true {Primary} other {Secondary}}",
+    description: "Primary or secondary assignment",
+  },
+  open: { id: "people.assignment.open", defaultMessage: "present", description: "No end date" },
+  failed: {
+    id: "people.assignment.failed",
+    defaultMessage: "The assignments couldn't be loaded.",
+    description: "Error",
+  },
+});

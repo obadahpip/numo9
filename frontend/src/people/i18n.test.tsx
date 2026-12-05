@@ -10,7 +10,7 @@ import { GIGI, ORG, workerPage, workerRow } from "./fixtures";
 import { WorkerList } from "./WorkerList";
 
 /**
- * M-01-T16 — en-CA / fr-CA for every M-01 message: each people.* key exists in both catalogues
+ * M-01-T16 / M-02-T12 — en-CA / fr-CA for every M-01 and M-02 message: each people.* key exists in both catalogues
  * and is translated (the few words spelled the same in both languages excepted); the employee
  * list renders in Canadian French (NAS, statuses, provinces).
  */
@@ -34,13 +34,24 @@ const SAME_IN_BOTH = new Set([
   "people.profile.period",
   "people.profile.province",
   "people.wizard.type",
+  // M-02-T12
+  "people.departments.code",
+  "people.departments.gradeRange",
+  "people.departments.region",
+  "people.orgChart.card",
+  "people.orgChart.listItem",
+  "people.assignment.summary",
 ]);
 
 it("translates every M-01 message to Canadian French", () => {
   const en = flat(enCA as Tree);
   const fr = flat(frCA as Tree);
-  const keys = Object.keys(en).filter((k) => k.startsWith("people.") || k === "routes.employees");
-  expect(keys.length).toBeGreaterThan(150);
+  const keys = Object.keys(en).filter(
+    (k) =>
+      k.startsWith("people.") ||
+      ["routes.employees", "routes.departments", "routes.orgChart"].includes(k),
+  );
+  expect(keys.length).toBeGreaterThan(260);
   const untranslated = keys.filter(
     (k) => fr[k] === undefined || (fr[k] === en[k] && !SAME_IN_BOTH.has(k)),
   );

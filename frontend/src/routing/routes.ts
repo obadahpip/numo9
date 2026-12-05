@@ -80,6 +80,16 @@ const labels = defineMessages({
     defaultMessage: "Sheets",
     description: "Module name (L-01): working papers — spreadsheets inside the organisation",
   },
+  departments: {
+    id: "routes.departments",
+    defaultMessage: "Departments & positions",
+    description: "Module name (M-02): the department tree and positions",
+  },
+  orgChart: {
+    id: "routes.orgChart",
+    defaultMessage: "Org chart",
+    description: "Module name (M-02): the reporting tree",
+  },
   employees: {
     id: "routes.employees",
     defaultMessage: "Employees",
@@ -538,6 +548,20 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "payroll.hr_core.read",
     label: labels.employees,
     aliases: ["people", "employees", "employee", "staff-list", "workers", "contractors"],
+  },
+  {
+    // M-02: People — departments, positions (tree editor).
+    path: "people/departments",
+    feature: "payroll.hr_core.read",
+    label: labels.departments,
+    aliases: ["departments", "positions", "cost-centres"],
+  },
+  {
+    // M-02: People — the org chart (reporting lines on a date).
+    path: "people/org-chart",
+    feature: "payroll.hr_core.read",
+    label: labels.orgChart,
+    aliases: ["org-chart", "orgchart", "organisation-chart", "organization-chart"],
   },
   {
     // L-01: working papers (Sheets) — spreadsheets with formulas inside the organisation.

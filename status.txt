@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1625   Remaining: 1162   Progress: 58.31%
+TOTAL ATOMIC TASKS: 2787   Completed: 1638   Remaining: 1149   Progress: 58.77%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2089,19 +2089,19 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-12-T17 — ADR-005 "Payroll constants as versioned data"
 
 [M-02]
-❌ M-02-T01 — Wireframes: department tree editor, org chart, assignment panel
-❌ M-02-T02 — Department model (parent FK, code, name, cost-centre link to tracking option)
-❌ M-02-T03 — Cycle-prevention validator for department tree
-❌ M-02-T04 — Position model (title, department, FTE, pay grade min/max)
-❌ M-02-T05 — WorkerAssignment effective-dated (worker, position, manager, primary flag) with no-overlap constraint
-❌ M-02-T06 — Manager-chain cycle check + "reports to" resolver on a date
-❌ M-02-T07 — Department ↔ tracking-category sync (department becomes a tracking option for payroll JE lines)
-❌ M-02-T08 — APIs /api/v1/people/departments/, /positions/, /assignments/, /org-chart/?date= (feature hr.core)
-❌ M-02-T09 — Department tree editor UI (drag-drop, archive, undo toast)
-❌ M-02-T10 — Org chart component (d3-hierarchy), zoom/pan, search, collapse > 50 children
-❌ M-02-T11 — Assignment panel on profile (position, manager, history)
-❌ M-02-T12 — i18n keys + a11y (org chart has list alternative view)
-❌ M-02-T13 — Docs (structure model)
+✅ M-02-T01 — Wireframes: department tree editor, org chart, assignment panel
+✅ M-02-T02 — Department model (parent FK, code, name, cost-centre link to tracking option)
+✅ M-02-T03 — Cycle-prevention validator for department tree
+✅ M-02-T04 — Position model (title, department, FTE, pay grade min/max)
+✅ M-02-T05 — WorkerAssignment effective-dated (worker, position, manager, primary flag) with no-overlap constraint
+✅ M-02-T06 — Manager-chain cycle check + "reports to" resolver on a date
+✅ M-02-T07 — Department ↔ tracking-category sync (department becomes a tracking option for payroll JE lines)
+✅ M-02-T08 — APIs /api/v1/people/departments/, /positions/, /assignments/, /org-chart/?date= (feature hr.core)
+✅ M-02-T09 — Department tree editor UI (drag-drop, archive, undo toast)
+✅ M-02-T10 — Org chart component (d3-hierarchy), zoom/pan, search, collapse > 50 children
+✅ M-02-T11 — Assignment panel on profile (position, manager, history)
+✅ M-02-T12 — i18n keys + a11y (org chart has list alternative view)
+✅ M-02-T13 — Docs (structure model)
 
 [N-01]
 ✅ N-01-T01 — PayrollConstants frozen dataclass (all fields typed Decimal)

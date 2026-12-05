@@ -69,3 +69,26 @@ such as *Prénom*, *NAS*, *Date d'embauche* are recognised).
 Rows match existing workers by **External ID**, then **employee number** — never by name — so
 importing the same file twice changes nothing. A blank cell keeps the current value; `__CLEAR__`
 empties it. Statuses of existing workers and bank details are not changed by an import.
+
+## Departments, positions and the org chart
+
+**People › Departments & positions** keeps the organisation's structure:
+
+- Departments form a tree. Drag a department onto another to move it under it, or use
+  **Move <name> to…** from the keyboard. A department can't move under one of its own
+  sub-departments. Every move can be undone from the message that appears.
+- Each department has a **cost centre**: payroll journal lines carry it, so wages show per
+  department in the reports. It defaults to the department's code.
+- **Positions** belong to a department, with the budgeted FTE and an optional pay grade range.
+- **Archive** a department or position once nobody holds it any more (Undo restores it).
+
+On an employee's **Job & pay** tab, **Position & reporting** shows the current position and
+manager. **Change position or manager** sets a new one from a date. The previous position ends the
+day before, and the history keeps both. Numo9 refuses a manager who already reports to the employee,
+directly or through others. A secondary assignment (for example a project role) can sit next to the
+primary one.
+
+**People › Org chart** draws who reports to whom on any date. Zoom with − / + or the wheel, drag to
+move around, and search for a person or position. A manager with more than 50 direct reports starts
+collapsed — click **Show reports**. **List** shows the same chart as a list that works with the
+keyboard and screen readers.

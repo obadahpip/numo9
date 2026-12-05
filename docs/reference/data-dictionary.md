@@ -765,6 +765,37 @@ rules: [Employee data and privacy](../security/employee-data-privacy.md).
 | `start_date`, `end_date` | date | no, yes | Hire to termination; empty end = current (`people_period_window`); at most one open period per worker (`people_period_one_open`); no overlaps (GiST exclusion `people_period_no_overlap`); a rehire opens a new period and keeps the old ones |
 | `termination_reason` | varchar(200) | no | Free text, stored scrubbed of SIN / bank shapes |
 
+### `people_department` — Department {#people-department}
+
+M-02. A tree per organisation; archived = soft-deleted. Design:
+[People structure](../architecture/people-structure.md).
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `code` | varchar(20) | no | Letters, digits, `_ . -`; unique per organisation with case ignored among live rows (`people_department_code_unique`) |
+| `name` | varchar(120) | no | Required |
+| `parent_id` | bigint → `people_department` | yes | Parent department (empty = top level); never itself (`people_department_not_own_parent`) nor one of its sub-departments (checked in `numo9.people.structure`); `PROTECT` |
+| `tracking_option` | varchar(64) | no | The cost centre: payroll journal lines carry tracking `{"department": <this>}`; the code when empty; can't change once journal lines carry it |
+
+### `people_position` — Position {#people-position}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `title` | varchar(120) | no | Unique in its department with case ignored among live rows (`people_position_title_unique`) |
+| `department_id` | bigint → `people_department` | no | A live department; `PROTECT` |
+| `fte` | decimal(6,2) | no | Budgeted full-time equivalents; above 0 (`people_position_fte_positive`); default 1.00 |
+| `pay_grade_min`, `pay_grade_max` | decimal(12,2) | yes | Annual pay grade range; not negative (`people_position_grade_not_negative`), maximum not below minimum (`people_position_grade_order`) |
+
+### `people_workerassignment` — Assignment (position and manager over time) {#people-workerassignment}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT` |
+| `position_id` | bigint → `people_position` | no | A live position; `PROTECT` |
+| `manager_id` | bigint → `people_worker` | yes | The worker they report to; never themselves (`people_assignment_not_own_manager`); no loops in the primary reporting chain on any day (checked in `numo9.people.assignments.check_manager`); index `people_assignment_manager` |
+| `is_primary` | boolean | no | The primary line drives the org chart, the payroll department and approvals; **at most one live primary per worker on any day** — GiST exclusion `people_assignment_one_primary`; secondary (matrix) lines may overlap |
+| `effective_from`, `effective_to` | date | no, yes | Both days included; empty end = current (`people_assignment_window`); a new primary line closes the current one the day before |
+
 ## Receipt and bill capture (`capture`) {#capture}
 
 User guide: [Receipt and bill capture](../user-guide/receipt-and-bill-capture.md) (E-05,

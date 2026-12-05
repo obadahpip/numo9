@@ -22,7 +22,8 @@
 No response but a reveal ever contains the SIN or bank numbers (``tests/test_people_api.py``
 checks every route's output). Feature keys ``payroll.hr_core.read`` / ``.write`` (402 naming
 Payroll when the package lacks it); permissions ``hr.worker.view`` / ``.edit``; another
-organisation's worker is a 404. The department filter arrives with departments (M-02-T08).
+organisation's worker is a 404. ``department`` (M-02-T08) filters on the department of the
+worker's primary position today.
 """
 
 from __future__ import annotations
@@ -272,6 +273,7 @@ LIST_PARAMETERS = [
     OpenApiParameter("status", OpenApiTypes.STR, description="draft,active,on_leave,terminated"),
     OpenApiParameter("type", OpenApiTypes.STR, description="employee or contractor"),
     OpenApiParameter("province", OpenApiTypes.STR, description="Province of employment"),
+    OpenApiParameter("department", OpenApiTypes.UUID, description="Primary department today"),
     OpenApiParameter("archived", OpenApiTypes.BOOL),
     OpenApiParameter("ordering", OpenApiTypes.STR, description="name, -name, number, hire_date"),
     OpenApiParameter("limit", OpenApiTypes.INT),
@@ -303,6 +305,16 @@ def filtered(params: Any) -> QuerySet[Worker]:
         rows = rows.filter(type=kind)
     if province := params.get("province"):
         rows = rows.filter(province_of_employment=str(province).upper())
+    if department := params.get("department"):
+        # M-02-T08: the department of the worker's primary position today.
+        today = timezone.localdate()
+        rows = rows.filter(
+            Q(assignments__effective_to__isnull=True) | Q(assignments__effective_to__gte=today),
+            assignments__position__department__public_id=department,
+            assignments__is_primary=True,
+            assignments__deleted_at__isnull=True,
+            assignments__effective_from__lte=today,
+        ).distinct()
     return rows
 
 

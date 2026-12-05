@@ -34,6 +34,7 @@ six-year retention).
 from __future__ import annotations
 
 import re
+from decimal import Decimal
 from typing import Any, ClassVar
 
 from django.contrib.postgres.constraints import ExclusionConstraint
@@ -458,3 +459,357 @@ class EmploymentPeriod(OrgOwnedModel):
     def __str__(self) -> str:
         end = self.end_date.isoformat() if self.end_date else "…"
         return f"{self.start_date.isoformat()} – {end}"
+
+
+DEPARTMENT_CODE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,19}$")
+
+
+class Department(AuditedModel, OrgOwnedModel):
+    """A department of the organisation (M-02-T02): a tree through ``parent``.
+
+    - ``code`` — short, unique in the organisation with case ignored among live departments
+      (``OPS``, ``WHS-N``: letters, digits, ``_ . -``, 20 characters);
+    - ``name``;
+    - ``parent`` — the department it sits under (empty = top level); never itself or one of its
+      own sub-departments (``numo9.people.structure.check_parent``, M-02-T03);
+    - ``tracking_option`` — the cost centre: payroll journal lines carry the tracking category
+      ``department`` with this option (M-02-T07); the code when left empty.
+
+    Archiving is a soft delete, refused while people are assigned to its positions (M-02-T08).
+    """
+
+    code = models.CharField(_("code"), max_length=20)
+    name = models.CharField(_("name"), max_length=120)
+    parent = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="children",
+        verbose_name=_("parent department"),
+    )
+    tracking_option = models.CharField(
+        _("cost centre (tracking option)"),
+        max_length=64,
+        blank=True,
+        help_text=_("Payroll journal lines carry department = this value; the code when empty."),
+    )
+
+    class Meta:
+        ordering = ("code",)
+        verbose_name = _("department")
+        verbose_name_plural = _("departments")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("code"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="people_department_code_unique",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(parent=models.F("id")),
+                name="people_department_not_own_parent",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.code} · {self.name}"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+        self.code = (self.code or "").strip()
+        self.name = (self.name or "").strip()
+        self.tracking_option = (self.tracking_option or "").strip()
+        if not DEPARTMENT_CODE.match(self.code):
+            errors.setdefault("code", []).append(
+                ValidationError(
+                    _("Use up to 20 letters, digits, _ . or -, starting with a letter or digit."),
+                    code="people.department.code_format",
+                )
+            )
+        elif (
+            Department.objects.filter(
+                organisation_id=self.organisation_id,
+                code__iexact=self.code,
+                deleted_at__isnull=True,
+            )
+            .exclude(pk=self.pk)
+            .exists()
+        ):
+            errors.setdefault("code", []).append(
+                ValidationError(
+                    _("Department code %(code)s is already used."),
+                    code="people.department.code_taken",
+                    params={"code": self.code},
+                )
+            )
+        if not self.name:
+            errors.setdefault("name", []).append(
+                ValidationError(_("Give the department a name."), code="people.department.name")
+            )
+        if self.pk and self.tracking_option:
+            self._check_tracking_change(errors)
+        if self.parent_id is not None:
+            from .structure import check_parent
+
+            try:
+                check_parent(self, self.parent)
+            except PeopleError as error:
+                for field, problems in error.error_dict.items():
+                    errors.setdefault(field, []).extend(problems)
+        if errors:
+            raise PeopleError(errors)
+
+    def _check_tracking_change(self, errors: dict[str, list[ValidationError]]) -> None:
+        """M-02-T07: an option journal lines already carry stays (reports group by it)."""
+        from .tracking import option_in_use
+
+        before = (
+            Department._base_manager.filter(pk=self.pk)
+            .values_list("tracking_option", flat=True)
+            .first()
+        )
+        if (
+            before
+            and before != self.tracking_option
+            and option_in_use(self.organisation_id, before)
+        ):
+            errors.setdefault("tracking_option", []).append(
+                ValidationError(
+                    _(
+                        "Journal lines already carry department %(option)s: the cost centre "
+                        "can't change (the code and name can)."
+                    ),
+                    code="people.department.tracking_in_use",
+                    params={"option": before},
+                )
+            )
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self.tracking_option:
+            self.tracking_option = self.code
+        super().save(*args, **kwargs)
+
+
+class Position(AuditedModel, OrgOwnedModel):
+    """A position in a department (M-02-T04): ``title`` (unique in its department with case
+    ignored among live positions), ``fte`` — full-time equivalents budgeted (``6.0`` pickers;
+    above 0), and the pay grade range ``pay_grade_min`` / ``pay_grade_max`` (annual amounts,
+    optional, minimum not above maximum). Workers hold positions through ``WorkerAssignment``
+    (M-02-T05). Archive = soft delete."""
+
+    title = models.CharField(_("title"), max_length=120)
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.PROTECT,
+        related_name="positions",
+        verbose_name=_("department"),
+    )
+    fte = models.DecimalField(_("FTE"), max_digits=6, decimal_places=2, default=Decimal("1.00"))
+    pay_grade_min = models.DecimalField(
+        _("pay grade minimum"), max_digits=12, decimal_places=2, null=True, blank=True
+    )
+    pay_grade_max = models.DecimalField(
+        _("pay grade maximum"), max_digits=12, decimal_places=2, null=True, blank=True
+    )
+
+    class Meta:
+        ordering = ("department", "title")
+        # Context: elsewhere "position" is an order (tab position), another French word.
+        verbose_name = pgettext_lazy("people", "position")
+        verbose_name_plural = _("positions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "department",
+                Lower("title"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="people_position_title_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(fte__gt=0), name="people_position_fte_positive"
+            ),
+            models.CheckConstraint(
+                condition=(models.Q(pay_grade_min__isnull=True) | models.Q(pay_grade_min__gte=0))
+                & (models.Q(pay_grade_max__isnull=True) | models.Q(pay_grade_max__gte=0)),
+                name="people_position_grade_not_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(pay_grade_min__isnull=True)
+                | models.Q(pay_grade_max__isnull=True)
+                | models.Q(pay_grade_max__gte=models.F("pay_grade_min")),
+                name="people_position_grade_order",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.title
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str, **params: Any) -> None:
+            errors.setdefault(field, []).append(
+                ValidationError(message, code=code, params=params or None)
+            )
+
+        self.title = (self.title or "").strip()
+        if not self.title:
+            refuse("title", _("Give the position a title."), "people.position.title")
+        elif self.department_id and (
+            Position.objects.filter(
+                department_id=self.department_id,
+                title__iexact=self.title,
+                deleted_at__isnull=True,
+            )
+            .exclude(pk=self.pk)
+            .exists()
+        ):
+            refuse(
+                "title",
+                _("This department already has a position called %(title)s."),
+                "people.position.title_taken",
+                title=self.title,
+            )
+        if self.department_id and self.department.deleted_at is not None:
+            refuse("department", _("Choose a live department."), "people.position.department")
+        if self.fte is not None and self.fte <= 0:
+            refuse("fte", _("FTE is above zero, e.g. 1.0 or 0.5."), "people.position.fte")
+        for field in ("pay_grade_min", "pay_grade_max"):
+            value = getattr(self, field)
+            if value is not None and value < 0:
+                refuse(field, _("Enter an amount of zero or more."), "people.position.grade")
+        if (
+            self.pay_grade_min is not None
+            and self.pay_grade_max is not None
+            and self.pay_grade_max < self.pay_grade_min
+        ):
+            refuse(
+                "pay_grade_max",
+                _("The maximum (%(max)s) is below the minimum (%(min)s)."),
+                "people.position.grade_order",
+                max=f"{self.pay_grade_max:,.2f}",
+                min=f"{self.pay_grade_min:,.2f}",
+            )
+        if errors:
+            raise PeopleError(errors)
+
+
+class WorkerAssignment(AuditedModel, OrgOwnedModel):
+    """A worker in a position from ``effective_from`` to ``effective_to`` (both included; empty =
+    current) with their manager (M-02-T05). ``is_primary`` marks the assignment that drives the
+    org chart, the department on payroll lines and approvals; a worker has **at most one primary
+    assignment on any day** (GiST exclusion ``people_assignment_one_primary``). Secondary (matrix)
+    assignments may overlap. The manager is another worker; no loops in the manager chain
+    (M-02-T06). ``numo9.people.assignments`` creates and resolves them."""
+
+    worker = models.ForeignKey(
+        Worker, on_delete=models.PROTECT, related_name="assignments", verbose_name=_("worker")
+    )
+    position = models.ForeignKey(
+        Position,
+        on_delete=models.PROTECT,
+        related_name="assignments",
+        verbose_name=pgettext_lazy("people", "position"),
+    )
+    manager = models.ForeignKey(
+        Worker,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="reports",
+        verbose_name=_("manager"),
+    )
+    is_primary = models.BooleanField(_("primary"), default=True)
+    effective_from = models.DateField(_("effective from"))
+    effective_to = models.DateField(_("effective to"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("worker", "-is_primary", "effective_from")
+        verbose_name = _("assignment")
+        verbose_name_plural = _("assignments")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_to__gte=models.F("effective_from")),
+                name="people_assignment_window",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(manager=models.F("worker")),
+                name="people_assignment_not_own_manager",
+            ),
+            ExclusionConstraint(
+                name="people_assignment_one_primary",
+                index_type="GIST",
+                expressions=[
+                    ("worker", RangeOperators.EQUAL),
+                    (
+                        DateRange("effective_from", "effective_to", models.Value("[]")),
+                        RangeOperators.OVERLAPS,
+                    ),
+                ],
+                condition=models.Q(is_primary=True, deleted_at__isnull=True),
+                violation_error_code="people.assignment.overlap",
+                violation_error_message=_(
+                    "The worker already has a primary assignment on some of these days."
+                ),
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "manager"), name="people_assignment_manager"),
+        ]
+
+    def __str__(self) -> str:
+        end = self.effective_to.isoformat() if self.effective_to else "…"
+        return f"{self.position} [{self.effective_from.isoformat()}, {end}]"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str, **params: Any) -> None:
+            errors.setdefault(field, []).append(
+                ValidationError(message, code=code, params=params or None)
+            )
+
+        if self.effective_to and self.effective_from and self.effective_to < self.effective_from:
+            refuse(
+                "effective_to",
+                _("The end can't be before the start."),
+                "people.assignment.window",
+            )
+        if self.manager_id is not None and self.manager_id == self.worker_id:
+            refuse("manager", _("A worker can't be their own manager."), "people.assignment.self")
+        if self.position_id and self.position.deleted_at is not None:
+            refuse("position", _("Choose a live position."), "people.assignment.position")
+        if self.is_primary and self.worker_id and self.effective_from and self._overlaps():
+            refuse(
+                "effective_from",
+                _("The worker already has a primary assignment on some of these days."),
+                "people.assignment.overlap",
+            )
+        if (
+            self.is_primary
+            and self.manager_id is not None
+            and self.manager_id != self.worker_id
+            and self.effective_from
+            and "manager" not in errors
+        ):
+            from .assignments import check_manager
+
+            try:
+                check_manager(self.worker, self.manager, self.effective_from, self.effective_to)
+            except PeopleError as error:
+                for field, problems in error.error_dict.items():
+                    errors.setdefault(field, []).extend(problems)
+        if errors:
+            raise PeopleError(errors)
+
+    def _overlaps(self) -> bool:
+        others = WorkerAssignment.objects.filter(
+            worker_id=self.worker_id, is_primary=True, deleted_at__isnull=True
+        ).exclude(pk=self.pk)
+        others = others.filter(
+            models.Q(effective_to__isnull=True) | models.Q(effective_to__gte=self.effective_from)
+        )
+        if self.effective_to is not None:
+            others = others.filter(effective_from__lte=self.effective_to)
+        return others.exists()

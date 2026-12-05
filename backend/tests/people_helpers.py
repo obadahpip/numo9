@@ -46,3 +46,25 @@ def worker(organisation: Organisation, **fields: Any) -> Worker:
         row.full_clean()
         row.save()
         return row
+
+
+def department(organisation: Organisation, code: str, name: str = "", **fields: Any) -> Any:
+    """A saved department after ``full_clean`` (M-02)."""
+    from numo9.people.models import Department
+
+    with org_context(organisation):
+        row = Department(organisation=organisation, code=code, name=name or code, **fields)
+        row.full_clean()
+        row.save()
+        return row
+
+
+def position(organisation: Organisation, title: str, dept: Any, **fields: Any) -> Any:
+    """A saved position after ``full_clean`` (M-02)."""
+    from numo9.people.models import Position
+
+    with org_context(organisation):
+        row = Position(organisation=organisation, title=title, department=dept, **fields)
+        row.full_clean()
+        row.save()
+        return row
