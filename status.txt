@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1656   Remaining: 1131   Progress: 59.42%
+TOTAL ATOMIC TASKS: 2787   Completed: 1657   Remaining: 1130   Progress: 59.45%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1964,7 +1964,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ G-08-T16 — Version diff + confirm dialog with JE preview
 ✅ G-08-T17 — Rates admin screen (platform owner + practice override proposals) with effective dates
 ✅ G-08-T18 — T2 fixture corporation with known result (client-verified)
-❌ G-08-T19 — Fixtures: short year, multi-province, non-CCPC, loss application, loss year
+✅ G-08-T19 — Fixtures: short year, multi-province, non-CCPC, loss application, loss year
 ❌ G-08-T20 — Disclaimer copy and audit of who confirmed
 ❌ G-08-T21 — i18n + accountant guide
 

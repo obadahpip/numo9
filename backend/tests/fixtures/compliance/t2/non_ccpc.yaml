@@ -1,0 +1,33 @@
+# G-08-T19 — not a CCPC: no small business deduction federally or in Ontario; monthly instalments;
+# balance due 2 months after the year end. Worked by hand (pending client verification).
+name: non_ccpc
+verification: {status: pending_client_verification, verified_by: null, verified_on: null}
+corporation:
+  name: Public Holdings Corp.
+  ccpc: false
+  province: 'ON'
+  allocations: [['ON', '100']]
+  business_limit_share: '100'
+  business_limit_reduction: '0'
+tax_year: 2026
+fye: [12, 31]
+journals:
+- {date: '2026-06-30', narration: Sales, lines: [['1010', '200000.00', '0', 'both'], ['4000', '0', '200000.00', 'both']]}
+- {date: '2026-06-30', narration: Office supplies, lines: [['6080', '30000.00', '0', 'both'], ['1010', '0', '30000.00', 'both']]}
+instalments: [['2026-06-30', '20000.00'], ['2026-12-31', '20000.00']]
+expected:
+  taxable_income: '170000.00'
+  business_limit: '0.00'
+  federal_small_business: '0.00'
+  federal_general: '25500.00'          # 170,000 × 15 %
+  federal_tax: '25500.00'
+  provincial: {'ON': '19550.00'}       # 170,000 × 11.5 %
+  total_tax: '45050.00'
+  paid: '40000.00'
+  balance: '5050.00'
+  due_date: '2027-02-28'
+  instalments: monthly
+  instalment_count: 12
+  instalment_first: ['2027-01-31', '3754.17']
+  instalment_last: ['2027-12-31', '3754.13']
+  provision_posted: '45050.00'

@@ -1,0 +1,33 @@
+# G-08-T19 — losses carried forward applied oldest first, a chosen amount (35,000.00 of the
+# 50,000.00 that could be applied); the 2005 loss has expired (20 years, data rule).
+# Worked by hand (pending client verification).
+name: loss_application
+verification: {status: pending_client_verification, verified_by: null, verified_on: null}
+corporation:
+  name: Recovering Co.
+  ccpc: true
+  province: 'ON'
+  allocations: [['ON', '100']]
+  business_limit_share: '100'
+  business_limit_reduction: '0'
+tax_year: 2026
+fye: [12, 31]
+journals:
+- {date: '2026-06-30', narration: Sales, lines: [['1010', '80000.00', '0', 'both'], ['4000', '0', '80000.00', 'both']]}
+- {date: '2026-06-30', narration: Office supplies, lines: [['6080', '30000.00', '0', 'both'], ['1010', '0', '30000.00', 'both']]}
+losses: [[2005, '10000.00'], [2019, '20000.00'], [2023, '40000.00']]
+loss_to_apply: '35000.00'
+expected:
+  net_income_for_tax: '50000.00'
+  loss_maximum: '50000.00'             # min(available 60,000, NI 50,000)
+  loss_applied: '35000.00'
+  allocation: [[2019, '20000.00'], [2023, '15000.00']]
+  expired: [2005]
+  taxable_income: '15000.00'
+  federal_tax: '1350.00'
+  provincial: {'ON': '404.38'}
+  total_tax: '1754.38'
+  instalments: none                    # 1,754.38 ≤ 3,000.00
+  due_date: '2027-03-31'
+  provision_posted: '1754.38'
+  loss_table_after: {2005: {applied: '0.00', remaining: '10000.00'}, 2019: {applied: '20000.00', remaining: '0.00'}, 2023: {applied: '15000.00', remaining: '25000.00'}}

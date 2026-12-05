@@ -70,3 +70,75 @@ def build(case: dict[str, Any]) -> Any:
             amount=Decimal(amount),
         )
     return org
+
+
+def check(case: dict[str, Any], version: Any) -> None:
+    """Every expected figure of the case against a computed version's steps (keys present only)."""
+    expected = case["expected"]
+    steps = version.steps
+    found: dict[str, Any] = {
+        "year_days": steps["year"]["days"],
+        "accounting_net_income": steps["income"]["accounting_net_income"],
+        "additions": {a["key"]: a["amount"] for a in steps["income"]["additions"]},
+        "deductions": {a["key"]: a["amount"] for a in steps["income"]["deductions"]},
+        "net_income_for_tax": steps["income"]["net_income_for_tax"],
+        "loss_maximum": steps["loss"]["maximum"],
+        "loss_applied": steps["loss"]["applied"],
+        "loss_created": steps["loss"]["loss_created"],
+        "allocation": [[a["loss_year"], a["amount"]] for a in steps["loss"]["allocation"]],
+        "expired": [e["loss_year"] for e in steps["loss"]["expired"]],
+        "taxable_income": steps["loss"]["taxable_income"],
+        "business_limit": steps["federal"]["business_limit"],
+        "federal_small_business": steps["federal"]["small_business"]["tax"],
+        "federal_general": steps["federal"]["general"]["tax"],
+        "federal_tax": steps["federal"]["total"],
+        "provincial": {p["province"]: p["total"] for p in steps["provincial"]["provinces"]},
+        "allocated": {
+            p["province"]: p["allocated_income"] for p in steps["provincial"]["provinces"]
+        },
+        "total_tax": steps["balance"]["total_tax"],
+        "paid": steps["balance"]["paid"],
+        "balance": steps["balance"]["balance"],
+        "due_date": steps["balance"]["due_date"],
+        "instalments": steps["instalments"]["frequency"],
+        "instalment_schedule": [
+            [i["due_date"], i["amount"]] for i in steps["instalments"]["schedule"]
+        ],
+        "instalment_count": len(steps["instalments"]["schedule"]),
+        "instalment_first": (
+            [
+                steps["instalments"]["schedule"][0]["due_date"],
+                steps["instalments"]["schedule"][0]["amount"],
+            ]
+            if steps["instalments"]["schedule"]
+            else None
+        ),
+        "instalment_last": (
+            [
+                steps["instalments"]["schedule"][-1]["due_date"],
+                steps["instalments"]["schedule"][-1]["amount"],
+            ]
+            if steps["instalments"]["schedule"]
+            else None
+        ),
+    }
+    for key, value in expected.items():
+        if key in ("provision_posted", "loss_table_after"):
+            continue
+        assert found[key] == value, f"{case['name']}: {key} = {found[key]!r}, expected {value!r}"
+
+
+def check_after_confirm(case: dict[str, Any], org: Any, version: Any) -> None:
+    from numo9.assets.cca_models import LossCarryForward
+
+    expected = case["expected"]
+    assert version.provision_amount == Decimal(expected["provision_posted"]), case["name"]
+    with org_context(org):
+        for year, figures in expected.get("loss_table_after", {}).items():
+            row = LossCarryForward.objects.get(tax_year=int(year))
+            if "created" in figures:
+                assert row.amount_created == Decimal(figures["created"]), case["name"]
+            assert (row.applied, row.remaining) == (
+                Decimal(figures["applied"]),
+                Decimal(figures["remaining"]),
+            ), (case["name"], year)

@@ -1,0 +1,29 @@
+# G-08-T19 — two provinces of permanent establishment: Ontario 70 %, Quebec 30 % (Schedule 5).
+# Worked by hand (pending client verification).
+name: multi_province
+verification: {status: pending_client_verification, verified_by: null, verified_on: null}
+corporation:
+  name: Two Provinces Inc.
+  ccpc: true
+  province: 'ON'
+  allocations: [['ON', '70'], ['QC', '30']]
+  business_limit_share: '100'
+  business_limit_reduction: '0'
+tax_year: 2026
+fye: [12, 31]
+journals:
+- {date: '2026-06-30', narration: Sales, lines: [['1010', '200000.00', '0', 'both'], ['4000', '0', '200000.00', 'both']]}
+- {date: '2026-06-30', narration: Office supplies, lines: [['6080', '30000.00', '0', 'both'], ['1010', '0', '30000.00', 'both']]}
+expected:
+  accounting_net_income: '170000.00'
+  net_income_for_tax: '170000.00'
+  taxable_income: '170000.00'
+  federal_tax: '15300.00'
+  provincial: {'ON': '3208.11', 'QC': '1632.00'}   # 119,000 × 2.6959 %; 51,000 × 3.2 %
+  allocated: {'ON': '119000.00', 'QC': '51000.00'}
+  total_tax: '20140.11'
+  balance: '20140.11'
+  due_date: '2027-03-31'
+  instalments: quarterly
+  instalment_schedule: [['2027-03-31', '5035.03'], ['2027-06-30', '5035.03'], ['2027-09-30', '5035.03'], ['2027-12-31', '5035.02']]
+  provision_posted: '20140.11'

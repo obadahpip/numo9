@@ -1,0 +1,36 @@
+# G-08-T19 — short first tax year: incorporated 1 Jul 2026, year end 31 Dec 2026 (184 days). The
+# business limits are pro-rated by 184/365 (ITA s. 125(5)); Ontario's 2.2 % applies to every day.
+# Worked by hand (pending client verification, like ccpc_on_basic).
+name: short_year
+verification: {status: pending_client_verification, verified_by: null, verified_on: null}
+corporation:
+  name: New Maple Ltd.
+  ccpc: true
+  province: 'ON'
+  allocations: [['ON', '100']]
+  business_limit_share: '100'
+  business_limit_reduction: '0'
+  first_tax_year_start: '2026-07-01'
+tax_year: 2026
+fye: [12, 31]
+journals:
+- {date: '2026-09-30', narration: Sales, lines: [['1010', '400000.00', '0', 'both'], ['4000', '0', '400000.00', 'both']]}
+- {date: '2026-09-30', narration: Office supplies, lines: [['6080', '100000.00', '0', 'both'], ['1010', '0', '100000.00', 'both']]}
+expected:
+  year_days: 184
+  accounting_net_income: '300000.00'
+  net_income_for_tax: '300000.00'
+  loss_applied: '0.00'
+  taxable_income: '300000.00'
+  business_limit: '252054.79'          # 500,000 × 184 / 365
+  federal_small_business: '22684.93'   # 252,054.79 × 9 %
+  federal_general: '7191.78'           # 47,945.21 × 15 %
+  federal_tax: '29876.71'
+  provincial: {'ON': '11058.91'}       # 252,054.79 × 2.2 % = 5,545.21 + 47,945.21 × 11.5 % = 5,513.70
+  total_tax: '40935.62'
+  paid: '0.00'
+  balance: '40935.62'
+  due_date: '2027-03-31'
+  instalments: quarterly
+  instalment_schedule: [['2027-03-31', '10233.91'], ['2027-06-30', '10233.91'], ['2027-09-30', '10233.91'], ['2027-12-31', '10233.89']]
+  provision_posted: '40935.62'
