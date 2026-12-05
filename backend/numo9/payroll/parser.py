@@ -118,6 +118,13 @@ def _places(number: Decimal) -> int:
     return -exponent if isinstance(exponent, int) and exponent < 0 else 0
 
 
+def canonical(number: Decimal) -> Decimal:
+    """``16452.000000`` → ``16452``, ``0.165000`` → ``0.165`` (no exponent notation)."""
+    if number == number.to_integral_value():
+        return number.quantize(Decimal(1))
+    return number.normalize()
+
+
 def _amount(value: Any) -> Decimal:
     number = _to_decimal(value)
     if number < 0:
@@ -147,7 +154,7 @@ def _rate(value: Any) -> Decimal:
             _("A rate is a fraction from 0 to 1: write 5.95%% as 0.0595 (not %(value)s).")
             % {"value": value},
         )
-    return number
+    return canonical(number)
 
 
 def _value(value: Any) -> Decimal:
@@ -159,7 +166,7 @@ def _value(value: Any) -> Decimal:
             "payroll.parse.places",
             _("A value has at most 6 decimals (%(value)s).") % {"value": value},
         )
-    return number
+    return canonical(number)
 
 
 def _integer(value: Any) -> int:

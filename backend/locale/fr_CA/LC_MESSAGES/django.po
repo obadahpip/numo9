@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:44-0500\n"
+"POT-Creation-Date: 2026-12-05 10:49-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22402,3 +22402,13 @@ msgstr "Relevé des opérations"
 
 msgid "Federal"
 msgstr "Fédéral"
+
+#, python-format
+msgid "This file was already uploaded as %(edition)s (%(status)s)."
+msgstr "Ce fichier a déjà été téléversé comme %(edition)s (%(status)s)."
+
+msgid "Only a draft edition's figures can be written."
+msgstr "Seules les données d’une édition à l’état de brouillon peuvent être écrites."
+
+msgid "Only a draft edition is validated."
+msgstr "Seule une édition à l’état de brouillon est validée."
