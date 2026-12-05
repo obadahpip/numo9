@@ -14,7 +14,15 @@
   ``WorkerProvinceHistory``, M-01-T04), ``hire_date``, ``termination_date`` (not before the hire
   date), ``status`` (Draft → Active ⇄ On leave → Terminated, M-01-T06), ``pay_method`` (direct
   deposit or cheque);
-- ``contact`` — the B-01 contact used for T4A slips and expense reimbursements (optional).
+- ``contact`` — the B-01 contact used for T4A slips and expense reimbursements (optional);
+- sensitive data (M-01-T03), stored with the S-03 ``EncryptedField`` (AES-256-GCM envelope
+  encryption, key ring ``NUMO9_FIELD_ENCRYPTION_KEYS`` / ``_ACTIVE_KEY``, one data key per value,
+  the column name as associated data): ``sin`` and the direct-deposit ``bank_institution`` (3
+  digits), ``bank_transit`` (5) and ``bank_account`` (7–12). ``sin_last3`` keeps the last three
+  digits in clear so lists show ``*** *** 286`` without decrypting anything. Read and write them
+  only through ``numo9.people.pii`` (masks for screens, the plain value for the audited reveal
+  and, later, slips / ROE / EFT); the audit log records "changed" only (A-04 masks encrypted
+  fields and SIN / bank names).
 
 Workers are never deleted: ``soft_delete()`` archives one (posted pay runs keep pointing at it; CRA
 six-year retention).
@@ -39,6 +47,7 @@ from numo9.orgsettings.validators import (
     validate_postal_code,
     validate_postal_code_province,
 )
+from numo9.security.fields import EncryptedField
 from numo9.tenancy.models import OrgOwnedModel
 
 EMPLOYEE_NUMBER_MAX = 20
@@ -107,6 +116,22 @@ class Worker(AuditedModel, OrgOwnedModel):
     pay_method = models.CharField(
         _("pay method"), max_length=16, choices=PayMethod.choices, default=PayMethod.CHEQUE
     )
+    # Sensitive (M-01-T03): encrypted at rest, masked everywhere; see numo9.people.pii.
+    sin = EncryptedField(
+        _("social insurance number"), max_length=9, blank=True, default="", db_default=""
+    )
+    sin_last3 = models.CharField(
+        _("SIN last three digits"), max_length=3, blank=True, default="", db_default=""
+    )
+    bank_institution = EncryptedField(
+        _("bank institution number"), max_length=3, blank=True, default="", db_default=""
+    )
+    bank_transit = EncryptedField(
+        _("bank transit number"), max_length=5, blank=True, default="", db_default=""
+    )
+    bank_account = EncryptedField(
+        _("bank account number"), max_length=12, blank=True, default="", db_default=""
+    )
     contact = models.ForeignKey(
         "contacts.Contact",
         on_delete=models.PROTECT,
@@ -115,6 +140,9 @@ class Worker(AuditedModel, OrgOwnedModel):
         related_name="workers",
         verbose_name=_("linked contact"),
     )
+
+    #: The encrypted columns are masked by type; the cached digits too ("SIN changed", no value).
+    audit_masked: ClassVar[frozenset[str]] = frozenset({"sin_last3"})
 
     class Meta:
         ordering = ("legal_last_name", "legal_first_name", "id")
@@ -214,8 +242,33 @@ class Worker(AuditedModel, OrgOwnedModel):
                 "people.worker.number_taken",
                 number=self.employee_number,
             )
+        self._clean_bank(refuse)
         if errors:
             raise PeopleError(errors)
+
+    def _clean_bank(self, refuse: Any) -> None:
+        """Direct-deposit details: all three or none; 3-digit institution, 5-digit transit,
+        7–12-digit account (Payments Canada formats)."""
+        parts = {
+            "bank_institution": (self.bank_institution or "", 3, 3),
+            "bank_transit": (self.bank_transit or "", 5, 5),
+            "bank_account": (self.bank_account or "", 7, 12),
+        }
+        if not any(value for value, _low, _high in parts.values()):
+            return
+        for field, (value, low, high) in parts.items():
+            if not value:
+                refuse(field, _("Enter all three bank numbers."), "people.bank.incomplete")
+            elif not value.isdigit() or not low <= len(value) <= high:
+                refuse(
+                    field,
+                    _("Use %(low)s to %(high)s digits.")
+                    if low != high
+                    else _("Use %(low)s digits."),
+                    "people.bank.format",
+                    low=low,
+                    high=high,
+                )
 
     def _number_taken(self, number: str) -> bool:
         others = Worker.objects.filter(
