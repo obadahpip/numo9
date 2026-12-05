@@ -146,7 +146,7 @@ def test_generate_download_publish(
 
 def test_engagement_templates(ctx: dict[str, Any]) -> None:
     api, templates = ctx["api"], ctx["templates"]
-    listed = api.get(templates, {"type": "compilation"}).data["results"]
+    listed = api.get(templates, {"type": "compilation", "language": "en-ca"}).data["results"]
     assert [(t["scope"], t["version"], t["in_use"]) for t in listed] == [("numo9", 1, True)]
     assert listed[0]["review_status"] == "pending_client_review"
     chips = api.get(f"{templates}/placeholders").data["placeholders"]
@@ -184,7 +184,7 @@ def test_engagement_templates(ctx: dict[str, Any]) -> None:
     assert done.status_code == 200 and done.data["status"] == "published"
     assert admin.put(url, {"body": "x"}, format="json").status_code == 409
     assert admin.delete(url).status_code == 409
-    listed = api.get(templates, {"type": "compilation"}).data["results"]
+    listed = api.get(templates, {"type": "compilation", "language": "en-ca"}).data["results"]
     assert {(t["scope"], t["in_use"]) for t in listed} == {("numo9", False), ("practice", True)}
     # a throw-away draft can be deleted
     scrap = admin.post(templates, {"base": base}, format="json").data
@@ -193,7 +193,7 @@ def test_engagement_templates(ctx: dict[str, Any]) -> None:
 
 def test_other_practices_templates_are_404(ctx: dict[str, Any]) -> None:
     other = Practice.objects.create(name="Elsewhere LLP")
-    base = EngagementTemplate.objects.get(scope="numo9", type="review", version=1)
+    base = EngagementTemplate.objects.get(scope="numo9", type="review", version=1, language="en-ca")
     theirs = EngagementTemplate.objects.create(
         type="review", scope="practice", practice=other, name="Theirs", body=base.body
     )

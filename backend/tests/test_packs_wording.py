@@ -43,7 +43,10 @@ FORBIDDEN = (
 
 
 def test_seeded_as_numo9_v1_pending_client_review() -> None:
-    rows = {t.type: t for t in EngagementTemplate.objects.filter(scope="numo9", version=1)}
+    rows = {
+        t.type: t
+        for t in EngagementTemplate.objects.filter(scope="numo9", version=1, language="en-ca")
+    }
     assert set(rows) == {"compilation", "ntr", "review"}
     for kind, name, body in NUMO9_V1:
         row = rows[kind]

@@ -588,6 +588,49 @@ replaced when a draft is saved.
 | `debit`, `credit` | numeric(18, 2) | no | ≥ 0 (`adjustments_line_amounts_not_negative`); balance is checked when posting, not when saving |
 | `description` | varchar(500) | no | Line note |
 | `tax_category_id` | bigint → `ledger_taxadjustmentcategory` | yes | Schedule 1 category of a tax adjustment's P&L line |
+## Management packs (`packs`) {#packs}
+
+User guide: [Management packs and engagement reports](../user-guide/management-packs.md) (K-06).
+Pack definitions and runs are organisation-owned with row-level security; engagement templates are
+platform rows (Numo9's wording and practice versions — no organisation data).
+
+### `packs_packdefinition` — Pack definition {#packs-packdefinition}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `name` | varchar(120) | no | Unique in the organisation with case ignored among live rows (`packs_definition_name_unique`) |
+| `description` | varchar(500) | no | |
+| `sections` | jsonb | no | Ordered `[{id, key, title, options}]`; `key` = a section type of the registry (`numo9.packs.sections`) |
+| `options` | jsonb | no | `cover`, `contents`, `title`, `subtitle`, `branding` (`practice` / `none`) |
+| `default_params` | jsonb | no | `period` (K-01 range preset), `book` |
+
+### `packs_packrun` — Pack run {#packs-packrun}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `definition_id` | bigint → `packs_packdefinition` | no | |
+| `status` | varchar(10) | no | `queued`, `running`, `succeeded`, `failed` (`packs_run_status_valid`) |
+| `state` | varchar(10) | no | `draft`, `published` (`packs_run_state_valid`); published ⇒ succeeded with file and snapshot (`packs_run_published_complete`); a published row never changes |
+| `params` | jsonb | no | `date_from`, `date_to`, `book` |
+| `sections`, `options` | jsonb | no | The definition's, copied at run time |
+| `content` | jsonb | yes | Every section's rendered content — the ledger snapshot the PDF is printed from |
+| `snapshot_at`, `ledger_version` | timestamptz, varchar(200) | yes, no | When and at which ledger version the figures were read |
+| `file_key`, `file_name`, `file_size`, `sha256`, `page_count` | | | The PDF in object storage |
+| `error_code`, `error`, `duration_ms`, `job_run_id` | | | |
+| `published_at`, `published_by_id` | | yes | |
+
+### `packs_engagementtemplate` — Engagement template version {#packs-engagementtemplate}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `type` | varchar(12) | no | `ntr`, `compilation`, `review` |
+| `scope`, `practice_id` | varchar(10), bigint → `tenancy_practice` | no, yes | `numo9` without practice or `practice` with one (`packs_template_one_owner`) |
+| `language` | varchar(5) | no | `en-ca`, `fr-ca` |
+| `version` | integer | no | Unique per owner, type, language (`packs_template_version_unique`, nulls not distinct) |
+| `name`, `body` | varchar(200), text | no | Body with `{{ placeholder }}` names |
+| `status` | varchar(10) | no | `draft`, `published`, `superseded`; one published per owner, type, language (`packs_template_one_published`); published versions immutable |
+| `review_status` | varchar(24) | no | `pending_client_review`, `approved` or empty |
+| `based_on_id` | bigint → self | yes | |
 
 ## Sheets — working papers (`sheets`) {#sheets}
 

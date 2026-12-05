@@ -19932,3 +19932,234 @@ msgstr ""
 
 msgid "statement of financial position"
 msgstr ""
+
+# K-06 management packs and engagement templates
+#, python-format
+msgid "%(option)s is longer than %(max)d characters."
+msgstr ""
+
+#, python-format
+msgid "%(option)s is required."
+msgstr ""
+
+#, python-format
+msgid "%(option)s must be one of %(choices)s."
+msgstr ""
+
+#, python-format
+msgid "A pack has at most %(max)d sections."
+msgstr ""
+
+msgid "A pack with this name already exists."
+msgstr ""
+
+msgid "A published engagement template can't be changed: edit it to start a new draft."
+msgstr ""
+
+msgid "Approved by the client"
+msgstr ""
+
+msgid "Cash and bank"
+msgstr ""
+
+msgid "Commentary"
+msgstr ""
+
+msgid "Compilation engagement report (CSRS 4200)"
+msgstr ""
+
+msgid "Contents"
+msgstr ""
+
+msgid "Current ratio"
+msgstr ""
+
+msgid "Draft — not for distribution"
+msgstr ""
+
+msgid "Engagement report"
+msgstr ""
+
+msgid "Financial reporting framework"
+msgstr ""
+
+msgid "Generating"
+msgstr ""
+
+msgid "Key figures"
+msgstr ""
+
+msgid "Management packs"
+msgstr ""
+
+msgid "Not applicable"
+msgstr ""
+
+msgid "Notice to Reader (legacy)"
+msgstr ""
+
+msgid "Notice to reader (legacy), compilation or review engagement report, from the practice's published template (else Numo9's wording)."
+msgstr ""
+
+msgid "One of the reports, for the pack's period and book."
+msgstr ""
+
+msgid "Only a pack that was generated successfully can be published."
+msgstr ""
+
+msgid "Pack options: cover, contents, title, subtitle, branding."
+msgstr ""
+
+msgid "Pending client review"
+msgstr ""
+
+msgid "Period end"
+msgstr ""
+
+msgid "Period start"
+msgstr ""
+
+#, python-format
+msgid "Prepared by %(practice)s"
+msgstr ""
+
+msgid "Queued"
+msgstr ""
+
+msgid "Report"
+msgstr ""
+
+msgid "Report date"
+msgstr ""
+
+msgid "Revenue, expenses, net income, cash, receivables, payables and the current ratio."
+msgstr ""
+
+msgid "Review engagement report"
+msgstr ""
+
+#, python-format
+msgid "Section %(n)d has no type."
+msgstr ""
+
+#, python-format
+msgid "Section %(n)d: %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "Section %(n)d: there's no section type %(key)s."
+msgstr ""
+
+msgid "Sections are a list."
+msgstr ""
+
+msgid "Signing accountant"
+msgstr ""
+
+msgid "The book is accounting or tax."
+msgstr ""
+
+msgid "The organisation's legal name is missing: add it before publishing."
+msgstr ""
+
+msgid "The organisation's legal name is missing: add it in the organisation settings, then generate the pack again."
+msgstr ""
+
+msgid "The template has no text."
+msgstr ""
+
+#, python-format
+msgid "The template is longer than %(max)d characters."
+msgstr ""
+
+msgid "There's no published engagement template of this type."
+msgstr ""
+
+msgid "There's no such engagement template."
+msgstr ""
+
+msgid "There's no such organisation."
+msgstr ""
+
+msgid "There's no such pack run."
+msgstr ""
+
+msgid "There's no such pack."
+msgstr ""
+
+msgid "This pack is published: it can't be changed. Generate a new run instead."
+msgstr ""
+
+msgid "This pack run has no file yet."
+msgstr ""
+
+#, python-format
+msgid "Unknown option(s): %(names)s."
+msgstr ""
+
+#, python-format
+msgid "Unknown placeholder “%(name)s” on line %(line)d."
+msgstr ""
+
+msgid "Work through your practice to edit its engagement templates."
+msgstr ""
+
+msgid "Your own text: results, outlook, recommendations."
+msgstr ""
+
+msgid "based on"
+msgstr ""
+
+msgid "default parameters"
+msgstr ""
+
+msgid "edit the practice's engagement templates"
+msgstr ""
+
+msgid "engagement template"
+msgstr ""
+
+msgid "engagement templates"
+msgstr ""
+
+msgid "engagement type"
+msgstr ""
+
+msgid "file size"
+msgstr ""
+
+msgid "ledger snapshot at"
+msgstr ""
+
+msgid "ledger version"
+msgstr ""
+
+msgid "pack"
+msgstr ""
+
+msgid "pack definition"
+msgstr ""
+
+msgid "pack definitions"
+msgstr ""
+
+msgid "pack options"
+msgstr ""
+
+msgid "pack run"
+msgstr ""
+
+msgid "pack runs"
+msgstr ""
+
+msgid "pages"
+msgstr ""
+
+msgid "section content"
+msgstr ""
+
+msgid "sections"
+msgstr ""
+
+msgid "state"
+msgstr ""

@@ -144,7 +144,9 @@ def test_engagement_section_renders_numo9_wording_then_the_practice_version(
     assert texts[-1] == "North Star CPA\nSam Patel, CPA\n15 February 2027"
     assert content["body"]["unknown"] == [] and content["body"]["missing"] == []
 
-    base = EngagementTemplate.objects.get(scope="numo9", type="compilation", version=1)
+    base = EngagementTemplate.objects.get(
+        scope="numo9", type="compilation", version=1, language="en-ca"
+    )
     practice = Practice.objects.get(name="North Star CPA")
     ours = new_draft(base, practice)
     ours.body = (
@@ -162,7 +164,7 @@ def test_engagement_section_renders_numo9_wording_then_the_practice_version(
 
 
 def test_publishing_refuses_an_unknown_placeholder(org: Organisation) -> None:
-    base = EngagementTemplate.objects.get(scope="numo9", type="review", version=1)
+    base = EngagementTemplate.objects.get(scope="numo9", type="review", version=1, language="en-ca")
     draft = new_draft(base, Practice.objects.get(name="North Star CPA"))
     draft.body += "\n\n{{ partner_licence }}"
     draft.save()
