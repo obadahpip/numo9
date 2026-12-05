@@ -91,6 +91,11 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "assets.DepreciationTemplate",
         "assets.TemplateVersion",
         "assets.TemplateRow",
+        # Engagement report templates (K-06-T03): Numo9's wording (no owner) and a practice's
+        # versions of it (no organisation) — report wording, no business records; read and
+        # written only through numo9.packs.templates, limited to Numo9's versions and the
+        # practices serving the request's organisation (tests/test_packs_templates_api.py).
+        "packs.EngagementTemplate",
         # Formula Registry (H-11-T02, ADR-0014): versioned equations of the platform, a practice or
         # an organisation — platform and practice versions belong to no organisation, so they
         # can't be OrgOwned; no business records. Read and written only through

@@ -164,6 +164,7 @@ nav:
       - "Closing periods and the fiscal year": user-guide/period-close-and-year-end.md
       - "How the two books work": user-guide/how-the-two-books-work.md
       - "The adjusted trial balance": user-guide/adjusted-trial-balance.md
+      - "Management packs and engagement reports": user-guide/management-packs.md
       - "Finding and recoding transactions": user-guide/find-and-recode.md
       - "Bank accounts without feeds": user-guide/bank-accounts-without-feeds.md
       - "Reconciliation is optional": user-guide/reconciliation-is-optional.md
@@ -174,6 +175,7 @@ nav:
       - "Permission catalogue (generated)": reference/permission-catalogue.md
       - "Data dictionary": reference/data-dictionary.md
       - "Assurance rules reference": reference/assurance-rules.md
+      - "Engagement report wording": reference/engagement-report-wording.md
       - "Capture field accuracy (generated)": reference/capture-accuracy.md
   - Analytics:
       - "Metric definitions": analytics/metrics.md

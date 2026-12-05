@@ -78,6 +78,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # Formula Registry (H-11-T02): reviewed — equations of the platform, a practice
                 # or an organisation, no business records.
                 "formulas.Formula",
+                # Engagement report templates (K-06-T03): reviewed — Numo9's wording and a
+                # practice's versions of it, no organisation records.
+                "packs.EngagementTemplate",
                 # Return form editions (G-04-T01): reviewed — GST34 / FPZ-500 line definitions.
                 "tax.ReturnForm",
                 "tax.ReturnLine",

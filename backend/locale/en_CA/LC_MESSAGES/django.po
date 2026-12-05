@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:29-0500\n"
+"POT-Creation-Date: 2026-12-05 12:32-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14735,6 +14735,241 @@ msgstr ""
 msgid "promo code redemptions"
 msgstr ""
 
+msgid "There's no such pack."
+msgstr ""
+
+msgid "There's no such pack run."
+msgstr ""
+
+msgid "A pack with this name already exists."
+msgstr ""
+
+msgid "This pack run has no file yet."
+msgstr ""
+
+msgid "There's no such engagement template."
+msgstr ""
+
+msgid "Work through your practice to edit its engagement templates."
+msgstr ""
+
+msgid "edit the practice's engagement templates"
+msgstr ""
+
+msgid "Management packs"
+msgstr ""
+
+msgid "Cash and bank"
+msgstr ""
+
+msgid "Current ratio"
+msgstr ""
+
+msgid "Key figures"
+msgstr ""
+
+msgid "Commentary"
+msgstr ""
+
+msgid "Report"
+msgstr ""
+
+msgid "One of the reports, for the pack's period and book."
+msgstr ""
+
+msgid "Revenue, expenses, net income, cash, receivables, payables and the current ratio."
+msgstr ""
+
+msgid "Your own text: results, outlook, recommendations."
+msgstr ""
+
+msgid "There's no published engagement template of this type."
+msgstr ""
+
+msgid "Engagement report"
+msgstr ""
+
+msgid "Notice to reader (legacy), compilation or review engagement report, from the practice's published template (else Numo9's wording)."
+msgstr ""
+
+msgid "The book is accounting or tax."
+msgstr ""
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr ""
+
+msgid "The organisation's legal name is missing: add it in the organisation settings, then generate the pack again."
+msgstr ""
+
+msgid "Queued"
+msgstr ""
+
+msgid "Generating"
+msgstr ""
+
+msgid "This pack is published: it can't be changed. Generate a new run instead."
+msgstr ""
+
+msgid "sections"
+msgstr ""
+
+msgid "pack options"
+msgstr ""
+
+msgid "default parameters"
+msgstr ""
+
+msgid "pack definition"
+msgstr ""
+
+msgid "pack definitions"
+msgstr ""
+
+msgid "Pack options: cover, contents, title, subtitle, branding."
+msgstr ""
+
+msgid "pack"
+msgstr ""
+
+msgid "state"
+msgstr ""
+
+msgid "section content"
+msgstr ""
+
+msgid "ledger snapshot at"
+msgstr ""
+
+msgid "ledger version"
+msgstr ""
+
+msgid "file size"
+msgstr ""
+
+msgid "pages"
+msgstr ""
+
+msgid "pack run"
+msgstr ""
+
+msgid "pack runs"
+msgstr ""
+
+msgid "Period start"
+msgstr ""
+
+msgid "Period end"
+msgstr ""
+
+msgid "Signing accountant"
+msgstr ""
+
+msgid "Report date"
+msgstr ""
+
+msgid "Financial reporting framework"
+msgstr ""
+
+msgid "The template has no text."
+msgstr ""
+
+#, python-format
+msgid "The template is longer than %(max)d characters."
+msgstr ""
+
+#, python-format
+msgid "Unknown placeholder “%(name)s” on line %(line)d."
+msgstr ""
+
+msgid "Only a pack that was generated successfully can be published."
+msgstr ""
+
+msgid "The organisation's legal name is missing: add it before publishing."
+msgstr ""
+
+msgid "Draft — not for distribution"
+msgstr ""
+
+#, python-format
+msgid "%(option)s is required."
+msgstr ""
+
+#, python-format
+msgid "%(option)s must be one of %(choices)s."
+msgstr ""
+
+# K-06 management packs and engagement templates
+#, python-format
+msgid "%(option)s is longer than %(max)d characters."
+msgstr ""
+
+#, python-format
+msgid "Unknown option(s): %(names)s."
+msgstr ""
+
+msgid "Sections are a list."
+msgstr ""
+
+#, python-format
+msgid "A pack has at most %(max)d sections."
+msgstr ""
+
+#, python-format
+msgid "Section %(n)d has no type."
+msgstr ""
+
+#, python-format
+msgid "Section %(n)d: there's no section type %(key)s."
+msgstr ""
+
+#, python-format
+msgid "Section %(n)d: %(reason)s"
+msgstr ""
+
+msgid "A published engagement template can't be changed: edit it to start a new draft."
+msgstr ""
+
+msgid "Notice to Reader (legacy)"
+msgstr ""
+
+msgid "Compilation engagement report (CSRS 4200)"
+msgstr ""
+
+msgid "Review engagement report"
+msgstr ""
+
+msgid "Not applicable"
+msgstr ""
+
+msgid "Pending client review"
+msgstr ""
+
+msgid "Approved by the client"
+msgstr ""
+
+msgid "engagement type"
+msgstr ""
+
+msgid "based on"
+msgstr ""
+
+msgid "engagement template"
+msgstr ""
+
+msgid "engagement templates"
+msgstr ""
+
+#, python-format
+msgid "Prepared by %(practice)s"
+msgstr ""
+
+msgid "Contents"
+msgstr ""
+
+msgid "No activity in this period"
+msgstr ""
+
 msgid "MRR (CAD cents)"
 msgstr ""
 
@@ -16527,10 +16762,6 @@ msgid "Net exchange gain (loss)"
 msgstr ""
 
 #, python-format
-msgid "%(start)s to %(end)s"
-msgstr ""
-
-#, python-format
 msgid "As at %(date)s"
 msgstr ""
 
@@ -16703,9 +16934,6 @@ msgstr ""
 
 #, python-format
 msgid "Net income for %(period)s (%(income)s) doesn't equal the change in retained and current year earnings (%(change)s) — the books need a look before this is used."
-msgstr ""
-
-msgid "No activity in this period"
 msgstr ""
 
 msgid "A void payment can't be allocated."
@@ -18277,9 +18505,6 @@ msgid "The account belongs to another organisation."
 msgstr ""
 
 msgid "Audit report"
-msgstr ""
-
-msgid "Review engagement report"
 msgstr ""
 
 msgid "Compilation engagement (formerly Notice to Reader)"
