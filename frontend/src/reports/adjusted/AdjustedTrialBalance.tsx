@@ -27,7 +27,7 @@ import {
 } from "@numo9/ui";
 import Link from "next/link";
 import { useLocale } from "next-intl";
-import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 
 import { accountsApi } from "@/accounts/api";
 import { pickerAccount } from "@/accounts/picker";
@@ -49,6 +49,7 @@ import {
 } from "./api";
 import { useLabels } from "./labels";
 import { adj } from "./messages";
+import { WorkingPaperActions } from "./WorkingPaperActions";
 
 interface DrawerState {
   adjustment: Adjustment | null;
@@ -57,14 +58,9 @@ interface DrawerState {
 
 export interface AdjustedTrialBalanceProps {
   org: string;
-  /** Extra controls in the title bar (K-10-T08: export, send to working paper). */
-  renderActions?: (
-    body: Body,
-    params: { date_from: string; date_to: string; book: TbBook },
-  ) => ReactNode;
 }
 
-export function AdjustedTrialBalance({ org, renderActions }: AdjustedTrialBalanceProps) {
+export function AdjustedTrialBalance({ org }: AdjustedTrialBalanceProps) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const labels = useLabels();
@@ -163,7 +159,9 @@ export function AdjustedTrialBalance({ org, renderActions }: AdjustedTrialBalanc
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-fg">{fm(adj.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
-          {body && body !== "failed" && renderActions ? renderActions(body, params) : null}
+          {body && body !== "failed" ? (
+            <WorkingPaperActions org={org} body={body} params={params} />
+          ) : null}
           <Button variant="secondary" onClick={() => setDrawer({ adjustment: null })}>
             {fm(adj.newAdjustment)}
           </Button>

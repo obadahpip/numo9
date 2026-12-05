@@ -51,6 +51,10 @@ export interface AdjustedTrialBalance {
   balanced: boolean;
   difference: string;
   adjustments: AdjustmentRef[];
+  /** K-10-T08: the report slug whose `/export` is this run as PDF / XLSX / CSV. */
+  export_report: string;
+  /** K-10-T08: whether an L-03 working-paper target is registered. */
+  working_paper: { available: boolean };
 }
 
 export interface Problem {

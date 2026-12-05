@@ -5,8 +5,15 @@
   Rows sorted by code with the account, opening / debits / credits / closing, adjustment debit /
   credit, adjusted (signed amounts, debit positive) and ``values`` — the ten debit/credit columns
   of the screen and the export — and the AJE chips (``adjustments``); ``totals`` (ten columns),
-  ``balanced``, ``difference`` (Σ adjusted: 0.00 when every adjustment balances) and the
-  included adjustments;
+  ``balanced``, ``difference`` (Σ adjusted: 0.00 when every adjustment balances), the
+  included adjustments, ``export_report`` (K-10-T08: the report slug whose
+  ``reports/<slug>/export?file=pdf|xlsx|csv`` is this run as a file) and
+  ``working_paper.available`` (an L-03 working-paper target is registered);
+- ``GET reports/adjusted-tb/working-paper`` — ``available`` and the target's ``templates``;
+  ``POST`` (``date_from``, ``date_to``, ``book``, ``template``) — Send to working paper (K-10-T08,
+  ``numo9.adjustments.working_paper``): 201 with the working paper (id, name, url), 409
+  ``adjustments.working_paper.unavailable`` until L-03 registers its target. Needs
+  ``accounting.sheets.manage`` + feature ``accounting.sheets.write`` (it writes a working paper);
 - ``GET reports/proposed-adjustments`` — the organisation's adjustments, newest number first
   (``status``: draft, posted, discarded — comma-separated; default all); ``POST`` a draft
   (``date``, ``description``, ``book``, ``journal_type``, ``lines``: ``account`` id, ``debit``,
@@ -50,12 +57,21 @@ from numo9.tenancy.models import Organisation
 
 from .adjusted_tb import AdjustedRow, AdjustedTrialBalance, adjusted_trial_balance
 from .models import AdjustmentStatus, AdjustmentType, ProposedAdjustment
-from .permissions import JOURNALS_POST, READ_FEATURE, REPORTS_VIEW, WRITE_FEATURE
+from .permissions import (
+    JOURNALS_POST,
+    READ_FEATURE,
+    REPORTS_VIEW,
+    SHEETS_MANAGE,
+    SHEETS_WRITE_FEATURE,
+    WRITE_FEATURE,
+)
 from .posting import AdjustmentRefused, post_selected
 from .services import discard, save_adjustment
 from .validation import problems
 
 TB_BOOKS = (Book.ACCOUNTING, Book.TAX)
+#: The registered report whose ``/export`` is this screen as PDF / XLSX / CSV (K-10-T08).
+EXPORT_REPORT = "adjusted-trial-balance"
 
 
 def _money(value: Decimal) -> str:
@@ -177,6 +193,8 @@ def adjusted_body(result: AdjustedTrialBalance) -> dict[str, Any]:
         )
     )
     ids = {pk: str(value) for pk, value in public_ids.items()}
+    from .working_paper import available
+
     return {
         "book": result.book,
         "date_from": result.date_from.isoformat(),
@@ -189,6 +207,8 @@ def adjusted_body(result: AdjustedTrialBalance) -> dict[str, Any]:
             {"id": ref.public_id, "number": ref.number, "label": ref.label}
             for ref in result.adjustments
         ],
+        "export_report": EXPORT_REPORT,
+        "working_paper": {"available": available()},
     }
 
 
@@ -454,4 +474,84 @@ class ProposedAdjustmentPostView(APIView):
                     for o in outcomes
                 ]
             }
+        )
+
+
+class WorkingPaperInputSerializer(serializers.Serializer[Any]):
+    date_from = serializers.DateField(required=False, allow_null=True, default=None)
+    date_to = serializers.DateField(required=False, allow_null=True, default=None)
+    book = serializers.ChoiceField(
+        choices=[(b, b) for b in TB_BOOKS], required=False, default=Book.ACCOUNTING
+    )
+    template = serializers.CharField(
+        max_length=120, required=False, allow_blank=True, allow_null=True, default=None
+    )
+
+
+class WorkingPaperView(APIView):
+    """Send to working paper (K-10-T08): the L-03 hook (``numo9.adjustments.working_paper``)."""
+
+    @requires_permission(REPORTS_VIEW.key)
+    @requires_feature(READ_FEATURE)
+    @extend_schema(operation_id="reports_adjusted_tb_working_paper_options", responses={200: dict})
+    def get(self, request: Request, org: Any) -> Response:
+        from . import working_paper
+
+        return Response(
+            {
+                "available": working_paper.available(),
+                "templates": [
+                    {"key": t.key, "name": t.name} for t in working_paper.templates(_org())
+                ],
+            }
+        )
+
+    @requires_permission(SHEETS_MANAGE.key)
+    @requires_feature(SHEETS_WRITE_FEATURE)
+    @extend_schema(
+        operation_id="reports_adjusted_tb_working_paper",
+        summary="Send the adjusted trial balance to a working paper (L-03 template)",
+        request=WorkingPaperInputSerializer,
+        responses={201: dict, 409: dict},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        from numo9.reports.engine import ReportError, registry
+        from numo9.reports.runner import report_body
+
+        from . import working_paper
+
+        incoming = WorkingPaperInputSerializer(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        data = incoming.validated_data
+        organisation = _org()
+        raw = {"book": data["book"]}
+        for name in ("date_from", "date_to"):
+            if data.get(name):
+                raw[name] = data[name].isoformat()
+        try:
+            body = report_body(
+                organisation, registry.get(EXPORT_REPORT), raw, today=timezone.localdate()
+            )
+        except ReportError as error:
+            return _bad(error.code, str(error))
+        params = body["params"]
+        try:
+            made = working_paper.send(
+                working_paper.WorkingPaperRequest(
+                    organisation=organisation,
+                    user=_user(request),
+                    book=params["book"],
+                    date_from=dt.date.fromisoformat(params["date_from"]),
+                    date_to=dt.date.fromisoformat(params["date_to"]),
+                    template=data.get("template") or None,
+                    body=body,
+                )
+            )
+        except working_paper.WorkingPaperUnavailable as error:
+            return Response(
+                {"code": error.code, "detail": " ".join(error.messages)},
+                status=status.HTTP_409_CONFLICT,
+            )
+        return Response(
+            {"id": made.id, "name": made.name, "url": made.url}, status=status.HTTP_201_CREATED
         )

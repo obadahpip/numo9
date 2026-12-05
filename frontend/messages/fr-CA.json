@@ -7336,7 +7336,16 @@
       "typeTaxAdjustment": "Ajustement fiscal",
       "unbalanced": "Les colonnes ajustées présentent un écart de {difference} : un ajustement n'est pas encore équilibré. Il ne pourra être reporté qu'une fois équilibré.",
       "unknownError": "Veuillez réessayer.",
-      "update": "Mettre à jour"
+      "update": "Mettre à jour",
+      "workingPaper": {
+        "body": "Crée une feuille de travail à partir de cette exécution : le livre, la période, chaque ligne et les totaux, exactement comme à l'écran.",
+        "create": "Créer la feuille de travail",
+        "made": "Ouvrir {name}",
+        "send": "Envoyer vers une feuille de travail",
+        "soon": "Les modèles de feuilles de travail arrivent bientôt.",
+        "template": "Modèle",
+        "title": "Envoyer vers une feuille de travail"
+      }
     }
   },
   "routes": {

@@ -7336,7 +7336,16 @@
       "typeTaxAdjustment": "Tax adjustment",
       "unbalanced": "The adjusted columns are out by {difference}: an adjustment isn't balanced yet. It can't be posted until it is.",
       "unknownError": "Please try again.",
-      "update": "Update"
+      "update": "Update",
+      "workingPaper": {
+        "body": "Creates a working paper from this run: the book, the period, every row and the totals, exactly as on the screen.",
+        "create": "Create working paper",
+        "made": "Open {name}",
+        "send": "Send to working paper",
+        "soon": "Working paper templates are coming soon.",
+        "template": "Template",
+        "title": "Send to working paper"
+      }
     }
   },
   "routes": {

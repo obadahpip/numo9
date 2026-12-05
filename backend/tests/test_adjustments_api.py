@@ -262,7 +262,7 @@ def test_without_accounting_the_402_names_accounting(ctx: dict[str, Any]) -> Non
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.adjustments_sweep_urls")
-    assert len(results) == 4
+    assert len(results) == 5
     assert [r.problems for r in results if not r.ok] == []
 
 

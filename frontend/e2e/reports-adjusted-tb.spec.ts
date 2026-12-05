@@ -111,3 +111,18 @@ test("Post selected confirms and lists the outcome", async ({ page }) => {
   expect(seen.posted[0]).toEqual({ adjustments: [IDS.aje2] });
   await expect(page.getByText("AJE-2 posted as JE-000015.")).toBeVisible();
 });
+
+test("K-10-T08: export links carry the period and book; Send to working paper waits for L-03", async ({
+  page,
+}) => {
+  await serve(page);
+  await page.goto("/o/acme/reports/adjusted-trial-balance");
+  await page.getByText("Export").click();
+  await expect(page.locator('[data-export="xlsx"]')).toHaveAttribute(
+    "href",
+    "/api/v1/o/acme/reports/adjusted-trial-balance/export?date_from=2026-01-01&date_to=2026-12-31&book=accounting&file=xlsx",
+  );
+  const send = page.getByRole("button", { name: "Send to working paper" });
+  await expect(send).toBeDisabled();
+  await expect(page.getByText("Working paper templates are coming soon.")).toBeVisible();
+});

@@ -447,3 +447,43 @@ export const drawer = defineMessages({
     description: "Saves and opens a blank adjustment",
   },
 });
+
+/** Send to working paper (K-10-T08). */
+export const wp = defineMessages({
+  send: {
+    id: "reports.adjusted.workingPaper.send",
+    defaultMessage: "Send to working paper",
+    description: "Button sending the adjusted trial balance to a working paper template (L-03)",
+  },
+  soon: {
+    id: "reports.adjusted.workingPaper.soon",
+    defaultMessage: "Working paper templates are coming soon.",
+    description: "Note under the disabled Send to working paper button",
+  },
+  title: {
+    id: "reports.adjusted.workingPaper.title",
+    defaultMessage: "Send to working paper",
+    description: "Title of the Send to working paper dialog",
+  },
+  body: {
+    id: "reports.adjusted.workingPaper.body",
+    defaultMessage:
+      "Creates a working paper from this run: the book, the period, every row and the totals, exactly as on the screen.",
+    description: "Body of the Send to working paper dialog",
+  },
+  template: {
+    id: "reports.adjusted.workingPaper.template",
+    defaultMessage: "Template",
+    description: "Working paper template picker",
+  },
+  create: {
+    id: "reports.adjusted.workingPaper.create",
+    defaultMessage: "Create working paper",
+    description: "Creates the working paper",
+  },
+  made: {
+    id: "reports.adjusted.workingPaper.made",
+    defaultMessage: "Open {name}",
+    description: "Link to the working paper just created",
+  },
+});

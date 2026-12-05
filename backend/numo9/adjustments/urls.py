@@ -9,6 +9,11 @@ ORG = "o/<uuid:org>/"
 urlpatterns = [
     path(f"{ORG}reports/adjusted-tb", api.AdjustedTrialBalanceView.as_view(), name="adjusted-tb"),
     path(
+        f"{ORG}reports/adjusted-tb/working-paper",
+        api.WorkingPaperView.as_view(),
+        name="adjusted-tb-working-paper",
+    ),
+    path(
         f"{ORG}reports/proposed-adjustments",
         api.ProposedAdjustmentListView.as_view(),
         name="proposed-adjustments",

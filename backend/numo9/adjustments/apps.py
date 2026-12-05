@@ -17,6 +17,7 @@ class AdjustmentsConfig(AppConfig):
         from numo9.ledger.services import POSTED_HOOKS
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
+        from . import report  # noqa: F401  # K-10-T08: the report (export) registers itself
         from .posting import mark_posted
 
         # K-10-T05: an adjustment's journal posted (at once or on approval) → the adjustment is

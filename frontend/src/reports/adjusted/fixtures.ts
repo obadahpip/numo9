@@ -127,6 +127,8 @@ export const TB: AdjustedTrialBalance = {
   balanced: true,
   difference: z,
   adjustments: [AJE1, AJE2],
+  export_report: "adjusted-trial-balance",
+  working_paper: { available: false },
 };
 
 const line = (
