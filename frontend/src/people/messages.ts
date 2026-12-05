@@ -724,3 +724,194 @@ export const imm = defineMessages({
     description: "Link",
   },
 });
+
+/** The department tree editor (M-02-T09). */
+export const dtm = defineMessages({
+  title: {
+    id: "people.departments.title",
+    defaultMessage: "Departments & positions",
+    description: "Heading",
+  },
+  tree: {
+    id: "people.departments.tree",
+    defaultMessage: "Departments",
+    description: "Accessible name of the department tree",
+  },
+  add: { id: "people.departments.add", defaultMessage: "New department", description: "Button" },
+  orgChart: {
+    id: "people.departments.orgChart",
+    defaultMessage: "Org chart",
+    description: "Link to the org chart",
+  },
+  filter: {
+    id: "people.departments.filter",
+    defaultMessage: "Filter departments",
+    description: "Search box",
+  },
+  showArchived: {
+    id: "people.departments.showArchived",
+    defaultMessage: "Show archived",
+    description: "Checkbox",
+  },
+  counts: {
+    id: "people.departments.counts",
+    defaultMessage:
+      "{people, plural, one {# person} other {# people}} · {positions, plural, one {# position} other {# positions}}",
+    description: "Under a department in the tree",
+  },
+  archivedBadge: {
+    id: "people.departments.archivedBadge",
+    defaultMessage: "Archived",
+    description: "Badge",
+  },
+  dragHandle: {
+    id: "people.departments.dragHandle",
+    defaultMessage: "Move {name}",
+    description: "Drag handle (drag onto another department)",
+  },
+  moveTo: {
+    id: "people.departments.moveTo",
+    defaultMessage: "Move to…",
+    description: "Keyboard alternative to drag and drop: choose the new parent",
+  },
+  moveToLabel: {
+    id: "people.departments.moveToLabel",
+    defaultMessage: "Move {name} to…",
+    description: "Accessible name of a row's Move to… list",
+  },
+  topLevel: {
+    id: "people.departments.topLevel",
+    defaultMessage: "Top level",
+    description: "Parent option: no parent",
+  },
+  dropHint: {
+    id: "people.departments.dropHint",
+    defaultMessage:
+      "Drag a department onto another to move it under it, or use Move to… from the keyboard.",
+    description: "Hint under the tree",
+  },
+  empty: {
+    id: "people.departments.empty",
+    defaultMessage: "No departments yet. Add the first one — Operations, Sales, Finance…",
+    description: "Empty state",
+  },
+  failed: {
+    id: "people.departments.failed",
+    defaultMessage: "The departments couldn't be loaded.",
+    description: "Error state",
+  },
+  retry: { id: "people.departments.retry", defaultMessage: "Try again", description: "Button" },
+  code: { id: "people.departments.code", defaultMessage: "Code", description: "Field" },
+  name: { id: "people.departments.name", defaultMessage: "Name", description: "Field" },
+  parent: {
+    id: "people.departments.parent",
+    defaultMessage: "Parent department",
+    description: "Field",
+  },
+  tracking: {
+    id: "people.departments.tracking",
+    defaultMessage: "Cost centre (tracking)",
+    description: "Field: tracking option payroll journal lines carry",
+  },
+  trackingHint: {
+    id: "people.departments.trackingHint",
+    defaultMessage: "Payroll journal lines carry department = this value; the code when empty.",
+    description: "Hint",
+  },
+  save: { id: "people.departments.save", defaultMessage: "Save", description: "Button" },
+  create: {
+    id: "people.departments.create",
+    defaultMessage: "Add department",
+    description: "Button of the new-department form",
+  },
+  cancel: { id: "people.departments.cancel", defaultMessage: "Cancel", description: "Button" },
+  archive: {
+    id: "people.departments.archive",
+    defaultMessage: "Archive department",
+    description: "Button",
+  },
+  restore: {
+    id: "people.departments.restore",
+    defaultMessage: "Restore",
+    description: "Button for an archived department",
+  },
+  moved: {
+    id: "people.departments.moved",
+    defaultMessage: "{name} moved under {parent}.",
+    description: "Toast after a move",
+  },
+  movedTop: {
+    id: "people.departments.movedTop",
+    defaultMessage: "{name} moved to the top level.",
+    description: "Toast after a move to the top",
+  },
+  archived: {
+    id: "people.departments.archived",
+    defaultMessage: "{name} archived.",
+    description: "Toast after archiving",
+  },
+  undo: { id: "people.departments.undo", defaultMessage: "Undo", description: "Toast action" },
+  undoAlt: {
+    id: "people.departments.undoAlt",
+    defaultMessage: "Move it back with Move to…, or restore it from Show archived.",
+    description: "How to undo without the toast",
+  },
+  region: {
+    id: "people.departments.region",
+    defaultMessage: "Notifications ({hotkey})",
+    description: "Toast region",
+  },
+  close: { id: "people.departments.close", defaultMessage: "Close", description: "Toast ×" },
+  refused: {
+    id: "people.departments.refused",
+    defaultMessage: "Not done: {reason}",
+    description: "A refused move / save / archive",
+  },
+  positions: {
+    id: "people.departments.positions",
+    defaultMessage: "Positions",
+    description: "Heading",
+  },
+  positionTitle: {
+    id: "people.departments.positionTitle",
+    defaultMessage: "Title",
+    description: "Column / field",
+  },
+  fte: { id: "people.departments.fte", defaultMessage: "FTE", description: "Column / field" },
+  payGrade: {
+    id: "people.departments.payGrade",
+    defaultMessage: "Pay grade",
+    description: "Column",
+  },
+  gradeRange: {
+    id: "people.departments.gradeRange",
+    defaultMessage: "{min} – {max}",
+    description: "Pay grade range",
+  },
+  gradeMin: {
+    id: "people.departments.gradeMin",
+    defaultMessage: "Pay grade minimum",
+    description: "Field",
+  },
+  gradeMax: {
+    id: "people.departments.gradeMax",
+    defaultMessage: "Pay grade maximum",
+    description: "Field",
+  },
+  people: { id: "people.departments.people", defaultMessage: "People", description: "Column" },
+  addPosition: {
+    id: "people.departments.addPosition",
+    defaultMessage: "Add position",
+    description: "Button",
+  },
+  noPositions: {
+    id: "people.departments.noPositions",
+    defaultMessage: "No positions in this department yet.",
+    description: "Empty positions",
+  },
+  pick: {
+    id: "people.departments.pick",
+    defaultMessage: "Choose a department to see its details and positions.",
+    description: "Detail panel without a selection",
+  },
+});

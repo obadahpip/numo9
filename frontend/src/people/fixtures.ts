@@ -3,6 +3,7 @@
  * test number 046 454 286 — the clear value only appears in reveal answers.
  */
 import type { Worker, WorkerPage, WorkerRow } from "./api";
+import type { Department, Position } from "./structureApi";
 
 export const ORG = "0a6c5a8e-3f7b-4c51-9d0e-1b2c3d4e5f60";
 export const WORKER_ID = "5d1f2e3a-4b5c-4d6e-8f70-81a2b3c4d5e6";
@@ -94,3 +95,50 @@ export const GATED_HR = {
   product_name: "Payroll",
   packages: [{ code: "complete", name: "Complete" }],
 };
+
+export const dept = (over: Partial<Department> = {}): Department => ({
+  id: "d0000000-0000-4000-8000-000000000001",
+  code: "OPS",
+  name: "Operations",
+  parent: null,
+  tracking_option: "OPS",
+  archived: false,
+  people: 12,
+  positions: 4,
+  ...over,
+});
+
+export const DEPARTMENTS: Department[] = [
+  dept(),
+  dept({
+    id: "d0000000-0000-4000-8000-000000000002",
+    code: "WHS",
+    name: "Warehouse",
+    parent: "d0000000-0000-4000-8000-000000000001",
+    people: 7,
+    positions: 2,
+  }),
+  dept({
+    id: "d0000000-0000-4000-8000-000000000003",
+    code: "WHS-N",
+    name: "Warehouse North",
+    parent: "d0000000-0000-4000-8000-000000000002",
+    people: 3,
+    positions: 1,
+  }),
+  dept({ id: "d0000000-0000-4000-8000-000000000004", code: "FIN", name: "Finance", people: 4 }),
+];
+
+export const POSITIONS: Position[] = [
+  {
+    id: "p0000000-0000-4000-8000-000000000001",
+    title: "Warehouse lead",
+    department: "d0000000-0000-4000-8000-000000000002",
+    department_code: "WHS",
+    fte: "1.00",
+    pay_grade_min: "52000.00",
+    pay_grade_max: "64000.00",
+    archived: false,
+    people: 1,
+  },
+];
