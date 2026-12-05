@@ -25677,3 +25677,11 @@ msgstr ""
 
 msgid "pay items"
 msgstr ""
+
+#, python-format
+msgid "%(item)s for %(worker)s has no amount: open the calculator on the pay item and use its result."
+msgstr ""
+
+#, python-format
+msgid "%(item)s for %(worker)s needs an hourly rate: enter the rate on the pay item (the employee isn't paid by the hour)."
+msgstr ""

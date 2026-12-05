@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1748   Remaining: 1039   Progress: 62.72%
+TOTAL ATOMIC TASKS: 2787   Completed: 1749   Remaining: 1038   Progress: 62.76%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2165,7 +2165,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-03-T04 — Seed system item types (list above) with tax treatment flags
 ✅ N-03-T05 — Validation: each taxable benefit has box/code; flag combinations sane (e.g., reimbursement cannot be taxable)
 ✅ N-03-T06 — WorkerPayItem assignment (amount/rate, start/end dates, frequency)
-❌ N-03-T07 — Item calculation service (fixed, hours × rate × multiplier, % of base) producing PayRunItems
+✅ N-03-T07 — Item calculation service (fixed, hours × rate × multiplier, % of base) producing PayRunItems
 ❌ N-03-T08 — Taxable-benefit service: adds to taxable/pensionable bases, not insurable for non-cash; QC variants
 ❌ N-03-T09 — Automobile standby charge & operating benefit calculator (data-driven rates/km from edition MiscConstant)
 ❌ N-03-T10 — Group term life, housing, allowances handlers

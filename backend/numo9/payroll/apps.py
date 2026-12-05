@@ -68,6 +68,17 @@ class PayrollConfig(AppConfig):
 
         on_activation(PRODUCT, seed_on_activation)
 
+        # Pay items become run items before any other calculator runs (N-03-T07), and as soon
+        # as a run is populated.
+        from .items import apply_pay_items
+        from .population import POPULATION_HOOKS
+        from .runs import CALCULATORS
+
+        if apply_pay_items not in CALCULATORS:
+            CALCULATORS.insert(0, apply_pay_items)
+        if apply_pay_items not in POPULATION_HOOKS:
+            POPULATION_HOOKS.append(apply_pay_items)
+
         # The T4 / T4A / RL-1 box and code reference table (N-03-T03), re-seeded after every
         # migrate and flush (migration 0010 seeds it first).
         post_migrate.connect(_seed_box_codes, sender=self, dispatch_uid="payroll_box_codes")
