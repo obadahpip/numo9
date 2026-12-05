@@ -23873,3 +23873,81 @@ msgstr ""
 
 msgid "An answer that points to a side needs a weight above 0."
 msgstr ""
+
+msgid "This assessment is determined: start a new assessment to change answers."
+msgstr ""
+
+msgid "This worker is archived."
+msgstr ""
+
+msgid "No published classification factor set is in force."
+msgstr ""
+
+msgid "This question isn't part of the assessment's factor set."
+msgstr ""
+
+msgid "Answer Yes, No or Not sure."
+msgstr ""
+
+msgid "Determined"
+msgstr ""
+
+msgid "Employee-leaning"
+msgstr ""
+
+msgid "Contractor-leaning"
+msgstr ""
+
+msgid "Inconclusive"
+msgstr ""
+
+msgid "Statutory deductions — CPP/QPP, EI, income tax; T4"
+msgstr ""
+
+msgid "No withholding — payments on a T4A (box 048)"
+msgstr ""
+
+msgid "suggestion"
+msgstr ""
+
+msgid "employee points"
+msgstr ""
+
+msgid "contractor points"
+msgstr ""
+
+msgid "rationale"
+msgstr ""
+
+msgid "The answers that counted: factor, question, side, points, reason."
+msgstr ""
+
+msgid "suggested at"
+msgstr ""
+
+msgid "determination"
+msgstr ""
+
+msgid "determined by"
+msgstr ""
+
+msgid "determined at"
+msgstr ""
+
+msgid "classification assessment"
+msgstr ""
+
+msgid "classification assessments"
+msgstr ""
+
+msgid "assessment"
+msgstr ""
+
+msgid "answer"
+msgstr ""
+
+msgid "classification answer"
+msgstr ""
+
+msgid "classification answers"
+msgstr ""

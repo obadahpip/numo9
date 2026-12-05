@@ -29,10 +29,17 @@ import datetime as dt
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+
+from numo9.audit.mixins import AuditedModel
+from numo9.tenancy.models import OrgOwnedModel
+
+# numo9.people.models imports this module at its end (app loading), when WorkerType exists.
+from .models import WorkerType
 
 CRA = "cra"
 
@@ -329,3 +336,206 @@ class FactorQuestion(_FrozenGuard):
                 )
         if errors:
             raise ValidationError(errors)
+
+
+# ---- Assessments (N-11-T03) ----------------------------------------------------------------------
+
+
+class AssessmentStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    DETERMINED = "determined", _("Determined")
+
+
+class Suggestion(models.TextChoices):
+    """What the answers point to (N-11-T04) — never a decision."""
+
+    EMPLOYEE_LEANING = "employee_leaning", _("Employee-leaning")
+    CONTRACTOR_LEANING = "contractor_leaning", _("Contractor-leaning")
+    INCONCLUSIVE = "inconclusive", _("Inconclusive")
+
+
+class Treatment(models.TextChoices):
+    """Source-deduction treatment that follows a determination (N-11-T05)."""
+
+    STATUTORY = "statutory", _("Statutory deductions — CPP/QPP, EI, income tax; T4")
+    NO_WITHHOLDING = "no_withholding", _("No withholding — payments on a T4A (box 048)")
+
+
+class ClassificationAssessment(AuditedModel, OrgOwnedModel):
+    """One documented assessment of a worker against a factor set version (N-11-T03).
+
+    ``draft`` while the questionnaire is answered (at most one draft per worker); the suggestion
+    (``suggestion``, ``employee_points`` / ``contractor_points``, ``rationale`` — the "why" list,
+    ``suggested_at``) is stored by the suggestion engine (N-11-T04). A user's **determination**
+    (N-11-T05) makes it ``determined``: ``determination`` (employee / contractor), the
+    ``treatment`` that follows, ``effective_from``, ``reason``, ``determined_by`` /
+    ``determined_at``. A determined assessment is never edited (answers and evidence included); a
+    reassessment is a new assessment. Two determinations of a worker never start on the same day.
+    """
+
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="classification_assessments",
+        verbose_name=_("worker"),
+    )
+    factor_set = models.ForeignKey(
+        ClassificationFactorSet,
+        on_delete=models.PROTECT,
+        related_name="assessments",
+        verbose_name=_("factor set"),
+    )
+    status = models.CharField(
+        _("status"), max_length=12, choices=AssessmentStatus.choices, default=AssessmentStatus.DRAFT
+    )
+    suggestion = models.CharField(
+        _("suggestion"), max_length=20, choices=Suggestion.choices, blank=True
+    )
+    employee_points = models.PositiveIntegerField(_("employee points"), default=0)
+    contractor_points = models.PositiveIntegerField(_("contractor points"), default=0)
+    rationale = models.JSONField(
+        _("rationale"),
+        default=list,
+        blank=True,
+        help_text=_("The answers that counted: factor, question, side, points, reason."),
+    )
+    suggested_at = models.DateTimeField(_("suggested at"), null=True, blank=True)
+    determination = models.CharField(
+        _("determination"), max_length=12, choices=WorkerType.choices, blank=True
+    )
+    treatment = models.CharField(
+        _("treatment"), max_length=16, choices=Treatment.choices, blank=True
+    )
+    effective_from = models.DateField(_("effective from"), null=True, blank=True)
+    reason = models.TextField(_("reason"), blank=True)
+    determined_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("determined by"),
+    )
+    determined_at = models.DateTimeField(_("determined at"), null=True, blank=True)
+
+    #: A SIN or bank number typed into the reason never reaches the audit log (M-01-T07).
+    audit_scrub_text: ClassVar[bool] = True
+
+    class Meta:
+        ordering = ("worker", "-created_at")
+        verbose_name = _("classification assessment")
+        verbose_name_plural = _("classification assessments")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(status__in=AssessmentStatus.values),
+                name="people_assessment_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(suggestion="") | models.Q(suggestion__in=Suggestion.values),
+                name="people_assessment_suggestion_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(determination="")
+                | models.Q(determination__in=WorkerType.values),
+                name="people_assessment_determination_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(treatment="") | models.Q(treatment__in=Treatment.values),
+                name="people_assessment_treatment_valid",
+            ),
+            # A determination is complete: outcome, treatment, date, reason, who and when.
+            models.CheckConstraint(
+                condition=~models.Q(status=AssessmentStatus.DETERMINED)
+                | (
+                    ~models.Q(determination="")
+                    & ~models.Q(treatment="")
+                    & models.Q(effective_from__isnull=False)
+                    & ~models.Q(reason="")
+                    & models.Q(determined_at__isnull=False)
+                ),
+                name="people_assessment_determination_complete",
+            ),
+            models.UniqueConstraint(
+                fields=("worker",),
+                condition=models.Q(status=AssessmentStatus.DRAFT, deleted_at__isnull=True),
+                name="people_assessment_one_draft",
+            ),
+            models.UniqueConstraint(
+                fields=("worker", "effective_from"),
+                condition=models.Q(status=AssessmentStatus.DETERMINED, deleted_at__isnull=True),
+                name="people_assessment_one_per_day",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "worker", "status"), name="people_assessment_worker"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.worker} — {self.factor_set} ({self.get_status_display()})"
+
+    @property
+    def locked(self) -> bool:
+        return self.status != AssessmentStatus.DRAFT
+
+
+class FactorAnswer(AuditedModel, OrgOwnedModel):
+    """The answer to one question of an assessment (N-11-T03): Yes / No / Not sure and an optional
+    note (scrubbed of SIN / bank shapes). Evidence files are A-06 attachments on the answer
+    (``numo9.people.classification.attach_evidence``). Answers of a determined assessment can't
+    change (``people.classification.assessment_locked``); the question must belong to the
+    assessment's factor set (``people.classification.question_set``)."""
+
+    assessment = models.ForeignKey(
+        ClassificationAssessment,
+        on_delete=models.PROTECT,
+        related_name="answers",
+        verbose_name=_("assessment"),
+    )
+    question = models.ForeignKey(
+        FactorQuestion, on_delete=models.PROTECT, related_name="+", verbose_name=_("question")
+    )
+    answer = models.CharField(_("answer"), max_length=10, choices=Answer.choices)
+    note = models.CharField(_("note"), max_length=1000, blank=True)
+
+    audit_scrub_text: ClassVar[bool] = True
+
+    class Meta:
+        ordering = ("assessment", "question__factor__position", "question__position")
+        verbose_name = _("classification answer")
+        verbose_name_plural = _("classification answers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("assessment", "question"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="people_answer_once",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(answer__in=Answer.values), name="people_answer_valid"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.question.code}: {self.answer}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.assessment.locked:
+            raise _error(
+                "assessment",
+                _("This assessment is determined: start a new assessment to change answers."),
+                "people.classification.assessment_locked",
+            )
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        if (
+            self.question_id
+            and self.assessment_id
+            and self.question.factor.factor_set_id != self.assessment.factor_set_id
+        ):
+            raise _error(
+                "question",
+                _("This question isn't part of the assessment's factor set."),
+                "people.classification.question_set",
+            )

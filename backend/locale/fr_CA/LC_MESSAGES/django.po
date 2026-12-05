@@ -25611,6 +25611,84 @@ msgstr "Indiquez pourquoi cette réponse penche d’un côté : la raison figure
 msgid "An answer that points to a side needs a weight above 0."
 msgstr "Une réponse qui penche d’un côté doit avoir un poids supérieur à 0."
 
+msgid "This assessment is determined: start a new assessment to change answers."
+msgstr "Cette évaluation est déterminée : commencez une nouvelle évaluation pour changer les réponses."
+
+msgid "This worker is archived."
+msgstr "Ce travailleur est archivé."
+
+msgid "No published classification factor set is in force."
+msgstr "Aucun jeu de facteurs de classification publié n’est en vigueur."
+
+msgid "This question isn't part of the assessment's factor set."
+msgstr "Cette question ne fait pas partie du jeu de facteurs de l’évaluation."
+
+msgid "Answer Yes, No or Not sure."
+msgstr "Répondez Oui, Non ou Pas certain."
+
+msgid "Determined"
+msgstr "Déterminé"
+
+msgid "Employee-leaning"
+msgstr "Tendance employé"
+
+msgid "Contractor-leaning"
+msgstr "Tendance entrepreneur"
+
+msgid "Inconclusive"
+msgstr "Non concluant"
+
+msgid "Statutory deductions — CPP/QPP, EI, income tax; T4"
+msgstr "Retenues à la source — RPC/RRQ, AE, impôt sur le revenu; T4"
+
+msgid "No withholding — payments on a T4A (box 048)"
+msgstr "Aucune retenue — paiements déclarés sur un T4A (case 048)"
+
+msgid "suggestion"
+msgstr "suggestion"
+
+msgid "employee points"
+msgstr "points employé"
+
+msgid "contractor points"
+msgstr "points entrepreneur"
+
+msgid "rationale"
+msgstr "justification"
+
+msgid "The answers that counted: factor, question, side, points, reason."
+msgstr "Les réponses prises en compte : facteur, question, côté, points, raison."
+
+msgid "suggested at"
+msgstr "suggéré le"
+
+msgid "determination"
+msgstr "détermination"
+
+msgid "determined by"
+msgstr "déterminé par"
+
+msgid "determined at"
+msgstr "déterminé le"
+
+msgid "classification assessment"
+msgstr "évaluation de classification"
+
+msgid "classification assessments"
+msgstr "évaluations de classification"
+
+msgid "assessment"
+msgstr "évaluation"
+
+msgid "answer"
+msgstr "réponse"
+
+msgid "classification answer"
+msgstr "réponse de classification"
+
+msgid "classification answers"
+msgstr "réponses de classification"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

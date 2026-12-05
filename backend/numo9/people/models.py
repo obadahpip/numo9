@@ -817,7 +817,9 @@ class WorkerAssignment(AuditedModel, OrgOwnedModel):
 
 # Worker classification (N-11): models in their own module, registered with the app here.
 from .classification_models import (  # noqa: E402, F401
+    ClassificationAssessment,
     ClassificationFactorSet,
     Factor,
+    FactorAnswer,
     FactorQuestion,
 )
