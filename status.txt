@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1490   Remaining: 1297   Progress: 53.46%
+TOTAL ATOMIC TASKS: 2787   Completed: 1491   Remaining: 1296   Progress: 53.50%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1908,7 +1908,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ❌ L-03-T09 — i18n + guide
 
 [K-10]
-❌ K-10-T01 — Wireframes: adjusted TB grid, AJE drawer, row chips
+✅ K-10-T01 — Wireframes: adjusted TB grid, AJE drawer, row chips
 ❌ K-10-T02 — ProposedAdjustment (number, description, book, journal type, status Draft/Posted/Discarded) + lines
 ❌ K-10-T03 — Adjusted TB query (TB + draft adjustments per account)
 ❌ K-10-T04 — AJE validation (balanced, accounts active, book rules from K-07)
