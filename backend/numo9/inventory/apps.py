@@ -45,8 +45,11 @@ class InventoryConfig(AppConfig):
         from numo9.formulas.seeding import declare
 
         from .eoq_formulas import DEFAULTS as EOQ_DEFAULT_FORMULAS
+        from .pricing_formulas import DEFAULTS as MARGIN_DEFAULT_FORMULAS
 
         declare(*EOQ_DEFAULT_FORMULAS)
+        # … and the margin formulas of H-12-T03 (migration 0031 seeds them first).
+        declare(*MARGIN_DEFAULT_FORMULAS)
 
         # The EOQ engine answers the reorder suggestions' "use EOQ" rules (H-11-T10).
         from .eoq import engine_scope, eoq_for_rule
