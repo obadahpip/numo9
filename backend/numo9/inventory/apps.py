@@ -57,6 +57,13 @@ class InventoryConfig(AppConfig):
 
         set_eoq_provider(eoq_for_rule, engine_scope)
 
+        from .analytics_actions import set_markdown_provider
+        from .pricing_markdown import ScenarioMarkdown
+
+        # Movement & cover's markdown action opens a draft price scenario (H-12-T09 replaces the
+        # H-10-T06 stub).
+        set_markdown_provider(ScenarioMarkdown())
+
         from numo9.audit.query import register_scope
 
         # The locations' history in the audit viewer: ``?scope=locations`` (H-03-T14).
