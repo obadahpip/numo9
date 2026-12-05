@@ -4,7 +4,7 @@ from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
 #: The record types of the people (HR) audit history (M-01).
-PEOPLE_AUDIT_TYPES = ("people.Worker",)
+PEOPLE_AUDIT_TYPES = ("people.Worker", "people.Department")
 
 
 class PeopleConfig(AppConfig):
@@ -42,6 +42,7 @@ class PeopleConfig(AppConfig):
         # The workers' history in the audit viewer: ``?scope=people``.
         register_scope("people", PEOPLE_AUDIT_TYPES)
         SWEEP_FACTORIES["people.Worker"] = _sweep_worker
+        SWEEP_FACTORIES["people.Department"] = _sweep_department
 
 
 def _sweep_worker(organisation: Any) -> Any:
@@ -60,4 +61,17 @@ def _sweep_worker(organisation: Any) -> Any:
             email="sweep@example.ca",
             province_of_employment="ON",
             hire_date=dt.date(2026, 1, 5),
+        )
+
+
+def _sweep_department(organisation: Any) -> Any:
+    import uuid
+
+    from numo9.tenancy.context import org_context
+
+    from .models import Department
+
+    with org_context(organisation):
+        return Department.objects.create(
+            organisation=organisation, code=f"D{uuid.uuid4().hex[:6]}", name="Sweep"
         )

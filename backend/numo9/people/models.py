@@ -458,3 +458,98 @@ class EmploymentPeriod(OrgOwnedModel):
     def __str__(self) -> str:
         end = self.end_date.isoformat() if self.end_date else "…"
         return f"{self.start_date.isoformat()} – {end}"
+
+
+DEPARTMENT_CODE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,19}$")
+
+
+class Department(AuditedModel, OrgOwnedModel):
+    """A department of the organisation (M-02-T02): a tree through ``parent``.
+
+    - ``code`` — short, unique in the organisation with case ignored among live departments
+      (``OPS``, ``WHS-N``: letters, digits, ``_ . -``, 20 characters);
+    - ``name``;
+    - ``parent`` — the department it sits under (empty = top level); never itself or one of its
+      own sub-departments (``numo9.people.structure.check_parent``, M-02-T03);
+    - ``tracking_option`` — the cost centre: payroll journal lines carry the tracking category
+      ``department`` with this option (M-02-T07); the code when left empty.
+
+    Archiving is a soft delete, refused while people are assigned to its positions (M-02-T08).
+    """
+
+    code = models.CharField(_("code"), max_length=20)
+    name = models.CharField(_("name"), max_length=120)
+    parent = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="children",
+        verbose_name=_("parent department"),
+    )
+    tracking_option = models.CharField(
+        _("cost centre (tracking option)"),
+        max_length=64,
+        blank=True,
+        help_text=_("Payroll journal lines carry department = this value; the code when empty."),
+    )
+
+    class Meta:
+        ordering = ("code",)
+        verbose_name = _("department")
+        verbose_name_plural = _("departments")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("code"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="people_department_code_unique",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(parent=models.F("id")),
+                name="people_department_not_own_parent",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.code} · {self.name}"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+        self.code = (self.code or "").strip()
+        self.name = (self.name or "").strip()
+        self.tracking_option = (self.tracking_option or "").strip()
+        if not DEPARTMENT_CODE.match(self.code):
+            errors.setdefault("code", []).append(
+                ValidationError(
+                    _("Use up to 20 letters, digits, _ . or -, starting with a letter or digit."),
+                    code="people.department.code_format",
+                )
+            )
+        elif (
+            Department.objects.filter(
+                organisation_id=self.organisation_id,
+                code__iexact=self.code,
+                deleted_at__isnull=True,
+            )
+            .exclude(pk=self.pk)
+            .exists()
+        ):
+            errors.setdefault("code", []).append(
+                ValidationError(
+                    _("Department code %(code)s is already used."),
+                    code="people.department.code_taken",
+                    params={"code": self.code},
+                )
+            )
+        if not self.name:
+            errors.setdefault("name", []).append(
+                ValidationError(_("Give the department a name."), code="people.department.name")
+            )
+        if errors:
+            raise PeopleError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self.tracking_option:
+            self.tracking_option = self.code
+        super().save(*args, **kwargs)
