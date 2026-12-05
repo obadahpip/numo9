@@ -20,6 +20,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .locking import assert_unlocked
 from .models import SheetsError, VersionReason, Workbook
 
 ROLES = ("prepared", "reviewed")
@@ -51,6 +52,7 @@ def sign_off(workbook: Workbook, role: str, user: Any, *, read_only: bool = Fals
         locked = Workbook._base_manager.select_for_update().get(pk=workbook.pk)
         if read_only or locked.read_only:
             raise SheetsError.on("role", _("This sheet is read-only."), "sheets.workbook.read_only")
+        assert_unlocked(locked, user)  # L-03-T06
         if role == "prepared":
             if locked.prepared_at is not None:
                 raise SheetsError.on(

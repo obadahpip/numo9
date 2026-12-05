@@ -63,6 +63,7 @@ from .accounts import has_ledger_calls, needs_chart, show_cells
 from .cells import MAX_COLS, MAX_ROWS
 from .ledger import Chart
 from .ledger_functions import close_scope, current_scope, open_scope
+from .locking import assert_unlocked, period_lock
 from .models import (
     CellData,
     SheetsError,
@@ -89,6 +90,7 @@ CONFLICT_CODES = frozenset(
         "sheets.signoff.self_review",
         "sheets.signoff.already",
         "sheets.signoff.not_prepared",
+        "sheets.workbook.locked",
     }
 )
 
@@ -199,8 +201,14 @@ def tab_body(sheet: Worksheet) -> dict[str, Any]:
     }
 
 
-def workbook_body(workbook: Workbook, tabs: list[Worksheet] | None = None) -> dict[str, Any]:
+def workbook_body(
+    workbook: Workbook, tabs: list[Worksheet] | None = None, *, lock: bool = True
+) -> dict[str, Any]:
+    """The workbook for the API; ``lock`` adds the period lock of the requesting person
+    (L-03-T06: ``read_only`` and ``lock`` with its reason) — off in the list (one query per row)."""
     tabs = tabs if tabs is not None else list(workbook.live_sheets())
+    scope = current_scope()
+    period = period_lock(workbook, scope.user if scope else None) if lock else None
     return {
         "id": str(workbook.public_id),
         "name": workbook.name,
@@ -209,7 +217,8 @@ def workbook_body(workbook: Workbook, tabs: list[Worksheet] | None = None) -> di
         "tags": workbook.tags,
         "template_origin": workbook.template_origin,
         "version": workbook.version,
-        "read_only": workbook.read_only,
+        "read_only": workbook.read_only or period is not None,
+        "lock": period,
         "updated_at": workbook.updated_at,
         "updated_by": _person(workbook.updated_by),
         "url": f"/o/{workbook.organisation.public_id}/accounting/sheets/{workbook.public_id}",
@@ -298,7 +307,8 @@ class WorkbookListView(LedgerScoped):
         return Response(
             {
                 "results": [
-                    {**workbook_body(w, []), "tab_count": getattr(w, "tab_count", 0)} for w in found
+                    {**workbook_body(w, [], lock=False), "tab_count": getattr(w, "tab_count", 0)}
+                    for w in found
                 ],
                 "count": len(found),
                 "tags": all_tags,
@@ -348,6 +358,10 @@ class WorkbookDetailView(LedgerScoped):
     def patch(self, request: Request, org: Any, public_id: Any) -> Response:
         workbook = _workbook(public_id)
         data = _valid(WorkbookSerializer, request.data, partial=True)
+        try:
+            assert_unlocked(workbook, _user(request))
+        except DjangoValidationError as error:
+            return _refused(error)
         for name in ("name", "period_start", "period_end", "tags"):
             if name in data:
                 setattr(workbook, name, data[name])
@@ -362,7 +376,12 @@ class WorkbookDetailView(LedgerScoped):
     @requires_feature(WRITE)
     @extend_schema(operation_id="sheets_delete", responses={204: None})
     def delete(self, request: Request, org: Any, public_id: Any) -> Response:
-        _workbook(public_id).soft_delete()
+        workbook = _workbook(public_id)
+        try:
+            assert_unlocked(workbook, _user(request))
+        except DjangoValidationError as error:
+            return _refused(error)
+        workbook.soft_delete()
         return Response(status=204)
 
 
@@ -387,6 +406,7 @@ class TabListView(LedgerScoped):
         workbook = _workbook(public_id)
         data = _valid(TabSerializer, request.data)
         try:
+            assert_unlocked(workbook, _user(request))
             with transaction.atomic():
                 sheet = Worksheet.add(workbook, data.get("name", ""), created_by=_user(request))
                 Workbook._base_manager.filter(pk=workbook.pk).update(version=workbook.version + 1)
@@ -435,6 +455,7 @@ class TabDetailView(LedgerScoped):
                 status=409,
             )
         try:
+            assert_unlocked(sheet.workbook, _user(request))
             with transaction.atomic():
                 for name in ("frozen_rows", "frozen_cols", "col_widths"):
                     if name in data:
@@ -460,6 +481,7 @@ class TabDetailView(LedgerScoped):
     ) -> Response:
         sheet = _tab(workbook_public_id, public_id)
         try:
+            assert_unlocked(sheet.workbook, _user(request))
             delete_tab(sheet)
             refresh_values(sheet.workbook)
             clear_signoffs(sheet.workbook, _user(request))
@@ -570,6 +592,7 @@ class WorkbookRefreshView(LedgerScoped):
         if (
             not workbook.read_only
             and user is not None
+            and period_lock(workbook, user) is None
             and has_perm(user, workbook.organisation, SHEETS_MANAGE.key)
         ):
             store_values(workbook, values)

@@ -68,6 +68,7 @@ import { FormulaBar, type CommitMove } from "./FormulaBar";
 import { drillHref, drillTarget, isLedgerCell } from "./ledger";
 import { LedgerDialog } from "./LedgerDialog";
 import { lm } from "./ledgerMessages";
+import { tm } from "./templateMessages";
 import { SheetTabs } from "./SheetTabs";
 import { parsed } from "./engine/workbook";
 import { ParseError, references } from "./engine/parser";
@@ -910,6 +911,25 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
           {fm(KEYS_MESSAGES.title)}
         </Button>
       </div>
+      {workbook.lock ? (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-3 rounded-sm border border-border-strong bg-surface-subtle p-3 text-sm"
+          data-period-lock=""
+        >
+          <div className="flex flex-col gap-1">
+            <strong>{fm(tm.locked)}</strong>
+            <span>{workbook.lock.message}</span>
+            <span>{fm(tm.lockedHint)}</span>
+          </div>
+          <Link
+            className="font-semibold text-fg-link underline"
+            href={`/o/${org}/settings/lock-dates`}
+          >
+            {fm(tm.openLockDates)}
+          </Link>
+        </div>
+      ) : null}
       {stale ? (
         <div
           role="status"

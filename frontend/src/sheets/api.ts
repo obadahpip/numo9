@@ -29,6 +29,26 @@ export interface Workbook {
   updated_by: string | null;
   url: string;
   tabs: TabSummary[];
+  /** The period lock that makes the sheet read-only for this person (L-03-T06). */
+  lock?: PeriodLock | null;
+  /** Prepared by / Reviewed by (L-03-T05). */
+  signoffs?: Signoffs;
+}
+
+export interface PeriodLock {
+  kind: "lock" | "closed";
+  date?: string;
+  message: string;
+}
+
+export interface Signoff {
+  by: string;
+  at: string;
+}
+
+export interface Signoffs {
+  prepared: Signoff | null;
+  reviewed: Signoff | null;
 }
 
 export interface TabData extends TabSummary {

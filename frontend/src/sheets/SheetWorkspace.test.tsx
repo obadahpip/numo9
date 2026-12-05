@@ -292,4 +292,32 @@ describe("SheetWorkspace — keyboard shortcuts (L-01-T16)", () => {
     expect(screen.queryByText(/The ledger changed/)).toBeNull();
     expect(cellOf(grid, "F2")).not.toHaveClass("italic");
   });
+  it("a sheet of a locked GL period is read-only with the unlock hint (L-03-T06)", async () => {
+    const server = new FakeSheetsServer();
+    server.workbook = {
+      ...server.workbook,
+      read_only: true,
+      lock: {
+        kind: "lock",
+        date: "2026-12-31",
+        message:
+          "The General ledger lock date is 2026-12-31 (everyone): changes dated on or before it are refused.",
+      },
+    };
+    const { grid, user } = await open(server);
+    const banner = document.querySelector<HTMLElement>("[data-period-lock]")!;
+    expect(banner).toHaveTextContent("Read-only: this sheet's period is locked.");
+    expect(banner).toHaveTextContent("General ledger lock date is 2026-12-31");
+    expect(within(banner).getByRole("link", { name: "Open lock dates" })).toHaveAttribute(
+      "href",
+      `/o/${ORG}/settings/lock-dates`,
+    );
+    expect(screen.getByText("Read-only")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Insert ledger value" })).toBeDisabled();
+    fireEvent.mouseDown(cellOf(grid, "D2"), { button: 0 });
+    grid.focus();
+    await user.keyboard("999{Enter}");
+    expect(cellOf(grid, "D2")).not.toHaveTextContent("999");
+    expect(server.patches).toHaveLength(0);
+  });
 });

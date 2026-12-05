@@ -9084,6 +9084,11 @@
       "staleCell": "Out of date — Refresh all",
       "title": "Insert ledger value in {cell}",
       "to": "To"
+    },
+    "lock": {
+      "hint": "To change it, unlock the period in Settings › Lock dates.",
+      "open": "Open lock dates",
+      "title": "Read-only: this sheet's period is locked."
     }
   },
   "shell": {

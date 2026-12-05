@@ -9084,6 +9084,11 @@
       "staleCell": "Plus à jour — Tout actualiser",
       "title": "Insérer une valeur du grand livre dans {cell}",
       "to": "Au"
+    },
+    "lock": {
+      "hint": "Pour la modifier, déverrouillez la période dans Paramètres › Dates de verrouillage.",
+      "open": "Ouvrir les dates de verrouillage",
+      "title": "Lecture seule : la période de cette feuille est verrouillée."
     }
   },
   "shell": {

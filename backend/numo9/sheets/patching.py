@@ -43,6 +43,7 @@ from django.utils.translation import gettext_lazy as _
 from .accounts import bind, literal_codes
 from .cells import is_blank, validate_cell
 from .ledger import Chart
+from .locking import assert_unlocked
 from .models import CellChange, CellData, SheetsError, Worksheet
 from .recalc import formula_values, workbook_cells
 from .signoff import clear_signoffs
@@ -125,6 +126,7 @@ def apply_patch(
     """Apply ``changes`` made on ``base_version`` of ``sheet`` (module docstring)."""
     if sheet.workbook.read_only or sheet.deleted_at is not None:
         raise SheetsError.on("cells", _("This sheet is read-only."), "sheets.workbook.read_only")
+    assert_unlocked(sheet.workbook, user)  # L-03-T06: a locked GL period
     if len(changes) > MAX_CHANGES:
         raise PatchError(
             [
