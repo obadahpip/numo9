@@ -195,6 +195,12 @@ const labels = defineMessages({
     defaultMessage: "Loans",
     description: "Module name (FN-01): the loan register (Finance)",
   },
+  creditTerms: {
+    id: "routes.creditTerms",
+    defaultMessage: "Credit terms & interest",
+    description:
+      "Route label (FN-04): discounts captured / missed, interest charged / received, interest run",
+  },
   financeSettings: {
     id: "routes.financeSettings",
     defaultMessage: "Finance settings",
@@ -747,6 +753,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "finance.loans.read",
     label: labels.loans,
     aliases: ["finance", "loans", "loan", "financing", "finance/loans/list"],
+  },
+  {
+    // FN-04-T15: Credit terms & interest — discount analytics, interest tabs, interest run.
+    path: "finance/credit-terms",
+    feature: "finance.credit_terms.read",
+    label: labels.creditTerms,
+    aliases: ["credit-terms-interest", "discounts", "interest-run", "late-interest"],
   },
   {
     // FN-04-T11: Finance settings — the credit terms accounts (Finance product).
