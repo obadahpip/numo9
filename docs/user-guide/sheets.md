@@ -183,6 +183,20 @@ formats, comments, tabs and sign-offs are off. You can still read, copy, save a 
 restore a copy. To change the sheet, the period has to be unlocked first. An *advisers only* lock
 still lets your accountant edit.
 
+## Excel import and export
+
+- **Import**: drop an Excel workbook (.xlsx, up to 25 MB) on the sheets list, or choose it. Each
+  worksheet becomes a tab with its values, formulas, number formats, comments, merged cells,
+  column widths and frozen panes. The file is checked first: it must really be an Excel workbook,
+  and it's scanned for viruses — an infected file is refused, and if the scanner is busy the import
+  waits for you to try again.
+- Formulas Numo9 can't calculate (for example INDEX, SUMIFS, TODAY, whole-column references like
+  `A:A`, other workbooks) are **never dropped**: the cell keeps the value Excel showed, gets a note
+  with the original formula, and the import report lists every such cell.
+- **Export to Excel** (toolbar) downloads the sheet with its formulas, formats, comments and
+  merged cells; Excel recalculates the formulas when it opens the file. Ledger values (GL, GLBAL,
+  TB…) are written as the amounts you see, with the formula in a note.
+
 ## Keyboard shortcuts
 
 The same list opens in the sheet with **Ctrl+/** (⌘+/ on a Mac). In French the keys are named

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:07-0500\n"
+"POT-Creation-Date: 2026-12-05 12:35-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23435,3 +23435,44 @@ msgstr "Relevé des opérations"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+msgid "Choose an Excel file (.xlsx)."
+msgstr "Choisissez un fichier Excel (.xlsx)."
+
+msgid "merged cells"
+msgstr "cellules fusionnées"
+
+msgid "Merged cells are ranges like A1:C1."
+msgstr "Les cellules fusionnées sont des plages comme A1:C1."
+
+#, python-format
+msgid "%(name)s isn't an Excel workbook: choose an .xlsx file."
+msgstr "%(name)s n'est pas un classeur Excel : choisissez un fichier .xlsx."
+
+#, python-format
+msgid "%(name)s can't be checked for viruses right now, so it wasn't imported. Try again in a few minutes."
+msgstr "%(name)s ne peut pas être vérifié contre les virus pour le moment, il n'a donc pas été importé. Réessayez dans quelques minutes."
+
+#, python-format
+msgid "%(name)s contains a virus (%(signature)s) and wasn't imported."
+msgstr "%(name)s contient un virus (%(signature)s) et n'a pas été importé."
+
+#, python-format
+msgid "%(name)s has no worksheet."
+msgstr "%(name)s n'a aucune feuille de calcul."
+
+#, python-format
+msgid "Only the first %(max)s worksheets were imported."
+msgstr "Seules les %(max)s premières feuilles de calcul ont été importées."
+
+#, python-format
+msgid "Imported from Excel: %(formula)s isn't supported, its value is kept."
+msgstr "Importé d'Excel : %(formula)s n'est pas prise en charge, sa valeur est conservée."
+
+#, python-format
+msgid "%(tab)s: %(count)s cells outside 10,000 rows × 200 columns or past 50,000 cells"
+msgstr "%(tab)s : %(count)s cellules hors des 10 000 lignes × 200 colonnes ou au-delà de 50 000 cellules"
+
+#, python-format
+msgid "Numo9 ledger formula (value as exported): %(formula)s"
+msgstr "Formule du grand livre Numo9 (valeur au moment de l'exportation) : %(formula)s"

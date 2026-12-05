@@ -21,7 +21,7 @@ from numo9.sheets.xlsx_io import import_xlsx, unsupported_reason
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
 from tests.journal_helpers import people
-from tests.sheet_xlsx_helpers import cached, working_paper
+from tests.sheet_xlsx_helpers import cached, clean_scan, working_paper
 
 pytestmark = pytest.mark.django_db
 
@@ -29,6 +29,11 @@ pytestmark = pytest.mark.django_db
 @pytest.fixture
 def org() -> Organisation:
     return Organisation.objects.create(name="Maple Bakery Inc.")
+
+
+@pytest.fixture(autouse=True)
+def _scanned(monkeypatch: pytest.MonkeyPatch) -> None:
+    clean_scan(monkeypatch)
 
 
 def test_the_report_lists_the_cells_and_their_values_are_kept(org: Organisation) -> None:

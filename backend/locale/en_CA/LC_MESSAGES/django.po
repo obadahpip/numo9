@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:07-0500\n"
+"POT-Creation-Date: 2026-12-05 12:35-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21541,4 +21541,45 @@ msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
 msgid "statement of financial position"
+msgstr ""
+
+msgid "Choose an Excel file (.xlsx)."
+msgstr ""
+
+msgid "merged cells"
+msgstr ""
+
+msgid "Merged cells are ranges like A1:C1."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't an Excel workbook: choose an .xlsx file."
+msgstr ""
+
+#, python-format
+msgid "%(name)s can't be checked for viruses right now, so it wasn't imported. Try again in a few minutes."
+msgstr ""
+
+#, python-format
+msgid "%(name)s contains a virus (%(signature)s) and wasn't imported."
+msgstr ""
+
+#, python-format
+msgid "%(name)s has no worksheet."
+msgstr ""
+
+#, python-format
+msgid "Only the first %(max)s worksheets were imported."
+msgstr ""
+
+#, python-format
+msgid "Imported from Excel: %(formula)s isn't supported, its value is kept."
+msgstr ""
+
+#, python-format
+msgid "%(tab)s: %(count)s cells outside 10,000 rows × 200 columns or past 50,000 cells"
+msgstr ""
+
+#, python-format
+msgid "Numo9 ledger formula (value as exported): %(formula)s"
 msgstr ""

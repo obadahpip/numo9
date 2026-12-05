@@ -837,7 +837,9 @@ class SignOffView(LedgerScoped):
 class WorkbookImportView(LedgerScoped):
     """``POST sheets/import`` (multipart ``file``) — a new sheet from an Excel workbook (L-04):
     tabs, values, formulas, formats, comments, merges, column widths, freeze panes; ``report``
-    lists the unsupported formulas (values kept) and anything left out (L-04-T02)."""
+    lists the unsupported formulas (values kept) and anything left out (L-04-T02). The file passes
+    A-06's limits (25 MB, real XLSX content) and the virus scan first (``numo9.sheets.uploads``,
+    L-04-T06)."""
 
     queryset = Workbook._base_manager.none()
     parser_classes = [MultiPartParser]
@@ -850,19 +852,18 @@ class WorkbookImportView(LedgerScoped):
         responses={201: OpenApiTypes.OBJECT},
     )
     def post(self, request: Request, org: Any) -> Response:
-        from numo9.files.models import MAX_FILE_SIZE
-
+        from .uploads import check_xlsx_content, check_xlsx_upload
         from .xlsx_io import import_xlsx
 
         upload = request.FILES.get("file")
         if upload is None:
             raise ValidationError({"file": [_("Choose an Excel file (.xlsx).")]})
-        if upload.size and upload.size > MAX_FILE_SIZE:
-            raise ValidationError({"file": [_("Files are limited to 25 MB.")]})
+        name = " ".join(str(upload.name or "sheet.xlsx").split())
+        check_xlsx_upload(name, int(upload.size or 0))  # A-06: type, empty, 25 MB — before reading
+        data = upload.read()
+        check_xlsx_content(name, data)  # real size, content type, virus scan (L-04-T06)
         try:
-            made = import_xlsx(
-                current_org(), upload.read(), upload.name or "sheet.xlsx", _user(request)
-            )
+            made = import_xlsx(current_org(), data, name, _user(request))
         except DjangoValidationError as error:
             return _refused(error)
         return Response({**workbook_body(made.workbook), "report": made.report()}, status=201)

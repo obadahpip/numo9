@@ -86,3 +86,11 @@ def working_paper() -> bytes:
             "xl/worksheets/sheet2.xml": {"A2": 0.1},
         },
     )
+
+
+def clean_scan(monkeypatch: Any) -> None:
+    """The virus scan (L-04-T06) answers "clean" without a ClamAV daemon."""
+    from numo9.files.clamav import ScanResult
+    from numo9.sheets import uploads
+
+    monkeypatch.setattr(uploads, "SCAN_HOOKS", [lambda data: ScanResult(clean=True)])

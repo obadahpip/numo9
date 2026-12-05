@@ -20,7 +20,7 @@ from numo9.sheets.xlsx_io import import_xlsx, number_format, tab_name
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
 from tests.journal_helpers import people
-from tests.sheet_xlsx_helpers import working_paper
+from tests.sheet_xlsx_helpers import clean_scan, working_paper
 
 pytestmark = pytest.mark.django_db
 
@@ -28,6 +28,11 @@ pytestmark = pytest.mark.django_db
 @pytest.fixture
 def org() -> Organisation:
     return Organisation.objects.create(name="Maple Bakery Inc.")
+
+
+@pytest.fixture(autouse=True)
+def _scanned(monkeypatch: pytest.MonkeyPatch) -> None:
+    clean_scan(monkeypatch)
 
 
 def tabs_of(org: Organisation, book: Any) -> dict[str, Any]:
