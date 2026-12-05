@@ -67,6 +67,9 @@ class FinanceConfig(AppConfig):
 
         register_widget()
 
+        # The finance reports in the K-01 engine (FN-05-T11).
+        from .reports import definitions  # noqa: F401 — registers the reports
+
         # The balance sheet presents the current portion of long-term debt (FN-05-T08, K-02 hook).
         from .reports.presentation import register as register_presentation
 

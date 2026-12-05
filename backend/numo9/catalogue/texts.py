@@ -185,6 +185,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.finance.credit_terms.write": _(
         "Run late interest, record supplier interest and change the credit-terms accounts"
     ),
+    "catalogue.feature.finance.reports.read": _(
+        "See the finance reports (loan continuity, interest, schedule summary, credit terms, "
+        "shareholder loans), the finance KPIs and the tax-adjustment suggestions"
+    ),
+    "catalogue.feature.finance.reports.write": _(
+        "Create the draft tax-adjustment journals the finance reports suggest"
+    ),
     "catalogue.feature.payroll.core.read": _(
         "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date"
     ),
