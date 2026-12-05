@@ -102,6 +102,10 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # numo9.formulas.services, limited to the request's organisation, the practices serving it
         # and the platform (tests/test_formulas_api.py).
         "formulas.Formula",
+        # KPI definitions (H-13-T04): the platform's catalogue of management KPIs (formula key,
+        # data-source bindings, unit, direction), the same for everyone; an organisation's
+        # thresholds and cost-account mapping are OrgOwned (kpis.KpiThreshold, KpiCostAccount).
+        "kpis.KpiDefinition",
         # Return form editions (G-04-T01): the CRA GST34 and Revenu Québec FPZ-500 line
         # definitions, effective-dated, the same for everyone; returns themselves are OrgOwned.
         "tax.ReturnForm",
