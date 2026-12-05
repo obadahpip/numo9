@@ -579,6 +579,7 @@ from .run_models import (  # noqa: E402
     PaySchedule,
     PayScheduleError,
     TaxMethod,
+    WorkerPay,
 )
 
 __all__ = [
@@ -597,4 +598,5 @@ __all__ = [
     "PaySchedule",
     "PayScheduleError",
     "TaxMethod",
+    "WorkerPay",
 ]

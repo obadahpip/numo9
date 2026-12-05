@@ -55,6 +55,8 @@ from decimal import Decimal
 from typing import Any, ClassVar
 
 from django.conf import settings
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import RangeOperators
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models.functions import Lower
@@ -62,6 +64,7 @@ from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
 from numo9.orgsettings.validators import Province
+from numo9.people.models import DateRange
 from numo9.tenancy.models import OrgOwnedModel
 
 
@@ -672,3 +675,108 @@ class PayRunItem(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.code} {self.amount}"
+
+
+# ---- worker pay (N-02-T07) -----------------------------------------------------------------------
+
+
+class WorkerPay(AuditedModel, OrgOwnedModel):
+    """How a worker is paid from ``effective_from`` to ``effective_to`` (both included; empty =
+    still in force) — the "Job & pay" data runs are populated from (N-02-T07):
+
+    - ``schedule`` — the pay schedule whose regular runs include the worker;
+    - ``pay_basis`` — salary (``annual_salary``) or hourly (``hourly_rate`` and
+      ``hours_per_period``, the hours a full period pays before timesheets, J-02, replace them);
+    - rows of a worker never overlap (GiST exclusion); a raise is a new row from its day, so the
+      audit log keeps the old → new rate (gap-37).
+
+    A run uses the row in force on the last day the worker is employed in its period.
+    """
+
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="pay_setups",
+        verbose_name=_("employee"),
+    )
+    schedule = models.ForeignKey(
+        PaySchedule,
+        on_delete=models.PROTECT,
+        related_name="workers",
+        verbose_name=_("pay schedule"),
+    )
+    pay_basis = models.CharField(
+        _("pay basis"), max_length=8, choices=PayBasis.choices, default=PayBasis.SALARY
+    )
+    annual_salary = models.DecimalField(
+        _("annual salary"), max_digits=14, decimal_places=2, null=True, blank=True
+    )
+    hourly_rate = models.DecimalField(
+        _("hourly rate"), max_digits=10, decimal_places=4, null=True, blank=True
+    )
+    hours_per_period = models.DecimalField(
+        _("hours per pay period"), max_digits=8, decimal_places=2, null=True, blank=True
+    )
+    effective_from = models.DateField(_("effective from"))
+    effective_to = models.DateField(_("effective to"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("worker", "effective_from")
+        verbose_name = _("worker pay")
+        verbose_name_plural = _("worker pay")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_to__gte=models.F("effective_from")),
+                name="payroll_workerpay_window",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    pay_basis=PayBasis.SALARY, annual_salary__isnull=False, annual_salary__gte=0
+                )
+                | models.Q(
+                    pay_basis=PayBasis.HOURLY, hourly_rate__isnull=False, hourly_rate__gte=0
+                ),
+                name="payroll_workerpay_amount_for_basis",
+            ),
+            ExclusionConstraint(
+                name="payroll_workerpay_no_overlap",
+                index_type="GIST",
+                expressions=[
+                    ("worker", RangeOperators.EQUAL),
+                    (
+                        DateRange("effective_from", "effective_to", models.Value("[]")),
+                        RangeOperators.OVERLAPS,
+                    ),
+                ],
+                condition=models.Q(deleted_at__isnull=True),
+                violation_error_code="payroll.worker_pay.overlap",
+                violation_error_message=_(
+                    "The employee already has pay set up for some of these days."
+                ),
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.worker} · {self.get_pay_basis_display()}"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str) -> None:
+            errors.setdefault(field, []).append(ValidationError(message, code=code))
+
+        if self.pay_basis == PayBasis.SALARY and (
+            self.annual_salary is None or self.annual_salary < 0
+        ):
+            refuse("annual_salary", _("Enter the annual salary."), "payroll.worker_pay.salary")
+        if self.pay_basis == PayBasis.HOURLY and (self.hourly_rate is None or self.hourly_rate < 0):
+            refuse("hourly_rate", _("Enter the hourly rate."), "payroll.worker_pay.rate")
+        if self.pay_basis == PayBasis.NONE:
+            refuse("pay_basis", _("Choose salary or hourly."), "payroll.worker_pay.basis")
+        if self.effective_to and self.effective_from and self.effective_to < self.effective_from:
+            refuse(
+                "effective_to", _("The end can't be before the start."), "payroll.worker_pay.window"
+            )
+        if errors:
+            raise PayRunError(errors)

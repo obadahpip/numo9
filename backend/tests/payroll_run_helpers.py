@@ -88,3 +88,43 @@ MAYA_ITEMS: list[tuple[str, str, str]] = [
     (PayItemKind.EMPLOYER, "cpp_employer", "143.27"),
     (PayItemKind.EMPLOYER, "ei_employer", "59.68"),
 ]
+
+
+def worker_pay(org: Organisation, worker: Any, sched: PaySchedule, **fields: Any) -> Any:
+    """A saved ``WorkerPay`` (salary 68,000.00 from the hire date by default)."""
+    from numo9.payroll.models import PayBasis, WorkerPay
+
+    values: dict[str, Any] = {
+        "pay_basis": PayBasis.SALARY,
+        "annual_salary": Decimal("68000.00"),
+        "effective_from": worker.hire_date,
+        **fields,
+    }
+    if values["pay_basis"] == PayBasis.HOURLY:
+        values.pop("annual_salary", None)
+    with org_context(org):
+        row = WorkerPay(organisation=org, worker=worker, schedule=sched, **values)
+        row.full_clean()
+        row.save()
+        return row
+
+
+def employee(org: Organisation, sched: PaySchedule, first: str, last: str, **fields: Any) -> Any:
+    """An active Ontario employee on ``sched`` (pay fields: ``salary``, ``hourly_rate``…)."""
+    from tests.people_helpers import worker
+
+    pay_fields = {
+        k: fields.pop(k)
+        for k in ("annual_salary", "hourly_rate", "hours_per_period", "pay_basis")
+        if k in fields
+    }
+    person = worker(
+        org,
+        legal_first_name=first,
+        legal_last_name=last,
+        email=f"{first.lower()}.{last.lower()}@mapleandpine.ca",
+        status=fields.pop("status", "active"),
+        **fields,
+    )
+    worker_pay(org, person, sched, **pay_fields)
+    return person

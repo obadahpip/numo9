@@ -25265,6 +25265,42 @@ msgstr "%(run)s a le statut « %(status)s » : seule une paie soumise ou approuv
 msgid "%(run)s is %(status)s: only a draft or calculated run can be discarded."
 msgstr "%(run)s a le statut « %(status)s » : seule une paie en brouillon ou calculée peut être abandonnée."
 
+msgid "Regular hours"
+msgstr "Heures normales"
+
+#, python-format
+msgid "%(worker)s is a contractor: contractors are paid without source deductions, outside regular pay runs."
+msgstr "%(worker)s est un entrepreneur : les entrepreneurs sont payés sans retenues à la source, en dehors des paies régulières."
+
+#, python-format
+msgid "%(worker)s isn't employed between %(start)s and %(end)s, so they can't be paid in this regular run. Use a termination run for final pay."
+msgstr "%(worker)s n’est pas à l’emploi entre le %(start)s et le %(end)s et ne peut donc pas être payé dans cette paie régulière. Utilisez une paie de cessation d’emploi pour la paie finale."
+
+#, python-format
+msgid "%(worker)s is already in %(run)s."
+msgstr "%(worker)s figure déjà dans %(run)s."
+
+msgid "annual salary"
+msgstr "salaire annuel"
+
+msgid "hours per pay period"
+msgstr "heures par période de paie"
+
+msgid "worker pay"
+msgstr "rémunération de l’employé"
+
+msgid "The employee already has pay set up for some of these days."
+msgstr "L’employé a déjà une rémunération configurée pour certains de ces jours."
+
+msgid "Enter the annual salary."
+msgstr "Saisissez le salaire annuel."
+
+msgid "Enter the hourly rate."
+msgstr "Saisissez le taux horaire."
+
+msgid "Choose salary or hourly."
+msgstr "Choisissez salaire ou taux horaire."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -23527,3 +23527,39 @@ msgstr ""
 #, python-format
 msgid "%(run)s is %(status)s: only a draft or calculated run can be discarded."
 msgstr ""
+
+msgid "Regular hours"
+msgstr ""
+
+#, python-format
+msgid "%(worker)s is a contractor: contractors are paid without source deductions, outside regular pay runs."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s isn't employed between %(start)s and %(end)s, so they can't be paid in this regular run. Use a termination run for final pay."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s is already in %(run)s."
+msgstr ""
+
+msgid "annual salary"
+msgstr ""
+
+msgid "hours per pay period"
+msgstr ""
+
+msgid "worker pay"
+msgstr ""
+
+msgid "The employee already has pay set up for some of these days."
+msgstr ""
+
+msgid "Enter the annual salary."
+msgstr ""
+
+msgid "Enter the hourly rate."
+msgstr ""
+
+msgid "Choose salary or hourly."
+msgstr ""
