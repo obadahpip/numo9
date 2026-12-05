@@ -27768,3 +27768,9 @@ msgstr "%(payee)s : le code d’opération compte 3 chiffres."
 
 msgid "%(payee)s: the due date %(date)s is before the file's date."
 msgstr "%(payee)s : la date d’échéance %(date)s précède la date du fichier."
+
+msgid "last file creation number"
+msgstr "dernier numéro de création de fichier"
+
+msgid "Every file creation number of this originator is in use."
+msgstr "Tous les numéros de création de fichier de cet émetteur sont utilisés."

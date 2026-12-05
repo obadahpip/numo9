@@ -25903,3 +25903,9 @@ msgstr ""
 
 msgid "%(payee)s: the due date %(date)s is before the file's date."
 msgstr ""
+
+msgid "last file creation number"
+msgstr ""
+
+msgid "Every file creation number of this originator is in use."
+msgstr ""

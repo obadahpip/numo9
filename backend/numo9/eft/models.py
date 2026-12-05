@@ -20,7 +20,8 @@ sends files under. It holds everything that changes from bank to bank (docs/paym
   default); ``currency`` CAD / USD;
 - the file variant — ``record_separator`` (crlf / lf / none), ``unused_segment_fill``
   (blank / zeros), ``uppercase``;
-- ``active`` and ``is_default`` (at most one live default per purpose).
+- ``active`` and ``is_default`` (at most one live default per purpose);
+- ``last_file_number`` — the file creation number sequence (N-06-T06, ``numo9.eft.sequence``).
 
 Encrypted values are recorded as ``{"masked": true}`` in the audit diff (AuditedModel), never in
 clear; ``numo9.eft.originators`` is the one module that reads them in clear (for the builder).
@@ -78,6 +79,8 @@ class EFTOriginator(AuditedModel, OrgOwnedModel):
 
     #: The cached last digits are masked in the log too (the encrypted fields are by default).
     audit_masked: ClassVar[frozenset[str]] = frozenset({"originator_last4", "return_account_last4"})
+    #: Number allocations are recorded by the file's own event, not as a field diff.
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"last_file_number"})
 
     name = models.CharField(_("name"), max_length=100)
     purpose = models.CharField(
@@ -125,6 +128,11 @@ class EFTOriginator(AuditedModel, OrgOwnedModel):
     uppercase = models.BooleanField(_("upper case only"), default=False)
     active = models.BooleanField(_("active"), default=True)
     is_default = models.BooleanField(_("default"), default=False)
+    #: The last file creation number used (0 before the first file; N-06-T06,
+    #: ``numo9.eft.sequence``): taken under a row lock, 1–9999 then back to 1.
+    last_file_number = models.PositiveSmallIntegerField(
+        _("last file creation number"), default=0, db_default=0, editable=False
+    )
 
     class Meta:
         ordering = ("purpose", "name")
@@ -181,6 +189,10 @@ class EFTOriginator(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=~models.Q(short_name="") & ~models.Q(long_name=""),
                 name="eft_originator_names_given",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(last_file_number__lte=9999),
+                name="eft_originator_file_number_range",
             ),
         ]
 
