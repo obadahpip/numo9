@@ -59,7 +59,7 @@ from numo9.tenancy.context import org_context
 
 from .models import KpiDefinition, KpiThreshold
 from .registry import get_group
-from .sources import SourceContext, get_source
+from .sources import SourceContext, get_source, pnl_batch, snapshot_batch
 
 TIMEOUT = 60 * 60
 MAX_TREND = 12
@@ -160,10 +160,34 @@ def _formula_ref(formula: Any) -> dict[str, Any]:
     }
 
 
-def _kpi(definition: KpiDefinition, ctx: SourceContext) -> dict[str, Any]:
-    from numo9.formulas.services import evaluate_version, resolve
+def _resolve(definition: KpiDefinition, ctx: SourceContext) -> Any:
+    """``formulas.services.resolve`` for the period's last day, memoised per evaluation: the
+    answer only changes at an approved version's ``effective_from``, so periods whose last days
+    fall between the same two effective dates share one resolution."""
+    from numo9.formulas.models import Formula
+    from numo9.formulas.services import resolve
 
-    formula = resolve(definition.formula_key, organisation=ctx.organisation, on=ctx.end)
+    if "formula_dates" not in ctx.shared:
+        dates: dict[str, list[dt.date]] = {}
+        keys = list(KpiDefinition.objects.values_list("formula_key", flat=True))
+        for key, day in Formula.objects.filter(key__in=keys, status="approved").values_list(
+            "key", "effective_from"
+        ):
+            dates.setdefault(key, []).append(day)
+        ctx.shared["formula_dates"] = dates
+    known: list[dt.date] = ctx.shared["formula_dates"].get(definition.formula_key, [])
+    bucket = max((d for d in known if d <= ctx.end), default=None)
+    memo = ctx.shared.setdefault("resolved", {})
+    token = (definition.formula_key, bucket)
+    if token not in memo:
+        memo[token] = resolve(definition.formula_key, organisation=ctx.organisation, on=ctx.end)
+    return memo[token]
+
+
+def _kpi(definition: KpiDefinition, ctx: SourceContext) -> dict[str, Any]:
+    from numo9.formulas.services import evaluate_version
+
+    formula = _resolve(definition, ctx)
     if formula is None:
         return {
             **_na("kpis.no_formula", _("No approved formula applies to this period.")),
@@ -252,6 +276,7 @@ def evaluate_period(
     book: str = "accounting",
     version: str | None = None,
     use_cache: bool = True,
+    shared: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """One period's KPIs of ``group`` (module docstring); ``version`` = ``data_version`` when the
     caller already read it (several periods in one request)."""
@@ -264,7 +289,7 @@ def evaluate_period(
         found = cache.get(key)
         if found is not None:
             return dict(found)
-    ctx = SourceContext(organisation, start, end, book)
+    ctx = SourceContext(organisation, start, end, book, shared if shared is not None else {})
     with org_context(organisation):
         body = {
             **period.as_dict(),
@@ -316,20 +341,30 @@ def evaluate(
     spans = trend_periods(period, trend) if trend > 0 else []
     prepare(organisation, [period, *([compare] if compare else []), *spans])
     version = data_version(organisation)
-    current = evaluate_period(organisation, group, period.start, period.end, book=book,
-                              version=version)  # fmt: skip
-    previous = (
-        evaluate_period(
-            organisation, group, compare.start, compare.end, book=book, version=version
-        )  # fmt: skip
-        if compare is not None
-        else None
-    )
-    history = [
-        (p, current if p == period else evaluate_period(
-            organisation, group, p.start, p.end, book=book, version=version))
-        for p in spans
-    ]  # fmt: skip
+    # Periods not in the cache share one evaluation context: the chart, the cost mapping and the
+    # formula resolutions are read once; their P&L figures come from one ledger query and their
+    # stock figures from one transaction.
+    wanted = list(dict.fromkeys([period, *([compare] if compare else []), *spans]))
+    cache_keys = {p: _cache_key(organisation, group, p, book, version) for p in wanted}
+    cached = cache.get_many(list(cache_keys.values()))
+    shared: dict[str, Any] = {}
+    missing = [p for p in wanted if cache_keys[p] not in cached]
+    if missing:
+        context = SourceContext(organisation, period.start, period.end, book, shared)
+        pnl_batch(context, [(p.start, p.end) for p in missing])
+        snapshot_batch(context, [(p.start, p.end) for p in missing])
+
+    def body_of(p: Period) -> dict[str, Any]:
+        found = cached.get(cache_keys[p])
+        if found is not None:
+            return dict(found)
+        return evaluate_period(
+            organisation, group, p.start, p.end, book=book, version=version, shared=shared
+        )
+
+    current = body_of(period)
+    previous = body_of(compare) if compare is not None else None
+    history = [(p, current if p == period else body_of(p)) for p in spans]
     limits = thresholds(organisation, group)
     out = []
     for definition in rows:

@@ -91,6 +91,9 @@ class SourceContext:
     start: dt.date
     end: dt.date
     book: str = "accounting"
+    #: Figures that don't depend on the period (the chart, the cost mapping) and batches computed
+    #: for several periods at once — shared by the contexts of one evaluation (``prefetch``).
+    shared: dict[str, Any] = field(default_factory=dict, repr=False)
     _values: dict[str, SourceValue] = field(default_factory=dict, repr=False)
     _memo: dict[str, Any] = field(default_factory=dict, repr=False)
 
@@ -110,6 +113,11 @@ class SourceContext:
         if key not in self._memo:
             self._memo[key] = compute()
         return self._memo[key]
+
+    def shared_memo(self, key: str, compute: Callable[[], Any]) -> Any:
+        if key not in self.shared:
+            self.shared[key] = compute()
+        return self.shared[key]
 
 
 Resolver = Callable[[SourceContext], SourceValue]
@@ -151,18 +159,56 @@ def get_source(code: str) -> KpiDataSource:
 # ---- profit and loss --------------------------------------------------------------------------
 
 
+def chart(ctx: SourceContext) -> list[tuple[int, int | None, str, str, str]]:
+    """The organisation's live accounts as ``(id, parent id, type, sub-type, code)`` (one query
+    per evaluation, no model instances)."""
+    from numo9.ledger.models import Account
+
+    def compute() -> list[tuple[int, int | None, str, str, str]]:
+        rows = Account._base_manager.filter(
+            organisation_id=ctx.organisation.pk, deleted_at__isnull=True
+        ).values_list("pk", "parent_id", "type", "subtype", "code")
+        return [tuple(r) for r in rows]  # type: ignore[misc]
+
+    found: list[tuple[int, int | None, str, str, str]] = ctx.shared_memo("chart", compute)
+    return found
+
+
+def pnl_batch(ctx: SourceContext, periods: Iterable[tuple[dt.date, dt.date]]) -> None:
+    """The profit-and-loss sections of several periods in **one** ledger query (the figures of
+    ``reports.statements.pnl_figures``: its sections, sub-types and signs, posted lines of the
+    book), stored for the contexts of the evaluation."""
+    from numo9.reports.aggregation import period_movements
+    from numo9.reports.parameters import DateRange
+    from numo9.reports.statements import PNL_SECTIONS, PNL_TYPES
+
+    spans = [p for p in dict.fromkeys(periods) if p not in ctx.shared.setdefault("pnl", {})]
+    if not spans:
+        return
+    accounts = [(pk, subtype) for pk, _parent, kind, subtype, _code in chart(ctx)
+                if kind in PNL_TYPES]  # fmt: skip
+    with org_context(ctx.organisation):
+        moves = period_movements(
+            [DateRange(start, end) for start, end in spans],
+            book=ctx.book,
+            accounts=[pk for pk, _subtype in accounts],
+        )
+    for index, span in enumerate(spans):
+        totals = {key: MONEY_ZERO for key, *_rest in PNL_SECTIONS}
+        for pk, subtype in accounts:
+            figures = moves.get(pk)
+            if figures is None:
+                continue
+            for key, _name, subtypes, sign in PNL_SECTIONS:
+                if subtype in subtypes:
+                    totals[key] += sign * figures[index]
+                    break
+        ctx.shared["pnl"][span] = totals
+
+
 def _pnl(ctx: SourceContext) -> dict[str, Decimal]:
-    def compute() -> dict[str, Decimal]:
-        from numo9.reports.parameters import DateRange
-        from numo9.reports.statements import pnl_figures
-
-        data = pnl_figures([DateRange(ctx.start, ctx.end)], book=ctx.book)
-        return {
-            key: sum((figures[0] for _account, figures in rows), MONEY_ZERO)
-            for key, rows in data.sections.items()
-        }
-
-    found: dict[str, Decimal] = ctx.memo("pnl", compute)
+    pnl_batch(ctx, [(ctx.start, ctx.end)])
+    found: dict[str, Decimal] = ctx.shared["pnl"][(ctx.start, ctx.end)]
     return found
 
 
@@ -214,46 +260,59 @@ def _best_sellers_href(ctx: SourceContext) -> str:
 
 # ---- stock snapshots --------------------------------------------------------------------------
 
+#: One period: Σ daily values, the closing value, the opening units and the counted / stocked
+#: item × location days (module docstring) — one pass, one aggregate per pair (a materialised CTE
+#: scanned five times was 6× slower on the perf fixture). Static date bounds: the monthly
+#: partitions are pruned and the primary key's (organisation, date, …) order is used.
 SNAPSHOT_SQL = """
-WITH rows AS (
-    SELECT item_id, location_id, date, qty, value
+SELECT COALESCE(SUM(value_days), 0), COALESCE(SUM(closing), 0), COALESCE(SUM(opening), 0),
+       COALESCE(SUM(%(end)s::date - first_day + 1), 0), COALESCE(SUM(stocked), 0)
+FROM (
+    SELECT GREATEST(MIN(date), %(start)s::date) AS first_day,
+           COUNT(*) FILTER (WHERE date >= %(start)s::date AND qty > 0) AS stocked,
+           SUM(value) FILTER (WHERE date >= %(start)s::date) AS value_days,
+           SUM(value) FILTER (WHERE date = %(end)s::date) AS closing,
+           SUM(qty) FILTER (WHERE date = %(before)s::date) AS opening
     FROM inventory_stockdailysnapshot
     WHERE organisation_id = %(org)s AND date BETWEEN %(before)s AND %(end)s
-), pairs AS (
-    SELECT GREATEST(MIN(date), %(start)s::date) AS first_day,
-           COUNT(*) FILTER (WHERE date >= %(start)s::date AND qty > 0) AS stocked
-    FROM rows
     GROUP BY item_id, location_id
-)
-SELECT
-    (SELECT COALESCE(SUM(value), 0) FROM rows WHERE date >= %(start)s::date),
-    (SELECT COALESCE(SUM(value), 0) FROM rows WHERE date = %(end)s::date),
-    (SELECT COALESCE(SUM(qty), 0) FROM rows WHERE date = %(before)s::date),
-    (SELECT COALESCE(SUM(%(end)s::date - first_day + 1), 0) FROM pairs),
-    (SELECT COALESCE(SUM(stocked), 0) FROM pairs)
+) per_pair
 """
 
 
-def _snapshots(ctx: SourceContext) -> dict[str, Decimal]:
-    def compute() -> dict[str, Decimal]:
-        from numo9.inventory import snapshots
-
-        before = ctx.start - ONE_DAY
-        snapshots.ensure(ctx.organisation, before, ctx.end)
-        params = {"org": ctx.organisation.pk, "before": before, "start": ctx.start, "end": ctx.end}
-        with org_context(ctx.organisation), transaction.atomic(), connection.cursor() as cursor:
-            cursor.execute("SET LOCAL jit = off")
+def snapshot_batch(ctx: SourceContext, periods: Iterable[tuple[dt.date, dt.date]]) -> None:
+    """The snapshot figures of several periods in one transaction (the snapshots must be complete
+    for them: ``snapshots.ensure`` / ``evaluation.prepare``), stored for the contexts of the
+    evaluation. One statement per period: a single range join over every period defeats the
+    partition pruning and is slower (measured)."""
+    done = ctx.shared.setdefault("snapshots", {})
+    spans = [p for p in dict.fromkeys(periods) if p not in done]
+    if not spans:
+        return
+    with org_context(ctx.organisation), transaction.atomic(), connection.cursor() as cursor:
+        cursor.execute("SET LOCAL jit = off")  # short aggregates (H-09-T12)
+        for start, end in spans:
+            params = {"org": ctx.organisation.pk, "before": start - ONE_DAY, "start": start,
+                      "end": end}  # fmt: skip
             cursor.execute(SNAPSHOT_SQL, params)
             total, closing, opening, counted, stocked = cursor.fetchone()
-        return {
-            "value_days": Decimal(total),
-            "closing_value": Decimal(closing),
-            "opening_units": Decimal(opening),
-            "stock_days": Decimal(counted),
-            "stockout_days": Decimal(counted) - Decimal(stocked),
-        }
+            done[(start, end)] = {
+                "value_days": Decimal(total),
+                "closing_value": Decimal(closing),
+                "opening_units": Decimal(opening),
+                "stock_days": Decimal(counted),
+                "stockout_days": Decimal(counted) - Decimal(stocked),
+            }
 
-    found: dict[str, Decimal] = ctx.memo("snapshots", compute)
+
+def _snapshots(ctx: SourceContext) -> dict[str, Decimal]:
+    span = (ctx.start, ctx.end)
+    if span not in ctx.shared.get("snapshots", {}):
+        from numo9.inventory import snapshots
+
+        snapshots.ensure(ctx.organisation, ctx.start - ONE_DAY, ctx.end)
+        snapshot_batch(ctx, [span])
+    found: dict[str, Decimal] = ctx.shared["snapshots"][span]
     return found
 
 
@@ -281,39 +340,52 @@ def mapped_accounts(organisation: Any, kind: str) -> tuple[list[Any], bool]:
     account of a mapped sub-type) and whether anything at all is mapped for that kind."""
     from numo9.ledger.models import Account
 
-    from .models import KpiCostAccount
-
-    rows = list(
-        KpiCostAccount._base_manager.filter(
-            organisation_id=organisation.pk, kind=kind, deleted_at__isnull=True
-        ).values_list("account_id", "subtype")
+    ctx = SourceContext(organisation, dt.date.min, dt.date.min)
+    ids, mapped = _mapped_ids(ctx, kind)
+    rows = Account._base_manager.filter(
+        organisation_id=organisation.pk, pk__in=[pk for pk, _subtype in ids]
     )
-    if not rows:
-        return [], False
-    chosen = {account for account, _subtype in rows if account is not None}
-    subtypes = {subtype for _account, subtype in rows if subtype}
-    accounts = list(
-        Account._base_manager.filter(organisation_id=organisation.pk, deleted_at__isnull=True)
-    )
-    children: dict[int | None, list[Any]] = {}
-    for account in accounts:
-        children.setdefault(account.parent_id, []).append(account)
-    found: dict[int, Any] = {}
-    stack = [a for a in accounts if a.pk in chosen or a.subtype in subtypes]
-    while stack:
-        account = stack.pop()
-        if account.pk in found:
-            continue
-        found[account.pk] = account
-        stack.extend(children.get(account.pk, []))
-    return sorted(found.values(), key=lambda a: a.code), True
+    return sorted(rows, key=lambda a: a.code), mapped
 
 
-def _net_movement(ctx: SourceContext, accounts: Iterable[Any]) -> Decimal:
+def _mapped_ids(ctx: SourceContext, kind: str) -> tuple[list[tuple[int, str]], bool]:
+    """``([(account id, sub-type)], anything mapped)`` for ``kind`` — once per evaluation."""
+
+    def compute() -> tuple[list[tuple[int, str]], bool]:
+        from .models import KpiCostAccount
+
+        rows = list(
+            KpiCostAccount._base_manager.filter(
+                organisation_id=ctx.organisation.pk, kind=kind, deleted_at__isnull=True
+            ).values_list("account_id", "subtype")
+        )
+        if not rows:
+            return [], False
+        chosen = {account for account, _subtype in rows if account is not None}
+        subtypes = {subtype for _account, subtype in rows if subtype}
+        accounts = chart(ctx)
+        children: dict[int | None, list[tuple[int, int | None, str, str, str]]] = {}
+        for row in accounts:
+            children.setdefault(row[1], []).append(row)
+        found: dict[int, str] = {}
+        stack = [r for r in accounts if r[0] in chosen or r[3] in subtypes]
+        while stack:
+            row = stack.pop()
+            if row[0] in found:
+                continue
+            found[row[0]] = row[3]
+            stack.extend(children.get(row[0], []))
+        return sorted(found.items()), True
+
+    result: tuple[list[tuple[int, str]], bool] = ctx.shared_memo(f"mapped:{kind}", compute)
+    return result
+
+
+def _net_movement(ctx: SourceContext, ids: Iterable[int]) -> Decimal:
     from numo9.reports.aggregation import period_movements
     from numo9.reports.parameters import DateRange
 
-    ids = [a.pk for a in accounts]
+    ids = list(ids)
     if not ids:
         return MONEY_ZERO
     movements = period_movements([DateRange(ctx.start, ctx.end)], book=ctx.book, accounts=ids)
@@ -321,7 +393,7 @@ def _net_movement(ctx: SourceContext, accounts: Iterable[Any]) -> Decimal:
 
 
 def _fixed_costs(ctx: SourceContext) -> SourceValue:
-    accounts, mapped = mapped_accounts(ctx.organisation, "fixed")
+    accounts, mapped = _mapped_ids(ctx, "fixed")
     if not mapped:
         return SourceValue(
             None,
@@ -329,13 +401,13 @@ def _fixed_costs(ctx: SourceContext) -> SourceValue:
             _("Fixed-cost accounts aren't mapped yet."),
             MAP_COSTS,
         )
-    return SourceValue(_net_movement(ctx, accounts))
+    return SourceValue(_net_movement(ctx, [pk for pk, _subtype in accounts]))
 
 
 def _variable_costs(ctx: SourceContext) -> SourceValue:
     cogs = ctx.value("cogs").value or MONEY_ZERO
-    accounts, _mapped = mapped_accounts(ctx.organisation, "variable")
-    extra = [a for a in accounts if a.subtype != "cost_of_sales"]
+    accounts, _mapped = _mapped_ids(ctx, "variable")
+    extra = [pk for pk, subtype in accounts if subtype != "cost_of_sales"]
     return SourceValue(cogs + _net_movement(ctx, extra))
 
 
