@@ -17,6 +17,10 @@ chosen for an item without a preferred one, or another supplier). In one transac
    ``recalculate``. The same item twice for one supplier (two locations) gives two lines.
 
 Returns the POs in supplier order (by name). Nothing is submitted: the review drawer submits.
+
+H-11-T10: each draft PO gets an audit event ``inventory.reorder.drafted`` naming, per line, the
+item, quantity, EOQ status and the **formula versions** the suggestion used — the record of which
+EOQ / safety-stock / reorder-point version a quantity came from.
 """
 
 from __future__ import annotations
@@ -32,6 +36,7 @@ from django.utils.translation import gettext as _
 
 from numo9.tenancy.context import org_context
 
+from . import suggestions as suggestions_module
 from .models import InventoryError, ReorderRule, StockLevel
 from .stock import item_label
 from .suggestions import build, on_order_by_item, round_up, unit_cost_for
@@ -91,40 +96,9 @@ def create_draft_pos(organisation: Any, user: Any, picks: Sequence[Pick]) -> lis
                 organisation_id=organisation.pk, item_id__in=items
             )
         }
-        by_supplier: dict[int, tuple[Any, list[tuple[Any, Decimal, Decimal | None]]]] = {}
-        for pick in picks:
-            rule = pick.rule
-            if rule.organisation_id != organisation.pk or rule.deleted_at is not None:
-                raise InventoryError(
-                    _("That reorder rule no longer exists: refresh the suggestions."),
-                    code="inventory.reorder.rule",
-                )
-            item = rule.item
-            if pick.supplier is not None:
-                _check_supplier(organisation, pick.supplier)
-            link = _link(organisation, item, pick.supplier)
-            supplier = pick.supplier or (link.supplier if link is not None else None)
-            if supplier is None:
-                raise InventoryError.on(
-                    "supplier",
-                    _("Choose a supplier for %(item)s first: it has no preferred supplier.")
-                    % {"item": item_label(item)},
-                    "inventory.reorder.no_supplier",
-                )
-            on_order = ordered.get(item.pk, ZERO) if rule.location_id == receiving.pk else ZERO
-            suggestion = build(rule, levels.get((item.pk, rule.location_id)), on_order, link)
-            qty = (
-                round_up(Decimal(pick.qty), item, None) if pick.qty is not None else suggestion.qty
-            )
-            if qty <= 0:
-                raise InventoryError.on(
-                    "qty",
-                    _("Enter a quantity above zero to order %(item)s.")
-                    % {"item": item_label(item)},
-                    "inventory.reorder.quantity",
-                )
-            entry = by_supplier.setdefault(supplier.pk, (supplier, []))
-            entry[1].append((item, qty, unit_cost_for(item, link)))
+        by_supplier: dict[int, tuple[Any, list[tuple[Any, Decimal, Decimal | None, Any]]]] = {}
+        with suggestions_module.eoq_scope(organisation):  # one EOQ engine for every pick
+            _collect(organisation, picks, receiving, ordered, levels, by_supplier)
         today = local_date(organisation, timezone.now())
         orders: list[Any] = []
         for supplier, lines in sorted(
@@ -138,7 +112,7 @@ def create_draft_pos(organisation: Any, user: Any, picks: Sequence[Pick]) -> lis
                 created_by=person,
             )
             order.save()
-            for position, (item, qty, cost) in enumerate(lines):
+            for position, (item, qty, cost, _suggestion) in enumerate(lines):
                 line = PurchaseOrderLine(organisation=organisation, document=order)
                 apply_item(line, item, PURCHASE)
                 line.position = position
@@ -147,5 +121,68 @@ def create_draft_pos(organisation: Any, user: Any, picks: Sequence[Pick]) -> lis
                 line.unit_price = cost if cost is not None else ZERO
                 line.tax_code = item.purchase_tax_code
                 line.save()
+            _audit_drafted(order, lines, user)
             orders.append(recalculate(order))
         return orders
+
+
+def _audit_drafted(order: Any, lines: Sequence[tuple[Any, Decimal, Any, Any]], user: Any) -> None:
+    from numo9.audit.service import record
+
+    record(
+        "inventory.reorder.drafted",
+        obj=order,
+        meta={
+            "lines": [
+                {
+                    "item": item.code,
+                    "qty": str(qty),
+                    "eoq_status": suggestion.eoq_status,
+                    "formula_versions": suggestion.formula_versions,
+                }
+                for item, qty, _cost, suggestion in lines
+            ]
+        },
+        actor=user,
+    )
+
+
+def _collect(
+    organisation: Any,
+    picks: Sequence[Pick],
+    receiving: Any,
+    ordered: dict[int, Decimal],
+    levels: dict[tuple[int, int], Any],
+    by_supplier: dict[int, tuple[Any, list[tuple[Any, Decimal, Decimal | None, Any]]]],
+) -> None:
+    """Each pick's suggestion afresh, grouped by supplier (module docstring, steps 1–2)."""
+    for pick in picks:
+        rule = pick.rule
+        if rule.organisation_id != organisation.pk or rule.deleted_at is not None:
+            raise InventoryError(
+                _("That reorder rule no longer exists: refresh the suggestions."),
+                code="inventory.reorder.rule",
+            )
+        item = rule.item
+        if pick.supplier is not None:
+            _check_supplier(organisation, pick.supplier)
+        link = _link(organisation, item, pick.supplier)
+        supplier = pick.supplier or (link.supplier if link is not None else None)
+        if supplier is None:
+            raise InventoryError.on(
+                "supplier",
+                _("Choose a supplier for %(item)s first: it has no preferred supplier.")
+                % {"item": item_label(item)},
+                "inventory.reorder.no_supplier",
+            )
+        on_order = ordered.get(item.pk, ZERO) if rule.location_id == receiving.pk else ZERO
+        suggestion = build(rule, levels.get((item.pk, rule.location_id)), on_order, link)
+        qty = round_up(Decimal(pick.qty), item, None) if pick.qty is not None else suggestion.qty
+        if qty <= 0:
+            raise InventoryError.on(
+                "qty",
+                _("Enter a quantity above zero to order %(item)s.") % {"item": item_label(item)},
+                "inventory.reorder.quantity",
+            )
+        entry = by_supplier.setdefault(supplier.pk, (supplier, []))
+        entry[1].append((item, qty, unit_cost_for(item, link), suggestion))

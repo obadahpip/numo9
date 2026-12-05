@@ -5,15 +5,24 @@ confirmed the points below; each is a setting or a small code path that changes 
 the data model. Code: `backend/numo9/inventory/reorder.py`, `suggestions.py`, `purchase_drafts.py`,
 `stocktake.py`.
 
-## 1. EOQ (H-11 not built yet)
+## 1. EOQ (H-11)
 
-- A reorder rule can say **use EOQ**. The EOQ engine is H-11 (Formula Registry, client equation —
-  Agreement 9.1(b)); until it exists `numo9.inventory.suggestions` has a pluggable provider
-  (`set_eoq_provider`) whose default answers *no EOQ*.
-- **Fallback:** a "use EOQ" rule then orders its **reorder quantity**; the suggestion carries
-  `eoq_status = "unavailable"` and the screen shows "EOQ not available yet — reorder quantity
-  used". When H-11 installs its provider, `eoq_status = "used"` and the EOQ replaces the reorder
-  quantity in the formula below. `confirmed: false`.
+- A reorder rule can say **use EOQ**. Since H-11 the EOQ engine (`numo9.inventory.eoq`, formulas
+  from the Formula Registry — ADR-0014) answers those rules; `suggestions.set_eoq_provider` stays
+  the seam (installed by `InventoryConfig.ready`).
+- `eoq_status = "used"`: the EOQ (rounded to units and the MOQ) replaces the reorder quantity in
+  the formula below; the suggestion keeps the engine's safety stock, reorder point, explanation and
+  the **formula versions** used, and a draft PO created from it records them in its audit event
+  (`inventory.reorder.drafted`).
+- `eoq_status = "withheld"`: the engine explained why there is no EOQ (no demand, no holding cost,
+  no ordering cost, no approved formula, a formula error); the **reorder quantity** is used and the
+  screen shows the reason — a rule with reorder quantity 0 therefore suggests nothing.
+  `confirmed: false` — the client may prefer no suggestion at all in that case.
+- The rule's own reorder point still drives the alerts and the "below" test; the EOQ reorder point
+  (demand during lead time + safety stock) is shown beside it for the user to adopt.
+  `confirmed: false`.
+- **Auto-draft** (EOQ settings, off by default): the nightly run drafts POs for the suggestions to
+  order (drafts only, never submitted; an item already on a draft PO is skipped).
 
 ## 2. Suggested quantity
 

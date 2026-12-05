@@ -31,6 +31,9 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
@@ -353,4 +356,61 @@ class EoqEngine:
         result.reorder_point = q2(rop.result)
 
 
-__all__ = ["EoqEngine", "EoqResult", "FormulaUse"]
+# ---- the H-07 suggestions provider (H-11-T10) -------------------------------------------------
+
+_engine: ContextVar[EoqEngine | None] = ContextVar("numo9_eoq_engine", default=None)
+
+
+@contextmanager
+def engine_scope(organisation: Any) -> Iterator[EoqEngine]:
+    """One engine (cached settings, velocities, formulas) for every rule of a suggestions list."""
+    engine = EoqEngine(organisation)
+    token = _engine.set(engine)
+    try:
+        yield engine
+    finally:
+        _engine.reset(token)
+
+
+def eoq_for_rule(rule: Any) -> EoqResult:
+    """The EOQ of a "use EOQ" reorder rule (item × location) — ``suggestions`` calls it."""
+    engine = _engine.get()
+    if engine is None or engine.organisation.pk != rule.organisation_id:
+        engine = EoqEngine(rule.organisation)
+    return engine.suggest(rule.item, rule.location)
+
+
+__all__ = ["EoqEngine", "EoqResult", "FormulaUse", "engine_scope", "eoq_for_rule"]
+
+
+# ---- auto-draft (H-11 business rule; EoqSettings.auto_draft) ----------------------------------
+
+
+def auto_draft(organisation: Any) -> list[Any]:
+    """With the organisation's **auto-draft** setting on: draft POs (never submitted) for the
+    suggestions to order that have a supplier and whose item isn't already on a draft PO (so the
+    nightly run never piles up drafts). Off (default): nothing — suggestions need a user action."""
+    from numo9.purchases.models import PurchaseOrderLine, PurchaseOrderStatus
+
+    from .purchase_drafts import Pick, create_draft_pos
+    from .suggestions import suggest
+
+    if not settings_of(organisation).auto_draft:
+        return []
+    with org_context(organisation):
+        drafted = set(
+            PurchaseOrderLine._base_manager.filter(
+                organisation_id=organisation.pk,
+                document__status=PurchaseOrderStatus.DRAFT,
+                document__deleted_at__isnull=True,
+                item__isnull=False,
+            ).values_list("item_id", flat=True)
+        )
+        picks = [
+            Pick(s.rule)
+            for s in suggest(organisation)
+            if s.qty > 0 and s.supplier is not None and s.item.pk not in drafted
+        ]
+        if not picks:
+            return []
+        return create_draft_pos(organisation, None, picks)

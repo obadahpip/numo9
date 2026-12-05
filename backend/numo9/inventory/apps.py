@@ -48,6 +48,12 @@ class InventoryConfig(AppConfig):
 
         declare(*EOQ_DEFAULT_FORMULAS)
 
+        # The EOQ engine answers the reorder suggestions' "use EOQ" rules (H-11-T10).
+        from .eoq import engine_scope, eoq_for_rule
+        from .suggestions import set_eoq_provider
+
+        set_eoq_provider(eoq_for_rule, engine_scope)
+
         from numo9.audit.query import register_scope
 
         # The locations' history in the audit viewer: ``?scope=locations`` (H-03-T14).

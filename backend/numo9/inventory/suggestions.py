@@ -20,11 +20,15 @@ the reorder point** (every such rule with ``include_all``), for active tracked i
 - **unit cost** — the supplier's last cost (when in the PO currency, CAD), else the item's
   purchase price.
 
-**EOQ** (H-11, not built yet): ``set_eoq_provider(provider)`` installs the EOQ engine — a callable
-``(rule) -> Decimal | None``. The default provider answers ``None``: a "use EOQ" rule then falls
-back to its reorder quantity and the suggestion says so (``eoq_status = "unavailable"``; "used"
-when the engine answered; "off" when the rule doesn't ask). Documented in
-``docs/specs/inventory-reorder.md`` (``confirmed: false``).
+**EOQ** (H-11): ``set_eoq_provider(provider, scope=None)`` installs the EOQ engine — a callable
+``(rule) -> Decimal | EoqResult | None`` (``numo9.inventory.eoq.eoq_for_rule``, installed by
+``InventoryConfig.ready``) and optionally a ``scope(organisation)`` context manager that lets one
+engine serve a whole list. ``eoq_status``: "off" (the rule doesn't ask), "used" (the EOQ replaces
+the reorder quantity; ``formula_versions`` and ``eoq_detail`` — the engine's result with its
+explanation — are kept on the suggestion), "withheld" (the engine explained why there is no EOQ —
+no demand, no holding cost, a formula error…: ``eoq_message``; the reorder quantity is used, so a
+rule with reorder qty 0 suggests nothing), "unavailable" (no engine installed: the reorder
+quantity). Documented in ``docs/specs/inventory-reorder.md``.
 
 ``grouped(suggestions)`` → ``SupplierGroup`` per preferred supplier (by name; no supplier last),
 with the estimated total of each.
@@ -34,6 +38,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable, Sequence
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, field
 from decimal import ROUND_CEILING, Decimal
 from typing import Any
@@ -52,21 +57,33 @@ PO_PLACES = 4
 #: The PO currency of the drafts (POs are in the base currency, E-01).
 PO_CURRENCY = "CAD"
 
-EoqProvider = Callable[[ReorderRule], Decimal | None]
+EoqProvider = Callable[[ReorderRule], Any]
+EoqScope = Callable[[Any], AbstractContextManager[Any]]
 
 
 def _no_eoq(rule: ReorderRule) -> Decimal | None:
-    """Until H-11 builds the EOQ engine: no EOQ (the reorder quantity is used)."""
+    """No EOQ engine installed: no EOQ (the reorder quantity is used)."""
     return None
 
 
+def _no_scope(organisation: Any) -> AbstractContextManager[Any]:
+    return nullcontext()
+
+
 _eoq_provider: EoqProvider = _no_eoq
+_eoq_scope: EoqScope = _no_scope
 
 
-def set_eoq_provider(provider: EoqProvider | None) -> EoqProvider:
+def eoq_scope(organisation: Any) -> AbstractContextManager[Any]:
+    """The installed EOQ engine's scope: one engine for every rule computed inside it."""
+    return _eoq_scope(organisation)
+
+
+def set_eoq_provider(provider: EoqProvider | None, scope: EoqScope | None = None) -> EoqProvider:
     """Install the EOQ engine (H-11); ``None`` restores the fallback. Returns the previous one."""
-    global _eoq_provider
+    global _eoq_provider, _eoq_scope
     previous, _eoq_provider = _eoq_provider, provider or _no_eoq
+    _eoq_scope = scope or _no_scope
     return previous
 
 
@@ -92,6 +109,11 @@ class Suggestion:
     supplier: Any = None
     supplier_link: Any = None
     unit_cost: Decimal | None = None
+    #: H-11: the EOQ engine's result (explanation, safety stock, reorder point) and the formula
+    #: versions it used — stored with the suggestion.
+    eoq_detail: Any = None
+    formula_versions: dict[str, Any] = field(default_factory=dict)
+    eoq_message: str = ""
 
     @property
     def amount(self) -> Decimal:
@@ -181,12 +203,23 @@ def build(rule: ReorderRule, level: StockLevel | None, on_order: Decimal, link: 
     eoq: Decimal | None = None
     status = "off"
     reorder = Decimal(rule.reorder_qty)
+    detail: Any = None
+    versions: dict[str, Any] = {}
+    message = ""
     if rule.use_eoq:
-        eoq = _eoq_provider(rule)
-        status = "used" if eoq is not None and eoq > 0 else "unavailable"
-        if status == "used":
-            assert eoq is not None  # noqa: S101 — checked above
-            reorder = Decimal(eoq)
+        answer = _eoq_provider(rule)
+        if answer is None or isinstance(answer, Decimal | int):
+            eoq = Decimal(answer) if answer is not None else None
+            status = "used" if eoq is not None and eoq > 0 else "unavailable"
+            if status == "used":
+                assert eoq is not None  # noqa: S101 — checked above
+                reorder = eoq
+        else:  # the H-11 engine's result
+            detail, versions = answer, dict(answer.versions)
+            if answer.ok and answer.eoq_raw is not None:
+                status, eoq, reorder = "used", answer.eoq, Decimal(answer.eoq_raw)
+            else:
+                status, message = "withheld", answer.message
     base = reorder
     if rule.max_level is not None:
         base = max(reorder, Decimal(rule.max_level) - (on_hand + on_order))
@@ -214,6 +247,9 @@ def build(rule: ReorderRule, level: StockLevel | None, on_order: Decimal, link: 
         supplier=link.supplier if link is not None else None,
         supplier_link=link,
         unit_cost=unit_cost_for(item, link),
+        eoq_detail=detail,
+        formula_versions=versions,
+        eoq_message=message,
     )
 
 
@@ -250,16 +286,19 @@ def suggest(
         receiving = default_location(organisation)
         links = _preferred(organisation, item_ids)
         found: list[Suggestion] = []
-        for rule in rules:
-            on_order = ordered.get(rule.item_id, ZERO) if rule.location_id == receiving.pk else ZERO
-            made = build(
-                rule,
-                levels.get((rule.item_id, rule.location_id)),
-                on_order,
-                links.get(rule.item_id),
-            )
-            if made.below or include_all:
-                found.append(made)
+        with eoq_scope(organisation):  # one EOQ engine for the whole list (H-11)
+            for rule in rules:
+                on_order = (
+                    ordered.get(rule.item_id, ZERO) if rule.location_id == receiving.pk else ZERO
+                )
+                made = build(
+                    rule,
+                    levels.get((rule.item_id, rule.location_id)),
+                    on_order,
+                    links.get(rule.item_id),
+                )
+                if made.below or include_all:
+                    found.append(made)
         return found
 
 
@@ -286,6 +325,7 @@ __all__ = [
     "grouped",
     "on_order_by_item",
     "round_up",
+    "eoq_scope",
     "set_eoq_provider",
     "suggest",
     "suggestion_count",
