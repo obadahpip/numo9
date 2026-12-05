@@ -1,7 +1,7 @@
 # Payroll edition template (N-12)
 
 A **payroll edition** is one publication of the statutory payroll figures — for example
-"T4127 January 2026" — loaded into Numo9 as data (ADR-0014). Every payroll calculation reads the
+"T4127 January 2026" — loaded into Numo9 as data (ADR-0015). Every payroll calculation reads the
 edition in force on the pay date; no rate, bracket or maximum is written in code.
 
 The Platform Owner uploads an edition as **XLSX**, **CSV** or **JSON**. All three carry the same
@@ -96,7 +96,7 @@ and one array of row objects per sheet:
 3. **Duplicate guard** (N-12-T06): the same file (SHA-256) can't be uploaded twice.
 
 A valid upload becomes a **draft** edition, then **validated**; the Platform Owner reviews the
-diff against the edition in force and **activates** it with an effective date (ADR-0014).
+diff against the edition in force and **activates** it with an effective date (ADR-0015).
 
 ## Seeded 2026 editions (N-12-T12)
 

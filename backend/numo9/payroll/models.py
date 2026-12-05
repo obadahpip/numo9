@@ -1,4 +1,4 @@
-"""CRA payroll tables as versioned data (N-12, ADR-0014).
+"""CRA payroll tables as versioned data (N-12, ADR-0015).
 
 ``PayrollEdition`` (N-12-T02) — one publication of the statutory payroll figures ("T4127 January
 2026"), uploaded by the Platform Owner from the edition template (``edition_template``) and the

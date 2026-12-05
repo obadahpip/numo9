@@ -2,7 +2,7 @@
 
 The edition in force on the **pay date** — active or superseded with ``effective_from ≤ pay date
 < effective_until`` (N-12-T08 keeps exactly one). Every edition covers federal and all 13
-provinces and territories (ADR-0014), so the jurisdiction only has to be a known one; it stays in
+provinces and territories (ADR-0015), so the jurisdiction only has to be a known one; it stays in
 the signature so a later per-jurisdiction edition (e.g. a Revenu Québec-only update) changes no
 caller. No edition in force → ``PayrollError`` ``payroll.edition.none``.
 

@@ -1,7 +1,7 @@
 """The Numo9 payroll edition template (N-12-T01): one definition, three file formats.
 
 A payroll **edition** is one publication of the statutory payroll figures — e.g. "T4127 January
-2026" — as data (ADR-0014, ``docs/payroll/edition-template.md``). This module is the single
+2026" — as data (ADR-0015, ``docs/payroll/edition-template.md``). This module is the single
 source of the template's layout: the sheet and column definitions below drive the blank XLSX
 template (``build_template_workbook``), the JSON schema (``json_schema``, committed as
 ``numo9/payroll/data/edition-template.schema.json``), the parser (N-12-T04) and the validators

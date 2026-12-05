@@ -10,7 +10,7 @@ draft with its figures → semantic validation → (``--activate``) activation. 
 the order given; activate them in date order. A file already loaded (same SHA-256) is skipped
 and reported, so CI can run the command on every start; with ``--activate`` an already-loaded
 edition that is still only validated is activated. The activation has no person (the system):
-the uploader ≠ activator rule applies to people only (ADR-0014). Any parse or validation error
+the uploader ≠ activator rule applies to people only (ADR-0015). Any parse or validation error
 prints the row-level report and fails the command (exit status 1) after rolling back that file.
 """
 
