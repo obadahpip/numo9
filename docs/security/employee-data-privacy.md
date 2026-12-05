@@ -25,7 +25,9 @@ self-service (M-06).
   AES-256-GCM with a random data key per value, wrapped by the key ring held outside the database
   (`NUMO9_FIELD_ENCRYPTION_KEYS`, SOPS-encrypted environment — Hetzner has no KMS, ADR-0002). The
   database, its backups and replicas only hold ciphertext; a ciphertext copied to another column
-  doesn't decrypt.
+  doesn't decrypt. Bank details submitted for verification (`people_directdepositsubmission`,
+  M-04-T07) use the same fields and are rotated by `rotate_pii_key` too; they reach the worker
+  only when someone other than the submitter verifies them against the attached void cheque.
 - **One door to the values** — code reads them only through `numo9.people.pii` (a test scans the
   app); serializers return masks; no response but the reveal endpoints contains a SIN or bank
   number (tested on every route).
