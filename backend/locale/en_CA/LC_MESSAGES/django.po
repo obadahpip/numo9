@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:32-0500\n"
+"POT-Creation-Date: 2026-12-05 10:35-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15038,6 +15038,87 @@ msgstr ""
 msgid "An active or superseded edition is never edited. Upload a corrected edition and activate it instead."
 msgstr ""
 
+msgid "The figures of a validated, active or superseded edition can't change. Reopen a validated edition as a draft, or upload a corrected edition."
+msgstr ""
+
+msgid "up to"
+msgstr ""
+
+msgid "constant"
+msgstr ""
+
+msgid "federal bracket"
+msgstr ""
+
+msgid "federal brackets"
+msgstr ""
+
+msgid "jurisdiction"
+msgstr ""
+
+msgid "provincial bracket"
+msgstr ""
+
+msgid "provincial brackets"
+msgstr ""
+
+msgid "provincial constant"
+msgstr ""
+
+msgid "provincial constants"
+msgstr ""
+
+msgid "Canada Pension Plan"
+msgstr ""
+
+msgid "CPP second additional contributions"
+msgstr ""
+
+msgid "Employment Insurance"
+msgstr ""
+
+msgid "Employment Insurance (Quebec)"
+msgstr ""
+
+msgid "Quebec Pension Plan"
+msgstr ""
+
+msgid "QPP additional contributions"
+msgstr ""
+
+msgid "Quebec Parental Insurance Plan"
+msgstr ""
+
+msgid "plan"
+msgstr ""
+
+msgid "statutory constant"
+msgstr ""
+
+msgid "statutory constants"
+msgstr ""
+
+msgid "claim code"
+msgstr ""
+
+msgid "claim from"
+msgstr ""
+
+msgid "claim to"
+msgstr ""
+
+msgid "claim amount (TC)"
+msgstr ""
+
+msgid "claim codes"
+msgstr ""
+
+msgid "federal constant"
+msgstr ""
+
+msgid "federal constants"
+msgstr ""
+
 msgid "MRR (CAD cents)"
 msgstr ""
 
@@ -15815,9 +15896,6 @@ msgid "bill lines"
 msgstr ""
 
 msgid "more than"
-msgstr ""
-
-msgid "up to"
 msgstr ""
 
 msgid "approvers"

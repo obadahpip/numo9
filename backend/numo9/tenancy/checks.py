@@ -144,6 +144,12 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # CRA payroll tables (N-12-T02): T4127 / RQ editions, effective-dated, the same for every
         # organisation; uploaded and activated by the Platform Owner (ADR-0014).
         "payroll.PayrollEdition",
+        "payroll.FederalBracket",
+        "payroll.ProvincialBracket",
+        "payroll.ProvincialConstant",
+        "payroll.StatutoryConstant",
+        "payroll.ClaimCode",
+        "payroll.MiscConstant",
     }
 )
 

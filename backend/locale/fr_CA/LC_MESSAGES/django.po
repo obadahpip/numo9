@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:32-0500\n"
+"POT-Creation-Date: 2026-12-05 10:35-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16077,6 +16077,87 @@ msgstr "Une édition ne peut pas se terminer avant de commencer."
 msgid "An active or superseded edition is never edited. Upload a corrected edition and activate it instead."
 msgstr "Une édition en vigueur ou remplacée n’est jamais modifiée. Téléversez plutôt une édition corrigée et activez-la."
 
+msgid "The figures of a validated, active or superseded edition can't change. Reopen a validated edition as a draft, or upload a corrected edition."
+msgstr "Les données d’une édition validée, en vigueur ou remplacée ne peuvent pas changer. Rouvrez une édition validée comme brouillon, ou téléversez une édition corrigée."
+
+msgid "up to"
+msgstr ""
+
+msgid "constant"
+msgstr "constante"
+
+msgid "federal bracket"
+msgstr "tranche fédérale"
+
+msgid "federal brackets"
+msgstr "tranches fédérales"
+
+msgid "jurisdiction"
+msgstr "administration"
+
+msgid "provincial bracket"
+msgstr "tranche provinciale"
+
+msgid "provincial brackets"
+msgstr "tranches provinciales"
+
+msgid "provincial constant"
+msgstr "constante provinciale"
+
+msgid "provincial constants"
+msgstr "constantes provinciales"
+
+msgid "Canada Pension Plan"
+msgstr "Régime de pensions du Canada"
+
+msgid "CPP second additional contributions"
+msgstr "Deuxièmes cotisations supplémentaires au RPC"
+
+msgid "Employment Insurance"
+msgstr "Assurance-emploi"
+
+msgid "Employment Insurance (Quebec)"
+msgstr "Assurance-emploi (Québec)"
+
+msgid "Quebec Pension Plan"
+msgstr "Régime de rentes du Québec"
+
+msgid "QPP additional contributions"
+msgstr "Cotisations supplémentaires au RRQ"
+
+msgid "Quebec Parental Insurance Plan"
+msgstr "Régime québécois d’assurance parentale"
+
+msgid "plan"
+msgstr "régime"
+
+msgid "statutory constant"
+msgstr "constante réglementaire"
+
+msgid "statutory constants"
+msgstr "constantes réglementaires"
+
+msgid "claim code"
+msgstr "code de demande"
+
+msgid "claim from"
+msgstr "montant de demande à partir de"
+
+msgid "claim to"
+msgstr "montant de demande jusqu’à"
+
+msgid "claim amount (TC)"
+msgstr "montant de la demande (TC)"
+
+msgid "claim codes"
+msgstr "codes de demande"
+
+msgid "federal constant"
+msgstr "constante fédérale"
+
+msgid "federal constants"
+msgstr "constantes fédérales"
+
 msgid "MRR (CAD cents)"
 msgstr "RMR (cents CAD)"
 
@@ -16982,9 +17063,6 @@ msgstr "Refusée"
 #| msgid "Before tax"
 msgid "more than"
 msgstr "Avant taxes"
-
-msgid "up to"
-msgstr ""
 
 #, fuzzy
 #| msgid "Approved"

@@ -22,6 +22,12 @@ Status machine::
 Every other transition raises ``PayrollError`` (code ``payroll.edition.transition``). Active and
 superseded editions keep their figures and dates for good: only the activation bookkeeping
 (``status``, ``effective_until``, ``superseded_at``) changes, and they can't be deleted.
+
+The figures (N-12-T03) are child tables keyed by edition — ``FederalBracket``,
+``ProvincialBracket``, ``ProvincialConstant``, ``StatutoryConstant`` (CPP/CPP2/EI/QPP/QPP2/QPIP),
+``ClaimCode`` and ``MiscConstant``. They are written while the edition is a draft and frozen from
+validation on (``payroll.edition.figures_frozen``, also for queryset update / delete); deleting a
+draft edition deletes them (``CASCADE``), and nothing else can delete an edition.
 """
 
 from __future__ import annotations
@@ -36,6 +42,8 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from numo9.catalogue.models import PlatformAudited
+
+from .jurisdictions import PROVINCES, Jurisdiction
 
 
 class PayrollError(ValidationError):
@@ -263,3 +271,265 @@ class PayrollEdition(PlatformAudited, models.Model):
                     ),
                     "payroll.edition.frozen",
                 )
+
+
+# ---- the figures of an edition (N-12-T03) ------------------------------------------------------
+
+AMOUNT_DIGITS, AMOUNT_PLACES = 14, 2
+RATE_DIGITS, RATE_PLACES = 9, 6
+VALUE_DIGITS, VALUE_PLACES = 16, 6
+
+_FROZEN_FIGURES = _(
+    "The figures of a validated, active or superseded edition can't change. Reopen a validated "
+    "edition as a draft, or upload a corrected edition."
+)
+
+
+def amount_field(label: Any, *, null: bool = False) -> Any:
+    return models.DecimalField(
+        label,
+        max_digits=AMOUNT_DIGITS,
+        decimal_places=AMOUNT_PLACES,
+        null=null,
+        blank=null,
+    )
+
+
+def rate_field(label: Any) -> Any:
+    return models.DecimalField(label, max_digits=RATE_DIGITS, decimal_places=RATE_PLACES)
+
+
+def value_field(label: Any) -> Any:
+    return models.DecimalField(label, max_digits=VALUE_DIGITS, decimal_places=VALUE_PLACES)
+
+
+class EditionRowQuerySet(models.QuerySet[Any]):
+    def delete(self) -> tuple[int, dict[str, int]]:
+        if self.exclude(edition__status=EditionStatus.DRAFT).exists():
+            raise PayrollError.on("edition", _FROZEN_FIGURES, "payroll.edition.figures_frozen")
+        return super().delete()
+
+    def update(self, **kwargs: Any) -> int:
+        if self.exclude(edition__status=EditionStatus.DRAFT).exists():
+            raise PayrollError.on("edition", _FROZEN_FIGURES, "payroll.edition.figures_frozen")
+        return super().update(**kwargs)
+
+
+class EditionRow(models.Model):
+    """A figure of an edition: written while the edition is a draft, frozen afterwards; deleted
+    with its draft edition (``CASCADE`` — only drafts can be deleted)."""
+
+    edition = models.ForeignKey(
+        PayrollEdition,
+        verbose_name=_("edition"),
+        on_delete=models.CASCADE,
+        related_name="%(class)ss",
+    )
+    note = models.CharField(_("note"), max_length=500, blank=True)
+
+    objects: ClassVar[Any] = EditionRowQuerySet.as_manager()
+
+    class Meta:
+        abstract = True
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self._check_draft()
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        self._check_draft()
+        return super().delete(*args, **kwargs)
+
+    def _check_draft(self) -> None:
+        status = (
+            PayrollEdition._base_manager.filter(pk=self.edition_id)
+            .values_list("status", flat=True)
+            .first()
+        )
+        if status is not None and status != EditionStatus.DRAFT:
+            raise PayrollError.on("edition", _FROZEN_FIGURES, "payroll.edition.figures_frozen")
+
+
+class BracketMixin(models.Model):
+    lower = amount_field(_("from"))
+    upper = amount_field(_("up to"), null=True)
+    rate = rate_field(_("rate"))
+    constant = amount_field(_("constant"))
+
+    class Meta:
+        abstract = True
+
+
+def _bracket_checks(prefix: str) -> list[models.BaseConstraint]:
+    return [
+        models.CheckConstraint(condition=models.Q(lower__gte=0), name=f"{prefix}_lower_positive"),
+        models.CheckConstraint(
+            condition=models.Q(upper__isnull=True) | models.Q(upper__gt=models.F("lower")),
+            name=f"{prefix}_upper_above_lower",
+        ),
+        models.CheckConstraint(
+            condition=models.Q(rate__gte=0, rate__lte=1), name=f"{prefix}_rate_fraction"
+        ),
+    ]
+
+
+class FederalBracket(BracketMixin, EditionRow):
+    """A federal tax bracket: income from ``lower`` up to ``upper`` taxed at rate R, constant K."""
+
+    class Meta:
+        ordering = ("edition", "lower")
+        verbose_name = _("federal bracket")
+        verbose_name_plural = _("federal brackets")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=("edition", "lower"), name="payroll_fedbracket_unique"),
+            *_bracket_checks("payroll_fedbracket"),
+        ]
+
+    def __str__(self) -> str:
+        return f"FED {self.lower}–{self.upper or ''} @ {self.rate}"
+
+
+class ProvincialBracket(BracketMixin, EditionRow):
+    """A provincial / territorial tax bracket: rate V and constant KP."""
+
+    jurisdiction = models.CharField(_("jurisdiction"), max_length=3, choices=Jurisdiction.choices)
+
+    class Meta:
+        ordering = ("edition", "jurisdiction", "lower")
+        verbose_name = _("provincial bracket")
+        verbose_name_plural = _("provincial brackets")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("edition", "jurisdiction", "lower"), name="payroll_provbracket_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(jurisdiction__in=PROVINCES),
+                name="payroll_provbracket_province",
+            ),
+            *_bracket_checks("payroll_provbracket"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.jurisdiction} {self.lower}–{self.upper or ''} @ {self.rate}"
+
+
+class ProvincialConstant(EditionRow):
+    """A named provincial / territorial figure (basic personal amount, Ontario surtax…)."""
+
+    jurisdiction = models.CharField(_("jurisdiction"), max_length=3, choices=Jurisdiction.choices)
+    code = models.CharField(_("code"), max_length=40)
+    value = value_field(_("value"))
+
+    class Meta:
+        ordering = ("edition", "jurisdiction", "code")
+        verbose_name = _("provincial constant")
+        verbose_name_plural = _("provincial constants")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("edition", "jurisdiction", "code"), name="payroll_provconstant_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(jurisdiction__in=PROVINCES),
+                name="payroll_provconstant_province",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.jurisdiction} {self.code} = {self.value}"
+
+
+class StatutoryPlan(models.TextChoices):
+    CPP = "CPP", _("Canada Pension Plan")
+    CPP2 = "CPP2", _("CPP second additional contributions")
+    EI = "EI", _("Employment Insurance")
+    EI_QC = "EI_QC", _("Employment Insurance (Quebec)")
+    QPP = "QPP", _("Quebec Pension Plan")
+    QPP2 = "QPP2", _("QPP additional contributions")
+    QPIP = "QPIP", _("Quebec Parental Insurance Plan")
+
+
+class StatutoryConstant(EditionRow):
+    """A CPP / CPP2 / EI / QPP / QPP2 / QPIP figure (rate, maximum earnings, maximum…)."""
+
+    plan = models.CharField(_("plan"), max_length=5, choices=StatutoryPlan.choices)
+    code = models.CharField(_("code"), max_length=40)
+    value = value_field(_("value"))
+
+    class Meta:
+        ordering = ("edition", "plan", "code")
+        verbose_name = _("statutory constant")
+        verbose_name_plural = _("statutory constants")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("edition", "plan", "code"), name="payroll_statconstant_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(plan__in=StatutoryPlan.values),
+                name="payroll_statconstant_plan",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(value__gte=0), name="payroll_statconstant_positive"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.plan} {self.code} = {self.value}"
+
+
+class ClaimCode(EditionRow):
+    """A TD1 claim code of a jurisdiction: total claim from / to and the TC it stands for."""
+
+    jurisdiction = models.CharField(_("jurisdiction"), max_length=3, choices=Jurisdiction.choices)
+    code = models.PositiveSmallIntegerField(_("claim code"))
+    claim_from = amount_field(_("claim from"))
+    claim_to = amount_field(_("claim to"), null=True)
+    tc = amount_field(_("claim amount (TC)"))
+
+    class Meta:
+        ordering = ("edition", "jurisdiction", "code")
+        verbose_name = _("claim code")
+        verbose_name_plural = _("claim codes")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("edition", "jurisdiction", "code"), name="payroll_claimcode_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(code__lte=10), name="payroll_claimcode_range"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(jurisdiction__in=Jurisdiction.values),
+                name="payroll_claimcode_jurisdiction",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.jurisdiction} claim code {self.code}"
+
+
+class MiscConstant(EditionRow):
+    """A named federal figure (basic personal amount, Canada employment amount…)."""
+
+    code = models.CharField(_("code"), max_length=40)
+    value = value_field(_("value"))
+
+    class Meta:
+        ordering = ("edition", "code")
+        verbose_name = _("federal constant")
+        verbose_name_plural = _("federal constants")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=("edition", "code"), name="payroll_miscconstant_unique"),
+        ]
+
+    def __str__(self) -> str:
+        return f"FED {self.code} = {self.value}"
+
+
+#: The child tables of an edition, in template order.
+FIGURE_MODELS: tuple[type[EditionRow], ...] = (
+    FederalBracket,
+    ProvincialBracket,
+    ProvincialConstant,
+    StatutoryConstant,
+    MiscConstant,
+    ClaimCode,
+)
