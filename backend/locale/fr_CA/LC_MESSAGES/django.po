@@ -26256,6 +26256,92 @@ msgstr "La lettre est trop longue (au plus %(max)s caractères)."
 msgid "There is already a template called %(name)s in this language."
 msgstr "Il existe déjà un modèle nommé %(name)s dans cette langue."
 
+msgid "every week"
+msgstr "chaque semaine"
+
+msgid "every two weeks"
+msgstr "toutes les deux semaines"
+
+msgid "twice a month"
+msgstr "deux fois par mois"
+
+msgid "every month"
+msgstr "chaque mois"
+
+msgid "Full legal name"
+msgstr "Nom légal complet"
+
+msgid "Street address"
+msgstr "Adresse municipale"
+
+msgid "City, province and postal code"
+msgstr "Ville, province et code postal"
+
+msgid "Position title"
+msgstr "Titre du poste"
+
+msgid "Department"
+msgstr "Service"
+
+msgid "Manager's name"
+msgstr "Nom du gestionnaire"
+
+msgid "Manager's position"
+msgstr "Poste du gestionnaire"
+
+msgid "Annual salary"
+msgstr "Salaire annuel"
+
+msgid "Hourly rate"
+msgstr "Taux horaire"
+
+msgid "Pay frequency"
+msgstr "Fréquence de paie"
+
+msgid "Today's date"
+msgstr "Date du jour"
+
+msgid "Effective date"
+msgstr "Date d’entrée en vigueur"
+
+msgid "Last day of work"
+msgstr "Dernier jour de travail"
+
+msgid "Trading name"
+msgstr "Nom commercial"
+
+msgid "Telephone"
+msgstr "Téléphone"
+
+msgid "Signatory's name"
+msgstr "Nom du signataire"
+
+msgid "Signatory's title"
+msgstr "Titre du signataire"
+
+msgid "Position"
+msgstr "Poste"
+
+msgid "Dates"
+msgstr "Dates"
+
+msgid "Letter"
+msgstr "Lettre"
+
+msgid "Only merge tags like {{ worker.first_name }} can be used in a letter."
+msgstr "Seules les balises de fusion comme {{ worker.first_name }} peuvent être utilisées dans une lettre."
+
+#, python-format
+msgid "{{ %(tag)s }} can't be used: SIN, bank numbers and date of birth are never merged into a letter."
+msgstr "{{ %(tag)s }} ne peut pas être utilisé : le NAS, les numéros bancaires et la date de naissance ne sont jamais fusionnés dans une lettre."
+
+#, python-format
+msgid "{{ %(tag)s }} isn't a merge field. Pick one from the list."
+msgstr "{{ %(tag)s }} n’est pas un champ de fusion. Choisissez-en un dans la liste."
+
+msgid "A merge tag isn't closed: write it as {{ group.field }}."
+msgstr "Une balise de fusion n’est pas fermée : écrivez-la sous la forme {{ group.field }}."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

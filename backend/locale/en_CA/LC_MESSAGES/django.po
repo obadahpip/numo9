@@ -24518,3 +24518,89 @@ msgstr ""
 #, python-format
 msgid "There is already a template called %(name)s in this language."
 msgstr ""
+
+msgid "every week"
+msgstr ""
+
+msgid "every two weeks"
+msgstr ""
+
+msgid "twice a month"
+msgstr ""
+
+msgid "every month"
+msgstr ""
+
+msgid "Full legal name"
+msgstr ""
+
+msgid "Street address"
+msgstr ""
+
+msgid "City, province and postal code"
+msgstr ""
+
+msgid "Position title"
+msgstr ""
+
+msgid "Department"
+msgstr ""
+
+msgid "Manager's name"
+msgstr ""
+
+msgid "Manager's position"
+msgstr ""
+
+msgid "Annual salary"
+msgstr ""
+
+msgid "Hourly rate"
+msgstr ""
+
+msgid "Pay frequency"
+msgstr ""
+
+msgid "Today's date"
+msgstr ""
+
+msgid "Effective date"
+msgstr ""
+
+msgid "Last day of work"
+msgstr ""
+
+msgid "Trading name"
+msgstr ""
+
+msgid "Telephone"
+msgstr ""
+
+msgid "Signatory's name"
+msgstr ""
+
+msgid "Signatory's title"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Dates"
+msgstr ""
+
+msgid "Letter"
+msgstr ""
+
+msgid "Only merge tags like {{ worker.first_name }} can be used in a letter."
+msgstr ""
+
+#, python-format
+msgid "{{ %(tag)s }} can't be used: SIN, bank numbers and date of birth are never merged into a letter."
+msgstr ""
+
+#, python-format
+msgid "{{ %(tag)s }} isn't a merge field. Pick one from the list."
+msgstr ""
+
+msgid "A merge tag isn't closed: write it as {{ group.field }}."
+msgstr ""

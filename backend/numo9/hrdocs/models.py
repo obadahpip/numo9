@@ -125,6 +125,10 @@ class LetterTemplate(AuditedModel, OrgOwnedModel):
                 _("The letter is too long (at most %(max)s characters).") % {"max": MAX_BODY},
                 "hrdocs.template.too_long",
             )
+        from .merge import check
+
+        check("subject", self.subject)
+        check("body", self.body)
         if not self.key:
             self.key = slugify(self.name).replace("-", "_")[:60] or "letter"
         duplicate = (
