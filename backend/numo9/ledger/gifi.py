@@ -9,6 +9,17 @@ account maps to and are left out.
 
 ``seed_gifi`` runs in the data migration and again after every ``migrate``/test flush for missing
 rows (as the product catalogue does, U-01): rows are never changed by the seed.
+
+**Schedule and sign** (G-07-T01) — every row also records the T2 schedule it is reported on
+(``schedule_of``: 100 for the balance sheet 1000–3849, 125 for the income statement 7000–9999,
+other comprehensive income included) and how a ledger balance is reported on it (``sign_of``):
++1 = the debit balance is reported positive (assets — contra assets such as accumulated
+amortization and the allowance for doubtful accounts then come out negative, which keeps 2599
+the plain sum of the asset lines —, cost of sales, expenses, income taxes and the retained-earnings
+reductions 3700–3702 dividends and 3741 share redemptions); −1 = the credit balance is reported
+positive (liabilities, equity, revenue, other comprehensive income and the computed
+profit lines 8519, 9369, 9899, 9970, 9998, 9999). ``fill_attributes`` sets both on existing rows
+(migration ``0031``) and the seed sets them on the rows it creates.
 """
 
 from __future__ import annotations
@@ -49,9 +60,47 @@ def published_rows() -> tuple[GifiRow, ...]:
         )
 
 
+#: Sections whose debit balance is reported positive (G-07-T01).
+DEBIT_SECTIONS = frozenset(
+    {
+        "current_assets",
+        "tangible_capital_assets",
+        "intangible_capital_assets",
+        "long_term_assets",
+        "cost_of_sales",
+        "operating_expenses",
+        "farm_expenses",
+        "extraordinary_items_and_taxes",
+    }
+)
+#: Retained-earnings lines that reduce retained earnings: dividends, share redemptions.
+DEBIT_CODES = frozenset({"3700", "3701", "3702", "3741"})
+#: Computed profit lines in a debit section that are reported as income (credit positive).
+CREDIT_CODES = frozenset({"8519", "9369", "9899", "9970", "9998", "9999"})
+
+
+def schedule_of(code: str) -> int:
+    """100 for a balance-sheet code (below 7000), 125 for the income statement."""
+    return 100 if int(code) < 7000 else 125
+
+
+def sign_of(code: str, section: str) -> int:
+    """+1 when the line reports a debit balance as positive, −1 for a credit balance."""
+    if code in DEBIT_CODES:
+        return 1
+    if code in CREDIT_CODES:
+        return -1
+    return 1 if section in DEBIT_SECTIONS else -1
+
+
+def _has_attributes(model: Any) -> bool:
+    return any(field.name == "sign" for field in model._meta.get_fields())
+
+
 def seed_gifi(apps: Any, *, missing_only: bool = True) -> int:
     """Create the published codes that are missing; return how many were created."""
     model = apps.get_model("ledger", "GifiCode")
+    attributes = _has_attributes(model)  # an older migration's model has no schedule / sign
     existing = set(model.objects.values_list("code", flat=True))
     new = [
         model(
@@ -61,12 +110,32 @@ def seed_gifi(apps: Any, *, missing_only: bool = True) -> int:
             is_summary=row.is_summary,
             list_version=LIST_VERSION,
             published_on=PUBLISHED_ON,
+            **(
+                {"schedule": schedule_of(row.code), "sign": sign_of(row.code, row.section)}
+                if attributes
+                else {}
+            ),
         )
         for row in published_rows()
         if row.code not in existing
     ]
     model.objects.bulk_create(new, batch_size=500)
+    if attributes:
+        fill_attributes(apps)
     return len(new)
+
+
+def fill_attributes(apps: Any) -> int:
+    """Set schedule and sign on rows that don't have them right; return how many changed."""
+    model = apps.get_model("ledger", "GifiCode")
+    changed = []
+    for row in model.objects.all():
+        schedule, sign = schedule_of(row.code), sign_of(row.code, row.section)
+        if (row.schedule, row.sign) != (schedule, sign):
+            row.schedule, row.sign = schedule, sign
+            changed.append(row)
+    model.objects.bulk_update(changed, ["schedule", "sign"], batch_size=500)
+    return len(changed)
 
 
 def lookup(code: str) -> Any:

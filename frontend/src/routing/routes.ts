@@ -185,6 +185,12 @@ const labels = defineMessages({
     defaultMessage: "CCA schedule",
     description: "Module name (Tax, I-03): the capital cost allowance schedule and claim",
   },
+  gifiMapping: {
+    id: "routes.gifiMapping",
+    defaultMessage: "GIFI mapping and T2 export",
+    description:
+      "Module name (Tax, G-07): map accounts to GIFI codes and export Schedules 100/125/141",
+  },
   assetContinuity: {
     id: "routes.assetContinuity",
     defaultMessage: "Fixed asset continuity",
@@ -781,6 +787,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
       "ucc",
       "tax/capital-cost-allowance",
     ],
+  },
+  {
+    // G-07-T09: the GIFI mapper and the T2 GIFI export, from the tax book (Tax product).
+    path: "tax/gifi",
+    feature: "tax.gifi.read",
+    label: labels.gifiMapping,
+    aliases: ["gifi", "gifi-mapping", "t2", "t2-export", "schedule-100", "schedule-125"],
   },
   {
     // K-01: the report home lists every report, gated ones too (named, never hidden), so the

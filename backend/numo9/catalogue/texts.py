@@ -197,6 +197,10 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.tax.cca.write": _(
         "Choose CCA claims, post them to the tax book and reopen them"
     ),
+    "catalogue.feature.tax.gifi.read": _(
+        "See GIFI mappings and the T2 GIFI export and download it"
+    ),
+    "catalogue.feature.tax.gifi.write": _("Map accounts to GIFI codes and answer Schedule 141"),
     "catalogue.feature.practice.directory.read": _("See the practice's organisation directory"),
     "catalogue.feature.practice.groups.read": _("See groups and tags of organisations"),
     "catalogue.feature.practice.groups.write": _(

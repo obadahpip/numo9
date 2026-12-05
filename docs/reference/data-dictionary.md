@@ -52,6 +52,8 @@ every organisation; allow-listed in `tenancy.checks.PLATFORM_MODELS`), seeded by
 | `description` | varchar(200) | no | CRA description (English; French with Phase 6) |
 | `section` | varchar(40) | no | `current_assets`, `tangible_capital_assets`, `intangible_capital_assets`, `long_term_assets`, `current_liabilities`, `long_term_liabilities`, `shareholder_equity`, `partners_capital`, `retained_earnings`, `other_comprehensive_income`, `revenue`, `cost_of_sales`, `operating_expenses`, `farm_revenue`, `farm_expenses`, `extraordinary_items_and_taxes` |
 | `is_summary` | boolean | no | Total or computed line (e.g. 1599, 3620, 9367); never mapped to an account |
+| `schedule` | smallint | no | T2 schedule (G-07-T01): `100` balance sheet (1000–3849), `125` income statement incl. other comprehensive income (7000–9999) |
+| `sign` | smallint | no | `1` = a debit balance is reported positive (assets, cost of sales, expenses, taxes, dividends 3700–3702, 3741), `-1` = a credit balance is reported positive (liabilities, equity, revenue, OCI, profit lines 8519/9369/9899/9970/9998/9999); `ledger_gifi_sign_valid` |
 | `list_version` | varchar(40) | no | CRA list the row comes from: `RC4088(E) Rev. 23` |
 | `published_on` | date | no | Publication date of that list: 2023-08-23 |
 | `retired_in` | varchar(40) | no | Empty, or the list version that dropped the code (kept for history) |
@@ -166,6 +168,40 @@ The organisation's sales-tax settings (G-06-T02), one row per organisation
 | `rounding_mode` | varchar(10) | no | `line` (default) or `document` (`tax_settings_rounding_valid`) |
 | `quick_method` / `quick_method_from` | boolean / date | no / yes | GST/HST quick-method election; dated when elected (`tax_settings_quick_method_dated`) |
 | `default_codes` | jsonb | no | `{"sales": {"revenue": code}, "purchase": {"expense": code, …}}` — code keys of this organisation on that side |
+
+## GIFI & T2 export (`tax`) {#tax-gifi}
+
+### `tax_gifimapping` — GIFI mapping {#tax-gifimapping}
+
+A dated change of an account's GIFI code (G-07-T02): from `effective_from` on the account reports
+on `gifi_code`. The account's own `ledger_account.gifi_code` is the base mapping, in force when no
+dated mapping applies; a sub-account without either inherits its parent's mapping
+(`numo9.tax.gifi_mapping.resolve`). `OrgOwnedModel` and `AuditedModel`.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `account_id` | bigint → `ledger_account` | no | The account (by id: renumbering keeps the mapping); `PROTECT` |
+| `gifi_code` | varchar(4) → `ledger_gificode.code` | no | Must exist, not be a total line and fit the account (G-07-T04); `PROTECT` |
+| `effective_from` | date | no | First day the mapping is in force; one live row per account and date (`tax_gifimapping_one_per_account_date`) |
+| `note` | varchar(200) | no | Why the mapping changed (optional) |
+
+### `tax_schedule141` — Schedule 141 answers {#tax-schedule141}
+
+The notes-checklist answers of one tax year (G-07-T06), one live row per organisation and year end
+(`tax_schedule141_one_per_year`); until saved, `numo9.tax.schedule141.block` offers defaults from
+the organisation's practice. `OrgOwnedModel` and `AuditedModel`.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id`, `organisation_id`, `created_by_id`, `created_at`, `updated_at`, `deleted_at` | — | — | As every `OrgOwnedModel` |
+| `year_end` | date | no | The tax year end |
+| `engagement_type` | varchar(16) | no | `audit`, `review`, `compilation` (formerly Notice to Reader) or `none` (`tax_schedule141_engagement_valid`) |
+| `prepared_by_practice` | boolean | no | The organisation's practice prepared the statements (false with `none`) |
+| `accountant_name` | varchar(200) | no | Accountant or firm (default: the practice's name) |
+| `professional_designation`, `connected`, `reservation` | boolean | no | Parts 1 and 3: designation, connected with the corporation, reservation expressed (false with `none`) |
+| `notes_prepared`, `subsequent_events`, `asset_revaluation`, `contingent_liabilities`, `commitments`, `joint_ventures` | boolean | no | Part 4 other information |
+| `accounting_standard` | varchar(8) | no | `aspe`, `ifrs` or `other` (`tax_schedule141_standard_valid`) |
 
 ## Conversion balances (`conversion`) {#conversion}
 
