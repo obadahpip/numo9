@@ -57,3 +57,14 @@ def department(organisation: Organisation, code: str, name: str = "", **fields: 
         row.full_clean()
         row.save()
         return row
+
+
+def position(organisation: Organisation, title: str, dept: Any, **fields: Any) -> Any:
+    """A saved position after ``full_clean`` (M-02)."""
+    from numo9.people.models import Position
+
+    with org_context(organisation):
+        row = Position(organisation=organisation, title=title, department=dept, **fields)
+        row.full_clean()
+        row.save()
+        return row

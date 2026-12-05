@@ -34,6 +34,7 @@ six-year retention).
 from __future__ import annotations
 
 import re
+from decimal import Decimal
 from typing import Any, ClassVar
 
 from django.contrib.postgres.constraints import ExclusionConstraint
@@ -561,3 +562,105 @@ class Department(AuditedModel, OrgOwnedModel):
         if not self.tracking_option:
             self.tracking_option = self.code
         super().save(*args, **kwargs)
+
+
+class Position(AuditedModel, OrgOwnedModel):
+    """A position in a department (M-02-T04): ``title`` (unique in its department with case
+    ignored among live positions), ``fte`` — full-time equivalents budgeted (``6.0`` pickers;
+    above 0), and the pay grade range ``pay_grade_min`` / ``pay_grade_max`` (annual amounts,
+    optional, minimum not above maximum). Workers hold positions through ``WorkerAssignment``
+    (M-02-T05). Archive = soft delete."""
+
+    title = models.CharField(_("title"), max_length=120)
+    department = models.ForeignKey(
+        Department,
+        on_delete=models.PROTECT,
+        related_name="positions",
+        verbose_name=_("department"),
+    )
+    fte = models.DecimalField(_("FTE"), max_digits=6, decimal_places=2, default=Decimal("1.00"))
+    pay_grade_min = models.DecimalField(
+        _("pay grade minimum"), max_digits=12, decimal_places=2, null=True, blank=True
+    )
+    pay_grade_max = models.DecimalField(
+        _("pay grade maximum"), max_digits=12, decimal_places=2, null=True, blank=True
+    )
+
+    class Meta:
+        ordering = ("department", "title")
+        verbose_name = _("position")
+        verbose_name_plural = _("positions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "department",
+                Lower("title"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="people_position_title_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(fte__gt=0), name="people_position_fte_positive"
+            ),
+            models.CheckConstraint(
+                condition=(models.Q(pay_grade_min__isnull=True) | models.Q(pay_grade_min__gte=0))
+                & (models.Q(pay_grade_max__isnull=True) | models.Q(pay_grade_max__gte=0)),
+                name="people_position_grade_not_negative",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(pay_grade_min__isnull=True)
+                | models.Q(pay_grade_max__isnull=True)
+                | models.Q(pay_grade_max__gte=models.F("pay_grade_min")),
+                name="people_position_grade_order",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.title
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, code: str, **params: Any) -> None:
+            errors.setdefault(field, []).append(
+                ValidationError(message, code=code, params=params or None)
+            )
+
+        self.title = (self.title or "").strip()
+        if not self.title:
+            refuse("title", _("Give the position a title."), "people.position.title")
+        elif self.department_id and (
+            Position.objects.filter(
+                department_id=self.department_id,
+                title__iexact=self.title,
+                deleted_at__isnull=True,
+            )
+            .exclude(pk=self.pk)
+            .exists()
+        ):
+            refuse(
+                "title",
+                _("This department already has a position called %(title)s."),
+                "people.position.title_taken",
+                title=self.title,
+            )
+        if self.department_id and self.department.deleted_at is not None:
+            refuse("department", _("Choose a live department."), "people.position.department")
+        if self.fte is not None and self.fte <= 0:
+            refuse("fte", _("FTE is above zero, e.g. 1.0 or 0.5."), "people.position.fte")
+        for field in ("pay_grade_min", "pay_grade_max"):
+            value = getattr(self, field)
+            if value is not None and value < 0:
+                refuse(field, _("Enter an amount of zero or more."), "people.position.grade")
+        if (
+            self.pay_grade_min is not None
+            and self.pay_grade_max is not None
+            and self.pay_grade_max < self.pay_grade_min
+        ):
+            refuse(
+                "pay_grade_max",
+                _("The maximum (%(max)s) is below the minimum (%(min)s)."),
+                "people.position.grade_order",
+                max=f"{self.pay_grade_max:,.2f}",
+                min=f"{self.pay_grade_min:,.2f}",
+            )
+        if errors:
+            raise PeopleError(errors)
