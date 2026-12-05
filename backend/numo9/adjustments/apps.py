@@ -14,7 +14,15 @@ class AdjustmentsConfig(AppConfig):
     verbose_name = _("Proposed adjustments")
 
     def ready(self) -> None:
+        from numo9.ledger.services import POSTED_HOOKS
         from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        from .posting import mark_posted
+
+        # K-10-T05: an adjustment's journal posted (at once or on approval) → the adjustment is
+        # Posted, in the posting's transaction.
+        if mark_posted not in POSTED_HOOKS:
+            POSTED_HOOKS.append(mark_posted)
 
         SWEEP_FACTORIES["adjustments.ProposedAdjustment"] = _sweep_adjustment
 
