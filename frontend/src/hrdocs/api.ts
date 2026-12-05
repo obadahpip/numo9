@@ -18,6 +18,8 @@ export interface LetterTemplate {
   i18n_key: string;
   active: boolean;
   archived: boolean;
+  /** An unwritten language variant (M-05-T11): letters use the English text until it is written. */
+  slot: boolean;
   updated_at: string;
 }
 

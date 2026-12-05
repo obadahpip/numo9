@@ -16,6 +16,7 @@ export const OFFER: LetterTemplate = {
   i18n_key: "hrdocs.template.employment_offer",
   active: true,
   archived: false,
+  slot: false,
   updated_at: "2026-12-05T10:00:00Z",
 };
 
@@ -29,6 +30,17 @@ export const REFERENCE: LetterTemplate = {
   body: "To whom it may concern,",
   version: 1,
   i18n_key: "hrdocs.template.reference",
+};
+
+export const OFFER_FR: LetterTemplate = {
+  ...OFFER,
+  id: "33333333-3333-4333-8333-333333333333",
+  language: "fr-ca",
+  name: "Offre d’emploi",
+  subject: "",
+  body: "",
+  version: 1,
+  slot: true,
 };
 
 export const GROUPS: FieldGroup[] = [

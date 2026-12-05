@@ -7,7 +7,7 @@ import { renderWithIntl } from "@/test/intl";
 import { expectNoAxeViolations } from "../../../packages/ui/src/test/axe";
 
 import { insertAt } from "./api";
-import { GROUPS, OFFER, ORG, REFERENCE } from "./fixtures";
+import { GROUPS, OFFER, OFFER_FR, ORG, REFERENCE } from "./fixtures";
 import { TemplateEditor } from "./TemplateEditor";
 
 /**
@@ -165,4 +165,30 @@ test("no axe violations", async () => {
   // axe-core can't enter a sandboxed srcdoc frame in jsdom: the frame (titled) is checked above.
   frame.remove();
   await expectNoAxeViolations(container);
+});
+
+test("an unwritten French slot says the English text is used meanwhile", async () => {
+  serve();
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      serveJson((url) => {
+        if (url.endsWith("/templates")) return { body: { results: [OFFER, OFFER_FR] } };
+        if (url.endsWith("/fields")) return { body: { groups: GROUPS } };
+        return { body: { html: "<p></p>", problems: [], missing: [] } };
+      }),
+    ),
+  );
+  renderWithIntl(<TemplateEditor org={ORG} />);
+  await screen.findByLabelText("Letter body");
+  expect(screen.queryByRole("note")).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: /Offre d’emploi/ }));
+  expect(screen.getByRole("note")).toHaveTextContent(
+    "this French version isn't written yet. Letters for French-speaking employees use the English text",
+  );
+  expect(screen.getByRole("button", { name: /Offre d’emploi/ })).toHaveTextContent(
+    "French (Canada) · Built-in",
+  );
+  fireEvent.change(screen.getByLabelText("Letter body"), { target: { value: "Bonjour" } });
+  expect(screen.queryByRole("note")).not.toBeInTheDocument();
 });

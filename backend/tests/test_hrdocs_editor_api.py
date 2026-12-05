@@ -29,8 +29,9 @@ def ctx() -> dict[str, Any]:
 def test_templates_list_seeds_and_update_bumps_the_version(ctx: dict[str, Any]) -> None:
     c, base = ctx["client"], ctx["base"]
     rows = c.get(f"{base}/templates").json()["results"]
-    assert len(rows) == 5 and all(r["is_builtin"] and r["version"] == 1 for r in rows)
-    offer = next(r for r in rows if r["key"] == "employment_offer")
+    assert len(rows) == 10 and all(r["is_builtin"] and r["version"] == 1 for r in rows)
+    assert sum(r["slot"] for r in rows) == 5  # the French slots (M-05-T11)
+    offer = next(r for r in rows if r["key"] == "employment_offer" and r["language"] == "en-ca")
     assert c.get(f"{base}/templates/{offer['id']}").json()["name"] == "Employment offer"
     changed = c.patch(
         f"{base}/templates/{offer['id']}",
@@ -47,7 +48,7 @@ def test_templates_list_seeds_and_update_bumps_the_version(ctx: dict[str, Any]) 
     )
     assert bad.status_code == 400 and "never merged" in bad.json()["body"][0]
     assert c.get(f"{base}/templates").json()["results"][0]["version"] in (1, 2)
-    assert len(c.get(f"{base}/templates").json()["results"]) == 5  # seeded once
+    assert len(c.get(f"{base}/templates").json()["results"]) == 10  # seeded once
 
 
 def test_fields_for_the_picker(ctx: dict[str, Any]) -> None:

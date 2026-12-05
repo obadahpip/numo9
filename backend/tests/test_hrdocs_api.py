@@ -49,7 +49,11 @@ def post(c: Client, url: str, body: Any = None) -> Any:
 
 def test_create_archive_restore(ctx: dict[str, Any]) -> None:
     c, base = ctx["client"], ctx["base"]
-    builtins = {r["key"]: r for r in c.get(f"{base}/templates").json()["results"]}
+    builtins = {
+        r["key"]: r
+        for r in c.get(f"{base}/templates").json()["results"]
+        if r["language"] == "en-ca"
+    }
     custom = post(
         c,
         f"{base}/templates",
@@ -63,14 +67,18 @@ def test_create_archive_restore(ctx: dict[str, Any]) -> None:
     assert bad.status_code == 400 and "never merged" in bad.json()["body"][0]
     dup = post(c, f"{base}/templates", {"name": "Remote work agreement"})
     assert dup.status_code == 400
-    # the French variant of a built-in shares its key and i18n key
+    # a variant of a template in the other language shares its key
     french = post(
         c,
         f"{base}/templates",
-        {"key": "employment_offer", "language": "fr-ca", "name": "Offre d’emploi"},
+        {"key": made["key"], "language": "fr-ca", "name": "Entente de télétravail"},
     ).json()
-    assert french["i18n_key"] == builtins["employment_offer"]["i18n_key"]
-    assert french["letter_type"] == "employment_offer" and french["language"] == "fr-ca"
+    assert french["key"] == made["key"] and french["language"] == "fr-ca"
+    # the French slot of a built-in already exists (M-05-T11): a second one is refused
+    slot = post(
+        c, f"{base}/templates", {"key": "employment_offer", "language": "fr-ca", "name": "X"}
+    )
+    assert slot.status_code == 400
     # archive, then restore
     assert c.delete(f"{base}/templates/{made['id']}").status_code == 204
     assert made["id"] not in {r["id"] for r in c.get(f"{base}/templates").json()["results"]}

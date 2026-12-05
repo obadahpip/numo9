@@ -10912,7 +10912,8 @@
       "status": "Version {version, number} · {state, select, saved {Saved} dirty {Unsaved changes} saving {Saving…} other {Not saved}}",
       "subject": "Email subject",
       "templates": "Templates",
-      "title": "HR letter templates"
+      "title": "HR letter templates",
+      "slotNote": "⚠ Review: this French version isn't written yet. Letters for French-speaking employees use the English text until you write it here."
     }
   }
 }

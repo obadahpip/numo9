@@ -15,6 +15,10 @@
    template in the letter's language). A worker without an email address is refused
    (``hrdocs.letter.no_email``) before anything is made.
 
+The letter is in the employee's language (gap 42) unless another is asked for: ``variant_for``
+picks the template's written variant in that language (same key), else the English text with
+``fallback`` set (M-05-T11 — an unwritten French slot).
+
 ``check_letter`` (M-05-T06) lists the merge fields the template uses that have no value (each
 with its label, group and where to fix it) before anything is generated; ``generate_letter``
 runs the same check and refuses with ``LetterMissingFields`` (``hrdocs.letter.missing_fields``).
@@ -57,6 +61,32 @@ class LetterMissingFields(HrDocsError):
         )
 
 
+def variant_for(template: LetterTemplate, language: str) -> tuple[LetterTemplate, bool]:
+    """The variant of ``template`` (same key) to use for a letter in ``language`` (M-05-T11,
+    gap 42): the written variant in that language, else the English one — ``fallback`` is True
+    when the letter can't be in the language asked for."""
+    if template.language == language and template.body.strip():
+        return template, False
+    variants = {
+        row.language: row
+        for row in LetterTemplate.objects.filter(
+            key=template.key, deleted_at__isnull=True, active=True
+        )
+    }
+    wanted = variants.get(language)
+    if wanted is not None and wanted.body.strip():
+        return wanted, False
+    for candidate in (template, variants.get("en-ca"), *variants.values()):
+        if candidate is not None and candidate.body.strip():
+            return candidate, candidate.language != language
+    raise HrDocsError.on(
+        "template",
+        _("%(name)s has no text yet: write it before generating a letter.")
+        % {"name": template.name},
+        "hrdocs.letter.empty",
+    )
+
+
 @dataclass(frozen=True)
 class Check:
     """What a letter would need (M-05-T06): every missing field and how many are filled."""
@@ -64,6 +94,8 @@ class Check:
     missing: list[MissingField]
     filled: int
     language: str
+    template: LetterTemplate
+    fallback: bool = False
 
     @property
     def ready(self) -> bool:
@@ -71,14 +103,21 @@ class Check:
 
 
 def check_letter(
-    worker: Any, template: LetterTemplate, *, inputs: dict[str, Any] | None = None, user: Any = None
+    worker: Any,
+    template: LetterTemplate,
+    *,
+    inputs: dict[str, Any] | None = None,
+    user: Any = None,
+    language: str | None = None,
 ) -> Check:
-    """The missing-field check, run before anything is generated."""
+    """The missing-field check, run before anything is generated, on the variant the letter
+    would use (the employee's language unless ``language`` is given)."""
+    template, fallback = variant_for(template, language or worker.language or "en-ca")
     context = context_for(worker, template, clean_inputs(inputs), user)
     texts = (template.subject, template.body)
     missing = missing_fields(texts, context)
     used = {key for text in texts for key in tags_in(text)}
-    return Check(missing, len(used) - len(missing), template.language)
+    return Check(missing, len(used) - len(missing), template.language, template, fallback)
 
 
 @dataclass(frozen=True)
@@ -86,6 +125,7 @@ class Generated:
     letter: GeneratedLetter
     attachment: Any
     email: Any = None
+    fallback: bool = False
 
 
 def clean_inputs(inputs: dict[str, Any] | None) -> dict[str, str]:
@@ -128,12 +168,14 @@ def generate_letter(
     inputs: dict[str, Any] | None = None,
     email: bool = False,
     user: Any = None,
+    language: str | None = None,
 ) -> Generated:
     from numo9.files.attachments import attach
     from numo9.files.models import DocumentSource
     from numo9.files.services import store_received
 
     typed = clean_inputs(inputs)
+    template, fallback = variant_for(template, language or worker.language or "en-ca")
     if email and not worker.email:
         raise HrDocsError.on(
             "email",
@@ -170,7 +212,7 @@ def generate_letter(
         letter.emailed_to = worker.email
         letter.email_message = sent.public_id
     letter.save()
-    return Generated(letter, attachment, sent)
+    return Generated(letter, attachment, sent, fallback)
 
 
 def _email(letter: GeneratedLetter, worker: Any, template: LetterTemplate, subject: str) -> Any:

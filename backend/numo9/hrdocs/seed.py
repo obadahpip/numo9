@@ -1,10 +1,11 @@
 """Built-in letter templates (M-05-T02): ``data/builtin_templates.json``.
 
 Five English templates — employment offer, confirmation of employment, salary change,
-termination, reference — seeded for an organisation the first time its templates are read
-(``ensure_builtin_templates``, idempotent: an existing built-in, edited or not, is left alone; a
-deleted one is not recreated). ``restore_builtin`` puts the original subject and body back (a new
-version). Names are translated (``BUILTIN_NAMES``: the French catalogue carries them, gap 42).
+termination, reference — and their French variant slots (M-05-T11), seeded for an organisation
+the first time its templates are read (``ensure_builtin_templates``, idempotent: an existing
+built-in, edited or not, is left alone; a deleted one is not recreated). ``restore_builtin``
+puts the original subject and body back (a new version). Names are translated
+(``BUILTIN_NAMES``: the French catalogue carries them, gap 42).
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
+from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
 from numo9.tenancy.context import org_context
@@ -43,31 +45,44 @@ def builtin(key: str) -> dict[str, Any]:
 
 
 def ensure_builtin_templates(organisation: Any) -> int:
-    """Create the organisation's missing English built-ins; returns how many were added."""
+    """Create the organisation's missing built-ins — the English templates and their French
+    variant **slots** (M-05-T11: same key and i18n key, French name, empty subject and body until
+    the organisation writes them; a letter for a French-speaking employee uses the English text
+    meanwhile, ``generate.variant_for``). Returns how many rows were added; an existing built-in,
+    edited or archived, is left alone."""
     added = 0
     with org_context(organisation):
         existing = set(
             LetterTemplate.objects.unscoped(reason="built-in templates seed")
-            .filter(organisation=organisation, is_builtin=True, language="en-ca")
-            .values_list("key", flat=True)
+            .filter(organisation=organisation, is_builtin=True)
+            .values_list("key", "language")
         )
         for row in load_seed()["templates"]:
-            if row["key"] in existing:
-                continue
-            template = LetterTemplate(
-                organisation=organisation,
-                key=row["key"],
-                letter_type=row["letter_type"],
-                language="en-ca",
-                name=row["name"],
-                subject=row["subject"],
-                body=row["body"],
-                i18n_key=row["i18n_key"],
-            )
-            template.is_builtin = True
-            template.save()
-            added += 1
+            for language in ("en-ca", "fr-ca"):
+                if (row["key"], language) in existing:
+                    continue
+                english = language == "en-ca"
+                with translation.override(language):
+                    name = row["name"] if english else str(BUILTIN_NAMES[row["key"]])
+                template = LetterTemplate(
+                    organisation=organisation,
+                    key=row["key"],
+                    letter_type=row["letter_type"],
+                    language=language,
+                    name=name,
+                    subject=row["subject"] if english else "",
+                    body=row["body"] if english else "",
+                    i18n_key=row["i18n_key"],
+                )
+                template.is_builtin = True
+                template.save()
+                added += 1
     return added
+
+
+def is_slot(template: LetterTemplate) -> bool:
+    """An unwritten variant (M-05-T11): no body yet."""
+    return not template.body.strip()
 
 
 def restore_builtin(template: LetterTemplate) -> LetterTemplate:

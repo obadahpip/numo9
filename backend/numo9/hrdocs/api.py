@@ -5,7 +5,9 @@
   201 with the letter, its PDF document and the worker attachment (the letter appears in the
   worker's Documents) and the email when ``email`` is true;
 - ``letters/check`` — ``POST`` ``{worker, template, inputs}``: ``{ready, missing, filled,
-  language}`` — every merge field without a value with its label, group and hint, before
+  language, template, fallback}`` — on the variant the letter would use (the employee's
+  language unless ``language`` is given; ``fallback`` when its French slot isn't written, M-05-T11)
+  — every merge field without a value with its label, group and hint, before
   anything is generated (M-05-T06); a generate request with missing fields is a 400
   ``hrdocs.letter.missing_fields`` with the same ``missing`` list;
 - ``letters/<id>`` — ``GET`` one letter;
@@ -47,7 +49,7 @@ from .merge import FIELDS, GROUP_LABELS, GROUPS, MergeContext, missing_fields, v
 from .models import GeneratedLetter, LetterTemplate, LetterType
 from .pdf import letter_html, sample_context
 from .permissions import DOCUMENTS_EDIT, DOCUMENTS_GENERATE, DOCUMENTS_VIEW
-from .seed import ensure_builtin_templates, restore_builtin
+from .seed import ensure_builtin_templates, is_slot, restore_builtin
 
 READ = "payroll.hr_documents.read"
 WRITE = "payroll.hr_documents.write"
@@ -101,6 +103,7 @@ def letter_body(letter: GeneratedLetter) -> dict[str, Any]:
 class GenerateInput(serializers.Serializer[Any]):
     worker = serializers.UUIDField()
     template = serializers.UUIDField()
+    language = serializers.ChoiceField(["en-ca", "fr-ca"], required=False)
     inputs = serializers.DictField(child=serializers.CharField(allow_blank=True), required=False)
     email = serializers.BooleanField(default=False)
 
@@ -144,6 +147,7 @@ class LetterListView(APIView):
                     inputs=values.get("inputs") or {},
                     email=values["email"],
                     user=request.user,
+                    language=values.get("language"),
                 )
         except LetterMissingFields as error:
             return Response(
@@ -158,6 +162,7 @@ class LetterListView(APIView):
             raise drf_errors(error) from error
         body = letter_body(made.letter)
         body["attachment"] = {"id": str(made.attachment.public_id)}
+        body["fallback"] = made.fallback
         return Response(body, status=status.HTTP_201_CREATED)
 
 
@@ -178,6 +183,7 @@ def missing_body(missing: Any) -> list[dict[str, Any]]:
 class CheckInput(serializers.Serializer[Any]):
     worker = serializers.UUIDField()
     template = serializers.UUIDField()
+    language = serializers.ChoiceField(["en-ca", "fr-ca"], required=False)
     inputs = serializers.DictField(child=serializers.CharField(allow_blank=True), required=False)
 
 
@@ -201,7 +207,11 @@ class LetterCheckView(APIView):
         template = one(LetterTemplate, values["template"], "template")
         try:
             result = check_letter(
-                worker, template, inputs=values.get("inputs") or {}, user=request.user
+                worker,
+                template,
+                inputs=values.get("inputs") or {},
+                user=request.user,
+                language=values.get("language"),
             )
         except DjangoValidationError as error:
             raise drf_errors(error) from error
@@ -211,6 +221,8 @@ class LetterCheckView(APIView):
                 "missing": missing_body(result.missing),
                 "filled": result.filled,
                 "language": result.language,
+                "template": {"id": str(result.template.public_id), "name": result.template.name},
+                "fallback": result.fallback,
             }
         )
 
@@ -242,6 +254,7 @@ def template_body(row: LetterTemplate) -> dict[str, Any]:
         "i18n_key": row.i18n_key,
         "active": row.active,
         "archived": row.deleted_at is not None,
+        "slot": is_slot(row),
         "updated_at": row.updated_at,
     }
 

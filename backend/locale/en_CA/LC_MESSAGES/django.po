@@ -24662,3 +24662,7 @@ msgstr ""
 
 msgid "Only an archived template or a built-in can be restored."
 msgstr ""
+
+#, python-format
+msgid "%(name)s has no text yet: write it before generating a letter."
+msgstr ""

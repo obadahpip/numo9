@@ -131,7 +131,7 @@ def test_refusals(ctx: dict[str, Any]) -> None:
     assert generate(ctx, worker=str(stranger.public_id)).status_code == 400
     with org_context(other):
         ensure_builtin_templates(other)
-        foreign_template = LetterTemplate.objects.get(key="reference")
+        foreign_template = LetterTemplate.objects.get(key="reference", language="en-ca")
     assert generate(ctx, template=str(foreign_template.public_id)).status_code == 400
     assert GeneratedLetter.objects.unscoped(reason="test").count() == 0
 

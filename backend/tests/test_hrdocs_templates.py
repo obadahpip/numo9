@@ -46,11 +46,12 @@ def make(org: Organisation, **fields: Any) -> LetterTemplate:
         return template
 
 
-def test_five_english_builtins_are_seeded_with_french_keys(org: Organisation) -> None:
-    assert ensure_builtin_templates(org) == 5
+def test_five_english_builtins_are_seeded_with_french_slots(org: Organisation) -> None:
+    assert ensure_builtin_templates(org) == 10  # 5 English + their 5 French slots (M-05-T11)
     assert ensure_builtin_templates(org) == 0  # idempotent
     with org_context(org):
-        rows = list(LetterTemplate.objects.order_by("key"))
+        rows = list(LetterTemplate.objects.filter(language="en-ca").order_by("key"))
+        slots = list(LetterTemplate.objects.filter(language="fr-ca").order_by("key"))
     assert [r.key for r in rows] == [
         "employment_confirmation",
         "employment_offer",
@@ -64,10 +65,20 @@ def test_five_english_builtins_are_seeded_with_french_keys(org: Organisation) ->
         assert row.i18n_key == f"hrdocs.template.{row.key}"
         assert "{{ " in row.body and row.subject
     assert len(load_seed()["templates"]) == 5
+    assert [(s.key, s.i18n_key, s.is_builtin, s.body, s.subject) for s in slots] == [
+        (r.key, r.i18n_key, True, "", "") for r in rows
+    ]
+    assert {s.name for s in slots} == {
+        "Offre d’emploi",
+        "Attestation d’emploi",
+        "Changement de salaire",
+        "Fin d’emploi",
+        "Lettre de recommandation",
+    }
     with translation.override("fr-ca"):
         assert str(BUILTIN_NAMES["employment_offer"]) == "Offre d’emploi"
     other = Organisation.objects.create(name="Other Co.")
-    assert ensure_builtin_templates(other) == 5  # per organisation
+    assert ensure_builtin_templates(other) == 10  # per organisation
 
 
 def test_crud_and_versions(org: Organisation) -> None:
@@ -124,7 +135,7 @@ def test_validation(org: Organisation, fields: dict[str, Any], expected: str) ->
 def test_restore_builtin(org: Organisation) -> None:
     ensure_builtin_templates(org)
     with org_context(org):
-        offer = LetterTemplate.objects.get(key="employment_offer")
+        offer = LetterTemplate.objects.get(key="employment_offer", language="en-ca")
         original = offer.body
         offer.body = "Changed."
         offer.save()

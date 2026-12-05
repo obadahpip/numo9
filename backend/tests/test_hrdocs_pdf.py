@@ -148,15 +148,11 @@ def test_footer_name_cannot_break_out_of_css() -> None:
 
 def test_french_letter(ctx: dict[str, Any]) -> None:
     with org_context(ctx["org"]):
-        french = LetterTemplate(
-            organisation=ctx["org"],
-            key="employment_offer",
-            letter_type="employment_offer",
-            language="fr-ca",
-            name="Offre d’emploi",
-            subject="Offre d’emploi",
-            body="Bonjour {{ worker.first_name }},\n\nVotre salaire : {{ salary.annual }}, "
-            "versé {{ salary.pay_frequency }}, dès le {{ dates.effective }}.",
+        french = LetterTemplate.objects.get(key="employment_offer", language="fr-ca")  # the slot
+        french.subject = "Offre d’emploi"
+        french.body = (
+            "Bonjour {{ worker.first_name }},\n\nVotre salaire : {{ salary.annual }}, "
+            "versé {{ salary.pay_frequency }}, dès le {{ dates.effective }}."
         )
         french.save()
     text = text_of(render_letter_pdf(french, context(ctx, language="fr-ca")).pdf)

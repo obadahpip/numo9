@@ -224,6 +224,15 @@ export function TemplateEditor({ org }: { org: string }) {
         </nav>
 
         <section className="grid content-start gap-3" aria-label={current?.name ?? ""}>
+          {current?.slot && !draft.body.trim() ? (
+            <p
+              role="note"
+              data-slot=""
+              className="rounded-md border border-border-warning p-3 text-sm text-fg-warning"
+            >
+              {fm(tem.slotNote)}
+            </p>
+          ) : null}
           <div className="grid gap-1">
             <label htmlFor={ids.name} className="text-sm font-medium">
               {fm(tem.name)}

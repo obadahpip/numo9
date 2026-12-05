@@ -90,6 +90,12 @@ export const tem = defineMessages({
       "Letter 8.5 × 11 in with 0.75 in margins and your branding. Updates as you type.",
     description: "Under the preview",
   },
+  slotNote: {
+    id: "hrdocs.editor.slotNote",
+    defaultMessage:
+      "⚠ Review: this French version isn't written yet. Letters for French-speaking employees use the English text until you write it here.",
+    description: "Amber note on an unwritten French template slot (M-05-T11, gap 42)",
+  },
   loading: { id: "hrdocs.editor.loading", defaultMessage: "Loading…", description: "Loading" },
   error: {
     id: "hrdocs.editor.error",

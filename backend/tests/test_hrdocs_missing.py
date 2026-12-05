@@ -117,7 +117,7 @@ def test_french_labels() -> None:
             body="Votre salaire : {{ salary.annual }}.",
         )
         french.save()
-        result = check_letter(maya, french)
+        result = check_letter(maya, french, language="fr-ca")
     assert [(m.label, m.group_label, m.hint) for m in result.missing] == [
         ("Salaire annuel", "Salaire", "Saisissez-le pour cette lettre.")
     ]
@@ -182,5 +182,7 @@ def test_check_endpoint_and_generate_400(s3: str) -> None:
     assert [m["key"] for m in body["missing"]] == ["salary.annual", "salary.pay_frequency"]
     payload["inputs"].update({"salary.annual": "72000", "salary.pay_frequency": "monthly"})
     ready = client.post(f"{base}/check", payload, content_type="application/json").json()
-    assert ready == {"ready": True, "missing": [], "filled": 10, "language": "en-ca"}
+    assert ready["ready"] is True and ready["missing"] == [] and ready["filled"] == 10
+    assert ready["language"] == "en-ca" and ready["fallback"] is False
+    assert ready["template"] == {"id": str(raise_letter.public_id), "name": "Salary change"}
     assert client.post(base, payload, content_type="application/json").status_code == 201

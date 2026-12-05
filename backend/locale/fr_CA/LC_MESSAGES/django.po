@@ -26400,6 +26400,10 @@ msgstr "Ajoutez-le dans les paramètres de l’organisation."
 msgid "Only an archived template or a built-in can be restored."
 msgstr "Seul un modèle archivé ou un modèle intégré peut être restauré."
 
+#, python-format
+msgid "%(name)s has no text yet: write it before generating a letter."
+msgstr "%(name)s n’a pas encore de texte : rédigez-le avant de produire une lettre."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
