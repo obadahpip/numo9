@@ -26377,6 +26377,26 @@ msgstr "Créer et modifier les modèles de lettres RH"
 msgid "Generate HR letters for employees and email them"
 msgstr "Produire des lettres RH pour les employés et les leur envoyer par courriel"
 
+#, python-format
+msgid "Fill in the missing fields before generating: %(fields)s."
+msgstr "Remplissez les champs manquants avant de produire la lettre : %(fields)s."
+
+#, python-format
+msgid "%(name)s has no primary position on %(date)s."
+msgstr "%(name)s n’a pas de poste principal le %(date)s."
+
+msgid "Their position has no manager: set one on the Job & pay tab."
+msgstr "Son poste n’a pas de gestionnaire : indiquez-en un dans l’onglet Emploi et paie."
+
+msgid "Type it in for this letter."
+msgstr "Saisissez-le pour cette lettre."
+
+msgid "Add it on the employee's profile."
+msgstr "Ajoutez-le au profil de l’employé."
+
+msgid "Add it in the organisation settings."
+msgstr "Ajoutez-le dans les paramètres de l’organisation."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

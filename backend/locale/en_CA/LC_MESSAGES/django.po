@@ -24639,3 +24639,23 @@ msgstr ""
 
 msgid "Generate HR letters for employees and email them"
 msgstr ""
+
+#, python-format
+msgid "Fill in the missing fields before generating: %(fields)s."
+msgstr ""
+
+#, python-format
+msgid "%(name)s has no primary position on %(date)s."
+msgstr ""
+
+msgid "Their position has no manager: set one on the Job & pay tab."
+msgstr ""
+
+msgid "Type it in for this letter."
+msgstr ""
+
+msgid "Add it on the employee's profile."
+msgstr ""
+
+msgid "Add it in the organisation settings."
+msgstr ""

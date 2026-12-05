@@ -4,6 +4,10 @@
   ``{worker, template, inputs, email}`` generates one (M-05-T05, ``numo9.hrdocs.generate``):
   201 with the letter, its PDF document and the worker attachment (the letter appears in the
   worker's Documents) and the email when ``email`` is true;
+- ``letters/check`` — ``POST`` ``{worker, template, inputs}``: ``{ready, missing, filled,
+  language}`` — every merge field without a value with its label, group and hint, before
+  anything is generated (M-05-T06); a generate request with missing fields is a 400
+  ``hrdocs.letter.missing_fields`` with the same ``missing`` list;
 - ``letters/<id>`` — ``GET`` one letter.
 
 Feature keys ``payroll.hr_documents.read`` / ``.write`` (402 naming Payroll without it);
@@ -30,7 +34,7 @@ from numo9.contacts.api import drf_errors
 from numo9.people.models import Worker
 from numo9.rbac.drf import requires_permission
 
-from .generate import generate_letter
+from .generate import LetterMissingFields, check_letter, generate_letter
 from .models import GeneratedLetter, LetterTemplate
 from .permissions import DOCUMENTS_GENERATE, DOCUMENTS_VIEW
 
@@ -130,11 +134,74 @@ class LetterListView(APIView):
                     email=values["email"],
                     user=request.user,
                 )
+        except LetterMissingFields as error:
+            return Response(
+                {
+                    "code": error.code,
+                    "detail": str(error.messages[0]),
+                    "missing": missing_body(error.missing),
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
         except DjangoValidationError as error:
             raise drf_errors(error) from error
         body = letter_body(made.letter)
         body["attachment"] = {"id": str(made.attachment.public_id)}
         return Response(body, status=status.HTTP_201_CREATED)
+
+
+def missing_body(missing: Any) -> list[dict[str, Any]]:
+    return [
+        {
+            "key": m.key,
+            "label": m.label,
+            "group": m.group,
+            "group_label": m.group_label,
+            "typed": m.typed,
+            "hint": m.hint,
+        }
+        for m in missing
+    ]
+
+
+class CheckInput(serializers.Serializer[Any]):
+    worker = serializers.UUIDField()
+    template = serializers.UUIDField()
+    inputs = serializers.DictField(child=serializers.CharField(allow_blank=True), required=False)
+
+
+class LetterCheckView(APIView):
+    """M-05-T06: the missing-field check before generation (nothing is made or stored)."""
+
+    queryset = GeneratedLetter._base_manager.none()
+
+    @requires_permission(DOCUMENTS_GENERATE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="hrdocs_letters_check",
+        request=CheckInput,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        data = CheckInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        values = data.validated_data
+        worker = one(Worker, values["worker"], "worker")
+        template = one(LetterTemplate, values["template"], "template")
+        try:
+            result = check_letter(
+                worker, template, inputs=values.get("inputs") or {}, user=request.user
+            )
+        except DjangoValidationError as error:
+            raise drf_errors(error) from error
+        return Response(
+            {
+                "ready": result.ready,
+                "missing": missing_body(result.missing),
+                "filled": result.filled,
+                "language": result.language,
+            }
+        )
 
 
 class LetterDetailView(APIView):

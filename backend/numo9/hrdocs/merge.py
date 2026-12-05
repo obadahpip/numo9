@@ -499,3 +499,65 @@ def render_html(text: str, values: Mapping[str, str | None]) -> str:
 
     paragraphs = re.split(r"\n\s*\n", (text or "").replace("\r\n", "\n").strip())
     return "\n".join(f"<p>{piece(p)}</p>" for p in paragraphs if p.strip())
+
+
+# ---- missing fields (M-05-T06) ------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class MissingField:
+    """A merge field the letter uses that has no value, with where to fix it."""
+
+    key: str
+    label: str
+    group: str
+    group_label: str
+    typed: bool
+    hint: str
+
+
+def _hint(key: str, context: MergeContext) -> str:
+    group = key.split(".", 1)[0]
+    if group in ("position", "manager") and _assignment(context) is None:
+        return str(
+            _("%(name)s has no primary position on %(date)s.")
+            % {
+                "name": getattr(context.worker, "display_name", ""),
+                "date": format_date(context.effective, context.language),
+            }
+        )
+    if group == "manager":
+        return str(_("Their position has no manager: set one on the Job & pay tab."))
+    if key in INPUT_KEYS:
+        return str(_("Type it in for this letter."))
+    if group == "worker":
+        return str(_("Add it on the employee's profile."))
+    if group == "org":
+        return str(_("Add it in the organisation settings."))
+    return ""
+
+
+def missing_fields(texts: Iterable[str], context: MergeContext) -> list[MissingField]:
+    """The merge fields used in ``texts`` (subject and body) with no value, in order of use."""
+    keys: dict[str, None] = {}
+    for text in texts:
+        for key in tags_in(text):
+            keys.setdefault(key, None)
+    values = resolve(context, keys)
+    out: list[MissingField] = []
+    with translation.override(context.language):
+        for key in keys:
+            if values[key]:
+                continue
+            merge_field = REGISTRY[key]
+            out.append(
+                MissingField(
+                    key=key,
+                    label=str(merge_field.label),
+                    group=merge_field.group,
+                    group_label=str(GROUP_LABELS[merge_field.group]),
+                    typed=merge_field.typed,
+                    hint=_hint(key, context),
+                )
+            )
+    return out

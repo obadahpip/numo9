@@ -14,6 +14,10 @@
    when the transaction commits, from the organisation's verified domain; ``email/hr_letter``
    template in the letter's language). A worker without an email address is refused
    (``hrdocs.letter.no_email``) before anything is made.
+
+``check_letter`` (M-05-T06) lists the merge fields the template uses that have no value (each
+with its label, group and where to fix it) before anything is generated; ``generate_letter``
+runs the same check and refuses with ``LetterMissingFields`` (``hrdocs.letter.missing_fields``).
 """
 
 from __future__ import annotations
@@ -21,16 +25,60 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from django.core.exceptions import ValidationError
 from django.utils import timezone
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
-from .merge import INPUT_KEYS, MergeContext
+from .merge import INPUT_KEYS, MergeContext, MissingField, missing_fields, tags_in
 from .models import GeneratedLetter, HrDocsError, LetterTemplate
 from .pdf import render_letter_pdf
 
 WORKER_RECORD = "people.Worker"
 EMAIL_KIND = "hrdocs.letter"
+
+
+class LetterMissingFields(HrDocsError):
+    """Generation refused: merge fields without a value (``missing``, M-05-T06)."""
+
+    code = "hrdocs.letter.missing_fields"
+
+    def __init__(self, missing: list[MissingField]) -> None:
+        self.missing = missing
+        names = ", ".join(m.label for m in missing)
+        super().__init__(
+            {
+                "missing": ValidationError(
+                    _("Fill in the missing fields before generating: %(fields)s.")
+                    % {"fields": names},
+                    code=self.code,
+                )
+            }
+        )
+
+
+@dataclass(frozen=True)
+class Check:
+    """What a letter would need (M-05-T06): every missing field and how many are filled."""
+
+    missing: list[MissingField]
+    filled: int
+    language: str
+
+    @property
+    def ready(self) -> bool:
+        return not self.missing
+
+
+def check_letter(
+    worker: Any, template: LetterTemplate, *, inputs: dict[str, Any] | None = None, user: Any = None
+) -> Check:
+    """The missing-field check, run before anything is generated."""
+    context = context_for(worker, template, clean_inputs(inputs), user)
+    texts = (template.subject, template.body)
+    missing = missing_fields(texts, context)
+    used = {key for text in texts for key in tags_in(text)}
+    return Check(missing, len(used) - len(missing), template.language)
 
 
 @dataclass(frozen=True)
@@ -94,6 +142,9 @@ def generate_letter(
             "hrdocs.letter.no_email",
         )
     context = context_for(worker, template, typed, user)
+    missing = missing_fields((template.subject, template.body), context)
+    if missing:
+        raise LetterMissingFields(missing)
     rendered = render_letter_pdf(template, context)
     name = file_name(template, worker)
     document = store_received(
