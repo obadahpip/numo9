@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Tax-purpose balance sheet — UCC, current tax payable, loss carry-forward">
+<title>Numo9 wireframe — Tax-purpose balance sheet — UCC, current tax payable, loss carry-forward</title>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Reports</text>
+<rect x="972" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reports › Tax statements › Balance sheet</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Balance sheet for tax purposes</text>
+<rect x="560" y="102" width="104" height="26" rx="13" fill="#F3E8F7" stroke="#7A2E8E" stroke-width="1.5"/>
+<text x="612" y="120" font-size="12" fill="#7A2E8E" font-weight="800" text-anchor="middle">TAX BOOK</text>
+<rect x="676" y="102" width="150" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="688" y="119" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Tax year 2026 ▾</text>
+<text x="24" y="150" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">1 Jan 2026 – 31 Dec 2026 · 365 days · aligned with the financial year</text>
+<circle cx="840" cy="115" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="840" y="119" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="1000" y="100" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="1000" y="100" width="110" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1055" y="121" font-size="12" fill="#FFD100" font-weight="700" text-anchor="middle">Tax</text>
+<text x="1185" y="121" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Side by side</text>
+<rect x="1272" y="100" width="70" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1307.0" y="121" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">PDF</text>
+<rect x="1350" y="100" width="70" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1385.0" y="121" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">XLSX</text>
+<circle cx="1260" cy="146" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1260" y="150" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="16" y="168" width="760" height="700" rx="8" fill="#F3E8F7" stroke="#7A2E8E" stroke-width="1.5"/>
+<rect x="24" y="178" width="744" height="682" rx="6" fill="#FFFFFF" stroke="#D9C2E2" stroke-width="1"/>
+<text x="396" y="206" font-size="12" fill="#5B6472" font-weight="400" text-anchor="middle">As at 31 Dec 2026 · Tax book</text>
+<text x="40" y="240" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Assets</text>
+<text x="748" y="240" font-size="13" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="48" y="272" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Current assets</text>
+<text x="748" y="272" font-size="13" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="64" y="304" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1010 · Chequing account</text>
+<text x="748" y="304" font-size="13" fill="#111111" font-weight="400" text-anchor="end">192,000.00</text>
+<text x="48" y="336" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Capital assets at UCC (Schedule 8)</text>
+<text x="748" y="336" font-size="13" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="64" y="368" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Class 8 — closing UCC</text>
+<text x="748" y="368" font-size="13" fill="#111111" font-weight="400" text-anchor="end">9,000.00</text>
+<text x="64" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Class 10 — closing UCC</text>
+<text x="748" y="400" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,866.67</text>
+<rect x="32" y="414" width="728" height="28" rx="4" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="64" y="432" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Carrying amount not in a CCA pool</text>
+<text x="748" y="432" font-size="13" fill="#111111" font-weight="400" text-anchor="end">(25,866.67)</text>
+<text x="40" y="464" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Total assets</text>
+<text x="748" y="464" font-size="13" fill="#111111" font-weight="700" text-anchor="end">177,000.00</text>
+<line x1="620" y1="448" x2="748" y2="448" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="620" y1="470" x2="748" y2="470" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="620" y1="473" x2="748" y2="473" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="496" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Liabilities</text>
+<text x="748" y="496" font-size="13" fill="#111111" font-weight="700" text-anchor="end"></text>
+<rect x="32" y="510" width="728" height="28" rx="4" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="56" y="528" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Current income tax payable ⓘ</text>
+<text x="748" y="528" font-size="13" fill="#111111" font-weight="700" text-anchor="end">19,883.01</text>
+<text x="40" y="560" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Equity</text>
+<text x="748" y="560" font-size="13" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="64" y="592" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Retained earnings</text>
+<text x="748" y="592" font-size="13" fill="#111111" font-weight="400" text-anchor="end">(1,500.00)</text>
+<text x="64" y="624" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Current year earnings after tax</text>
+<text x="748" y="624" font-size="13" fill="#111111" font-weight="400" text-anchor="end">158,616.99</text>
+<text x="40" y="656" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Total liabilities and equity</text>
+<text x="748" y="656" font-size="13" fill="#111111" font-weight="700" text-anchor="end">177,000.00</text>
+<line x1="620" y1="640" x2="748" y2="640" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="620" y1="662" x2="748" y2="662" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="620" y1="665" x2="748" y2="665" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="760" cy="336" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="760" y="340" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="760" cy="432" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="760" y="436" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="760" cy="528" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="760" y="532" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<circle cx="760" cy="592" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="760" y="596" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="800" y="168" width="624" height="330" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="820" y="196" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Capital assets — book value to UCC</text>
+<text x="820" y="230" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Accounting net book value</text>
+<text x="1404" y="230" font-size="12" fill="#111111" font-weight="400" text-anchor="end">(12,000.00)</text>
+<text x="820" y="258" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+ Book amortization removed</text>
+<text x="1404" y="258" font-size="12" fill="#111111" font-weight="400" text-anchor="end">12,000.00</text>
+<text x="820" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="start">− Capital cost allowance claimed</text>
+<text x="1404" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">(15,000.00)</text>
+<text x="820" y="314" font-size="12" fill="#111111" font-weight="700" text-anchor="start">= Tax-book carrying amount</text>
+<text x="1404" y="314" font-size="12" fill="#111111" font-weight="700" text-anchor="end">(15,000.00)</text>
+<text x="820" y="342" font-size="12" fill="#111111" font-weight="700" text-anchor="start">UCC at year end (Schedule 8, I-03)</text>
+<text x="1404" y="342" font-size="12" fill="#111111" font-weight="700" text-anchor="end">10,866.67</text>
+<text x="820" y="370" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Difference</text>
+<text x="1404" y="370" font-size="12" fill="#111111" font-weight="700" text-anchor="end">(25,866.67)</text>
+<text x="820" y="404" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">A difference means capital assets are not in the CCA pools (land, opening UCC entered</text>
+<text x="820" y="422" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">at conversion without the ledger) — review the I-03 schedule.</text>
+<circle cx="1410" cy="196" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1410" y="200" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="800" y="514" width="624" height="220" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="820" y="542" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Non-capital losses carried forward (disclosure)</text>
+<text x="820" y="570" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Loss year</text>
+<text x="1010" y="570" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Created</text>
+<text x="1140" y="570" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Applied</text>
+<text x="1270" y="570" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Remaining</text>
+<text x="1404" y="570" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Expires</text>
+<line x1="820" y1="578" x2="1404" y2="578" stroke="#D0D5DD" stroke-width="1"/>
+<text x="820" y="600" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2024</text>
+<text x="1010" y="600" font-size="12" fill="#111111" font-weight="400" text-anchor="end">8,500.00</text>
+<text x="1140" y="600" font-size="12" fill="#111111" font-weight="400" text-anchor="end">8,500.00</text>
+<text x="1270" y="600" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="1404" y="600" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2044</text>
+<text x="820" y="626" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2026</text>
+<text x="1010" y="626" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,300.00</text>
+<text x="1140" y="626" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="1270" y="626" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,300.00</text>
+<text x="1404" y="626" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2046</text>
+<text x="820" y="656" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Available at 31 Dec 2026</text>
+<text x="1270" y="656" font-size="12" fill="#111111" font-weight="700" text-anchor="end">1,300.00</text>
+<circle cx="1410" cy="542" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1410" y="546" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+</svg>

@@ -74,6 +74,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | M-01 | Employee & contractor master — employee list, profile with tabs, add-employee wizard, MaskedField states | M-01-T01 | List with Employees / Contractors tabs, saved views, filter chips, column chooser, export without SIN, empty and gated states; profile header with status chip, nine tabs on `Alt+1..9`, unsaved-changes guard, province-of-employment history; four-step wizard (essentials → TD1 placeholder → bank optional → invite) with inline SIN errors; masked / re-authentication / revealed-with-countdown / no-permission / empty / error states and the reveal audit — [M-01 section](#m-01-employee-contractor-master-m-01-t01) |
 | M-02 | Departments, positions & org chart — department tree editor, org chart (chart and list views), assignment panel | M-02-T01 | Tree with drag handles and keyboard move, loop refusal, cost-centre (tracking) field, positions with FTE and pay grade, archive blocked while assigned, undo toast; zoomable chart with search, as-of date, collapse over 50, dashed secondary manager, list alternative; primary / secondary assignments with effective dates, manager-loop refusal, history — [M-02 section](#m-02-departments-positions-org-chart-m-02-t01) |
 | G-08 | Corporate tax — computation waterfall, inputs and tax profile, version diff, confirm with provision preview | G-08-T01 | Tax-book badge; "Estimate for accountant review" until confirmed; eight sourced, expandable steps (accounting NI → Schedule 1 by category → NI for tax → loss applied → federal SBD / general → provincial by allocation → total, paid, balance and due date → next-year instalments); input chips (CCPC, business-limit share, province allocation, loss to apply, instalments paid); out-of-date banner; "what changed" diff by step; confirm dialog with the provision journal preview, accountant attestation and lock refusal; reconfirm posts the difference only — **sign-off pending: review with project lead** |
+| K-08 | Tax-purpose statements — tax income statement with income-tax popover, side by side with explanation rows, tax balance sheet (UCC, current tax payable, loss carry-forward), stale / draft / no-computation / no-CCA / short-year / loss-year banners | K-08-T01 | TAX BOOK badge and purple accent; tax year picker aligned with the financial year; Tax · Side by side switch; Accounting · Adjustments · Tax columns reconciling per line; expandable plain-language explanation per Schedule 1 category with its journals; income-tax line from the confirmed G-08 computation (popover with the computation summary and link), "Draft estimate" otherwise; assets at UCC with the book value → UCC reconciliation; loss carry-forward disclosure; PDF / XLSX — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -3853,3 +3854,97 @@ Rules fixed here (binding for G-08-T02 … T21):
 | 4 | Lock refusal | GL lock on or after the year end → refused naming the lock |
 | 5 | Attestation | Software-not-advice text; tick required; who, when and version audited |
 | 6 | Confirm | One transaction: journal, version Confirmed, loss carry-forward table updated |
+
+## K-08 · Tax-purpose statements (K-08-T01)
+
+Phase 2, deliverable K-08 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, K-08
+card). Low-fidelity frames for the income statement and balance sheet for tax purposes: the tax
+view with the income-tax popover, the side-by-side view (Accounting · Adjustments · Tax) with the
+expandable plain-language explanation rows, the tax balance sheet (capital assets at UCC, current
+income tax payable, the loss carry-forward disclosure and the book value → UCC reconciliation) and
+the banners (out of date, draft estimate, no computation, no CCA claim, short year, loss year).
+Same conventions as above (yellow numbered markers, legend under each frame, Canadian sample data,
+`ca_v1` accounts). Every figure computed from the tax book carries the **TAX BOOK** badge and the
+purple accent (`#7A2E8E` border, `#F3E8F7` panels) of K-07, I-03 and G-08. The screens live under
+Reports (`/reports/tax-statements/income-statement` and `…/balance-sheet`) and are built from
+`@numo9/ui` only (K-08-T12). The design is original; no third-party screen was copied. Frame
+numbers 380–383.
+
+Worked figures (the T2 fixture of G-08-T18, confirmed): accounting net income after the booked
+provision **160,116.99**; adjustments meals (1,500.00), amortization (12,000.00), CCA 15,000.00 and
+the booked provision (19,883.01) → net income for tax **178,500.00**; income tax from the confirmed
+G-08 computation **19,883.01** → net income after tax **158,616.99**.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the K-08 pull request.
+
+Rules fixed here (binding for K-08-T02 … T16):
+
+- **Starts from the books, like Schedule 1.** The accounting column is the accounting book's income
+  statement (booked income taxes included); the tax column is the tax book's (CCA instead of
+  amortization, non-deductible amounts removed). Accounting + adjustments = tax on every line,
+  including the totals.
+- **The tax line is G-08's.** Income tax = the latest **confirmed** G-08 computation of the tax
+  year (federal + provincial); without one, the latest draft labelled "Draft estimate"; without
+  any, 0.00 and "No computation yet". The tax book itself never holds the provision.
+- **Out of date is said.** When anything was posted (or the CCA claim or the inputs changed) after
+  the computation, a red banner says so and links to Corporate tax.
+- **Assets at UCC.** Capital assets show the Schedule 8 closing UCC per class (I-03); what the tax
+  book carries outside the pools is a separate, labelled line so the balance sheet still balances,
+  and the book value → UCC reconciliation explains it.
+
+### K-08.1 Income statement for tax purposes (tax view) and income-tax popover
+
+![Tax income statement](wireframes/k08-380-tax-income-statement.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tax year | TAX BOOK badge; tax year picker (named by the calendar year it ends in), its dates and days — a short first year shows its own days |
+| 2 | View and export | Tax / Side by side switch (kept in the URL); PDF and XLSX of exactly what is shown |
+| 3 | Tax-book lines | The tax book's income statement by account: book amortization at 0.00, CCA from the posted claim, non-deductible halves removed |
+| 4 | Net income for tax | = the tax book's net income (K-07 tax NI, equal to G-08 step 3 once the claim is posted) |
+| 5 | Footer | Who confirmed the computation and when; software-not-advice note |
+| 6 | Income-tax popover | Net income for tax → loss applied → taxable income → federal (small business / general) → each province → total → paid → balance owing and due date; status chip Confirmed / Draft estimate; link to the G-08 computation |
+
+### K-08.2 Side by side with explanation rows
+
+![Side by side](wireframes/k08-381-tax-income-side-by-side.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tax year | As K-08.1 |
+| 2 | Side by side | Accounting · Adjustments · Tax columns; the tax column keeps the purple accent |
+| 3 | Columns | Adjustments = tax − accounting; a reconciliation failure on any line is an error banner |
+| 4 | Expandable rows | A line with an adjustment opens (▸ / ▾, Enter or Space) to its explanation rows |
+| 5 | Explanation | One row per Schedule 1 category on the line: name, line number, the plain-language sentence, the amount and the journals behind it (links) |
+| 6 | Income tax | Accounting 0.00 (booked taxes are above, added back), tax = G-08; info popover as K-08.1 |
+| 7 | Reconciled | "Every line reconciles" with the Schedule 1 totals |
+
+### K-08.3 Balance sheet for tax purposes
+
+![Tax balance sheet](wireframes/k08-382-tax-balance-sheet.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tax year | As at the tax year end |
+| 2 | View and export | As K-08.1 (side by side: accounting accounts beside the UCC classes) |
+| 3 | Capital assets at UCC | One line per CCA class with the Schedule 8 closing UCC (I-03 pools) |
+| 4 | Not in a pool | Tax-book carrying amount − total UCC, labelled, with a warning when not 0.00 |
+| 5 | Current income tax payable | The tax book's income-tax payable account + the year's income tax (G-08) + the provisions of earlier years; info popover compares it with G-08's balance owing |
+| 6 | Equity | Retained earnings less earlier years' income taxes; current-year earnings after tax; the statement balances |
+| 7 | Reconciliation | Accounting NBV + book amortization removed − CCA = tax-book carrying amount; UCC; difference |
+| 8 | Loss carry-forward | Each loss year: created, applied, remaining at the year end, expiry year (20-year rule, data); total available |
+
+### K-08.4 Banners
+
+![States](wireframes/k08-383-tax-statement-states.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 3 | Out of date | Ledger, CCA claim or inputs changed after the computation (`stale_reasons`); link to recompute |
+| 4 | Draft estimate | No confirmed version: the latest draft, labelled; link to confirm |
+| 5 | No computation | Income tax 0.00; link to compute |
+| 6 | No CCA claim | Amortization added back, CCA 0.00, warning |
+| 7 | Short year | Days of the year; pro-ration happens in G-08 / I-03 |
+| 8 | Loss year | Income tax 0.00; the loss is in the carry-forward disclosure |
