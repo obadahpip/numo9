@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 16:32-0500\n"
+"POT-Creation-Date: 2026-12-05 16:39-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14573,6 +14573,12 @@ msgctxt "leave request"
 msgid "Cancelled"
 msgstr ""
 
+msgid "Manager"
+msgstr ""
+
+msgid "HR"
+msgstr ""
+
 msgid "first day"
 msgstr ""
 
@@ -14597,6 +14603,12 @@ msgstr ""
 msgid "submitted at"
 msgstr ""
 
+msgid "approver"
+msgstr ""
+
+msgid "The manager the request was sent to; empty when HR approves."
+msgstr ""
+
 msgid "leave requests"
 msgstr ""
 
@@ -14613,6 +14625,9 @@ msgid "Give hours or a half day, not both."
 msgstr ""
 
 msgid "A one-day request can't start in the afternoon and end at noon."
+msgstr ""
+
+msgid "Approve or reject any employee's leave (never their own)"
 msgstr ""
 
 #, python-format
@@ -14634,6 +14649,34 @@ msgid "This leave overlaps another request of the same employee."
 msgstr ""
 
 msgid "Say why the request is rejected: the employee reads it."
+msgstr ""
+
+#, python-format
+msgid "%(employee)s asked for leave: %(policy)s, %(dates)s"
+msgstr ""
+
+#, python-format
+msgid "%(days)s working days, waiting for your approval. %(note)s"
+msgstr ""
+
+#, python-format
+msgid "Your leave was approved: %(policy)s, %(dates)s"
+msgstr ""
+
+#, python-format
+msgid "%(person)s approved %(days)s working days."
+msgstr ""
+
+#, python-format
+msgid "Your leave was rejected: %(policy)s, %(dates)s"
+msgstr ""
+
+#, python-format
+msgid "%(person)s rejected the request: %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "This request waits for %(who)s: only they or HR can decide it."
 msgstr ""
 
 msgid "The parent account doesn't exist."
@@ -19332,9 +19375,6 @@ msgid "Home"
 msgstr ""
 
 msgid "Banking"
-msgstr ""
-
-msgid "HR"
 msgstr ""
 
 msgid "Reports"

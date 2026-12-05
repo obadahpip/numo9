@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 16:32-0500\n"
+"POT-Creation-Date: 2026-12-05 16:39-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15443,6 +15443,12 @@ msgctxt "leave request"
 msgid "Cancelled"
 msgstr "Annulée"
 
+msgid "Manager"
+msgstr "Gestionnaire"
+
+msgid "HR"
+msgstr "RH"
+
 msgid "first day"
 msgstr "premier jour"
 
@@ -15467,6 +15473,12 @@ msgstr "heures ouvrables"
 msgid "submitted at"
 msgstr "soumise le"
 
+msgid "approver"
+msgstr "approbateur"
+
+msgid "The manager the request was sent to; empty when HR approves."
+msgstr "Le gestionnaire à qui la demande a été envoyée; vide lorsque les RH approuvent."
+
 msgid "leave requests"
 msgstr "demandes de congé"
 
@@ -15484,6 +15496,9 @@ msgstr "Indiquez des heures ou une demi-journée, pas les deux."
 
 msgid "A one-day request can't start in the afternoon and end at noon."
 msgstr "Une demande d’une journée ne peut pas commencer l’après-midi et se terminer à midi."
+
+msgid "Approve or reject any employee's leave (never their own)"
+msgstr "Approuver ou refuser les congés de tout employé (jamais les siens)"
 
 #, python-format
 msgid "A leave request can't go from %(current)s to %(target)s."
@@ -15505,6 +15520,34 @@ msgstr "Ce congé chevauche une autre demande du même employé."
 
 msgid "Say why the request is rejected: the employee reads it."
 msgstr "Indiquez pourquoi la demande est refusée : l’employé le lira."
+
+#, python-format
+msgid "%(employee)s asked for leave: %(policy)s, %(dates)s"
+msgstr "%(employee)s demande un congé : %(policy)s, %(dates)s"
+
+#, python-format
+msgid "%(days)s working days, waiting for your approval. %(note)s"
+msgstr "%(days)s jours ouvrables, en attente de votre approbation. %(note)s"
+
+#, python-format
+msgid "Your leave was approved: %(policy)s, %(dates)s"
+msgstr "Votre congé a été approuvé : %(policy)s, %(dates)s"
+
+#, python-format
+msgid "%(person)s approved %(days)s working days."
+msgstr "%(person)s a approuvé %(days)s jours ouvrables."
+
+#, python-format
+msgid "Your leave was rejected: %(policy)s, %(dates)s"
+msgstr "Votre congé a été refusé : %(policy)s, %(dates)s"
+
+#, python-format
+msgid "%(person)s rejected the request: %(reason)s"
+msgstr "%(person)s a refusé la demande : %(reason)s"
+
+#, python-format
+msgid "This request waits for %(who)s: only they or HR can decide it."
+msgstr "Cette demande attend %(who)s : seule cette personne ou les RH peuvent en décider."
 
 msgid "The parent account doesn't exist."
 msgstr ""
@@ -20577,9 +20620,6 @@ msgstr "Accueil"
 
 msgid "Banking"
 msgstr "Banque"
-
-msgid "HR"
-msgstr "RH"
 
 msgid "Reports"
 msgstr "Rapports"

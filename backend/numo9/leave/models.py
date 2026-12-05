@@ -684,6 +684,13 @@ class RequestStatus(models.TextChoices):
     CANCELLED = "cancelled", pgettext_lazy("leave request", "Cancelled")
 
 
+class RouteKind(models.TextChoices):
+    """Who a submitted request waits for (M-03-T09)."""
+
+    MANAGER = "manager", _("Manager")
+    HR = "hr", _("HR")
+
+
 class LeaveRequest(AuditedModel, OrgOwnedModel):
     """A worker's request for leave under a policy (M-03-T07), from ``start_date`` to
     ``end_date`` (both included).
@@ -697,6 +704,9 @@ class LeaveRequest(AuditedModel, OrgOwnedModel):
     submitted and approved requests can be cancelled. Approval posts the "taken" entries — one per
     calendar year the leave falls in — exactly once; cancelling approved leave posts the
     reversing adjustments.
+
+    Routing (M-03-T09, ``numo9.leave.routing``): on submit, ``routed_to`` = manager (``approver``
+    = the manager's user) or HR (the people with ``hr.leave.approve``).
     """
 
     worker = models.ForeignKey(
@@ -748,6 +758,23 @@ class LeaveRequest(AuditedModel, OrgOwnedModel):
         verbose_name=_("decided by"),
     )
     decision_reason = models.CharField(_("reason"), max_length=500, blank=True)
+    routed_to = models.CharField(
+        _("sent to"),
+        max_length=8,
+        choices=RouteKind.choices,
+        blank=True,
+        default="",
+        db_default="",
+    )
+    approver = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("approver"),
+        help_text=_("The manager the request was sent to; empty when HR approves."),
+    )
 
     class Meta:
         ordering = ("-start_date", "-id")

@@ -22,8 +22,8 @@
 - ``cancel`` — a draft or submitted request; an approved one too, with reversing adjustments
   (``request:<id>:cancel:<year>``) giving the days back.
 
-Anything else is refused with ``leave.request.transition``. Who may approve, self-approval and
-notifications: ``numo9.leave.routing`` (M-03-T09).
+Anything else is refused with ``leave.request.transition``. Routing on submit (manager → HR),
+who may decide (no self-approval) and the notifications: ``numo9.leave.routing`` (M-03-T09).
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ from django.db.models import Sum
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from . import working_days
+from . import routing, working_days
 from .ledger import DAY_PLACES, HOUR_PLACES, ZERO, balance, post, to_hours
 from .models import (
     NO_BALANCE_TYPES,
@@ -314,6 +314,7 @@ def submit(request: LeaveRequest, user: Any = None) -> LeaveRequest:
     request.status = S.SUBMITTED
     request.submitted_at = timezone.now()
     request.submitted_by = _user(user)
+    routing.apply_route(request)  # manager or HR; they are notified (M-03-T09)
     request.save()
     return request
 
@@ -351,12 +352,14 @@ def post_taken(request: LeaveRequest, user: Any = None) -> int:
 def approve(request: LeaveRequest, user: Any = None) -> LeaveRequest:
     request = _locked(request)
     _require(request, S.APPROVED)
+    routing.assert_can_decide(request, user)  # no self-approval (M-03-T09)
     _check_balance(request)
     request.status = S.APPROVED
     request.decided_at = timezone.now()
     request.decided_by = _user(user)
     request.save()
     post_taken(request, user)
+    routing.decided(request, user)
     return request
 
 
@@ -364,6 +367,7 @@ def approve(request: LeaveRequest, user: Any = None) -> LeaveRequest:
 def reject(request: LeaveRequest, user: Any = None, reason: str = "") -> LeaveRequest:
     request = _locked(request)
     _require(request, S.REJECTED)
+    routing.assert_can_decide(request, user)
     reason = (reason or "").strip()
     if not reason:
         raise LeaveError.on(
@@ -376,6 +380,7 @@ def reject(request: LeaveRequest, user: Any = None, reason: str = "") -> LeaveRe
     request.decided_by = _user(user)
     request.decision_reason = reason[:500]
     request.save()
+    routing.decided(request, user)
     return request
 
 
