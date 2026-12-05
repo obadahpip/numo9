@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1561   Remaining: 1226   Progress: 56.01%
+TOTAL ATOMIC TASKS: 2787   Completed: 1562   Remaining: 1225   Progress: 56.05%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2030,7 +2030,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ FN-05-T11 — APIs for reports (runner definitions) and /analytics/kpis?group=finance; feature key finance.reports
 ✅ FN-05-T12 — Report screens (continuity, interest, schedule summary, credit terms, shareholder loans) with book selector and drill-down
 ✅ FN-05-T13 — Finance KPI dashboard section (reuse H-13 tiles) + K-05 widgets
-❌ FN-05-T14 — PDF/XLSX exports with organisation display and legal name header (K-01 rule)
+✅ FN-05-T14 — PDF/XLSX exports with organisation display and legal name header (K-01 rule)
 ❌ FN-05-T15 — Acceptance tests: reports tie to GL in both books; client-KPI fixtures (xfail until material) and default KPI fixtures (pass)
 ❌ FN-05-T16 — K-06 management-pack section "Financing" hook
 ❌ FN-05-T17 — i18n keys, docs (finance reports guide, KPI glossary)
