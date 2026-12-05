@@ -32,6 +32,17 @@ current-year earnings − the year's income tax; **retained earnings** − the e
 provisions. Both sides move by the same amounts, so the tax balance sheet balances whenever the
 tax book does (``total:assets`` = ``total:liabilities_and_equity``; an imbalance is the error
 ``tax_statements.bs_out_of_balance``). The accounting column shows the payable account as booked.
+
+**Capital assets at UCC (K-08-T06).** In the tax column, capital assets (C-01 sub-types fixed
+asset, accumulated amortization, intangible) are not listed by account: one line per CCA class
+shows the **Schedule 8 closing UCC** of the year (I-03 ``schedule8_feed`` — the same pools as the
+CCA schedule and its export). What the tax book carries on those accounts but no pool holds (land,
+goodwill, an opening UCC entered at conversion without its ledger, a claim not posted yet…) is a
+separate line "Carrying amount not in a CCA pool" (tax-book carrying amount − total UCC), so the
+balance sheet still balances; when it isn't 0.00 a ``tax_statements.ucc_difference`` warning says
+so. ``ucc_reconciliation`` explains the difference: accounting net book value + book amortization
+removed (accounting-only lines) + CCA claimed (tax-only lines) = tax-book carrying amount; UCC;
+difference.
 """
 
 from __future__ import annotations
@@ -358,6 +369,139 @@ def balance_figures_for(
     return figures
 
 
+@dataclass
+class UccReconciliation:
+    """Capital assets from the accounting net book value to the UCC (K-08-T06), at the year end;
+    amounts debit-positive."""
+
+    accounting_nbv: Decimal
+    accounting_only: Decimal  # Σ accounting-only lines (book amortization: negative)
+    tax_only: Decimal  # Σ tax-only lines (CCA claimed: negative)
+    classes: list[dict[str, Any]]
+    ucc_total: Decimal
+    claim_posted: bool
+    claim_total: Decimal
+
+    @property
+    def tax_carrying(self) -> Decimal:
+        return self.accounting_nbv - self.accounting_only + self.tax_only
+
+    @property
+    def difference(self) -> Decimal:
+        return self.tax_carrying - self.ucc_total
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "accounting_nbv": f"{self.accounting_nbv:.2f}",
+            "book_amortization_removed": f"{-self.accounting_only:.2f}",
+            "cca_claimed": f"{self.tax_only:.2f}",
+            "tax_carrying_amount": f"{self.tax_carrying:.2f}",
+            "ucc_total": f"{self.ucc_total:.2f}",
+            "difference": f"{self.difference:.2f}",
+            "classes": list(self.classes),
+            "claim_posted": self.claim_posted,
+            "claim_total": f"{self.claim_total:.2f}",
+        }
+
+
+def capital_accounts() -> list[Any]:
+    from numo9.ledger.models import Account
+
+    from .statements import CAPITAL_ASSETS
+
+    return list(
+        Account.objects.filter(deleted_at__isnull=True, subtype__in=CAPITAL_ASSETS).order_by("code")
+    )
+
+
+def ucc_reconciliation(organisation: Any, tax_year: int, end: dt.date) -> UccReconciliation:
+    """The reconciliation (module docstring), inside the organisation's context."""
+    from numo9.assets.cca_feed import schedule8_feed
+    from numo9.assets.cca_report import class_label
+    from numo9.ledger import balances
+    from numo9.ledger.models import Book
+
+    ids = [a.pk for a in capital_accounts()]
+
+    def total(book: str, one_book_only: bool = False) -> Decimal:
+        if not ids:
+            return ZERO
+        found = balances.balances(book, as_of=end, accounts=ids, one_book_only=one_book_only)
+        return sum(found.values(), ZERO)
+
+    feed = schedule8_feed(organisation, tax_year)
+
+    @dataclass
+    class _Pool:
+        class_no: str
+
+    classes = [
+        {
+            "class_no": line.class_no,
+            "label": class_label(_Pool(line.class_no), end),  # type: ignore[arg-type]
+            "opening_ucc": f"{line.opening_ucc:.2f}",
+            "additions": f"{line.additions:.2f}",
+            "dispositions": f"{line.dispositions:.2f}",
+            "claim": f"{line.claim:.2f}",
+            "closing_ucc": f"{line.closing_ucc:.2f}",
+        }
+        for line in feed.lines
+    ]
+    return UccReconciliation(
+        accounting_nbv=total(Book.ACCOUNTING),
+        accounting_only=total(Book.ACCOUNTING, True),
+        tax_only=total(Book.TAX, True),
+        classes=classes,
+        ucc_total=Decimal(feed.closing_ucc_total),
+        claim_posted=feed.posted,
+        claim_total=Decimal(feed.claim_total),
+    )
+
+
+def ucc_rows(reconciliation: UccReconciliation, end: dt.date) -> list[ReportRow]:
+    """The tax column's capital assets: one line per class, then what no pool holds."""
+    rows = [
+        ReportRow(
+            f"ucc:{item['class_no']}",
+            _("%(class)s — closing UCC") % {"class": item["label"]},
+            values=[Decimal(item["closing_ucc"])],
+            level=2,
+        )
+        for item in reconciliation.classes
+    ]
+    if reconciliation.difference != ZERO:
+        rows.append(
+            ReportRow(
+                "ucc:outside",
+                _("Carrying amount not in a CCA pool"),
+                values=[reconciliation.difference],
+                level=2,
+            )
+        )
+    return rows
+
+
+def ucc_alerts(reconciliation: UccReconciliation) -> list[dict[str, Any]]:
+    if reconciliation.difference == ZERO:
+        return []
+    return [
+        {
+            "code": "tax_statements.ucc_difference",
+            "level": "warning",
+            "message": _(
+                "The tax book carries %(carrying)s on capital asset accounts but the CCA pools "
+                "hold %(ucc)s: %(difference)s isn't in a CCA pool (land, goodwill, an opening UCC "
+                "without its ledger or a claim not posted yet). Review the CCA schedule."
+            )
+            % {
+                "carrying": f"{reconciliation.tax_carrying:.2f}",
+                "ucc": f"{reconciliation.ucc_total:.2f}",
+                "difference": f"{reconciliation.difference:.2f}",
+            },
+        }
+    ]
+
+
 def balance_totals(rows: list[ReportRow]) -> list[ReportRow]:
     """Fill the grand totals (assets, liabilities, liabilities and equity) from the section
     totals the layout rendered."""
@@ -429,9 +573,16 @@ def build_balance(
 
     line = tax_line(organisation, tax_year)
     income_tax = income_tax_on_balance_sheet(organisation, line, start)
+    reconciliation = ucc_reconciliation(organisation, tax_year, end)
     tax = balance_figures_for(organisation, Book.TAX, end, income_tax)
+    tax.accounts["section:capital_assets"] = []  # at UCC instead (K-08-T06)
+    tax.slots["slot:ucc"] = ucc_rows(reconciliation, end)
     rows = balance_totals(render(BS_LAYOUT, tax))
-    alerts = [*tax_line_alerts(line), *balance_alerts(rows, [str(_("Tax"))])]
+    alerts = [
+        *tax_line_alerts(line),
+        *ucc_alerts(reconciliation),
+        *balance_alerts(rows, [str(_("Tax"))]),
+    ]
     extras: dict[str, Any] = {
         "tax_line": line.as_dict(),
         "income_tax": {
@@ -444,6 +595,7 @@ def build_balance(
             "current_year": f"{income_tax.current_year:.2f}",
             "earlier_years": f"{income_tax.earlier_years:.2f}",
         },
+        "ucc_reconciliation": reconciliation.as_dict(),
         "alerts": alerts,
     }
     return TaxStatement(TAX_BS, tax_year, view, start, end, rows, extras)
