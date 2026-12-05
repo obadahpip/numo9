@@ -370,3 +370,10 @@ def constants_for(
         )
     in_quebec = jurisdiction == QUEBEC if quebec is None else quebec
     return _constants_of(int(edition.pk), jurisdiction, in_quebec)
+
+
+def on_edition_activated(sender: Any, **kwargs: Any) -> None:
+    """N-01-T05: an activation changes which edition pay dates use. The resolver's versioned
+    cache is bumped by the edition saves themselves (N-12-T09); this drops the built constants
+    of the editions just superseded, so nothing of theirs lingers for new look-ups."""
+    clear_cache()

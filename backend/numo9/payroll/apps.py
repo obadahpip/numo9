@@ -24,3 +24,9 @@ class PayrollConfig(AppConfig):
         post_delete.connect(
             on_edition_change, sender=PayrollEdition, dispatch_uid="payroll_edition_cache_del"
         )
+
+        # Built constants are dropped when an edition is activated (N-01-T05).
+        from .activation import edition_activated
+        from .constants import on_edition_activated
+
+        edition_activated.connect(on_edition_activated, dispatch_uid="payroll_constants_cache")
