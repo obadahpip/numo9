@@ -1679,7 +1679,8 @@ Inventory analytics (H-09, H-10; definitions in `docs/analytics/metrics.md`):
   while stock is on hand, default 180), `slow_cover_days` (cover above, 180), `fast_cover_days`
   (cover at most, 30), `window` (default analysis window: 30 / 90 / 180 / 365, 90),
   `exclude_stockouts` (default off). Check: 1 … 3650 days, fast < slow, window one of the four.
-  Forced RLS.
+  H-12 price guard rail: `min_margin_pct` (minimum projected contribution margin %, default 0;
+  check −100 < value < 100). Forced RLS.
 - `inventory_stockdailysnapshot` (H-10) — derived rows written only by `numo9.inventory.snapshots`
   (nightly job `numo9.inventory.stock_snapshots`, on demand for an analysis window, command
   `backfill_stock_snapshots`): `date`, `item_id`, `location_id`, `qty` (closing on hand in the base

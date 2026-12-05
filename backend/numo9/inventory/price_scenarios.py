@@ -33,8 +33,9 @@ Profit impact = Δ CM: fixed costs are excluded and don't move with prices. Mone
 up to the cent; prices are stored with four decimals.
 
 **Per scenario** (``project_scenario``): every line projected, ``warnings`` set by the guard rails
-(``numo9.inventory.pricing_guards``), the totals cached on the scenario (baseline and projected
-units, revenue, COGS, variable costs, CM, Δ CM and Δ CM %, warnings count) with ``projected_on``.
+(``numo9.inventory.pricing_guards``: below landed cost, below the minimum margin…), the totals
+cached on the scenario (baseline and projected units, revenue, COGS, variable costs, CM, Δ CM and
+Δ CM %, warnings count) with ``projected_on``.
 """
 
 from __future__ import annotations
@@ -438,10 +439,18 @@ PROJECTED_FIELDS = (
 )  # fmt: skip
 
 
-@transaction.atomic
 def project_scenario(scenario: PriceScenario, *, on: dt.date | None = None) -> PriceScenario:
     """Project every line (module docstring) and cache the totals; returns the scenario."""
+    from numo9.tenancy.context import org_context
+
+    with org_context(scenario.organisation), transaction.atomic():
+        return _project(scenario, on)
+
+
+def _project(scenario: PriceScenario, on: dt.date | None) -> PriceScenario:
     from numo9.contacts.models import organisation_today
+
+    from .pricing_guards import check_line, min_margin
 
     organisation = scenario.organisation
     day = on or organisation_today(organisation)
@@ -462,6 +471,7 @@ def project_scenario(scenario: PriceScenario, *, on: dt.date | None = None) -> P
     book = RuleBook(organisation, date_from=day, date_to=day)
     book.load_items(item_ids)
     cm = _cm_fn(organisation, day)
+    floor_pct = min_margin(organisation)
     refreshed = current_prices(
         organisation, scenario.price_list, [line.item for line in lines], day
     )
@@ -506,7 +516,7 @@ def project_scenario(scenario: PriceScenario, *, on: dt.date | None = None) -> P
         line.projected_cogs = result.cogs
         line.projected_variable_costs = result.variable_costs
         line.projected_cm = result.cm
-        line.warnings = [{"code": flag} for flag in sorted(result.flags)]
+        line.warnings = check_line(line, result, floor_pct, item=line.item)
     PriceScenarioLine.objects.bulk_update(lines, PROJECTED_FIELDS, batch_size=500)
     scenario.totals = _totals(lines)
     scenario.projected_on = day

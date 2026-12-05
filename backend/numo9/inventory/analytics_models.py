@@ -27,7 +27,8 @@ organisation, made on the first change (the defaults apply until then); audited.
 movement classes' thresholds — ``dead_days`` (no sale for 180 days while stock is on hand),
 ``slow_cover_days`` (cover above 180 days), ``fast_cover_days`` (cover at most 30 days while
 selling) — the movement analysis' default ``window`` (90 days) and whether it excludes stock-out
-days by default (``exclude_stockouts``, off).
+days by default (``exclude_stockouts``, off). H-12-T07 adds ``min_margin_pct``: the price guard
+rail warns when a scenario line's projected contribution margin % is below it (0 by default).
 
 ``StockDailySnapshot`` (H-10-T02) — the **closing on hand of a day** per item and location: the
 quantity (base unit) and value (base currency) of the stock movements dated on or before that
@@ -222,6 +223,8 @@ SLOW_COVER_DEFAULT = 180
 FAST_COVER_DEFAULT = 30
 WINDOW_DEFAULT = 90
 MOVEMENT_WINDOWS = (30, 90, 180, 365)
+#: Price guard rail (H-12-T07): warn below this contribution margin % (0 = below break-even).
+MIN_MARGIN_DEFAULT = Decimal("0")
 #: Longest threshold accepted (ten years).
 THRESHOLD_MAX_DAYS = 3650
 
@@ -258,6 +261,13 @@ class AnalyticsSettings(AuditedModel, OrgOwnedModel):
     exclude_stockouts = models.BooleanField(
         _("exclude stock-out days by default"), default=False, db_default=False
     )
+    min_margin_pct = models.DecimalField(
+        _("minimum contribution margin for prices (%)"),
+        max_digits=5,
+        decimal_places=2,
+        default=MIN_MARGIN_DEFAULT,
+        db_default=MIN_MARGIN_DEFAULT,
+    )
 
     class Meta:
         verbose_name = _("analytics settings")
@@ -285,6 +295,11 @@ class AnalyticsSettings(AuditedModel, OrgOwnedModel):
                     window__in=MOVEMENT_WINDOWS,
                 ),
                 name="inventory_analyticssettings_movement_valid",
+            ),
+            # H-12-T07: a minimum margin below 100 % (a negative one tolerates losses).
+            models.CheckConstraint(
+                condition=models.Q(min_margin_pct__gt=-100, min_margin_pct__lt=100),
+                name="inventory_analyticssettings_min_margin_valid",
             ),
         ]
 
