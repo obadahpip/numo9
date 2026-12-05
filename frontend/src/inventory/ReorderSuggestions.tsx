@@ -8,8 +8,24 @@
  * (default) or every rule. Select rows (checkbox, or `Space` on a focused row) → "Create draft
  * POs" (or `p`): one draft PO per supplier; the review drawer lists them with links to the PO
  * editor and "Submit for approval". Empty state when every item is above its point.
+ *
+ * H-11-T13 (EOQ): the formula-version banner ("Using EOQ formula v2 — Profitex, approved …",
+ * linked to the Formula Registry), safety stock and EOQ reorder point columns, the EOQ note per
+ * row (used / withheld with the engine's reason), an ⓘ explainer (each formula with its version,
+ * inputs with units, result, notes, the MOQ rounding), one-click "Create PO" per row (the draft
+ * PO's editor opens) and "Create PO for <supplier>" per group (the review drawer).
  */
-import { Badge, Button, Checkbox, Drawer, EmptyState, ErrorState, Input, Select } from "@numo9/ui";
+import {
+  Badge,
+  Button,
+  Checkbox,
+  Dialog,
+  Drawer,
+  EmptyState,
+  ErrorState,
+  Input,
+  Select,
+} from "@numo9/ui";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from "react";
 
@@ -18,6 +34,8 @@ import { useFormatMessage } from "@/i18n";
 import { purchaseOrdersApi } from "@/purchases/orders/api";
 
 import { stockApi, type LocationRow } from "./api";
+import { bannerParts } from "./eoqApi";
+import { esm } from "./eoqMessages";
 import {
   refusalText,
   reorderApi,
@@ -62,7 +80,14 @@ function initialChoices(body: Suggestions): Record<string, RowChoice> {
   return found;
 }
 
-export function ReorderSuggestions({ org }: Readonly<{ org: string }>) {
+function openUrl(url: string): void {
+  window.location.assign(url);
+}
+
+export function ReorderSuggestions({
+  org,
+  navigate = openUrl,
+}: Readonly<{ org: string; navigate?: (url: string) => void }>) {
   const fm = useFormatMessage();
   const [body, setBody] = useState<Suggestions | null>(null);
   const [failed, setFailed] = useState(false);
@@ -75,6 +100,7 @@ export function ReorderSuggestions({ org }: Readonly<{ org: string }>) {
   const [busy, setBusy] = useState(false);
   const [created, setCreated] = useState<DraftOrder[] | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [explained, setExplained] = useState<SuggestionRow | null>(null);
 
   const load = useCallback(async () => {
     setFailed(false);
@@ -107,13 +133,17 @@ export function ReorderSuggestions({ org }: Readonly<{ org: string }>) {
   const set = (rule: string, patch: Partial<RowChoice>) =>
     setChoices((all) => ({ ...all, [rule]: { ...all[rule]!, ...patch } }));
 
-  const create = async () => {
-    if (!picks.length || busy) return;
+  const create = async (chosen: PickInput[] = picks, open = false) => {
+    if (!chosen.length || busy) return;
     setBusy(true);
     setError("");
-    const result = await reorderApi.createOrders(org, picks);
+    const result = await reorderApi.createOrders(org, chosen);
     setBusy(false);
     if (result.status === 201) {
+      if (open && result.body.orders.length === 1) {
+        navigate(result.body.orders[0]!.url); // one click: the draft PO opens
+        return;
+      }
       setCreated(result.body.orders);
       setSubmitted(false);
       void load();
@@ -121,6 +151,16 @@ export function ReorderSuggestions({ org }: Readonly<{ org: string }>) {
       setError(refusalText(result.body));
     }
   };
+
+  /** The pick of one row as typed (quantity / supplier over the suggestion). */
+  const pickOf = (row: SuggestionRow): PickInput => {
+    const choice = choices[row.rule] ?? { selected: true, qty: row.qty, supplier: "" };
+    return picksOf([row], { [row.rule]: { ...choice, selected: true } })[0]!;
+  };
+  const eoqRef = rows.find((r) => r.formula_versions?.["inventory.eoq"])?.formula_versions?.[
+    "inventory.eoq"
+  ];
+  const banner = bannerParts(eoqRef);
 
   const submitAll = async () => {
     if (!created) return;
@@ -197,6 +237,26 @@ export function ReorderSuggestions({ org }: Readonly<{ org: string }>) {
         </Button>
       </div>
       <p className="text-xs text-fg-muted">{fm(rsm.explain)}</p>
+      {banner ? (
+        <p
+          className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-surface-info-subtle px-3 py-2 text-sm text-fg"
+          data-eoq-banner=""
+        >
+          <span>
+            {fm(esm.banner, {
+              version: banner.version,
+              owner: banner.isDefault ? fm(esm.bannerDefault) : banner.owner || "Numo9",
+              date: banner.date || "none",
+            })}
+          </span>
+          <Link
+            href={`/o/${org}/settings/formulas`}
+            className="font-semibold underline underline-offset-2"
+          >
+            {fm(esm.manageFormulas)}
+          </Link>
+        </p>
+      ) : null}
       {error ? (
         <p role="alert" className="text-sm text-fg-danger">
           {error}
@@ -220,13 +280,26 @@ export function ReorderSuggestions({ org }: Readonly<{ org: string }>) {
           className="overflow-x-auto rounded-lg border border-border"
           data-supplier-group={group.supplier?.name ?? ""}
         >
-          <h2 className="bg-surface-muted px-3 py-2 text-sm font-semibold text-fg">
-            {fm(rsm.groupHeading, {
-              supplier: group.supplier?.name ?? fm(rsm.noSupplier),
-              count: group.rows.length,
-              total: group.total,
-            })}
-          </h2>
+          <div className="flex flex-wrap items-center gap-2 bg-surface-muted px-3 py-2">
+            <h2 className="text-sm font-semibold text-fg">
+              {fm(rsm.groupHeading, {
+                supplier: group.supplier?.name ?? fm(rsm.noSupplier),
+                count: group.rows.length,
+                total: group.total,
+              })}
+            </h2>
+            {group.supplier ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                className="ms-auto"
+                disabled={busy || !group.rows.some((r) => Number(r.qty) > 0)}
+                onClick={() => void create(group.rows.filter((r) => Number(r.qty) > 0).map(pickOf))}
+              >
+                {fm(esm.createGroup, { supplier: group.supplier.name })}
+              </Button>
+            ) : null}
+          </div>
           <table className="w-full min-w-[60rem] text-sm">
             <thead>
               <tr className="border-b border-border text-xs text-fg-muted">
@@ -237,11 +310,18 @@ export function ReorderSuggestions({ org }: Readonly<{ org: string }>) {
                 <th className={`${cell} text-end`}>{fm(rsm.point)}</th>
                 <th className={`${cell} text-end`}>{fm(rsm.onOrder)}</th>
                 <th className={`${cell} text-end`}>{fm(rsm.reorderQty)}</th>
+                <th className={`${cell} text-end`} title={fm(esm.colSafetyFull)}>
+                  {fm(esm.colSafety)}
+                </th>
+                <th className={`${cell} text-end`} title={fm(esm.colRopFull)}>
+                  {fm(esm.colRop)}
+                </th>
                 <th className={`${cell} text-end`}>{fm(rsm.suggested)}</th>
                 <th className={`${cell} text-end`}>{fm(rsm.unitCost)}</th>
                 {group.supplier ? null : (
                   <th className={`${cell} text-start`}>{fm(rsm.supplier)}</th>
                 )}
+                <th className={cell} />
               </tr>
             </thead>
             <tbody>
@@ -285,7 +365,27 @@ export function ReorderSuggestions({ org }: Readonly<{ org: string }>) {
                         <span className="block text-xs text-fg-muted">
                           {fm(rsm.eoqUsed, { eoq: row.eoq ?? "" })}
                         </span>
+                      ) : row.eoq_status === "withheld" ? (
+                        <span className="block text-xs text-fg-warning" title={row.eoq_message}>
+                          {fm(esm.withheld)}
+                        </span>
                       ) : null}
+                      {row.explanation ? (
+                        <Button
+                          variant="link"
+                          size="sm"
+                          aria-label={fm(esm.explain, { item: names.item })}
+                          onClick={() => setExplained(row)}
+                        >
+                          {fm(esm.info)}
+                        </Button>
+                      ) : null}
+                    </td>
+                    <td className={`${cell} text-end`} data-safety-stock="">
+                      {row.safety_stock ?? ""}
+                    </td>
+                    <td className={`${cell} text-end`} data-eoq-rop="">
+                      {row.eoq_reorder_point ?? ""}
                     </td>
                     <td className={`${cell} text-end`}>
                       {row.covered ? (
@@ -322,6 +422,17 @@ export function ReorderSuggestions({ org }: Readonly<{ org: string }>) {
                         />
                       </td>
                     )}
+                    <td className={cell}>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        aria-label={fm(esm.createOneLabel, { item: names.item })}
+                        disabled={busy || noSupplier || row.covered || !Number(choice.qty)}
+                        onClick={() => void create([pickOf(row)], true)}
+                      >
+                        {fm(esm.createOne)}
+                      </Button>
+                    </td>
                   </tr>
                 );
               })}
@@ -329,6 +440,71 @@ export function ReorderSuggestions({ org }: Readonly<{ org: string }>) {
           </table>
         </section>
       ))}
+      <Dialog
+        open={explained !== null}
+        onOpenChange={(open) => {
+          if (!open) setExplained(null);
+        }}
+        title={
+          explained
+            ? fm(esm.explainTitle, {
+                item: fm(rm.codeName, { code: explained.item.code, name: explained.item.name }),
+              })
+            : ""
+        }
+        closeLabel={fm(esm.close)}
+        size="lg"
+      >
+        {explained?.explanation ? (
+          <div className="flex flex-col gap-3 text-sm" data-eoq-explainer="">
+            {explained.explanation.message ? (
+              <p className="text-fg-warning">{explained.explanation.message}</p>
+            ) : null}
+            {explained.explanation.formulas.map((f) => (
+              <section key={f.key} className="flex flex-col gap-1" aria-label={f.name}>
+                <h3 className="font-semibold">
+                  {fm(esm.formulaLine, {
+                    name: f.name,
+                    version: f.version,
+                    owner: f.is_default ? fm(esm.bannerDefault) : (f.owner ?? "Numo9"),
+                  })}
+                </h3>
+                <code className="rounded bg-surface-subtle px-2 py-1 font-mono">
+                  {f.expression}
+                </code>
+                <ul>
+                  {f.inputs.map((i) => (
+                    <li key={i.name}>
+                      {fm(esm.inputLine, {
+                        name: i.name,
+                        value: i.value,
+                        unit: i.unit,
+                        label: i.label,
+                      })}
+                    </li>
+                  ))}
+                </ul>
+                <p className="font-semibold">
+                  {fm(esm.resultLine, { value: f.result, unit: f.unit })}
+                </p>
+              </section>
+            ))}
+            {explained.explanation.qty ? (
+              <p className="font-semibold">
+                {fm(esm.suggestedLine, {
+                  qty: explained.explanation.qty,
+                  moq: explained.explanation.moq ?? "none",
+                })}
+              </p>
+            ) : null}
+            <ul className="text-xs text-fg-muted">
+              {explained.explanation.notes.map((n) => (
+                <li key={n.code}>{n.text}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </Dialog>
       <Drawer
         open={created !== null}
         onOpenChange={(open) => {

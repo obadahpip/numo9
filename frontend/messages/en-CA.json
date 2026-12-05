@@ -5316,7 +5316,28 @@
       "select": "Select {item}",
       "selectAll": "Select every item on the page",
       "sourceDerived": "Derived",
-      "title": "EOQ parameters"
+      "title": "EOQ parameters",
+      "suggestions": {
+        "banner": "Using EOQ formula v{version} — {owner}{date, select, none {} other {, approved {date}}}",
+        "bannerDefault": "Numo9 default — replace with client formula",
+        "close": "Close",
+        "colRop": "ROP (EOQ)",
+        "colRopFull": "Reorder point from the EOQ engine: demand during lead time + safety stock",
+        "colSafety": "SS",
+        "colSafetyFull": "Safety stock",
+        "createGroup": "Create PO for {supplier}",
+        "createOne": "Create PO",
+        "createOneLabel": "Create PO for {item}",
+        "explain": "How {item} was calculated",
+        "explainTitle": "EOQ of {item}",
+        "formulaLine": "{name} — v{version} ({owner})",
+        "info": "ⓘ",
+        "inputLine": "{name} = {value} {unit} — {label}",
+        "manageFormulas": "Formula Registry",
+        "resultLine": "Result: {value} {unit}",
+        "suggestedLine": "Suggested quantity {qty}{moq, select, none {} other { (rounded up to packs of {moq})}}",
+        "withheld": "EOQ withheld — reorder qty used"
+      }
     }
   },
   "jobs": {

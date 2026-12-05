@@ -7,6 +7,7 @@
 import { apiRequest, type ApiResult } from "@/auth/client";
 
 import type { StockRefusal } from "./api";
+import type { EoqExplanation, FormulaVersionRef } from "./eoqApi";
 
 const enc = encodeURIComponent;
 const inv = (org: string) => `/api/v1/o/${enc(org)}/inventory`;
@@ -87,7 +88,7 @@ export interface AlertList {
   results: AlertRow[];
 }
 
-export type EoqStatus = "off" | "used" | "unavailable";
+export type EoqStatus = "off" | "used" | "withheld" | "unavailable";
 
 export interface SupplierRef {
   id: string;
@@ -115,6 +116,14 @@ export interface SuggestionRow {
   supplier: SupplierRef | null;
   unit_cost: string | null;
   amount: string;
+  /** H-11-T10: why the EOQ is withheld (eoq_status "withheld"). */
+  eoq_message?: string;
+  /** H-11: the EOQ engine's safety stock and reorder point (null without EOQ). */
+  safety_stock?: string | null;
+  eoq_reorder_point?: string | null;
+  /** Formula key → the version the suggestion used. */
+  formula_versions?: Record<string, FormulaVersionRef>;
+  explanation?: EoqExplanation | null;
 }
 
 export interface SuggestionGroup {

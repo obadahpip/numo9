@@ -5316,7 +5316,28 @@
       "select": "Sélectionner {item}",
       "selectAll": "Sélectionner tous les articles de la page",
       "sourceDerived": "Calculée",
-      "title": "Paramètres de QEC"
+      "title": "Paramètres de QEC",
+      "suggestions": {
+        "banner": "Formule de QEC utilisée : v{version} — {owner}{date, select, none {} other {, approuvée le {date}}}",
+        "bannerDefault": "Formule par défaut de Numo9 — à remplacer par la formule du client",
+        "close": "Fermer",
+        "colRop": "PC (QEC)",
+        "colRopFull": "Point de commande selon la QEC : demande pendant le délai + stock de sécurité",
+        "colSafety": "SS",
+        "colSafetyFull": "Stock de sécurité",
+        "createGroup": "Créer un BC pour {supplier}",
+        "createOne": "Créer un BC",
+        "createOneLabel": "Créer un BC pour {item}",
+        "explain": "Comment {item} a été calculé",
+        "explainTitle": "QEC de {item}",
+        "formulaLine": "{name} — v{version} ({owner})",
+        "info": "ⓘ",
+        "inputLine": "{name} = {value} {unit} — {label}",
+        "manageFormulas": "Registre des formules",
+        "resultLine": "Résultat : {value} {unit}",
+        "suggestedLine": "Quantité suggérée {qty}{moq, select, none {} other { (arrondie au multiple de {moq})}}",
+        "withheld": "QEC retenue — quantité de commande utilisée"
+      }
     }
   },
   "jobs": {

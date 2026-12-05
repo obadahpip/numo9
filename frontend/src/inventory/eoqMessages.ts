@@ -195,3 +195,100 @@ export const eqm = defineMessages({
     description: "Pager position",
   },
 });
+
+/** The EOQ extension of the reorder suggestions (H-11-T13). */
+export const esm = defineMessages({
+  banner: {
+    id: "inventory.eoq.suggestions.banner",
+    defaultMessage:
+      "Using EOQ formula v{version} — {owner}{date, select, none {} other {, approved {date}}}",
+    description: "Formula-version banner of the reorder suggestions",
+  },
+  bannerDefault: {
+    id: "inventory.eoq.suggestions.bannerDefault",
+    defaultMessage: "Numo9 default — replace with client formula",
+    description: "Banner owner part for Numo9's default formula",
+  },
+  manageFormulas: {
+    id: "inventory.eoq.suggestions.manageFormulas",
+    defaultMessage: "Formula Registry",
+    description: "Link from the banner to the Formula Registry",
+  },
+  colSafety: {
+    id: "inventory.eoq.suggestions.colSafety",
+    defaultMessage: "SS",
+    description: "Column: safety stock (abbreviation)",
+  },
+  colSafetyFull: {
+    id: "inventory.eoq.suggestions.colSafetyFull",
+    defaultMessage: "Safety stock",
+    description: "Column title",
+  },
+  colRop: {
+    id: "inventory.eoq.suggestions.colRop",
+    defaultMessage: "ROP (EOQ)",
+    description: "Column: the EOQ engine's reorder point",
+  },
+  colRopFull: {
+    id: "inventory.eoq.suggestions.colRopFull",
+    defaultMessage: "Reorder point from the EOQ engine: demand during lead time + safety stock",
+    description: "Column title",
+  },
+  withheld: {
+    id: "inventory.eoq.suggestions.withheld",
+    defaultMessage: "EOQ withheld — reorder qty used",
+    description: "Row note: the engine gave no EOQ",
+  },
+  explain: {
+    id: "inventory.eoq.suggestions.explain",
+    defaultMessage: "How {item} was calculated",
+    description: "Explainer button (ⓘ)",
+  },
+  explainTitle: {
+    id: "inventory.eoq.suggestions.explainTitle",
+    defaultMessage: "EOQ of {item}",
+    description: "Explainer heading",
+  },
+  formulaLine: {
+    id: "inventory.eoq.suggestions.formulaLine",
+    defaultMessage: "{name} — v{version} ({owner})",
+    description: "Explainer: a formula and its version",
+  },
+  inputLine: {
+    id: "inventory.eoq.suggestions.inputLine",
+    defaultMessage: "{name} = {value} {unit} — {label}",
+    description: "Explainer: an input",
+  },
+  resultLine: {
+    id: "inventory.eoq.suggestions.resultLine",
+    defaultMessage: "Result: {value} {unit}",
+    description: "Explainer: a formula's result",
+  },
+  suggestedLine: {
+    id: "inventory.eoq.suggestions.suggestedLine",
+    defaultMessage:
+      "Suggested quantity {qty}{moq, select, none {} other { (rounded up to packs of {moq})}}",
+    description: "Explainer: the rounded suggestion",
+  },
+  createOne: {
+    id: "inventory.eoq.suggestions.createOne",
+    defaultMessage: "Create PO",
+    description: "Row button: one-click draft PO",
+  },
+  createOneLabel: {
+    id: "inventory.eoq.suggestions.createOneLabel",
+    defaultMessage: "Create PO for {item}",
+    description: "Accessible name of the row button",
+  },
+  createGroup: {
+    id: "inventory.eoq.suggestions.createGroup",
+    defaultMessage: "Create PO for {supplier}",
+    description: "Group button: one draft PO for the supplier's rows",
+  },
+  close: { id: "inventory.eoq.suggestions.close", defaultMessage: "Close", description: "Button" },
+  info: {
+    id: "inventory.eoq.suggestions.info",
+    defaultMessage: "ⓘ",
+    description: "Explainer button glyph",
+  },
+});
