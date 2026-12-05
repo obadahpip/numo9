@@ -4,13 +4,40 @@ number, so ``tax/corporate/profile`` never meets it."""
 
 from django.urls import path
 
-from . import api
+from . import api, rates_api
 
 BASE = "o/<uuid:org>/tax/corporate"
 YEAR = f"{BASE}/<int:tax_year>"
 
 urlpatterns = [
     path(f"{BASE}/profile", api.ProfileView.as_view(), name="tax-corporate-profile"),
+    path(f"{BASE}/rates", rates_api.OrgRatesView.as_view(), name="tax-corporate-rates"),
+    path(
+        f"{BASE}/rates/proposals",
+        rates_api.OrgProposalView.as_view(),
+        name="tax-corporate-rate-propose",
+    ),
+    # Platform console (G-08-T17): the rates are platform data.
+    path(
+        "platform/tax/corporate-rates",
+        rates_api.PlatformRatesView.as_view(),
+        name="platform-corporate-rates",
+    ),
+    path(
+        "platform/tax/corporate-rates/<int:pk>/confirm",
+        rates_api.PlatformRateConfirmView.as_view(),
+        name="platform-corporate-rate-confirm",
+    ),
+    path(
+        "platform/tax/corporate-rate-proposals",
+        rates_api.PlatformProposalsView.as_view(),
+        name="platform-corporate-rate-proposals",
+    ),
+    path(
+        "platform/tax/corporate-rate-proposals/<uuid:public_id>/decide",
+        rates_api.PlatformProposalDecideView.as_view(),
+        name="platform-corporate-rate-proposal-decide",
+    ),
     path(YEAR, api.ComputationView.as_view(), name="tax-corporate-computation"),
     path(f"{YEAR}/compute", api.ComputeView.as_view(), name="tax-corporate-compute"),
     path(f"{YEAR}/confirm", api.ConfirmView.as_view(), name="tax-corporate-confirm"),

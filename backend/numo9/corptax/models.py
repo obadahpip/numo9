@@ -307,9 +307,11 @@ class TaxComputation(AuditedModel, OrgOwnedModel):
     # G-08-T11: the ledger and CCA versions at which the latest version's figures were last
     # computed (a recompute that changes nothing keeps the version and moves these on).
     checked_ledger_version = models.CharField(
-        _("ledger version checked"), max_length=200, blank=True
+        _("ledger version checked"), max_length=200, blank=True, db_default=""
     )
-    checked_cca_version = models.PositiveIntegerField(_("CCA data version checked"), default=0)
+    checked_cca_version = models.PositiveIntegerField(
+        _("CCA data version checked"), default=0, db_default=0
+    )
     checked_at = models.DateTimeField(_("last computed at"), null=True, blank=True)
 
     class Meta:
@@ -492,8 +494,88 @@ class InstalmentPayment(AuditedModel, OrgOwnedModel):
         )
 
 
+class ProposalStatus(models.TextChoices):
+    PENDING = "pending", _("Pending")
+    ACCEPTED = "accepted", _("Accepted")
+    REJECTED = "rejected", _("Rejected")
+
+
+class RateProposal(AuditedModel, OrgOwnedModel):
+    """A proposed rate override waiting for the platform owner (module docstring)."""
+
+    practice = models.ForeignKey(
+        "tenancy.Practice",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("practice"),
+    )
+    jurisdiction = models.CharField(_("jurisdiction"), max_length=2, choices=Jurisdiction.choices)
+    rate_type = models.CharField(_("rate type"), max_length=16, choices=RateType.choices)
+    rate = models.DecimalField(_("rate (%)"), max_digits=7, decimal_places=4)
+    business_limit = models.DecimalField(
+        _("business limit"),
+        max_digits=MONEY_DIGITS,
+        decimal_places=MONEY_PLACES,
+        null=True,
+        blank=True,
+    )
+    effective_from = models.DateField(_("effective from"))
+    effective_to = models.DateField(_("effective to"), null=True, blank=True)
+    note = models.CharField(_("why (source)"), max_length=1000)
+    status = models.CharField(
+        _("status"), max_length=10, choices=ProposalStatus.choices, default=ProposalStatus.PENDING
+    )
+    decided_at = models.DateTimeField(_("decided at"), null=True, blank=True)
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("decided by"),
+    )
+    decision_note = models.CharField(_("decision note"), max_length=500, blank=True)
+    rate_row = models.ForeignKey(
+        CorporateTaxRate,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("rate added"),
+    )
+
+    class Meta:
+        ordering = ("-created_at",)
+        verbose_name = _("rate proposal")
+        verbose_name_plural = _("rate proposals")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(status__in=ProposalStatus.values),
+                name="corptax_proposal_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(rate__gte=0, rate__lte=100), name="corptax_proposal_rate_range"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_to__gte=models.F("effective_from")),
+                name="corptax_proposal_dates_ordered",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.audit_label()
+
+    def audit_label(self) -> str:
+        return f"{self.jurisdiction} {self.rate_type} {self.rate}% from {self.effective_from}"
+
+
 __all__ = [
     "PROVINCES",
+    "ProposalStatus",
+    "RateProposal",
     "InstalmentPayment",
     "PaymentSource",
     "TaxComputation",

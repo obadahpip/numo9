@@ -4,6 +4,7 @@
 
 Every permission Numo9 checks — **140** in 15 modules — generated from each app's `permissions.py` and the system roles' rules ([Roles and permissions](../architecture/permissions.md)). CI fails when this page is out of date.
 Every permission Numo9 checks — **128** in 13 modules — generated from each app's `permissions.py` and the system roles' rules ([Roles and permissions](../architecture/permissions.md)). CI fails when this page is out of date.
+Every permission Numo9 checks — **129** in 13 modules — generated from each app's `permissions.py` and the system roles' rules ([Roles and permissions](../architecture/permissions.md)). CI fails when this page is out of date.
 
 Risk: low · medium · high · critical (what misuse could do). Scope: where it is checked — organisation, practice or platform. *Owner only*: not given by broad roles.
 
@@ -25,7 +26,7 @@ Risk: low · medium · high · critical (what misuse could do). Scope: where it 
 | [Settings](#settings) | 11 |
 | [Users and roles](#users) | 9 |
 | [Practice](#practice) | 11 |
-| [Platform](#platform) | 8 |
+| [Platform](#platform) | 9 |
 
 ## Sales { #sales }
 
@@ -244,6 +245,7 @@ Risk: low · medium · high · critical (what misuse could do). Scope: where it 
 | `platform.impersonate` | Sign in as a user for support (time-limited, audited) | Se connecter en tant qu’utilisateur pour le soutien (durée limitée, journalisé) | critical | platform | Platform owner, Platform support |
 | `platform.jobs.manage` | Retry or purge background jobs | Relancer ou purger les tâches en arrière-plan | high | platform | Platform owner |
 | `platform.jobs.view` | See background jobs and failures | Voir les tâches en arrière-plan et leurs échecs | medium | platform | Platform owner, Platform support |
+| `platform.tax_rates.manage` | Add and confirm corporate tax rates and business limits, and accept or reject rate proposals | Add and confirm corporate tax rates and business limits, and accept or reject rate proposals | high | platform | Platform owner |
 
 ## System roles { #system-roles }
 
@@ -275,5 +277,5 @@ Risk: low · medium · high · critical (what misuse could do). Scope: where it 
 | practice | Reviewer | `reviewer` | 48 |
 | practice | Payroll specialist | `payroll_specialist` | 7 |
 | practice | Read-only staff | `read_only` | 42 |
-| platform | Platform owner | `platform_owner` | 8 |
+| platform | Platform owner | `platform_owner` | 9 |
 | platform | Platform support | `platform_support` | 4 |

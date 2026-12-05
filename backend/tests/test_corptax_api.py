@@ -181,7 +181,8 @@ def test_in_openapi_schema(ctx: dict[str, Any]) -> None:
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.corptax_sweep_urls")
-    assert len(results) == 10
+    assert len(results) == 16  # 12 organisation routes + 4 platform rate routes (exempt)
+    assert sum(1 for r in results if r.kind == "exempt") == 4
     assert [r.problems for r in results if not r.ok] == []
 
 

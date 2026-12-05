@@ -10,6 +10,7 @@ CORPTAX_AUDIT_TYPES = (
     "corptax.ProvinceAllocation",
     "corptax.TaxComputation",
     "corptax.InstalmentPayment",
+    "corptax.RateProposal",
 )
 
 
@@ -41,6 +42,7 @@ class CorptaxConfig(AppConfig):
         # Rows the tenant-isolation sweep makes for the corporate tax endpoints (G-08-T14).
         SWEEP_FACTORIES["corptax.TaxComputation"] = _sweep_computation
         SWEEP_FACTORIES["corptax.InstalmentPayment"] = _sweep_payment
+        SWEEP_FACTORIES["corptax.RateProposal"] = _sweep_proposal
 
 
 def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
@@ -99,6 +101,27 @@ def _sweep_payment(organisation: Any) -> Any:
             tax_year=year,
             paid_on=dt.date(year, 3, 31),
             amount=Decimal("100.00"),
+        )
+        row.save()
+        return row
+
+
+def _sweep_proposal(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import RateProposal
+
+    with org_context(organisation):
+        row = RateProposal(
+            organisation=organisation,
+            jurisdiction="ON",
+            rate_type="general",
+            rate=Decimal("11.5"),
+            effective_from=dt.date(2030, 1, 1),
+            note="Sweep",
         )
         row.save()
         return row

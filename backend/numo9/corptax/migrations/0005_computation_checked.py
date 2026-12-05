@@ -17,13 +17,15 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="taxcomputation",
             name="checked_cca_version",
-            field=models.PositiveIntegerField(default=0, verbose_name="CCA data version checked"),
+            field=models.PositiveIntegerField(
+                db_default=0, default=0, verbose_name="CCA data version checked"
+            ),
         ),
         migrations.AddField(
             model_name="taxcomputation",
             name="checked_ledger_version",
             field=models.CharField(
-                blank=True, max_length=200, verbose_name="ledger version checked"
+                blank=True, db_default="", max_length=200, verbose_name="ledger version checked"
             ),
         ),
     ]
