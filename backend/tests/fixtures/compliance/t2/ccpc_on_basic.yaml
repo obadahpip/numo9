@@ -1,0 +1,68 @@
+# G-08-T18 — the T2 fixture corporation with a known result (for G-08 and K-08). The expected
+# figures below were worked by hand from the published rules (ITA ss. 123, 124, 123.4, 125, 111,
+# 157; Ontario rate change of 1 Jul 2026 pro-rated by days) and the seeded 2026 rates — they are
+# Numo9's computed expectation, NOT yet verified by the client's accountant. Edit only with the
+# accountant's sign-off and then fill `verification`.
+name: ccpc_on_basic
+verification:
+  status: pending_client_verification   # becomes "client_verified" with verified_by / verified_on
+  verified_by: null
+  verified_on: null
+  note: >-
+    Expected result computed by Numo9 (G-08-T18) from the seeded rates (client to confirm).
+    Waiting for the client's accountant to verify it against a filed / prepared T2.
+corporation:
+  name: Maple & Pine Supply Co.
+  ccpc: true
+  province: 'ON'
+  allocations: [['ON', '100']]
+  business_limit_share: '100'
+  business_limit_reduction: '0'
+tax_year: 2026
+fye: [12, 31]
+# Ledger of the year (code, debit, credit, book[, Schedule 1 category]); dated in 2026.
+journals:
+- date: '2026-06-30'
+  narration: Sales
+  lines: [['1010', '200000.00', '0', 'both'], ['4000', '0', '200000.00', 'both']]
+- date: '2026-06-30'
+  narration: Office supplies
+  lines: [['6080', '5000.00', '0', 'both'], ['1010', '0', '5000.00', 'both']]
+- date: '2026-06-30'
+  narration: Meals and entertainment
+  lines: [['6010', '3000.00', '0', 'both'], ['1010', '0', '3000.00', 'both']]
+- date: '2026-12-31'
+  narration: Book amortization (accounting book only)
+  lines: [['6500', '12000.00', '0', 'accounting', 'amortization'], ['1621', '0', '12000.00', 'accounting']]
+- date: '2026-12-31'
+  narration: 50 % of meals added back
+  journal_type: tax_adjustment
+  lines: [['3200', '1500.00', '0', 'tax'], ['6010', '0', '1500.00', 'tax', 'meals_entertainment']]
+- date: '2026-12-31'
+  narration: CCA claimed
+  journal_type: tax_adjustment
+  lines: [['6520', '15000.00', '0', 'tax', 'cca'], ['1790', '0', '15000.00', 'tax']]
+# Non-capital losses carried forward from earlier years (loss year, amount created).
+losses: [[2024, '8500.00']]
+# Instalments paid toward 2026 (date, amount).
+instalments: [['2026-03-31', '4500.00'], ['2026-06-30', '4500.00'], ['2026-09-30', '4500.00'], ['2026-12-31', '4500.00']]
+expected:
+  accounting_net_income: '180000.00'      # 200,000 − 5,000 − 3,000 − 12,000
+  additions: {amortization: '12000.00', meals_entertainment: '1500.00'}
+  deductions: {cca: '15000.00'}
+  net_income_for_tax: '178500.00'          # 180,000 + 13,500 − 15,000
+  loss_applied: '8500.00'                  # the 2024 loss, oldest first, ≤ NI for tax
+  taxable_income: '170000.00'
+  business_limit: '500000.00'
+  federal_small_business: '15300.00'       # 170,000 × 9 %
+  federal_general: '0.00'
+  federal_tax: '15300.00'
+  provincial: {'ON': '4583.01'}            # 170,000 × (3.2 % × 181 + 2.2 % × 184) / 365
+  total_tax: '19883.01'
+  paid: '18000.00'
+  balance: '1883.01'                       # owing
+  due_date: '2027-03-31'                   # 3 months: CCPC with the SBD, TI ≤ 500,000
+  instalments: quarterly
+  instalment_schedule: [['2027-03-31', '4970.75'], ['2027-06-30', '4970.75'], ['2027-09-30', '4970.75'], ['2027-12-31', '4970.76']]
+  provision_posted: '19883.01'             # Dr 7000 / Cr 2150, accounting book, first confirmation
+  loss_table_after: {2024: {applied: '8500.00', remaining: '0.00'}}

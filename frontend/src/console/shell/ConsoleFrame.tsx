@@ -44,6 +44,11 @@ const messages = defineMessages({
     description: "Console nav",
   },
   flags: { id: "console.shell.flags", defaultMessage: "Feature flags", description: "Console nav" },
+  taxRates: {
+    id: "console.shell.taxRates",
+    defaultMessage: "Corporate tax rates",
+    description: "Console nav (G-08-T17)",
+  },
   jobs: { id: "console.shell.jobs", defaultMessage: "Jobs", description: "Console nav" },
   loading: {
     id: "console.shell.loading",
@@ -96,6 +101,7 @@ export const CONSOLE_AREAS: Area[] = [
   { href: "/console/founding", label: messages.founding, permission: "platform.console.view" },
   { href: "/console/packages", label: messages.packages, permission: "platform.catalogue.manage" },
   { href: "/console/flags", label: messages.flags, permission: "platform.flags.manage" },
+  { href: "/console/tax-rates", label: messages.taxRates, permission: "platform.tax_rates.manage" },
   { href: "/console/jobs", label: messages.jobs, permission: "platform.jobs.view" },
 ];
 

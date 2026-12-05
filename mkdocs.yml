@@ -96,6 +96,7 @@ nav:
       - "Practice staff": architecture/practice-staff.md
       - "Chart of accounts": architecture/chart-of-accounts.md
       - "Posting engine": architecture/posting-engine.md
+      - "Corporate tax computation": architecture/corporate-tax.md
       - "Organisation settings and lock dates": architecture/organisation-settings.md
       - "Contacts": architecture/contacts.md
       - "Spreadsheet imports": architecture/imports.md
@@ -161,6 +162,7 @@ nav:
       - "Depreciation templates": user-guide/depreciation-templates.md
       - "The CCA schedule and claim (tax book)": user-guide/cca-claim.md
       - "GIFI mapping and the T2 export (tax book)": user-guide/gifi-and-t2-export.md
+      - "Corporate tax computation (accountant guide)": user-guide/corporate-tax.md
       - "Expense claims": user-guide/expense-claims.md
       - "Receipt and bill capture": user-guide/receipt-and-bill-capture.md
       - "Changing your GST/HST filing frequency": user-guide/changing-filing-frequency.md

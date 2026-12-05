@@ -73,6 +73,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | H-12 | Margins & pricing — margins pivot with drill, contribution waterfall with table alternative, price scenario editor, compare view, apply step | H-12-T01 | Group by SKU / category / location / customer with sticky totals; CM = revenue − (COGS + other variable costs), fixed costs excluded; waterfall with a table alternative and “−” labels; scenario editor side by side with signed deltas, elasticity explainer (default 0), rounding to price points, guard rails per line, “Estimate” label and projection disclaimer; compare up to 3; apply with explicit price list + effective date + preview, old prices end the day before, permission and audit, bulk job with per-row results — **sign-off pending: review with project lead** |
 | M-01 | Employee & contractor master — employee list, profile with tabs, add-employee wizard, MaskedField states | M-01-T01 | List with Employees / Contractors tabs, saved views, filter chips, column chooser, export without SIN, empty and gated states; profile header with status chip, nine tabs on `Alt+1..9`, unsaved-changes guard, province-of-employment history; four-step wizard (essentials → TD1 placeholder → bank optional → invite) with inline SIN errors; masked / re-authentication / revealed-with-countdown / no-permission / empty / error states and the reveal audit — [M-01 section](#m-01-employee-contractor-master-m-01-t01) |
 | M-02 | Departments, positions & org chart — department tree editor, org chart (chart and list views), assignment panel | M-02-T01 | Tree with drag handles and keyboard move, loop refusal, cost-centre (tracking) field, positions with FTE and pay grade, archive blocked while assigned, undo toast; zoomable chart with search, as-of date, collapse over 50, dashed secondary manager, list alternative; primary / secondary assignments with effective dates, manager-loop refusal, history — [M-02 section](#m-02-departments-positions-org-chart-m-02-t01) |
+| G-08 | Corporate tax — computation waterfall, inputs and tax profile, version diff, confirm with provision preview | G-08-T01 | Tax-book badge; "Estimate for accountant review" until confirmed; eight sourced, expandable steps (accounting NI → Schedule 1 by category → NI for tax → loss applied → federal SBD / general → provincial by allocation → total, paid, balance and due date → next-year instalments); input chips (CCPC, business-limit share, province allocation, loss to apply, instalments paid); out-of-date banner; "what changed" diff by step; confirm dialog with the provision journal preview, accountant attestation and lock refusal; reconfirm posts the difference only — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -3757,3 +3758,98 @@ Rules fixed here (binding for M-02-T02 … T13):
 | 3 | Change | Position, manager, effective date, primary; manager loop refused |
 | 4 | History | Every assignment with its dates and kind |
 | 5 | Rules | One primary per day; payroll lines use the primary position's department |
+
+## G-08 · Corporate tax computation (G-08-T01)
+
+Phase 2, deliverable G-08 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, G-08
+card). Low-fidelity frames for the corporate tax computation of a tax year: the computation
+waterfall, the inputs and tax profile, the "what changed" diff between versions and the confirm
+dialog with the provision journal preview. Same conventions as above (yellow numbered markers,
+legend under each frame, Canadian sample data: Maple & Pine Supply Co., `ca_v1` accounts 7000
+Income taxes – current and 2150 Income taxes payable). Like the K-07 and I-03 tax-book frames,
+every frame computed from the tax book carries the **TAX BOOK** badge and the purple accent
+(`#7A2E8E` border, `#F3E8F7` panels). The screen lives under Tax (`/tax/corporate/<tax year>`) and
+is built from `@numo9/ui` only (G-08-T15 … T17). The design is original; no third-party tax
+software screen was copied. Frame numbers 280–283.
+
+Worked figures used on the frames (the T2 fixture of G-08-T18, CCPC in Ontario, tax year 2026):
+accounting net income **180,000.00**; Schedule 1 additions amortization 12,000.00 and meals and
+entertainment 1,500.00, deduction CCA 15,000.00 → net income for tax **178,500.00**; a 2024
+non-capital loss of 8,500.00 applied → taxable income **170,000.00**; federal small business
+170,000.00 × 9 % = **15,300.00**; Ontario small business rate 3.2 % to 30 June and 2.2 % from
+1 July 2026 (pro-rated by days: 181 / 184 of 365) → **4,583.01**; total **19,883.01**, instalments
+paid 18,000.00, balance owing **1,883.01** due 31 March 2027; next year quarterly 4 × 4,970.75.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The frames are approved when the project lead signs
+off the G-08 pull request.
+
+Rules fixed here (binding for G-08-T02 … T21):
+
+- **Software, not advice.** Every unconfirmed computation is labelled "Estimate for accountant
+  review"; only a person with the confirm permission confirms it, after ticking the attestation;
+  who and when are audited.
+- **Rates are data.** Federal and provincial rates and business limits are effective-dated rows
+  with their source (client to confirm); a rate that changes inside the tax year is pro-rated by
+  days. A new rate effective next year never changes this year's computation.
+- **Sourced steps.** Every step links to where its figure comes from (profit and loss, the
+  Schedule 1 reconciliation and its journals, the loss carry-forward table, the rates).
+- **Versions.** Each recompute that changes anything is a new version; a confirmed version never
+  changes. The screen says when the ledger (or the CCA claim) changed after the version it shows.
+- **Provision.** Confirming posts Dr Income taxes – current / Cr Income taxes payable to the
+  accounting book only (category Provision for income taxes, Schedule 1 line 101) for the total
+  tax; reconfirming posts the difference from the last confirmed version only.
+
+### G-08.1 Computation waterfall
+
+![Computation waterfall](wireframes/g08-280-computation-waterfall.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Status | TAX BOOK badge; "Estimate for accountant review" chip until confirmed, then "Confirmed by … on …" |
+| 2 | Year and version | Tax year dates and days (a short year shows e.g. 184 days), version number and status, who computed it and when |
+| 3 | Actions | Versions (diff), Recompute, Confirm… (hidden without `tax.corporate.confirm`) |
+| 4 | Input chips | CCPC, business-limit share, province allocation, loss to apply, instalments paid — each opens its input (G-08.2) |
+| 5 | Steps | Eight steps, each expandable, each with its source link; Schedule 1 lines by category with their journals |
+| 6 | Federal / provincial | Small business income up to the (shared, pro-rated, reduced) limit at the small rate, the rest at the general rate; provincial per allocation, rate change inside the year shown in words |
+| 7 | Balance and instalments | Total tax − paid = balance owing (or refund) with the due date; next-year schedule (monthly or quarterly per the data rules) |
+| 8 | Out of date | Shown when the ledger or the CCA claim changed after the version; Recompute clears it; a stale version can't be confirmed |
+| 9 | Disclaimer | Software, not advice; what the computation doesn't include |
+
+### G-08.2 Inputs and tax profile
+
+![Inputs](wireframes/g08-281-inputs.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | CCPC | Off → no small business deduction (everything at the general rate) |
+| 2 | Provinces of permanent establishment | One row per province with its allocation %; must total 100 % (refused otherwise, with the current total) |
+| 3 | Business limit | Share of the associated group's limit (%) and a reduction % for taxable capital / passive income (entered, not computed); associated group note |
+| 4 | Provision accounts | Income tax expense and payable accounts; default 7000 / 2150 from the chart |
+| 5 | Loss to apply | Defaults to the maximum; never more than the available losses or net income for tax; applied oldest first; expired losses (20-year rule, data) are not offered |
+| 6 | Instalments paid | Manual entries until tax payments (G-09) feed them |
+| 7 | Short year | Limits pro-rated by days / 365 |
+
+### G-08.3 What changed since the last version
+
+![Version diff](wireframes/g08-282-version-diff.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Versions | Newest first, status as a word (Draft / Confirmed), who and when |
+| 2 | Diff | Only the steps whose figures changed, old → new and the change |
+| 3 | Why | Inputs that changed and the ledger / CCA changes since the version |
+| 4 | Reconfirm | Confirming posts only the difference from the last confirmed version |
+
+### G-08.4 Confirm with provision preview
+
+![Provision preview](wireframes/g08-283-provision-preview.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Version, total tax and the previously confirmed total |
+| 2 | Journal preview | Exactly the journal that will be posted: Dr income tax expense (category 101) / Cr income tax payable, dated the tax year end; a refund-side difference reverses the sides |
+| 3 | Tax book unchanged | The provision is accounting-book only and added back on Schedule 1 |
+| 4 | Lock refusal | GL lock on or after the year end → refused naming the lock |
+| 5 | Attestation | Software-not-advice text; tick required; who, when and version audited |
+| 6 | Confirm | One transaction: journal, version Confirmed, loss carry-forward table updated |

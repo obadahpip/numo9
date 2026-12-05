@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Corporate tax — computation waterfall">
+<title>Numo9 wireframe — Corporate tax — computation waterfall</title>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="1068" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Tax</text>
+<rect x="1068" y="52" width="40" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tax › Corporate tax › 2026</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Corporate tax — computation waterfall</text>
+<rect x="520" y="102" width="104" height="26" rx="13" fill="#F3E8F7" stroke="#7A2E8E" stroke-width="1.5"/>
+<text x="572" y="120" font-size="12" fill="#7A2E8E" font-weight="800" text-anchor="middle">TAX BOOK</text>
+<rect x="640" y="102" width="220" height="26" rx="13" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="652" y="119" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">Estimate for accountant review</text>
+<circle cx="874" cy="115" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="874" y="119" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="24" y="150" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tax year 1 Jan 2026 – 31 Dec 2026 · 365 days · Version 3 (Draft) · computed 4 Dec 2026 by A. Nguyen</text>
+<circle cx="700" cy="145" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="700" y="149" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="1040" y="100" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1100.0" y="121" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Versions</text>
+<rect x="1172" y="100" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1232.0" y="121" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Recompute</text>
+<rect x="1304" y="100" width="112" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1360.0" y="121" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Confirm…</text>
+<circle cx="1416" cy="140" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="144" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="24" y="188" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Inputs</text>
+<rect x="84" y="172" width="92" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="96" y="189" font-size="12" fill="#111111" font-weight="600" text-anchor="start">CCPC: Yes</text>
+<rect x="186" y="172" width="176" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="198" y="189" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Business limit share 100 %</text>
+<rect x="372" y="172" width="132" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="384" y="189" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Ontario 100 %</text>
+<rect x="514" y="172" width="186" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="526" y="189" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Loss to apply 8,500.00</text>
+<rect x="710" y="172" width="190" height="26" rx="13" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="722" y="189" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Instalments paid 18,000.00</text>
+<circle cx="914" cy="185" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="914" y="189" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="16" y="212" width="916" height="640" rx="8" fill="#F3E8F7" stroke="#7A2E8E" stroke-width="1.5"/>
+<rect x="24" y="224" width="900" height="44" rx="6" fill="#FFFFFF" stroke="#D9C2E2" stroke-width="1"/>
+<text x="40" y="251" font-size="13" fill="#111111" font-weight="600" text-anchor="start">▸ 1  Accounting net income (accounting book)</text>
+<text x="908" y="251" font-size="13" fill="#111111" font-weight="700" text-anchor="end">180,000.00</text>
+<text x="774" y="251" font-size="11" fill="#5B6472" font-weight="400" text-anchor="end">Profit and loss ↗</text>
+<rect x="24" y="276" width="900" height="150" rx="6" fill="#FFFFFF" stroke="#D9C2E2" stroke-width="1"/>
+<text x="40" y="303" font-size="13" fill="#111111" font-weight="600" text-anchor="start">▾ 2  Schedule 1 adjustments by category (K-07)</text>
+<text x="908" y="303" font-size="13" fill="#111111" font-weight="700" text-anchor="end">(1,500.00)</text>
+<text x="64" y="334" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Additions · 104 Amortization add-back</text>
+<text x="664" y="334" font-size="11" fill="#7A2E8E" font-weight="600" text-anchor="start">journals ↗</text>
+<text x="908" y="334" font-size="12" fill="#111111" font-weight="600" text-anchor="end">12,000.00</text>
+<text x="64" y="362" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Additions · 121 Meals and entertainment (50 %)</text>
+<text x="664" y="362" font-size="11" fill="#7A2E8E" font-weight="600" text-anchor="start">journals ↗</text>
+<text x="908" y="362" font-size="12" fill="#111111" font-weight="600" text-anchor="end">1,500.00</text>
+<text x="64" y="390" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Deductions · 403 Capital cost allowance</text>
+<text x="664" y="390" font-size="11" fill="#7A2E8E" font-weight="600" text-anchor="start">journals ↗</text>
+<text x="908" y="390" font-size="12" fill="#111111" font-weight="600" text-anchor="end">(15,000.00)</text>
+<circle cx="926" cy="346" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="926" y="350" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="434" width="900" height="44" rx="6" fill="#FFFFFF" stroke="#D9C2E2" stroke-width="1"/>
+<text x="40" y="461" font-size="13" fill="#111111" font-weight="600" text-anchor="start">▸ 3  Net income for tax</text>
+<text x="908" y="461" font-size="13" fill="#111111" font-weight="700" text-anchor="end">178,500.00</text>
+<text x="774" y="461" font-size="11" fill="#5B6472" font-weight="400" text-anchor="end">Schedule 1 ↗</text>
+<rect x="24" y="486" width="900" height="44" rx="6" fill="#FFFFFF" stroke="#D9C2E2" stroke-width="1"/>
+<text x="40" y="513" font-size="13" fill="#111111" font-weight="600" text-anchor="start">▸ 4  Non-capital loss applied (2024 loss, oldest first)</text>
+<text x="908" y="513" font-size="13" fill="#111111" font-weight="700" text-anchor="end">(8,500.00)</text>
+<text x="774" y="513" font-size="11" fill="#5B6472" font-weight="400" text-anchor="end">Carry-forwards ↗</text>
+<rect x="24" y="538" width="900" height="44" rx="6" fill="#FFFFFF" stroke="#D9C2E2" stroke-width="1"/>
+<text x="40" y="565" font-size="13" fill="#111111" font-weight="600" text-anchor="start">▸   Taxable income</text>
+<text x="908" y="565" font-size="13" fill="#111111" font-weight="700" text-anchor="end">170,000.00</text>
+<rect x="24" y="590" width="900" height="104" rx="6" fill="#FFFFFF" stroke="#D9C2E2" stroke-width="1"/>
+<text x="40" y="617" font-size="13" fill="#111111" font-weight="600" text-anchor="start">▾ 5  Federal tax</text>
+<text x="908" y="617" font-size="13" fill="#111111" font-weight="700" text-anchor="end">15,300.00</text>
+<text x="64" y="648" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Small business 170,000.00 × 9 % (limit 500,000.00 × 100 % × 365/365)</text>
+<text x="908" y="648" font-size="12" fill="#111111" font-weight="600" text-anchor="end">15,300.00</text>
+<text x="64" y="674" font-size="12" fill="#344054" font-weight="400" text-anchor="start">General 0.00 × 15 %</text>
+<text x="908" y="674" font-size="12" fill="#111111" font-weight="600" text-anchor="end">0.00</text>
+<circle cx="926" cy="640" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="926" y="644" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="702" width="900" height="44" rx="6" fill="#FFFFFF" stroke="#D9C2E2" stroke-width="1"/>
+<text x="40" y="729" font-size="13" fill="#111111" font-weight="600" text-anchor="start">▸ 6  Provincial tax — Ontario (3.2 % to 30 Jun, 2.2 % from 1 Jul)</text>
+<text x="908" y="729" font-size="13" fill="#111111" font-weight="700" text-anchor="end">4,583.01</text>
+<text x="774" y="729" font-size="11" fill="#5B6472" font-weight="400" text-anchor="end">Rates ↗</text>
+<rect x="24" y="754" width="900" height="44" rx="6" fill="#FFFFFF" stroke="#D9C2E2" stroke-width="1"/>
+<text x="40" y="781" font-size="13" fill="#111111" font-weight="600" text-anchor="start">▸ 7  Total tax 19,883.01 − instalments paid 18,000.00 · due 31 Mar 2027</text>
+<text x="908" y="781" font-size="13" fill="#B42318" font-weight="700" text-anchor="end">1,883.01 owing</text>
+<rect x="24" y="806" width="900" height="44" rx="6" fill="#FFFFFF" stroke="#D9C2E2" stroke-width="1"/>
+<text x="40" y="833" font-size="13" fill="#111111" font-weight="600" text-anchor="start">▸ 8  Next-year instalments: quarterly, 4 × 4,970.75</text>
+<text x="908" y="833" font-size="13" fill="#111111" font-weight="700" text-anchor="end">Schedule ↗</text>
+<circle cx="926" cy="828" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="926" y="832" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="956" y="212" width="460" height="300" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="976" y="242" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Summary</text>
+<text x="976" y="276" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Taxable income</text>
+<text x="1396" y="276" font-size="13" fill="#111111" font-weight="700" text-anchor="end">170,000.00</text>
+<line x1="976" y1="286" x2="1396" y2="286" stroke="#EAECF0" stroke-width="1"/>
+<text x="976" y="308" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Federal</text>
+<text x="1396" y="308" font-size="13" fill="#111111" font-weight="700" text-anchor="end">15,300.00</text>
+<line x1="976" y1="318" x2="1396" y2="318" stroke="#EAECF0" stroke-width="1"/>
+<text x="976" y="340" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Ontario</text>
+<text x="1396" y="340" font-size="13" fill="#111111" font-weight="700" text-anchor="end">4,583.01</text>
+<line x1="976" y1="350" x2="1396" y2="350" stroke="#EAECF0" stroke-width="1"/>
+<text x="976" y="372" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Total tax</text>
+<text x="1396" y="372" font-size="13" fill="#111111" font-weight="700" text-anchor="end">19,883.01</text>
+<line x1="976" y1="382" x2="1396" y2="382" stroke="#EAECF0" stroke-width="1"/>
+<text x="976" y="404" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Paid</text>
+<text x="1396" y="404" font-size="13" fill="#111111" font-weight="700" text-anchor="end">(18,000.00)</text>
+<line x1="976" y1="414" x2="1396" y2="414" stroke="#EAECF0" stroke-width="1"/>
+<text x="976" y="436" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Balance owing</text>
+<text x="1396" y="436" font-size="13" fill="#111111" font-weight="700" text-anchor="end">1,883.01</text>
+<line x1="976" y1="446" x2="1396" y2="446" stroke="#EAECF0" stroke-width="1"/>
+<text x="976" y="488" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Provision on confirm: Dr Income taxes – current / Cr Income taxes payable</text>
+<rect x="956" y="528" width="460" height="104" rx="8" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="976" y="556" font-size="13" fill="#B54708" font-weight="700" text-anchor="start">⚠ Out of date — the ledger changed after version 3.</text>
+<text x="976" y="580" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">2 journals posted since 4 Dec; the CCA claim was reopened.</text>
+<rect x="976" y="592" width="128" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1040.0" y="613" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Recompute</text>
+<circle cx="1416" cy="552" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="556" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="956" y="640" width="460" height="212" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="976" y="668" font-size="14" fill="#111111" font-weight="700" text-anchor="start">About this computation</text>
+<text x="976" y="696" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Numo9 provides software, not tax advice. This is an</text>
+<text x="976" y="718" font-size="12" fill="#344054" font-weight="400" text-anchor="start">estimate for accountant review until an accountant confirms</text>
+<text x="976" y="740" font-size="12" fill="#344054" font-weight="400" text-anchor="start">it. Rates and business limits are data with sources and</text>
+<text x="976" y="762" font-size="12" fill="#344054" font-weight="400" text-anchor="start">effective dates (client to confirm). Not included: Part IV,</text>
+<text x="976" y="784" font-size="12" fill="#344054" font-weight="400" text-anchor="start">refundable taxes, credits, AMT and other provincial taxes.</text>
+<circle cx="1416" cy="668" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1416" y="672" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+</svg>

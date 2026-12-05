@@ -88,6 +88,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # working-paper templates and their published versions, no business records.
                 "sheets.SheetTemplate",
                 "sheets.TemplateVersion",
+                # Corporate tax rates (G-08-T02): reviewed — published federal / provincial rates
+                # and business limits, the same for every organisation.
+                "corptax.CorporateTaxRate",
                 # Return form editions (G-04-T01): reviewed — GST34 / FPZ-500 line definitions.
                 "tax.ReturnForm",
                 "tax.ReturnLine",

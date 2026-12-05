@@ -22,7 +22,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 20,
-      "feature_count": 10
+      "feature_count": 12
     },
     {
       "code": "payroll",
@@ -795,12 +795,34 @@
       "packages": []
     },
     {
+      "key": "tax.corporate.read",
+      "description": "See the corporate tax computation, its versions and the provision preview",
+      "description_i18n_key": "catalogue.feature.tax.corporate.read",
+      "area": "corporate",
+      "action": "read",
+      "is_read_only": true,
+      "product": "tax",
+      "product_name": "Tax",
+      "packages": []
+    },
+    {
       "key": "tax.gifi.read",
       "description": "See GIFI mappings and the T2 GIFI export and download it",
       "description_i18n_key": "catalogue.feature.tax.gifi.read",
       "area": "gifi",
       "action": "read",
       "is_read_only": true,
+      "product": "tax",
+      "product_name": "Tax",
+      "packages": []
+    },
+    {
+      "key": "tax.corporate.write",
+      "description": "Compute the corporate tax, change its inputs and confirm it with the provision journal",
+      "description_i18n_key": "catalogue.feature.tax.corporate.write",
+      "area": "corporate",
+      "action": "write",
+      "is_read_only": false,
       "product": "tax",
       "product_name": "Tax",
       "packages": []

@@ -1,0 +1,33 @@
+# G-08-T19 — a loss year: NI for tax (20,000.00) after adding back book amortization → tax 0, no
+# instalments, the loss is added to the carry-forward table on confirmation (G-08-T13).
+# Worked by hand (pending client verification).
+name: loss_year
+verification: {status: pending_client_verification, verified_by: null, verified_on: null}
+corporation:
+  name: Startup Losses Inc.
+  ccpc: true
+  province: 'ON'
+  allocations: [['ON', '100']]
+  business_limit_share: '100'
+  business_limit_reduction: '0'
+tax_year: 2026
+fye: [12, 31]
+journals:
+- {date: '2026-06-30', narration: Sales, lines: [['1010', '50000.00', '0', 'both'], ['4000', '0', '50000.00', 'both']]}
+- {date: '2026-06-30', narration: Office supplies, lines: [['6080', '70000.00', '0', 'both'], ['1010', '0', '70000.00', 'both']]}
+- {date: '2026-12-31', narration: Book amortization, lines: [['6500', '5000.00', '0', 'accounting', 'amortization'], ['1621', '0', '5000.00', 'accounting']]}
+expected:
+  accounting_net_income: '-25000.00'
+  additions: {amortization: '5000.00'}
+  net_income_for_tax: '-20000.00'
+  loss_applied: '0.00'
+  loss_created: '20000.00'
+  taxable_income: '0.00'
+  federal_tax: '0.00'
+  provincial: {'ON': '0.00'}
+  total_tax: '0.00'
+  balance: '0.00'
+  due_date: '2027-02-28'               # no SBD claimed → 2 months
+  instalments: none
+  provision_posted: '0.00'
+  loss_table_after: {2026: {created: '20000.00', applied: '0.00', remaining: '20000.00'}}

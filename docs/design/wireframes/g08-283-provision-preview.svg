@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Corporate tax — confirm with provision preview">
+<title>Numo9 wireframe — Corporate tax — confirm with provision preview</title>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="1068" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Tax</text>
+<rect x="1068" y="52" width="40" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tax › Corporate tax › 2026 › Confirm</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Corporate tax — confirm with provision preview</text>
+<rect x="0" y="140" width="1440" height="760" fill="#111111" fill-opacity="0.35"/>
+<rect x="300" y="170" width="840" height="690" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="328" y="208" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Confirm the 2026 corporate tax computation</text>
+<text x="328" y="236" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Version 4 · total tax 20,093.53 · previously confirmed 19,883.01 (version 3)</text>
+<circle cx="1124" cy="204" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="208" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="328" y="276" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Provision journal (accounting book) · dated 31 Dec 2026 · journal type Adjusting</text>
+<text x="328" y="306" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Account</text>
+<text x="640" y="306" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Category</text>
+<text x="980" y="306" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Debit</text>
+<text x="1110" y="306" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Credit</text>
+<line x1="328" y1="316" x2="1110" y2="316" stroke="#D0D5DD" stroke-width="1"/>
+<text x="328" y="342" font-size="13" fill="#111111" font-weight="400" text-anchor="start">7000 Income taxes – current</text>
+<text x="640" y="342" font-size="13" fill="#111111" font-weight="400" text-anchor="start">101 Provision for income taxes</text>
+<text x="980" y="342" font-size="13" fill="#111111" font-weight="400" text-anchor="end">210.52</text>
+<text x="1110" y="342" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="328" y="372" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2150 Income taxes payable</text>
+<text x="640" y="372" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="980" y="372" font-size="13" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1110" y="372" font-size="13" fill="#111111" font-weight="400" text-anchor="end">210.52</text>
+<line x1="328" y1="400" x2="1110" y2="400" stroke="#D0D5DD" stroke-width="1"/>
+<text x="328" y="422" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Totals</text>
+<text x="980" y="422" font-size="13" fill="#111111" font-weight="700" text-anchor="end">210.52</text>
+<text x="1110" y="422" font-size="13" fill="#111111" font-weight="700" text-anchor="end">210.52</text>
+<circle cx="1124" cy="342" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="346" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="328" y="444" width="782" height="40" rx="6" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="344" y="469" font-size="12" fill="#067647" font-weight="600" text-anchor="start">✓ Tax book unchanged — the provision is in the accounting book only (added back on Schedule 1, line 101).</text>
+<circle cx="1124" cy="464" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="468" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="328" y="500" width="782" height="40" rx="6" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="344" y="525" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">✕ GL locked to 31 Dec 2026 — unlock or ask someone who manages lock dates.</text>
+<circle cx="1124" cy="520" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="524" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="328" y="556" width="782" height="128" rx="6" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="344" y="584" font-size="13" fill="#B54708" font-weight="700" text-anchor="start">Accountant confirmation</text>
+<text x="344" y="608" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Numo9 provides software, not tax advice. By confirming you, as the accountant,</text>
+<text x="344" y="628" font-size="12" fill="#344054" font-weight="400" text-anchor="start">accept this computation; it stops being an estimate. Your name, the time and the</text>
+<text x="344" y="648" font-size="12" fill="#344054" font-weight="400" text-anchor="start">version are recorded in the audit log.</text>
+<rect x="344" y="658" width="16" height="16" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="368" y="671" font-size="12" fill="#111111" font-weight="600" text-anchor="start">I reviewed the computation and its inputs.</text>
+<circle cx="1124" cy="600" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="604" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="328" y="714" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">On confirm: losses applied are recorded on the carry-forward table; a loss year adds its loss there.</text>
+<text x="328" y="736" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reconfirming later posts only the difference; a zero difference posts nothing.</text>
+<rect x="780" y="790" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="840.0" y="811" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="912" y="790" width="198" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1011.0" y="811" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Confirm and post 210.52</text>
+<circle cx="1124" cy="806" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1124" y="810" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>

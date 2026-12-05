@@ -225,6 +225,12 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
         "See GIFI mappings and the T2 GIFI export and download it"
     ),
     "catalogue.feature.tax.gifi.write": _("Map accounts to GIFI codes and answer Schedule 141"),
+    "catalogue.feature.tax.corporate.read": _(
+        "See the corporate tax computation, its versions and the provision preview"
+    ),
+    "catalogue.feature.tax.corporate.write": _(
+        "Compute the corporate tax, change its inputs and confirm it with the provision journal"
+    ),
     "catalogue.feature.practice.directory.read": _("See the practice's organisation directory"),
     "catalogue.feature.practice.groups.read": _("See groups and tags of organisations"),
     "catalogue.feature.practice.groups.write": _(

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Corporate tax — inputs and tax profile">
+<title>Numo9 wireframe — Corporate tax — inputs and tax profile</title>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="1068" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Tax</text>
+<rect x="1068" y="52" width="40" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tax › Corporate tax › 2026 › Inputs</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Corporate tax — inputs and tax profile</text>
+<rect x="560" y="102" width="104" height="26" rx="13" fill="#F3E8F7" stroke="#7A2E8E" stroke-width="1.5"/>
+<text x="612" y="120" font-size="12" fill="#7A2E8E" font-weight="800" text-anchor="middle">TAX BOOK</text>
+<rect x="24" y="160" width="680" height="700" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="192" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Tax profile (organisation)</text>
+<text x="48" y="228" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Canadian-controlled private corporation (CCPC)</text>
+<rect x="600" y="214" width="40" height="22" rx="11" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<circle cx="629" cy="225" r="8" fill="#FFFFFF"/>
+<text x="48" y="250" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Off → no small business deduction; all income at the general rate.</text>
+<circle cx="670" cy="225" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="670" y="229" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="48" y="296" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Provinces of permanent establishment</text>
+<rect x="48" y="312" width="360" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="333" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Ontario</text>
+<rect x="420" y="312" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="528" y="333" font-size="13" fill="#111111" font-weight="600" text-anchor="end">70.00 %</text>
+<rect x="48" y="352" width="360" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="373" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Quebec</text>
+<rect x="420" y="352" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="528" y="373" font-size="13" fill="#111111" font-weight="600" text-anchor="end">30.00 %</text>
+<text x="48" y="410" font-size="12" fill="#7A2E8E" font-weight="700" text-anchor="start">+ Add province</text>
+<text x="420" y="410" font-size="12" fill="#067647" font-weight="700" text-anchor="start">Total 100.00 % ✓</text>
+<rect x="48" y="422" width="600" height="30" rx="6" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="60" y="442" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">✕ Allocation must total 100 % (now 95.00 %).</text>
+<circle cx="670" cy="330" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="670" y="334" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="48" y="492" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Business limit share (associated group)</text>
+<rect x="48" y="504" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="196" y="525" font-size="13" fill="#111111" font-weight="600" text-anchor="end">100.00 %</text>
+<text x="224" y="525" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reduction (taxable capital / passive income)</text>
+<rect x="520" y="504" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="628" y="525" font-size="13" fill="#111111" font-weight="600" text-anchor="end">0.00 %</text>
+<text x="48" y="560" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Associated group note: Shares limit with Pine Holdings Ltd. (agreement on file).</text>
+<circle cx="670" cy="520" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="670" y="524" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="48" y="606" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Income tax accounts (provision)</text>
+<rect x="48" y="618" width="290" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="60" y="639" font-size="13" fill="#111111" font-weight="400" text-anchor="start">7000 Income taxes – current</text>
+<rect x="350" y="618" width="290" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="362" y="639" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2150 Income taxes payable</text>
+<circle cx="670" cy="634" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="670" y="638" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="48" y="800" width="140" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="118.0" y="821" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Save profile</text>
+<rect x="200" y="800" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="250.0" y="821" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="736" y="160" width="680" height="700" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="760" y="192" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Year inputs — 2026</text>
+<text x="760" y="228" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Non-capital loss to apply</text>
+<rect x="760" y="240" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="948" y="261" font-size="13" fill="#111111" font-weight="600" text-anchor="end">8,500.00</text>
+<text x="976" y="261" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Maximum 8,500.00 (available 8,500.00)</text>
+<text x="760" y="300" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Loss year</text>
+<text x="920" y="300" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Remaining</text>
+<text x="1080" y="300" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Expires after</text>
+<text x="1240" y="300" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Applied</text>
+<text x="760" y="328" font-size="12" fill="#344054" font-weight="400" text-anchor="start">2024</text>
+<text x="920" y="328" font-size="12" fill="#344054" font-weight="400" text-anchor="start">8,500.00</text>
+<text x="1080" y="328" font-size="12" fill="#344054" font-weight="400" text-anchor="start">2044</text>
+<text x="1240" y="328" font-size="12" fill="#344054" font-weight="400" text-anchor="start">8,500.00</text>
+<text x="760" y="356" font-size="12" fill="#344054" font-weight="400" text-anchor="start">2025</text>
+<text x="920" y="356" font-size="12" fill="#344054" font-weight="400" text-anchor="start">0.00</text>
+<text x="1080" y="356" font-size="12" fill="#344054" font-weight="400" text-anchor="start">2045</text>
+<text x="1240" y="356" font-size="12" fill="#344054" font-weight="400" text-anchor="start">0.00</text>
+<rect x="760" y="384" width="620" height="30" rx="6" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="772" y="404" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">✕ You can apply at most 8,500.00 (available losses and taxable income).</text>
+<circle cx="1396" cy="256" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="260" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="760" y="460" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Instalments and credits paid (manual until tax payments, G-09)</text>
+<text x="760" y="490" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Date</text>
+<text x="920" y="490" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Reference</text>
+<text x="1380" y="490" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Amount</text>
+<text x="760" y="518" font-size="12" fill="#344054" font-weight="400" text-anchor="start">31 Mar 2026</text>
+<text x="920" y="518" font-size="12" fill="#344054" font-weight="400" text-anchor="start">CRA instalment Q1</text>
+<text x="1380" y="518" font-size="12" fill="#344054" font-weight="600" text-anchor="end">4,500.00</text>
+<text x="760" y="546" font-size="12" fill="#344054" font-weight="400" text-anchor="start">30 Jun 2026</text>
+<text x="920" y="546" font-size="12" fill="#344054" font-weight="400" text-anchor="start">CRA instalment Q2</text>
+<text x="1380" y="546" font-size="12" fill="#344054" font-weight="600" text-anchor="end">4,500.00</text>
+<text x="760" y="574" font-size="12" fill="#344054" font-weight="400" text-anchor="start">30 Sep 2026</text>
+<text x="920" y="574" font-size="12" fill="#344054" font-weight="400" text-anchor="start">CRA instalment Q3</text>
+<text x="1380" y="574" font-size="12" fill="#344054" font-weight="600" text-anchor="end">4,500.00</text>
+<text x="760" y="602" font-size="12" fill="#344054" font-weight="400" text-anchor="start">31 Dec 2026</text>
+<text x="920" y="602" font-size="12" fill="#344054" font-weight="400" text-anchor="start">CRA instalment Q4</text>
+<text x="1380" y="602" font-size="12" fill="#344054" font-weight="600" text-anchor="end">4,500.00</text>
+<text x="760" y="640" font-size="12" fill="#7A2E8E" font-weight="700" text-anchor="start">+ Add payment</text>
+<text x="1380" y="640" font-size="12" fill="#111111" font-weight="700" text-anchor="end">Total 18,000.00</text>
+<circle cx="1396" cy="476" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="480" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="760" y="690" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Short tax year: 1 Jul – 31 Dec 2026 (184 days) → limits × 184/365</text>
+<circle cx="1396" cy="686" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="690" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="760" y="800" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="860.0" y="821" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Save and recompute</text>
+</svg>
