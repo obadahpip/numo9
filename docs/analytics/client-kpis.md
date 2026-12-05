@@ -134,5 +134,88 @@ Executed when the material arrives (see also `manage.py load_client_kpis --help`
 
 ## Finance KPIs (FN-05)
 
-Filled by FN-05-T02 in the same structure (group `finance`, keys `kpi.finance.*`). Status:
-not yet received.
+FN-05-T02 · Deliverable FN-05 (Loan & interest reports + finance KPIs). Same structure as the
+inventory register above: group `finance`, keys `kpi.finance.*`, gated by the feature key
+`finance.reports.read` (Finance product).
+
+!!! warning "Client finance KPI material: not yet received"
+    **Status on 2026-12-05: not yet received.** The client has not delivered any finance KPI list,
+    formula or worked example (debt ratios, coverage, cost of debt, credit-terms ratios). Until it
+    arrives:
+
+    - the Finance group of the dashboard runs on the **Numo9 default** formulas below (seeded in
+      the Formula Registry as "Numo9 default — replace with client formula", every tile with the
+      "Default formula" badge);
+    - the client columns are empty (—);
+    - the client finance cases of `backend/tests/fixtures/analytics/client_finance_kpis.yaml` stay
+      **xfail (strict)** (FN-05-T15); the default cases pass.
+
+    Loading follows the [loading procedure](#loading-procedure-h-13-t11) with the finance fixture
+    file (`load_client_kpis tests/fixtures/analytics/client_finance_kpis.yaml …`).
+
+### What is needed from the client (finance)
+
+1. The finance KPIs the client reports (name in English and French), e.g. debt-to-equity,
+   debt-service coverage, interest coverage, cost of debt, current portion, discount ratios.
+2. For each: the formula as written (document, page or sheet and cell), the meaning of each term
+   — in particular what **debt** includes (loans only, or also lines of credit, shareholder loans,
+   leases, accrued interest), what **equity** is (book equity at the period end or average), and
+   whether **EBITDA** or **EBIT** is used for the coverage ratios.
+3. One worked example per KPI (inputs and expected result) for the acceptance fixture.
+4. Targets or alert levels (they become organisation thresholds).
+
+### KPI register (finance)
+
+#### Leverage
+
+| KPI key (`kpi.finance.…`) | Numo9 default formula | Inputs → data source | Unit · direction | Client name | Client formula (verbatim) | Source (document, page) | Differences / questions |
+|---|---|---|---|---|---|---|---|
+| `debt_to_equity` | `TD / E` | TD → `total_debt`, E → `equity` | × · lower is better | — | — | — | FQ1, FQ2 |
+| `current_portion_ratio_pct` | `CD / TD * 100` | CD → `current_debt`, TD → `total_debt` | % · lower is better | — | — | — | FQ1 |
+| `average_cost_of_debt_pct` | `IE / AD * 365 / N * 100` | IE → `interest_expense`, AD → `average_debt`, N → `days` | % (a year) · lower is better | — | — | — | FQ3 |
+
+#### Debt service
+
+| KPI key (`kpi.finance.…`) | Numo9 default formula | Inputs → data source | Unit · direction | Client name | Client formula (verbatim) | Source (document, page) | Differences / questions |
+|---|---|---|---|---|---|---|---|
+| `dscr` | `EB / DS` | EB → `ebitda`, DS → `debt_service` | × · higher is better | — | — | — | FQ4 |
+| `interest_coverage` | `EB / IE` | EB → `ebitda`, IE → `interest_expense` | × · higher is better | — | — | — | FQ4 |
+
+#### Credit terms
+
+| KPI key (`kpi.finance.…`) | Numo9 default formula | Inputs → data source | Unit · direction | Client name | Client formula (verbatim) | Source (document, page) | Differences / questions |
+|---|---|---|---|---|---|---|---|
+| `discounts_captured_pct` | `DC / DA * 100` | DC → `discounts_captured`, DA → `discounts_available` | % · higher is better | — | — | — | — |
+| `forgone_discount_cost_pct` | `(d / (1 - d)) * (365 / W) * 100` | d → `missed_discount_rate`, W → `missed_credit_days` | % (a year) · lower is better | — | — | — | FQ5 |
+
+### Data sources (finance)
+
+Registered by FN-05 in the same fixed catalogue (`numo9.finance.kpis`, FN-05-T10); computed for
+the period of the organisation in the accounting book unless stated.
+
+| Code | Unit | What it is |
+|---|---|---|
+| `total_debt` | CAD | Closing balance of the borrowed loans' loan accounts at the period end (loan continuity, FN-05-T03) |
+| `current_debt` | CAD | Current portion of the borrowed loans at the period end (principal due within 12 months; lines of credit and current accounts in full) |
+| `average_debt` | CAD | (Total debt the day before the period + total debt at the period end) ÷ 2 |
+| `equity` | CAD | Total equity at the period end: assets − liabilities (equity accounts, retained and current-year earnings) |
+| `ebitda` | CAD | Net income + income taxes + amortization + interest expense for the period, from the mapped accounts (P&L sections, the amortization sub-type and the interest accounts below) |
+| `interest_expense` | CAD | Net movement of the interest expense accounts: the borrowed loans' interest accounts and the credit-terms interest expense and penalty accounts (FN-04 mapping) |
+| `debt_service` | CAD | Principal (extra included) + interest of the loan payments posted in the period (borrowed loans), plus statement interest |
+| `discounts_captured` | CAD | Early-payment discounts taken on bills paid in the period (FN-04 analytics, purchases) |
+| `discounts_available` | CAD | Discounts captured + discounts missed in the period (purchases) |
+| `missed_discount_rate` | ratio | Average discount rate of the bills whose discount was missed in the period, weighted by the discount missed (2 % → 0.02) |
+| `missed_credit_days` | days | Average days between the end of the discount window and the due date of those bills, weighted the same way |
+| `days` | days | Calendar days in the period (H-13) |
+
+### Open questions for the client (finance)
+
+- **FQ1** — Which balances are **debt**: loans only (Numo9: every borrowed loan of the register,
+  lines of credit and shareholder loans included), or also leases, overdrafts, accrued interest?
+- **FQ2** — Equity at the period end (Numo9) or the average of opening and closing?
+- **FQ3** — Cost of debt on average debt (opening + closing) ÷ 2 (Numo9) or on daily balances;
+  annualised by 365 ÷ days (Numo9)?
+- **FQ4** — EBITDA (Numo9) or EBIT for the coverage ratios; debt service including or excluding
+  interest-only payments on lines of credit?
+- **FQ5** — The cost of forgone discounts as one weighted figure (Numo9) or per supplier term?
+

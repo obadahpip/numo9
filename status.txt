@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1549   Remaining: 1238   Progress: 55.58%
+TOTAL ATOMIC TASKS: 2787   Completed: 1550   Remaining: 1237   Progress: 55.62%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2018,7 +2018,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 
 [FN-05]
 ✅ FN-05-T01 — Wireframes: loan continuity, interest report, side-by-side book view, finance KPI tiles
-❌ FN-05-T02 — Extract finance KPIs/formulas from client material into docs/analytics/client-kpis.md (finance section) or record "not yet received"
+✅ FN-05-T02 — Extract finance KPIs/formulas from client material into docs/analytics/client-kpis.md (finance section) or record "not yet received"
 ❌ FN-05-T03 — Loan continuity report service (per book, per loan, period) incl. current / long-term split
 ❌ FN-05-T04 — Interest by loan and period report (accrued vs paid; per book)
 ❌ FN-05-T05 — Loan schedule summary / 12-month cash requirement report
