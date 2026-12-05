@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1700   Remaining: 1087   Progress: 61.00%
+TOTAL ATOMIC TASKS: 2787   Completed: 1701   Remaining: 1086   Progress: 61.03%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2144,7 +2144,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-11-T02 — ClassificationFactorSet + Factor + FactorQuestion (versioned; seed CRA six factors)
 ✅ N-11-T03 — ClassificationAssessment + FactorAnswer + evidence attachments
 ✅ N-11-T04 — Suggestion engine (weighted indicators per question → employee-leaning / contractor-leaning / inconclusive with rationale list)
-❌ N-11-T05 — Determination service: user confirms, effective date, reason, audit; updates worker.type & treatment
+✅ N-11-T05 — Determination service: user confirms, effective date, reason, audit; updates worker.type & treatment
 ❌ N-11-T11 — Disclaimer and guidance copy (EN, FR keys)
 ❌ N-11-T12 — Tests: reclassify employee→contractor mid-year; YTD retained; next run excludes deductions
 ❌ N-11-T13 — Docs

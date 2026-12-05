@@ -25689,6 +25689,36 @@ msgstr "réponse de classification"
 msgid "classification answers"
 msgstr "réponses de classification"
 
+msgid "A person must confirm the determination: the tool only suggests."
+msgstr "Une personne doit confirmer la détermination : l’outil ne fait que suggérer."
+
+msgid "Choose employee or contractor."
+msgstr "Choisissez employé ou entrepreneur."
+
+msgid "Give the reason for the determination: it is kept with it."
+msgstr "Indiquez la raison de la détermination : elle est conservée avec celle-ci."
+
+msgid "Enter the effective date."
+msgstr "Entrez la date d’entrée en vigueur."
+
+#, python-format
+msgid "A determination can't start before the hire date (%(hire)s)."
+msgstr "Une détermination ne peut pas commencer avant la date d’embauche (%(hire)s)."
+
+#, python-format
+msgid "A new determination starts after the latest one (%(start)s): earlier determinations are never rewritten."
+msgstr "Une nouvelle détermination commence après la plus récente (%(start)s) : les déterminations antérieures ne sont jamais réécrites."
+
+#, python-format
+msgid "Answer at least one question of each factor first: %(factors)s."
+msgstr "Répondez d’abord à au moins une question de chaque facteur : %(factors)s."
+
+msgid "type before"
+msgstr "type précédent"
+
+msgid "The worker type in force the day before the determination took effect."
+msgstr "Le type de travailleur en vigueur la veille de l’entrée en vigueur de la détermination."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

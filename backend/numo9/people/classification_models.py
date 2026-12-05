@@ -368,9 +368,10 @@ class ClassificationAssessment(AuditedModel, OrgOwnedModel):
     (``suggestion``, ``employee_points`` / ``contractor_points``, ``rationale`` — the "why" list,
     ``suggested_at``) is stored by the suggestion engine (N-11-T04). A user's **determination**
     (N-11-T05) makes it ``determined``: ``determination`` (employee / contractor), the
-    ``treatment`` that follows, ``effective_from``, ``reason``, ``determined_by`` /
-    ``determined_at``. A determined assessment is never edited (answers and evidence included); a
-    reassessment is a new assessment. Two determinations of a worker never start on the same day.
+    ``treatment`` that follows, ``effective_from``, ``previous_type`` (the type in force the day
+    before), ``reason``, ``determined_by`` / ``determined_at``. A determined assessment is never
+    edited (answers and evidence included); a reassessment is a new assessment. Two determinations
+    of a worker never start on the same day.
     """
 
     worker = models.ForeignKey(
@@ -407,6 +408,15 @@ class ClassificationAssessment(AuditedModel, OrgOwnedModel):
         _("treatment"), max_length=16, choices=Treatment.choices, blank=True
     )
     effective_from = models.DateField(_("effective from"), null=True, blank=True)
+    previous_type = models.CharField(
+        _("type before"),
+        max_length=12,
+        choices=WorkerType.choices,
+        blank=True,
+        default="",
+        db_default="",
+        help_text=_("The worker type in force the day before the determination took effect."),
+    )
     reason = models.TextField(_("reason"), blank=True)
     determined_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -438,6 +448,11 @@ class ClassificationAssessment(AuditedModel, OrgOwnedModel):
                 condition=models.Q(determination="")
                 | models.Q(determination__in=WorkerType.values),
                 name="people_assessment_determination_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(previous_type="")
+                | models.Q(previous_type__in=WorkerType.values),
+                name="people_assessment_previous_type_valid",
             ),
             models.CheckConstraint(
                 condition=models.Q(treatment="") | models.Q(treatment__in=Treatment.values),

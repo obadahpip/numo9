@@ -23951,3 +23951,33 @@ msgstr ""
 
 msgid "classification answers"
 msgstr ""
+
+msgid "A person must confirm the determination: the tool only suggests."
+msgstr ""
+
+msgid "Choose employee or contractor."
+msgstr ""
+
+msgid "Give the reason for the determination: it is kept with it."
+msgstr ""
+
+msgid "Enter the effective date."
+msgstr ""
+
+#, python-format
+msgid "A determination can't start before the hire date (%(hire)s)."
+msgstr ""
+
+#, python-format
+msgid "A new determination starts after the latest one (%(start)s): earlier determinations are never rewritten."
+msgstr ""
+
+#, python-format
+msgid "Answer at least one question of each factor first: %(factors)s."
+msgstr ""
+
+msgid "type before"
+msgstr ""
+
+msgid "The worker type in force the day before the determination took effect."
+msgstr ""
