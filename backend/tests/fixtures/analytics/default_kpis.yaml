@@ -1,0 +1,33 @@
+# H-13-T12 — Numo9 default KPI fixtures (these pass): each default formula of the starter set
+# (numo9/kpis/defaults.py) on known inputs, with the expected value rounded half-up to the KPI's
+# decimals worked by hand, and the n/a cases (never 0 or ∞). The `books` section is the end-to-end
+# fixture: the October books of tests/kpi_helpers.py (fixed costs: Premises + the amortization
+# group = 350.00; variable: freight 40.00) through the evaluation service.
+formula_cases:
+  - {kpi: gross_margin_pct, inputs: {R: "248310", C: "152960"}, expected: "38.4"}      # 95,350 / 248,310
+  - {kpi: gross_margin_pct, inputs: {R: "1000", C: "1200"}, expected: "-20.0"}         # a loss shows negative
+  - {kpi: gross_margin_pct, inputs: {R: "0", C: "50"}, na: division_by_zero}
+  - {kpi: contribution_margin_pct, inputs: {R: "248310", V: "171000"}, expected: "31.1"}  # 77,310 / 248,310 = 31.13
+  - {kpi: gmroi, inputs: {R: "248310", C: "152960", AI: "83000"}, expected: "1.15"}    # 95,350 / 83,000 = 1.1488
+  - {kpi: gmroi, inputs: {R: "100", C: "60", AI: "0"}, na: division_by_zero}
+  - {kpi: inventory_turnover, inputs: {C: "152960", AI: "83000"}, expected: "1.84"}    # 1.8429
+  - {kpi: dio, inputs: {AI: "83000", C: "152960", N: "92"}, expected: "49.9"}          # 0.54263 × 92 = 49.92
+  - {kpi: dio, inputs: {AI: "83000", C: "0", N: "92"}, na: division_by_zero}
+  - {kpi: sell_through_pct, inputs: {U: "4200", O: "3100", RU: "5600"}, expected: "48.3"}  # 4,200 / 8,700 = 48.28
+  - {kpi: stockout_rate_pct, inputs: {S: "620", T: "10000"}, expected: "6.2"}
+  - {kpi: stockout_rate_pct, inputs: {S: "0", T: "0"}, na: no_data}
+  - {kpi: break_even_units, inputs: {F: "52000", R: "248310", V: "171000", U: "4200"}, expected: "2825"}  # 2,824.99
+  - {kpi: break_even_units, inputs: {F: "52000", R: "1000", V: "1000", U: "10"}, na: division_by_zero}   # no contribution
+  - {kpi: margin_of_safety_pct, inputs: {R: "248310", F: "52000", V: "171000"}, expected: "32.7"}  # 1 − 52,000 / 77,310 = 32.74
+books:
+  period: {from: "2026-10-01", to: "2026-10-31"}
+  expected:
+    gross_margin_pct: "91.5"
+    contribution_margin_pct: "87.5"
+    gmroi: "21.90"
+    inventory_turnover: "2.03"
+    dio: "15.2"
+    sell_through_pct: "48.5"
+    stockout_rate_pct: "12.8"
+    break_even_units: "6"
+    margin_of_safety_pct: "60.0"
