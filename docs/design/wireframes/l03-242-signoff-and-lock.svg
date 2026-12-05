@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Sign-off chips, self-review refusal and the period-lock read-only state">
+<title>Numo9 wireframe — Sign-off chips, self-review refusal and the period-lock read-only state</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Inventory</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Finance</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="876" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="876" y="52" width="80" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="1068" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="88" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Accounting › Sheets › Lead schedule — Dec 2026</text>
+<text x="24" y="118" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Lead schedule — Dec 2026</text>
+<text x="24" y="152" font-size="13" fill="#111111" font-weight="700" text-anchor="start">A · Waiting for review</text>
+<rect x="24" y="162" width="250" height="24" rx="12" fill="#ECFDF3" stroke="#12B76A" stroke-width="1"/>
+<text x="149.0" y="178" font-size="11" fill="#05603A" font-weight="600" text-anchor="middle">✓ Prepared by Dana Lee · 5 Dec 11:02</text>
+<rect x="284" y="162" width="160" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="364.0" y="178" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">○ Reviewed — not yet</text>
+<rect x="456" y="158" width="110" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="511.0" y="178" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Review</text>
+<circle cx="580" cy="174" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="580" y="178" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="24" y="228" font-size="13" fill="#111111" font-weight="700" text-anchor="start">B · The preparer tries to review</text>
+<rect x="24" y="238" width="640" height="56" rx="6" fill="#FEF3F2" stroke="#F04438" stroke-width="1"/>
+<text x="36" y="260" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">You prepared this sheet: someone else has to review it.</text>
+<text x="36" y="280" font-size="11" fill="#B42318" font-weight="400" text-anchor="start">Review needs a different person (reviewer ≠ preparer).</text>
+<circle cx="680" cy="266" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="680" y="270" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="24" y="330" font-size="13" fill="#111111" font-weight="700" text-anchor="start">C · Signed off</text>
+<rect x="24" y="340" width="250" height="24" rx="12" fill="#ECFDF3" stroke="#12B76A" stroke-width="1"/>
+<text x="149.0" y="356" font-size="11" fill="#05603A" font-weight="600" text-anchor="middle">✓ Prepared by Dana Lee · 5 Dec 11:02</text>
+<rect x="284" y="340" width="256" height="24" rx="12" fill="#ECFDF3" stroke="#12B76A" stroke-width="1"/>
+<text x="412.0" y="356" font-size="11" fill="#05603A" font-weight="600" text-anchor="middle">✓ Reviewed by Sam Patel · 5 Dec 16:40</text>
+<text x="552" y="356" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Each sign-off saves a version (frame 241)</text>
+<circle cx="860" cy="352" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="860" y="356" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="24" y="404" font-size="13" fill="#111111" font-weight="700" text-anchor="start">D · Edited after sign-off</text>
+<rect x="24" y="414" width="640" height="40" rx="6" fill="#FFFAEB" stroke="#F79009" stroke-width="1"/>
+<text x="36" y="439" font-size="12" fill="#93370D" font-weight="600" text-anchor="start">Sign-offs cleared: B7 was changed after the review. Prepare and review again.</text>
+<circle cx="680" cy="434" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="680" y="438" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="24" y="494" font-size="13" fill="#111111" font-weight="700" text-anchor="start">E · Period locked</text>
+<rect x="24" y="504" width="980" height="64" rx="6" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="36" y="528" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Read-only: the General ledger lock date is 2026-12-31 (everyone). Changes to this</text>
+<text x="36" y="548" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Dec 2026 sheet need the period unlocked — Settings › Lock dates.</text>
+<text x="820" y="540" font-size="12" fill="#1570EF" font-weight="600" text-anchor="start">Open lock dates →</text>
+<circle cx="1016" cy="536" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1016" y="540" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="580" width="980" height="90" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="604" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Grid: cells can be selected and copied; typing, paste, format, comments and tab changes are off</text>
+<text x="36" y="624" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Toolbar buttons disabled with the reason; the save state says Read-only</text>
+<rect x="24" y="690" width="1392" height="194" rx="6" fill="#F9FAFB" stroke="#EAECF0" stroke-width="1"/>
+<text x="40" y="712" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="52" cy="732" r="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="52" y="736" font-size="9" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="68" y="736" font-size="11" fill="#344054" font-weight="400" text-anchor="start">Chips at the sheet top: who prepared / reviewed and when, in words (not colour only)</text>
+<circle cx="742" cy="732" r="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="742" y="736" font-size="9" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="758" y="736" font-size="11" fill="#344054" font-weight="400" text-anchor="start">Self-review refused: reviewer ≠ preparer, refused by the server too (409)</text>
+<circle cx="52" cy="754" r="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="52" y="758" font-size="9" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="68" y="758" font-size="11" fill="#344054" font-weight="400" text-anchor="start">Signed off: both chips; each sign-off stores a snapshot version</text>
+<circle cx="742" cy="754" r="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="742" y="758" font-size="9" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="758" y="758" font-size="11" fill="#344054" font-weight="400" text-anchor="start">Any cell change after a sign-off clears both sign-offs (audited) — the reviewer saw another sheet</text>
+<circle cx="52" cy="776" r="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="52" y="780" font-size="9" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="68" y="780" font-size="11" fill="#344054" font-weight="400" text-anchor="start">Locked period: the GL lock or a closed year covers the sheet's period end → read-only for that person</text>
+</svg>

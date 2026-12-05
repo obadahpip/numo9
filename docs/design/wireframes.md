@@ -62,6 +62,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | H-09 | Best-selling SKU rankings — best-sellers screen, table view and drill-down, mobile, item Analytics tab, dashboard widget, chart spec | H-09-T01 | Segmented metric, period / compare / filters, horizontal bars with rank movement and ABC chips, table toggle, freshness stamp + Refresh, empty state, drill to lines = figure, Top 5 by margin widget with 0 state — **sign-off pending: review with project lead** |
 | I-05 | Disposals — disposal drawer with dual-book preview, Disposed tab with undo | I-05-T01 | Date / type (sale, scrap, trade-in, lost) / proceeds with foreign currency at the date / part disposed / linked invoice or receive money; one-sentence summary "Accounting: loss 450.00 · Tax: reduces Class 8 UCC by 2,000.00"; Accounting book column (catch-up amortization first, cost and accumulated removed, NBV, gain or loss, journal lines) beside the Tax book column (disposition = lesser of proceeds and capital cost, capital gain flag, class UCC before / after, TAX BOOK badge); lock refusal naming the lock; Disposed tab with Undo while the period is open — **sign-off pending: review with project lead** |
 | L-01 | Sheets — workspace (toolbar, formula bar, grid with frozen panes, tabs, status bar), formula bar autocomplete and argument hints, error / conflict / comment states, tab and freeze menus, save states, sheets list, keyboard shortcuts | L-01-T02 | Excel-familiar keyboard; virtualised grid; save state in words; #CIRC with the cell path; cell-level conflict with Keep mine / Use theirs; locale formats; list search and filters — [L-01 section](#l-01-sheets-grid-editor-l-01-t02) |
+| L-03 | Sheets — template gallery with scope chips and the new-from-template drawer, version timeline with save point and restore as a copy, sign-off chips (prepared / reviewed, self-review refused, cleared by an edit) and the period-lock read-only state | L-03-T01 | Built-in, practice and organisation templates; published versions never change; period and book parameters; snapshots on every sign-off; reviewer ≠ preparer; locked GL period → read-only with the unlock hint — [L-03 section](#l-03-sheets-templates-and-versioning-l-03-t01) |
 | H-10 | Stock-movement analysis — movement & cover table, bulk actions and write-down draft, mobile cards, analytics settings | H-10-T01 | Window 30/90/180/365 with stock-out exclusion, traffic-light cover chips with words, class filter chips Fast / Normal / Slow / Dead, ⓘ explainers, badges for insufficient history and back-order, write-down drafts per location (never posted), markdown seam disabled until price scenarios, mobile cards, audited thresholds — **sign-off pending: review with project lead** |
 | FN-04 | Credit-terms interest — terms editor summary sentence, bill "pay now or later" banner, interest run preview, Credit terms & interest screen with account mapping | FN-04-T01 | Plain-language terms sentence (en-CA / fr-CA) with late-interest fields; discount banner with both payment dates and the cost of waiting; "interest included" bill lines; run preview per customer with skipped reasons and the posting; four tabs with GL tie-out; five mapped accounts, audited |
 | K-10 | Adjusted trial balance — grid with proposed-adjustment and adjusted columns, AJE drawer, adjustments list with Post selected, export and Send to working paper | K-10-T01 | Sorted TB (opening / debits / credits / closing) then Adj. Dr / Cr and Adjusted Dr / Cr; AJE chips per row; drawer prefilled from the row with book (both / accounting / tax) and journal type; balance and error states; Post selected through approval; export = screen; working-paper hook for L-03 — **sign-off pending: review with project lead** |
@@ -2762,6 +2763,74 @@ Rules fixed here (binding for L-01-T03 … T16):
 | 6 | Freeze | None, 1 row, up to the current row, 1 column, up to the current column |
 | 7 | Save states | Saving…, Saved · n s ago, Offline, conflicts, read-only (L-03 period lock) |
 | 8 | Locale | en-CA / fr-CA number, currency, percent and date formats |
+
+
+## L-03 · Sheets templates and versioning (L-03-T01)
+
+Phase 2, deliverable L-03 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, L-03
+card). Low-fidelity frames for the template gallery, the version timeline and the sign-off /
+period-lock states of a working paper, frame numbers 240-242 (the range assigned to this work).
+Same conventions as L-01 (yellow numbered markers, legend under each frame, Canadian sample data:
+Maple & Pine Supply Co., North Star CPA, Dec 2026). The gallery, the parameters and the ledger
+values follow the [Sheets ledger functions](../architecture/sheets-ledger-functions.md) spec. The
+design is original (no other product's workpaper screens were copied).
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+Rules fixed here (binding for L-03-T02 … T09):
+
+- **Templates** belong to Numo9 (built-in), a practice (available to every organisation the practice
+  serves) or one organisation. A template has numbered versions; a **published version never
+  changes** — a change is a new version. New sheets use the latest published version.
+- **New from template** asks for the period (month, quarter or year, or dates), the book and the
+  name; `{{period_start}}`, `{{period_end}}`, `{{prior_period_end}}`, `{{book}}`, the
+  organisation's name and the accounts a template names by role (bank, AR, AP, loan) or by type
+  range are filled in, so ledger formulas resolve to that period at once.
+- **Versions**: a save point (with a reason) or a sign-off stores a snapshot of every tab; the
+  timeline lists them newest first; **Restore as a copy** makes a new sheet — the current one is
+  never overwritten.
+- **Sign-off**: Prepared by, then Reviewed by, each with the person and the time, shown as chips at
+  the top in words. The reviewer can't be the preparer. Changing any cell after a sign-off clears
+  the sign-offs (the reviewer saw another sheet), and says so.
+- **Period lock**: when the GL lock date (or a closed year) covers the sheet's period end, the
+  sheet is read-only for that person, with the reason and a link to the lock dates; editing it
+  again needs the period unlocked.
+
+### L-03.1 Template gallery and new sheet from a template
+
+![Template gallery](wireframes/l03-240-template-gallery.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Scope chips | All, built-in, the practice's, this organisation's — with counts; search by name |
+| 2 | Card | Preview of the first tab, name, scope and published version, book |
+| 3 | Practice template | Published by the practice for all its clients |
+| 4 | Drawer | The latest published version of the chosen template |
+| 5 | Parameters | Period, book and name; Create sheet opens the new sheet on that period |
+
+### L-03.2 Version timeline, save point and restore
+
+![Version timeline](wireframes/l03-241-version-timeline.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Save point | Named snapshot of every tab, author and time |
+| 2 | Restore as a copy | New sheet "<name> (v2)"; the current sheet is untouched |
+| 3 | Timeline | Newest first; sign-offs add snapshots; versions are never edited |
+| 4 | Save point dialog | Reason required (≤ 200 characters) |
+
+### L-03.3 Sign-off chips and the period lock
+
+![Sign-off and period lock](wireframes/l03-242-signoff-and-lock.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Chips | Prepared / Reviewed with person and time; Review button |
+| 2 | Self-review | Refused with the reason (server refuses too, 409) |
+| 3 | Signed off | Both chips; each sign-off stored a version |
+| 4 | Edit after sign-off | Sign-offs cleared, in words |
+| 5 | Locked period | Read-only with the lock named and a link to the lock dates |
 
 ## H-10 · Stock-movement analysis (H-10-T01)
 
