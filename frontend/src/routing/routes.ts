@@ -210,6 +210,12 @@ const labels = defineMessages({
     defaultMessage: "Settings: Tax codes",
     description: "Settings section: GST/HST, QST and PST codes and rates (G-01)",
   },
+  settingsFormulas: {
+    id: "routes.settingsFormulas",
+    defaultMessage: "Settings: Formula Registry",
+    description:
+      "Settings section: versioned formulas (EOQ, safety stock…) and their approval (H-11)",
+  },
   settingsCurrencies: {
     id: "routes.settingsCurrencies",
     defaultMessage: "Settings: Currencies",
@@ -282,6 +288,11 @@ const sectionLabels = defineMessages({
     id: "settings.nav.taxCodes",
     defaultMessage: "Tax codes",
     description: "Settings section: GST/HST, QST and PST codes and rates",
+  },
+  formulas: {
+    id: "settings.nav.formulas",
+    defaultMessage: "Formula Registry",
+    description: "Settings section: versioned formulas and their approval (H-11)",
   },
   currencies: {
     id: "settings.nav.currencies",
@@ -779,6 +790,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.settingsTaxCodes,
     sectionLabel: sectionLabels.taxCodes,
     aliases: ["tax-codes", "tax-rates", "settings/tax-rates", "setup/taxrates.aspx"],
+  },
+  {
+    // H-11-T06: the Formula Registry (ADR-0014) — part of every organisation's settings.
+    path: "settings/formulas",
+    feature: CORE,
+    label: labels.settingsFormulas,
+    sectionLabel: sectionLabels.formulas,
+    aliases: ["formulas", "formula-registry", "settings/formula-registry", "eoq-formula"],
   },
   {
     // R-01-T09: multi-currency is part of the Accounting product (gap-11).
