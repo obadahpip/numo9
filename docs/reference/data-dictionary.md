@@ -660,6 +660,7 @@ row-level security; workbooks and tabs are soft-deleted. Workbook changes are au
 | `position` | smallint | no | Tab order |
 | `frozen_rows`, `frozen_cols` | smallint | no | Freeze panes, inside 10,000 × 200 (`sheets_worksheet_frozen_range`) |
 | `col_widths` | jsonb | no | `{"A": 180}` — pixels, 24 to 1,000 |
+| `merges` | jsonb | no | Merged ranges `["A1:C1"]` kept from an XLSX import and written back on export (L-04) |
 
 ### `sheets_celldata` — Cells of a worksheet {#sheets-celldata}
 

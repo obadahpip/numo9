@@ -9130,6 +9130,26 @@
       "savePoint": "Save point",
       "savePointTitle": "New save point",
       "title": "Versions"
+    },
+    "xlsx": {
+      "allKept": "Every value and formula was imported.",
+      "cell": "Cell",
+      "choose": "Choose a file",
+      "dropHint": "Drop an Excel workbook (.xlsx, up to 25 MB) here to make a sheet of it, or",
+      "dropZone": "Import an Excel file",
+      "export": "Export to Excel",
+      "failed": "The file couldn't be imported.",
+      "fileLabel": "Excel file to import",
+      "formula": "Formula",
+      "importing": "Importing…",
+      "notXlsx": "{name} isn't an Excel workbook (.xlsx).",
+      "open": "Open the sheet",
+      "reason": "{reason, select, functions {Functions Numo9 doesn't have: {functions}} array {Array formula} too_long {Formula too long} other {Formula Numo9 can't read (e.g. whole columns, other workbooks, names)}}",
+      "reportTitle": "Imported: {name}",
+      "tooLarge": "{name} is larger than 25 MB.",
+      "unsupportedIntro": "{count, plural, one {# formula} other {# formulas}} can't be calculated in Numo9: the values Excel showed were kept, and each cell has a note with the formula.",
+      "why": "Why",
+      "where": "{tab}!{cell}"
     }
   },
   "shell": {

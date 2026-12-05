@@ -39,6 +39,7 @@ import datetime as dt
 from decimal import Decimal
 from typing import Any
 
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -552,6 +553,10 @@ class WorkingPaperView(APIView):
                 {"code": error.code, "detail": " ".join(error.messages)},
                 status=status.HTTP_409_CONFLICT,
             )
+        except DjangoValidationError as error:  # the target refused (e.g. an unknown template)
+            codes = [e.code for errors in getattr(error, "error_dict", {}).values() for e in errors]
+            code = error.code if getattr(error, "code", None) else None
+            return _bad(code or (codes[0] if codes else "invalid"), " ".join(error.messages))
         return Response(
             {"id": made.id, "name": made.name, "url": made.url}, status=status.HTTP_201_CREATED
         )

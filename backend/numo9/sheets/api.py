@@ -43,12 +43,14 @@ from typing import Any
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Count, Q
+from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound, ValidationError
+from rest_framework.parsers import MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -827,6 +829,62 @@ class SignOffView(LedgerScoped):
         except DjangoValidationError as error:
             return _refused(error)
         return Response(workbook_body(_workbook(public_id)))
+
+
+# ---- XLSX import / export (L-04) -----------------------------------------------------------------
+
+
+class WorkbookImportView(LedgerScoped):
+    """``POST sheets/import`` (multipart ``file``) — a new sheet from an Excel workbook (L-04):
+    tabs, values, formulas, formats, comments, merges, column widths, freeze panes; ``report``
+    lists the unsupported formulas (values kept) and anything left out (L-04-T02). The file passes
+    A-06's limits (25 MB, real XLSX content) and the virus scan first (``numo9.sheets.uploads``,
+    L-04-T06)."""
+
+    queryset = Workbook._base_manager.none()
+    parser_classes = [MultiPartParser]
+
+    @requires_permission(SHEETS_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="sheets_import",
+        request={"multipart/form-data": OpenApiTypes.OBJECT},
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        from .uploads import check_xlsx_content, check_xlsx_upload
+        from .xlsx_io import import_xlsx
+
+        upload = request.FILES.get("file")
+        if upload is None:
+            raise ValidationError({"file": [_("Choose an Excel file (.xlsx).")]})
+        name = " ".join(str(upload.name or "sheet.xlsx").split())
+        check_xlsx_upload(name, int(upload.size or 0))  # A-06: type, empty, 25 MB — before reading
+        data = upload.read()
+        check_xlsx_content(name, data)  # real size, content type, virus scan (L-04-T06)
+        try:
+            made = import_xlsx(current_org(), data, name, _user(request))
+        except DjangoValidationError as error:
+            return _refused(error)
+        return Response({**workbook_body(made.workbook), "report": made.report()}, status=201)
+
+
+class WorkbookExportView(LedgerScoped):
+    """``GET sheets/<id>/export`` — the workbook as an Excel file (L-04-T03): formulas kept,
+    ledger formulas as their value for the person exporting with the formula in a comment."""
+
+    queryset = Workbook._base_manager.none()
+
+    @requires_permission(SHEETS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="sheets_export", responses={200: OpenApiTypes.BINARY})
+    def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse:
+        from .xlsx_io import XLSX_TYPE, export_xlsx
+
+        content, name = export_xlsx(_workbook(public_id))
+        response = HttpResponse(content, content_type=XLSX_TYPE)
+        response["Content-Disposition"] = f'attachment; filename="{name}"'
+        return response
 
 
 __all__ = ["SheetsError"]

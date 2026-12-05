@@ -17,10 +17,15 @@ class SheetsConfig(AppConfig):
     verbose_name = _("Sheets")
 
     def ready(self) -> None:
+        from numo9.adjustments.working_paper import register_target
         from numo9.audit.query import register_scope
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         from . import ledger_functions  # noqa: F401 — registers GL, GLBAL, TB, GLTAX, ASSETNBV
+        from .working_paper import SheetTemplatesTarget
+
+        # K-10's "Send to working paper" makes the working paper from an L-03 template.
+        register_target(SheetTemplatesTarget())
 
         # The sheets' history in the audit viewer: ``?scope=sheets``.
         register_scope("sheets", SHEETS_AUDIT_TYPES)

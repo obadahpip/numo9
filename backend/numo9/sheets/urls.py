@@ -11,6 +11,7 @@ TAB = f"{ORG}sheets/<uuid:workbook_public_id>/tabs/<uuid:public_id>"
 urlpatterns = [
     path(f"{ORG}sheets", api.WorkbookListView.as_view(), name="sheets"),
     path(f"{ORG}sheets/templates", api.TemplateListView.as_view(), name="sheet-templates"),
+    path(f"{ORG}sheets/import", api.WorkbookImportView.as_view(), name="sheets-import"),
     path(
         f"{ORG}sheets/templates/<uuid:public_id>/instantiate",
         api.TemplateInstantiateView.as_view(),
@@ -19,6 +20,7 @@ urlpatterns = [
     path(WORKBOOK, api.WorkbookDetailView.as_view(), name="sheet"),
     path(f"{WORKBOOK}/tabs", api.TabListView.as_view(), name="sheet-tabs"),
     path(f"{WORKBOOK}/refresh", api.WorkbookRefreshView.as_view(), name="sheet-refresh"),
+    path(f"{WORKBOOK}/export", api.WorkbookExportView.as_view(), name="sheet-export"),
     path(f"{WORKBOOK}/versions", api.VersionListView.as_view(), name="sheet-versions"),
     path(f"{WORKBOOK}/signoff", api.SignOffView.as_view(), name="sheet-signoff"),
     path(

@@ -9130,6 +9130,26 @@
       "savePoint": "Point de sauvegarde",
       "savePointTitle": "Nouveau point de sauvegarde",
       "title": "Versions"
+    },
+    "xlsx": {
+      "allKept": "Toutes les valeurs et formules ont été importées.",
+      "cell": "Cellule",
+      "choose": "Choisir un fichier",
+      "dropHint": "Déposez ici un classeur Excel (.xlsx, jusqu'à 25 Mo) pour en faire une feuille, ou",
+      "dropZone": "Importer un fichier Excel",
+      "export": "Exporter vers Excel",
+      "failed": "Le fichier n'a pas pu être importé.",
+      "fileLabel": "Fichier Excel à importer",
+      "formula": "Formule",
+      "importing": "Importation…",
+      "notXlsx": "{name} n'est pas un classeur Excel (.xlsx).",
+      "open": "Ouvrir la feuille",
+      "reason": "{reason, select, functions {Fonctions que Numo9 n'a pas : {functions}} array {Formule matricielle} too_long {Formule trop longue} other {Formule que Numo9 ne peut pas lire (p. ex. colonnes entières, autres classeurs, noms)}}",
+      "reportTitle": "Importé : {name}",
+      "tooLarge": "{name} dépasse 25 Mo.",
+      "unsupportedIntro": "{count, plural, one {# formule ne peut pas être calculée} other {# formules ne peuvent pas être calculées}} dans Numo9 : les valeurs affichées par Excel ont été conservées, et chaque cellule a une note avec la formule.",
+      "why": "Raison",
+      "where": "{tab}!{cell}"
     }
   },
   "shell": {

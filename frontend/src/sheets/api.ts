@@ -130,6 +130,17 @@ export interface SheetVersion {
   tabs: string[];
 }
 
+export interface ImportReport {
+  unsupported: {
+    tab: string;
+    cell: string;
+    formula: string;
+    reason: string;
+    functions: string[];
+  }[];
+  truncated: string[];
+}
+
 export interface WorkbookInput {
   name?: string;
   period_start?: string | null;
@@ -200,6 +211,17 @@ export const sheetsApi = {
       method: "POST",
       body: { base_version: baseVersion, changes },
     }),
+  /** A new sheet from an Excel file (L-04): the workbook and the import report. */
+  importFile: (
+    org: string,
+    file: File,
+  ): Promise<ApiResult<Workbook & Refusal & { report: ImportReport }>> => {
+    const form = new FormData();
+    form.append("file", file);
+    return apiRequest(`${base(org)}/import`, { method: "POST", body: form });
+  },
+  /** The workbook as an Excel file (L-04-T03). */
+  exportUrl: (org: string, id: string): string => `${base(org)}/${enc(id)}/export`,
   /** The templates this organisation may use (L-03). */
   templates: (org: string): Promise<ApiResult<{ results: TemplateSummary[]; count: number }>> =>
     apiRequest(`${base(org)}/templates`),

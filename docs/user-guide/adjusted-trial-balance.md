@@ -69,9 +69,11 @@ Posted adjustments can't be changed: reverse their journal to undo them.
 **Export** gives the adjusted trial balance as a PDF working paper (Letter), an Excel file (the
 totals are formulas; Google Sheets opens it) or a CSV — the same rows and totals as the screen.
 
-**Send to working paper** creates a working paper from a template with this run (book, period,
-every row and the totals). It is enabled when the working-paper templates (L-03) are available in
-your organisation; until then it says "Working paper templates are coming soon".
+**Send to working paper** creates a working paper (a sheet) from one of your templates for this
+run's book and period — the built-in **Lead schedule** first, or any practice or organisation
+template (see [Sheets](sheets.md)). The working paper opens in Sheets; its ledger figures come from
+the posted ledger, so they tie to the Opening, Debits, Credits and Closing columns. Draft
+adjustments stay on this screen until they are posted.
 
 ## Who can do what
 

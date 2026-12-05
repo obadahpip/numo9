@@ -357,4 +357,10 @@ describe("SheetWorkspace — keyboard shortcuts (L-01-T16)", () => {
     );
     expect(server.restored).toEqual(["c0ffee00-0000-4000-8000-000000000001"]);
   });
+  it("offers the sheet as an Excel file (L-04-T05)", async () => {
+    await open();
+    const link = screen.getByRole("link", { name: "Export to Excel" });
+    expect(link).toHaveAttribute("href", `/api/v1/o/${ORG}/sheets/${WORKBOOK_ID}/export`);
+    expect(link).toHaveAttribute("download");
+  });
 });
