@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1565   Remaining: 1222   Progress: 56.15%
+TOTAL ATOMIC TASKS: 2787   Completed: 1566   Remaining: 1221   Progress: 56.19%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -1855,7 +1855,7 @@ Phase 2 Operations Finance and Two Books  (623 atomic tasks)
 ✅ FN-04-T18 — i18n keys, docs (credit terms guide)
 
 [L-02]
-❌ L-02-T01 — Function spec doc (signatures, defaults, errors)
+✅ L-02-T01 — Function spec doc (signatures, defaults, errors)
 ❌ L-02-T02 — Ledger query service for functions (balance/movement by account id, range, book) using reporting replica
 ❌ L-02-T03 — Account reference storage by id with code display; survives renumber
 ❌ L-02-T04 — Implement GL, GLBAL, TB, GLTAX, ASSETNBV in evaluator

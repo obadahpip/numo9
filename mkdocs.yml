@@ -111,6 +111,7 @@ nav:
       - "Currencies and exchange rates": architecture/currencies.md
       - "Sheets formula language": architecture/sheets-formula-language.md
       - "Formula Registry": architecture/formula-registry.md
+      - "Sheets ledger functions": architecture/sheets-ledger-functions.md
   - Operations:
       - "Operations runbook": operations/runbook.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md

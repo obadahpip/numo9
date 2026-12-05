@@ -141,7 +141,7 @@ any other expression. Unless stated, a value argument that is itself a range is 
 
 Functions marked **server-only** in the registry (L-02: GL, GLBAL, TB, GLTAX, ASSETNBV) are never
 evaluated by the browser: it shows the cell's cached server value `v` and the server recalculates on
-save.
+save. Their signatures, arguments and errors: [Sheets ledger functions](sheets-ledger-functions.md).
 
 ## 8. Adding a function — checklist
 
