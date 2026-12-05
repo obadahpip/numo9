@@ -915,3 +915,83 @@ export const dtm = defineMessages({
     description: "Detail panel without a selection",
   },
 });
+
+/** The org chart (M-02-T10) and its list view (M-02-T12). */
+export const ocm = defineMessages({
+  title: { id: "people.orgChart.title", defaultMessage: "Org chart", description: "Heading" },
+  search: {
+    id: "people.orgChart.search",
+    defaultMessage: "Find a person or position",
+    description: "Search box",
+  },
+  date: { id: "people.orgChart.date", defaultMessage: "As of", description: "Date field" },
+  views: {
+    id: "people.orgChart.views",
+    defaultMessage: "View",
+    description: "Accessible name of the Chart / List toggle",
+  },
+  chart: { id: "people.orgChart.chart", defaultMessage: "Chart", description: "Toggle" },
+  list: { id: "people.orgChart.list", defaultMessage: "List", description: "Toggle" },
+  zoomIn: { id: "people.orgChart.zoomIn", defaultMessage: "Zoom in", description: "Button (+)" },
+  zoomOut: { id: "people.orgChart.zoomOut", defaultMessage: "Zoom out", description: "Button (−)" },
+  fit: { id: "people.orgChart.fit", defaultMessage: "Fit", description: "Button: fit to screen" },
+  canvas: {
+    id: "people.orgChart.canvas",
+    defaultMessage: "Org chart as of {date}: {count, plural, one {# person} other {# people}}",
+    description: "Accessible name of the chart area",
+  },
+  card: {
+    id: "people.orgChart.card",
+    defaultMessage: "{name}, {title}",
+    description: "Accessible name of a person's card",
+  },
+  noTitle: {
+    id: "people.orgChart.noTitle",
+    defaultMessage: "No position on this date",
+    description: "Card subtitle for a manager without a position",
+  },
+  expand: {
+    id: "people.orgChart.expand",
+    defaultMessage: "Show {count, plural, one {# report} other {# reports}}",
+    description: "Expands a collapsed node",
+  },
+  collapse: {
+    id: "people.orgChart.collapse",
+    defaultMessage: "Hide reports",
+    description: "Collapses a node",
+  },
+  found: {
+    id: "people.orgChart.found",
+    defaultMessage: "{count, plural, =0 {No match} one {# match} other {# matches}}",
+    description: "Live region after a search",
+  },
+  empty: {
+    id: "people.orgChart.empty",
+    defaultMessage:
+      "Nobody has a position on this date yet. Assign positions and managers on each employee's Job & pay tab.",
+    description: "Empty state",
+  },
+  failed: {
+    id: "people.orgChart.failed",
+    defaultMessage: "The org chart couldn't be loaded.",
+    description: "Error state",
+  },
+  retry: { id: "people.orgChart.retry", defaultMessage: "Try again", description: "Button" },
+  hint: {
+    id: "people.orgChart.hint",
+    defaultMessage:
+      "Click a card to open the profile · drag to move around · wheel or + / − to zoom · dashed line = second manager",
+    description: "Help under the chart",
+  },
+  listItem: {
+    id: "people.orgChart.listItem",
+    defaultMessage: "{name} — {title}",
+    description: "A person in the list view",
+  },
+  departments: {
+    id: "people.orgChart.departments",
+    defaultMessage: "Departments & positions",
+    description: "Link",
+  },
+});
+

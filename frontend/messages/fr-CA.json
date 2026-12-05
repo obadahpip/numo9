@@ -7777,6 +7777,7 @@
     "financeSettings": "Paramètres Finance",
     "employees": "Employés",
     "departments": "Departments & positions",
+    "orgChart": "Org chart",
     "marginsPricing": "Marges et prix",
     "priceScenarios": "Scénarios de prix",
     "kpiCostAccounts": "Comptes de coûts des indicateurs",
@@ -10298,6 +10299,29 @@
       "tree": "Departments",
       "undo": "Undo",
       "undoAlt": "Move it back with Move to…, or restore it from Show archived."
+    },
+    "orgChart": {
+      "canvas": "Org chart as of {date}: {count, plural, one {# person} other {# people}}",
+      "card": "{name}, {title}",
+      "chart": "Chart",
+      "collapse": "Hide reports",
+      "date": "As of",
+      "departments": "Departments & positions",
+      "empty": "Nobody has a position on this date yet. Assign positions and managers on each employee's Job & pay tab.",
+      "expand": "Show {count, plural, one {# report} other {# reports}}",
+      "failed": "The org chart couldn't be loaded.",
+      "fit": "Fit",
+      "found": "{count, plural, =0 {No match} one {# match} other {# matches}}",
+      "hint": "Click a card to open the profile · drag to move around · wheel or + / − to zoom · dashed line = second manager",
+      "list": "List",
+      "listItem": "{name} — {title}",
+      "noTitle": "No position on this date",
+      "retry": "Try again",
+      "search": "Find a person or position",
+      "title": "Org chart",
+      "views": "View",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
     }
   },
   "kpis": {
