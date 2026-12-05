@@ -1,0 +1,2008 @@
+{
+ "description": "Statutory / general holidays under each employment-standards statute (13 provinces and territories + federal, Canada Labour Code), 2026-2027. Generated from the statutory rules (fixed dates, nth Monday, Monday before May 25, Easter - 2) and cross-checked with the python 'holidays' library 0.110 (Canada, public category); the library's extra days that are not statutory (e.g. NS Remembrance Day) were left out. observed_on: a holiday on a Saturday or Sunday moves to the next working day that is not already a holiday. Every calendar is client_confirmed = false until the client confirms it (phase plan 1.5).",
+ "generated_on": "2026-12-05",
+ "calendars": [
+  {
+   "jurisdiction": "FED",
+   "year": 2026,
+   "source": "Canada Labour Code, R.S.C. 1985, c. L-2, s. 166 (\"general holiday\"); canada.ca federal labour standards — general holidays",
+   "note": "Confidence: high. Weekend rule (s. 196): New Year's Day, Canada Day, Truth and Reconciliation, Remembrance, Christmas and Boxing Day on a non-working day give a holiday with pay on the working day before or after — Numo9 defaults to the next working day.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2026-05-18",
+     "observed_on": "2026-05-18"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2026-09-30",
+     "observed_on": "2026-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2026-10-12",
+     "observed_on": "2026-10-12"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2026-11-11",
+     "observed_on": "2026-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    },
+    {
+     "code": "boxing_day",
+     "name": "Boxing Day",
+     "name_fr": "Lendemain de Noël",
+     "date": "2026-12-26",
+     "observed_on": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "FED",
+   "year": 2027,
+   "source": "Canada Labour Code, R.S.C. 1985, c. L-2, s. 166 (\"general holiday\"); canada.ca federal labour standards — general holidays",
+   "note": "Confidence: high. Weekend rule (s. 196): New Year's Day, Canada Day, Truth and Reconciliation, Remembrance, Christmas and Boxing Day on a non-working day give a holiday with pay on the working day before or after — Numo9 defaults to the next working day.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2027-05-24",
+     "observed_on": "2027-05-24"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2027-09-30",
+     "observed_on": "2027-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2027-10-11",
+     "observed_on": "2027-10-11"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2027-11-11",
+     "observed_on": "2027-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    },
+    {
+     "code": "boxing_day",
+     "name": "Boxing Day",
+     "name_fr": "Lendemain de Noël",
+     "date": "2027-12-26",
+     "observed_on": "2027-12-28"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "AB",
+   "year": 2026,
+   "source": "Employment Standards Code, RSA 2000, c. E-9, s. 1(1) (\"general holiday\")",
+   "note": "Confidence: high. Easter Monday, Heritage Day (Aug), Boxing Day and Sept 30 are optional, not general holidays — add them as organisation holidays when granted.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Family Day",
+     "name_fr": "Fête de la famille",
+     "date": "2026-02-16",
+     "observed_on": "2026-02-16"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2026-05-18",
+     "observed_on": "2026-05-18"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2026-10-12",
+     "observed_on": "2026-10-12"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2026-11-11",
+     "observed_on": "2026-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "AB",
+   "year": 2027,
+   "source": "Employment Standards Code, RSA 2000, c. E-9, s. 1(1) (\"general holiday\")",
+   "note": "Confidence: high. Easter Monday, Heritage Day (Aug), Boxing Day and Sept 30 are optional, not general holidays — add them as organisation holidays when granted.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Family Day",
+     "name_fr": "Fête de la famille",
+     "date": "2027-02-15",
+     "observed_on": "2027-02-15"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2027-05-24",
+     "observed_on": "2027-05-24"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2027-10-11",
+     "observed_on": "2027-10-11"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2027-11-11",
+     "observed_on": "2027-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "BC",
+   "year": 2026,
+   "source": "Employment Standards Act, RSBC 1996, c. 113, s. 1 (\"statutory holiday\"), as amended 2023 (National Day for Truth and Reconciliation)",
+   "note": "Confidence: high. Boxing Day and Easter Monday are not statutory holidays in BC.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Family Day",
+     "name_fr": "Fête de la famille",
+     "date": "2026-02-16",
+     "observed_on": "2026-02-16"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2026-05-18",
+     "observed_on": "2026-05-18"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "civic_holiday",
+     "name": "British Columbia Day",
+     "name_fr": "Jour de la Colombie-Britannique",
+     "date": "2026-08-03",
+     "observed_on": "2026-08-03"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2026-09-30",
+     "observed_on": "2026-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2026-10-12",
+     "observed_on": "2026-10-12"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2026-11-11",
+     "observed_on": "2026-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "BC",
+   "year": 2027,
+   "source": "Employment Standards Act, RSBC 1996, c. 113, s. 1 (\"statutory holiday\"), as amended 2023 (National Day for Truth and Reconciliation)",
+   "note": "Confidence: high. Boxing Day and Easter Monday are not statutory holidays in BC.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Family Day",
+     "name_fr": "Fête de la famille",
+     "date": "2027-02-15",
+     "observed_on": "2027-02-15"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2027-05-24",
+     "observed_on": "2027-05-24"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "civic_holiday",
+     "name": "British Columbia Day",
+     "name_fr": "Jour de la Colombie-Britannique",
+     "date": "2027-08-02",
+     "observed_on": "2027-08-02"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2027-09-30",
+     "observed_on": "2027-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2027-10-11",
+     "observed_on": "2027-10-11"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2027-11-11",
+     "observed_on": "2027-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "MB",
+   "year": 2026,
+   "source": "The Employment Standards Code, C.C.S.M. c. E110, s. 21 (\"general holiday\"), as amended (National Day for Truth and Reconciliation)",
+   "note": "Confidence: medium (Sept 30 became a general holiday by amendment). Remembrance Day falls under The Remembrance Day Act, not a general holiday; Terry Fox Day (Aug) is not a general holiday.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Louis Riel Day",
+     "name_fr": "Journée Louis-Riel",
+     "date": "2026-02-16",
+     "observed_on": "2026-02-16"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2026-05-18",
+     "observed_on": "2026-05-18"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2026-09-30",
+     "observed_on": "2026-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2026-10-12",
+     "observed_on": "2026-10-12"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "MB",
+   "year": 2027,
+   "source": "The Employment Standards Code, C.C.S.M. c. E110, s. 21 (\"general holiday\"), as amended (National Day for Truth and Reconciliation)",
+   "note": "Confidence: medium (Sept 30 became a general holiday by amendment). Remembrance Day falls under The Remembrance Day Act, not a general holiday; Terry Fox Day (Aug) is not a general holiday.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Louis Riel Day",
+     "name_fr": "Journée Louis-Riel",
+     "date": "2027-02-15",
+     "observed_on": "2027-02-15"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2027-05-24",
+     "observed_on": "2027-05-24"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2027-09-30",
+     "observed_on": "2027-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2027-10-11",
+     "observed_on": "2027-10-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "NB",
+   "year": 2026,
+   "source": "Employment Standards Act, S.N.B. 1982, c. E-7.2, s. 1 (\"public holiday\")",
+   "note": "Confidence: high. Victoria Day, Thanksgiving and Boxing Day are not prescribed public holidays.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Family Day",
+     "name_fr": "Fête de la famille",
+     "date": "2026-02-16",
+     "observed_on": "2026-02-16"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "civic_holiday",
+     "name": "New Brunswick Day",
+     "name_fr": "Fête du Nouveau-Brunswick",
+     "date": "2026-08-03",
+     "observed_on": "2026-08-03"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2026-11-11",
+     "observed_on": "2026-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "NB",
+   "year": 2027,
+   "source": "Employment Standards Act, S.N.B. 1982, c. E-7.2, s. 1 (\"public holiday\")",
+   "note": "Confidence: high. Victoria Day, Thanksgiving and Boxing Day are not prescribed public holidays.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Family Day",
+     "name_fr": "Fête de la famille",
+     "date": "2027-02-15",
+     "observed_on": "2027-02-15"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "civic_holiday",
+     "name": "New Brunswick Day",
+     "name_fr": "Fête du Nouveau-Brunswick",
+     "date": "2027-08-02",
+     "observed_on": "2027-08-02"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2027-11-11",
+     "observed_on": "2027-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "NL",
+   "year": 2026,
+   "source": "Labour Standards Act, RSNL 1990, c. L-2, s. 14 (\"public holiday\")",
+   "note": "Confidence: high. July 1 is Memorial Day; St. Patrick's, St. George's, Discovery, Orangemen's Day and Regatta Day are not public holidays under the Act.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "canada_day",
+     "name": "Memorial Day (Canada Day)",
+     "name_fr": "Jour commémoratif (fête du Canada)",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2026-11-11",
+     "observed_on": "2026-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "NL",
+   "year": 2027,
+   "source": "Labour Standards Act, RSNL 1990, c. L-2, s. 14 (\"public holiday\")",
+   "note": "Confidence: high. July 1 is Memorial Day; St. Patrick's, St. George's, Discovery, Orangemen's Day and Regatta Day are not public holidays under the Act.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "canada_day",
+     "name": "Memorial Day (Canada Day)",
+     "name_fr": "Jour commémoratif (fête du Canada)",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2027-11-11",
+     "observed_on": "2027-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "NS",
+   "year": 2026,
+   "source": "Labour Standards Code, RSNS 1989, c. 246, s. 39 (\"general holiday\")",
+   "note": "Confidence: high. Remembrance Day falls under the Remembrance Day Act (not a Code general holiday) — add it as an organisation holiday when granted.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Heritage Day",
+     "name_fr": "Jour du patrimoine",
+     "date": "2026-02-16",
+     "observed_on": "2026-02-16"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "NS",
+   "year": 2027,
+   "source": "Labour Standards Code, RSNS 1989, c. 246, s. 39 (\"general holiday\")",
+   "note": "Confidence: high. Remembrance Day falls under the Remembrance Day Act (not a Code general holiday) — add it as an organisation holiday when granted.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Heritage Day",
+     "name_fr": "Jour du patrimoine",
+     "date": "2027-02-15",
+     "observed_on": "2027-02-15"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "NT",
+   "year": 2026,
+   "source": "Employment Standards Act, S.N.W.T. 2007, c. 13, s. 1 (\"general holiday\"), as amended (National Day for Truth and Reconciliation)",
+   "note": "Confidence: medium. Cross-checked with the holidays library (public category).",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2026-05-18",
+     "observed_on": "2026-05-18"
+    },
+    {
+     "code": "national_indigenous_peoples_day",
+     "name": "National Indigenous Peoples Day",
+     "name_fr": "Journée nationale des peuples autochtones",
+     "date": "2026-06-21",
+     "observed_on": "2026-06-22"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "civic_holiday",
+     "name": "Civic Holiday",
+     "name_fr": "Congé civique",
+     "date": "2026-08-03",
+     "observed_on": "2026-08-03"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2026-09-30",
+     "observed_on": "2026-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2026-10-12",
+     "observed_on": "2026-10-12"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2026-11-11",
+     "observed_on": "2026-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "NT",
+   "year": 2027,
+   "source": "Employment Standards Act, S.N.W.T. 2007, c. 13, s. 1 (\"general holiday\"), as amended (National Day for Truth and Reconciliation)",
+   "note": "Confidence: medium. Cross-checked with the holidays library (public category).",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2027-05-24",
+     "observed_on": "2027-05-24"
+    },
+    {
+     "code": "national_indigenous_peoples_day",
+     "name": "National Indigenous Peoples Day",
+     "name_fr": "Journée nationale des peuples autochtones",
+     "date": "2027-06-21",
+     "observed_on": "2027-06-21"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "civic_holiday",
+     "name": "Civic Holiday",
+     "name_fr": "Congé civique",
+     "date": "2027-08-02",
+     "observed_on": "2027-08-02"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2027-09-30",
+     "observed_on": "2027-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2027-10-11",
+     "observed_on": "2027-10-11"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2027-11-11",
+     "observed_on": "2027-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "NU",
+   "year": 2026,
+   "source": "Labour Standards Act, R.S.N.W.T. (Nu) 1988, c. L-1, s. 1 (\"general holiday\"), as amended (National Day for Truth and Reconciliation)",
+   "note": "Confidence: medium. Cross-checked with the holidays library (public category).",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2026-05-18",
+     "observed_on": "2026-05-18"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "nunavut_day",
+     "name": "Nunavut Day",
+     "name_fr": "Jour du Nunavut",
+     "date": "2026-07-09",
+     "observed_on": "2026-07-09"
+    },
+    {
+     "code": "civic_holiday",
+     "name": "Civic Holiday",
+     "name_fr": "Congé civique",
+     "date": "2026-08-03",
+     "observed_on": "2026-08-03"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2026-09-30",
+     "observed_on": "2026-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2026-10-12",
+     "observed_on": "2026-10-12"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2026-11-11",
+     "observed_on": "2026-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "NU",
+   "year": 2027,
+   "source": "Labour Standards Act, R.S.N.W.T. (Nu) 1988, c. L-1, s. 1 (\"general holiday\"), as amended (National Day for Truth and Reconciliation)",
+   "note": "Confidence: medium. Cross-checked with the holidays library (public category).",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2027-05-24",
+     "observed_on": "2027-05-24"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "nunavut_day",
+     "name": "Nunavut Day",
+     "name_fr": "Jour du Nunavut",
+     "date": "2027-07-09",
+     "observed_on": "2027-07-09"
+    },
+    {
+     "code": "civic_holiday",
+     "name": "Civic Holiday",
+     "name_fr": "Congé civique",
+     "date": "2027-08-02",
+     "observed_on": "2027-08-02"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2027-09-30",
+     "observed_on": "2027-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2027-10-11",
+     "observed_on": "2027-10-11"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2027-11-11",
+     "observed_on": "2027-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "ON",
+   "year": 2026,
+   "source": "Employment Standards Act, 2000, S.O. 2000, c. 41, s. 1(1) (\"public holiday\")",
+   "note": "Confidence: high. 9 public holidays; the Civic Holiday (Aug), Easter Monday and Remembrance Day are not public holidays — add them as organisation holidays when granted. A holiday on a non-working day gives a substitute day off (s. 30); Numo9 defaults it to the next working day.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Family Day",
+     "name_fr": "Fête de la famille",
+     "date": "2026-02-16",
+     "observed_on": "2026-02-16"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2026-05-18",
+     "observed_on": "2026-05-18"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2026-10-12",
+     "observed_on": "2026-10-12"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    },
+    {
+     "code": "boxing_day",
+     "name": "Boxing Day",
+     "name_fr": "Lendemain de Noël",
+     "date": "2026-12-26",
+     "observed_on": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "ON",
+   "year": 2027,
+   "source": "Employment Standards Act, 2000, S.O. 2000, c. 41, s. 1(1) (\"public holiday\")",
+   "note": "Confidence: high. 9 public holidays; the Civic Holiday (Aug), Easter Monday and Remembrance Day are not public holidays — add them as organisation holidays when granted. A holiday on a non-working day gives a substitute day off (s. 30); Numo9 defaults it to the next working day.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Family Day",
+     "name_fr": "Fête de la famille",
+     "date": "2027-02-15",
+     "observed_on": "2027-02-15"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2027-05-24",
+     "observed_on": "2027-05-24"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2027-10-11",
+     "observed_on": "2027-10-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    },
+    {
+     "code": "boxing_day",
+     "name": "Boxing Day",
+     "name_fr": "Lendemain de Noël",
+     "date": "2027-12-26",
+     "observed_on": "2027-12-28"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "PE",
+   "year": 2026,
+   "source": "Employment Standards Act, RSPEI 1988, c. E-6.2, s. 1 (\"paid holiday\"), as amended 2022 (National Day for Truth and Reconciliation)",
+   "note": "Confidence: high.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Islander Day",
+     "name_fr": "Fête des Insulaires",
+     "date": "2026-02-16",
+     "observed_on": "2026-02-16"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2026-09-30",
+     "observed_on": "2026-09-30"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2026-11-11",
+     "observed_on": "2026-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "PE",
+   "year": 2027,
+   "source": "Employment Standards Act, RSPEI 1988, c. E-6.2, s. 1 (\"paid holiday\"), as amended 2022 (National Day for Truth and Reconciliation)",
+   "note": "Confidence: high.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Islander Day",
+     "name_fr": "Fête des Insulaires",
+     "date": "2027-02-15",
+     "observed_on": "2027-02-15"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2027-09-30",
+     "observed_on": "2027-09-30"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2027-11-11",
+     "observed_on": "2027-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "QC",
+   "year": 2026,
+   "source": "Act respecting labour standards, CQLR c. N-1.1, s. 60; Act respecting the Fête nationale, CQLR c. F-1.1",
+   "note": "Confidence: high. Good Friday or Easter Monday at the employer's option (hide Good Friday and add Easter Monday as an organisation holiday); June 24 on a Sunday moves to June 25 and July 1 on a Sunday to July 2 by statute.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "national_patriots_day",
+     "name": "National Patriots' Day",
+     "name_fr": "Journée nationale des patriotes",
+     "date": "2026-05-18",
+     "observed_on": "2026-05-18"
+    },
+    {
+     "code": "fete_nationale",
+     "name": "Fête nationale du Québec",
+     "name_fr": "Fête nationale du Québec",
+     "date": "2026-06-24",
+     "observed_on": "2026-06-24"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2026-10-12",
+     "observed_on": "2026-10-12"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "QC",
+   "year": 2027,
+   "source": "Act respecting labour standards, CQLR c. N-1.1, s. 60; Act respecting the Fête nationale, CQLR c. F-1.1",
+   "note": "Confidence: high. Good Friday or Easter Monday at the employer's option (hide Good Friday and add Easter Monday as an organisation holiday); June 24 on a Sunday moves to June 25 and July 1 on a Sunday to July 2 by statute.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "national_patriots_day",
+     "name": "National Patriots' Day",
+     "name_fr": "Journée nationale des patriotes",
+     "date": "2027-05-24",
+     "observed_on": "2027-05-24"
+    },
+    {
+     "code": "fete_nationale",
+     "name": "Fête nationale du Québec",
+     "name_fr": "Fête nationale du Québec",
+     "date": "2027-06-24",
+     "observed_on": "2027-06-24"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2027-10-11",
+     "observed_on": "2027-10-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "SK",
+   "year": 2026,
+   "source": "The Saskatchewan Employment Act, SS 2013, c. S-15.1, s. 2-1 (\"public holiday\")",
+   "note": "Confidence: high. Boxing Day and Easter Monday are not public holidays.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Family Day",
+     "name_fr": "Fête de la famille",
+     "date": "2026-02-16",
+     "observed_on": "2026-02-16"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2026-05-18",
+     "observed_on": "2026-05-18"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "civic_holiday",
+     "name": "Saskatchewan Day",
+     "name_fr": "Fête de la Saskatchewan",
+     "date": "2026-08-03",
+     "observed_on": "2026-08-03"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2026-10-12",
+     "observed_on": "2026-10-12"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2026-11-11",
+     "observed_on": "2026-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "SK",
+   "year": 2027,
+   "source": "The Saskatchewan Employment Act, SS 2013, c. S-15.1, s. 2-1 (\"public holiday\")",
+   "note": "Confidence: high. Boxing Day and Easter Monday are not public holidays.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "family_day",
+     "name": "Family Day",
+     "name_fr": "Fête de la famille",
+     "date": "2027-02-15",
+     "observed_on": "2027-02-15"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2027-05-24",
+     "observed_on": "2027-05-24"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "civic_holiday",
+     "name": "Saskatchewan Day",
+     "name_fr": "Fête de la Saskatchewan",
+     "date": "2027-08-02",
+     "observed_on": "2027-08-02"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2027-10-11",
+     "observed_on": "2027-10-11"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2027-11-11",
+     "observed_on": "2027-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "YT",
+   "year": 2026,
+   "source": "Employment Standards Act, RSY 2002, c. 72, s. 1 (\"statutory holiday\"), as amended 2017 (National Indigenous Peoples Day) and 2023 (National Day for Truth and Reconciliation)",
+   "note": "Confidence: medium. Heritage Day (Feb) is not a statutory holiday.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2026-01-01",
+     "observed_on": "2026-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2026-04-03",
+     "observed_on": "2026-04-03"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2026-05-18",
+     "observed_on": "2026-05-18"
+    },
+    {
+     "code": "national_indigenous_peoples_day",
+     "name": "National Indigenous Peoples Day",
+     "name_fr": "Journée nationale des peuples autochtones",
+     "date": "2026-06-21",
+     "observed_on": "2026-06-22"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2026-07-01",
+     "observed_on": "2026-07-01"
+    },
+    {
+     "code": "discovery_day",
+     "name": "Discovery Day",
+     "name_fr": "Jour de la Découverte",
+     "date": "2026-08-17",
+     "observed_on": "2026-08-17"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2026-09-07",
+     "observed_on": "2026-09-07"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2026-09-30",
+     "observed_on": "2026-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2026-10-12",
+     "observed_on": "2026-10-12"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2026-11-11",
+     "observed_on": "2026-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2026-12-25",
+     "observed_on": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "jurisdiction": "YT",
+   "year": 2027,
+   "source": "Employment Standards Act, RSY 2002, c. 72, s. 1 (\"statutory holiday\"), as amended 2017 (National Indigenous Peoples Day) and 2023 (National Day for Truth and Reconciliation)",
+   "note": "Confidence: medium. Heritage Day (Feb) is not a statutory holiday.",
+   "holidays": [
+    {
+     "code": "new_years_day",
+     "name": "New Year's Day",
+     "name_fr": "Jour de l'An",
+     "date": "2027-01-01",
+     "observed_on": "2027-01-01"
+    },
+    {
+     "code": "good_friday",
+     "name": "Good Friday",
+     "name_fr": "Vendredi saint",
+     "date": "2027-03-26",
+     "observed_on": "2027-03-26"
+    },
+    {
+     "code": "victoria_day",
+     "name": "Victoria Day",
+     "name_fr": "Fête de Victoria",
+     "date": "2027-05-24",
+     "observed_on": "2027-05-24"
+    },
+    {
+     "code": "national_indigenous_peoples_day",
+     "name": "National Indigenous Peoples Day",
+     "name_fr": "Journée nationale des peuples autochtones",
+     "date": "2027-06-21",
+     "observed_on": "2027-06-21"
+    },
+    {
+     "code": "canada_day",
+     "name": "Canada Day",
+     "name_fr": "Fête du Canada",
+     "date": "2027-07-01",
+     "observed_on": "2027-07-01"
+    },
+    {
+     "code": "discovery_day",
+     "name": "Discovery Day",
+     "name_fr": "Jour de la Découverte",
+     "date": "2027-08-16",
+     "observed_on": "2027-08-16"
+    },
+    {
+     "code": "labour_day",
+     "name": "Labour Day",
+     "name_fr": "Fête du Travail",
+     "date": "2027-09-06",
+     "observed_on": "2027-09-06"
+    },
+    {
+     "code": "truth_and_reconciliation_day",
+     "name": "National Day for Truth and Reconciliation",
+     "name_fr": "Journée nationale de la vérité et de la réconciliation",
+     "date": "2027-09-30",
+     "observed_on": "2027-09-30"
+    },
+    {
+     "code": "thanksgiving",
+     "name": "Thanksgiving",
+     "name_fr": "Action de grâce",
+     "date": "2027-10-11",
+     "observed_on": "2027-10-11"
+    },
+    {
+     "code": "remembrance_day",
+     "name": "Remembrance Day",
+     "name_fr": "Jour du Souvenir",
+     "date": "2027-11-11",
+     "observed_on": "2027-11-11"
+    },
+    {
+     "code": "christmas_day",
+     "name": "Christmas Day",
+     "name_fr": "Noël",
+     "date": "2027-12-25",
+     "observed_on": "2027-12-27"
+    }
+   ]
+  }
+ ]
+}

@@ -23212,3 +23212,93 @@ msgstr ""
 
 msgid "statement of financial position"
 msgstr ""
+
+msgid "Statutory holidays"
+msgstr ""
+
+msgid "Give the holiday's date."
+msgstr ""
+
+msgid "The day off is the holiday itself or a day in the 4 days after it."
+msgstr ""
+
+msgid "The day off of a holiday can't be a Saturday or Sunday."
+msgstr ""
+
+msgid "The statute or official page the list is from."
+msgstr ""
+
+msgid "Seeded calendars stay unconfirmed until the client confirms them."
+msgstr ""
+
+msgid "confirmed on"
+msgstr ""
+
+msgid "statutory holiday calendar"
+msgstr ""
+
+msgid "statutory holiday calendars"
+msgstr ""
+
+msgid "Choose a province, a territory or Federal."
+msgstr ""
+
+msgid "The year must be between 2000 and 2100."
+msgstr ""
+
+msgid "Only a calendar the client confirmed has a confirmation date."
+msgstr ""
+
+msgid "calendar"
+msgstr ""
+
+msgid "name (French)"
+msgstr ""
+
+msgid "day off"
+msgstr ""
+
+msgid "The holiday itself, or the next working day when it falls on a weekend."
+msgstr ""
+
+msgid "statutory holiday"
+msgstr ""
+
+msgid "statutory holidays"
+msgstr ""
+
+msgid "Give the holiday a name."
+msgstr ""
+
+#, python-format
+msgid "The date must be in %(year)s, the calendar's year."
+msgstr ""
+
+msgid "Added by the organisation"
+msgstr ""
+
+msgid "Hidden for the organisation"
+msgstr ""
+
+msgid "change"
+msgstr ""
+
+msgid "organisation holiday"
+msgstr ""
+
+msgid "organisation holidays"
+msgstr ""
+
+msgid "Say why: the change affects leave and pay, and goes to the audit log."
+msgstr ""
+
+#, python-format
+msgid "There is no statutory holiday on %(date)s in this calendar to hide."
+msgstr ""
+
+msgid "Add or hide a holiday."
+msgstr ""
+
+#, python-format
+msgid "There is no %(year)s statutory holiday calendar for %(jurisdiction)s yet."
+msgstr ""
