@@ -1717,6 +1717,16 @@ The EOQ reorder engine's inputs (H-11-T07); formulas come from the
   365 days, default 365), `auto_draft` (draft POs from suggestions nightly, never submitted;
   default off), `digest_enabled` (weekly reorder digest, default on), `last_digest_on` (date
   the weekly digest last ran — once per ISO week, H-11-T16).
+Margins & price optimisation (H-12; guide in `docs/user-guide/pricing.md`):
+
+- `inventory_variablecostrule` — audited, soft-deleted: `scope` (`item` / `category` /
+  `organisation`) with `item_id` or `category_id` (check: exactly the scope's target), `kind`
+  (`freight_out`, `commission`, `payment_processing`, `packaging`, `other`), `name`, `basis`
+  (`amount` per unit in base currency, `pct_revenue`, `pct_cost` — % of COGS), `value` (≥ 0; ≤ 100
+  for a percentage), optional `account_id` (expense account, informational), `effective_from` …
+  `effective_to` (inclusive, open end). Live rules of the same kind and scope target never overlap
+  in time (`clean`). For each kind the most specific rule in force on a sale's date wins (item ›
+  nearest category › organisation). Forced RLS.
 
 ## Finance (`finance`) {#finance}
 

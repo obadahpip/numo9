@@ -1857,7 +1857,8 @@ class TrackingSettings(AuditedModel, OrgOwnedModel):
 # Defined in their own modules (kept apart from the H-03 … H-06 models) and registered here.
 # ---- simple assemblies (H-08) — models in their own module, registered with the app here ------
 # ---- and inventory analytics (H-09): the sales fact snapshot, in its own module ----------------
-from . import analytics_models, assembly_models  # noqa: E402, F401
+# ---- and margins & price optimisation (H-12): variable cost rules and price scenarios ----------
+from . import analytics_models, assembly_models, pricing_models  # noqa: E402, F401
 from .eoq_models import DemandSource as DemandSource  # noqa: E402
 from .eoq_models import EoqParameters as EoqParameters  # noqa: E402
 from .eoq_models import EoqSettings as EoqSettings  # noqa: E402
