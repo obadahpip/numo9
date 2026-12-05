@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Onboarding checklist on the employee profile">
+<title>Numo9 wireframe — Onboarding checklist on the employee profile</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="780" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Employees › Chen, Maya › Onboarding</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Maya Chen</text>
+<rect x="160" y="110" width="74" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="197.0" y="125.0" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">○ Draft</text>
+<text x="250" y="126" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">E-0001 · Employee · ON · hired 5 Jan 2026</text>
+<text x="24" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Overview</text>
+<text x="136" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Job &amp; pay</text>
+<text x="248" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Tax</text>
+<text x="360" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Bank</text>
+<text x="472" y="172" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Onboarding</text>
+<rect x="468" y="180" width="92" height="3" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="584" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Leave</text>
+<text x="696" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Documents</text>
+<text x="808" y="172" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Audit</text>
+<line x1="24" y1="183" x2="1416" y2="183" stroke="#D0D5DD" stroke-width="1"/>
+<text x="24" y="216" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Standard onboarding</text>
+<text x="200" y="216" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· created on hire from the default template · Edit template</text>
+<circle cx="560" cy="212" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="216" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="24" y="246" font-size="13" fill="#111111" font-weight="600" text-anchor="start">6 of 10 tasks complete (60 %)</text>
+<rect x="24" y="256" width="560" height="10" rx="5" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="256" width="336" height="10" rx="5" fill="#111111" stroke="#111111" stroke-width="1"/>
+<circle cx="600" cy="260" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="600" y="264" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="640" y="236" width="70" height="26" rx="13" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="675.0" y="253.0" font-size="11" fill="#FFFFFF" font-weight="600" text-anchor="middle">All 10</text>
+<rect x="718" y="236" width="80" height="26" rx="13" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="758.0" y="253.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Mine 3</text>
+<rect x="806" y="236" width="110" height="26" rx="13" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="861.0" y="253.0" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">⚠ Overdue 1</text>
+<rect x="24" y="288" width="940" height="36" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="311" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start"></text>
+<text x="70" y="311" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Task</text>
+<text x="470" y="311" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Owner</text>
+<text x="600" y="311" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Due</text>
+<text x="740" y="311" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Status</text>
+<text x="860" y="311" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start"></text>
+<line x1="24" y1="364" x2="964" y2="364" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="336" width="16" height="16" rx="3" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="349" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle">✓</text>
+<text x="70" y="349" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Signed offer letter on file</text>
+<text x="330" y="349" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="470" y="349" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HR</text>
+<text x="600" y="349" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5 Jan 2026</text>
+<rect x="740" y="333" width="112" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="796.0" y="348.0" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Done</text>
+<text x="870" y="349" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Required</text>
+<line x1="24" y1="404" x2="964" y2="404" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="376" width="16" height="16" rx="3" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="389" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle">✓</text>
+<text x="70" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SIN and address on file</text>
+<text x="330" y="389" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="470" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Payroll</text>
+<text x="600" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">5 Jan 2026</text>
+<rect x="740" y="373" width="112" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="796.0" y="388.0" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Done</text>
+<text x="870" y="389" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Required</text>
+<line x1="24" y1="444" x2="964" y2="444" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="416" width="16" height="16" rx="3" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="429" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle">✓</text>
+<text x="70" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start">TD1 and TD1ON captured</text>
+<text x="330" y="429" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="470" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Payroll</text>
+<text x="600" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start">9 Jan 2026</text>
+<rect x="740" y="413" width="112" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="796.0" y="428.0" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Done</text>
+<text x="870" y="429" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Required</text>
+<line x1="24" y1="484" x2="964" y2="484" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="456" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="70" y="469" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Direct deposit: verify void cheque</text>
+<text x="360" y="469" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="470" y="469" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Payroll</text>
+<text x="600" y="469" font-size="13" fill="#111111" font-weight="400" text-anchor="start">9 Jan 2026</text>
+<rect x="740" y="453" width="120" height="22" rx="11" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="800.0" y="468.0" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">⚠ Overdue 2 days</text>
+<text x="870" y="469" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Required</text>
+<line x1="24" y1="524" x2="964" y2="524" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="496" width="16" height="16" rx="3" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="509" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle">✓</text>
+<text x="70" y="509" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Policy acknowledgements (3)</text>
+<text x="470" y="509" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Employee</text>
+<text x="600" y="509" font-size="13" fill="#111111" font-weight="400" text-anchor="start">12 Jan 2026</text>
+<rect x="740" y="493" width="112" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="796.0" y="508.0" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Done</text>
+<line x1="24" y1="564" x2="964" y2="564" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="536" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="70" y="549" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Workstation and system access</text>
+<text x="470" y="549" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Manager</text>
+<text x="600" y="549" font-size="13" fill="#111111" font-weight="400" text-anchor="start">12 Jan 2026</text>
+<rect x="740" y="533" width="112" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="796.0" y="548.0" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">○ Open</text>
+<line x1="24" y1="604" x2="964" y2="604" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="576" width="16" height="16" rx="3" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="589" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle">✓</text>
+<text x="70" y="589" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Workplace safety orientation</text>
+<text x="330" y="589" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="470" y="589" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Manager</text>
+<text x="600" y="589" font-size="13" fill="#111111" font-weight="400" text-anchor="start">16 Jan 2026</text>
+<rect x="740" y="573" width="112" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="796.0" y="588.0" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Done</text>
+<text x="870" y="589" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Required</text>
+<line x1="24" y1="644" x2="964" y2="644" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="616" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="70" y="629" font-size="13" fill="#111111" font-weight="600" text-anchor="start">First-week plan agreed</text>
+<text x="470" y="629" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Manager</text>
+<text x="600" y="629" font-size="13" fill="#111111" font-weight="400" text-anchor="start">9 Jan 2026</text>
+<rect x="740" y="613" width="120" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="800.0" y="628.0" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">— Skipped: note</text>
+<line x1="24" y1="684" x2="964" y2="684" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="656" width="16" height="16" rx="3" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="44" y="669" font-size="11" fill="#FFFFFF" font-weight="800" text-anchor="middle">✓</text>
+<text x="70" y="669" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Self-service invitation accepted</text>
+<text x="470" y="669" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Employee</text>
+<text x="600" y="669" font-size="13" fill="#111111" font-weight="400" text-anchor="start">9 Jan 2026</text>
+<rect x="740" y="653" width="112" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="796.0" y="668.0" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Done</text>
+<line x1="24" y1="724" x2="964" y2="724" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="36" y="696" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="70" y="709" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Probation review booked (90 days)</text>
+<text x="470" y="709" font-size="13" fill="#111111" font-weight="400" text-anchor="start">HR</text>
+<text x="600" y="709" font-size="13" fill="#111111" font-weight="400" text-anchor="start">3 Apr 2026</text>
+<rect x="740" y="693" width="112" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="796.0" y="708.0" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">○ Open</text>
+<circle cx="980" cy="470" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="980" y="474" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="980" cy="430" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="980" y="434" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="1000" y="200" width="416" height="676" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="1024" y="236" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Direct deposit: verify void cheque</text>
+<circle cx="1396" cy="232" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="236" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="1024" y="262" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Owner: Payroll · due 9 Jan 2026 · required before Active</text>
+<rect x="1024" y="280" width="368" height="96" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1040" y="304" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Submitted by Maya in self-service, 6 Jan</text>
+<text x="1040" y="326" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Account •••• 4521 · institution and transit hidden</text>
+<text x="1040" y="348" font-size="12" fill="#111111" font-weight="400" text-anchor="start">📄 void-cheque.pdf · scanned: clean · View</text>
+<text x="1040" y="368" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">Status: pending verification</text>
+<text x="1024" y="404" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Note (required to skip, optional to complete)</text>
+<rect x="1024" y="412" width="368" height="60" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1034" y="434" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Matched the cheque; account holder name OK.</text>
+<rect x="1024" y="488" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1084.0" y="509.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Skip…</text>
+<rect x="1152" y="488" width="240" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1272.0" y="509.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Verify and complete</text>
+<text x="1024" y="548" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Verification by someone other than the person</text>
+<text x="1024" y="566" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">who entered the details (payroll fraud guard).</text>
+<rect x="1024" y="596" width="368" height="112" rx="8" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="1040" y="622" font-size="13" fill="#B54708" font-weight="700" text-anchor="start">⚠ Check: TD1 rule</text>
+<text x="1040" y="646" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">Active status needs a TD1. Without one, the</text>
+<text x="1040" y="664" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">basic personal amount is used and the run</text>
+<text x="1040" y="682" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">pre-flight shows "TD1 missing".</text>
+<circle cx="1396" cy="618" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="622" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="1024" y="740" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Keyboard</text>
+<text x="1024" y="762" font-size="12" fill="#111111" font-weight="400" text-anchor="start">J / K  next / previous task · Space  complete</text>
+<text x="1024" y="782" font-size="12" fill="#111111" font-weight="400" text-anchor="start">N  note · Esc  close the drawer</text>
+<text x="1024" y="818" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Progress is announced politely: "7 of 10 complete".</text>
+<text x="24" y="760" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Due dates = hire date + the template's offset (business days ignored).</text>
+<text x="24" y="780" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Completing or skipping is audited with the note; reopening keeps the history.</text>
+</svg>

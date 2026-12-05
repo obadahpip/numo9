@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — TD1 helper (federal and provincial claim amounts)">
+<title>Numo9 wireframe — TD1 helper (federal and provincial claim amounts)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="780" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Employees › Chen, Maya › Tax</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Maya Chen — TD1 2026</text>
+<text x="24" y="160" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Federal TD1 and Ontario TD1ON for 2026 · edition: T4127 January 2026 (claim codes)</text>
+<circle cx="560" cy="156" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="160" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="178" width="452" height="520" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="210" font-size="15" fill="#111111" font-weight="700" text-anchor="start">TD1 — federal</text>
+<text x="44" y="248" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">1</text>
+<text x="76" y="248" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Basic personal amount</text>
+<rect x="336" y="232" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="448" y="251" font-size="13" fill="#111111" font-weight="400" text-anchor="end">16,452.00</text>
+<text x="76" y="268" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Everyone; reduced above 181,440 net income.</text>
+<text x="44" y="302" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">2</text>
+<text x="76" y="302" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Age amount</text>
+<rect x="336" y="286" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="448" y="305" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="76" y="322" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">65 or older on 31 Dec 2026 (worksheet).</text>
+<text x="44" y="356" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">3</text>
+<text x="76" y="356" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Pension income amount</text>
+<rect x="336" y="340" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="448" y="359" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="76" y="376" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Eligible pension income only.</text>
+<text x="44" y="410" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">4</text>
+<text x="76" y="410" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Tuition (full-time and part-time)</text>
+<rect x="336" y="394" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="448" y="413" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="76" y="430" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Post-secondary course fees.</text>
+<text x="44" y="464" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">5</text>
+<text x="76" y="464" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Disability amount</text>
+<rect x="336" y="448" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="448" y="467" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="76" y="484" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Only with an approved Form T2201.</text>
+<text x="44" y="518" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">6</text>
+<text x="76" y="518" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Spouse or common-law partner</text>
+<rect x="336" y="502" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="448" y="521" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="76" y="538" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Partner's income below the BPA.</text>
+<line x1="44" y1="556" x2="456" y2="556" stroke="#111111" stroke-width="1"/>
+<text x="76" y="580" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Total claim amount</text>
+<text x="456" y="580" font-size="14" fill="#111111" font-weight="700" text-anchor="end">16,452.00</text>
+<text x="76" y="606" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Claim code 1  (federal)</text>
+<rect x="324" y="590" width="132" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="390.0" y="605.0" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">from the edition table</text>
+<circle cx="492" cy="280" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="492" y="284" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="492" cy="602" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="492" y="606" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="500" y="178" width="452" height="520" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="520" y="210" font-size="15" fill="#111111" font-weight="700" text-anchor="start">TD1ON — Ontario</text>
+<text x="520" y="248" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">1</text>
+<text x="552" y="248" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Basic personal amount</text>
+<rect x="812" y="232" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="924" y="251" font-size="13" fill="#111111" font-weight="400" text-anchor="end">12,989.00</text>
+<text x="552" y="268" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Ontario's amount for 2026.</text>
+<text x="520" y="302" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">2</text>
+<text x="552" y="302" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Age amount</text>
+<rect x="812" y="286" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="924" y="305" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="552" y="322" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">65 or older on 31 Dec 2026.</text>
+<text x="520" y="356" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">3</text>
+<text x="552" y="356" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Pension income amount</text>
+<rect x="812" y="340" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="924" y="359" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="552" y="376" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="520" y="410" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">4</text>
+<text x="552" y="410" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Disability amount</text>
+<rect x="812" y="394" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="924" y="413" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="552" y="430" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Only with an approved Form T2201.</text>
+<text x="520" y="464" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">5</text>
+<text x="552" y="464" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Spouse or common-law partner</text>
+<rect x="812" y="448" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="924" y="467" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="552" y="484" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="520" y="518" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">6</text>
+<text x="552" y="518" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Amount for an eligible dependant</text>
+<rect x="812" y="502" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="924" y="521" font-size="13" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="552" y="538" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<line x1="520" y1="556" x2="932" y2="556" stroke="#111111" stroke-width="1"/>
+<text x="552" y="580" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Total claim amount</text>
+<text x="932" y="580" font-size="14" fill="#111111" font-weight="700" text-anchor="end">12,989.00</text>
+<text x="552" y="606" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Claim code 1  (ON)</text>
+<rect x="800" y="590" width="132" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="866.0" y="605.0" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">from the edition table</text>
+<rect x="976" y="178" width="440" height="250" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="996" y="210" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Other information</text>
+<circle cx="1396" cy="206" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="210" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="996" y="250" font-size="14" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="1020" y="250" font-size="12" fill="#111111" font-weight="400" text-anchor="start">More than one employer or payer (claim 0 → code 0)</text>
+<text x="996" y="278" font-size="14" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="1020" y="278" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Non-resident of Canada (less than 90 % of world income)</text>
+<text x="996" y="306" font-size="14" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="1020" y="306" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Total income will be less than the total claim (exempt)</text>
+<text x="996" y="334" font-size="14" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="1020" y="334" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Lives in a prescribed northern zone (Form TD1-IN)</text>
+<text x="996" y="370" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Additional tax per pay</text>
+<rect x="996" y="378" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1006" y="399.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">0.00</text>
+<text x="1190" y="398" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Line "additional tax" of the TD1</text>
+<rect x="976" y="444" width="440" height="140" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="996" y="474" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Signed copies</text>
+<circle cx="1396" cy="470" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="474" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="996" y="500" font-size="12" fill="#111111" font-weight="400" text-anchor="start">📄 TD1-2026-signed.pdf · scanned: clean</text>
+<text x="996" y="522" font-size="12" fill="#111111" font-weight="400" text-anchor="start">📄 TD1ON-2026-signed.pdf · scanned: clean</text>
+<rect x="996" y="536" width="400" height="34" rx="6" fill="#F9FAFB" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1196" y="558" font-size="12" fill="#5B6472" font-weight="500" text-anchor="middle">Drop the signed form (PDF or photo)</text>
+<rect x="976" y="600" width="440" height="98" rx="10" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="996" y="628" font-size="13" fill="#175CD3" font-weight="700" text-anchor="start">Employee fills it in self-service</text>
+<text x="996" y="652" font-size="12" fill="#175CD3" font-weight="400" text-anchor="start">Maya completes her TD1 online; HR reviews and</text>
+<text x="996" y="670" font-size="12" fill="#175CD3" font-weight="400" text-anchor="start">the claim code is worked out from the edition.</text>
+<circle cx="1396" cy="624" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="628" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="714" width="1392" height="54" rx="8" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="40" y="738" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">⚠ Check — another worker: "Luc Tremblay has no 2026 TD1. The basic personal amount (claim code 1) is used until one is entered."</text>
+<text x="40" y="758" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">Shown on the profile and in the pay-run pre-flight (N-02). Québec workers use the TP-1015.3 for the provincial part.</text>
+<circle cx="1396" cy="741" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="745" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="1180" y="800" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1230.0" y="821.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1292" y="800" width="124" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1354.0" y="821.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Save TD1</text>
+<text x="24" y="820" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Amounts and thresholds come from the payroll edition in force (N-12) — data, never code. Totals add up as you type.</text>
+</svg>
