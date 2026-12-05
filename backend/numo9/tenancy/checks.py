@@ -170,6 +170,9 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # organisation (Platform Owner edits); an organisation's own days are OrgOwned.
         "holidays.StatHolidayCalendar",
         "holidays.StatHoliday",
+        # Statutory holiday pay rules (N-13-T03): per jurisdiction, effective-dated, the same
+        # for every organisation (Platform Owner edits).
+        "holidays.StatPayRule",
         # Worker-classification factor sets (N-11-T02): versioned CRA questionnaire, the same for
         # every organisation; assessments and determinations are OrgOwned.
         "people.ClassificationFactorSet",
