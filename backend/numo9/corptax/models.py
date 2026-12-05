@@ -20,6 +20,9 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from numo9.audit.mixins import AuditedModel
+from numo9.tenancy.models import OrgOwnedModel
+
 MONEY_DIGITS = 18
 MONEY_PLACES = 2
 
@@ -133,10 +136,126 @@ class CorporateTaxRate(models.Model):
         return f"{self.jurisdiction} {self.rate_type} {self.rate}% from {self.effective_from}"
 
 
+PERCENT_DIGITS = 5
+PERCENT_PLACES = 2
+
+
+def percent_field(label: Any, default: str | None = None, **kwargs: Any) -> Any:
+    from decimal import Decimal
+
+    return models.DecimalField(
+        label,
+        max_digits=PERCENT_DIGITS,
+        decimal_places=PERCENT_PLACES,
+        default=Decimal(default) if default is not None else None,
+        **kwargs,
+    )
+
+
+class TaxProfile(AuditedModel, OrgOwnedModel):
+    """The organisation's corporate tax profile (module docstring)."""
+
+    ccpc = models.BooleanField(_("Canadian-controlled private corporation (CCPC)"), default=True)
+    business_limit_share = percent_field(_("share of the business limit (%)"), "100.00")
+    business_limit_reduction = percent_field(
+        _("business limit reduction (%)"),
+        "0.00",
+        help_text=_("Grind for taxable capital over $10M or passive income over $50,000."),
+    )
+    associated_group_note = models.CharField(_("associated group note"), max_length=500, blank=True)
+    first_tax_year_start = models.DateField(
+        _("first day of a short first tax year"), null=True, blank=True
+    )
+    expense_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("income tax expense account"),
+    )
+    payable_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("income tax payable account"),
+    )
+
+    class Meta:
+        verbose_name = _("corporate tax profile")
+        verbose_name_plural = _("corporate tax profiles")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="corptax_profile_one_per_org",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(business_limit_share__gte=0, business_limit_share__lte=100),
+                name="corptax_profile_share_range",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    business_limit_reduction__gte=0, business_limit_reduction__lte=100
+                ),
+                name="corptax_profile_reduction_range",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.audit_label()
+
+    def audit_label(self) -> str:
+        return str(_("Corporate tax profile"))
+
+
+class ProvinceAllocation(AuditedModel, OrgOwnedModel):
+    """A province of permanent establishment and its share of taxable income (module docstring)."""
+
+    profile = models.ForeignKey(
+        TaxProfile,
+        on_delete=models.PROTECT,
+        related_name="allocations",
+        verbose_name=_("tax profile"),
+    )
+    province = models.CharField(_("province"), max_length=2, choices=Jurisdiction.choices)
+    percent = percent_field(_("allocation (%)"))
+
+    class Meta:
+        ordering = ("province",)
+        verbose_name = _("province allocation")
+        verbose_name_plural = _("province allocations")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("profile", "province"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="corptax_allocation_one_per_province",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(percent__gt=0, percent__lte=100),
+                name="corptax_allocation_percent_range",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(province="CA") & models.Q(province__in=Jurisdiction.values),
+                name="corptax_allocation_province_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.audit_label()
+
+    def audit_label(self) -> str:
+        return f"{self.province} {self.percent} %"
+
+
 __all__ = [
     "PROVINCES",
     "CorporateTaxRate",
     "CorptaxError",
     "Jurisdiction",
+    "ProvinceAllocation",
     "RateType",
+    "TaxProfile",
 ]
