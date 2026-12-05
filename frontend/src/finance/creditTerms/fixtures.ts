@@ -1,4 +1,5 @@
 import type { CreditTermsAccounts } from "./accountsApi";
+import type { PaymentTerm } from "./termsApi";
 
 /** A Finance settings payload of the credit terms accounts (FN-04-T11), nothing mapped. */
 export function creditTermsAccounts(over: Partial<CreditTermsAccounts> = {}): CreditTermsAccounts {
@@ -45,6 +46,34 @@ export function creditTermsAccounts(over: Partial<CreditTermsAccounts> = {}): Cr
       },
     ],
     last_change: null,
+    ...over,
+  };
+}
+
+/** A payment term of the terms master API (FN-04-T13): 2/10 net 30 without late interest. */
+export function paymentTerm(over: Partial<PaymentTerm> = {}): PaymentTerm {
+  return {
+    id: "t-2-10",
+    code: "2_10_net_30",
+    name: "2/10 net 30",
+    name_i18n: { "en-ca": "2/10 net 30", "fr-ca": "2/10 net 30" },
+    terms_type: "days_after_document",
+    days: 30,
+    discount_pct: "2.00",
+    discount_days: 10,
+    discount_base: "total",
+    discount_tax_adjust: false,
+    late_interest_pct: "0.000",
+    late_interest_period: "year",
+    late_interest_method: "simple",
+    late_interest_grace_days: 0,
+    late_interest_minimum: "0.00",
+    late_interest_annual_pct: "0",
+    status: "active",
+    summary: {
+      "en-ca": "2 % off if paid within 10 days, otherwise due in 30 days",
+      "fr-ca": "Escompte de 2 % si payé dans les 10 jours, sinon payable dans les 30 jours",
+    },
     ...over,
   };
 }

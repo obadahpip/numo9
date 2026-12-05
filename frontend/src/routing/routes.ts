@@ -221,6 +221,11 @@ const labels = defineMessages({
     description:
       "Settings section: versioned formulas (EOQ, safety stock…) and their approval (H-11)",
   },
+  settingsPaymentTerms: {
+    id: "routes.settingsPaymentTerms",
+    defaultMessage: "Settings: Payment terms",
+    description: "Settings section: the payment terms master and its editor (B-01, FN-04)",
+  },
   settingsCurrencies: {
     id: "routes.settingsCurrencies",
     defaultMessage: "Settings: Currencies",
@@ -298,6 +303,11 @@ const sectionLabels = defineMessages({
     id: "settings.nav.formulas",
     defaultMessage: "Formula Registry",
     description: "Settings section: versioned formulas and their approval (H-11)",
+  },
+  paymentTerms: {
+    id: "settings.nav.paymentTerms",
+    defaultMessage: "Payment terms",
+    description: "Settings section: due dates, early-payment discounts and late interest",
   },
   currencies: {
     id: "settings.nav.currencies",
@@ -810,6 +820,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.settingsFormulas,
     sectionLabel: sectionLabels.formulas,
     aliases: ["formulas", "formula-registry", "settings/formula-registry", "eoq-formula"],
+  },
+  {
+    // FN-04-T13: the payment terms master (B-01) with the term editor and its summary sentence.
+    path: "settings/payment-terms",
+    feature: "accounting.contacts.read",
+    label: labels.settingsPaymentTerms,
+    sectionLabel: sectionLabels.paymentTerms,
+    aliases: ["payment-terms", "terms", "credit-terms", "settings/terms"],
   },
   {
     // R-01-T09: multi-currency is part of the Accounting product (gap-11).

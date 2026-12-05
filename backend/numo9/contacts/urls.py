@@ -1,8 +1,9 @@
-"""Contacts routes (B-01-T11, T12), under /api/v1/; bulk statement runs (D-07-T09)."""
+"""Contacts routes (B-01-T11, T12), under /api/v1/; bulk statement runs (D-07-T09); the payment
+terms master (FN-04-T13)."""
 
 from django.urls import path
 
-from . import activity_api, api, statement_runs_api
+from . import activity_api, api, statement_runs_api, terms_api
 
 ORG = "o/<uuid:org>/"
 C = f"{ORG}contacts/<uuid:public_id>"
@@ -71,5 +72,12 @@ urlpatterns = [
         f"{ORG}statement-runs/<uuid:public_id>/send",
         statement_runs_api.StatementRunSendView.as_view(),
         name="statement-run-send",
+    ),
+    # FN-04-T13: the payment terms master (terms editor).
+    path(f"{ORG}payment-terms", terms_api.PaymentTermListView.as_view(), name="payment-terms"),
+    path(
+        f"{ORG}payment-terms/<uuid:public_id>",
+        terms_api.PaymentTermDetailView.as_view(),
+        name="payment-term",
     ),
 ]
