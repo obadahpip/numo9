@@ -718,6 +718,52 @@ organisation and the practices serving it.
 | `content` | jsonb | no | `{"tabs": [{"name", "cells", "frozen_rows", "frozen_cols", "col_widths"}]}` with `{{parameter}}` placeholders (1–20 tabs, cells in the stored form) |
 | `notes` | varchar(500) | no | What changed |
 | `published_at`, `published_by_id` | timestamptz, bigint → user | yes | Set when published (`sheets_templateversion_published_dated`) |
+## People — HR (`people`) {#people}
+
+M-01 (Phase 3). Organisation-owned tables with **forced row-level security**; workers are
+soft-deleted only (CRA six-year retention). Worker changes are audited (scope `people`) with the
+encrypted columns as `{"masked": true}` and SIN / bank shapes scrubbed from text values. Privacy
+rules: [Employee data and privacy](../security/employee-data-privacy.md).
+
+### `people_worker` — Worker (employee or contractor) {#people-worker}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `type` | varchar(12) | no | `employee` (default) or `contractor` (`people_worker_type_valid`) |
+| `external_id` | varchar(100) | no | Stable id from the previous payroll system; unique per organisation with case ignored among live, non-empty rows (`people_worker_external_id_unique`); first import match key |
+| `employee_number` | varchar(20) | no | Next `E-0001`-style number when empty; unique per organisation with case ignored among live rows (`people_worker_number_unique`); second import match key; exact search key |
+| `legal_first_name`, `legal_last_name` | varchar(100) | no | As on the SIN record (slips, ROE); required, trimmed |
+| `preferred_name` | varchar(100) | no | Shown instead of the legal first name when set |
+| `date_of_birth` | date | yes | |
+| `language` | varchar(5) | no | `en-ca` / `fr-ca`: stubs, slips and letters in this language |
+| `email`, `phone` | varchar | no | Phone stored as E.164 (`+14165550142`) |
+| `address_line1`, `address_line2`, `city`, `province`, `postal_code` | varchar | no | Home address; Canada Post postal code (`M5H 3T4`), first letter matching the province |
+| `province_of_employment` | varchar(2) | no | Province in force **today** (kept in step by `numo9.people.provinces`); history in `people_workerprovincehistory`; `QC` → QPP / QPIP |
+| `hire_date` | date | no | Start of the current employment period |
+| `termination_date` | date | yes | Not before `hire_date` (`people_worker_termination_after_hire`); set by the Terminate action |
+| `status` | varchar(12) | no | `draft`, `active`, `on_leave`, `terminated` (`people_worker_status_valid`); changed only through `numo9.people.lifecycle`; index `people_worker_org_status` |
+| `pay_method` | varchar(16) | no | `direct_deposit` or `cheque` (default) |
+| `contact_id` | bigint → `contacts_contact` | yes | Linked contact for T4A slips and reimbursements; `PROTECT` |
+| `sin` | text (encrypted) | no | **SIN, AES-256-GCM envelope-encrypted** (`n9e1:<key id>:…`, S-03 `EncryptedField`, column name as associated data); 9 digits, CRA check digit, unique among the organisation's active workers (checked in code: an encrypted column has no index); read only through `numo9.people.pii` |
+| `sin_last3` | varchar(3) | no | Last three digits in clear for the mask `*** *** 286` (no decryption in lists); not in the audit history |
+| `sin_expiry` | date | yes | Required for a temporary SIN (first digit 9), refused otherwise |
+| `bank_institution`, `bank_transit`, `bank_account` | text (encrypted) | no | Direct-deposit details, encrypted like `sin`; all three or none (3, 5, 7–12 digits); masked `•••• 4521` |
+
+### `people_workerprovincehistory` — Province of employment over time {#people-workerprovincehistory}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT` |
+| `province` | varchar(2) | no | Province or territory code |
+| `effective_from`, `effective_to` | date | no, yes | Both days included; empty end = in force (`people_province_window`); **no two rows of a worker overlap** — GiST exclusion `people_province_no_overlap` (btree_gist); the first row starts on the hire date; a move closes the open row the day before |
+
+### `people_employmentperiod` — Employment period {#people-employmentperiod}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT` |
+| `start_date`, `end_date` | date | no, yes | Hire to termination; empty end = current (`people_period_window`); at most one open period per worker (`people_period_one_open`); no overlaps (GiST exclusion `people_period_no_overlap`); a rehire opens a new period and keeps the old ones |
+| `termination_reason` | varchar(200) | no | Free text, stored scrubbed of SIN / bank shapes |
 
 ## Receipt and bill capture (`capture`) {#capture}
 

@@ -115,6 +115,7 @@ nav:
   - Operations:
       - "Operations runbook": operations/runbook.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md
+      - "PII key rotation (SIN and bank details)": operations/pii-key-rotation.md
   - User guide:
       - "Manual journals: types and controls": user-guide/journal-types-and-controls.md
       - "Manual journals: editor, approval and recurring": user-guide/journal-approval-and-recurring.md
@@ -147,6 +148,7 @@ nav:
       - "Timesheets and time approval": user-guide/timesheets.md
       - "Budgets and budget vs actual": user-guide/budgets.md
       - "Sheets: working papers": user-guide/sheets.md
+      - "Employees and contractors": user-guide/employees.md
       - "Fixed assets: the asset register": user-guide/fixed-assets.md
       - "Invoicing time and expenses": user-guide/time-and-expense-invoicing.md
       - "Loans": user-guide/loans.md
@@ -202,6 +204,7 @@ nav:
       - "Security baseline (S-03)": security/security-baseline.md
       - "Secrets and rotation runbook": security/secrets-runbook.md
       - "Threat model (STRIDE)": security/threat-model.md
+      - "Employee data and privacy (PIPEDA)": security/employee-data-privacy.md
   - Project:
       - Project plan: Numo9_Project_Plan.md
       - Project phases: Project_Phases.md
