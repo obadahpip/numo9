@@ -660,3 +660,250 @@ export const pl = defineMessages({
     description: "Error state",
   },
 });
+
+/** Compare view (H-12-T13, wireframe H-12.4). */
+export const pc = defineMessages({
+  title: {
+    id: "inventory.pricing.compare.title",
+    defaultMessage: "Compare scenarios",
+    description: "Page heading",
+  },
+  lead: {
+    id: "inventory.pricing.compare.lead",
+    defaultMessage: "Up to 3 scenarios side by side with their baseline.",
+    description: "Lead under the heading",
+  },
+  select: {
+    id: "inventory.pricing.compare.select",
+    defaultMessage: "Compare {name}",
+    description: "Checkbox of a scenario in the list",
+  },
+  selectHeader: {
+    id: "inventory.pricing.compare.selectHeader",
+    defaultMessage: "Compare",
+    description: "Header of the selection column",
+  },
+  compareButton: {
+    id: "inventory.pricing.compare.button",
+    defaultMessage: "{count, plural, =0 {Compare} other {Compare (#)}}",
+    description: "Button opening the compare view",
+  },
+  maxReached: {
+    id: "inventory.pricing.compare.maxReached",
+    defaultMessage: "You can compare at most 3 scenarios: clear one to choose another.",
+    description: "Why the other checkboxes are disabled",
+  },
+  chooseTwo: {
+    id: "inventory.pricing.compare.chooseTwo",
+    defaultMessage: "Choose 2 or 3 scenarios to compare.",
+    description: "Hint in the selection bar",
+  },
+  measure: {
+    id: "inventory.pricing.compare.measure",
+    defaultMessage: "Measure",
+    description: "Column",
+  },
+  baseline: {
+    id: "inventory.pricing.compare.baseline",
+    defaultMessage: "Baseline",
+    description: "Column",
+  },
+  units: { id: "inventory.pricing.compare.units", defaultMessage: "Units", description: "Row" },
+  revenue: {
+    id: "inventory.pricing.compare.revenue",
+    defaultMessage: "Revenue",
+    description: "Row",
+  },
+  cogs: { id: "inventory.pricing.compare.cogs", defaultMessage: "COGS", description: "Row" },
+  variable: {
+    id: "inventory.pricing.compare.variable",
+    defaultMessage: "Variable costs",
+    description: "Row",
+  },
+  cm: {
+    id: "inventory.pricing.compare.cm",
+    defaultMessage: "Contribution margin",
+    description: "Row",
+  },
+  deltaCm: {
+    id: "inventory.pricing.compare.deltaCm",
+    defaultMessage: "Δ CM vs baseline",
+    description: "Row",
+  },
+  cmPct: { id: "inventory.pricing.compare.cmPct", defaultMessage: "CM %", description: "Row" },
+  checks: {
+    id: "inventory.pricing.compare.checks",
+    defaultMessage: "Checks",
+    description: "Row: warnings",
+  },
+  warnings: {
+    id: "inventory.pricing.compare.warnings",
+    defaultMessage: "{count, plural, =0 {none} one {# warning} other {# warnings}}",
+    description: "Warnings of a scenario",
+  },
+  best: {
+    id: "inventory.pricing.compare.best",
+    defaultMessage: "Highest contribution margin",
+    description: "Badge on the best scenario",
+  },
+  baselinesDiffer: {
+    id: "inventory.pricing.compare.baselinesDiffer",
+    defaultMessage:
+      "The scenarios have different baseline periods: each Δ is against the scenario's own baseline; the Baseline column is the first scenario's.",
+    description: "Note when baselines differ",
+  },
+  open: {
+    id: "inventory.pricing.compare.open",
+    defaultMessage: "Open {name}",
+    description: "Link to a scenario",
+  },
+  apply: {
+    id: "inventory.pricing.compare.apply",
+    defaultMessage: "Apply {name}…",
+    description: "Link to a scenario's apply step",
+  },
+  loadError: {
+    id: "inventory.pricing.compare.loadError",
+    defaultMessage: "The scenarios couldn't be compared",
+    description: "Error state",
+  },
+});
+
+/** Apply step (H-12-T13, wireframe H-12.5). */
+export const pa = defineMessages({
+  open: {
+    id: "inventory.pricing.apply.open",
+    defaultMessage: "Apply…",
+    description: "Button opening the apply step",
+  },
+  title: {
+    id: "inventory.pricing.apply.title",
+    defaultMessage: "Apply scenario to a price list",
+    description: "Dialog title",
+  },
+  description: {
+    id: "inventory.pricing.apply.description",
+    defaultMessage:
+      "New prices start on the effective date; the prices in force end the day before. History is kept; nothing is overwritten.",
+    description: "Dialog description",
+  },
+  priceList: {
+    id: "inventory.pricing.apply.priceList",
+    defaultMessage: "Price list",
+    description: "Label",
+  },
+  effectiveFrom: {
+    id: "inventory.pricing.apply.effectiveFrom",
+    defaultMessage: "Effective from",
+    description: "Label",
+  },
+  oldEnd: {
+    id: "inventory.pricing.apply.oldEnd",
+    defaultMessage: "Old prices end {date}.",
+    description: "Hint under the date",
+  },
+  preview: {
+    id: "inventory.pricing.apply.preview",
+    defaultMessage: "Preview",
+    description: "Button",
+  },
+  colItem: {
+    id: "inventory.pricing.apply.col.item",
+    defaultMessage: "Item",
+    description: "Column",
+  },
+  colOld: {
+    id: "inventory.pricing.apply.col.old",
+    defaultMessage: "Price now",
+    description: "Column",
+  },
+  colNew: {
+    id: "inventory.pricing.apply.col.new",
+    defaultMessage: "New price",
+    description: "Column",
+  },
+  colFrom: {
+    id: "inventory.pricing.apply.col.from",
+    defaultMessage: "From",
+    description: "Column",
+  },
+  colOldEnds: {
+    id: "inventory.pricing.apply.col.oldEnds",
+    defaultMessage: "Old price ends",
+    description: "Column",
+  },
+  colResult: {
+    id: "inventory.pricing.apply.col.result",
+    defaultMessage: "Result",
+    description: "Column",
+  },
+  noPrice: {
+    id: "inventory.pricing.apply.noPrice",
+    defaultMessage: "— (no price in this list)",
+    description: "No current price",
+  },
+  out_will_change: {
+    id: "inventory.pricing.apply.outcome.willChange",
+    defaultMessage: "will change",
+    description: "Preview outcome",
+  },
+  out_will_add: {
+    id: "inventory.pricing.apply.outcome.willAdd",
+    defaultMessage: "new price",
+    description: "Preview outcome",
+  },
+  out_changed: {
+    id: "inventory.pricing.apply.outcome.changed",
+    defaultMessage: "changed",
+    description: "Apply outcome",
+  },
+  out_new: {
+    id: "inventory.pricing.apply.outcome.new",
+    defaultMessage: "added",
+    description: "Apply outcome",
+  },
+  out_skipped: {
+    id: "inventory.pricing.apply.outcome.skipped",
+    defaultMessage: "skipped",
+    description: "Outcome",
+  },
+  out_failed: {
+    id: "inventory.pricing.apply.outcome.failed",
+    defaultMessage: "failed",
+    description: "Outcome",
+  },
+  warned: {
+    id: "inventory.pricing.apply.warned",
+    defaultMessage:
+      "{count, plural, one {# line has} other {# lines have}} guard-rail warnings. Applying is allowed; the warnings stay in the scenario.",
+    description: "Warning banner before applying",
+  },
+  permission: {
+    id: "inventory.pricing.apply.permission",
+    defaultMessage: "Applying needs the permission “Apply price scenarios to price lists”.",
+    description: "Permission note",
+  },
+  confirm: {
+    id: "inventory.pricing.apply.confirm",
+    defaultMessage:
+      "{count, plural, =0 {Nothing to apply} one {Apply # price} other {Apply # prices}}",
+    description: "Apply button with the number of prices that change",
+  },
+  cancel: { id: "inventory.pricing.apply.cancel", defaultMessage: "Cancel", description: "Button" },
+  done: {
+    id: "inventory.pricing.apply.done",
+    defaultMessage:
+      "Applied to {list} from {date}: {changed} changed, {added} added, {skipped} skipped, {failed} failed. The scenario is now applied.",
+    description: "Result",
+  },
+  audit: {
+    id: "inventory.pricing.apply.audit",
+    defaultMessage: "Open the audit log",
+    description: "Link to the audit log of the apply",
+  },
+  close: {
+    id: "inventory.pricing.apply.close",
+    defaultMessage: "Close",
+    description: "Close button",
+  },
+});

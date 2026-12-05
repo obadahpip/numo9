@@ -107,7 +107,9 @@ def test_preview_then_apply_writes_effective_dated_prices() -> None:
         )
         assert events.filter(action__endswith=".created").count() == 4
         assert events.filter(action__endswith=".updated").count() == 3
-        assert len(set(events.values_list("batch_id", flat=True))) == 1  # one audit batch
+        assert {str(b) for b in events.values_list("batch_id", flat=True)} == {
+            result["audit_batch"]
+        }  # one audit batch, named in the result
     # Applying twice is refused: the scenario isn't a draft any more.
     with pytest.raises(InventoryError) as caught:
         apply_scenario(scenario, books["retail"], JAN4, books["owner"])

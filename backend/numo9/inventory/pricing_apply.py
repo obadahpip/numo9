@@ -22,7 +22,8 @@ currency is refused — the scenario's prices are in its own currency); the date
 inside one audit batch "Price scenario … applied to … from …"; each line runs in its own savepoint,
 so a refused line (e.g. a constraint) is reported as **failed** with the reason and leaves its old
 price in force while the others apply. The scenario becomes ``applied`` with the list, date, time
-and user. Result: counts (changed, new, skipped, failed) and one row per line.
+and user. Result: counts (changed, new, skipped, failed), one row per line and the audit batch id
+(the audit log filtered on it shows every price change of the apply).
 """
 
 from __future__ import annotations
@@ -252,7 +253,7 @@ def execute(
         "price_list": str(price_list.public_id),
         "effective_from": effective_from.isoformat(),
     }
-    with audit_batch(label, meta=meta):
+    with audit_batch(label, meta=meta) as batch:
         for index, step in enumerate(planned, start=1):
             if step.outcome in ("changed", "new"):
                 try:
@@ -279,6 +280,7 @@ def execute(
         "effective_from": effective_from.isoformat(),
         "counts": _counts(rows),
         "rows": rows,
+        "audit_batch": str(batch.id),
     }
 
 

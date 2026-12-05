@@ -289,7 +289,7 @@ export function signed(value: string | null | undefined): string {
   if (value === null || value === undefined || value === "") return "—";
   const n = Number(value);
   if (!Number.isFinite(n)) return value;
-  if (n > 0) return `+${value}`;
+  if (n > 0) return `+${value.replace(/^\+/, "")}`;
   if (n === 0) return value.replace(/^-/, "");
   return value.startsWith("-") ? `−${value.slice(1)}` : value;
 }
