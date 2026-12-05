@@ -1,0 +1,26 @@
+# FN-04-T16 — supplier interest accrued per the supplier's terms (FN-04-T08), worked by hand, and
+# where it posts: Dr interest expense (6050 by default) or the penalty account when flagged not
+# deductible / Cr AP. Bills dated 15 Jun 2026, 2/10 net 30 with the scenario's late interest.
+review: pending — accountant sign-off with the FN-04 pull request
+scenarios:
+  - name: S1 interest expense — 1,000.00 overdue 30 days at 1.5 %/month
+    term: {rate: "1.5", period: month}
+    as_at: 2026-08-14
+    non_deductible: false
+    accounts: {}
+    bills: [{ref: x, amount: "1000.00"}]
+    # 1,000.00 × 18 % × 30 / 365 = 14.7945 → 14.79
+    expect:
+      total: "14.79"
+      journal: {"6050": {debit: "14.79"}, AP: {credit: "14.79"}}
+  - name: S2 not-deductible penalty to the mapped penalty account
+    term: {rate: "1.5", period: month}
+    as_at: 2026-08-14
+    non_deductible: true
+    accounts:
+      penalty: {code: "6055", name: "Interest and penalties", type: expense, subtype: operating_expense}
+    bills: [{ref: y, amount: "1000.00"}, {ref: z, amount: "500.00"}]
+    # 14.79 + 500.00 × 18 % × 30 / 365 = 7.3973 → 7.40; one bill for the supplier, 22.19
+    expect:
+      total: "22.19"
+      journal: {"6055": {debit: "22.19"}, AP: {credit: "22.19"}}

@@ -1,0 +1,31 @@
+# FN-04-T16 — early-payment discounts post to the configured accounts (E-07 posts, FN-04 maps and
+# reports, FN-04-T09/T10/T11). Bills 1,000.00 + HST 13 % = 1,130.00 on 2/10 net 30 dated
+# 15 Jun 2026; the discount is 2 % of the total with tax = 22.60. Analytics for June 2026, as at
+# 15 Jul 2026: captured / missed and the GL tie-out (difference 0.00).
+review: pending — accountant sign-off with the FN-04 pull request
+scenarios:
+  - name: P1 discount received on the default account (5050)
+    side: purchase
+    accounts: {}
+    bills:
+      - {ref: p, paid: {day: 2026-06-20, amount: "1107.40"}}
+    expect:
+      discount_account: "5050"
+      journal_credit: "22.60"
+      captured: "22.60"
+      missed: "0.00"
+      difference: "0.00"
+  - name: P2 discount received on a mapped account, one discount missed
+    side: purchase
+    accounts:
+      discount_received: {code: "5055", name: "Early-payment discounts", type: expense, subtype: cost_of_sales}
+    bills:
+      - {ref: q, paid: {day: 2026-06-24, amount: "1107.40"}}
+      - {ref: r, paid: {day: 2026-07-10, amount: "1130.00"}}
+    expect:
+      discount_account: "5055"
+      journal_credit: "22.60"
+      captured: "22.60"
+      missed: "22.60"
+      share: "50.0"
+      difference: "0.00"

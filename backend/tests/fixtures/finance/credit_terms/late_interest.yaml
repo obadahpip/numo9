@@ -1,0 +1,43 @@
+# FN-04-T16 — late interest charged to customers by the interest run (FN-04-T06/T07), worked by
+# hand: actual/365, simple, on the overdue balance day by day, from the due date once the grace
+# period has passed, raised to the minimum. Read by tests/test_finance_credit_terms_fixtures.py
+# through the real services (invoices approved, payments received, interest_run.commit), which
+# also checks the journal: Dr AR / Cr the configured interest income account, no tax line.
+# Accounts: "default" = the chart's default (4500 Interest income); a mapping names a new account.
+review: pending — accountant sign-off with the FN-04 pull request
+scenarios:
+  - name: L1 plan fixture — 1,000.00 overdue 45 days at 1.5 %/month, 15 days' grace
+    term: {rate: "1.5", period: month, grace: 15, minimum: "0.00"}
+    as_at: 2026-11-30
+    income: default
+    invoices:
+      - {ref: a, amount: "1000.00", due: 2026-10-16}
+    # 1,000.00 × 18 % × 45 / 365 = 22.1918 → 22.19
+    expect:
+      lines: {a: "22.19"}
+      total: "22.19"
+      journal: {AR: {debit: "22.19"}, "4500": {credit: "22.19"}}
+  - name: L2 partial payment — 2,000.00 at 18 %/year, 1,000.00 paid 10 days after the due date
+    term: {rate: "18", period: year, grace: 0, minimum: "0.00"}
+    as_at: 2026-11-30
+    income: default
+    invoices:
+      - {ref: b, amount: "2000.00", due: 2026-10-31, payments: [{day: 2026-11-10, amount: "1000.00"}]}
+    # 2,000.00 × 18 % × 10 / 365 = 9.8630 + 1,000.00 × 18 % × 20 / 365 = 9.8630 → 19.73
+    expect:
+      lines: {b: "19.73"}
+      total: "19.73"
+      journal: {AR: {debit: "19.73"}, "4500": {credit: "19.73"}}
+  - name: L3 mapped income account, minimum charge, a disputed invoice skipped
+    term: {rate: "1.5", period: month, grace: 15, minimum: "5.00"}
+    as_at: 2026-11-30
+    income: {code: "4590", name: "Late payment charges", type: revenue, subtype: other_income}
+    invoices:
+      - {ref: c, amount: "80.00", due: 2026-11-13}
+      - {ref: d, amount: "500.00", due: 2026-10-16, disputed: true}
+    # 80.00 × 18 % × 17 / 365 = 0.6707 → 0.67 → minimum 5.00; d disputed: never charged
+    expect:
+      lines: {c: "5.00"}
+      skipped: {d: disputed}
+      total: "5.00"
+      journal: {AR: {debit: "5.00"}, "4590": {credit: "5.00"}}
