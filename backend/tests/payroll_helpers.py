@@ -162,3 +162,22 @@ def payload_csv(payload: dict[str, Any]) -> bytes:
                 {"sheet": sheet.name, **{k: v for k, v in row.items() if v is not None}}
             )
     return buffer.getvalue().encode()
+
+
+def year_2025_payload() -> dict[str, Any]:
+    """A consistent 2025 edition: the sample with 2025 CPP/QPP earnings limits (YMPE 71,300,
+    YAMPE 81,200) — synthetic, for year-boundary tests."""
+    payload = sample_payload(tax_year=2025, effective_from="2025-01-01")
+    values = {
+        ("CPP", "ympe"): "71300",
+        ("CPP", "max_contribution"): "4034.10",
+        ("CPP2", "yampe"): "81200",
+        ("CPP2", "max_contribution"): "396.00",
+        ("QPP", "ympe"): "71300",
+        ("QPP", "max_contribution"): "4271.40",
+        ("QPP2", "yampe"): "81200",
+        ("QPP2", "max_contribution"): "396.00",
+    }
+    for row in payload["statutory"]:
+        row["value"] = values.get((row["plan"], row["code"]), row["value"])
+    return payload

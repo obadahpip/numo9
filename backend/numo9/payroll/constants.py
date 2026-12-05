@@ -18,6 +18,7 @@ Calculations (N-04, N-08, N-13) read these fields, never literals.
 from __future__ import annotations
 
 import datetime as dt
+import functools
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -312,3 +313,60 @@ class PayrollConstants:
 def _s(value: Decimal | None) -> str | None:
     """Plain decimal text without padding zeros: ``74600.000000`` → ``74600``, ``0.0595``."""
     return None if value is None else format(canonical(value), "f")
+
+
+# ---- constants for a pay date (N-01-T02) -------------------------------------------------------
+
+#: Built constants per (edition id, jurisdiction, Quebec plan). The figures of an edition in force
+#: never change (ADR-0014), so an entry never goes stale; which edition a pay date uses is the
+#: resolver's versioned cache (N-12-T09), cleared on every activation.
+CACHE_SIZE = 512
+
+
+@functools.lru_cache(maxsize=CACHE_SIZE)
+def _constants_of(edition_id: int, jurisdiction: str, quebec: bool) -> PayrollConstants:
+    edition = PayrollEdition.objects.get(pk=edition_id)
+    return PayrollConstants.from_edition(edition, jurisdiction, quebec=quebec)
+
+
+def clear_cache() -> None:
+    _constants_of.cache_clear()
+
+
+def constants_for(
+    pay_date: dt.date, jurisdiction: str, *, quebec: bool | None = None
+) -> PayrollConstants:
+    """The constants of ``jurisdiction`` for a pay date.
+
+    The **tax year is the pay date's year** — never the work period's: pay on 2 January 2026 for
+    December 2025 work uses 2026 figures (and 2026 year-to-date maxima). The edition is the one
+    in force on the pay date (``edition_for``); if it belongs to another tax year (the new year's
+    tables aren't loaded yet), the call is refused rather than pay with last year's figures.
+    """
+    from .resolver import edition_for
+
+    if jurisdiction not in PROVINCES:
+        raise PayrollError.on(
+            "province",
+            _("Choose the province or territory of employment (AB … YT), not %(code)s.")
+            % {"code": jurisdiction},
+            "payroll.constants.province",
+        )
+    edition = edition_for(jurisdiction, pay_date)
+    if edition.tax_year != pay_date.year:
+        raise PayrollError.on(
+            "pay_date",
+            _(
+                "The pay date %(date)s is in tax year %(year)s, but the tables in force are "
+                "%(edition)s (%(edition_year)s). Load and activate the %(year)s edition first."
+            )
+            % {
+                "date": pay_date.isoformat(),
+                "year": pay_date.year,
+                "edition": edition.name,
+                "edition_year": edition.tax_year,
+            },
+            "payroll.constants.tax_year",
+        )
+    in_quebec = jurisdiction == QUEBEC if quebec is None else quebec
+    return _constants_of(int(edition.pk), jurisdiction, in_quebec)
