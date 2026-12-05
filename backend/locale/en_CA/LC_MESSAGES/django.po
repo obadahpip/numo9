@@ -24988,3 +24988,11 @@ msgstr ""
 #, python-format
 msgid "No %(year)s payroll tables are in force: the claim code can't be worked out yet."
 msgstr ""
+
+#, python-format
+msgid "%(first)s or %(second)s"
+msgstr ""
+
+#, python-format
+msgid "%(name)s has no %(year)s %(forms)s. The basic personal amount is used until one is entered."
+msgstr ""

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1731   Remaining: 1056   Progress: 62.11%
+TOTAL ATOMIC TASKS: 2787   Completed: 1732   Remaining: 1055   Progress: 62.15%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2278,7 +2278,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 [M-04]
 ✅ M-04-T04 — TD1Claim model (jurisdiction, tax year, total claim amount, claim code, additional tax, exempt flags, signed file)
 ✅ M-04-T05 — Claim-code resolver from total claim amount using edition claim-code table (N-12)
-❌ M-04-T06 — Default TD1 (basic personal amount) applied and flagged "TD1 missing" when absent
+✅ M-04-T06 — Default TD1 (basic personal amount) applied and flagged "TD1 missing" when absent
 
 [N-05]
 ❌ N-05-T01 — Stub layout design (Figma), mobile and print

@@ -42,7 +42,7 @@ from numo9.payroll.constants import ClaimCodeRange
 from numo9.payroll.jurisdictions import FEDERAL
 
 from .models import PeopleError, Worker
-from .td1_models import CODE_BEYOND, CODE_EXEMPT, TD1Claim
+from .td1_models import CODE_BEYOND, CODE_EXEMPT, TD1Claim, form_name
 
 RECORD_TYPE = "people.TD1Claim"
 #: Fields ``capture`` accepts besides the amount.
@@ -270,3 +270,196 @@ def stamp_code(claim: TD1Claim) -> None:
     found = resolve_claim(claim)
     claim.claim_code = found.code if found is not None else ""
     claim.claim_code_edition_id = found.edition_id if found is not None else None
+
+
+# ---- the TD1 of a pay date, default and "TD1 missing" (M-04-T06) ------------------------------
+
+
+@dataclass(frozen=True)
+class ClaimForPay:
+    """One jurisdiction's claim on a pay date: from the worker's form, or the default (the basic
+    personal amount of the edition, ``defaulted``)."""
+
+    jurisdiction: str
+    form_name: str
+    code: str
+    tc: Decimal
+    total_claim_amount: Decimal
+    defaulted: bool
+    exempt: bool = False
+    claim: TD1Claim | None = None
+
+
+@dataclass(frozen=True)
+class TD1ForPay:
+    """What the tax calculation (N-04) uses for a worker on a pay date (``claim_for``)."""
+
+    worker_id: int
+    pay_date: dt.date
+    tax_year: int
+    province: str
+    federal: ClaimForPay
+    provincial: ClaimForPay
+    additional_tax: Decimal
+    prescribed_zone: bool
+    edition_id: int
+    edition_name: str
+
+    @property
+    def missing(self) -> tuple[str, ...]:
+        """The forms not on file (``("TD1", "TD1ON")``) — the "TD1 missing" flag."""
+        return tuple(c.form_name for c in (self.federal, self.provincial) if c.defaulted)
+
+    @property
+    def td1_missing(self) -> bool:
+        return bool(self.missing)
+
+
+@dataclass(frozen=True)
+class TD1Missing:
+    """A pre-flight / profile warning: the worker's forms missing for the tax year."""
+
+    worker: Worker
+    tax_year: int
+    forms: tuple[str, ...]
+    message: str
+    code: str = "people.td1.missing"
+
+
+def province_for_pay(worker: Worker, pay_date: dt.date) -> str:
+    """The province of employment on the pay date (M-01-T04 history)."""
+    from .provinces import current_province, province_on
+
+    return province_on(worker, pay_date) or current_province(worker, pay_date)
+
+
+def form_on(worker: Worker, jurisdiction: str, pay_date: dt.date) -> TD1Claim | None:
+    """The worker's form for ``jurisdiction`` in force on the pay date: the latest one of the pay
+    date's tax year that applies from that day or earlier."""
+    found: TD1Claim | None = (
+        TD1Claim.objects.filter(
+            worker=worker,
+            jurisdiction=jurisdiction,
+            tax_year=pay_date.year,
+            effective_from__lte=pay_date,
+            deleted_at__isnull=True,
+        )
+        .order_by("-effective_from", "-id")
+        .first()
+    )
+    return found
+
+
+def forms_missing(worker: Worker, pay_date: dt.date) -> tuple[str, ...]:
+    """Names of the forms (federal, then the province's) not on file for the pay date — empty
+    for a worker paid without withholding (contractor treatment, N-11 ``payroll_treatment``).
+    Needs no payroll edition: the pre-flight warns even before the tables are loaded."""
+    from .classification import payroll_treatment
+
+    if not payroll_treatment(worker, pay_date).withhold_income_tax:
+        return ()
+    province = province_for_pay(worker, pay_date)
+    return tuple(
+        form_name(code) for code in (FEDERAL, province) if form_on(worker, code, pay_date) is None
+    )
+
+
+def has_td1(worker: Worker, pay_date: dt.date) -> bool:
+    """Both forms (federal and the province of employment's) are on file for the pay date —
+    or none is needed (contractor treatment)."""
+    return not forms_missing(worker, pay_date)
+
+
+def missing_message(worker: Worker, tax_year: int, forms: Sequence[str]) -> str:
+    """``Luc Tremblay has no 2026 TD1 or TD1ON. The basic personal amount is used until one is
+    entered.``"""
+    names = (
+        forms[0]
+        if len(forms) == 1
+        else _("%(first)s or %(second)s") % {"first": forms[0], "second": forms[1]}
+    )
+    return str(
+        _(
+            "%(name)s has no %(year)s %(forms)s. The basic personal amount is used until one "
+            "is entered."
+        )
+        % {"name": worker.display_name, "year": tax_year, "forms": names}
+    )
+
+
+def missing_td1(workers: Any, pay_date: dt.date) -> list[TD1Missing]:
+    """The pre-flight warnings of a pay run (N-02-T06): one per worker whose TD1 is missing on the
+    pay date, with the forms and the message the run shows. A warning, never a block: the default
+    claim applies (M-04 business rule)."""
+    found: list[TD1Missing] = []
+    for worker in workers:
+        forms = forms_missing(worker, pay_date)
+        if forms:
+            found.append(
+                TD1Missing(
+                    worker, pay_date.year, forms, missing_message(worker, pay_date.year, forms)
+                )
+            )
+    return found
+
+
+def _for_pay(
+    worker: Worker,
+    jurisdiction: str,
+    pay_date: dt.date,
+    table: tuple[ClaimCodeRange, ...],
+    basic_personal_amount: Decimal,
+) -> ClaimForPay:
+    claim = form_on(worker, jurisdiction, pay_date)
+    if claim is None:
+        code, _tc = resolve_code(basic_personal_amount, table)
+        return ClaimForPay(
+            jurisdiction,
+            form_name(jurisdiction),
+            code,
+            basic_personal_amount,
+            basic_personal_amount,
+            defaulted=True,
+        )
+    code, tc = resolve_code(claim.total_claim_amount, table, exempt=claim.exempt)
+    return ClaimForPay(
+        jurisdiction,
+        claim.form_name,
+        code,
+        tc,
+        claim.total_claim_amount,
+        defaulted=False,
+        exempt=claim.exempt,
+        claim=claim,
+    )
+
+
+def claim_for(worker: Worker, pay_date: dt.date) -> TD1ForPay:
+    """The TD1 claims the tax calculation uses on a pay date (the seam for N-04 and the N-02
+    pre-flight): the federal form and the one of the province of employment on that day, each
+    read against the claim-code table of the edition in force (``constants_for``, N-01). A form
+    not on file is replaced by the **basic personal amount** of the edition (federal BPAF,
+    provincial BPA — claim code 1) and flagged (``td1_missing`` / ``missing``). Additional tax
+    per pay and the prescribed-zone flag come from the federal form. ``PayrollError`` when no
+    edition of the pay date's tax year is in force."""
+    from numo9.payroll.constants import constants_for
+
+    province = province_for_pay(worker, pay_date)
+    constants = constants_for(pay_date, province)
+    federal = _for_pay(worker, FEDERAL, pay_date, constants.federal_claim_codes, constants.bpaf_max)
+    provincial = _for_pay(
+        worker, province, pay_date, constants.provincial_claim_codes, constants.provincial_bpa
+    )
+    form = federal.claim
+    return TD1ForPay(
+        worker_id=int(worker.pk),
+        pay_date=pay_date,
+        tax_year=pay_date.year,
+        province=province,
+        federal=federal,
+        provincial=provincial,
+        additional_tax=form.additional_tax if form is not None else Decimal(0),
+        prescribed_zone=bool(form is not None and form.prescribed_zone),
+        edition_id=constants.edition_id,
+        edition_name=constants.edition_name,
+    )

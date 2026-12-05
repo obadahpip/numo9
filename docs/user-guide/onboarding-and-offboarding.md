@@ -49,17 +49,42 @@ audit log with who did it and the note.
 The profile shows the direct-deposit status: none, pending, verified, or **unverified** (details
 entered without a verified submission). The audit log records each step, never the numbers.
 
+## TD1 — personal tax credits
+
+Every employee hands in two forms each year: the **federal TD1** and the one of their province or
+territory of employment (**TD1ON**, **TD1BC** …; in Quebec, Revenu Québec's **TP-1015.3**).
+Numo9 stores what they claim — not only a scan:
+
+- the **total claim amount** (and the form's lines, which must add up to it), the **additional
+  tax** to deduct on every pay, and the boxes **more than one employer or payer** and
+  **non-resident** (the claim on the form is then 0), **income below the total claim** (exempt:
+  no income tax), **prescribed northern zone** (TD1-IN);
+- the **claim code**, worked out from the claim-code table of the payroll tables in force (the
+  CRA edition loaded by the Platform Owner — data, never code): code 0 for a claim of 0, 1 for the
+  basic personal amount, and so on; **E** when exempt; **X** when the claim is above the table
+  (the amount itself is then used). The January and July editions each use their own table;
+- the **signed form** (PDF or photo, virus-scanned), attached to the record.
+
+A form handed in mid-year applies from the date entered; earlier forms stay as they were. When
+both forms of the year are on file, the onboarding task "TD1 and provincial TD1 captured" is
+completed.
+
+**TD1 missing.** Without a form, payroll uses the **basic personal amount** of the payroll tables
+(federal and provincial — claim code 1) and warns: "Luc Tremblay has no 2026 TD1ON. The basic
+personal amount is used until one is entered." The warning appears in the pay-run pre-flight (and
+on the profile with the TD1 screen); it never blocks the run. A worker who moves to another province needs that
+province's form from the move. Contractors paid without withholding need no TD1.
+
 ## Coming next
 
-The TD1 records with claim codes and the "TD1 missing" warning, the offboarding wizard (last day,
-ROE reason, final-pay run draft, vacation payout, end of self-service access), the checklist,
-TD1 and direct-deposit screens and their API arrive with the next M-04 tasks; pay runs (N-02)
-complete the final-pay tasks.
+The offboarding wizard (last day, ROE reason, final-pay run draft, vacation payout, end of
+self-service access), the checklist, TD1 and direct-deposit screens and their API arrive with the
+next M-04 tasks; pay runs (N-02) complete the final-pay tasks.
 
 ## For developers
 
 - Models: `ChecklistTemplate`, `ChecklistTask`, `WorkerChecklist`, `WorkerChecklistItem`,
-  `DirectDepositSubmission` — see the [data dictionary](../reference/data-dictionary.md#people-onboarding).
+  `DirectDepositSubmission`, `TD1Claim` — see the [data dictionary](../reference/data-dictionary.md#people-onboarding).
 - Services: `numo9.people.checklists` (`ensure_default_templates`, `default_template`,
   `instantiate`, `complete_item`, `skip_item`, `reopen_item`, `progress`, `overdue`),
   `numo9.people.direct_deposit` (`submit`, `attach_document`, `verify`, `reject`, `status`,
@@ -69,3 +94,19 @@ complete the final-pay tasks.
   `numo9.people.lifecycle`) start the job `numo9.people.instantiate_checklist` (A-08, idempotency
   key `<worker>:<kind>:<anchor date>`). Pay runs (N-02) and ROE (N-09) complete the offboarding
   tasks `final_pay`, `vacation_payout` and `roe`.
+- **TD1 seam for payroll** (`numo9.people.td1`) — the pay-run pre-flight (N-02-T06) and the
+  statutory engine (N-04) call only these:
+  - `missing_td1(workers, pay_date)` → `[TD1Missing(worker, tax_year, forms, message, code=
+    "people.td1.missing")]` — one pre-flight **warning** per worker without the federal form or
+    the form of their province of employment on the pay date (contractor treatment excluded; no
+    payroll edition needed);
+  - `has_td1(worker, pay_date)` / `forms_missing(worker, pay_date)` → the same check for one
+    worker (`("TD1", "TD1ON")`);
+  - `claim_for(worker, pay_date)` → `TD1ForPay`: `federal` / `provincial` (`ClaimForPay`: form
+    name, `code`, `tc` — the claim amount to use —, total, `defaulted`, `exempt`, the form),
+    `province`, `additional_tax`, `prescribed_zone`, the edition, and `missing` / `td1_missing`.
+    A missing form is replaced by the edition's basic personal amount (BPAF / provincial BPA).
+    Raises `PayrollError` when no edition of the pay date's tax year is in force;
+  - `resolve(total, jurisdiction, day, exempt=False)` / `resolve_code(total, table)` — the
+    claim-code rule (M-04-T05); `capture`, `attach_signed_form`, `signed_forms`, `claims_of` —
+    recording forms (M-04-T04).

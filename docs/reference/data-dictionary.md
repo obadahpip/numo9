@@ -926,6 +926,25 @@ scrubbed of SIN / bank shapes; bank numbers recorded as `{"masked": true}`).
 The void cheque or bank letter is an A-06 attachment (`files_attachment`) with record type
 `people.DirectDepositSubmission`.
 
+#### `people_td1claim` — TD1 claim {#people-td1claim}
+
+One TD1 form of a worker for one jurisdiction and tax year (M-04-T04): the federal TD1, or the
+provincial / territorial one (TD1ON …, TP-1015.3 in Quebec).
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT` |
+| `jurisdiction` | varchar(3) | no | `FED` or a province / territory (`people_td1_jurisdiction_valid`); a provincial form only for a province of employment that year |
+| `tax_year`, `effective_from` | smallint, date | no | 2000–2100 (`people_td1_tax_year_range`); first pay date it applies to, in the tax year (default 1 January). One live form per worker, jurisdiction, year and start date (`people_td1_unique`) |
+| `total_claim_amount` | numeric(12,2) | no | ≥ 0 (`people_td1_total_positive`); 0 with more than one employer or as a non-resident |
+| `lines` | jsonb | no | The form's lines `{code: amount}`; when given they add up to the total |
+| `claim_code`, `claim_code_edition_id` | varchar(2), bigint → `payroll_payrolledition` | no, yes | `0` … `10`, `E` (exempt), `X` (the amount itself) or blank — worked out from the edition's claim-code table for `effective_from` (`people_td1_claim_code_valid`) |
+| `additional_tax` | numeric(12,2) | no | Extra tax per pay, ≥ 0 |
+| `multiple_employers`, `non_resident`, `exempt`, `prescribed_zone` | boolean | no | TD1 flags (claim 0; income below the total claim; TD1-IN) |
+| `source`, `signed_on` | varchar(14), date | no, yes | `self_service`, `hr` |
+
+The signed form is an A-06 attachment with record type `people.TD1Claim`.
+
 ### Worker classification (N-11) {#people-classification}
 
 User guide: [Worker classification](../user-guide/worker-classification.md). The factor-set tables

@@ -26726,6 +26726,14 @@ msgstr "Le %(form)s vise %(province)s, où la personne ne travaille pas en %(yea
 msgid "No %(year)s payroll tables are in force: the claim code can't be worked out yet."
 msgstr "Aucune table de paie de %(year)s n’est en vigueur : le code de demande ne peut pas encore être établi."
 
+#, python-format
+msgid "%(first)s or %(second)s"
+msgstr "%(first)s ou %(second)s"
+
+#, python-format
+msgid "%(name)s has no %(year)s %(forms)s. The basic personal amount is used until one is entered."
+msgstr "%(name)s n’a pas de %(forms)s pour %(year)s. Le montant personnel de base s’applique jusqu’à ce qu’un formulaire soit saisi."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
