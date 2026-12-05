@@ -615,7 +615,8 @@ class Position(AuditedModel, OrgOwnedModel):
 
     class Meta:
         ordering = ("department", "title")
-        verbose_name = _("position")
+        # Context: elsewhere "position" is an order (tab position), another French word.
+        verbose_name = pgettext_lazy("people", "position")
         verbose_name_plural = _("positions")
         constraints: ClassVar[list[models.BaseConstraint]] = [
             models.UniqueConstraint(
@@ -705,7 +706,10 @@ class WorkerAssignment(AuditedModel, OrgOwnedModel):
         Worker, on_delete=models.PROTECT, related_name="assignments", verbose_name=_("worker")
     )
     position = models.ForeignKey(
-        Position, on_delete=models.PROTECT, related_name="assignments", verbose_name=_("position")
+        Position,
+        on_delete=models.PROTECT,
+        related_name="assignments",
+        verbose_name=pgettext_lazy("people", "position"),
     )
     manager = models.ForeignKey(
         Worker,

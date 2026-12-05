@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:17-0500\n"
+"POT-Creation-Date: 2026-12-05 12:55-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18117,10 +18117,8 @@ msgstr "Pourcentage de rabais"
 msgid "supplier invoice number"
 msgstr "numéro de facture"
 
-#, fuzzy
-#| msgid "Statement"
 msgid "department"
-msgstr "Relevé"
+msgstr "service"
 
 msgid "holdback"
 msgstr ""
@@ -24091,3 +24089,122 @@ msgstr "Un NAS temporaire (qui commence par 9) doit avoir sa date d'expiration."
 #, python-format
 msgid "%(name)s (%(number)s) already has this SIN in this organisation."
 msgstr "%(name)s (%(number)s) a déjà ce NAS dans cette organisation."
+
+#, python-format
+msgid "A change can't start before the current assignment (%(start)s)."
+msgstr "Un changement ne peut pas commencer avant l'affectation actuelle (%(start)s)."
+
+msgid "A worker can't be their own manager."
+msgstr "Un travailleur ne peut pas être son propre gestionnaire."
+
+#, python-format
+msgid "%(manager)s reports to %(worker)s — choosing them as manager would make a loop."
+msgstr "%(manager)s relève de %(worker)s — le choisir comme gestionnaire créerait une boucle."
+
+msgid "parent department"
+msgstr "service parent"
+
+msgid "cost centre (tracking option)"
+msgstr "centre de coûts (option de suivi)"
+
+msgid "Payroll journal lines carry department = this value; the code when empty."
+msgstr "Les lignes d'écritures de paie portent service = cette valeur; le code si le champ est vide."
+
+msgid "departments"
+msgstr "services"
+
+msgid "Use up to 20 letters, digits, _ . or -, starting with a letter or digit."
+msgstr "Utilisez jusqu'à 20 lettres, chiffres, _ . ou -, en commençant par une lettre ou un chiffre."
+
+#, python-format
+msgid "Department code %(code)s is already used."
+msgstr "Le code de service %(code)s est déjà utilisé."
+
+msgid "Give the department a name."
+msgstr "Donnez un nom au service."
+
+#, python-format
+msgid "Journal lines already carry department %(option)s: the cost centre can't change (the code and name can)."
+msgstr "Des lignes d'écritures portent déjà le service %(option)s : le centre de coûts ne peut pas changer (le code et le nom, oui)."
+
+msgid "FTE"
+msgstr "ETP"
+
+msgid "pay grade minimum"
+msgstr "minimum de l'échelle salariale"
+
+msgid "pay grade maximum"
+msgstr "maximum de l'échelle salariale"
+
+msgctxt "people"
+msgid "position"
+msgstr "poste"
+
+msgid "positions"
+msgstr "postes"
+
+msgid "Give the position a title."
+msgstr "Donnez un titre au poste."
+
+#, python-format
+msgid "This department already has a position called %(title)s."
+msgstr "Ce service a déjà un poste nommé %(title)s."
+
+msgid "Choose a live department."
+msgstr "Choisissez un service actif."
+
+msgid "FTE is above zero, e.g. 1.0 or 0.5."
+msgstr "L'ETP est supérieur à zéro, par exemple 1,0 ou 0,5."
+
+#, python-format
+msgid "The maximum (%(max)s) is below the minimum (%(min)s)."
+msgstr "Le maximum (%(max)s) est inférieur au minimum (%(min)s)."
+
+msgid "manager"
+msgstr "gestionnaire"
+
+msgid "primary"
+msgstr "principale"
+
+msgid "assignment"
+msgstr "affectation"
+
+msgid "assignments"
+msgstr "affectations"
+
+msgid "The worker already has a primary assignment on some of these days."
+msgstr "Le travailleur a déjà une affectation principale pour certains de ces jours."
+
+msgid "The end can't be before the start."
+msgstr "La fin ne peut pas précéder le début."
+
+msgid "Choose a live position."
+msgstr "Choisissez un poste actif."
+
+msgid "Choose a live department of this organisation."
+msgstr "Choisissez un service actif de cette organisation."
+
+#, python-format
+msgid "%(department)s can't move under %(parent)s: that would make a loop."
+msgstr "%(department)s ne peut pas être placé sous %(parent)s : cela créerait une boucle."
+
+msgid "There's no such record."
+msgstr "Cet enregistrement n'existe pas."
+
+#, python-format
+msgid "People are assigned to %(department)s: reassign them first."
+msgstr "Des personnes sont affectées à %(department)s : réaffectez-les d'abord."
+
+#, python-format
+msgid "%(department)s has sub-departments: move or archive them first."
+msgstr "%(department)s a des sous-services : déplacez-les ou archivez-les d'abord."
+
+msgid "Choose a department."
+msgstr "Choisissez un service."
+
+#, python-format
+msgid "People hold %(position)s: reassign them first."
+msgstr "Des personnes occupent le poste %(position)s : réaffectez-les d'abord."
+
+msgid "Write the date as 2026-12-05."
+msgstr "Écrivez la date sous la forme 2026-12-05."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:17-0500\n"
+"POT-Creation-Date: 2026-12-05 12:55-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22209,4 +22209,123 @@ msgstr ""
 
 #, python-format
 msgid "%(name)s (%(number)s) already has this SIN in this organisation."
+msgstr ""
+
+#, python-format
+msgid "A change can't start before the current assignment (%(start)s)."
+msgstr ""
+
+msgid "A worker can't be their own manager."
+msgstr ""
+
+#, python-format
+msgid "%(manager)s reports to %(worker)s — choosing them as manager would make a loop."
+msgstr ""
+
+msgid "parent department"
+msgstr ""
+
+msgid "cost centre (tracking option)"
+msgstr ""
+
+msgid "Payroll journal lines carry department = this value; the code when empty."
+msgstr ""
+
+msgid "departments"
+msgstr ""
+
+msgid "Use up to 20 letters, digits, _ . or -, starting with a letter or digit."
+msgstr ""
+
+#, python-format
+msgid "Department code %(code)s is already used."
+msgstr ""
+
+msgid "Give the department a name."
+msgstr ""
+
+#, python-format
+msgid "Journal lines already carry department %(option)s: the cost centre can't change (the code and name can)."
+msgstr ""
+
+msgid "FTE"
+msgstr ""
+
+msgid "pay grade minimum"
+msgstr ""
+
+msgid "pay grade maximum"
+msgstr ""
+
+msgctxt "people"
+msgid "position"
+msgstr ""
+
+msgid "positions"
+msgstr ""
+
+msgid "Give the position a title."
+msgstr ""
+
+#, python-format
+msgid "This department already has a position called %(title)s."
+msgstr ""
+
+msgid "Choose a live department."
+msgstr ""
+
+msgid "FTE is above zero, e.g. 1.0 or 0.5."
+msgstr ""
+
+#, python-format
+msgid "The maximum (%(max)s) is below the minimum (%(min)s)."
+msgstr ""
+
+msgid "manager"
+msgstr ""
+
+msgid "primary"
+msgstr ""
+
+msgid "assignment"
+msgstr ""
+
+msgid "assignments"
+msgstr ""
+
+msgid "The worker already has a primary assignment on some of these days."
+msgstr ""
+
+msgid "The end can't be before the start."
+msgstr ""
+
+msgid "Choose a live position."
+msgstr ""
+
+msgid "Choose a live department of this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(department)s can't move under %(parent)s: that would make a loop."
+msgstr ""
+
+msgid "There's no such record."
+msgstr ""
+
+#, python-format
+msgid "People are assigned to %(department)s: reassign them first."
+msgstr ""
+
+#, python-format
+msgid "%(department)s has sub-departments: move or archive them first."
+msgstr ""
+
+msgid "Choose a department."
+msgstr ""
+
+#, python-format
+msgid "People hold %(position)s: reassign them first."
+msgstr ""
+
+msgid "Write the date as 2026-12-05."
 msgstr ""
