@@ -23767,3 +23767,109 @@ msgstr ""
 
 msgid "Reversal run posted"
 msgstr ""
+
+msgid "Neither"
+msgstr ""
+
+msgid "Not sure"
+msgstr ""
+
+msgid "leaning threshold"
+msgstr ""
+
+msgid "Share of the points one side needs for a leaning suggestion, e.g. 0.650."
+msgstr ""
+
+msgid "Québec note"
+msgstr ""
+
+msgid "The guide or ruling the questions follow."
+msgstr ""
+
+msgid "Seeded sets stay unconfirmed until the client confirms them."
+msgstr ""
+
+msgid "classification factor set"
+msgstr ""
+
+msgid "classification factor sets"
+msgstr ""
+
+msgid "The leaning threshold is more than 0.5 and at most 1."
+msgstr ""
+
+msgid "Only a draft factor set is published."
+msgstr ""
+
+msgid "Add at least one factor."
+msgstr ""
+
+#, python-format
+msgid "Every factor needs a question: %(factors)s."
+msgstr ""
+
+#, python-format
+msgid "Factor set %(set)s is published: create a new version to change it."
+msgstr ""
+
+msgid "factor set"
+msgstr ""
+
+msgid "guidance"
+msgstr ""
+
+msgid "classification factor"
+msgstr ""
+
+msgid "classification factors"
+msgstr ""
+
+msgid "question"
+msgstr ""
+
+msgid "help"
+msgstr ""
+
+msgid "question weight"
+msgstr ""
+
+msgid "Multiplies the answer's weight (1–5)."
+msgstr ""
+
+msgid "Yes indicates"
+msgstr ""
+
+msgid "Yes weight"
+msgstr ""
+
+msgid "Yes rationale"
+msgstr ""
+
+msgid "No indicates"
+msgstr ""
+
+msgid "No weight"
+msgstr ""
+
+msgid "No rationale"
+msgstr ""
+
+msgid "classification question"
+msgstr ""
+
+msgid "classification questions"
+msgstr ""
+
+#, python-format
+msgid "Use a weight from 1 to %(max)s."
+msgstr ""
+
+#, python-format
+msgid "Use a weight from 0 to %(max)s."
+msgstr ""
+
+msgid "Say why this answer points to a side: it is shown in the suggestion."
+msgstr ""
+
+msgid "An answer that points to a side needs a weight above 0."
+msgstr ""

@@ -25505,6 +25505,112 @@ msgstr "Paie annulée par une paie d’annulation"
 msgid "Reversal run posted"
 msgstr "Paie d’annulation comptabilisée"
 
+msgid "Neither"
+msgstr "Ni l’un ni l’autre"
+
+msgid "Not sure"
+msgstr "Pas certain"
+
+msgid "leaning threshold"
+msgstr "seuil de tendance"
+
+msgid "Share of the points one side needs for a leaning suggestion, e.g. 0.650."
+msgstr "Part des points qu’un côté doit obtenir pour une suggestion penchant de ce côté, p. ex. 0,650."
+
+msgid "Québec note"
+msgstr "Note pour le Québec"
+
+msgid "The guide or ruling the questions follow."
+msgstr "Le guide ou la décision sur lequel reposent les questions."
+
+msgid "Seeded sets stay unconfirmed until the client confirms them."
+msgstr "Les jeux préchargés restent non confirmés jusqu’à ce que le client les confirme."
+
+msgid "classification factor set"
+msgstr "jeu de facteurs de classification"
+
+msgid "classification factor sets"
+msgstr "jeux de facteurs de classification"
+
+msgid "The leaning threshold is more than 0.5 and at most 1."
+msgstr "Le seuil de tendance doit être supérieur à 0,5 et d’au plus 1."
+
+msgid "Only a draft factor set is published."
+msgstr "Seul un jeu de facteurs à l’état de brouillon peut être publié."
+
+msgid "Add at least one factor."
+msgstr "Ajoutez au moins un facteur."
+
+#, python-format
+msgid "Every factor needs a question: %(factors)s."
+msgstr "Chaque facteur doit avoir une question : %(factors)s."
+
+#, python-format
+msgid "Factor set %(set)s is published: create a new version to change it."
+msgstr "Le jeu de facteurs %(set)s est publié : créez une nouvelle version pour le modifier."
+
+msgid "factor set"
+msgstr "jeu de facteurs"
+
+msgid "guidance"
+msgstr "conseils"
+
+msgid "classification factor"
+msgstr "facteur de classification"
+
+msgid "classification factors"
+msgstr "facteurs de classification"
+
+msgid "question"
+msgstr "question"
+
+msgid "help"
+msgstr "aide"
+
+msgid "question weight"
+msgstr "poids de la question"
+
+msgid "Multiplies the answer's weight (1–5)."
+msgstr "Multiplie le poids de la réponse (1 à 5)."
+
+msgid "Yes indicates"
+msgstr "Oui indique"
+
+msgid "Yes weight"
+msgstr "Poids du oui"
+
+msgid "Yes rationale"
+msgstr "Justification du oui"
+
+msgid "No indicates"
+msgstr "Non indique"
+
+msgid "No weight"
+msgstr "Poids du non"
+
+msgid "No rationale"
+msgstr "Justification du non"
+
+msgid "classification question"
+msgstr "question de classification"
+
+msgid "classification questions"
+msgstr "questions de classification"
+
+#, python-format
+msgid "Use a weight from 1 to %(max)s."
+msgstr "Utilisez un poids de 1 à %(max)s."
+
+#, python-format
+msgid "Use a weight from 0 to %(max)s."
+msgstr "Utilisez un poids de 0 à %(max)s."
+
+msgid "Say why this answer points to a side: it is shown in the suggestion."
+msgstr "Indiquez pourquoi cette réponse penche d’un côté : la raison figure dans la suggestion."
+
+msgid "An answer that points to a side needs a weight above 0."
+msgstr "Une réponse qui penche d’un côté doit avoir un poids supérieur à 0."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
