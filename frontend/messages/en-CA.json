@@ -10180,6 +10180,27 @@
       "tabs": "Employee record",
       "terminationDate": "Termination date",
       "unsaved": "Unsaved changes"
+    },
+    "masked": {
+      "bank": "Bank account",
+      "cancel": "Cancel",
+      "close": "Close",
+      "confirm": "Confirm",
+      "confirmBody": "Revealing a SIN or bank account needs your password. It stays confirmed for 5 minutes, and the reveal is logged.",
+      "confirmTitle": "Confirm it's you",
+      "emptyBank": "No bank details on file",
+      "emptySin": "No SIN on file",
+      "failed": "The value couldn't be shown. Try again.",
+      "hide": "Hide · {time}",
+      "maskedDescription": "{field}, masked, ends in {digits}",
+      "noPermission": "You don't have permission to see the full value.",
+      "password": "Password",
+      "remasked": "{field} masked again",
+      "reveal": "Reveal",
+      "revealedAnnouncement": "{field} shown for {seconds, number} seconds",
+      "revealing": "Checking…",
+      "sin": "SIN",
+      "wrongPassword": "That password isn't right. Try again."
     }
   },
   "kpis": {

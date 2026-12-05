@@ -460,3 +460,79 @@ export const prm = defineMessages({
     description: "Badge while the form has changes",
   },
 });
+
+/** MaskedField labels and the reveal / password confirmation flow (M-01-T13). */
+export const mfm = defineMessages({
+  sin: { id: "people.masked.sin", defaultMessage: "SIN", description: "Field name" },
+  bank: {
+    id: "people.masked.bank",
+    defaultMessage: "Bank account",
+    description: "Field name",
+  },
+  reveal: { id: "people.masked.reveal", defaultMessage: "Reveal", description: "Button" },
+  revealing: {
+    id: "people.masked.revealing",
+    defaultMessage: "Checking…",
+    description: "Reveal button while the value loads",
+  },
+  hide: {
+    id: "people.masked.hide",
+    defaultMessage: "Hide · {time}",
+    description: "Re-mask button with the countdown (0:47)",
+  },
+  maskedDescription: {
+    id: "people.masked.maskedDescription",
+    defaultMessage: "{field}, masked, ends in {digits}",
+    description: "What screen readers hear for a masked value",
+  },
+  revealedAnnouncement: {
+    id: "people.masked.revealedAnnouncement",
+    defaultMessage: "{field} shown for {seconds, number} seconds",
+    description: "Live announcement after a reveal",
+  },
+  remasked: {
+    id: "people.masked.remasked",
+    defaultMessage: "{field} masked again",
+    description: "Live announcement when the value is hidden again",
+  },
+  emptySin: {
+    id: "people.masked.emptySin",
+    defaultMessage: "No SIN on file",
+    description: "Empty SIN",
+  },
+  emptyBank: {
+    id: "people.masked.emptyBank",
+    defaultMessage: "No bank details on file",
+    description: "Empty bank details",
+  },
+  confirmTitle: {
+    id: "people.masked.confirmTitle",
+    defaultMessage: "Confirm it's you",
+    description: "Password confirmation dialog title",
+  },
+  confirmBody: {
+    id: "people.masked.confirmBody",
+    defaultMessage:
+      "Revealing a SIN or bank account needs your password. It stays confirmed for 5 minutes, and the reveal is logged.",
+    description: "Password confirmation dialog body",
+  },
+  password: { id: "people.masked.password", defaultMessage: "Password", description: "Field" },
+  confirm: { id: "people.masked.confirm", defaultMessage: "Confirm", description: "Button" },
+  cancel: { id: "people.masked.cancel", defaultMessage: "Cancel", description: "Button" },
+  close: { id: "people.masked.close", defaultMessage: "Close", description: "Dialog ×" },
+  wrongPassword: {
+    id: "people.masked.wrongPassword",
+    defaultMessage: "That password isn't right. Try again.",
+    description: "Password confirmation refused",
+  },
+  noPermission: {
+    id: "people.masked.noPermission",
+    defaultMessage: "You don't have permission to see the full value.",
+    description: "Reveal refused (403)",
+  },
+  failed: {
+    id: "people.masked.failed",
+    defaultMessage: "The value couldn't be shown. Try again.",
+    description: "Reveal failed",
+  },
+});
