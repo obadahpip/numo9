@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:47-0500\n"
+"POT-Creation-Date: 2026-12-05 13:51-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5110,6 +5110,12 @@ msgstr ""
 msgid "Run late interest, record supplier interest and change the credit-terms accounts"
 msgstr ""
 
+msgid "See the finance reports (loan continuity, interest, schedule summary, credit terms, shareholder loans), the finance KPIs and the tax-adjustment suggestions"
+msgstr ""
+
+msgid "Create the draft tax-adjustment journals the finance reports suggest"
+msgstr ""
+
 msgid "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date"
 msgstr ""
 
@@ -7720,6 +7726,123 @@ msgstr ""
 msgid "Interest charge"
 msgstr ""
 
+msgid "Leverage"
+msgstr ""
+
+msgid "Debt service"
+msgstr ""
+
+msgid "No early-payment discount was missed in the period."
+msgstr ""
+
+msgid "Total debt"
+msgstr ""
+
+msgid "Closing balance of the borrowed loans at the period end."
+msgstr ""
+
+msgid "Current portion of debt"
+msgstr ""
+
+msgid "Principal of the borrowed loans due within 12 months of the period end."
+msgstr ""
+
+msgid "Average debt"
+msgstr ""
+
+msgid "Borrowed loans' balance before the period plus at its end, divided by 2."
+msgstr ""
+
+msgid "Equity"
+msgstr ""
+
+msgid "Total equity at the period end (assets less liabilities)."
+msgstr ""
+
+msgid "Interest expense"
+msgstr ""
+
+msgid "Net movement of the interest expense accounts (loans and credit terms)."
+msgstr ""
+
+msgid "EBITDA"
+msgstr ""
+
+msgid "Net income plus income taxes, amortization and interest expense."
+msgstr ""
+
+msgid "Principal and interest of the loan payments posted in the period."
+msgstr ""
+
+msgid "Discounts captured"
+msgstr ""
+
+msgid "Early-payment discounts taken on bills paid in the period."
+msgstr ""
+
+msgid "Discounts available"
+msgstr ""
+
+msgid "Discounts captured plus discounts missed in the period."
+msgstr ""
+
+msgid "Discount rate missed"
+msgstr ""
+
+msgid "Average discount rate of the bills whose discount was missed."
+msgstr ""
+
+msgid "Extra days of credit"
+msgstr ""
+
+msgid "Average days from the end of the missed discount window to the due date."
+msgstr ""
+
+msgid "Debt-to-equity"
+msgstr ""
+
+msgid "Total debt ÷ equity at the period end."
+msgstr ""
+
+msgid "Current portion ratio"
+msgstr ""
+
+msgid "Debt due within 12 months ÷ total debt, as a percentage."
+msgstr ""
+
+msgid "Average cost of debt"
+msgstr ""
+
+msgid "Interest expense ÷ average debt, annualised (× 365 ÷ days), as a percentage."
+msgstr ""
+
+msgid "Debt-service coverage"
+msgstr ""
+
+msgid "EBITDA ÷ principal and interest paid on loans in the period."
+msgstr ""
+
+msgid "Interest coverage"
+msgstr ""
+
+msgid "EBITDA ÷ interest expense."
+msgstr ""
+
+msgid "Early-payment discounts taken ÷ discounts offered, as a percentage."
+msgstr ""
+
+msgid "Cost of forgone discounts"
+msgstr ""
+
+msgid "Effective annual cost of the discounts missed: (d ÷ (1 − d)) × (365 ÷ extra days of credit), as a percentage."
+msgstr ""
+
+msgid "Finance KPIs"
+msgstr ""
+
+msgid "Up to four finance KPIs (debt, coverage, discounts), month or year to date."
+msgstr ""
+
 #, python-format
 msgid "Row %(row)s: “%(value)s” in %(column)s isn't an amount. Enter it like 1,234.56."
 msgstr ""
@@ -8413,9 +8536,6 @@ msgstr ""
 msgid "Loans receivable"
 msgstr ""
 
-msgid "Interest expense"
-msgstr ""
-
 msgid "Interest income"
 msgstr ""
 
@@ -8423,6 +8543,209 @@ msgid "Accrued interest payable"
 msgstr ""
 
 msgid "Accrued interest receivable"
+msgstr ""
+
+#, python-format
+msgid "There's no %(currency)s rate on %(date)s: %(loan)s is shown as long-term."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s uses the loan account of %(first)s: its figures are reported there."
+msgstr ""
+
+#, python-format
+msgid "%(loan)s: the loan account shows %(ledger)s, the schedule %(schedule)s on %(date)s."
+msgstr ""
+
+msgid "Discounts received (bills)"
+msgstr ""
+
+msgid "Discounts allowed (invoices)"
+msgstr ""
+
+msgid "Interest charged to customers"
+msgstr ""
+
+msgid "Interest charged by suppliers"
+msgstr ""
+
+msgid "Opening"
+msgstr ""
+
+msgid "Principal repaid"
+msgstr ""
+
+msgid "Interest charged"
+msgstr ""
+
+msgid "Interest paid"
+msgstr ""
+
+msgid "Closing"
+msgstr ""
+
+msgid "Current portion"
+msgstr ""
+
+msgid "Long-term portion"
+msgstr ""
+
+msgid "Loan continuity"
+msgstr ""
+
+msgid "Every loan rolled forward: opening, additions, principal repaid, interest, closing and the current / long-term split, tied to the GL."
+msgstr ""
+
+msgid "loan roll-forward"
+msgstr ""
+
+msgid "debt continuity"
+msgstr ""
+
+msgid "current portion of long-term debt"
+msgstr ""
+
+#, python-format
+msgid "Total %(group)s"
+msgstr ""
+
+#, python-format
+msgid "The closing balance %(closing)s differs from the loan accounts in the GL (%(gl)s)."
+msgstr ""
+
+msgid "Accrued (P&L)"
+msgstr ""
+
+msgid "Accrued − paid"
+msgstr ""
+
+msgid "Interest by loan and period"
+msgstr ""
+
+msgid "Interest expense and income by loan (or by month): accrued vs paid, tied to the GL interest accounts in each book."
+msgstr ""
+
+msgid "interest accrued"
+msgstr ""
+
+#, python-format
+msgid "Interest differs from the GL interest accounts by %(diff)s."
+msgstr ""
+
+msgid "Next payment"
+msgstr ""
+
+msgid "Principal — next 12 months"
+msgstr ""
+
+msgid "Interest — next 12 months"
+msgstr ""
+
+msgid "Cash required — next 12 months"
+msgstr ""
+
+msgid "Loan schedule summary"
+msgstr ""
+
+msgid "Every loan's balance, rate, next payment and the cash its schedule needs in the next 12 months, by loan or by month."
+msgstr ""
+
+msgid "cash requirement"
+msgstr ""
+
+msgid "debt maturity"
+msgstr ""
+
+#, python-format
+msgid "%(loan)s — next payment %(date)s"
+msgstr ""
+
+#, python-format
+msgid "%(count)s foreign-currency loan(s) have no rate and aren't in the totals."
+msgstr ""
+
+msgid "Tax share"
+msgstr ""
+
+msgid "GL"
+msgstr ""
+
+msgid "One-book entries"
+msgstr ""
+
+msgid "Discounts captured and missed, interest charged and received, tied to the GL discount and interest accounts."
+msgstr ""
+
+msgid "discounts captured"
+msgstr ""
+
+#, python-format
+msgid "%(row)s differs from the GL by %(diff)s."
+msgstr ""
+
+msgid "Amounts due to and from shareholders: balances, every movement and the interest, with review points for the tax return."
+msgstr ""
+
+msgid "due to shareholder"
+msgstr ""
+
+msgid "due from shareholder"
+msgstr ""
+
+msgid "due to the shareholder"
+msgstr ""
+
+msgid "due from the shareholder"
+msgstr ""
+
+msgid "Supplier interest (credit terms)"
+msgstr ""
+
+msgid "Late interest charged to customers"
+msgstr ""
+
+msgid "Tax adjustments (K-07)"
+msgstr ""
+
+msgid "Other entries on interest accounts"
+msgstr ""
+
+#, python-format
+msgid "Financing — %(report)s"
+msgstr ""
+
+msgid "Financing"
+msgstr ""
+
+msgid "Loans and interest: loan continuity, interest by loan, the next 12 months' payments, credit terms or shareholder loans, for the pack's period and book."
+msgstr ""
+
+#, python-format
+msgid "%(amount)s was already due from the shareholder at the start of the financial year (%(date)s): check when it must be repaid (ITA 15(2))."
+msgstr ""
+
+msgid "No interest is charged to the shareholder: a deemed interest benefit may apply (ITA 80.4)."
+msgstr ""
+
+#, python-format
+msgid "%(amount)s of interest owed to the shareholder is not paid yet: check when it can be deducted (ITA 78)."
+msgstr ""
+
+#, python-format
+msgid "There is no not-deductible penalty interest from %(start)s to %(end)s."
+msgstr ""
+
+msgid "The chart has no retained earnings account for the tax adjustment."
+msgstr ""
+
+#, python-format
+msgid "Not-deductible penalty interest %(start)s to %(end)s (Schedule 1 line 128)"
+msgstr ""
+
+msgid "Fines and penalties — not deductible"
+msgstr ""
+
+msgid "Enter a date (YYYY-MM-DD)."
 msgstr ""
 
 #, python-format
@@ -11395,9 +11718,6 @@ msgstr ""
 msgid "inventory roll-forward"
 msgstr ""
 
-msgid "Opening"
-msgstr ""
-
 msgid "Receipts"
 msgstr ""
 
@@ -11411,9 +11731,6 @@ msgid "Transfers"
 msgstr ""
 
 msgid "Assemblies"
-msgstr ""
-
-msgid "Closing"
 msgstr ""
 
 msgid "Closing value"
@@ -12670,6 +12987,21 @@ msgstr ""
 msgid "KPI thresholds"
 msgstr ""
 
+#, python-format
+msgid "Not included in your package: %(product)s."
+msgstr ""
+
+#, python-format
+msgid "compare %(value)s"
+msgstr ""
+
+#, python-format
+msgid "change %(value)s"
+msgstr ""
+
+msgid "The KPI group's tiles for the pack's period: value, compare, change, status and formula (Numo9 default or client)."
+msgstr ""
+
 msgid "See the management KPI dashboard, its explanations and exports"
 msgstr ""
 
@@ -13189,9 +13521,6 @@ msgid "Asset"
 msgstr ""
 
 msgid "Liability"
-msgstr ""
-
-msgid "Equity"
 msgstr ""
 
 msgid "Expense"
@@ -17837,12 +18166,15 @@ msgstr ""
 msgid "Overdrawn bank and cash accounts are presented as current liabilities (ASPE 1510)."
 msgstr ""
 
+msgid "The current portion of long-term debt (principal due within 12 months) is presented as a current liability; nothing is posted."
+msgstr ""
+
 #, python-format
 msgid "Bank overdraft — %(name)s"
 msgstr ""
 
 #, python-format
-msgid "Total %(group)s"
+msgid "Current portion of long-term debt — %(name)s"
 msgstr ""
 
 msgid "Assets"

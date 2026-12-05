@@ -71,6 +71,45 @@ F 52,000 → gross margin 38.4 %, contribution margin 31.1 %, GMROI 1.15, turnov
 49.9 days, sell-through 48.3 %, stock-out rate 6.2 %, break-even 2,825 units, margin of safety
 32.7 %.
 
+## The KPIs (group Finance)
+
+FN-05 · Feature key `finance.reports.read` (Finance product). Symbols are bound to the finance data
+sources below. Numo9 defaults until the client's finance KPIs are approved
+([Client KPIs — Finance](client-kpis.md#finance-kpis-fn-05)).
+
+| Section | KPI | Formula (Numo9 default) | Unit · decimals | Direction | Meaning |
+|---|---|---|---|---|---|
+| Leverage | Debt-to-equity (`kpi.finance.debt_to_equity`) | `TD / E` | × · 2 | lower | Borrowed loans' balance per dollar of equity at the period end |
+| Leverage | Current portion ratio (`…current_portion_ratio_pct`) | `CD / TD * 100` | % · 1 | lower | Share of the debt due within 12 months |
+| Leverage | Average cost of debt (`…average_cost_of_debt_pct`) | `IE / AD * 365 / N * 100` | % · 2 | lower | Interest expense on average debt, annualised |
+| Debt service | Debt-service coverage (`…dscr`) | `EB / DS` | × · 2 | higher | EBITDA per dollar of principal and interest paid on loans |
+| Debt service | Interest coverage (`…interest_coverage`) | `EB / IE` | × · 1 | higher | EBITDA per dollar of interest expense |
+| Credit terms | Discounts captured (`…discounts_captured_pct`) | `DC / DA * 100` | % · 1 | higher | Early-payment discounts taken out of those offered |
+| Credit terms | Cost of forgone discounts (`…forgone_discount_cost_pct`) | `(d / (1 - d)) * (365 / W) * 100` | % · 1 | lower | Effective annual cost of the discounts missed (the FN-04 cost-of-forgoing formula on the period's averages) |
+
+Worked examples: `backend/tests/fixtures/analytics/default_finance_kpis.yaml` (e.g. TD 218,064.33,
+E 153,566.43 → 1.42; IE 3,018.48, AD 220,241.74, N 90 → 5.56 %; d 0.02, W 20 → 37.2 %).
+
+Finance data sources (`numo9.finance.kpis`, accounting book unless the evaluation asks another):
+
+| Code | Symbol | Unit | Definition |
+|---|---|---|---|
+| `total_debt` | TD | CAD | Closing balance of the borrowed loans at the period end (loan continuity) |
+| `current_debt` | CD | CAD | Their current portion at the period end |
+| `average_debt` | AD | CAD | (Balance the day before the period + balance at its end) ÷ 2 |
+| `equity` | E | CAD | Assets − liabilities at the period end |
+| `interest_expense` | IE | CAD | Net movement of the interest expense accounts (loans' interest accounts, credit-terms interest expense and penalty accounts) |
+| `ebitda` | EB | CAD | Net income + income taxes + amortization + interest expense |
+| `debt_service` | DS | CAD | Principal (extra included) + interest of the borrowed loans' payments posted in the period |
+| `discounts_captured` | DC | CAD | Discounts taken on bills paid in the period (FN-04) |
+| `discounts_available` | DA | CAD | Discounts captured + missed (FN-04) |
+| `missed_discount_rate` | d | ratio | Discount rate of the bills whose discount was missed, weighted by the amount missed; n/a `finance.no_missed_discounts` when none |
+| `missed_credit_days` | W | days | Days from the end of their discount window to their due date, weighted the same way |
+
+The KPI data version also follows the loans' schedule versions (a recalculation changes the
+current portion without posting). The K-05 widget **Finance KPIs** (`finance_kpis`) shows four of
+them; the K-06 sections are `kpis_finance` and `financing` ([Finance reports](../user-guide/finance-reports.md)).
+
 ## Data sources
 
 The fixed catalogue (`numo9.kpis.sources`) — the only figures a formula can read; there is no free
@@ -152,9 +191,13 @@ A deliverable adds a **group** of KPIs without touching H-13 (`numo9.kpis.regist
 5. **Migration** — a data migration with `numo9.formulas.seeding.seed_operation(*formulas)` and
    `numo9.kpis.registry.seed_operation(*specs)`; both are also re-seeded after every migrate.
 6. **Widget and pack** — the K-05 widget "Management KPIs" takes a `group` setting; call
-   `numo9.kpis.pack.register_group_section("<group>")` to contribute a management-pack section.
+   `numo9.kpis.pack.register_group_section("<group>")` to contribute a management-pack section
+   (also a K-06 section type `kpis_<group>`).
+7. **Data version** — append `fn(organisation)` to `numo9.kpis.evaluation.VERSION_PARTS` when the
+   group's sources read data that changes without a posting (FN-05: loan schedule versions).
 
-The K-06 management pack (built separately) picks up `numo9.kpis.pack.SECTIONS`:
+Since FN-05-T16 each group section is also a K-06 section type `kpis_<group>` in the pack builder
+(`kpis_inventory`, `kpis_finance`). The stand-alone registry `numo9.kpis.pack.SECTIONS` stays:
 `SECTIONS["kpis.inventory"].build(organisation, start, end, compare="previous")` returns a plain,
 translated section — title, gate (when the product is missing), columns and one row per KPI with
 value and compare value with units, change, status words and formula kind.
