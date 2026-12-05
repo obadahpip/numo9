@@ -108,6 +108,36 @@ step. Copying from Numo9 gives Excel the formulas as written.
 - **Comments**: **Comment** (or **Shift+F2**) adds, changes or deletes the active cell's comment
   (2,000 characters). A small corner marks commented cells; the comment keeps who wrote it and when.
 
+## Ledger values
+
+A sheet can pull figures straight from the books, in the accounting or the tax book. Select a
+cell and choose **Insert ledger value**: pick the account (or a range of codes for a trial
+balance), the dates (this month, last month, this or last calendar year, or your own) and the
+book; the formula is shown before you insert it, so you never have to type it.
+
+| Function | Gives |
+|---|---|
+| `GL(account, from, to, [book])` | The account's movement between two dates |
+| `GLBAL(account, date, [book])` | The account's balance at a date |
+| `TB(range, date, [book])` | The trial balance of a range of codes ("5000:5999"; "*" = all) |
+| `GLTAX(code, from, to)` | Tax posted with a tax code, or one tax (`gst_hst`, `qst`, `pst`) |
+| `ASSETNBV(type, date, [book])` | Net book value of an asset type (tax book: closing UCC of the class) |
+
+- Amounts are **debit-positive**, like the trial balance: revenue and liabilities are negative
+  (write `=-GL("4000", …)` to show sales as a positive number). The book is `"accounting"`
+  unless you write `"tax"` or `"both"` (the lines common to the two books).
+- Ledger cells have a small blue corner marker. With such a cell selected, **Account
+  transactions** opens the report behind the figure for the same account, dates and book.
+- Values are worked out when the sheet opens. When someone posts a journal while the sheet is
+  open, a banner says the ledger values are out of date and the cells turn grey and italic;
+  **Refresh all** recalculates every tab in one go.
+- Renumbering an account doesn't break a sheet: the formula follows the account and shows its
+  new code.
+- You only see figures you're allowed to see: without access to account balances (or to tax
+  returns, fixed assets or the CCA schedule) a cell shows `#NOACCESS`.
+
+Full rules: [Sheets ledger functions](../architecture/sheets-ledger-functions.md).
+
 ## Keyboard shortcuts
 
 The same list opens in the sheet with **Ctrl+/** (⌘+/ on a Mac). In French the keys are named
