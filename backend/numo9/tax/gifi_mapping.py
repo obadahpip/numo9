@@ -5,7 +5,17 @@
   ``GifiMapping``), ``account`` (the account's base ``Account.gifi``), ``inherited`` (the parent's
   resolution, for a sub-account without its own) or ``none``. Rules: ``numo9.tax.gifi_models``.
 - ``validate_mapping(account, code)`` — the code exists on the CRA list, is not a total line and
-  fits the account (G-07-T04 range and section rules); raises ``GifiError``.
+  fits the account (G-07-T04): a balance-sheet account (asset, liability, equity) maps into the
+  balance-sheet range 1000–3849, an income-statement account (revenue, expense) into 7000–9999
+  (other comprehensive income 7000–7020 and the income statement 8000–9999): "Revenue mapped to
+  1000" is refused (``tax.gifi.range``); inside its range the code's section must fit the type
+  (``TYPE_GIFI_SECTIONS``: a liability can't map to an equity line, ``tax.gifi.section``);
+  raises ``GifiError``.
+- ``unmapped(organisation, on)`` — active accounts without a mapping on ``on`` (the mapper's
+  "Unmapped: n" badge, gap-30); ``blockers(organisation, year_end)`` — the accounts that stop an
+  export: every account with a tax-book figure for the year (``gifi_figures``) whose mapping is
+  missing (``unmapped``) or no longer valid (``invalid``: a retired code, a code that no longer
+  fits).
 - ``set_mapping(account, code, effective_from=None)`` — without a date the account's base mapping
   changes (``Account.gifi``, audited by C-01); with a date a dated mapping is created or replaced
   for that date.
@@ -21,7 +31,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils.translation import gettext as _
 
-from numo9.ledger.models import Account, GifiCode
+from numo9.ledger.models import TYPE_GIFI_SECTIONS, Account, AccountType, GifiCode, GifiSection
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
 
@@ -46,6 +56,44 @@ class Resolved:
 NONE = Resolved(None, "none")
 
 
+#: (first, last) GIFI code an account of each statement may map to.
+BALANCE_SHEET_RANGE = (1000, 3849)
+INCOME_STATEMENT_RANGE = (7000, 9999)
+BALANCE_SHEET_TYPES = frozenset({AccountType.ASSET, AccountType.LIABILITY, AccountType.EQUITY})
+
+
+def range_of(account_type: str) -> tuple[int, int]:
+    return BALANCE_SHEET_RANGE if account_type in BALANCE_SHEET_TYPES else INCOME_STATEMENT_RANGE
+
+
+def fit_error(account: Account, gifi: GifiCode) -> GifiError | None:
+    """Why ``gifi`` doesn't fit ``account`` (range, then section), or None."""
+    first, last = range_of(account.type)
+    if not first <= int(gifi.code) <= last:
+        if account.type in BALANCE_SHEET_TYPES:
+            message = _(
+                "%(code)s is an income-statement code: a balance-sheet account maps to a GIFI "
+                "code from 1000 to 3849."
+            )
+        else:
+            message = _(
+                "%(code)s is a balance-sheet code: a revenue or expense account maps to a GIFI "
+                "code from 8000 to 9999 (7000–7020 for other comprehensive income)."
+            )
+        return GifiError(message % {"code": gifi.code}, code="tax.gifi.range")
+    if gifi.section not in TYPE_GIFI_SECTIONS[account.type]:
+        return GifiError(
+            _("GIFI %(code)s is in %(section)s: it doesn't fit a %(type)s account.")
+            % {
+                "code": gifi.code,
+                "section": GifiSection(gifi.section).label,
+                "type": AccountType(account.type).label.lower(),
+            },
+            code="tax.gifi.section",
+        )
+    return None
+
+
 def validate_mapping(account: Account, code: str | None) -> GifiCode:
     """The ``GifiCode`` the account may map to, or ``GifiError`` (module docstring)."""
     gifi = GifiCode.objects.filter(code=(code or "").strip()).first()
@@ -60,6 +108,9 @@ def validate_mapping(account: Account, code: str | None) -> GifiCode:
             % {"code": gifi.code, "description": gifi.description},
             code="tax.gifi.total",
         )
+    error = fit_error(account, gifi)
+    if error is not None:
+        raise error
     return gifi
 
 
@@ -153,3 +204,53 @@ def set_mapping(
         mapping.note = note
         mapping.save()
     return Resolved(gifi.code, "mapping", effective_from)
+
+
+# ---- unmapped accounts and export blockers (G-07-T04) ------------------------------------------
+
+
+@dataclass(frozen=True)
+class Blocker:
+    account: Account
+    reason: str  # "unmapped" or "invalid"
+    amount: Any  # the tax-book figure (debit − credit)
+    gifi: str | None = None
+    detail: str = ""
+
+
+def unmapped(organisation: Organisation, on: dt.date) -> list[Account]:
+    """Active accounts with no GIFI mapping on ``on``, in code order."""
+    resolved = resolve(organisation, on)
+    accounts = Account._base_manager.filter(
+        organisation=organisation, deleted_at__isnull=True, status="active"
+    ).order_by("code")
+    return [account for account in accounts if resolved.get(account.pk, NONE).code is None]
+
+
+def blockers(organisation: Organisation, year_end: dt.date) -> list[Blocker]:
+    """Accounts with a tax-book figure for the year whose mapping is missing or invalid."""
+    from .gifi_figures import figures
+
+    data = figures(organisation, year_end)
+    resolved = resolve(organisation, year_end)
+    codes = {row.code: row for row in GifiCode.objects.all()}
+    found: list[Blocker] = []
+    for account_id, amount in data.amounts.items():
+        account = data.accounts[account_id]
+        mapping = resolved.get(account_id, NONE)
+        if mapping.code is None:
+            found.append(Blocker(account, "unmapped", amount))
+            continue
+        gifi = codes.get(mapping.code)
+        error: GifiError | None
+        if gifi is None or not gifi.is_assignable:
+            error = GifiError(
+                _("%(code)s can't be used: it is a total line or no longer on the CRA list.")
+                % {"code": mapping.code},
+                code="tax.gifi.total",
+            )
+        else:
+            error = fit_error(account, gifi)
+        if error is not None:
+            found.append(Blocker(account, "invalid", amount, mapping.code, error.messages[0]))
+    return sorted(found, key=lambda item: (item.account.code.casefold(), item.account.pk))

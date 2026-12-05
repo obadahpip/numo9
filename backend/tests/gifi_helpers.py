@@ -45,3 +45,36 @@ def new_account(org: Organisation, code: str, name: str, subtype: str, **values:
         )
         row.save()
         return row
+
+
+def post(
+    org: Organisation,
+    lines: list[tuple[Any, str, str]],
+    *,
+    book: str = "both",
+    date: Any = None,
+    **fields: Any,
+) -> Any:
+    """A posted journal of ``(account or template code, debit, credit)`` lines in ``book``."""
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.ledger.services import post_journal
+    from numo9.ledger.validation import JournalSpec, LineSpec
+
+    with org_context(org):
+        spec = JournalSpec(
+            date=date or dt.date(2026, 6, 30),
+            lines=tuple(
+                LineSpec(
+                    target if isinstance(target, Account) else account(org, target),
+                    debit=Decimal(dr),
+                    credit=Decimal(cr),
+                    book=book,
+                )
+                for target, dr, cr in lines
+            ),
+            narration=fields.pop("narration", "Trading"),
+            **fields,
+        )
+        return post_journal(spec, organisation=org, caller=fields.pop("caller", None))
