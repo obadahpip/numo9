@@ -1,0 +1,45 @@
+{
+ "description": "Built-in HR letter templates (M-05-T02), seeded for every organisation in English (en-ca). Each has an i18n_key shared by its French (fr-ca) variant slot (M-05-T11). Bodies use only merge tags of the registry (numo9.hrdocs.merge); paragraphs are separated by blank lines. Wording is a starting point the organisation edits; it is not legal advice.",
+ "templates": [
+  {
+   "key": "employment_offer",
+   "letter_type": "employment_offer",
+   "i18n_key": "hrdocs.template.employment_offer",
+   "name": "Employment offer",
+   "subject": "Offer of employment — {{ org.display_name }}",
+   "body": "{{ dates.today }}\n\n{{ worker.full_name }}\n{{ worker.address }}\n{{ worker.city_line }}\n\nDear {{ worker.first_name }},\n\nWe are pleased to offer you the position of {{ position.title }} in {{ position.department }}, reporting to {{ manager.full_name }}. Your first day will be {{ dates.effective }}.\n\nYour annual salary will be {{ salary.annual }}, paid {{ salary.pay_frequency }}, less the deductions required by law. Your vacation, vacation pay and statutory holidays will be at least what the employment standards of {{ worker.province_name }} provide.\n\nTo accept this offer, please sign and return a copy of this letter. We look forward to working with you.\n\nSincerely,\n\n{{ letter.signatory_name }}\n{{ letter.signatory_title }}\n{{ org.legal_name }}"
+  },
+  {
+   "key": "employment_confirmation",
+   "letter_type": "employment_confirmation",
+   "i18n_key": "hrdocs.template.employment_confirmation",
+   "name": "Confirmation of employment",
+   "subject": "Confirmation of employment — {{ worker.full_name }}",
+   "body": "{{ dates.today }}\n\nTo whom it may concern,\n\nThis letter confirms that {{ worker.full_name }} has been employed by {{ org.legal_name }} since {{ worker.hire_date }}. {{ worker.first_name }} currently holds the position of {{ position.title }} in {{ position.department }}, with an annual salary of {{ salary.annual }}.\n\nFor any question about this confirmation, please contact us at {{ org.phone }} or {{ org.email }}.\n\nSincerely,\n\n{{ letter.signatory_name }}\n{{ letter.signatory_title }}\n{{ org.legal_name }}"
+  },
+  {
+   "key": "salary_change",
+   "letter_type": "salary_change",
+   "i18n_key": "hrdocs.template.salary_change",
+   "name": "Salary change",
+   "subject": "Change to your salary",
+   "body": "{{ dates.today }}\n\n{{ worker.full_name }}\n\nDear {{ worker.first_name }},\n\nWe are pleased to confirm that, from {{ dates.effective }}, your annual salary as {{ position.title }} will be {{ salary.annual }}, paid {{ salary.pay_frequency }}.\n\nAll other terms of your employment stay the same. Thank you for your continued contribution to {{ org.display_name }}.\n\nSincerely,\n\n{{ letter.signatory_name }}\n{{ letter.signatory_title }}"
+  },
+  {
+   "key": "termination",
+   "letter_type": "termination",
+   "i18n_key": "hrdocs.template.termination",
+   "name": "Termination of employment",
+   "subject": "Your employment with {{ org.display_name }}",
+   "body": "{{ dates.today }}\n\n{{ worker.full_name }}\n{{ worker.address }}\n{{ worker.city_line }}\n\nDear {{ worker.first_name }},\n\nThis letter confirms that your employment with {{ org.legal_name }} as {{ position.title }} will end on {{ dates.last_day }}.\n\nYou will receive your final pay, including any vacation pay owing, as the employment standards of {{ worker.province_name }} require. We will issue your Record of Employment (ROE) to Service Canada.\n\nPlease return any property of {{ org.display_name }} by your last day. If you have questions, please contact {{ letter.signatory_name }}.\n\nSincerely,\n\n{{ letter.signatory_name }}\n{{ letter.signatory_title }}"
+  },
+  {
+   "key": "reference",
+   "letter_type": "reference",
+   "i18n_key": "hrdocs.template.reference",
+   "name": "Reference letter",
+   "subject": "Reference for {{ worker.full_name }}",
+   "body": "{{ dates.today }}\n\nTo whom it may concern,\n\n{{ worker.full_name }} worked for {{ org.legal_name }} from {{ worker.hire_date }} to {{ worker.termination_date }}, most recently as {{ position.title }} in {{ position.department }}.\n\nWe are happy to recommend {{ worker.first_name }}. For more information, please contact us at {{ org.phone }} or {{ org.email }}.\n\nSincerely,\n\n{{ letter.signatory_name }}\n{{ letter.signatory_title }}\n{{ org.legal_name }}"
+  }
+ ]
+}

@@ -24462,3 +24462,59 @@ msgstr ""
 
 msgid "Forwarding address for tax slips confirmed"
 msgstr ""
+
+msgid "HR documents"
+msgstr ""
+
+msgid "Employment offer"
+msgstr ""
+
+msgid "Confirmation of employment"
+msgstr ""
+
+msgid "Salary change"
+msgstr ""
+
+msgid "Termination of employment"
+msgstr ""
+
+msgid "Reference letter"
+msgstr ""
+
+msgid "Other letter"
+msgstr ""
+
+msgid "letter type"
+msgstr ""
+
+msgid "email subject"
+msgstr ""
+
+msgid "body"
+msgstr ""
+
+msgid "built-in"
+msgstr ""
+
+msgid "translation key"
+msgstr ""
+
+msgid "letter template"
+msgstr ""
+
+msgid "letter templates"
+msgstr ""
+
+msgid "Choose the kind of letter."
+msgstr ""
+
+msgid "Choose English (Canada) or French (Canada)."
+msgstr ""
+
+#, python-format
+msgid "The letter is too long (at most %(max)s characters)."
+msgstr ""
+
+#, python-format
+msgid "There is already a template called %(name)s in this language."
+msgstr ""

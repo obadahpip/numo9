@@ -26200,6 +26200,62 @@ msgstr "Solde de vacances payé"
 msgid "Forwarding address for tax slips confirmed"
 msgstr "Adresse de réexpédition des feuillets d’impôt confirmée"
 
+msgid "HR documents"
+msgstr "Documents RH"
+
+msgid "Employment offer"
+msgstr "Offre d’emploi"
+
+msgid "Confirmation of employment"
+msgstr "Attestation d’emploi"
+
+msgid "Salary change"
+msgstr "Changement de salaire"
+
+msgid "Termination of employment"
+msgstr "Fin d’emploi"
+
+msgid "Reference letter"
+msgstr "Lettre de recommandation"
+
+msgid "Other letter"
+msgstr "Autre lettre"
+
+msgid "letter type"
+msgstr "type de lettre"
+
+msgid "email subject"
+msgstr "objet du courriel"
+
+msgid "body"
+msgstr "texte"
+
+msgid "built-in"
+msgstr "intégré"
+
+msgid "translation key"
+msgstr "clé de traduction"
+
+msgid "letter template"
+msgstr "modèle de lettre"
+
+msgid "letter templates"
+msgstr "modèles de lettres"
+
+msgid "Choose the kind of letter."
+msgstr "Choisissez le type de lettre."
+
+msgid "Choose English (Canada) or French (Canada)."
+msgstr "Choisissez anglais (Canada) ou français (Canada)."
+
+#, python-format
+msgid "The letter is too long (at most %(max)s characters)."
+msgstr "La lettre est trop longue (au plus %(max)s caractères)."
+
+#, python-format
+msgid "There is already a template called %(name)s in this language."
+msgstr "Il existe déjà un modèle nommé %(name)s dans cette langue."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
