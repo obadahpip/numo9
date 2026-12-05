@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "title": "Canadian corporate income tax rates and business limits (G-08-T02) — CLIENT TO CONFIRM",
+  "status": "client to confirm: seeded from published 2026 tables, not yet confirmed by the client",
+  "source": "Federal: Income Tax Act ss. 123 (38 % basic rate), 124 (10 % provincial abatement), 123.4 (13 % general rate reduction), 125 (19 % small business deduction, $500,000 business limit); CRA 'Corporation tax rates' (canada.ca, Revenue Agency, corporations). Provinces and territories: KPMG 'Federal and provincial/territorial tax rates for income earned by a CCPC — 2026 and 2027' and 'Small business income thresholds for 2026 and beyond'; TaxTips.ca 'Corporate income tax rates 2026' (both read 5 Dec 2026).",
+  "notes": "Rates are percentages of taxable income. Federal small_business and general rows are NET rates (38 − 10 abatement − 19 SBD = 9; 38 − 10 − 13 general rate reduction = 15) and assume all taxable income is earned in a province (allocation totals 100 %); the abatement row is informational. business_limit is on small_business rows (the amount of active business income eligible for that jurisdiction's small business rate before sharing among associated corporations, short-year pro-ration and the taxable-capital / passive-income reduction). A rate that changes inside a tax year is pro-rated by days. A new rate is a new row: end the open row the day before (effective_to) and add the new one. Provincial rows start on 1 Jan 2026 (the published 2026 values); a tax year that starts earlier needs the earlier rows added in the rates admin screen before it can be computed — they are deliberately not guessed here.",
+  "rates": [
+    {"jurisdiction": "CA", "rate_type": "small_business", "rate": "9.0000", "business_limit": "500000.00", "effective_from": "2019-01-01", "effective_to": null, "source": "ITA s. 125(1) and (2); CRA Corporation tax rates", "note": "Net rate 38 − 10 − 19. Limit shared among associated corporations; reduced for taxable capital over $10M and passive income over $50,000 (entered as a reduction %)."},
+    {"jurisdiction": "CA", "rate_type": "general", "rate": "15.0000", "business_limit": null, "effective_from": "2019-01-01", "effective_to": null, "source": "ITA ss. 123, 124, 123.4; CRA Corporation tax rates", "note": "Net rate 38 − 10 − 13."},
+    {"jurisdiction": "CA", "rate_type": "abatement", "rate": "10.0000", "business_limit": null, "effective_from": "2019-01-01", "effective_to": null, "source": "ITA s. 124(1)", "note": "Informational: already deducted in the federal net rates (taxable income earned in a province)."},
+    {"jurisdiction": "AB", "rate_type": "small_business", "rate": "2.0000", "business_limit": "500000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "AB", "rate_type": "general", "rate": "8.0000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "BC", "rate_type": "small_business", "rate": "2.0000", "business_limit": "500000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "BC", "rate_type": "general", "rate": "12.0000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "MB", "rate_type": "small_business", "rate": "0.0000", "business_limit": "500000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "MB", "rate_type": "general", "rate": "12.0000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "NB", "rate_type": "small_business", "rate": "2.5000", "business_limit": "500000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "NB", "rate_type": "general", "rate": "14.0000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "NL", "rate_type": "small_business", "rate": "2.5000", "business_limit": "500000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026", "note": "UNSURE — sources disagree: KPMG's 2026 table shows 2.5 %; TaxTips reports staged reductions reaching 2 % in 2026 (1.5 % in 2027, 1 % in 2028). Client to confirm the 2026 rate and its effective date."},
+    {"jurisdiction": "NL", "rate_type": "general", "rate": "15.0000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "NS", "rate_type": "small_business", "rate": "1.5000", "business_limit": "700000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026 and small business thresholds; TaxTips 2026", "note": "Provincial limit 700,000 (above the federal 500,000). The new-small-business tax holiday is not modelled."},
+    {"jurisdiction": "NS", "rate_type": "general", "rate": "14.0000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "NT", "rate_type": "small_business", "rate": "2.0000", "business_limit": "500000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "NT", "rate_type": "general", "rate": "11.5000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "NU", "rate_type": "small_business", "rate": "3.0000", "business_limit": "500000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "NU", "rate_type": "general", "rate": "12.0000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "ON", "rate_type": "small_business", "rate": "3.2000", "business_limit": "500000.00", "effective_from": "2026-01-01", "effective_to": "2026-06-30", "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": "Ontario 2026 Budget: 3.2 % → 2.2 % effective 1 Jul 2026 (pro-rated by days for a straddling tax year)."},
+    {"jurisdiction": "ON", "rate_type": "small_business", "rate": "2.2000", "business_limit": "500000.00", "effective_from": "2026-07-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": "Ontario 2026 Budget, effective 1 Jul 2026."},
+    {"jurisdiction": "ON", "rate_type": "general", "rate": "11.5000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "PE", "rate_type": "small_business", "rate": "1.0000", "business_limit": "600000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026 and small business thresholds; TaxTips 2026", "note": "UNSURE about the limit: KPMG and the TaxTips table show 600,000, a TaxTips footnote says PE uses the federal 500,000. Client to confirm."},
+    {"jurisdiction": "PE", "rate_type": "general", "rate": "15.0000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "QC", "rate_type": "small_business", "rate": "3.2000", "business_limit": "500000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": "Quebec's small business deduction needs 5,500 paid hours (reduced from 5,500 to 5,000, nil below) — not modelled. Announced 4 May 2026: 2.2 % for tax years beginning after 29 Apr 2026 (keyed to the start of the tax year, not pro-rated by days) — NOT seeded; client to confirm and add as an override."},
+    {"jurisdiction": "QC", "rate_type": "general", "rate": "11.5000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "SK", "rate_type": "small_business", "rate": "1.0000", "business_limit": "600000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026 and small business thresholds; TaxTips 2026", "note": "Provincial limit 600,000."},
+    {"jurisdiction": "SK", "rate_type": "general", "rate": "12.0000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "YT", "rate_type": "small_business", "rate": "0.0000", "business_limit": "500000.00", "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": ""},
+    {"jurisdiction": "YT", "rate_type": "general", "rate": "12.0000", "business_limit": null, "effective_from": "2026-01-01", "effective_to": null, "source": "KPMG CCPC rates 2026; TaxTips 2026", "note": "The Yukon manufacturing and processing rate (2.5 %) is not modelled."}
+  ],
+  "rules": {
+    "non_capital_loss": {
+      "carry_forward_years": 20,
+      "source": "ITA s. 111(1)(a): non-capital losses of tax years ending after 2005 carry forward 20 years",
+      "note": "A loss of tax year Y can be applied up to tax year Y + 20."
+    },
+    "balance_due": {
+      "months_after_year_end": 2,
+      "ccpc_sbd_months_after_year_end": 3,
+      "ccpc_sbd_taxable_income_max": "500000.00",
+      "source": "ITA s. 157(1)(b); CRA 'Corporation payments' (balance due day)",
+      "note": "3 months for a CCPC claiming the small business deduction whose taxable income (with associated corporations) is within the business limit; Numo9 tests the current year's figures (the Act looks at the previous year) — accountant to confirm."
+    },
+    "instalments": {
+      "threshold": "3000.00",
+      "quarterly_taxable_income_max": "500000.00",
+      "source": "ITA ss. 157(1), 157(1.1)–(1.5), 157(2.1); CRA 'Paying instalments' (corporations)",
+      "note": "No instalments when the year's total tax (and the previous year's) is $3,000 or less. Quarterly for a small CCPC (claiming the SBD, taxable income within $500,000, taxable capital within $10M, good compliance — the last two are the accountant's check); otherwise monthly. Amount: this year's total tax ÷ 12 (monthly) or ÷ 4 (quarterly), the prior-year option; due the last day of each month / quarter of the next tax year."
+    }
+  }
+}

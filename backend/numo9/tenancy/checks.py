@@ -83,6 +83,9 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # CCA classes (I-01-T02): Schedule II of the Income Tax Regulations, effective-dated, the
         # same for everyone; an organisation's asset types and assets are OrgOwned.
         "assets.CCAClass",
+        # Corporate tax rates (G-08-T02): federal and provincial rates and business limits,
+        # effective-dated, the same for everyone; tax profiles and computations are OrgOwned.
+        "corptax.CorporateTaxRate",
         # Client depreciation templates (I-04-T02): a method set (categories, rates, CCA class
         # numbers) of one organisation or one practice — a practice's belongs to no organisation,
         # so they can't be OrgOwned; no business records. Read and written only through
