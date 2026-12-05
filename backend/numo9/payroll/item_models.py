@@ -1,0 +1,325 @@
+"""Earnings, deductions, benefits and employer contributions (N-03).
+
+Imported by ``numo9.payroll.models`` (Django finds the models there), like the pay-run models.
+Every model here is organisation data (``OrgOwnedModel``, row-level security) except the slip
+box / code reference table (``T4BoxCode``), which is platform data.
+
+``PayItemType`` (N-03-T02) — what one kind of pay item is, how it is calculated, taxed and
+reported:
+
+- ``code`` — a stable slug, unique in the organisation among live types (``overtime_1_5``); it
+  becomes the ``PayRunItem.code`` of the items the type produces (the GL mapping and N-04 read
+  codes); ``name`` and ``description`` are what people read;
+- ``category`` — earning, pre-tax deduction, post-tax deduction, taxable benefit, non-taxable
+  reimbursement or employer contribution (``PayItemCategory``); it decides the pay-run item kind
+  (``kind``: a cash taxable benefit is paid like an earning, a non-cash one is a benefit);
+- treatment flags — ``taxable_federal``, ``taxable_provincial``, ``taxable_quebec`` (for a
+  deduction: the income-tax bases it **reduces**), ``pensionable`` (CPP / QPP), ``insurable``
+  (EI), ``qpip_insurable``, ``vacationable`` (counts toward vacation pay), ``non_cash`` (a
+  benefit in kind) and ``insurable_with_cash_pay`` (a non-cash benefit that is EI-insurable only
+  when cash pay is paid in the same period — board and lodging);
+- calculation — ``calc_method`` fixed amount, hours × rate × ``multiplier``, % of a base
+  (``percent_base``: gross, regular pay, vacationable earnings, or another type's items
+  ``base_type`` — an RRSP match), or a ``formula`` handler (automobile, group term life,
+  housing, allowance, employer health tax, workers' compensation, RRSP match);
+- ``gl_account`` — the account its items post to (wins over the payroll GL mapping);
+- reporting — ``t4_box`` (14, 16 … 56: the box it is reported in), ``t4_code`` (other-information
+  code 30, 34, 40, 42 …: box 14 includes the amount as well), ``t4a_box``, ``rl1_box`` (Québec
+  RL-1 box A … W) and ``not_reported`` (an explicit "not on any slip");
+- ``is_system`` — seeded by Numo9 (N-03-T04): the treatment is locked, the name, account and
+  activity can change; ``active`` — inactive types keep their history but take no new items.
+
+Changes are audited (A-04); a type is archived (soft delete), never deleted.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any, ClassVar
+
+from django.core.exceptions import ValidationError
+from django.db import models
+from django.db.models.functions import Lower
+from django.utils.translation import gettext_lazy as _
+
+from numo9.audit.mixins import AuditedModel
+from numo9.tenancy.models import OrgOwnedModel
+
+from .run_models import PayItemKind
+
+
+class PayItemCategory(models.TextChoices):
+    EARNING = "earning", _("Earning")
+    PRE_TAX_DEDUCTION = "pre_tax_deduction", _("Pre-tax deduction")
+    POST_TAX_DEDUCTION = "post_tax_deduction", _("Post-tax deduction")
+    TAXABLE_BENEFIT = "taxable_benefit", _("Taxable benefit")
+    REIMBURSEMENT = "reimbursement", _("Non-taxable reimbursement")
+    EMPLOYER_CONTRIBUTION = "employer_contribution", _("Employer contribution")
+
+
+DEDUCTION_CATEGORIES: frozenset[str] = frozenset(
+    {PayItemCategory.PRE_TAX_DEDUCTION, PayItemCategory.POST_TAX_DEDUCTION}
+)
+
+
+class CalcMethod(models.TextChoices):
+    FIXED = "fixed", _("Fixed amount")
+    HOURS = "hours", _("Hours × rate × multiplier")
+    PERCENT = "percent", _("Percentage of a base")
+    FORMULA = "formula", _("Formula")
+
+
+class PercentBase(models.TextChoices):
+    GROSS = "gross", _("Gross earnings")
+    REGULAR = "regular", _("Regular pay")
+    VACATIONABLE = "vacationable", _("Vacationable earnings")
+    ITEM_TYPE = "item_type", _("Another pay item")
+
+
+class Formula(models.TextChoices):
+    AUTOMOBILE = "automobile", _("Automobile standby charge and operating benefit")
+    GROUP_TERM_LIFE = "group_term_life", _("Group term life insurance premiums")
+    HOUSING = "housing", _("Board and lodging")
+    ALLOWANCE = "allowance", _("Allowance")
+    EHT = "eht", _("Employer health tax")
+    WORKERS_COMP = "workers_comp", _("Workers' compensation")
+    RRSP_MATCH = "rrsp_match", _("RRSP match")
+
+
+#: The treatment flags, in display order.
+TREATMENT_FLAGS: tuple[str, ...] = (
+    "taxable_federal",
+    "taxable_provincial",
+    "taxable_quebec",
+    "pensionable",
+    "insurable",
+    "qpip_insurable",
+    "vacationable",
+    "non_cash",
+    "insurable_with_cash_pay",
+)
+#: What a system type keeps (N-03-T04): its treatment, calculation and reporting.
+LOCKED_ON_SYSTEM: tuple[str, ...] = (
+    "code",
+    "category",
+    *TREATMENT_FLAGS,
+    "calc_method",
+    "percent_base",
+    "formula",
+    "t4_box",
+    "t4_code",
+    "t4a_box",
+    "rl1_box",
+    "not_reported",
+)
+
+
+class PayItemTypeError(ValidationError):
+    """A refused pay item type: ``{field: [error]}`` with ``payroll.item_type.…`` codes."""
+
+
+def _flag(label: Any, help_text: Any = "") -> Any:
+    return models.BooleanField(label, default=False, help_text=help_text)
+
+
+class PayItemType(AuditedModel, OrgOwnedModel):
+    """One kind of earning, deduction, benefit or employer contribution (module docstring)."""
+
+    code = models.SlugField(_("code"), max_length=40)
+    name = models.CharField(_("name"), max_length=100)
+    description = models.CharField(_("description"), max_length=300, blank=True)
+    category = models.CharField(_("category"), max_length=24, choices=PayItemCategory.choices)
+    taxable_federal = _flag(_("taxable — federal"))
+    taxable_provincial = _flag(_("taxable — provincial"))
+    taxable_quebec = _flag(_("taxable — Québec"))
+    pensionable = _flag(_("CPP / QPP pensionable"))
+    insurable = _flag(_("EI insurable"))
+    qpip_insurable = _flag(_("QPIP insurable"))
+    vacationable = _flag(_("vacationable"), _("Counts toward vacation pay."))
+    non_cash = _flag(_("non-cash"), _("A benefit in kind: not paid in cash."))
+    insurable_with_cash_pay = _flag(
+        _("EI insurable when cash pay is paid"),
+        _("Board and lodging: insurable when cash pay is paid in the same period."),
+    )
+    calc_method = models.CharField(
+        _("calculation"), max_length=10, choices=CalcMethod.choices, default=CalcMethod.FIXED
+    )
+    multiplier = models.DecimalField(
+        _("multiplier"),
+        max_digits=6,
+        decimal_places=4,
+        default=Decimal("1"),
+        help_text=_("Hours × rate × this (1.5 for time and a half)."),
+    )
+    percent_base = models.CharField(
+        _("percentage of"), max_length=14, choices=PercentBase.choices, blank=True
+    )
+    base_type = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("base pay item"),
+    )
+    formula = models.CharField(_("formula"), max_length=20, choices=Formula.choices, blank=True)
+    gl_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("GL account"),
+    )
+    t4_box = models.CharField(_("T4 box"), max_length=4, blank=True)
+    t4_code = models.CharField(_("T4 other-information code"), max_length=4, blank=True)
+    t4a_box = models.CharField(_("T4A box"), max_length=4, blank=True)
+    rl1_box = models.CharField(_("RL-1 box"), max_length=4, blank=True)
+    not_reported = models.BooleanField(
+        _("not reported on a slip"),
+        default=False,
+        help_text=_("Chosen explicitly: no T4, T4A or RL-1 box."),
+    )
+    is_system = models.BooleanField(_("system type"), default=False, editable=False)
+    active = models.BooleanField(_("active"), default=True)
+    sort = models.PositiveSmallIntegerField(_("order"), default=100)
+
+    class Meta:
+        ordering = ("sort", "name", "id")
+        verbose_name = _("pay item type")
+        verbose_name_plural = _("pay item types")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "organisation",
+                Lower("code"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="payroll_itemtype_code_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(category__in=PayItemCategory.values),
+                name="payroll_itemtype_category_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(calc_method__in=CalcMethod.values),
+                name="payroll_itemtype_calc_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(multiplier__gt=0), name="payroll_itemtype_multiplier_positive"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(calc_method=CalcMethod.PERCENT) | ~models.Q(percent_base=""),
+                name="payroll_itemtype_percent_has_base",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(calc_method=CalcMethod.FORMULA) | ~models.Q(formula=""),
+                name="payroll_itemtype_formula_named",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(percent_base=PercentBase.ITEM_TYPE)
+                | models.Q(base_type__isnull=False),
+                name="payroll_itemtype_base_type_named",
+            ),
+            # Reported in a box / code, or explicitly not reported — never both.
+            models.CheckConstraint(
+                condition=~models.Q(not_reported=True)
+                | models.Q(t4_box="", t4_code="", t4a_box="", rl1_box=""),
+                name="payroll_itemtype_not_reported_empty",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    @property
+    def kind(self) -> str:
+        """The ``PayRunItem.kind`` its items take."""
+        category = self.category
+        if category == PayItemCategory.EARNING:
+            return PayItemKind.EARNING
+        if category in DEDUCTION_CATEGORIES:
+            return PayItemKind.DEDUCTION
+        if category == PayItemCategory.TAXABLE_BENEFIT:
+            return PayItemKind.BENEFIT if self.non_cash else PayItemKind.EARNING
+        if category == PayItemCategory.REIMBURSEMENT:
+            return PayItemKind.REIMBURSEMENT
+        return PayItemKind.EMPLOYER
+
+    @property
+    def is_taxable(self) -> bool:
+        """Adds to an income-tax base (deductions reduce one instead)."""
+        return self.category not in DEDUCTION_CATEGORIES and (
+            self.taxable_federal or self.taxable_provincial or self.taxable_quebec
+        )
+
+    def _normalise(self) -> None:
+        self.name = " ".join((self.name or "").split())
+        self.code = (self.code or "").strip().lower()
+        for box in ("t4_box", "t4_code", "t4a_box", "rl1_box"):
+            setattr(self, box, (getattr(self, box) or "").strip().upper())
+
+    def clean_fields(self, exclude: Any = None) -> None:
+        self._normalise()
+        super().clean_fields(exclude=exclude)
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, rule: str, **params: Any) -> None:
+            errors.setdefault(field, []).append(
+                ValidationError(message, code=rule, params=params or None)
+            )
+
+        self._normalise()
+        if not self.name:
+            refuse("name", _("Give the pay item type a name."), "payroll.item_type.name")
+        if not self.code:
+            refuse("code", _("Give the pay item type a code."), "payroll.item_type.code")
+        elif self._code_taken():
+            refuse(
+                "code",
+                _("There's already a pay item type with the code %(code)s."),
+                "payroll.item_type.code_taken",
+                code=self.code,
+            )
+        if self.calc_method == CalcMethod.PERCENT and not self.percent_base:
+            refuse(
+                "percent_base",
+                _("Say what the percentage applies to (gross, regular pay, …)."),
+                "payroll.item_type.percent_base",
+            )
+        if self.percent_base == PercentBase.ITEM_TYPE and self.base_type_id is None:
+            refuse(
+                "base_type",
+                _("Choose the pay item the percentage applies to."),
+                "payroll.item_type.base_type",
+            )
+        if self.base_type_id is not None and self.pk and self.base_type_id == self.pk:
+            refuse(
+                "base_type",
+                _("A pay item can't be a percentage of itself."),
+                "payroll.item_type.base_type_self",
+            )
+        if self.calc_method == CalcMethod.FORMULA and not self.formula:
+            refuse("formula", _("Choose the formula."), "payroll.item_type.formula")
+        if self.multiplier is not None and self.multiplier <= 0:
+            refuse(
+                "multiplier",
+                _("The multiplier is above zero (1.5 for time and a half)."),
+                "payroll.item_type.multiplier",
+            )
+        if self.not_reported and (self.t4_box or self.t4_code or self.t4a_box or self.rl1_box):
+            refuse(
+                "not_reported",
+                _("Either choose the slip boxes or mark the item as not reported — not both."),
+                "payroll.item_type.reported_and_not",
+            )
+        if errors:
+            raise PayItemTypeError(errors)
+
+    def _code_taken(self) -> bool:
+        others = PayItemType._base_manager.filter(
+            organisation_id=self.organisation_id, code__iexact=self.code, deleted_at__isnull=True
+        )
+        if self.pk:
+            others = others.exclude(pk=self.pk)
+        return others.exists()

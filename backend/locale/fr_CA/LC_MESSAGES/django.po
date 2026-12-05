@@ -26996,6 +26996,169 @@ msgstr "Heures approuvées des feuilles de temps"
 msgid "Pay runs"
 msgstr "Paies"
 
+msgid "A benefit in kind: not paid in cash."
+msgstr "Un avantage en nature : non versé en espèces."
+
+msgid "A pay item can't be a percentage of itself."
+msgstr "Un élément de paie ne peut pas être un pourcentage de lui-même."
+
+msgid "Allowance"
+msgstr "Allocation"
+
+msgid "Another pay item"
+msgstr "Un autre élément de paie"
+
+msgid "Automobile standby charge and operating benefit"
+msgstr "Droits d'usage et avantage relatif aux frais de fonctionnement d'une automobile"
+
+msgid "Board and lodging"
+msgstr "Pension et logement"
+
+msgid "Board and lodging: insurable when cash pay is paid in the same period."
+msgstr "Pension et logement : assurable lorsqu'une rémunération en espèces est versée pour la même période."
+
+msgid "CPP / QPP pensionable"
+msgstr "Ouvrant droit à pension RPC / RRQ"
+
+msgid "Choose the formula."
+msgstr "Choisissez la formule."
+
+msgid "Choose the pay item the percentage applies to."
+msgstr "Choisissez l'élément de paie auquel le pourcentage s'applique."
+
+msgid "Chosen explicitly: no T4, T4A or RL-1 box."
+msgstr "Choisi expressément : aucune case de T4, de T4A ni de relevé 1."
+
+msgid "Counts toward vacation pay."
+msgstr "Compte pour la paie de vacances."
+
+msgid "EI insurable"
+msgstr "Assurable AE"
+
+msgid "EI insurable when cash pay is paid"
+msgstr "Assurable AE lorsqu'une rémunération en espèces est versée"
+
+msgid "Either choose the slip boxes or mark the item as not reported — not both."
+msgstr "Choisissez les cases du feuillet ou indiquez que l'élément n'est pas déclaré — pas les deux."
+
+msgid "Employer health tax"
+msgstr "Impôt-santé des employeurs"
+
+msgid "Fixed amount"
+msgstr "Montant fixe"
+
+msgid "GL account"
+msgstr "Compte du grand livre"
+
+msgid "Give the pay item type a code."
+msgstr "Donnez un code au type d'élément de paie."
+
+msgid "Give the pay item type a name."
+msgstr "Donnez un nom au type d'élément de paie."
+
+msgid "Gross earnings"
+msgstr "Gains bruts"
+
+msgid "Group term life insurance premiums"
+msgstr "Primes d'assurance-vie collective temporaire"
+
+msgid "Hours × rate × multiplier"
+msgstr "Heures × taux × multiplicateur"
+
+msgid "Hours × rate × this (1.5 for time and a half)."
+msgstr "Heures × taux × ce nombre (1,5 pour le temps et demi)."
+
+msgid "Non-taxable reimbursement"
+msgstr "Remboursement non imposable"
+
+msgid "Percentage of a base"
+msgstr "Pourcentage d'une base"
+
+msgid "Post-tax deduction"
+msgstr "Retenue après impôt"
+
+msgid "Pre-tax deduction"
+msgstr "Retenue avant impôt"
+
+msgid "QPIP insurable"
+msgstr "Assurable RQAP"
+
+msgid "RL-1 box"
+msgstr "Case du relevé 1"
+
+msgid "RRSP match"
+msgstr "Cotisation de contrepartie au REER"
+
+msgid "Regular pay"
+msgstr "Paie régulière"
+
+msgid "Reimbursement"
+msgstr "Remboursement"
+
+msgid "Say what the percentage applies to (gross, regular pay, …)."
+msgstr "Indiquez à quoi s'applique le pourcentage (brut, paie régulière, …)."
+
+msgid "T4 box"
+msgstr "Case du T4"
+
+msgid "T4 other-information code"
+msgstr "Code « Autres renseignements » du T4"
+
+msgid "T4A box"
+msgstr "Case du T4A"
+
+msgid "The multiplier is above zero (1.5 for time and a half)."
+msgstr "Le multiplicateur est supérieur à zéro (1,5 pour le temps et demi)."
+
+#, python-format
+msgid "There's already a pay item type with the code %(code)s."
+msgstr "Il existe déjà un type d'élément de paie avec le code %(code)s."
+
+msgid "Vacationable earnings"
+msgstr "Gains ouvrant droit à la paie de vacances"
+
+msgid "Workers' compensation"
+msgstr "Indemnisation des accidents du travail"
+
+msgid "base pay item"
+msgstr "élément de paie de base"
+
+msgid "calculation"
+msgstr "calcul"
+
+msgid "multiplier"
+msgstr "multiplicateur"
+
+msgid "non-cash"
+msgstr "non en espèces"
+
+msgid "not reported on a slip"
+msgstr "non déclaré sur un feuillet"
+
+msgid "pay item type"
+msgstr "type d'élément de paie"
+
+msgid "pay item types"
+msgstr "types d'éléments de paie"
+
+msgid "percentage of"
+msgstr "pourcentage de"
+
+msgid "system type"
+msgstr "type système"
+
+msgid "taxable — Québec"
+msgstr "imposable — Québec"
+
+msgid "taxable — federal"
+msgstr "imposable — fédéral"
+
+msgid "taxable — provincial"
+msgstr "imposable — provincial"
+
+msgid "vacationable"
+msgstr "ouvre droit à la paie de vacances"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

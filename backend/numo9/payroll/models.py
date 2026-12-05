@@ -562,7 +562,16 @@ FIGURE_MODELS: tuple[type[EditionRow], ...] = (
 )
 
 
-# Pay schedules and pay runs (N-02): their own module, registered with the app here.
+# Pay schedules and pay runs (N-02), and earnings, deductions, benefits and employer
+# contributions (N-03): their own modules, registered with the app here.
+from .item_models import (  # noqa: E402
+    CalcMethod,
+    Formula,
+    PayItemCategory,
+    PayItemType,
+    PayItemTypeError,
+    PercentBase,
+)
 from .run_models import (  # noqa: E402
     EXPENSE_PURPOSES,
     OFF_CYCLE_TYPES,
@@ -588,6 +597,12 @@ from .run_models import (  # noqa: E402
 )
 
 __all__ = [
+    "CalcMethod",
+    "Formula",
+    "PayItemCategory",
+    "PayItemType",
+    "PayItemTypeError",
+    "PercentBase",
     "OFF_CYCLE_TYPES",
     "POSTED_STATUSES",
     "EXPENSE_PURPOSES",

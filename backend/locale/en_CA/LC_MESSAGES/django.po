@@ -25258,3 +25258,166 @@ msgstr ""
 
 msgid "Pay runs"
 msgstr ""
+
+msgid "A benefit in kind: not paid in cash."
+msgstr ""
+
+msgid "A pay item can't be a percentage of itself."
+msgstr ""
+
+msgid "Allowance"
+msgstr ""
+
+msgid "Another pay item"
+msgstr ""
+
+msgid "Automobile standby charge and operating benefit"
+msgstr ""
+
+msgid "Board and lodging"
+msgstr ""
+
+msgid "Board and lodging: insurable when cash pay is paid in the same period."
+msgstr ""
+
+msgid "CPP / QPP pensionable"
+msgstr ""
+
+msgid "Choose the formula."
+msgstr ""
+
+msgid "Choose the pay item the percentage applies to."
+msgstr ""
+
+msgid "Chosen explicitly: no T4, T4A or RL-1 box."
+msgstr ""
+
+msgid "Counts toward vacation pay."
+msgstr ""
+
+msgid "EI insurable"
+msgstr ""
+
+msgid "EI insurable when cash pay is paid"
+msgstr ""
+
+msgid "Either choose the slip boxes or mark the item as not reported — not both."
+msgstr ""
+
+msgid "Employer health tax"
+msgstr ""
+
+msgid "Fixed amount"
+msgstr ""
+
+msgid "GL account"
+msgstr ""
+
+msgid "Give the pay item type a code."
+msgstr ""
+
+msgid "Give the pay item type a name."
+msgstr ""
+
+msgid "Gross earnings"
+msgstr ""
+
+msgid "Group term life insurance premiums"
+msgstr ""
+
+msgid "Hours × rate × multiplier"
+msgstr ""
+
+msgid "Hours × rate × this (1.5 for time and a half)."
+msgstr ""
+
+msgid "Non-taxable reimbursement"
+msgstr ""
+
+msgid "Percentage of a base"
+msgstr ""
+
+msgid "Post-tax deduction"
+msgstr ""
+
+msgid "Pre-tax deduction"
+msgstr ""
+
+msgid "QPIP insurable"
+msgstr ""
+
+msgid "RL-1 box"
+msgstr ""
+
+msgid "RRSP match"
+msgstr ""
+
+msgid "Regular pay"
+msgstr ""
+
+msgid "Reimbursement"
+msgstr ""
+
+msgid "Say what the percentage applies to (gross, regular pay, …)."
+msgstr ""
+
+msgid "T4 box"
+msgstr ""
+
+msgid "T4 other-information code"
+msgstr ""
+
+msgid "T4A box"
+msgstr ""
+
+msgid "The multiplier is above zero (1.5 for time and a half)."
+msgstr ""
+
+#, python-format
+msgid "There's already a pay item type with the code %(code)s."
+msgstr ""
+
+msgid "Vacationable earnings"
+msgstr ""
+
+msgid "Workers' compensation"
+msgstr ""
+
+msgid "base pay item"
+msgstr ""
+
+msgid "calculation"
+msgstr ""
+
+msgid "multiplier"
+msgstr ""
+
+msgid "non-cash"
+msgstr ""
+
+msgid "not reported on a slip"
+msgstr ""
+
+msgid "pay item type"
+msgstr ""
+
+msgid "pay item types"
+msgstr ""
+
+msgid "percentage of"
+msgstr ""
+
+msgid "system type"
+msgstr ""
+
+msgid "taxable — Québec"
+msgstr ""
+
+msgid "taxable — federal"
+msgstr ""
+
+msgid "taxable — provincial"
+msgstr ""
+
+msgid "vacationable"
+msgstr ""
