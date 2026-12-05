@@ -24862,3 +24862,11 @@ msgstr ""
 
 msgid "Scheduled to work the holiday and absent without reason."
 msgstr ""
+
+#, python-format
+msgid "Unknown kind of earnings: %(kind)s."
+msgstr ""
+
+#, python-format
+msgid "%(days)s days worked"
+msgstr ""
