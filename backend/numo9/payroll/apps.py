@@ -60,6 +60,14 @@ class PayrollConfig(AppConfig):
 
         edition_activated.connect(on_edition_activated, dispatch_uid="payroll_constants_cache")
 
+        # The system pay item types, seeded the first time an organisation is entitled to
+        # Payroll (N-03-T04; also lazily on first use).
+        from numo9.entitlements.activation import on_activation
+
+        from .item_seed import PRODUCT, seed_on_activation
+
+        on_activation(PRODUCT, seed_on_activation)
+
         # The T4 / T4A / RL-1 box and code reference table (N-03-T03), re-seeded after every
         # migrate and flush (migration 0010 seeds it first).
         post_migrate.connect(_seed_box_codes, sender=self, dispatch_uid="payroll_box_codes")

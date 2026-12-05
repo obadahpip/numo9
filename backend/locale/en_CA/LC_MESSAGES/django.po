@@ -25451,3 +25451,115 @@ msgstr ""
 
 msgid "slip boxes and codes"
 msgstr ""
+
+msgid "Automobile standby & operating"
+msgstr ""
+
+msgid "Cash allowance (car, meals…): paid with the earnings, code 40, RL-1 box L."
+msgstr ""
+
+msgid "Commission"
+msgstr ""
+
+msgid "Deducted after tax; box 46 and RL-1 box N."
+msgstr ""
+
+msgid "Deducted before income tax at source; the RRSP carrier issues the receipt."
+msgstr ""
+
+msgid "Discretionary bonus (not vacationable)."
+msgstr ""
+
+msgid "Double time 2×"
+msgstr ""
+
+msgid "Employer contribution to a group RRSP: a taxable benefit (code 40), pensionable and insurable."
+msgstr ""
+
+msgid "Employer contributions to a private health plan: taxable in Québec only (RL-1 box J); not on the T4. QPP / QPIP treatment to be confirmed by the client's accountant."
+msgstr ""
+
+msgid "Employer-paid premiums plus tax, less employee contributions: taxable and pensionable, not EI-insurable."
+msgstr ""
+
+msgid "Employment commissions: box 14 and code 42."
+msgstr ""
+
+msgid "Expense reimbursement"
+msgstr ""
+
+msgid "Fair market value less rent paid: code 30, RL-1 box V; EI-insurable only when cash pay is paid in the period."
+msgstr ""
+
+msgid "Generated from Job & pay (annual salary ÷ pay periods)."
+msgstr ""
+
+msgid "Generated from Job & pay (hours × hourly rate)."
+msgstr ""
+
+msgid "Group term life insurance"
+msgstr ""
+
+msgid "Hours × hourly rate × 1.5."
+msgstr ""
+
+msgid "Hours × hourly rate × 2."
+msgstr ""
+
+msgid "Non-taxable reimbursement of expenses paid with the net pay."
+msgstr ""
+
+msgid "Overtime 1.5×"
+msgstr ""
+
+msgid "Pay for an earlier period at a new rate."
+msgstr ""
+
+#, python-format
+msgid "Percentage of vacationable earnings (4 % or the employee's rate)."
+msgstr ""
+
+msgid "Premium rate × assessable earnings up to the annual maximum (rates are data)."
+msgstr ""
+
+msgid "Private health plan (Québec)"
+msgstr ""
+
+msgid "Provincial employer health tax on remuneration over the annual exemption (rates and thresholds are data)."
+msgstr ""
+
+msgid "Holiday pay worked out from the statutory holiday rules (N-13)."
+msgstr ""
+
+msgid "RRSP (through payroll)"
+msgstr ""
+
+msgid "RRSP match (employer)"
+msgstr ""
+
+msgid "Reduce income tax at source; box 44 and RL-1 box F."
+msgstr ""
+
+msgid "Regular salary"
+msgstr ""
+
+msgid "Retroactive pay"
+msgstr ""
+
+msgid "Standby charge and operating expense benefit (CRA method): code 34, RL-1 box W."
+msgstr ""
+
+msgid "Statutory holiday pay"
+msgstr ""
+
+msgid "Taxable allowance"
+msgstr ""
+
+msgid "Union dues"
+msgstr ""
+
+msgid "Vacation pay"
+msgstr ""
+
+msgid "Workers' compensation (WSIB / WCB)"
+msgstr ""

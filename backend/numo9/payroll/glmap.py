@@ -87,6 +87,8 @@ EMPLOYER_CODES: dict[str, str] = {
     "eht": P.EHT_PAYABLE,
     "workers_comp": P.WORKERS_COMP_PAYABLE,
     "vacation_accrual": P.VACATION_PAYABLE,
+    # N-03: the employer's group RRSP contribution is owed to the plan carrier.
+    "rrsp_match": P.DEDUCTIONS_PAYABLE,
 }
 
 

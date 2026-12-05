@@ -27189,6 +27189,118 @@ msgstr "case ou code de feuillet"
 msgid "slip boxes and codes"
 msgstr "cases et codes de feuillets"
 
+msgid "Automobile standby & operating"
+msgstr "Droits d'usage et frais de fonctionnement d'une automobile"
+
+msgid "Cash allowance (car, meals…): paid with the earnings, code 40, RL-1 box L."
+msgstr "Allocation en espèces (automobile, repas…) : versée avec les gains, code 40, case L du relevé 1."
+
+msgid "Commission"
+msgstr "Commission"
+
+msgid "Deducted after tax; box 46 and RL-1 box N."
+msgstr "Retenue après impôt; case 46 et case N du relevé 1."
+
+msgid "Deducted before income tax at source; the RRSP carrier issues the receipt."
+msgstr "Retenue avant l'impôt à la source; l'émetteur du REER délivre le reçu."
+
+msgid "Discretionary bonus (not vacationable)."
+msgstr "Prime discrétionnaire (n'ouvre pas droit à la paie de vacances)."
+
+msgid "Double time 2×"
+msgstr "Temps double 2×"
+
+msgid "Employer contribution to a group RRSP: a taxable benefit (code 40), pensionable and insurable."
+msgstr "Cotisation de l'employeur à un REER collectif : un avantage imposable (code 40), ouvrant droit à pension et assurable."
+
+msgid "Employer contributions to a private health plan: taxable in Québec only (RL-1 box J); not on the T4. QPP / QPIP treatment to be confirmed by the client's accountant."
+msgstr "Cotisations de l'employeur à un régime privé d'assurance maladie : imposables au Québec seulement (case J du relevé 1); pas sur le T4. Traitement RRQ / RQAP à confirmer par le comptable du client."
+
+msgid "Employer-paid premiums plus tax, less employee contributions: taxable and pensionable, not EI-insurable."
+msgstr "Primes payées par l'employeur plus la taxe, moins les cotisations de l'employé : imposables et ouvrant droit à pension, non assurables AE."
+
+msgid "Employment commissions: box 14 and code 42."
+msgstr "Commissions d'emploi : case 14 et code 42."
+
+msgid "Expense reimbursement"
+msgstr "Remboursement de dépenses"
+
+msgid "Fair market value less rent paid: code 30, RL-1 box V; EI-insurable only when cash pay is paid in the period."
+msgstr "Juste valeur marchande moins le loyer payé : code 30, case V du relevé 1; assurable AE seulement si une rémunération en espèces est versée pour la période."
+
+msgid "Generated from Job & pay (annual salary ÷ pay periods)."
+msgstr "Généré à partir de Poste et paie (salaire annuel ÷ périodes de paie)."
+
+msgid "Generated from Job & pay (hours × hourly rate)."
+msgstr "Généré à partir de Poste et paie (heures × taux horaire)."
+
+msgid "Group term life insurance"
+msgstr "Assurance-vie collective temporaire"
+
+msgid "Hours × hourly rate × 1.5."
+msgstr "Heures × taux horaire × 1,5."
+
+msgid "Hours × hourly rate × 2."
+msgstr "Heures × taux horaire × 2."
+
+msgid "Non-taxable reimbursement of expenses paid with the net pay."
+msgstr "Remboursement non imposable de dépenses, versé avec la paie nette."
+
+msgid "Overtime 1.5×"
+msgstr "Heures supplémentaires 1,5×"
+
+msgid "Pay for an earlier period at a new rate."
+msgstr "Paie d'une période antérieure à un nouveau taux."
+
+#, python-format
+msgid "Percentage of vacationable earnings (4 % or the employee's rate)."
+msgstr "Pourcentage des gains ouvrant droit à la paie de vacances (4 % ou le taux de l'employé)."
+
+msgid "Premium rate × assessable earnings up to the annual maximum (rates are data)."
+msgstr "Taux de prime × gains cotisables jusqu'au maximum annuel (les taux sont des données)."
+
+msgid "Private health plan (Québec)"
+msgstr "Régime privé d'assurance maladie (Québec)"
+
+msgid "Provincial employer health tax on remuneration over the annual exemption (rates and thresholds are data)."
+msgstr "Impôt-santé provincial des employeurs sur la rémunération au-delà de l'exemption annuelle (les taux et seuils sont des données)."
+
+msgid "Holiday pay worked out from the statutory holiday rules (N-13)."
+msgstr "Indemnité de jour férié calculée selon les règles des jours fériés (N-13)."
+
+msgid "RRSP (through payroll)"
+msgstr "REER (par la paie)"
+
+msgid "RRSP match (employer)"
+msgstr "Contrepartie REER (employeur)"
+
+msgid "Reduce income tax at source; box 44 and RL-1 box F."
+msgstr "Réduisent l'impôt à la source; case 44 et case F du relevé 1."
+
+msgid "Regular salary"
+msgstr "Salaire régulier"
+
+msgid "Retroactive pay"
+msgstr "Paie rétroactive"
+
+msgid "Standby charge and operating expense benefit (CRA method): code 34, RL-1 box W."
+msgstr "Droits d'usage et avantage relatif aux frais de fonctionnement (méthode de l'ARC) : code 34, case W du relevé 1."
+
+msgid "Statutory holiday pay"
+msgstr "Indemnité de jour férié"
+
+msgid "Taxable allowance"
+msgstr "Allocation imposable"
+
+msgid "Union dues"
+msgstr "Cotisations syndicales"
+
+msgid "Vacation pay"
+msgstr "Paie de vacances"
+
+msgid "Workers' compensation (WSIB / WCB)"
+msgstr "Indemnisation des accidents du travail (CSPAAT / CNESST)"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
