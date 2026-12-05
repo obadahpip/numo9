@@ -38,7 +38,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy as _l
+from django.utils.translation import gettext_lazy
 
 from numo9.audit.batch import audit_batch
 from numo9.imports.fields import ImportEntity, ImportField
@@ -55,72 +55,88 @@ from .sin import compact
 
 WORKER_IMPORT = ImportEntity(
     "people.worker",
-    _l("Workers"),
+    gettext_lazy("Workers"),
     (
         ImportField(
             "external_id",
-            _l("External ID"),
+            gettext_lazy("External ID"),
             ("external reference", "legacy id", "old id", "source id", "payroll id"),
             ("identifiant externe", "id externe", "référence externe"),
             match_key=True,
         ),
         ImportField(
             "employee_number",
-            _l("Employee number"),
+            gettext_lazy("Employee number"),
             ("employee no", "employee #", "emp no", "employee id", "number"),
             ("numéro d'employé", "no d'employé", "matricule"),
             match_key=True,
         ),
         ImportField(
             "legal_first_name",
-            _l("Legal first name"),
+            gettext_lazy("Legal first name"),
             ("first name", "given name", "first"),
             ("prénom", "prénom légal"),
         ),
         ImportField(
             "legal_last_name",
-            _l("Legal last name"),
+            gettext_lazy("Legal last name"),
             ("last name", "surname", "family name", "last"),
             ("nom", "nom de famille", "nom légal"),
         ),
-        ImportField("preferred_name", _l("Preferred name"), ("nickname",), ("nom usuel",)),
-        ImportField("type", _l("Type"), ("worker type",), ("type de travailleur",)),
         ImportField(
-            "email", _l("Email"), ("e-mail", "email address"), ("courriel", "adresse courriel")
+            "preferred_name", gettext_lazy("Preferred name"), ("nickname",), ("nom usuel",)
         ),
-        ImportField("phone", _l("Phone"), ("telephone", "phone number"), ("téléphone",)),
+        ImportField("type", gettext_lazy("Type"), ("worker type",), ("type de travailleur",)),
         ImportField(
-            "date_of_birth", _l("Date of birth"), ("dob", "birth date"), ("date de naissance",)
+            "email",
+            gettext_lazy("Email"),
+            ("e-mail", "email address"),
+            ("courriel", "adresse courriel"),
         ),
-        ImportField("language", _l("Language"), ("preferred language",), ("langue",)),
-        ImportField("address_line1", _l("Address"), ("address line 1", "street"), ("adresse",)),
-        ImportField("address_line2", _l("Address line 2"), ("unit", "suite"), ("adresse ligne 2",)),
-        ImportField("city", _l("City"), ("town",), ("ville",)),
-        ImportField("province", _l("Province"), ("prov",), ("province",)),
-        ImportField("postal_code", _l("Postal code"), ("postcode", "postal"), ("code postal",)),
+        ImportField("phone", gettext_lazy("Phone"), ("telephone", "phone number"), ("téléphone",)),
+        ImportField(
+            "date_of_birth",
+            gettext_lazy("Date of birth"),
+            ("dob", "birth date"),
+            ("date de naissance",),
+        ),
+        ImportField("language", gettext_lazy("Language"), ("preferred language",), ("langue",)),
+        ImportField(
+            "address_line1", gettext_lazy("Address"), ("address line 1", "street"), ("adresse",)
+        ),
+        ImportField(
+            "address_line2", gettext_lazy("Address line 2"), ("unit", "suite"), ("adresse ligne 2",)
+        ),
+        ImportField("city", gettext_lazy("City"), ("town",), ("ville",)),
+        ImportField("province", gettext_lazy("Province"), ("prov",), ("province",)),
+        ImportField(
+            "postal_code", gettext_lazy("Postal code"), ("postcode", "postal"), ("code postal",)
+        ),
         ImportField(
             "province_of_employment",
-            _l("Province of employment"),
+            gettext_lazy("Province of employment"),
             ("work province", "province employed", "tax province"),
             ("province d'emploi", "province de travail"),
         ),
         ImportField(
             "hire_date",
-            _l("Hire date"),
+            gettext_lazy("Hire date"),
             ("start date", "date hired", "hired"),
             ("date d'embauche", "date d'entrée"),
         ),
-        ImportField("pay_method", _l("Pay method"), ("payment method",), ("mode de paie",)),
-        ImportField("status", _l("Status"), (), ("statut",)),
+        ImportField(
+            "pay_method", gettext_lazy("Pay method"), ("payment method",), ("mode de paie",)
+        ),
+        ImportField("status", gettext_lazy("Status"), (), ("statut",)),
         ImportField(
             "sin",
-            _l("SIN"),
+            gettext_lazy("SIN"),
             ("social insurance number", "sin number"),
             ("nas", "numéro d'assurance sociale"),
         ),
         ImportField(
             "sin_expiry",
-            _l("SIN expiry"),
+            gettext_lazy("SIN expiry"),
             ("sin expiry date", "temporary sin expiry"),
             ("date d'expiration du nas",),
         ),
@@ -184,16 +200,24 @@ PROVINCES = (
 
 #: Cell vocabularies: field → (accepted words, error code, message).
 CHOICES: dict[str, tuple[Mapping[str, Any], str, Any]] = {
-    "type": (TYPES, "people.import.type", _l("Use employee or contractor.")),
-    "language": (LANGUAGES, "people.import.language", _l("Use en or fr.")),
-    "province": (PROVINCES, "people.import.province", _l("Use a province code like ON or QC.")),
+    "type": (TYPES, "people.import.type", gettext_lazy("Use employee or contractor.")),
+    "language": (LANGUAGES, "people.import.language", gettext_lazy("Use en or fr.")),
+    "province": (
+        PROVINCES,
+        "people.import.province",
+        gettext_lazy("Use a province code like ON or QC."),
+    ),
     "province_of_employment": (
         PROVINCES,
         "people.import.province",
-        _l("Use a province code like ON or QC."),
+        gettext_lazy("Use a province code like ON or QC."),
     ),
-    "pay_method": (PAY_METHODS, "people.import.pay_method", _l("Use direct deposit or cheque.")),
-    "status": (STATUSES, "people.import.status", _l("Use draft or active.")),
+    "pay_method": (
+        PAY_METHODS,
+        "people.import.pay_method",
+        gettext_lazy("Use direct deposit or cheque."),
+    ),
+    "status": (STATUSES, "people.import.status", gettext_lazy("Use draft or active.")),
 }
 
 

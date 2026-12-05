@@ -579,7 +579,7 @@ export const wzm = defineMessages({
   },
   sinValid: {
     id: "people.wizard.sinValid",
-    defaultMessage: "Check digit OK.",
+    defaultMessage: "Valid SIN: the check digit is right.",
     description: "Inline SIN confirmation",
   },
   sinExpiry: {
@@ -652,7 +652,7 @@ export const imm = defineMessages({
   file: { id: "people.import.file", defaultMessage: "File", description: "File input label" },
   check: {
     id: "people.import.check",
-    defaultMessage: "Check the file (dry run)",
+    defaultMessage: "Review the file (dry run)",
     description: "Runs the dry run: nothing is written",
   },
   mapping: {
@@ -669,7 +669,7 @@ export const imm = defineMessages({
   },
   recheck: {
     id: "people.import.recheck",
-    defaultMessage: "Check again with this mapping",
+    defaultMessage: "Review again with this mapping",
     description: "Button",
   },
   counts: {

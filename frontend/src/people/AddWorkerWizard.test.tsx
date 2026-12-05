@@ -62,7 +62,7 @@ it("adds an Alberta employee in four steps and opens the profile", async () => {
   expect(screen.getByRole("status")).toHaveTextContent("Step 1 of 4: Essentials");
   await fillEssentials();
   expect(screen.getByLabelText("SIN")).toHaveValue("046 454 286");
-  expect(screen.getByText("Check digit OK.")).toBeInTheDocument();
+  expect(screen.getByText("Valid SIN: the check digit is right.")).toBeInTheDocument();
   await expectNoAxeViolations();
   await userEvent.click(screen.getByRole("button", { name: "Next" }));
   await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Step 2 of 4"));

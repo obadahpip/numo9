@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1621   Remaining: 1166   Progress: 58.16%
+TOTAL ATOMIC TASKS: 2787   Completed: 1622   Remaining: 1165   Progress: 58.20%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2069,7 +2069,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-01-T13 — MaskedField component (SIN/bank) with Reveal, countdown re-mask after 60 s, copy disabled when masked
 ✅ M-01-T14 — Add-employee wizard (essentials → TD1 placeholder → bank optional → invite to self-service)
 ✅ M-01-T15 — Worker import (CSV/XLSX): mapping, stable external_id, non-destructive updates, dry-run report, SIN validated
-❌ M-01-T16 — i18n keys en-CA/fr-CA for all M-01 screens & messages
+✅ M-01-T16 — i18n keys en-CA/fr-CA for all M-01 screens & messages
 ❌ M-01-T17 — Global search registration (name, employee no.; never SIN)
 ❌ M-01-T18 — Key rotation command rotate_pii_key
 ❌ M-01-T19 — Docs: data dictionary entries, privacy note (PIPEDA, masking, retention 6 years)

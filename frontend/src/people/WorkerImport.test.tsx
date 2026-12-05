@@ -76,7 +76,7 @@ it("checks the file, shows the report with the bad SIN's row, remaps and imports
   const { container } = renderWithIntl(<WorkerImport org={ORG} />);
   const file = new File(["External ID,First,SIN\n"], "workers.csv", { type: "text/csv" });
   await userEvent.upload(screen.getByLabelText("File"), file);
-  await userEvent.click(screen.getByRole("button", { name: "Check the file (dry run)" }));
+  await userEvent.click(screen.getByRole("button", { name: "Review the file (dry run)" }));
   expect(
     await screen.findByText("1 new · 0 updated · 1 unchanged · 1 with errors"),
   ).toBeInTheDocument();
@@ -91,7 +91,7 @@ it("checks the file, shows the report with the bad SIN's row, remaps and imports
   await expectNoAxeViolations();
   expect(bodies[0]?.get("columns")).toBeNull();
   await userEvent.selectOptions(screen.getByLabelText("First"), "");
-  await userEvent.click(screen.getByRole("button", { name: "Check again with this mapping" }));
+  await userEvent.click(screen.getByRole("button", { name: "Review again with this mapping" }));
   await waitFor(() => expect(bodies).toHaveLength(2));
   expect(JSON.parse(String(bodies[1]?.get("columns")))).toEqual({
     "External ID": "external_id",
@@ -115,7 +115,7 @@ it("explains a file that can't be read", async () => {
     screen.getByLabelText("File"),
     new File(["x"], "broken.csv", { type: "text/csv" }),
   );
-  await userEvent.click(screen.getByRole("button", { name: "Check the file (dry run)" }));
+  await userEvent.click(screen.getByRole("button", { name: "Review the file (dry run)" }));
   expect(await screen.findByRole("alert")).toHaveTextContent(
     "This file isn't a CSV or Excel file.",
   );

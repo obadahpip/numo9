@@ -42,6 +42,7 @@ from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from numo9.accounts.models import Locale
 from numo9.audit.mixins import AuditedModel
@@ -161,8 +162,9 @@ class Worker(AuditedModel, OrgOwnedModel):
 
     class Meta:
         ordering = ("legal_last_name", "legal_first_name", "id")
-        verbose_name = _("worker")
-        verbose_name_plural = _("workers")
+        # Context: "worker" is also a background-job process elsewhere (another French word).
+        verbose_name = pgettext_lazy("people", "worker")
+        verbose_name_plural = pgettext_lazy("people", "workers")
         constraints: ClassVar[list[models.BaseConstraint]] = [
             models.UniqueConstraint(
                 "organisation",

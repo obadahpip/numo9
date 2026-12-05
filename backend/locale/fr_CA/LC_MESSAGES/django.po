@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:07-0500\n"
+"POT-Creation-Date: 2026-12-05 12:09-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4951,7 +4951,7 @@ msgid "Companion app"
 msgstr ""
 
 msgid "Active"
-msgstr ""
+msgstr "Actif"
 
 msgid "Planned"
 msgstr ""
@@ -5420,7 +5420,7 @@ msgid "%(field)s needs %(expected)s: %(value)s doesn't fit."
 msgstr ""
 
 msgid "People"
-msgstr ""
+msgstr "Personnes"
 
 msgid "Contacts"
 msgstr "Contacts"
@@ -5437,7 +5437,7 @@ msgid "Row %(row)s already has this %(what)s."
 msgstr ""
 
 msgid "external ID"
-msgstr ""
+msgstr "identifiant externe"
 
 #, fuzzy
 #| msgid "Number"
@@ -5498,7 +5498,7 @@ msgid "People import: %(file)s"
 msgstr ""
 
 msgid "External ID"
-msgstr ""
+msgstr "Identifiant externe"
 
 #, fuzzy
 #| msgid "Number"
@@ -5518,7 +5518,7 @@ msgid "Email"
 msgstr "Courriel"
 
 msgid "Phone"
-msgstr ""
+msgstr "Téléphone"
 
 msgid "Business Number (BN)"
 msgstr "Numéro d’entreprise (NE)"
@@ -5680,10 +5680,8 @@ msgstr "Fournisseur"
 msgid "Employee"
 msgstr "Employé"
 
-#, fuzzy
-#| msgid "Contacts"
 msgid "Contractor"
-msgstr "Contacts"
+msgstr "Entrepreneur"
 
 msgid "Government agency"
 msgstr ""
@@ -5701,7 +5699,7 @@ msgid "Print and mail"
 msgstr ""
 
 msgid "Unique in the organisation; the next number is used when left empty."
-msgstr ""
+msgstr "Unique dans l'organisation; le numéro suivant est utilisé si le champ est vide."
 
 msgid "The contact's ID in another system (an import's match key, B-03-T05); unique in the organisation when set."
 msgstr ""
@@ -23816,3 +23814,280 @@ msgstr "Saisissez des unités prévues de zéro ou plus."
 
 msgid "There's no apply job with this id."
 msgstr "Il n’y a aucune tâche d’application avec cet identifiant."
+
+msgid "Hidden value revealed"
+msgstr "Valeur masquée affichée"
+
+msgid "See employees and contractors, their employment and province history (SIN and bank numbers masked)"
+msgstr "Voir les employés et les entrepreneurs, leur historique d'emploi et de province (NAS et numéros bancaires masqués)"
+
+msgid "Add, change, import and archive employees and contractors and change their status"
+msgstr "Ajouter, modifier, importer et archiver des employés et des entrepreneurs, et changer leur statut"
+
+#, python-format
+msgid "Import at most %(max)d workers at a time."
+msgstr "Importez au plus %(max)d travailleurs à la fois."
+
+msgid "Change the status with an action (activate, terminate…)."
+msgstr "Changez le statut au moyen d'une action (activer, mettre fin à l'emploi…)."
+
+msgid "Workers"
+msgstr "Travailleurs"
+
+msgid "Employee number"
+msgstr "Numéro d'employé"
+
+msgid "Legal last name"
+msgstr "Nom de famille légal"
+
+msgid "Legal first name"
+msgstr "Prénom légal"
+
+msgid "Preferred name"
+msgstr "Nom usuel"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Province of employment"
+msgstr "Province d'emploi"
+
+msgid "Hire date"
+msgstr "Date d'embauche"
+
+msgid "Termination date"
+msgstr "Date de fin d'emploi"
+
+msgid "Pay method"
+msgstr "Mode de paie"
+
+msgid "City"
+msgstr "Ville"
+
+msgid "Province"
+msgstr "Province"
+
+msgid "Postal code"
+msgstr "Code postal"
+
+msgid "Date of birth"
+msgstr "Date de naissance"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Address line 2"
+msgstr "Adresse (ligne 2)"
+
+msgid "SIN"
+msgstr "NAS"
+
+msgid "SIN expiry"
+msgstr "Expiration du NAS"
+
+msgid "Use employee or contractor."
+msgstr "Indiquez employé ou entrepreneur."
+
+msgid "Use en or fr."
+msgstr "Indiquez en ou fr."
+
+msgid "Use a province code like ON or QC."
+msgstr "Indiquez un code de province comme ON ou QC."
+
+msgid "Use direct deposit or cheque."
+msgstr "Indiquez dépôt direct ou chèque."
+
+msgid "Use draft or active."
+msgstr "Indiquez brouillon ou actif."
+
+msgid "Write the date as 2026-07-01."
+msgstr "Écrivez la date sous la forme 2026-07-01."
+
+#, python-format
+msgid "A new worker needs %(field)s."
+msgstr "Un nouveau travailleur doit avoir : %(field)s."
+
+msgid "Change an existing worker's status on their profile (status actions)."
+msgstr "Changez le statut d'un travailleur existant dans son dossier (actions de statut)."
+
+#, python-format
+msgid "Row %(row)s of this file already has this SIN."
+msgstr "La ligne %(row)s de ce fichier a déjà ce NAS."
+
+#, python-format
+msgid "Workers import: %(file)s"
+msgstr "Importation de travailleurs : %(file)s"
+
+#, python-format
+msgid "Row %(row)s already has this worker."
+msgstr "La ligne %(row)s contient déjà ce travailleur."
+
+#, python-format
+msgid "A worker can't go from %(current)s to %(target)s."
+msgstr "Un travailleur ne peut pas passer de %(current)s à %(target)s."
+
+msgid "Only a draft worker is activated."
+msgstr "Seul un travailleur au statut brouillon peut être activé."
+
+#, python-format
+msgid "The termination date can't be before the hire date (%(hire)s)."
+msgstr "La date de fin d'emploi ne peut pas précéder la date d'embauche (%(hire)s)."
+
+msgid "Only a terminated worker can be rehired."
+msgstr "Seul un travailleur dont l'emploi a pris fin peut être réembauché."
+
+#, python-format
+msgid "A rehire starts after the last day of employment (%(end)s)."
+msgstr "Une réembauche commence après le dernier jour d'emploi (%(end)s)."
+
+msgid "Unknown status action."
+msgstr "Action de statut inconnue."
+
+msgid "On leave"
+msgstr "En congé"
+
+msgid "Terminated"
+msgstr "Fin d'emploi"
+
+msgid "Direct deposit"
+msgstr "Dépôt direct"
+
+msgid "employee number"
+msgstr "numéro d'employé"
+
+msgid "Stable id from the previous payroll system; imports match on it."
+msgstr "Identifiant stable de l'ancien système de paie; les importations s'en servent pour faire la correspondance."
+
+msgid "legal first name"
+msgstr "prénom légal"
+
+msgid "legal last name"
+msgstr "nom de famille légal"
+
+msgid "preferred name"
+msgstr "nom usuel"
+
+msgid "date of birth"
+msgstr "date de naissance"
+
+msgid "email"
+msgstr "courriel"
+
+msgid "address line 1"
+msgstr "adresse (ligne 1)"
+
+msgid "province of employment"
+msgstr "province d'emploi"
+
+msgid "hire date"
+msgstr "date d'embauche"
+
+msgid "termination date"
+msgstr "date de fin d'emploi"
+
+msgid "pay method"
+msgstr "mode de paie"
+
+msgid "SIN expiry date"
+msgstr "date d'expiration du NAS"
+
+msgid "SIN last three digits"
+msgstr "trois derniers chiffres du NAS"
+
+msgid "bank institution number"
+msgstr "numéro d'institution bancaire"
+
+msgid "bank transit number"
+msgstr "numéro de succursale bancaire"
+
+msgid "bank account number"
+msgstr "numéro de compte bancaire"
+
+msgid "linked contact"
+msgstr "contact lié"
+
+msgctxt "people"
+msgid "worker"
+msgstr "travailleur"
+
+msgctxt "people"
+msgid "workers"
+msgstr "travailleurs"
+
+msgid "Enter the legal first name."
+msgstr "Entrez le prénom légal."
+
+msgid "Enter the legal last name."
+msgstr "Entrez le nom de famille légal."
+
+msgid "Choose the province of employment: it selects the tax tables."
+msgstr "Choisissez la province d'emploi : elle détermine les tables d'impôt."
+
+#, python-format
+msgid "Employee number %(number)s is already used in this organisation."
+msgstr "Le numéro d'employé %(number)s est déjà utilisé dans cette organisation."
+
+msgid "Enter all three bank numbers."
+msgstr "Entrez les trois numéros bancaires."
+
+#, python-format
+msgid "Use %(low)s to %(high)s digits."
+msgstr "Utilisez de %(low)s à %(high)s chiffres."
+
+#, python-format
+msgid "Use %(low)s digits."
+msgstr "Utilisez %(low)s chiffres."
+
+msgid "provinces of employment"
+msgstr "provinces d'emploi"
+
+msgid "Another province of employment is already in force on some of these days."
+msgstr "Une autre province d'emploi est déjà en vigueur pour certains de ces jours."
+
+msgid "termination reason"
+msgstr "motif de fin d'emploi"
+
+msgid "employment period"
+msgstr "période d'emploi"
+
+msgid "employment periods"
+msgstr "périodes d'emploi"
+
+msgid "Employment periods of a worker can't overlap."
+msgstr "Les périodes d'emploi d'un travailleur ne peuvent pas se chevaucher."
+
+msgid "See employees and contractors (SIN and bank numbers stay masked)"
+msgstr "Voir les employés et les entrepreneurs (le NAS et les numéros bancaires restent masqués)"
+
+msgid "Add, change, import and archive employees and contractors"
+msgstr "Ajouter, modifier, importer et archiver des employés et des entrepreneurs"
+
+msgid "Reveal a worker's full SIN (password confirmed, logged)"
+msgstr "Afficher le NAS complet d'un travailleur (mot de passe confirmé, consigné)"
+
+msgid "Reveal a worker's full bank account number (password confirmed, logged)"
+msgstr "Afficher le numéro de compte bancaire complet d'un travailleur (mot de passe confirmé, consigné)"
+
+#, python-format
+msgid "The province can't change before the hire date (%(hire)s)."
+msgstr "La province ne peut pas changer avant la date d'embauche (%(hire)s)."
+
+#, python-format
+msgid "A move can't start before the latest province change (%(start)s)."
+msgstr "Un changement ne peut pas commencer avant le dernier changement de province (%(start)s)."
+
+msgid "A SIN has 9 digits, like 123 456 789."
+msgstr "Un NAS compte 9 chiffres, par exemple 123 456 789."
+
+msgid "This SIN doesn't pass the CRA check-digit test. Please re-check the number on the employee's SIN letter."
+msgstr "Ce NAS ne passe pas le test du chiffre de contrôle de l'ARC. Vérifiez le numéro sur la lettre de NAS de l'employé."
+
+msgid "Only a temporary SIN (starting with 9) has an expiry date."
+msgstr "Seul un NAS temporaire (qui commence par 9) a une date d'expiration."
+
+msgid "A temporary SIN (starting with 9) needs its expiry date."
+msgstr "Un NAS temporaire (qui commence par 9) doit avoir sa date d'expiration."
+
+#, python-format
+msgid "%(name)s (%(number)s) already has this SIN in this organisation."
+msgstr "%(name)s (%(number)s) a déjà ce NAS dans cette organisation."

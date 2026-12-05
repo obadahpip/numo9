@@ -2,7 +2,7 @@
 
 /**
  * Worker import (M-01-T15), `/o/:org/people/employees/import`: choose a CSV / Excel file →
- * "Check the file" runs a dry run on the server (nothing written) with the suggested mapping
+ * "Review the file" runs a dry run on the server (nothing written) with the suggested mapping
  * (English and French headers; the export's headers map back) → adjust the mapping and check again
  * → the report: totals and every row with its action (new / update / no change / error), the
  * changed fields (a SIN only as "masked") and the reasons with the row number → Import applies the
