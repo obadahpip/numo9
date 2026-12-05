@@ -23711,3 +23711,13 @@ msgstr ""
 #, python-format
 msgid "Reversal of %(run)s: %(reason)s"
 msgstr ""
+
+msgid "Choose bonus, termination or correction for an off-cycle pay run."
+msgstr ""
+
+msgid "Say what the correction run corrects (which run, which amounts)."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s has no termination date: a termination run pays final amounts to people who are leaving. Terminate them first."
+msgstr ""

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1693   Remaining: 1094   Progress: 60.75%
+TOTAL ATOMIC TASKS: 2787   Completed: 1694   Remaining: 1093   Progress: 60.78%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2135,7 +2135,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-02-T09 — GL mapping settings (PayrollGLMap: gross wages expense by dept, each liability control account, net pay clearing/bank)
 ✅ N-02-T10 — Posting service: build balanced payroll JE (lines per mapping, department tracking, employee contact), lock-date check, idempotency key, select_for_update
 ✅ N-02-T11 — Reversal run (full negation, linked)
-❌ N-02-T12 — Off-cycle run types (bonus, termination, correction) flagged for N-04 bonus method
+✅ N-02-T12 — Off-cycle run types (bonus, termination, correction) flagged for N-04 bonus method
 ❌ N-02-T18 — Wizard steps 4–5 approve & post: limit indicator, typed confirmation, result card (JE, register, EFT, stubs links)
 ❌ N-02-T20 — i18n, audit hooks for every transition, docs
 

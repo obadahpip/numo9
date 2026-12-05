@@ -486,8 +486,9 @@ class PayRun(AuditedModel, OrgOwnedModel):
 
     @property
     def approval_amount(self) -> Decimal:
-        """What the approver's limit must cover: gross pay + employer cost (N-02 rules)."""
-        return Decimal(self.gross) + Decimal(self.employer_contributions)
+        """What the approver's limit must cover: gross pay + employer cost (N-02 rules) — as a
+        size, so a correction run that takes money back is approved like one that pays it."""
+        return abs(Decimal(self.gross) + Decimal(self.employer_contributions))
 
     def clean(self) -> None:
         errors: dict[str, list[ValidationError]] = {}

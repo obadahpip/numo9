@@ -21,7 +21,8 @@ Guards:
   calculators (``CALCULATORS``: N-04's statutory engine registers itself there) on every line,
   sums the lines into the run, clears ``stale`` and stamps who and when;
 - **submit** needs a calculated run that isn't stale and no line with a negative net pay
-  (``payroll.run.negative_net`` names the employee);
+  (``payroll.run.negative_net`` names the employee) — except in a correction run, which may
+  recover an overpayment;
 - **approve** — never by the run's **preparer** (the person who created or submitted it:
   ``approval.self_approval`` from the A-03 segregation-of-duties helper); the approval limit and
   routing are ``numo9.payroll.approvals`` (N-02-T08);
@@ -50,6 +51,7 @@ from .models import (
     PayRunItem,
     PayRunLine,
     PayRunStatus,
+    PayRunType,
 )
 
 S = PayRunStatus
@@ -287,7 +289,12 @@ def submit(run: PayRun, user: Any = None) -> PayRun:
                 code="payroll.run.stale",
                 params={"run": str(current)},
             )
-        negative = current.lines.filter(net__lt=0).select_related("worker").order_by("id").first()
+        # A correction run may recover an overpayment (negative net); no other run may.
+        negative = (
+            None
+            if current.run_type == PayRunType.CORRECTION
+            else current.lines.filter(net__lt=0).select_related("worker").order_by("id").first()
+        )
         if negative is not None:
             raise PayRunRefused(
                 _(

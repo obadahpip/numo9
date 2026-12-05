@@ -25449,6 +25449,16 @@ msgstr "%(run)s n’est pas comptabilisée : il n’y a rien à annuler. Renvoye
 msgid "Reversal of %(run)s: %(reason)s"
 msgstr "Annulation de %(run)s : %(reason)s"
 
+msgid "Choose bonus, termination or correction for an off-cycle pay run."
+msgstr "Choisissez prime, cessation d’emploi ou correction pour une paie hors cycle."
+
+msgid "Say what the correction run corrects (which run, which amounts)."
+msgstr "Indiquez ce que la paie de correction corrige (quelle paie, quels montants)."
+
+#, python-format
+msgid "%(worker)s has no termination date: a termination run pays final amounts to people who are leaving. Terminate them first."
+msgstr "%(worker)s n’a pas de date de cessation d’emploi : une paie de cessation d’emploi verse les montants finaux aux personnes qui partent. Mettez d’abord fin à son emploi."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

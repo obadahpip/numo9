@@ -22,9 +22,9 @@ the termination day. Draft workers (not yet activated) are left out.
 Amounts are rounded once, to the cent, half up. Each line snapshots the province of employment
 on the pay date and the department (tracking ``department``, M-02-T07) on the last day employed.
 
-``add_worker(run, worker)`` adds one worker by hand with the same rules; a regular run refuses a
-contractor (``payroll.run.contractor``) and a worker not employed during the period
-(``payroll.run.not_employed``). Off-cycle runs (N-02-T12) take workers by hand: a termination
+``add_worker(run, worker)`` adds one worker by hand with the same rules: no run takes a
+contractor (``payroll.run.contractor``); a regular run refuses a worker not employed during the
+period (``payroll.run.not_employed``). Off-cycle runs (N-02-T12) take workers by hand: a termination
 run may pay someone after their termination date.
 """
 
@@ -243,29 +243,31 @@ def add_worker(run: PayRun, worker: Worker) -> PayRunLine:
     with org_context(run.organisation), transaction.atomic():
         current = locked(run)
         mark_edited(current)
-        if current.run_type == PayRunType.REGULAR:
-            if worker.type == WorkerType.CONTRACTOR:
-                raise PayRunRefused(
-                    _(
-                        "%(worker)s is a contractor: contractors are paid without source "
-                        "deductions, outside regular pay runs."
-                    ),
-                    code="payroll.run.contractor",
-                    params={"worker": str(worker)},
-                )
-            if proration(worker, current.period_start, current.period_end) is None:
-                raise PayRunRefused(
-                    _(
-                        "%(worker)s isn't employed between %(start)s and %(end)s, so they can't "
-                        "be paid in this regular run. Use a termination run for final pay."
-                    ),
-                    code="payroll.run.not_employed",
-                    params={
-                        "worker": str(worker),
-                        "start": current.period_start.isoformat(),
-                        "end": current.period_end.isoformat(),
-                    },
-                )
+        if worker.type == WorkerType.CONTRACTOR:
+            raise PayRunRefused(
+                _(
+                    "%(worker)s is a contractor: contractors are paid without source "
+                    "deductions, outside regular pay runs."
+                ),
+                code="payroll.run.contractor",
+                params={"worker": str(worker)},
+            )
+        if (
+            current.run_type == PayRunType.REGULAR
+            and proration(worker, current.period_start, current.period_end) is None
+        ):
+            raise PayRunRefused(
+                _(
+                    "%(worker)s isn't employed between %(start)s and %(end)s, so they can't "
+                    "be paid in this regular run. Use a termination run for final pay."
+                ),
+                code="payroll.run.not_employed",
+                params={
+                    "worker": str(worker),
+                    "start": current.period_start.isoformat(),
+                    "end": current.period_end.isoformat(),
+                },
+            )
         if PayRunLine.objects.filter(run=current, worker=worker).exists():
             raise PayRunRefused(
                 _("%(worker)s is already in %(run)s."),
