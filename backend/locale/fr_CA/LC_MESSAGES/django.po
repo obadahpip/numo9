@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 16:27-0500\n"
+"POT-Creation-Date: 2026-12-05 16:32-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15415,6 +15415,9 @@ msgstr "Paie de vacances en dollars, lorsque l’écriture comporte un montant."
 msgid "detail"
 msgstr "détail"
 
+msgid "leave request"
+msgstr "demande de congé"
+
 msgid "leave entry"
 msgstr "écriture de congé"
 
@@ -15435,6 +15438,73 @@ msgstr "fin d’année des congés"
 
 msgid "leave year ends"
 msgstr "fins d’année des congés"
+
+msgctxt "leave request"
+msgid "Cancelled"
+msgstr "Annulée"
+
+msgid "first day"
+msgstr "premier jour"
+
+msgid "last day"
+msgstr "dernier jour"
+
+msgid "starts in the afternoon"
+msgstr "commence l’après-midi"
+
+msgid "ends at noon"
+msgstr "se termine à midi"
+
+msgid "For part of a single day: the hours away."
+msgstr "Pour une partie d’une seule journée : les heures d’absence."
+
+msgid "working days"
+msgstr "jours ouvrables"
+
+msgid "working hours"
+msgstr "heures ouvrables"
+
+msgid "submitted at"
+msgstr "soumise le"
+
+msgid "leave requests"
+msgstr "demandes de congé"
+
+msgid "The last day can't be before the first day."
+msgstr "Le dernier jour ne peut pas précéder le premier jour."
+
+msgid "Hours are for part of a single day: make the first and last day the same."
+msgstr "Les heures valent pour une partie d’une seule journée : indiquez le même premier et dernier jour."
+
+msgid "Enter more than 0 and at most 24 hours."
+msgstr "Indiquez plus de 0 et au plus 24 heures."
+
+msgid "Give hours or a half day, not both."
+msgstr "Indiquez des heures ou une demi-journée, pas les deux."
+
+msgid "A one-day request can't start in the afternoon and end at noon."
+msgstr "Une demande d’une journée ne peut pas commencer l’après-midi et se terminer à midi."
+
+#, python-format
+msgid "A leave request can't go from %(current)s to %(target)s."
+msgstr "Une demande de congé ne peut pas passer de %(current)s à %(target)s."
+
+#, python-format
+msgid "This request takes %(requested)s days and %(available)s are available: the policy allows going at most %(limit)s days below zero. Shorten the request."
+msgstr "Cette demande prend %(requested)s jours et %(available)s sont disponibles : la politique permet de descendre d’au plus %(limit)s jours sous zéro. Raccourcissez la demande."
+
+#, python-format
+msgid "This request takes %(requested)s days and only %(available)s are available. Shorten the request or choose another type of leave."
+msgstr "Cette demande prend %(requested)s jours et seulement %(available)s sont disponibles. Raccourcissez la demande ou choisissez un autre type de congé."
+
+msgid "These dates have no working day: choose days the employee works."
+msgstr "Ces dates ne comptent aucun jour ouvrable : choisissez des jours où l’employé travaille."
+
+msgid "This leave overlaps another request of the same employee."
+msgstr "Ce congé chevauche une autre demande du même employé."
+
+msgid "Say why the request is rejected: the employee reads it."
+msgstr "Indiquez pourquoi la demande est refusée : l’employé le lira."
 
 msgid "The parent account doesn't exist."
 msgstr ""
@@ -16028,9 +16098,6 @@ msgstr "dérogations d'écriture"
 
 msgid "Withdrawn"
 msgstr "Retirée"
-
-msgid "submitted at"
-msgstr "soumise le"
 
 msgid "decision"
 msgstr "décision"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 16:27-0500\n"
+"POT-Creation-Date: 2026-12-05 16:32-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14545,6 +14545,9 @@ msgstr ""
 msgid "detail"
 msgstr ""
 
+msgid "leave request"
+msgstr ""
+
 msgid "leave entry"
 msgstr ""
 
@@ -14564,6 +14567,73 @@ msgid "leave year end"
 msgstr ""
 
 msgid "leave year ends"
+msgstr ""
+
+msgctxt "leave request"
+msgid "Cancelled"
+msgstr ""
+
+msgid "first day"
+msgstr ""
+
+msgid "last day"
+msgstr ""
+
+msgid "starts in the afternoon"
+msgstr ""
+
+msgid "ends at noon"
+msgstr ""
+
+msgid "For part of a single day: the hours away."
+msgstr ""
+
+msgid "working days"
+msgstr ""
+
+msgid "working hours"
+msgstr ""
+
+msgid "submitted at"
+msgstr ""
+
+msgid "leave requests"
+msgstr ""
+
+msgid "The last day can't be before the first day."
+msgstr ""
+
+msgid "Hours are for part of a single day: make the first and last day the same."
+msgstr ""
+
+msgid "Enter more than 0 and at most 24 hours."
+msgstr ""
+
+msgid "Give hours or a half day, not both."
+msgstr ""
+
+msgid "A one-day request can't start in the afternoon and end at noon."
+msgstr ""
+
+#, python-format
+msgid "A leave request can't go from %(current)s to %(target)s."
+msgstr ""
+
+#, python-format
+msgid "This request takes %(requested)s days and %(available)s are available: the policy allows going at most %(limit)s days below zero. Shorten the request."
+msgstr ""
+
+#, python-format
+msgid "This request takes %(requested)s days and only %(available)s are available. Shorten the request or choose another type of leave."
+msgstr ""
+
+msgid "These dates have no working day: choose days the employee works."
+msgstr ""
+
+msgid "This leave overlaps another request of the same employee."
+msgstr ""
+
+msgid "Say why the request is rejected: the employee reads it."
 msgstr ""
 
 msgid "The parent account doesn't exist."
@@ -15112,9 +15182,6 @@ msgid "journal overrides"
 msgstr ""
 
 msgid "Withdrawn"
-msgstr ""
-
-msgid "submitted at"
 msgstr ""
 
 msgid "decision"

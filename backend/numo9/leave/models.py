@@ -27,6 +27,7 @@ from decimal import Decimal
 from typing import Any, ClassVar
 
 import pgtrigger
+from django.conf import settings
 from django.contrib.postgres.constraints import ExclusionConstraint
 from django.contrib.postgres.fields import DateRangeField, RangeOperators
 from django.core.exceptions import ValidationError
@@ -533,7 +534,8 @@ class LeaveEntry(AuditedModel, OrgOwnedModel):
     - ``reason`` — required for an adjustment (the audit log keeps who and why);
     - ``source_key`` — the idempotency key of the process that posted it (``accrual:…``,
       ``request:…:taken:2026``, ``carry_over:2026``): unique per worker and policy, so a pay run,
-      an approval or the year-end job posts its entry **once** however often it runs.
+      an approval or the year-end job posts its entry **once** however often it runs;
+    - ``request`` — the leave request a taken entry (or its cancellation) comes from (M-03-T07).
 
     Entries are never changed or deleted — a ``django-pgtrigger`` trigger refuses UPDATE and
     DELETE at the database; a correction is a new adjustment.
@@ -568,6 +570,14 @@ class LeaveEntry(AuditedModel, OrgOwnedModel):
     reason = models.CharField(_("reason"), max_length=500, blank=True)
     source_key = models.CharField(_("source"), max_length=120, blank=True)
     detail = models.JSONField(_("detail"), default=dict, blank=True)
+    request = models.ForeignKey(
+        "leave.LeaveRequest",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="entries",
+        verbose_name=_("leave request"),
+    )
 
     class Meta:
         ordering = ("effective_date", "id")
@@ -661,3 +671,143 @@ class LeaveYearEnd(OrgOwnedModel):
 
     def __str__(self) -> str:
         return str(self.year)
+
+
+# ---- leave requests (M-03-T07) -----------------------------------------------------------------
+
+
+class RequestStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    SUBMITTED = "submitted", _("Submitted")
+    APPROVED = "approved", _("Approved")
+    REJECTED = "rejected", _("Rejected")
+    CANCELLED = "cancelled", pgettext_lazy("leave request", "Cancelled")
+
+
+class LeaveRequest(AuditedModel, OrgOwnedModel):
+    """A worker's request for leave under a policy (M-03-T07), from ``start_date`` to
+    ``end_date`` (both included).
+
+    Part days: ``starts_afternoon`` (the first day counts half), ``ends_morning`` (the last day
+    counts half), or ``hours`` for a single day. ``days`` / ``hours_total`` are the working time
+    the request takes — worked out by ``numo9.leave.working_days`` when it is created or changed
+    (weekdays only until M-03-T08 adds the province's statutory holidays).
+
+    Lifecycle (``numo9.leave.requests``): draft → submitted → approved / rejected; draft,
+    submitted and approved requests can be cancelled. Approval posts the "taken" entries — one per
+    calendar year the leave falls in — exactly once; cancelling approved leave posts the
+    reversing adjustments.
+    """
+
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="leave_requests",
+        verbose_name=pgettext_lazy("people", "worker"),
+    )
+    policy = models.ForeignKey(
+        LeavePolicy,
+        on_delete=models.PROTECT,
+        related_name="requests",
+        verbose_name=_("leave policy"),
+    )
+    start_date = models.DateField(_("first day"))
+    end_date = models.DateField(_("last day"))
+    starts_afternoon = models.BooleanField(_("starts in the afternoon"), default=False)
+    ends_morning = models.BooleanField(_("ends at noon"), default=False)
+    hours = models.DecimalField(
+        _("hours"),
+        max_digits=5,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        help_text=_("For part of a single day: the hours away."),
+    )
+    days = models.DecimalField(_("working days"), max_digits=8, decimal_places=4, default=0)
+    hours_total = models.DecimalField(_("working hours"), max_digits=8, decimal_places=2, default=0)
+    note = models.CharField(_("note"), max_length=500, blank=True)
+    status = models.CharField(
+        _("status"), max_length=10, choices=RequestStatus.choices, default=RequestStatus.DRAFT
+    )
+    submitted_at = models.DateTimeField(_("submitted at"), null=True, blank=True)
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("submitted by"),
+    )
+    decided_at = models.DateTimeField(_("decided at"), null=True, blank=True)
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("decided by"),
+    )
+    decision_reason = models.CharField(_("reason"), max_length=500, blank=True)
+
+    class Meta:
+        ordering = ("-start_date", "-id")
+        verbose_name = _("leave request")
+        verbose_name_plural = _("leave requests")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(end_date__gte=models.F("start_date")),
+                name="leave_request_dates_ordered",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=RequestStatus.values),
+                name="leave_request_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(hours__isnull=True)
+                | models.Q(hours__gt=0, start_date=models.F("end_date")),
+                name="leave_request_hours_single_day",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(days__gte=0, hours_total__gte=0),
+                name="leave_request_time_positive",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "worker", "start_date"), name="leave_request_worker_idx"
+            ),
+            models.Index(fields=("organisation", "status"), name="leave_request_status_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.policy_id} {self.start_date.isoformat()} – {self.end_date.isoformat()}"
+
+    def clean(self) -> None:
+        super().clean()
+        if self.start_date and self.end_date and self.end_date < self.start_date:
+            raise LeaveError.on(
+                "end_date", _("The last day can't be before the first day."), "leave.request.dates"
+            )
+        if self.hours is not None:
+            if self.start_date != self.end_date:
+                raise LeaveError.on(
+                    "hours",
+                    _("Hours are for part of a single day: make the first and last day the same."),
+                    "leave.request.hours_one_day",
+                )
+            if self.hours <= 0 or self.hours > 24:
+                raise LeaveError.on(
+                    "hours", _("Enter more than 0 and at most 24 hours."), "leave.request.hours"
+                )
+            if self.starts_afternoon or self.ends_morning:
+                raise LeaveError.on(
+                    "hours",
+                    _("Give hours or a half day, not both."),
+                    "leave.request.hours_and_half",
+                )
+        if self.start_date == self.end_date and self.starts_afternoon and self.ends_morning:
+            raise LeaveError.on(
+                "ends_morning",
+                _("A one-day request can't start in the afternoon and end at noon."),
+                "leave.request.half_day",
+            )
