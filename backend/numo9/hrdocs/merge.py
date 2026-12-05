@@ -236,9 +236,12 @@ def _manager_name(ctx: MergeContext) -> Any:
 def _manager_title(ctx: MergeContext) -> Any:
     from numo9.people.assignments import primary_on
 
-    m = _manager(ctx)
-    found = primary_on(m, ctx.effective) if m else None
-    return found.position.title if found else None
+    def find() -> Any:
+        m = _manager(ctx)
+        found = primary_on(m, ctx.effective) if m else None
+        return found.position.title if found else None
+
+    return ctx.memo("manager_title", find)
 
 
 def _salary_annual(ctx: MergeContext) -> Any:
