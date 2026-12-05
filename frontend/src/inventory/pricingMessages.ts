@@ -494,7 +494,7 @@ export const pe = defineMessages({
   },
   colChecks: {
     id: "inventory.pricing.editor.col.checks",
-    defaultMessage: "Checks",
+    defaultMessage: "Warnings",
     description: "Column: guard-rail warnings",
   },
   changeShown: {
@@ -733,7 +733,7 @@ export const pc = defineMessages({
   cmPct: { id: "inventory.pricing.compare.cmPct", defaultMessage: "CM %", description: "Row" },
   checks: {
     id: "inventory.pricing.compare.checks",
-    defaultMessage: "Checks",
+    defaultMessage: "Warnings",
     description: "Row: warnings",
   },
   warnings: {

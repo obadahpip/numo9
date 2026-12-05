@@ -5582,7 +5582,7 @@
         "close": "Fermer",
         "col": {
           "change": "Variation",
-          "checks": "Contrôles",
+          "checks": "Avertissements",
           "cm": "MCV référence → projetée",
           "current": "Actuel",
           "deltaCm": "Δ MCV",
@@ -5696,7 +5696,7 @@
         "baselinesDiffer": "Les scénarios ont des périodes de référence différentes : chaque Δ se rapporte à la référence du scénario; la colonne Référence est celle du premier scénario.",
         "best": "Marge sur coûts variables la plus élevée",
         "button": "{count, plural, =0 {Comparer} other {Comparer (#)}}",
-        "checks": "Contrôles",
+        "checks": "Avertissements",
         "chooseTwo": "Choisissez 2 ou 3 scénarios à comparer.",
         "cm": "Marge sur coûts variables",
         "cmPct": "MCV %",

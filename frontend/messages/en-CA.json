@@ -5582,7 +5582,7 @@
         "close": "Close",
         "col": {
           "change": "Change",
-          "checks": "Checks",
+          "checks": "Warnings",
           "cm": "CM base → projected",
           "current": "Current",
           "deltaCm": "Δ CM",
@@ -5696,7 +5696,7 @@
         "baselinesDiffer": "The scenarios have different baseline periods: each Δ is against the scenario's own baseline; the Baseline column is the first scenario's.",
         "best": "Highest contribution margin",
         "button": "{count, plural, =0 {Compare} other {Compare (#)}}",
-        "checks": "Checks",
+        "checks": "Warnings",
         "chooseTwo": "Choose 2 or 3 scenarios to compare.",
         "cm": "Contribution margin",
         "cmPct": "CM %",
