@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:35-0500\n"
+"POT-Creation-Date: 2026-12-05 10:40-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16157,6 +16157,109 @@ msgstr "constante fédérale"
 
 msgid "federal constants"
 msgstr "constantes fédérales"
+
+msgid "Enter a number, e.g. 1234.56."
+msgstr "Entrez un nombre, p. ex. 1234.56."
+
+#, python-format
+msgid "Write %(value)s without a comma: a dot for decimals, no thousands separator."
+msgstr "Écrivez %(value)s sans virgule : un point pour les décimales, sans séparateur de milliers."
+
+#, python-format
+msgid "“%(value)s” isn't a number. Enter it like 1234.56."
+msgstr "« %(value)s » n’est pas un nombre. Entrez-le comme 1234.56."
+
+msgid "An amount can't be negative."
+msgstr "Un montant ne peut pas être négatif."
+
+#, python-format
+msgid "An amount has at most 2 decimals (%(value)s)."
+msgstr "Un montant a au plus 2 décimales (%(value)s)."
+
+#, python-format
+msgid "A rate has at most 6 decimals (%(value)s)."
+msgstr "Un taux a au plus 6 décimales (%(value)s)."
+
+#, python-format
+msgid "A rate is a fraction from 0 to 1: write 5.95%% as 0.0595 (not %(value)s)."
+msgstr "Un taux est une fraction de 0 à 1 : écrivez 5,95 %% comme 0.0595 (et non %(value)s)."
+
+msgid "A value can't be negative."
+msgstr "Une valeur ne peut pas être négative."
+
+#, python-format
+msgid "A value has at most 6 decimals (%(value)s)."
+msgstr "Une valeur a au plus 6 décimales (%(value)s)."
+
+msgid "Enter a whole number."
+msgstr "Entrez un nombre entier."
+
+#, python-format
+msgid "Enter a whole number (%(value)s)."
+msgstr "Entrez un nombre entier (%(value)s)."
+
+msgid "This value is required."
+msgstr "Cette valeur est obligatoire."
+
+#, python-format
+msgid "“%(value)s” isn't a valid %(what)s. Use one of: %(choices)s."
+msgstr "« %(value)s » n’est pas une valeur valide pour : %(what)s. Utilisez l’une de ces valeurs : %(choices)s."
+
+#, python-format
+msgid "“%(value)s” isn't a code: use lower-case letters, digits and _."
+msgstr "« %(value)s » n’est pas un code : utilisez des lettres minuscules, des chiffres et _."
+
+#, python-format
+msgid "“%(value)s” isn't a date. Write it as YYYY-MM-DD."
+msgstr "« %(value)s » n’est pas une date. Écrivez-la au format AAAA-MM-JJ."
+
+msgid "The file is larger than 5 MB."
+msgstr "Le fichier dépasse 5 Mo."
+
+#, python-format
+msgid "The file isn't valid JSON: %(reason)s"
+msgstr "Le fichier n’est pas un JSON valide : %(reason)s"
+
+msgid "The file must hold one JSON object."
+msgstr "Le fichier doit contenir un seul objet JSON."
+
+#, python-format
+msgid "This file uses template version %(found)s; Numo9 reads version %(version)s."
+msgstr "Ce fichier utilise la version %(found)s du modèle; Numo9 lit la version %(version)s."
+
+#, python-format
+msgid "%(sheet)s must be a list of row objects."
+msgstr "%(sheet)s doit être une liste de lignes (objets)."
+
+#, python-format
+msgid "%(key)s is listed twice."
+msgstr "%(key)s figure deux fois."
+
+msgid "A CSV edition file needs a “sheet” column naming each row's sheet."
+msgstr "Un fichier CSV d’édition doit avoir une colonne « sheet » qui nomme la feuille de chaque ligne."
+
+#, python-format
+msgid "“%(sheet)s” isn't a sheet of the template."
+msgstr "« %(sheet)s » n’est pas une feuille du modèle."
+
+#, python-format
+msgid "%(key)s isn't a metadata key of the template."
+msgstr "%(key)s n’est pas une clé de métadonnées du modèle."
+
+msgid "This column isn't part of the sheet."
+msgstr "Cette colonne ne fait pas partie de la feuille."
+
+#, python-format
+msgid "The sheet %(sheet)s has no %(column)s column."
+msgstr "La feuille %(sheet)s n’a pas de colonne %(column)s."
+
+#, python-format
+msgid "“%(column)s” isn't a column of the template."
+msgstr "« %(column)s » n’est pas une colonne du modèle."
+
+#, python-format
+msgid "The file has no %(sheet)s sheet."
+msgstr "Le fichier n’a pas de feuille %(sheet)s."
 
 msgid "MRR (CAD cents)"
 msgstr "RMR (cents CAD)"
