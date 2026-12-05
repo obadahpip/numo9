@@ -115,6 +115,7 @@ nav:
       - "Formula Registry": architecture/formula-registry.md
       - "Sheets ledger functions": architecture/sheets-ledger-functions.md
       - "People structure: departments, positions, org chart": architecture/people-structure.md
+      - "HR documents & letters": architecture/hr-documents.md
   - Operations:
       - "Operations runbook": operations/runbook.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md
@@ -154,6 +155,7 @@ nav:
       - "Employees and contractors": user-guide/employees.md
       - "Worker classification: employee or contractor": user-guide/worker-classification.md
       - "Onboarding and offboarding": user-guide/onboarding-and-offboarding.md
+      - "HR letters": user-guide/hr-letters.md
       - "Fixed assets: the asset register": user-guide/fixed-assets.md
       - "Invoicing time and expenses": user-guide/time-and-expense-invoicing.md
       - "Loans": user-guide/loans.md
