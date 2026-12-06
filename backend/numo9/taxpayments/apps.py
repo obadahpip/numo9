@@ -20,3 +20,10 @@ class TaxPaymentsConfig(AppConfig):
         from .refresh import connect
 
         connect()
+
+        # Provider status changes (poller, webhook) move the payments (G-09-T16).
+        from numo9.taxproviders.interface import add_status_listener
+
+        from .status_updates import on_provider_status
+
+        add_status_listener(on_provider_status)

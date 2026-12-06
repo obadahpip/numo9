@@ -29716,3 +29716,6 @@ msgstr ""
 
 msgid "The payment provider isn't responding. Nothing was charged. Try again in a few minutes or pay on the CRA or Revenu Québec site and record it here."
 msgstr ""
+
+msgid "The provider reported the payment as failed."
+msgstr ""

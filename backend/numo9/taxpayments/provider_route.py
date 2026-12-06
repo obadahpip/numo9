@@ -13,7 +13,7 @@ and tracked by the gateway (poller, webhooks).
 The provider's answer moves the payment (``apply_provider_status``): *submitted* → submitted with
 the provider reference; *initiated* (a bank file ready to download) → stays initiated with the
 reference and the file; *needs review* → needs review; *failed* / *cancelled* → failed /
-cancelled with the reason (*confirmed* is applied by G-09-T16 / T17).
+cancelled with the reason; *confirmed* → ``status_updates.confirm`` (G-09-T16 / T17).
 
 Errors are mapped to sentences a person can act on (§3.5), the payment left as it was so it can
 be sent again with the same key:
@@ -104,6 +104,15 @@ def apply_provider_status(
         details = dict(payment.details or {})
         details["artifact"] = artifact
         fields["details"] = details
+    if status == "confirmed":  # confirmed at once (G-09-T16 applies the confirmation)
+        from .status_updates import confirm
+
+        if fields:
+            with org_context(payment.organisation):
+                for name, value in fields.items():
+                    setattr(payment, name, value)
+                payment.save(update_fields=[*fields, "updated_at"])
+        return confirm(payment, confirmation_no or ref or payment.provider_ref, source=source)
     target = PROVIDER_TO_PAYMENT.get(status)
     if target is None:  # initiated (bank file ready) or a status handled elsewhere
         if fields:

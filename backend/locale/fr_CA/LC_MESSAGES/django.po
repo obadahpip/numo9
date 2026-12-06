@@ -31573,3 +31573,6 @@ msgstr "Le fournisseur de paiement n’a pas répondu. Rien n’est perdu : nous
 
 msgid "The payment provider isn't responding. Nothing was charged. Try again in a few minutes or pay on the CRA or Revenu Québec site and record it here."
 msgstr "Le fournisseur de paiement ne répond pas. Rien n’a été prélevé. Réessayez dans quelques minutes ou payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
+
+msgid "The provider reported the payment as failed."
+msgstr "Le fournisseur a signalé l’échec du paiement."
