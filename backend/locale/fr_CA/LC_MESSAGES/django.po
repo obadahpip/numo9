@@ -32363,6 +32363,54 @@ msgstr "Seul le compte Stripe d’une organisation est comptabilisé dans un pla
 msgid "Payments land in the clearing account until Stripe pays them out; payouts post to the payouts bank account with Stripe's fees as an expense."
 msgstr "Les paiements restent dans le compte d’attente jusqu’au versement par Stripe; les versements sont comptabilisés dans le compte bancaire des versements, et les frais de Stripe en charges."
 
+msgid "Paid out"
+msgstr "Versé"
+
+msgid "Stripe payout"
+msgstr "Versement Stripe"
+
+msgid "amount paid out"
+msgstr "montant versé"
+
+msgid "cleared from Stripe"
+msgstr "sorti du compte d’attente Stripe"
+
+msgid "Stripe fees"
+msgstr "frais Stripe"
+
+msgid "exchange difference"
+msgstr "écart de change"
+
+msgid "arrival date"
+msgstr "date d’arrivée"
+
+msgid "balance transactions"
+msgstr "opérations du solde"
+
+msgid "paid into"
+msgstr "versé dans"
+
+msgid "why it isn't posted"
+msgstr "raison de la non-comptabilisation"
+
+msgid "Stripe payouts"
+msgstr "Versements Stripe"
+
+msgid "Stripe fees %(payout)s"
+msgstr "Frais Stripe %(payout)s"
+
+msgid "Exchange difference on payout"
+msgstr "Écart de change sur le versement"
+
+msgid "Stripe payout %(payout)s"
+msgstr "Versement Stripe %(payout)s"
+
+msgid "Stripe payout: the money already moved at Stripe."
+msgstr "Versement Stripe : les fonds ont déjà été transférés chez Stripe."
+
+msgid "Stripe payout %(payout)s failed"
+msgstr "Échec du versement Stripe %(payout)s"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

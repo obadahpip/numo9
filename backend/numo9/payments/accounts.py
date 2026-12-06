@@ -195,6 +195,10 @@ def set_mapping(
             changed.append("payout_account")
         if changed:
             row.save(update_fields=[*changed, "updated_at"])
+        if payout is not None:
+            from .payouts import post_pending_payouts
+
+            post_pending_payouts(row)  # payouts that waited for this account (P-01-T09)
     return row
 
 

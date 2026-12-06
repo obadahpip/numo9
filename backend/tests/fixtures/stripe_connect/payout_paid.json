@@ -1,0 +1,19 @@
+{
+  "id": "po_1QmaplePAYOUT001",
+  "object": "payout",
+  "amount": 147241,
+  "arrival_date": 1797033600,
+  "automatic": true,
+  "balance_transaction": "txn_1QmaplePOTXN0001",
+  "created": 1796860800,
+  "currency": "cad",
+  "description": "STRIPE PAYOUT",
+  "destination": "ba_1QmapleBANK00001",
+  "livemode": false,
+  "metadata": {},
+  "method": "standard",
+  "source_type": "card",
+  "statement_descriptor": null,
+  "status": "paid",
+  "type": "bank_account"
+}

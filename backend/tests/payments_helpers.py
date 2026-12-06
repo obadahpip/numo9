@@ -120,6 +120,14 @@ class FakeConnectGateway:
         type(self).accounts.setdefault(account, fixture("account_active") | {"id": account})
         return account
 
+    def payout_balance_transactions(self, account: str, payout: str) -> list[dict[str, Any]]:
+        self._call("payout_balance_transactions", account=account, payout=payout)
+        return copy.deepcopy(type(self).balance_transactions.get(payout, []))
+
+    def retrieve_balance(self, account: str) -> dict[str, Any]:
+        self._call("retrieve_balance", account=account)
+        return copy.deepcopy(type(self).balances.get(account, {"available": [], "pending": []}))
+
 
 def owned_org(name: str = "Maple & Pine Supply Co.") -> tuple[Any, Any]:
     """An Ontario organisation with the template chart and an owner: (organisation, owner)."""
@@ -136,3 +144,63 @@ def owned_org(name: str = "Maple & Pine Supply Co.") -> tuple[Any, Any]:
     with org_context(org):
         load_template(org, "ON")
     return org, owner
+
+
+def connected_books(status: str = "account_active") -> dict[str, Any]:
+    """An Ontario organisation with an operating chequing account, connected to Stripe (the fake
+    gateway must be active) with its clearing / fee / payout mapping and the account in
+    ``status`` (a fixture name)."""
+    from numo9.banking.services import create_bank_account
+    from numo9.payments.onboarding import apply_account, connect
+
+    org, owner = owned_org()
+    bank = create_bank_account(org, type="chequing", display_name="Operating chequing", user=owner)
+    gateway = connect(org, owner)
+    data = FakeConnectGateway.set_account(status, gateway.stripe_account_id)
+    apply_account(gateway, data)
+    return {"org": org, "owner": owner, "bank": bank, "gateway": gateway}
+
+
+def charge_into_clearing(books: dict[str, Any], amount: str, day: Any = None) -> Any:
+    """A payment sitting in Stripe Clearing (what P-02 posts: Dr Stripe Clearing / Cr …) — here
+    against sales so the P-01 tests don't depend on invoices."""
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.ledger.models import Account, JournalType
+    from numo9.ledger.services import post_journal
+    from numo9.ledger.validation import JournalSpec, LineSpec
+    from numo9.tenancy.context import org_context
+
+    org, gateway = books["org"], books["gateway"]
+    with org_context(org):
+        sales = Account.objects.filter(type="revenue", system_role="").order_by("code").first()
+        assert sales is not None
+        return post_journal(
+            JournalSpec(
+                date=day or dt.date(2026, 12, 1),
+                type=JournalType.MANUAL,
+                narration="Card payment",
+                lines=[
+                    LineSpec(gateway.clearing_account.gl_account, debit=Decimal(amount)),
+                    LineSpec(sales, credit=Decimal(amount)),
+                ],
+            ),
+            organisation=org,
+            user=books["owner"],
+        )
+
+
+def gl_balance(org: Any, account: Any) -> Any:
+    """Debit − credit of a ledger account over every posted line (reversed entries and their
+    reversals included: they net to zero)."""
+    from django.db.models import Sum
+
+    from numo9.ledger.models import JournalLine
+    from numo9.tenancy.context import org_context
+
+    with org_context(org):
+        sums = JournalLine.objects.filter(
+            account=account, entry__status__in=("posted", "reversed")
+        ).aggregate(debit=Sum("debit"), credit=Sum("credit"))
+    return (sums["debit"] or 0) - (sums["credit"] or 0)

@@ -36,6 +36,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from numo9.security.fields import EncryptedField
+from numo9.tenancy.models import OrgOwnedModel
 
 
 class GatewayProvider(models.TextChoices):
@@ -350,3 +351,90 @@ class ConnectEvent(models.Model):
         data = (self.payload or {}).get("data") or {}
         obj = data.get("object") or {}
         return obj if isinstance(obj, dict) else {}
+
+
+class PayoutStatus(models.TextChoices):
+    PAID = "paid", _("Paid out")
+    FAILED = "failed", _("Failed")
+    CANCELED = "canceled", _("Cancelled")
+
+
+class StripePayout(OrgOwnedModel):
+    """A Stripe payout of an organisation's connected account to its bank (P-01-T09).
+
+    One row per Stripe payout (``payout_id`` unique), made from the ``payout.paid`` event and the
+    payout's balance transactions: ``gross`` = what the payout clears from Stripe Clearing (charges
+    less refunds), ``fees`` = Stripe's fees on them, ``amount`` = what reached the bank (gross −
+    fees). ``journal_entry`` is the posting (Dr payouts bank / Dr processing fees / Cr Stripe
+    Clearing); empty while ``problem`` says why it can't post yet (``payout_account_missing``: the
+    owner hasn't chosen the payouts bank account — it posts when they do). A payout that fails
+    after it was posted (``payout.failed``) is reversed (``reversal_entry``). Amounts are in
+    ``currency`` (the settlement currency, CAD).
+    """
+
+    gateway = models.ForeignKey(
+        PaymentGatewayAccount,
+        on_delete=models.PROTECT,
+        related_name="payouts",
+        verbose_name=_("gateway account"),
+    )
+    payout_id = models.CharField(_("Stripe payout"), max_length=64, unique=True)
+    status = models.CharField(
+        _("status"), max_length=10, choices=PayoutStatus.choices, default=PayoutStatus.PAID
+    )
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    amount = models.DecimalField(_("amount paid out"), max_digits=18, decimal_places=2)
+    gross = models.DecimalField(_("cleared from Stripe"), max_digits=18, decimal_places=2)
+    fees = models.DecimalField(_("Stripe fees"), max_digits=18, decimal_places=2, default=0)
+    fx_difference = models.DecimalField(
+        _("exchange difference"), max_digits=18, decimal_places=2, default=0
+    )
+    arrival_date = models.DateField(_("arrival date"))
+    transactions = models.JSONField(_("balance transactions"), default=list, blank=True)
+    bank_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("paid into"),
+    )
+    journal_entry = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+    reversal_entry = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reversal journal"),
+    )
+    problem = models.CharField(_("why it isn't posted"), max_length=40, blank=True)
+    stripe_created = models.DateTimeField(_("created at Stripe"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-arrival_date", "-id")
+        verbose_name = _("Stripe payout")
+        verbose_name_plural = _("Stripe payouts")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(payout_id__startswith="po_"), name="payments_payout_id_format"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=PayoutStatus.values),
+                name="payments_payout_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount=models.F("gross") - models.F("fees")),
+                name="payments_payout_amount_is_gross_less_fees",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.payout_id

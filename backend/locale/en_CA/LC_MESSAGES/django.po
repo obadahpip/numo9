@@ -30633,3 +30633,51 @@ msgstr ""
 
 msgid "Payments land in the clearing account until Stripe pays them out; payouts post to the payouts bank account with Stripe's fees as an expense."
 msgstr ""
+
+msgid "Paid out"
+msgstr ""
+
+msgid "Stripe payout"
+msgstr ""
+
+msgid "amount paid out"
+msgstr ""
+
+msgid "cleared from Stripe"
+msgstr ""
+
+msgid "Stripe fees"
+msgstr ""
+
+msgid "exchange difference"
+msgstr ""
+
+msgid "arrival date"
+msgstr ""
+
+msgid "balance transactions"
+msgstr ""
+
+msgid "paid into"
+msgstr ""
+
+msgid "why it isn't posted"
+msgstr ""
+
+msgid "Stripe payouts"
+msgstr ""
+
+msgid "Stripe fees %(payout)s"
+msgstr ""
+
+msgid "Exchange difference on payout"
+msgstr ""
+
+msgid "Stripe payout %(payout)s"
+msgstr ""
+
+msgid "Stripe payout: the money already moved at Stripe."
+msgstr ""
+
+msgid "Stripe payout %(payout)s failed"
+msgstr ""

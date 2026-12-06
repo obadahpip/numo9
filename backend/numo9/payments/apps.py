@@ -15,4 +15,5 @@ class PaymentsConfig(AppConfig):
         from . import (
             config,  # noqa: F401  (system checks payments.E001 / E002, P-01-T05)
             handlers,  # noqa: F401  (account / capability events, P-01-T07)
+            payouts,  # noqa: F401  (payout events, P-01-T09)
         )

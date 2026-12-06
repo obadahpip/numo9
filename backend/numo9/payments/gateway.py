@@ -95,6 +95,14 @@ class OrgPaymentGateway(Protocol):
         """Standard accounts (OAuth): exchange the authorisation code; return ``acct_…``."""
         ...
 
+    def payout_balance_transactions(self, account: str, payout: str) -> list[dict[str, Any]]:
+        """The balance transactions a payout paid out (every page), on the connected account."""
+        ...
+
+    def retrieve_balance(self, account: str) -> dict[str, Any]:
+        """The connected account's Stripe balance (available and pending, per currency)."""
+        ...
+
 
 def _plain(obj: Any) -> dict[str, Any]:
     to_dict = getattr(obj, "to_dict_recursive", None) or getattr(obj, "to_dict", None)
@@ -202,6 +210,20 @@ class StripeConnectGateway:
             )
         )
         return str(token.stripe_user_id)
+
+    def payout_balance_transactions(self, account: str, payout: str) -> list[dict[str, Any]]:
+        page = self._call(
+            lambda: self.client.v1.balance_transactions.list(
+                params={"payout": payout, "limit": 100},
+                options={"stripe_account": account},
+            )
+        )
+        return [_plain(item) for item in self._call(lambda: list(page.auto_paging_iter()))]
+
+    def retrieve_balance(self, account: str) -> dict[str, Any]:
+        return _plain(
+            self._call(lambda: self.client.v1.balance.retrieve(options={"stripe_account": account}))
+        )
 
 
 def connect_enabled() -> bool:
