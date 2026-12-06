@@ -31447,3 +31447,90 @@ msgstr "Un paiement confirmé exige son numéro de confirmation."
 
 msgid "The payment didn't go through."
 msgstr "Le paiement n’a pas abouti."
+
+msgid "Tax payment"
+msgstr "Paiement des taxes et impôts"
+
+msgid "Fix the number on the Tax registrations page before paying."
+msgstr "Corrigez le numéro dans la page des inscriptions aux taxes avant de payer."
+
+#, python-format
+msgid "Program account %(account)s is valid."
+msgstr "Le compte de programme %(account)s est valide."
+
+#, python-format
+msgid "Nothing is owing on %(obligation)s."
+msgstr "Rien n’est dû pour %(obligation)s."
+
+msgid "To pay more, record an overpayment or credit instead."
+msgstr "Pour payer davantage, inscrivez plutôt un paiement en trop ou un crédit."
+
+#, python-format
+msgid "Paying %(amount)s of %(balance)s owing."
+msgstr "Paiement de %(amount)s sur %(balance)s dû."
+
+#, python-format
+msgid "The payment date %(date)s is in an open period."
+msgstr "La date de paiement %(date)s se trouve dans une période ouverte."
+
+#, python-format
+msgid "The books are locked to %(lock)s: a payment dated %(date)s can't be posted."
+msgstr "Les livres sont verrouillés jusqu’au %(lock)s : un paiement daté du %(date)s ne peut pas être comptabilisé."
+
+msgid "Choose a later payment date, or ask someone who manages lock dates."
+msgstr "Choisissez une date de paiement ultérieure ou demandez à une personne qui gère les dates de verrouillage."
+
+#, python-format
+msgid "The %(tax)s return for %(period)s is filed."
+msgstr "La déclaration de %(tax)s pour %(period)s est produite."
+
+#, python-format
+msgid "The %(tax)s return for %(period)s isn't marked as filed yet."
+msgstr "La déclaration de %(tax)s pour %(period)s n’est pas encore indiquée comme produite."
+
+msgid "You can still pay, but the agency matches payments to returns — mark it filed first if you've submitted it."
+msgstr "Vous pouvez quand même payer, mais l’agence rapproche les paiements des déclarations — indiquez-la comme produite d’abord si vous l’avez transmise."
+
+#, python-format
+msgid "%(account)s shows %(balance)s in your books."
+msgstr "%(account)s affiche %(balance)s dans vos livres."
+
+#, python-format
+msgid "%(account)s shows %(balance)s in your books — less than this payment."
+msgstr "%(account)s affiche %(balance)s dans vos livres — moins que ce paiement."
+
+msgid "Pay anyway if the bank balance is higher, or choose another account."
+msgstr "Payez quand même si le solde bancaire est plus élevé, ou choisissez un autre compte."
+
+#, python-format
+msgid "Within your approval limit (%(limit)s)."
+msgstr "Dans les limites de votre plafond d’approbation (%(limit)s)."
+
+msgid "This payment is over your approval limit: it will wait for an approver."
+msgstr "Ce paiement dépasse votre plafond d’approbation : il attendra une personne qui l’approuve."
+
+msgid "You have no approval limit for tax payments: it will wait for an approver."
+msgstr "Vous n’avez aucun plafond d’approbation pour les paiements des taxes et impôts : il attendra une personne qui l’approuve."
+
+msgid "Someone else with a higher limit approves it before the money moves."
+msgstr "Une autre personne ayant un plafond plus élevé l’approuve avant que l’argent ne circule."
+
+#, python-format
+msgid "The payment provider isn't available (%(reason)s)."
+msgstr "Le fournisseur de paiement n’est pas disponible (%(reason)s)."
+
+msgid "Pay on the CRA or Revenu Québec site and record the payment here."
+msgstr "Payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
+
+msgid "Assisted route: you pay on the CRA or Revenu Québec site and record it here."
+msgstr "Mode assisté : vous payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
+
+#, python-format
+msgid "Payment route ready: %(message)s"
+msgstr "Mode de paiement prêt : %(message)s"
+
+msgid "The payment provider isn't responding. Nothing was charged."
+msgstr "Le fournisseur de paiement ne répond pas. Rien n’a été prélevé."
+
+msgid "Try again in a few minutes or pay on the CRA or Revenu Québec site and record it here."
+msgstr "Réessayez dans quelques minutes ou payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
