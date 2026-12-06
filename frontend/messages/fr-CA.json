@@ -11521,5 +11521,31 @@
       "year": "Année",
       "historyLabel": "{kind} du {date}"
     }
+  },
+  "yearend": {
+    "transmitter": {
+      "complete": "Prêt pour le T619",
+      "contact": "Personne-ressource technique",
+      "contactEmail": "Courriel",
+      "contactEmail2": "Deuxième courriel (facultatif)",
+      "contactExtension": "Poste",
+      "contactName": "Nom de la personne-ressource",
+      "contactPhone": "Téléphone",
+      "failed": "Les paramètres du transmetteur n’ont pas pu être enregistrés. Corrigez les champs indiqués ci-dessous.",
+      "incomplete": "À vérifier : {count, plural, one {# champ est encore vide} other {# champs sont encore vides}}",
+      "intro": "Figure sur le formulaire T619 de vos déclarations T4, T4A et T5. L’ARC communique avec cette personne au sujet du fichier. Numo9 prépare les fichiers; vous les transmettez vous-même.",
+      "language": "Langue de la déclaration",
+      "maxLength": "Jusqu’à {max} caractères (limite de l’ARC).",
+      "name": "Nom du transmetteur",
+      "notSaved": "Pas encore enregistré — prérempli à partir des paramètres de votre organisation.",
+      "number": "Numéro de transmetteur",
+      "numberHint": "MM suivi de 6 chiffres, ou le numéro de compte sous lequel vous produisez (par exemple 123456789RP0001).",
+      "numberKind": "Reconnu comme : {kind, select, mm {numéro de transmetteur de l’ARC} bn15 {compte de programme (NE15)} bn9 {numéro d’entreprise (NE9)} trust {compte de fiducie} nr4 {compte NR4} other {—}}",
+      "save": "Enregistrer",
+      "saved": "Paramètres du transmetteur enregistrés.",
+      "title": "Transmetteur de fin d’année",
+      "type": "Déclarations que vous transmettez",
+      "unavailable": "Les paramètres du transmetteur n’ont pas pu être chargés. Réessayez plus tard."
+    }
   }
 }

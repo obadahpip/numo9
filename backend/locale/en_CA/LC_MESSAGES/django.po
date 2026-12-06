@@ -26206,3 +26206,72 @@ msgstr ""
 
 msgid "slip summaries"
 msgstr ""
+
+msgid "Our own returns"
+msgstr ""
+
+msgid "Returns for clients (accounting practice)"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "French"
+msgstr ""
+
+msgid "transmitter number"
+msgstr ""
+
+msgid "transmitter type"
+msgstr ""
+
+msgid "transmitter name"
+msgstr ""
+
+msgid "filing language"
+msgstr ""
+
+msgid "contact name"
+msgstr ""
+
+msgid "contact telephone"
+msgstr ""
+
+msgid "extension"
+msgstr ""
+
+msgid "contact email"
+msgstr ""
+
+msgid "second contact email"
+msgstr ""
+
+msgid "transmitter settings"
+msgstr ""
+
+msgid "Transmitter settings"
+msgstr ""
+
+msgid "Enter the CRA transmitter number (MM followed by 6 digits) or the account number you file under, e.g. 123456789RP0001."
+msgstr ""
+
+msgid "Use at most %(max)s characters (CRA limit)."
+msgstr ""
+
+msgid "Choose whose returns you transmit."
+msgstr ""
+
+msgid "Choose English or French."
+msgstr ""
+
+msgid "Enter a Canadian or US telephone number with its area code, e.g. 416 555 0100."
+msgstr ""
+
+msgid "The extension is up to 12 digits."
+msgstr ""
+
+msgid "See year-end slips (T4, T4A, T5), their Summaries, the T5 worksheet and the transmitter"
+msgstr ""
+
+msgid "Prepare year-end slips: transmitter settings, T4A box mapping and the T5 worksheet"
+msgstr ""

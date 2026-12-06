@@ -11521,5 +11521,31 @@
       "year": "Year",
       "historyLabel": "{kind} of {date}"
     }
+  },
+  "yearend": {
+    "transmitter": {
+      "complete": "Ready for the T619",
+      "contact": "Technical contact",
+      "contactEmail": "Email",
+      "contactEmail2": "Second email (optional)",
+      "contactExtension": "Extension",
+      "contactName": "Contact name",
+      "contactPhone": "Telephone",
+      "failed": "The transmitter settings couldn't be saved. Fix the fields marked below.",
+      "incomplete": "To review: {count, plural, one {# field is} other {# fields are}} still empty",
+      "intro": "Printed on the T619 transmittal of your T4, T4A and T5 returns. The CRA contacts this person about the file. Numo9 prepares the files; you upload them yourself.",
+      "language": "Filing language",
+      "maxLength": "Up to {max} characters (CRA limit).",
+      "name": "Transmitter name",
+      "notSaved": "Not saved yet — prefilled from your organisation settings.",
+      "number": "Transmitter number",
+      "numberHint": "MM followed by 6 digits, or the account number you file under (for example 123456789RP0001).",
+      "numberKind": "Recognised as: {kind, select, mm {CRA transmitter number} bn15 {program account (BN15)} bn9 {business number (BN9)} trust {trust account} nr4 {NR4 account} other {—}}",
+      "save": "Save",
+      "saved": "Transmitter settings saved.",
+      "title": "Year-end transmitter",
+      "type": "Whose returns you transmit",
+      "unavailable": "The transmitter settings couldn't be loaded. Try again later."
+    }
   }
 }

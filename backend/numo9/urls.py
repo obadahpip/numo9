@@ -70,6 +70,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.search.urls")),  # global search (A-09)
     path("api/v1/", include("numo9.scale.urls")),  # perf-only endpoints, off by default (S-06)
     path("api/v1/", include("numo9.leave.urls")),  # leave management (M-03)
+    path("api/v1/", include("numo9.yearend.urls")),  # year-end slips (N-08)
     # Sign-up, email verification, login, logout, password reset (A-02): django-allauth headless,
     # browser client only (/_allauth/browser/v1/…). OpenAPI: /_allauth/openapi.html in dev.
     path("_allauth/", include("numo9.accounts.urls")),

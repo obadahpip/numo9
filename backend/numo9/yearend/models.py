@@ -29,6 +29,7 @@ report type original / amended, the current one per slip year and type.
 from __future__ import annotations
 
 import datetime as dt
+import re
 from decimal import Decimal
 from typing import Any, ClassVar
 
@@ -38,7 +39,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
-from numo9.orgsettings.validators import Province
+from numo9.orgsettings.validators import Province, normalise_phone
 from numo9.tenancy.models import OrgOwnedModel
 
 from . import boxes as box_catalogue
@@ -449,3 +450,177 @@ class SlipSummary(AuditedModel, OrgOwnedModel):
 
     def amounts(self) -> dict[str, Decimal]:
         return {code: box_catalogue.money(value) for code, value in (self.totals or {}).items()}
+
+
+# ---- Transmitter settings (N-08-T04) ----------------------------------------------------------
+
+
+class TransmitterType(models.TextChoices):
+    """Whose returns the organisation transmits (decides which account number the T619 carries)."""
+
+    OWN = "own", _("Our own returns")
+    SERVICE_PROVIDER = "service_provider", _("Returns for clients (accounting practice)")
+
+
+class TransmitterLanguage(models.TextChoices):
+    ENGLISH = "E", _("English")
+    FRENCH = "F", _("French")
+
+
+#: Formats of the T619 transmitter account number (2027 specification) and the CRA-assigned
+#: transmitter number of the phase plan (``MM`` + 6 digits).
+TRANSMITTER_NUMBER_FORMATS: dict[str, Any] = {
+    "bn15": re.compile(r"^\d{9}[A-Z]{2}\d{4}$"),
+    "bn9": re.compile(r"^\d{9}$"),
+    "trust": re.compile(r"^T\d{8}$"),
+    "nr4": re.compile(r"^[A-Z]{3}\d{6}$"),
+    "mm": re.compile(r"^MM\d{6}$"),
+}
+NAME_MAX = 35
+EMAIL_MAX = 60
+
+
+def transmitter_number_kind(value: str) -> str | None:
+    for kind, pattern in TRANSMITTER_NUMBER_FORMATS.items():
+        if pattern.match(value):
+            return kind
+    return None
+
+
+class TransmitterSettings(AuditedModel, OrgOwnedModel):
+    """The organisation's T619 transmitter details, kept with its payroll settings (one per
+    organisation): the transmitter number (``MM`` + 6 digits, or the account number the T619
+    accepts — BN15 ``123456789RP0001``, BN9, trust ``T00000000``, NR4 ``AAA000000``), whose returns
+    it transmits, the transmitter name (default: the legal name), the language of the filing and
+    the technical contact the CRA calls about the file (name, North American telephone with
+    optional extension, email ≤ 60 characters, optional second email). Lengths follow the T619
+    specification (names ≤ 35 characters)."""
+
+    transmitter_number = models.CharField(_("transmitter number"), max_length=15, blank=True)
+    transmitter_type = models.CharField(
+        _("transmitter type"),
+        max_length=20,
+        choices=TransmitterType.choices,
+        default=TransmitterType.OWN,
+    )
+    transmitter_name = models.CharField(_("transmitter name"), max_length=NAME_MAX, blank=True)
+    language = models.CharField(
+        _("filing language"),
+        max_length=1,
+        choices=TransmitterLanguage.choices,
+        default=TransmitterLanguage.ENGLISH,
+    )
+    contact_name = models.CharField(_("contact name"), max_length=NAME_MAX, blank=True)
+    contact_phone = models.CharField(_("contact telephone"), max_length=16, blank=True)
+    contact_extension = models.CharField(_("extension"), max_length=12, blank=True)
+    contact_email = models.EmailField(_("contact email"), max_length=EMAIL_MAX, blank=True)
+    contact_email_2 = models.EmailField(_("second contact email"), max_length=EMAIL_MAX, blank=True)
+
+    class Meta:
+        verbose_name = _("transmitter settings")
+        verbose_name_plural = _("transmitter settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="yearend_transmitter_one_per_org",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(transmitter_type__in=TransmitterType.values),
+                name="yearend_transmitter_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(language__in=TransmitterLanguage.values),
+                name="yearend_transmitter_language_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.transmitter_number or str(_("Transmitter settings"))
+
+    @property
+    def number_kind(self) -> str | None:
+        return transmitter_number_kind(self.transmitter_number)
+
+    @property
+    def area_code(self) -> str:
+        """T619 ``cntc_area_cd`` (3 digits) from the E.164 number."""
+        return self.contact_phone[2:5] if self.contact_phone.startswith("+1") else ""
+
+    @property
+    def phone_number(self) -> str:
+        """T619 ``cntc_phn_nbr`` — ``555-0100``."""
+        if not self.contact_phone.startswith("+1"):
+            return ""
+        rest = self.contact_phone[5:]
+        return f"{rest[:3]}-{rest[3:]}"
+
+    @property
+    def complete(self) -> bool:
+        """Everything the T619 requires is filled in."""
+        return bool(
+            self.transmitter_number
+            and self.contact_name
+            and self.contact_phone
+            and self.contact_email
+        )
+
+    def missing(self) -> list[str]:
+        names = ("transmitter_number", "contact_name", "contact_phone", "contact_email")
+        return [name for name in names if not getattr(self, name)]
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        super().clean()
+        errors: dict[str, ValidationError] = {}
+        number = re.sub(r"[\s-]", "", self.transmitter_number or "").upper()
+        self.transmitter_number = number
+        if number and transmitter_number_kind(number) is None:
+            errors["transmitter_number"] = ValidationError(
+                _(
+                    "Enter the CRA transmitter number (MM followed by 6 digits) or the account "
+                    "number you file under, e.g. 123456789RP0001."
+                ),
+                code="yearend.transmitter.number",
+            )
+        self.transmitter_name = " ".join((self.transmitter_name or "").split())
+        self.contact_name = " ".join((self.contact_name or "").split())
+        for field in ("transmitter_name", "contact_name"):
+            if len(getattr(self, field)) > NAME_MAX:
+                errors[field] = ValidationError(
+                    _("Use at most %(max)s characters (CRA limit)."),
+                    code="yearend.transmitter.too_long",
+                    params={"max": NAME_MAX},
+                )
+        if self.transmitter_type not in TransmitterType.values:
+            errors["transmitter_type"] = ValidationError(
+                _("Choose whose returns you transmit."), code="yearend.transmitter.type"
+            )
+        if self.language not in TransmitterLanguage.values:
+            errors["language"] = ValidationError(
+                _("Choose English or French."), code="yearend.transmitter.language"
+            )
+        try:
+            phone = normalise_phone(self.contact_phone or "")
+        except ValidationError:
+            phone = None
+        if phone is None or (phone and not phone.startswith("+1")):
+            errors["contact_phone"] = ValidationError(
+                _("Enter a Canadian or US telephone number with its area code, e.g. 416 555 0100."),
+                code="yearend.transmitter.phone",
+            )
+        else:
+            self.contact_phone = phone
+        self.contact_extension = (self.contact_extension or "").strip()
+        if self.contact_extension and not re.fullmatch(r"\d{1,12}", self.contact_extension):
+            errors["contact_extension"] = ValidationError(
+                _("The extension is up to 12 digits."), code="yearend.transmitter.extension"
+            )
+        self.contact_email = (self.contact_email or "").strip().lower()
+        self.contact_email_2 = (self.contact_email_2 or "").strip().lower()
+        if errors:
+            raise YearendError(errors)
