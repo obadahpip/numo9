@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2019   Remaining: 768   Progress: 72.44%
+TOTAL ATOMIC TASKS: 2787   Completed: 2020   Remaining: 767   Progress: 72.48%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2500,7 +2500,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-01-T12 — Founding counter component (live remaining "x of 1,000 left", closed state)
 ✅ Q-01-T13 — Package recommender (3 questions → suggested package from live data) [EXTRA E11]
 ✅ Q-01-T14 — For Accountants page (free account, workspace, portal, practice tools) + accountant sign-up CTA
-❌ Q-01-T15 — Accountant sign-up funnel (≤ 3 steps: account, practice name/province, verify email) via A-02
+✅ Q-01-T15 — Accountant sign-up funnel (≤ 3 steps: account, practice name/province, verify email) via A-02
 ❌ Q-01-T16 — Organisation trial funnel (≤ 3 steps: account, organisation + province + BN optional, package) via U-05; duplicate BN/email messages
 ❌ Q-01-T17 — "Subscribe now" path from pricing → U-04 Stripe Checkout
 ❌ Q-01-T18 — Demo page → instant demo org (U-07) with progress state

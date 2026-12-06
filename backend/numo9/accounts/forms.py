@@ -2,8 +2,9 @@
 
 Four fields for the person — path, name, email, password — plus the name of what they create:
 
-- ``path = "accountant"`` → a free **practice** named ``practice_name``; the user is its
-  practice admin (flow F1: then a demo organisation, U-07);
+- ``path = "accountant"`` → a free **practice** named ``practice_name`` in ``province``
+  (optional; the website's accountant funnel asks for it, Q-01-T15); the user is its practice
+  admin (flow F1: then a demo organisation, U-07);
 - ``path = "organisation"`` → a trial **organisation** named ``organisation_name``; the user is
   its owner (flow F4: subscribe later, U-04/U-05).
 
@@ -19,6 +20,7 @@ from django import forms
 from django.http import HttpRequest
 from django.utils.translation import gettext_lazy as _
 
+from numo9.orgsettings.validators import Province
 from numo9.tenancy.models import (
     Organisation,
     OrganisationMember,
@@ -51,6 +53,10 @@ class SignupForm(forms.Form):
         label=_("Business name"), max_length=200, strip=True, required=False
     )
     locale = forms.ChoiceField(label=_("Language"), choices=Locale.choices, required=False)
+    # Website sign-up funnels (Q-01-T15/T16): where the practice or the business is.
+    province = forms.ChoiceField(
+        label=_("Province or territory"), choices=Province.choices, required=False
+    )
     # Acquisition attribution (U-08-T07): optional, sent by the sign-up page from its link.
     referral_source = forms.CharField(max_length=100, required=False)
     utm_source = forms.CharField(max_length=100, required=False)
@@ -112,7 +118,9 @@ class SignupForm(forms.Form):
         user.time_format = default_time_format(user.locale)
         user.save(update_fields=["name", "locale", "time_format"])
         if data["path"] == SignupPath.ACCOUNTANT:
-            practice = Practice.objects.create(name=data["practice_name"])
+            practice = Practice.objects.create(
+                name=data["practice_name"], province=data.get("province") or ""
+            )
             PracticeMember.objects.create(
                 practice=practice, user=user, role=PracticeRole.PRACTICE_ADMIN
             )
