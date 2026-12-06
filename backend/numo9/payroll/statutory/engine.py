@@ -24,7 +24,7 @@ from typing import Any
 from numo9.payroll.constants import PayrollConstants
 
 from .dto import CalcInput, CalcResult, Contributions, FederalTax
-from .ei import ei_premium
+from .ei import ei_premium, qpip_premium
 from .pension import base_contribution, plan_step, second_contribution, second_step
 from .trace import Trace
 
@@ -57,12 +57,14 @@ def contributions(inputs: CalcInput, constants: PayrollConstants, trace: Trace) 
     base = base_contribution(inputs, constants, trace)
     second = second_contribution(inputs, constants, trace)
     ei = ei_premium(inputs, constants, trace)
+    qpip = qpip_premium(inputs, constants, trace)
     reached = [
         step
         for step, amount in (
             (plan_step(constants), base),
             (second_step(constants), second),
             ("ei", ei),
+            ("qpip", qpip),
         )
         if amount.max_reached
     ]
@@ -72,6 +74,8 @@ def contributions(inputs: CalcInput, constants: PayrollConstants, trace: Trace) 
         pension2=second.employee,
         ei=ei.employee,
         ei_employer=ei.employer,
+        qpip=qpip.employee,
+        qpip_employer=qpip.employer,
         pension_employer=base.employer,
         pension2_employer=second.employer,
         maxima_reached=tuple(reached),
