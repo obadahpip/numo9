@@ -31790,6 +31790,9 @@ msgstr "Paiements aux entrepreneurs pour les feuillets T4A"
 msgid "Prepare and file the slips"
 msgstr "Préparer et produire les feuillets"
 
+msgid "Out of scope (not GST/HST-registered)"
+msgstr "Hors champ (non inscrit à la TPS/TVH)"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

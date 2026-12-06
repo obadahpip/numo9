@@ -30060,3 +30060,6 @@ msgstr ""
 
 msgid "Prepare and file the slips"
 msgstr ""
+
+msgid "Out of scope (not GST/HST-registered)"
+msgstr ""

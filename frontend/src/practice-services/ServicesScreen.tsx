@@ -22,6 +22,7 @@ import { useFormatMessage, type FormatMessage } from "@/i18n";
 
 import { refusal, servicesApi, type Service, type ServicePrice } from "./api";
 import { m } from "./messages";
+import { ServiceEditor } from "./ServiceEditor";
 
 function useLabels(t: FormatMessage): DataGridLabels {
   return useMemo(
@@ -152,7 +153,8 @@ function useColumns(services: Service[]): DataGridColumn<Service>[] {
  * The practice's service catalogue (O-01-T10), `/p/:practice/services`: every live service with
  * its category, billing, price today, next dated price, tax code and whether clients see it in
  * the portal; search, category and "client sees" filters, archived services behind a toggle.
- * With no service yet, the empty state offers the starter set (five Canadian services).
+ * With no service yet, the empty state offers the starter set (five Canadian services). "New
+ * service" and opening a row (Enter / click) show the editor drawer (O-01-T11).
  */
 export function ServicesScreen({ practice }: { practice: string }) {
   const t = useFormatMessage();
@@ -162,6 +164,7 @@ export function ServicesScreen({ practice }: { practice: string }) {
   const [view, setView] = useState<GridViewState>(EMPTY_VIEW);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [editing, setEditing] = useState<{ service: Service | null } | null>(null);
 
   const load = useCallback(async () => {
     const result = await servicesApi.list(practice, "all");
@@ -187,6 +190,20 @@ export function ServicesScreen({ practice }: { practice: string }) {
     }
   };
 
+  const saved = async (service: Service) => {
+    setEditing(null);
+    const warnings = service.warnings ?? [];
+    setMessage(
+      [
+        t(m.saved, { name: service.name }),
+        warnings.includes("practice.service.duplicate_name") ? t(m.duplicateName) : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
+    await load();
+  };
+
   const archivedCount = services.filter((s) => s.archived).length;
   const shown = showArchived ? services : services.filter((s) => !s.archived);
   const columns = useColumns(shown);
@@ -199,13 +216,16 @@ export function ServicesScreen({ practice }: { practice: string }) {
           <h1 className="text-2xl font-bold text-fg">{t(m.title)}</h1>
           <p className="max-w-prose text-sm text-fg-muted">{t(m.intro)}</p>
         </div>
-        {services.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {services.length > 0 ? (
             <Button variant="secondary" onClick={() => void addStarter()}>
               {t(m.addStarterShort)}
             </Button>
-          </div>
-        ) : null}
+          ) : null}
+          <Button variant="primary" onClick={() => setEditing({ service: null })}>
+            {t(m.newService)}
+          </Button>
+        </div>
       </header>
       {error ? (
         <p role="alert" className="text-sm font-medium text-fg-danger">
@@ -222,7 +242,10 @@ export function ServicesScreen({ practice }: { practice: string }) {
           illustration="documents"
           headingLevel={2}
           actions={[
-            <Button key="starter" variant="primary" onClick={() => void addStarter()}>
+            <Button key="new" variant="primary" onClick={() => setEditing({ service: null })}>
+              {t(m.newService)}
+            </Button>,
+            <Button key="starter" variant="secondary" onClick={() => void addStarter()}>
               {t(m.addStarter)}
             </Button>,
           ]}
@@ -238,6 +261,7 @@ export function ServicesScreen({ practice }: { practice: string }) {
           onViewChange={setView}
           status={status}
           searchPlaceholder={t(m.search)}
+          onRowOpen={(row) => setEditing({ service: row })}
           errorState={
             <ErrorState
               title={t(m.loadFailed)}
@@ -259,6 +283,13 @@ export function ServicesScreen({ practice }: { practice: string }) {
           }
         />
       )}
+      <ServiceEditor
+        practice={practice}
+        service={editing?.service ?? null}
+        open={editing !== null}
+        onOpenChange={(open) => (open ? undefined : setEditing(null))}
+        onSaved={(service) => void saved(service)}
+      />
     </div>
   );
 }

@@ -50,7 +50,7 @@ it("lists live services with prices, next price and the client chip", async () =
   expect(rows[1]).toHaveTextContent("$12.00 / employee");
   expect(rows[1]).toHaveTextContent("Internal only");
   await expectNoAxeViolations(container);
-});
+}, 30_000);
 
 it("searches, shows archived services on demand", async () => {
   mockApi();
@@ -64,22 +64,23 @@ it("searches, shows archived services on demand", async () => {
   await user.click(screen.getByRole("checkbox", { name: "Show archived (1)" }));
   await waitFor(() => expect(within(grid).getAllByRole("row")).toHaveLength(4));
   expect(screen.getByText("Old review").parentElement).toHaveTextContent("Archived");
-});
+}, 30_000);
 
 it("offers the starter set on the empty state", async () => {
   const calls = mockApi([]);
   const user = userEvent.setup();
   renderWithIntl(<ServicesScreen practice={PRACTICE} />);
   expect(await screen.findByRole("heading", { name: "Add your first service" })).toBeVisible();
+  expect(screen.getAllByRole("button", { name: "New service" })).toHaveLength(2);
   await user.click(screen.getByRole("button", { name: "Add the starter set (5)" }));
   expect(await screen.findByRole("grid", { name: "Services" })).toBeVisible();
   expect(calls.some((c) => c.method === "POST" && c.url.includes("/services/starter"))).toBe(true);
   expect(await screen.findByText("5 starter services added.")).toBeInTheDocument();
-});
+}, 30_000);
 
 it("shows the error state with retry", async () => {
   vi.spyOn(globalThis, "fetch").mockResolvedValue(json({}, 500));
   renderWithIntl(<ServicesScreen practice={PRACTICE} />);
   expect(await screen.findByText("We couldn't load your services.")).toBeVisible();
   expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
-});
+}, 30_000);

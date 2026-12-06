@@ -208,11 +208,19 @@ def test_tax_codes_for_registered_and_unregistered_practices(w: World) -> None:
     lone = user("solo@books.ca")
     solo = practice("Solo Books", lone)
     unregistered = _browser(lone).get(f"{API}/services/tax-codes?practice={solo.public_id}").json()
-    assert unregistered == {
-        "registered": False,
-        "billing_organisation": None,
-        "codes": [{"code": "sales.out_of_scope", "name": "sales.out_of_scope"}],
-    }
+    assert unregistered["registered"] is False and unregistered["billing_organisation"] is None
+    assert unregistered["codes"] == [
+        {
+            "id": "sales.out_of_scope",
+            "code": "sales.out_of_scope",
+            "name": "Out of scope (not GST/HST-registered)",
+            "side": "sales",
+            "type": "out_of_scope",
+            "effective_from": "2000-01-01",
+            "effective_to": None,
+        }
+    ]
+    assert {c["side"] for c in answer["codes"]} == {"sales"}
     created = w.create(_browser(lone), practice=str(solo.public_id))
     assert created.json()["warnings"] == ["practice.service.not_registered"]
 

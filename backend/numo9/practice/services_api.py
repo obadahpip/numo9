@@ -17,9 +17,10 @@
 - ``POST services/starter`` — add the starter set (five Canadian services, idempotent: only the
   ones the practice doesn't have yet; O-01-T09);
 - ``GET / POST service-categories`` — the practice's categories;
-- ``GET services/tax-codes?practice=…`` — what the tax code picker offers: the sales codes in
-  force today in the practice's billing organisation, or only ``sales.out_of_scope`` with
-  ``registered: false`` when it has no GST/HST registration.
+- ``GET services/tax-codes?practice=…`` — what the tax code picker offers (the picker's shape:
+  id, code, name, side, type, effective dates): the sales codes in force today in the practice's
+  billing organisation, or only ``sales.out_of_scope`` with ``registered: false`` when it has no
+  GST/HST registration.
 
 Who: reading needs ``practice.services.view`` (every practice role); every change needs
 ``practice.services.manage`` (practice admins). Not a member of the practice, or another
@@ -152,8 +153,13 @@ class PracticeCategoryWriteSerializer(serializers.Serializer[Any]):
 
 
 class PracticeTaxCodeSerializer(serializers.Serializer[Any]):
+    id = serializers.CharField()
     code = serializers.CharField()
     name = serializers.CharField()
+    side = serializers.CharField()
+    type = serializers.CharField()
+    effective_from = serializers.DateField()
+    effective_to = serializers.DateField(allow_null=True)
 
 
 class PracticeTaxCodesSerializer(serializers.Serializer[Any]):
@@ -232,6 +238,12 @@ def _category_message() -> str:
     from django.utils.translation import gettext as _
 
     return _("Choose one of the practice's categories.")
+
+
+def _out_of_scope() -> str:
+    from django.utils.translation import gettext as _
+
+    return _("Out of scope (not GST/HST-registered)")
 
 
 def _flag(value: str | None) -> bool | None:
@@ -555,11 +567,29 @@ class TaxCodesView(APIView):
         registered = catalogue.is_registered(practice, day)
         if registered and organisation is not None:
             codes = [
-                {"code": c.code, "name": c.name or c.code}
+                {
+                    "id": str(c.public_id),
+                    "code": c.code,
+                    "name": c.name or c.code,
+                    "side": c.side,
+                    "type": c.type,
+                    "effective_from": c.effective_from,
+                    "effective_to": c.effective_to,
+                }
                 for c in codes_available("sales", day, organisation)
             ]
-        else:
-            codes = [{"code": catalogue.OUT_OF_SCOPE, "name": catalogue.OUT_OF_SCOPE}]
+        else:  # not registered: the only code a service can carry (O-01-T05)
+            codes = [
+                {
+                    "id": catalogue.OUT_OF_SCOPE,
+                    "code": catalogue.OUT_OF_SCOPE,
+                    "name": str(_out_of_scope()),
+                    "side": "sales",
+                    "type": "out_of_scope",
+                    "effective_from": dt.date(2000, 1, 1),
+                    "effective_to": None,
+                }
+            ]
         return Response(
             {
                 "registered": registered,

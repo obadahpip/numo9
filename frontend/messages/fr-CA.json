@@ -12991,6 +12991,79 @@
       "added": "{count, plural, =0 {Vous avez déjà tous les services de départ.} one {# service de départ ajouté.} other {# services de départ ajoutés.}}",
       "short": "Ajouter l’ensemble de départ"
     },
-    "title": "Services"
+    "title": "Services",
+    "billing": {
+      "annual": "Annuelle",
+      "monthly": "Mensuelle",
+      "oneOff": "Ponctuelle",
+      "perUnit": "À l’unité",
+      "quarterly": "Trimestrielle"
+    },
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "deliverables": {
+      "add": "Ajouter un élément",
+      "days": "Jours avant l’échéance après le début, élément {n}",
+      "hint": "Chaque élément devient une tâche, une demande de documents ou une revue dans les mandats de ce service.",
+      "kind": "Type de l’élément {n}",
+      "label": "Élément {n}",
+      "remove": "Retirer l’élément {n}",
+      "title": "Liste des livrables",
+      "up": "Monter l’élément {n}"
+    },
+    "duplicateName": "Un autre service porte le même nom — enregistré quand même.",
+    "editor": {
+      "editTitle": "Modifier {name}",
+      "newTitle": "Nouveau service"
+    },
+    "field": {
+      "billing": "Facturation",
+      "category": "Catégorie",
+      "code": "Code",
+      "codeHint": "Laissez vide pour le prochain numéro SVC.",
+      "description": "Description (visible par les clients)",
+      "name": "Nom",
+      "portal": "Les clients peuvent l’acheter dans le portail",
+      "price": "Prix",
+      "taxCode": "Code de taxe (codes de vente en vigueur aujourd’hui)",
+      "unit": "Unité (employé, feuillet, heure…)"
+    },
+    "kind": {
+      "document": "Document",
+      "review": "Revue",
+      "task": "Tâche"
+    },
+    "new": "Nouveau service",
+    "notRegistered": {
+      "body": "Votre organisation de facturation n’a pas d’inscription à la TPS/TVH (RT) en vigueur : les services sont donc hors champ et aucune TPS/TVH n’est facturée.",
+      "title": "Non inscrit à la TPS/TVH"
+    },
+    "priceInvalid": "Entrez un prix de 0,00 ou plus.",
+    "required": "Remplissez ce champ.",
+    "save": "Enregistrer",
+    "saved": "{name} enregistré.",
+    "saving": "Enregistrement…",
+    "schedule": {
+      "add": "Ajouter un prix futur",
+      "amount": "Nouveau prix",
+      "from": "À partir du",
+      "future": "prix futur",
+      "hint": "Les mandats en cours gardent le prix auquel ils ont été conclus.",
+      "row": "{price} à partir du {date}",
+      "title": "Calendrier des prix",
+      "today": "en vigueur aujourd’hui",
+      "withdraw": "Retirer le prix à partir du {date}"
+    },
+    "tax": {
+      "all": "Codes de vente",
+      "exempt": "Exonéré",
+      "expired": "Pas en vigueur aujourd’hui",
+      "noMatch": "Aucun code de taxe de vente ne correspond.",
+      "outOfScope": "Hors champ",
+      "taxable": "Taxable",
+      "zeroRated": "Détaxé"
+    },
+    "unitRequired": "Précisez ce qu’est une unité (employé, feuillet, heure…).",
+    "unreadable": "Ce n’est pas un montant."
   }
 }
