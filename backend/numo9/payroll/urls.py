@@ -5,7 +5,7 @@ line (N-04-T24); pay stubs, the register tie-out and the payroll register (N-05-
 
 from django.urls import path
 
-from . import api, explain_api, items_api, runs_api, schedules_api, stubs_api
+from . import api, explain_api, items_api, practice_access_api, runs_api, schedules_api, stubs_api
 
 ORG = "o/<uuid:org>/payroll/"
 RUN = f"{ORG}runs/<uuid:public_id>"
@@ -84,5 +84,11 @@ urlpatterns = [
         f"{ORG}automobile-benefit",
         IT.AutomobileBenefitView.as_view(),
         name="payroll-automobile-benefit",
+    ),
+    # The organisation's practice payroll access (N-10-T02).
+    path(
+        f"{ORG}practice-access",
+        practice_access_api.PracticeAccessView.as_view(),
+        name="payroll-practice-access",
     ),
 ]

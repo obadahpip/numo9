@@ -64,11 +64,29 @@ def _step(run: PayRun, action: str, actor: Any, **fields: Any) -> PayRunApproval
 
 
 def next_approvers(run: PayRun, *, besides: Any = None) -> list[Approver]:
-    """People with access whose pay-run limit covers the amount; never the preparer."""
+    """People with access whose pay-run limit covers the amount and who may approve pay runs
+    there (``payroll.runs.approve`` — a practice payroll specialist only when the organisation
+    delegated approval, N-10-T02); never the preparer."""
     exclude = [*notifications.preparers(run), besides]
-    return eligible_approvers(
+    found = eligible_approvers(
         DOC_TYPE, run.approval_amount, organisation=run.organisation, exclude=exclude
     )
+    return may_approve(run, found)
+
+
+def may_approve(run: PayRun, found: list[Approver]) -> list[Approver]:
+    """``found`` without the people who may not approve pay runs in the organisation."""
+    from numo9.accounts.models import User
+    from numo9.rbac.resolver import has_perm
+
+    from .permissions import RUNS_APPROVE
+
+    people = User.objects.in_bulk([a.user_id for a in found])
+    return [
+        a
+        for a in found
+        if a.user_id in people and has_perm(people[a.user_id], run.organisation, RUNS_APPROVE.key)
+    ]
 
 
 def _users(approvers: list[Approver]) -> list[Any]:
@@ -108,8 +126,14 @@ def approve(run: PayRun, user: Any) -> PayRun:
                 exclude=notifications.preparers(current),
             )
         except ApprovalLimitExceeded as error:
-            refused = error
-            approvers = error.next_approvers
+            approvers = may_approve(current, list(error.next_approvers))
+            # Name only people who may approve pay runs here (N-10-T02).
+            refused = ApprovalLimitExceeded(
+                doc_type=error.doc_type,
+                amount=error.amount,
+                limit=error.limit,
+                next_approvers=approvers,
+            )
             _step(
                 current,
                 ApprovalAction.ROUTED,

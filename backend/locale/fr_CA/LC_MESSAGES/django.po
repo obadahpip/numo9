@@ -30139,6 +30139,31 @@ msgstr "feuillet remis"
 msgid "issued slips"
 msgstr "feuillets remis"
 
+msgid "granted to payroll specialists"
+msgstr "accordé aux spécialistes de la paie"
+
+msgid "Permissions off by default that the organisation grants (e.g. reveal SIN)."
+msgstr "Autorisations désactivées par défaut que l’organisation accorde (p. ex. afficher le NAS)."
+
+msgid "withheld from payroll specialists"
+msgstr "retiré aux spécialistes de la paie"
+
+msgid "Permissions of the payroll specialist role the organisation takes away."
+msgstr "Autorisations du rôle de spécialiste de la paie que l’organisation retire."
+
+msgid "practice payroll access"
+msgstr "accès du cabinet à la paie"
+
+msgid "Practice payroll access"
+msgstr "Accès du cabinet à la paie"
+
+#, python-format
+msgid "%(keys)s can't be set here. Choose among the payroll specialist's payroll and HR permissions."
+msgstr "%(keys)s ne peut pas être réglé ici. Choisissez parmi les autorisations de paie et de RH du spécialiste de la paie."
+
+msgid "Only the organisation's owners and admins can change what its practice may do. Ask the organisation's owner."
+msgstr "Seuls les propriétaires et les administrateurs de l’organisation peuvent modifier ce que son cabinet peut faire. Demandez-le au propriétaire de l’organisation."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -581,6 +581,9 @@ from .item_models import (  # noqa: E402
     WorkerPayItem,
     WorkerPayItemError,
 )
+
+# The organisation's practice payroll access (N-10-T02).
+from .practice_models import PracticePayrollAccess  # noqa: E402
 from .run_models import (  # noqa: E402
     EXPENSE_PURPOSES,
     OFF_CYCLE_TYPES,
@@ -658,6 +661,7 @@ __all__ = [
     "PayStubBatchKind",
     "PayStubBatchStatus",
     "PayStubStatus",
+    "PracticePayrollAccess",
     "TaxMethod",
     "TieOutStatus",
     "WorkerPay",

@@ -13,6 +13,14 @@ permissions of every role they hold there:
    specialist or read-only staff); registered as a role source by the workspace app
    (``register_practice_role_source``).
 
+**Practice role policies** (N-10-T02): an app may register a policy for a system practice role
+(``register_practice_role_policy(role_key, policy)``): when a user works in an organisation with
+that role through a practice (or a practice group), the role's organisation permissions are passed
+through ``policy(organisation, keys) -> keys`` before they join the union — the organisation's own
+setting of what the practice may do there (payroll specialist → ``numo9.payroll.practice_access``).
+Every other role a user holds (their membership, organisation roles, other practice roles) is
+untouched, and approval limits (``organisation_roles``) still see the role.
+
 Nothing is granted without access: a user the access resolver refuses has no permissions,
 whatever roles they hold. Entitlements (U-03) will intersect this set (feature not in the
 package → refused even with the permission).
@@ -22,7 +30,9 @@ roles; platform permissions (``has_platform_perm``) only from platform roles.
 
 **Caching** — within one request only. ``PermissionCacheMiddleware`` opens a cache for each
 request, so a view that checks several permissions queries once; nothing is cached across
-requests, so a role removed or edited applies to the very next request (like access, A-01-T10).
+requests, so a role removed or edited — or an assignment revoked, or a practice role policy
+changed — applies to the very next request (like access, A-01-T10); there is no cross-request
+cache to key by assignment version.
 Outside a cache scope (scripts, jobs) every call reads the database.
 """
 
@@ -58,6 +68,21 @@ def register_practice_role_source(source: PracticeRoleSource) -> PracticeRoleSou
     if source not in _role_sources:
         _role_sources.append(source)
     return source
+
+
+#: ``policy(organisation, keys) -> keys`` — what a system practice role may do in one organisation
+#: (N-10-T02: the organisation's practice payroll access).
+PracticeRolePolicy = Callable[[Organisation, frozenset[str]], frozenset[str]]
+_role_policies: dict[str, PracticeRolePolicy] = {}
+
+
+def register_practice_role_policy(role_key: str, policy: PracticeRolePolicy) -> PracticeRolePolicy:
+    _role_policies[role_key] = policy
+    return policy
+
+
+def unregister_practice_role_policy(role_key: str) -> None:
+    _role_policies.pop(role_key, None)
 
 
 _Cache = dict[tuple[str, int, int | None], frozenset[str]]
@@ -110,7 +135,17 @@ def _keys(role_filter: Q, scope: Scope) -> frozenset[str]:
 
 
 def _organisation_roles(user: Any, organisation: Organisation) -> Q:
+    roles, practice_keys = _role_parts(user, organisation)
+    if practice_keys:
+        roles |= Q(is_system=True, scope=RoleScope.PRACTICE, key__in=sorted(practice_keys))
+    return roles
+
+
+def _role_parts(user: Any, organisation: Organisation) -> tuple[Q, set[str]]:
+    """The user's roles in the organisation: every role but the system practice roles (a ``Q``),
+    and the keys of the system practice roles they work with there (practices and groups)."""
     roles = Q(pk__in=[])
+    practice_keys: set[str] = set()
     membership = (
         OrganisationMember.objects.filter(user=user, organisation=organisation)
         .values_list("role", flat=True)
@@ -142,17 +177,15 @@ def _organisation_roles(user: Any, organisation: Organisation) -> Q:
                 user=user, practice_id__in=practice_ids, suspended_at__isnull=True
             ).values_list("role", flat=True)
         )
-        roles |= Q(is_system=True, scope=RoleScope.PRACTICE, key__in=practice_roles)
+        practice_keys |= practice_roles
         roles |= Q(
             pk__in=RoleAssignment.objects.filter(user=user, practice_id__in=practice_ids).values(
                 "role"
             )
         )
     # Roles through other access paths: a practice group's role (V-02).
-    extra = {key for source in _role_sources for key in source(user, organisation)}
-    if extra:
-        roles |= Q(is_system=True, scope=RoleScope.PRACTICE, key__in=extra)
-    return roles
+    practice_keys |= {key for source in _role_sources for key in source(user, organisation)}
+    return roles, practice_keys
 
 
 def organisation_roles(user: Any, organisation: Organisation) -> QuerySet[Role]:
@@ -174,7 +207,17 @@ def organisation_permissions(user: Any, organisation: Organisation) -> frozenset
     def compute() -> frozenset[str]:
         if not can_access(user, organisation):
             return frozenset()
-        return _keys(_organisation_roles(user, organisation), Scope.ORGANISATION)
+        roles, practice_keys = _role_parts(user, organisation)
+        governed = practice_keys & set(_role_policies)
+        plain = practice_keys - governed
+        if plain:
+            roles |= Q(is_system=True, scope=RoleScope.PRACTICE, key__in=sorted(plain))
+        keys = _keys(roles, Scope.ORGANISATION)
+        for key in sorted(governed):  # the organisation's say on what this practice role does
+            system = Q(is_system=True, scope=RoleScope.PRACTICE, key=key)
+            role_keys = _keys(system, Scope.ORGANISATION)
+            keys |= _role_policies[key](organisation, role_keys)
+        return keys
 
     return _cached("org", user, organisation.pk, compute)
 
