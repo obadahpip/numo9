@@ -27633,3 +27633,6 @@ msgstr ""
 
 msgid "File"
 msgstr ""
+
+msgid "%(name)s — pay run %(run)s: no calculated bases (boxes G and I left out for this pay)."
+msgstr ""
