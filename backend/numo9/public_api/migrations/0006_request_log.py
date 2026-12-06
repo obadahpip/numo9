@@ -11,7 +11,7 @@ from numo9.tenancy.rls import EnableOrgRLS
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("public_api", "0004_webhooks"),
+        ("public_api", "0005_webhooks"),
         ("tenancy", "0007_organisation_demo_fields"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
