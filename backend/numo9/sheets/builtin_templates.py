@@ -255,11 +255,25 @@ BUILTINS: tuple[dict[str, Any], ...] = (
 )
 
 
+#: Built-in templates other apps contribute (same keys as ``BUILTINS``): e.g. the year-end "T4
+#: Summary vs GL reconciliation" (N-08-T24) registers itself from ``YearendConfig.ready``.
+EXTRA_BUILTINS: list[dict[str, Any]] = []
+
+
+def register_builtin(spec: dict[str, Any]) -> None:
+    """Add a built-in template spec (idempotent per key)."""
+    EXTRA_BUILTINS[:] = [s for s in EXTRA_BUILTINS if s["key"] != spec["key"]] + [spec]
+
+
+def all_builtins() -> tuple[dict[str, Any], ...]:
+    return (*BUILTINS, *EXTRA_BUILTINS)
+
+
 def ensure_builtin_templates() -> list[SheetTemplate]:
     """Create missing built-in templates; publish a new version where the content changed."""
     found = []
     with transaction.atomic():
-        for spec in BUILTINS:
+        for spec in all_builtins():
             content = spec["content"]()
             template = SheetTemplate.objects.filter(
                 scope=TemplateScope.BUILTIN, key=spec["key"]

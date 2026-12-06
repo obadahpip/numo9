@@ -154,3 +154,7 @@ class YearendConfig(AppConfig):
         from . import reminders
 
         register_provider(reminders.DEADLINE_TYPE, reminders.yearend_deadlines)
+
+        from . import reconciliation
+
+        reconciliation.register()
