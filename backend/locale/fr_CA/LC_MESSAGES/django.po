@@ -32570,6 +32570,24 @@ msgstr "Solde restant"
 msgid "Thank you for your payment to %(org)s — processed securely by Stripe."
 msgstr "Merci de votre paiement à %(org)s — traité de façon sécurisée par Stripe."
 
+msgid "Too many requests. Try again in a minute."
+msgstr "Trop de demandes. Réessayez dans une minute."
+
+msgid "This payment link isn't valid."
+msgstr "Ce lien de paiement n’est pas valide."
+
+msgid "Online payment isn't available for this invoice right now."
+msgstr "Le paiement en ligne n’est pas disponible pour cette facture pour le moment."
+
+msgid "That payment isn't on this invoice."
+msgstr "Ce paiement ne concerne pas cette facture."
+
+msgid "Enter an amount like 250.00."
+msgstr "Entrez un montant comme 250,00."
+
+msgid "The receipt isn't ready yet."
+msgstr "Le reçu n’est pas encore prêt."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

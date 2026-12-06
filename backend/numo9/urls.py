@@ -69,6 +69,8 @@ urlpatterns = [
     path("api/v1/", include("numo9.documents.urls")),  # document calculation (D-01-T09)
     path("api/v1/", include("numo9.billing.urls")),  # subscription billing (U-04)
     path("api/v1/", include("numo9.payments.urls")),  # online payments — Stripe Connect (P-01)
+    # Invoice pay page (P-02-T11): public, under /api/v1/ so the proxy routes it like the API.
+    path("api/v1/public/", include("numo9.payments.public_urls")),
     path("api/v1/", include("numo9.platform.urls")),  # platform console (U-06)
     path("api/v1/", include("numo9.bulk.urls")),  # bulk actions over organisations (V-03)
     path("api/v1/", include("numo9.staff.urls")),  # practice staff management (V-05)

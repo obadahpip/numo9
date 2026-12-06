@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2052   Remaining: 735   Progress: 73.63%
+TOTAL ATOMIC TASKS: 2787   Completed: 2053   Remaining: 734   Progress: 73.66%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2604,7 +2604,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-02-T08 — PAD async handling: processing state on invoice ("Payment pending"), failure → reverse allocation and notify org + payer
 ✅ P-02-T09 — FX: foreign-currency invoices charged in invoice currency; realised FX on payout via R-02
 ✅ P-02-T10 — Receipt: PDF (Letter/inch, EN/FR keys) stored in org Documents, emailed from org domain in contact language
-❌ P-02-T11 — Public endpoints /api/public/pay/<token>/ (GET summary, POST intent, GET status) with rate limiting, no auth, minimal data exposure
+✅ P-02-T11 — Public endpoints /api/public/pay/<token>/ (GET summary, POST intent, GET status) with rate limiting, no auth, minimal data exposure
 ❌ P-02-T12 — Pay page UI with Payment Element, branding, line items, primary pay button with amount, live status region
 ❌ P-02-T13 — Superseded banner + redirect handling; paid/voided/expired/gateway-down states
 ❌ P-02-T14 — Receipt screen + "download receipt"
