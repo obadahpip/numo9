@@ -38,6 +38,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.catalogue import presenter
+from numo9.catalogue.drf import CORE, requires_feature
 from numo9.catalogue.serializers import FeatureMatrixSerializer
 from numo9.rbac.drf import PUBLIC, requires_permission
 
@@ -127,6 +128,7 @@ class PublicCatalogueView(APIView):
     authentication_classes: list[type] = []  # the same answer for everyone; no session needed
 
     @requires_permission(PUBLIC)
+    @requires_feature(CORE)  # the public pricing page: no organisation, no product
     @extend_schema(
         operation_id="public_catalogue",
         summary="Packages, products, prices, feature matrix and founding counter (cached 60 s)",
