@@ -79,3 +79,30 @@ Rules built into the schemas:
 
 `tone` is `light` (white surface), `dark` (black surface) or `brand` (yellow surface with black
 text). Yellow is never used as text colour on white (Phase 4 §3.1 rule 11).
+
+## Validation and sanitising (Q-03-T03)
+
+Every page content passes `numo9.website_cms.validation.clean_blocks(blocks)` before it is
+stored — from the editor, a rollback or `cms_import`. It returns the blocks ready to save or raises
+`ContentInvalid` listing **every** problem, never a half-valid page:
+
+```json
+{"block": 2, "block_id": "hero-1", "type": "hero", "field": "primary_cta.href",
+ "code": "cms.block.bad_link",
+ "message": "Use a site path (/pricing), an https:// address, a mailto: address or an #anchor."}
+```
+
+Checks: a list of at most 40 blocks; known block types; the block's JSON Schema (required and
+unknown fields, lengths, link schemes, choices, list sizes — each schema error turned into a
+plain-language, translated message with a one-based field path such as `items.2.title`); unique
+block ids; one value per column in a comparison row; every referenced image exists in the media
+library and is not archived.
+
+Rich text (`rich_text.html`, FAQ answers, blog bodies, `FAQItem.answer`) is sanitised **on save**
+by `sanitise_html` (nh3 / ammonia, allow-list): kept — h2–h4 (with `id` for anchors), p, br,
+strong / em / b / i / u / s, sup / sub, ul / ol / li, a (`href`, `title`, `hreflang`), blockquote,
+code / pre, hr, simple tables; removed — `script`, `style`, `iframe`, `object`, `embed`, `svg`,
+`math`, `template`, `noscript` with their content, every event handler, `style` / `class`, images
+(use an `image` block), `target`, and links that aren't `https:`, `mailto:` or relative. Every
+link gets `rel="noopener noreferrer"`. The website still sends a strict Content Security Policy
+(S-03-T02), so even a sanitiser bug can't run a script.

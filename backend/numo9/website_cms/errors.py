@@ -1,0 +1,55 @@
+"""Error messages of the website CMS (Q-03): stable codes, plain-language text (Phase 4 §3.5)."""
+
+from __future__ import annotations
+
+from django.utils.translation import gettext_lazy as _
+
+from numo9.i18n.errors import define
+
+CONTENT_INVALID = define(
+    "cms.content.invalid",
+    _("The page content has problems. Fix the blocks listed and save again."),
+)
+
+# ---- block problems (validation.py): one per finding, with the block and field ---------------
+NOT_A_LIST = define("cms.block.not_a_list", _("The blocks must be a list of blocks."))
+TOO_MANY = define(
+    "cms.block.too_many",
+    _("A page holds %(max)s blocks at most. Split the content into two pages."),
+)
+UNKNOWN_TYPE = define(
+    "cms.block.unknown_type",
+    _("“%(type)s” isn't a block type. Choose one of: %(types)s."),
+)
+DUPLICATE_ID = define(
+    "cms.block.duplicate_id",
+    _("Two blocks use the id “%(id)s”. Give each block its own id."),
+)
+REQUIRED = define("cms.block.required", _("Add the %(field)s."))
+UNKNOWN_FIELD = define(
+    "cms.block.unknown_field",
+    _("“%(field)s” isn't a field of this block. Remove it."),
+)
+TOO_LONG = define("cms.block.too_long", _("Too long: %(max)s characters at most."))
+TOO_SHORT = define("cms.block.too_short", _("This can't be empty."))
+BAD_LINK = define(
+    "cms.block.bad_link",
+    _("Use a site path (/pricing), an https:// address, a mailto: address or an #anchor."),
+)
+BAD_CHOICE = define("cms.block.bad_choice", _("Choose one of: %(choices)s."))
+TOO_FEW_ITEMS = define("cms.block.too_few_items", _("Add at least %(min)s."))
+TOO_MANY_ITEMS = define("cms.block.too_many_items", _("%(max)s at most."))
+WRONG_KIND = define("cms.block.wrong_kind", _("This value has the wrong format."))
+BAD_FORMAT = define(
+    "cms.block.bad_format",
+    _("Use lower-case letters, digits and hyphens only."),
+)
+COLUMNS_MISMATCH = define(
+    "cms.block.columns_mismatch",
+    _("Row “%(row)s” has %(count)s values; the table has %(columns)s columns."),
+)
+MEDIA_NOT_FOUND = define(
+    "cms.media.not_found",
+    _("This image isn't in the media library (or was archived). Choose another image."),
+)
+INVALID = define("cms.block.invalid", _("This value isn't valid: %(detail)s"))

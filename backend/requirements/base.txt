@@ -79,3 +79,5 @@ django-oauth-toolkit==3.4.2
 oauthlib==4.0.1
 # Website CMS (Q-03): JSON Schema validation of typed page blocks
 jsonschema==4.26.0
+# Website CMS (Q-03-T03): allow-list sanitiser of rich text (ammonia bindings)
+nh3==0.3.8

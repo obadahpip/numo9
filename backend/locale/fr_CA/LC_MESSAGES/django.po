@@ -30563,6 +30563,60 @@ msgstr "question de la FAQ"
 msgid "FAQ items"
 msgstr "questions de la FAQ"
 
+msgid "The page content has problems. Fix the blocks listed and save again."
+msgstr "Le contenu de la page comporte des problèmes. Corrigez les blocs indiqués et enregistrez de nouveau."
+
+msgid "The blocks must be a list of blocks."
+msgstr "Les blocs doivent former une liste de blocs."
+
+msgid "A page holds %(max)s blocks at most. Split the content into two pages."
+msgstr "Une page contient au plus %(max)s blocs. Répartissez le contenu sur deux pages."
+
+msgid "“%(type)s” isn't a block type. Choose one of: %(types)s."
+msgstr "« %(type)s » n’est pas un type de bloc. Choisissez parmi : %(types)s."
+
+msgid "Two blocks use the id “%(id)s”. Give each block its own id."
+msgstr "Deux blocs utilisent l’identifiant « %(id)s ». Donnez à chaque bloc son propre identifiant."
+
+msgid "Add the %(field)s."
+msgstr "Ajoutez le champ « %(field)s »."
+
+msgid "“%(field)s” isn't a field of this block. Remove it."
+msgstr "« %(field)s » n’est pas un champ de ce bloc. Retirez-le."
+
+msgid "Too long: %(max)s characters at most."
+msgstr "Trop long : %(max)s caractères au plus."
+
+msgid "This can't be empty."
+msgstr "Ce champ ne peut pas être vide."
+
+msgid "Use a site path (/pricing), an https:// address, a mailto: address or an #anchor."
+msgstr "Utilisez un chemin du site (/tarifs), une adresse https://, une adresse mailto: ou une #ancre."
+
+msgid "Choose one of: %(choices)s."
+msgstr "Choisissez parmi : %(choices)s."
+
+msgid "Add at least %(min)s."
+msgstr "Ajoutez-en au moins %(min)s."
+
+msgid "%(max)s at most."
+msgstr "%(max)s au plus."
+
+msgid "This value has the wrong format."
+msgstr "Cette valeur n’a pas le bon format."
+
+msgid "Use lower-case letters, digits and hyphens only."
+msgstr "Utilisez seulement des lettres minuscules, des chiffres et des traits d’union."
+
+msgid "Row “%(row)s” has %(count)s values; the table has %(columns)s columns."
+msgstr "La ligne « %(row)s » contient %(count)s valeurs; le tableau a %(columns)s colonnes."
+
+msgid "This image isn't in the media library (or was archived). Choose another image."
+msgstr "Cette image n’est pas dans la médiathèque (ou a été archivée). Choisissez une autre image."
+
+msgid "This value isn't valid: %(detail)s"
+msgstr "Cette valeur n’est pas valide : %(detail)s"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
