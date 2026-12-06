@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2076   Remaining: 711   Progress: 74.49%
+TOTAL ATOMIC TASKS: 2787   Completed: 2077   Remaining: 710   Progress: 74.52%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2480,7 +2480,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-06-T12 — Production provider adapter skeleton per ADR-003 (behind feature flag; contract tests from provider sandbox when available)
 ✅ P-06-T13 — Status poller job (every 5 min for submitted, backoff to 1 h after 24 h; stop at final)
 ✅ P-06-T14 — Provider webhook endpoint (if provider supports) with signature verification and dedupe
-❌ P-06-T15 — Route settings API + UI (radio cards, test connection, default source account)
+✅ P-06-T15 — Route settings API + UI (radio cards, test connection, default source account)
 ✅ P-06-T16 — Contract test suite every provider must pass (idempotency, status transitions, cancel semantics, amount rounding)
 ✅ P-06-T17 — Import-linter contract: taxpayments imports only providers.interface
 ✅ P-06-T18 — Security: credentials encrypted, provider logs redacted, semgrep rule
