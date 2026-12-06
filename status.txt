@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1795   Remaining: 992   Progress: 64.41%
+TOTAL ATOMIC TASKS: 2787   Completed: 1811   Remaining: 976   Progress: 64.98%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2229,22 +2229,22 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ N-13-T13 — i18n + docs (rules table with sources, client confirmation)
 
 [N-04]
-❌ N-04-T01 — Calculation architecture note: pure functions, input/output DTOs, trace object, rounding policy (ADR-006)
-❌ N-04-T02 — Input DTO assembly: gross by base (taxable, pensionable, insurable, QPIP-insurable), period count P, TD1 claims, YTD per worker per tax year
-❌ N-04-T03 — YTD accumulator service (per worker, employer BN/RP, tax year; incl. posted & current-run lines)
-❌ N-04-T04 — Calculation trace object (variable, value, formula ref, edition)
-❌ N-04-T05 — CPP base contribution: pro-rated exemption (3,500/P), 5.95 %, YTD cap 4,230.45, age/election/disability exemptions
-❌ N-04-T06 — CPP2 contribution: 4 % on YTD earnings between YMPE and YAMPE, cap 416.00
-❌ N-04-T07 — EI premium: 1.63 %, MIE 68,900 cap 1,123.07; EI-exempt flag; employer 1.4× or reduced-rate multiplier
-❌ N-04-T08 — Quebec QPP + QPP2 (6.3 % / 4 %), QC EI 1.30 %, QPIP 0.430 % / 0.602 % to 103,000
-❌ N-04-T09 — Federal annual taxable income A (incl. F, F2, F5A, U1, HD, F1)
-❌ N-04-T10 — Federal basic tax T3: R/K from brackets, K1 (TC × lowest rate), K2 (CPP/EI credits incl. enhancement split), K3, K4 (Canada employment amount)
-❌ N-04-T11 — Federal T1 (incl. LCF, Quebec abatement for QC) and per-period federal tax
-❌ N-04-T12 — Provincial engine generic part: T4 = V×A − KP − K1P − K2P − K3P − K4P per province (data)
-❌ N-04-T13 — Ontario specifics: surtax (V1), tax reduction (S), Ontario Health Premium (V2)
-❌ N-04-T14 — British Columbia specifics: tax reduction (S)
-❌ N-04-T15 — Other province specifics as data (MB, NS, NL, YT, PE low-income/surtax items per edition)
-❌ N-04-T16 — Quebec provincial income tax (TP-1015.F formula, TP-1015.3 claims)
+✅ N-04-T01 — Calculation architecture note: pure functions, input/output DTOs, trace object, rounding policy (ADR-006)
+✅ N-04-T02 — Input DTO assembly: gross by base (taxable, pensionable, insurable, QPIP-insurable), period count P, TD1 claims, YTD per worker per tax year
+✅ N-04-T03 — YTD accumulator service (per worker, employer BN/RP, tax year; incl. posted & current-run lines)
+✅ N-04-T04 — Calculation trace object (variable, value, formula ref, edition)
+✅ N-04-T05 — CPP base contribution: pro-rated exemption (3,500/P), 5.95 %, YTD cap 4,230.45, age/election/disability exemptions
+✅ N-04-T06 — CPP2 contribution: 4 % on YTD earnings between YMPE and YAMPE, cap 416.00
+✅ N-04-T07 — EI premium: 1.63 %, MIE 68,900 cap 1,123.07; EI-exempt flag; employer 1.4× or reduced-rate multiplier
+✅ N-04-T08 — Quebec QPP + QPP2 (6.3 % / 4 %), QC EI 1.30 %, QPIP 0.430 % / 0.602 % to 103,000
+✅ N-04-T09 — Federal annual taxable income A (incl. F, F2, F5A, U1, HD, F1)
+✅ N-04-T10 — Federal basic tax T3: R/K from brackets, K1 (TC × lowest rate), K2 (CPP/EI credits incl. enhancement split), K3, K4 (Canada employment amount)
+✅ N-04-T11 — Federal T1 (incl. LCF, Quebec abatement for QC) and per-period federal tax
+✅ N-04-T12 — Provincial engine generic part: T4 = V×A − KP − K1P − K2P − K3P − K4P per province (data)
+✅ N-04-T13 — Ontario specifics: surtax (V1), tax reduction (S), Ontario Health Premium (V2)
+✅ N-04-T14 — British Columbia specifics: tax reduction (S)
+✅ N-04-T15 — Other province specifics as data (MB, NS, NL, YT, PE low-income/surtax items per edition)
+✅ N-04-T16 — Quebec provincial income tax (TP-1015.F formula, TP-1015.3 claims)
 ❌ N-04-T17 — Bonus / lump-sum (non-periodic) method for off-cycle runs
 ❌ N-04-T18 — Rounding & negative-tax floor; per-period amounts to cents ROUND_HALF_UP
 ❌ N-04-T19 — Orchestrator calculate_run(run): per-line calc in Celery chunk, constants snapshot, stale flag cleared, totals

@@ -262,6 +262,12 @@ MISC_CODES: dict[str, tuple[bool, str]] = {
         False,
         "Optional operating benefit: this share of the standby charge (written election).",
     ),
+    # CPP / QPP age limits (N-04-T05): contributions start the month after the minimum age and
+    # stop after the month of the maximum age; the engine names a missing figure.
+    "cpp_min_age": (False, "CPP: contributions start the month after this birthday (18)."),
+    "cpp_max_age": (False, "CPP: contributions stop after the month of this birthday (70)."),
+    "qpp_min_age": (False, "QPP: contributions start the month after this birthday (18)."),
+    "qpp_max_age": (False, "QPP: contributions stop after the month of this birthday."),
 }
 
 #: code → (required, description); ``bpa`` is required for every province / territory.
@@ -282,6 +288,28 @@ PROVINCIAL_CONSTANT_CODES: dict[str, tuple[bool, str]] = {
     "low_income_threshold": (False, "Income where the low-income reduction starts to fall."),
     "low_income_rate": (False, "Rate the low-income reduction falls by."),
     "employment_amount": (False, "Provincial employment amount (YT CEA equivalent)."),
+    # Alberta supplemental credit K5P and provincial LSVCC credit LCP (N-04-T15).
+    "supplemental_credit_threshold": (
+        False,
+        "Supplemental credit (AB K5P): K1P + K2P above this amount …",
+    ),
+    "supplemental_credit_rate": (False, "… are credited at this rate."),
+    "lcp_rate": (False, "Labour-sponsored funds credit rate (LCP)."),
+    "lcp_max": (False, "Labour-sponsored funds credit maximum (LCP)."),
+    # Quebec deduction for workers (N-04-T16, Revenu Québec TP-1015.F factor H).
+    "worker_deduction_rate": (False, "Quebec deduction for workers: rate of remuneration."),
+    "worker_deduction_max": (False, "Quebec deduction for workers: annual maximum."),
+    # Ontario Health Premium (N-04-T13, T4127 factor V2): tier N applies above its threshold —
+    # premium = min(max_N, max_(N-1) + rate_N × (A − threshold_N)).
+    **{
+        f"health_premium_{name}_{tier}": (False, f"Health premium tier {tier}: {text}.")
+        for tier in range(1, 6)
+        for name, text in (
+            ("threshold", "taxable income it applies above"),
+            ("rate", "rate on the income above the threshold"),
+            ("max", "the premium's maximum in the tier"),
+        )
+    },
 }
 
 REQUIRED_STATUTORY: frozenset[tuple[str, str]] = frozenset(
