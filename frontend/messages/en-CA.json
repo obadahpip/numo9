@@ -11337,6 +11337,24 @@
       "typeLabel": "Remitter type",
       "unavailable": "Remittances can't be shown right now. Try again in a moment.",
       "viewsLabel": "Remittance views"
+    },
+    "editions": {
+      "colEdition": "Edition",
+      "colFrom": "In force from",
+      "colJurisdiction": "Jurisdiction",
+      "colUntil": "Until",
+      "date": "Pay date",
+      "from": "From {from}",
+      "historyTitle": "Editions over time",
+      "inUse": "In use on {date}",
+      "intro": "The CRA (and Revenu Québec) edition each jurisdiction's payroll uses on a date. A new edition applies to pay dates from its effective date; earlier pay dates keep the edition that was in force.",
+      "loading": "Loading the tables in use…",
+      "none": "No CRA tables are in force on {date}. Payroll can't calculate pay dates before the Platform Owner activates an edition for them.",
+      "ongoing": "Until a new edition",
+      "period": "{from} to {until}",
+      "title": "Tables in use",
+      "unavailable": "The tables in use can't be shown right now. Try again in a moment.",
+      "upcoming": "Applies from {date}"
     }
   },
   "formulas": {

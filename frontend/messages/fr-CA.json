@@ -11337,6 +11337,24 @@
       "typeLabel": "Type d’auteur de versement",
       "unavailable": "Les versements ne peuvent pas être affichés pour le moment. Réessayez dans un instant.",
       "viewsLabel": "Vues des versements"
+    },
+    "editions": {
+      "colEdition": "Édition",
+      "colFrom": "En vigueur depuis le",
+      "colJurisdiction": "Administration",
+      "colUntil": "Jusqu’au",
+      "date": "Date de paie",
+      "from": "À compter du {from}",
+      "historyTitle": "Éditions au fil du temps",
+      "inUse": "En usage le {date}",
+      "intro": "L’édition de l’ARC (et de Revenu Québec) qu’utilise la paie de chaque administration à une date donnée. Une nouvelle édition s’applique aux dates de paie à compter de sa date d’entrée en vigueur; les dates de paie antérieures gardent l’édition qui était en vigueur.",
+      "loading": "Chargement des tables en usage…",
+      "none": "Aucune table de l’ARC n’est en vigueur le {date}. La paie ne peut pas calculer ces dates de paie tant que le propriétaire de la plateforme n’a pas activé une édition pour elles.",
+      "ongoing": "Jusqu’à une nouvelle édition",
+      "period": "Du {from} au {until}",
+      "title": "Tables en usage",
+      "unavailable": "Les tables en usage ne peuvent pas être affichées pour le moment. Réessayez dans un instant.",
+      "upcoming": "S’applique à compter du {date}"
     }
   },
   "formulas": {
