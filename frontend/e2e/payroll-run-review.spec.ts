@@ -1,14 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 import { explanationAtMaximum } from "../src/payroll/runs/explainFixtures";
-import { RUN_ID } from "../src/payroll/runs/fixtures";
+import { RUN_ID, submittedRun } from "../src/payroll/runs/fixtures";
 import { calculatedRun, reviewGrid } from "../src/payroll/runs/reviewFixtures";
 import { expectAccessible, mockCsrf } from "./auth-helpers";
 
 /**
  * N-04-T26 — pay-run wizard step 3 on a mocked API: the per-employee breakdown, the "CPP max
  * reached" badge with its sentence, an ⓘ and the `E` shortcut opening "Explain this deduction";
- * axe clean.
+ * axe clean. N-02-T17 — the variance panel flags (±15 %, new, terminated) and Submit for approval
+ * moves the run to step 4.
  */
 const ORG = "org-1";
 const RUN = `**/api/v1/o/${ORG}/payroll/runs/${RUN_ID}`;
@@ -46,4 +47,23 @@ test("step 3: breakdown with the CPP max badge; ⓘ and E explain", async ({ pag
       name: "Explain this deduction — Maya Chen · All source deductions",
     }),
   ).toBeVisible();
+});
+
+test("step 3: variance flags shown; submit for approval opens step 4", async ({ page }) => {
+  await mockCsrf(page);
+  await page.route(`${RUN}/lines**`, (route) => route.fulfill({ json: reviewGrid() }));
+  await page.route(`${RUN}/submit`, (route) => route.fulfill({ json: submittedRun() }));
+  await page.route(RUN, (route) => route.fulfill({ json: calculatedRun() }));
+
+  await page.goto(`/o/${ORG}/payroll/runs/${RUN_ID}`);
+  const panel = page.getByRole("region", { name: "Variance vs last run (2026-24)" });
+  const flagged = panel.getByRole("list", { name: "3 employees flagged" });
+  await expect(flagged.getByRole("listitem").nth(0)).toContainText("Omar Haddad");
+  await expect(flagged.getByRole("listitem").nth(0)).toContainText("+21.4 %");
+  await expect(flagged.getByRole("listitem").nth(1)).toContainText("New");
+  await expect(flagged.getByRole("listitem").nth(2)).toContainText("Terminated");
+  await expectAccessible(page);
+
+  await page.getByRole("button", { name: "Submit for approval ›" }).click();
+  await expect(page.locator("[aria-current=step]")).toContainText("Approve");
 });

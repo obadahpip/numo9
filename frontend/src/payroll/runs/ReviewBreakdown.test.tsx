@@ -34,7 +34,7 @@ function serve() {
     vi.fn(
       serveJson((url) => {
         calls.push(url);
-        if (url === `${BASE}/lines`) return { body: reviewGrid() };
+        if (url.startsWith(`${BASE}/lines?`)) return { body: reviewGrid() };
         if (url.endsWith("/explain")) return { body: explanationAtMaximum() };
         return { body: calculatedRun() };
       }),
@@ -135,7 +135,7 @@ it("a line without a calculation says so", async () => {
     "fetch",
     vi.fn(
       serveJson((url) =>
-        url === `${BASE}/lines`
+        url.startsWith(`${BASE}/lines?`)
           ? {
               body: reviewGrid({
                 lines: [

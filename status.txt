@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1875   Remaining: 912   Progress: 67.28%
+TOTAL ATOMIC TASKS: 2787   Completed: 1876   Remaining: 911   Progress: 67.31%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2261,7 +2261,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-12-T16 — Acceptance test: switching edition re-computes fixtures correctly
 
 [N-02]
-❌ N-02-T17 — Wizard step 3 review: summary rail, variance panel (±15 %), per-employee breakdown
+✅ N-02-T17 — Wizard step 3 review: summary rail, variance panel (±15 %), per-employee breakdown
 
 [N-12]
 ✅ N-12-T10 — Draft-run recompute job on activation (posted runs untouched; difference report available)

@@ -1,6 +1,13 @@
 /** Review-step answers for the tests (N-04-T26, N-02-T17): a calculated run 2026-25 of three. */
 import { submittedRun } from "./fixtures";
-import type { GridItem, GridLine, LineStatutory, PayRunSummary, RunGrid } from "./runApi";
+import type {
+  GridItem,
+  GridLine,
+  LineStatutory,
+  PayRunSummary,
+  RunGrid,
+  RunReview,
+} from "./runApi";
 
 let next = 0;
 function item(kind: GridItem["kind"], code: string, amount: string): GridItem {
@@ -119,6 +126,51 @@ export const JULIEN = line(
   ],
 );
 
+/** Against run 2026-24: Omar +21.4 %, Julien new, Ryan terminated Nov 20; Maya within ±15 %. */
+export function variance(overrides: Partial<RunReview> = {}): RunReview {
+  return {
+    threshold: "15",
+    previous: {
+      id: "run-2026-24",
+      number: "2026-24",
+      pay_date: "2026-11-27",
+      status: "posted",
+      totals: {
+        gross: "8000.00",
+        employee_deductions: "1900.00",
+        employer_contributions: "600.00",
+        net: "6000.00",
+      },
+      net_change: "14.6",
+      gross_change: "12.7",
+    },
+    lines: {
+      [MAYA.id]: {
+        previous: { gross: "2615.38", net: "2080.00" },
+        net_change: "1.2",
+        gross_change: "0.0",
+        flags: [],
+      },
+      [OMAR.id]: {
+        previous: { gross: "2900.00", net: "2187.12" },
+        net_change: "21.4",
+        gross_change: "22.7",
+        flags: ["variance"],
+      },
+      [JULIEN.id]: { previous: null, net_change: null, gross_change: null, flags: ["new"] },
+    },
+    departed: [
+      {
+        worker: { id: "w-ryan", name: "Ryan O'Connor" },
+        previous_net: "1402.20",
+        terminated: "2026-11-20",
+      },
+    ],
+    flagged: 3,
+    ...overrides,
+  };
+}
+
 export function reviewGrid(overrides: Partial<RunGrid> = {}): RunGrid {
   return {
     run: {
@@ -129,6 +181,7 @@ export function reviewGrid(overrides: Partial<RunGrid> = {}): RunGrid {
       editable: true,
     },
     lines: [MAYA, OMAR, JULIEN],
+    review: variance(),
     totals: {
       gross: "9019.22",
       employee_deductions: "2145.10",
@@ -157,6 +210,26 @@ export function calculatedRun(overrides: Partial<PayRunSummary> = {}): PayRunSum
     history: [],
     allowed_actions: ["submit", "calculate"],
     can: { approve: false, post: false, prepare: true },
+    computed_with: {
+      calculated_at: "2026-12-07T15:42:00+00:00",
+      editions: [
+        {
+          province: "ON",
+          id: "ed-july",
+          name: "T4127 July 2026",
+          effective_from: "2026-07-01",
+          employees: 2,
+        },
+        {
+          province: "QC",
+          id: "ed-july",
+          name: "T4127 July 2026",
+          effective_from: "2026-07-01",
+          employees: 1,
+        },
+      ],
+      missing: [],
+    },
     ...overrides,
   });
 }
