@@ -153,3 +153,35 @@ write PDOC's split between the two in `capture.notes`.
 | `pdoc_2026_38_nu_monthly_zone_union` | NU | monthly | 2026-07-31 | July 2026 | TD1 non-default |
 | `pdoc_2026_39_yt_biweekly_mid` | YT | bi-weekly | 2026-05-01 | January 2026 | mid income |
 | `pdoc_2026_40_yt_weekly_high_cpp2` | YT | weekly | 2026-07-03 | July 2026 | high income, CPP2, CPP2 max crossing |
+
+## Running the fixtures — `payroll_fixture_runner`
+
+From `backend/`, with the payroll editions of the pay dates loaded
+(`python manage.py load_payroll_edition --seed --activate`):
+
+```
+python manage.py payroll_fixture_runner                  # all scenarios of the fixture directory
+python manage.py payroll_fixture_runner --only qc_       # scenarios whose id contains "qc_"
+python manage.py payroll_fixture_runner --verbose        # every line, also of passing scenarios
+python manage.py payroll_fixture_runner --strict         # pending scenarios fail too
+python manage.py payroll_fixture_runner path/to/file.json other/dir
+```
+
+Each scenario's `input` runs through the statutory engine (`calculate_line`, ADR-0016) with the
+edition in force on its pay date; every line of `expected` is compared to the cent (a line the
+engine doesn't write counts as 0.00). The output lists one line per scenario — `[ok]`, `[FAIL]`,
+`[ERROR]` or `[not compared]` (pending capture) — and, for a failing scenario, the diff table:
+
+```
+[FAIL] pdoc_2026_01_on_biweekly_mid — Ontario, bi-weekly, mid income (68,000/yr), January edition (pdoc)
+  line                  expected        actual        diff
+  cpp                     147.61        147.61        0.00  ok
+  provincial_tax          120.34        120.35        0.01  DIFF
+40 scenario(s): 39 passed, 1 failed, 0 error(s), 0 not compared (pending PDOC capture).
+```
+
+(The amounts above only illustrate the layout.) The command exits non-zero on any cent
+difference, an invalid file (e.g. expected values on a pending scenario, a missing screenshot of
+a captured one), a scenario captured under another edition than the one in force, or an engine
+error; with `--strict` also when a scenario is not compared. CI runs it without `--strict` on
+every pull request; switch CI to `--strict` once the 40 scenarios are captured.
