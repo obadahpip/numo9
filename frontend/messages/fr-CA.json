@@ -12232,7 +12232,8 @@
       "downloadXml": "Télécharger {name}",
       "fileAmendments": "Produire la déclaration {type} modificative ({count, plural, one {# changement} other {# changements}})",
       "rl1": "Données du RL-1 pour Revenu Québec (CSV)",
-      "downloads": "Téléchargements"
+      "downloads": "Téléchargements",
+      "efile": "Plus de 5 feuillets {types} : l’ARC exige que vous les produisiez par Internet. Numo9 prépare et valide le XML; vous le téléversez avec le Transfert de fichiers par Internet — Numo9 ne produit jamais la déclaration à votre place."
     }
   }
 }

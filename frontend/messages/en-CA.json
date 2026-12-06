@@ -12232,7 +12232,8 @@
       "downloadXml": "Download {name}",
       "fileAmendments": "File the amended {type} return ({count, plural, one {# change} other {# changes}})",
       "rl1": "RL-1 data for Revenu Québec (CSV)",
-      "downloads": "Downloads"
+      "downloads": "Downloads",
+      "efile": "More than 5 {types} slips: the CRA requires you to file them over the Internet. Numo9 prepares and validates the XML; you upload it with Internet File Transfer — Numo9 never files."
     }
   }
 }

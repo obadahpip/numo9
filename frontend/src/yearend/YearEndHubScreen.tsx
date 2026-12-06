@@ -188,6 +188,9 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
       : blocked.length
         ? fm(hubm.generateBlocked, { items: blocked.map((c) => c.message).join(" ") })
         : "";
+  const efileTypes = SLIP_TYPES.filter((t) => overview.types[t].efile_required).map(
+    (t) => LABELS[t],
+  );
   const years = [0, 1, 2].map((n) => new Date().getFullYear() - 1 - n);
   const step = overview.status === "open" ? 0 : overview.status === "reviewed" ? 1 : 2;
   const stepState = (index: number) => {
@@ -221,6 +224,12 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
         <p className="text-sm">
           <strong>{fm(hubm.due, { date: day(overview.due_date) })}</strong> {fm(hubm.dueRule)}
         </p>
+        {efileTypes.length ? (
+          <p className="text-sm" data-efile>
+            <span aria-hidden="true">{WARN}</span>
+            {fm(hubm.efile, { types: efileTypes.join(", ") })}
+          </p>
+        ) : null}
       </header>
 
       <nav aria-label={fm(hubm.steps)}>

@@ -1053,3 +1053,36 @@ class SlipFiling(AuditedModel, OrgOwnedModel):
             f"{self.slip_type.upper()}-{self.slip_year.tax_year}-{self.report_type_code}-"
             f"{self.reference}.xml"
         )
+
+
+# ---- due-date reminders (N-08-T22) -------------------------------------------------------------
+
+
+class YearendReminder(OrgOwnedModel):
+    """One year-end reminder sent (N-08-T22): 30, 14, 7 and 1 days before the slips' due date and
+    the overdue notice (0). Unique per organisation, tax year and milestone, so the daily job is
+    idempotent: running it twice, or late, never sends a milestone twice."""
+
+    MILESTONES = (30, 14, 7, 1, 0)
+
+    tax_year = models.PositiveSmallIntegerField(_("tax year"))
+    milestone = models.PositiveSmallIntegerField(_("days before the due date"))
+    sent_at = models.DateTimeField(_("sent at"), auto_now_add=True)
+    recipients = models.PositiveSmallIntegerField(_("recipients"), default=0)
+
+    class Meta:
+        ordering = ("tax_year", "-milestone")
+        verbose_name = _("year-end reminder")
+        verbose_name_plural = _("year-end reminders")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "tax_year", "milestone"), name="yearend_reminder_once"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(milestone__in=(30, 14, 7, 1, 0)),
+                name="yearend_reminder_milestone",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.tax_year} −{self.milestone}"

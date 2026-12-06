@@ -148,3 +148,9 @@ class YearendConfig(AppConfig):
         SWEEP_FACTORIES["yearend.SlipYear"] = _sweep_slip_year
         SWEEP_FACTORIES["yearend.Slip"] = _sweep_slip
         SWEEP_FACTORIES["yearend.SlipFiling"] = _sweep_filing
+
+        from numo9.dashboard.deadlines import register_provider
+
+        from . import reminders
+
+        register_provider(reminders.DEADLINE_TYPE, reminders.yearend_deadlines)

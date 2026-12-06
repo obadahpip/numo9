@@ -27777,3 +27777,24 @@ msgstr ""
 
 msgid "There are no slips to file for this year."
 msgstr ""
+
+msgid "year-end reminder"
+msgstr ""
+
+msgid "year-end reminders"
+msgstr ""
+
+msgid "Year-end slips for %(year)s are due in %(days)s days"
+msgstr ""
+
+msgid "The T4, T4A and T5 slips and Summaries for %(year)s are due on %(due_date)s (%(slips)s slips prepared so far). Review the slips in Numo9, generate the XML returns, then upload them to the CRA — more than 5 slips of a type must be filed over the Internet."
+msgstr ""
+
+msgid "Year-end slips for %(year)s are overdue"
+msgstr ""
+
+msgid "The slips and Summaries for %(year)s were due on %(due_date)s. The CRA charges a penalty for late slips: generate the XML returns in Numo9 and upload them as soon as possible (%(slips)s slips prepared so far)."
+msgstr ""
+
+msgid "Year-end slips %(year)s (T4, T4A, T5)"
+msgstr ""

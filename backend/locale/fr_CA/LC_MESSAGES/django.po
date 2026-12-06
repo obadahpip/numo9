@@ -29507,6 +29507,27 @@ msgstr "Révisez les feuillets avant de produire le XML."
 msgid "There are no slips to file for this year."
 msgstr "Il n’y a aucun feuillet à produire pour cette année."
 
+msgid "year-end reminder"
+msgstr "rappel de fin d’année"
+
+msgid "year-end reminders"
+msgstr "rappels de fin d’année"
+
+msgid "Year-end slips for %(year)s are due in %(days)s days"
+msgstr "Les feuillets de fin d’année %(year)s sont à produire dans %(days)s jours"
+
+msgid "The T4, T4A and T5 slips and Summaries for %(year)s are due on %(due_date)s (%(slips)s slips prepared so far). Review the slips in Numo9, generate the XML returns, then upload them to the CRA — more than 5 slips of a type must be filed over the Internet."
+msgstr "Les feuillets T4, T4A et T5 et les sommaires de %(year)s sont à produire au plus tard le %(due_date)s (%(slips)s feuillets préparés jusqu’ici). Révisez les feuillets dans Numo9, produisez les déclarations XML, puis téléversez-les à l’ARC — plus de 5 feuillets d’un même type doivent être produits par Internet."
+
+msgid "Year-end slips for %(year)s are overdue"
+msgstr "Les feuillets de fin d’année %(year)s sont en retard"
+
+msgid "The slips and Summaries for %(year)s were due on %(due_date)s. The CRA charges a penalty for late slips: generate the XML returns in Numo9 and upload them as soon as possible (%(slips)s slips prepared so far)."
+msgstr "Les feuillets et sommaires de %(year)s devaient être produits au plus tard le %(due_date)s. L’ARC impose une pénalité pour les feuillets en retard : produisez les déclarations XML dans Numo9 et téléversez-les dès que possible (%(slips)s feuillets préparés jusqu’ici)."
+
+msgid "Year-end slips %(year)s (T4, T4A, T5)"
+msgstr "Feuillets de fin d’année %(year)s (T4, T4A, T5)"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

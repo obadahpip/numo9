@@ -306,3 +306,19 @@ it("50 employees: review → generate → valid return, in one short flow", asyn
   ]);
   expect(Date.now() - started).toBeLessThan(10 * 60 * 1000);
 });
+
+it("shows the e-file notice past five slips of a type", async () => {
+  const base = overview();
+  serve({
+    overview: {
+      ...base,
+      types: { ...base.types, t4: { ...TYPE, slip_count: 6, efile_required: true } },
+    },
+    filings: [],
+  });
+  const { container } = renderWithIntl(<YearEndHubScreen org="acme" year={2026} />);
+  await screen.findByRole("heading", { name: "Year-end · 2026" });
+  expect(container.querySelector("[data-efile]")).toHaveTextContent(
+    "More than 5 T4 slips: the CRA requires you to file them over the Internet.",
+  );
+});

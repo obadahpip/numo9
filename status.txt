@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1835   Remaining: 952   Progress: 65.84%
+TOTAL ATOMIC TASKS: 2787   Completed: 1836   Remaining: 951   Progress: 65.88%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2343,7 +2343,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ N-08-T19 — Amendment flow: change after generation → amended slip, new XML with amendment code, history
 ✅ N-08-T20 — APIs /payroll/year-end/{year}/… feature payroll.yearend
 ❌ N-08-T21 — Year-end hub UI: readiness cards, review grids (T4/T4A/T5), validation results, downloads
-❌ N-08-T22 — Due-date reminder (last day of February) + "> 5 slips: e-file required" notice
+✅ N-08-T22 — Due-date reminder (last day of February) + "> 5 slips: e-file required" notice
 ❌ N-08-T23 — Fixtures: 10 employees (ON/QC/BC, benefits, max crossings), 3 contractors, 3 T5 recipients
 ❌ N-08-T24 — Sheets template "T4 Summary vs GL reconciliation" (L-03)
 ❌ N-08-T25 — i18n + docs (year-end guide)

@@ -36,6 +36,7 @@ from .models import (
     SlipYearStatus,
     due_date,
 )
+from .reminders import efile_required
 from .summaries import compute_summary
 from .t4a import build_t4a_slips
 from .t5_slips import build_t5_slips
@@ -307,6 +308,10 @@ def overview(organisation: Any, tax_year: int) -> dict[str, Any]:
                     )
                 ),
                 "can_build": slip_type in BUILDERS,
+                # > 5 slips of the type: the CRA requires Internet filing (N-08-T22)
+                "efile_required": efile_required(
+                    sum(1 for s in rows if s.report_type != ReportType.CANCELLED)
+                ),
             }
         status = slip_year.status if slip_year is not None else SlipYearStatus.OPEN
         return {

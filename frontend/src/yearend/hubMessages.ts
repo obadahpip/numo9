@@ -44,6 +44,12 @@ export const hubm = defineMessages({
     defaultMessage: "The last day of February, moved to the next business day after a weekend.",
     description: "How the due date is set",
   },
+  efile: {
+    id: "yearend.hub.efile",
+    defaultMessage:
+      "More than 5 {types} slips: the CRA requires you to file them over the Internet. Numo9 prepares and validates the XML; you upload it with Internet File Transfer — Numo9 never files.",
+    description: "E-file notice (N-08-T22)",
+  },
   steps: { id: "yearend.hub.steps", defaultMessage: "Steps", description: "Stepper label" },
   stepReview: {
     id: "yearend.hub.stepReview",
