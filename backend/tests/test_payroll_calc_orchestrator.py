@@ -12,6 +12,7 @@ province, recalculation clears ``stale`` and refreshes the snapshot, one job per
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import io
 import time
 from decimal import Decimal
@@ -25,7 +26,7 @@ from numo9.jobs.models import JobRun, JobStatus
 from numo9.payroll import constants as constants_module
 from numo9.payroll import preflight
 from numo9.payroll.constants import constants_for
-from numo9.payroll.models import PayItemKind, PayRun, PayrollEdition, PayRunStatus
+from numo9.payroll.models import PayItemKind, PayrollEdition, PayRun, PayRunStatus
 from numo9.payroll.population import create_regular_run
 from numo9.payroll.runs import add_item, calculate
 from numo9.payroll.statutory import orchestrator
@@ -197,7 +198,7 @@ def test_perf_500_employee_run_under_30_seconds(editions: None) -> None:
     for _attempt in range(2):
         ticks: list[int] = []
         started = time.perf_counter()
-        run = runs.calculate(run, progress=lambda done, total: ticks.append(done))
+        run = runs.calculate(run, progress=functools.partial(_record_tick, ticks))
         samples.append(time.perf_counter() - started)
         assert run.status == PayRunStatus.CALCULATED and run.stale is False
         assert ticks == [50, 100]  # progress per chunk of 50 lines
@@ -209,3 +210,7 @@ def test_perf_500_employee_run_under_30_seconds(editions: None) -> None:
         f"{projected:.1f} s"
     )
     assert projected < PERF_BUDGET_SECONDS, projected
+
+
+def _record_tick(ticks: list[int], done: int, total: int) -> None:
+    ticks.append(done)
