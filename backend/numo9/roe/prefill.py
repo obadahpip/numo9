@@ -11,8 +11,8 @@ this branch:
   day (weekly W, bi-weekly B, semi-monthly S, monthly M);
 - the organisation: block 16 contact (the person preparing it) and telephone.
 
-**Seam for N-09-T03 / T04** (auto-fill from pay runs, built on the N-04 YTD / insurable data in
-parallel — not on this branch): ``PREFILL_PROVIDERS`` — each ``provider(worker, values)`` returns
+**Auto-fill from pay runs** (N-09-T03 ``numo9.roe.autofill``, registered in ``RoeConfig.ready``;
+N-09-T04 block 17): ``PREFILL_PROVIDERS`` — each ``provider(worker, values)`` returns
 a dict merged over ``values`` — dates from the pay runs, ``insurable_hours``,
 ``insurable_earnings``, ``pay_periods`` ``[{"period_number", "amount"}]`` (15C) and ``payments``
 ``[{"block", "code", "start_date", "end_date", "amount", "period"}]`` (17A / 17B / 17C / 19).
