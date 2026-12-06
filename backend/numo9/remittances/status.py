@@ -62,6 +62,9 @@ MILESTONES: tuple[int, ...] = (7, 3, 1, 0)
 
 DUE_EVENT = "payroll.remittance_due"
 OVERDUE_EVENT = "payroll.remittance_overdue"
+#: Revenu Québec remittances (N-07-T06) have their own wording.
+RQ_DUE_EVENT = "payroll.rq_remittance_due"
+RQ_OVERDUE_EVENT = "payroll.rq_remittance_overdue"
 JOB = "numo9.remittances.daily"
 RECIPIENT_ROLES: tuple[str, ...] = ("owner", "admin", "payroll")
 
@@ -85,6 +88,34 @@ register_text(
         "The %(period)s remittance for RP account %(account)s was due on %(due_date)s and "
         "%(amount)s is still to remit. The CRA charges penalties and interest on late "
         "remittances: pay it as soon as possible, then record the payment in Numo9."
+    ),
+)
+
+
+register_event(
+    RQ_DUE_EVENT, NotificationCategory.REMINDERS, title_key="notifications.remittances.rq_due"
+)
+register_event(
+    RQ_OVERDUE_EVENT,
+    NotificationCategory.REMINDERS,
+    title_key="notifications.remittances.rq_overdue",
+)
+register_text(
+    "notifications.remittances.rq_due",
+    _("Québec source deductions of %(amount)s are due in %(days)s days"),
+    _(
+        "The %(period)s Revenu Québec remittance (QPP, QPIP, Québec income tax, Health Services "
+        "Fund) of %(amount)s is due on %(due_date)s. Pay it in your bank or My Account for "
+        "businesses and record the payment in Numo9."
+    ),
+)
+register_text(
+    "notifications.remittances.rq_overdue",
+    _("Québec source deductions of %(amount)s are overdue"),
+    _(
+        "The %(period)s Revenu Québec remittance was due on %(due_date)s and %(amount)s is still "
+        "to remit. Revenu Québec charges penalties and interest on late remittances: pay it as "
+        "soon as possible, then record the payment in Numo9."
     ),
 )
 
@@ -205,8 +236,11 @@ def send_reminder(remittance: Remittance, milestone: int) -> bool:
             )
             people = recipients(organisation)
             if people:
+                rq = remittance.agency == "rq"
                 notify(
-                    OVERDUE_EVENT if milestone == 0 else DUE_EVENT,
+                    (RQ_OVERDUE_EVENT if rq else OVERDUE_EVENT)
+                    if milestone == 0
+                    else (RQ_DUE_EVENT if rq else DUE_EVENT),
                     people,
                     organisation=organisation,
                     params=_params(remittance, milestone),

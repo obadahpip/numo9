@@ -2960,13 +2960,14 @@ Audited (created / updated / deleted); archived by soft delete.
 | Column | Type | Null | Rules / meaning |
 |---|---|---|---|
 | `profile_id`, `registration_id` | FK | no | The profile in force on the pay dates; its RP account |
-| `agency` | varchar(3) | no | `cra` (`rq` reserved for the Revenu Québec remittance, N-07-T06) |
+| `agency` | varchar(3) | no | `cra`, or `rq` — the Revenu Québec remittance of the same period (N-07-T06) |
 | `remitter_type` | varchar(16) | no | Snapshot |
 | `period_start`, `period_end` | date | no | Unique (organisation, agency, registration, period start) among live rows |
 | `nominal_due_date`, `due_date`, `holidays_checked` | date, date, boolean | no | Due date after the next-business-day roll (federal holidays); false when the year's calendar is missing |
 | `status` | varchar(8) | no | `open`, `due`, `overdue`, `paid` |
 | `cpp_employee` … `ei_employer`, `income_tax`, `amount` | numeric | no | Components and their sum = Σ liability postings of the runs paid in the period |
 | `rq_amount` | numeric | no | Québec amounts of those runs (owed to Revenu Québec, not in `amount`) |
+| `qpp_employee` … `qpip_employer`, `quebec_tax`, `hsf` | numeric | no | `rq` rows only: QPP / QPP2 / QPIP employee and employer, Québec tax, Health Services Fund (employer contribution type `hsf`); their sum is the row's `amount` |
 | `gross_payroll`, `employee_count`, `run_count` | numeric, int, int | no | PD7A figures |
 | `paid_amount`, `recalculated_after_payment`, `calculated_at` | numeric, boolean, timestamptz | no, no, yes | Paid so far; a run posted after payment changed the amount |
 

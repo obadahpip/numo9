@@ -28082,3 +28082,54 @@ msgstr ""
 
 msgid "CPP, CPP2 and EI deducted as expected for %(count)s employees."
 msgstr ""
+
+msgid "Health Services Fund"
+msgstr ""
+
+msgid "QPIP"
+msgstr ""
+
+msgid "QPIP — employee"
+msgstr ""
+
+msgid "QPIP — employer"
+msgstr ""
+
+msgid "QPP"
+msgstr ""
+
+msgid "QPP — employee"
+msgstr ""
+
+msgid "QPP — employer"
+msgstr ""
+
+msgid "QPP2"
+msgstr ""
+
+msgid "QPP2 — employee"
+msgstr ""
+
+msgid "QPP2 — employer"
+msgstr ""
+
+msgid "Québec income tax"
+msgstr ""
+
+msgid "Québec source deductions of %(amount)s are due in %(days)s days"
+msgstr ""
+
+msgid "Québec source deductions of %(amount)s are overdue"
+msgstr ""
+
+msgid "Revenu Québec payroll remittance %(account)s"
+msgstr ""
+
+msgid "Source deductions paid to Revenu Québec · %(account)s"
+msgstr ""
+
+msgid "The %(period)s Revenu Québec remittance (QPP, QPIP, Québec income tax, Health Services Fund) of %(amount)s is due on %(due_date)s. Pay it in your bank or My Account for businesses and record the payment in Numo9."
+msgstr ""
+
+msgid "The %(period)s Revenu Québec remittance was due on %(due_date)s and %(amount)s is still to remit. Revenu Québec charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
+msgstr ""

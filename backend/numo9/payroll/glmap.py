@@ -85,6 +85,8 @@ EMPLOYER_CODES: dict[str, str] = {
     "ei_employer": P.EI_PAYABLE,
     "qpip_employer": P.QPIP_PAYABLE,
     "eht": P.EHT_PAYABLE,
+    # N-07-T06: Québec Health Services Fund (an employer contribution type of code "hsf").
+    "hsf": P.EHT_PAYABLE,
     "workers_comp": P.WORKERS_COMP_PAYABLE,
     "vacation_accrual": P.VACATION_PAYABLE,
     # N-03: the employer's group RRSP contribution is owed to the plan carrier.

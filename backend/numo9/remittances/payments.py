@@ -18,7 +18,9 @@ the remittance:
    today by default), type *payment*, journal category Payroll (posted by the payroll process),
    lock module Payroll, source ``remittances.payment`` + the payment's public id: **Dr each
    liability** (CPP payable for CPP + CPP2, EI payable, income tax withheld — the accounts the pay
-   runs credited, ``numo9.payroll.glmap``) / **Cr the bank account**. The amount is split over
+   runs credited, ``numo9.payroll.glmap``; a Revenu Québec remittance, N-07-T06: QPP payable for
+   QPP + QPP2, QPIP payable, Québec tax withheld, EHT payable for the Health Services Fund) /
+   **Cr the bank account**. The amount is split over
    the liabilities by what is still owed to each (``allocation``, earlier payments deducted; a
    part payment pro rata, the rounding cent on the largest);
 4. **remittance** — ``paid_amount`` increased, status synced (paid when nothing is left —
@@ -77,6 +79,18 @@ PURPOSES: dict[str, str] = {
     "ei_employer": "ei_payable",
     "income_tax": "income_tax_payable",
 }
+#: The same for a Revenu Québec remittance (N-07-T06; the HSF posts to EHT payable — glmap).
+RQ_PURPOSES: dict[str, str] = {
+    "qpp_employee": "qpp_payable",
+    "qpp_employer": "qpp_payable",
+    "qpp2_employee": "qpp_payable",
+    "qpp2_employer": "qpp_payable",
+    "qpip_employee": "qpip_payable",
+    "qpip_employer": "qpip_payable",
+    "quebec_tax": "quebec_tax_payable",
+    "hsf": "eht_payable",
+}
+PURPOSES_BY_AGENCY: dict[str, dict[str, str]] = {"cra": PURPOSES, "rq": RQ_PURPOSES}
 
 
 @dataclass(frozen=True)
@@ -92,15 +106,16 @@ def _refuse(field: str, message: str, code: str, **params: Any) -> RemittanceErr
 
 def owed_by_purpose(remittance: Remittance) -> dict[str, Decimal]:
     """What is still owed to each liability: the components minus earlier payments' split."""
+    purposes = PURPOSES_BY_AGENCY[remittance.agency]
     owed: dict[str, Decimal] = defaultdict(lambda: ZERO)
-    for component, purpose in PURPOSES.items():
+    for component, purpose in purposes.items():
         owed[purpose] += Decimal(getattr(remittance, component))
     for split in RemittancePayment.objects.filter(
         remittance=remittance, deleted_at__isnull=True
     ).values_list("allocation", flat=True):
         for purpose, value in (split or {}).items():
             owed[purpose] -= Decimal(value)
-    return {purpose: owed[purpose] for purpose in dict.fromkeys(PURPOSES.values())}
+    return {purpose: owed[purpose] for purpose in dict.fromkeys(purposes.values())}
 
 
 def allocate(owed: dict[str, Decimal], amount: Decimal) -> dict[str, Decimal]:
@@ -183,7 +198,11 @@ def build_spec(
         LineSpec(
             account=bank.gl_account,
             credit=amount,
-            description=_("Source deductions paid to the CRA · %(account)s")
+            description=(
+                _("Source deductions paid to Revenu Québec · %(account)s")
+                if remittance.agency == "rq"
+                else _("Source deductions paid to the CRA · %(account)s")
+            )
             % {"account": account_label},
         )
     )

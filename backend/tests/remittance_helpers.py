@@ -73,3 +73,39 @@ def posted_run(
     pay_run = submit_for_approval(pay_run, team["dana"])
     pay_run = approve(pay_run, team["omar"])
     return post(pay_run, team["dana"]).run
+
+
+def hsf_type(org: Organisation, rate: str = "0.0165", **fields: Any) -> Any:
+    """The Québec Health Services Fund as the organisation's N-03 employer contribution type
+    (code ``hsf``, formula ``eht``) with a QC rate from 1 January 2026 (N-07-T06)."""
+    from decimal import Decimal
+
+    from numo9.payroll.item_seed import ensure_system_item_types
+    from numo9.payroll.models import EmployerContributionRate, PayItemType
+    from numo9.tenancy.context import org_context
+
+    ensure_system_item_types(org)
+    with org_context(org):
+        kind = PayItemType(
+            organisation=org,
+            code="hsf",
+            name="Health Services Fund (Québec)",
+            category="employer_contribution",
+            calc_method="formula",
+            formula="eht",
+            not_reported=True,
+        )
+        kind.full_clean()
+        kind.save()
+        row = EmployerContributionRate(
+            organisation=org,
+            item_type=kind,
+            jurisdiction="QC",
+            rate=Decimal(rate),
+            annual_exemption=Decimal(fields.pop("annual_exemption", "0")),
+            effective_from=fields.pop("effective_from", dt.date(2026, 1, 1)),
+            **fields,
+        )
+        row.full_clean()
+        row.save()
+        return kind

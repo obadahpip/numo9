@@ -51,7 +51,12 @@ share of the amount.
 
 **Québec.** QPP, QPIP and Québec income tax are owed to Revenu Québec, not the CRA: they are
 shown apart ("owed to Revenu Québec on a separate remittance") and are never part of the CRA
-amount. The Revenu Québec remittance itself comes with the Québec payroll calculations.
+amount. They are on the period's **Revenu Québec remittance**, listed next to the CRA one with the
+same period and due date: QPP and QPP2 (employee and employer), QPIP (employee and employer),
+Québec income tax and the employer's **Health Services Fund** contribution. The Health Services
+Fund is set up as an employer contribution in Payroll settings (code `hsf`, the rate Revenu Québec
+gives for your total payroll, Québec only); without it, the line stays at 0.00. Paying the Revenu
+Québec remittance debits the QPP, QPIP, Québec tax and employer health tax payable accounts.
 
 ## Statuses and reminders
 
@@ -105,8 +110,9 @@ App `numo9.remittances` (see the [data dictionary](../reference/data-dictionary.
 `models` (`RemitterProfile`, `RemittanceRule` — platform data —, `Remittance`,
 `RemittanceReminder`, `RemittancePayment`), `profiles`, `schedule` (periods and due dates,
 `BusinessDays` on the N-13 federal calendar), `aggregation` (amounts from `PayRunItem` by the N-02
-kind / code convention; `AGENCY_COMPONENTS` / `RQ_CODES` are the seam for the Revenu Québec split,
-N-07-T06; refreshed by a `post_save` receiver on `PayRun`), `summary` (`pd7a`), `status` (machine,
+kind / code convention; `AGENCY_COMPONENTS["rq"]` and `HSF_CODES` give the Revenu Québec rows,
+N-07-T06; refreshed by a `post_save` receiver on `PayRun`), `summary` (`pd7a`;
+`remitted_for_year` — the T4 Summary's remittances, `yearend.summaries.REMITTANCE_PROVIDERS["t4"]`), `status` (machine,
 hourly job `numo9.remittances.daily`, reminders), `payments` (`mark_paid(remittance,
 confirmation, bank_account)` — the **G-09 hook**, idempotent — and `record_payment`), `events`
 (outbox event `payroll.remittance.deadline` and `DEADLINE_HOOKS` for O-04; the K-05 / V-04
