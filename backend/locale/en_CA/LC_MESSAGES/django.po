@@ -29562,3 +29562,21 @@ msgstr ""
 
 msgid "tax payments"
 msgstr ""
+
+msgid "Status check"
+msgstr ""
+
+msgid "Provider notification"
+msgstr ""
+
+msgid "actor"
+msgstr ""
+
+msgid "data"
+msgstr ""
+
+msgid "tax payment event"
+msgstr ""
+
+msgid "tax payment events"
+msgstr ""

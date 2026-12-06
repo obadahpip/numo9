@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1957   Remaining: 830   Progress: 70.22%
+TOTAL ATOMIC TASKS: 2787   Completed: 1958   Remaining: 829   Progress: 70.25%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2623,7 +2623,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ G-09-T06 — Obligation builder: corporate instalments and balance due from G-08; provincial payroll taxes (configurable, e.g. ON EHT if enabled)
 ✅ G-09-T07 — Obligation refresh on events (return marked filed, late adjustment, pay run posted, G-08 confirmed) + nightly; refresh never alters paid amounts
 ✅ G-09-T08 — TaxPayment model (org, obligation, amount, currency CAD, route provider/bank_file/assisted, provider_key, provider_ref, status scheduled/initiated/submitted/confirmed/failed/cancelled/needs_review, scheduled_for, idempotency_key unique, confirmation_no, source_account, je FK, receipt doc FK, initiated_by, approved_by) + partial unique index (one active per obligation) + migration
-❌ G-09-T09 — TaxPaymentEvent append-only status history
+✅ G-09-T09 — TaxPaymentEvent append-only status history
 ❌ G-09-T10 — State machine service (allowed transitions, guards)
 ❌ G-09-T11 — Pre-flight service: return filed?, period locked?, ledger balance of source account ≥ amount?, approval required?, provider healthy?, program account valid? → list of checks with severity
 ❌ G-09-T12 — Idempotency: key = org:obligation:amount_cents:attempt_no; double submit returns existing payment

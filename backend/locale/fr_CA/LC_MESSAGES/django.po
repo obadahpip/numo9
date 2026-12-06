@@ -31419,3 +31419,21 @@ msgstr "paiement des taxes et impôts"
 
 msgid "tax payments"
 msgstr "paiements des taxes et impôts"
+
+msgid "Status check"
+msgstr "Vérification du statut"
+
+msgid "Provider notification"
+msgstr "Avis du fournisseur"
+
+msgid "actor"
+msgstr "auteur"
+
+msgid "data"
+msgstr "données"
+
+msgid "tax payment event"
+msgstr "événement de paiement des taxes et impôts"
+
+msgid "tax payment events"
+msgstr "événements de paiement des taxes et impôts"

@@ -33,6 +33,13 @@ one raises ``IntegrityError``). Confirmed payments don't block a later part paym
 still owing (partial payments, G-09 business rules); the pay service refuses an obligation with
 nothing left.
 
+``TaxPaymentEvent`` (G-09-T09) — the payment's status history, **append-only** (a database
+trigger refuses UPDATE and DELETE, like the H-04 stock movements): ``from_status`` → ``to_status``
+(``from_status`` empty for the creation), ``source`` (person, provider, poller, webhook, system),
+``actor`` (the person, when there is one), ``note`` and ``data`` (provider reference,
+confirmation number, failure reason, journal…). Every transition writes one
+(``numo9.taxpayments.states``).
+
 ``ProvincialPayrollTax`` (G-09-T06) — a provincial payroll tax the organisation pays (only when
 it turns one on; e.g. Ontario's Employer Health Tax): ``jurisdiction``, ``name``,
 ``account_number`` (the provincial account the payment carries), ``item_codes`` (the N-03
@@ -46,6 +53,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, ClassVar
 
+import pgtrigger
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -368,3 +376,54 @@ class TaxPayment(OrgOwnedModel):
     @property
     def is_final(self) -> bool:
         return self.status in FINAL_STATUSES
+
+
+class EventSource(models.TextChoices):
+    PERSON = "person", _("Person")
+    PROVIDER = "provider", _("Payment provider")
+    POLLER = "poller", _("Status check")
+    WEBHOOK = "webhook", _("Provider notification")
+    SYSTEM = "system", _("Numo9")
+
+
+class TaxPaymentEvent(OrgOwnedModel):
+    """One status change of a tax payment, append-only (module docstring)."""
+
+    payment = models.ForeignKey(
+        TaxPayment, on_delete=models.PROTECT, related_name="events", verbose_name=_("payment")
+    )
+    from_status = models.CharField(_("from"), max_length=20, blank=True)
+    to_status = models.CharField(_("to"), max_length=20)
+    source = models.CharField(_("source"), max_length=10, choices=EventSource.choices)
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("actor"),
+    )
+    note = models.CharField(_("note"), max_length=300, blank=True)
+    data = models.JSONField(_("data"), default=dict, blank=True)
+
+    class Meta:
+        ordering = ("created_at", "id")
+        verbose_name = _("tax payment event")
+        verbose_name_plural = _("tax payment events")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(source__in=EventSource.values),
+                name="taxpay_event_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(to_status__in=PaymentStatus.values),
+                name="taxpay_event_status_valid",
+            ),
+        ]
+        triggers: ClassVar[list[Any]] = [
+            # Append-only (G-09-T09): the history is never edited or deleted.
+            pgtrigger.Protect(name="append_only", operation=pgtrigger.Update | pgtrigger.Delete),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.from_status or '∅'} → {self.to_status}"
