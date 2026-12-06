@@ -85,6 +85,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | N-07 | Remittances — calendar with due markers and list, PD7A-style summary card, record-payment dialog, disabled Pay from Numo9 | N-07-T01 | Remitter type per RP account with effective dates; periods and due dates per type as data with the next-business-day roll (federal holidays, observed days); amount = Σ liability postings of runs by pay date, Québec apart; status chips Open / Due / Overdue / Paid with icon + word; recalculated-after-payment flag with the balance; Pay from Numo9 visible but disabled "available in Tax payments"; manual record payment (reference, date, bank) posting Dr liabilities / Cr bank once — [N-07 section](#n-07-remittances-n-07-t01) — **sign-off pending: review with project lead** |
 | M-06 | Employee self-service (web, mobile first) — home cards (Latest pay, Vacation balance, Documents, Submit claim, Timesheet), pay stubs list and stub view, leave, expense claims and timesheets in employee scope, profile with change requests, invitation acceptance and first-login tour | M-06-T01 | 360 px first with 48 px touch targets and a bottom tab bar; take-home pay first, "Net pay" as the secondary term; every screen shows only the signed-in person's own worker record (another worker's id is a 404 page); leave, claims and timesheets reuse the M-03, E-04 and J-02 components without the person picker; address and emergency contact apply at once (audited), direct deposit and TD1 go to HR when the organisation requires approval and apply from the next unprocessed pay run; tour of 4 steps, dismissible and remembered — [M-06 section](#m-06-employee-self-service-web-m-06-t01) — **sign-off pending: review with project lead; usability test with 5 employees is M-06-T13** |
 | N-05 | Stubs & register — pay stub print layout (Letter, 0.75 in margins), mobile stub, payroll stub list and viewer with versions / re-issue, payroll register by department with drill-down to the run line and the journal and the per-account tie-out | N-05-T01 | Stub figures = the posted run line, current + YTD per item (same employer, tax year, posted runs), net to the cent; statutory deductions first; bank as •••• 1234 only; vacation balance from the leave ledger; EN / FR by the employee's language; stubs only after posting, one job for the run, a re-issue makes v2 and keeps v1; register rows = employees grouped by department, columns = items, totals; register by GL account = posted payroll journal, a difference is a red alert — [N-05 section](#n-05-stubs-register-n-05-t01) — **sign-off pending: review with project lead** |
+| N-10 | Practice payroll — the practice "Payroll" view of assigned organisations (next pay date, run, status, remittance due, run button), the V-04 "Payroll due / remittances due" tile with its drill-down and the organisation the run button opens, "on behalf of" in approvals and the audit log, the organisation's practice payroll access setting | N-10-T01 | Only organisations assigned to the specialist (directly or through a group) where they have payroll access; sorted by urgency; Run payroll opens the organisation's own wizard with the due period pre-selected, no banner; every write by practice staff logged "on behalf of" the practice; the owner approves unless the organisation delegates approval; SIN reveal off unless granted; approval limits apply — [N-10 section](#n-10-practice-payroll-n-10-t01) — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -4816,3 +4817,84 @@ Rules fixed here (binding for N-05-T02 … T11):
 | 4 | Subtotals and total | Per department and for the selection; totals = Σ rows |
 | 5 | Drill-down | The employee's run line (items) and her journal lines; links to the line, the stub and the journal |
 | 6 | Tie-out table | Register vs journal per GL account with the difference; checked after posting, rerun on demand |
+
+## N-10 · Practice payroll (N-10-T01)
+
+Phase 3, deliverable N-10 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-10 card: practice
+"Payroll" view, V-04 tile, "on behalf of practice X", org-level approval limits, SIN only when the
+organisation grants it). Low-fidelity frames 510–512: the practice's payroll overview, the practice
+home tile with its drill-down and the organisation context the run button opens, and the
+organisation's own setting of what the practice's payroll specialists may do. Same conventions as
+above (yellow numbered markers, legend under each frame). Sample data: Northfield CPA LLP (a
+practice), Priya Nair (practice payroll specialist), five client organisations; today is Sunday
+Dec 6, 2026 (Harbour Café's weekly pay date Fri Dec 4 is 2 days late; Maple & Pine's bi-weekly run
+2026-25 pays Fri Dec 11; Birch Holdings' semi-monthly period Dec 1–15 pays Tue Dec 15; Lakeshore
+Dental's monthly pay date is Thu Dec 31; Cedar Ridge has no pay schedule). November remittances are
+due Tue Dec 15, 2026 (CRA regular remitters: the 15th of the following month). Xero has no practice
+payroll for Canadian clients, so the design is original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+Rules fixed here (binding for N-10-T02 … T09):
+
+- **Assigned organisations only.** The list, the tile and every count read the organisations the
+  person reaches through the practice (assigned directly or through a group; practice admins: every
+  organisation the practice serves) where they hold `payroll.runs.view`; an unassigned or revoked
+  organisation never appears, and its pages answer 404 on the next request.
+- **Due.** An organisation is *due* when a schedule's pay date falls within 14 days and its regular
+  run isn't posted, or a past pay date has no posted run (*overdue*); *remittance due* when a
+  remittance is overdue or due within 14 days (N-07). The tile counts organisations, each once.
+- **Status order**: overdue → awaiting approval → due soonest → upcoming → no pay schedule.
+- **Run button.** "Run payroll" opens `/o/<org>/payroll/runs/new` with the due schedule and period
+  pre-selected; an existing run opens `/o/<org>/payroll/runs/<id>`. The organisation shell (name
+  and switcher) shows which organisation is active — no banner.
+- **Attribution.** Every write by someone acting through a practice is recorded with the practice:
+  the audit log shows "Name (email) — on behalf of <practice>", the approval history a chip
+  "on behalf of <practice>". Organisation members act as themselves.
+- **Practice payroll access** (per organisation, owners and admins only): payroll specialists get
+  the payroll and HR permission set by default *except* approving pay runs (the owner approves
+  unless the organisation delegates it) and revealing the full SIN (off unless granted); any other
+  item can be withheld. Approval limits (A-03) apply to the specialist like to anyone; changes apply
+  on the next request (permissions are never cached across requests).
+
+### N-10.1 Practice payroll overview
+
+![Practice payroll overview](wireframes/n10-510-practice-payroll-overview.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Practice "Payroll" page, `/p/<practice>/payroll`; today's date; the person and role |
+| 2 | Figures | Payroll due in 14 days, overdue, awaiting approval, remittances due — each filters the list |
+| 3 | Filters and search | All / Due / Overdue / Remittances due / No pay schedule with counts; search by organisation name |
+| 4 | Status | Overdue (red, icon + word), awaiting approval, due in n days, upcoming, no pay schedule (dashed) |
+| 5 | Remittance due | The next unpaid remittance due within 14 days or overdue, with its amount |
+| 6 | Action | Run payroll (due period pre-selected), Continue / Open run, Set up a pay schedule — always in the organisation |
+| 7 | What opens | The organisation's own wizard; no banner; actions logged on behalf of the practice |
+| 8 | Empty state | Explains assignment; Open directory |
+
+### N-10.2 Practice home tile, drill-down and the launched organisation
+
+![Payroll due tile, drill-down and organisation context](wireframes/n10-511-dashboard-tile-org-context.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tile | "Payroll due / remittances due": organisations counted once; sub-line with both counts; Open payroll |
+| 2 | Tile rules | Same due rules as the payroll page; shown to people with payroll access; own error with Try again |
+| 3 | Drill-down | The practice payroll page filtered on due — exactly the organisations the tile counts |
+| 4 | Launched organisation | Pay-run wizard step 1 in the chosen organisation, period pre-selected; organisation named in the shell |
+| 5 | Approval history | Each step by practice staff with "on behalf of <practice>"; the owner (limit 50,000.00) approves |
+| 6 | Audit log | Actor "Name (email) — on behalf of <practice>"; organisation members without it |
+
+### N-10.3 Practice payroll access (organisation setting)
+
+![Practice payroll access](wireframes/n10-512-practice-payroll-access.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Practice | The practice serving the organisation and its payroll specialists (directly or through groups) |
+| 2 | Off by default | Approve pay runs and reveal the full SIN: off until the organisation grants them |
+| 3 | Allowed | One switch per group of permissions; withholding one removes those permissions from specialists here |
+| 4 | Save | Effective on the next request; the change is an audit event |
+| 5 | Approval limits | Delegated approval still needs a pay-run limit (role or person); preparer never approves |
+| 6 | Who can change | Organisation owners and admins; practice staff read-only |
