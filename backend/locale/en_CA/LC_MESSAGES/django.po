@@ -30947,9 +30947,6 @@ msgstr ""
 msgid "Use an HTTPS address (https://…): webhooks are never sent over plain HTTP."
 msgstr ""
 
-msgid "attempt"
-msgstr ""
-
 msgid "attempted"
 msgstr ""
 
@@ -30959,9 +30956,6 @@ msgstr ""
 msgid "endpoint"
 msgstr ""
 
-msgid "event ID"
-msgstr ""
-
 msgid "events"
 msgstr ""
 
@@ -30969,9 +30963,6 @@ msgid "failing since"
 msgstr ""
 
 msgid "last delivered"
-msgstr ""
-
-msgid "latency (ms)"
 msgstr ""
 
 msgid "previous secret valid until"
@@ -30984,9 +30975,6 @@ msgid "response (first 2 kB)"
 msgstr ""
 
 msgid "response status"
-msgstr ""
-
-msgid "scheduled for"
 msgstr ""
 
 msgid "sent by a person"
@@ -31008,4 +30996,12 @@ msgid "webhook endpoints"
 msgstr ""
 
 msgid "why disabled"
+msgstr ""
+
+#, python-format
+msgid "Deliveries to %(url)s have failed for 3 days (last response: %(last)s), so Numo9 stopped sending events to it. Fix the endpoint, then re-enable it in Settings › Developers › Webhooks: events of the last 72 hours are sent again."
+msgstr ""
+
+#, python-format
+msgid "Webhook endpoint disabled: %(url)s"
 msgstr ""

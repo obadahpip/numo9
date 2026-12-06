@@ -32676,9 +32676,6 @@ msgstr "Événement inconnu : %(events)s."
 msgid "Use an HTTPS address (https://…): webhooks are never sent over plain HTTP."
 msgstr "Utilisez une adresse HTTPS (https://…) : les webhooks ne sont jamais envoyés en HTTP non chiffré."
 
-msgid "attempt"
-msgstr "tentative"
-
 msgid "attempted"
 msgstr "tentée le"
 
@@ -32688,9 +32685,6 @@ msgstr "échecs consécutifs"
 msgid "endpoint"
 msgstr "point de terminaison"
 
-msgid "event ID"
-msgstr "ID de l'événement"
-
 msgid "events"
 msgstr "événements"
 
@@ -32699,9 +32693,6 @@ msgstr "en échec depuis"
 
 msgid "last delivered"
 msgstr "dernière livraison"
-
-msgid "latency (ms)"
-msgstr "latence (ms)"
 
 msgid "previous secret valid until"
 msgstr "ancien secret valide jusqu'au"
@@ -32714,9 +32705,6 @@ msgstr "réponse (2 premiers ko)"
 
 msgid "response status"
 msgstr "statut de la réponse"
-
-msgid "scheduled for"
-msgstr "prévue le"
 
 msgid "sent by a person"
 msgstr "envoyée par une personne"
@@ -32738,6 +32726,14 @@ msgstr "points de terminaison de webhook"
 
 msgid "why disabled"
 msgstr "motif de la désactivation"
+
+#, python-format
+msgid "Deliveries to %(url)s have failed for 3 days (last response: %(last)s), so Numo9 stopped sending events to it. Fix the endpoint, then re-enable it in Settings › Developers › Webhooks: events of the last 72 hours are sent again."
+msgstr "Les livraisons à %(url)s échouent depuis 3 jours (dernière réponse : %(last)s); Numo9 a donc cessé d'y envoyer des événements. Corrigez le point de terminaison, puis réactivez-le dans Paramètres › Développeurs › Webhooks : les événements des 72 dernières heures seront envoyés de nouveau."
+
+#, python-format
+msgid "Webhook endpoint disabled: %(url)s"
+msgstr "Point de terminaison de webhook désactivé : %(url)s"
 
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"

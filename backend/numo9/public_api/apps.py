@@ -20,6 +20,9 @@ class PublicApiConfig(AppConfig):
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         from . import schema_ext  # noqa: F401  (OpenAPI security scheme of both credentials)
+        from .health import install
+
+        install()  # T24: endpoint health after every webhook delivery attempt
 
         # Public sweep (T08) of models no internal sweep needed a factory for.
         SWEEP_FACTORIES.setdefault("purchases.Bill", _sweep_bill)
