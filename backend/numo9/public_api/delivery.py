@@ -49,6 +49,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from django.db import transaction
+from django.db.models import QuerySet
 from django.utils import timezone
 
 from numo9.tenancy.context import org_context
@@ -304,14 +305,22 @@ def _schedule_retry(delivery: WebhookDelivery, now: Any) -> None:
     )
 
 
-def _due(endpoint: WebhookEndpoint, now: Any) -> list[WebhookDelivery]:
-    return list(
-        WebhookDelivery.objects.filter(
-            endpoint=endpoint, status=DeliveryStatus.PENDING, scheduled_at__lte=now
-        )
+def _due(endpoint: WebhookEndpoint, now: Any) -> QuerySet[WebhookDelivery]:
+    return WebhookDelivery.objects.filter(
+        endpoint=endpoint, status=DeliveryStatus.PENDING, scheduled_at__lte=now
+    )
+
+
+def _next_due(endpoint: WebhookEndpoint, now: Any) -> WebhookDelivery | None:
+    """The oldest due delivery (oldest event first) — one row, not the whole backlog: a
+    backlog of thousands must not make every attempt read all of it (T36 load test)."""
+    found: WebhookDelivery | None = (
+        _due(endpoint, now)
         .select_related("outbox_event", "outbox_event__organisation")
         .order_by("outbox_event__occurred_at", "outbox_event_id", "attempt", "pk")
+        .first()
     )
+    return found
 
 
 def deliver_endpoint(endpoint_pk: int, now: Any = None, limit: int = 100) -> int:
@@ -327,15 +336,15 @@ def deliver_endpoint(endpoint_pk: int, now: Any = None, limit: int = 100) -> int
             )
             if endpoint is None:
                 return sent  # another worker holds it (one in flight per endpoint)
-            due = _due(endpoint, current)
-            if not due:
-                return sent
             if not endpoint.is_active:
-                WebhookDelivery.objects.filter(pk__in=[d.pk for d in due]).update(
+                _due(endpoint, current).update(
                     status=DeliveryStatus.ABANDONED, error="Endpoint disabled."
                 )
                 return sent
-            attempt(due[0], endpoint, current)
+            row = _next_due(endpoint, current)
+            if row is None:
+                return sent
+            attempt(row, endpoint, current)
             sent += 1
     return sent
 
