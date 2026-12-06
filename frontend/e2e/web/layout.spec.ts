@@ -38,8 +38,12 @@ test.describe("desktop header", () => {
   test("Products mega-nav works with the keyboard alone", async ({ page }) => {
     await page.goto("/en");
     const trigger = page.getByRole("button", { name: "Products" });
-    await trigger.focus();
-    await page.keyboard.press("Enter");
+    // the mega-nav is a client component: retry until hydrated
+    await expect(async () => {
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      await expect(trigger).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+    }).toPass();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
     const panel = page.locator(
       `#${await trigger.getAttribute("aria-controls")}`.replace(/:/g, "\\:"),
@@ -96,8 +100,12 @@ test.describe("phone header", () => {
   test("Menu disclosure lists the products and pages, keyboard reachable", async ({ page }) => {
     await page.goto("/en");
     const menu = page.getByRole("button", { name: "Menu" });
-    await menu.focus();
-    await page.keyboard.press("Enter");
+    // the disclosure is a client component: retry until hydrated
+    await expect(async () => {
+      await menu.focus();
+      await page.keyboard.press("Enter");
+      await expect(menu).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+    }).toPass();
     await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute(
       "aria-expanded",
       "true",

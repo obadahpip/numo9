@@ -69,7 +69,7 @@ export function SiteFooter({
             <p className="mt-3 text-sm text-web-text-on-ink-muted">{fm(footerMessages.tagline)}</p>
           </div>
           <nav aria-label={fm(footerMessages.label)}>
-            <ul className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-8 md:grid-cols-4">
               {columns.map((column) => (
                 <li key={column.title.id}>
                   <h2 className="text-sm font-bold text-web-text-on-ink">{fm(column.title)}</h2>
@@ -93,7 +93,7 @@ export function SiteFooter({
             </ul>
           </nav>
         </div>
-        <div className="mt-12 flex flex-col gap-2 border-t border-web-rule-on-ink pt-6 text-xs text-web-text-on-ink-muted sm:flex-row sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-web-rule-on-ink pt-6 text-xs text-web-text-on-ink-muted md:flex-row md:justify-between">
           <p>{fm(footerMessages.copyright, { year })}</p>
           <p>{fm(footerMessages.noCookies)}</p>
         </div>

@@ -78,7 +78,7 @@ export default async function WebLayout({
   return (
     <div
       data-site="web"
-      className="flex min-h-screen flex-col bg-web-paper text-base text-web-text"
+      className="flex min-h-screen flex-col bg-web-paper text-base text-web-text [overflow-wrap:anywhere]"
     >
       <SiteHeader segment={locale} />
       {children}

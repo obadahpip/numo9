@@ -102,9 +102,9 @@ export function SiteHeader({ segment }: { segment: WebSegment }) {
       >
         {fm(navMessages.skip)}
       </a>
-      <div className="mx-auto flex h-18 w-full max-w-web-container items-center gap-6 px-5 md:px-8">
+      <div className="mx-auto flex h-18 w-full max-w-web-container items-center gap-3 px-4 md:gap-6 md:px-8">
         <Link href={webPath(segment)} className={`rounded-md ${focusRing}`}>
-          <Logo />
+          <Logo compact />
           <span className="sr-only">{fm(navMessages.home)}</span>
         </Link>
 
@@ -204,19 +204,19 @@ export function SiteHeader({ segment }: { segment: WebSegment }) {
             href={switchLocalePath(pathname, other)}
             hrefLang={other === "fr" ? "fr-CA" : "en-CA"}
             lang={other === "fr" ? "fr-CA" : "en-CA"}
-            className={`hidden min-h-11 items-center rounded-md px-2 text-sm font-semibold text-web-text-on-ink-muted hover:text-web-accent-on-ink sm:inline-flex ${focusRing}`}
+            className={`hidden min-h-11 items-center rounded-md px-2 text-sm font-semibold text-web-text-on-ink-muted hover:text-web-accent-on-ink md:inline-flex ${focusRing}`}
           >
             {fm(messages.otherLanguage, { segment: other })}
           </a>
           <Link
             href="/login"
-            className={`hidden min-h-11 items-center rounded-md px-2 text-[15px] font-semibold text-web-text-on-ink hover:text-web-accent-on-ink sm:inline-flex ${focusRing}`}
+            className={`hidden min-h-11 items-center rounded-md px-2 text-[15px] font-semibold text-web-text-on-ink hover:text-web-accent-on-ink md:inline-flex ${focusRing}`}
           >
             {fm(navMessages.signIn)}
           </Link>
           <Link
             href={webPath(segment, "/start/trial")}
-            className={`inline-flex min-h-11 items-center rounded-full bg-web-sun px-4 text-sm font-bold text-web-text-on-sun hover:bg-web-sun-hover md:px-5 md:text-[15px] ${focusRing}`}
+            className={`inline-flex min-h-11 items-center rounded-full bg-web-sun px-3 text-sm font-bold whitespace-nowrap text-web-text-on-sun hover:bg-web-sun-hover md:px-5 md:text-[15px] ${focusRing}`}
           >
             <span className="md:hidden">{fm(navMessages.startTrialShort)}</span>
             <span className="hidden md:inline">{fm(navMessages.startTrial)}</span>

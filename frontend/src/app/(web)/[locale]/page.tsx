@@ -52,7 +52,7 @@ export default async function WebHomePage({ params }: { params: Promise<{ locale
             <p className="mt-6 max-w-xl text-web-lead text-web-text-on-ink-muted">
               {fm(m.heroLead)}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 md:flex-row">
               <ButtonLink href={webPath(segment, "/start/trial")} cta="home_hero_trial">
                 {fm(m.startTrial)}
               </ButtonLink>
@@ -80,7 +80,7 @@ export default async function WebHomePage({ params }: { params: Promise<{ locale
           {fm(m.productsTitle)}
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-web-text-muted">{fm(m.productsLead)}</p>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
           {WEB_PRODUCTS.map((product) => (
             <li key={product.code}>
               <Link

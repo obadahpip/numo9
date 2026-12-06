@@ -39,7 +39,7 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
           {fm(m.heroTitle)}
         </h1>
         <p className="mt-6 max-w-2xl text-web-lead text-web-text-on-ink-muted">{fm(m.heroLead)}</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 md:flex-row">
           <ButtonLink href={signup} cta="accountants_hero_signup">
             {fm(m.createPractice)}
           </ButtonLink>

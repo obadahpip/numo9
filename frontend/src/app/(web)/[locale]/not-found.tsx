@@ -33,7 +33,7 @@ export default async function WebNotFound() {
           <SiteSearch segment={segment} />
         </div>
         <h2 className="mt-10 text-xl font-bold">{fm(m.keyLinks)}</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="key-links">
+        <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3" data-testid="key-links">
           {keys.map((page) => (
             <li key={page.path}>
               <Link

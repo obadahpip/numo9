@@ -80,7 +80,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           {fm(m.matrixTitle)}
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-web-text-muted">{fm(m.matrixLead)}</p>
-        <div className="mt-8">
+        {/* Phones: the matrix scrolls sideways in its own box (long package names, +30 % French). */}
+        <div className="mt-8 overflow-x-auto lg:overflow-visible">
           <FeatureMatrix matrix={catalogue.feature_matrix} />
         </div>
         <p className="mt-4 text-sm text-web-text-muted">{fm(m.beforeTax)}</p>
