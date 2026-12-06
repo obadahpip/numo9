@@ -32735,6 +32735,12 @@ msgstr "Les livraisons à %(url)s échouent depuis 3 jours (dernière réponse :
 msgid "Webhook endpoint disabled: %(url)s"
 msgstr "Point de terminaison de webhook désactivé : %(url)s"
 
+msgid "This endpoint is disabled. Re-enable it to send events again."
+msgstr "Ce point de terminaison est désactivé. Réactivez-le pour envoyer de nouveau des événements."
+
+msgid "This event is no longer kept and can't be sent again."
+msgstr "Cet événement n'est plus conservé et ne peut pas être renvoyé."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

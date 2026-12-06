@@ -182,3 +182,53 @@ def send_test_event(endpoint: Any, user: Any = None, now: Any = None) -> Any:
         )
         attempt(row, locked, now)
         return row
+
+
+# ---- T26: redelivery keeps the event id ----------------------------------------------------------
+
+
+def redeliver(delivery: Any, user: Any = None, now: Any = None) -> Any:
+    """Send an event again to the endpoint of ``delivery`` — now, once, as a manual row with
+    the **same** ``event_id`` (and the same envelope id) as every earlier attempt, so a consumer
+    that deduplicates on the event id processes it once. Refused on a disabled endpoint (re-enable
+    it: that resends the last 72 h)."""
+    from django.db import transaction
+    from django.utils import timezone
+
+    from numo9.tenancy.context import org_context
+
+    from .delivery import attempt
+    from .models import WebhookDelivery, WebhookEndpoint
+
+    now = now or timezone.now()
+    with org_context(delivery.organisation), transaction.atomic():
+        endpoint = WebhookEndpoint.objects.select_for_update().get(pk=delivery.endpoint_id)
+        if not endpoint.is_active:
+            raise ValidationError(
+                _("This endpoint is disabled. Re-enable it to send events again."),
+                code="public_api.webhook.disabled",
+            )
+        if delivery.outbox_event_id is None:
+            raise ValidationError(
+                _("This event is no longer kept and can't be sent again."),
+                code="public_api.webhook.event_gone",
+            )
+        previous = (
+            WebhookDelivery.objects.filter(endpoint=endpoint, event_id=delivery.event_id)
+            .order_by("-attempt")
+            .values_list("attempt", flat=True)
+            .first()
+        ) or 0
+        row = WebhookDelivery.objects.create(
+            organisation=endpoint.organisation,
+            endpoint=endpoint,
+            outbox_event_id=delivery.outbox_event_id,
+            event_id=delivery.event_id,
+            event_type=delivery.event_type,
+            attempt=previous + 1,
+            manual=True,
+            scheduled_at=now,
+        )
+        row = WebhookDelivery.objects.select_related("outbox_event__organisation").get(pk=row.pk)
+        attempt(row, endpoint, now)
+        return row

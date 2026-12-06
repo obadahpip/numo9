@@ -31005,3 +31005,9 @@ msgstr ""
 #, python-format
 msgid "Webhook endpoint disabled: %(url)s"
 msgstr ""
+
+msgid "This endpoint is disabled. Re-enable it to send events again."
+msgstr ""
+
+msgid "This event is no longer kept and can't be sent again."
+msgstr ""

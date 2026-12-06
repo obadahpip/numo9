@@ -122,6 +122,8 @@ nav:
       - "People structure: departments, positions, org chart": architecture/people-structure.md
       - "HR documents & letters": architecture/hr-documents.md
       - "Website CMS": architecture/website-cms.md
+  - Public API:
+      - "Webhooks — receiving Numo9 events": api/webhooks.md
   - Operations:
       - "Operations runbook": operations/runbook.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md
