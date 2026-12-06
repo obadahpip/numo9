@@ -28668,3 +28668,6 @@ msgstr ""
 
 msgid "Send the record's ETag in an If-Match header, so a change never overwrites another."
 msgstr ""
+
+msgid "Unknown kind. Use one of: %(allowed)s."
+msgstr ""

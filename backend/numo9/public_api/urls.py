@@ -5,14 +5,19 @@ from django.urls import path, re_path
 from . import views
 from .resources import (
     accounts,
+    banking,
     bills,
     contacts,
     credit_notes,
     invoices,
     items,
+    journals,
     organisation,
     payments,
+    payroll,
+    stock,
     tax_codes,
+    tax_payments,
     tracking,
 )
 
@@ -63,6 +68,18 @@ urlpatterns = [
     path(
         "credit-notes/<uuid:public_id>", credit_notes.CreditNoteDetail.as_view(), name="credit-note"
     ),
+    path("journals", journals.JournalList.as_view(), name="journals"),
+    path("journals/<uuid:public_id>", journals.JournalDetail.as_view(), name="journal"),
+    path("bank-transactions", banking.BankTransactionList.as_view(), name="bank-transactions"),
+    path(
+        "bank-transactions/<uuid:public_id>",
+        banking.BankTransactionDetail.as_view(),
+        name="bank-transaction",
+    ),
+    path("tax-payments", tax_payments.TaxPaymentList.as_view(), name="tax-payments"),
+    path("pay-runs", payroll.PayRunList.as_view(), name="pay-runs"),
+    path("pay-runs/<uuid:public_id>", payroll.PayRunDetail.as_view(), name="pay-run"),
+    path("stock-levels", stock.StockLevelList.as_view(), name="stock-levels"),
     path("items", items.ItemList.as_view(), name="items"),
     path("items/<uuid:public_id>", items.ItemDetail.as_view(), name="item"),
     path(

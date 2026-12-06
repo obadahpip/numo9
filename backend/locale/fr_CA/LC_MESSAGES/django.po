@@ -30398,6 +30398,9 @@ msgstr "Ce dossier a changé depuis votre lecture : l'en-tête If-Match ne corre
 msgid "Send the record's ETag in an If-Match header, so a change never overwrites another."
 msgstr "Envoyez l'ETag du dossier dans un en-tête If-Match, afin qu'une modification n'en écrase jamais une autre."
 
+msgid "Unknown kind. Use one of: %(allowed)s."
+msgstr "Type inconnu. Utilisez l'un des suivants : %(allowed)s."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

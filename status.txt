@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1915   Remaining: 872   Progress: 68.71%
+TOTAL ATOMIC TASKS: 2787   Completed: 1916   Remaining: 871   Progress: 68.75%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2550,7 +2550,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ W-01-T14 — Resources read/write: items (H-01)
 ✅ W-01-T15 — Resources: invoices incl. /revisions/ (POST on posted invoice creates revision via D-03b; ETag/If-Match concurrency)
 ✅ W-01-T16 — Resources: bills, payments (create/allocate), credit notes read
-❌ W-01-T17 — Resources read: journals, bank transactions, tax payments, payroll runs summary (no SIN/bank data), stock levels
+✅ W-01-T17 — Resources read: journals, bank transactions, tax payments, payroll runs summary (no SIN/bank data), stock levels
 ❌ W-01-T18 — Reports read: trial balance, P&L, BS by book and date
 ❌ W-01-T19 — Attachments upload (files:write) through A-06 validation
 ❌ W-01-T20 — Full-ledger export job (JSON Lines/CSV, by book/date range, async with signed download URL, expiry 24 h)
