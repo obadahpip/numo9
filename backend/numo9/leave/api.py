@@ -744,83 +744,94 @@ class PreviewView(APIView):
         params = request.query_params
         worker = _ref(Worker, params.get("worker"), "worker")
         policy = _ref(LeavePolicy, params.get("policy"), "policy")
-        start = _date(params.get("start_date"), "start_date")
-        end = _date(params.get("end_date"), "end_date", start)
-        if end < start:
-            raise drf_errors(
-                LeaveError.on(
-                    "end_date",
-                    _("The last day can't be before the first day."),
-                    "leave.request.dates",
-                )
-            )
-        hours: Decimal | None = None
-        if params.get("hours"):
-            try:
-                hours = Decimal(str(params["hours"]))
-            except ArithmeticError as error:
-                raise drf_errors(
-                    DjangoValidationError(
-                        {"hours": DjangoValidationError(_("Enter a number."), code="invalid")}
-                    )
-                ) from error
+        start, end, hours, flags = preview_params(params)
         exclude = (
             LeaveRequest.objects.filter(public_id=params["exclude"]).first()
             if params.get("exclude")
             else None
         )
-        flags = {
-            "starts_afternoon": _flag(params.get("starts_afternoon")),
-            "ends_morning": _flag(params.get("ends_morning")),
-        }
+        return Response(preview_body(worker, policy, start, end, hours, exclude, **flags))
+
+
+def preview_params(params: Any) -> tuple[dt.date, dt.date, Decimal | None, dict[str, bool]]:
+    """``start_date``, ``end_date``, ``hours`` and the part-day flags of a preview query."""
+    start = _date(params.get("start_date"), "start_date")
+    end = _date(params.get("end_date"), "end_date", start)
+    if end < start:
+        raise drf_errors(
+            LeaveError.on(
+                "end_date",
+                _("The last day can't be before the first day."),
+                "leave.request.dates",
+            )
+        )
+    hours: Decimal | None = None
+    if params.get("hours"):
         try:
-            seen = requests.preview(
-                worker, policy, start, end, hours=hours, exclude=exclude, **flags
-            )
-            counted = working_days.count(
-                worker, start, end, jurisdiction=policy.jurisdiction, **flags
-            )
-        except LeaveError as error:
-            raise _guard(error) from error
-        balance = (
-            ledger.balance(worker, policy) if policy.leave_type not in NO_BALANCE_TYPES else None
-        )
-        pending = (
-            requests.pending_days(worker, policy, exclude)
-            if policy.leave_type not in NO_BALANCE_TYPES
-            else None
-        )
-        return Response(
-            {
-                "worker": _person(worker),
-                "policy": {
-                    **_policy_ref(policy),
-                    "allow_negative": policy.allow_negative,
-                    "negative_limit_days": _num(policy.negative_limit_days),
-                },
-                "start_date": start,
-                "end_date": end,
-                "calendar_days": (end - start).days + 1,
-                "weekend_days": sum(
-                    1
-                    for n in range((end - start).days + 1)
-                    if (start + dt.timedelta(days=n)).weekday() >= 5
-                ),
-                "holidays": holiday_bodies(worker, start, end, policy.jurisdiction),
-                "working_dates": list(counted.dates),
-                "requested": _num(seen.requested),
-                "requested_hours": _num(
-                    hours if hours is not None else ledger.to_hours(seen.requested, policy)
-                ),
-                "balance": None if balance is None else _num(balance.days),
-                "pending": _num(pending),
-                "available": _num(seen.available),
-                "after": _num(seen.after),
-                "verdict": seen.verdict,
-                "code": seen.code,
-                "approver": _approver_preview(worker, start),
-            }
-        )
+            hours = Decimal(str(params["hours"]))
+        except ArithmeticError as error:
+            raise drf_errors(
+                DjangoValidationError(
+                    {"hours": DjangoValidationError(_("Enter a number."), code="invalid")}
+                )
+            ) from error
+    flags = {
+        "starts_afternoon": _flag(params.get("starts_afternoon")),
+        "ends_morning": _flag(params.get("ends_morning")),
+    }
+    return start, end, hours, flags
+
+
+def preview_body(
+    worker: Worker,
+    policy: LeavePolicy,
+    start: dt.date,
+    end: dt.date,
+    hours: Decimal | None = None,
+    exclude: LeaveRequest | None = None,
+    **flags: bool,
+) -> dict[str, Any]:
+    """The live balance preview of a request (the request modal; self-service reuses it)."""
+    try:
+        seen = requests.preview(worker, policy, start, end, hours=hours, exclude=exclude, **flags)
+        counted = working_days.count(worker, start, end, jurisdiction=policy.jurisdiction, **flags)
+    except LeaveError as error:
+        raise _guard(error) from error
+    balance = ledger.balance(worker, policy) if policy.leave_type not in NO_BALANCE_TYPES else None
+    pending = (
+        requests.pending_days(worker, policy, exclude)
+        if policy.leave_type not in NO_BALANCE_TYPES
+        else None
+    )
+    return {
+        "worker": _person(worker),
+        "policy": {
+            **_policy_ref(policy),
+            "allow_negative": policy.allow_negative,
+            "negative_limit_days": _num(policy.negative_limit_days),
+        },
+        "start_date": start,
+        "end_date": end,
+        "calendar_days": (end - start).days + 1,
+        "weekend_days": sum(
+            1
+            for n in range((end - start).days + 1)
+            if (start + dt.timedelta(days=n)).weekday() >= 5
+        ),
+        "holidays": holiday_bodies(worker, start, end, policy.jurisdiction),
+        "working_dates": list(counted.dates),
+        "requested": _num(seen.requested),
+        "requested_hours": _num(
+            hours if hours is not None else ledger.to_hours(seen.requested, policy)
+        ),
+        "balance": None if balance is None else _num(balance.days),
+        "pending": _num(pending),
+        "available": _num(seen.available),
+        "after": _num(seen.after),
+        "verdict": seen.verdict,
+        "code": seen.code,
+        "approver": _approver_preview(worker, start),
+    }
 
 
 def _approver_preview(worker: Worker, start: dt.date) -> dict[str, Any]:

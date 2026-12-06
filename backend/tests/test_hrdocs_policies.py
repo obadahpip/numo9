@@ -27,7 +27,7 @@ from numo9.people import lifecycle
 from numo9.people.models import WorkerAssignment
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation, OrganisationMember
-from tests.people_helpers import department, position, worker
+from tests.people_helpers import department, link_matching, position, worker
 
 pytestmark = pytest.mark.django_db
 D = dt.date
@@ -57,6 +57,7 @@ def team() -> dict[str, Any]:
         w = worker(org, legal_first_name=first, legal_last_name=last, email=email)
         with org_context(org):
             lifecycle.activate(w)
+        link_matching(org, [w], [t[f"u_{key}"]])  # self-service link (M-06)
         t[key] = w
     t["contractor"] = worker(org, legal_first_name="Ravi", email="ravi@ex.ca", type="contractor")
     t["draft"] = worker(org, legal_first_name="Sofia", email="sofia@ex.ca")  # not hired yet

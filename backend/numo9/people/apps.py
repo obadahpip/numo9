@@ -10,6 +10,9 @@ PEOPLE_AUDIT_TYPES = (
     "people.Position",
     "people.WorkerAssignment",
     "people.TD1Claim",
+    "people.WorkerUser",
+    "people.SelfServiceSettings",
+    "people.ProfileChangeRequest",
 )
 
 
@@ -50,6 +53,13 @@ class PeopleConfig(AppConfig):
         # Hire / termination → onboarding / offboarding checklist job (M-04-T03).
         connect_checklists()
 
+        from numo9.tenancy.signals import invitation_accepted
+
+        from .worker_users import on_invitation_accepted
+
+        # Accepting a self-service invitation links the worker it was sent for (M-06-T11).
+        invitation_accepted.connect(on_invitation_accepted, dispatch_uid="people.self_service")
+
         # The workers' history in the audit viewer: ``?scope=people``.
         register_scope("people", PEOPLE_AUDIT_TYPES)
         SWEEP_FACTORIES["people.Worker"] = _sweep_worker
@@ -61,6 +71,8 @@ class PeopleConfig(AppConfig):
         SWEEP_FACTORIES["people.WorkerChecklist"] = _sweep_checklist
         SWEEP_FACTORIES["people.TD1Claim"] = _sweep_td1
         SWEEP_FACTORIES["people.DirectDepositSubmission"] = _sweep_deposit
+        SWEEP_FACTORIES["people.WorkerUser"] = _sweep_worker_user
+        SWEEP_FACTORIES["people.ProfileChangeRequest"] = _sweep_change_request
 
 
 def _sweep_worker(organisation: Any) -> Any:
@@ -178,4 +190,39 @@ def _sweep_deposit(organisation: Any) -> Any:
     with org_context(organisation):
         return DirectDepositSubmission.objects.create(
             organisation=organisation, worker=_sweep_worker(organisation), source="hr"
+        )
+
+
+def _sweep_worker_user(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .selfservice_models import WorkerUser
+
+    with org_context(organisation):
+        return WorkerUser.objects.create(
+            organisation=organisation, worker=_sweep_worker(organisation), email="sweep@example.ca"
+        )
+
+
+def _sweep_change_request(organisation: Any) -> Any:
+    import datetime as dt
+    import uuid
+
+    from django.contrib.auth import get_user_model
+
+    from numo9.tenancy.context import org_context
+
+    from .selfservice_models import ProfileChangeRequest
+
+    user = get_user_model().objects.create_user(
+        f"sweep-{uuid.uuid4().hex[:8]}@example.invalid", name="Sweep"
+    )
+    with org_context(organisation):
+        return ProfileChangeRequest.objects.create(
+            organisation=organisation,
+            worker=_sweep_worker(organisation),
+            kind="td1",
+            payload={"jurisdiction": "FED", "tax_year": 2026, "total_claim_amount": "1.00"},
+            effective_from=dt.date(2026, 1, 1),
+            requested_by=user,
         )

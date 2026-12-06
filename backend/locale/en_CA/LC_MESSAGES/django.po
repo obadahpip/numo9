@@ -27819,3 +27819,153 @@ msgstr ""
 
 msgid "Slip cancelled after filing"
 msgstr ""
+
+msgid "Your sign-in isn't linked to an employee record in this organisation yet. Ask HR to invite you to self-service from your employee record."
+msgstr ""
+
+msgid "There's nothing with this id among your own records."
+msgstr ""
+
+#, python-format
+msgid "Your employment ended on %(last_day)s. Your pay stubs and tax slips stay available until %(until)s; other self-service actions are closed."
+msgstr ""
+
+msgid "Self-service access for this employee record has ended. Ask HR for copies."
+msgstr ""
+
+msgid "invited email"
+msgstr ""
+
+msgid "linked at"
+msgstr ""
+
+msgid "tour completed at"
+msgstr ""
+
+msgid "self-service link"
+msgstr ""
+
+msgid "self-service links"
+msgstr ""
+
+msgid "days terminated employees keep their pay stubs and slips"
+msgstr ""
+
+msgid "self-service settings"
+msgstr ""
+
+#, python-format
+msgid "Only %(worker)s can do this in self-service, signed in with their own account."
+msgstr ""
+
+msgid "Choose an active user."
+msgstr ""
+
+#, python-format
+msgid "%(email)s has no access to this organisation. Invite them instead."
+msgstr ""
+
+#, python-format
+msgid "%(email)s is already linked to %(worker)s in this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s is already linked to another user. Remove that link first."
+msgstr ""
+
+msgid "The PDF of this pay stub isn't available yet. The figures on screen are the official ones."
+msgstr ""
+
+msgid "Use the YYYY-MM-DD format."
+msgstr ""
+
+msgid "Choose one of the leave types you can request."
+msgstr ""
+
+msgid "Choose at most 62 days."
+msgstr ""
+
+msgid "Add the worker's email first: the invitation is sent there."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s already signs in to self-service."
+msgstr ""
+
+msgid "Upload the document first."
+msgstr ""
+
+msgid "emergency contact"
+msgstr ""
+
+msgid "relationship"
+msgstr ""
+
+msgid "emergency contact telephone"
+msgstr ""
+
+#, python-format
+msgid "Your %(change)s change was %(decision)s"
+msgstr ""
+
+#, python-format
+msgid "%(person)s %(decision)s it. %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "Every %(year)s pay run is already processed: send your TD1 for the next year."
+msgstr ""
+
+msgid "Replaced by a newer request."
+msgstr ""
+
+msgid "Attach a photo of a void cheque or a bank letter: HR checks it before the change."
+msgstr ""
+
+msgid "Send the federal TD1 or the one of your province of employment."
+msgstr ""
+
+msgid "This change was already decided."
+msgstr ""
+
+msgid "profile change"
+msgstr ""
+
+msgid "Say why the change is rejected: the employee reads it."
+msgstr ""
+
+msgid "Nothing to apply."
+msgstr ""
+
+msgid "Approve or reject."
+msgstr ""
+
+msgid "rejected"
+msgstr ""
+
+msgid "direct-deposit changes need HR approval"
+msgstr ""
+
+msgid "TD1 changes need HR approval"
+msgstr ""
+
+msgid "TD1 tax credits"
+msgstr ""
+
+msgid "Waiting for HR"
+msgstr ""
+
+msgid "requested values"
+msgstr ""
+
+msgid "TD1 form created"
+msgstr ""
+
+msgid "requested by"
+msgstr ""
+
+msgid "profile change request"
+msgstr ""
+
+msgid "profile change requests"
+msgstr ""

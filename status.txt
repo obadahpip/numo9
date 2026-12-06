@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1839   Remaining: 948   Progress: 65.98%
+TOTAL ATOMIC TASKS: 2787   Completed: 1850   Remaining: 937   Progress: 66.38%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2361,17 +2361,17 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-09-T11 — i18n + docs
 
 [M-06]
-❌ M-06-T01 — Wireframes (mobile-first): home cards, stubs list, stub view, leave, claims, timesheets, profile
-❌ M-06-T02 — SelfServiceScope queryset mixin: worker-bound filtering for all self-service endpoints
-❌ M-06-T03 — Self-service API namespace /api/v1/me/ (pay-stubs, slips, leave, claims, timesheets, profile)
-❌ M-06-T04 — Isolation sweep extension: every /me/ endpoint tested with two employees in same org
-❌ M-06-T06 — Home screen cards (Latest pay, Vacation balance, Documents, Submit claim, Timesheet)
-❌ M-06-T09 — Leave screens (reuse M-03 components)
-❌ M-06-T10 — Claims and timesheets entry points (reuse E-04/J-02 components in employee scope)
-❌ M-06-T11 — First-login onboarding tour + invite acceptance
-❌ M-06-T12 — i18n; employee language default
+✅ M-06-T01 — Wireframes (mobile-first): home cards, stubs list, stub view, leave, claims, timesheets, profile
+✅ M-06-T02 — SelfServiceScope queryset mixin: worker-bound filtering for all self-service endpoints
+✅ M-06-T03 — Self-service API namespace /api/v1/me/ (pay-stubs, slips, leave, claims, timesheets, profile)
+✅ M-06-T04 — Isolation sweep extension: every /me/ endpoint tested with two employees in same org
+✅ M-06-T06 — Home screen cards (Latest pay, Vacation balance, Documents, Submit claim, Timesheet)
+✅ M-06-T09 — Leave screens (reuse M-03 components)
+✅ M-06-T10 — Claims and timesheets entry points (reuse E-04/J-02 components in employee scope)
+✅ M-06-T11 — First-login onboarding tour + invite acceptance
+✅ M-06-T12 — i18n; employee language default
 ❌ M-06-T13 — Usability test (5 employees, SUS ≥ 80)
-❌ M-06-T14 — Docs: employee guide
+✅ M-06-T14 — Docs: employee guide
 
 [N-08]
 ❌ N-08-T18 — Issue to employees (self-service + email) and lock SlipYear "generated"
@@ -2400,7 +2400,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-04-T12 — TD1 helper UI (line-by-line guidance, totals, upload signed copy)
 
 [M-06]
-❌ M-06-T05 — Profile change requests (bank/TD1 → HR approval optional per org; address immediate)
+✅ M-06-T05 — Profile change requests (bank/TD1 → HR approval optional per org; address immediate)
 ❌ M-06-T08 — Slips list (T4/T4A/RL-1)
 
 [N-05]

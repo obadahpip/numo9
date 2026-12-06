@@ -27,7 +27,7 @@ from numo9.tenancy.models import OrganisationMember
 from tests.entitlement_helpers import package, subscribe
 from tests.hrdocs_helpers import employer
 from tests.journal_helpers import people
-from tests.people_helpers import worker
+from tests.people_helpers import link_matching, worker
 
 pytestmark = pytest.mark.django_db
 
@@ -52,6 +52,7 @@ def ctx() -> dict[str, Any]:
         w = worker(org, legal_first_name=first, legal_last_name=last, email=email)
         with org_context(org):
             lifecycle.activate(w)
+        link_matching(org, [w], [user])  # self-service link (M-06)
         out[first.lower()], out[f"u_{first.lower()}"] = w, user
     client = Client()
     client.force_login(owner)
@@ -134,6 +135,7 @@ def test_reminders(ctx: dict[str, Any], django_capture_on_commit_callbacks: Any)
             hire_date=dt.date(2026, 12, 1),
         )
         lifecycle.activate(sofia)  # hired after the publication: no request yet
+        link_matching(org, [sofia], [sofia_user])  # self-service link (M-06)
     detail = c.get(f"{base}/policies/{policy['id']}").json()
     waiting = {r["worker"]["name"]: r for r in detail["not_acknowledged"]}
     assert set(waiting) == {"Luc Tremblay", "Priya Nair", "Sofia Rossi"}

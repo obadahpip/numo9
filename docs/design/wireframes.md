@@ -83,6 +83,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | N-03 | Earnings, deductions & benefits — types grid with treatment chips, T4 / RL-1 box and code picker, employee Benefits & pay items tab with next-run preview, automobile benefit calculator | N-03-T01 | Category tabs; treatment flags as icon + word chips (Tax, QC, CPP/QPP, EI, QPIP, Vac); system types locked except name, account and box within the rules; refusals name the cause and the fix (non-cash benefit not insurable, reimbursement not taxable, taxable benefit needs a box or code, deduction not pensionable); picker searchable by box number and words, T4 / T4A / RL-1 tabs, "Not reported" chosen explicitly; effective-dated pay items (current / scheduled / ended) with the taxable / pensionable / insurable bases of the next run; calculator shows every step and takes its rates from the edition in force — [N-03 section](#n-03-earnings-deductions-benefits-n-03-t01) — **sign-off pending: review with project lead** |
 | N-08 | Year-end slips — year-end hub (tax year, status, stepper, due-date and e-file notice, readiness cards per slip type, needs-attention list with fix links, transmitter, downloads, Generate), readiness card states with the CPP / EI (PIER-style) review and an item drawer, slip review grid with totals = Summary and the Summary rail (deductions vs remittances, difference), amend / cancel a filed slip with the history | N-08-T01 | One slip per worker per province of employment; red "Fix before continuing" blocks Generate, amber "Check" doesn't; slip totals = Summary, remittances from N-07 with the difference shown; due date = last day of February moved to the next business day; > 5 slips of a type = e-file notice (Numo9 prepares the XML, never files); amended (A) / cancelled (C) slips with a required reason, the original kept read-only; SIN masked everywhere — [N-08 section](#n-08-year-end-slips-n-08-t01) — **sign-off pending: review with project lead** |
 | N-07 | Remittances — calendar with due markers and list, PD7A-style summary card, record-payment dialog, disabled Pay from Numo9 | N-07-T01 | Remitter type per RP account with effective dates; periods and due dates per type as data with the next-business-day roll (federal holidays, observed days); amount = Σ liability postings of runs by pay date, Québec apart; status chips Open / Due / Overdue / Paid with icon + word; recalculated-after-payment flag with the balance; Pay from Numo9 visible but disabled "available in Tax payments"; manual record payment (reference, date, bank) posting Dr liabilities / Cr bank once — [N-07 section](#n-07-remittances-n-07-t01) — **sign-off pending: review with project lead** |
+| M-06 | Employee self-service (web, mobile first) — home cards (Latest pay, Vacation balance, Documents, Submit claim, Timesheet), pay stubs list and stub view, leave, expense claims and timesheets in employee scope, profile with change requests, invitation acceptance and first-login tour | M-06-T01 | 360 px first with 48 px touch targets and a bottom tab bar; take-home pay first, "Net pay" as the secondary term; every screen shows only the signed-in person's own worker record (another worker's id is a 404 page); leave, claims and timesheets reuse the M-03, E-04 and J-02 components without the person picker; address and emergency contact apply at once (audited), direct deposit and TD1 go to HR when the organisation requires approval and apply from the next unprocessed pay run; tour of 4 steps, dismissible and remembered — [M-06 section](#m-06-employee-self-service-web-m-06-t01) — **sign-off pending: review with project lead; usability test with 5 employees is M-06-T13** |
 
 ## 1. Application shell
 
@@ -4612,3 +4613,105 @@ Rules fixed here (binding for N-07-T02 … T14):
 | 6 | Pay panel | Pay from Numo9 disabled with the reason; Record payment… enabled for people allowed to |
 | 7 | Bank account | Bank account paid from (F-01 accounts); the journal lines are previewed before recording |
 | 8 | Record | Reference + date + bank required; recorded once per reference; audited with the person |
+
+## M-06 · Employee self-service (web) (M-06-T01)
+
+Phase 3, deliverable M-06 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, M-06 card; gap 51 —
+expense claims and timesheets included and fed to payroll). Low-fidelity **mobile-first** frames
+500–502 (three 360 px phone frames each; the same layouts stretch to a two-column grid from 768 px
+and a centred 960 px column on desktop). Same conventions as above (yellow numbered markers, legend
+under each frame, sample data continuing M-01: Maple & Pine Supply Co., Maya Chen, Ontario,
+bi-weekly pay). The design is original: Xero has no Canadian payroll or employee self-service
+(teardown §1, §7.2 — expenses and projects are paid add-ons), so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers. The usability test with five employees (SUS ≥ 80)
+is M-06-T13.
+
+States covered: home with every card filled, pending vacation and a "Check" notice; stubs list
+filled and empty (new employee); stub view with earnings, deductions, totals, year to date and the
+PDF action; leave balances with submitted / approved / rejected requests; claims draft / submitted /
+approved / rejected (with the reason); a week of time with its total and Submit week; profile with
+a pending direct-deposit change; the change form with the "when does it apply" explanation, with
+and without HR approval; the first-login tour and the invitation-accepted step.
+
+Rules fixed here (binding for M-06-T02 … T14):
+
+- **Own records only.** Self-service lives in its own namespace, `/o/:org/me` on screen and
+  `/api/v1/o/:org/me/…` in the API; every row is filtered by the signed-in person's worker (the
+  explicit worker ↔ user link, `people.WorkerUser`) or, for claims and time entries, by the
+  person themselves. Another worker's id answers 404, never 403. Someone with HR or payroll rights
+  still uses the organisation screens for others; self-service never widens.
+- **Several organisations.** One link per organisation; the org switcher in the top bar changes
+  organisation, the self-service home of each shows that organisation's record only.
+- **Home cards.** Latest pay (take-home, pay date, gross), Vacation balance (available days,
+  pending), Documents (new slips, policies to acknowledge), Submit claim (camera first), Timesheet
+  (week total). A card whose feature isn't in the organisation's package is hidden, never a 402.
+- **Pay stubs and slips.** Stubs are the employee's lines of **posted** pay runs (voided runs never
+  show); figures are the register's. Slips are the employee's current T4 / T4A (RL-1 when built)
+  of generated years. N-05 adds the stub PDF and N-08 the slip issue; until then the PDF action is
+  hidden.
+- **Terminated employees** keep read access to stubs and slips for the organisation's configured
+  period after the last day (default 90 days, M-04 rule); leave, claims, time and profile changes
+  stop on the last day.
+- **Leave, claims, timesheets** reuse the M-03 request modal, the E-04 claim editor and the J-02
+  time entry form, scoped to the employee (no employee / claimant picker).
+- **Profile changes.** Address, telephone and emergency contact apply at once and are audited
+  (old → new). Direct deposit and TD1 need HR approval when the organisation's setting says so
+  (default on); approved changes apply from the **next unprocessed pay run** — runs already
+  calculated, approved or posted keep the old figures. Bank numbers are never shown back in full.
+- **First login.** HR invites the employee from the worker record; accepting the invitation links
+  the sign-in to that worker and opens self-service, where a four-step tour runs once (Skip or Done
+  is remembered per person and organisation). Screens open in the employee's language (worker
+  language EN / FR) unless the person chose another.
+
+### M-06.1 Home, pay stubs and stub view
+
+![Self-service home, pay stubs and stub view](wireframes/m06-500-self-service-home-pay.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Greeting | Preferred name; one plain-language line; organisation switcher in the top bar |
+| 2 | Latest pay | Take-home pay first, pay date and gross; opens the stub |
+| 3 | Vacation · Documents | Available vacation days with pending; new slips and policies to acknowledge |
+| 4 | Claim · Timesheet | Camera-first claim shortcut; this week's hours and the due day |
+| 5 | Notice | Amber "Check" from HR (TD1 reminder, change decided) — never blocking |
+| 6 | Segmented control | Pay stubs / Tax slips (the employee's own slips only) |
+| 7 | Stub rows | Pay date, run type and period, take-home; whole row is the target |
+| 8 | Empty state | Explains when the first stub appears; another worker's id → 404 |
+| 9 | Stub header | Take-home pay (net pay), period, run type |
+| 10 | Lines | Earnings, deductions with statutory names, totals = register |
+| 11 | PDF | Download (N-05); hidden until available; bank masked |
+
+### M-06.2 Leave, claims and timesheets
+
+![Self-service leave, claims and timesheets](wireframes/m06-501-self-service-leave-claims-time.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Balances | Per policy: available, balance, pending; the rule in words |
+| 2 | Request time off | Full-width primary action; opens the M-03 request modal for yourself |
+| 3 | Requests | Your requests with status chips (icon + word); cancel a submitted one |
+| 4 | Request modal | Live preview, statutory holidays not counted, Review / Fix verdicts |
+| 5 | Snap a receipt | Camera first: a draft claim with the photo attached |
+| 6 | Claims | Your claims only; rejected ones show the reason and can be edited |
+| 7 | Claim editor | E-04 editor without the claimant picker; receipt upload; mileage at the CRA rate |
+| 8 | Week | Week navigator over your own time entries |
+| 9 | Total | Week total vs target; Submit week sends drafts for approval |
+| 10 | Entry form | J-02 entry form; approved hours reach the draft pay run (gap 51) |
+
+### M-06.3 Profile, change requests, invitation and tour
+
+![Self-service profile, change requests and first-login tour](wireframes/m06-502-self-service-profile-tour.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Immediate | Address and emergency contact saved at once, audited old → new |
+| 2 | With approval | Direct deposit and TD1 go to HR when the organisation requires it |
+| 3 | Pending | Masked numbers, sent date, when it applies; HR's decision notifies you |
+| 4 | Bank fields | 3 / 5 / 7–12 digits validated as typed; never shown back in full |
+| 5 | Void cheque | A-06 upload, virus-scanned; required when HR approval is on |
+| 6 | When it applies | From the next unprocessed pay run; processed runs never change |
+| 7 | Tour | Four steps, Skip / Next / Done; remembered per person and organisation |
+| 8 | Accessibility | Focus trapped, Esc skips, the step is announced |
+| 9 | Invitation | Accepting the invitation from the worker record links the sign-in and opens self-service |

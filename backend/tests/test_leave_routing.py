@@ -27,7 +27,7 @@ from numo9.rbac.system_roles import sync_system_roles
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation, OrganisationMember
 from tests.leave_helpers import employee, policy
-from tests.people_helpers import department, position
+from tests.people_helpers import department, link_matching, position
 
 pytestmark = pytest.mark.django_db
 D = Decimal
@@ -66,6 +66,7 @@ def team() -> dict[str, Any]:
         legal_last_name="Singh",
         email="priya@mapleandpine.ca",
     )
+    link_matching(org, (maya, omar, priya), people.values())  # self-service links (M-06)
     ops = department(org, "OPS", "Operations")
     clerk = position(org, "Warehouse clerk", ops)
     with org_context(org):
@@ -203,4 +204,4 @@ def test_user_for_worker_seam(team: dict[str, Any]) -> None:
         assert routing.user_for_worker(team["w_maya"]) == team["maya"]
         other = Organisation.objects.create(name="Other Co.")
         stranger = employee(other, email="dana@mapleandpine.ca")
-        assert routing.user_for_worker(stranger) is None  # not a member of that organisation
+        assert routing.user_for_worker(stranger) is None  # not linked (no email matching, M-06)

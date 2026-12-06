@@ -110,6 +110,11 @@ const labels = defineMessages({
     defaultMessage: "Policies",
     description: "Module name (M-05): HR policy library with acknowledgements",
   },
+  selfService: {
+    id: "routes.selfService",
+    defaultMessage: "My self-service",
+    description: "Module name (M-06): the employee's own pay, time off, claims, time and profile",
+  },
   employees: {
     id: "routes.employees",
     defaultMessage: "Employees",
@@ -633,6 +638,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "payroll.hr_leave.read",
     label: labels.leaveApprovals,
     aliases: ["leave-approvals", "leave/approvals", "leave-requests"],
+  },
+  {
+    // M-06: employee self-service — the signed-in person's own records only (/api/v1/o/:org/me).
+    path: "me",
+    feature: "payroll.hr_core.read",
+    label: labels.selfService,
+    aliases: ["self-service", "selfservice", "my-pay", "my-profile", "employee-self-service"],
   },
   {
     // M-05: People — policy library (versions, acknowledgement %, reminders).

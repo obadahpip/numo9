@@ -23,7 +23,7 @@ from numo9.hrdocs.models import Acknowledgement, LetterTemplate
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation, OrganisationMember
 from tests.item_helpers import rls_flags
-from tests.people_helpers import worker
+from tests.people_helpers import link_matching, worker
 
 pytestmark = pytest.mark.django_db
 
@@ -56,6 +56,7 @@ def document(org: Organisation) -> LetterTemplate:
 def test_acknowledgement_stored(org: Organisation) -> None:
     maya_user = member(org, "maya.chen@mapleandpine.ca", "Maya Chen")
     maya = worker(org)
+    link_matching(org, [maya], [maya_user])
     doc = document(org)
     with org_context(org):
         asked = acks.request(maya, doc)

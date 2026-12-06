@@ -56,6 +56,7 @@ from .models import (
     invitation_ttl,
     new_token,
 )
+from .signals import invitation_accepted
 
 RESEND_COOLDOWN = timedelta(seconds=60)
 ORG_MANAGER_ROLES = frozenset({OrganisationRole.OWNER, OrganisationRole.ADMIN})
@@ -157,10 +158,16 @@ def create(
     role: str,
     target: Practice | Organisation,
     send: bool = True,
+    authorised: bool = False,
 ) -> Issued:
-    """Create (and by default email) an invitation. Raises ``CatalogueError`` on a refused one."""
+    """Create (and by default email) an invitation. Raises ``CatalogueError`` on a refused one.
+
+    ``authorised`` — the caller already checked a permission that allows this invitation (employee
+    self-service, M-06-T11: someone with ``hr.worker.edit`` invites an employee with the Employee
+    role from the worker record); only an organisation-user invitation may skip the check."""
     email = normalise_email(email)
-    if not can_invite(inviter, kind, target):
+    skip = authorised and kind == InvitationKind.ORGANISATION_USER
+    if not skip and not can_invite(inviter, kind, target):
         raise api_error(errors.INVITATION_NOT_ALLOWED)
     if kind == InvitationKind.ORGANISATION_OWNER:
         role = OrganisationRole.OWNER
@@ -366,6 +373,7 @@ def accept(token: str, user: User, *, practice: Practice | None = None) -> Invit
         invitation.accepted_at = timezone.now()
         invitation.accepted_by = user
         invitation.save(update_fields=["accepted_at", "accepted_by", "updated_at"])
+        invitation_accepted.send(sender=Invitation, invitation=invitation, user=user)
         invitation_event(
             "accepted",
             invitation,

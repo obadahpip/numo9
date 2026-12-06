@@ -17,6 +17,10 @@
  * The approver line says who will decide (manager, HR fallback). Submit files the request and
  * sends it for approval (`POST …/leave/requests` with `submit: true`); refusals show under the
  * field they concern.
+ *
+ * Employee self-service (M-06-T09) reuses the modal with `source` = the `/me/leave` endpoints
+ * (the person's own leave types, preview and request) and `worker` = the person: no employee
+ * picker, nothing of anyone else.
  */
 import { Button, Dialog } from "@numo9/ui";
 import { useLocale } from "next-intl";
@@ -25,7 +29,18 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { useFormatMessage } from "@/i18n";
 import { workersApi, type WorkerRow } from "@/people/api";
 
-import { errorText, leaveApi, type LeaveRequest, type Policy, type Preview } from "./api";
+import type { ApiResult } from "@/auth/client";
+
+import {
+  errorText,
+  leaveApi,
+  type LeaveErrors,
+  type LeaveRequest,
+  type Policy,
+  type Preview,
+  type PreviewQuery,
+  type RequestInput,
+} from "./api";
 import { TYPE_ICON } from "./calendarModel";
 import { shortDate } from "./dates";
 import { lm, lrm } from "./messages";
@@ -42,6 +57,23 @@ export interface RequestModalProps {
   /** First day suggested (the calendar's focused day). */
   initialDate?: string;
   onFiled?: (request: LeaveRequest) => void;
+  /** Where policies, the preview and the request go (default: the organisation's leave API). */
+  source?: RequestSource;
+}
+
+/** The endpoints the modal uses — the organisation's (`leaveApi`) or self-service's (M-06). */
+export interface RequestSource {
+  policies: () => Promise<Policy[]>;
+  preview: (query: PreviewQuery) => Promise<ApiResult<Preview | LeaveErrors>>;
+  create: (body: RequestInput) => Promise<ApiResult<LeaveRequest | LeaveErrors>>;
+}
+
+function orgSource(org: string): RequestSource {
+  return {
+    policies: () => leaveApi.policies(org).then((r) => (r.status === 200 ? r.body.results : [])),
+    preview: (query) => leaveApi.preview(org, query),
+    create: (body) => leaveApi.create(org, body),
+  };
 }
 
 function num(value: string | null | undefined): number {
@@ -55,7 +87,9 @@ export function RequestModal({
   worker,
   initialDate = "",
   onFiled,
+  source,
 }: Readonly<RequestModalProps>) {
+  const api = useMemo(() => source ?? orgSource(org), [source, org]);
   const fm = useFormatMessage();
   const locale = useLocale();
   const ids = {
@@ -92,14 +126,12 @@ export function RequestModal({
       first: f.first || initialDate,
       last: f.last || initialDate,
     }));
-    void leaveApi.policies(org).then((r) => {
-      if (r.status === 200) setPolicies(r.body.results.filter((p) => p.active && !p.archived));
-    });
+    void api.policies().then((rows) => setPolicies(rows.filter((p) => p.active && !p.archived)));
     if (!worker)
       void workersApi
         .list(org, { statuses: ["active", "on_leave"], type: "employee", limit: 1000 })
         .then((r) => r.status === 200 && setPeople(r.body.results));
-  }, [open, org, worker, initialDate]);
+  }, [open, org, worker, initialDate, api]);
 
   const policy = policies.find((p) => p.id === form.policy);
   const ready = Boolean(form.worker && form.policy && form.first && form.last);
@@ -114,8 +146,8 @@ export function RequestModal({
     let cancelled = false;
     setChecking(true);
     const timer = setTimeout(() => {
-      void leaveApi
-        .preview(org, {
+      void api
+        .preview({
           worker: form.worker,
           policy: form.policy,
           start_date: form.first,
@@ -140,7 +172,7 @@ export function RequestModal({
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [open, ready, org, form.worker, form.policy, form.first, form.last, form.part, form.hours]);
+  }, [open, ready, api, form.worker, form.policy, form.first, form.last, form.part, form.hours]);
 
   const set = (key: keyof typeof form) => (value: string) => {
     setForm((f) => {
@@ -162,7 +194,7 @@ export function RequestModal({
   const submit = async () => {
     if (!ready || sending) return;
     setSending(true);
-    const result = await leaveApi.create(org, {
+    const result = await api.create({
       worker: form.worker,
       policy: form.policy,
       start_date: form.first,

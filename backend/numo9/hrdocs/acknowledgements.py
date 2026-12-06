@@ -15,8 +15,8 @@ A document that workers acknowledge is any versioned record of the organisation 
 - ``acknowledgements_of(document)`` — the rows of one version;
 - ``document_ref(document)`` — ``(document_type, document_id, version, title)``.
 
-The worker's user is found by ``numo9.leave.routing.user_for_worker`` (the M-06 seam: the worker's
-email among the organisation's members) until self-service links them.
+The worker's user is found by ``numo9.leave.routing.user_for_worker`` — the explicit self-service
+link (M-06-T02, ``numo9.people.worker_users``).
 """
 
 from __future__ import annotations

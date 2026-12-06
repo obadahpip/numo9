@@ -29549,6 +29549,156 @@ msgstr "Feuillet modifié après la production"
 msgid "Slip cancelled after filing"
 msgstr "Feuillet annulé après la production"
 
+msgid "Your sign-in isn't linked to an employee record in this organisation yet. Ask HR to invite you to self-service from your employee record."
+msgstr "Votre compte n’est pas encore lié à un dossier d’employé dans cette organisation. Demandez aux RH de vous inviter au libre-service à partir de votre dossier d’employé."
+
+msgid "There's nothing with this id among your own records."
+msgstr "Aucun de vos propres dossiers ne porte cet identifiant."
+
+#, python-format
+msgid "Your employment ended on %(last_day)s. Your pay stubs and tax slips stay available until %(until)s; other self-service actions are closed."
+msgstr "Votre emploi a pris fin le %(last_day)s. Vos talons de paie et vos feuillets fiscaux restent accessibles jusqu’au %(until)s; les autres actions du libre-service sont fermées."
+
+msgid "Self-service access for this employee record has ended. Ask HR for copies."
+msgstr "L’accès au libre-service pour ce dossier d’employé a pris fin. Demandez des copies aux RH."
+
+msgid "invited email"
+msgstr "courriel invité"
+
+msgid "linked at"
+msgstr "lié le"
+
+msgid "tour completed at"
+msgstr "visite guidée terminée le"
+
+msgid "self-service link"
+msgstr "lien du libre-service"
+
+msgid "self-service links"
+msgstr "liens du libre-service"
+
+msgid "days terminated employees keep their pay stubs and slips"
+msgstr "jours pendant lesquels les employés partis gardent leurs talons de paie et feuillets"
+
+msgid "self-service settings"
+msgstr "paramètres du libre-service"
+
+#, python-format
+msgid "Only %(worker)s can do this in self-service, signed in with their own account."
+msgstr "Seul(e) %(worker)s peut faire cela en libre-service, connecté(e) avec son propre compte."
+
+msgid "Choose an active user."
+msgstr "Choisissez un utilisateur actif."
+
+#, python-format
+msgid "%(email)s has no access to this organisation. Invite them instead."
+msgstr "%(email)s n’a pas accès à cette organisation. Invitez cette personne plutôt."
+
+#, python-format
+msgid "%(email)s is already linked to %(worker)s in this organisation."
+msgstr "%(email)s est déjà lié(e) à %(worker)s dans cette organisation."
+
+#, python-format
+msgid "%(worker)s is already linked to another user. Remove that link first."
+msgstr "%(worker)s est déjà lié(e) à un autre utilisateur. Retirez d’abord ce lien."
+
+msgid "The PDF of this pay stub isn't available yet. The figures on screen are the official ones."
+msgstr "Le PDF de ce talon de paie n’est pas encore disponible. Les montants affichés à l’écran font foi."
+
+msgid "Use the YYYY-MM-DD format."
+msgstr "Utilisez le format AAAA-MM-JJ."
+
+msgid "Choose one of the leave types you can request."
+msgstr "Choisissez un des types de congé que vous pouvez demander."
+
+msgid "Choose at most 62 days."
+msgstr "Choisissez au plus 62 jours."
+
+msgid "Add the worker's email first: the invitation is sent there."
+msgstr "Ajoutez d’abord le courriel de la personne : l’invitation y est envoyée."
+
+#, python-format
+msgid "%(worker)s already signs in to self-service."
+msgstr "%(worker)s se connecte déjà au libre-service."
+
+msgid "Upload the document first."
+msgstr "Téléversez d’abord le document."
+
+msgid "emergency contact"
+msgstr "personne à joindre en cas d’urgence"
+
+msgid "relationship"
+msgstr "lien"
+
+msgid "emergency contact telephone"
+msgstr "téléphone de la personne à joindre en cas d’urgence"
+
+#, python-format
+msgid "Your %(change)s change was %(decision)s"
+msgstr "Votre modification (%(change)s) a été %(decision)s"
+
+#, python-format
+msgid "%(person)s %(decision)s it. %(reason)s"
+msgstr "Décision de %(person)s : %(decision)s. %(reason)s"
+
+#, python-format
+msgid "Every %(year)s pay run is already processed: send your TD1 for the next year."
+msgstr "Toutes les paies de %(year)s sont déjà traitées : envoyez votre TD1 pour l’année suivante."
+
+msgid "Replaced by a newer request."
+msgstr "Remplacée par une demande plus récente."
+
+msgid "Attach a photo of a void cheque or a bank letter: HR checks it before the change."
+msgstr "Joignez la photo d’un chèque annulé ou d’une lettre de la banque : les RH la vérifient avant la modification."
+
+msgid "Send the federal TD1 or the one of your province of employment."
+msgstr "Envoyez le TD1 fédéral ou celui de votre province d’emploi."
+
+msgid "This change was already decided."
+msgstr "Cette modification a déjà fait l’objet d’une décision."
+
+msgid "profile change"
+msgstr "modification du profil"
+
+msgid "Say why the change is rejected: the employee reads it."
+msgstr "Indiquez pourquoi la modification est refusée : l’employé le lira."
+
+msgid "Nothing to apply."
+msgstr "Rien à appliquer."
+
+msgid "Approve or reject."
+msgstr "Approuvez ou refusez."
+
+msgid "rejected"
+msgstr "refusée"
+
+msgid "direct-deposit changes need HR approval"
+msgstr "les modifications du dépôt direct exigent l’approbation des RH"
+
+msgid "TD1 changes need HR approval"
+msgstr "les modifications du TD1 exigent l’approbation des RH"
+
+msgid "TD1 tax credits"
+msgstr "crédits d’impôt TD1"
+
+msgid "Waiting for HR"
+msgstr "En attente des RH"
+
+msgid "requested values"
+msgstr "valeurs demandées"
+
+msgid "TD1 form created"
+msgstr "formulaire TD1 créé"
+
+msgid "requested by"
+msgstr "demandée par"
+
+msgid "profile change request"
+msgstr "demande de modification du profil"
+
+msgid "profile change requests"
+msgstr "demandes de modification du profil"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

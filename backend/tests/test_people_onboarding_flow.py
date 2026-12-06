@@ -31,9 +31,9 @@ from numo9.people.checklist_models import WorkerChecklist
 from numo9.people.models import EmploymentPeriod, Worker
 from numo9.people.tasks import instantiate_checklist
 from numo9.tenancy.context import org_context
-from numo9.tenancy.models import Organisation
+from numo9.tenancy.models import Organisation, OrganisationMember
 from tests.job_helpers import deliver
-from tests.people_helpers import SIN_A, worker
+from tests.people_helpers import SIN_A, link_matching, worker
 
 pytestmark = pytest.mark.django_db
 D = dt.date
@@ -56,6 +56,8 @@ def test_hire_checklist_td1_active_then_terminate(sent: list[dict[str, Any]]) ->
         user("maya.chen@mapleandpine.ca", "Maya Chen"),
     )
     maya = worker(org, sin=SIN_A)
+    OrganisationMember.objects.create(organisation=org, user=maya_user, role="employee")
+    link_matching(org, [maya], [maya_user])  # self-service: her own linked user (M-06)
     assert maya.status == "draft"
     with org_context(org):
         lifecycle.activate(maya)  # the hire

@@ -32,7 +32,7 @@ from numo9.tenancy.models import Organisation, OrganisationMember
 from numo9.tenancy.sweep import run_sweep
 from tests.entitlement_helpers import package, subscribe
 from tests.leave_helpers import employee, policy
-from tests.people_helpers import department, position
+from tests.people_helpers import department, link_matching, position
 
 pytestmark = pytest.mark.django_db
 D = Decimal
@@ -78,6 +78,7 @@ def t() -> dict[str, Any]:
         legal_last_name="Wong",
         email="lee@mapleandpine.ca",
     )
+    link_matching(org, (maya, omar, lee), users.values())  # self-service links (M-06)
     ops = department(org, "OPS", "Operations")
     clerk = position(org, "Warehouse clerk", ops)
     with org_context(org):

@@ -220,6 +220,8 @@ export interface WorkerProfileProps {
   renderOnboarding?: SinSlot;
   /** Renders next to the status chip (N-11-T10: the classification badge). */
   renderBadge?: SinSlot;
+  /** Renders the self-service access panel at the end of Overview (M-06-T11: invite / link). */
+  renderSelfService?: SinSlot;
 }
 
 export function WorkerProfile({
@@ -236,6 +238,7 @@ export function WorkerProfile({
   renderBadge,
   renderOnboarding,
   renderTax,
+  renderSelfService,
 }: Readonly<WorkerProfileProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -618,6 +621,7 @@ export function WorkerProfile({
           ))}
         </ul>
       </section>
+      {renderSelfService ? renderSelfService(worker) : null}
     </div>
   );
 
