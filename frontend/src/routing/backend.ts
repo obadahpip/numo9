@@ -12,7 +12,13 @@ export interface Rewrite {
   destination: string;
 }
 
-export const BACKEND_PATHS = ["/api/v1/:path*", "/_allauth/:path*"] as const;
+// W-01: the public API (and its OpenAPI document, read by the /developers reference) and OAuth 2.0.
+export const BACKEND_PATHS = [
+  "/api/v1/:path*",
+  "/_allauth/:path*",
+  "/api/public/:path*",
+  "/oauth/:path*",
+] as const;
 
 export function backendRewrites(backendUrl: string | undefined): Rewrite[] {
   const base = backendUrl?.trim().replace(/\/+$/, "");
