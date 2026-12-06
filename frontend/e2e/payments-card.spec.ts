@@ -2,8 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { cards } from "../src/payments/fixtures";
 
-import { mockCsrf } from "./auth-helpers";
-import { entitlements, mockEntitlements } from "./entitlements-fixtures";
+import { harness, HARNESS_ORG } from "./payments-harness";
 
 /**
  * P-01-T15 — the online-payments status card on the Sales overview in its five states (wireframe
@@ -11,19 +10,11 @@ import { entitlements, mockEntitlements } from "./entitlements-fixtures";
  * card still renders Numo9's figures with the reason). Screenshots are the visual-regression
  * baseline (frontend has no Storybook; components are snapshotted with Playwright @visual).
  */
-const ORG = "acme";
+const ORG = HARNESS_ORG;
 const STATES = ["not_connected", "onboarding", "active", "restricted", "unreachable"] as const;
-const WITH_PAYMENTS = entitlements({
-  features: [
-    ...(entitlements().features as string[]),
-    "accounting.online_payments.read",
-    "accounting.online_payments.write",
-  ],
-});
 
 async function mockSales(page: Page, state: (typeof STATES)[number]) {
-  await mockCsrf(page);
-  await mockEntitlements(page, ORG, WITH_PAYMENTS);
+  await harness(page);
   await page.route(`**/api/v1/o/${ORG}/sales/overview*`, (route) => {
     const section = new URL(route.request().url()).searchParams.get("section");
     const body =
