@@ -30495,3 +30495,12 @@ msgstr ""
 
 msgid "account secret key"
 msgstr ""
+
+msgid "gateway account"
+msgstr ""
+
+msgid "Connect event"
+msgstr ""
+
+msgid "Connect events"
+msgstr ""

@@ -38,6 +38,30 @@ class SignatureInvalid(ValueError):
     """The webhook's ``Stripe-Signature`` doesn't match the payload (or is too old)."""
 
 
+#: Stripe's default tolerance: a signed request older than 5 minutes is refused (replay window).
+SIGNATURE_TOLERANCE = 300
+
+
+def verify_signature(payload: bytes, signature: str, secret: str) -> dict[str, Any]:
+    """Verify a ``Stripe-Signature`` header (HMAC-SHA256 of ``t.payload`` with the endpoint
+    secret, timestamp within ``SIGNATURE_TOLERANCE``) and return the event as a dict; raise
+    ``SignatureInvalid``. Needs no API key — it works with any gateway, the tests' fake included."""
+    import json
+
+    import stripe
+
+    try:
+        stripe.WebhookSignature.verify_header(
+            payload.decode("utf-8"), signature, secret, SIGNATURE_TOLERANCE
+        )
+        event = json.loads(payload)
+    except (stripe.SignatureVerificationError, ValueError, UnicodeDecodeError) as error:
+        raise SignatureInvalid(str(error)) from error
+    if not isinstance(event, dict):
+        raise SignatureInvalid("not an event")
+    return event
+
+
 class OrgPaymentGateway(Protocol):
     def create_account(
         self,

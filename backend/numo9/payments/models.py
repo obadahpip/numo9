@@ -284,3 +284,66 @@ def derive_status(account: PaymentGatewayAccount) -> str:
     ):
         return GatewayStatus.RESTRICTED
     return GatewayStatus.ONBOARDING
+
+
+class ConnectEvent(models.Model):
+    """A webhook event from a connected account (P-01-T06), kept once.
+
+    The Connect endpoint's own ``StripeEvent`` table (ADR-0017: separate from U-04's
+    ``billing.StripeEvent`` so a connected account's event never reaches the subscription
+    handlers). ``event_id`` (``evt_…``) is unique: a replayed or re-delivered event is recognised
+    and never processed twice. ``account`` is the connected account it happened on and
+    ``gateway`` the Numo9 account it was matched to (empty when Numo9 doesn't know the account —
+    stored all the same, never processed against anyone). ``processed_at`` / ``attempts`` /
+    ``error`` record processing. A platform record: a practice's events belong to no organisation.
+    """
+
+    public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
+    event_id = models.CharField(_("Stripe event"), max_length=255, unique=True)
+    type = models.CharField(_("event type"), max_length=100)
+    account = models.CharField(_("Stripe account"), max_length=64, blank=True)
+    payload = models.JSONField(_("payload"))
+    stripe_created = models.DateTimeField(_("created at Stripe"))
+    livemode = models.BooleanField(_("live mode"), default=False)
+    gateway = models.ForeignKey(
+        PaymentGatewayAccount,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="events",
+        verbose_name=_("gateway account"),
+    )
+    received_at = models.DateTimeField(_("received at"), default=timezone.now)
+    processed_at = models.DateTimeField(_("processed at"), null=True, blank=True)
+    attempts = models.PositiveSmallIntegerField(_("attempts"), default=0)
+    error = models.TextField(_("last error"), blank=True)
+
+    class Meta:
+        ordering = ("-stripe_created", "-id")
+        verbose_name = _("Connect event")
+        verbose_name_plural = _("Connect events")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(event_id__startswith="evt_"),
+                name="payments_event_id_format",
+            ),
+            models.CheckConstraint(condition=~models.Q(type=""), name="payments_event_type"),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("processed_at",),
+                condition=models.Q(processed_at__isnull=True),
+                name="payments_event_unprocessed",
+            ),
+            models.Index(fields=("gateway", "received_at"), name="payments_event_gateway"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.event_id} {self.type}"
+
+    @property
+    def data_object(self) -> dict[str, Any]:
+        """The event's ``data.object`` (the Stripe object the event is about)."""
+        data = (self.payload or {}).get("data") or {}
+        obj = data.get("object") or {}
+        return obj if isinstance(obj, dict) else {}

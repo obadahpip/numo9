@@ -5,6 +5,7 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView
 
 from numo9.billing.webhooks import stripe_webhook
+from numo9.payments.webhooks import connect_webhook
 
 from .health import healthz
 
@@ -93,4 +94,6 @@ urlpatterns = [
     path("webhooks/email/", include("anymail.urls")),
     # Stripe billing webhooks (U-04-T06): signed by Stripe, stored once, processed by Celery.
     path("webhooks/stripe/", stripe_webhook, name="stripe-webhook"),
+    # Stripe Connect webhooks (P-01-T06): connected accounts' events, own signing secret.
+    path("webhooks/stripe/connect/", connect_webhook, name="stripe-connect-webhook"),
 ]

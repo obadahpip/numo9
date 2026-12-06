@@ -206,6 +206,9 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # and written only through numo9.payments services, resolved from the request's
         # organisation or practice (tests/test_payments_models.py).
         "payments.PaymentGatewayAccount",
+        # Connect webhook events (P-01-T06): stored before the account is matched, a practice's
+        # belong to no organisation — like billing.StripeEvent.
+        "payments.ConnectEvent",
     }
 )
 
