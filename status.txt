@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1988   Remaining: 799   Progress: 71.33%
+TOTAL ATOMIC TASKS: 2787   Completed: 1989   Remaining: 798   Progress: 71.37%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2441,7 +2441,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-01-T14 — i18n keys for all strings (en-CA filled, fr-CA keys)
 ✅ O-01-T15 — Register shortcuts (n, /) and search entries ("services") in A-09
 ✅ O-01-T16 — Tests: price boundary, archived not purchasable, non-registered practice tax warning
-❌ O-01-T17 — Docs: accountant guide page "Set up your services"
+✅ O-01-T17 — Docs: accountant guide page "Set up your services"
 
 [P-01]
 ❌ P-01-T01 — ADR-005 Stripe Connect topology (Express + direct charges; Standard OAuth alternative; application fee default 0)
