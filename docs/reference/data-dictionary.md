@@ -2805,3 +2805,48 @@ security.
 | `body`, `document_id` | text, bigint → `files_document` | no, yes | The text (≤ 100,000 characters) and/or the policy file; frozen once published |
 | `change_note` | varchar(500) | no | What changed |
 | `published_at`, `published_by_id` | timestamptz, bigint → user | yes | Required once published (`hrdocs_policy_version_published_at`) |
+
+## EFT files (`eft`) {#eft}
+
+User guide: [Direct-deposit file (CPA 005)](../user-guide/direct-deposit-file.md) (N-06). Layout:
+[CPA 005](../payments/cpa005.md). Both tables are organisation-owned (AuditedModel) and have
+forced row-level security.
+
+### `eft_eftoriginator` — EFT originator {#eft-eftoriginator}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `name` | varchar(100) | no | Unique per organisation among live rows, case-insensitive (`eft_originator_unique_name`) |
+| `purpose` | varchar(10) | no | `payroll` (N-06) or `payables` (E-06); one live default per purpose (`eft_originator_one_default`) |
+| `bank_account_id` | bigint → `banking_bankaccount` | yes | The account the payments leave from (`PROTECT`). Used to share file numbers with E-06 |
+| `institution` | varchar(3) | no | The receiving bank's institution number, 3 digits |
+| `originator_id` | text (encrypted) | no | 10 alphanumeric, S-03 envelope ciphertext; `originator_last4` is cached for masked lists |
+| `data_centre` | varchar(5) | no | Destination data centre, 5 digits |
+| `short_name`, `long_name` | varchar(15), varchar(30) | no | Names on the payees' statements, never blank (`eft_originator_names_given`) |
+| `return_institution`, `return_transit` | varchar(3), varchar(5) | no | Return account routing, digits |
+| `return_account` | text (encrypted) | no | 1–12 digits; `return_account_last4` is cached for masked lists |
+| `transaction_code` | varchar(3) | no | CPA transaction code, default `200` (payroll deposit) |
+| `currency` | varchar(3) | no | `CAD` / `USD` |
+| `record_separator`, `unused_segment_fill`, `uppercase` | varchar, varchar, boolean | no | Bank file variant: `crlf` / `lf` / `none`; `blank` / `zeros`; upper case |
+| `active`, `is_default` | boolean | no | An inactive originator is never the default |
+| `last_file_number` | smallint | no | File creation number sequence, 0–9999, taken under a row lock; left out of the audit diff |
+
+Audit: the encrypted fields and their cached last digits are recorded as `{"masked": true}`.
+
+### `eft_eftfile` — EFT file {#eft-eftfile}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `originator_id` | bigint → `eft_eftoriginator` | no | `PROTECT` |
+| `source_type`, `source_id` | varchar(40), varchar(64) | no | What the file pays: `payroll.payrun` + the run's public id. One live `generated` file per source (`eft_file_one_generated_per_source`) |
+| `pay_run_id` | bigint → `payroll_payrun` | yes | The run of a payroll file (`PROTECT`) |
+| `file_creation_number` | smallint | no | 1–9999 (`eft_file_number_range`) |
+| `creation_date`, `due_date` | date | no | The A record's date; the deposits' date (the pay date) |
+| `file_name` | varchar(100) | no | `PAYROLL-<run>-<YYYYMMDD>-<number>.txt` |
+| `content` | text (encrypted) | no | The file itself: every payee's account number. Left out of the audit diff |
+| `sha256` | varchar(64) | no | Checksum of the clear bytes, shown with the download |
+| `payment_count`, `total` | integer, numeric(18, 2) | no | At least one payment and a positive total (`eft_file_pays_something`) |
+| `excluded` | jsonb | no | Run employees not in the file and why (`cheque`, `no_net_pay`). Names only |
+| `status` | varchar(10) | no | `generated` / `superseded`; superseded needs `superseded_at` and `superseded_reason` (`eft_file_superseded_with_reason`) |
+| `superseded_by_id` | bigint → `eft_eftfile` | yes | The file that replaced it |
+| `download_count`, `last_downloaded_at` | integer, timestamptz | no, yes | Every download is also audited (`eft.file.downloaded`) |
