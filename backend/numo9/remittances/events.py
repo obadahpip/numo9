@@ -45,10 +45,12 @@ DEADLINE_HOOKS: list[Any] = []
 
 
 def natural_key(remittance: Remittance) -> str:
-    return (
+    key = (
         f"{remittance.organisation.public_id}:{DEADLINE_TYPE}:"
         f"{remittance.registration.public_id}:{remittance.period_start.isoformat()}"
     )
+    # the Revenu Québec remittance of the same period has its own deadline (N-07-T06)
+    return f"{key}:rq" if remittance.agency == "rq" else key
 
 
 def calendar_status(remittance: Remittance, today: dt.date) -> str:
@@ -148,7 +150,11 @@ def remittance_deadlines(organisation: Any, today: dt.date) -> list[Any]:
             found.append(
                 Deadline(
                     kind=DEADLINE_TYPE,
-                    label=_("Payroll remittance %(account)s")
+                    label=(
+                        _("Revenu Québec payroll remittance %(account)s")
+                        if remittance.agency == "rq"
+                        else _("Payroll remittance %(account)s")
+                    )
                     % {"account": remittance.registration.display_number},
                     period_start=remittance.period_start,
                     period_end=remittance.period_end,

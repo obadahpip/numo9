@@ -95,3 +95,16 @@ Seeded: Ontario EHT 1.95 % above the 1,000,000.00 exemption of an eligible emplo
 a non-eligible employer sets the exemption to 0). Workers' compensation rates are the
 organisation's own (e.g. 0.013 = 1.30 per 100.00, with the yearly maximum assessable earnings).
 EHT is counted in pay order across the year's runs, so the exemption is honoured to the cent.
+The Québec **Health Services Fund** is configured the same way when the organisation needs it: an
+employer contribution type of code `hsf` (formula `eht`) with its QC rate — it is remitted to
+Revenu Québec (N-07-T06).
+
+## T4 boxes per type — fixture (N-03-T15)
+
+`backend/tests/test_payroll_benefit_t4_fixtures.py` pays one employee per type 10,000.00 salary +
+1,000.00 of the type, posts the pay and builds the T4 with the year-end aggregator: group term
+life → 14 + code 40 (box 24 unchanged, 26 +1,000.00); automobile → 14 + code 34 (same); board and
+lodging → 14 + code 30 (24 and 26 +1,000.00: cash pay in the same pay); taxable allowance and RRSP
+match → 14 + code 40 (24 and 26 +1,000.00); commission → 14 + code 42; union dues → box 44;
+charitable donations → box 46; RRSP, expense reimbursement, workers' compensation → nothing;
+Québec private health plan → not on the T4 (RL-1 box J), 26 and 56 +1,000.00.

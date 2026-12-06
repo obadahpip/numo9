@@ -70,9 +70,11 @@ export interface RemittanceList {
 }
 
 export interface Component {
-  key: "cpp" | "cpp2" | "ei" | "income_tax";
+  /** CRA rows, or the Revenu Québec rows of an `rq` remittance (N-07-T06). */
+  key: "cpp" | "cpp2" | "ei" | "income_tax" | "qpp" | "qpp2" | "qpip" | "quebec_tax" | "hsf";
   label: string;
-  employee: string;
+  /** null: an employer-only component (the Health Services Fund). */
+  employee: string | null;
   employer: string | null;
   total: string;
 }

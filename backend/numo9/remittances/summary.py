@@ -11,11 +11,19 @@ summary card shows (wireframe N-07.2):
   (federal + provincial, employee only) — and the **remittance amount** (their sum = Σ liability
   postings, N-07-T05), paid so far and the balance;
 - the Québec amounts of the period owed to Revenu Québec (``rq_amount``) with a note: they are not
-  part of this remittance (N-07-T06 adds the RQ remittance);
+  part of this remittance — they are on the period's Revenu Québec remittance (``rq_remittance``:
+  its id); a Revenu Québec remittance (N-07-T06) lists its own components instead — QPP, QPP2 and
+  QPIP with the employee and employer shares, Québec income tax (employee) and the Health Services
+  Fund (employer only);
 - ``recalculated_after_payment`` and the runs of the period, each with its own share of the
   amount (reversals negative; off-cycle runs flagged).
 
 Amounts are strings with two decimals (``"1541.90"``), as everywhere in the API.
+
+``remitted_for_year(organisation, tax_year)`` (N-08-T08) — the T4 Summary's line 82 "remittances
+made": what was paid against the CRA remittances of the tax year's remitting periods (Revenu Québec
+remittances left out); None when the year has no CRA remittance (the Summary then shows "not
+available yet"). Registered as ``numo9.yearend.summaries.REMITTANCE_PROVIDERS["t4"]``.
 """
 
 from __future__ import annotations
@@ -34,13 +42,26 @@ from .models import Agency, Remittance, RemittanceStatus, RemitterType
 
 ZERO = Decimal("0.00")
 
-#: PD7A component rows: key, label, employee field, employer field (None: employee only).
-ROWS: tuple[tuple[str, str, str, str | None], ...] = (
+#: PD7A component rows: key, label, employee field (None: employer only), employer field (None:
+#: employee only).
+ROWS: tuple[tuple[str, str, str | None, str | None], ...] = (
     ("cpp", "CPP", "cpp_employee", "cpp_employer"),
     ("cpp2", "CPP2", "cpp2_employee", "cpp2_employer"),
     ("ei", "EI", "ei_employee", "ei_employer"),
     ("income_tax", "Income tax (federal + provincial)", "income_tax", None),
 )
+#: The rows of a Revenu Québec remittance (N-07-T06).
+RQ_ROWS: tuple[tuple[str, str, str | None, str | None], ...] = (
+    ("qpp", "QPP", "qpp_employee", "qpp_employer"),
+    ("qpp2", "QPP2", "qpp2_employee", "qpp2_employer"),
+    ("qpip", "QPIP", "qpip_employee", "qpip_employer"),
+    ("quebec_tax", "Québec income tax", "quebec_tax", None),
+    ("hsf", "Health Services Fund", None, "hsf"),
+)
+ROWS_BY_AGENCY: dict[str, tuple[tuple[str, str, str | None, str | None], ...]] = {
+    Agency.CRA: ROWS,
+    Agency.RQ: RQ_ROWS,
+}
 
 
 def money(value: Any) -> str:
@@ -53,34 +74,41 @@ def _labels() -> dict[str, str]:
         "cpp2": _("CPP2"),
         "ei": _("EI"),
         "income_tax": _("Income tax (federal + provincial)"),
+        "qpp": _("QPP"),
+        "qpp2": _("QPP2"),
+        "qpip": _("QPIP"),
+        "quebec_tax": _("Québec income tax"),
+        "hsf": _("Health Services Fund"),
     }
 
 
 def components(remittance: Remittance) -> list[dict[str, Any]]:
     labels = _labels()
     rows: list[dict[str, Any]] = []
-    for key, _label, employee, employer in ROWS:
-        mine = Decimal(getattr(remittance, employee))
+    for key, _label, employee, employer in ROWS_BY_AGENCY[remittance.agency]:
+        mine = Decimal(getattr(remittance, employee)) if employee else None
         theirs = Decimal(getattr(remittance, employer)) if employer else None
         rows.append(
             {
                 "key": key,
                 "label": labels[key],
-                "employee": money(mine),
+                "employee": None if mine is None else money(mine),
                 "employer": None if theirs is None else money(theirs),
-                "total": money(mine + (theirs or ZERO)),
+                "total": money((mine or ZERO) + (theirs or ZERO)),
             }
         )
     return rows
 
 
 def run_shares(remittance: Remittance) -> list[dict[str, Any]]:
-    """The period's runs, each with its share of the CRA amount."""
+    """The period's runs, each with its share of the remittance's amount (its agency's)."""
     from numo9.payroll.models import OFF_CYCLE_TYPES, PayRunItem, PayRunType
 
     organisation = remittance.organisation
     wanted = {
-        (kind, code) for kind, codes in AGENCY_COMPONENTS[Agency.CRA].values() for code in codes
+        (kind, code)
+        for kind, codes in AGENCY_COMPONENTS[remittance.agency].values()
+        for code in codes
     }
     with org_context(organisation):
         runs = list(contributing_runs(organisation, remittance.period_start, remittance.period_end))
@@ -109,8 +137,12 @@ def run_shares(remittance: Remittance) -> list[dict[str, Any]]:
 
 def pd7a(remittance: Remittance) -> dict[str, Any]:
     """The PD7A-style summary (module docstring)."""
+    from .aggregation import rq_remittance
+
     registration = remittance.registration
-    rq = Decimal(remittance.rq_amount)
+    cra = remittance.agency == Agency.CRA
+    rq = Decimal(remittance.rq_amount) if cra else ZERO
+    rq_row = rq_remittance(remittance) if cra and rq else None
     return {
         "id": str(remittance.public_id),
         "agency": remittance.agency,
@@ -132,6 +164,7 @@ def pd7a(remittance: Remittance) -> dict[str, Any]:
         "amount": money(remittance.amount),
         "paid_amount": money(remittance.paid_amount),
         "balance": money(remittance.balance),
+        "agency_label": str(Agency(remittance.agency).label),
         "rq_amount": money(rq),
         "rq_note": (
             _(
@@ -142,6 +175,24 @@ def pd7a(remittance: Remittance) -> dict[str, Any]:
             if rq
             else ""
         ),
+        "rq_remittance": str(rq_row.public_id) if rq_row is not None else None,
         "recalculated_after_payment": remittance.recalculated_after_payment,
         "runs": run_shares(remittance),
     }
+
+
+def remitted_for_year(organisation: Any, tax_year: int) -> Decimal | None:
+    """Paid against the CRA remittances of the tax year's periods (module docstring)."""
+    import datetime as dt
+
+    with org_context(organisation):
+        rows = Remittance.objects.filter(
+            agency=Agency.CRA,
+            deleted_at__isnull=True,
+            period_start__gte=dt.date(tax_year, 1, 1),
+            period_start__lte=dt.date(tax_year, 12, 31),
+        )
+        if not rows.exists():
+            return None
+        total = rows.aggregate(total=Sum("paid_amount"))["total"]
+    return Decimal(total or ZERO).quantize(Decimal("0.01"))

@@ -40,7 +40,7 @@ month (or quarter):
 remitter profile (aggregation: ``numo9.remittances.aggregation``):
 
 - ``profile`` / ``registration`` (the RP account) / ``remitter_type`` (snapshot) / ``agency``
-  (``cra``; ``rq`` is reserved for the Revenu Québec remittance, N-07-T06);
+  (``cra``, or ``rq`` — the Revenu Québec remittance of the same period, N-07-T06);
 - ``period_start`` / ``period_end``, ``nominal_due_date`` / ``due_date`` (after the business-day
   roll) and ``holidays_checked``;
 - the components — ``cpp_employee`` / ``cpp_employer``, ``cpp2_employee`` / ``cpp2_employer``,
@@ -49,6 +49,10 @@ remitter profile (aggregation: ``numo9.remittances.aggregation``):
   ``rq_amount`` — the Québec amounts of those runs (QPP, QPIP, Québec tax…), owed to Revenu Québec,
   **not** part of this remittance; ``gross_payroll``, ``employee_count`` (in the last pay period)
   and ``run_count`` for the PD7A-style summary;
+- the Revenu Québec components (``agency = rq`` rows only, ``RQ_COMPONENT_FIELDS``, N-07-T06) —
+  ``qpp_employee`` / ``qpp_employer``, ``qpp2_employee`` / ``qpp2_employer``, ``qpip_employee`` /
+  ``qpip_employer``, ``quebec_tax`` and ``hsf`` (the employer's Health Services Fund
+  contribution); an RQ row's ``amount`` is their sum;
 - ``status`` (open → due → paid / overdue, N-07-T08), ``paid_amount`` (N-07-T09);
 - ``recalculated_after_payment`` — a run posted (or reversed) into the period after money was paid
   changed the amount (edge case of the N-07 card: an off-cycle run in a closed period adds to it,
@@ -475,6 +479,17 @@ def money(label: Any) -> Any:
     return models.DecimalField(label, max_digits=18, decimal_places=2, default=Decimal("0.00"))
 
 
+def rq_money(label: Any) -> Any:
+    """A Revenu Québec money column (N-07-T06): also 0.00 in the database for existing rows."""
+    return models.DecimalField(
+        label,
+        max_digits=18,
+        decimal_places=2,
+        default=Decimal("0.00"),
+        db_default=Decimal("0.00"),
+    )
+
+
 class Agency(models.TextChoices):
     CRA = "cra", _("Canada Revenue Agency")
     RQ = "rq", _("Revenu Québec")
@@ -497,16 +512,33 @@ COMPONENT_FIELDS: tuple[str, ...] = (
     "ei_employer",
     "income_tax",
 )
+#: The Revenu Québec components of an ``rq`` remittance (N-07-T06), in TPZ-1015.R order.
+RQ_COMPONENT_FIELDS: tuple[str, ...] = (
+    "qpp_employee",
+    "qpp_employer",
+    "qpp2_employee",
+    "qpp2_employer",
+    "qpip_employee",
+    "qpip_employer",
+    "quebec_tax",
+    "hsf",
+)
+#: agency → its component fields.
+AGENCY_FIELDS: dict[str, tuple[str, ...]] = {
+    "cra": COMPONENT_FIELDS,
+    "rq": RQ_COMPONENT_FIELDS,
+}
 
 
 class Remittance(AuditedModel, OrgOwnedModel):
-    """One remitting period's source deductions owed to the CRA (module docstring)."""
+    """One remitting period's source deductions owed to the CRA or Revenu Québec (docstring)."""
 
     #: Recomputed figures and the status: recalculations and transitions are audited as events of
     #: their own (``remittances.remittance.<event>``), not as field diffs.
     audit_exclude: ClassVar[frozenset[str]] = frozenset(
         {
             *COMPONENT_FIELDS,
+            *RQ_COMPONENT_FIELDS,
             "amount",
             "rq_amount",
             "gross_payroll",
@@ -553,6 +585,14 @@ class Remittance(AuditedModel, OrgOwnedModel):
     ei_employee = money(_("EI — employee"))
     ei_employer = money(_("EI — employer"))
     income_tax = money(_("income tax"))
+    qpp_employee = rq_money(_("QPP — employee"))
+    qpp_employer = rq_money(_("QPP — employer"))
+    qpp2_employee = rq_money(_("QPP2 — employee"))
+    qpp2_employer = rq_money(_("QPP2 — employer"))
+    qpip_employee = rq_money(_("QPIP — employee"))
+    qpip_employer = rq_money(_("QPIP — employer"))
+    quebec_tax = rq_money(_("Québec income tax"))
+    hsf = rq_money(_("Health Services Fund"))
     amount = money(_("remittance amount"))
     rq_amount = money(_("owed to Revenu Québec"))
     gross_payroll = money(_("gross payroll"))

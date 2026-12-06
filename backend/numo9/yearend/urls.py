@@ -91,5 +91,6 @@ urlpatterns = [
         f"{ORG}<int:year>/amendments", api.YearAmendmentsView.as_view(), name="yearend-amendments"
     ),
     path(f"{ORG}<int:year>/rl1", api.YearRL1View.as_view(), name="yearend-rl1"),
+    path(f"{ORG}<int:year>/t4/review", api.YearT4ReviewView.as_view(), name="yearend-t4-review"),
     path(f"{ORG}<int:year>/rl1.csv", api.YearRL1CsvView.as_view(), name="yearend-rl1-csv"),
 ]

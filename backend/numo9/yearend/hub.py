@@ -12,8 +12,7 @@ grids answer.
   masked: a SIN or BN is never answered in full here).
 
 ``BUILDERS`` — slip type → callable(slip_year, user) that (re)builds that type's original slips of
-an open year: T4A (N-08-T09) and T5 (N-08-T12) here; the T4 aggregator (N-08-T05, built with the
-N-04 statutory engine) registers itself (integration seam).
+an open year: T4 (N-08-T05, from the posted payroll), T4A (N-08-T09) and T5 (N-08-T12).
 """
 
 from __future__ import annotations
@@ -38,13 +37,15 @@ from .models import (
 )
 from .reminders import efile_required
 from .summaries import compute_summary
+from .t4 import build_t4_slips
 from .t4a import build_t4a_slips
 from .t5_slips import build_t5_slips
 from .transmitter import transmitter_for
 from .xmlwriter import filer, holder_name
 
-#: Seam: slip type → callable(slip_year, user) building that type's slips (T4: N-08-T05).
+#: Seam: slip type → callable(slip_year, user) building that type's slips.
 BUILDERS: dict[str, Callable[[SlipYear, Any], Any]] = {
+    SlipType.T4: build_t4_slips,
     SlipType.T4A: build_t4a_slips,
     SlipType.T5: build_t5_slips,
 }
@@ -92,6 +93,15 @@ def slip_problems(slip: Slip) -> list[dict[str, str]]:
     ):
         found.append(
             {"code": "no_dental_code", "message": _("Box 45 dental benefits code missing.")}
+        )
+    if slip.slip_type == SlipType.T4:
+        # caps and consistency against the year's edition (N-08-T06)
+        from .t4_checks import check_slip
+
+        found.extend(
+            {"code": v.code, "message": v.message, "severity": v.severity, "box": v.box}
+            for v in check_slip(slip)
+            if v.code != "yearend.t4.no_edition"
         )
     return found
 
@@ -155,6 +165,41 @@ def bundle_installed(tax_year: int) -> bool:
 
 def _card(key: str, status: str, message: str, *, count: int = 0, fix: str = "") -> dict[str, Any]:
     return {"key": key, "status": status, "count": count, "message": message, "fix": fix}
+
+
+def _pier_cards(organisation: Any, tax_year: int) -> list[dict[str, Any]]:
+    """The PIER-style review card (N-08-T07): CPP / CPP2 / EI deducted short on the T4 pay."""
+    from .pier import review
+
+    report = review(organisation, tax_year)
+    if not report.rows:
+        return []
+    short = report.shortfalls
+    if not short:
+        return [
+            _card(
+                "pier",
+                READY,
+                _("CPP, CPP2 and EI deducted as expected for %(count)s employees.")
+                % {"count": len(report.rows)},
+                count=len(report.rows),
+                fix="payroll/year-end?tab=t4",
+            )
+        ]
+    owed = box_catalogue.money(report.total_shortfall + report.total_employer_shortfall)
+    return [
+        _card(
+            "pier",
+            ATTENTION,
+            _(
+                "%(count)s employees had CPP or EI deducted short: %(amount)s is owed with the "
+                "employer's share. Review the shortfall report."
+            )
+            % {"count": len(short), "amount": f"{owed:,.2f}"},
+            count=len(short),
+            fix="payroll/year-end?tab=t4",
+        )
+    ]
 
 
 def readiness(organisation: Any, tax_year: int, slip_year: SlipYear | None) -> list[dict[str, Any]]:
@@ -239,6 +284,7 @@ def readiness(organisation: Any, tax_year: int, slip_year: SlipYear | None) -> l
                         fix=f"payroll/year-end?tab={slip_type}",
                     )
                 )
+        cards.extend(_pier_cards(organisation, tax_year))
         sheet = worksheet(organisation, tax_year)
         t5_problems = len(sheet.get("problems", []))
         if t5_problems:

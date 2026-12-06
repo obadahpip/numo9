@@ -116,6 +116,7 @@ def profile_row(profile: RemitterProfile | None) -> dict[str, Any] | None:
 def row(remittance: Remittance) -> dict[str, Any]:
     return {
         "id": str(remittance.public_id),
+        "agency": remittance.agency,
         "period_start": remittance.period_start.isoformat(),
         "period_end": remittance.period_end.isoformat(),
         "nominal_due_date": remittance.nominal_due_date.isoformat(),

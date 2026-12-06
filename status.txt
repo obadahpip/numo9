@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1867   Remaining: 920   Progress: 66.99%
+TOTAL ATOMIC TASKS: 2787   Completed: 1874   Remaining: 913   Progress: 67.24%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2312,7 +2312,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-07-T03 — RemittanceRule data (period boundaries, due-day rules per type) seeded
 ✅ N-07-T04 — Period/due-date generator per remitter type incl. business-day adjustment (N-13 calendar + federal holidays)
 ✅ N-07-T05 — Remittance model + aggregation from posted runs by pay date
-❌ N-07-T06 — Quebec RQ remittance split (QPP, QPIP, QC tax, HSF)
+✅ N-07-T06 — Quebec RQ remittance split (QPP, QPIP, QC tax, HSF)
 ✅ N-07-T07 — PD7A-style summary (gross, employees, amount by component)
 ✅ N-07-T08 — Status machine + overdue job + reminders (7/3/1 days)
 ✅ N-07-T09 — Payment hook mark_paid(remittance, confirmation, bank_account) posting Dr liabilities / Cr bank; idempotent (for G-09)
@@ -2327,10 +2327,10 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ N-08-T02 — Obtain CRA XSD bundle for tax year (T619, T4, T4A, T5, Summaries) into backend/payroll/xsd/2026/ + version manifest
 ✅ N-08-T03 — SlipYear, Slip (type, box values JSON, status original/amended/cancelled), SlipSummary models
 ✅ N-08-T04 — Transmitter settings (transmitter number, type, contact) on org payroll settings
-❌ N-08-T05 — T4 box aggregator from posted payroll lines and N-03 box mapping (one slip per worker per province of employment)
-❌ N-08-T06 — T4 caps & consistency checks (box 24 ≤ MIE, 26 ≤ YMPE, 16/16A/17/17A/18 vs rates)
-❌ N-08-T07 — PIER-style review: expected vs deducted CPP/CPP2/EI per employee, shortfall report
-❌ N-08-T08 — T4 Summary (totals, remittances from N-07, difference)
+✅ N-08-T05 — T4 box aggregator from posted payroll lines and N-03 box mapping (one slip per worker per province of employment)
+✅ N-08-T06 — T4 caps & consistency checks (box 24 ≤ MIE, 26 ≤ YMPE, 16/16A/17/17A/18 vs rates)
+✅ N-08-T07 — PIER-style review: expected vs deducted CPP/CPP2/EI per employee, shortfall report
+✅ N-08-T08 — T4 Summary (totals, remittances from N-07, difference)
 ✅ N-08-T09 — T4A aggregator (box 048 fees from contractor payments/bills flagged T4A; other configured boxes)
 ✅ N-08-T10 — T4A Summary
 ✅ N-08-T11 — T5 worksheet: dividends/interest from flagged ledger accounts + manual recipients (SIN/BN, recipient type)
@@ -2344,7 +2344,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-08-T20 — APIs /payroll/year-end/{year}/… feature payroll.yearend
 ❌ N-08-T21 — Year-end hub UI: readiness cards, review grids (T4/T4A/T5), validation results, downloads
 ✅ N-08-T22 — Due-date reminder (last day of February) + "> 5 slips: e-file required" notice
-❌ N-08-T23 — Fixtures: 10 employees (ON/QC/BC, benefits, max crossings), 3 contractors, 3 T5 recipients
+✅ N-08-T23 — Fixtures: 10 employees (ON/QC/BC, benefits, max crossings), 3 contractors, 3 T5 recipients
 ✅ N-08-T24 — Sheets template "T4 Summary vs GL reconciliation" (L-03)
 ✅ N-08-T25 — i18n + docs (year-end guide)
 
@@ -2383,7 +2383,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-11-T10 — Determination card + history timeline + worker badge
 
 [N-03]
-❌ N-03-T15 — Fixture set: one employee per benefit type → expected T4 boxes
+✅ N-03-T15 — Fixture set: one employee per benefit type → expected T4 boxes
 
 [N-13]
 ✅ N-13-T07 — Vacation pay accrual (% of vacationable earnings each period → M-03 balance in $)

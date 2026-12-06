@@ -28043,3 +28043,93 @@ msgstr ""
 
 msgid "Draft pay runs recalculated with a new payroll edition"
 msgstr ""
+
+msgid "No payroll tables of %(year)s for %(province)s: boxes 24, 26 and 56 are not capped."
+msgstr ""
+
+msgid "%(count)s pays have no calculated bases: boxes 24, 26 and 56 leave them out."
+msgstr ""
+
+msgid "Box %(box)s adds up to less than zero: it is left off the slip."
+msgstr ""
+
+msgid "Box %(box)s (%(amount)s) is more than %(rate)s %% of box %(earnings)s (%(allowed)s). Review the deductions in the year's pay runs."
+msgstr ""
+
+msgid "Box %(box)s (%(amount)s) is more than the %(year)s maximum %(what)s (%(limit)s). Enter the earnings up to the maximum."
+msgstr ""
+
+msgid "Box %(box)s (%(amount)s) is more than the %(year)s maximum of %(limit)s. Refund the excess to the employee or correct the slip."
+msgstr ""
+
+msgid "Box %(box)s has contributions but box %(earnings)s (the earnings they were taken on) is empty."
+msgstr ""
+
+msgid "Box %(box)s has second contributions but box 26 (%(amount)s) is below the YMPE (%(limit)s): they are only due on earnings above it."
+msgstr ""
+
+msgid "Box %(box)s is for employment in Québec, but this slip is for %(province)s: report CPP in boxes 16 / 16A."
+msgstr ""
+
+msgid "Box %(box)s is not used for employment in Québec: report QPP in boxes 17 / 17A and PPIP in 55 / 56."
+msgstr ""
+
+msgid "No payroll tables for %(province)s this year: the boxes can't be checked against the maximums. Load the year's edition in Payroll settings."
+msgstr ""
+
+msgid "%(count)s employees had CPP or EI deducted short: %(amount)s is owed with the employer's share. Review the shortfall report."
+msgstr ""
+
+msgid "CPP, CPP2 and EI deducted as expected for %(count)s employees."
+msgstr ""
+
+msgid "Health Services Fund"
+msgstr ""
+
+msgid "QPIP"
+msgstr ""
+
+msgid "QPIP — employee"
+msgstr ""
+
+msgid "QPIP — employer"
+msgstr ""
+
+msgid "QPP"
+msgstr ""
+
+msgid "QPP — employee"
+msgstr ""
+
+msgid "QPP — employer"
+msgstr ""
+
+msgid "QPP2"
+msgstr ""
+
+msgid "QPP2 — employee"
+msgstr ""
+
+msgid "QPP2 — employer"
+msgstr ""
+
+msgid "Québec income tax"
+msgstr ""
+
+msgid "Québec source deductions of %(amount)s are due in %(days)s days"
+msgstr ""
+
+msgid "Québec source deductions of %(amount)s are overdue"
+msgstr ""
+
+msgid "Revenu Québec payroll remittance %(account)s"
+msgstr ""
+
+msgid "Source deductions paid to Revenu Québec · %(account)s"
+msgstr ""
+
+msgid "The %(period)s Revenu Québec remittance (QPP, QPIP, Québec income tax, Health Services Fund) of %(amount)s is due on %(due_date)s. Pay it in your bank or My Account for businesses and record the payment in Numo9."
+msgstr ""
+
+msgid "The %(period)s Revenu Québec remittance was due on %(due_date)s and %(amount)s is still to remit. Revenu Québec charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
+msgstr ""

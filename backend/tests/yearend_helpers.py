@@ -9,7 +9,17 @@ from numo9.tenancy.models import Organisation
 from numo9.yearend.models import Slip, SlipYear
 from tests.hrdocs_helpers import employer
 
-__all__ = ["LUC_T4", "MAYA_T4", "T4_DETAILS", "employer", "filing_org", "slip", "slip_year"]
+__all__ = [
+    "LUC_T4",
+    "MAYA_T4",
+    "T4_DETAILS",
+    "employer",
+    "filing_org",
+    "payroll_org",
+    "posted_pay",
+    "slip",
+    "slip_year",
+]
 
 
 def slip_year(org: Organisation, tax_year: int = 2026, **fields: Any) -> SlipYear:
@@ -136,3 +146,78 @@ LUC_T4 = {
     "56": "52000.00",
 }
 T4_DETAILS = {"employment_code": "", "dental_benefit_code": "1", "rpp_number": ""}
+
+
+def posted_pay(
+    org: Organisation,
+    team: dict[str, Any],
+    worker: Any,
+    items: list[tuple[str, str, str]],
+    pay_date: Any,
+    *,
+    province: str = "",
+    run_type: str = "bonus",
+) -> Any:
+    """A one-line off-cycle run for ``worker`` paid ``pay_date`` with ``items`` = [(kind, code,
+    amount)] (a code of an N-03 system type takes the type), the line's province of employment
+    ``province`` (default: the worker's), calculated, submitted by Dana, approved by Omar and
+    posted through the N-02 services (N-08-T05+)."""
+    from decimal import Decimal
+
+    from numo9.payroll.approvals import approve, submit_for_approval
+    from numo9.payroll.models import PayItemType, PayRunItem, PayRunLine
+    from numo9.payroll.posting import post
+    from numo9.payroll.runs import calculate
+    from tests.payroll_run_helpers import run
+
+    pay_run = run(
+        org, None, run_type=run_type, pay_date=pay_date, period_start=pay_date, period_end=pay_date
+    )
+    with org_context(org):
+        types = {t.code: t for t in PayItemType.objects.filter(deleted_at__isnull=True)}
+        row = PayRunLine(
+            organisation=org,
+            run=pay_run,
+            worker=worker,
+            province=province or worker.province_of_employment,
+        )
+        row.save()
+        for sort, (kind, code, amount) in enumerate(items):
+            PayRunItem(
+                organisation=org,
+                line=row,
+                kind=kind,
+                code=code,
+                item_type=types.get(code) if kind not in ("statutory", "employer") else None,
+                amount=Decimal(amount),
+                sort=sort,
+            ).save()
+        row.recompute()
+        row.save()
+        pay_run.recompute_totals()
+        pay_run.save()
+    pay_run = calculate(pay_run, team["dana"])
+    pay_run = submit_for_approval(pay_run, team["dana"])
+    pay_run = approve(pay_run, team["omar"])
+    return post(pay_run, team["dana"]).run
+
+
+def payroll_org(name: str = "Maple & Pine Supply Co.") -> Organisation:
+    """``chart_org`` (Ontario chart, gross wages → 6300) with the Québec liabilities (QPP, QPIP,
+    Québec income tax) and other deductions payable mapped to 2230, so runs holding Québec items
+    and deductions post (N-08-T05+)."""
+    from numo9.ledger.models import Account
+    from numo9.payroll.models import GLPurpose, PayrollGLMap
+    from tests.payroll_run_helpers import chart_org
+
+    org = chart_org(name)
+    with org_context(org):
+        liability = Account.objects.get(code="2230")
+        for purpose in (
+            GLPurpose.QPP_PAYABLE,
+            GLPurpose.QPIP_PAYABLE,
+            GLPurpose.QUEBEC_TAX_PAYABLE,
+            GLPurpose.DEDUCTIONS_PAYABLE,
+        ):
+            PayrollGLMap(organisation=org, purpose=purpose, account=liability).save()
+    return org

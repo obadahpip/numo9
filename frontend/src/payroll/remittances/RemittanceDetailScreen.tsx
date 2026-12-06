@@ -198,7 +198,7 @@ export function RemittanceDetailScreen({ org, id }: Readonly<{ org: string; id: 
                   <th scope="row" className="p-1 text-start font-normal text-fg">
                     {c.label}
                   </th>
-                  <td className="p-1 text-end">{money(c.employee)}</td>
+                  <td className="p-1 text-end">{c.employee === null ? DASH : money(c.employee)}</td>
                   <td className="p-1 text-end">{c.employer === null ? DASH : money(c.employer)}</td>
                   <td className="p-1 text-end font-semibold">{money(c.total)}</td>
                 </tr>
