@@ -34,3 +34,35 @@ SERVICES_MANAGE = register(
         Scope.PRACTICE,
     )
 )
+
+# Engagements (O-02-T11): staff see the engagements of the organisations they may access; the
+# assigned staff (accountants) create and move them; billing is the practice admin's.
+ENGAGEMENTS_VIEW = register(
+    Permission(
+        "practice.engagements.view",
+        _("See the engagements of the clients you work on"),
+        "practice",
+        Risk.LOW,
+        Scope.PRACTICE,
+    )
+)
+
+ENGAGEMENTS_MANAGE = register(
+    Permission(
+        "practice.engagements.manage",
+        _("Create engagements, move them along and send their letters for signature"),
+        "practice",
+        Risk.MEDIUM,
+        Scope.PRACTICE,
+    )
+)
+
+ENGAGEMENTS_BILL = register(
+    Permission(
+        "practice.engagements.bill",
+        _("Bill completed engagements in the practice's books"),
+        "practice",
+        Risk.HIGH,
+        Scope.PRACTICE,
+    )
+)

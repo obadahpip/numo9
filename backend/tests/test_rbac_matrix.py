@@ -242,6 +242,10 @@ def path_for(declaration: Declaration, world: World) -> str:
         # Practice services (O-01-T07): the acting practice's own service and price (below), so a
         # practice role reaches its permission check; anyone else gets the 404 of an unknown one.
         "service_id": "00000000-0000-4000-8000-000000000000",
+        # Engagements (O-02-T11): the acting practice's own engagement (below); a letter that
+        # doesn't exist — allowed members get past the permission check to its 404.
+        "engagement_id": "00000000-0000-4000-8000-000000000000",
+        "letter_id": "00000000-0000-4000-8000-000000000000",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:
@@ -262,6 +266,19 @@ def path_for(declaration: Declaration, world: World) -> str:
             )
             price.save()
             values["price_id"] = str(price.public_id)
+        if "engagement_id" in endpoint.groups:
+            from numo9.practice.models import Engagement
+
+            engagement = Engagement(
+                practice=acting,
+                organisation=world.org,
+                number="ENG-9001",
+                title="Matrix engagement",
+                engagement_date="2026-12-06",
+                status="engaged",  # past its letter: no PDF / storage needed to answer
+            )
+            engagement.save()
+            values["engagement_id"] = str(engagement.public_id)
     path = build_path(endpoint, {k: v for k, v in values.items() if k in endpoint.groups})
     assert path is not None, f"cannot build a URL for /{declaration.route}: add its parameter"
     return path

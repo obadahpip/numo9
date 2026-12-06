@@ -824,7 +824,7 @@
       "status_label": "Active",
       "billable": false,
       "sort": 60,
-      "feature_count": 9,
+      "feature_count": 11,
       "features": [
         {
           "key": "practice.directory.read",
@@ -895,6 +895,22 @@
           "description": "Add, change, price and archive the practice's services",
           "description_i18n_key": "catalogue.feature.practice.services.write",
           "area": "services",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "practice.engagements.read",
+          "description": "See engagements, their letters, signatures and activity",
+          "description_i18n_key": "catalogue.feature.practice.engagements.read",
+          "area": "engagements",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "practice.engagements.write",
+          "description": "Create engagements, move them along, send letters for signature and bill them",
+          "description_i18n_key": "catalogue.feature.practice.engagements.write",
+          "area": "engagements",
           "action": "write",
           "is_read_only": false
         }

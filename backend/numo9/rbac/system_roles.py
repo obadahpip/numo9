@@ -146,6 +146,8 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
                 "practice.clients.create",
                 "practice.directory.view",
                 "practice.services.view",  # O-01-T06: the service catalogue (read)
+                "practice.engagements.view",  # O-02-T11: engagements of assigned clients
+                "practice.engagements.manage",
             ),
             _books,
         ),
@@ -161,6 +163,7 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
                 "practice.staff.view",
                 "practice.directory.view",
                 "practice.services.view",  # O-01-T06
+                "practice.engagements.view",  # O-02-T11
             ),
             lambda p: _org(p) and (p.read_only or p.action in {"approve", "review"}),
         ),
@@ -171,7 +174,12 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
         _("Payroll specialist"),
         _("Runs payroll and HR for assigned clients."),
         _any(
-            _keys("practice.profile.view", "practice.directory.view", "practice.services.view"),
+            _keys(
+                "practice.profile.view",
+                "practice.directory.view",
+                "practice.services.view",
+                "practice.engagements.view",  # O-02-T11
+            ),
             _profile,
             _org_modules({"payroll", "hr"}, read_only={"reports", "documents", "contacts"}),
         ),

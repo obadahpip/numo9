@@ -32063,6 +32063,27 @@ msgstr "Choisissez l’organisation de facturation du cabinet avant de facturer 
 msgid "billed at"
 msgstr "facturé le"
 
+msgid "See engagements, their letters, signatures and activity"
+msgstr "Voir les mandats, leurs lettres, signatures et activité"
+
+msgid "Create engagements, move them along, send letters for signature and bill them"
+msgstr "Créer des mandats, les faire avancer, envoyer les lettres pour signature et les facturer"
+
+msgid "Use a date like 2027-03-31."
+msgstr "Utilisez une date comme 2027-03-31."
+
+msgid "A billed or cancelled engagement can't change."
+msgstr "Un mandat facturé ou annulé ne peut pas changer."
+
+msgid "See the engagements of the clients you work on"
+msgstr "Voir les mandats des clients dont vous vous occupez"
+
+msgid "Create engagements, move them along and send their letters for signature"
+msgstr "Créer des mandats, les faire avancer et envoyer leurs lettres pour signature"
+
+msgid "Bill completed engagements in the practice's books"
+msgstr "Facturer les mandats terminés dans les livres du cabinet"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -30333,3 +30333,24 @@ msgstr ""
 
 msgid "billed at"
 msgstr ""
+
+msgid "See engagements, their letters, signatures and activity"
+msgstr ""
+
+msgid "Create engagements, move them along, send letters for signature and bill them"
+msgstr ""
+
+msgid "Use a date like 2027-03-31."
+msgstr ""
+
+msgid "A billed or cancelled engagement can't change."
+msgstr ""
+
+msgid "See the engagements of the clients you work on"
+msgstr ""
+
+msgid "Create engagements, move them along and send their letters for signature"
+msgstr ""
+
+msgid "Bill completed engagements in the practice's books"
+msgstr ""
