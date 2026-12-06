@@ -167,6 +167,41 @@ def _card(key: str, status: str, message: str, *, count: int = 0, fix: str = "")
     return {"key": key, "status": status, "count": count, "message": message, "fix": fix}
 
 
+def _pier_cards(organisation: Any, tax_year: int) -> list[dict[str, Any]]:
+    """The PIER-style review card (N-08-T07): CPP / CPP2 / EI deducted short on the T4 pay."""
+    from .pier import review
+
+    report = review(organisation, tax_year)
+    if not report.rows:
+        return []
+    short = report.shortfalls
+    if not short:
+        return [
+            _card(
+                "pier",
+                READY,
+                _("CPP, CPP2 and EI deducted as expected for %(count)s employees.")
+                % {"count": len(report.rows)},
+                count=len(report.rows),
+                fix="payroll/year-end?tab=t4",
+            )
+        ]
+    owed = box_catalogue.money(report.total_shortfall + report.total_employer_shortfall)
+    return [
+        _card(
+            "pier",
+            ATTENTION,
+            _(
+                "%(count)s employees had CPP or EI deducted short: %(amount)s is owed with the "
+                "employer's share. Review the shortfall report."
+            )
+            % {"count": len(short), "amount": f"{owed:,.2f}"},
+            count=len(short),
+            fix="payroll/year-end?tab=t4",
+        )
+    ]
+
+
 def readiness(organisation: Any, tax_year: int, slip_year: SlipYear | None) -> list[dict[str, Any]]:
     from .t5 import worksheet
 
@@ -249,6 +284,7 @@ def readiness(organisation: Any, tax_year: int, slip_year: SlipYear | None) -> l
                         fix=f"payroll/year-end?tab={slip_type}",
                     )
                 )
+        cards.extend(_pier_cards(organisation, tax_year))
         sheet = worksheet(organisation, tax_year)
         t5_problems = len(sheet.get("problems", []))
         if t5_problems:

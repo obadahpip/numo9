@@ -951,6 +951,30 @@ class YearAmendmentsView(APIView):
         return Response(filing_json(filing), status=status.HTTP_201_CREATED)
 
 
+class YearT4ReviewView(APIView):
+    queryset = SlipYear._base_manager.none()
+
+    @requires_permission(YEAREND_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="payroll_yearend_t4_review",
+        summary="T4 review: PIER-style expected vs deducted CPP / EI and the slips' cap checks",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, year: int) -> Response:
+        from .hub import slip_year_for
+        from .pier import review
+        from .t4_checks import check_year
+
+        tax_year = _year(year)
+        slip_year = slip_year_for(current_org(), tax_year)
+        data = review(current_org(), tax_year).as_dict()
+        data["checks"] = (
+            [v.as_dict() for v in check_year(slip_year)] if slip_year is not None else []
+        )
+        return Response(data)
+
+
 class YearRL1View(APIView):
     queryset = SlipYear._base_manager.none()
 

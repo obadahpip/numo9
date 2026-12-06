@@ -29806,6 +29806,12 @@ msgstr "La case %(box)s ne s’utilise pas pour l’emploi au Québec : déclare
 msgid "No payroll tables for %(province)s this year: the boxes can't be checked against the maximums. Load the year's edition in Payroll settings."
 msgstr "Aucune table de paie pour %(province)s cette année : les cases ne peuvent pas être comparées aux maximums. Chargez l’édition de l’année dans les paramètres de paie."
 
+msgid "%(count)s employees had CPP or EI deducted short: %(amount)s is owed with the employer's share. Review the shortfall report."
+msgstr "%(count)s employés ont eu des retenues de RPC ou d’AE insuffisantes : %(amount)s est dû avec la part de l’employeur. Consultez le rapport des insuffisances."
+
+msgid "CPP, CPP2 and EI deducted as expected for %(count)s employees."
+msgstr "RPC, RPC2 et AE retenus comme prévu pour %(count)s employés."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

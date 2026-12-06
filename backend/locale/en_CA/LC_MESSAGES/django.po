@@ -28076,3 +28076,9 @@ msgstr ""
 
 msgid "No payroll tables for %(province)s this year: the boxes can't be checked against the maximums. Load the year's edition in Payroll settings."
 msgstr ""
+
+msgid "%(count)s employees had CPP or EI deducted short: %(amount)s is owed with the employer's share. Review the shortfall report."
+msgstr ""
+
+msgid "CPP, CPP2 and EI deducted as expected for %(count)s employees."
+msgstr ""
