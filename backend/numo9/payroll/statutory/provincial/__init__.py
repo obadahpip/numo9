@@ -14,13 +14,15 @@ engine calls after the federal tax (the signature and the DTOs are fixed by ADR-
 
 from __future__ import annotations
 
-from numo9.payroll.constants import PayrollConstants
+from typing import TYPE_CHECKING
+
 from numo9.payroll.jurisdictions import QUEBEC
 
-from ..dto import CalcInput, Contributions, FederalTax, ProvincialTax
-from ..trace import Trace
-from . import generic, quebec
-from .common import Work
+if TYPE_CHECKING:  # the package imports no models: import-linter's find_spec loads it unbooted
+    from numo9.payroll.constants import PayrollConstants
+
+    from ..dto import CalcInput, Contributions, FederalTax, ProvincialTax
+    from ..trace import Trace
 
 
 def provincial_tax(
@@ -31,6 +33,9 @@ def provincial_tax(
     trace: Trace,
 ) -> ProvincialTax:
     """The provincial (or Quebec) income tax of the period (module docstring)."""
+    from . import generic, quebec
+    from .common import Work
+
     work = Work(inputs, constants, contributions, federal, trace)
     if inputs.province == QUEBEC:
         return quebec.calculate(work)
