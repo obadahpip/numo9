@@ -118,9 +118,12 @@ export interface ExpenseClaimFormProps {
   id?: string;
   /** Open a page (tests pass a spy); default: the browser goes there. */
   navigate?: (href: string) => void;
+  /** Where a submitted claim leads (self-service, M-06-T10: the employee's claims list);
+   * default: the claim's page in Purchases. */
+  returnTo?: string;
 }
 
-export function ExpenseClaimForm({ org, id, navigate }: ExpenseClaimFormProps) {
+export function ExpenseClaimForm({ org, id, navigate, returnTo }: ExpenseClaimFormProps) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const ids = useId();
@@ -210,7 +213,7 @@ export function ExpenseClaimForm({ org, id, navigate }: ExpenseClaimFormProps) {
       setBusy(false);
       if (sent?.status === 200) {
         setStatus(fm(fmm.submitted, { number: sent.body.number }));
-        go(`/o/${org}/purchases/expense-claims/${sent.body.id}`);
+        go(returnTo ?? `/o/${org}/purchases/expense-claims/${sent.body.id}`);
         return;
       }
       setError(sent?.body?.detail ?? fm(fmm.failed));

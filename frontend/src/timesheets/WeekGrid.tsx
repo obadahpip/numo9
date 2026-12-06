@@ -9,7 +9,8 @@
  * the 24-hour day, a lock date, a closed project — stays on the cell. Submitted and approved time
  * is read-only; a rejected row shows the approver's reason. Totals per row, per day and for the
  * week; Submit week sends the week's draft and rejected time once. People who manage time pick
- * whose timesheet it is. Without the Accounting product the 402 panel, never a redirect.
+ * whose timesheet it is (not in self-service: `ownOnly`, M-06-T10). Without the Accounting
+ * product the 402 panel, never a redirect.
  */
 import { Badge, Button, Checkbox, EmptyState, ErrorState, type FeatureDecision } from "@numo9/ui";
 import { useLocale } from "next-intl";
@@ -52,7 +53,16 @@ function without<T>(record: Record<string, T>, key: string): Record<string, T> {
   return copy;
 }
 
-export function WeekGrid({ org, initialWeek }: { org: string; initialWeek?: string }) {
+export function WeekGrid({
+  org,
+  initialWeek,
+  ownOnly = false,
+}: {
+  org: string;
+  initialWeek?: string;
+  /** Employee self-service (M-06-T10): your own timesheet only — no person picker. */
+  ownOnly?: boolean;
+}) {
   const fm = useFormatMessage();
   const locale = useLocale();
   const [monday, setMonday] = useState(() => mondayOf(initialWeek ?? isoDate(new Date())));
@@ -276,7 +286,7 @@ export function WeekGrid({ org, initialWeek }: { org: string; initialWeek?: stri
           </Button>
         </nav>
         <div className="flex flex-wrap items-center gap-2">
-          {canManage && options && options.people.length > 0 ? (
+          {!ownOnly && canManage && options && options.people.length > 0 ? (
             <label className="flex items-center gap-2 text-sm">
               {fm(tm.person)}
               <select

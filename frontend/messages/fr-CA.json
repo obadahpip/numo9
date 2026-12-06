@@ -12292,6 +12292,19 @@
       "requests": "Vos demandes",
       "title": "Congés",
       "kind": "{policy} · {days}"
+    },
+    "claims": {
+      "edit": "Modifier",
+      "empty": "Aucune demande de remboursement pour l’instant. Photographiez un reçu pour en commencer une.",
+      "failed": "Vos demandes de remboursement n’ont pas pu être chargées.",
+      "intro": "Ajoutez des reçus ou des déplacements; nous calculons la taxe et le taux de l’ARC pour le kilométrage.",
+      "snap": "Photographier un reçu",
+      "status": "{status, select, draft {Brouillon} submitted {Soumise} approved {Approuvée} rejected {Refusée} paid {Payée} other {{status}}}",
+      "title": "Demandes de remboursement",
+      "numbered": "{number} · {title}"
+    },
+    "time": {
+      "intro": "Saisissez les heures comme 7,5, 7:30 ou 7h30. Les heures approuvées passent à votre prochaine paie."
     }
   }
 }

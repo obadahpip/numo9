@@ -12292,6 +12292,19 @@
       "requests": "Your requests",
       "title": "Time off",
       "kind": "{policy} · {days}"
+    },
+    "claims": {
+      "edit": "Edit",
+      "empty": "No expense claims yet. Snap a receipt to start one.",
+      "failed": "Your claims couldn't be loaded.",
+      "intro": "Add receipts or trips; we work out the tax and the CRA mileage rate.",
+      "snap": "Snap a receipt",
+      "status": "{status, select, draft {Draft} submitted {Submitted} approved {Approved} rejected {Rejected} paid {Paid} other {{status}}}",
+      "title": "Claims",
+      "numbered": "{number} · {title}"
+    },
+    "time": {
+      "intro": "Type hours as 7.5, 7:30 or 7h30. Approved hours go to your next pay run."
     }
   }
 }
