@@ -32762,6 +32762,16 @@ msgstr "nom de l'identifiant"
 msgid "credential type"
 msgstr "type d'identifiant"
 
+#, python-format
+msgid "Not in your package: %(products)s."
+msgstr "Pas dans votre forfait : %(products)s."
+
+msgid "Test keys work only in a sandbox organisation; live keys never do."
+msgstr "Les clés de test ne fonctionnent que dans une organisation bac à sable; les clés réelles, jamais."
+
+msgid "Type the name exactly to confirm."
+msgstr "Tapez le nom exactement pour confirmer."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -31032,3 +31032,13 @@ msgstr ""
 
 msgid "credential type"
 msgstr ""
+
+#, python-format
+msgid "Not in your package: %(products)s."
+msgstr ""
+
+msgid "Test keys work only in a sandbox organisation; live keys never do."
+msgstr ""
+
+msgid "Type the name exactly to confirm."
+msgstr ""
