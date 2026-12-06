@@ -109,5 +109,8 @@ is refused: employees are paid through a pay run.
   `.../evidence`, `<id>/suggestion`, `<id>/determination`. Feature `payroll.classification.read` /
   `.write`; permissions `payroll.classification.view` / `.edit` / `.determine` (Payroll role,
   payroll specialist, owners and admins — not the HR role).
-- Still to come: treatment enforcement in runs and the T4A flag on the linked contact (N-11-T06)
-  and the screens (T09, T10).
+- Screens (N-11-T09 / T10): `/o/:org/people/employees/:id/classification` — questionnaire,
+  determination card and history (`frontend/src/people/classification`); the badge column and
+  Classification filter on the worker list and the badge with View determination (`Alt+C`) in the
+  profile header.
+- Still to come: treatment enforcement in runs and the T4A flag on the linked contact (N-11-T06).

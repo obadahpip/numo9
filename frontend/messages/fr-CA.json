@@ -10752,7 +10752,52 @@
       "startIntro": "Répondez à {count} questions sur la façon dont {name} travaille pour vous. Vos réponses sont enregistrées au fur et à mesure; une suggestion apparaît lorsque chaque facteur a une réponse.",
       "threshold": "Un côté doit obtenir {percent} des points pour une suggestion de tendance.",
       "title": "Classification du travailleur — {name}",
-      "uploading": "Téléversement de {name}…"
+      "uploading": "Téléversement de {name}…",
+      "badge": {
+        "action": "{state, select, undecided {Classer} in_progress {Poursuivre} needs_review {Réviser} other {Voir}}",
+        "actionFor": "{state, select, undecided {Classer} in_progress {Poursuivre} needs_review {Réviser} other {Voir}} la classification de {name}",
+        "any": "Toutes",
+        "column": "Classification",
+        "details": "Détails de la classification",
+        "filterOption": "{state, select, undecided {Non déterminé} in_progress {En cours} employee {Employé} contractor {Entrepreneur} needs_review {À réviser} other {{state}}} ({count})",
+        "label": "{state, select, undecided {Classification : non déterminée} in_progress {Classification : en cours, {answered} sur {total} répondues} employee {Classification : employé, confirmé le {date}} contractor {Classification : entrepreneur, confirmé le {date}} needs_review {Classification : à réviser} other {Classification : {state}}}",
+        "text": "{state, select, undecided {○ Non déterminé} in_progress {● En cours · {answered} sur {total}} employee {✓ Employé · confirmé le {date}} contractor {✓ Entrepreneur · confirmé le {date}} needs_review {⚠ À réviser} other {{state}}}",
+        "viewDetermination": "Voir la détermination"
+      },
+      "determination": {
+        "cancel": "Annuler",
+        "confirm": "Confirmer la détermination",
+        "confirming": "Enregistrement…",
+        "decision": "Votre détermination",
+        "differs": "Vérifiez : votre choix diffère de la suggestion. C'est permis — la raison est conservée dans l'historique.",
+        "done": "Détermination enregistrée : {outcome} à compter du {date}.",
+        "effective": "Date d'entrée en vigueur",
+        "effectiveHelp": "Pas avant la date d'embauche ni la dernière détermination.",
+        "failed": "La détermination n'a pas pu être enregistrée. Vérifiez les champs indiqués ci-dessous.",
+        "forbidden": "Vous ne pouvez pas consigner de déterminations. Demandez à une personne ayant accès à la paie.",
+        "outcome": "{outcome, select, employee {Employé} contractor {Entrepreneur} other {{outcome}}}",
+        "reason": "Raison (obligatoire)",
+        "reasonRequired": "Indiquez la raison : elle est conservée avec la détermination.",
+        "suggestion": "Suggestion tirée des réponses",
+        "suggestionMeta": "Version {version} de l'ensemble de facteurs · {answered} sur {total} répondues · employé {employee} : entrepreneur {contractor} points · seuil {percent}",
+        "title": "Détermination",
+        "why": "Pourquoi",
+        "whySide": "{side, select, employee {→ employé} contractor {→ entrepreneur} other {→ aucun}} ({points} points)"
+      },
+      "history": {
+        "before": "Avant : {type, select, employee {employé} contractor {entrepreneur} other {selon l'embauche}}",
+        "continue": "Poursuivre la réévaluation",
+        "differs": "Diffère de la suggestion",
+        "empty": "Aucune détermination pour l'instant.",
+        "item": "{outcome} à compter du {date}",
+        "meta": "Confirmée par {who} le {when} · suggestion à ce moment : {suggestion}",
+        "noSuggestion": "aucune",
+        "reassess": "Réévaluer",
+        "someone": "un ancien utilisateur",
+        "title": "Historique",
+        "treatmentToday": "Aujourd'hui : {slip, select, T4A {aucune cotisation au RPC, à l'AE ni impôt sur le revenu retenu; paiements sur un T4A (case {box})} other {RPC ou RRQ, AE et impôt sur le revenu retenus; revenus sur un T4}}",
+        "upcoming": "{outcome} à compter du {date} (décidé à l'avance)"
+      }
     }
   },
   "kpis": {

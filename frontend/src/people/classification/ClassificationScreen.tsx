@@ -1,30 +1,39 @@
 "use client";
 
-import { Button } from "@numo9/ui";
+import { Button, formatDate } from "@numo9/ui";
+import { useLocale } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
+import type { AppLocale } from "@/i18n/locales";
 
 import { workerUrl } from "../api";
 import { classificationApi, type Assessment, type GuidanceAnswer, type History } from "./api";
-import { cqm } from "./messages";
+import { cdm, cqm } from "./messages";
+import { DeterminationCard } from "./DeterminationCard";
+import { HistoryTimeline } from "./HistoryTimeline";
 import { Questionnaire } from "./Questionnaire";
 
 type Load = "loading" | "ready" | "error";
 
 /**
- * The classification page of a worker (N-11-T09), `/o/:org/people/employees/:id/classification`:
- * the open draft's questionnaire, or the start panel (the disclaimer and what the questionnaire
- * asks) when there is none.
+ * The classification page of a worker (N-11-T09 / T10),
+ * `/o/:org/people/employees/:id/classification`: the open draft's questionnaire, then — on
+ * "Review and decide" — the determination card; or the start panel (the disclaimer and what the
+ * questionnaire asks; "Reassess" once a determination exists) when there is no draft; and the
+ * history timeline of determinations with the treatment in force today.
  */
 export function ClassificationScreen({ org, workerId }: { org: string; workerId: string }) {
   const fm = useFormatMessage();
+  const locale = useLocale() as AppLocale;
   const [state, setState] = useState<Load>("loading");
   const [history, setHistory] = useState<History | null>(null);
   const [intro, setIntro] = useState<GuidanceAnswer | null>(null);
   const [assessment, setAssessment] = useState<Assessment | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [starting, setStarting] = useState(false);
+  const [deciding, setDeciding] = useState(false);
+  const [notice, setNotice] = useState("");
 
   const load = useCallback(async () => {
     setState("loading");
@@ -61,6 +70,19 @@ export function ClassificationScreen({ org, workerId }: { org: string; workerId:
     else setState("error");
   };
 
+  const determined = (next: Assessment) => {
+    const detail = next.determination_detail;
+    setDeciding(false);
+    if (detail)
+      setNotice(
+        fm(cdm.done, {
+          outcome: fm(cdm.outcome, { outcome: detail.determination }),
+          date: formatDate(detail.effective_from, { locale }),
+        }),
+      );
+    setAttempt((n) => n + 1);
+  };
+
   if (state === "loading") return <p role="status">{fm(cqm.loading)}</p>;
   if (state === "error" || !history)
     return (
@@ -83,8 +105,27 @@ export function ClassificationScreen({ org, workerId }: { org: string; workerId:
           {fm(cqm.back)}
         </a>
       </header>
+      <p role="status" aria-live="polite" className="text-sm text-fg">
+        {notice}
+      </p>
       {assessment ? (
-        <Questionnaire org={org} assessment={assessment} onChange={setAssessment} />
+        <>
+          <Questionnaire
+            org={org}
+            assessment={assessment}
+            onChange={setAssessment}
+            onReview={() => setDeciding(true)}
+          />
+          {deciding ? (
+            <DeterminationCard
+              org={org}
+              assessment={assessment}
+              today={history.today}
+              onCancel={() => setDeciding(false)}
+              onDetermined={determined}
+            />
+          ) : null}
+        </>
       ) : (
         <section className="flex flex-col items-start gap-3">
           <p
@@ -96,10 +137,11 @@ export function ClassificationScreen({ org, workerId }: { org: string; workerId:
           </p>
           <p className="text-sm text-fg">{fm(cqm.startIntro, { count, name })}</p>
           <Button variant="primary" onClick={() => void start()} disabled={starting}>
-            {fm(cqm.start)}
+            {history.determinations.length ? fm(cdm.reassess) : fm(cqm.start)}
           </Button>
         </section>
       )}
+      <HistoryTimeline history={history} />
     </div>
   );
 }

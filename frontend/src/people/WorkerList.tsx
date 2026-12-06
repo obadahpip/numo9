@@ -13,6 +13,10 @@
  * retry, the locked panel on a 402 (HR is part of the Payroll product — never a redirect).
  * Read-only people (no `hr.worker.edit`) get the list without New / Import.
  *
+ * N-11-T10: a Classification column (the badge — icon + word — and View / Review / Continue /
+ * Classify) and a Classification filter with counts, from the classification badges API; both
+ * stay hidden for people without classification access.
+ *
  * Keyboard: `/` focuses the search, `N` opens the add-employee wizard, J / K move, Enter opens.
  */
 import {
@@ -52,6 +56,15 @@ import {
   type WorkerStatus,
   type WorkerType,
 } from "./api";
+import {
+  BADGE_STATES,
+  classificationApi,
+  classificationUrl,
+  type Badge,
+  type BadgeState,
+} from "./classification/api";
+import { ClassificationBadge } from "./classification/ClassificationBadge";
+import { cbm } from "./classification/messages";
 import { pm, wlm } from "./messages";
 import {
   visibleColumns,
@@ -102,7 +115,10 @@ export function WorkerStatusChip({ status }: { status: WorkerStatus }) {
   return <StatusBadge status={status} label={fm(pm.status, { status })} />;
 }
 
-export function useWorkerColumns(): DataGridColumn<WorkerRow>[] {
+export function useWorkerColumns(
+  badges: Record<string, Badge> | null = null,
+  org = "",
+): DataGridColumn<WorkerRow>[] {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   return useMemo<DataGridColumn<WorkerRow>[]>(
@@ -140,6 +156,36 @@ export function useWorkerColumns(): DataGridColumn<WorkerRow>[] {
         accessor: (row) => fm(pm.type, { type: row.type }),
         width: 120,
       },
+      ...(badges
+        ? [
+            {
+              id: "classification",
+              header: fm(cbm.column),
+              accessor: (row: WorkerRow) => badges[row.id]?.state ?? "",
+              cell: (row: WorkerRow) => {
+                const found = badges[row.id];
+                if (!found) return null;
+                return (
+                  <span className="flex flex-wrap items-center gap-2">
+                    <ClassificationBadge badge={found} />
+                    <Link
+                      href={classificationUrl(org, row.id)}
+                      className="text-sm text-fg underline"
+                      aria-label={fm(cbm.actionFor, {
+                        state: found.state,
+                        name: row.display_name,
+                      })}
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      {fm(cbm.action, { state: found.state })}
+                    </Link>
+                  </span>
+                );
+              },
+              width: 260,
+            } satisfies DataGridColumn<WorkerRow>,
+          ]
+        : []),
       {
         id: "province_of_employment",
         header: fm(wlm.provinceColumn),
@@ -193,7 +239,7 @@ export function useWorkerColumns(): DataGridColumn<WorkerRow>[] {
         width: 130,
       },
     ],
-    [fm, locale],
+    [fm, locale, badges, org],
   );
 }
 
@@ -234,7 +280,10 @@ export function WorkerList({
 }: Readonly<WorkerListProps>) {
   const fm = useFormatMessage();
   const labels = useLabels();
-  const columns = useWorkerColumns();
+  const [badges, setBadges] = useState<Record<string, Badge> | null>(null);
+  const [badgeCounts, setBadgeCounts] = useState<Record<BadgeState, number> | null>(null);
+  const [classification, setClassification] = useState<BadgeState | "">("");
+  const columns = useWorkerColumns(badges, org);
   const columnIds = useMemo(() => columns.map((c) => c.id), [columns]);
   const rootRef = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<WorkerListState>({
@@ -290,6 +339,31 @@ export function WorkerList({
       clearTimeout(timer);
     };
   }, [org, query, search, offset, attempt]);
+
+  // Classification badges (N-11-T10): absent without access (403 / 402) — no column, no filter.
+  useEffect(() => {
+    let cancelled = false;
+    void classificationApi
+      .badges(org)
+      .then((result) => {
+        const body = result.body;
+        if (cancelled || result.status !== 200 || !Array.isArray(body?.results) || !body.counts)
+          return;
+        setBadges(Object.fromEntries(body.results.map((b) => [b.worker, b])));
+        setBadgeCounts(body.counts);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [org, attempt]);
+  const shown = useMemo(
+    () =>
+      classification && badges
+        ? rows.filter((row) => badges[row.id]?.state === classification)
+        : rows,
+    [rows, badges, classification],
+  );
 
   const change = useCallback((next: Partial<WorkerListState>) => {
     setState((current) => ({ ...current, ...next }));
@@ -382,7 +456,8 @@ export function WorkerList({
         ? "border-border-strong bg-surface-muted font-semibold text-fg"
         : "border-border text-fg-muted"
     }`;
-  const isFiltered = search !== "" || statuses.length > 0 || province !== null || archived;
+  const isFiltered =
+    search !== "" || statuses.length > 0 || province !== null || archived || classification !== "";
   const exported = exportColumns(visibleColumns(view, columnIds));
   const tabs: { key: WorkerType | null; count: number }[] = [
     { key: "employee", count: counts?.employee ?? 0 },
@@ -507,6 +582,24 @@ export function WorkerList({
                 ))}
               </select>
             </label>
+            {badges && badgeCounts ? (
+              <label className="flex items-center gap-2 text-sm text-fg">
+                {fm(cbm.column)}
+                <select
+                  className="min-h-11 rounded-md border border-border bg-surface px-2 text-sm"
+                  value={classification}
+                  onChange={(event) => setClassification(event.target.value as BadgeState | "")}
+                  data-classification-filter=""
+                >
+                  <option value="">{fm(cbm.any)}</option>
+                  {BADGE_STATES.map((value) => (
+                    <option key={value} value={value}>
+                      {fm(cbm.filterOption, { state: value, count: badgeCounts[value] ?? 0 })}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
             <label className="flex min-h-11 items-center gap-2 text-sm text-fg">
               <input
                 type="checkbox"
@@ -518,8 +611,8 @@ export function WorkerList({
           </div>
           <DataGrid
             manual
-            data={rows}
-            totalCount={page?.count}
+            data={shown}
+            totalCount={classification ? shown.length : page?.count}
             columns={columns}
             getRowId={(row) => row.id}
             getRowLabel={(row) => `${row.display_name} ${row.employee_number}`}

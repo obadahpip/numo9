@@ -1,9 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import type { Assessment } from "../src/people/classification/api";
+import { workerRow } from "../src/people/fixtures";
 import {
   ASSESSMENT,
   assessment,
+  badge,
+  badges,
   completed,
   history,
   ORG,
@@ -11,6 +14,7 @@ import {
 } from "../src/people/classification/fixtures";
 import { expectAccessible, mockCsrf } from "./auth-helpers";
 import { entitlements, mockEntitlements } from "./entitlements-fixtures";
+import { mockWorkers } from "./people-helpers";
 
 /** Entitlements with HR and worker classification (Payroll product). */
 const WITH_CLASSIFICATION = entitlements({
@@ -70,4 +74,31 @@ test("classification questionnaire: answer every factor with the keyboard", asyn
   await page.keyboard.press("1");
   await expect(page.getByText("✓ Contractor-leaning")).toBeVisible();
   await expect(page.getByRole("button", { name: "Review and decide" })).toBeVisible();
+});
+
+/**
+ * N-11-T10 acceptance (mocked APIs): the classification badge is visible on the worker list —
+ * icon + word with its row action — and the Classification filter keeps the matching rows.
+ */
+test("worker list: classification badge and filter", async ({ page }) => {
+  await mockWorkers(page, [
+    workerRow(),
+    workerRow({
+      id: RAVI,
+      employee_number: "E-0004",
+      display_name: "Ravi Singh",
+      legal_first_name: "Ravi",
+      legal_last_name: "Singh",
+      type: "contractor",
+    }),
+  ]);
+  await page.route(`**/api/v1/o/${ORG}/people/classifications/badges*`, (route) =>
+    route.fulfill({ json: badges([badge()]) }),
+  );
+  await page.goto(`/o/${ORG}/people/employees`);
+  await expect(page.getByText("✓ Contractor · confirmed 1 Jul 2026")).toBeVisible();
+  await expect(page.getByRole("link", { name: "View Ravi Singh's classification" })).toBeVisible();
+  await page.getByLabel("Classification").selectOption("contractor");
+  await expect(page.getByRole("link", { name: "Chen, Maya" })).toHaveCount(0);
+  await expectAccessible(page);
 });

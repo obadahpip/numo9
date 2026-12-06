@@ -10752,7 +10752,52 @@
       "startIntro": "Answer {count} questions about how {name} works for you. Your answers are saved as you go; a suggestion appears when every factor has an answer.",
       "threshold": "A side needs {percent} of the points for a leaning suggestion.",
       "title": "Worker classification — {name}",
-      "uploading": "Uploading {name}…"
+      "uploading": "Uploading {name}…",
+      "badge": {
+        "action": "{state, select, undecided {Classify} in_progress {Continue} needs_review {Review} other {View}}",
+        "actionFor": "{state, select, undecided {Classify} in_progress {Continue} needs_review {Review} other {View}} {name}'s classification",
+        "any": "Any",
+        "column": "Classification",
+        "details": "Classification details",
+        "filterOption": "{state, select, undecided {Undecided} in_progress {In progress} employee {Employee} contractor {Contractor} needs_review {Needs review} other {{state}}} ({count})",
+        "label": "{state, select, undecided {Classification: undecided} in_progress {Classification: in progress, {answered} of {total} answered} employee {Classification: employee, confirmed {date}} contractor {Classification: contractor, confirmed {date}} needs_review {Classification: needs review} other {Classification: {state}}}",
+        "text": "{state, select, undecided {○ Undecided} in_progress {● In progress · {answered} of {total}} employee {✓ Employee · confirmed {date}} contractor {✓ Contractor · confirmed {date}} needs_review {⚠ Needs review} other {{state}}}",
+        "viewDetermination": "View determination"
+      },
+      "determination": {
+        "cancel": "Cancel",
+        "confirm": "Confirm determination",
+        "confirming": "Saving…",
+        "decision": "Your determination",
+        "differs": "Review: your choice differs from the suggestion. That's allowed — the reason is kept in the history.",
+        "done": "Determination saved: {outcome} from {date}.",
+        "effective": "Effective date",
+        "effectiveHelp": "Not before the hire date or the latest determination.",
+        "failed": "The determination couldn't be saved. Review the fields marked below.",
+        "forbidden": "You can't record determinations. Ask someone with payroll access.",
+        "outcome": "{outcome, select, employee {Employee} contractor {Contractor} other {{outcome}}}",
+        "reason": "Reason (required)",
+        "reasonRequired": "Give the reason: it is kept with the determination.",
+        "suggestion": "Suggestion from the answers",
+        "suggestionMeta": "Factor set version {version} · {answered} of {total} answered · employee {employee} : contractor {contractor} points · threshold {percent}",
+        "title": "Determination",
+        "why": "Why",
+        "whySide": "{side, select, employee {→ employee} contractor {→ contractor} other {→ neither}} ({points} points)"
+      },
+      "history": {
+        "before": "Before: {type, select, employee {employee} contractor {contractor} other {as hired}}",
+        "continue": "Continue the reassessment",
+        "differs": "Differs from the suggestion",
+        "empty": "No determination yet.",
+        "item": "{outcome} from {date}",
+        "meta": "Confirmed by {who} on {when} · suggestion at the time: {suggestion}",
+        "noSuggestion": "none",
+        "reassess": "Reassess",
+        "someone": "a former user",
+        "title": "History",
+        "treatmentToday": "Today: {slip, select, T4A {no CPP, EI or income tax withheld; payments on a T4A (box {box})} other {CPP or QPP, EI and income tax withheld; earnings on a T4}}",
+        "upcoming": "{outcome} from {date} (decided ahead)"
+      }
     }
   },
   "kpis": {

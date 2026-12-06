@@ -213,6 +213,8 @@ export interface WorkerProfileProps {
   initialTab?: ProfileTab;
   /** Renders the Benefits tab (N-03-T14: pay items and the automobile calculator). */
   renderBenefits?: SinSlot;
+  /** Renders next to the status chip (N-11-T10: the classification badge). */
+  renderBadge?: SinSlot;
 }
 
 export function WorkerProfile({
@@ -226,6 +228,7 @@ export function WorkerProfile({
   renderLeave,
   initialTab = "overview",
   renderBenefits,
+  renderBadge,
 }: Readonly<WorkerProfileProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -705,6 +708,7 @@ export function WorkerProfile({
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-semibold text-fg">{worker.display_name}</h1>
               <WorkerStatusChip status={worker.status} />
+              {renderBadge ? renderBadge(worker) : null}
               {dirty ? <Badge tone="warning">{fm(prm.unsaved)}</Badge> : null}
             </div>
             <p className="text-sm text-fg-muted">
