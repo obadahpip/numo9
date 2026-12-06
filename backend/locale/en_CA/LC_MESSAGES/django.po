@@ -29326,3 +29326,45 @@ msgstr ""
 
 msgid "sandbox payments"
 msgstr ""
+
+msgid "CPA 005 credit file"
+msgstr ""
+
+msgid "Bank bulk bill-payment CSV"
+msgstr ""
+
+msgid "bank file format"
+msgstr ""
+
+msgid "EFT originator for the bank file"
+msgstr ""
+
+msgid "Choose a CPA 005 file or the bank's CSV."
+msgstr ""
+
+msgid "Choose one of this organisation's EFT services."
+msgstr ""
+
+msgid "Downloaded — upload it to your bank"
+msgstr ""
+
+msgid "Processed by the bank"
+msgstr ""
+
+msgid "Rejected by the bank"
+msgstr ""
+
+msgid "program account"
+msgstr ""
+
+msgid "CPA 005 file"
+msgstr ""
+
+msgid "downloaded at"
+msgstr ""
+
+msgid "bank bill-payment file"
+msgstr ""
+
+msgid "bank bill-payment files"
+msgstr ""

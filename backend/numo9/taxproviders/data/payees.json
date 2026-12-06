@@ -1,0 +1,23 @@
+{
+  "_comment": "P-06-T11 bank bill-payment payees. CLIENT INPUT (ADR-0017): the CRA's and Revenu Québec's payee details come from the organisation's bank (its bill-payment payee list / EFT payee set-up). The values below are placeholders in the right format so files can be built and validated in development; client_confirmed stays false until the Client confirms them per bank, and the bank-file provider refuses to build a file from unconfirmed payees unless NUMO9_TAXPAY_ALLOW_UNCONFIRMED_PAYEES is on (development and tests only).",
+  "client_confirmed": false,
+  "transaction_code": "430",
+  "payees": {
+    "cra": {
+      "short_name": "RECEIVER GENERAL",
+      "long_name": "Receiver General for Canada (CRA)",
+      "institution": "001",
+      "transit": "00011",
+      "account": "0000001",
+      "csv_payee": "CRA - REVENUE - TAX AMOUNT OWING"
+    },
+    "rq": {
+      "short_name": "REVENU QUEBEC",
+      "long_name": "Ministre du Revenu du Québec",
+      "institution": "815",
+      "transit": "00011",
+      "account": "0000002",
+      "csv_payee": "REVENU QUEBEC - TAXES / IMPOTS"
+    }
+  }
+}

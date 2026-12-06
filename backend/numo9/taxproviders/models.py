@@ -12,7 +12,9 @@
   the organisation; each payment may choose another).
 
 One live configuration per organisation; none means ``assisted_only``. Changes are audited
-(A-04).
+(A-04). For the bank-file route (P-06-T11): ``bank_file_format`` — ``cpa005`` (a CPA 005 credit
+file, built by the shared EFT service ``numo9.eft.service`` under ``bank_file_originator``, an
+N-06 ``EFTOriginator`` of the organisation) or ``csv`` (the bank's bulk bill-payment CSV).
 
 ``ProviderCall`` (P-06-T05) — one row per call to a provider adapter (``numo9.taxproviders.calls``),
 append-only: ``provider_key``, ``operation`` (quote / initiate / status / cancel / health /
@@ -23,6 +25,14 @@ webhook), the G-09 ``idempotency_key`` and the provider ``ref`` when known, ``re
 ``EncryptedField``), ``outcome`` (ok / error / timeout), the normalised ``status``, ``error_code``,
 ``http_status``, ``latency_ms`` and ``attempt``. Rows are never changed or deleted by the
 application.
+
+``BankBillPaymentFile`` (P-06-T11) — a bill-payment file the bank-file provider built for one
+payment: reference (``BF-…``), idempotency key, request hash, obligation, agency, program account,
+period end, amount in cents, format, the raw status (``file_ready`` → ``downloaded`` →
+``bank_processed`` / ``bank_rejected``, or ``withdrawn``), where the file is — the N-06 EFT file
+store for CPA 005 (``eft_file``: encrypted, numbered, validated) or A-06 Documents for the CSV
+(``document``) —, the file name and SHA-256, and when it was downloaded / confirmed with the
+person's confirmation (bank reference) or the rejection reason.
 
 ``StubSettings`` / ``StubPayment`` (P-06-T07) — the sandbox provider's own side, per
 organisation: the controls (``delay_seconds``, ``forced_outcome``, ``fail_on_nth``, ``fee_cents``,
@@ -62,6 +72,11 @@ class Route(models.TextChoices):
 BANK_FILE_KEY = "bank_file"
 
 
+class BankFileFormat(models.TextChoices):
+    CPA005 = "cpa005", _("CPA 005 credit file")
+    CSV = "csv", _("Bank bulk bill-payment CSV")
+
+
 class TaxPaymentRouteConfig(AuditedModel, OrgOwnedModel):
     """The organisation's tax-payment route (module docstring)."""
 
@@ -76,6 +91,20 @@ class TaxPaymentRouteConfig(AuditedModel, OrgOwnedModel):
         blank=True,
         related_name="+",
         verbose_name=_("default bank account"),
+    )
+    bank_file_format = models.CharField(
+        _("bank file format"),
+        max_length=8,
+        choices=BankFileFormat.choices,
+        default=BankFileFormat.CPA005,
+    )
+    bank_file_originator = models.ForeignKey(
+        "eft.EFTOriginator",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("EFT originator for the bank file"),
     )
 
     class Meta:
@@ -136,6 +165,26 @@ class TaxPaymentRouteConfig(AuditedModel, OrgOwnedModel):
                 )
         else:
             self.provider_key = ""
+        if self.bank_file_format not in BankFileFormat.values:
+            raise TaxProviderError.on(
+                "bank_file_format",
+                _("Choose a CPA 005 file or the bank's CSV."),
+                "taxproviders.route.bank_file_format",
+            )
+        if self.bank_file_originator_id is not None:
+            from numo9.eft.models import EFTOriginator
+
+            originator = EFTOriginator._base_manager.filter(pk=self.bank_file_originator_id).first()
+            if (
+                originator is None
+                or originator.organisation_id != self.organisation_id
+                or originator.deleted_at is not None
+            ):
+                raise TaxProviderError.on(
+                    "bank_file_originator",
+                    _("Choose one of this organisation's EFT services."),
+                    "taxproviders.route.originator",
+                )
         if self.source_account_id is not None:
             from numo9.banking.models import BankAccount
 
@@ -302,6 +351,80 @@ class StubPayment(OrgOwnedModel):
             ),
             models.CheckConstraint(
                 condition=models.Q(amount_cents__gt=0), name="taxproviders_stub_amount_positive"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.ref} · {self.raw_status}"
+
+
+class BankFileStatus(models.TextChoices):
+    FILE_READY = "file_ready", _("File ready")
+    DOWNLOADED = "downloaded", _("Downloaded — upload it to your bank")
+    BANK_PROCESSED = "bank_processed", _("Processed by the bank")
+    BANK_REJECTED = "bank_rejected", _("Rejected by the bank")
+    WITHDRAWN = "withdrawn", _("Withdrawn")
+
+
+class BankBillPaymentFile(OrgOwnedModel):
+    """A bill-payment file built for one payment (module docstring)."""
+
+    ref = models.CharField(_("reference"), max_length=40, unique=True)
+    idempotency_key = models.CharField(_("idempotency key"), max_length=120)
+    request_hash = models.CharField(_("request hash"), max_length=64)
+    obligation_ref = models.CharField(_("obligation"), max_length=120, blank=True)
+    agency = models.CharField(_("agency"), max_length=3)
+    program_account = models.CharField(_("program account"), max_length=20)
+    period_end = models.DateField(_("period end"), null=True, blank=True)
+    amount_cents = models.BigIntegerField(_("amount (cents)"))
+    format = models.CharField(_("format"), max_length=8, choices=BankFileFormat.choices)
+    raw_status = models.CharField(
+        _("status"),
+        max_length=16,
+        choices=BankFileStatus.choices,
+        default=BankFileStatus.FILE_READY,
+    )
+    eft_file = models.ForeignKey(
+        "eft.EFTFile",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("CPA 005 file"),
+    )
+    document = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("document"),
+    )
+    file_name = models.CharField(_("file name"), max_length=120)
+    sha256 = models.CharField(_("SHA-256"), max_length=64)
+    downloaded_at = models.DateTimeField(_("downloaded at"), null=True, blank=True)
+    confirmed_at = models.DateTimeField(_("confirmed at"), null=True, blank=True)
+    confirmation_no = models.CharField(_("confirmation number"), max_length=40, blank=True)
+    failure_reason = models.CharField(_("failure reason"), max_length=200, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("bank bill-payment file")
+        verbose_name_plural = _("bank bill-payment files")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "idempotency_key"), name="taxproviders_bankfile_key"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount_cents__gt=0), name="taxproviders_bankfile_amount"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(raw_status__in=BankFileStatus.values),
+                name="taxproviders_bankfile_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(eft_file__isnull=False) | models.Q(document__isnull=False),
+                name="taxproviders_bankfile_stored",
             ),
         ]
 

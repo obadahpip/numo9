@@ -31183,3 +31183,45 @@ msgstr "paiement bac à sable"
 
 msgid "sandbox payments"
 msgstr "paiements bac à sable"
+
+msgid "CPA 005 credit file"
+msgstr "Fichier de crédits CPA 005"
+
+msgid "Bank bulk bill-payment CSV"
+msgstr "CSV de paiement de factures en lot de la banque"
+
+msgid "bank file format"
+msgstr "format du fichier bancaire"
+
+msgid "EFT originator for the bank file"
+msgstr "service de TEF pour le fichier bancaire"
+
+msgid "Choose a CPA 005 file or the bank's CSV."
+msgstr "Choisissez un fichier CPA 005 ou le CSV de la banque."
+
+msgid "Choose one of this organisation's EFT services."
+msgstr "Choisissez l’un des services de TEF de cette organisation."
+
+msgid "Downloaded — upload it to your bank"
+msgstr "Téléchargé — versez-le dans votre site bancaire"
+
+msgid "Processed by the bank"
+msgstr "Traité par la banque"
+
+msgid "Rejected by the bank"
+msgstr "Refusé par la banque"
+
+msgid "program account"
+msgstr "compte de programme"
+
+msgid "CPA 005 file"
+msgstr "fichier CPA 005"
+
+msgid "downloaded at"
+msgstr "téléchargé le"
+
+msgid "bank bill-payment file"
+msgstr "fichier de paiement de factures bancaire"
+
+msgid "bank bill-payment files"
+msgstr "fichiers de paiement de factures bancaires"

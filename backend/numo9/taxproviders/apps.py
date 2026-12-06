@@ -22,3 +22,8 @@ class TaxProvidersConfig(AppConfig):
         # P-06-T09 / T10). Every organisation may choose them (no money moves).
         registry.register(StubTaxPaymentProvider, sandbox=True)
         registry.register(StubHttpProvider, sandbox=True)
+
+        # The bank-file route (P-06-T11): a CPA 005 or CSV bill-payment file.
+        from .adapters.bank_file import BankBillPaymentFileProvider
+
+        registry.register(BankBillPaymentFileProvider, route="bank_file")
