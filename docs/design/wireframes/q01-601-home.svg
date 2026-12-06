@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1480" viewBox="0 0 1440 1480" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Website home (desktop and mobile)">
+<title>Numo9 wireframe — Website home (desktop and mobile)</title>
+<rect x="0" y="0" width="1440" height="1480" fill="#FFFFFF"/>
+<text x="40" y="34" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Q-01 · Website — Home (desktop 1280 px shown at 50 %, mobile 360 px), mega-nav</text>
+<text x="40" y="56" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">One primary CTA (Start free trial) + one secondary (Try the demo); accountant path separated; prices/counter live from the catalogue API</text>
+<rect x="40" y="110" width="640" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="64" y="120" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="76.0" y="136.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="96" y="136.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<text x="170" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Products ▾</text>
+<text x="236.0" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Pricing</text>
+<text x="286.4" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">For accountants</text>
+<text x="378.4" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Demo</text>
+<text x="413.2" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Resources</text>
+<text x="470" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">EN | FR</text>
+<text x="520" y="137" font-size="10" fill="#FFFFFF" font-weight="600" text-anchor="start">Sign in</text>
+<rect x="562" y="121" width="96" height="22" rx="11.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="610.0" y="135.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<circle cx="664" cy="124" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="128" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="40" y="154" width="640" height="210" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="64" y="190" font-size="21" fill="#FFFFFF" font-weight="800" text-anchor="start">Canadian books, taxes and</text>
+<text x="64" y="216" font-size="21" fill="#FFFFFF" font-weight="800" text-anchor="start">payroll in one place.</text>
+<text x="64" y="244" font-size="10" fill="#D0D5DD" font-weight="400" text-anchor="start">Free for your accountant, clear for you. GST/HST, QST and</text>
+<text x="64" y="258" font-size="10" fill="#D0D5DD" font-weight="400" text-anchor="start">payroll built in.</text>
+<rect x="64" y="280" width="120" height="30" rx="15.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="124.0" y="298.6" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="194" y="280" width="110" height="30" rx="15.0" fill="#111111" stroke="#5B6472" stroke-width="1"/>
+<text x="249.0" y="298.6" font-size="10" fill="#FFFFFF" font-weight="600" text-anchor="middle">Try the demo</text>
+<rect x="424.0" y="178" width="217.60000000000002" height="162" rx="10" fill="#1F2329" stroke="#3A4049" stroke-width="1"/>
+<line x1="434.0" y1="198" x2="631.6" y2="198" stroke="#3A4049" stroke-width="1"/>
+<line x1="434.0" y1="222" x2="631.6" y2="222" stroke="#3A4049" stroke-width="1"/>
+<line x1="434.0" y1="246" x2="631.6" y2="246" stroke="#3A4049" stroke-width="1"/>
+<line x1="434.0" y1="270" x2="631.6" y2="270" stroke="#3A4049" stroke-width="1"/>
+<rect x="442.0" y="306" width="28.320000000000007" height="20" rx="3" fill="#2B3038" stroke="#2B3038" stroke-width="1"/>
+<rect x="478.32" y="292" width="28.320000000000007" height="34" rx="3" fill="#2B3038" stroke="#2B3038" stroke-width="1"/>
+<rect x="514.64" y="298" width="28.320000000000007" height="28" rx="3" fill="#2B3038" stroke="#2B3038" stroke-width="1"/>
+<rect x="550.96" y="274" width="28.320000000000007" height="52" rx="3" fill="#2B3038" stroke="#2B3038" stroke-width="1"/>
+<rect x="587.28" y="256" width="28.320000000000007" height="70" rx="3" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="532.8" y="350" font-size="8" fill="#5B6472" font-weight="400" text-anchor="middle">illustration (ledger lines)</text>
+<circle cx="664" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="174" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="40" y="364" width="640" height="174" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="64" y="388" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Five products, one ledger</text>
+<text x="64" y="406" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">Pick a package with the products you need; practice tools are free.</text>
+<rect x="64.0" y="422" width="110.4" height="92" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(72.0,432) scale(0.9)"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="74.0" y="472" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="74.0" y="482" width="90.4" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="74.0" y="493" width="54.24" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="184.4" y="422" width="110.4" height="92" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(192.4,432) scale(0.9)"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15l6-6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 9.5h.01" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 14.5h.01" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="194.4" y="472" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Tax</text>
+<rect x="194.4" y="482" width="90.4" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="194.4" y="493" width="54.24" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="304.8" y="422" width="110.4" height="92" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(312.8,432) scale(0.9)"><path d="M3 7h18v10H3z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 13.5h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5h3" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 10v4" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11.25h2.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 12.75h2.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="314.8" y="472" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Payroll</text>
+<rect x="314.8" y="482" width="90.4" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="314.8" y="493" width="54.24" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="425.20000000000005" y="422" width="110.4" height="92" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(433.20000000000005,432) scale(0.9)"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8l8 4 8-4" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v8" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="435.20000000000005" y="472" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="435.20000000000005" y="482" width="90.4" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="435.20000000000005" y="493" width="54.24" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="545.6" y="422" width="110.4" height="92" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(553.6,432) scale(0.9)"><path d="M4 20h16" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 16v-3" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16V9" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 16V5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7l2-2 2 2" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="555.6" y="472" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Finance</text>
+<rect x="555.6" y="482" width="90.4" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="555.6" y="493" width="54.24" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="664" cy="380" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="384" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="40" y="538" width="640" height="140" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<text x="64" y="572" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Why Numo9</text>
+<g transform="translate(64,584) scale(0.55)"><path d="M5 12.5l4 4L19 6.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="82" y="596" font-size="10" fill="#111111" font-weight="400" text-anchor="start">Fix an invoice: 101 becomes 101-1</text>
+<g transform="translate(64,606) scale(0.55)"><path d="M5 12.5l4 4L19 6.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="82" y="618" font-size="10" fill="#111111" font-weight="400" text-anchor="start">Bank accounts work from day one</text>
+<g transform="translate(64,628) scale(0.55)"><path d="M5 12.5l4 4L19 6.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="82" y="640" font-size="10" fill="#111111" font-weight="400" text-anchor="start">Accounting and tax books, one set of entries</text>
+<rect x="370.0" y="556" width="286.0" height="104" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="513.0" y="611.0" font-size="9" fill="#5B6472" font-weight="400" text-anchor="middle">simplified Numo9 screen</text>
+<circle cx="664" cy="554" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="558" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="40" y="678" width="640" height="70" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="64" y="706" font-size="14" fill="#111111" font-weight="800" text-anchor="start">Accountants never pay.</text>
+<text x="64" y="722" font-size="9" fill="#2B3038" font-weight="400" text-anchor="start">Free practice, every client, one workspace.</text>
+<rect x="526" y="699.0" width="130" height="28" rx="14" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="591" y="717.0" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">I'm an accountant →</text>
+<circle cx="664" cy="694" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="698" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="40" y="748" width="640" height="80" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="64" y="776" font-size="9" fill="#FFD100" font-weight="700" text-anchor="start" letter-spacing="1">FOUNDING OFFER</text>
+<text x="64" y="798" font-size="13" fill="#FFFFFF" font-weight="800" text-anchor="start">412 of 1,000 founding places left</text>
+<text x="64" y="814" font-size="9" fill="#D0D5DD" font-weight="400" text-anchor="start">Every product for the first 1,000 paying organisations</text>
+<rect x="536" y="774" width="120" height="8" rx="4" fill="#2B3038" stroke="#2B3038" stroke-width="1"/>
+<rect x="536" y="774" width="70" height="8" rx="4" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<circle cx="664" cy="764" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="768" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="40" y="828" width="640" height="70" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<rect x="64" y="842" width="592" height="42" rx="8" fill="#FFFFFF" stroke="#5B6472" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="360.0" y="867.0" font-size="9" fill="#5B6472" font-weight="500" text-anchor="middle">Genuine client testimonials only (client-supplied) — hidden until supplied</text>
+<circle cx="664" cy="844" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="848" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="40" y="898" width="640" height="70" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="64" y="926" font-size="14" fill="#111111" font-weight="800" text-anchor="start">Start your 30-day free trial</text>
+<text x="64" y="942" font-size="9" fill="#2B3038" font-weight="400" text-anchor="start">No card to start · prices before GST/HST</text>
+<rect x="526" y="919.0" width="130" height="28" rx="14" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="591" y="937.0" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">Start free trial</text>
+<circle cx="664" cy="914" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="918" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="40" y="968" width="640" height="100" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="64" y="992" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products</text>
+<rect x="64" y="1002" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="1012" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="1022" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="184" y="992" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company</text>
+<rect x="184" y="1002" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="1012" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="1022" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="304" y="992" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal</text>
+<rect x="304" y="1002" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="1012" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="1022" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="424" y="992" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help</text>
+<rect x="424" y="1002" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="1012" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="1022" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="64" y="1054" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="656" y="1054" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<circle cx="664" cy="984" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="988" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<rect x="39" y="88" width="642" height="981" rx="6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="40" y="89" width="640" height="20" rx="0" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="50" cy="99" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="62" cy="99" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="74" cy="99" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="80" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Desktop · /en</text>
+<rect x="760" y="120" width="300" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="772" y="130" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="784.0" y="146.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="804" y="146.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<rect x="996" y="132" width="22" height="20" rx="4" fill="#111111" stroke="#5B6472" stroke-width="1"/>
+<text x="1007" y="146" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">≡</text>
+<rect x="914" y="132" width="76" height="20" rx="10.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="952.0" y="145.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Free trial</text>
+<circle cx="1044" cy="134" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="138" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="760" y="164" width="300" height="230" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="772" y="200" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="start">Canadian books, taxes and</text>
+<text x="772" y="222" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="start">payroll in one place.</text>
+<text x="772" y="246" font-size="10" fill="#D0D5DD" font-weight="400" text-anchor="start">Free for your accountant, clear for you. GST/HST,</text>
+<text x="772" y="260" font-size="10" fill="#D0D5DD" font-weight="400" text-anchor="start">QST and payroll built in.</text>
+<rect x="772" y="282" width="276" height="30" rx="15.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="910.0" y="300.6" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="772" y="320" width="276" height="30" rx="15.0" fill="#111111" stroke="#5B6472" stroke-width="1"/>
+<text x="910.0" y="338.6" font-size="10" fill="#FFFFFF" font-weight="600" text-anchor="middle">Try the demo</text>
+<circle cx="1044" cy="180" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="184" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="760" y="394" width="300" height="342" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="772" y="418" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Five products, one ledger</text>
+<text x="772" y="436" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">Pick a package with the products you need; practice tools are free.</text>
+<rect x="772.0" y="452" width="276.0" height="44" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(780.0,462) scale(0.75)"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="804.0" y="478" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="772.0" y="506" width="276.0" height="44" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(780.0,516) scale(0.75)"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15l6-6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 9.5h.01" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 14.5h.01" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="804.0" y="532" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Tax</text>
+<rect x="772.0" y="560" width="276.0" height="44" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(780.0,570) scale(0.75)"><path d="M3 7h18v10H3z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 13.5h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5h3" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 10v4" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11.25h2.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 12.75h2.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="804.0" y="586" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Payroll</text>
+<rect x="772.0" y="614" width="276.0" height="44" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(780.0,624) scale(0.75)"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8l8 4 8-4" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v8" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="804.0" y="640" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="772.0" y="668" width="276.0" height="44" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(780.0,678) scale(0.75)"><path d="M4 20h16" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 16v-3" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16V9" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 16V5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7l2-2 2 2" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="804.0" y="694" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Finance</text>
+<circle cx="1044" cy="410" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="414" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="760" y="736" width="300" height="170" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<text x="772" y="762" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Why Numo9</text>
+<g transform="translate(772,772) scale(0.5)"><path d="M5 12.5l4 4L19 6.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="788" y="782" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Fix an invoice: 101 becomes 101-1</text>
+<g transform="translate(772,790) scale(0.5)"><path d="M5 12.5l4 4L19 6.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="788" y="800" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Bank accounts work from day one</text>
+<g transform="translate(772,808) scale(0.5)"><path d="M5 12.5l4 4L19 6.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="788" y="818" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Accounting and tax books, one set of entries</text>
+<rect x="772" y="830" width="276" height="60" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="910.0" y="864" font-size="8" fill="#5B6472" font-weight="400" text-anchor="middle">simplified Numo9 screen</text>
+<circle cx="1044" cy="752" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="756" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="760" y="906" width="300" height="96" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="772" y="934" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Accountants never pay.</text>
+<text x="772" y="950" font-size="9" fill="#2B3038" font-weight="400" text-anchor="start">Free practice, every client, one workspace.</text>
+<rect x="772" y="964" width="276" height="26" rx="13.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="910.0" y="980.6" font-size="10" fill="#111111" font-weight="600" text-anchor="middle">I'm an accountant →</text>
+<circle cx="1044" cy="922" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="926" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="760" y="1002" width="300" height="96" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="772" y="1030" font-size="9" fill="#FFD100" font-weight="700" text-anchor="start" letter-spacing="1">FOUNDING OFFER</text>
+<text x="772" y="1052" font-size="13" fill="#FFFFFF" font-weight="800" text-anchor="start">412 of 1,000 founding places left</text>
+<text x="772" y="1068" font-size="9" fill="#D0D5DD" font-weight="400" text-anchor="start">Every product for the first 1,000 paying organisations</text>
+<rect x="772" y="1076" width="276" height="8" rx="4" fill="#2B3038" stroke="#2B3038" stroke-width="1"/>
+<rect x="772" y="1076" width="160.07999999999998" height="8" rx="4" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<circle cx="1044" cy="1018" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="1022" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="760" y="1098" width="300" height="70" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<rect x="772" y="1112" width="276" height="42" rx="8" fill="#FFFFFF" stroke="#5B6472" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="910.0" y="1137.0" font-size="7.5" fill="#5B6472" font-weight="500" text-anchor="middle">Genuine client testimonials only (client-supplied) — hidden until supplied</text>
+<circle cx="1044" cy="1114" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="1118" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="760" y="1168" width="300" height="96" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="772" y="1196" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Start your 30-day free trial</text>
+<text x="772" y="1212" font-size="9" fill="#2B3038" font-weight="400" text-anchor="start">No card to start · prices before GST/HST</text>
+<rect x="772" y="1226" width="276" height="26" rx="13.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="910.0" y="1242.6" font-size="10" fill="#111111" font-weight="600" text-anchor="middle">Start free trial</text>
+<circle cx="1044" cy="1184" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="1188" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="760" y="1264" width="300" height="120" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="772.0" y="1288" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products ▾</text>
+<text x="922.0" y="1288" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company ▾</text>
+<text x="772.0" y="1322" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal ▾</text>
+<text x="922.0" y="1322" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help ▾</text>
+<text x="772" y="1370" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="1048" y="1370" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<circle cx="1044" cy="1280" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="1284" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<rect x="752" y="90" width="316" height="1310" rx="22" fill="none" stroke="#111111" stroke-width="2"/>
+<text x="760" y="80" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Mobile · /en</text>
+<text x="1110" y="80" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Products mega-nav (open)</text>
+<rect x="1110" y="110" width="300" height="300" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<g transform="translate(1126,130) scale(0.8)"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1156" y="142" font-size="11" fill="#111111" font-weight="700" text-anchor="start">Accounting</text>
+<text x="1156" y="156" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">one line on what it does</text>
+<g transform="translate(1126,176) scale(0.8)"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15l6-6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 9.5h.01" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 14.5h.01" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1156" y="188" font-size="11" fill="#111111" font-weight="700" text-anchor="start">Tax</text>
+<text x="1156" y="202" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">one line on what it does</text>
+<g transform="translate(1126,222) scale(0.8)"><path d="M3 7h18v10H3z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 13.5h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5h3" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 10v4" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11.25h2.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 12.75h2.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1156" y="234" font-size="11" fill="#111111" font-weight="700" text-anchor="start">Payroll</text>
+<text x="1156" y="248" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">one line on what it does</text>
+<g transform="translate(1126,268) scale(0.8)"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8l8 4 8-4" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v8" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1156" y="280" font-size="11" fill="#111111" font-weight="700" text-anchor="start">Inventory</text>
+<text x="1156" y="294" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">one line on what it does</text>
+<g transform="translate(1126,314) scale(0.8)"><path d="M4 20h16" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 16v-3" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16V9" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 16V5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7l2-2 2 2" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1156" y="326" font-size="11" fill="#111111" font-weight="700" text-anchor="start">Finance</text>
+<text x="1156" y="340" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">one line on what it does</text>
+<line x1="1122" y1="362" x2="1398" y2="362" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1126" y="386" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">Included free: Practice · Client portal</text>
+<text x="1394" y="386" font-size="9" fill="#1D4ED8" font-weight="600" text-anchor="end">Compare packages →</text>
+<circle cx="1400" cy="104" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="108" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">10</text>
+<text x="1110" y="440" font-size="10" fill="#111111" font-weight="400" text-anchor="start">Keyboard: Enter/Space opens, ↓ ↑ move, Esc closes and</text>
+<text x="1110" y="456" font-size="10" fill="#111111" font-weight="400" text-anchor="start">returns focus to “Products”; Tab leaves the menu.</text>
+<text x="1110" y="490" font-size="10" fill="#111111" font-weight="400" text-anchor="start">Locale switch EN | FR keeps the same page:</text>
+<text x="1110" y="506" font-size="10" fill="#111111" font-weight="400" text-anchor="start">/en/pricing ↔ /fr/pricing (hreflang pairs).</text>
+</svg>

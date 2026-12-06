@@ -1,0 +1,436 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2690" viewBox="0 0 1440 2690" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Resources, article, legal template, contact, error pages">
+<title>Numo9 wireframe — Resources, article, legal template, contact, error pages</title>
+<rect x="0" y="0" width="1440" height="2690" fill="#FFFFFF"/>
+<text x="40" y="34" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Q-01 · Website — Resources &amp; article (CMS), Legal template ×5, Contact, 404 / 500 (never a dead end)</text>
+<text x="40" y="56" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">CMS-driven pages (Q-03) arrive with Q-01-T10/T19; this frame fixes their layout and states</text>
+<rect x="40" y="110" width="640" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="64" y="120" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="76.0" y="136.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="96" y="136.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<text x="170" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Products ▾</text>
+<text x="236.0" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Pricing</text>
+<text x="286.4" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">For accountants</text>
+<text x="378.4" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Demo</text>
+<text x="413.2" y="137" font-size="10" fill="#FFD100" font-weight="600" text-anchor="start">Resources</text>
+<text x="470" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">EN | FR</text>
+<text x="520" y="137" font-size="10" fill="#FFFFFF" font-weight="600" text-anchor="start">Sign in</text>
+<rect x="562" y="121" width="96" height="22" rx="11.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="610.0" y="135.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="40" y="154" width="640" height="120" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<text x="64" y="184" font-size="9" fill="#5B6472" font-weight="700" text-anchor="start" letter-spacing="1">RESOURCES</text>
+<text x="64" y="208" font-size="21" fill="#111111" font-weight="800" text-anchor="start">Resources for owners and</text>
+<text x="64" y="234" font-size="21" fill="#111111" font-weight="800" text-anchor="start">accountants</text>
+<text x="64" y="262" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">Guides on GST/HST, payroll and closing your year — written</text>
+<text x="64" y="276" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">for Canada.</text>
+<circle cx="664" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="174" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="40" y="274" width="640" height="250" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="64.0" y="306" width="291.0" height="92" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74.0" y="356" font-size="10" fill="#111111" font-weight="700" text-anchor="start">GST/HST: monthly or quarterly?</text>
+<rect x="74.0" y="366" width="271.0" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="74.0" y="377" width="162.6" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="365.0" y="306" width="291.0" height="92" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="375.0" y="356" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Your first pay run</text>
+<rect x="375.0" y="366" width="271.0" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="375.0" y="377" width="162.6" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="64.0" y="408" width="291.0" height="92" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74.0" y="458" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Year-end checklist</text>
+<rect x="74.0" y="468" width="271.0" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="74.0" y="479" width="162.6" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="365.0" y="408" width="291.0" height="92" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="375.0" y="458" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Revised invoices explained</text>
+<rect x="375.0" y="468" width="271.0" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="375.0" y="479" width="162.6" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="664" cy="290" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="294" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="40" y="524" width="640" height="100" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="64" y="548" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products</text>
+<rect x="64" y="558" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="568" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="578" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="184" y="548" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company</text>
+<rect x="184" y="558" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="568" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="578" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="304" y="548" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal</text>
+<rect x="304" y="558" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="568" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="578" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="424" y="548" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help</text>
+<rect x="424" y="558" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="568" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="578" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="64" y="610" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="656" y="610" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="39" y="88" width="642" height="537" rx="6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="40" y="89" width="640" height="20" rx="0" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="50" cy="99" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="62" cy="99" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="74" cy="99" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="80" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Desktop · /en/resources</text>
+<rect x="40" y="694" width="640" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="64" y="704" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="76.0" y="720.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="96" y="720.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<text x="170" y="721" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Products ▾</text>
+<text x="236.0" y="721" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Pricing</text>
+<text x="286.4" y="721" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">For accountants</text>
+<text x="378.4" y="721" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Demo</text>
+<text x="413.2" y="721" font-size="10" fill="#FFD100" font-weight="600" text-anchor="start">Resources</text>
+<text x="470" y="721" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">EN | FR</text>
+<text x="520" y="721" font-size="10" fill="#FFFFFF" font-weight="600" text-anchor="start">Sign in</text>
+<rect x="562" y="705" width="96" height="22" rx="11.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="610.0" y="719.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="40" y="738" width="640" height="260" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="160.0" y="764" font-size="8.5" fill="#1D4ED8" font-weight="600" text-anchor="start">Resources › Payroll</text>
+<text x="160.0" y="790" font-size="16" fill="#111111" font-weight="800" text-anchor="start">Your first pay run in Numo9</text>
+<text x="160.0" y="808" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">2026-11-20 · 6 min read</text>
+<rect x="160.0" y="820" width="400" height="70" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="360.0" y="859" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="middle">image (alt text required)</text>
+<rect x="160.0" y="906" width="400" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="160.0" y="920" width="400" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="160.0" y="934" width="400" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="160.0" y="948" width="400" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="160.0" y="962" width="400" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="160.0" y="976" width="240.0" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<text x="160.0" y="978" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">Prose width 720 px · CMS rich text (sanitised)</text>
+<circle cx="664" cy="754" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="758" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="40" y="998" width="640" height="70" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="64" y="1026" font-size="14" fill="#111111" font-weight="800" text-anchor="start">Try it on sample books</text>
+<rect x="526" y="1019.0" width="130" height="28" rx="14" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="591" y="1037.0" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">Open the demo</text>
+<rect x="40" y="1068" width="640" height="100" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="64" y="1092" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products</text>
+<rect x="64" y="1102" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="1112" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="1122" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="184" y="1092" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company</text>
+<rect x="184" y="1102" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="1112" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="1122" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="304" y="1092" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal</text>
+<rect x="304" y="1102" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="1112" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="1122" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="424" y="1092" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help</text>
+<rect x="424" y="1102" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="1112" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="1122" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="64" y="1154" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="656" y="1154" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="39" y="672" width="642" height="497" rx="6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="40" y="673" width="640" height="20" rx="0" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="50" cy="683" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="62" cy="683" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="74" cy="683" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="664" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Desktop · /en/resources/&lt;slug&gt;</text>
+<rect x="40" y="1238" width="640" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="64" y="1248" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="76.0" y="1264.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="96" y="1264.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<text x="170" y="1265" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Products ▾</text>
+<text x="236.0" y="1265" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Pricing</text>
+<text x="286.4" y="1265" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">For accountants</text>
+<text x="378.4" y="1265" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Demo</text>
+<text x="413.2" y="1265" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Resources</text>
+<text x="470" y="1265" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">EN | FR</text>
+<text x="520" y="1265" font-size="10" fill="#FFFFFF" font-weight="600" text-anchor="start">Sign in</text>
+<rect x="562" y="1249" width="96" height="22" rx="11.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="610.0" y="1263.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="40" y="1282" width="640" height="230" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="64" y="1302" width="150" height="150" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="76" y="1326" font-size="9.5" fill="#111111" font-weight="400" text-anchor="start">Terms</text>
+<text x="76" y="1350" font-size="9.5" fill="#111111" font-weight="700" text-anchor="start">Privacy (PIPEDA)</text>
+<text x="76" y="1374" font-size="9.5" fill="#111111" font-weight="400" text-anchor="start">Acceptable use</text>
+<text x="76" y="1398" font-size="9.5" fill="#111111" font-weight="400" text-anchor="start">Cookies</text>
+<text x="76" y="1422" font-size="9.5" fill="#111111" font-weight="400" text-anchor="start">Security</text>
+<text x="234" y="1322" font-size="15" fill="#111111" font-weight="800" text-anchor="start">Privacy policy</text>
+<text x="234" y="1338" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">Last updated 2026-12-01 · Version 1.0</text>
+<rect x="234" y="1348" width="422" height="24" rx="6" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="242" y="1364" font-size="8.5" fill="#93370D" font-weight="600" text-anchor="start">For client review — text supplied by the client</text>
+<rect x="234" y="1386" width="422" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="234" y="1398" width="422" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="234" y="1410" width="422" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="234" y="1422" width="422" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="234" y="1434" width="422" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="234" y="1446" width="422" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="234" y="1458" width="253.2" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="664" cy="1298" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="1302" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="40" y="1512" width="640" height="100" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="64" y="1536" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products</text>
+<rect x="64" y="1546" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="1556" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="1566" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="184" y="1536" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company</text>
+<rect x="184" y="1546" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="1556" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="1566" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="304" y="1536" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal</text>
+<rect x="304" y="1546" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="1556" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="1566" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="424" y="1536" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help</text>
+<rect x="424" y="1546" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="1556" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="1566" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="64" y="1598" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="656" y="1598" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="39" y="1216" width="642" height="397" rx="6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="40" y="1217" width="640" height="20" rx="0" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="50" cy="1227" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="62" cy="1227" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="74" cy="1227" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="1208" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Desktop · /en/legal/privacy</text>
+<rect x="40" y="1682" width="640" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="64" y="1692" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="76.0" y="1708.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="96" y="1708.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<text x="170" y="1709" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Products ▾</text>
+<text x="236.0" y="1709" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Pricing</text>
+<text x="286.4" y="1709" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">For accountants</text>
+<text x="378.4" y="1709" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Demo</text>
+<text x="413.2" y="1709" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Resources</text>
+<text x="470" y="1709" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">EN | FR</text>
+<text x="520" y="1709" font-size="10" fill="#FFFFFF" font-weight="600" text-anchor="start">Sign in</text>
+<rect x="562" y="1693" width="96" height="22" rx="11.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="610.0" y="1707.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="40" y="1726" width="640" height="120" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<text x="64" y="1756" font-size="9" fill="#5B6472" font-weight="700" text-anchor="start" letter-spacing="1">CONTACT</text>
+<text x="64" y="1780" font-size="21" fill="#111111" font-weight="800" text-anchor="start">Talk to the Numo9 team</text>
+<text x="64" y="1808" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">Questions about packages, moving from another ledger, or</text>
+<text x="64" y="1822" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">partnering as an accountant.</text>
+<circle cx="664" cy="1742" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="1746" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="40" y="1846" width="640" height="170" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="64" y="1858" width="592" height="146" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="360.0" y="1934.0" font-size="9" fill="#5B6472" font-weight="500" text-anchor="middle">Contact form (Q-02: name, email, topic, message, consent) — success state inline</text>
+<rect x="40" y="2016" width="640" height="100" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="64" y="2040" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products</text>
+<rect x="64" y="2050" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="2060" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="2070" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="184" y="2040" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company</text>
+<rect x="184" y="2050" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="2060" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="2070" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="304" y="2040" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal</text>
+<rect x="304" y="2050" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="2060" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="2070" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="424" y="2040" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help</text>
+<rect x="424" y="2050" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="2060" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="2070" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="64" y="2102" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="656" y="2102" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="39" y="1660" width="642" height="457" rx="6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="40" y="1661" width="640" height="20" rx="0" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="50" cy="1671" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="62" cy="1671" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="74" cy="1671" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="1652" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Desktop · /en/contact</text>
+<rect x="40" y="2186" width="640" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="64" y="2196" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="76.0" y="2212.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="96" y="2212.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<text x="170" y="2213" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Products ▾</text>
+<text x="236.0" y="2213" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Pricing</text>
+<text x="286.4" y="2213" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">For accountants</text>
+<text x="378.4" y="2213" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Demo</text>
+<text x="413.2" y="2213" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Resources</text>
+<text x="470" y="2213" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">EN | FR</text>
+<text x="520" y="2213" font-size="10" fill="#FFFFFF" font-weight="600" text-anchor="start">Sign in</text>
+<rect x="562" y="2197" width="96" height="22" rx="11.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="610.0" y="2211.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="40" y="2230" width="640" height="270" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="64" y="2270" font-size="30" fill="#8A6500" font-weight="800" text-anchor="start">404</text>
+<text x="64" y="2296" font-size="14" fill="#111111" font-weight="800" text-anchor="start">We couldn't find that page</text>
+<text x="64" y="2314" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">The link may be old. Search the site or pick a page below.</text>
+<rect x="64" y="2326" width="414.4" height="28" rx="6" fill="#FFFFFF" stroke="#7A8494" stroke-width="1"/>
+<text x="74" y="2344" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">Search Numo9 (pages, products)…</text>
+<rect x="64.0" y="2368" width="189.33333333333334" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74.0" y="2386" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Home →</text>
+<rect x="261.33333333333337" y="2368" width="189.33333333333334" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="271.33333333333337" y="2386" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Pricing →</text>
+<rect x="458.6666666666667" y="2368" width="189.33333333333334" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="468.6666666666667" y="2386" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Products →</text>
+<rect x="64.0" y="2402" width="189.33333333333334" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74.0" y="2420" font-size="9" fill="#111111" font-weight="600" text-anchor="start">For accountants →</text>
+<rect x="261.33333333333337" y="2402" width="189.33333333333334" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="271.33333333333337" y="2420" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Demo →</text>
+<rect x="458.6666666666667" y="2402" width="189.33333333333334" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="468.6666666666667" y="2420" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Contact →</text>
+<text x="64" y="2480" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">500: “Something went wrong on our side” + reference + Try again + Home</text>
+<circle cx="664" cy="2246" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="2250" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="40" y="2500" width="640" height="100" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="64" y="2524" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products</text>
+<rect x="64" y="2534" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="2544" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="2554" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="184" y="2524" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company</text>
+<rect x="184" y="2534" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="2544" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="2554" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="304" y="2524" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal</text>
+<rect x="304" y="2534" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="2544" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="2554" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="424" y="2524" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help</text>
+<rect x="424" y="2534" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="2544" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="2554" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="64" y="2586" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="656" y="2586" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="39" y="2164" width="642" height="437" rx="6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="40" y="2165" width="640" height="20" rx="0" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="50" cy="2175" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="62" cy="2175" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="74" cy="2175" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="2156" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Desktop · /en/missing (404)</text>
+<rect x="760" y="120" width="300" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="772" y="130" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="784.0" y="146.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="804" y="146.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<rect x="1022" y="132" width="22" height="20" rx="4" fill="#111111" stroke="#5B6472" stroke-width="1"/>
+<text x="1033" y="146" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">≡</text>
+<rect x="940" y="132" width="76" height="20" rx="10.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="978.0" y="145.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Free trial</text>
+<rect x="760" y="164" width="300" height="150" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<text x="772" y="194" font-size="9" fill="#5B6472" font-weight="700" text-anchor="start" letter-spacing="1">RESOURCES</text>
+<text x="772" y="218" font-size="17" fill="#111111" font-weight="800" text-anchor="start">Resources for owners and</text>
+<text x="772" y="240" font-size="17" fill="#111111" font-weight="800" text-anchor="start">accountants</text>
+<text x="772" y="264" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">Guides on GST/HST, payroll and closing your year</text>
+<text x="772" y="278" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">— written for Canada.</text>
+<circle cx="1044" cy="180" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="184" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="760" y="314" width="300" height="262" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="772.0" y="346" width="276.0" height="44" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782.0" y="372" font-size="10" fill="#111111" font-weight="700" text-anchor="start">GST/HST: monthly or quarterly?</text>
+<rect x="772.0" y="400" width="276.0" height="44" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782.0" y="426" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Your first pay run</text>
+<rect x="772.0" y="454" width="276.0" height="44" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782.0" y="480" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Year-end checklist</text>
+<rect x="772.0" y="508" width="276.0" height="44" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782.0" y="534" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Revised invoices explained</text>
+<circle cx="1044" cy="330" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="334" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="760" y="576" width="300" height="120" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="772.0" y="600" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products ▾</text>
+<text x="922.0" y="600" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company ▾</text>
+<text x="772.0" y="634" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal ▾</text>
+<text x="922.0" y="634" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help ▾</text>
+<text x="772" y="682" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="1048" y="682" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="752" y="90" width="316" height="622" rx="22" fill="none" stroke="#111111" stroke-width="2"/>
+<text x="760" y="80" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Mobile · /en/resources</text>
+<rect x="760" y="776" width="300" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="772" y="786" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="784.0" y="802.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="804" y="802.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<rect x="1022" y="788" width="22" height="20" rx="4" fill="#111111" stroke="#5B6472" stroke-width="1"/>
+<text x="1033" y="802" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">≡</text>
+<rect x="940" y="788" width="76" height="20" rx="10.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="978.0" y="801.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Free trial</text>
+<rect x="760" y="820" width="300" height="260" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="772.0" y="846" font-size="8.5" fill="#1D4ED8" font-weight="600" text-anchor="start">Resources › Payroll</text>
+<text x="772.0" y="872" font-size="13" fill="#111111" font-weight="800" text-anchor="start">Your first pay run in Numo9</text>
+<text x="772.0" y="890" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">2026-11-20 · 6 min read</text>
+<rect x="772.0" y="902" width="276" height="70" rx="8" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="910.0" y="941" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="middle">image (alt text required)</text>
+<rect x="772.0" y="988" width="276" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="772.0" y="1002" width="276" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="772.0" y="1016" width="276" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="772.0" y="1030" width="276" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="772.0" y="1044" width="276" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="772.0" y="1058" width="165.6" height="6" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<text x="772.0" y="1060" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">Prose width 720 px · CMS rich text (sanitised)</text>
+<circle cx="1044" cy="836" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="840" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="760" y="1080" width="300" height="96" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="772" y="1108" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Try it on sample books</text>
+<rect x="772" y="1138" width="276" height="26" rx="13.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="910.0" y="1154.6" font-size="10" fill="#111111" font-weight="600" text-anchor="middle">Open the demo</text>
+<rect x="760" y="1176" width="300" height="120" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="772.0" y="1200" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products ▾</text>
+<text x="922.0" y="1200" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company ▾</text>
+<text x="772.0" y="1234" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal ▾</text>
+<text x="922.0" y="1234" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help ▾</text>
+<text x="772" y="1282" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="1048" y="1282" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="752" y="746" width="316" height="566" rx="22" fill="none" stroke="#111111" stroke-width="2"/>
+<text x="760" y="736" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Mobile · article</text>
+<rect x="1100" y="196" width="300" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="1112" y="206" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1124.0" y="222.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="1144" y="222.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<rect x="1362" y="208" width="22" height="20" rx="4" fill="#111111" stroke="#5B6472" stroke-width="1"/>
+<text x="1373" y="222" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">≡</text>
+<rect x="1280" y="208" width="76" height="20" rx="10.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1318.0" y="221.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Free trial</text>
+<rect x="1100" y="240" width="300" height="230" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="1112" y="252" width="276" height="26" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1122" y="269" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Privacy (PIPEDA) ▾ — other legal pages</text>
+<text x="1112" y="306" font-size="15" fill="#111111" font-weight="800" text-anchor="start">Privacy policy</text>
+<text x="1112" y="322" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">Last updated 2026-12-01 · Version 1.0</text>
+<rect x="1112" y="332" width="276" height="24" rx="6" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="1120" y="348" font-size="8.5" fill="#93370D" font-weight="600" text-anchor="start">For client review — text supplied by the client</text>
+<rect x="1112" y="368" width="276" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="1112" y="380" width="276" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="1112" y="392" width="276" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="1112" y="404" width="276" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="1112" y="416" width="276" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="1112" y="428" width="276" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<rect x="1112" y="440" width="165.6" height="5" rx="3" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="1384" cy="256" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1384" y="260" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="1100" y="470" width="300" height="120" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1112.0" y="494" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products ▾</text>
+<text x="1262.0" y="494" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company ▾</text>
+<text x="1112.0" y="528" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal ▾</text>
+<text x="1262.0" y="528" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help ▾</text>
+<text x="1112" y="576" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="1388" y="576" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="1092" y="166" width="316" height="440" rx="22" fill="none" stroke="#111111" stroke-width="2"/>
+<text x="1100" y="156" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Mobile · legal</text>
+<rect x="1100" y="670" width="300" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="1112" y="680" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1124.0" y="696.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="1144" y="696.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<rect x="1362" y="682" width="22" height="20" rx="4" fill="#111111" stroke="#5B6472" stroke-width="1"/>
+<text x="1373" y="696" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">≡</text>
+<rect x="1280" y="682" width="76" height="20" rx="10.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1318.0" y="695.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Free trial</text>
+<rect x="1100" y="714" width="300" height="270" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="1112" y="754" font-size="22" fill="#8A6500" font-weight="800" text-anchor="start">404</text>
+<text x="1112" y="780" font-size="14" fill="#111111" font-weight="800" text-anchor="start">We couldn't find that page</text>
+<text x="1112" y="798" font-size="7.5" fill="#5B6472" font-weight="400" text-anchor="start">The link may be old. Search the site or pick a page below.</text>
+<rect x="1112" y="810" width="276" height="28" rx="6" fill="#FFFFFF" stroke="#7A8494" stroke-width="1"/>
+<text x="1122" y="828" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">Search Numo9 (pages, products)…</text>
+<rect x="1112.0" y="852" width="130.0" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1122.0" y="870" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Home →</text>
+<rect x="1250.0" y="852" width="130.0" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1260.0" y="870" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Pricing →</text>
+<rect x="1112.0" y="886" width="130.0" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1122.0" y="904" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Products →</text>
+<rect x="1250.0" y="886" width="130.0" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1260.0" y="904" font-size="9" fill="#111111" font-weight="600" text-anchor="start">For accountants →</text>
+<rect x="1112.0" y="920" width="130.0" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1122.0" y="938" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Demo →</text>
+<rect x="1250.0" y="920" width="130.0" height="28" rx="6" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1260.0" y="938" font-size="9" fill="#111111" font-weight="600" text-anchor="start">Contact →</text>
+<text x="1112" y="964" font-size="7" fill="#5B6472" font-weight="400" text-anchor="start">500: “Something went wrong on our side” + reference + Try again + Home</text>
+<circle cx="1384" cy="730" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1384" y="734" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="1100" y="984" width="300" height="120" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1112.0" y="1008" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products ▾</text>
+<text x="1262.0" y="1008" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company ▾</text>
+<text x="1112.0" y="1042" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal ▾</text>
+<text x="1262.0" y="1042" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help ▾</text>
+<text x="1112" y="1090" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="1388" y="1090" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="1092" y="640" width="316" height="480" rx="22" fill="none" stroke="#111111" stroke-width="2"/>
+<text x="1100" y="630" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Mobile · 404</text>
+</svg>

@@ -5233,3 +5233,142 @@ Rules fixed here (binding for O-02-T02 … T19):
 | 3 | Consent | Checkbox with the consent text; signing records the evidence |
 | 4 | Re-issue | A new version withdraws the pending signature; a signed letter is locked |
 | 5 | Certificate | Signer, time, IP, browser, fingerprint; verification detects an altered PDF |
+## Q-01 · Public website (Q-01-T03)
+
+Phase 4, deliverable Q-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+§3 and the Q-01 card; gaps 61 and 41). Low-fidelity frames 601–606 for **every page and both
+sign-up funnels**, desktop (1280 px shown at 50 %) and mobile (360 px) drawn from the same section
+order, plus the web brand sheet 600 (Q-01-T02). Sitemap, audiences and wording come from
+`design/website/content-strategy.md` (Q-01-T01). Same conventions as above: yellow numbered
+markers, legend under each frame. Package names and prices are deliberately shown as
+"Package A / $—": they are always read live from the catalogue (U-02), never designed in.
+
+The design is **original**: no layout, copy, illustration or code is taken from Xero or from any
+other company's site, including sites shown only as a quality reference.
+
+**Sign-off: pending — review with the project lead and the client.** No Figma access was available;
+the SVG frames import into Figma as editable layers. The hi-fi pass is Q-01-T04 and the usability
+test with three visitors is Q-01-T27.
+
+Rules fixed here (binding for Q-01-T05 … T27):
+
+- **One primary CTA per page** (Start free trial on Home, product and pricing pages; Create my free
+  practice on For Accountants; Open the demo on Demo) and at most one secondary. "Sign in" and the
+  locale switch (EN | FR, same page in the other language) are always in the header.
+- **Accountants are a separate path** — own page, own funnel, own band on Home; never a trial.
+- **Live data only.** Prices, package contents and the founding counter come from the public
+  catalogue API (Q-01-T06); when it is unreachable the build-time snapshot renders with an amber
+  "Prices as of <date>" note. Prices are always before GST/HST, with the note on the page.
+- **Pricing on mobile** is stacked cards with a sticky package selector; the feature matrix keeps a
+  sticky header and collapsible product groups at every width; it is the same matrix as in the app
+  (gap-61).
+- **Funnels have at most three steps** and send **one** sign-up request at the end, so nothing is
+  created before the last step; values survive Back; focus moves to each step's heading; server
+  errors land on their field (duplicate BN / email from U-05 with the way forward).
+- **Demo**: one button, a three-step progress panel (announced politely), the demo opens in under
+  10 s (U-07); rate-limit and failure messages say what to do next.
+- **Never a dead end**: the 404 has search and six key links; the 500 shows a reference, Try again
+  and Home.
+- **Testimonials**: a placeholder slot for genuine, client-supplied quotes only — hidden on the
+  public page until supplied.
+
+### Q-01.0 Web brand sheet
+
+![Website brand sheet](wireframes/q01-600-web-brand-sheet.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Palette | Website colours are aliases of the core tokens (`web-tokens.json`) |
+| 2 | Contrast | Every text pair ≥ 4.5:1; black-on-yellow and yellow-on-black ≥ 7:1; never yellow text on white |
+| 3 | Type | Display scale 30–56 px, lead 20 px, eyebrow 13 px; body never under 16 px |
+| 4 | Icons | 24 px grid, 1.75 stroke, outline only; black on light, yellow on ink |
+| 5 | Illustration | "Ledger lines": one yellow shape per illustration, reduced motion respected |
+
+### Q-01.1 Home and mega-nav
+
+![Website home, desktop and mobile, with the products mega-nav](wireframes/q01-601-home.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Logo, Products mega-nav, Pricing, For accountants, Demo, Resources, EN \| FR, Sign in, Start free trial; mobile: trial button + menu |
+| 2 | Hero | Core promise, one line of proof, Start free trial + Try the demo; ledger-lines illustration (desktop) |
+| 3 | Product tiles | Five products with icons; each opens its product page |
+| 4 | Differentiators | Revisions (101 → 101-1), never-locked bank accounts, two books; simplified Numo9 screen |
+| 5 | Accountant band | "Accountants never pay." → For Accountants |
+| 6 | Founding band | Live "x of 1,000 left" with a progress bar; "Founding offer complete" when 0 |
+| 7 | Social proof | Placeholder for genuine client testimonials only; hidden until supplied |
+| 8 | CTA band | Start your 30-day free trial, no card to start |
+| 9 | Footer | Products, company, legal, help; prices before GST/HST; status link; EN \| FR |
+| 10 | Mega-nav | Five products with one line each, free Practice and portal, Compare packages; Esc closes, focus returns |
+
+### Q-01.2 Products overview and product page template
+
+![Products overview and the product page template](wireframes/q01-602-products.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Overview heading | Products eyebrow, H1, Compare packages + Try the demo |
+| 2 | Product grid | Five products plus the free Practice and Client portal |
+| 3 | Recommender band | Three questions → a suggested package (Pricing) |
+| 4 | Product hero | Product eyebrow and benefit H1 (CMS hero block) |
+| 5 | Highlights | CMS feature-highlight block with three checked lines and a simplified screen |
+| 6 | Feature grid | CMS feature grid |
+| 7 | Included in | Packages that include this product, live from the catalogue, with "from" price |
+| 8 | FAQ | CMS FAQ block (accordion) |
+| 9 | CTA band | Start your 30-day free trial |
+
+### Q-01.3 Packages & Pricing
+
+![Packages and pricing page, desktop and mobile](wireframes/q01-603-pricing.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Founding counter | Live "x of 1,000 founding places left"; closed state "Founding offer complete" |
+| 2 | Recommender | Three yes/no questions → suggested package from live data (aria-live), highlights the card |
+| 3 | Package cards | Name, founding badge, price per month or year before GST/HST, products, free sets, user limit, Start free trial + Subscribe now; mobile: sticky selector + stacked cards |
+| 4 | Feature matrix | Same rows as the in-app matrix (gap-61); sticky header; groups expand/collapse |
+| 5 | Snapshot note | Shown only when the catalogue API is unreachable: "Prices as of <date>" |
+| 6 | FAQ | Before GST/HST, switching, after the trial, accountants free |
+
+### Q-01.4 For Accountants and Demo
+
+![For accountants and demo pages](wireframes/q01-604-accountants-demo.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Accountant hero | "Accountants never pay." Create my free practice + Open the demo |
+| 2 | Workspace tiles | Client directory, client portal, deadlines & filings, two books |
+| 3 | How it works | Three steps: free practice, invite clients, clients choose their package |
+| 4 | FAQ | Free forever, who pays, moving clients |
+| 5 | CTA band | Create my free practice |
+| 6 | Demo hero | No account needed; nothing sent or charged; Open the demo |
+| 7 | Progress | Three steps with a bar after the click; then the demo organisation opens (< 10 s) |
+| 8 | Errors | Rate limit (try in an hour or start a trial), offline, server error with reference |
+| 9 | CTA band | Start free trial |
+
+### Q-01.5 Sign-up funnels
+
+![Accountant and organisation trial funnels](wireframes/q01-605-funnels.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Accountant · Account | Name, email, password with strength meter; Continue (no request yet) |
+| 2 | Accountant · Practice | Practice name, province or territory; "free for accountants, always"; Create my practice sends the request |
+| 3 | Accountant · Verify | Check your email (3 days), spam hint, use another address |
+| 4 | Trial · Account | Same account step |
+| 5 | Trial · Business | Business name, province, BN optional (checked once per trial); duplicate BN → message + "choose a package" |
+| 6 | Trial · Package | Live packages (pre-selected from ?package=), trial = every product for 30 days; Start my trial → check your email |
+| 7 | Desktop | Same steps in a centred 480 px card |
+
+### Q-01.6 Resources, legal, contact and error pages
+
+![Resources, article, legal template, contact, 404 and 500](wireframes/q01-606-resources-legal-errors.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Resources heading | Eyebrow, H1, one line |
+| 2 | Article cards | CMS blog posts (Q-03), two columns on desktop |
+| 3 | Article | Breadcrumb, H1, date and reading time, image with alt text, 720 px prose |
+| 4 | Legal template ×5 | Side list of the five legal pages (select on mobile), version and date, "For client review" note until the client's text is in |
+| 5 | Contact | Q-02 form with inline success |
+| 6 | 404 / 500 | Search + six key links; 500 with reference, Try again, Home |
