@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2075   Remaining: 712   Progress: 74.45%
+TOTAL ATOMIC TASKS: 2787   Completed: 2076   Remaining: 711   Progress: 74.49%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2416,7 +2416,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-10-T04 — "On behalf of practice" attribution in audit and approvals
 ✅ N-10-T05 — API /practice/payroll/overview/
 ✅ N-10-T06 — Practice payroll overview UI + launch org wizard
-❌ N-10-T07 — V-04 dashboard tile "Payroll due / remittances due"
+✅ N-10-T07 — V-04 dashboard tile "Payroll due / remittances due"
 ✅ N-10-T08 — Security tests: assignment revoked → 404 on every payroll endpoint of that org
 ✅ N-10-T09 — Docs + i18n
 
