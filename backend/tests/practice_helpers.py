@@ -22,3 +22,25 @@ def service(practice: Practice, name: str = "Monthly bookkeeping", **fields: Any
         row.full_clean(exclude=["practice", "created_by"])
         row.save()
     return row
+
+
+def registered_books(firm: Practice, name: str = "Lakeview CPA (books)", *, rt: bool = True) -> Any:
+    """The practice's billing organisation (served by it), GST/HST-registered when ``rt``."""
+    import datetime as dt
+
+    from numo9.orgsettings.models import TaxRegistration
+    from numo9.practice.settings import set_billing_organisation
+    from numo9.tenancy.context import org_context
+    from tests.workspace_helpers import client_org
+
+    books = client_org(firm, name)
+    if rt:
+        with org_context(books):
+            TaxRegistration(
+                organisation=books,
+                type="rt",
+                number="123456782RT0001",
+                effective_from=dt.date(2020, 1, 1),
+            ).save()
+    set_billing_organisation(firm, books)
+    return books

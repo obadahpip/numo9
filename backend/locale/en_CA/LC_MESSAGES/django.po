@@ -29924,3 +29924,51 @@ msgstr ""
 
 msgid "Another price of this service is already in force on some of these days."
 msgstr ""
+
+msgid "Choose a sales tax code — purchase codes can't be charged to clients."
+msgstr ""
+
+#, python-format
+msgid "%(code)s isn't a sales tax code in force on %(date)s in %(organisation)s."
+msgstr ""
+
+msgid "Enter the price as an amount, e.g. 350.00."
+msgstr ""
+
+msgid "A price is 0.00 or more."
+msgstr ""
+
+msgid "A price change starts today or later — past prices are never rewritten."
+msgstr ""
+
+#, python-format
+msgid "A later price starts on %(date)s: remove it first."
+msgstr ""
+
+msgid "Only a price that hasn't started yet can be removed."
+msgstr ""
+
+msgid "Remove the later prices first."
+msgstr ""
+
+msgid "Choose one of the practice's categories."
+msgstr ""
+
+#, python-format
+msgid "Another service already uses the code %(code)s."
+msgstr ""
+
+msgid "Give the service a price (0.00 for free)."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is on %(count)d engagements, so it can't be deleted. Archive it instead: it stays on those engagements and can't be bought."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is archived and can't be bought."
+msgstr ""
+
+#, python-format
+msgid "%(name)s has no price on that day."
+msgstr ""

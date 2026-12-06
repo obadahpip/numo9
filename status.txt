@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1976   Remaining: 811   Progress: 70.90%
+TOTAL ATOMIC TASKS: 2787   Completed: 1977   Remaining: 810   Progress: 70.94%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2429,7 +2429,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-01-T02 — PracticeOwnedModel base (practice FK, created_by, timestamps, soft-delete) if not present + practice-scoped manager
 ✅ O-01-T03 — ServiceCategory and Service models (name, code, description, category, billing_type, unit_label, default_tax_code, portal_visible, deliverables JSON schema, archived_at) + migration
 ✅ O-01-T04 — ServicePrice effective-dated model (service, amount, currency CAD, effective_from, effective_to) with no-overlap DB exclusion constraint
-❌ O-01-T05 — ServiceCatalogService (create/update/archive, price_on(date)) with validation: sales tax code, amount ≥ 0, archived not purchasable
+✅ O-01-T05 — ServiceCatalogService (create/update/archive, price_on(date)) with validation: sales tax code, amount ≥ 0, archived not purchasable
 ❌ O-01-T06 — Register permissions practice.services.view/manage and feature key practice.services (always-on for practices)
 ❌ O-01-T07 — DRF endpoints /api/v1/practice/services/ (list/create/retrieve/update/archive) + /prices/ sub-resource; filters, search
 ❌ O-01-T08 — Audit hooks for service and price changes (field diffs)

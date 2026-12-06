@@ -31654,6 +31654,54 @@ msgstr "prix des services"
 msgid "Another price of this service is already in force on some of these days."
 msgstr "Un autre prix de ce service est déjà en vigueur certains de ces jours."
 
+msgid "Choose a sales tax code — purchase codes can't be charged to clients."
+msgstr "Choisissez un code de taxe de vente — les codes d’achat ne peuvent pas être facturés aux clients."
+
+#, python-format
+msgid "%(code)s isn't a sales tax code in force on %(date)s in %(organisation)s."
+msgstr "%(code)s n’est pas un code de taxe de vente en vigueur le %(date)s dans %(organisation)s."
+
+msgid "Enter the price as an amount, e.g. 350.00."
+msgstr "Entrez le prix sous forme de montant, p. ex. 350,00."
+
+msgid "A price is 0.00 or more."
+msgstr "Un prix est de 0,00 ou plus."
+
+msgid "A price change starts today or later — past prices are never rewritten."
+msgstr "Un changement de prix commence aujourd’hui ou plus tard — les prix passés ne sont jamais réécrits."
+
+#, python-format
+msgid "A later price starts on %(date)s: remove it first."
+msgstr "Un prix ultérieur commence le %(date)s : retirez-le d’abord."
+
+msgid "Only a price that hasn't started yet can be removed."
+msgstr "Seul un prix qui n’a pas encore commencé peut être retiré."
+
+msgid "Remove the later prices first."
+msgstr "Retirez d’abord les prix ultérieurs."
+
+msgid "Choose one of the practice's categories."
+msgstr "Choisissez une des catégories du cabinet."
+
+#, python-format
+msgid "Another service already uses the code %(code)s."
+msgstr "Un autre service utilise déjà le code %(code)s."
+
+msgid "Give the service a price (0.00 for free)."
+msgstr "Donnez un prix au service (0,00 s’il est gratuit)."
+
+#, python-format
+msgid "%(name)s is on %(count)d engagements, so it can't be deleted. Archive it instead: it stays on those engagements and can't be bought."
+msgstr "%(name)s figure dans %(count)d mandats et ne peut donc pas être supprimé. Archivez-le plutôt : il reste dans ces mandats et ne peut plus être acheté."
+
+#, python-format
+msgid "%(name)s is archived and can't be bought."
+msgstr "%(name)s est archivé et ne peut pas être acheté."
+
+#, python-format
+msgid "%(name)s has no price on that day."
+msgstr "%(name)s n’a pas de prix ce jour-là."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
