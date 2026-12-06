@@ -17,3 +17,6 @@ class PaymentsConfig(AppConfig):
             handlers,  # noqa: F401  (account / capability events, P-01-T07)
             payouts,  # noqa: F401  (payout events, P-01-T09)
         )
+        from .matching import register
+
+        register()  # Stripe payouts in bank-reconciliation suggestions (P-01-T10)
