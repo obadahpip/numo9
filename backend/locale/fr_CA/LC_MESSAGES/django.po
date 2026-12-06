@@ -32030,6 +32030,26 @@ msgstr "Consentement"
 msgid "Any change to the letter's PDF changes its fingerprint: compare it with the one above to verify the signed letter."
 msgstr "Toute modification du PDF de la lettre change son empreinte : comparez-la avec celle ci-dessus pour vérifier la lettre signée."
 
+msgid "Only a proposed engagement, or one waiting for its signature, can be sent."
+msgstr "Seul un mandat proposé, ou en attente de sa signature, peut être envoyé."
+
+msgid "This letter isn't waiting for a signature any more: open the latest version."
+msgstr "Cette lettre n’attend plus de signature : ouvrez la dernière version."
+
+#, python-format
+msgid "Only an owner of %(organisation)s can sign its engagement letter."
+msgstr "Seul un propriétaire de %(organisation)s peut signer sa lettre de mission."
+
+msgid "Tick the box to confirm you have read and agree to the letter."
+msgstr "Cochez la case pour confirmer que vous avez lu la lettre et que vous l’acceptez."
+
+#, python-format
+msgid "Engagement letter version %(version)d signed."
+msgstr "Lettre de mission version %(version)d signée."
+
+msgid "There's no letter waiting for a signature."
+msgstr "Aucune lettre n’attend de signature."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

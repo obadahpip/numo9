@@ -30300,3 +30300,23 @@ msgstr ""
 
 msgid "Any change to the letter's PDF changes its fingerprint: compare it with the one above to verify the signed letter."
 msgstr ""
+
+msgid "Only a proposed engagement, or one waiting for its signature, can be sent."
+msgstr ""
+
+msgid "This letter isn't waiting for a signature any more: open the latest version."
+msgstr ""
+
+#, python-format
+msgid "Only an owner of %(organisation)s can sign its engagement letter."
+msgstr ""
+
+msgid "Tick the box to confirm you have read and agree to the letter."
+msgstr ""
+
+#, python-format
+msgid "Engagement letter version %(version)d signed."
+msgstr ""
+
+msgid "There's no letter waiting for a signature."
+msgstr ""
