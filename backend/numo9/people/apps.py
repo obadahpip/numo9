@@ -57,6 +57,10 @@ class PeopleConfig(AppConfig):
         SWEEP_FACTORIES["people.Position"] = _sweep_position
         SWEEP_FACTORIES["people.WorkerAssignment"] = _sweep_assignment
         SWEEP_FACTORIES["people.ClassificationAssessment"] = _sweep_assessment  # N-11-T08
+        # M-04-T10: checklists, TD1 forms, direct-deposit submissions.
+        SWEEP_FACTORIES["people.WorkerChecklist"] = _sweep_checklist
+        SWEEP_FACTORIES["people.TD1Claim"] = _sweep_td1
+        SWEEP_FACTORIES["people.DirectDepositSubmission"] = _sweep_deposit
 
 
 def _sweep_worker(organisation: Any) -> Any:
@@ -126,4 +130,52 @@ def _sweep_assessment(organisation: Any) -> Any:
     with org_context(organisation):
         return ClassificationAssessment.objects.create(
             organisation=organisation, worker=_sweep_worker(organisation), factor_set=current_set()
+        )
+
+
+def _sweep_checklist(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .checklist_models import WorkerChecklist
+    from .checklists import default_template, ensure_default_templates
+
+    with org_context(organisation):
+        ensure_default_templates(organisation)
+        return WorkerChecklist.objects.create(
+            organisation=organisation,
+            worker=_sweep_worker(organisation),
+            template=default_template(organisation, "onboarding"),
+            kind="onboarding",
+            name="Sweep",
+            anchor_date=dt.date(2026, 1, 5),
+        )
+
+
+def _sweep_td1(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .td1_models import TD1Claim
+
+    with org_context(organisation):
+        row = TD1Claim(
+            organisation=organisation,
+            worker=_sweep_worker(organisation),
+            jurisdiction="FED",
+            tax_year=2026,
+            total_claim_amount=0,
+        )
+        row.save()
+        return row
+
+
+def _sweep_deposit(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .models import DirectDepositSubmission
+
+    with org_context(organisation):
+        return DirectDepositSubmission.objects.create(
+            organisation=organisation, worker=_sweep_worker(organisation), source="hr"
         )

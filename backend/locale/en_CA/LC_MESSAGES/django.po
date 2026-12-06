@@ -27324,3 +27324,111 @@ msgstr ""
 
 msgid "Start and answer worker-classification assessments and attach evidence"
 msgstr ""
+
+msgid "Age amount"
+msgstr ""
+
+msgid "Already claimed with another employer or payer this year: the claim on this form is 0 (claim code 0)."
+msgstr ""
+
+msgid "Amounts transferred from a dependant"
+msgstr ""
+
+msgid "Amounts transferred from a spouse or common-law partner"
+msgstr ""
+
+msgid "Any other credit the form lists (caregiver, transfers, …): their total."
+msgstr ""
+
+msgid "Basic personal amount"
+msgstr ""
+
+msgid "Canada caregiver amount for an eligible dependant or spouse"
+msgstr ""
+
+msgid "Canada caregiver amount for dependants 18 or older"
+msgstr ""
+
+msgid "Canada caregiver amount for infirm children under 18"
+msgstr ""
+
+msgid "Disability amount"
+msgstr ""
+
+msgid "Eligible dependant amount"
+msgstr ""
+
+msgid "Eligible pension income, up to the maximum."
+msgstr ""
+
+msgid "Eligible pension or annuity income, up to the form's maximum."
+msgstr ""
+
+msgid "Eligible tuition fees for courses taken this year."
+msgstr ""
+
+msgid "Everyone resident in Canada can claim it. The amount of the payroll tables in use is proposed; a worker with a high net income enters the reduced amount from the form."
+msgstr ""
+
+msgid "Extra income tax the worker asks to have deducted from every pay."
+msgstr ""
+
+msgid "For a worker 65 or older at the end of the year."
+msgstr ""
+
+msgid "For a worker who will be 65 or older on 31 December; reduced as income rises."
+msgstr ""
+
+msgid "For a worker with an approved Form T2201 (Disability Tax Credit Certificate)."
+msgstr ""
+
+msgid "For a worker without a spouse who supports a relative living with them."
+msgstr ""
+
+msgid "For an infirm spouse, common-law partner or eligible dependant 18 or older."
+msgstr ""
+
+msgid "For each infirm child under 18 at the end of the year."
+msgstr ""
+
+msgid "For each other infirm dependant 18 or older."
+msgstr ""
+
+msgid "Lives in a prescribed northern zone (Form TD1-IN)."
+msgstr ""
+
+msgid "Non-resident of Canada with less than 90 % of world income in Canada: the claim is 0."
+msgstr ""
+
+msgid "Other credits on the form"
+msgstr ""
+
+msgid "Pension income amount"
+msgstr ""
+
+msgid "Spouse or common-law partner amount"
+msgstr ""
+
+msgid "The province's amount from the payroll tables in use is proposed; copy the form."
+msgstr ""
+
+msgid "Total income for the year will be less than the total claim: no income tax is deducted (claim code E)."
+msgstr ""
+
+msgid "Tuition (full-time and part-time)"
+msgstr ""
+
+msgid "Unused age, pension, tuition or disability amounts of the spouse."
+msgstr ""
+
+msgid "Unused disability or tuition amounts of a dependant."
+msgstr ""
+
+msgid "When the worker supports a spouse or common-law partner with a low net income."
+msgstr ""
+
+msgid "When the worker supports a spouse with a low net income."
+msgstr ""
+
+msgid "With an approved disability certificate."
+msgstr ""
