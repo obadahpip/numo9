@@ -28971,6 +28971,42 @@ msgstr "Seul un RE soumis peut être modifié."
 msgid "An amended ROE is already being prepared for %(serial)s. Continue that one."
 msgstr "Un RE modifié est déjà en préparation pour %(serial)s. Poursuivez celui-là."
 
+msgid "There's no Record of Employment with this id in this organisation."
+msgstr "Il n’y a aucun relevé d’emploi avec cet identifiant dans cette organisation."
+
+msgid "There's no worker with this id in this organisation."
+msgstr "Il n’y a aucun travailleur avec cet identifiant dans cette organisation."
+
+msgid "Fix the problems listed before continuing."
+msgstr "Corrigez les problèmes indiqués avant de continuer."
+
+msgid "Only a draft ROE can be changed. Move it back to draft, or amend a submitted ROE."
+msgstr "Seul un RE à l’état de brouillon peut être modifié. Ramenez-le au brouillon, ou modifiez un RE soumis au moyen d’un RE modifié."
+
+msgid "Use draft, ready, submitted or amended."
+msgstr "Utilisez draft, ready, submitted ou amended."
+
+msgid "This block can't be prefilled: enter it."
+msgstr "Cette case ne peut pas être préremplie : inscrivez-la."
+
+msgid "Choose the worker."
+msgstr "Choisissez le travailleur."
+
+msgid "Each pay period can be entered once."
+msgstr "Chaque période de paie ne peut être inscrite qu’une fois."
+
+msgid "Choose at least one ROE."
+msgstr "Choisissez au moins un RE."
+
+msgid "See Records of Employment: blocks, validation and the printable summary"
+msgstr "Voir les relevés d’emploi : cases, validation et sommaire imprimable"
+
+msgid "Prepare Records of Employment: edit the blocks, mark ready, record the ROE Web serial number, amend"
+msgstr "Préparer les relevés d’emploi : modifier les cases, marquer comme prêt, inscrire le numéro de série de RE Web, modifier"
+
+msgid "Download the ROE Web file of Records of Employment (holds full SINs)"
+msgstr "Télécharger le fichier RE Web des relevés d’emploi (contient les NAS complets)"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

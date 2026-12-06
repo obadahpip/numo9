@@ -204,6 +204,13 @@ def test_functional_roles_start_small() -> None:
         "payroll.remittances.view",
         "payroll.remittances.manage",
         "payroll.remittances.pay",
+        # N-08: year-end slips (T4A / T5 worksheet, transmitter) — by the module rule.
+        "payroll.yearend.view",
+        "payroll.yearend.manage",
+        # N-09-T08: Records of Employment — see, prepare, export the ROE Web file.
+        "payroll.roe.view",
+        "payroll.roe.manage",
+        "payroll.roe.generate",
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",

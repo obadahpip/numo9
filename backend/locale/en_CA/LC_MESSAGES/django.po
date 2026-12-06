@@ -27239,3 +27239,39 @@ msgstr ""
 
 msgid "An amended ROE is already being prepared for %(serial)s. Continue that one."
 msgstr ""
+
+msgid "There's no Record of Employment with this id in this organisation."
+msgstr ""
+
+msgid "There's no worker with this id in this organisation."
+msgstr ""
+
+msgid "Fix the problems listed before continuing."
+msgstr ""
+
+msgid "Only a draft ROE can be changed. Move it back to draft, or amend a submitted ROE."
+msgstr ""
+
+msgid "Use draft, ready, submitted or amended."
+msgstr ""
+
+msgid "This block can't be prefilled: enter it."
+msgstr ""
+
+msgid "Choose the worker."
+msgstr ""
+
+msgid "Each pay period can be entered once."
+msgstr ""
+
+msgid "Choose at least one ROE."
+msgstr ""
+
+msgid "See Records of Employment: blocks, validation and the printable summary"
+msgstr ""
+
+msgid "Prepare Records of Employment: edit the blocks, mark ready, record the ROE Web serial number, amend"
+msgstr ""
+
+msgid "Download the ROE Web file of Records of Employment (holds full SINs)"
+msgstr ""

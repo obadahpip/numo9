@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
@@ -8,7 +10,8 @@ class RoeConfig(AppConfig):
     docs/payroll/roe.md); N-09-T02 adds the reference tables seeded from it and the ``ROE``
     record with its insurable earnings by pay period (block 15C) and payments (blocks 17, 19).
     N-09-T05 validates it block by block, T06 exports the ROE Web XML and the printable summary,
-    T07 adds the workflow (ready, submit, amended ROE) and the hourly due / overdue reminders."""
+    T07 adds the workflow (ready, submit, amended ROE) and the hourly due / overdue reminders,
+    T08 the API (permissions payroll.roe.view / .manage / .export) and the prefill."""
 
     name = "numo9.roe"
     label = "roe"
@@ -16,4 +19,45 @@ class RoeConfig(AppConfig):
 
     def ready(self) -> None:
         # Notification events and texts of the reminders (N-09-T07).
-        from . import reminders  # noqa: F401
+        # Permissions (N-09-T08) and the tenant sweep's ROE (API routes).
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        from . import (
+            permissions,  # noqa: F401
+            reminders,  # noqa: F401
+        )
+
+        SWEEP_FACTORIES["roe.ROE"] = _sweep_roe
+
+
+def _sweep_roe(organisation: Any) -> Any:
+    """A draft bi-weekly ROE of a new worker (tenant sweep, N-09-T08)."""
+    import datetime as dt
+
+    from numo9.people.models import Worker
+    from numo9.tenancy.context import org_context
+
+    from .models import ROE, ROEReasonCode
+    from .seed import seed_reference
+
+    if not ROEReasonCode.objects.filter(code="A00").exists():
+        seed_reference()
+    with org_context(organisation):
+        worker = Worker.objects.create(
+            organisation=organisation,
+            legal_first_name="Sweep",
+            legal_last_name="Worker",
+            province_of_employment="ON",
+            hire_date=dt.date(2026, 1, 5),
+        )
+        roe = ROE(
+            organisation=organisation,
+            worker=worker,
+            pay_period_type="B",
+            first_day_worked=dt.date(2026, 1, 5),
+            last_day_paid=dt.date(2026, 11, 13),
+            final_pay_period_end=dt.date(2026, 11, 20),
+            reason=ROEReasonCode.objects.get(code="A00"),
+        )
+        roe.save()
+        return roe
