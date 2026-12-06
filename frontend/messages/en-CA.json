@@ -9724,7 +9724,8 @@
       "home": "Dashboard",
       "staff": "Staff",
       "payroll": "Payroll",
-      "services": "Services"
+      "services": "Services",
+      "engagements": "Engagements"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -13101,5 +13102,45 @@
     "undoAlt": "Show archived services and restore it from its editor.",
     "deleteButton": "Delete…",
     "shortcuts": "Shortcuts: N new service · / search · Esc close the editor"
+  },
+  "practiceEngagements": {
+    "board": {
+      "card": "{number} · {organisation} · {status}",
+      "column": "{status}, {count, plural, one {# engagement} other {# engagements}}",
+      "notAllowed": "Not allowed from {status}"
+    },
+    "breadcrumb": "Engagements",
+    "cancel": "Cancel",
+    "close": "Close",
+    "due": "Due {date}",
+    "empty": "No engagements yet. Create one from a client and a service.",
+    "failed": "That didn't work. Try again.",
+    "intro": "Your work for each client, from proposal to invoice. Only the moves the engagement allows are offered.",
+    "keyboard": "Keyboard: j / k move between cards · → advance to the next allowed status · Enter open · g e engagements",
+    "loadFailed": "We couldn't load the engagements.",
+    "loading": "Loading engagements…",
+    "moved": "{number} moved to {status}.",
+    "reason": {
+      "confirm": "Move",
+      "label": "Reason (kept in the activity)",
+      "title": "Move {number} to {status}"
+    },
+    "retry": "Try again",
+    "status": {
+      "awaitingSignature": "Awaiting signature",
+      "billed": "Billed",
+      "cancelled": "Cancelled",
+      "completed": "Completed",
+      "engaged": "Engaged",
+      "inProgress": "In progress",
+      "inReview": "In review",
+      "proposed": "Proposed"
+    },
+    "title": "Engagements",
+    "view": {
+      "board": "Board",
+      "label": "View",
+      "list": "List"
+    }
   }
 }

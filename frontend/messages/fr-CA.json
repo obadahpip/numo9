@@ -9724,7 +9724,8 @@
       "home": "Dashboard",
       "staff": "Staff",
       "payroll": "Paie",
-      "services": "Services"
+      "services": "Services",
+      "engagements": "Mandats"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -13101,5 +13102,45 @@
     "undoAlt": "Affichez les services archivés et restaurez-le depuis son éditeur.",
     "deleteButton": "Supprimer…",
     "shortcuts": "Raccourcis : N nouveau service · / rechercher · Échap fermer l’éditeur"
+  },
+  "practiceEngagements": {
+    "board": {
+      "card": "{number} · {organisation} · {status}",
+      "column": "{status}, {count, plural, one {# mandat} other {# mandats}}",
+      "notAllowed": "Non permis depuis {status}"
+    },
+    "breadcrumb": "Mandats",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "due": "Échéance {date}",
+    "empty": "Aucun mandat pour l’instant. Créez-en un à partir d’un client et d’un service.",
+    "failed": "Cela n’a pas fonctionné. Réessayez.",
+    "intro": "Votre travail pour chaque client, de la proposition à la facture. Seuls les déplacements permis par le mandat sont offerts.",
+    "keyboard": "Clavier : j / k passer d’une carte à l’autre · → avancer au statut suivant permis · Entrée ouvrir · g e mandats",
+    "loadFailed": "Nous n’avons pas pu charger les mandats.",
+    "loading": "Chargement des mandats…",
+    "moved": "{number} déplacé vers {status}.",
+    "reason": {
+      "confirm": "Déplacer",
+      "label": "Motif (conservé dans l’activité)",
+      "title": "Déplacer {number} vers {status}"
+    },
+    "retry": "Réessayer",
+    "status": {
+      "awaitingSignature": "En attente de signature",
+      "billed": "Facturé",
+      "cancelled": "Annulé",
+      "completed": "Terminé",
+      "engaged": "Mandat accepté",
+      "inProgress": "En cours",
+      "inReview": "En revue",
+      "proposed": "Proposé"
+    },
+    "title": "Mandats",
+    "view": {
+      "board": "Tableau",
+      "label": "Affichage",
+      "list": "Liste"
+    }
   }
 }

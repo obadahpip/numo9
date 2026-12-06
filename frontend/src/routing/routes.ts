@@ -1280,6 +1280,16 @@ export function practiceServicesUrl(practice: string): string {
   return `/p/${practice}/services`;
 }
 
+/** The practice's engagements (O-02-T12): board, list, detail. */
+export function practiceEngagementsUrl(practice: string): string {
+  return `/p/${practice}/engagements`;
+}
+
+/** One engagement (O-02-T14): tabs Overview, Letter & signature, Tasks, Requests, Billing, Activity. */
+export function practiceEngagementUrl(practice: string, engagement: string): string {
+  return `/p/${practice}/engagements/${engagement}`;
+}
+
 /** A practice staff member (V-05-T09): activity, assignments, suspend / remove. */
 export function practiceStaffMemberUrl(practice: string, member: string): string {
   return `/p/${practice}/staff/${member}`;
