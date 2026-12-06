@@ -33,6 +33,11 @@ organisation's books, even when it names an organisation the practice serves.
 - ``EngagementLetterTemplate`` (O-02-T04) — the practice's engagement letter, English and French
   bodies with ``{placeholder}`` fields (``letters.py``), versioned: a change is a new version, a
   letter keeps the version it was made from.
+- ``EngagementLetter`` (O-02-T05 … T07) — one issued version of an engagement's letter: its text,
+  PDF (an A-06 document of the client organisation) and SHA-256, its status (sent → signed, or
+  withdrawn when re-issued) and, once signed, the evidence of the in-house click-to-sign
+  (``esign.py``): signer, time, IP, browser, consent text and the certificate PDF. A signed letter
+  never changes (``save`` refuses it); a new version needs a new signature.
 """
 
 from __future__ import annotations
@@ -502,3 +507,111 @@ class EngagementLetterTemplate(AuditedModel, PracticeOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.name} v{self.version}"
+
+
+class LetterStatus(models.TextChoices):
+    SENT = "sent", _("Awaiting signature")
+    SIGNED = "signed", _("Signed")
+    WITHDRAWN = "withdrawn", _("Withdrawn")
+
+
+class SignedLetterImmutable(ValidationError):
+    pass
+
+
+class EngagementLetter(AuditedModel, PracticeOwnedModel):
+    engagement = models.ForeignKey(
+        Engagement, on_delete=models.PROTECT, related_name="letters", verbose_name=_("engagement")
+    )
+    version = models.PositiveSmallIntegerField(_("version"))
+    template = models.ForeignKey(
+        EngagementLetterTemplate,
+        on_delete=models.PROTECT,
+        related_name="letters",
+        verbose_name=_("template"),
+    )
+    language = models.CharField(_("language"), max_length=5, default="en-ca")
+    text = models.TextField(_("letter text"))
+    document = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("letter PDF"),
+    )
+    sha256 = models.CharField(_("SHA-256 of the PDF"), max_length=64, blank=True)
+    status = models.CharField(
+        _("status"), max_length=12, choices=LetterStatus.choices, default=LetterStatus.SENT
+    )
+    sent_at = models.DateTimeField(_("sent at"), null=True, blank=True)
+    withdrawn_at = models.DateTimeField(_("withdrawn at"), null=True, blank=True)
+    provider = models.CharField(_("signature provider"), max_length=40, default="in_house")
+    # Evidence of the signature (O-02-T05).
+    signer = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("signed by"),
+    )
+    signer_name = models.CharField(_("signer's name"), max_length=300, blank=True)
+    signer_email = models.CharField(_("signer's email"), max_length=254, blank=True)
+    signed_at = models.DateTimeField(_("signed at"), null=True, blank=True)
+    signer_ip = models.GenericIPAddressField(_("IP address"), null=True, blank=True)
+    signer_user_agent = models.CharField(_("browser"), max_length=500, blank=True)
+    consent_text = models.TextField(_("consent"), blank=True)
+    certificate = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("signature certificate"),
+    )
+    certificate_sha256 = models.CharField(
+        _("SHA-256 of the certificate"), max_length=64, blank=True
+    )
+
+    class Meta:
+        ordering = ("engagement", "-version")
+        verbose_name = _("engagement letter")
+        verbose_name_plural = _("engagement letters")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["engagement", "version"], name="practice_letter_version_unique"
+            ),
+            models.UniqueConstraint(
+                fields=["engagement"],
+                condition=models.Q(status=LetterStatus.SENT),
+                name="practice_letter_one_pending",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=LetterStatus.values),
+                name="practice_letter_status_valid",
+            ),
+            # A signed letter carries its evidence.
+            models.CheckConstraint(
+                condition=~models.Q(status=LetterStatus.SIGNED)
+                | (
+                    models.Q(signer__isnull=False, signed_at__isnull=False)
+                    & ~models.Q(sha256="")
+                    & ~models.Q(consent_text="")
+                ),
+                name="practice_letter_signed_evidence",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.engagement.number} letter v{self.version}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.pk is not None:
+            stored = EngagementLetter._base_manager.filter(pk=self.pk).values("status").first()
+            if stored and stored["status"] == LetterStatus.SIGNED:
+                raise SignedLetterImmutable(
+                    _("A signed letter can't change: issue a new version instead."),
+                    code="practice.letter.signed_immutable",
+                )
+        super().save(*args, **kwargs)

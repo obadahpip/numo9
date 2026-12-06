@@ -30224,3 +30224,79 @@ msgstr ""
 
 msgid "engagement letter templates"
 msgstr ""
+
+#, python-format
+msgid "I have read the engagement letter %(number)s (version %(version)d) and agree to its terms on behalf of %(organisation)s."
+msgstr ""
+
+msgid "Signed"
+msgstr ""
+
+msgid "letter text"
+msgstr ""
+
+msgid "letter PDF"
+msgstr ""
+
+msgid "SHA-256 of the PDF"
+msgstr ""
+
+msgid "withdrawn at"
+msgstr ""
+
+msgid "signature provider"
+msgstr ""
+
+msgid "signed by"
+msgstr ""
+
+msgid "signer's name"
+msgstr ""
+
+msgid "signer's email"
+msgstr ""
+
+msgid "signed at"
+msgstr ""
+
+msgid "consent"
+msgstr ""
+
+msgid "signature certificate"
+msgstr ""
+
+msgid "SHA-256 of the certificate"
+msgstr ""
+
+msgid "engagement letter"
+msgstr ""
+
+msgid "engagement letters"
+msgstr ""
+
+msgid "A signed letter can't change: issue a new version instead."
+msgstr ""
+
+msgid "Signature certificate"
+msgstr ""
+
+msgid "letter version"
+msgstr ""
+
+msgid "Signer"
+msgstr ""
+
+msgid "Signed at"
+msgstr ""
+
+msgid "Browser"
+msgstr ""
+
+msgid "Letter fingerprint (SHA-256)"
+msgstr ""
+
+msgid "Consent"
+msgstr ""
+
+msgid "Any change to the letter's PDF changes its fingerprint: compare it with the one above to verify the signed letter."
+msgstr ""

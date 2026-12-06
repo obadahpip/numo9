@@ -31954,6 +31954,82 @@ msgstr "modèle de lettre de mission"
 msgid "engagement letter templates"
 msgstr "modèles de lettre de mission"
 
+#, python-format
+msgid "I have read the engagement letter %(number)s (version %(version)d) and agree to its terms on behalf of %(organisation)s."
+msgstr "J’ai lu la lettre de mission %(number)s (version %(version)d) et j’en accepte les conditions au nom de %(organisation)s."
+
+msgid "Signed"
+msgstr "Signée"
+
+msgid "letter text"
+msgstr "texte de la lettre"
+
+msgid "letter PDF"
+msgstr "PDF de la lettre"
+
+msgid "SHA-256 of the PDF"
+msgstr "SHA-256 du PDF"
+
+msgid "withdrawn at"
+msgstr "retirée le"
+
+msgid "signature provider"
+msgstr "fournisseur de signature"
+
+msgid "signed by"
+msgstr "signée par"
+
+msgid "signer's name"
+msgstr "nom du signataire"
+
+msgid "signer's email"
+msgstr "courriel du signataire"
+
+msgid "signed at"
+msgstr "signée le"
+
+msgid "consent"
+msgstr "consentement"
+
+msgid "signature certificate"
+msgstr "certificat de signature"
+
+msgid "SHA-256 of the certificate"
+msgstr "SHA-256 du certificat"
+
+msgid "engagement letter"
+msgstr "lettre de mission"
+
+msgid "engagement letters"
+msgstr "lettres de mission"
+
+msgid "A signed letter can't change: issue a new version instead."
+msgstr "Une lettre signée ne peut pas changer : émettez plutôt une nouvelle version."
+
+msgid "Signature certificate"
+msgstr "Certificat de signature"
+
+msgid "letter version"
+msgstr "version de la lettre"
+
+msgid "Signer"
+msgstr "Signataire"
+
+msgid "Signed at"
+msgstr "Signée le"
+
+msgid "Browser"
+msgstr "Navigateur"
+
+msgid "Letter fingerprint (SHA-256)"
+msgstr "Empreinte de la lettre (SHA-256)"
+
+msgid "Consent"
+msgstr "Consentement"
+
+msgid "Any change to the letter's PDF changes its fingerprint: compare it with the one above to verify the signed letter."
+msgstr "Toute modification du PDF de la lettre change son empreinte : comparez-la avec celle ci-dessus pour vérifier la lettre signée."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
