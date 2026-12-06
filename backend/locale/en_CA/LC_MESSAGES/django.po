@@ -27287,3 +27287,19 @@ msgstr ""
 
 msgid "Record of Employment exported for ROE Web"
 msgstr ""
+
+#, python-format
+msgid "%(worker)s is an employee on %(date)s: employees are paid through a pay run, with source deductions."
+msgstr ""
+
+msgid "A contractor payment is more than zero."
+msgstr ""
+
+msgid "Add at least one contractor to pay."
+msgstr ""
+
+msgid "Choose the expense account for the contractor fees."
+msgstr ""
+
+msgid "Contractor fees"
+msgstr ""

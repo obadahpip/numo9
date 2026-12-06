@@ -72,6 +72,18 @@ first pay date on or after the effective date. Year-to-date earnings and deducti
 date stay on the worker's record and slips. The worker's type on lists and the profile follows the
 determination in force today; a determination dated in the future applies from its day.
 
+### Paying a contractor
+
+Contractors are paid through **accounts payable**, never through a pay run: a **contractor run**
+creates one bill per contractor (to the worker's supplier contact, created on the first payment
+with "issue T4A slips" ticked), approves it under the usual bill rules (routing, approval limits,
+lock dates) and pays it in full from the bank account on the pay date. Nothing is withheld —
+gross equals net — and GST/HST appears only when the contractor charges it. You can also enter a
+contractor's invoice as an ordinary bill and pay it. Either way, the year-end T4A aggregator puts
+the payments made while the worker is a contractor on the worker's **T4A, box 048** (or the box
+mapped to the expense account), without GST/HST. A worker who is still an employee on the pay date
+is refused: employees are paid through a pay run.
+
 ## For developers
 
 - Models: `ClassificationFactorSet`, `Factor`, `FactorQuestion` (platform data, versioned; a
@@ -88,5 +100,9 @@ determination in force today; a determination dated in the future applies from i
   never `Worker.type` directly.
 - Audit: `people.classification.determined` on the worker (outcome, treatment, date, previous
   type, suggestion, whether the choice differs, factor-set version, reason).
+- Contractor payments (N-11-T07): `numo9.people.contractor_payments` — `contractor_run(organisation,
+  pay_date, [ContractorItem(...)], bank_account, user)` / `pay_contractor` (bill + bill payment,
+  deductions 0.00), `supplier_contact(worker)`, `t4a_worksheet(worker, year)` (from
+  `numo9.yearend.t4a.collect`); refusal codes `people.contractor_payment.*`.
 - Still to come: treatment enforcement in runs and the T4A flag on the linked contact (N-11-T06),
-  the contractor payments path (T07), the API (T08) and the screens (T09, T10).
+  the API (T08) and the screens (T09, T10).

@@ -29019,6 +29019,22 @@ msgstr "Relevé d’emploi retiré"
 msgid "Record of Employment exported for ROE Web"
 msgstr "Relevé d’emploi exporté pour RE Web"
 
+#, python-format
+msgid "%(worker)s is an employee on %(date)s: employees are paid through a pay run, with source deductions."
+msgstr "%(worker)s est un employé le %(date)s : les employés sont payés au moyen d'une paie, avec les retenues à la source."
+
+msgid "A contractor payment is more than zero."
+msgstr "Un paiement à un entrepreneur doit être supérieur à zéro."
+
+msgid "Add at least one contractor to pay."
+msgstr "Ajoutez au moins un entrepreneur à payer."
+
+msgid "Choose the expense account for the contractor fees."
+msgstr "Choisissez le compte de charges pour les honoraires de l'entrepreneur."
+
+msgid "Contractor fees"
+msgstr "Honoraires d'entrepreneur"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

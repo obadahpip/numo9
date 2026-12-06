@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1817   Remaining: 970   Progress: 65.20%
+TOTAL ATOMIC TASKS: 2787   Completed: 1818   Remaining: 969   Progress: 65.23%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2377,7 +2377,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ N-08-T18 — Issue to employees (self-service + email) and lock SlipYear "generated"
 
 [N-11]
-❌ N-11-T07 — Contractor payments path: payments via bill/AP or contractor run without deductions, mapped to T4A box 048
+✅ N-11-T07 — Contractor payments path: payments via bill/AP or contractor run without deductions, mapped to T4A box 048
 ❌ N-11-T08 — APIs /people/classifications/ feature payroll.classification
 ❌ N-11-T09 — Questionnaire UI (factor cards, guidance, evidence upload, progress)
 ❌ N-11-T10 — Determination card + history timeline + worker badge
