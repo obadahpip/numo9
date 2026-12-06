@@ -13388,6 +13388,22 @@
       "meterLabel": "Places fondatrices prises",
       "meterText": "{taken} sur {total} prises · mis à jour chaque minute",
       "pillBody": "— tous les produits pour les {total} premières"
+    },
+    "recommender": {
+      "closest": "{package} couvre la plus grande partie de vos besoins. Comparez les fonctionnalités ci-dessous pour le reste.",
+      "employees": "Payez-vous des employés?",
+      "lead": "Répondez à trois questions et nous vous suggérerons un forfait selon les prix du jour.",
+      "no": "Non",
+      "none": "Aucun forfait n'est en vente pour le moment. Écrivez-nous pour connaître les prix actuels.",
+      "partial": "Aucun forfait ne comprend encore {missing}. {package} est le plus proche — écrivez-nous pour le reste.",
+      "pending": "Répondez aux trois questions pour voir une suggestion.",
+      "result": "Nous vous suggérons {package}.",
+      "resultBody": "Il comprend {products} — ce dont vous nous avez dit avoir besoin.",
+      "salesTax": "Produisez-vous des déclarations de TPS/TVH ou de TVQ?",
+      "seeCard": "Voir {package}",
+      "stock": "Achetez-vous et vendez-vous des marchandises gardées en stock?",
+      "title": "Trouver mon forfait",
+      "yes": "Oui"
     }
   }
 }

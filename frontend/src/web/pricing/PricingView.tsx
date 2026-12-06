@@ -10,6 +10,7 @@ import type { CataloguePackage, Founding, Interval } from "../catalogue/types";
 import { WebIcon } from "../icons";
 import { pricingMessages as m } from "./messages";
 import { price, trialHref, yearlySavingPercent } from "./money";
+import { Recommender } from "./Recommender";
 
 /**
  * Package cards with the monthly / yearly toggle (Q-01-T11). Desktop: cards side by side.
@@ -21,15 +22,18 @@ export function PricingView({
   founding,
   locale,
   trialBase,
-  suggested = null,
+  recommender = false,
+  productNames = {},
 }: {
   packages: CataloguePackage[];
   founding: Founding;
   locale: AppLocale;
   trialBase: string;
-  suggested?: string | null;
+  recommender?: boolean;
+  productNames?: Record<string, string>;
 }) {
   const fm = useFormatMessage();
+  const [suggested, setSuggested] = useState<string | null>(null);
   const hasYearly = packages.some((p) => p.prices.year);
   const hasMonthly = packages.some((p) => p.prices.month);
   const [interval, setInterval] = useState<Interval>(hasMonthly ? "month" : "year");
@@ -43,6 +47,16 @@ export function PricingView({
   const listFormat = new Intl.ListFormat(locale, { style: "long", type: "conjunction" });
   return (
     <div className="mt-10">
+      {recommender ? (
+        <div className="mb-10">
+          <Recommender
+            packages={packages}
+            productNames={productNames}
+            locale={locale}
+            onSuggest={setSuggested}
+          />
+        </div>
+      ) : null}
       {hasYearly && hasMonthly ? (
         <fieldset className="mx-auto w-fit">
           <legend className="sr-only">{fm(m.billing)}</legend>

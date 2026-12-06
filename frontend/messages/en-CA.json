@@ -13388,6 +13388,22 @@
       "meterLabel": "Founding places taken",
       "meterText": "{taken} of {total} taken · updated every minute",
       "pillBody": "— every product for the first {total}"
+    },
+    "recommender": {
+      "closest": "{package} covers the most of what you need. Compare the features below for the rest.",
+      "employees": "Do you pay employees?",
+      "lead": "Answer three questions and we'll suggest a package from today's prices.",
+      "no": "No",
+      "none": "No package is on sale right now. Contact us for current prices.",
+      "partial": "No package includes {missing} yet. {package} is the closest — contact us about the rest.",
+      "pending": "Answer all three to see a suggestion.",
+      "result": "We suggest {package}.",
+      "resultBody": "It includes {products} — what you told us you need.",
+      "salesTax": "Do you file GST/HST or QST returns?",
+      "seeCard": "See {package}",
+      "stock": "Do you buy and sell goods you keep in stock?",
+      "title": "Find my package",
+      "yes": "Yes"
     }
   }
 }

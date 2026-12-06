@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Packages & Pricing (Q-01-T11): live packages and prices (U-02) with the monthly / yearly
  * toggle, the founding counter (U-08, Q-01-T12), package cards (stacked with a sticky selector on
- * phones), the full feature matrix = the in-app matrix (gap-61), the GST/HST note and the FAQ.
+ * phones) with the package recommender (Q-01-T13), the full feature matrix = the in-app matrix (gap-61), the GST/HST note and the FAQ.
  * When the catalogue API is unreachable: the build-time snapshot with "Prices as of" (Q-01-T07).
  */
 export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -68,6 +68,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           founding={catalogue.founding}
           locale={locale}
           trialBase={webPath(segment, "/start/trial")}
+          recommender
+          productNames={Object.fromEntries(catalogue.products.map((p) => [p.code, p.name]))}
         />
       </Section>
       <Section surface="mist" labelledBy="pricing-matrix">
