@@ -23,13 +23,17 @@ a jurisdiction or with its own entitlement (class docstring).
 from __future__ import annotations
 
 import datetime as dt
+from decimal import Decimal
 from typing import Any, ClassVar
 
+import pgtrigger
+from django.conf import settings
 from django.contrib.postgres.constraints import ExclusionConstraint
 from django.contrib.postgres.fields import DateRangeField, RangeOperators
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from numo9.audit.mixins import AuditedModel
 from numo9.tenancy.models import OrgOwnedModel
@@ -275,7 +279,8 @@ class LeavePolicy(AuditedModel, OrgOwnedModel):
       ``carry_over_expiry_months`` (carried days lapse after so many months);
     - ``allow_negative`` with ``negative_limit_days`` — a request may take the balance below zero
       down to the limit (the request modal's amber "Check");
-    - ``keep_service_on_rehire`` — whether a rehired employee's earlier service counts.
+    - ``keep_service_on_rehire`` — whether a rehired employee's earlier service counts;
+    - ``hours_per_day`` — converts the balance between days and hours (M-03-T04, default 7.50).
     """
 
     name = models.CharField(_("name"), max_length=100)
@@ -301,6 +306,14 @@ class LeavePolicy(AuditedModel, OrgOwnedModel):
     )
     annual_days = models.DecimalField(
         _("days per year"), max_digits=6, decimal_places=2, null=True, blank=True
+    )
+    hours_per_day = models.DecimalField(
+        _("hours in a day of leave"),
+        max_digits=4,
+        decimal_places=2,
+        default=Decimal("7.50"),
+        db_default=Decimal("7.50"),
+        help_text=_("Converts days of leave to hours and back, e.g. 7.50."),
     )
     carry_over_cap_days = models.DecimalField(
         _("carry-over cap (days)"),
@@ -358,6 +371,10 @@ class LeavePolicy(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(annual_days__isnull=True) | models.Q(annual_days__gte=0),
                 name="leave_policy_days_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(hours_per_day__gt=0, hours_per_day__lte=24),
+                name="leave_policy_hours_per_day_range",
             ),
             models.CheckConstraint(
                 condition=models.Q(carry_over_cap_days__isnull=True)
@@ -454,6 +471,12 @@ class LeavePolicy(AuditedModel, OrgOwnedModel):
                 _("Allow a negative balance before setting its limit."),
                 "leave.policy.negative",
             )
+        if self.hours_per_day is not None and not 0 < self.hours_per_day <= 24:
+            raise LeaveError.on(
+                "hours_per_day",
+                _("A day of leave is more than 0 and at most 24 hours."),
+                "leave.policy.hours_per_day",
+            )
         if (
             self.carry_over_expiry_months is not None
             and not 1 <= self.carry_over_expiry_months <= 60
@@ -470,3 +493,348 @@ class LeavePolicy(AuditedModel, OrgOwnedModel):
         if not self.follows_rule or not self.jurisdiction:
             return None
         return rule_for(self.jurisdiction, self.leave_type, years_of_service, on)
+
+
+# ---- the balance ledger (M-03-T04) -------------------------------------------------------------
+
+
+class EntryKind(models.TextChoices):
+    """What moved a leave balance. Signs: accruals add; taken, payout, carry-over (the part over
+    the cap that is not carried) and expiry (carried days that lapsed) remove; an adjustment may
+    go either way and always has a reason."""
+
+    ACCRUAL = "accrual", _("Accrual")
+    TAKEN = "taken", _("Taken")
+    ADJUSTMENT = "adjustment", _("Adjustment")
+    CARRY_OVER = "carry_over", _("Carry-over")
+    EXPIRY = "expiry", pgettext_lazy("leave", "Expiry")  # "Péremption" is stock
+    PAYOUT = "payout", _("Payout")
+
+
+#: Kinds that only ever remove from a balance (zero allowed for a carry-over that forfeits
+#: nothing: it still records what was carried).
+REMOVING_KINDS: frozenset[str] = frozenset(
+    {EntryKind.TAKEN, EntryKind.CARRY_OVER, EntryKind.EXPIRY, EntryKind.PAYOUT}
+)
+
+
+class LeaveEntry(AuditedModel, OrgOwnedModel):
+    """One append-only line of a worker's leave balance for a policy (M-03-T04) — the
+    ``LeaveBalance`` ledger: **the balance is the sum of the entries**, never a stored number.
+
+    - ``kind`` (``EntryKind``) and ``effective_date`` — the day the change counts from (a pay
+      period's end for an accrual, the leave day for a taken entry, the year end for a
+      carry-over);
+    - the change, **signed**, in the policy's units: ``days`` (4 decimals) and ``hours`` (2
+      decimals) — both always filled, converted with the policy's hours per day when only one is
+      given — and ``amount`` (dollars, optional: vacation pay, N-13-T07);
+    - ``rate`` — the accrual rate used (a percentage, or hours per hour worked), ``detail`` — how
+      the entry was worked out (hours worked, earnings, years of service, rule…), ``expires_on``
+      — when carried days lapse (carry-over entries);
+    - ``reason`` — required for an adjustment (the audit log keeps who and why);
+    - ``source_key`` — the idempotency key of the process that posted it (``accrual:…``,
+      ``request:…:taken:2026``, ``carry_over:2026``): unique per worker and policy, so a pay run,
+      an approval or the year-end job posts its entry **once** however often it runs;
+    - ``request`` — the leave request a taken entry (or its cancellation) comes from (M-03-T07).
+
+    Entries are never changed or deleted — a ``django-pgtrigger`` trigger refuses UPDATE and
+    DELETE at the database; a correction is a new adjustment.
+    """
+
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="leave_entries",
+        verbose_name=pgettext_lazy("people", "worker"),
+    )
+    policy = models.ForeignKey(
+        LeavePolicy,
+        on_delete=models.PROTECT,
+        related_name="entries",
+        verbose_name=_("leave policy"),
+    )
+    kind = models.CharField(_("entry"), max_length=12, choices=EntryKind.choices)
+    effective_date = models.DateField(_("effective date"))
+    days = models.DecimalField(_("days"), max_digits=9, decimal_places=4)
+    hours = models.DecimalField(_("hours"), max_digits=9, decimal_places=2)
+    amount = models.DecimalField(
+        _("amount"),
+        max_digits=14,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        help_text=_("Vacation pay in dollars, when the entry carries an amount."),
+    )
+    rate = models.DecimalField(_("rate"), max_digits=8, decimal_places=4, null=True, blank=True)
+    expires_on = models.DateField(_("expires on"), null=True, blank=True)
+    reason = models.CharField(_("reason"), max_length=500, blank=True)
+    source_key = models.CharField(_("source"), max_length=120, blank=True)
+    detail = models.JSONField(_("detail"), default=dict, blank=True)
+    request = models.ForeignKey(
+        "leave.LeaveRequest",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="entries",
+        verbose_name=_("leave request"),
+    )
+
+    class Meta:
+        ordering = ("effective_date", "id")
+        verbose_name = _("leave entry")
+        verbose_name_plural = _("leave entries")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("worker", "policy", "source_key"),
+                condition=~models.Q(source_key=""),
+                name="leave_entry_source_once",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=EntryKind.values), name="leave_entry_kind_valid"
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(days__gte=0, hours__gte=0)
+                    & (models.Q(amount__isnull=True) | models.Q(amount__gte=0))
+                )
+                | (
+                    models.Q(days__lte=0, hours__lte=0)
+                    & (models.Q(amount__isnull=True) | models.Q(amount__lte=0))
+                ),
+                name="leave_entry_one_sign",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(kind="accrual") | models.Q(days__gte=0, hours__gte=0),
+                name="leave_entry_accrual_adds",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(kind__in=["taken", "carry_over", "expiry", "payout"])
+                | models.Q(days__lte=0, hours__lte=0),
+                name="leave_entry_kind_removes",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(kind="adjustment") | ~models.Q(reason=""),
+                name="leave_entry_adjustment_reason",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # Balance as at a date = Σ days / hours up to the date: an index-only scan.
+            models.Index(
+                fields=("organisation", "worker", "policy", "effective_date"),
+                include=("days", "hours"),
+                name="leave_entry_balance_idx",
+            ),
+        ]
+        triggers: ClassVar[list[Any]] = [
+            # Append-only (M-03-T04): a correction is an adjustment, never an edit or a delete.
+            pgtrigger.Protect(name="append_only", operation=pgtrigger.Update | pgtrigger.Delete),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.kind} {self.days} d on {self.effective_date.isoformat()}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self._state.adding:
+            raise LeaveError.on(
+                "kind",
+                _("A leave entry can't be changed: add an adjustment instead."),
+                "leave.entry.append_only",
+            )
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> Any:
+        raise LeaveError.on(
+            "kind",
+            _("A leave entry can't be deleted: add an adjustment instead."),
+            "leave.entry.append_only",
+        )
+
+
+# ---- year end (M-03-T06) -----------------------------------------------------------------------
+
+
+class LeaveYearEnd(OrgOwnedModel):
+    """The organisation's leave year ``year`` (calendar year) has been closed by the year-end
+    job (M-03-T06): carry-over applied, next year's grants made. One row per organisation and
+    year — the job's "already done" mark; ``result`` keeps its counts."""
+
+    year = models.PositiveSmallIntegerField(_("year"))
+    result = models.JSONField(_("result"), default=dict, blank=True)
+
+    class Meta:
+        ordering = ("-year",)
+        verbose_name = _("leave year end")
+        verbose_name_plural = _("leave year ends")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=("organisation", "year"), name="leave_year_end_once"),
+        ]
+
+    def __str__(self) -> str:
+        return str(self.year)
+
+
+# ---- leave requests (M-03-T07) -----------------------------------------------------------------
+
+
+class RequestStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    SUBMITTED = "submitted", _("Submitted")
+    APPROVED = "approved", _("Approved")
+    REJECTED = "rejected", _("Rejected")
+    CANCELLED = "cancelled", pgettext_lazy("leave request", "Cancelled")
+
+
+class RouteKind(models.TextChoices):
+    """Who a submitted request waits for (M-03-T09)."""
+
+    MANAGER = "manager", _("Manager")
+    HR = "hr", _("HR")
+
+
+class LeaveRequest(AuditedModel, OrgOwnedModel):
+    """A worker's request for leave under a policy (M-03-T07), from ``start_date`` to
+    ``end_date`` (both included).
+
+    Part days: ``starts_afternoon`` (the first day counts half), ``ends_morning`` (the last day
+    counts half), or ``hours`` for a single day. ``days`` / ``hours_total`` are the working time
+    the request takes — worked out by ``numo9.leave.working_days`` when it is created or changed
+    (weekdays only until M-03-T08 adds the province's statutory holidays).
+
+    Lifecycle (``numo9.leave.requests``): draft → submitted → approved / rejected; draft,
+    submitted and approved requests can be cancelled. Approval posts the "taken" entries — one per
+    calendar year the leave falls in — exactly once; cancelling approved leave posts the
+    reversing adjustments.
+
+    Routing (M-03-T09, ``numo9.leave.routing``): on submit, ``routed_to`` = manager (``approver``
+    = the manager's user) or HR (the people with ``hr.leave.approve``).
+    """
+
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="leave_requests",
+        verbose_name=pgettext_lazy("people", "worker"),
+    )
+    policy = models.ForeignKey(
+        LeavePolicy,
+        on_delete=models.PROTECT,
+        related_name="requests",
+        verbose_name=_("leave policy"),
+    )
+    start_date = models.DateField(_("first day"))
+    end_date = models.DateField(_("last day"))
+    starts_afternoon = models.BooleanField(_("starts in the afternoon"), default=False)
+    ends_morning = models.BooleanField(_("ends at noon"), default=False)
+    hours = models.DecimalField(
+        _("hours"),
+        max_digits=5,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        help_text=_("For part of a single day: the hours away."),
+    )
+    days = models.DecimalField(_("working days"), max_digits=8, decimal_places=4, default=0)
+    hours_total = models.DecimalField(_("working hours"), max_digits=8, decimal_places=2, default=0)
+    note = models.CharField(_("note"), max_length=500, blank=True)
+    status = models.CharField(
+        _("status"), max_length=10, choices=RequestStatus.choices, default=RequestStatus.DRAFT
+    )
+    submitted_at = models.DateTimeField(_("submitted at"), null=True, blank=True)
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("submitted by"),
+    )
+    decided_at = models.DateTimeField(_("decided at"), null=True, blank=True)
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("decided by"),
+    )
+    decision_reason = models.CharField(_("reason"), max_length=500, blank=True)
+    routed_to = models.CharField(
+        _("sent to"),
+        max_length=8,
+        choices=RouteKind.choices,
+        blank=True,
+        default="",
+        db_default="",
+    )
+    approver = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("approver"),
+        help_text=_("The manager the request was sent to; empty when HR approves."),
+    )
+
+    class Meta:
+        ordering = ("-start_date", "-id")
+        verbose_name = _("leave request")
+        verbose_name_plural = _("leave requests")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(end_date__gte=models.F("start_date")),
+                name="leave_request_dates_ordered",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=RequestStatus.values),
+                name="leave_request_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(hours__isnull=True)
+                | models.Q(hours__gt=0, start_date=models.F("end_date")),
+                name="leave_request_hours_single_day",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(days__gte=0, hours_total__gte=0),
+                name="leave_request_time_positive",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "worker", "start_date"), name="leave_request_worker_idx"
+            ),
+            models.Index(fields=("organisation", "status"), name="leave_request_status_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.policy_id} {self.start_date.isoformat()} – {self.end_date.isoformat()}"
+
+    def clean(self) -> None:
+        super().clean()
+        if self.start_date and self.end_date and self.end_date < self.start_date:
+            raise LeaveError.on(
+                "end_date", _("The last day can't be before the first day."), "leave.request.dates"
+            )
+        if self.hours is not None:
+            if self.start_date != self.end_date:
+                raise LeaveError.on(
+                    "hours",
+                    _("Hours are for part of a single day: make the first and last day the same."),
+                    "leave.request.hours_one_day",
+                )
+            if self.hours <= 0 or self.hours > 24:
+                raise LeaveError.on(
+                    "hours", _("Enter more than 0 and at most 24 hours."), "leave.request.hours"
+                )
+            if self.starts_afternoon or self.ends_morning:
+                raise LeaveError.on(
+                    "hours",
+                    _("Give hours or a half day, not both."),
+                    "leave.request.hours_and_half",
+                )
+        if self.start_date == self.end_date and self.starts_afternoon and self.ends_morning:
+            raise LeaveError.on(
+                "ends_morning",
+                _("A one-day request can't start in the afternoon and end at noon."),
+                "leave.request.half_day",
+            )

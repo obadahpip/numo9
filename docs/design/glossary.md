@@ -20,6 +20,9 @@ frontend and backend catalogues and the design system's stories and sample data.
 | Revenu Québec | The Quebec tax authority (QST return FPZ-500; also the GST/HST of most Quebec registrants) | Quebec Revenue, Revenue Québec |
 | capital cost allowance (CCA) | The tax deduction for depreciable property, claimed by CCA class on Schedule 8 (DPA, déduction pour amortissement, in French); book amortization is its accounting counterpart | capital allowance, tax depreciation |
 | undepreciated capital cost (UCC) | A CCA class's balance for tax: opening UCC + additions − dispositions − CCA claimed (FNACC, fraction non amortie du coût en capital, in French) | written-down value, WDV, tax book value |
+| statutory holiday | A public holiday under the province's (or the Canada Labour Code's) employment standards; statutory holiday pay is paid for it | bank holiday |
+| source deductions | CPP / QPP, EI / QPIP and income tax withheld from pay and remitted to the CRA (Revenu Québec for QPP, QPIP and Quebec tax) | PAYE, payroll withholding |
+| Canada Pension Plan (CPP) | The federal pension plan contributions (QPP, Quebec Pension Plan, in Québec) | superannuation |
 
 | Banned | Use | Gap |
 |---|---|---|
@@ -41,3 +44,8 @@ frontend and backend catalogues and the design system's stories and sample data.
 | Quebec Revenue | Revenu Québec | gap-31 |
 | capital allowance | capital cost allowance (CCA) | gap-31 |
 | written-down value | undepreciated capital cost (UCC) | gap-31 |
+| PTO / paid time off | vacation (vacation pay), or the leave type: sick leave, personal leave… | gap-31 |
+| annual holidays | vacation (vacation pay) | gap-31 |
+| bank holiday | statutory holiday | gap-31 |
+| PAYE | source deductions | gap-31 |
+| superannuation | Canada Pension Plan (CPP) — or QPP in Québec | gap-31 |

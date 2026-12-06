@@ -1,0 +1,13 @@
+# Federal — Canada Labour Code, Part III, ss. 184–184.01: 2 weeks / 4 % of wages, 3 weeks / 6 %
+# after 5 consecutive years, 4 weeks / 8 % after 10 consecutive years (federally regulated
+# employers, any province).
+jurisdiction: 'FED'
+province: 'ON'
+hire_date: '2016-04-04'
+accruals:
+- {name: bi-weekly before the 10th anniversary, start: '2026-03-21', end: '2026-04-03', hours_worked: '75', earnings: '3000.00', rate: '6.00', hours: '4.50', amount: '180.00', years: 9}
+- {name: period ending after the anniversary (4 Apr), start: '2026-04-04', end: '2026-04-17', hours_worked: '75', earnings: '3000.00', rate: '8.00', hours: '6.00', amount: '240.00', years: 10}
+grants:
+- {year: 2026, days: '15', years: 9}
+- {year: 2027, days: '20', years: 10}
+next_step: {seen_on: '2026-01-15', day: '2026-04-04', pct: '8.00', weeks: '4'}

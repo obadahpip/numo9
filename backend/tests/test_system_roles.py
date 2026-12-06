@@ -193,6 +193,7 @@ def test_functional_roles_start_small() -> None:
         "accounting.time.own",
         "hr.worker.view",  # M-01-T09: the worker master, never the SIN / bank reveal
         "hr.worker.edit",
+        "hr.leave.approve",  # M-03-T09: the HR fallback of leave approval
     }
     # Employees: their own expense claims (self-service, E-04-T08) and time (J-02).
     assert grants("organisation", "employee") == {
@@ -284,4 +285,5 @@ def test_sync_is_idempotent_and_restores_a_deleted_role() -> None:
         "accounting.time.own",
         "hr.worker.view",
         "hr.worker.edit",
+        "hr.leave.approve",
     }

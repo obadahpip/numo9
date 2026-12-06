@@ -1,0 +1,12 @@
+# Alberta — Employment Standards Code, ss. 34–39: 2 weeks / 4 % of wages for the first 4 years,
+# 3 weeks / 6 % after 5 years of employment.
+jurisdiction: 'AB'
+province: 'AB'
+hire_date: '2021-07-19'
+accruals:
+- {name: monthly salaried before the 5th anniversary, start: '2026-06-01', end: '2026-06-30', hours_worked: '162.5', earnings: '5000.00', rate: '4.00', hours: '6.50', amount: '200.00', years: 4}
+- {name: monthly salaried, month containing the anniversary (19 Jul), start: '2026-07-01', end: '2026-07-31', hours_worked: '172.5', earnings: '5000.00', rate: '6.00', hours: '10.35', amount: '300.00', years: 5}
+grants:
+- {year: 2026, days: '10', years: 4}
+- {year: 2027, days: '15', years: 5}
+next_step: {seen_on: '2026-02-01', day: '2026-07-19', pct: '6.00', weeks: '3'}

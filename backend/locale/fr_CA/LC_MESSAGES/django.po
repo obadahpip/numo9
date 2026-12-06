@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:15-0500\n"
+"POT-Creation-Date: 2026-12-05 16:39-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1577,7 +1577,7 @@ msgid "first day charged"
 msgstr "premier jour amorti"
 
 msgid "source"
-msgstr ""
+msgstr "source"
 
 msgid "idempotency key"
 msgstr "clé d’idempotence"
@@ -6134,7 +6134,7 @@ msgid "issued on"
 msgstr ""
 
 msgid "expires on"
-msgstr ""
+msgstr "expire le"
 
 msgid "Leave empty when the certificate has no expiry date."
 msgstr ""
@@ -15165,8 +15165,56 @@ msgstr "Le niveau d’alerte doit être supérieur à la cible quand plus c’es
 msgid "Up to four management KPIs, month or year to date, with their threshold status."
 msgstr "Jusqu’à quatre indicateurs de gestion, depuis le début du mois ou de l’exercice, avec leur état par rapport au seuil."
 
+#, python-format
+msgid "%(policy)s doesn't accrue this way."
+msgstr "%(policy)s n’accumule pas de cette façon."
+
+#, python-format
+msgid "%(policy)s is inactive: nothing accrues."
+msgstr "%(policy)s est inactive : rien ne s’accumule."
+
+msgid "Contractors don't accrue leave."
+msgstr "Les entrepreneurs n’accumulent pas de congés."
+
+msgid "A pay period can't end before it starts."
+msgstr "Une période de paie ne peut pas se terminer avant de commencer."
+
+msgid "Hours worked and earnings can't be negative."
+msgstr "Les heures travaillées et la rémunération ne peuvent pas être négatives."
+
+#, python-format
+msgid "%(policy)s has no accrual rate for this leave: enter one on the policy."
+msgstr "%(policy)s n’a pas de taux d’accumulation pour ce congé : indiquez-en un dans la politique."
+
 msgid "Leave"
 msgstr "Congés"
+
+msgid "The policy belongs to another organisation."
+msgstr "La politique appartient à une autre organisation."
+
+msgid "Unpaid leave and statutory holidays don't have a balance."
+msgstr "Les congés sans solde et les jours fériés n’ont pas de solde."
+
+msgid "Unknown leave entry."
+msgstr "Écriture de congé inconnue."
+
+msgid "An accrual can't be negative."
+msgstr "Une accumulation ne peut pas être négative."
+
+msgid "This entry can only take days off the balance."
+msgstr "Cette écriture peut seulement retirer des jours du solde."
+
+msgid "Say why the balance is adjusted."
+msgstr "Indiquez pourquoi le solde est ajusté."
+
+msgid "Give the days or hours of the entry."
+msgstr "Indiquez les jours ou les heures de l’écriture."
+
+msgid "Days and hours of an entry go the same way."
+msgstr "Les jours et les heures d’une écriture vont dans le même sens."
+
+msgid "An adjustment can't be zero."
+msgstr "Un ajustement ne peut pas être nul."
 
 msgid "Federal (Canada Labour Code)"
 msgstr "Fédéral (Code canadien du travail)"
@@ -15270,6 +15318,12 @@ msgstr "taux d’accumulation"
 msgid "Percentage of earnings, or hours of leave per hour worked."
 msgstr "Pourcentage de la rémunération, ou heures de congé par heure travaillée."
 
+msgid "hours in a day of leave"
+msgstr "heures dans une journée de congé"
+
+msgid "Converts days of leave to hours and back, e.g. 7.50."
+msgstr "Convertit les jours de congé en heures et inversement, p. ex. 7,50."
+
 msgid "carry-over cap (days)"
 msgstr "plafond de report (jours)"
 
@@ -15323,8 +15377,177 @@ msgstr "Un pourcentage est d’au plus 100."
 msgid "Allow a negative balance before setting its limit."
 msgstr "Permettez un solde négatif avant d’en fixer la limite."
 
+msgid "A day of leave is more than 0 and at most 24 hours."
+msgstr "Une journée de congé compte plus de 0 et au plus 24 heures."
+
 msgid "Carried days expire after 1 to 60 months."
 msgstr "Les jours reportés expirent après 1 à 60 mois."
+
+msgid "Accrual"
+msgstr "Accumulation"
+
+msgid "Taken"
+msgstr "Pris"
+
+msgid "Carry-over"
+msgstr "Report"
+
+msgctxt "leave"
+msgid "Expiry"
+msgstr "Expiration"
+
+msgid "Payout"
+msgstr "Paiement"
+
+msgctxt "people"
+msgid "worker"
+msgstr "travailleur"
+
+msgid "entry"
+msgstr "écriture"
+
+msgid "hours"
+msgstr "heures"
+
+msgid "Vacation pay in dollars, when the entry carries an amount."
+msgstr "Paie de vacances en dollars, lorsque l’écriture comporte un montant."
+
+msgid "detail"
+msgstr "détail"
+
+msgid "leave request"
+msgstr "demande de congé"
+
+msgid "leave entry"
+msgstr "écriture de congé"
+
+msgid "leave entries"
+msgstr "écritures de congé"
+
+msgid "A leave entry can't be changed: add an adjustment instead."
+msgstr "Une écriture de congé ne peut pas être modifiée : ajoutez plutôt un ajustement."
+
+msgid "A leave entry can't be deleted: add an adjustment instead."
+msgstr "Une écriture de congé ne peut pas être supprimée : ajoutez plutôt un ajustement."
+
+msgid "year"
+msgstr "année"
+
+msgid "leave year end"
+msgstr "fin d’année des congés"
+
+msgid "leave year ends"
+msgstr "fins d’année des congés"
+
+msgctxt "leave request"
+msgid "Cancelled"
+msgstr "Annulée"
+
+msgid "Manager"
+msgstr "Gestionnaire"
+
+msgid "HR"
+msgstr "RH"
+
+msgid "first day"
+msgstr "premier jour"
+
+msgid "last day"
+msgstr "dernier jour"
+
+msgid "starts in the afternoon"
+msgstr "commence l’après-midi"
+
+msgid "ends at noon"
+msgstr "se termine à midi"
+
+msgid "For part of a single day: the hours away."
+msgstr "Pour une partie d’une seule journée : les heures d’absence."
+
+msgid "working days"
+msgstr "jours ouvrables"
+
+msgid "working hours"
+msgstr "heures ouvrables"
+
+msgid "submitted at"
+msgstr "soumise le"
+
+msgid "approver"
+msgstr "approbateur"
+
+msgid "The manager the request was sent to; empty when HR approves."
+msgstr "Le gestionnaire à qui la demande a été envoyée; vide lorsque les RH approuvent."
+
+msgid "leave requests"
+msgstr "demandes de congé"
+
+msgid "The last day can't be before the first day."
+msgstr "Le dernier jour ne peut pas précéder le premier jour."
+
+msgid "Hours are for part of a single day: make the first and last day the same."
+msgstr "Les heures valent pour une partie d’une seule journée : indiquez le même premier et dernier jour."
+
+msgid "Enter more than 0 and at most 24 hours."
+msgstr "Indiquez plus de 0 et au plus 24 heures."
+
+msgid "Give hours or a half day, not both."
+msgstr "Indiquez des heures ou une demi-journée, pas les deux."
+
+msgid "A one-day request can't start in the afternoon and end at noon."
+msgstr "Une demande d’une journée ne peut pas commencer l’après-midi et se terminer à midi."
+
+msgid "Approve or reject any employee's leave (never their own)"
+msgstr "Approuver ou refuser les congés de tout employé (jamais les siens)"
+
+#, python-format
+msgid "A leave request can't go from %(current)s to %(target)s."
+msgstr "Une demande de congé ne peut pas passer de %(current)s à %(target)s."
+
+#, python-format
+msgid "This request takes %(requested)s days and %(available)s are available: the policy allows going at most %(limit)s days below zero. Shorten the request."
+msgstr "Cette demande prend %(requested)s jours et %(available)s sont disponibles : la politique permet de descendre d’au plus %(limit)s jours sous zéro. Raccourcissez la demande."
+
+#, python-format
+msgid "This request takes %(requested)s days and only %(available)s are available. Shorten the request or choose another type of leave."
+msgstr "Cette demande prend %(requested)s jours et seulement %(available)s sont disponibles. Raccourcissez la demande ou choisissez un autre type de congé."
+
+msgid "These dates have no working day: choose days the employee works."
+msgstr "Ces dates ne comptent aucun jour ouvrable : choisissez des jours où l’employé travaille."
+
+msgid "This leave overlaps another request of the same employee."
+msgstr "Ce congé chevauche une autre demande du même employé."
+
+msgid "Say why the request is rejected: the employee reads it."
+msgstr "Indiquez pourquoi la demande est refusée : l’employé le lira."
+
+#, python-format
+msgid "%(employee)s asked for leave: %(policy)s, %(dates)s"
+msgstr "%(employee)s demande un congé : %(policy)s, %(dates)s"
+
+#, python-format
+msgid "%(days)s working days, waiting for your approval. %(note)s"
+msgstr "%(days)s jours ouvrables, en attente de votre approbation. %(note)s"
+
+#, python-format
+msgid "Your leave was approved: %(policy)s, %(dates)s"
+msgstr "Votre congé a été approuvé : %(policy)s, %(dates)s"
+
+#, python-format
+msgid "%(person)s approved %(days)s working days."
+msgstr "%(person)s a approuvé %(days)s jours ouvrables."
+
+#, python-format
+msgid "Your leave was rejected: %(policy)s, %(dates)s"
+msgstr "Votre congé a été refusé : %(policy)s, %(dates)s"
+
+#, python-format
+msgid "%(person)s rejected the request: %(reason)s"
+msgstr "%(person)s a refusé la demande : %(reason)s"
+
+#, python-format
+msgid "This request waits for %(who)s: only they or HR can decide it."
+msgstr "Cette demande attend %(who)s : seule cette personne ou les RH peuvent en décider."
 
 msgid "The parent account doesn't exist."
 msgstr ""
@@ -15918,9 +16141,6 @@ msgstr "dérogations d'écriture"
 
 msgid "Withdrawn"
 msgstr "Retirée"
-
-msgid "submitted at"
-msgstr "soumise le"
 
 msgid "decision"
 msgstr "décision"
@@ -16973,9 +17193,6 @@ msgstr "enregistrement du domaine d’envoi"
 
 msgid "sending domain records"
 msgstr "enregistrements du domaine d’envoi"
-
-msgid "detail"
-msgstr "détail"
 
 msgid "email suppression"
 msgstr "suppression de courriels"
@@ -18539,10 +18756,6 @@ msgstr "numéro de compte bancaire"
 
 msgid "linked contact"
 msgstr "contact lié"
-
-msgctxt "people"
-msgid "worker"
-msgstr "travailleur"
 
 msgctxt "people"
 msgid "workers"
@@ -20407,9 +20620,6 @@ msgstr "Accueil"
 
 msgid "Banking"
 msgstr "Banque"
-
-msgid "HR"
-msgstr "RH"
 
 msgid "Reports"
 msgstr "Rapports"
@@ -23168,9 +23378,6 @@ msgstr "Un code exonéré ou hors champ n'a aucune composante de taxe."
 msgid "A zero-rated code only holds components with a rate of zero."
 msgstr "Un code détaxé ne contient que des composantes au taux zéro."
 
-msgid "Accrual"
-msgstr ""
-
 msgid "Cash"
 msgstr ""
 
@@ -24399,9 +24606,6 @@ msgstr "Heures par personne, par projet ou facturables, avec la valeur facturabl
 
 msgid "timesheets"
 msgstr "feuilles de temps"
-
-msgid "hours"
-msgstr "heures"
 
 msgid "billable hours"
 msgstr "heures facturables"

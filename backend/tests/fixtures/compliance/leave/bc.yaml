@@ -1,0 +1,12 @@
+# British Columbia — Employment Standards Act, ss. 57–58: 2 weeks / 4 % of total wages, 3 weeks /
+# 6 % after 5 consecutive years of employment.
+jurisdiction: 'BC'
+province: 'BC'
+hire_date: '2021-09-01'
+accruals:
+- {name: bi-weekly before the 5th anniversary, start: '2026-08-15', end: '2026-08-28', hours_worked: '80', earnings: '2560.00', rate: '4.00', hours: '3.20', amount: '102.40', years: 4}
+- {name: period ending after the anniversary (1 Sep), start: '2026-08-29', end: '2026-09-11', hours_worked: '80', earnings: '2560.00', rate: '6.00', hours: '4.80', amount: '153.60', years: 5}
+grants:
+- {year: 2026, days: '10', years: 4}
+- {year: 2027, days: '15', years: 5}
+next_step: {seen_on: '2026-01-02', day: '2026-09-01', pct: '6.00', weeks: '3'}

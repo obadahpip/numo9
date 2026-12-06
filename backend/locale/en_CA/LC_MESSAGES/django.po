@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:15-0500\n"
+"POT-Creation-Date: 2026-12-05 16:39-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14295,7 +14295,55 @@ msgstr ""
 msgid "Up to four management KPIs, month or year to date, with their threshold status."
 msgstr ""
 
+#, python-format
+msgid "%(policy)s doesn't accrue this way."
+msgstr ""
+
+#, python-format
+msgid "%(policy)s is inactive: nothing accrues."
+msgstr ""
+
+msgid "Contractors don't accrue leave."
+msgstr ""
+
+msgid "A pay period can't end before it starts."
+msgstr ""
+
+msgid "Hours worked and earnings can't be negative."
+msgstr ""
+
+#, python-format
+msgid "%(policy)s has no accrual rate for this leave: enter one on the policy."
+msgstr ""
+
 msgid "Leave"
+msgstr ""
+
+msgid "The policy belongs to another organisation."
+msgstr ""
+
+msgid "Unpaid leave and statutory holidays don't have a balance."
+msgstr ""
+
+msgid "Unknown leave entry."
+msgstr ""
+
+msgid "An accrual can't be negative."
+msgstr ""
+
+msgid "This entry can only take days off the balance."
+msgstr ""
+
+msgid "Say why the balance is adjusted."
+msgstr ""
+
+msgid "Give the days or hours of the entry."
+msgstr ""
+
+msgid "Days and hours of an entry go the same way."
+msgstr ""
+
+msgid "An adjustment can't be zero."
 msgstr ""
 
 msgid "Federal (Canada Labour Code)"
@@ -14400,6 +14448,12 @@ msgstr ""
 msgid "Percentage of earnings, or hours of leave per hour worked."
 msgstr ""
 
+msgid "hours in a day of leave"
+msgstr ""
+
+msgid "Converts days of leave to hours and back, e.g. 7.50."
+msgstr ""
+
 msgid "carry-over cap (days)"
 msgstr ""
 
@@ -14453,7 +14507,176 @@ msgstr ""
 msgid "Allow a negative balance before setting its limit."
 msgstr ""
 
+msgid "A day of leave is more than 0 and at most 24 hours."
+msgstr ""
+
 msgid "Carried days expire after 1 to 60 months."
+msgstr ""
+
+msgid "Accrual"
+msgstr ""
+
+msgid "Taken"
+msgstr ""
+
+msgid "Carry-over"
+msgstr ""
+
+msgctxt "leave"
+msgid "Expiry"
+msgstr ""
+
+msgid "Payout"
+msgstr ""
+
+msgctxt "people"
+msgid "worker"
+msgstr ""
+
+msgid "entry"
+msgstr ""
+
+msgid "hours"
+msgstr ""
+
+msgid "Vacation pay in dollars, when the entry carries an amount."
+msgstr ""
+
+msgid "detail"
+msgstr ""
+
+msgid "leave request"
+msgstr ""
+
+msgid "leave entry"
+msgstr ""
+
+msgid "leave entries"
+msgstr ""
+
+msgid "A leave entry can't be changed: add an adjustment instead."
+msgstr ""
+
+msgid "A leave entry can't be deleted: add an adjustment instead."
+msgstr ""
+
+msgid "year"
+msgstr ""
+
+msgid "leave year end"
+msgstr ""
+
+msgid "leave year ends"
+msgstr ""
+
+msgctxt "leave request"
+msgid "Cancelled"
+msgstr ""
+
+msgid "Manager"
+msgstr ""
+
+msgid "HR"
+msgstr ""
+
+msgid "first day"
+msgstr ""
+
+msgid "last day"
+msgstr ""
+
+msgid "starts in the afternoon"
+msgstr ""
+
+msgid "ends at noon"
+msgstr ""
+
+msgid "For part of a single day: the hours away."
+msgstr ""
+
+msgid "working days"
+msgstr ""
+
+msgid "working hours"
+msgstr ""
+
+msgid "submitted at"
+msgstr ""
+
+msgid "approver"
+msgstr ""
+
+msgid "The manager the request was sent to; empty when HR approves."
+msgstr ""
+
+msgid "leave requests"
+msgstr ""
+
+msgid "The last day can't be before the first day."
+msgstr ""
+
+msgid "Hours are for part of a single day: make the first and last day the same."
+msgstr ""
+
+msgid "Enter more than 0 and at most 24 hours."
+msgstr ""
+
+msgid "Give hours or a half day, not both."
+msgstr ""
+
+msgid "A one-day request can't start in the afternoon and end at noon."
+msgstr ""
+
+msgid "Approve or reject any employee's leave (never their own)"
+msgstr ""
+
+#, python-format
+msgid "A leave request can't go from %(current)s to %(target)s."
+msgstr ""
+
+#, python-format
+msgid "This request takes %(requested)s days and %(available)s are available: the policy allows going at most %(limit)s days below zero. Shorten the request."
+msgstr ""
+
+#, python-format
+msgid "This request takes %(requested)s days and only %(available)s are available. Shorten the request or choose another type of leave."
+msgstr ""
+
+msgid "These dates have no working day: choose days the employee works."
+msgstr ""
+
+msgid "This leave overlaps another request of the same employee."
+msgstr ""
+
+msgid "Say why the request is rejected: the employee reads it."
+msgstr ""
+
+#, python-format
+msgid "%(employee)s asked for leave: %(policy)s, %(dates)s"
+msgstr ""
+
+#, python-format
+msgid "%(days)s working days, waiting for your approval. %(note)s"
+msgstr ""
+
+#, python-format
+msgid "Your leave was approved: %(policy)s, %(dates)s"
+msgstr ""
+
+#, python-format
+msgid "%(person)s approved %(days)s working days."
+msgstr ""
+
+#, python-format
+msgid "Your leave was rejected: %(policy)s, %(dates)s"
+msgstr ""
+
+#, python-format
+msgid "%(person)s rejected the request: %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "This request waits for %(who)s: only they or HR can decide it."
 msgstr ""
 
 msgid "The parent account doesn't exist."
@@ -15002,9 +15225,6 @@ msgid "journal overrides"
 msgstr ""
 
 msgid "Withdrawn"
-msgstr ""
-
-msgid "submitted at"
 msgstr ""
 
 msgid "decision"
@@ -15960,9 +16180,6 @@ msgid "sending domain record"
 msgstr ""
 
 msgid "sending domain records"
-msgstr ""
-
-msgid "detail"
 msgstr ""
 
 msgid "email suppression"
@@ -17516,10 +17733,6 @@ msgid "bank account number"
 msgstr ""
 
 msgid "linked contact"
-msgstr ""
-
-msgctxt "people"
-msgid "worker"
 msgstr ""
 
 msgctxt "people"
@@ -19162,9 +19375,6 @@ msgid "Home"
 msgstr ""
 
 msgid "Banking"
-msgstr ""
-
-msgid "HR"
 msgstr ""
 
 msgid "Reports"
@@ -21552,9 +21762,6 @@ msgstr ""
 msgid "A zero-rated code only holds components with a rate of zero."
 msgstr ""
 
-msgid "Accrual"
-msgstr ""
-
 msgid "Cash"
 msgstr ""
 
@@ -22675,9 +22882,6 @@ msgid "Hours by person, project or billable, with the billable value and the cos
 msgstr ""
 
 msgid "timesheets"
-msgstr ""
-
-msgid "hours"
 msgstr ""
 
 msgid "billable hours"

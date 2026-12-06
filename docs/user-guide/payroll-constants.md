@@ -2,7 +2,7 @@
 
 Numo9 calculates Canadian payroll from the **CRA payroll tables** (T4127, and Revenu Québec's
 TP-1015.F for Quebec) loaded as data — never from figures written in the software
-([ADR-0014](../adr/0014-payroll-constants-as-versioned-data.md)).
+([ADR-0015](../adr/0015-payroll-constants-as-versioned-data.md)).
 
 ## Which tables a pay run uses
 
