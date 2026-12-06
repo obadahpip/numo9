@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
@@ -15,4 +17,27 @@ class PublicApiConfig(AppConfig):
     verbose_name = _("Public API")
 
     def ready(self) -> None:
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
         from . import schema_ext  # noqa: F401  (OpenAPI security scheme of both credentials)
+
+        # Public sweep (T08) of models no internal sweep needed a factory for.
+        SWEEP_FACTORIES.setdefault("purchases.Bill", _sweep_bill)
+
+
+def _sweep_bill(organisation: Any) -> Any:
+    import datetime as dt
+
+    from numo9.contacts.models import Contact
+    from numo9.purchases.models import Bill
+    from numo9.tenancy.context import org_context
+    from numo9.tenancy.sweep import SWEEP_FACTORIES, make_row
+
+    with org_context(organisation):
+        factory = SWEEP_FACTORIES.get("contacts.Contact")
+        supplier: Any = (
+            factory(organisation) if factory is not None else make_row(Contact, organisation)
+        )
+        bill = Bill(organisation=organisation, contact=supplier, date=dt.date(2026, 6, 15))
+        bill.save()
+        return bill

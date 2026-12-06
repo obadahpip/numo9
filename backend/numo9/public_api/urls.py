@@ -3,7 +3,18 @@
 from django.urls import path, re_path
 
 from . import views
-from .resources import accounts, contacts, invoices, items, organisation, tax_codes, tracking
+from .resources import (
+    accounts,
+    bills,
+    contacts,
+    credit_notes,
+    invoices,
+    items,
+    organisation,
+    payments,
+    tax_codes,
+    tracking,
+)
 
 app_name = "public_api"
 
@@ -33,6 +44,25 @@ urlpatterns = [
         name="invoice-approve",
     ),
     path("invoices/<uuid:public_id>/void", invoices.InvoiceVoid.as_view(), name="invoice-void"),
+    path("bills", bills.BillList.as_view(), name="bills"),
+    path("bills/<uuid:public_id>", bills.BillDetail.as_view(), name="bill"),
+    path("bills/<uuid:public_id>/approve", bills.BillApprove.as_view(), name="bill-approve"),
+    path("payments", payments.PaymentList.as_view(), name="payments"),
+    path("payments/<uuid:public_id>", payments.PaymentDetail.as_view(), name="payment"),
+    path(
+        "payments/<uuid:public_id>/allocate",
+        payments.PaymentAllocate.as_view(),
+        name="payment-allocate",
+    ),
+    path(
+        "payments/<uuid:public_id>/unallocate",
+        payments.PaymentUnallocate.as_view(),
+        name="payment-unallocate",
+    ),
+    path("credit-notes", credit_notes.CreditNoteList.as_view(), name="credit-notes"),
+    path(
+        "credit-notes/<uuid:public_id>", credit_notes.CreditNoteDetail.as_view(), name="credit-note"
+    ),
     path("items", items.ItemList.as_view(), name="items"),
     path("items/<uuid:public_id>", items.ItemDetail.as_view(), name="item"),
     path(
