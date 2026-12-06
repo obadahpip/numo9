@@ -19,7 +19,8 @@ reads the database (ADR-0016).
   ``cpp_max_age`` (``qpp_…`` for Quebec) — pensionable from the month after the minimum birthday
   to the month of the maximum one, *PM* = those months in the tax year — and the worker's
   recorded statutory status (``record_for``);
-- **YTD** — given by the caller (the accumulator of N-04-T03), zero otherwise.
+- **YTD** — given by the caller, else the accumulator of N-04-T03 (``ytd.ytd_for`` before this
+  run: posted lines plus runs in progress paid earlier).
 
 Seams (no record exists yet in the people data — ADR-0016): ``register_record_source`` supplies a
 worker's CPT30 election, CPP disability, EI-exempt status, prescribed-zone deduction (*HD*),
@@ -344,6 +345,8 @@ def assemble(
     from numo9.payroll.offcycle import calculation_flags
     from numo9.people.td1 import claim_for
 
+    from .ytd import ytd_for
+
     pay_date = run.pay_date
     province = province_of(run, line)
     constants = constants or constants_for(pay_date, province)
@@ -374,7 +377,7 @@ def assemble(
         deductions=deductions_from(bases, union_dues(line, quebec), record),
         td1=td1_from(td1),
         exemptions=exemptions_for(worker, pay_date, constants, record),
-        ytd=ytd or YTD(tax_year=pay_date.year, employer=int(run.organisation_id)),
+        ytd=ytd or ytd_for(worker, run.organisation, pay_date, before=run),
         ei_employer_multiplier=ei_multiplier_for(run.organisation, pay_date),
         warnings=tuple(dict.fromkeys(warnings)),
     )
