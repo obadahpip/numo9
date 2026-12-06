@@ -30287,6 +30287,60 @@ msgstr "Webhooks — gestion"
 msgid "Add, change and remove webhook endpoints"
 msgstr "Ajouter, modifier et supprimer des points de terminaison de webhook"
 
+msgid "Authorisation code + PKCE (acts for a person)"
+msgstr "Code d'autorisation + PKCE (agit pour une personne)"
+
+msgid "Client credentials (the organisation's server)"
+msgstr "Identifiants client (le serveur de l'organisation)"
+
+msgid "application"
+msgstr "application"
+
+msgid "grant"
+msgstr "type d'autorisation"
+
+msgid "redirect URIs"
+msgstr "URI de redirection"
+
+msgid "disabled"
+msgstr "désactivé"
+
+msgid "OAuth client"
+msgstr "client OAuth"
+
+msgid "OAuth clients"
+msgstr "clients OAuth"
+
+msgid "Give the app a name."
+msgstr "Donnez un nom à l'application."
+
+msgid "Add at least one redirect URI."
+msgstr "Ajoutez au moins une URI de redirection."
+
+msgid "Allow access"
+msgstr "Autoriser l'accès"
+
+msgid "%(app)s can't be connected"
+msgstr "%(app)s ne peut pas être connectée"
+
+msgid "You don't have access to %(org)s — ask one of its owners or administrators to invite you, then try again."
+msgstr "Vous n'avez pas accès à %(org)s — demandez à l'un de ses propriétaires ou administrateurs de vous inviter, puis réessayez."
+
+msgid "This app can't be connected"
+msgstr "Cette application ne peut pas être connectée"
+
+msgid "%(app)s wants to access"
+msgstr "%(app)s demande l'accès à"
+
+msgid "It will be able to:"
+msgstr "Elle pourra :"
+
+msgid "Only what you yourself are allowed to do in this organisation. You can disconnect it any time in Settings › Developers."
+msgstr "Seulement ce que vous-même avez le droit de faire dans cette organisation. Vous pouvez la déconnecter en tout temps dans Paramètres › Développeurs."
+
+msgid "Cancel"
+msgstr "Annuler"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

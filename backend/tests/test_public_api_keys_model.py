@@ -5,6 +5,8 @@ history masks the hash."""
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 from django.core.exceptions import ValidationError
 from django.db import connection
@@ -48,7 +50,7 @@ def test_test_mode_and_display_prefix() -> None:
     assert plain.startswith("n9_test_") and key.display_prefix == f"n9_test_{key.prefix}…"
 
 
-def test_hash_depends_on_the_pepper(settings) -> None:
+def test_hash_depends_on_the_pepper(settings: Any) -> None:
     secret = "a" * 43
     first = keys.hash_secret(secret)
     settings.NUMO9_API_KEY_PEPPER = "another pepper"

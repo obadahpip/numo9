@@ -28557,3 +28557,57 @@ msgstr ""
 
 msgid "Add, change and remove webhook endpoints"
 msgstr ""
+
+msgid "Authorisation code + PKCE (acts for a person)"
+msgstr ""
+
+msgid "Client credentials (the organisation's server)"
+msgstr ""
+
+msgid "application"
+msgstr ""
+
+msgid "grant"
+msgstr ""
+
+msgid "redirect URIs"
+msgstr ""
+
+msgid "disabled"
+msgstr ""
+
+msgid "OAuth client"
+msgstr ""
+
+msgid "OAuth clients"
+msgstr ""
+
+msgid "Give the app a name."
+msgstr ""
+
+msgid "Add at least one redirect URI."
+msgstr ""
+
+msgid "Allow access"
+msgstr ""
+
+msgid "%(app)s can't be connected"
+msgstr ""
+
+msgid "You don't have access to %(org)s — ask one of its owners or administrators to invite you, then try again."
+msgstr ""
+
+msgid "This app can't be connected"
+msgstr ""
+
+msgid "%(app)s wants to access"
+msgstr ""
+
+msgid "It will be able to:"
+msgstr ""
+
+msgid "Only what you yourself are allowed to do in this organisation. You can disconnect it any time in Settings › Developers."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""

@@ -5,6 +5,8 @@ unknown route 404, validation 400, malformed JSON 400, 402, 429, unexpected 500 
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 from django.test import Client, override_settings
 
@@ -13,10 +15,10 @@ pytestmark = [pytest.mark.django_db, pytest.mark.urls("tests.public_api_skeleton
 PROBLEM = "application/problem+json"
 
 
-def _problem(response, status: int, code: str) -> dict:
+def _problem(response: Any, status: int, code: str) -> dict[str, Any]:
     assert response.status_code == status, response.content
     assert response["Content-Type"] == PROBLEM
-    body = response.json()
+    body: dict[str, Any] = response.json()
     assert body["status"] == status and body["code"] == code
     assert body["type"] == f"https://numo9.ca/problems/{code}"
     assert body["title"] and body["detail"]

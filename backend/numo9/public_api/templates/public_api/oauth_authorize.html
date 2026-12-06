@@ -1,0 +1,57 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="{% get_current_language as lang %}{{ lang|slice:':2' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% trans "Allow access" %} · Numo9</title>
+<style>
+  body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; background: #F9FAFB; color: #111111; }
+  main { max-width: 420px; margin: 48px auto; background: #FFFFFF; border: 1.5px solid #111111; border-radius: 10px; padding: 28px; }
+  .mark { width: 40px; height: 40px; border-radius: 8px; background: #FFD100; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+  h1 { font-size: 18px; text-align: center; margin: 0 0 4px; }
+  .org { text-align: center; font-weight: 600; margin: 0 0 20px; }
+  h2 { font-size: 13px; color: #5B6472; margin: 16px 0 8px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { margin: 0 0 10px; }
+  li strong::before { content: "✓ "; }
+  li span { display: block; color: #5B6472; font-size: 13px; margin-left: 18px; }
+  p.note { color: #5B6472; font-size: 13px; }
+  .actions { display: flex; gap: 12px; margin-top: 20px; }
+  button { flex: 1; min-height: 44px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid #D0D5DD; background: #FFFFFF; }
+  button.primary { background: #FFD100; border-color: #111111; }
+  button:focus-visible { outline: 3px solid #111111; outline-offset: 2px; }
+  .error { color: #B42318; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">N9</div>
+  {% if refused %}
+    <h1>{% blocktrans with app=app_name %}{{ app }} can't be connected{% endblocktrans %}</h1>
+    <p class="error">{% blocktrans with org=organisation.name %}You don't have access to {{ org }} — ask one of its owners or administrators to invite you, then try again.{% endblocktrans %}</p>
+  {% elif error %}
+    <h1>{% trans "This app can't be connected" %}</h1>
+    <p class="error">{{ error.description }}</p>
+  {% else %}
+    <h1>{% blocktrans with app=application.name %}{{ app }} wants to access{% endblocktrans %}</h1>
+    <p class="org">{{ organisation.name }}</p>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}{% if field.is_hidden %}{{ field }}{% endif %}{% endfor %}
+      <h2>{% trans "It will be able to:" %}</h2>
+      <ul>
+        {% for product, abilities in products %}
+          {% for ability in abilities %}<li><strong>{{ product }}</strong><span>{{ ability }}</span></li>{% endfor %}
+        {% endfor %}
+      </ul>
+      <p class="note">{% trans "Only what you yourself are allowed to do in this organisation. You can disconnect it any time in Settings › Developers." %}</p>
+      {{ form.non_field_errors }}
+      <div class="actions">
+        <button type="submit">{% trans "Cancel" %}</button>
+        <button type="submit" class="primary" name="allow" value="Authorize">{% trans "Allow access" %}</button>
+      </div>
+    </form>
+  {% endif %}
+</main>
+</body>
+</html>

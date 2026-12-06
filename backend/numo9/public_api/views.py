@@ -38,6 +38,7 @@ from numo9.tenancy.context import org_context
 
 from . import errors
 from .auth import ApiKeyAuthentication, Principal
+from .oauth import OAuthTokenAuthentication
 from .permissions_drf import PublicApiPermission, principal_of
 
 logger = logging.getLogger("numo9.public_api")
@@ -48,7 +49,7 @@ API_VERSION = "1"
 class PublicAPIView(APIView):
     renderer_classes = [JSONRenderer]
     parser_classes = [JSONParser]
-    authentication_classes: list[type] = [ApiKeyAuthentication]
+    authentication_classes: list[type] = [ApiKeyAuthentication, OAuthTokenAuthentication]
     permission_classes: list[type] = [PublicApiPermission]
     throttle_classes: list[type] = []
     versioning_class = None

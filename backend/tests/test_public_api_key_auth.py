@@ -7,6 +7,7 @@ during the call carry ``meta.api_client``."""
 from __future__ import annotations
 
 from datetime import timedelta
+from typing import Any
 
 import pytest
 from django.test import Client
@@ -23,7 +24,7 @@ pytestmark = pytest.mark.django_db
 URL = "/api/public/v1/credential"
 
 
-def _unauthorised(response) -> None:
+def _unauthorised(response: Any) -> None:
     assert response.status_code == 401, response.content
     assert response["Content-Type"] == "application/problem+json"
     assert response["WWW-Authenticate"] == 'Bearer realm="numo9"'
@@ -94,7 +95,8 @@ def test_last_used_at_refreshed_at_most_once_a_minute() -> None:
     assert ApiKey._base_manager.get(pk=key.pk).last_used_at == first
     ApiKey._base_manager.filter(pk=key.pk).update(last_used_at=first - timedelta(minutes=2))
     Client().get(URL, headers=bearer(plain))
-    assert ApiKey._base_manager.get(pk=key.pk).last_used_at > first
+    later = ApiKey._base_manager.get(pk=key.pk).last_used_at
+    assert later is not None and later > first
 
 
 def test_audit_actor_carries_the_api_client() -> None:

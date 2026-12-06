@@ -148,3 +148,87 @@ class ApiKey(AuditedModel, OrgOwnedModel):
             self.revoked_at = timezone.now()
             self.revoked_by = by
             self.save(update_fields=["revoked_at", "revoked_by", "updated_at"])
+
+
+class GrantKind(models.TextChoices):
+    AUTHORIZATION_CODE = "authorization_code", _("Authorisation code + PKCE (acts for a person)")
+    CLIENT_CREDENTIALS = "client_credentials", _("Client credentials (the organisation's server)")
+
+
+class OAuthClient(AuditedModel, OrgOwnedModel):
+    """An OAuth 2.0 client of one organisation (W-01-T06): the organisation's side of a
+    django-oauth-toolkit ``Application`` (client id, hashed secret, redirect URIs, grant).
+
+    ``scopes`` caps what the app may request (the consent screen and the token never carry
+    more). Authorisation-code tokens act **for the person who consented** — limited by the
+    token's scopes and that person's own permissions here; client-credentials tokens act for the
+    organisation like an API key. Deleting the client (``disable``) deletes the application,
+    which revokes every token it holds.
+
+    No row-level security, like ``ApiKey``: token verification finds the client from the
+    application before the organisation is known.
+    """
+
+    name = models.CharField(_("name"), max_length=100)
+    application = models.OneToOneField(
+        "oauth2_provider.Application",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="numo9_client",
+        verbose_name=_("application"),
+    )
+    grant = models.CharField(_("grant"), max_length=24, choices=GrantKind.choices)
+    scopes = ArrayField(
+        models.CharField(max_length=40), verbose_name=_("scopes"), default=list, blank=True
+    )
+    redirect_uris = models.TextField(_("redirect URIs"), blank=True)
+    disabled_at = models.DateTimeField(_("disabled"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "pk")
+        verbose_name = _("OAuth client")
+        verbose_name_plural = _("OAuth clients")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(grant__in=GrantKind.values), name="public_api_oauth_grant_valid"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    def clean(self) -> None:
+        errors: dict[str, list[Any]] = {}
+        if not self.name.strip():
+            errors["name"] = [ValidationError(_("Give the app a name."), code="required")]
+        bad = unknown(list(self.scopes))
+        if bad:
+            errors["scopes"] = [
+                ValidationError(
+                    _("Unknown scope: %(scopes)s."),
+                    code="public_api.key.unknown_scope",
+                    params={"scopes": ", ".join(bad)},
+                )
+            ]
+        elif not self.scopes:
+            errors["scopes"] = [
+                ValidationError(_("Choose at least one scope."), code="public_api.key.no_scope")
+            ]
+        if self.grant == GrantKind.AUTHORIZATION_CODE and not self.redirect_uris.split():
+            errors["redirect_uris"] = [
+                ValidationError(
+                    _("Add at least one redirect URI."), code="public_api.oauth.no_redirect"
+                )
+            ]
+        if errors:
+            raise ValidationError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.full_clean(exclude=["organisation", "created_by", "application"])
+        self.scopes = sorted(set(self.scopes))
+        super().save(*args, **kwargs)
+
+    @property
+    def is_active(self) -> bool:
+        return self.disabled_at is None and self.application_id is not None
