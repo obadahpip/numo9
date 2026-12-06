@@ -11,7 +11,8 @@ class RoeConfig(AppConfig):
     record with its insurable earnings by pay period (block 15C) and payments (blocks 17, 19).
     N-09-T05 validates it block by block, T06 exports the ROE Web XML and the printable summary,
     T07 adds the workflow (ready, submit, amended ROE) and the hourly due / overdue reminders,
-    T08 the API (permissions payroll.roe.view / .manage / .export) and the prefill."""
+    T08 the API (permissions payroll.roe.view / .manage / .generate) and the prefill, T11 the
+    audit viewer labels."""
 
     name = "numo9.roe"
     label = "roe"
@@ -28,6 +29,15 @@ class RoeConfig(AppConfig):
         )
 
         SWEEP_FACTORIES["roe.ROE"] = _sweep_roe
+
+        # Audit viewer labels and ?scope=roe (N-09-T11).
+        from numo9.audit.presenter import ACTION_LABELS
+        from numo9.audit.query import register_scope
+
+        from .audit import ACTIONS, SCOPE_TYPES
+
+        ACTION_LABELS.update(ACTIONS)
+        register_scope("roe", SCOPE_TYPES)
 
 
 def _sweep_roe(organisation: Any) -> Any:

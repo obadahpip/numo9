@@ -27275,3 +27275,15 @@ msgstr ""
 
 msgid "Download the ROE Web file of Records of Employment (holds full SINs)"
 msgstr ""
+
+msgid "Record of Employment started"
+msgstr ""
+
+msgid "Record of Employment changed"
+msgstr ""
+
+msgid "Record of Employment removed"
+msgstr ""
+
+msgid "Record of Employment exported for ROE Web"
+msgstr ""

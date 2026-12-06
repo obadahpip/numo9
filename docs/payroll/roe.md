@@ -188,3 +188,28 @@ Insurance Plan (QPIP) benefits are claimed from Quebec, but the ROE still record
   new ROE linked to it), the due date; children `ROEPayPeriodEarning` (15C) and `ROEPayment`
   (17A / 17B / 17C / 19). Blocks 4, 5, 7, 8, 9 are read from the organisation and worker records at
   export time (not copied), so a corrected address is used on the next export.
+
+## Validation, export and workflow (N-09-T05 … T09)
+
+- **Validation per block** (`numo9.roe.validation`): every problem is tied to its block with a
+  `roe.v.…` code and is an error ("Fix before continuing") or a check ("Review"). The numbers come
+  from the data above — the lookback counts per pay-period type (15C at most the 15C count, at
+  least the pay periods since the first day worked; 15B = the sum of the first 15B-count
+  periods), the reasons needing a comment or refusing a recall, the block 17 / 19 codes — and from
+  the `validation` section of `roe_reference.json` (lines per block 17A 1 / 17B 10 / 17C 3 / 19 4,
+  comment 160 characters, days per pay period, codes needing dates, telephone digits), each to
+  **confirm with Service Canada ROE Web guide**.
+- **Export** (`numo9.roe.export`): the ROE Web bulk XML is described as data in
+  `backend/numo9/roe/data/roe_web_xml.json` (root `ROEHEADER`, one `ROE` per record, elements
+  `B2` … `B20`, formats, lengths, optional / disabled elements — `B15B` is kept but disabled) —
+  **confirm with Service Canada ROE Web guide** before production. Only a complete ROE is
+  exported; the export is audited without block values. The printable summary
+  (`numo9.roe.pdf`) masks the SIN.
+- **Workflow** (`numo9.roe.workflow`): mark ready (complete only) ⇄ back to draft; record the
+  submission with the ROE Web serial number (unique in the organisation); an amended ROE copies a
+  submitted one into a draft with block 2, and moves the original to *amended* when submitted.
+- **Reminders** (`numo9.roe.reminders`, job `numo9.roe.daily`): "due" from the day after the
+  interruption and "overdue" the day after the due date, once each (`ROEReminder`).
+- **API and screens**: `/api/v1/o/<org>/payroll/roe/` and `/o/<org>/payroll/roe` — see the user
+  guide [Records of Employment (ROE)](../user-guide/roe.md).
+

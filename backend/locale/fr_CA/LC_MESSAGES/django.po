@@ -29007,6 +29007,18 @@ msgstr "Préparer les relevés d’emploi : modifier les cases, marquer comme pr
 msgid "Download the ROE Web file of Records of Employment (holds full SINs)"
 msgstr "Télécharger le fichier RE Web des relevés d’emploi (contient les NAS complets)"
 
+msgid "Record of Employment started"
+msgstr "Relevé d’emploi commencé"
+
+msgid "Record of Employment changed"
+msgstr "Relevé d’emploi modifié"
+
+msgid "Record of Employment removed"
+msgstr "Relevé d’emploi retiré"
+
+msgid "Record of Employment exported for ROE Web"
+msgstr "Relevé d’emploi exporté pour RE Web"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
