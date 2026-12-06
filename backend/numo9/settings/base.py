@@ -292,6 +292,9 @@ STRIPE_CONNECT_WEBHOOK_SECRET = env_str("STRIPE_CONNECT_WEBHOOK_SECRET", "")
 NUMO9_CONNECT_GATEWAY = ""
 NUMO9_STRIPE_LIVE_ALLOWED = False
 NUMO9_CONNECT_APPLICATION_FEE_BPS = env_int("NUMO9_CONNECT_APPLICATION_FEE_BPS", 0)
+# Prometheus scrape of the online-payments metrics (P-01-T18): GET /metrics/payments with
+# "Authorization: Bearer <token>"; empty = the endpoint answers 404.
+NUMO9_METRICS_TOKEN = env_str("NUMO9_METRICS_TOKEN", "")
 # Subscriptions as packages see them (U-02-T05, T10): the U-03 subscriptions.
 NUMO9_SUBSCRIPTION_SOURCE = "numo9.entitlements.source.Subscriptions"
 # Entitlement engine (U-03): package code of trials and demo organisations without a package of

@@ -25,6 +25,7 @@ from django.utils import timezone
 from numo9.security.scrubbing import scrub_text
 from numo9.tenancy.context import org_context
 
+from .metrics import sentry_tags
 from .models import ConnectEvent
 
 Handler = Callable[[ConnectEvent], Any]
@@ -64,6 +65,7 @@ def process_event(pk: int) -> str:
                 return "skipped"
             handler = handler_for(event.type)
             outcome = "ignored"
+            sentry_tags(event)
             if event.gateway is None:
                 outcome = "unknown"
             elif handler is not None:
