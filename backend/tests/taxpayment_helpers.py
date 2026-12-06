@@ -34,3 +34,40 @@ def obligation(org: Organisation, **fields: Any) -> Any:
         row = TaxObligation(**values)
         row.save()
         return row
+
+
+def registration(org: Organisation, kind: str = "rt", frequency: str = "quarterly") -> Any:
+    """The organisation's RT (or QST) registration from 1 Jan 2026 with its filing periods."""
+    from numo9.tax.registrations import create_registration
+
+    number = "123456782RT0001" if kind == "rt" else "1234567890TQ0001"
+    return create_registration(
+        org, type=kind, number=number, effective_from=D(2026, 1, 1), frequency=frequency
+    )
+
+
+def period(registration: Any, day: dt.date) -> Any:
+    from numo9.tax.models import FilingPeriod
+
+    with org_context(registration.organisation):
+        return FilingPeriod.objects.get(registration=registration, start__lte=day, end__gte=day)
+
+
+def tax_return(period: Any, lines: dict[str, str], status: str = "draft", **fields: Any) -> Any:
+    """A return of ``period`` holding ``lines`` (text amounts) in ``status``."""
+    from numo9.tax.models import TaxReturn
+
+    values: dict[str, Any] = {"lines": lines, "status": status}
+    if status == "filed":
+        values.setdefault("filed_on", period.end + dt.timedelta(days=20))
+        values.setdefault("confirmation_no", "GH-2026-0001")
+    values.update(fields)
+    with org_context(period.organisation):
+        row = TaxReturn(
+            organisation=period.organisation,
+            registration=period.registration,
+            period=period,
+            **values,
+        )
+        row.save()
+        return row

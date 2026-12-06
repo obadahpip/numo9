@@ -29502,3 +29502,7 @@ msgstr ""
 
 msgid "tax obligations"
 msgstr ""
+
+#, python-format
+msgid "%(tax)s — %(start)s to %(end)s"
+msgstr ""

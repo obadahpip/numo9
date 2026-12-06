@@ -31359,3 +31359,7 @@ msgstr "obligation fiscale"
 
 msgid "tax obligations"
 msgstr "obligations fiscales"
+
+#, python-format
+msgid "%(tax)s — %(start)s to %(end)s"
+msgstr "%(tax)s — du %(start)s au %(end)s"
