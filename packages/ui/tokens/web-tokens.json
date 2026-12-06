@@ -1,0 +1,187 @@
+{
+  "$description": "Numo9 public website tokens (Q-01-T02). DTCG format, layered on tokens.json: every colour is an alias of a core primitive, so the website and the app share one palette. Generated into src/styles/web.css (CSS variables --n9-web-* and Tailwind classes such as bg-web-ink, text-web-display-xl) by pnpm --filter @numo9/ui run tokens. Original Numo9 brand: black and yellow; yellow is a surface or accent with black text, never text on white.",
+  "web": {
+    "color": {
+      "$type": "color",
+      "ink": {
+        "$value": "{color.brand.black}",
+        "$description": "Hero, header and footer surface"
+      },
+      "inkRaised": {
+        "$value": "{color.neutral.900}",
+        "$description": "Cards and controls on the ink surface"
+      },
+      "paper": {
+        "$value": "{color.neutral.0}",
+        "$description": "Default page surface"
+      },
+      "mist": {
+        "$value": "{color.neutral.50}",
+        "$description": "Alternate section surface"
+      },
+      "sun": {
+        "$value": "{color.brand.yellow}",
+        "$description": "Brand band, primary button, founding badge"
+      },
+      "sunHover": {
+        "$value": "{color.yellow.300}",
+        "$description": "Primary button hover"
+      },
+      "sunSoft": {
+        "$value": "{color.yellow.100}",
+        "$description": "Highlighted card (recommended package), notes"
+      },
+      "text": {
+        "$value": "{color.neutral.950}",
+        "$description": "Headings and body text on paper, mist and sunSoft"
+      },
+      "textMuted": {
+        "$value": "{color.neutral.700}",
+        "$description": "Secondary text on paper and mist"
+      },
+      "textOnInk": {
+        "$value": "{color.neutral.0}",
+        "$description": "Text on the ink surface"
+      },
+      "textOnInkMuted": {
+        "$value": "{color.neutral.200}",
+        "$description": "Secondary text on the ink surface"
+      },
+      "accentOnInk": {
+        "$value": "{color.brand.yellow}",
+        "$description": "Yellow text, rules and icons on ink (contrast >= 7:1)"
+      },
+      "textOnSun": {
+        "$value": "{color.brand.black}",
+        "$description": "Text on yellow (contrast >= 7:1)"
+      },
+      "textOnSunMuted": {
+        "$value": "{color.neutral.800}",
+        "$description": "Secondary text on yellow"
+      },
+      "link": {
+        "$value": "{color.blue.800}",
+        "$description": "Links on light surfaces"
+      },
+      "rule": {
+        "$value": "{color.neutral.200}",
+        "$description": "Dividers and card borders on light surfaces"
+      },
+      "ruleOnInk": {
+        "$value": "{color.neutral.700}",
+        "$description": "Dividers on the ink surface"
+      },
+      "focus": {
+        "$value": "{color.blue.700}",
+        "$description": "Focus ring on light surfaces"
+      },
+      "focusOnInk": {
+        "$value": "{color.brand.yellow}",
+        "$description": "Focus ring on the ink surface"
+      },
+      "illoLine": {
+        "$value": "{color.neutral.950}",
+        "$description": "Illustration strokes"
+      },
+      "illoFill": {
+        "$value": "{color.yellow.50}",
+        "$description": "Illustration fills"
+      },
+      "illoAccent": {
+        "$value": "{color.brand.yellow}",
+        "$description": "The one highlighted shape in an illustration"
+      }
+    },
+    "font": {
+      "size": {
+        "$type": "dimension",
+        "eyebrow": {
+          "$value": "13px",
+          "$description": "Small caps label above a heading (letter-spacing 0.08em)"
+        },
+        "lead": {
+          "$value": "20px",
+          "$description": "Intro paragraph under a heading"
+        },
+        "display-sm": {
+          "$value": "30px",
+          "$description": "Section heading, mobile hero"
+        },
+        "display-md": {
+          "$value": "36px",
+          "$description": "Section heading, desktop"
+        },
+        "display-lg": {
+          "$value": "44px",
+          "$description": "Page heading (H1) on inner pages, desktop"
+        },
+        "display-xl": {
+          "$value": "56px",
+          "$description": "Home hero heading, desktop"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "eyebrow": {
+          "$value": "16px"
+        },
+        "lead": {
+          "$value": "30px"
+        },
+        "display-sm": {
+          "$value": "38px"
+        },
+        "display-md": {
+          "$value": "44px"
+        },
+        "display-lg": {
+          "$value": "52px"
+        },
+        "display-xl": {
+          "$value": "64px"
+        }
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "sectionSm": {
+        "$value": "64px",
+        "$description": "Vertical padding of a section below 768 px"
+      },
+      "sectionLg": {
+        "$value": "112px",
+        "$description": "Vertical padding of a section from 1024 px"
+      },
+      "gutter": {
+        "$value": "20px",
+        "$description": "Page side padding below 768 px"
+      },
+      "gutterLg": {
+        "$value": "32px",
+        "$description": "Page side padding from 768 px"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "container": {
+        "$value": "1200px",
+        "$description": "Maximum content width"
+      },
+      "prose": {
+        "$value": "720px",
+        "$description": "Maximum width of long text (legal, articles)"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "card": {
+        "$value": "16px",
+        "$description": "Cards, package cards, bands"
+      },
+      "pill": {
+        "$value": "999px",
+        "$description": "Badges and segmented controls"
+      }
+    }
+  }
+}

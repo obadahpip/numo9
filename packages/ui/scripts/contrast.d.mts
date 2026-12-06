@@ -2,7 +2,8 @@ import type { Token } from "./tokens-lib.mjs";
 
 export interface ContrastPairsDoc {
   minRatio?: number;
-  pairs: { foreground: string; background: string; use?: string }[];
+  /** `minRatio` on a pair raises the threshold for that pair (website brand pairs, Q-01-T02). */
+  pairs: { foreground: string; background: string; use?: string; minRatio?: number }[];
 }
 
 export interface ContrastResult {
