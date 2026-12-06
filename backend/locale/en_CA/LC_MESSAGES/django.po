@@ -29972,3 +29972,12 @@ msgstr ""
 #, python-format
 msgid "%(name)s has no price on that day."
 msgstr ""
+
+msgid "See the practice's services and prices"
+msgstr ""
+
+msgid "Add, change, price and archive the practice's services"
+msgstr ""
+
+msgid "See the practice's services and their prices"
+msgstr ""

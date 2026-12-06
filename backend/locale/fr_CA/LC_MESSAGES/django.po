@@ -31702,6 +31702,15 @@ msgstr "%(name)s est archivé et ne peut pas être acheté."
 msgid "%(name)s has no price on that day."
 msgstr "%(name)s n’a pas de prix ce jour-là."
 
+msgid "See the practice's services and prices"
+msgstr "Voir les services du cabinet et leurs prix"
+
+msgid "Add, change, price and archive the practice's services"
+msgstr "Ajouter, modifier, tarifer et archiver les services du cabinet"
+
+msgid "See the practice's services and their prices"
+msgstr "Voir les services du cabinet et leurs prix"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

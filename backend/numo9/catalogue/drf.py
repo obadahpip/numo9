@@ -21,6 +21,9 @@ a key that is not in the catalogue.
         required_feature = CORE                 # every method: part of every organisation
         # or: required_feature = {"GET": "...read", "POST": "...write"}
 
+On a practice-level endpoint (``/api/v1/practice/…``, no organisation) a key of the free
+Practice set (``practice.*``) is always included — practices never pay (O-01-T06).
+
 A declaration is a catalogue key (``<product>.<area>.<action>``) or ``CORE`` — sign-in,
 tenancy, users and roles, approval limits, audit, jobs and settings belong to every organisation
 and are never gated (U-03 rule; docs/dev/feature-keys.md).
@@ -52,6 +55,9 @@ if TYPE_CHECKING:
 
 #: Not a feature: part of every organisation, never gated.
 CORE = "@core"
+#: Free product sets whose keys are always included on practice-level endpoints (no organisation
+#: in the request): the Practice set (Phase 4 plan §6 common rules, O-01-T06).
+PRACTICE_SETS: frozenset[str] = frozenset({"practice"})
 ATTRIBUTE = "required_feature"
 
 F = TypeVar("F", bound=Callable[..., Any])
@@ -100,7 +106,12 @@ class RequiresFeature(BasePermission):
         key = declared_feature(type(view), method)
         if key is None or key == CORE:
             return True
-        if get_resolver().allows(current_org(), key):
+        organisation = current_org()
+        if organisation is None and product_of(key) in PRACTICE_SETS:
+            # A practice-level endpoint (no organisation): the Practice set is free for every
+            # practice — its ``practice.*`` keys resolve to "always included" (O-01-T06).
+            return True
+        if get_resolver().allows(organisation, key):
             return True
         raise not_in_package(key)
 

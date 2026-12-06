@@ -824,7 +824,7 @@
       "status_label": "Active",
       "billable": false,
       "sort": 60,
-      "feature_count": 7,
+      "feature_count": 9,
       "features": [
         {
           "key": "practice.directory.read",
@@ -879,6 +879,22 @@
           "description": "Invite staff and assign them to organisations",
           "description_i18n_key": "catalogue.feature.practice.staff.write",
           "area": "staff",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "practice.services.read",
+          "description": "See the practice's services and prices",
+          "description_i18n_key": "catalogue.feature.practice.services.read",
+          "area": "services",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "practice.services.write",
+          "description": "Add, change, price and archive the practice's services",
+          "description_i18n_key": "catalogue.feature.practice.services.write",
+          "area": "services",
           "action": "write",
           "is_read_only": false
         }
