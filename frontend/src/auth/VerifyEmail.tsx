@@ -6,6 +6,8 @@ import { useCallback, useEffect, useState } from "react";
 
 import { defineMessages, useFormatMessage } from "@/i18n";
 
+import { readPendingSubscription } from "@/web/funnel/subscribeIntent";
+
 import { authRequest, isAuthenticated, type ApiResult, type AuthBody } from "./client";
 import { authMessages, requestFailureMessage } from "./messages";
 import { Notice } from "./Notice";
@@ -53,6 +55,11 @@ const messages = defineMessages({
     description: "Verify page: network/server failure heading",
   },
   retry: { id: "auth.verify.retry", defaultMessage: "Try again", description: "Retry button" },
+  continueToPayment: {
+    id: "auth.verify.continueToPayment",
+    defaultMessage: "Continue to payment",
+    description: "Verify page: the visitor chose 'Subscribe now' on the website (Q-01-T17)",
+  },
 });
 
 /**
@@ -120,7 +127,10 @@ export function VerifyEmail({ verificationKey }: { verificationKey: string }) {
         <Skeleton width="75%" className="mt-4" />
       </div>
     );
-  if (state.kind === "verified")
+  if (state.kind === "verified") {
+    // "Subscribe now" on the website (Q-01-T17): signed in → straight on to Stripe Checkout.
+    const pending = readPendingSubscription() !== null;
+    const subscribe = state.signedIn && pending;
     return (
       <>
         <h1 className="text-2xl font-semibold">{fm(messages.verifiedTitle)}</h1>
@@ -128,13 +138,26 @@ export function VerifyEmail({ verificationKey }: { verificationKey: string }) {
           {state.signedIn ? fm(messages.verifiedSignedIn) : fm(messages.verifiedSignIn)}
         </Notice>
         <Link
-          href={state.signedIn ? "/" : "/login"}
+          href={
+            state.signedIn
+              ? pending
+                ? "/subscribe"
+                : "/"
+              : pending
+                ? "/login?next=%2Fsubscribe"
+                : "/login"
+          }
           className={`${BUTTON_BASE} min-h-touch-target w-full bg-surface-accent px-4 text-sm text-fg-on-accent hover:bg-surface-accent-hover`}
         >
-          {state.signedIn ? fm(messages.continue) : fm(authMessages.signIn)}
+          {subscribe
+            ? fm(messages.continueToPayment)
+            : state.signedIn
+              ? fm(messages.continue)
+              : fm(authMessages.signIn)}
         </Link>
       </>
     );
+  }
   if (state.kind === "invalid")
     return (
       <>

@@ -764,7 +764,8 @@
       "retry": "Try again",
       "verifiedSignIn": "Sign in with your email and password to continue.",
       "verifiedSignedIn": "You're signed in. Your workspace is ready.",
-      "verifiedTitle": "Your email is verified"
+      "verifiedTitle": "Your email is verified",
+      "continueToPayment": "Continue to payment"
     }
   },
   "bankRules": {
@@ -13528,5 +13529,19 @@
       "subscribeSubmit": "Create my account and continue to payment",
       "yearly": "Yearly"
     }
+  },
+  "subscribe": {
+    "alreadySubscribed": "This organisation already pays for a package. Change it from the subscription page.",
+    "failed": "We couldn't open the payment page.",
+    "noChoice": "Choose a package first",
+    "noChoiceBody": "Pick a package on the pricing page, then choose Subscribe now.",
+    "noOrganisation": "You don't own an organisation yet. Start a free trial to create one, then subscribe.",
+    "pageTitle": "Subscribe · Numo9",
+    "pricing": "See packages",
+    "retry": "Try again",
+    "signIn": "Sign in to continue to payment",
+    "subscriptionPage": "Open the subscription page",
+    "working": "Taking you to secure payment…",
+    "workingBody": "{package}, billed {interval, select, year {yearly} other {monthly}}. Payment is handled by Stripe."
   }
 }

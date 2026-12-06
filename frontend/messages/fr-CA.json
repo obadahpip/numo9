@@ -764,7 +764,8 @@
       "retry": "Réessayer",
       "verifiedSignIn": "Connectez-vous avec votre courriel et votre mot de passe pour continuer.",
       "verifiedSignedIn": "Vous êtes connecté. Votre espace de travail est prêt.",
-      "verifiedTitle": "Votre courriel est vérifié"
+      "verifiedTitle": "Votre courriel est vérifié",
+      "continueToPayment": "Passer au paiement"
     }
   },
   "bankRules": {
@@ -13528,5 +13529,19 @@
       "subscribeSubmit": "Créer mon compte et passer au paiement",
       "yearly": "Annuel"
     }
+  },
+  "subscribe": {
+    "alreadySubscribed": "Cette organisation paie déjà un forfait. Changez-le à partir de la page Abonnement.",
+    "failed": "Nous n'avons pas pu ouvrir la page de paiement.",
+    "noChoice": "Choisissez d'abord un forfait",
+    "noChoiceBody": "Choisissez un forfait sur la page des prix, puis cliquez sur S'abonner maintenant.",
+    "noOrganisation": "Vous n'êtes propriétaire d'aucune organisation. Commencez un essai gratuit pour en créer une, puis abonnez-vous.",
+    "pageTitle": "Abonnement · Numo9",
+    "pricing": "Voir les forfaits",
+    "retry": "Réessayer",
+    "signIn": "Connectez-vous pour passer au paiement",
+    "subscriptionPage": "Ouvrir la page Abonnement",
+    "working": "Redirection vers le paiement sécurisé…",
+    "workingBody": "{package}, facturé {interval, select, year {annuellement} other {mensuellement}}. Le paiement est traité par Stripe."
   }
 }
