@@ -36,6 +36,12 @@ class TaxPaymentsConfig(AppConfig):
         if post_payment not in AFTER_CONFIRMED:
             AFTER_CONFIRMED.append(post_payment)
 
+        # Downstream "paid" marks and the W-01 event, after posting (G-09-T25).
+        from .downstream import on_confirmed
+
+        if on_confirmed not in AFTER_CONFIRMED:
+            AFTER_CONFIRMED.append(on_confirmed)
+
         # The receipt, after posting so it shows the journal (G-09-T24).
         from .receipts import queue_receipt
 
