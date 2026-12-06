@@ -26993,6 +26993,9 @@ msgstr "Utilisez year=2026, ou from=2026-12-01 et count=6."
 msgid "Approved timesheet hours"
 msgstr "Heures approuvées des feuilles de temps"
 
+msgid "Pay runs"
+msgstr "Paies"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

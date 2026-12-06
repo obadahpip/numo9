@@ -7307,7 +7307,8 @@
     "receive": "Receive money",
     "spend": "Spend money",
     "transfer": "Transfer money",
-    "user": "Invite a user"
+    "user": "Invite a user",
+    "payRun": "Nouvelle paie"
   },
   "recode": {
     "addCondition": "Add condition",
@@ -7991,7 +7992,8 @@
     "hrDocuments": "Documents RH",
     "leave": "Congés",
     "leaveApprovals": "Approbation des congés",
-    "policies": "Politiques"
+    "policies": "Politiques",
+    "payRuns": "Paies"
   },
   "sales": {
     "credit": {
@@ -10944,6 +10946,41 @@
       "totals": "Totaux",
       "unavailable": "Les heures et les gains ne peuvent pas être affichés pour le moment. Réessayez dans un instant.",
       "undo": "Annuler (Ctrl+Z)"
+    },
+    "runs": {
+      "anySchedule": "Tous les calendriers",
+      "anyType": "Tous les types de paie",
+      "caption": "Paies, de la date de paie la plus récente à la plus ancienne",
+      "clear": "Effacer les filtres",
+      "colEmployees": "Employés",
+      "colGross": "Brut",
+      "colNet": "Net",
+      "colNumber": "Paie",
+      "colPayDate": "Date de paie",
+      "colPeriod": "Période",
+      "colSchedule": "Calendrier",
+      "colStatus": "Statut",
+      "colType": "Type",
+      "empty": "Aucune paie pour l’instant. Créez un calendrier de paie dans les paramètres de la paie, puis lancez votre première paie.",
+      "loading": "Chargement des paies…",
+      "newRun": "Nouvelle paie",
+      "noResults": "Aucune paie ne correspond à ces filtres.",
+      "openRun": "Paie {number}",
+      "results": "{shown} sur {total} paies",
+      "retry": "Réessayer",
+      "runType": "Type de paie",
+      "schedule": "Calendrier de paie",
+      "search": "Rechercher par numéro de paie (2026-25)",
+      "settings": "Paramètres de la paie",
+      "shortcut": "Alt+P",
+      "stale": "À recalculer",
+      "status": "{status, select, draft {Brouillon} calculated {Calculée} submitted {Soumise} approved {Approuvée} posted {Comptabilisée} paid {Versée} voided {Annulée} other {{status}}}",
+      "statusChip": "{status, select, draft {Brouillon} calculated {Calculée} submitted {Soumise} approved {Approuvée} posted {Comptabilisée} paid {Versée} voided {Annulée} other {{status}}} ({count})",
+      "statuses": "Statut",
+      "title": "Paies",
+      "type": "{type, select, regular {Régulière} bonus {Prime} termination {Fin d’emploi} correction {Correction} reversal {Contrepassation} other {{type}}}",
+      "unavailable": "Les paies ne peuvent pas être affichées pour le moment.",
+      "viewNotSaved": "La vue n’a pas été enregistrée."
     }
   },
   "formulas": {

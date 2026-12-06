@@ -11,7 +11,7 @@ import {
 import { shortcutFor } from "./shortcuts";
 
 describe("quick-create registry (A-09-T06)", () => {
-  it("documents the twelve shortcuts N I, N B, N C, N Q, N P, N J, N S, N R, N A, N T, N L, N U", () => {
+  it("documents the thirteen shortcuts N I, N B, N C, N Q, N P, N J, N S, N R, N A, N T, N L, N W, N U", () => {
     expect(QUICK_CREATE.map(shortcutOf)).toEqual([
       "N I",
       "N B",
@@ -24,9 +24,10 @@ describe("quick-create registry (A-09-T06)", () => {
       "N A",
       "N T",
       "N L",
+      "N W",
       "N U",
     ]);
-    expect(new Set(QUICK_CREATE.map((e) => e.key)).size).toBe(12);
+    expect(new Set(QUICK_CREATE.map((e) => e.key)).size).toBe(13);
     for (const entry of QUICK_CREATE) {
       expect(entry.permission).toMatch(/^[a-z_]+\.[a-z_]+\.[a-z_]+$/);
       expect(entry.feature).toBeTruthy();
@@ -52,6 +53,7 @@ describe("quick-create registry (A-09-T06)", () => {
       "bank-account",
       "transfer", // F-06-T08: the transfer dialog is here
       "loan", // FN-01-T15: the loan editor
+      "pay-run", // N-02-T19: the pay-run wizard
       "user",
     ]);
     const none = offeredQuickCreates(new Set(["contacts.contacts.view"]), () => null);
@@ -112,6 +114,27 @@ describe("quick-create registry (A-09-T06)", () => {
     );
     const mover = offeredQuickCreates(new Set(["accounting.banking.transfer"]), () => null);
     expect(mover.map((o) => o.entry.id)).toEqual(["transfer"]);
+  });
+
+  it("pay runs (N-02-T19): Alt+P and N W open the pay-run wizard, locked without Payroll", () => {
+    const run = quickCreateFor("w");
+    expect(run?.id).toBe("pay-run");
+    expect(run && quickCreateUrl("acme", run)).toBe("/o/acme/payroll/runs/new");
+    expect(run && shortcutsOf(run)).toEqual(["N W", "Alt+P"]);
+    const keys = { ctrlKey: false, metaKey: false };
+    expect(shortcutFor({ key: "p", altKey: true, ...keys }, null, 0)).toEqual({
+      kind: "create",
+      entry: run,
+    });
+    // ⌥P on a Mac types "π": the physical key counts
+    expect(shortcutFor({ key: "π", code: "KeyP", altKey: true, ...keys }, null, 0)).toEqual({
+      kind: "create",
+      entry: run,
+    });
+    const preparer = offeredQuickCreates(new Set(["payroll.runs.prepare"]), (feature) =>
+      feature.startsWith("payroll.") ? "Part of Payroll" : null,
+    );
+    expect(preparer).toEqual([{ entry: run, reason: "Part of Payroll" }]);
   });
 
   it("loans (FN-01-T15): Add loan with N L and Alt+Shift+L, locked without Finance", () => {

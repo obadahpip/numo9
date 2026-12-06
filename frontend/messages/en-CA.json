@@ -7307,7 +7307,8 @@
     "receive": "Receive money",
     "spend": "Spend money",
     "transfer": "Transfer money",
-    "user": "Invite a user"
+    "user": "Invite a user",
+    "payRun": "New pay run"
   },
   "recode": {
     "addCondition": "Add condition",
@@ -7991,7 +7992,8 @@
     "hrDocuments": "HR documents",
     "leave": "Leave",
     "leaveApprovals": "Leave approvals",
-    "policies": "Policies"
+    "policies": "Policies",
+    "payRuns": "Pay runs"
   },
   "sales": {
     "credit": {
@@ -10944,6 +10946,41 @@
       "totals": "Totals",
       "unavailable": "Hours and earnings can't be shown right now. Try again in a moment.",
       "undo": "Undo (Ctrl+Z)"
+    },
+    "runs": {
+      "anySchedule": "All schedules",
+      "anyType": "All run types",
+      "caption": "Pay runs, newest pay date first",
+      "clear": "Clear filters",
+      "colEmployees": "Employees",
+      "colGross": "Gross",
+      "colNet": "Net",
+      "colNumber": "Run",
+      "colPayDate": "Pay date",
+      "colPeriod": "Period",
+      "colSchedule": "Schedule",
+      "colStatus": "Status",
+      "colType": "Type",
+      "empty": "No pay run yet. Set up a pay schedule in Payroll settings, then start your first run.",
+      "loading": "Loading pay runs…",
+      "newRun": "New pay run",
+      "noResults": "No pay run matches these filters.",
+      "openRun": "Pay run {number}",
+      "results": "{shown} of {total} pay runs",
+      "retry": "Try again",
+      "runType": "Run type",
+      "schedule": "Pay schedule",
+      "search": "Search by run number (2026-25)",
+      "settings": "Payroll settings",
+      "shortcut": "Alt+P",
+      "stale": "Needs recalculation",
+      "status": "{status, select, draft {Draft} calculated {Calculated} submitted {Submitted} approved {Approved} posted {Posted} paid {Paid} voided {Voided} other {{status}}}",
+      "statusChip": "{status, select, draft {Draft} calculated {Calculated} submitted {Submitted} approved {Approved} posted {Posted} paid {Paid} voided {Voided} other {{status}}} ({count})",
+      "statuses": "Status",
+      "title": "Pay runs",
+      "type": "{type, select, regular {Regular} bonus {Bonus} termination {Termination} correction {Correction} reversal {Reversal} other {{type}}}",
+      "unavailable": "Pay runs can't be shown right now.",
+      "viewNotSaved": "The view wasn't saved."
     }
   },
   "formulas": {

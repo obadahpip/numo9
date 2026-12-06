@@ -1,4 +1,5 @@
 /** Pay-run answers for the step 4–5 tests (same shapes as `GET /payroll/runs/<id>`). */
+import type { PayRunPage, PayRunRow } from "./listApi";
 import type { GridLine, ImportedHours, PayRunSummary, Preflight, RunGrid } from "./runApi";
 
 export const RUN_ID = "5d0b0c7e-2f4c-4b7f-9b1a-0c6f1d2e3a45";
@@ -325,5 +326,71 @@ export function importedGrid(): RunGrid & { imported: ImportedHours[] } {
       { line: "line-liam", worker: "Liam Roy", action: "imported", hours: "76.50", entries: 9 },
       { line: "line-ana", worker: "Ana Silva", action: "no_time", hours: "0.00", entries: 0 },
     ],
+  };
+}
+
+/** A row of the pay-runs list (N-02-T19). */
+export function runRow(overrides: Partial<PayRunRow> = {}): PayRunRow {
+  return {
+    id: RUN_ID,
+    number: "2026-25",
+    run_type: "regular",
+    run_type_label: "Regular",
+    status: "calculated",
+    status_label: "Calculated",
+    stale: true,
+    schedule: { id: "7a1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d", name: "Bi-weekly staff" },
+    period_start: "2026-11-22",
+    period_end: "2026-12-05",
+    pay_date: "2026-12-11",
+    employees: 12,
+    gross: "22940.00",
+    net: "17195.16",
+    approval_amount: "24850.12",
+    created_at: "2026-12-07T15:00:00+00:00",
+    ...overrides,
+  };
+}
+
+export function runPage(rows?: PayRunRow[]): PayRunPage {
+  const results = rows ?? [
+    runRow(),
+    runRow({
+      id: "11111111-2222-4333-8444-555555555555",
+      number: "2026-24",
+      status: "paid",
+      status_label: "Paid",
+      stale: false,
+      period_start: "2026-11-08",
+      period_end: "2026-11-21",
+      pay_date: "2026-11-27",
+    }),
+    runRow({
+      id: "66666666-7777-4888-8999-000000000000",
+      number: "2026-26",
+      run_type: "bonus",
+      run_type_label: "Bonus",
+      status: "draft",
+      status_label: "Draft",
+      stale: false,
+      schedule: null,
+      period_start: "2026-12-18",
+      period_end: "2026-12-18",
+      pay_date: "2026-12-18",
+      employees: 4,
+    }),
+  ];
+  return {
+    count: results.length,
+    status_counts: {
+      draft: 1,
+      calculated: 1,
+      submitted: 1,
+      approved: 0,
+      posted: 10,
+      paid: 12,
+      voided: 1,
+    },
+    results,
   };
 }

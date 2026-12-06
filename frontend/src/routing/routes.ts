@@ -272,6 +272,11 @@ const labels = defineMessages({
     defaultMessage: "Finance settings",
     description: "Route label (FN-04): Finance settings (credit terms accounts)",
   },
+  payRuns: {
+    id: "routes.payRuns",
+    defaultMessage: "Pay runs",
+    description: "Route label (N-02-T19): Payroll — the pay runs list and wizard",
+  },
   payrollSettings: {
     id: "routes.payrollSettings",
     defaultMessage: "Payroll settings",
@@ -914,6 +919,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "payroll.core.read",
     label: labels.payrollSettings,
     aliases: ["payroll-settings", "payroll-constants", "cra-tables-in-use"],
+  },
+  {
+    // N-02-T19: pay runs — the list and the pay-run wizard (Payroll product).
+    path: "payroll/runs",
+    feature: "payroll.core.read",
+    label: labels.payRuns,
+    aliases: ["pay-runs", "payruns", "pay-run", "run-payroll", "payroll/pay-runs"],
   },
   {
     // I-03-T20: the CCA schedule (Schedule 8) per tax year, in the tax book (Tax product).

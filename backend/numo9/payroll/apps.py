@@ -22,6 +22,10 @@ class PayrollConfig(AppConfig):
         from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
 
         SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
+        # Saved views of the pay-runs list (N-02-T19).
+        from numo9.workspace.saved_views import register_list
+
+        register_list("payroll.runs", _("Pay runs"))
         SWEEP_FACTORIES["payroll.PaySchedule"] = _sweep_schedule
 
         # Pay-run transition events in the audit viewer (N-02-T20): labels and ?scope=payroll.

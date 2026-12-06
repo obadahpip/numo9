@@ -25255,3 +25255,6 @@ msgstr ""
 
 msgid "Approved timesheet hours"
 msgstr ""
+
+msgid "Pay runs"
+msgstr ""

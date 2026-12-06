@@ -52,6 +52,11 @@ const m = defineMessages({
     defaultMessage: "Add loan",
     description: "Quick-create: a loan in the register (FN-01-T15)",
   },
+  payRun: {
+    id: "quickCreate.payRun",
+    defaultMessage: "New pay run",
+    description: "Quick-create: the pay-run wizard (N-02-T19)",
+  },
   bankAccount: {
     id: "quickCreate.bankAccount",
     defaultMessage: "Add bank account",
@@ -70,7 +75,8 @@ export interface QuickCreate {
   feature: string;
   /** The phase whose screen this opens; absent = available now. */
   availableIn?: string;
-  /** A direct shortcut as well: Alt + this key (Alt+T → transfer money, F-06-T08). */
+  /** A direct shortcut as well: Alt + this key (Alt+T → transfer money, F-06-T08; Alt+P → new
+   * pay run, N-02-T19). */
   alt?: string;
   /** A direct shortcut as well: Alt + Shift + this key (Alt+Shift+L → add loan, FN-01-T15). */
   altShift?: string;
@@ -167,6 +173,16 @@ export const QUICK_CREATE: readonly QuickCreate[] = [
     permission: "finance.loans.manage",
     feature: "finance.loans.write",
     altShift: "L",
+  },
+  {
+    // N-02-T19: the pay-run wizard (Payroll product; locked in the palette without it).
+    id: "pay-run",
+    key: "W",
+    label: m.payRun,
+    path: "payroll/runs/new",
+    permission: "payroll.runs.prepare",
+    feature: "payroll.core.write",
+    alt: "P",
   },
   {
     id: "user",
