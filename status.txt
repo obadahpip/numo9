@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1950   Remaining: 837   Progress: 69.97%
+TOTAL ATOMIC TASKS: 2787   Completed: 1951   Remaining: 836   Progress: 70.00%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2616,7 +2616,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 
 [G-09]
 ❌ G-09-T01 — UNDERSTAND note: obligation sources, posting rules per type, confirmed with project lead (accounting rules table)
-❌ G-09-T02 — Figma: Tax Payments tabs, obligation card, pre-flight checklist, review screen, assisted route panel, status timeline, receipt, portal variant
+✅ G-09-T02 — Figma: Tax Payments tabs, obligation card, pre-flight checklist, review screen, assisted route panel, status timeline, receipt, portal variant
 ❌ G-09-T03 — TaxObligation read model (org, type gst_hst/qst/payroll_remittance/corp_instalment/corp_balance/prov_payroll, registration, program_account, period_start/end, due_at, amount_due, amount_paid, balance, source_ref, natural_key unique, status) + migration
 ❌ G-09-T04 — Obligation builder: GST/HST from G-03 worksheets (net tax, refund case), QST from G-04
 ❌ G-09-T05 — Obligation builder: payroll remittances from N-07 (per remitter type due dates, components CPP/CPP2/EI/tax employee+employer)

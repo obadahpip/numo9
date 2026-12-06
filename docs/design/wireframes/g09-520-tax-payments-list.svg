@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Tax payments — obligations by due date">
+<title>Numo9 wireframe — Tax payments — obligations by due date</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">People</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Tax</text>
+<rect x="972" y="52" width="40" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tax › Tax payments</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Tax payments</text>
+<rect x="220" y="110" width="225.20000000000002" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="332.6" y="125" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Route: Payment provider (sandbox)</text>
+<circle cx="470" cy="121" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="470" y="125" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="1100" y="106" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1175.0" y="126" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Schedule selected</text>
+<rect x="1258" y="106" width="158" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1337.0" y="126" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Pay selected  (p)</text>
+<text x="24" y="186" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Owing  4</text>
+<rect x="20" y="194" width="84" height="3" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="164" y="186" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Scheduled  1</text>
+<text x="304" y="186" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">In progress  1</text>
+<text x="444" y="186" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Paid  12</text>
+<line x1="24" y1="197" x2="1416" y2="197" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="600" cy="182" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="600" y="186" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="212" width="168" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="232" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Type: All  ▾</text>
+<rect x="204" y="212" width="168" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="216" y="232" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Registration: All  ▾</text>
+<rect x="384" y="212" width="168" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="396" y="232" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Status: Owing  ▾</text>
+<text x="1416" y="232" font-size="13" fill="#111111" font-weight="700" text-anchor="end">Total owing $14,880.46</text>
+<circle cx="560" cy="227" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="231" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="24" y="274" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Due in 9 days — Tue 15 Dec 2026</text>
+<rect x="24" y="286" width="1392" height="96" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="38" y="304" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="68" y="318" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Payroll source deductions — November 2026</text>
+<text x="68" y="338" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Remitting period 2026-11-01 – 2026-11-30 · regular remitter</text>
+<text x="68" y="358" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">RP 123456782 RP 0001 · CPP 2,295.38 · EI 818.48 · income tax 3,052.40</text>
+<text x="1216" y="320" font-size="18" fill="#111111" font-weight="700" text-anchor="end">$6,166.26</text>
+<text x="1216" y="340" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">due 15 Dec 2026</text>
+<rect x="664" y="346" width="46.0" height="22" rx="11" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1"/>
+<text x="687.0" y="361" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">Owing</text>
+<rect x="1236" y="318" width="160" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1316.0" y="338" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Pay $6,166.26</text>
+<circle cx="1408" cy="292" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1408" y="296" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="24" y="412" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Due in 25 days — Thu 31 Dec 2026</text>
+<rect x="24" y="424" width="1392" height="96" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="38" y="442" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="68" y="456" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Corporate instalment — December 2026</text>
+<text x="68" y="476" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tax year 2026 · quarterly (prior-year option)</text>
+<text x="68" y="496" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">RC 123456782 RC 0001</text>
+<text x="1216" y="458" font-size="18" fill="#111111" font-weight="700" text-anchor="end">$1,850.00</text>
+<text x="1216" y="478" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">due 31 Dec 2026</text>
+<rect x="664" y="484" width="46.0" height="22" rx="11" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1"/>
+<text x="687.0" y="499" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">Owing</text>
+<rect x="1236" y="456" width="160" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1316.0" y="476" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Pay $1,850.00</text>
+<text x="24" y="550" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Due Sat 31 Jan 2027</text>
+<rect x="24" y="562" width="1392" height="96" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="38" y="580" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="68" y="594" font-size="14" fill="#111111" font-weight="700" text-anchor="start">GST/HST — Q4 2026 (Oct–Dec)</text>
+<text x="68" y="614" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Period 2026-10-01 – 2026-12-31 · return not filed yet</text>
+<text x="68" y="634" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">RT 123456782 RT 0001 · line 113 C (draft)</text>
+<text x="1216" y="596" font-size="18" fill="#111111" font-weight="700" text-anchor="end">$1,234.56</text>
+<text x="1216" y="616" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">due 31 Jan 2027</text>
+<rect x="664" y="622" width="46.0" height="22" rx="11" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1"/>
+<text x="687.0" y="637" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">Owing</text>
+<rect x="718.0" y="622" width="116.4" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="776.2" y="637" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Return not filed</text>
+<rect x="1236" y="594" width="160" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1316.0" y="614" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Pay $1,234.56</text>
+<circle cx="1408" cy="568" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1408" y="572" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="670" width="1392" height="96" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="38" y="688" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="68" y="702" font-size="14" fill="#111111" font-weight="700" text-anchor="start">QST — December 2026</text>
+<text x="68" y="722" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Period 2026-12-01 – 2026-12-31 · monthly</text>
+<text x="68" y="742" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">QST 1234567890 TQ 0001 · line 213</text>
+<text x="1216" y="704" font-size="18" fill="#111111" font-weight="700" text-anchor="end">−$412.10</text>
+<text x="1216" y="724" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">refund expected</text>
+<rect x="664" y="730" width="110.0" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="719.0" y="745" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Refund expected</text>
+<rect x="1236" y="702" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1316.0" y="722" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">View return</text>
+<circle cx="1408" cy="676" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1408" y="680" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="24" y="800" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Every amount is computed from the filed return, the remittance or the confirmed corporate tax computation; nothing is typed here.</text>
+<circle cx="30" cy="820" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="30" y="824" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="44" y="824" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Nothing owing: “You're all caught up — the next deadline is GST/HST Q1 2027, due 30 Apr 2027.”</text>
+</svg>
