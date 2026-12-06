@@ -31900,6 +31900,60 @@ msgstr "Ce mandat a été facturé : décidez d’abord s’il faut émettre une
 msgid "An engagement can't go from %(from)s to %(to)s."
 msgstr "Un mandat ne peut pas passer de %(from)s à %(to)s."
 
+msgid "Engagement letter {number}"
+msgstr "Lettre de mission {number}"
+
+msgid "This letter confirms the services {practice} will provide to {organisation} and the terms we agreed on."
+msgstr "La présente lettre confirme les services que {practice} fournira à {organisation} et les conditions convenues."
+
+msgid "Services:"
+msgstr "Services :"
+
+msgid "Period covered: {period}"
+msgstr "Période visée : {period}"
+
+msgid "Fees: {fees}, invoiced as the services are completed."
+msgstr "Honoraires : {fees}, facturés à mesure que les services sont rendus."
+
+msgid "Your responsibilities: you keep complete and accurate records and give us the documents and information we request by their due dates. Our work relies on what you provide; we don't audit it unless an audit is one of the services above."
+msgstr "Vos responsabilités : vous tenez des registres complets et exacts et nous remettez les documents et renseignements demandés dans les délais. Notre travail repose sur ce que vous fournissez; nous ne l’auditons pas, sauf si un audit fait partie des services ci-dessus."
+
+msgid "Our responsibilities: we do the work with professional care, keep your information confidential and tell you promptly about anything that needs your decision."
+msgstr "Nos responsabilités : nous exécutons le travail avec diligence professionnelle, gardons vos renseignements confidentiels et vous informons rapidement de tout ce qui exige votre décision."
+
+msgid "This letter stays in force for the period above and for later periods of recurring services until either of us ends it in writing."
+msgstr "La présente lettre demeure en vigueur pour la période ci-dessus et pour les périodes suivantes des services récurrents jusqu’à ce que l’une des parties y mette fin par écrit."
+
+#, python-format
+msgid "Unknown fields: %(fields)s. Use %(known)s."
+msgstr "Champs inconnus : %(fields)s. Utilisez %(known)s."
+
+msgid "Engagement letter"
+msgstr "Lettre de mission"
+
+#, python-format
+msgid "from %(date)s"
+msgstr "à partir du %(date)s"
+
+msgid "as agreed"
+msgstr "selon l’entente"
+
+#, python-format
+msgid "%(amount)s plus applicable taxes"
+msgstr "%(amount)s plus les taxes applicables"
+
+msgid "English text"
+msgstr "texte anglais"
+
+msgid "French text"
+msgstr "texte français"
+
+msgid "engagement letter template"
+msgstr "modèle de lettre de mission"
+
+msgid "engagement letter templates"
+msgstr "modèles de lettre de mission"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

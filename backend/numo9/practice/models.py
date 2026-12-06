@@ -30,6 +30,9 @@ organisation's books, even when it names an organisation the practice serves.
 - ``EngagementTransition`` (O-02-T03) — append-only (a database trigger refuses UPDATE and
   DELETE): one row per status change with from / to, the actor, the reason and how it happened
   (``via``: by hand, the signature flow, billing, the generator); the engagement's activity.
+- ``EngagementLetterTemplate`` (O-02-T04) — the practice's engagement letter, English and French
+  bodies with ``{placeholder}`` fields (``letters.py``), versioned: a change is a new version, a
+  letter keeps the version it was made from.
 """
 
 from __future__ import annotations
@@ -479,3 +482,23 @@ class EngagementTransition(PracticeOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.engagement_id}: {self.from_status or '∅'} → {self.to_status}"
+
+
+class EngagementLetterTemplate(AuditedModel, PracticeOwnedModel):
+    name = models.CharField(_("name"), max_length=120)
+    version = models.PositiveSmallIntegerField(_("version"), default=1)
+    body_en = models.TextField(_("English text"), max_length=20000)
+    body_fr = models.TextField(_("French text"), max_length=20000)
+
+    class Meta:
+        ordering = ("practice", "-version")
+        verbose_name = _("engagement letter template")
+        verbose_name_plural = _("engagement letter templates")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["practice", "version"], name="practice_letter_template_version_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.name} v{self.version}"

@@ -30170,3 +30170,57 @@ msgstr ""
 #, python-format
 msgid "An engagement can't go from %(from)s to %(to)s."
 msgstr ""
+
+msgid "Engagement letter {number}"
+msgstr ""
+
+msgid "This letter confirms the services {practice} will provide to {organisation} and the terms we agreed on."
+msgstr ""
+
+msgid "Services:"
+msgstr ""
+
+msgid "Period covered: {period}"
+msgstr ""
+
+msgid "Fees: {fees}, invoiced as the services are completed."
+msgstr ""
+
+msgid "Your responsibilities: you keep complete and accurate records and give us the documents and information we request by their due dates. Our work relies on what you provide; we don't audit it unless an audit is one of the services above."
+msgstr ""
+
+msgid "Our responsibilities: we do the work with professional care, keep your information confidential and tell you promptly about anything that needs your decision."
+msgstr ""
+
+msgid "This letter stays in force for the period above and for later periods of recurring services until either of us ends it in writing."
+msgstr ""
+
+#, python-format
+msgid "Unknown fields: %(fields)s. Use %(known)s."
+msgstr ""
+
+msgid "Engagement letter"
+msgstr ""
+
+#, python-format
+msgid "from %(date)s"
+msgstr ""
+
+msgid "as agreed"
+msgstr ""
+
+#, python-format
+msgid "%(amount)s plus applicable taxes"
+msgstr ""
+
+msgid "English text"
+msgstr ""
+
+msgid "French text"
+msgstr ""
+
+msgid "engagement letter template"
+msgstr ""
+
+msgid "engagement letter templates"
+msgstr ""
