@@ -288,6 +288,17 @@ PROVINCIAL_CONSTANT_CODES: dict[str, tuple[bool, str]] = {
     "low_income_threshold": (False, "Income where the low-income reduction starts to fall."),
     "low_income_rate": (False, "Rate the low-income reduction falls by."),
     "employment_amount": (False, "Provincial employment amount (YT CEA equivalent)."),
+    # Ontario Health Premium (N-04-T13, T4127 factor V2): tier N applies above its threshold —
+    # premium = min(max_N, max_(N-1) + rate_N × (A − threshold_N)).
+    **{
+        f"health_premium_{name}_{tier}": (False, f"Health premium tier {tier}: {text}.")
+        for tier in range(1, 6)
+        for name, text in (
+            ("threshold", "taxable income it applies above"),
+            ("rate", "rate on the income above the threshold"),
+            ("max", "the premium's maximum in the tier"),
+        )
+    },
 }
 
 REQUIRED_STATUTORY: frozenset[tuple[str, str]] = frozenset(
