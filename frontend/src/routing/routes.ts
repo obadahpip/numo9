@@ -1237,6 +1237,15 @@ export function practiceDirectoryUrl(practice: string): string {
   return `/p/${practice}/directory`;
 }
 
+/**
+ * Practice payroll (N-10-T06): organisations the member runs payroll for; `filter` as in the
+ * address (`attention` is the practice home tile's drill-down, N-10-T07).
+ */
+export function practicePayrollUrl(practice: string, filter?: string): string {
+  const base = `/p/${practice}/payroll`;
+  return filter && filter !== "all" ? `${base}?filter=${encodeURIComponent(filter)}` : base;
+}
+
 /** Practice groups and tags (V-02-T09): the group tree, tags and staff of groups. */
 export function practiceGroupsUrl(practice: string): string {
   return `/p/${practice}/groups`;

@@ -18,6 +18,7 @@ import {
   orgModuleUrl,
   practiceDirectoryUrl,
   practiceGroupsUrl,
+  practicePayrollUrl,
   practiceHomeUrl,
   practiceStaffUrl,
 } from "@/routing/routes";
@@ -33,6 +34,12 @@ const labels = defineMessages({
     id: "shell.practiceNav.directory",
     defaultMessage: "Directory",
     description: "Practice navigation: organisation directory",
+  },
+  practicePayroll: {
+    id: "shell.practiceNav.payroll",
+    defaultMessage: "Payroll",
+    description:
+      "Practice navigation: payroll of the organisations the person runs payroll for (N-10)",
   },
   practiceGroups: {
     id: "shell.practiceNav.groups",
@@ -203,6 +210,7 @@ export function practiceNav(fm: FormatMessage, practice: string, currentPath = "
       label: labels.practiceDirectory,
       href: practiceDirectoryUrl(practice),
     },
+    { id: "practice-payroll", label: labels.practicePayroll, href: practicePayrollUrl(practice) },
     { id: "practice-groups", label: labels.practiceGroups, href: practiceGroupsUrl(practice) },
     { id: "practice-staff", label: labels.practiceStaff, href: practiceStaffUrl(practice) },
   ];

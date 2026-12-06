@@ -87,6 +87,7 @@ describe("practiceNav (V-04)", () => {
     expect(links.map((l) => [l.label, l.href, l.current])).toEqual([
       ["Dashboard", "/p/firm", false],
       ["Directory", "/p/firm/directory", false],
+      ["Payroll", "/p/firm/payroll", false], // N-10-T06
       ["Groups & tags", "/p/firm/groups", false],
       ["Staff", "/p/firm/staff", true],
     ]);

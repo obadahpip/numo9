@@ -158,6 +158,25 @@ it("new run: the next period is pre-selected with its pay date explained, then c
   });
 });
 
+it("new run opened from the practice payroll page: the asked period is pre-selected (N-10-T06)", async () => {
+  serve((url) => {
+    if (url.includes("/periods?")) return { body: { results: UPCOMING } };
+    if (url.endsWith("/payroll/schedules")) return { body: { results: [schedule()] } };
+    return { status: 404, body: {} };
+  });
+  renderWithIntl(
+    <NewPayRunScreen
+      org="org-1"
+      today={new Date(2026, 11, 14)}
+      initialSchedule={schedule().id ?? ""}
+      initialPeriodStart="2026-11-22"
+    />,
+  );
+  const period = await screen.findByLabelText("Pay period");
+  // Dec 14: the Nov 22 – Dec 5 period (paid Dec 11) is overdue — the practice asked for it.
+  await waitFor(() => expect(period).toHaveValue("2026-11-22"));
+});
+
 it("new run: off-cycle asks for the pay date; a refusal is shown as worded", async () => {
   serve((url, method) => {
     if (url.includes("/periods?")) return { body: { results: UPCOMING } };
