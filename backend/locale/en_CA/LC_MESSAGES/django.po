@@ -29737,3 +29737,9 @@ msgstr ""
 
 msgid "The payment has no payment date: nothing was posted yet."
 msgstr ""
+
+msgid "This payment isn't on the bank-file route."
+msgstr ""
+
+msgid "Enter the bank's reference for the payment."
+msgstr ""

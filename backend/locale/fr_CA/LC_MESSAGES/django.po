@@ -31594,3 +31594,9 @@ msgstr "Payé à %(agency)s"
 
 msgid "The payment has no payment date: nothing was posted yet."
 msgstr "Le paiement n’a pas de date de paiement : rien n’a encore été comptabilisé."
+
+msgid "This payment isn't on the bank-file route."
+msgstr "Ce paiement ne passe pas par le fichier bancaire."
+
+msgid "Enter the bank's reference for the payment."
+msgstr "Saisissez la référence de la banque pour le paiement."

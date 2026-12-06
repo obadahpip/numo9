@@ -313,6 +313,39 @@ def cancel_payment(organisation: Any, provider_key: str, ref: str) -> CancelResu
     return cancel(organisation, provider_key, ref)
 
 
+def _apply_bank_file(organisation: Any, ref: str, result: ProviderStatus) -> None:
+    from .service import apply_status, tracked_payment
+
+    tracked = tracked_payment(organisation, "bank_file", ref)
+    if tracked is not None:
+        apply_status(tracked, result, "action")
+
+
+def bank_file_download(organisation: Any, ref: str, user: Any = None) -> tuple[str, bytes]:
+    """The bank file (name, bytes): downloading it makes the payment *submitted* (P-06-T11);
+    the change reaches the status listeners."""
+    from numo9.tenancy.context import org_context
+
+    provider = get_provider("bank_file")
+    with org_context(organisation):
+        name, content = provider.download(ref, user)  # type: ignore[attr-defined]
+        result = provider.status(ref)
+    _apply_bank_file(organisation, ref, result)
+    return name, content
+
+
+def bank_file_confirm(organisation: Any, ref: str, confirmation: str) -> ProviderStatus:
+    """The person confirms the bank processed the file: *confirmed* with their bank reference;
+    the change reaches the status listeners (posting)."""
+    from numo9.tenancy.context import org_context
+
+    provider = get_provider("bank_file")
+    with org_context(organisation):
+        result: ProviderStatus = provider.confirm(ref, confirmation)  # type: ignore[attr-defined]
+    _apply_bank_file(organisation, ref, result)
+    return result
+
+
 def add_status_listener(listener: Any) -> None:
     """Register a callable receiving every provider status change (``service.StatusChange``:
     organisation_id, provider_key, ref, idempotency_key, previous, status, raw_status,
@@ -352,6 +385,8 @@ __all__ = [
     "UnknownReference",
     "from_cents",
     "add_status_listener",
+    "bank_file_confirm",
+    "bank_file_download",
     "cancel_payment",
     "get_provider",
     "initiate_tracked",
