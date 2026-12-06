@@ -28307,3 +28307,33 @@ msgstr ""
 
 msgid "%(run)s isn't posted yet: pay stubs are made once the run is posted."
 msgstr ""
+
+msgid "Provincial income tax"
+msgstr ""
+
+msgid "Payroll register"
+msgstr ""
+
+msgid "Every employee's earnings, deductions, net pay and employer contributions for a pay run or a range of pay dates, by department, with totals that equal the posted payroll journal."
+msgstr ""
+
+msgid "payroll register"
+msgstr ""
+
+msgid "Employee deductions"
+msgstr ""
+
+msgid "Net pay"
+msgstr ""
+
+msgid "Employer contributions"
+msgstr ""
+
+msgid "No department"
+msgstr ""
+
+msgid "Total %(department)s"
+msgstr ""
+
+msgid "Total — %(count)s employees"
+msgstr ""

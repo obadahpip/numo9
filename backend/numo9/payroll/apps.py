@@ -21,6 +21,7 @@ class PayrollConfig(AppConfig):
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
+        from . import register as _register  # noqa: F401  (payroll register report, N-05-T06)
         from .models import PayRun as _PayRun
         from .stubs import on_run_saved as _stubs_after_post
 

@@ -30037,6 +30037,36 @@ msgstr "talons de paie"
 msgid "%(run)s isn't posted yet: pay stubs are made once the run is posted."
 msgstr "%(run)s n’est pas encore comptabilisée : les talons de paie sont produits une fois la paie comptabilisée."
 
+msgid "Provincial income tax"
+msgstr "Impôt provincial sur le revenu"
+
+msgid "Payroll register"
+msgstr "Registre de paie"
+
+msgid "Every employee's earnings, deductions, net pay and employer contributions for a pay run or a range of pay dates, by department, with totals that equal the posted payroll journal."
+msgstr "Les gains, retenues, salaire net et cotisations de l’employeur de chaque employé pour une paie ou une période de dates de paie, par service, avec des totaux égaux à l’écriture de paie comptabilisée."
+
+msgid "payroll register"
+msgstr "registre de paie"
+
+msgid "Employee deductions"
+msgstr "Retenues de l’employé"
+
+msgid "Net pay"
+msgstr "Salaire net"
+
+msgid "Employer contributions"
+msgstr "Cotisations de l’employeur"
+
+msgid "No department"
+msgstr "Aucun service"
+
+msgid "Total %(department)s"
+msgstr "Total %(department)s"
+
+msgid "Total — %(count)s employees"
+msgstr "Total — %(count)s employés"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
