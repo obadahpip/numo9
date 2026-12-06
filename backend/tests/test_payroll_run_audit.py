@@ -99,3 +99,20 @@ def test_audit_viewer_labels_and_scope() -> None:
         "Pay run sent to the next approver (over the limit)"
     )
     assert "payroll.PayRun" in SCOPES["payroll"] and "payroll.WorkerPay" in SCOPES["payroll"]
+
+
+def test_stub_and_tieout_labels_in_both_languages() -> None:
+    """N-05-T11: the stub and tie-out events are labelled in English and French."""
+    from django.utils import translation
+
+    assert action_label("payroll.payrun.stubs_generated") == "Pay stubs generated"
+    assert action_label("payroll.payrun.stubs_reissued") == "Pay stubs re-issued"
+    assert action_label("payroll.payrun.tieout_failed") == (
+        "Payroll register doesn't tie to the journal"
+    )
+    with translation.override("fr-ca"):
+        assert action_label("payroll.payrun.stubs_generated") == "Talons de paie produits"
+        assert action_label("payroll.payrun.tieout_failed") == (
+            "Le registre de paie ne concorde pas avec l’écriture"
+        )
+    assert "payroll.PayStub" in SCOPES["payroll"]
