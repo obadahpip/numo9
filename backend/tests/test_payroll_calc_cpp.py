@@ -52,7 +52,12 @@ def line(pi: str, periods: int = 26, ytd: str = "0", province: str = "ON", **ex:
         periods=periods,
         gross=GrossBases(pensionable=D(pi), taxable_federal=D(pi), insurable=D(pi)),
         exemptions=Exemptions(**ex),
-        ytd=YTD(tax_year=2026, cpp=D(ytd), qpp=D(ytd)),
+        # The plan of the province only: the other plan's YTD means a move (N-04-T20).
+        ytd=YTD(
+            tax_year=2026,
+            cpp=D("0") if province == "QC" else D(ytd),
+            qpp=D(ytd) if province == "QC" else D("0"),
+        ),
     )
 
 

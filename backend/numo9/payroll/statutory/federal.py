@@ -46,6 +46,7 @@ from decimal import Decimal
 from numo9.payroll.constants import Bracket, PayrollConstants
 
 from .dto import ZERO, CalcInput, Contributions, FederalTax, cents, floor0
+from .rounding import money_out
 from .trace import FEDERAL, Trace, money, number
 
 REF = "T4127 Option 1 — "
@@ -103,13 +104,23 @@ def annual_income(
     )
     hd = trace.add(FEDERAL, "HD", d.prescribed_zone, f"{REF}HD (prescribed zone, annual)")
     f1 = trace.add(FEDERAL, "F1", d.authorised, f"{REF}F1 (authorised deductions, annual)")
+    npa = inputs.non_periodic_annual
+    if npa:
+        trace.add(
+            FEDERAL,
+            "B_annual",
+            npa,
+            f"{REF}non-periodic payments added to A (bonus method) = B1 + B − F3 − F5B",
+        )
     a = trace.add(
         FEDERAL,
         "A",
-        floor0(Decimal(p) * (i - f - f2 - f5a - u1) - hd - f1),
-        f"{REF}A (annual taxable income) = P × (I − F − F2 − F5A − U1) − HD − F1",
+        floor0(Decimal(p) * (i - f - f2 - f5a - u1) + npa - hd - f1),
+        f"{REF}A (annual taxable income) = P × (I − F − F2 − F5A − U1) − HD − F1"
+        + (" + non-periodic payments" if npa else ""),
         working=f"{p} × ({money(i)} − {money(f)} − {money(f2)} − {money(f5a)} − {money(u1)})"
-        f" − {money(hd)} − {money(f1)}",
+        + (f" + {money(npa)}" if npa else "")
+        + f" − {money(hd)} − {money(f1)}",
     )
     return AnnualIncome(a, f5, f5a)
 
@@ -322,7 +333,10 @@ def federal_tax(
         note="payroll.calc.td1_exempt" if exempt else "",
     )
     additional = trace.add(
-        FEDERAL, "L", inputs.td1.additional_tax, f"{REF}L (additional tax per pay, TD1)"
+        FEDERAL,
+        "L",
+        money_out(inputs.td1.additional_tax),
+        f"{REF}L (additional tax per pay, TD1)",
     )
     trace.add(FEDERAL, "federal_tax", per_period + additional, "Federal tax of the period")
     return FederalTax(

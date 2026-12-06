@@ -85,12 +85,18 @@ class Bases:
 
 
 def _types_by_code(line: PayRunLine) -> dict[str, Any]:
-    return {
-        t.code: t
-        for t in PayItemType.objects.filter(
-            organisation_id=line.organisation_id, deleted_at__isnull=True
-        )
-    }
+    from .runs import line_run, run_memo
+
+    def look_up() -> dict[str, Any]:
+        return {
+            t.code: t
+            for t in PayItemType.objects.filter(
+                organisation_id=line.organisation_id, deleted_at__isnull=True
+            )
+        }
+
+    run = line_run(line)  # during a calculation: once per run (N-04-T19)
+    return run_memo(run, "item_types", look_up) if run is not None else look_up()
 
 
 def bases_for(line: PayRunLine) -> Bases:

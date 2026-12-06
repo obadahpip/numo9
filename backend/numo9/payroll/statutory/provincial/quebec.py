@@ -33,6 +33,7 @@ from __future__ import annotations
 from types import MappingProxyType
 
 from ..dto import QUEBEC_TAX, ZERO, ProvincialTax, cents, floor0
+from ..rounding import money_out
 from ..trace import money, number
 from .common import TP1015, Work, bracket_for, figure, formula, lowest_rate, missing
 
@@ -103,13 +104,17 @@ def calculate(work: Work) -> ProvincialTax:
         work.add("J", j, _f("J", "annual deductions (TP-1015.3)"))
     if j1:
         work.add("J1", j1, _f("J1", "annual deductions authorised by Revenu Québec"))
+    npa = inputs.non_periodic_annual_provincial
+    if npa:
+        work.add("B_annual", npa, _f("B", "non-periodic payments added to I (bonus method)"))
     i = work.add(
         "I",
-        floor0(p * (g - f - h - csa) - j - j1),
+        floor0(p * (g - f - h - csa) + npa - j - j1),
         _f("I", "annual taxable income"),
         working=(
-            f"{number(p)} × ({money(g)} − {money(f)} − {money(h)} − {money(csa)}) − "
-            f"{money(j)} − {money(j1)}"
+            f"{number(p)} × ({money(g)} − {money(f)} − {money(h)} − {money(csa)})"
+            + (f" + {money(npa)}" if npa else "")
+            + f" − {money(j)} − {money(j1)}"
         ),
     )
     bracket = bracket_for(constants.provincial_brackets, i)
@@ -140,7 +145,7 @@ def calculate(work: Work) -> ProvincialTax:
         _f("Y/P", "Quebec tax of the period, rounded to the cent"),
         working=f"{money(y)} ÷ {inputs.periods}",
     )
-    additional = work.input_amount(EXTRA_ADDITIONAL)
+    additional = money_out(work.input_amount(EXTRA_ADDITIONAL))
     if additional:
         work.add("L", additional, _f("L", "additional tax per pay (TP-1015.3)"))
     return ProvincialTax(

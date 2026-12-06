@@ -2,7 +2,9 @@
 
 ``calculate_line(inputs, constants)`` → ``CalcResult`` — pure: the contributions (CPP / QPP and
 the second additional contribution, EI, QPIP), the federal tax and the provincial tax (the seam
-``provincial.provincial_tax``), each step writing its variables to one ``Trace``.
+``provincial.provincial_tax``), each step writing its variables to one ``Trace`` — or, for a
+non-periodic payment in a bonus-method run, ``bonus.calculate`` (N-04-T17); either result goes
+through ``rounding.finalize`` (N-04-T18: every per-pay amount to the cent, none negative).
 
 ``apply_statutory(run, line)`` — the pay-run calculator, registered in
 ``numo9.payroll.runs.CALCULATORS`` **after** the N-03 calculators (pay items → employer
@@ -27,6 +29,7 @@ from .dto import CalcInput, CalcResult, Contributions
 from .ei import ei_premium, qpip_premium
 from .federal import federal_tax
 from .pension import base_contribution, plan_step, second_contribution, second_step
+from .rounding import finalize
 from .trace import Trace
 
 #: Item codes the engine generates (and replaces at every calculation). ``income_tax`` is the
@@ -85,22 +88,26 @@ def contributions(inputs: CalcInput, constants: PayrollConstants, trace: Trace) 
 
 def calculate_line(inputs: CalcInput, constants: PayrollConstants) -> CalcResult:
     """The statutory deductions of one line (module docstring)."""
-    from . import provincial
+    from . import bonus, provincial
 
+    if bonus.applies(inputs):  # a non-periodic payment in a bonus-method run (N-04-T17)
+        return finalize(bonus.calculate(inputs, constants))
     trace = Trace(constants.edition_id, constants.edition_name)
     paid = contributions(inputs, constants, trace)
     federal = federal_tax(inputs, constants, paid, trace)
     province = provincial.provincial_tax(inputs, constants, paid, federal, trace)
     warnings = tuple(dict.fromkeys([*inputs.warnings, *province.warnings]))
-    return CalcResult(
-        inputs=inputs,
-        contributions=paid,
-        federal=federal,
-        provincial=province,
-        trace=trace,
-        edition_id=constants.edition_id,
-        edition_name=constants.edition_name,
-        warnings=warnings,
+    return finalize(
+        CalcResult(
+            inputs=inputs,
+            contributions=paid,
+            federal=federal,
+            provincial=province,
+            trace=trace,
+            edition_id=constants.edition_id,
+            edition_name=constants.edition_name,
+            warnings=warnings,
+        )
     )
 
 
@@ -109,15 +116,14 @@ def calculate_line(inputs: CalcInput, constants: PayrollConstants) -> CalcResult
 
 def apply_statutory(run: Any, line: Any) -> None:
     """The calculator (module docstring)."""
-    from numo9.payroll.constants import constants_for
     from numo9.payroll.models import PayrollError, PayRunItem, PayRunType
 
-    from .inputs import assemble, province_of
+    from .inputs import assemble, province_of, run_constants
 
     if run.run_type == PayRunType.REVERSAL:
         return
     try:
-        constants = constants_for(run.pay_date, province_of(run, line))
+        constants = run_constants(run, province_of(run, line))
     except PayrollError as error:
         line.trace = {
             "status": "not_calculated",
@@ -127,15 +133,20 @@ def apply_statutory(run: Any, line: Any) -> None:
         line.save(update_fields=["trace", "updated_at"])
         return
     result = calculate_line(assemble(run, line, constants=constants), constants)
-    line.items.filter(code__in=OWNED_CODES, manual=False).delete()
-    for sort, (kind, code, amount) in enumerate(result.items(), start=100):
-        PayRunItem.objects.create(
-            organisation_id=line.organisation_id,
-            line=line,
-            kind=kind,
-            code=code,
-            amount=amount,
-            sort=sort,
-        )
+    # By line id, not through the related manager: a plain indexed DELETE (N-04-T19 timing).
+    PayRunItem.objects.filter(line_id=line.pk, code__in=OWNED_CODES, manual=False).delete()
+    PayRunItem.objects.bulk_create(
+        [
+            PayRunItem(
+                organisation_id=line.organisation_id,
+                line=line,
+                kind=kind,
+                code=code,
+                amount=amount,
+                sort=sort,
+            )
+            for sort, (kind, code, amount) in enumerate(result.items(), start=100)
+        ]
+    )
     line.trace = {"status": "calculated", **result.as_dict()}
     line.save(update_fields=["trace", "updated_at"])

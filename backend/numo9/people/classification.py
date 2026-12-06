@@ -22,7 +22,9 @@ before (``previous_type``). The treatment follows the outcome (employee → stat
 a T4; contractor → no withholding, T4A box 048). The audit log gets ``people.classification.
 determined`` on the worker (outcome, treatment, date, previous type, suggestion and whether the
 choice differs from it, factor-set version, reason) besides the assessment's own field diff.
-``Worker.type`` follows the determination in force today (``sync_worker_type``); a future-dated
+A contractor determination sets the T4A flag of the worker's linked contact (``flag_t4a_contact``,
+N-11-T06). ``Worker.type`` follows the determination in force today (``sync_worker_type``); a
+future-dated
 determination changes it from its day — payroll never relies on it but reads
 ``payroll_treatment(worker, pay_date)`` (``type_on`` the pay date). Year-to-date amounts stay
 with the same ``Worker`` row: a reclassification changes no earlier record.
@@ -287,6 +289,24 @@ def sync_worker_type(worker: Worker, today: dt.date | None = None) -> Worker:
     return worker
 
 
+def flag_t4a_contact(worker: Worker, day: dt.date) -> bool:
+    """N-11-T06: a worker paid as a contractor on ``day`` (``payroll_treatment`` → slip T4A)
+    with a linked contact (B-01) gets the contact's T4A flag set — their fees are reported on a T4A
+    (box 048) from the contact's bills. The flag is never cleared here: a T4A may still be due for
+    the payments of the year before a reclassification back to employee. Returns True when the
+    flag was set now (the contact's own audit records the change)."""
+    if worker.contact_id is None or payroll_treatment(worker, day).slip != "T4A":
+        return False
+    from numo9.contacts.models import Contact
+
+    contact = Contact.objects.filter(pk=worker.contact_id).first()
+    if contact is None or contact.t4a_flag:
+        return False
+    contact.t4a_flag = True
+    contact.save(update_fields=["t4a_flag", "updated_at"])
+    return True
+
+
 def _first_day(worker: Worker) -> dt.date:
     """The first day of employment (rehires keep earlier periods)."""
     starts: list[dt.date] = list(
@@ -406,4 +426,5 @@ def determine(
         ip=ip,
     )
     sync_worker_type(worker, today)
+    flag_t4a_contact(worker, effective_from)
     return assessment

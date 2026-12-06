@@ -30,6 +30,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 from decimal import ROUND_HALF_UP, Decimal
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -147,17 +148,38 @@ def apply_employer_contributions(run: PayRun, line: PayRunLine) -> None:
     """The calculator (module docstring)."""
     if run.run_type == PayRunType.REVERSAL:
         return
-    line.items.filter(item_type__formula__in=AUTOMATIC, source__isnull=True, manual=False).delete()
-    types = PayItemType.objects.filter(
-        organisation_id=line.organisation_id,
-        category=PayItemCategory.EMPLOYER_CONTRIBUTION,
-        formula__in=AUTOMATIC,
-        active=True,
-        deleted_at__isnull=True,
-    ).order_by("sort", "id")
+    stale = list(
+        line.items.filter(
+            item_type__formula__in=AUTOMATIC, source__isnull=True, manual=False
+        ).values_list("pk", flat=True)
+    )
+    if stale:  # ids first: a DELETE … IN (SELECT … JOIN) ran ~40 ms a line (N-04-T19 timing)
+        PayRunItem.objects.filter(pk__in=stale).delete()
+    from .runs import run_memo
+
+    # Looked up once per calculation, not once per line (N-04-T19 timing).
+    types = run_memo(
+        run,
+        "employer_types",
+        lambda: list(
+            PayItemType.objects.filter(
+                organisation_id=line.organisation_id,
+                category=PayItemCategory.EMPLOYER_CONTRIBUTION,
+                formula__in=AUTOMATIC,
+                active=True,
+                deleted_at__isnull=True,
+            )
+            .select_related("gl_account")
+            .order_by("sort", "id")
+        ),
+    )
     sort = 80
     for kind in types:
-        row = rate_for(kind, line.province, run.pay_date)
+        row = run_memo(
+            run,
+            ("employer_rate", kind.pk, line.province),
+            partial(rate_for, kind, line.province, run.pay_date),
+        )
         if row is None:
             continue
         amount = AMOUNTS[kind.formula](run, line, row)

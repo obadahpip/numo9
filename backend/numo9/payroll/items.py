@@ -300,8 +300,10 @@ def _tier(row: WorkerPayItem) -> int:
 def apply_pay_items(run: PayRun, line: PayRunLine) -> None:
     """The calculator (module docstring)."""
     from .item_seed import ensure_system_item_types
+    from .runs import run_memo
 
-    ensure_system_item_types(run.organisation)
+    # Once per calculation, not once per line (N-04-T19 timing).
+    run_memo(run, "system_item_types", lambda: ensure_system_item_types(run.organisation))
     link_regular_items(line)
     line.items.filter(source__isnull=False, manual=False).delete()
     rows = assignments_for(run, line)

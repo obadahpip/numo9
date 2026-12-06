@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1856   Remaining: 931   Progress: 66.59%
+TOTAL ATOMIC TASKS: 2787   Completed: 1867   Remaining: 920   Progress: 66.99%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2146,7 +2146,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-11-T04 — Suggestion engine (weighted indicators per question → employee-leaning / contractor-leaning / inconclusive with rationale list)
 ✅ N-11-T05 — Determination service: user confirms, effective date, reason, audit; updates worker.type & treatment
 ✅ N-11-T11 — Disclaimer and guidance copy (EN, FR keys)
-❌ N-11-T12 — Tests: reclassify employee→contractor mid-year; YTD retained; next run excludes deductions
+✅ N-11-T12 — Tests: reclassify employee→contractor mid-year; YTD retained; next run excludes deductions
 ✅ N-11-T13 — Docs
 
 [M-04]
@@ -2245,35 +2245,35 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-04-T14 — British Columbia specifics: tax reduction (S)
 ✅ N-04-T15 — Other province specifics as data (MB, NS, NL, YT, PE low-income/surtax items per edition)
 ✅ N-04-T16 — Quebec provincial income tax (TP-1015.F formula, TP-1015.3 claims)
-❌ N-04-T17 — Bonus / lump-sum (non-periodic) method for off-cycle runs
-❌ N-04-T18 — Rounding & negative-tax floor; per-period amounts to cents ROUND_HALF_UP
-❌ N-04-T19 — Orchestrator calculate_run(run): per-line calc in Celery chunk, constants snapshot, stale flag cleared, totals
-❌ N-04-T20 — Multi-jurisdiction handling (province change mid-year uses province on pay date; YTD per employer)
+✅ N-04-T17 — Bonus / lump-sum (non-periodic) method for off-cycle runs
+✅ N-04-T18 — Rounding & negative-tax floor; per-period amounts to cents ROUND_HALF_UP
+✅ N-04-T19 — Orchestrator calculate_run(run): per-line calc in Celery chunk, constants snapshot, stale flag cleared, totals
+✅ N-04-T20 — Multi-jurisdiction handling (province change mid-year uses province on pay date; YTD per employer)
 ❌ N-04-T21 — **40-scenario CRA fixture set**: capture PDOC outputs (2026 Jan & Jul editions) for ON, BC, AB, QC, NS, MB, SK, NB, NL, PE, NT, NU, YT; weekly/bi-weekly/semi-monthly/monthly; low/mid/high incomes; CPP/EI max crossing; CPP2; bonus; TD1 non-default; benefits; QC
 ✅ N-04-T22 — payroll_fixture_runner command: run all fixtures, print diff table (expected vs actual per line), exit non-zero on any cent difference
-❌ N-04-T23 — Property tests: net = gross − Σ deductions; YTD maxima never exceeded across random run sequences; employer EI = 1.4 × employee
-❌ N-04-T24 — API: /payroll/runs/{id}/lines/{id}/explain/ returns trace
+✅ N-04-T23 — Property tests: net = gross − Σ deductions; YTD maxima never exceeded across random run sequences; employer EI = 1.4 × employee
+✅ N-04-T24 — API: /payroll/runs/{id}/lines/{id}/explain/ returns trace
 ❌ N-04-T25 — Explain drawer UI (variables, values, formula names, edition)
 ❌ N-04-T26 — Per-employee breakdown table + maxima badges in review step
 ❌ N-04-T27 — i18n of trace labels; docs: calculation reference (formula ↔ code map)
 
 [N-12]
-❌ N-12-T16 — Acceptance test: switching edition re-computes fixtures correctly
+✅ N-12-T16 — Acceptance test: switching edition re-computes fixtures correctly
 
 [N-02]
 ❌ N-02-T17 — Wizard step 3 review: summary rail, variance panel (±15 %), per-employee breakdown
 
 [N-12]
-❌ N-12-T10 — Draft-run recompute job on activation (posted runs untouched; difference report available)
+✅ N-12-T10 — Draft-run recompute job on activation (posted runs untouched; difference report available)
 ✅ N-12-T13 — APIs: platform /api/v1/platform/payroll-editions/ (upload, validate, diff, activate); org read-only /payroll/editions/
 ✅ N-12-T14 — Console UI: upload, validation report, diff viewer, activate dialog
 ✅ N-12-T15 — Org payroll settings: "Tables in use" panel (edition per jurisdiction, effective dates)
 
 [N-01]
-❌ N-01-T04 — Run-level constants snapshot (JSON with edition ids) stored at calculation
+✅ N-01-T04 — Run-level constants snapshot (JSON with edition ids) stored at calculation
 
 [N-11]
-❌ N-11-T06 — Treatment enforcement: contractor excluded from statutory calc; regular run add blocked with message; T4A flag set on linked contact
+✅ N-11-T06 — Treatment enforcement: contractor excluded from statutory calc; regular run add blocked with message; T4A flag set on linked contact
 
 [M-04]
 ✅ M-04-T04 — TD1Claim model (jurisdiction, tax year, total claim amount, claim code, additional tax, exempt flags, signed file)

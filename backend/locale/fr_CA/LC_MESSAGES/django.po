@@ -29735,6 +29735,44 @@ msgstr "Choisissez le dernier jour."
 msgid "The last day can't be before the hire date."
 msgstr "Le dernier jour ne peut pas précéder la date d'embauche."
 
+msgid "constants snapshot"
+msgstr "instantané des constantes"
+
+msgid "The payroll editions and statutory figures the last calculation used, per province (N-01-T04)."
+msgstr "Les éditions des tables de paie et les montants réglementaires utilisés par le dernier calcul, par province (N-01-T04)."
+
+msgid "Pay run calculation"
+msgstr "Calcul de la paie"
+
+#, python-format
+msgid "No payroll tables are in force for %(province)s on %(date)s: CPP, EI and income tax can't be calculated for %(count)d employee. The Platform Owner loads and activates the edition for that date."
+msgid_plural "No payroll tables are in force for %(province)s on %(date)s: CPP, EI and income tax can't be calculated for %(count)d employees. The Platform Owner loads and activates the edition for that date."
+msgstr[0] "Aucune table de paie n’est en vigueur pour %(province)s le %(date)s : le RPC, l’AE et l’impôt sur le revenu ne peuvent pas être calculés pour %(count)d employé. Le propriétaire de la plateforme charge et active l’édition pour cette date."
+msgstr[1] "Aucune table de paie n’est en vigueur pour %(province)s le %(date)s : le RPC, l’AE et l’impôt sur le revenu ne peuvent pas être calculés pour %(count)d employés. Le propriétaire de la plateforme charge et active l’édition pour cette date."
+
+msgid "Payroll tables are in force on the pay date for every province."
+msgstr "Des tables de paie sont en vigueur à la date de paie pour chaque province."
+
+msgid "There's no line with this id in this pay run."
+msgstr "Aucune ligne ne correspond à cet identifiant dans cette paie."
+
+#, python-format
+msgid "%(worker)s is a contractor on %(date)s: contractors are paid without CPP, EI or income tax withheld, outside pay runs — their fees go on a T4A (box 048). Pay them through a bill instead."
+msgstr "%(worker)s est un entrepreneur le %(date)s : les entrepreneurs sont payés sans retenue de RPC, d’AE ni d’impôt sur le revenu, en dehors des paies — leurs honoraires figurent sur un T4A (case 048). Payez-les plutôt au moyen d’une facture fournisseur."
+
+#, python-format
+msgid "%(worker)s is a contractor on %(date)s: no CPP, EI or income tax is withheld and contractors aren't paid in pay runs. Remove them from this run and pay their fees through a bill (T4A box 048)."
+msgstr "%(worker)s est un entrepreneur le %(date)s : aucune retenue de RPC, d’AE ni d’impôt sur le revenu n’est faite et les entrepreneurs ne sont pas payés dans les paies. Retirez cette personne de la paie et payez ses honoraires au moyen d’une facture fournisseur (T4A, case 048)."
+
+msgid "Everyone in the run is an employee on the pay date."
+msgstr "Toutes les personnes de la paie sont des employés à la date de paie."
+
+msgid "Pay run recalculated with a new payroll edition"
+msgstr "Paie recalculée avec une nouvelle édition des tables de paie"
+
+msgid "Draft pay runs recalculated with a new payroll edition"
+msgstr "Paies en préparation recalculées avec une nouvelle édition des tables de paie"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -26,10 +26,11 @@ on the pay date and the department (tracking ``department``, M-02-T07) on the la
 After a worker's line is filled, the ``POPULATION_HOOKS`` run (N-03: the worker's pay items
 become run items, ``numo9.payroll.items``).
 
-``add_worker(run, worker)`` adds one worker by hand with the same rules: no run takes a
-contractor (``payroll.run.contractor``); a regular run refuses a worker not employed during the
-period (``payroll.run.not_employed``). Off-cycle runs (N-02-T12) take workers by hand: a termination
-run may pay someone after their termination date.
+``add_worker(run, worker)`` adds one worker by hand with the same rules: no run takes a worker
+who is a contractor on the run's pay date (``payroll.run.contractor`` — N-11-T06 reads
+``people.classification.payroll_treatment``, never ``Worker.type``); a regular run refuses a
+worker not employed during the period (``payroll.run.not_employed``). Off-cycle runs (N-02-T12)
+take workers by hand: a termination run may pay someone after their termination date.
 """
 
 from __future__ import annotations
@@ -43,7 +44,7 @@ from typing import Any
 from django.db import models, transaction
 from django.utils.translation import gettext as _
 
-from numo9.people.models import EmploymentPeriod, Worker, WorkerStatus, WorkerType
+from numo9.people.models import EmploymentPeriod, Worker, WorkerStatus
 from numo9.tenancy.context import org_context
 
 from .models import (
@@ -153,11 +154,38 @@ def eligible_workers(run: PayRun) -> list[Worker]:
         .values("worker_id")
     )
     workers = (
-        Worker.objects.filter(pk__in=ids, deleted_at__isnull=True, type=WorkerType.EMPLOYEE)
+        Worker.objects.filter(pk__in=ids, deleted_at__isnull=True)
         .exclude(status=WorkerStatus.DRAFT)
         .order_by("legal_last_name", "legal_first_name", "id")
     )
-    return [w for w in workers if proration(w, run.period_start, run.period_end) is not None]
+    # N-11-T06: the treatment on the pay date decides (a reclassification effective before the
+    # pay date counts even if Worker.type hasn't followed yet), never Worker.type itself.
+    return [
+        w
+        for w in workers
+        if regular_run_allowed(w, run.pay_date)
+        and proration(w, run.period_start, run.period_end) is not None
+    ]
+
+
+def regular_run_allowed(worker: Worker, pay_date: dt.date) -> bool:
+    """N-11 ``payroll_treatment(worker, pay_date).regular_run_allowed`` — false for a worker
+    determined a contractor on the pay date (paid without source deductions, T4A box 048)."""
+    from numo9.people.classification import payroll_treatment
+
+    return bool(payroll_treatment(worker, pay_date).regular_run_allowed)
+
+
+def contractor_refusal(worker: Worker, run: PayRun) -> PayRunRefused:
+    return PayRunRefused(
+        _(
+            "%(worker)s is a contractor on %(date)s: contractors are paid without CPP, EI or "
+            "income tax withheld, outside pay runs — their fees go on a T4A (box 048). Pay them "
+            "through a bill instead."
+        ),
+        code="payroll.run.contractor",
+        params={"worker": str(worker), "date": run.pay_date.isoformat()},
+    )
 
 
 def _snapshot(line: PayRunLine, worker: Worker, run: PayRun, last_day: dt.date) -> None:
@@ -261,15 +289,8 @@ def add_worker(run: PayRun, worker: Worker) -> PayRunLine:
     with org_context(run.organisation), transaction.atomic():
         current = locked(run)
         mark_edited(current)
-        if worker.type == WorkerType.CONTRACTOR:
-            raise PayRunRefused(
-                _(
-                    "%(worker)s is a contractor: contractors are paid without source "
-                    "deductions, outside regular pay runs."
-                ),
-                code="payroll.run.contractor",
-                params={"worker": str(worker)},
-            )
+        if not regular_run_allowed(worker, current.pay_date):
+            raise contractor_refusal(worker, current)
         if (
             current.run_type == PayRunType.REGULAR
             and proration(worker, current.period_start, current.period_end) is None

@@ -23,6 +23,7 @@ class PayrollConfig(AppConfig):
         from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
 
         SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
+        SWEEP_FACTORIES["payroll.PayRunLine"] = _sweep_line  # N-04-T24 explain
         # Pre-flight "TD1 missing" reads the TD1 records of M-04-T04 (seam of N-02-T06).
         from numo9.people.td1 import has_td1
 
@@ -62,6 +63,10 @@ class PayrollConfig(AppConfig):
         from .constants import on_edition_activated
 
         edition_activated.connect(on_edition_activated, dispatch_uid="payroll_constants_cache")
+        # … and the calculated runs it now covers are recomputed by a job (N-12-T10).
+        from .statutory.recompute import start_recompute
+
+        edition_activated.connect(start_recompute, dispatch_uid="payroll_recompute_drafts")
 
         # The system pay item types, seeded the first time an organisation is entitled to
         # Payroll (N-03-T04; also lazily on first use).
@@ -103,6 +108,12 @@ class PayrollConfig(AppConfig):
 
         if apply_statutory not in CALCULATORS:
             CALCULATORS.append(apply_statutory)
+        # The run's constants snapshot, stored by every calculation (N-04-T19 / N-01-T04).
+        from .runs import CALCULATED_HOOKS
+        from .statutory.orchestrator import store_snapshot
+
+        if store_snapshot not in CALCULATED_HOOKS:
+            CALCULATED_HOOKS.append(store_snapshot)
         if apply_pay_items not in POPULATION_HOOKS:
             POPULATION_HOOKS.append(apply_pay_items)
 
@@ -199,6 +210,20 @@ def _sweep_run(organisation: Any) -> Any:
         )
         run.save()
         return run
+
+
+def _sweep_line(organisation: Any) -> Any:
+    """A line of a bonus run for a new worker (N-04-T24 tenant sweep)."""
+    from numo9.people.models import Worker
+    from numo9.tenancy.context import org_context
+    from numo9.tenancy.sweep import make_row
+
+    from .models import PayRunLine
+
+    run = _sweep_run(organisation)
+    worker = make_row(Worker, organisation)
+    with org_context(organisation):
+        return PayRunLine.objects.create(organisation=organisation, run=run, worker=worker)
 
 
 def _sweep_schedule(organisation: Any) -> Any:

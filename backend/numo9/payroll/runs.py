@@ -19,7 +19,8 @@ Guards:
   calculated, but can't be submitted until it is recalculated (``payroll.run.stale``);
 - **calculate** needs at least one line (``payroll.run.empty``); it runs the registered
   calculators (``CALCULATORS``: N-04's statutory engine registers itself there) on every line,
-  sums the lines into the run, clears ``stale`` and stamps who and when;
+  sums the lines into the run, runs the ``CALCULATED_HOOKS`` (N-04-T19: the constants snapshot),
+  clears ``stale`` and stamps who and when;
 - **submit** needs a calculated run that isn't stale and no line with a negative net pay
   (``payroll.run.negative_net`` names the employee) — except in a correction run, which may
   recover an overpayment;
@@ -76,6 +77,33 @@ MIN_REASON = 3
 #: contributions…) before the line is summed. N-04 registers the statutory engine here.
 Calculator = Callable[[PayRun, PayRunLine], None]
 CALCULATORS: list[Calculator] = []
+#: ``hook(run, lines)`` — after every line is calculated and the totals summed, inside the same
+#: transaction, before the run is saved as calculated (N-04-T19 stores the constants snapshot).
+CALCULATED_HOOKS: list[Callable[[PayRun, list[PayRunLine]], None]] = []
+#: ``progress(done, total)`` is called after every ``PROGRESS_CHUNK`` lines (the job tray).
+PROGRESS_CHUNK = 50
+
+
+_MEMO = "_run_memo"
+
+
+def run_memo[T](run: PayRun, key: Any, factory: Callable[[], T]) -> T:
+    """``factory()`` once per run object and key: what every line of one calculation shares (the
+    constants of a province, the RP account, the organisation's pay item types, an employer
+    rate) is looked up once, not once per line (N-04-T19). The memo lives on the run object
+    ``calculate`` locks, so a new calculation starts empty."""
+    memo: dict[Any, Any] = run.__dict__.setdefault(_MEMO, {})
+    if key not in memo:
+        memo[key] = factory()
+    value: T = memo[key]
+    return value
+
+
+def line_run(line: PayRunLine) -> PayRun | None:
+    """The line's run when it is already loaded (lines read through ``run.lines``), else None —
+    never a query of its own."""
+    found: PayRun | None = line._state.fields_cache.get("run")
+    return found
 
 
 class PayRunRefused(ValidationError):
@@ -264,8 +292,12 @@ def remove_line(line: PayRunLine) -> None:
 # ---- transitions ----------------------------------------------------------------------------
 
 
-def calculate(run: PayRun, user: Any = None) -> PayRun:
-    """Draft or calculated (re)calculation: calculators, line and run totals, stale cleared."""
+def calculate(
+    run: PayRun, user: Any = None, *, progress: Callable[[int, int], None] | None = None
+) -> PayRun:
+    """Draft or calculated (re)calculation: calculators, line and run totals, the
+    ``CALCULATED_HOOKS``, stale cleared. ``progress(done, total)`` — every ``PROGRESS_CHUNK``
+    lines and at the end (``numo9.payroll.statutory.orchestrator`` reports to the job tray)."""
     with org_context(run.organisation), transaction.atomic():
         current = locked(run)
         if current.status not in EDITABLE:  # submitted → calculated is "send back", not this
@@ -281,11 +313,15 @@ def calculate(run: PayRun, user: Any = None) -> PayRun:
                 code="payroll.run.empty",
                 params={"run": str(current)},
             )
-        for line in lines:
+        for done, line in enumerate(lines, start=1):
             for calculator in list(CALCULATORS):
                 calculator(current, line)
             _refresh_line(line)
+            if progress is not None and (done % PROGRESS_CHUNK == 0 or done == len(lines)):
+                progress(done, len(lines))
         current.recompute_totals()
+        for hook in list(CALCULATED_HOOKS):
+            hook(current, lines)
         return _move(
             current,
             S.CALCULATED,

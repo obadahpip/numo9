@@ -2,7 +2,8 @@
 
 TD1 missing (behind the M-04-T04 seam), SIN missing / invalid / temporary expired, terminated
 with hours, negative net, missing GL mapping (numo9.payroll.glmap.problems), bank missing for a
-direct-deposit employee, province change during the period; passes listed for the clean rules.
+direct-deposit employee, province change during the period, no payroll tables in force (N-04-T19,
+tests/test_payroll_calc_orchestrator.py); passes listed for the clean rules.
 """
 
 from __future__ import annotations
@@ -26,6 +27,19 @@ from tests.payroll_run_helpers import PERIOD, chart_org, employee, line, run, sc
 from tests.people_helpers import SIN_A, SIN_B, SIN_TEMP, worker
 
 pytestmark = pytest.mark.django_db
+
+
+@pytest.fixture(autouse=True)
+def editions(db: Any) -> None:
+    """The 2026 payroll tables are in force (the tables_missing rule passes — N-04-T19)."""
+    import io
+
+    from django.core.management import call_command
+
+    from numo9.payroll import constants as constants_module
+
+    constants_module.clear_cache()
+    call_command("load_payroll_edition", "--seed", "--activate", stdout=io.StringIO())
 
 
 @pytest.fixture
@@ -73,7 +87,7 @@ def test_a_clean_run_passes_every_rule(td1_for_all: None) -> None:
         "SINs pass the CRA check digit (2 employees)."
     )
     body = result.as_dict()
-    assert body["ok"] is True and body["blocking"] == 0 and len(body["checks"]) == 8
+    assert body["ok"] is True and body["blocking"] == 0 and len(body["checks"]) == 10
 
 
 def test_td1_missing_without_td1_records_is_a_warning() -> None:

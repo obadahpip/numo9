@@ -366,6 +366,7 @@ class PayRun(AuditedModel, OrgOwnedModel):
             "posting_key",
             "paid_at",
             "voided_at",
+            "constants_snapshot",
         }
     )
 
@@ -435,6 +436,16 @@ class PayRun(AuditedModel, OrgOwnedModel):
     posting_key = models.CharField(_("idempotency key"), max_length=120, blank=True)
     paid_at = models.DateTimeField(_("paid at"), null=True, blank=True)
     voided_at = models.DateTimeField(_("voided at"), null=True, blank=True)
+    constants_snapshot = models.JSONField(
+        _("constants snapshot"),
+        default=dict,
+        blank=True,
+        db_default=models.Value({}, models.JSONField()),
+        help_text=_(
+            "The payroll editions and statutory figures the last calculation used, per province "
+            "(N-01-T04)."
+        ),
+    )
 
     class Meta:
         ordering = ("-pay_date", "-year", "-sequence")
@@ -658,6 +669,11 @@ class PayRunLine(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.run} · {self.worker}"
+
+    @property
+    def run_public_id(self) -> Any:
+        """The run's public id (the line's URL carries both: N-04-T24 explain)."""
+        return self.run.public_id
 
     def recompute(self) -> None:
         """Sum the items into the line's figures (does not save)."""

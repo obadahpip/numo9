@@ -77,7 +77,9 @@ The phase plan's `calculate_line(worker, period, items, ytd, constants)` is
 - `flags` — `RunFlags(run_type, off_cycle, bonus_method)` from `offcycle.calculation_flags`;
 - `gross` — `GrossBases`: `taxable_federal` and `taxable_provincial` (*I*: taxable remuneration
   **before** the pre-tax deductions), `pensionable` (*PI*), `insurable` (*IE*),
-  `qpip_insurable`, `gross_cash`, `taxable_benefits`, `bonus` (*B1*, the non-periodic part);
+  `qpip_insurable`, `gross_cash`, `taxable_benefits`, `bonus` (*B*, the non-periodic payment)
+  and, for the bonus method (T17), `regular_taxable` / `regular_pre_tax` (federal and
+  provincial) — the regular pay per period the payment is added to;
 - `deductions` — `Deductions` per pay: `rpp_rrsp` (*F*), `alimony` (*F2*), `union_dues` (*U1*),
   their provincial counterparts (`rpp_rrsp_provincial`, `union_dues_provincial`), `lsvcc` (LSVCC
   shares withheld this pay — the LCF base), and annual: `prescribed_zone` (*HD*), `authorised`
@@ -90,7 +92,8 @@ The phase plan's `calculate_line(worker, period, items, ytd, constants)` is
   `disability`), `pensionable_months` (*PM*, 0–12), `ei_exempt`;
 - `ytd` — `YTD` before this line: `pensionable`, `insurable`, `qpip_insurable`, `cpp`, `cpp2`,
   `qpp`, `qpp2`, `ei`, `qpip`, employer amounts, `taxable_federal`, `taxable_provincial`,
-  `federal_tax`, `provincial_tax`, and `employer` / `payroll_account` (who the maxima are per);
+  `federal_tax`, `provincial_tax`, `non_periodic` / `f5b` (*B1* and *F5B* year to date, T17), and
+  `employer` / `payroll_account` (who the maxima are per);
 - `ei_employer_multiplier` — `None` = the edition's (1.4), else the reduced rate.
 
 **Output — `CalcResult`**: `contributions` (`Contributions`: plan `CPP`/`QPP`, `pension`,
@@ -136,6 +139,20 @@ the substituted expression (`0.0595 × (2,615.38 − 134.62)`). `Trace.to_json()
   for *K2*) are rounded to the cent when derived.
 - A negative contribution, *A*, *T3*, *T1* or tax per pay becomes 0 (T4127); a YTD maximum caps
   the contribution at `max − YTD`, never below 0.
+- `rounding.finalize` (N-04-T18) is the last step of every calculation: each per-pay amount a
+  line receives (contributions, tax per pay, *L*, Quebec additional tax, tax on a bonus) is
+  rounded half up to the cent and floored at 0; an amount it had to change is noted in the trace
+  (`payroll.calc.rounded` / `payroll.calc.negative_floored`) — property tests check it never does.
+
+### Non-periodic payments (bonus method, N-04-T17)
+
+A line of a run flagged for the bonus method (`offcycle.calculation_flags` — bonus and
+termination runs by default) is computed by `statutory.bonus`: the tax on the payment *B* is the
+annual tax on *A* with the payment minus the annual tax on *A* without it (federal and
+provincial separately, each floored at 0 and rounded to the cent), *A* being the worker's regular
+pay annualised plus the earlier non-periodic payments of the year (*B1*); *F3* and *F5B* reduce
+the payment. CPP / QPP on a payment paid on its own has no basic exemption. The regular pay comes
+from the worker's latest regular line of the year, else the pay record (flagged).
 
 ### Year-to-date
 
@@ -145,7 +162,10 @@ lines on **posted or paid** runs with an earlier pay date (same pay date: an ear
 so a maximum is never exceeded by two runs prepared at once — the worker's lines on runs already
 **calculated, submitted or approved** before this one; voided runs and their reversal runs stay
 out (they net to zero). Amounts come from the stored bases (`PayRunLine.bases`) and the items by
-code. Provincial moves within the year keep one YTD per employer (T20 refines CPP ↔ QPP).
+code. Provincial moves within the year keep one YTD per employer; each line is calculated with the
+province on its pay date (`jurisdiction.refresh_provinces`), and after a move into or out of
+Quebec the other plan's contributions count toward the new plan's maximum, converted by the rates
+(`pension.other_plan_ytd`: DQ × CPP rate ÷ QPP rate, T4127; the reverse mirrors it) — N-04-T20.
 
 ### Consequences
 

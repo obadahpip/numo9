@@ -72,6 +72,7 @@ export function TablesInUsePanel({ org, date: initial }: Readonly<Props>) {
 
   return (
     <section
+      id="tables-in-use"
       data-payroll-tables-in-use
       aria-labelledby={`${ids}-title`}
       className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4"
