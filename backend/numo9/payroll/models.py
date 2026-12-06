@@ -605,6 +605,15 @@ from .run_models import (  # noqa: E402
     WorkerPay,
 )
 
+# Pay stubs (N-05).
+from .stub_models import (  # noqa: E402
+    PayStub,
+    PayStubBatch,
+    PayStubBatchKind,
+    PayStubBatchStatus,
+    PayStubStatus,
+)
+
 __all__ = [
     "DEDUCTION_CATEGORIES",
     "BoxKind",
@@ -640,6 +649,11 @@ __all__ = [
     "PayrollGLMap",
     "PaySchedule",
     "PayScheduleError",
+    "PayStub",
+    "PayStubBatch",
+    "PayStubBatchKind",
+    "PayStubBatchStatus",
+    "PayStubStatus",
     "TaxMethod",
     "WorkerPay",
 ]

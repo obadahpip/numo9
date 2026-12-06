@@ -32,6 +32,9 @@ ACTIONS: dict[str, Promise] = {
     "payroll.payrun.paid": _("Pay run marked as paid"),
     "payroll.payrun.voided": _("Pay run voided by a reversal"),
     "payroll.payrun.reversal_posted": _("Reversal run posted"),
+    # N-05: pay stubs (generation after posting, re-issue).
+    "payroll.payrun.stubs_generated": _("Pay stubs generated"),
+    "payroll.payrun.stubs_reissued": _("Pay stubs re-issued"),
 }
 
 #: The audit viewer's ``?scope=payroll``: the payroll records' history.

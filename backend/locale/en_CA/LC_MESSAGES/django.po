@@ -28247,3 +28247,63 @@ msgstr ""
 
 msgid "The figures are those of the posted pay run. Keep this stub: it shows your year-to-date CPP, EI and income tax."
 msgstr ""
+
+msgid "Pay stubs generated"
+msgstr ""
+
+msgid "Pay stubs re-issued"
+msgstr ""
+
+msgid "Being made"
+msgstr ""
+
+msgid "After posting"
+msgstr ""
+
+msgid "Re-issue"
+msgstr ""
+
+msgid "Making stubs"
+msgstr ""
+
+msgid "Some stubs failed"
+msgstr ""
+
+msgid "stubs"
+msgstr ""
+
+msgid "ready"
+msgstr ""
+
+msgid "chunks"
+msgstr ""
+
+msgid "pay stub generation"
+msgstr ""
+
+msgid "pay stub generations"
+msgstr ""
+
+msgid "generation"
+msgstr ""
+
+msgid "current version"
+msgstr ""
+
+msgid "stub figures"
+msgstr ""
+
+msgid "reason for the re-issue"
+msgstr ""
+
+msgid "correction run"
+msgstr ""
+
+msgid "pay stub"
+msgstr ""
+
+msgid "pay stubs"
+msgstr ""
+
+msgid "%(run)s isn't posted yet: pay stubs are made once the run is posted."
+msgstr ""

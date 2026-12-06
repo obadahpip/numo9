@@ -156,6 +156,12 @@ def stub_context(
         }
 
 
+def _footer_css(context: dict[str, Any]) -> Any:
+    from numo9.hrdocs.pdf import css_string
+
+    return css_string(str(context["footer"]))
+
+
 def _document(contexts: list[dict[str, Any]], organisation: Any, language: str) -> dict[str, Any]:
     from django.utils.translation import gettext as _
 
@@ -196,6 +202,81 @@ def render_stub_pdf(
     return RenderedStub(pdf, html, file_name(data, version))
 
 
+@dataclass(frozen=True)
+class StubToRender:
+    """One stub of a bulk render: its data, language and version stamp."""
+
+    data: StubData
+    language: str
+    version: int = 1
+    replaces: int | None = None
+    reason: str = ""
+
+
+def render_many(stubs: list[StubToRender], organisation: Any) -> list[RenderedStub]:
+    """One PDF per stub, fast (N-05-T04): the stubs of one language are laid out as **one**
+    WeasyPrint document (one CSS parse and font set-up for the chunk) and the document is split
+    by page — each stub starts on its own page (its anchor) — into one PDF per stub. The footer of
+    each stub comes from its own named strings ("Page 1 of 1"); a stub that runs over one page is
+    rendered on its own so its page count is right. Same template, same figures as
+    ``render_stub_pdf``."""
+    from django.utils.translation import gettext as _
+    from weasyprint import HTML
+
+    from numo9.documents.pdf import inline_only_fetcher
+    from numo9.hrdocs.pdf import css_string
+
+    results: dict[int, RenderedStub] = {}
+    by_language: dict[str, list[int]] = {}
+    for index, stub in enumerate(stubs):
+        by_language.setdefault(stub.language, []).append(index)
+    for language, indexes in by_language.items():
+        contexts = []
+        for index in indexes:
+            stub = stubs[index]
+            context = stub_context(
+                stub.data,
+                language,
+                version=stub.version,
+                replaces=stub.replaces,
+                reason=stub.reason,
+            )
+            context["anchor"] = str(index)
+            context["footer_css"] = _footer_css(context)
+            contexts.append(context)
+        document = _document(contexts, organisation, language)
+        with translation.override(language):
+            page_one = _("Page %(page)s of %(pages)s") % {"page": 1, "pages": 1}
+        document.update(chunked=True, page_one_css=css_string(page_one))
+        html = render_html(TEMPLATE, document, locale=language)
+        laid_out = HTML(string=html, url_fetcher=inline_only_fetcher()).render()
+        starts: dict[int, int] = {}
+        for number_, page in enumerate(laid_out.pages):
+            for anchor in page.anchors:
+                if anchor.startswith("stub-"):
+                    starts[int(anchor[5:])] = number_
+        order = sorted(starts.items(), key=lambda item: item[1])
+        for position, (index, first) in enumerate(order):
+            last = order[position + 1][1] if position + 1 < len(order) else len(laid_out.pages)
+            stub = stubs[index]
+            if last - first == 1:
+                pdf = laid_out.copy([laid_out.pages[first]]).write_pdf()
+                results[index] = RenderedStub(pdf, "", file_name(stub.data, stub.version))
+        for index in indexes:  # longer than a page (or not found): on its own
+            if index not in results:
+                stub = stubs[index]
+                rendered = render_stub_pdf(
+                    stub.data,
+                    organisation,
+                    language=language,
+                    version=stub.version,
+                    replaces=stub.replaces,
+                    reason=stub.reason,
+                )
+                results[index] = rendered
+    return [results[index] for index in range(len(stubs))]
+
+
 def render_stubs_pdf(
     stubs: list[StubData], organisation: Any, *, language: str = DEFAULT_LANGUAGE
 ) -> bytes:
@@ -212,6 +293,8 @@ __all__ = [
     "file_name",
     "language_of",
     "number",
+    "StubToRender",
+    "render_many",
     "render_stub_pdf",
     "render_stubs_pdf",
     "stub_context",

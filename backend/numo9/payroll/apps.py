@@ -21,6 +21,13 @@ class PayrollConfig(AppConfig):
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
+        from .models import PayRun as _PayRun
+        from .stubs import on_run_saved as _stubs_after_post
+
+        # N-05-T04: a posted run gets its pay stubs (background job, on commit).
+        post_save.connect(
+            _stubs_after_post, sender=_PayRun, dispatch_uid="payroll_stubs_after_post"
+        )
 
         SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
         SWEEP_FACTORIES["payroll.PayRunLine"] = _sweep_line  # N-04-T24 explain

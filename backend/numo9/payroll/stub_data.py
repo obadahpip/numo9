@@ -557,6 +557,85 @@ def assemble_run(
         ]
 
 
+def _dec(value: Any) -> Decimal | None:
+    return None if value in (None, "") else Decimal(str(value))
+
+
+def from_dict(body: dict[str, Any], *, line_id: int = 0) -> StubData:
+    """A ``StubData`` back from its ``as_dict()`` JSON (a generated stub's issued figures)."""
+    run, totals = body["run"], body["totals"]
+
+    def party(values: dict[str, Any]) -> StubParty:
+        return StubParty(
+            name=values.get("name", ""),
+            address=tuple(values.get("address") or ()),
+            number=values.get("number", ""),
+            department=values.get("department", ""),
+            language=values.get("language", ""),
+        )
+
+    sections = [
+        StubSection(
+            section["key"],
+            section["title"],
+            [
+                StubRow(
+                    key=row["key"],
+                    kind=row["kind"],
+                    code=row["code"],
+                    label=row["label"],
+                    current=_dec(row["current"]) or ZERO,
+                    ytd=_dec(row["ytd"]) or ZERO,
+                    quantity=_dec(row.get("quantity")),
+                    rate=_dec(row.get("rate")),
+                )
+                for row in section["rows"]
+            ],
+        )
+        for section in body.get("sections", [])
+    ]
+    vacation = body.get("vacation")
+    deposit = body.get("deposit") or {}
+    return StubData(
+        run_id=run["id"],
+        run_number=run["number"],
+        run_type=run["run_type"],
+        line_id=line_id,
+        worker_id=body.get("worker", ""),
+        period_start=dt.date.fromisoformat(run["period_start"]),
+        period_end=dt.date.fromisoformat(run["period_end"]),
+        pay_date=dt.date.fromisoformat(run["pay_date"]),
+        province=body.get("province", ""),
+        employer=party(body.get("employer") or {}),
+        employee=party(body.get("employee") or {}),
+        sections=sections,
+        gross=_dec(totals["gross"]) or ZERO,
+        gross_ytd=_dec(totals["gross_ytd"]) or ZERO,
+        deductions=_dec(totals["deductions"]) or ZERO,
+        deductions_ytd=_dec(totals["deductions_ytd"]) or ZERO,
+        reimbursements=_dec(totals["reimbursements"]) or ZERO,
+        benefits=_dec(totals["benefits"]) or ZERO,
+        employer_contributions=_dec(totals["employer_contributions"]) or ZERO,
+        net=_dec(totals["net"]) or ZERO,
+        net_ytd=_dec(totals["net_ytd"]) or ZERO,
+        hours=_dec(totals["hours"]) or ZERO,
+        pay_method=deposit.get("method", ""),
+        deposit_account=deposit.get("account", ""),
+        vacation=(
+            StubVacation(
+                policy=vacation["policy"],
+                days=_dec(vacation["days"]) or ZERO,
+                hours=_dec(vacation["hours"]) or ZERO,
+                amount=_dec(vacation.get("amount")),
+                accrued_amount=_dec(vacation.get("accrued_amount")),
+                accrued_hours=_dec(vacation.get("accrued_hours")),
+            )
+            if vacation
+            else None
+        ),
+    )
+
+
 def assemble(line: PayRunLine, *, include_employer: bool = True) -> StubData:
     """The stub of one line (module docstring)."""
     return assemble_run(line.run, include_employer=include_employer, lines=[line.pk])[0]
@@ -572,6 +651,7 @@ __all__ = [
     "StubVacation",
     "assemble",
     "assemble_run",
+    "from_dict",
     "vacation_for",
     "ytd_lines",
 ]

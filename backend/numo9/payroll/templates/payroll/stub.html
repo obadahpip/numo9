@@ -13,9 +13,16 @@
   @page {
     size: letter;
     margin: 0.75in;
+    {% if chunked %}{# one document for many stubs (bulk): each stub's footer from its own strings #}
+    @bottom-left { content: string(stubfooter); font: 7.5pt "Inter", "DejaVu Sans", sans-serif; color: #5B6472; }
+    @bottom-right { content: string(stubpages); font: 7.5pt "Inter", "DejaVu Sans", sans-serif; color: #5B6472; }
+    {% else %}
     @bottom-left { content: {{ footer_css }}; font: 7.5pt "Inter", "DejaVu Sans", sans-serif; color: #5B6472; }
     @bottom-right { content: {% page_counter_css %}; font: 7.5pt "Inter", "DejaVu Sans", sans-serif; color: #5B6472; }
+    {% endif %}
   }
+  {% if chunked %}{% for s in stubs %}#stub-{{ s.anchor }} { string-set: stubfooter {{ s.footer_css }}, stubpages {{ page_one_css }}; }
+  {% endfor %}{% endif %}
   html { font: 9pt/1.35 "Inter", "DejaVu Sans", sans-serif; color: #111111; }
   body { margin: 0; }
   .stub { page-break-after: always; }
