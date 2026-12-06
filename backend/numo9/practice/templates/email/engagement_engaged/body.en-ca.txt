@@ -1,0 +1,9 @@
+{% autoescape off %}Hello {{ first_name }},
+
+{{ number }} "{{ title }}" for {{ organisation }} is engaged{% if signed_by %} — {{ signed_by }} signed the engagement letter{% endif %}. Its checklist is queued for your task board.
+
+Open it: {{ link }}
+
+--
+Numo9
+{% endautoescape %}

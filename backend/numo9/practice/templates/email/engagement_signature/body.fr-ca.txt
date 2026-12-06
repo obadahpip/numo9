@@ -1,0 +1,11 @@
+{% autoescape off %}Bonjour {{ first_name }},
+
+{{ practice }} a envoyé à {{ organisation }} une lettre de mission pour « {{ title }} » ({{ number }}, version {{ version }}).
+
+Lisez-la et signez-la dans Numo9 : {{ link }}
+
+Seul un propriétaire de {{ organisation }} peut la signer. Des questions? Écrivez à votre comptable.
+
+--
+{{ practice }}
+{% endautoescape %}

@@ -1,0 +1,11 @@
+{% autoescape off %}Hello {{ first_name }},
+
+{{ practice }} sent {{ organisation }} an engagement letter for "{{ title }}" ({{ number }}, version {{ version }}).
+
+Read and sign it in Numo9: {{ link }}
+
+Only an owner of {{ organisation }} can sign. Questions? Reply to your accountant.
+
+--
+{{ practice }}
+{% endautoescape %}

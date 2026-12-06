@@ -1,0 +1,1 @@
+{% autoescape off %}{{ organisation }} — le mandat {{ number }} est accepté{% endautoescape %}

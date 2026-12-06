@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2004   Remaining: 783   Progress: 71.91%
+TOTAL ATOMIC TASKS: 2787   Completed: 2005   Remaining: 782   Progress: 71.94%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2588,7 +2588,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-02-T13 — List view with filters (org, group, service, status, staff, due) + saved views (V-01 component)
 ✅ O-02-T14 — Detail page tabs (Overview, Letter & signature with PDF preview, Tasks, Requests, Billing, Activity timeline from transitions + audit)
 ✅ O-02-T15 — Cancel flow with reason; partially billed → prompt to issue credit note (link to D-06)
-❌ O-02-T16 — Notifications: owner notified on "awaiting signature", staff on "engaged" (A-07 templates EN/FR keys)
+✅ O-02-T16 — Notifications: owner notified on "awaiting signature", staff on "engaged" (A-07 templates EN/FR keys)
 ❌ O-02-T17 — i18n + shortcuts (g e, j/k, →) registered
 ❌ O-02-T18 — Tests: state machine matrix, signature evidence, recurring idempotency, assignment revocation
 ❌ O-02-T19 — Docs + ADR note on e-signature evidence model
