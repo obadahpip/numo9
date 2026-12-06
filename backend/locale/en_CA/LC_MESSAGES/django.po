@@ -29127,3 +29127,27 @@ msgstr ""
 
 msgid "link valid for one hour"
 msgstr ""
+
+msgid "Image"
+msgstr ""
+
+msgid "PNG, JPEG, WebP or GIF, 10 MB at most."
+msgstr ""
+
+msgid "Size (px)"
+msgstr ""
+
+msgid "Archive selected images (kept, no longer offered)"
+msgstr ""
+
+msgid "Describe the image in the English alt text: screen-reader users rely on it."
+msgstr ""
+
+msgid "Choose an image of %(max)s MB or less."
+msgstr ""
+
+msgid "This file isn't a PNG, JPEG, WebP or GIF image of 40 megapixels at most. SVG isn't accepted."
+msgstr ""
+
+msgid "This image isn't available any more."
+msgstr ""

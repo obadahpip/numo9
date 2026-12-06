@@ -240,3 +240,23 @@ which tags to drop, so a change shows on the next visit instead of after a minut
 Secret: `NUMO9_CMS_REVALIDATE_SECRET`, the same value in the backend and the website environment
 (empty in the backend = nothing sent, for development). If every attempt fails, ISR's 60-second
 revalidation still brings the change within a minute.
+
+## Media library (Q-03-T10)
+
+`numo9.website_cms.media.upload(data, filename, alt_text_en=, alt_text_fr=)` — used by the admin's
+*Media library → Add*:
+
+- **English alt text is required** (`cms.media.alt_required`): checked first, nothing is stored
+  without it (the database refuses a blank one too); French alt text falls back to English;
+- PNG, JPEG, WebP or GIF, ≤ 10 MB, ≤ 40 megapixels, recognised from the content by Pillow; SVG and
+  anything else refused (`cms.media.not_an_image`);
+- the original goes to the A-06 `files` bucket under `cms/<yyyy>/<mm>/<random>/<safe name>`, with
+  WebP **renditions** 480 / 960 / 1600 px wide (only those narrower than the original) in the same
+  folder (`renditions` records key, height, size).
+
+The public content API adds `url` (`/api/public/v1/cms/media/<id>/`) and `renditions`
+(`[{width, url: …?w=<width>}]`) to each media entry. That endpoint redirects (302,
+`Cache-Control: public, max-age=240`) to a 5-minute signed address of the original or of the
+smallest rendition at least `w` wide; an archived image answers 404 `cms.media.gone`. Images are
+archived (admin action), never deleted; archived images leave the editor's picker and a page or
+rollback using one is refused by the validation service.

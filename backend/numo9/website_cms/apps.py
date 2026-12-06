@@ -12,7 +12,9 @@ class WebsiteCmsConfig(AppConfig):
     verbose_name = _("Website CMS")
 
     def ready(self) -> None:
-        from . import cache, revalidation
+        from . import cache, media, public, revalidation
 
         cache.connect()  # public API answers go stale when content changes (Q-03-T07)
         revalidation.connect()  # the website drops its cached copy on publish (Q-03-T09)
+        if media.url_entry not in public.MEDIA_URL_BUILDERS:
+            public.MEDIA_URL_BUILDERS.append(media.url_entry)  # image addresses (Q-03-T10)

@@ -107,3 +107,22 @@ PREVIEW_EXPIRED = define(
     _("This preview link has expired or isn't valid. Open the preview again from the editor."),
     status.HTTP_404_NOT_FOUND,
 )
+
+# ---- media library (media.py) -------------------------------------------------------------------
+MEDIA_ALT_REQUIRED = define(
+    "cms.media.alt_required",
+    _("Describe the image in the English alt text: screen-reader users rely on it."),
+)
+MEDIA_TOO_LARGE = define("cms.media.too_large", _("Choose an image of %(max)s MB or less."))
+MEDIA_NOT_AN_IMAGE = define(
+    "cms.media.not_an_image",
+    _(
+        "This file isn't a PNG, JPEG, WebP or GIF image of 40 megapixels at most. "
+        "SVG isn't accepted."
+    ),
+)
+MEDIA_NOT_FOUND_PUBLIC = define(
+    "cms.media.gone",
+    _("This image isn't available any more."),
+    status.HTTP_404_NOT_FOUND,
+)

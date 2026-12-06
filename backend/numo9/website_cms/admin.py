@@ -34,10 +34,10 @@ from django.utils.translation import gettext_lazy as _
 
 from numo9.accounts.models import Locale
 
-from . import blocks, editor, preview, revisions, services
+from . import blocks, editor, media, preview, revisions, services
 from .access import can_edit
 from .errors import CmsError
-from .models import BlogPost, ContentStatus, FAQItem, Page, PageLocale
+from .models import BlogPost, ContentStatus, FAQItem, MediaAsset, Page, PageLocale
 from .sanitise import sanitise_html
 from .validation import ContentInvalid
 
@@ -45,8 +45,9 @@ if TYPE_CHECKING:
     _PageAdminBase = admin.ModelAdmin[Page]
     _BlogAdminBase = admin.ModelAdmin[BlogPost]
     _FaqAdminBase = admin.ModelAdmin[FAQItem]
+    _MediaAdminBase = admin.ModelAdmin[MediaAsset]
 else:
-    _PageAdminBase = _BlogAdminBase = _FaqAdminBase = admin.ModelAdmin
+    _PageAdminBase = _BlogAdminBase = _FaqAdminBase = _MediaAdminBase = admin.ModelAdmin
 
 EDITOR_TIME_ZONE = ZoneInfo("America/Toronto")
 
@@ -610,3 +611,119 @@ class FAQItemAdmin(CmsAdminMixin, _FaqAdminBase):
     list_filter = ("locale", "topic", "status")
     list_editable = ("position",)
     search_fields = ("question",)
+
+
+# ---- media library (Q-03-T10) --------------------------------------------------------------
+
+
+class MediaUploadForm(forms.ModelForm):  # type: ignore[type-arg]
+    """Upload: the image and its alt text — refused without English alt text."""
+
+    image = forms.FileField(label=_("Image"), help_text=_("PNG, JPEG, WebP or GIF, 10 MB at most."))
+
+    class Meta:
+        model = MediaAsset
+        fields = ("alt_text_en", "alt_text_fr")
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self.user = kwargs.pop("user", None)
+        super().__init__(*args, **kwargs)
+        self.fields["alt_text_en"].required = False  # the media service names the problem
+        self.uploaded: MediaAsset | None = None
+
+    def clean(self) -> dict[str, Any]:
+        cleaned: dict[str, Any] = super().clean() or {}
+        upload = cleaned.get("image")
+        if upload is None:
+            return cleaned
+        try:
+            self.uploaded = media.upload(
+                upload.read(),
+                upload.name or "image",
+                alt_text_en=cleaned.get("alt_text_en") or "",
+                alt_text_fr=cleaned.get("alt_text_fr") or "",
+                user=self.user,
+            )
+        except CmsError as refused:
+            field = "alt_text_en" if refused.code == "cms.media.alt_required" else "image"
+            self.add_error(field, refused.message)
+        return cleaned
+
+
+@admin.register(MediaAsset)
+class MediaAssetAdmin(CmsAdminMixin, _MediaAdminBase):
+    list_display = ("filename", "alt_text_en", "dimensions", "created_at", "archived_at")
+    list_filter = ("content_type",)
+    search_fields = ("filename", "alt_text_en", "alt_text_fr")
+    actions = ("archive_selected",)
+
+    @admin.display(description=_("Size (px)"))
+    def dimensions(self, asset: MediaAsset) -> str:
+        return f"{asset.width} × {asset.height}"
+
+    def get_form(
+        self, request: HttpRequest, obj: Any = None, change: bool = False, **kwargs: Any
+    ) -> Any:
+        if obj is not None:
+            return super().get_form(request, obj, change, fields=("alt_text_en", "alt_text_fr"))
+        user = request.user
+
+        class Bound(MediaUploadForm):
+            def __init__(self, *args: Any, **kw: Any) -> None:
+                super().__init__(*args, user=user, **kw)
+
+        return Bound
+
+    def get_fields(self, request: HttpRequest, obj: Any = None) -> Any:
+        if obj is None:
+            return ("image", "alt_text_en", "alt_text_fr")
+        return (
+            "alt_text_en",
+            "alt_text_fr",
+            "filename",
+            "content_type",
+            "size",
+            "width",
+            "height",
+            "renditions",
+            "created_at",
+            "archived_at",
+        )
+
+    def get_readonly_fields(self, request: HttpRequest, obj: Any = None) -> Any:
+        if obj is None:
+            return ()
+        return (
+            "filename",
+            "content_type",
+            "size",
+            "width",
+            "height",
+            "renditions",
+            "created_at",
+            "archived_at",
+        )
+
+    def save_form(self, request: HttpRequest, form: Any, change: bool) -> Any:
+        if not change:
+            return form.uploaded  # the upload form already stored the image and its row
+        return super().save_form(request, form, change)
+
+    def save_model(self, request: HttpRequest, obj: MediaAsset, form: Any, change: bool) -> None:
+        if change:
+            super().save_model(request, obj, form, change)
+
+    def save_related(self, request: HttpRequest, form: Any, formsets: Any, change: bool) -> None:
+        if change:
+            super().save_related(request, form, formsets, change)
+
+    def get_actions(self, request: HttpRequest, *args: Any, **kwargs: Any) -> Any:
+        found = super().get_actions(request, *args, **kwargs)
+        found.pop("delete_selected", None)
+        return found
+
+    @admin.action(description=_("Archive selected images (kept, no longer offered)"))
+    def archive_selected(self, request: HttpRequest, queryset: QuerySet[MediaAsset]) -> None:
+        for asset in queryset.filter(archived_at__isnull=True):
+            asset.archived_at = timezone.now()
+            asset.save(update_fields=["archived_at"])

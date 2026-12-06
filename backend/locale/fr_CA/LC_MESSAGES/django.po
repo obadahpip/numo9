@@ -30857,6 +30857,30 @@ msgstr "Prévisualiser la dernière version sur le site Web"
 msgid "link valid for one hour"
 msgstr "lien valide pendant une heure"
 
+msgid "Image"
+msgstr "Image"
+
+msgid "PNG, JPEG, WebP or GIF, 10 MB at most."
+msgstr "PNG, JPEG, WebP ou GIF, 10 Mo au plus."
+
+msgid "Size (px)"
+msgstr "Taille (px)"
+
+msgid "Archive selected images (kept, no longer offered)"
+msgstr "Archiver les images sélectionnées (conservées, plus proposées)"
+
+msgid "Describe the image in the English alt text: screen-reader users rely on it."
+msgstr "Décrivez l’image dans le texte de remplacement anglais : les utilisateurs de lecteurs d’écran en dépendent."
+
+msgid "Choose an image of %(max)s MB or less."
+msgstr "Choisissez une image de %(max)s Mo ou moins."
+
+msgid "This file isn't a PNG, JPEG, WebP or GIF image of 40 megapixels at most. SVG isn't accepted."
+msgstr "Ce fichier n’est pas une image PNG, JPEG, WebP ou GIF de 40 mégapixels au plus. Le format SVG n’est pas accepté."
+
+msgid "This image isn't available any more."
+msgstr "Cette image n’est plus disponible."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
