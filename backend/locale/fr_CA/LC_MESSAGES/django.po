@@ -24950,6 +24950,96 @@ msgstr ""
 msgid "statement of financial position"
 msgstr "Relevé des opérations"
 
+msgid "Statutory holidays"
+msgstr "Jours fériés"
+
+msgid "Give the holiday's date."
+msgstr "Indiquez la date du jour férié."
+
+msgid "The day off is the holiday itself or a day in the 4 days after it."
+msgstr "Le jour de congé est le jour férié lui-même ou un jour dans les 4 jours qui suivent."
+
+msgid "The day off of a holiday can't be a Saturday or Sunday."
+msgstr "Le jour de congé d’un jour férié ne peut pas être un samedi ou un dimanche."
+
+msgid "The statute or official page the list is from."
+msgstr "La loi ou la page officielle d’où provient la liste."
+
+msgid "Seeded calendars stay unconfirmed until the client confirms them."
+msgstr "Les calendriers préchargés restent non confirmés jusqu’à ce que le client les confirme."
+
+msgid "confirmed on"
+msgstr "confirmé le"
+
+msgid "statutory holiday calendar"
+msgstr "calendrier des jours fériés"
+
+msgid "statutory holiday calendars"
+msgstr "calendriers des jours fériés"
+
+msgid "Choose a province, a territory or Federal."
+msgstr "Choisissez une province, un territoire ou Fédéral."
+
+msgid "The year must be between 2000 and 2100."
+msgstr "L’année doit être comprise entre 2000 et 2100."
+
+msgid "Only a calendar the client confirmed has a confirmation date."
+msgstr "Seul un calendrier confirmé par le client a une date de confirmation."
+
+msgid "calendar"
+msgstr "calendrier"
+
+msgid "name (French)"
+msgstr "nom (français)"
+
+msgid "day off"
+msgstr "jour de congé"
+
+msgid "The holiday itself, or the next working day when it falls on a weekend."
+msgstr "Le jour férié lui-même, ou le jour ouvrable suivant s’il tombe une fin de semaine."
+
+msgid "statutory holiday"
+msgstr "jour férié"
+
+msgid "statutory holidays"
+msgstr "jours fériés"
+
+msgid "Give the holiday a name."
+msgstr "Donnez un nom au jour férié."
+
+#, python-format
+msgid "The date must be in %(year)s, the calendar's year."
+msgstr "La date doit être en %(year)s, l’année du calendrier."
+
+msgid "Added by the organisation"
+msgstr "Ajouté par l’organisation"
+
+msgid "Hidden for the organisation"
+msgstr "Masqué pour l’organisation"
+
+msgid "change"
+msgstr "modification"
+
+msgid "organisation holiday"
+msgstr "jour férié de l’organisation"
+
+msgid "organisation holidays"
+msgstr "jours fériés de l’organisation"
+
+msgid "Say why: the change affects leave and pay, and goes to the audit log."
+msgstr "Indiquez pourquoi : la modification touche les congés et la paie, et est consignée au journal d’audit."
+
+#, python-format
+msgid "There is no statutory holiday on %(date)s in this calendar to hide."
+msgstr "Aucun jour férié le %(date)s dans ce calendrier à masquer."
+
+msgid "Add or hide a holiday."
+msgstr "Ajoutez ou masquez un jour férié."
+
+#, python-format
+msgid "There is no %(year)s statutory holiday calendar for %(jurisdiction)s yet."
+msgstr "Il n’y a pas encore de calendrier des jours fériés %(year)s pour %(jurisdiction)s."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

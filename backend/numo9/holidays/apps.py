@@ -1,0 +1,17 @@
+from django.apps import AppConfig
+from django.utils.translation import gettext_lazy as _
+
+
+class HolidaysConfig(AppConfig):
+    """Statutory holiday calendar (N-13-T02, People: Payroll) — shared reference data.
+
+    One ``StatHolidayCalendar`` per jurisdiction (the 13 provinces and territories and federal)
+    and year, with its ``StatHoliday`` days, seeded from the employment-standards statutes and
+    editable by the Platform Owner; an organisation adds or hides days for itself
+    (``OrgStatHoliday``). Read through ``numo9.holidays.services`` by leave working days
+    (M-03-T08), pay periods and stat-holiday pay (N-02-T03, N-13) and remittance due dates
+    (N-07-T04)."""
+
+    name = "numo9.holidays"
+    label = "holidays"
+    verbose_name = _("Statutory holidays")

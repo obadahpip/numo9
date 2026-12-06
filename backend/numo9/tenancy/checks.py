@@ -166,6 +166,10 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # Leave entitlement rules (M-03-T02): provincial / federal employment-standards minimums,
         # effective-dated, the same for every organisation; leave policies are OrgOwned.
         "leave.ProvincialLeaveRule",
+        # Statutory holiday calendars (N-13-T02): per jurisdiction and year, the same for every
+        # organisation (Platform Owner edits); an organisation's own days are OrgOwned.
+        "holidays.StatHolidayCalendar",
+        "holidays.StatHoliday",
     }
 )
 

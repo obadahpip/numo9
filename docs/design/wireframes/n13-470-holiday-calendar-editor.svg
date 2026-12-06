@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Statutory holiday calendar editor">
+<title>Numo9 wireframe — Statutory holiday calendar editor</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Payroll settings › Vacation &amp; stat rules › Statutory holidays</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Statutory holidays</text>
+<text x="24" y="148" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">The days off with holiday pay per province or territory. Used by leave (working days), pay runs (stat holiday pay) and remittance due dates.</text>
+<text x="24" y="178" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Province or territory</text>
+<rect x="24" y="186" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="34" y="207.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Ontario (ON)  ▾</text>
+<circle cx="296" cy="202" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="296" y="206" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="330" y="178" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Year</text>
+<rect x="330" y="186" width="80" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="370" y="207" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">2026</text>
+<rect x="414" y="186" width="80" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="454" y="207" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">2027</text>
+<circle cx="508" cy="202" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="508" y="206" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="540" y="190" width="300" height="24" rx="12" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="690.0" y="206.0" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">Seeded from the ESA · client to confirm</text>
+<circle cx="852" cy="202" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="852" y="206" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="1040" y="186" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1140.0" y="207.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">+ Add organisation holiday</text>
+<rect x="1252" y="186" width="164" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1334.0" y="207.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Export (CSV)</text>
+<circle cx="1036" cy="176" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1036" y="180" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="240" width="1392" height="470" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="240" width="1392" height="40" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="265" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Holiday</text>
+<text x="340" y="265" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Date</text>
+<text x="520" y="265" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Day off (observed)</text>
+<text x="740" y="265" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Applies</text>
+<text x="900" y="265" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Origin</text>
+<text x="1080" y="265" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Note</text>
+<text x="1300" y="265" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start"></text>
+<line x1="24" y1="280" x2="1416" y2="280" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="305" font-size="13" fill="#111111" font-weight="600" text-anchor="start">New Year's Day</text>
+<text x="340" y="305" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Thu Jan 1</text>
+<text x="520" y="305" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Thu Jan 1</text>
+<rect x="740" y="288" width="110" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="795.0" y="304.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">⚖ Statutory</text>
+<text x="900" y="305" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Platform</text>
+<text x="1080" y="305" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="1310" y="305" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Hide for us</text>
+<line x1="24" y1="320" x2="1416" y2="320" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="345" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Family Day</text>
+<text x="340" y="345" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon Feb 16</text>
+<text x="520" y="345" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon Feb 16</text>
+<rect x="740" y="328" width="110" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="795.0" y="344.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">⚖ Statutory</text>
+<text x="900" y="345" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Platform</text>
+<text x="1080" y="345" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">3rd Monday of February</text>
+<text x="1310" y="345" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Hide for us</text>
+<line x1="24" y1="360" x2="1416" y2="360" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="385" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Good Friday</text>
+<text x="340" y="385" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Fri Apr 3</text>
+<text x="520" y="385" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Fri Apr 3</text>
+<rect x="740" y="368" width="110" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="795.0" y="384.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">⚖ Statutory</text>
+<text x="900" y="385" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Platform</text>
+<text x="1080" y="385" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="1310" y="385" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Hide for us</text>
+<line x1="24" y1="400" x2="1416" y2="400" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="425" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Victoria Day</text>
+<text x="340" y="425" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon May 18</text>
+<text x="520" y="425" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon May 18</text>
+<rect x="740" y="408" width="110" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="795.0" y="424.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">⚖ Statutory</text>
+<text x="900" y="425" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Platform</text>
+<text x="1080" y="425" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Monday before May 25</text>
+<text x="1310" y="425" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Hide for us</text>
+<line x1="24" y1="440" x2="1416" y2="440" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="465" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Canada Day</text>
+<text x="340" y="465" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Wed Jul 1</text>
+<text x="520" y="465" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Wed Jul 1</text>
+<rect x="740" y="448" width="110" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="795.0" y="464.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">⚖ Statutory</text>
+<text x="900" y="465" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Platform</text>
+<text x="1080" y="465" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="1310" y="465" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Hide for us</text>
+<rect x="25" y="480" width="1390" height="40" rx="0" fill="#F5F8FF" stroke="#F5F8FF" stroke-width="1"/>
+<line x1="24" y1="480" x2="1416" y2="480" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="505" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Civic Holiday</text>
+<text x="340" y="505" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon Aug 3</text>
+<text x="520" y="505" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon Aug 3</text>
+<rect x="740" y="488" width="120" height="24" rx="12" fill="#EEF4FF" stroke="#B2CCFF" stroke-width="1"/>
+<text x="800.0" y="504.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">★ Organisation</text>
+<text x="900" y="505" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Organisation</text>
+<text x="1080" y="505" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Granted by Maple &amp; Pine (not ESA)</text>
+<text x="1310" y="505" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Edit · Hide</text>
+<line x1="24" y1="520" x2="1416" y2="520" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="545" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Labour Day</text>
+<text x="340" y="545" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon Sep 7</text>
+<text x="520" y="545" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon Sep 7</text>
+<rect x="740" y="528" width="110" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="795.0" y="544.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">⚖ Statutory</text>
+<text x="900" y="545" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Platform</text>
+<text x="1080" y="545" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="1310" y="545" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Hide for us</text>
+<line x1="24" y1="560" x2="1416" y2="560" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="585" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Thanksgiving</text>
+<text x="340" y="585" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon Oct 12</text>
+<text x="520" y="585" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Mon Oct 12</text>
+<rect x="740" y="568" width="110" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="795.0" y="584.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">⚖ Statutory</text>
+<text x="900" y="585" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Platform</text>
+<text x="1080" y="585" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="1310" y="585" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Hide for us</text>
+<line x1="24" y1="600" x2="1416" y2="600" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="625" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Christmas Day</text>
+<text x="340" y="625" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Fri Dec 25</text>
+<text x="520" y="625" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Fri Dec 25</text>
+<rect x="740" y="608" width="110" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="795.0" y="624.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">⚖ Statutory</text>
+<text x="900" y="625" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Platform</text>
+<text x="1080" y="625" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start"></text>
+<text x="1310" y="625" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Hide for us</text>
+<line x1="24" y1="640" x2="1416" y2="640" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="665" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Boxing Day</text>
+<text x="340" y="665" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Sat Dec 26</text>
+<text x="520" y="665" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Mon Dec 28</text>
+<rect x="740" y="648" width="110" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="795.0" y="664.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">⚖ Statutory</text>
+<text x="900" y="665" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Platform</text>
+<text x="1080" y="665" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Falls on Saturday → next working day</text>
+<text x="1310" y="665" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Hide for us</text>
+<circle cx="640" cy="660" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="640" y="664" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<circle cx="868" cy="500" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="868" y="504" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<circle cx="1404" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="304" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="40" y="706" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">9 statutory holidays + 1 organisation holiday · source: Employment Standards Act, 2000 (Ontario), s. 1 "public holiday"</text>
+<rect x="24" y="724" width="900" height="150" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="750" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Add organisation holiday</text>
+<rect x="40" y="772" width="220" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="50" y="793.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Civic Holiday</text>
+<rect x="272" y="772" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="282" y="793.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2026-08-03</text>
+<rect x="434" y="772" width="170" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="444" y="793.0" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Day off: 2026-08-03</text>
+<rect x="616" y="772" width="290" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="626" y="793.0" font-size="13" fill="#98A2B3" font-weight="400" text-anchor="start">Reason (required, audited)</text>
+<text x="40" y="830" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Organisation holidays and hidden platform days change this organisation only and go to the audit log.</text>
+<text x="40" y="852" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Quebec: hide Good Friday and add Easter Monday when the employer chooses Easter Monday (LSA s. 60).</text>
+<circle cx="920" cy="750" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="920" y="754" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="944" y="724" width="472" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="960" y="750" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Platform console (Platform Owner)</text>
+<text x="960" y="776" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Edits the seeded calendar for every organisation:</text>
+<text x="960" y="798" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">add / move / end a holiday, mark a calendar</text>
+<text x="960" y="820" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">"Confirmed by the client" with the date.</text>
+<text x="960" y="850" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">Missing year → "No 2028 calendar yet" (never silent).</text>
+<circle cx="1400" cy="750" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="754" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+</svg>

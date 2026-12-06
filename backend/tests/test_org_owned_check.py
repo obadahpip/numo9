@@ -153,6 +153,10 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # Leave rules (M-03-T02): reviewed — employment-standards minimums per
                 # jurisdiction, the same for every organisation.
                 "leave.ProvincialLeaveRule",
+                # Statutory holiday calendars (N-13-T02): reviewed — per jurisdiction and year,
+                # the same for every organisation.
+                "holidays.StatHolidayCalendar",
+                "holidays.StatHoliday",
             }
         )
         == PLATFORM_MODELS

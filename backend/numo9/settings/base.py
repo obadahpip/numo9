@@ -90,6 +90,7 @@ INSTALLED_APPS = [
     "numo9.capture",  # E-05 receipt and bill capture (OCR)
     "numo9.payroll",  # N-12 CRA payroll tables (Payroll — Canada)
     "numo9.leave",  # M-03 leave management (People: HR)
+    "numo9.holidays",  # N-13 statutory holiday calendar (shared reference data)
     "numo9.kpis",  # H-13 management-accounting KPIs
     "numo9.people",  # M-01 worker master (People — HR)
     "numo9.corptax",  # G-08 corporate tax computation (tax book)

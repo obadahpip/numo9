@@ -75,6 +75,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | M-02 | Departments, positions & org chart — department tree editor, org chart (chart and list views), assignment panel | M-02-T01 | Tree with drag handles and keyboard move, loop refusal, cost-centre (tracking) field, positions with FTE and pay grade, archive blocked while assigned, undo toast; zoomable chart with search, as-of date, collapse over 50, dashed secondary manager, list alternative; primary / secondary assignments with effective dates, manager-loop refusal, history — [M-02 section](#m-02-departments-positions-org-chart-m-02-t01) |
 | G-08 | Corporate tax — computation waterfall, inputs and tax profile, version diff, confirm with provision preview | G-08-T01 | Tax-book badge; "Estimate for accountant review" until confirmed; eight sourced, expandable steps (accounting NI → Schedule 1 by category → NI for tax → loss applied → federal SBD / general → provincial by allocation → total, paid, balance and due date → next-year instalments); input chips (CCPC, business-limit share, province allocation, loss to apply, instalments paid); out-of-date banner; "what changed" diff by step; confirm dialog with the provision journal preview, accountant attestation and lock refusal; reconfirm posts the difference only — **sign-off pending: review with project lead** |
 | K-08 | Tax-purpose statements — tax income statement with income-tax popover, side by side with explanation rows, tax balance sheet (UCC, current tax payable, loss carry-forward), stale / draft / no-computation / no-CCA / short-year / loss-year banners | K-08-T01 | TAX BOOK badge and purple accent; tax year picker aligned with the financial year; Tax · Side by side switch; Accounting · Adjustments · Tax columns reconciling per line; expandable plain-language explanation per Schedule 1 category with its journals; income-tax line from the confirmed G-08 computation (popover with the computation summary and link), "Draft estimate" otherwise; assets at UCC with the book value → UCC reconciliation; loss carry-forward disclosure; PDF / XLSX — **sign-off pending: review with project lead** |
+| N-13 | Statutory holidays — holiday calendar editor (per province / territory and year, observed day, organisation holidays, hide for us, platform console) and the pay-run "Statutory holidays in this period" panel | N-13-T01 | Calendar is data (seeded from each employment-standards statute, client to confirm) shown with the observed day off when a holiday falls on a weekend; organisation additions / hidden days per organisation, reason required, audited; missing year named, never silent; run panel lists the holidays of the period per province, each employee eligible or not with the reason, the formula from the rule data with its arithmetic, premium for hours worked, an amber "Check" while the rule is unconfirmed — [N-13 section](#n-13-statutory-holiday-calendar-and-run-panel-n-13-t01) — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -3948,3 +3949,71 @@ Rules fixed here (binding for K-08-T02 … T16):
 | 6 | No CCA claim | Amortization added back, CCA 0.00, warning |
 | 7 | Short year | Days of the year; pro-ration happens in G-08 / I-03 |
 | 8 | Loss year | Income tax 0.00; the loss is in the carry-forward disclosure |
+
+## N-13 · Statutory holiday calendar and run panel (N-13-T01)
+
+Phase 3, deliverable N-13 [v2.1] (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-13 card;
+gap 31 — Canadian terms: "statutory holiday pay", "vacation pay"). Low-fidelity frames 470–471 for
+the statutory holiday calendar editor (payroll settings) and the "Statutory holidays in this period"
+panel of the pay-run wizard. Same conventions as above (yellow numbered markers, legend under each
+frame, Canadian sample data: Maple & Pine Supply Co., Ontario, December 2026 – January 2027). The
+design is original: Xero has no Canadian payroll (teardown §1, §5.6), so nothing could be copied.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+Rules fixed here (binding for N-13-T02 … T13, and for M-03-T08 / N-02-T03 / N-07-T04, which read the
+calendar):
+
+- **The calendar is data** (`StatHolidayCalendar`, N-13-T02): one calendar per jurisdiction (the 13
+  provinces and territories and federal, *Canada Labour Code*) and year, seeded from each
+  employment-standards statute (2026–2027), flagged "client to confirm" until the client confirms it
+  (phase plan §1.5). Only statutory / general holidays are seeded (Ontario 2026: 9); a civic holiday
+  an employer grants is an **organisation holiday**.
+- **Observed day**: a holiday on a Saturday or Sunday shows the day off it moves to (the next working
+  day that is not already a holiday — Boxing Day Sat Dec 26, 2026 → Mon Dec 28); leave and pay runs
+  count the observed day. Where a statute fixes the day (Quebec: Fête nationale and Canada Day on a
+  Sunday move to Monday) the seed follows the statute.
+- **Editable at two levels**: the Platform Owner edits the seeded calendars for every organisation
+  (console); an organisation adds its own holidays or hides a platform day for itself only (e.g.
+  Quebec employers who give Easter Monday instead of Good Friday) — a reason is required and the
+  change is audited.
+- **No silent gaps**: a year without a calendar is named ("No 2028 calendar yet") wherever a
+  calculation needs it; it is never treated as "no holidays".
+- **Run panel**: the holidays of the period for each province in the run, then each employee:
+  eligible or not (the rule and the reason, e.g. absent on the last scheduled day before), the
+  formula from the stat-pay rule data with its arithmetic, hours worked on the holiday with the
+  premium (or a substitute day), totals carried to the summary rail and to stub lines
+  "Statutory holiday pay" / "Holiday premium". Amber "Check" while the province's rule is
+  unconfirmed — calculation is still possible.
+
+### N-13.1 Statutory holiday calendar editor
+
+![Statutory holiday calendar editor](wireframes/n13-470-holiday-calendar-editor.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Province or territory | The 13 jurisdictions and Federal (Canada Labour Code); defaults to the organisation's province |
+| 2 | Year | One calendar per year (2026, 2027 seeded) |
+| 3 | Confirmation chip | "Seeded … client to confirm" until the calendar is confirmed, then "Confirmed by the client" with the date |
+| 4 | Add organisation holiday | Opens the form (marker 8) |
+| 5 | Observed day | Weekend holiday → the day off it moves to, in bold; leave and pay runs count that day |
+| 6 | Organisation holiday | Tinted row with the ★ Organisation chip (icon + word) |
+| 7 | Hide for us | Hides a platform holiday for this organisation only (reason required, audited); Edit · Hide on own rows |
+| 8 | Add form | Name, date, day off, required reason; Quebec Good Friday / Easter Monday choice as the example |
+| 9 | Platform console | The Platform Owner edits seeded calendars for everyone and records the client's confirmation; a missing year is named |
+
+### N-13.2 Pay run — statutory holidays in this period
+
+![Pay run statutory holiday panel](wireframes/n13-471-run-stat-holiday-panel.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Panel | Shown on step 2 of the pay-run wizard when the period contains a holiday of a province in the run |
+| 2 | Holidays | Each holiday with its date, observed day and the provinces it applies to |
+| 3 | Eligibility | Eligible / Not eligible with the day and the reason (icon + word, never colour alone) |
+| 4 | Formula | From the stat-pay rule data (N-13-T03), with the arithmetic — ON: (4-week wages + vacation pay) ÷ 20; QC: 1/20 of 4 weeks' wages |
+| 5 | Premium | Hours worked on the holiday × rate × the rule's multiplier (1.5 ×) |
+| 6 | Check (amber) | The province's rule is seeded but not confirmed by the client; calculation still possible |
+| 7 | Substitute day | Give a substitute day off instead of premium where the rule allows it |
+| 8 | Summary rail | Statutory holiday pay and premium included in gross; Ctrl+Enter recalculates |

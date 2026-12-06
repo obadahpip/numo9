@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Pay run — statutory holidays in this period">
+<title>Numo9 wireframe — Pay run — statutory holidays in this period</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Pay runs › Bi-weekly · Dec 20, 2026 – Jan 2, 2027</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Pay run · Pay date Jan 8, 2027</text>
+<rect x="24" y="140" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="124" y="161" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">1 Period</text>
+<rect x="232" y="140" width="200" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="332" y="161" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">2 Hours &amp; earnings</text>
+<rect x="440" y="140" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="540" y="161" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">3 Review</text>
+<rect x="648" y="140" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="748" y="161" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">4 Approve</text>
+<rect x="856" y="140" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="956" y="161" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">5 Post &amp; pay</text>
+<rect x="24" y="188" width="1000" height="560" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="220" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Statutory holidays in this period</text>
+<circle cx="330" cy="215" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="330" y="219" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="860" y="204" width="150" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="935.0" y="220.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">3 holidays · ON</text>
+<rect x="44" y="236" width="312" height="60" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="58" y="260" font-size="13" fill="#111111" font-weight="700" text-anchor="start">⚖ Christmas Day</text>
+<text x="58" y="282" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Fri Dec 25  ·  ON · QC</text>
+<rect x="368" y="236" width="312" height="60" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="382" y="260" font-size="13" fill="#111111" font-weight="700" text-anchor="start">⚖ Boxing Day</text>
+<text x="382" y="282" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Sat Dec 26 → off Mon Dec 28  ·  ON only</text>
+<rect x="692" y="236" width="312" height="60" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="706" y="260" font-size="13" fill="#111111" font-weight="700" text-anchor="start">⚖ New Year's Day</text>
+<text x="706" y="282" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Fri Jan 1  ·  ON · QC</text>
+<circle cx="1000" cy="266" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1000" y="270" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="44" y="312" width="960" height="36" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="335" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Employee</text>
+<text x="218" y="335" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Prov.</text>
+<text x="278" y="335" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Eligible</text>
+<text x="478" y="335" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Formula (rule data)</text>
+<text x="738" y="335" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Holiday pay</text>
+<text x="858" y="335" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Worked</text>
+<text x="948" y="335" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Premium</text>
+<line x1="44" y1="348" x2="1004" y2="348" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="374" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Maya Chen</text>
+<text x="218" y="374" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ON</text>
+<rect x="278" y="357" width="180" height="24" rx="12" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="368.0" y="373.0" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Eligible · 3 days</text>
+<text x="478" y="374" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">(5,600.00 + 0.00) ÷ 20 = 280.00</text>
+<text x="810" y="374" font-size="13" fill="#111111" font-weight="700" text-anchor="end">840.00</text>
+<text x="858" y="374" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1000" y="374" font-size="13" fill="#111111" font-weight="700" text-anchor="end">—</text>
+<line x1="44" y1="390" x2="1004" y2="390" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="416" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Liam Tremblay</text>
+<text x="218" y="416" font-size="13" fill="#111111" font-weight="400" text-anchor="start">QC</text>
+<rect x="278" y="399" width="180" height="24" rx="12" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="368.0" y="415.0" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Eligible · 2 days</text>
+<text x="478" y="416" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">4,800.00 ÷ 20 = 240.00</text>
+<text x="810" y="416" font-size="13" fill="#111111" font-weight="700" text-anchor="end">480.00</text>
+<text x="858" y="416" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1000" y="416" font-size="13" fill="#111111" font-weight="700" text-anchor="end">—</text>
+<line x1="44" y1="432" x2="1004" y2="432" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="458" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Priya Nair</text>
+<text x="218" y="458" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ON</text>
+<rect x="278" y="441" width="180" height="24" rx="12" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="368.0" y="457.0" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Eligible · 3 days</text>
+<text x="478" y="458" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">(2,400.00 + 96.00) ÷ 20 = 124.80</text>
+<text x="810" y="458" font-size="13" fill="#111111" font-weight="700" text-anchor="end">374.40</text>
+<text x="858" y="458" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6.0 h</text>
+<text x="1000" y="458" font-size="13" fill="#111111" font-weight="700" text-anchor="end">216.00</text>
+<line x1="44" y1="474" x2="1004" y2="474" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="500" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Arjun Mehta</text>
+<text x="218" y="500" font-size="13" fill="#111111" font-weight="400" text-anchor="start">ON</text>
+<rect x="278" y="483" width="180" height="24" rx="12" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="368.0" y="499.0" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">✕ Not eligible · Dec 25</text>
+<text x="478" y="500" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Absent without reason on Dec 24</text>
+<text x="810" y="500" font-size="13" fill="#111111" font-weight="700" text-anchor="end">249.60</text>
+<text x="858" y="500" font-size="13" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1000" y="500" font-size="13" fill="#111111" font-weight="700" text-anchor="end">—</text>
+<circle cx="258" cy="495" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="258" y="499" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="640" cy="330" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="640" y="334" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="925" cy="453" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="925" y="457" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<line x1="44" y1="516" x2="1004" y2="516" stroke="#D0D5DD" stroke-width="1"/>
+<text x="52" y="542" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Total statutory holiday pay</text>
+<text x="810" y="542" font-size="13" fill="#111111" font-weight="800" text-anchor="end">1,944.00</text>
+<text x="1000" y="542" font-size="13" fill="#111111" font-weight="800" text-anchor="end">216.00</text>
+<text x="44" y="580" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Arjun Mehta: 2 of 3 days (Boxing Day observed + New Year's Day) at 124.80 = 249.60. Priya Nair worked 6.0 h on Mon Dec 28 at</text>
+<text x="44" y="600" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">24.00 × 1.5 = 216.00 premium, plus her holiday pay (ON: public holiday pay + premium, or a substitute day — rule data).</text>
+<rect x="44" y="620" width="960" height="54" rx="8" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="60" y="642" font-size="13" fill="#B54708" font-weight="700" text-anchor="start">⚠ Check: Ontario stat-pay rule is seeded and not yet confirmed by the client.</text>
+<text x="60" y="662" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">Amounts follow the rule data in force on each holiday; you can still calculate. Confirm in Vacation &amp; stat rules.</text>
+<circle cx="1020" cy="646" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1020" y="650" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="44" y="692" width="220" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="154.0" y="713.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Open holiday calendar</text>
+<rect x="276" y="692" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="406.0" y="713.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Substitute day instead of premium…</text>
+<circle cx="552" cy="708" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="552" y="712" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="1040" y="188" width="376" height="400" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1060" y="220" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Run summary</text>
+<text x="1060" y="252" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Gross</text>
+<text x="1396" y="252" font-size="13" fill="#111111" font-weight="700" text-anchor="end">21,904.40</text>
+<text x="1060" y="286" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">· incl. statutory holiday pay</text>
+<text x="1396" y="286" font-size="13" fill="#111111" font-weight="700" text-anchor="end">1,944.00</text>
+<text x="1060" y="320" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">· incl. holiday premium</text>
+<text x="1396" y="320" font-size="13" fill="#111111" font-weight="700" text-anchor="end">216.00</text>
+<text x="1060" y="354" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Deductions</text>
+<text x="1396" y="354" font-size="13" fill="#111111" font-weight="700" text-anchor="end">5,612.33</text>
+<text x="1060" y="388" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Employer cost</text>
+<text x="1396" y="388" font-size="13" fill="#111111" font-weight="700" text-anchor="end">1,402.18</text>
+<text x="1060" y="422" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Net pay</text>
+<text x="1396" y="422" font-size="13" fill="#111111" font-weight="700" text-anchor="end">16,292.07</text>
+<text x="1060" y="456" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Cash needed</text>
+<text x="1396" y="456" font-size="13" fill="#111111" font-weight="700" text-anchor="end">23,306.58</text>
+<circle cx="1250" cy="281" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1250" y="285" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<text x="1060" y="520" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Holiday lines are added to each stub as</text>
+<text x="1060" y="540" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">"Statutory holiday pay" and "Holiday premium".</text>
+<text x="1060" y="560" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Ctrl+Enter recalculates.</text>
+</svg>
