@@ -22,3 +22,11 @@ def process_connect_event(self: Any, event_pk: int) -> str:
         return process_event(event_pk)
     except EventFailed as error:
         raise self.retry(countdown=backoff_delay(self.request.retries + 1), exc=error) from error
+
+
+@shared_task(name="numo9.payments.ping_gateways")  # type: ignore[untyped-decorator]
+def ping_gateways_task() -> dict[str, int]:
+    """Background check of every connected account (P-01-T12): status + reachability."""
+    from .health import ping_gateways
+
+    return ping_gateways()

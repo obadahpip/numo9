@@ -904,6 +904,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.practice.recurring_engagements",
         "schedule": crontab(minute=23, hour=9),  # 09:23 UTC = 04:23 / 05:23 Toronto
     },
+    # Online payments (P-01-T12): every 5 minutes, ask Stripe about each connected account (status
+    # and reachability) so the status card reads fresh local data and never calls Stripe itself.
+    "numo9.payments.ping_gateways": {
+        "task": "numo9.payments.ping_gateways",
+        "schedule": crontab(minute="*/5"),
+    },
 }
 
 # ---- File storage and documents inbox (A-06, docs/architecture/files.md) ------------------------

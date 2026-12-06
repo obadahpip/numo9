@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2036   Remaining: 751   Progress: 73.05%
+TOTAL ATOMIC TASKS: 2787   Completed: 2037   Remaining: 750   Progress: 73.09%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2455,7 +2455,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-01-T09 — Payout handler payout.paid → JE Dr bank / Dr fees / Cr Stripe Clearing using balance transactions; StripePayout record
 ✅ P-01-T10 — Payout ↔ bank statement auto-match suggestion (F-05) by amount ± 0.00 and date window 3 days [EXTRA E8]
 ✅ P-01-T11 — reconcile_stripe_clearing command + report (clearing balance vs Stripe balance)
-❌ P-01-T12 — Health card data: local aggregates (last 30 days volume, pending, failed, last webhook at) + background ping; never calls Stripe on render
+✅ P-01-T12 — Health card data: local aggregates (last 30 days volume, pending, failed, last webhook at) + background ping; never calls Stripe on render
 ❌ P-01-T13 — API /api/v1/payments/gateway/ (status, start onboarding, refresh, methods, mapping), permission payments.gateway.manage, feature key accounting.online_payments
 ❌ P-01-T14 — Settings ▸ Payments UI with embedded Connect onboarding, step indicator, plain-language requirements, methods toggles, account mapping
 ❌ P-01-T15 — Online-payments status card on Sales overview / dashboard (states: not connected, onboarding, active, restricted, unreachable)

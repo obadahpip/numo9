@@ -32411,6 +32411,18 @@ msgstr "Versement Stripe : les fonds ont déjà été transférés chez Stripe."
 msgid "Stripe payout %(payout)s failed"
 msgstr "Échec du versement Stripe %(payout)s"
 
+msgid "Stripe unreachable since %(time)s, retrying."
+msgstr "Stripe injoignable depuis %(time)s, nouvelle tentative en cours."
+
+msgid "unreachable since"
+msgstr "injoignable depuis"
+
+msgid "why unreachable"
+msgstr "raison de l’indisponibilité"
+
+msgid "incident reference"
+msgstr "référence de l’incident"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

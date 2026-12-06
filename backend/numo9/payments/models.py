@@ -161,6 +161,12 @@ class PaymentGatewayAccount(models.Model):
     #: Stripe ``created`` time of the last account event applied: an older event delivered late
     #: never overwrites a newer state (P-01-T07).
     account_event_at = models.DateTimeField(_("last account event at"), null=True, blank=True)
+    #: Background check (P-01-T12): when Stripe was last asked, since when it hasn't answered (null
+    #: = reachable), why, and the incident reference shown to people and support.
+    last_ping_at = models.DateTimeField(_("last checked at"), null=True, blank=True)
+    unreachable_since = models.DateTimeField(_("unreachable since"), null=True, blank=True)
+    unreachable_reason = models.CharField(_("why unreachable"), max_length=255, blank=True)
+    incident_id = models.CharField(_("incident reference"), max_length=16, blank=True)
     restricted_notified_at = models.DateTimeField(
         _("restriction notified at"), null=True, blank=True
     )
