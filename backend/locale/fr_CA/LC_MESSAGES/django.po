@@ -28537,3 +28537,36 @@ msgstr "La date de paiement précède le début de la période de versement (%(s
 
 msgid "Payroll remittance %(account)s"
 msgstr "Versement de retenues sur la paie %(account)s"
+
+msgid "Pay from Numo9 — available in Tax payments."
+msgstr "Payer depuis Numo9 — offert dans Paiements d’impôts."
+
+msgid "Until then, pay in your bank or CRA My Business Account and record the payment here."
+msgstr "D’ici là, payez à votre banque ou dans Mon dossier d’entreprise de l’ARC et enregistrez le paiement ici."
+
+msgid "Write the date as 2026-12-15."
+msgstr "Écrivez la date sous la forme 2026-12-15."
+
+msgid "There's no remittance with this id in this organisation."
+msgstr "Il n’y a aucun versement avec cet identifiant dans cette organisation."
+
+msgid "Use open, due, overdue or paid."
+msgstr "Utilisez ouvert, exigible, en retard ou payé."
+
+msgid "Show at most two years, ending after the start."
+msgstr "Affichez au plus deux ans, avec une fin après le début."
+
+msgid "Set your remitter type to see remittance due dates."
+msgstr "Indiquez votre type d’auteur de versement pour voir les dates d’échéance des versements."
+
+msgid "There's no such RP account in this organisation."
+msgstr "Ce compte RP n’existe pas dans cette organisation."
+
+msgid "See source-deduction remittances: due dates, amounts by component and payments"
+msgstr "Voir les versements de retenues à la source : dates d’échéance, montants par composante et paiements"
+
+msgid "Set the remitter type (regular, quarterly, accelerated) of the RP account"
+msgstr "Définir le type d’auteur de versement (régulier, trimestriel, accéléré) du compte RP"
+
+msgid "Record remittance payments: posts the payment journal from a bank account"
+msgstr "Enregistrer les paiements de versements : comptabilise l’écriture de paiement depuis un compte bancaire"

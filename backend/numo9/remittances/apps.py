@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
@@ -11,7 +13,8 @@ class RemittancesConfig(AppConfig):
     T05 the ``Remittance`` and its aggregation from posted pay runs (refreshed when a run is
     posted, paid, voided or reversed), T07 the PD7A-style summary, T08 the status machine, the
     hourly job and the 7 / 3 / 1-day reminders, T09 / T10 payments (the G-09 hook and the manual
-    record), T11 the deadline feed (outbox event, O-04 hooks, K-05 / V-04 provider)."""
+    record), T11 the deadline feed (outbox event, O-04 hooks, K-05 / V-04 provider), T12 the
+    API."""
 
     name = "numo9.remittances"
     label = "remittances"
@@ -43,3 +46,56 @@ class RemittancesConfig(AppConfig):
         if events.on_status not in status.STATUS_HOOKS:
             status.STATUS_HOOKS.append(events.on_status)
         register_provider("payroll_remittances", events.remittance_deadlines)
+
+        # Tenant sweep (N-07-T12): a remittance (and its profile) for the API routes.
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        SWEEP_FACTORIES["remittances.Remittance"] = _sweep_remittance
+        SWEEP_FACTORIES["remittances.RemitterProfile"] = _sweep_profile
+
+
+def _sweep_profile(organisation: Any) -> Any:
+    """A regular remitter profile on a new RP account (tenant sweep, N-07-T12)."""
+    import datetime as dt
+
+    from numo9.tax.registrations import create_registration
+
+    from .profiles import create_profile, profile_on
+    from .seed import seed_rules
+
+    seed_rules()
+    found = profile_on(organisation, dt.date(2026, 12, 1))
+    if found is not None:
+        return found
+    registration = create_registration(organisation, type="rp", number="123456782RP0001")
+    return create_profile(
+        organisation,
+        registration=registration,
+        remitter_type="regular",
+        effective_from=dt.date(2026, 1, 1),
+    )
+
+
+def _sweep_remittance(organisation: Any) -> Any:
+    """A November 2026 remittance (tenant sweep, N-07-T12)."""
+    import datetime as dt
+
+    from numo9.tenancy.context import org_context
+
+    from .models import Remittance
+
+    profile = _sweep_profile(organisation)
+    with org_context(organisation):
+        found = Remittance.objects.filter(period_start=dt.date(2026, 11, 1)).first()
+        if found is not None:
+            return found
+        return Remittance.objects.create(
+            organisation=organisation,
+            profile=profile,
+            registration=profile.registration,
+            remitter_type="regular",
+            period_start=dt.date(2026, 11, 1),
+            period_end=dt.date(2026, 11, 30),
+            nominal_due_date=dt.date(2026, 12, 15),
+            due_date=dt.date(2026, 12, 15),
+        )

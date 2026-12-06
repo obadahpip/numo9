@@ -26678,3 +26678,36 @@ msgstr ""
 #, python-format
 msgid "Payroll remittance %(account)s"
 msgstr ""
+
+msgid "Pay from Numo9 — available in Tax payments."
+msgstr ""
+
+msgid "Until then, pay in your bank or CRA My Business Account and record the payment here."
+msgstr ""
+
+msgid "Write the date as 2026-12-15."
+msgstr ""
+
+msgid "There's no remittance with this id in this organisation."
+msgstr ""
+
+msgid "Use open, due, overdue or paid."
+msgstr ""
+
+msgid "Show at most two years, ending after the start."
+msgstr ""
+
+msgid "Set your remitter type to see remittance due dates."
+msgstr ""
+
+msgid "There's no such RP account in this organisation."
+msgstr ""
+
+msgid "See source-deduction remittances: due dates, amounts by component and payments"
+msgstr ""
+
+msgid "Set the remitter type (regular, quarterly, accelerated) of the RP account"
+msgstr ""
+
+msgid "Record remittance payments: posts the payment journal from a bank account"
+msgstr ""
