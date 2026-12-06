@@ -12,8 +12,7 @@ grids answer.
   masked: a SIN or BN is never answered in full here).
 
 ``BUILDERS`` — slip type → callable(slip_year, user) that (re)builds that type's original slips of
-an open year: T4A (N-08-T09) and T5 (N-08-T12) here; the T4 aggregator (N-08-T05, built with the
-N-04 statutory engine) registers itself (integration seam).
+an open year: T4 (N-08-T05, from the posted payroll), T4A (N-08-T09) and T5 (N-08-T12).
 """
 
 from __future__ import annotations
@@ -38,13 +37,15 @@ from .models import (
 )
 from .reminders import efile_required
 from .summaries import compute_summary
+from .t4 import build_t4_slips
 from .t4a import build_t4a_slips
 from .t5_slips import build_t5_slips
 from .transmitter import transmitter_for
 from .xmlwriter import filer, holder_name
 
-#: Seam: slip type → callable(slip_year, user) building that type's slips (T4: N-08-T05).
+#: Seam: slip type → callable(slip_year, user) building that type's slips.
 BUILDERS: dict[str, Callable[[SlipYear, Any], Any]] = {
+    SlipType.T4: build_t4_slips,
     SlipType.T4A: build_t4a_slips,
     SlipType.T5: build_t5_slips,
 }

@@ -29773,6 +29773,15 @@ msgstr "Paie recalculée avec une nouvelle édition des tables de paie"
 msgid "Draft pay runs recalculated with a new payroll edition"
 msgstr "Paies en préparation recalculées avec une nouvelle édition des tables de paie"
 
+msgid "No payroll tables of %(year)s for %(province)s: boxes 24, 26 and 56 are not capped."
+msgstr "Aucune table de paie de %(year)s pour %(province)s : les cases 24, 26 et 56 ne sont pas plafonnées."
+
+msgid "%(count)s pays have no calculated bases: boxes 24, 26 and 56 leave them out."
+msgstr "%(count)s paies n’ont pas de bases calculées : les cases 24, 26 et 56 les excluent."
+
+msgid "Box %(box)s adds up to less than zero: it is left off the slip."
+msgstr "Le total de la case %(box)s est inférieur à zéro : elle est omise du feuillet."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

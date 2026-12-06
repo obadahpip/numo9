@@ -81,9 +81,9 @@ def test_overview_of_a_year_and_rz_account(ctx: dict[str, Any]) -> None:
     cards = {card["key"]: card for card in overview["readiness"]}
     assert cards["transmitter"]["status"] == "ready"
     assert cards["schema"]["status"] == "attention"
-    assert cards["t4"]["status"] == "info"  # no T4 builder on this branch (seam)
+    assert cards["t4"]["status"] == "info"  # no posted payroll yet: no T4 slips (N-08-T05)
     assert overview["types"]["t4a"]["can_build"] is True
-    assert overview["types"]["t4"]["can_build"] is False
+    assert overview["types"]["t4"]["can_build"] is True
     bad = c.patch(base, {"rz_account": "123"}, content_type="application/json")
     assert bad.status_code == 400 and "rz_account" in j(bad)["errors"]
     ok = c.patch(base, {"rz_account": "123456782 rz 0002"}, content_type="application/json")
@@ -105,7 +105,7 @@ def test_build_grid_detail_and_change_while_open(ctx: dict[str, Any]) -> None:
     assert built.status_code == 200
     assert j(built)["results"] == {
         "t5": {"available": True, "created": 1, "updated": 0, "removed": 0},
-        "t4": {"available": False},
+        "t4": {"available": True, "created": 0, "updated": 0, "removed": 0},
     }
     grid = j(c.get(f"{base}/slips", {"type": "t5"}))
     assert [r["holder"]["name"] for r in grid["results"]] == ["Okafor, Ada"]

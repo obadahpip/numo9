@@ -28043,3 +28043,12 @@ msgstr ""
 
 msgid "Draft pay runs recalculated with a new payroll edition"
 msgstr ""
+
+msgid "No payroll tables of %(year)s for %(province)s: boxes 24, 26 and 56 are not capped."
+msgstr ""
+
+msgid "%(count)s pays have no calculated bases: boxes 24, 26 and 56 leave them out."
+msgstr ""
+
+msgid "Box %(box)s adds up to less than zero: it is left off the slip."
+msgstr ""
