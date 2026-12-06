@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1947   Remaining: 840   Progress: 69.86%
+TOTAL ATOMIC TASKS: 2787   Completed: 1948   Remaining: 839   Progress: 69.90%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2482,7 +2482,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-06-T14 — Provider webhook endpoint (if provider supports) with signature verification and dedupe
 ❌ P-06-T15 — Route settings API + UI (radio cards, test connection, default source account)
 ✅ P-06-T16 — Contract test suite every provider must pass (idempotency, status transitions, cancel semantics, amount rounding)
-❌ P-06-T17 — Import-linter contract: taxpayments imports only providers.interface
+✅ P-06-T17 — Import-linter contract: taxpayments imports only providers.interface
 ❌ P-06-T18 — Security: credentials encrypted, provider logs redacted, semgrep rule
 ❌ P-06-T19 — Docs: provider integration guide (how to add an adapter) + runbook
 
