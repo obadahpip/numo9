@@ -27513,3 +27513,54 @@ msgstr ""
 #, python-format
 msgid "%(day)s isn't a statutory holiday day off in this pay period."
 msgstr ""
+
+msgid "T5 filer account (RZ)"
+msgstr ""
+
+msgid "submission reference"
+msgstr ""
+
+msgid "XML"
+msgstr ""
+
+msgid "slips in the file"
+msgstr ""
+
+msgid "XML layout version"
+msgstr ""
+
+msgid "XML filing"
+msgstr ""
+
+msgid "XML filings"
+msgstr ""
+
+msgid "%(field)s was shortened to %(max)s characters (CRA limit)."
+msgstr ""
+
+msgid "Box %(box)s has no CRA XML element in Numo9's layout yet."
+msgstr ""
+
+msgid "%(name)s has no SIN: the slip is written with 000000000 (CRA rule)."
+msgstr ""
+
+msgid "Box 45 (employer-offered dental benefits) is empty for %(name)s."
+msgstr ""
+
+msgid "%(name)s has no 15-character business number on its contact."
+msgstr ""
+
+msgid "%(name)s has no 15-character business number (RZ / RC account)."
+msgstr ""
+
+msgid "The transmitter settings are incomplete: %(fields)s."
+msgstr ""
+
+msgid "Enter the T5 filer account (RZ) of the year."
+msgstr ""
+
+msgid "Add the payroll program account (RP) on Tax registrations."
+msgstr ""
+
+msgid "There are no %(type)s slips to file."
+msgstr ""

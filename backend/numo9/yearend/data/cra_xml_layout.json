@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "status": "to confirm against the installed CRA schema bundle (manage.py validate_slips)",
+  "source": "CRA \"XML specifications for Internet filing\" (T619 electronic transmittal, T4, T4A, T5 returns and Summaries) as known to Numo9; the official XSD of the tax year decides (N-08-T02 / T15).",
+  "root": {
+    "element": "Submission",
+    "schema_location": "layout-topologie.xsd"
+  },
+  "t619": {
+    "element": "T619",
+    "transmitter_type_codes": {"own": "1", "service_provider": "2"},
+    "transmitter_number_element": "trnmtr_nbr",
+    "account_number_element": "TransmitterAccountNumber",
+    "account_number_kinds": {"bn15": "bn15", "bn9": "bn9", "trust": "trust", "nr4": "nr4"},
+    "lengths": {"l1_nm": 35, "cntc_nm": 22, "cntc_email_area": 60, "cntc_extn_nbr": 5}
+  },
+  "lengths": {
+    "snm": 20,
+    "gvn_nm": 12,
+    "init": 1,
+    "l1_nm": 30,
+    "l2_nm": 30,
+    "addr_l1_txt": 30,
+    "addr_l2_txt": 30,
+    "cty_nm": 28,
+    "pstl_cd": 10,
+    "empe_nbr": 20,
+    "rcpnt_nbr": 20,
+    "cntc_nm": 22,
+    "rpp_dpsp_rgst_nbr": 7,
+    "fileamendmentnote": 1309
+  },
+  "returns": {
+    "t4": {
+      "return_element": "T4",
+      "slip_element": "T4Slip",
+      "summary_element": "T4Summary",
+      "slip": {
+        "name_element": "EMPE_NM",
+        "address_element": "EMPE_ADDR",
+        "amounts_element": "T4_AMT",
+        "other_element": "OTH_INFO",
+        "account_element": "bn",
+        "amounts": {
+          "14": "empt_incamt",
+          "16": "cpp_cntrb_amt",
+          "16A": "cppe_cntrb_amt",
+          "17": "qpp_cntrb_amt",
+          "17A": "qppe_cntrb_amt",
+          "18": "empe_eip_amt",
+          "20": "rpp_cntrb_amt",
+          "22": "itx_ddct_amt",
+          "24": "ei_insu_ern_amt",
+          "26": "cpp_qpp_ern_amt",
+          "44": "unn_dues_amt",
+          "46": "chrty_dons_amt",
+          "52": "padj_amt",
+          "55": "prov_pip_amt",
+          "56": "prov_insu_ern_amt"
+        },
+        "other": {
+          "30": "hm_brd_lodg_amt",
+          "31": "spcl_wrk_site_amt",
+          "32": "prscb_zn_trvl_amt",
+          "33": "med_trvl_amt",
+          "34": "prsnl_vhcl_amt",
+          "36": "low_int_loan_amt",
+          "37": "empe_hm_loan_amt",
+          "40": "oth_tx_ben_amt",
+          "42": "empt_cmsn_amt",
+          "43": "cfppa_amt",
+          "66": "elg_rtir_amt",
+          "67": "nelg_rtir_amt",
+          "71": "indn_empe_amt",
+          "77": "cmpn_rpay_empr_amt",
+          "85": "epaid_hlth_pln_amt"
+        }
+      },
+      "summary": {
+        "account_element": "bn",
+        "name_element": "EMPR_NM",
+        "address_element": "EMPR_ADDR",
+        "totals_element": "T4_TAMT",
+        "count_element": "slp_cnt",
+        "totals": {
+          "14": "tot_empt_incamt",
+          "16": "tot_empe_cpp_amt",
+          "16A": "tot_empe_cppe_amt",
+          "18": "tot_empe_eip_amt",
+          "20": "tot_rpp_cntrb_amt",
+          "22": "tot_itx_ddct_amt",
+          "52": "tot_padj_amt",
+          "employer_cpp": "tot_empr_cpp_amt",
+          "employer_cpp2": "tot_empr_cppe_amt",
+          "employer_ei": "tot_empr_eip_amt"
+        }
+      }
+    },
+    "t4a": {
+      "return_element": "T4A",
+      "slip_element": "T4ASlip",
+      "summary_element": "T4ASummary",
+      "slip": {
+        "name_element": "RCPNT_NM",
+        "business_name_element": "RCPNT_CORP_NM",
+        "address_element": "RCPNT_ADDR",
+        "amounts_element": "T4A_AMT",
+        "other_element": "OTH_INFO",
+        "account_element": "payr_bn",
+        "amounts": {
+          "016": "pens_spran_amt",
+          "018": "lsp_amt",
+          "020": "self_empl_cmsn_amt",
+          "022": "itx_ddct_amt",
+          "024": "annty_amt",
+          "048": "fee_or_oth_srvc_amt"
+        },
+        "other": {
+          "028": "oth_incamt",
+          "105": "brsy_amt"
+        }
+      },
+      "summary": {
+        "account_element": "payr_bn",
+        "name_element": "PAYR_NM",
+        "address_element": "PAYR_ADDR",
+        "totals_element": "T4A_TAMT",
+        "count_element": "slp_cnt",
+        "totals": {
+          "016": "tot_pens_spran_amt",
+          "018": "tot_lsp_amt",
+          "020": "tot_self_cmsn_amt",
+          "024": "tot_annty_amt",
+          "048": "tot_fee_amt",
+          "101": "tot_oth_info_amt",
+          "022": "tot_itx_dedn_amt"
+        }
+      }
+    },
+    "t5": {
+      "return_element": "T5",
+      "slip_element": "T5Slip",
+      "summary_element": "T5Summary",
+      "slip": {
+        "name_element": "RCPNT_NM",
+        "second_name_element": "SEC_RCPNT_NM",
+        "business_name_element": "RCPNT_CORP_NM",
+        "address_element": "RCPNT_ADDR",
+        "amounts_element": "T5_AMT",
+        "other_element": "",
+        "account_element": "",
+        "amounts": {
+          "24": "actl_elg_dvamt",
+          "25": "tx_elg_dvamt",
+          "26": "enhn_dvtc_amt",
+          "10": "actl_dvnd_amt",
+          "11": "tx_dvnd_amt",
+          "12": "dvnd_tx_cr_amt",
+          "13": "cdn_int_amt",
+          "14": "oth_cdn_incamt",
+          "15": "fgn_incamt",
+          "16": "fgn_tx_pay_amt",
+          "17": "cdn_roy_amt",
+          "18": "cgain_dvnd_amt",
+          "19": "acr_annty_amt"
+        },
+        "other": {}
+      },
+      "summary": {
+        "account_element": "bn",
+        "name_element": "FILR_NM",
+        "address_element": "FILR_ADDR",
+        "totals_element": "T5_TAMT",
+        "count_element": "slp_cnt",
+        "totals": {
+          "24": "tot_actl_elg_dvamt",
+          "25": "tot_tx_elg_dvamt",
+          "26": "tot_enhn_dvtc_amt",
+          "10": "tot_actl_dvnd_amt",
+          "11": "tot_tx_dvnd_amt",
+          "12": "tot_dvnd_tx_cr_amt",
+          "13": "tot_cdn_int_amt",
+          "14": "tot_oth_cdn_incamt",
+          "15": "tot_fgn_incamt",
+          "16": "tot_fgn_tx_pay_amt",
+          "17": "tot_cdn_roy_amt",
+          "18": "tot_cgain_dvnd_amt",
+          "19": "tot_acr_annty_amt"
+        }
+      }
+    }
+  }
+}

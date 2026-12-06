@@ -72,3 +72,5 @@ rapidfuzz==3.14.6
 django-pgtrigger==4.17.0
 # CRA XML schema bundles of year-end slips: load and validate T619 / T4 / T4A / T5 XML (N-08-T02, T15)
 xmlschema==4.3.2
+# CRA XML writer of the year-end returns: T619 + T4 / T4A / T5 slips and Summaries (N-08-T14)
+lxml==6.2.1

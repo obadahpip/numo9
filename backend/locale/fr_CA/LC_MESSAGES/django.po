@@ -29243,6 +29243,57 @@ msgstr "Cet employé ne fait pas partie de la paie."
 msgid "%(day)s isn't a statutory holiday day off in this pay period."
 msgstr "Le %(day)s n’est pas un jour de congé férié dans cette période de paie."
 
+msgid "T5 filer account (RZ)"
+msgstr "Compte du déclarant T5 (RZ)"
+
+msgid "submission reference"
+msgstr "numéro de référence de la transmission"
+
+msgid "XML"
+msgstr "XML"
+
+msgid "slips in the file"
+msgstr "feuillets dans le fichier"
+
+msgid "XML layout version"
+msgstr "version de la structure XML"
+
+msgid "XML filing"
+msgstr "déclaration XML"
+
+msgid "XML filings"
+msgstr "déclarations XML"
+
+msgid "%(field)s was shortened to %(max)s characters (CRA limit)."
+msgstr "%(field)s a été raccourci à %(max)s caractères (limite de l’ARC)."
+
+msgid "Box %(box)s has no CRA XML element in Numo9's layout yet."
+msgstr "La case %(box)s n’a pas encore d’élément XML de l’ARC dans la structure de Numo9."
+
+msgid "%(name)s has no SIN: the slip is written with 000000000 (CRA rule)."
+msgstr "%(name)s n’a pas de NAS : le feuillet est produit avec 000000000 (règle de l’ARC)."
+
+msgid "Box 45 (employer-offered dental benefits) is empty for %(name)s."
+msgstr "La case 45 (prestations dentaires offertes par l’employeur) est vide pour %(name)s."
+
+msgid "%(name)s has no 15-character business number on its contact."
+msgstr "%(name)s n’a pas de numéro d’entreprise de 15 caractères dans sa fiche de contact."
+
+msgid "%(name)s has no 15-character business number (RZ / RC account)."
+msgstr "%(name)s n’a pas de numéro d’entreprise de 15 caractères (compte RZ ou RC)."
+
+msgid "The transmitter settings are incomplete: %(fields)s."
+msgstr "Les paramètres du transmetteur sont incomplets : %(fields)s."
+
+msgid "Enter the T5 filer account (RZ) of the year."
+msgstr "Saisissez le compte du déclarant T5 (RZ) de l’année."
+
+msgid "Add the payroll program account (RP) on Tax registrations."
+msgstr "Ajoutez le compte de retenues sur la paie (RP) dans Inscriptions fiscales."
+
+msgid "There are no %(type)s slips to file."
+msgstr "Il n’y a aucun feuillet %(type)s à produire."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
