@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Pay run wizard step 2 — Hours and earnings grid with stale banner">
+<title>Numo9 wireframe — Pay run wizard step 2 — Hours and earnings grid with stale banner</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Pay runs › Run 2026-25</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Pay run 2026-25 · Nov 22 – Dec 5, 2026</text>
+<rect x="24" y="146" width="1060" height="44" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="52" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="52" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="72" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Period</text>
+<line x1="222" y1="168" x2="240" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="262" cy="168" r="12" fill="#111111" stroke="#111111" stroke-width="1.5"/>
+<text x="262" y="172" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="282" y="173" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Hours &amp; earnings</text>
+<line x1="432" y1="168" x2="450" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="472" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="472" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="492" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Review</text>
+<line x1="642" y1="168" x2="660" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="682" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="682" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="702" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Approve</text>
+<line x1="852" y1="168" x2="870" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="892" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="892" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="912" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Post &amp; pay</text>
+<rect x="24" y="202" width="1060" height="40" rx="6" fill="#FFFAEB" stroke="#B54708" stroke-width="1"/>
+<text x="40" y="227" font-size="13" fill="#B54708" font-weight="700" text-anchor="start">⚠ Check — you changed 2 cells since the last calculation. Totals are out of date.</text>
+<rect x="940" y="206" width="132" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1006.0" y="226.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Recalculate</text>
+<circle cx="1094" cy="222" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1094" y="226" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="256" width="170" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="109.0" y="276.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Import timesheets</text>
+<rect x="204" y="256" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="279.0" y="276.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Add one-off item</text>
+<text x="370" y="277" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Approved timesheet hours (J-02) fill the Hours column; salaried amounts fill themselves.</text>
+<circle cx="1094" cy="272" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1094" y="276" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="302" width="1060" height="32" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="34" y="323" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Employee</text>
+<text x="260" y="323" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Dept</text>
+<text x="340" y="323" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Basis</text>
+<text x="460" y="323" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Rate</text>
+<text x="570" y="323" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Days paid</text>
+<text x="670" y="323" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Hours</text>
+<text x="760" y="323" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Overtime</text>
+<text x="860" y="323" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">One-off</text>
+<text x="970" y="323" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Gross</text>
+<rect x="24" y="334" width="1060" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="34" y="357" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Maya Chen</text>
+<text x="260" y="357" font-size="13" fill="#111111" font-weight="400" text-anchor="start">OPS</text>
+<text x="340" y="357" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Salary</text>
+<text x="460" y="357" font-size="13" fill="#111111" font-weight="400" text-anchor="start">68,000.00/yr</text>
+<text x="570" y="357" font-size="13" fill="#111111" font-weight="400" text-anchor="start">14 of 14</text>
+<text x="670" y="357" font-size="13" fill="#111111" font-weight="400" text-anchor="start">75.0</text>
+<text x="760" y="357" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="860" y="357" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1074" y="357" font-size="13" fill="#111111" font-weight="600" text-anchor="end">2,615.38</text>
+<rect x="24" y="370" width="1060" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="34" y="393" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Omar Haddad</text>
+<text x="260" y="393" font-size="13" fill="#111111" font-weight="400" text-anchor="start">FIN</text>
+<text x="340" y="393" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Salary</text>
+<text x="460" y="393" font-size="13" fill="#111111" font-weight="400" text-anchor="start">92,500.00/yr</text>
+<text x="570" y="393" font-size="13" fill="#111111" font-weight="400" text-anchor="start">14 of 14</text>
+<text x="670" y="393" font-size="13" fill="#111111" font-weight="400" text-anchor="start">75.0</text>
+<text x="760" y="393" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="860" y="393" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1074" y="393" font-size="13" fill="#111111" font-weight="600" text-anchor="end">3,557.69</text>
+<rect x="24" y="406" width="1060" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="34" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Ryan O'Connor</text>
+<text x="260" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start">WHS</text>
+<text x="340" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Hourly</text>
+<text x="460" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start">24.50/h</text>
+<text x="570" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start">14 of 14</text>
+<text x="670" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start">80.0</text>
+<text x="760" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start">4.0</text>
+<text x="860" y="429" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1074" y="429" font-size="13" fill="#111111" font-weight="600" text-anchor="end">2,107.00</text>
+<rect x="656" y="410" width="180" height="28" rx="4" fill="none" stroke="#175CD3" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="984" y="429" font-size="10" fill="#175CD3" font-weight="700" text-anchor="end">● changed</text>
+<rect x="24" y="442" width="1060" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="34" y="465" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Priya Nair</text>
+<text x="260" y="465" font-size="13" fill="#111111" font-weight="400" text-anchor="start">WHS</text>
+<text x="340" y="465" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Hourly</text>
+<text x="460" y="465" font-size="13" fill="#111111" font-weight="400" text-anchor="start">23.00/h</text>
+<text x="570" y="465" font-size="13" fill="#111111" font-weight="400" text-anchor="start">14 of 14</text>
+<text x="670" y="465" font-size="13" fill="#111111" font-weight="400" text-anchor="start">72.5</text>
+<text x="760" y="465" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="860" y="465" font-size="13" fill="#111111" font-weight="400" text-anchor="start">150.00</text>
+<text x="1074" y="465" font-size="13" fill="#111111" font-weight="600" text-anchor="end">1,817.50</text>
+<rect x="656" y="446" width="180" height="28" rx="4" fill="none" stroke="#175CD3" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="984" y="465" font-size="10" fill="#175CD3" font-weight="700" text-anchor="end">● changed</text>
+<rect x="24" y="478" width="1060" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="34" y="501" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Gigi Okafor</text>
+<text x="260" y="501" font-size="13" fill="#111111" font-weight="400" text-anchor="start">OPS</text>
+<text x="340" y="501" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Salary</text>
+<text x="460" y="501" font-size="13" fill="#111111" font-weight="400" text-anchor="start">61,000.00/yr</text>
+<text x="570" y="501" font-size="13" fill="#111111" font-weight="400" text-anchor="start">9 of 14</text>
+<text x="670" y="501" font-size="13" fill="#111111" font-weight="400" text-anchor="start">48.2</text>
+<text x="760" y="501" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="860" y="501" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1074" y="501" font-size="13" fill="#111111" font-weight="600" text-anchor="end">1,508.24</text>
+<text x="984" y="501" font-size="10" fill="#5B6472" font-weight="600" text-anchor="end">Hired Nov 27</text>
+<rect x="24" y="514" width="1060" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="34" y="537" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Julien Tremblay</text>
+<text x="260" y="537" font-size="13" fill="#111111" font-weight="400" text-anchor="start">SAL</text>
+<text x="340" y="537" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Salary</text>
+<text x="460" y="537" font-size="13" fill="#111111" font-weight="400" text-anchor="start">74,000.00/yr</text>
+<text x="570" y="537" font-size="13" fill="#111111" font-weight="400" text-anchor="start">14 of 14</text>
+<text x="670" y="537" font-size="13" fill="#111111" font-weight="400" text-anchor="start">75.0</text>
+<text x="760" y="537" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="860" y="537" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1074" y="537" font-size="13" fill="#111111" font-weight="600" text-anchor="end">2,846.15</text>
+<circle cx="846" cy="418" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="846" y="422" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="640" cy="494" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="640" y="498" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="34" y="574" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">+ 6 more employees</text>
+<text x="24" y="606" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Gigi Okafor joined on Nov 27: 61,000.00 ÷ 26 = 2,346.15 for the period × 9 of 14 days employed = 1,508.24 (calendar days).</text>
+<text x="24" y="626" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Leavers are paid the same way up to their termination date; a terminated employee is never added to a later regular run.</text>
+<circle cx="1094" cy="602" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1094" y="606" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="690" width="1060" height="120" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="716" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Keyboard</text>
+<text x="40" y="740" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Arrows move between cells · Enter edits · Esc cancels · Ctrl+Enter recalculates · Ctrl+Z undoes the last edit · ? lists shortcuts</text>
+<text x="40" y="764" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Edits save as you type (undo available). Editing a calculated run marks it out of date — no modal, the banner above says so.</text>
+<circle cx="1094" cy="740" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1094" y="744" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="1104" y="146" width="312" height="520" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1120" y="174" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Run summary</text>
+<text x="1120" y="194" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Run 2026-25 · Bi-weekly · 12 employees</text>
+<text x="1120" y="226" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Gross pay</text>
+<text x="1400" y="226" font-size="13" fill="#111111" font-weight="600" text-anchor="end">22,940.00</text>
+<text x="1120" y="252" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Employee deductions</text>
+<text x="1400" y="252" font-size="13" fill="#111111" font-weight="600" text-anchor="end">5,744.84</text>
+<text x="1120" y="278" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· CPP</text>
+<text x="1400" y="278" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">1,250.37</text>
+<text x="1120" y="304" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· EI</text>
+<text x="1400" y="304" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">373.92</text>
+<text x="1120" y="330" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· Income tax</text>
+<text x="1400" y="330" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">4,120.55</text>
+<text x="1120" y="356" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Net pay (take-home)</text>
+<text x="1400" y="356" font-size="13" fill="#111111" font-weight="600" text-anchor="end">17,195.16</text>
+<text x="1120" y="382" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Employer cost</text>
+<text x="1400" y="382" font-size="13" fill="#111111" font-weight="600" text-anchor="end">1,910.12</text>
+<text x="1120" y="408" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· CPP + EI (1.4×) + EHT</text>
+<line x1="1120" y1="426" x2="1400" y2="426" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1120" y="450" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Cash needed</text>
+<text x="1400" y="450" font-size="14" fill="#111111" font-weight="700" text-anchor="end">24,850.12</text>
+<text x="1120" y="470" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Net pay 17,195.16 + remittance 7,518.70 + EHT 136.26</text>
+<text x="1120" y="494" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Approval amount (gross + employer cost)</text>
+<text x="1400" y="514" font-size="13" fill="#111111" font-weight="700" text-anchor="end">24,850.12</text>
+<text x="1120" y="544" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Tables: T4127 July 2026 (pay date Dec 11, 2026)</text>
+<rect x="1120" y="560" width="280" height="48" rx="6" fill="#FFFAEB" stroke="#B54708" stroke-width="1"/>
+<text x="1132" y="580" font-size="12" fill="#B54708" font-weight="700" text-anchor="start">⚠ Check — figures out of date</text>
+<text x="1132" y="598" font-size="11" fill="#B54708" font-weight="400" text-anchor="start">Recalculate (Ctrl+Enter) before review</text>
+<line x1="24" y1="836" x2="1416" y2="836" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="848" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84.0" y="868.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">‹ Period</text>
+<text x="868" y="868" font-size="12" fill="#B42318" font-weight="500" text-anchor="end">Recalculate first — figures are out of date</text>
+<rect x="884" y="848" width="200" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="984.0" y="868.0" font-size="12" fill="#98A2B3" font-weight="700" text-anchor="middle">Review ›</text>
+</svg>

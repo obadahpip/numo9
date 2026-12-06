@@ -184,6 +184,10 @@ def test_functional_roles_start_small() -> None:
         "hr.worker.view",
         "payroll.sin.view",
         "payroll.bank.view",
+        # N-02-T18: see, approve (within their limit, never their own) and post pay runs.
+        "payroll.runs.view",
+        "payroll.runs.approve",
+        "payroll.runs.post",
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",

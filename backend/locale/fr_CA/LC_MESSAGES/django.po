@@ -23456,7 +23456,7 @@ msgid "registration"
 msgstr "inscription fiscale"
 
 msgid "frequency"
-msgstr ""
+msgstr "fréquence"
 
 #, fuzzy
 #| msgid "CRA approval reference"
@@ -23479,7 +23479,7 @@ msgid "filing cycles"
 msgstr "fréquence de facturation"
 
 msgid "Regular"
-msgstr ""
+msgstr "Régulière"
 
 #, fuzzy
 #| msgid "Out of scope"
@@ -25039,6 +25039,471 @@ msgstr "Ajoutez ou masquez un jour férié."
 #, python-format
 msgid "There is no %(year)s statutory holiday calendar for %(jurisdiction)s yet."
 msgstr "Il n’y a pas encore de calendrier des jours fériés %(year)s pour %(jurisdiction)s."
+
+msgid "Bi-weekly"
+msgstr "Aux deux semaines"
+
+msgid "Semi-monthly"
+msgstr "Bimensuel"
+
+msgid "Previous business day"
+msgstr "Jour ouvrable précédent"
+
+msgid "Next business day"
+msgstr "Jour ouvrable suivant"
+
+msgid "No adjustment"
+msgstr "Aucun ajustement"
+
+msgid "pay periods a year"
+msgstr "périodes de paie par année"
+
+msgid "Used to annualise pay for income tax (T4127 factor P)."
+msgstr "Sert à annualiser la paie pour l’impôt sur le revenu (facteur P de la T4127)."
+
+msgid "first day of a pay period"
+msgstr "premier jour d’une période de paie"
+
+msgid "Pay periods repeat from this day."
+msgstr "Les périodes de paie se répètent à partir de ce jour."
+
+msgid "days from period end to pay date"
+msgstr "jours entre la fin de la période et la date de paie"
+
+msgid "0 pays on the last day of the period; 6 pays six days after it."
+msgstr "0 paie le dernier jour de la période; 6 paie six jours après."
+
+msgid "pay date on a holiday or weekend"
+msgstr "date de paie un jour férié ou une fin de semaine"
+
+msgid "statutory holidays of"
+msgstr "jours fériés de"
+
+msgid "Empty: the organisation's province."
+msgstr "Vide : la province de l’organisation."
+
+msgid "pay schedule"
+msgstr "calendrier de paie"
+
+msgid "pay schedules"
+msgstr "calendriers de paie"
+
+msgid "Give the pay schedule a name."
+msgstr "Donnez un nom au calendrier de paie."
+
+#, python-format
+msgid "There's already a pay schedule called %(name)s."
+msgstr "Il existe déjà un calendrier de paie nommé %(name)s."
+
+msgid "Choose weekly, bi-weekly, semi-monthly or monthly."
+msgstr "Choisissez hebdomadaire, aux deux semaines, bimensuel ou mensuel."
+
+msgid "Semi-monthly periods run from the 1st to the 15th and from the 16th to the end of the month: start on the 1st or the 16th."
+msgstr "Les périodes bimensuelles vont du 1er au 15 et du 16 à la fin du mois : commencez le 1er ou le 16."
+
+msgid "Monthly periods start on the 1st to the 28th, so every month has one."
+msgstr "Les périodes mensuelles commencent entre le 1er et le 28, pour que chaque mois en ait une."
+
+#, python-format
+msgid "The pay date is from %(min)s to %(max)s days after the last day of the period."
+msgstr "La date de paie se situe de %(min)s à %(max)s jours après le dernier jour de la période."
+
+msgid "Bonus"
+msgstr "Prime"
+
+msgid "Termination"
+msgstr "Cessation d’emploi"
+
+msgid "Correction"
+msgstr "Correction"
+
+msgid "Periodic (per pay period)"
+msgstr "Périodique (par période de paie)"
+
+msgid "Bonus method (lump sum)"
+msgstr "Méthode des primes (montant forfaitaire)"
+
+msgid "Salary"
+msgstr "Salaire"
+
+msgid "Hourly"
+msgstr "À l’heure"
+
+msgid "No regular pay"
+msgstr "Aucune paie régulière"
+
+msgid "Earning"
+msgstr "Gain"
+
+msgid "Deduction"
+msgstr "Retenue"
+
+msgid "Taxable benefit"
+msgstr "Avantage imposable"
+
+msgid "Statutory deduction"
+msgstr "Retenue à la source obligatoire"
+
+msgid "Employer contribution"
+msgstr "Cotisation de l’employeur"
+
+msgid "number in the year"
+msgstr "numéro dans l’année"
+
+msgid "run type"
+msgstr "type de paie"
+
+msgid "income tax method"
+msgstr "méthode de calcul de l’impôt"
+
+msgid "pay date"
+msgstr "date de paie"
+
+msgid "needs recalculation"
+msgstr "à recalculer"
+
+msgid "Something changed after the last calculation."
+msgstr "Un élément a changé depuis le dernier calcul."
+
+msgid "gross pay"
+msgstr "paie brute"
+
+msgid "taxable benefits"
+msgstr "avantages imposables"
+
+msgid "employee deductions"
+msgstr "retenues de l’employé"
+
+msgid "employer contributions"
+msgstr "cotisations de l’employeur"
+
+msgid "net pay"
+msgstr "paie nette"
+
+msgid "calculated at"
+msgstr "calculée le"
+
+msgid "calculated by"
+msgstr "calculée par"
+
+msgid "approver's limit"
+msgstr "limite de l’approbateur"
+
+msgid "payroll journal"
+msgstr "écriture de paie"
+
+msgid "pay run"
+msgstr "paie"
+
+#, python-format
+msgid "Pay run %(number)s"
+msgstr "Paie %(number)s"
+
+msgid "A regular pay run belongs to a pay schedule."
+msgstr "Une paie régulière appartient à un calendrier de paie."
+
+msgid "employee"
+msgstr "employé"
+
+msgid "pay basis"
+msgstr "mode de rémunération"
+
+msgid "days in the period"
+msgstr "jours dans la période"
+
+msgid "days paid"
+msgstr "jours payés"
+
+msgid "pay run line"
+msgstr "ligne de paie"
+
+msgid "pay run lines"
+msgstr "lignes de paie"
+
+msgid "entered by a person"
+msgstr "saisi par une personne"
+
+msgid "pay run item"
+msgstr "élément de paie"
+
+msgid "pay run items"
+msgstr "éléments de paie"
+
+#, python-format
+msgid "%(run)s is %(status)s: it can't become %(target)s."
+msgstr "%(run)s a le statut « %(status)s » : elle ne peut pas passer au statut « %(target)s »."
+
+#, python-format
+msgid "%(run)s is %(status)s: its lines can't change. Send it back to be recalculated first, or correct a posted run with a reversal."
+msgstr "%(run)s a le statut « %(status)s » : ses lignes ne peuvent pas changer. Renvoyez-la d’abord pour qu’elle soit recalculée, ou corrigez une paie comptabilisée par une annulation."
+
+#, python-format
+msgid "%(run)s is %(status)s: only a draft or calculated run can be calculated."
+msgstr "%(run)s a le statut « %(status)s » : seule une paie en brouillon ou calculée peut être calculée."
+
+#, python-format
+msgid "%(run)s has no employees yet. Add the people to pay, then calculate."
+msgstr "%(run)s ne compte encore aucun employé. Ajoutez les personnes à payer, puis calculez."
+
+#, python-format
+msgid "%(run)s changed after it was calculated. Recalculate it, then submit."
+msgstr "%(run)s a changé depuis son calcul. Recalculez-la, puis soumettez-la."
+
+#, python-format
+msgid "%(worker)s's net pay is negative (%(net)s). Reduce the deductions or add earnings before submitting."
+msgstr "La paie nette de %(worker)s est négative (%(net)s). Réduisez les retenues ou ajoutez des gains avant de soumettre."
+
+#, python-format
+msgid "Say why the pay run is sent back (at least %(min)d characters)."
+msgstr "Indiquez pourquoi la paie est renvoyée (au moins %(min)d caractères)."
+
+#, python-format
+msgid "%(run)s is %(status)s: only a submitted or approved run can be sent back."
+msgstr "%(run)s a le statut « %(status)s » : seule une paie soumise ou approuvée peut être renvoyée."
+
+#, python-format
+msgid "%(run)s is %(status)s: only a draft or calculated run can be discarded."
+msgstr "%(run)s a le statut « %(status)s » : seule une paie en brouillon ou calculée peut être abandonnée."
+
+msgid "Regular hours"
+msgstr "Heures normales"
+
+#, python-format
+msgid "%(worker)s is a contractor: contractors are paid without source deductions, outside regular pay runs."
+msgstr "%(worker)s est un entrepreneur : les entrepreneurs sont payés sans retenues à la source, en dehors des paies régulières."
+
+#, python-format
+msgid "%(worker)s isn't employed between %(start)s and %(end)s, so they can't be paid in this regular run. Use a termination run for final pay."
+msgstr "%(worker)s n’est pas à l’emploi entre le %(start)s et le %(end)s et ne peut donc pas être payé dans cette paie régulière. Utilisez une paie de cessation d’emploi pour la paie finale."
+
+#, python-format
+msgid "%(worker)s is already in %(run)s."
+msgstr "%(worker)s figure déjà dans %(run)s."
+
+msgid "annual salary"
+msgstr "salaire annuel"
+
+msgid "hours per pay period"
+msgstr "heures par période de paie"
+
+msgid "worker pay"
+msgstr "rémunération de l’employé"
+
+msgid "The employee already has pay set up for some of these days."
+msgstr "L’employé a déjà une rémunération configurée pour certains de ces jours."
+
+msgid "Enter the annual salary."
+msgstr "Saisissez le salaire annuel."
+
+msgid "Enter the hourly rate."
+msgstr "Saisissez le taux horaire."
+
+msgid "Choose salary or hourly."
+msgstr "Choisissez salaire ou taux horaire."
+
+#, python-format
+msgid "%(run)s is waiting for your approval"
+msgstr "%(run)s attend votre approbation"
+
+#, python-format
+msgid "%(person)s submitted a pay run of %(amount)s paid on %(pay_date)s (%(period)s)."
+msgstr "%(person)s a soumis une paie de %(amount)s versée le %(pay_date)s (%(period)s)."
+
+#, python-format
+msgid "%(run)s was sent to you for approval"
+msgstr "%(run)s vous a été envoyée pour approbation"
+
+#, python-format
+msgid "%(person)s can approve pay runs up to %(limit)s; this one is %(amount)s, paid on %(pay_date)s. Please review and approve it."
+msgstr "%(person)s peut approuver des paies jusqu’à %(limit)s; celle-ci s’élève à %(amount)s et est versée le %(pay_date)s. Veuillez la vérifier et l’approuver."
+
+#, python-format
+msgid "%(run)s was approved"
+msgstr "%(run)s a été approuvée"
+
+#, python-format
+msgid "%(person)s approved your pay run of %(amount)s. It can be posted now."
+msgstr "%(person)s a approuvé votre paie de %(amount)s. Elle peut maintenant être comptabilisée."
+
+#, python-format
+msgid "%(run)s was sent back"
+msgstr "%(run)s a été renvoyée"
+
+#, python-format
+msgid "%(person)s sent your pay run back: %(reason)s"
+msgstr "%(person)s a renvoyé votre paie : %(reason)s"
+
+msgid "Submitted for approval"
+msgstr "Soumise pour approbation"
+
+msgid "Sent to the next approver"
+msgstr "Envoyée à l’approbateur suivant"
+
+msgid "Sent back"
+msgstr "Renvoyée"
+
+msgid "approval amount"
+msgstr "montant à approuver"
+
+msgid "their limit"
+msgstr "sa limite"
+
+msgid "approvers named"
+msgstr "approbateurs désignés"
+
+msgid "pay run approval step"
+msgstr "étape d’approbation de la paie"
+
+msgid "pay run approval steps"
+msgstr "étapes d’approbation de la paie"
+
+#, python-format
+msgid "No account is mapped for “%(purpose)s” (%(department)s). Map it in Payroll settings › GL mapping."
+msgstr "Aucun compte n’est associé à « %(purpose)s » (%(department)s). Associez-le dans Paramètres de la paie › Correspondance du grand livre."
+
+#, python-format
+msgid "No account is mapped for “%(purpose)s”. Map it in Payroll settings › GL mapping."
+msgstr "Aucun compte n’est associé à « %(purpose)s ». Associez-le dans Paramètres de la paie › Correspondance du grand livre."
+
+#, python-format
+msgid "Payroll doesn't know where to post “%(code)s” (%(kind)s). Give the item an account or use a known code."
+msgstr "La paie ne sait pas où comptabiliser « %(code)s » (%(kind)s). Attribuez un compte à l’élément ou utilisez un code connu."
+
+msgid "Gross wages expense"
+msgstr "Charge de salaires bruts"
+
+msgid "Employer contributions expense"
+msgstr "Charge de cotisations de l’employeur"
+
+msgid "Income tax withheld (CRA)"
+msgstr "Impôt sur le revenu retenu (ARC)"
+
+msgid "Quebec income tax withheld (Revenu Québec)"
+msgstr "Impôt du Québec retenu (Revenu Québec)"
+
+msgid "Other deductions payable"
+msgstr "Autres retenues à payer"
+
+msgid "Net pay clearing or bank"
+msgstr "Compte d’attente de la paie nette ou banque"
+
+msgid "for"
+msgstr "pour"
+
+msgid "payroll GL mapping"
+msgstr "correspondance du grand livre de la paie"
+
+msgid "payroll GL mappings"
+msgstr "correspondances du grand livre de la paie"
+
+msgid "Only expense accounts are mapped per department."
+msgstr "Seuls les comptes de charges sont associés par service."
+
+msgid "Choose one of this organisation's accounts."
+msgstr "Choisissez l’un des comptes de cette organisation."
+
+#, python-format
+msgid "%(purpose)s posts to an expense account; %(account)s isn't one."
+msgstr "%(purpose)s est comptabilisé dans un compte de charges; %(account)s n’en est pas un."
+
+msgid "Net pay posts to a liability (clearing) or a bank account."
+msgstr "La paie nette est comptabilisée dans un compte de passif (d’attente) ou un compte bancaire."
+
+#, python-format
+msgid "%(purpose)s posts to a liability account; %(account)s isn't one."
+msgstr "%(purpose)s est comptabilisé dans un compte de passif; %(account)s n’en est pas un."
+
+#, python-format
+msgid "%(purpose)s is already mapped for this department."
+msgstr "%(purpose)s est déjà associé pour ce service."
+
+#, python-format
+msgid "This pay run can't be posted because the %(module)s lock date is %(date)s. Ask an adviser to move the lock date or change the pay date."
+msgstr "Cette paie ne peut pas être comptabilisée, car la date de verrouillage « %(module)s » est le %(date)s. Demandez à un conseiller de déplacer la date de verrouillage ou changez la date de paie."
+
+#, python-format
+msgid "%(run)s · %(start)s – %(end)s"
+msgstr "%(run)s · %(start)s – %(end)s"
+
+#, python-format
+msgid "%(run)s is already posted (journal %(journal)s): a pay run posts once."
+msgstr "%(run)s est déjà comptabilisée (écriture %(journal)s) : une paie n’est comptabilisée qu’une seule fois."
+
+#, python-format
+msgid "Say why the pay run is reversed (at least %(min)d characters)."
+msgstr "Indiquez pourquoi la paie est annulée (au moins %(min)d caractères)."
+
+#, python-format
+msgid "%(run)s is itself a reversal: it can't be reversed. Prepare a new run."
+msgstr "%(run)s est elle-même une annulation : elle ne peut pas être annulée. Préparez une nouvelle paie."
+
+#, python-format
+msgid "%(run)s is already reversed."
+msgstr "%(run)s est déjà annulée."
+
+#, python-format
+msgid "%(run)s isn't posted, so there is nothing to reverse. Send it back or discard it instead."
+msgstr "%(run)s n’est pas comptabilisée : il n’y a rien à annuler. Renvoyez-la ou abandonnez-la plutôt."
+
+#, python-format
+msgid "Reversal of %(run)s: %(reason)s"
+msgstr "Annulation de %(run)s : %(reason)s"
+
+msgid "Choose bonus, termination or correction for an off-cycle pay run."
+msgstr "Choisissez prime, cessation d’emploi ou correction pour une paie hors cycle."
+
+msgid "Say what the correction run corrects (which run, which amounts)."
+msgstr "Indiquez ce que la paie de correction corrige (quelle paie, quels montants)."
+
+#, python-format
+msgid "%(worker)s has no termination date: a termination run pays final amounts to people who are leaving. Terminate them first."
+msgstr "%(worker)s n’a pas de date de cessation d’emploi : une paie de cessation d’emploi verse les montants finaux aux personnes qui partent. Mettez d’abord fin à son emploi."
+
+msgid "Run payroll: approve pay runs within approval limits and post them to the ledger"
+msgstr "Faire la paie : approuver les paies selon les limites d’approbation et les comptabiliser au grand livre"
+
+msgid "See pay runs: totals, approval history and the payroll journal (never SIN or bank)"
+msgstr "Voir les paies : totaux, historique d’approbation et écriture de paie (jamais le NAS ni les coordonnées bancaires)"
+
+msgid "Approve pay runs within your pay-run approval limit (never your own)"
+msgstr "Approuver des paies dans les limites de votre limite d’approbation des paies (jamais les vôtres)"
+
+msgid "Post approved pay runs to the ledger as payroll journals"
+msgstr "Comptabiliser les paies approuvées au grand livre sous forme d’écritures de paie"
+
+msgid "There's no pay run with this id in this organisation."
+msgstr "Aucune paie ne correspond à cet identifiant dans cette organisation."
+
+#, python-format
+msgid "Type the run number %(number)s to confirm the posting."
+msgstr "Tapez le numéro de paie %(number)s pour confirmer la comptabilisation."
+
+msgid "Pay run calculated"
+msgstr "Paie calculée"
+
+msgid "Pay run submitted for approval"
+msgstr "Paie soumise pour approbation"
+
+msgid "Pay run sent to the next approver (over the limit)"
+msgstr "Paie envoyée à l’approbateur suivant (au-delà de la limite)"
+
+msgid "Pay run approved"
+msgstr "Paie approuvée"
+
+msgid "Pay run sent back"
+msgstr "Paie renvoyée"
+
+msgid "Pay run posted"
+msgstr "Paie comptabilisée"
+
+msgid "Pay run marked as paid"
+msgstr "Paie marquée comme versée"
+
+msgid "Pay run voided by a reversal"
+msgstr "Paie annulée par une paie d’annulation"
+
+msgid "Reversal run posted"
+msgstr "Paie d’annulation comptabilisée"
 
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"

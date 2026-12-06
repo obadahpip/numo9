@@ -202,6 +202,9 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.payroll.core.read": _(
         "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date"
     ),
+    "catalogue.feature.payroll.core.write": _(
+        "Run payroll: approve pay runs within approval limits and post them to the ledger"
+    ),
     "catalogue.feature.payroll.hr_core.read": _(
         "See employees and contractors, their employment and province history (SIN and bank "
         "numbers masked)"

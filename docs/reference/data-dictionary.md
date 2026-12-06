@@ -2166,6 +2166,101 @@ deleted); written only while the edition is a draft; every row has a `note` (pro
 | `payroll_miscconstant` | `code` (`bpaf_max`, `cea`, `quebec_abatement` …), `value` | edition, code |
 | `payroll_claimcode` | `jurisdiction` (FED or province), `code` 0–10, `claim_from`, `claim_to`, `tc` | edition, jurisdiction, code |
 
+## Payroll — pay schedules and pay runs (`payroll`) {#payroll-runs}
+
+N-02 (Phase 3; [Pay runs](../user-guide/pay-runs.md)). Organisation-owned tables with **forced
+row-level security**; nothing is hard-deleted except a draft run's lines and items. Audit scope
+`payroll` (`?scope=payroll`).
+
+### `payroll_payschedule` — Pay schedule {#payroll-payschedule}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `name` | varchar(100) | no | Unique per organisation with case ignored among live rows (`payroll_schedule_name_unique`) |
+| `frequency` | varchar(16) | no | `weekly`, `biweekly`, `semi_monthly`, `monthly` |
+| `periods_per_year` | smallint | no | Derived: 52 / 26 / 24 / 12 (T4127 P; `payroll_schedule_periods_match_frequency`) |
+| `anchor_date` | date | no | First day of one period; semi-monthly 1st or 16th, monthly 1st–28th (DB checks) |
+| `pay_date_offset_days` | smallint | no | Pay date = period end + offset, −7 … 31 (`payroll_schedule_offset_range`) |
+| `holiday_rule` | varchar(10) | no | `previous` (default), `next`, `none` |
+| `holiday_jurisdiction` | varchar(2) | no | Province whose statutory holidays count; empty = the organisation's |
+| `active` | boolean | no | Inactive schedules take no new runs |
+
+### `payroll_workerpay` — Worker pay {#payroll-workerpay}
+
+How a worker is paid over time (the "Job & pay" data). Audited (raises show old → new).
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT` |
+| `schedule_id` | bigint → `payroll_payschedule` | no | `PROTECT`; the schedule whose regular runs include the worker |
+| `pay_basis` | varchar(8) | no | `salary` (needs `annual_salary`) or `hourly` (needs `hourly_rate`) — `payroll_workerpay_amount_for_basis` |
+| `annual_salary`, `hourly_rate`, `hours_per_period` | numeric | yes | Amounts ≥ 0 |
+| `effective_from`, `effective_to` | date | no / yes | Both included; rows of a worker never overlap (`payroll_workerpay_no_overlap`, GiST) |
+
+### `payroll_payrun` — Pay run {#payroll-payrun}
+
+Audited: creation and field edits by diff; every transition by its own event
+(`payroll.payrun.calculated` / `submitted` / `routed` / `approved` / `sent_back` / `posted` /
+`paid` / `voided` / `reversal_posted`, with the status change and meta) — workflow columns are
+excluded from the diff.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `year`, `sequence` | smallint, integer | no | Number `2026-25` = pay-date year + sequence (`payroll_run_number_unique`) |
+| `schedule_id` | bigint → `payroll_payschedule` | yes | Required for regular runs (`payroll_run_regular_has_schedule`) |
+| `run_type` | varchar(12) | no | `regular`, `bonus`, `termination`, `correction`, `reversal` |
+| `status` | varchar(12) | no | `draft` → `calculated` → `submitted` → `approved` → `posted` → `paid`; `voided` by a reversal |
+| `tax_method` | varchar(10) | no | `periodic` or `bonus` (T4127 bonus method; N-04 reads it) |
+| `period_start`, `period_end`, `pay_date` | date | no | End ≥ start (`payroll_run_period_window`); the journal is dated the pay date |
+| `stale` | boolean | no | Edited after the last calculation: can't be submitted |
+| `reverses_id` | bigint → `payroll_payrun` | yes | One-to-one; set exactly on reversal runs (`payroll_run_reversal_link`) |
+| `gross`, `benefits`, `employee_deductions`, `employer_contributions`, `net` | numeric(18, 2) | no | Sums of the lines |
+| `calculated_*`, `submitted_*`, `approved_*`, `posted_*`, `paid_at`, `voided_at` | timestamptz / → `accounts_user` | yes | Who and when per step; `approval_limit` = the approver's limit |
+| `journal_id` | bigint → `ledger_journalentry` | yes | One-to-one, `PROTECT`; required when posted or paid (`payroll_run_posted_has_journal`) |
+| `posting_key` | varchar(120) | no | Idempotency key, unique per organisation when set (`payroll_run_posting_key_unique`) |
+| `note` | varchar(500) | no | Off-cycle / reversal reason |
+
+Partial unique `payroll_run_one_regular_per_period`: one regular run per schedule and period among
+live runs that aren't voided.
+
+### `payroll_payrunline` — Pay-run line (one worker) {#payroll-payrunline}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `run_id` | bigint → `payroll_payrun` | no | `CASCADE`; one line per worker (`payroll_line_one_per_worker`) |
+| `worker_id` | bigint → `people_worker` | no | `PROTECT` |
+| `province`, `department_id`, `tracking` | varchar(2), bigint, jsonb | — | Snapshots: province of employment on the pay date; department and `{"department": code}` on the last day employed |
+| `pay_basis`, `rate`, `hours` | varchar(8), numeric, numeric | — | From `payroll_workerpay` |
+| `days_in_period`, `days_paid` | smallint | no | Calendar-day pro-rating; paid ≤ in period |
+| `gross`, `benefits`, `employee_deductions`, `employer_contributions`, `net` | numeric(18, 2) | no | Sums of the items; net = gross − deductions |
+
+### `payroll_payrunitem` — Pay-run item {#payroll-payrunitem}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `line_id` | bigint → `payroll_payrunline` | no | `CASCADE` |
+| `kind` | varchar(10) | no | `earning`, `deduction`, `benefit` (non-cash, not posted), `statutory`, `employer` |
+| `code` | varchar(40) | no | Stable key (`salary`, `hourly`, `cpp`, `ei`, `income_tax`, `cpp_employer`…); not empty; N-03 adds an item-type link beside it |
+| `quantity`, `rate`, `amount` | numeric | — / — / no | Amount signed (corrections may be negative) |
+| `account_id` | bigint → `ledger_account` | yes | Explicit account: wins over the GL mapping |
+| `manual` | boolean | no | Typed by a person: kept when the run is re-populated or recalculated |
+
+### `payroll_payrunapproval` — Pay-run approval step {#payroll-payrunapproval}
+
+Append-only: `action` (`submitted`, `approved`, `routed`, `sent_back`), `actor_id`, `amount`,
+`limit`, `approvers` (jsonb `[{"id", "name", "limit"}]`), `reason`.
+
+### `payroll_payrollglmap` — Payroll GL mapping {#payroll-payrollglmap}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `purpose` | varchar(24) | no | `gross_wages`, `employer_contributions` (expense), `cpp_payable` … `deductions_payable` (liability), `net_pay_clearing` (liability or bank) |
+| `department_id` | bigint → `people_department` | yes | Only for expense purposes (`payroll_glmap_department_for_expenses`) |
+| `account_id` | bigint → `ledger_account` | no | `PROTECT` |
+
+One row per purpose and department, and one default row per purpose, among live rows. Unmapped
+liabilities fall back to the chart's system accounts; gross wages must be mapped.
+
 ## Notifications (`notifications`) {#notifications}
 
 The notification centre (A-07); see [Notifications and email](../architecture/notifications.md).

@@ -1,11 +1,14 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
 
 class PayrollConfig(AppConfig):
     """Payroll — Canada (Component N). N-12 adds the CRA payroll tables as versioned data: the
-    edition template, ``PayrollEdition`` and its figures, the upload parser and validators, the
-    activation service and the edition resolver (ADR-0015)."""
+        edition template, ``PayrollEdition`` and its figures, the upload parser and validators, the
+        activation service and the edition resolver (ADR-0015). N-02 adds pay schedules and pay
+    runs: the state machine, population, approval, GL mapping, posting and reversal."""
 
     name = "numo9.payroll"
     label = "payroll"
@@ -14,6 +17,20 @@ class PayrollConfig(AppConfig):
     def ready(self) -> None:
         from django.db.models.signals import post_delete, post_save
 
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
+
+        SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
+
+        # Pay-run transition events in the audit viewer (N-02-T20): labels and ?scope=payroll.
+        from numo9.audit.presenter import ACTION_LABELS
+        from numo9.audit.query import register_scope
+
+        from .audit import ACTIONS, SCOPE_TYPES
+
+        ACTION_LABELS.update(ACTIONS)
+        register_scope("payroll", SCOPE_TYPES)
         from .models import PayrollEdition
         from .resolver import on_edition_change
 
@@ -30,3 +47,25 @@ class PayrollConfig(AppConfig):
         from .constants import on_edition_activated
 
         edition_activated.connect(on_edition_activated, dispatch_uid="payroll_constants_cache")
+
+
+def _sweep_run(organisation: Any) -> Any:
+    """A bonus run (no schedule needed) for the tenant sweep (N-02-T18)."""
+    import datetime as dt
+
+    from django.db import transaction
+
+    from numo9.tenancy.context import org_context
+
+    from .models import PayRun, PayRunType
+
+    with org_context(organisation), transaction.atomic():
+        run = PayRun(
+            organisation=organisation,
+            run_type=PayRunType.BONUS,
+            period_start=dt.date(2026, 12, 18),
+            period_end=dt.date(2026, 12, 18),
+            pay_date=dt.date(2026, 12, 18),
+        )
+        run.save()
+        return run

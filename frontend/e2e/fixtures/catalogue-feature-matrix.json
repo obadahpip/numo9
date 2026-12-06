@@ -34,7 +34,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 30,
-      "feature_count": 3
+      "feature_count": 4
     },
     {
       "code": "inventory",
@@ -867,6 +867,17 @@
       "area": "core",
       "action": "read",
       "is_read_only": true,
+      "product": "payroll",
+      "product_name": "Payroll",
+      "packages": []
+    },
+    {
+      "key": "payroll.core.write",
+      "description": "Run payroll: approve pay runs within approval limits and post them to the ledger",
+      "description_i18n_key": "catalogue.feature.payroll.core.write",
+      "area": "core",
+      "action": "write",
+      "is_read_only": false,
       "product": "payroll",
       "product_name": "Payroll",
       "packages": []

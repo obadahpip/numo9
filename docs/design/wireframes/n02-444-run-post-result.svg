@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Pay run wizard step 5 — Typed confirmation and result card">
+<title>Numo9 wireframe — Pay run wizard step 5 — Typed confirmation and result card</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Pay runs › Run 2026-25</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Pay run 2026-25 · Nov 22 – Dec 5, 2026</text>
+<rect x="24" y="146" width="1060" height="44" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="52" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="52" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="72" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Period</text>
+<line x1="222" y1="168" x2="240" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="262" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="262" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="282" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Hours &amp; earnings</text>
+<line x1="432" y1="168" x2="450" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="472" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="472" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="492" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Review</text>
+<line x1="642" y1="168" x2="660" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="682" cy="168" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="682" y="172" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="702" y="173" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Approve</text>
+<line x1="852" y1="168" x2="870" y2="168" stroke="#5B6472" stroke-width="1"/>
+<circle cx="892" cy="168" r="12" fill="#111111" stroke="#111111" stroke-width="1.5"/>
+<text x="892" y="172" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="912" y="173" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Post &amp; pay</text>
+<rect x="24" y="206" width="1060" height="330" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="44" y="222" width="86" height="22" rx="11" fill="#ECFDF3" stroke="#067647" stroke-width="1"/>
+<text x="87.0" y="237" font-size="11" fill="#067647" font-weight="700" text-anchor="middle">✓ Posted</text>
+<text x="144" y="238" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Run 2026-25 posted on Dec 7, 2026 by Dana Lee — payroll journal dated Dec 11, 2026 (pay date)</text>
+<rect x="44" y="262" width="300" height="40" rx="6" fill="#FFFFFF" stroke="#175CD3" stroke-width="1"/>
+<text x="60" y="287" font-size="13" fill="#175CD3" font-weight="700" text-anchor="start">↗ Journal 1482 (payroll)</text>
+<text x="364" y="287" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Opens the posted journal: lines by employee, department tracking</text>
+<rect x="44" y="310" width="300" height="40" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="60" y="335" font-size="13" fill="#98A2B3" font-weight="600" text-anchor="start">🔒 Payroll register</text>
+<text x="364" y="335" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Available after N-05 (stubs &amp; register)</text>
+<rect x="44" y="358" width="300" height="40" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="60" y="383" font-size="13" fill="#98A2B3" font-weight="600" text-anchor="start">🔒 Direct-deposit file (CPA 005)</text>
+<text x="364" y="383" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Available after N-06 (EFT file)</text>
+<rect x="44" y="406" width="300" height="40" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="60" y="431" font-size="13" fill="#98A2B3" font-weight="600" text-anchor="start">🔒 Pay stubs (12)</text>
+<text x="364" y="431" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Available after N-05 (stubs &amp; register)</text>
+<circle cx="1094" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1094" y="304" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="44" y="468" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Post again is disabled: a run posts once (the same request repeated returns this result). Corrections: Reverse run.</text>
+<circle cx="1094" cy="464" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1094" y="468" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="44" y="488" width="160" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="124.0" y="508.0" font-size="12" fill="#98A2B3" font-weight="700" text-anchor="middle">Post run</text>
+<rect x="214" y="488" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="294.0" y="508.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Reverse run…</text>
+<rect x="384" y="488" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="464.0" y="508.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Mark as paid</text>
+<rect x="24" y="556" width="1060" height="270" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="582" font-size="13" fill="#5B6472" font-weight="700" text-anchor="start">Before posting — typed confirmation (dialog)</text>
+<rect x="44" y="596" width="620" height="220" rx="10" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="64" y="626" font-size="17" fill="#111111" font-weight="700" text-anchor="start">Post pay run 2026-25?</text>
+<text x="64" y="650" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Posting is permanent. It creates one payroll journal for 24,850.12 dated</text>
+<text x="64" y="668" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 11, 2026 (gross 22,940.00 · net 17,195.16 · employer 1,910.12).</text>
+<text x="64" y="694" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Type the period to confirm: Nov 22 – Dec 5, 2026</text>
+<rect x="64" y="704" width="580" height="34" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="76" y="726" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Nov 22 – Dec 5, 20|</text>
+<text x="64" y="758" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">The Post button stays disabled until the text matches exactly.</text>
+<rect x="334" y="772" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="404.0" y="792.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="484" y="772" width="160" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="564.0" y="792.0" font-size="12" fill="#98A2B3" font-weight="700" text-anchor="middle">Post 24,850.12</text>
+<circle cx="674" cy="694" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="674" y="698" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="684" y="596" width="380" height="110" rx="6" fill="#FEF3F2" stroke="#B42318" stroke-width="1"/>
+<text x="698" y="620" font-size="12" fill="#B42318" font-weight="700" text-anchor="start">✕ Fix before continuing (example)</text>
+<text x="698" y="642" font-size="12" fill="#111111" font-weight="400" text-anchor="start">This pay run can't be posted because the Payroll</text>
+<text x="698" y="660" font-size="12" fill="#111111" font-weight="400" text-anchor="start">lock date is Oct 31, 2026. Ask an adviser to move</text>
+<text x="698" y="678" font-size="12" fill="#111111" font-weight="400" text-anchor="start">the lock date or change the pay date.</text>
+<circle cx="1074" cy="650" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1074" y="654" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="684" y="730" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Missing GL mapping is refused the same way, naming</text>
+<text x="684" y="748" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">the purpose and department (“Gross wages expense —</text>
+<text x="684" y="766" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Warehouse”) with a link to Payroll settings › GL mapping.</text>
+<rect x="1104" y="146" width="312" height="520" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1120" y="174" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Run summary</text>
+<text x="1120" y="194" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Run 2026-25 · Bi-weekly · 12 employees</text>
+<text x="1120" y="226" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Gross pay</text>
+<text x="1400" y="226" font-size="13" fill="#111111" font-weight="600" text-anchor="end">22,940.00</text>
+<text x="1120" y="252" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Employee deductions</text>
+<text x="1400" y="252" font-size="13" fill="#111111" font-weight="600" text-anchor="end">5,744.84</text>
+<text x="1120" y="278" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· CPP</text>
+<text x="1400" y="278" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">1,250.37</text>
+<text x="1120" y="304" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· EI</text>
+<text x="1400" y="304" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">373.92</text>
+<text x="1120" y="330" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· Income tax</text>
+<text x="1400" y="330" font-size="12" fill="#5B6472" font-weight="400" text-anchor="end">4,120.55</text>
+<text x="1120" y="356" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Net pay (take-home)</text>
+<text x="1400" y="356" font-size="13" fill="#111111" font-weight="600" text-anchor="end">17,195.16</text>
+<text x="1120" y="382" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Employer cost</text>
+<text x="1400" y="382" font-size="13" fill="#111111" font-weight="600" text-anchor="end">1,910.12</text>
+<text x="1120" y="408" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">· CPP + EI (1.4×) + EHT</text>
+<line x1="1120" y1="426" x2="1400" y2="426" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1120" y="450" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Cash needed</text>
+<text x="1400" y="450" font-size="14" fill="#111111" font-weight="700" text-anchor="end">24,850.12</text>
+<text x="1120" y="470" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Net pay 17,195.16 + remittance 7,518.70 + EHT 136.26</text>
+<text x="1120" y="494" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Approval amount (gross + employer cost)</text>
+<text x="1400" y="514" font-size="13" fill="#111111" font-weight="700" text-anchor="end">24,850.12</text>
+<text x="1120" y="544" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Tables: T4127 July 2026 (pay date Dec 11, 2026)</text>
+<line x1="24" y1="836" x2="1416" y2="836" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="848" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84.0" y="868.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">‹ Approve</text>
+<rect x="884" y="848" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="984.0" y="868.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Back to pay runs ›</text>
+</svg>

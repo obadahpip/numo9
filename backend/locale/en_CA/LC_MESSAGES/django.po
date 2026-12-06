@@ -23302,3 +23302,468 @@ msgstr ""
 #, python-format
 msgid "There is no %(year)s statutory holiday calendar for %(jurisdiction)s yet."
 msgstr ""
+
+msgid "Bi-weekly"
+msgstr ""
+
+msgid "Semi-monthly"
+msgstr ""
+
+msgid "Previous business day"
+msgstr ""
+
+msgid "Next business day"
+msgstr ""
+
+msgid "No adjustment"
+msgstr ""
+
+msgid "pay periods a year"
+msgstr ""
+
+msgid "Used to annualise pay for income tax (T4127 factor P)."
+msgstr ""
+
+msgid "first day of a pay period"
+msgstr ""
+
+msgid "Pay periods repeat from this day."
+msgstr ""
+
+msgid "days from period end to pay date"
+msgstr ""
+
+msgid "0 pays on the last day of the period; 6 pays six days after it."
+msgstr ""
+
+msgid "pay date on a holiday or weekend"
+msgstr ""
+
+msgid "statutory holidays of"
+msgstr ""
+
+msgid "Empty: the organisation's province."
+msgstr ""
+
+msgid "pay schedule"
+msgstr ""
+
+msgid "pay schedules"
+msgstr ""
+
+msgid "Give the pay schedule a name."
+msgstr ""
+
+#, python-format
+msgid "There's already a pay schedule called %(name)s."
+msgstr ""
+
+msgid "Choose weekly, bi-weekly, semi-monthly or monthly."
+msgstr ""
+
+msgid "Semi-monthly periods run from the 1st to the 15th and from the 16th to the end of the month: start on the 1st or the 16th."
+msgstr ""
+
+msgid "Monthly periods start on the 1st to the 28th, so every month has one."
+msgstr ""
+
+#, python-format
+msgid "The pay date is from %(min)s to %(max)s days after the last day of the period."
+msgstr ""
+
+msgid "Bonus"
+msgstr ""
+
+msgid "Termination"
+msgstr ""
+
+msgid "Correction"
+msgstr ""
+
+msgid "Periodic (per pay period)"
+msgstr ""
+
+msgid "Bonus method (lump sum)"
+msgstr ""
+
+msgid "Salary"
+msgstr ""
+
+msgid "Hourly"
+msgstr ""
+
+msgid "No regular pay"
+msgstr ""
+
+msgid "Earning"
+msgstr ""
+
+msgid "Deduction"
+msgstr ""
+
+msgid "Taxable benefit"
+msgstr ""
+
+msgid "Statutory deduction"
+msgstr ""
+
+msgid "Employer contribution"
+msgstr ""
+
+msgid "number in the year"
+msgstr ""
+
+msgid "run type"
+msgstr ""
+
+msgid "income tax method"
+msgstr ""
+
+msgid "pay date"
+msgstr ""
+
+msgid "needs recalculation"
+msgstr ""
+
+msgid "Something changed after the last calculation."
+msgstr ""
+
+msgid "gross pay"
+msgstr ""
+
+msgid "taxable benefits"
+msgstr ""
+
+msgid "employee deductions"
+msgstr ""
+
+msgid "employer contributions"
+msgstr ""
+
+msgid "net pay"
+msgstr ""
+
+msgid "calculated at"
+msgstr ""
+
+msgid "calculated by"
+msgstr ""
+
+msgid "approver's limit"
+msgstr ""
+
+msgid "payroll journal"
+msgstr ""
+
+msgid "pay run"
+msgstr ""
+
+#, python-format
+msgid "Pay run %(number)s"
+msgstr ""
+
+msgid "A regular pay run belongs to a pay schedule."
+msgstr ""
+
+msgid "employee"
+msgstr ""
+
+msgid "pay basis"
+msgstr ""
+
+msgid "days in the period"
+msgstr ""
+
+msgid "days paid"
+msgstr ""
+
+msgid "pay run line"
+msgstr ""
+
+msgid "pay run lines"
+msgstr ""
+
+msgid "entered by a person"
+msgstr ""
+
+msgid "pay run item"
+msgstr ""
+
+msgid "pay run items"
+msgstr ""
+
+#, python-format
+msgid "%(run)s is %(status)s: it can't become %(target)s."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is %(status)s: its lines can't change. Send it back to be recalculated first, or correct a posted run with a reversal."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is %(status)s: only a draft or calculated run can be calculated."
+msgstr ""
+
+#, python-format
+msgid "%(run)s has no employees yet. Add the people to pay, then calculate."
+msgstr ""
+
+#, python-format
+msgid "%(run)s changed after it was calculated. Recalculate it, then submit."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s's net pay is negative (%(net)s). Reduce the deductions or add earnings before submitting."
+msgstr ""
+
+#, python-format
+msgid "Say why the pay run is sent back (at least %(min)d characters)."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is %(status)s: only a submitted or approved run can be sent back."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is %(status)s: only a draft or calculated run can be discarded."
+msgstr ""
+
+msgid "Regular hours"
+msgstr ""
+
+#, python-format
+msgid "%(worker)s is a contractor: contractors are paid without source deductions, outside regular pay runs."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s isn't employed between %(start)s and %(end)s, so they can't be paid in this regular run. Use a termination run for final pay."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s is already in %(run)s."
+msgstr ""
+
+msgid "annual salary"
+msgstr ""
+
+msgid "hours per pay period"
+msgstr ""
+
+msgid "worker pay"
+msgstr ""
+
+msgid "The employee already has pay set up for some of these days."
+msgstr ""
+
+msgid "Enter the annual salary."
+msgstr ""
+
+msgid "Enter the hourly rate."
+msgstr ""
+
+msgid "Choose salary or hourly."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is waiting for your approval"
+msgstr ""
+
+#, python-format
+msgid "%(person)s submitted a pay run of %(amount)s paid on %(pay_date)s (%(period)s)."
+msgstr ""
+
+#, python-format
+msgid "%(run)s was sent to you for approval"
+msgstr ""
+
+#, python-format
+msgid "%(person)s can approve pay runs up to %(limit)s; this one is %(amount)s, paid on %(pay_date)s. Please review and approve it."
+msgstr ""
+
+#, python-format
+msgid "%(run)s was approved"
+msgstr ""
+
+#, python-format
+msgid "%(person)s approved your pay run of %(amount)s. It can be posted now."
+msgstr ""
+
+#, python-format
+msgid "%(run)s was sent back"
+msgstr ""
+
+#, python-format
+msgid "%(person)s sent your pay run back: %(reason)s"
+msgstr ""
+
+msgid "Submitted for approval"
+msgstr ""
+
+msgid "Sent to the next approver"
+msgstr ""
+
+msgid "Sent back"
+msgstr ""
+
+msgid "approval amount"
+msgstr ""
+
+msgid "their limit"
+msgstr ""
+
+msgid "approvers named"
+msgstr ""
+
+msgid "pay run approval step"
+msgstr ""
+
+msgid "pay run approval steps"
+msgstr ""
+
+#, python-format
+msgid "No account is mapped for “%(purpose)s” (%(department)s). Map it in Payroll settings › GL mapping."
+msgstr ""
+
+#, python-format
+msgid "No account is mapped for “%(purpose)s”. Map it in Payroll settings › GL mapping."
+msgstr ""
+
+#, python-format
+msgid "Payroll doesn't know where to post “%(code)s” (%(kind)s). Give the item an account or use a known code."
+msgstr ""
+
+msgid "Gross wages expense"
+msgstr ""
+
+msgid "Employer contributions expense"
+msgstr ""
+
+msgid "Income tax withheld (CRA)"
+msgstr ""
+
+msgid "Quebec income tax withheld (Revenu Québec)"
+msgstr ""
+
+msgid "Other deductions payable"
+msgstr ""
+
+msgid "Net pay clearing or bank"
+msgstr ""
+
+msgid "for"
+msgstr ""
+
+msgid "payroll GL mapping"
+msgstr ""
+
+msgid "payroll GL mappings"
+msgstr ""
+
+msgid "Only expense accounts are mapped per department."
+msgstr ""
+
+msgid "Choose one of this organisation's accounts."
+msgstr ""
+
+#, python-format
+msgid "%(purpose)s posts to an expense account; %(account)s isn't one."
+msgstr ""
+
+msgid "Net pay posts to a liability (clearing) or a bank account."
+msgstr ""
+
+#, python-format
+msgid "%(purpose)s posts to a liability account; %(account)s isn't one."
+msgstr ""
+
+#, python-format
+msgid "%(purpose)s is already mapped for this department."
+msgstr ""
+
+#, python-format
+msgid "This pay run can't be posted because the %(module)s lock date is %(date)s. Ask an adviser to move the lock date or change the pay date."
+msgstr ""
+
+#, python-format
+msgid "%(run)s · %(start)s – %(end)s"
+msgstr ""
+
+#, python-format
+msgid "%(run)s is already posted (journal %(journal)s): a pay run posts once."
+msgstr ""
+
+#, python-format
+msgid "Say why the pay run is reversed (at least %(min)d characters)."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is itself a reversal: it can't be reversed. Prepare a new run."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is already reversed."
+msgstr ""
+
+#, python-format
+msgid "%(run)s isn't posted, so there is nothing to reverse. Send it back or discard it instead."
+msgstr ""
+
+#, python-format
+msgid "Reversal of %(run)s: %(reason)s"
+msgstr ""
+
+msgid "Choose bonus, termination or correction for an off-cycle pay run."
+msgstr ""
+
+msgid "Say what the correction run corrects (which run, which amounts)."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s has no termination date: a termination run pays final amounts to people who are leaving. Terminate them first."
+msgstr ""
+
+msgid "Run payroll: approve pay runs within approval limits and post them to the ledger"
+msgstr ""
+
+msgid "See pay runs: totals, approval history and the payroll journal (never SIN or bank)"
+msgstr ""
+
+msgid "Approve pay runs within your pay-run approval limit (never your own)"
+msgstr ""
+
+msgid "Post approved pay runs to the ledger as payroll journals"
+msgstr ""
+
+msgid "There's no pay run with this id in this organisation."
+msgstr ""
+
+#, python-format
+msgid "Type the run number %(number)s to confirm the posting."
+msgstr ""
+
+msgid "Pay run calculated"
+msgstr ""
+
+msgid "Pay run submitted for approval"
+msgstr ""
+
+msgid "Pay run sent to the next approver (over the limit)"
+msgstr ""
+
+msgid "Pay run approved"
+msgstr ""
+
+msgid "Pay run sent back"
+msgstr ""
+
+msgid "Pay run posted"
+msgstr ""
+
+msgid "Pay run marked as paid"
+msgstr ""
+
+msgid "Pay run voided by a reversal"
+msgstr ""
+
+msgid "Reversal run posted"
+msgstr ""
