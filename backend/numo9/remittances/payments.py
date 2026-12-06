@@ -25,6 +25,14 @@ the remittance:
    N-07-T08 audit event and deadline hooks), and an audit event
    ``remittances.remittance.payment_recorded`` (method, confirmation, amount, bank, journal).
 
+``record_payment(remittance, reference=…, paid_on=…, bank_account=…, user=…)`` (N-07-T10) — the
+manual flow until G-09: a person (signed in — ``remittances.payment.person``) records a payment
+made in their bank or CRA My Business Account with its reference, date (not in the future —
+``remittances.payment.future``; not before the period starts — ``remittances.payment.early``) and
+bank account; it is ``mark_paid`` with ``method = manual`` (same journal, idempotency per
+reference, audit with the person). When the payment takes the bank below zero the ledger's
+negative-cash policy applies (F-07: a warning needs ``override_reason``).
+
 Paid **only** after the G-09 confirmation or a person's manual record with a reference (N-07
 business rule); both are audited with who did it.
 """
@@ -295,3 +303,55 @@ def mark_paid(
         )
         sync(current, actor=person)
         return PaymentResult(payment, entry, True)
+
+
+def record_payment(
+    remittance: Remittance,
+    *,
+    reference: str,
+    paid_on: dt.date | None,
+    bank_account: Any,
+    user: Any,
+    amount: Decimal | None = None,
+    idempotency_key: str = "",
+    override_reason: str = "",
+) -> PaymentResult:
+    """A person records a payment made outside Numo9 (module docstring, N-07-T10)."""
+    from numo9.contacts.models import organisation_today
+
+    if not getattr(user, "is_authenticated", False):
+        raise _refuse(
+            "user",
+            _("Sign in to record a payment: it is recorded with your name."),
+            "remittances.payment.person",
+        )
+    if paid_on is None:
+        raise _refuse(
+            "paid_on", _("Enter the date the payment was made."), "remittances.payment.date"
+        )
+    today = organisation_today(remittance.organisation)
+    if paid_on > today:
+        raise _refuse(
+            "paid_on",
+            _("Record a payment once it is made: %(date)s is in the future."),
+            "remittances.payment.future",
+            date=paid_on.isoformat(),
+        )
+    if paid_on < remittance.period_start:
+        raise _refuse(
+            "paid_on",
+            _("The payment date is before the remitting period starts (%(start)s)."),
+            "remittances.payment.early",
+            start=remittance.period_start.isoformat(),
+        )
+    return mark_paid(
+        remittance,
+        reference,
+        bank_account,
+        amount=amount,
+        paid_on=paid_on,
+        user=user,
+        method=PaymentMethod.MANUAL,
+        idempotency_key=idempotency_key,
+        override_reason=override_reason,
+    )

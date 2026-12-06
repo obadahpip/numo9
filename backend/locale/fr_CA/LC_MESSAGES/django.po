@@ -28521,3 +28521,16 @@ msgstr "Il ne reste rien à payer pour %(remittance)s."
 #, python-format
 msgid "Pay more than 0.00 and at most the balance of %(balance)s."
 msgstr "Payez plus de 0,00 et au plus le solde de %(balance)s."
+
+msgid "Sign in to record a payment: it is recorded with your name."
+msgstr "Connectez-vous pour enregistrer un paiement : il est enregistré à votre nom."
+
+msgid "Enter the date the payment was made."
+msgstr "Entrez la date à laquelle le paiement a été fait."
+
+#, python-format
+msgid "Record a payment once it is made: %(date)s is in the future."
+msgstr "Enregistrez un paiement une fois qu’il est fait : le %(date)s est dans le futur."
+
+msgid "The payment date is before the remitting period starts (%(start)s)."
+msgstr "La date de paiement précède le début de la période de versement (%(start)s)."

@@ -26660,3 +26660,17 @@ msgstr ""
 #, python-format
 msgid "Pay more than 0.00 and at most the balance of %(balance)s."
 msgstr ""
+
+msgid "Sign in to record a payment: it is recorded with your name."
+msgstr ""
+
+msgid "Enter the date the payment was made."
+msgstr ""
+
+#, python-format
+msgid "Record a payment once it is made: %(date)s is in the future."
+msgstr ""
+
+#, python-format
+msgid "The payment date is before the remitting period starts (%(start)s)."
+msgstr ""
