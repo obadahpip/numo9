@@ -301,3 +301,22 @@ accountants, the five product pages, about — published — and the five legal 
 4 pricing FAQ items). The copy is original Numo9 placeholder wording **for client review**
 (revision note "Initial page set: placeholder copy for client review"); legal pages stay drafts
 until Profitex supplies their text; French versions come with Phase 6.
+
+## Block renderer (Q-03-T13)
+
+- **Components** — `packages/ui/src/web-blocks/WebBlocks.tsx` (exported from `@numo9/ui`):
+  `HeroBlock`, `FeatureGridBlock`, `ProductHighlightBlock`, `ComparisonBlock`, `PricingEmbedBlock`,
+  `FaqBlock`, `CtaBlock`, `RichTextBlock`, `ImageBlock`. Plain props (translated text, resolved
+  images), original Numo9 design on the design tokens: tones light / dark / brand (yellow surface
+  with black text, never yellow text on white), 44 px action targets, comparison cells that speak
+  "Included" / "Not included", FAQ as native `<details>`, images with `srcSet`, width / height and
+  lazy loading. Rich text and FAQ answers are inserted as HTML only because the CMS sanitises them
+  on save. Stories: `Website/Blocks` in Storybook, one per block type.
+- **Renderer** — `frontend/src/website/cms/BlockRenderer.tsx`: `RENDERERS` maps every block type to
+  its component (typed by `types.ts`); images from the page's `media` map (alt text in the page's
+  language, renditions as `srcSet`), FAQ topic blocks from `faq_topics`, product names and table
+  words from the message catalogue, the first hero as the page's `h1`. The pricing embed renders
+  `renderPricing(data)` — **integration point for the live pricing table of Q-01** — and a link to
+  `/pricing` until it is given. A block of an unknown type is skipped.
+- **Contract tests** — the stories test and the renderer test read the backend schema folder: a
+  new block type without a story, a TypeScript type or a renderer fails the frontend tests.
