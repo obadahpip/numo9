@@ -11063,7 +11063,6 @@
       "confirmSummary": "La comptabilisation est définitive. Elle crée une écriture de paie de {amount} datée du {payDate} (brut {gross} · net {net} · employeur {employer}), pour la période du {period}.",
       "confirmTitle": "Comptabiliser la paie {number}?",
       "deductions": "Retenues de l’employé",
-      "earlierSteps": "Cette paie a le statut « {status} ». L’étape de vérification (écarts et détail par employé) s’ouvrira ici une fois le calcul des retenues obligatoires en place; la paie l’attend avant de pouvoir être soumise pour approbation.",
       "employer": "Coût pour l’employeur",
       "gross": "Paie brute",
       "history": "Historique d’approbation",
@@ -11843,6 +11842,28 @@
       "noteBonusNoRegular": "Aucune paie régulière n'a été trouvée : le paiement a été imposé comme s'il s'agissait du seul revenu de l'année.",
       "noteBonusEstimate": "La paie régulière par période a été estimée à partir du dossier de paie de l'employé (salaire ou taux horaire).",
       "noteOther": "Note : {code}"
+    },
+    "review": {
+      "loading": "Chargement du calcul…",
+      "unavailable": "Le calcul ne peut pas être affiché pour le moment. Réessayez dans un instant.",
+      "breakdownTitle": "Ventilation par employé",
+      "breakdownLabel": "Ventilation de {count, plural, one {# employé} other {# employés}} : brut, retenues à la source, paie nette et coût pour l'employeur",
+      "colEmployee": "Employé",
+      "colProvince": "Prov.",
+      "colGross": "Brut",
+      "colPension": "RPC/RRQ",
+      "colPremiums": "AE/RQAP",
+      "colTax": "Impôt",
+      "colOther": "Autres ret.",
+      "colNet": "Paie nette",
+      "colEmployer": "Coût employeur",
+      "totals": "Totaux",
+      "qppSuffix": "{amount} RRQ",
+      "includesSecond": "dont {plan} {amount}",
+      "includesQpip": "dont RQAP {amount}",
+      "notCalculated": "Non calculé",
+      "maximaTitle": "Maximums atteints avec cette paie",
+      "back": "‹ Heures et gains"
     }
   },
   "formulas": {

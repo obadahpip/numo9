@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1874   Remaining: 913   Progress: 67.24%
+TOTAL ATOMIC TASKS: 2787   Completed: 1875   Remaining: 912   Progress: 67.28%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2254,7 +2254,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-04-T23 — Property tests: net = gross − Σ deductions; YTD maxima never exceeded across random run sequences; employer EI = 1.4 × employee
 ✅ N-04-T24 — API: /payroll/runs/{id}/lines/{id}/explain/ returns trace
 ❌ N-04-T25 — Explain drawer UI (variables, values, formula names, edition)
-❌ N-04-T26 — Per-employee breakdown table + maxima badges in review step
+✅ N-04-T26 — Per-employee breakdown table + maxima badges in review step
 ❌ N-04-T27 — i18n of trace labels; docs: calculation reference (formula ↔ code map)
 
 [N-12]

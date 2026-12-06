@@ -197,6 +197,20 @@ export interface GridLine {
   employer_contributions: string;
   net: string;
   items: GridItem[];
+  /** The statutory calculation of the line (N-04-T26): status, maxima reached, warnings. */
+  statutory?: LineStatutory;
+}
+
+export interface LineStatutory {
+  status: "calculated" | "not_calculated" | "never_calculated";
+  maxima: {
+    code: "cpp" | "cpp2" | "qpp" | "qpp2" | "ei" | "qpip";
+    label: string;
+    year: number | null;
+    maximum: string | null;
+    deducted: string;
+  }[];
+  warnings: string[];
 }
 
 export interface RunGrid {

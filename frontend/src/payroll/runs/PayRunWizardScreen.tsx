@@ -6,7 +6,8 @@
  * approved, posted, paid or voided one (N-02-T18) — and the persistent summary rail. A draft or
  * calculated run may go back to earlier steps (`?step=1`); step 2 is hours & earnings (N-02-T16,
  * `?worker=` focuses an employee's row, with the "Statutory holidays in this period" panel under it,
- * N-13-T11), step 3 (review, N-02-T17 — needs N-04) isn't built yet.
+ * N-13-T11), step 3 the review of a calculated run (per-employee breakdown with maxima badges and
+ * "Explain this deduction", N-04-T25/T26).
  */
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
@@ -20,6 +21,7 @@ import { HoursStep } from "./HoursStep";
 import { rm } from "./messages";
 import { PeriodStep } from "./PeriodStep";
 import { PostStep } from "./PostStep";
+import { ReviewStep } from "./ReviewStep";
 import { RunStepper } from "./RunStepper";
 import { payRunApi, stepOf, type PayRunSummary } from "./runApi";
 import { SummaryRail } from "./SummaryRail";
@@ -107,11 +109,7 @@ export function PayRunWizardScreen({
               onChanged={() => void load()}
             />
           )}
-          {step === 3 && (
-            <p className="text-sm text-fg-muted">
-              {fm(rm.earlierSteps, { status: run.status_label.toLowerCase() })}
-            </p>
-          )}
+          {step === 3 && <ReviewStep org={org} run={run} onBack={() => goTo(2)} />}
         </div>
         <SummaryRail run={run} />
       </div>

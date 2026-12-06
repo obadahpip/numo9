@@ -88,3 +88,14 @@ def maxima(trace: dict[str, Any] | None) -> list[dict[str, Any]]:
             }
         )
     return rows
+
+
+def line_statutory(trace: dict[str, Any] | None) -> dict[str, Any]:
+    """The statutory summary of a line for the review grid (N-04-T26): ``status`` (``calculated``,
+    ``not_calculated``, ``never_calculated``), the maxima reached and the warning codes."""
+    trace = trace or {}
+    return {
+        "status": str(trace.get("status") or "never_calculated"),
+        "maxima": maxima(trace),
+        "warnings": list(trace.get("warnings") or []),
+    }

@@ -11063,7 +11063,6 @@
       "confirmSummary": "Posting is permanent. It creates one payroll journal for {amount} dated {payDate} (gross {gross} · net {net} · employer {employer}), for {period}.",
       "confirmTitle": "Post pay run {number}?",
       "deductions": "Employee deductions",
-      "earlierSteps": "This run is {status}. The review step (variances and the per-employee breakdown) opens here once the statutory calculation is built; the run waits for it before it can be submitted for approval.",
       "employer": "Employer cost",
       "gross": "Gross pay",
       "history": "Approval history",
@@ -11843,6 +11842,28 @@
       "noteBonusNoRegular": "No regular pay was found, so the payment was taxed as if it were the year's only income.",
       "noteBonusEstimate": "Regular pay per period was estimated from the employee's pay record (salary or hourly rate).",
       "noteOther": "Note: {code}"
+    },
+    "review": {
+      "loading": "Loading the calculation…",
+      "unavailable": "The calculation can't be shown right now. Try again in a moment.",
+      "breakdownTitle": "Per-employee breakdown",
+      "breakdownLabel": "Breakdown of {count, plural, one {# employee} other {# employees}}: gross, source deductions, net pay and employer cost",
+      "colEmployee": "Employee",
+      "colProvince": "Prov.",
+      "colGross": "Gross",
+      "colPension": "CPP/QPP",
+      "colPremiums": "EI/QPIP",
+      "colTax": "Income tax",
+      "colOther": "Other ded.",
+      "colNet": "Net pay",
+      "colEmployer": "Employer cost",
+      "totals": "Totals",
+      "qppSuffix": "{amount} QPP",
+      "includesSecond": "incl. {plan} {amount}",
+      "includesQpip": "incl. QPIP {amount}",
+      "notCalculated": "Not calculated",
+      "maximaTitle": "Maximums reached on this run",
+      "back": "‹ Hours & earnings"
     }
   },
   "formulas": {

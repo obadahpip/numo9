@@ -19,7 +19,9 @@ full run API (N-02-T13).
   per province (from ``PayRun.constants_snapshot``, N-01-T04; null before one).
   ``DELETE runs/<id>`` discards a draft or calculated run (``payroll.runs.prepare``).
 - ``GET runs/<id>/lines`` — the hours & earnings grid: one row per employee with pay basis,
-  rate, days paid of days in the period, hours, figures and items; ``PATCH`` ``{"changes": [{"op":
+  rate, days paid of days in the period, hours, figures and items, and ``statutory`` — the
+  calculation status, the maxima reached and warnings (``review.line_statutory``, N-04-T26);
+  ``PATCH`` ``{"changes": [{"op":
   "set_hours" | "add_item" | "change_item" | "remove_item" | "add_worker" | "remove_line", …}]}``
   applies them all or none (the run becomes stale when calculated). ``payroll.runs.prepare``.
 - ``GET runs/<id>/preflight`` — the pre-flight checklist (N-02-T06).
@@ -627,6 +629,7 @@ def _item_json(item: Any) -> dict[str, Any]:
 
 def grid(run: PayRun) -> dict[str, Any]:
     from .models import PayRunLine
+    from .review import line_statutory
 
     lines = (
         PayRunLine.objects.filter(run=run)
@@ -663,6 +666,7 @@ def grid(run: PayRun) -> dict[str, Any]:
                 "employer_contributions": _money(line.employer_contributions),
                 "net": _money(line.net),
                 "items": [_item_json(i) for i in line.items.all()],
+                "statutory": line_statutory(line.trace),
             }
             for line in lines
         ],
