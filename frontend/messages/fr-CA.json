@@ -13064,6 +13064,19 @@
       "zeroRated": "Détaxé"
     },
     "unitRequired": "Précisez ce qu’est une unité (employé, feuillet, heure…).",
-    "unreadable": "Ce n’est pas un montant."
+    "unreadable": "Ce n’est pas un montant.",
+    "card": {
+      "archived": "Archivé — ne peut pas être acheté",
+      "buy": "Acheter",
+      "clientSees": "Ce que voit le client",
+      "noPrice": "Prix à venir",
+      "perMonth": "/ mois",
+      "perQuarter": "/ trimestre",
+      "perUnit": "/ {unit}",
+      "perYear": "/ an",
+      "plusTax": "+ taxes",
+      "sameAsPortal": "La même carte que vos clients voient dans le portail.",
+      "untitled": "Nouveau service"
+    }
   }
 }

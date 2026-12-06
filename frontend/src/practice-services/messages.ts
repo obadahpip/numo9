@@ -415,4 +415,55 @@ export const m = defineMessages({
     defaultMessage: "That isn't an amount.",
     description: "Money input can't read the text",
   },
+  cardClientSees: {
+    id: "practiceServices.card.clientSees",
+    defaultMessage: "Client sees",
+    description: "Heading over the live preview of the portal card",
+  },
+  cardSameAsPortal: {
+    id: "practiceServices.card.sameAsPortal",
+    defaultMessage: "The same card your clients see in the portal.",
+    description: "Note under the preview card",
+  },
+  cardPerMonth: {
+    id: "practiceServices.card.perMonth",
+    defaultMessage: "/ month",
+    description: "After a monthly price",
+  },
+  cardPerQuarter: {
+    id: "practiceServices.card.perQuarter",
+    defaultMessage: "/ quarter",
+    description: "After a quarterly price",
+  },
+  cardPerYear: {
+    id: "practiceServices.card.perYear",
+    defaultMessage: "/ year",
+    description: "After an annual price",
+  },
+  cardPerUnit: {
+    id: "practiceServices.card.perUnit",
+    defaultMessage: "/ {unit}",
+    description: "After a per-unit price, e.g. / employee",
+  },
+  cardPlusTax: {
+    id: "practiceServices.card.plusTax",
+    defaultMessage: "+ tax",
+    description: "After a price when GST/HST (or HST, QST) is added at checkout",
+  },
+  cardBuy: { id: "practiceServices.card.buy", defaultMessage: "Buy", description: "Button" },
+  cardArchived: {
+    id: "practiceServices.card.archived",
+    defaultMessage: "Archived — can't be bought",
+    description: "Instead of Buy on an archived service",
+  },
+  cardNoPrice: {
+    id: "practiceServices.card.noPrice",
+    defaultMessage: "Price to come",
+    description: "A preview before a price is entered",
+  },
+  cardUntitled: {
+    id: "practiceServices.card.untitled",
+    defaultMessage: "New service",
+    description: "Preview title before a name is typed",
+  },
 });

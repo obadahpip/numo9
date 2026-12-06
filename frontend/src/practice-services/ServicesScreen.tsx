@@ -22,6 +22,7 @@ import { useFormatMessage, type FormatMessage } from "@/i18n";
 
 import { refusal, servicesApi, type Service, type ServicePrice } from "./api";
 import { m } from "./messages";
+import { cardFromValues, ServiceCard } from "./ServiceCard";
 import { ServiceEditor } from "./ServiceEditor";
 
 function useLabels(t: FormatMessage): DataGridLabels {
@@ -289,6 +290,16 @@ export function ServicesScreen({ practice }: { practice: string }) {
         open={editing !== null}
         onOpenChange={(open) => (open ? undefined : setEditing(null))}
         onSaved={(service) => void saved(service)}
+        preview={(values, taxCodes) => (
+          <div className="flex flex-col gap-2" data-client-sees="">
+            <h3 className="text-sm font-bold text-fg-muted">{t(m.cardClientSees)}</h3>
+            <ServiceCard
+              data={cardFromValues(values, taxCodes, editing?.service ?? null)}
+              headingLevel={4}
+            />
+            <p className="text-xs text-fg-muted">{t(m.cardSameAsPortal)}</p>
+          </div>
+        )}
       />
     </div>
   );

@@ -13064,6 +13064,19 @@
       "zeroRated": "Zero-rated"
     },
     "unitRequired": "Say what one unit is (employee, slip, hour…).",
-    "unreadable": "That isn't an amount."
+    "unreadable": "That isn't an amount.",
+    "card": {
+      "archived": "Archived — can't be bought",
+      "buy": "Buy",
+      "clientSees": "Client sees",
+      "noPrice": "Price to come",
+      "perMonth": "/ month",
+      "perQuarter": "/ quarter",
+      "perUnit": "/ {unit}",
+      "perYear": "/ year",
+      "plusTax": "+ tax",
+      "sameAsPortal": "The same card your clients see in the portal.",
+      "untitled": "New service"
+    }
   }
 }
