@@ -10543,7 +10543,7 @@
       "statusMenu": "Change status",
       "stay": "Stay",
       "stub": "{tab, select, job {Pay rates and schedules arrive with pay runs (N-02).} tax {TD1 claim amounts arrive with earnings and deductions (N-03).} benefits {Benefits arrive with earnings, deductions and benefits (N-03).} leave {Leave balances and requests arrive with leave management (M-03).} documents {HR documents and letters arrive with M-05.} payHistory {Pay stubs appear here once pay runs are posted (N-05).} other {Nothing here yet.}}",
-      "tab": "{tab, select, overview {Overview} job {Job & pay} tax {Tax} benefits {Benefits} bank {Bank} leave {Leave} documents {Documents} payHistory {Pay history} audit {Audit} other {{tab}}}",
+      "tab": "{tab, select, overview {Overview} job {Job & pay} tax {Tax} benefits {Benefits} bank {Bank} leave {Leave} documents {Documents} payHistory {Pay history} audit {Audit} onboarding {Onboarding} other {{tab}}}",
       "tabs": "Employee record",
       "terminationDate": "Termination date",
       "unsaved": "Unsaved changes"
@@ -10797,6 +10797,43 @@
         "title": "History",
         "treatmentToday": "Today: {slip, select, T4A {no CPP, EI or income tax withheld; payments on a T4A (box {box})} other {CPP or QPP, EI and income tax withheld; earnings on a T4}}",
         "upcoming": "{outcome} from {date} (decided ahead)"
+      }
+    },
+    "onboarding": {
+      "checklist": {
+        "actionFailed": "The task couldn't be changed.",
+        "actionFor": "{action, select, complete {Complete} skip {Skip} other {Reopen}} “{task}”",
+        "cancel": "Cancel",
+        "choose": "Checklist",
+        "close": "Close",
+        "complete": "✓ Checklist complete: every required task is done.",
+        "completeTask": "Complete…",
+        "confirm": "{action, select, complete {Mark as done} other {Skip the task}}",
+        "dialogTitle": "{action, select, complete {Complete a task} other {Skip a task}}",
+        "doneBy": "{name} · {date}",
+        "due": "Due {date}",
+        "empty": "No checklist yet. One is created from the default template when the worker is activated or terminated.",
+        "failed": "The checklists couldn't be loaded.",
+        "filter": "{filter, select, all {All} mine {Mine} other {Overdue}} ({count})",
+        "filters": "Show",
+        "heading": "Checklists",
+        "loading": "Loading the checklists…",
+        "noTasks": "No task matches this filter.",
+        "note": "{action, select, complete {Note (optional)} other {Why is it skipped? (required)}}",
+        "noteRequired": "Say why the task is skipped.",
+        "option": "{name} — {kind, select, onboarding {hired} other {last day}} {date}",
+        "owner": "Assignee: {owner}",
+        "progress": "{text} ({percent}%)",
+        "readOnly": "You can see this checklist; changing tasks needs HR access.",
+        "reopen": "Reopen",
+        "required": "Required",
+        "requiredOpen": "{count, plural, one {# required task is still open.} other {# required tasks are still open.}}",
+        "retry": "Try again",
+        "saved": "“{task}” {action, select, complete {done} skip {skipped} other {reopened}}. {progress}",
+        "skipTask": "Skip…",
+        "status": "{status, select, done {✓ Done} skipped {↷ Skipped} overdue {⚠ Overdue {days, plural, one {# day} other {# days}}} other {○ Open}}",
+        "tasks": "Tasks",
+        "template": "Created from the template “{name}” on the {kind, select, onboarding {hire date} other {last day}}, {date}."
       }
     }
   },

@@ -10543,7 +10543,7 @@
       "statusMenu": "Changer le statut",
       "stay": "Rester",
       "stub": "{tab, select, job {Les taux de rémunération et les calendriers de paie arrivent avec les cycles de paie (N-02).} tax {Les montants de demande TD1 arrivent avec les gains et les retenues (N-03).} benefits {Les avantages arrivent avec les gains, les retenues et les avantages (N-03).} leave {Les soldes et les demandes de congé arrivent avec la gestion des congés (M-03).} documents {Les documents et les lettres RH arrivent avec M-05.} payHistory {Les relevés de paie s'afficheront ici une fois les paies comptabilisées (N-05).} other {Rien ici pour le moment.}}",
-      "tab": "{tab, select, overview {Aperçu} job {Poste et paie} tax {Impôt} benefits {Avantages} bank {Banque} leave {Congés} documents {Documents} payHistory {Historique de paie} audit {Journal} other {{tab}}}",
+      "tab": "{tab, select, overview {Aperçu} job {Poste et paie} tax {Impôt} benefits {Avantages} bank {Banque} leave {Congés} documents {Documents} payHistory {Historique de paie} audit {Journal} onboarding {Accueil} other {{tab}}}",
       "tabs": "Dossier de l'employé",
       "terminationDate": "Date de fin d'emploi",
       "unsaved": "Modifications non enregistrées"
@@ -10797,6 +10797,43 @@
         "title": "Historique",
         "treatmentToday": "Aujourd'hui : {slip, select, T4A {aucune cotisation au RPC, à l'AE ni impôt sur le revenu retenu; paiements sur un T4A (case {box})} other {RPC ou RRQ, AE et impôt sur le revenu retenus; revenus sur un T4}}",
         "upcoming": "{outcome} à compter du {date} (décidé à l'avance)"
+      }
+    },
+    "onboarding": {
+      "checklist": {
+        "actionFailed": "La tâche n'a pas pu être modifiée.",
+        "actionFor": "{action, select, complete {Terminer} skip {Sauter} other {Rouvrir}} « {task} »",
+        "cancel": "Annuler",
+        "choose": "Liste de contrôle",
+        "close": "Fermer",
+        "complete": "✓ Liste terminée : toutes les tâches obligatoires sont faites.",
+        "completeTask": "Terminer…",
+        "confirm": "{action, select, complete {Marquer comme faite} other {Sauter la tâche}}",
+        "dialogTitle": "{action, select, complete {Terminer une tâche} other {Sauter une tâche}}",
+        "doneBy": "{name} · {date}",
+        "due": "Échéance le {date}",
+        "empty": "Aucune liste de contrôle pour l'instant. Une liste est créée à partir du modèle par défaut lorsque le travailleur est activé ou que son emploi prend fin.",
+        "failed": "Les listes de contrôle n'ont pas pu être chargées.",
+        "filter": "{filter, select, all {Toutes} mine {Les miennes} other {En retard}} ({count})",
+        "filters": "Afficher",
+        "heading": "Listes de contrôle",
+        "loading": "Chargement des listes de contrôle…",
+        "noTasks": "Aucune tâche ne correspond à ce filtre.",
+        "note": "{action, select, complete {Note (facultative)} other {Pourquoi est-elle sautée? (obligatoire)}}",
+        "noteRequired": "Indiquez pourquoi la tâche est sautée.",
+        "option": "{name} — {kind, select, onboarding {embauche} other {dernier jour}} {date}",
+        "owner": "Responsable : {owner}",
+        "progress": "{text} ({percent} %)",
+        "readOnly": "Vous pouvez voir cette liste; modifier les tâches exige un accès RH.",
+        "reopen": "Rouvrir",
+        "required": "Obligatoire",
+        "requiredOpen": "{count, plural, one {# tâche obligatoire est encore ouverte.} other {# tâches obligatoires sont encore ouvertes.}}",
+        "retry": "Réessayer",
+        "saved": "« {task} » {action, select, complete {faite} skip {sautée} other {rouverte}}. {progress}",
+        "skipTask": "Sauter…",
+        "status": "{status, select, done {✓ Faite} skipped {↷ Sautée} overdue {⚠ En retard de {days, plural, one {# jour} other {# jours}}} other {○ Ouverte}}",
+        "tasks": "Tâches",
+        "template": "Créée à partir du modèle « {name} » à la {kind, select, onboarding {date d'embauche} other {date du dernier jour}}, {date}."
       }
     }
   },

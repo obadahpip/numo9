@@ -53,6 +53,7 @@ export const TABS = [
   "documents",
   "payHistory",
   "audit",
+  "onboarding",
 ] as const;
 export type ProfileTab = (typeof TABS)[number];
 
@@ -213,6 +214,8 @@ export interface WorkerProfileProps {
   initialTab?: ProfileTab;
   /** Renders the Benefits tab (N-03-T14: pay items and the automobile calculator). */
   renderBenefits?: SinSlot;
+  /** Renders the Onboarding tab (M-04-T11: the onboarding / offboarding checklist). */
+  renderOnboarding?: SinSlot;
   /** Renders next to the status chip (N-11-T10: the classification badge). */
   renderBadge?: SinSlot;
 }
@@ -229,6 +232,7 @@ export function WorkerProfile({
   initialTab = "overview",
   renderBenefits,
   renderBadge,
+  renderOnboarding,
 }: Readonly<WorkerProfileProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -673,6 +677,7 @@ export function WorkerProfile({
         </div>
       );
     if (current === "leave" && renderLeave) return renderLeave(worker);
+    if (current === "onboarding" && renderOnboarding) return renderOnboarding(worker);
     if (current === "audit")
       return (
         <div className="flex flex-col gap-3">
@@ -772,7 +777,7 @@ export function WorkerProfile({
             id={`worker-tab-${key}`}
             aria-selected={tab === key}
             aria-controls={`worker-panel-${key}`}
-            aria-keyshortcuts={`Alt+${index + 1}`}
+            aria-keyshortcuts={index < 9 ? `Alt+${index + 1}` : undefined}
             tabIndex={tab === key ? 0 : -1}
             className={`min-h-11 px-1 text-sm ${
               tab === key ? "border-b-2 border-fg font-semibold text-fg" : "text-fg-muted"
