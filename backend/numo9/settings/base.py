@@ -343,6 +343,9 @@ TENANT_SWEEP_EXEMPT = [
     # OAuth 2.0 endpoints of the public API (W-01-T06): the client id names the organisation's
     # client; the consent screen checks the person can open that organisation.
     r"^oauth/",
+    # Tax-payment provider webhooks (P-06-T14): HMAC-signed by the provider; the event's payment
+    # reference names the tracked payment, whose organisation the processing runs in.
+    r"^api/v1/taxpayments/providers/[^/]+/webhook$",
 ]
 
 # ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------
@@ -901,6 +904,10 @@ NUMO9_TAXPAY_PROVIDER_URL = env_str("NUMO9_TAXPAY_PROVIDER_URL", "")
 NUMO9_TAXPAY_PROVIDER_TOKEN = env_str("NUMO9_TAXPAY_PROVIDER_TOKEN", "")
 NUMO9_TAXPAY_PROVIDER_CLIENT_CERT = env_str("NUMO9_TAXPAY_PROVIDER_CLIENT_CERT", "")
 NUMO9_TAXPAY_PROVIDER_CLIENT_KEY = env_str("NUMO9_TAXPAY_PROVIDER_CLIENT_KEY", "")
+# Provider webhook signing secrets (P-06-T14), one per provider key:
+# NUMO9_TAXPAY_WEBHOOK_SECRET_<KEY>. Empty = that provider's webhooks are refused (403).
+NUMO9_TAXPAY_WEBHOOK_SECRET_STUB = env_str("NUMO9_TAXPAY_WEBHOOK_SECRET_STUB", "")
+NUMO9_TAXPAY_WEBHOOK_SECRET_PRODUCTION = env_str("NUMO9_TAXPAY_WEBHOOK_SECRET_PRODUCTION", "")
 # Receipt and bill capture (E-05, ADR-0012): the extraction provider that reads documents —
 # "onserver" (pdfplumber + Tesseract on Numo9's own servers) unless configured otherwise.
 NUMO9_CAPTURE_PROVIDER = env_str("NUMO9_CAPTURE_PROVIDER", "onserver")

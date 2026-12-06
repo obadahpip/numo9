@@ -31240,3 +31240,18 @@ msgstr "paiement suivi chez le fournisseur"
 
 msgid "tracked provider payments"
 msgstr "paiements suivis chez le fournisseur"
+
+msgid "No change"
+msgstr "Aucun changement"
+
+msgid "event ID"
+msgstr "ID de l’événement"
+
+msgid "body SHA-256"
+msgstr "SHA-256 du contenu"
+
+msgid "provider webhook event"
+msgstr "événement webhook du fournisseur"
+
+msgid "provider webhook events"
+msgstr "événements webhook du fournisseur"

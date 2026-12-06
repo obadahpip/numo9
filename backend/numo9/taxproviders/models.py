@@ -42,6 +42,11 @@ when it was submitted, polled (``polls``, ``last_polled_at``) and when to poll n
 ``final_at``. The poller (``numo9.taxproviders.poller``) and the webhook endpoint (P-06-T14)
 update it and tell the listeners (G-09) about each change.
 
+``ProviderWebhookEvent`` (P-06-T14) — each provider webhook event received with a valid
+signature, once: provider + event id unique (a replay is answered "duplicate" and changes
+nothing), the payment reference, the event's raw status, the SHA-256 of the body, the outcome
+(``applied`` / ``unchanged``) and when it arrived.
+
 ``StubSettings`` / ``StubPayment`` (P-06-T07) — the sandbox provider's own side, per
 organisation: the controls (``delay_seconds``, ``forced_outcome``, ``fail_on_nth``, ``fee_cents``,
 ``refuse_cancel``, and the count of new initiates ``fail_on_nth`` counts) and the payments it holds
@@ -477,3 +482,32 @@ class TrackedPayment(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.provider_key} {self.ref} · {self.status}"
+
+
+class WebhookOutcome(models.TextChoices):
+    APPLIED = "applied", _("Applied")
+    UNCHANGED = "unchanged", _("No change")
+
+
+class ProviderWebhookEvent(OrgOwnedModel):
+    """A provider webhook event, received once (module docstring)."""
+
+    provider_key = models.CharField(_("provider"), max_length=40)
+    event_id = models.CharField(_("event ID"), max_length=120)
+    ref = models.CharField(_("provider reference"), max_length=120)
+    raw_status = models.CharField(_("provider status"), max_length=40, blank=True)
+    body_sha256 = models.CharField(_("body SHA-256"), max_length=64)
+    outcome = models.CharField(_("outcome"), max_length=10, choices=WebhookOutcome.choices)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("provider webhook event")
+        verbose_name_plural = _("provider webhook events")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("provider_key", "event_id"), name="taxproviders_webhook_event_once"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.provider_key} {self.event_id}"

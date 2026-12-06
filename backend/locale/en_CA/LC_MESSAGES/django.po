@@ -29383,3 +29383,18 @@ msgstr ""
 
 msgid "tracked provider payments"
 msgstr ""
+
+msgid "No change"
+msgstr ""
+
+msgid "event ID"
+msgstr ""
+
+msgid "body SHA-256"
+msgstr ""
+
+msgid "provider webhook event"
+msgstr ""
+
+msgid "provider webhook events"
+msgstr ""
