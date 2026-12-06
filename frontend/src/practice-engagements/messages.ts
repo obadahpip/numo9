@@ -134,4 +134,101 @@ export const m = defineMessages({
     defaultMessage: "That didn't work. Try again.",
     description: "A change failed without a reason from the server",
   },
+  filters: {
+    id: "practiceEngagements.filters",
+    defaultMessage: "Filters",
+    description: "Accessible name of the filter bar",
+  },
+  search: {
+    id: "practiceEngagements.filter.search",
+    defaultMessage: "Search number, title, client",
+    description: "Search box",
+  },
+  filterOrganisation: {
+    id: "practiceEngagements.filter.organisation",
+    defaultMessage: "Client",
+    description: "Filter",
+  },
+  filterStatus: {
+    id: "practiceEngagements.filter.status",
+    defaultMessage: "Status",
+    description: "Filter (several can be chosen)",
+  },
+  filterDue: {
+    id: "practiceEngagements.filter.due",
+    defaultMessage: "Due on or before",
+    description: "Filter",
+  },
+  filterMine: {
+    id: "practiceEngagements.filter.mine",
+    defaultMessage: "Only mine",
+    description: "Filter: engagements I own",
+  },
+  allClients: {
+    id: "practiceEngagements.filter.allClients",
+    defaultMessage: "All clients",
+    description: "Filter option",
+  },
+  savedView: {
+    id: "practiceEngagements.savedView.label",
+    defaultMessage: "Saved view",
+    description: "Select of the person's saved views",
+  },
+  noView: {
+    id: "practiceEngagements.savedView.none",
+    defaultMessage: "No saved view",
+    description: "Option",
+  },
+  saveView: {
+    id: "practiceEngagements.savedView.save",
+    defaultMessage: "Save view",
+    description: "Button",
+  },
+  viewName: {
+    id: "practiceEngagements.savedView.name",
+    defaultMessage: "Name of the view",
+    description: "Field",
+  },
+  viewSaved: {
+    id: "practiceEngagements.savedView.saved",
+    defaultMessage: "View {name} saved.",
+    description: "Announcement",
+  },
+  colNumber: {
+    id: "practiceEngagements.col.number",
+    defaultMessage: "Engagement",
+    description: "Column",
+  },
+  colClient: {
+    id: "practiceEngagements.col.client",
+    defaultMessage: "Client",
+    description: "Column",
+  },
+  colServices: {
+    id: "practiceEngagements.col.services",
+    defaultMessage: "Services",
+    description: "Column",
+  },
+  colStatus: {
+    id: "practiceEngagements.col.status",
+    defaultMessage: "Status",
+    description: "Column",
+  },
+  colOwner: { id: "practiceEngagements.col.owner", defaultMessage: "Owner", description: "Column" },
+  colDue: { id: "practiceEngagements.col.due", defaultMessage: "Due", description: "Column" },
+  colAmount: {
+    id: "practiceEngagements.col.amount",
+    defaultMessage: "Amount",
+    description: "Column",
+  },
+  colBilled: {
+    id: "practiceEngagements.col.billed",
+    defaultMessage: "Invoice",
+    description: "Column",
+  },
+  noMatch: {
+    id: "practiceEngagements.noMatch",
+    defaultMessage: "No engagement matches these filters.",
+    description: "Filtered list is empty",
+  },
 });

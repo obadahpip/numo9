@@ -196,6 +196,12 @@ def test_practice_and_tenant_sweeps(w: EngagementWorld) -> None:
     )
     their_price = service.prices.model.objects.for_practice(rival).filter(service=service).first()
     letter = EngagementLetter._base_manager.first()
+    from numo9.practice.models import EngagementView
+
+    my_view = EngagementView(practice=w.firm, user=w.admin_user, name="Mine")
+    my_view.save()
+    their_view = EngagementView(practice=rival, user=rival_admin, name="Theirs")
+    their_view.save()
     problems = sweep(
         _browser(w.admin_user),
         str(w.firm.public_id),
@@ -206,9 +212,25 @@ def test_practice_and_tenant_sweeps(w: EngagementWorld) -> None:
             "price_id": (my_price.public_id, their_price.public_id),  # type: ignore[union-attr]
             "org": (w.maple.public_id, rival_client.public_id),
             "letter_id": (getattr(letter, "public_id", mine), mine),
+            "view_id": (my_view.public_id, their_view.public_id),
         },
     )
     assert [p for p in problems if "/o/" not in p] == []
     results = run_sweep(urlconf="tests.practice_sweep_urls")
     assert [r.problems for r in results if not r.ok] == []
     assert any(r.kind == "scoped" for r in results)
+
+
+def test_saved_views_are_personal_and_stored_on_the_server(w: EngagementWorld) -> None:
+    sam, kim = _browser(w.sam), _browser(w.kim)
+    url = f"{API}/engagements/views?practice={w.firm.public_id}"
+    body = {"name": "My year-ends", "filters": {"status": ["engaged"], "staff": "me", "evil": 1}}
+    saved = sam.post(url, body, content_type="application/json")
+    assert saved.status_code == 201
+    assert saved.json()["filters"] == {"status": ["engaged"], "staff": "me"}
+    again = sam.post(url, {**body, "filters": {"q": "maple"}}, content_type="application/json")
+    assert again.json()["id"] == saved.json()["id"]  # same name: replaced
+    assert [v["name"] for v in _browser(w.sam).get(url).json()["views"]] == ["My year-ends"]
+    assert kim.get(url).json()["views"] == []  # personal
+    assert kim.delete(f"{API}/engagements/views/{saved.json()['id']}").status_code == 404
+    assert sam.delete(f"{API}/engagements/views/{saved.json()['id']}").status_code == 204

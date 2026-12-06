@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2001   Remaining: 786   Progress: 71.80%
+TOTAL ATOMIC TASKS: 2787   Completed: 2002   Remaining: 785   Progress: 71.83%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2585,7 +2585,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-02-T10 — Billing: on completed or schedule create invoice in practice billing org (D-03a service) with lines from snapshot; status billed; link stored
 ✅ O-02-T11 — Endpoints /api/v1/practice/engagements/ + /transition/, /send-for-signature/, /bill/; permissions practice.engagements.*
 ✅ O-02-T12 — Kanban board (dnd-kit, keyboard move with →, column WIP counts, allowed-target highlighting)
-❌ O-02-T13 — List view with filters (org, group, service, status, staff, due) + saved views (V-01 component)
+✅ O-02-T13 — List view with filters (org, group, service, status, staff, due) + saved views (V-01 component)
 ❌ O-02-T14 — Detail page tabs (Overview, Letter & signature with PDF preview, Tasks, Requests, Billing, Activity timeline from transitions + audit)
 ❌ O-02-T15 — Cancel flow with reason; partially billed → prompt to issue credit note (link to D-06)
 ❌ O-02-T16 — Notifications: owner notified on "awaiting signature", staff on "engaged" (A-07 templates EN/FR keys)

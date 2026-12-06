@@ -12,8 +12,10 @@ import {
   refusal,
   type Engagement,
   type EngagementStatus,
+  type ListFilters,
 } from "./api";
 import { EngagementsBoard, statusText } from "./EngagementsBoard";
+import { EngagementsList } from "./EngagementsList";
 import { m } from "./messages";
 
 type Pending = { engagement: Engagement; to: EngagementStatus } | null;
@@ -32,17 +34,22 @@ export function EngagementsScreen({ practice }: { practice: string }) {
   const [error, setError] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const reasonId = useId();
+  const [view, setView] = useState<"board" | "list">("board");
+  const [filters, setFilters] = useState<ListFilters>({});
 
   const load = useCallback(async () => {
-    const result = await engagementsApi.list(practice);
+    const result = await engagementsApi.list(practice, view === "list" ? filters : {});
     if (result.status === 200 && Array.isArray(result.body.engagements)) {
       setRows(result.body.engagements);
       setState("ready");
     } else setState("error");
-  }, [practice]);
+  }, [practice, view, filters]);
   useEffect(() => {
     void load();
   }, [load]);
+
+  const open = (engagement: Engagement) =>
+    window.location.assign(practiceEngagementUrl(practice, engagement.id));
 
   const move = async (engagement: Engagement, to: EngagementStatus, why = "") => {
     setError("");
@@ -62,9 +69,23 @@ export function EngagementsScreen({ practice }: { practice: string }) {
 
   return (
     <div className="flex flex-col gap-4" data-engagements-screen="">
-      <header>
-        <h1 className="text-2xl font-bold text-fg">{t(m.title)}</h1>
-        <p className="max-w-prose text-sm text-fg-muted">{t(m.intro)}</p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-fg">{t(m.title)}</h1>
+          <p className="max-w-prose text-sm text-fg-muted">{t(m.intro)}</p>
+        </div>
+        <div role="group" aria-label={t(m.views)} className="flex gap-1">
+          {(["board", "list"] as const).map((choice) => (
+            <Button
+              key={choice}
+              variant={view === choice ? "primary" : "secondary"}
+              aria-pressed={view === choice}
+              onClick={() => setView(choice)}
+            >
+              {t(choice === "board" ? m.board : m.list)}
+            </Button>
+          ))}
+        </div>
       </header>
       {error ? (
         <p role="alert" className="text-sm font-medium text-fg-danger">
@@ -83,17 +104,20 @@ export function EngagementsScreen({ practice }: { practice: string }) {
           headingLevel={2}
         />
       ) : null}
-      {state === "ready" && rows.length === 0 ? (
+      {state === "ready" && view === "list" ? (
+        <EngagementsList
+          practice={practice}
+          engagements={rows}
+          filters={filters}
+          onFilters={setFilters}
+          onOpen={open}
+        />
+      ) : null}
+      {state === "ready" && view === "board" && rows.length === 0 ? (
         <p className="text-sm text-fg-muted">{t(m.empty)}</p>
       ) : null}
-      {state === "ready" && rows.length > 0 ? (
-        <EngagementsBoard
-          engagements={rows}
-          onMove={request}
-          onOpen={(engagement) =>
-            window.location.assign(practiceEngagementUrl(practice, engagement.id))
-          }
-        />
+      {state === "ready" && view === "board" && rows.length > 0 ? (
+        <EngagementsBoard engagements={rows} onMove={request} onOpen={open} />
       ) : null}
       {pending ? (
         <Dialog

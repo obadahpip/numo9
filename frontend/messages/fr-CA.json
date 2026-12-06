@@ -13141,6 +13141,33 @@
       "board": "Tableau",
       "label": "Affichage",
       "list": "Liste"
+    },
+    "col": {
+      "amount": "Montant",
+      "billed": "Facture",
+      "client": "Client",
+      "due": "Échéance",
+      "number": "Mandat",
+      "owner": "Responsable",
+      "services": "Services",
+      "status": "Statut"
+    },
+    "filter": {
+      "allClients": "Tous les clients",
+      "due": "Échéance au plus tard le",
+      "mine": "Seulement les miens",
+      "organisation": "Client",
+      "search": "Rechercher numéro, titre, client",
+      "status": "Statut"
+    },
+    "filters": "Filtres",
+    "noMatch": "Aucun mandat ne correspond à ces filtres.",
+    "savedView": {
+      "name": "Nom de l’affichage",
+      "none": "Aucun affichage enregistré",
+      "save": "Enregistrer l’affichage",
+      "saved": "Affichage {name} enregistré.",
+      "label": "Affichage enregistré"
     }
   }
 }

@@ -54,6 +54,16 @@ urlpatterns = [
         name="practice-engagements",
     ),
     path(
+        "practice/engagements/views",
+        engagements_api.EngagementViewListView.as_view(),
+        name="practice-engagement-views",
+    ),
+    path(
+        "practice/engagements/views/<uuid:view_id>",
+        engagements_api.EngagementViewDetailView.as_view(),
+        name="practice-engagement-view",
+    ),
+    path(
         "practice/engagements/<uuid:engagement_id>",
         engagements_api.EngagementDetailView.as_view(),
         name="practice-engagement",

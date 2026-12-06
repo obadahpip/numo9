@@ -136,7 +136,24 @@ export function listQuery(practice: string, filters: ListFilters = {}): string {
   return params.toString();
 }
 
+export interface SavedView {
+  id: string;
+  name: string;
+  filters: ListFilters;
+}
+
 export const engagementsApi = {
+  views: (practice: string) =>
+    apiRequest<{ views: SavedView[] }>(
+      `${ENGAGEMENTS_URL}/views?practice=${encodeURIComponent(practice)}`,
+    ),
+  saveView: (practice: string, name: string, filters: ListFilters) =>
+    apiRequest<SavedView>(`${ENGAGEMENTS_URL}/views?practice=${encodeURIComponent(practice)}`, {
+      method: "POST",
+      body: { practice, name, filters },
+    }),
+  deleteView: (id: string) =>
+    apiRequest<Refusal>(`${ENGAGEMENTS_URL}/views/${id}`, { method: "DELETE" }),
   list: (practice: string, filters: ListFilters = {}) =>
     apiRequest<EngagementList>(`${ENGAGEMENTS_URL}?${listQuery(practice, filters)}`),
   get: (id: string) => apiRequest<EngagementDetail>(`${ENGAGEMENTS_URL}/${id}`),

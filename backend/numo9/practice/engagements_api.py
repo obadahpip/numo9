@@ -639,3 +639,99 @@ class OrganisationLetterSignView(APIView):
             raise _conflict(error) from None
         letter.refresh_from_db()
         return Response({"letters": [present_letter(letter)]})
+
+
+# ---- saved views of the list (O-02-T13) ---------------------------------------------------------
+
+VIEW_FILTERS = ("organisation", "group", "service", "status", "staff", "due_before", "q", "view")
+
+
+class PracticeEngagementViewSerializer(serializers.Serializer[Any]):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+    filters = serializers.DictField()
+
+
+class PracticeEngagementViewListSerializer(serializers.Serializer[Any]):
+    views = PracticeEngagementViewSerializer(many=True)
+
+
+class PracticeEngagementViewWriteSerializer(serializers.Serializer[Any]):
+    practice = serializers.UUIDField(required=False)
+    name = serializers.CharField(max_length=80)
+    filters = serializers.DictField()
+
+
+def _view_payload(view: Any) -> dict[str, Any]:
+    return {"id": view.public_id, "name": view.name, "filters": view.filters}
+
+
+class EngagementViewListView(APIView):
+    required_feature = FEATURES
+
+    @requires_permission(AUTHENTICATED)  # practice.engagements.view (checked here)
+    @checks_practice_permission(ENGAGEMENTS_VIEW.key)
+    @extend_schema(
+        operation_id="practice_engagement_views_list",
+        summary="The signed-in person's saved views of the engagements list",
+        parameters=[PRACTICE_PARAM],
+        responses=PracticeEngagementViewListSerializer,
+    )
+    def get(self, request: Request) -> Response:
+        from .models import EngagementView
+
+        practice = practice_for(request, ENGAGEMENTS_VIEW)
+        views = EngagementView.objects.for_practice(practice).filter(user=cast(User, request.user))
+        return Response({"views": [_view_payload(v) for v in views]})
+
+    @requires_permission(AUTHENTICATED)  # practice.engagements.view (checked here)
+    @checks_practice_permission(ENGAGEMENTS_VIEW.key)
+    @extend_schema(
+        operation_id="practice_engagement_views_save",
+        summary="Save the list's filters under a name (same name: replaced)",
+        request=PracticeEngagementViewWriteSerializer,
+        responses={201: PracticeEngagementViewSerializer},
+    )
+    def post(self, request: Request) -> Response:
+        from .models import EngagementView
+
+        practice = practice_for(request, ENGAGEMENTS_VIEW)
+        payload = PracticeEngagementViewWriteSerializer(data=data(request))
+        payload.is_valid(raise_exception=True)
+        name = " ".join(payload.validated_data["name"].split())
+        if not name:
+            raise Refused(_("Give the view a name."), "practice.engagement.view_name", "name")
+        filters = {k: v for k, v in payload.validated_data["filters"].items() if k in VIEW_FILTERS}
+        user = cast(User, request.user)
+        view = (
+            EngagementView.objects.for_practice(practice)
+            .filter(user=user, name__iexact=name)
+            .first()
+        )
+        if view is None:
+            view = EngagementView(practice=practice, user=user, name=name)
+        view.filters = filters
+        view.save()
+        return Response(_view_payload(view), status=status.HTTP_201_CREATED)
+
+
+class EngagementViewDetailView(APIView):
+    required_feature = FEATURES
+
+    @requires_permission(AUTHENTICATED)  # practice.engagements.view (checked here)
+    @checks_practice_permission(ENGAGEMENTS_VIEW.key)
+    @extend_schema(
+        operation_id="practice_engagement_views_delete",
+        summary="Delete one of your saved views",
+        responses={204: None},
+    )
+    def delete(self, request: Request, view_id: uuid.UUID) -> Response:
+        from .models import EngagementView
+
+        view = EngagementView._base_manager.filter(
+            public_id=view_id, user=cast(User, request.user)
+        ).first()
+        if view is None or not is_member(request.user, view.practice_id):
+            raise NotFound  # someone else's view doesn't exist for you
+        view.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)

@@ -32084,6 +32084,18 @@ msgstr "Créer des mandats, les faire avancer et envoyer leurs lettres pour sign
 msgid "Bill completed engagements in the practice's books"
 msgstr "Facturer les mandats terminés dans les livres du cabinet"
 
+msgid "Give the view a name."
+msgstr "Donnez un nom à l’affichage."
+
+msgid "filters"
+msgstr "filtres"
+
+msgid "saved engagements view"
+msgstr "affichage enregistré des mandats"
+
+msgid "saved engagements views"
+msgstr "affichages enregistrés des mandats"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

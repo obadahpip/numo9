@@ -30354,3 +30354,15 @@ msgstr ""
 
 msgid "Bill completed engagements in the practice's books"
 msgstr ""
+
+msgid "Give the view a name."
+msgstr ""
+
+msgid "filters"
+msgstr ""
+
+msgid "saved engagements view"
+msgstr ""
+
+msgid "saved engagements views"
+msgstr ""

@@ -38,6 +38,8 @@ organisation's books, even when it names an organisation the practice serves.
   withdrawn when re-issued) and, once signed, the evidence of the in-house click-to-sign
   (``esign.py``): signer, time, IP, browser, consent text and the certificate PDF. A signed letter
   never changes (``save`` refuses it); a new version needs a new signature.
+- ``EngagementView`` (O-02-T13) — one person's saved filters of the engagements list (personal:
+  nobody else lists or opens it), stored on the server so it follows them to any browser.
 """
 
 from __future__ import annotations
@@ -621,3 +623,27 @@ class EngagementLetter(AuditedModel, PracticeOwnedModel):
                     code="practice.letter.signed_immutable",
                 )
         super().save(*args, **kwargs)
+
+
+class EngagementView(PracticeOwnedModel):
+    user = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.CASCADE,  # personal preferences go with the person
+        related_name="+",
+        verbose_name=_("user"),
+    )
+    name = models.CharField(_("name"), max_length=80)
+    filters = models.JSONField(_("filters"), default=dict, blank=True)
+
+    class Meta:
+        ordering = ("name",)
+        verbose_name = _("saved engagements view")
+        verbose_name_plural = _("saved engagements views")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "practice", "user", Lower("name"), name="practice_engagement_view_name_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name

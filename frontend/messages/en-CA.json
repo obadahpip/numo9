@@ -13141,6 +13141,33 @@
       "board": "Board",
       "label": "View",
       "list": "List"
+    },
+    "col": {
+      "amount": "Amount",
+      "billed": "Invoice",
+      "client": "Client",
+      "due": "Due",
+      "number": "Engagement",
+      "owner": "Owner",
+      "services": "Services",
+      "status": "Status"
+    },
+    "filter": {
+      "allClients": "All clients",
+      "due": "Due on or before",
+      "mine": "Only mine",
+      "organisation": "Client",
+      "search": "Search number, title, client",
+      "status": "Status"
+    },
+    "filters": "Filters",
+    "noMatch": "No engagement matches these filters.",
+    "savedView": {
+      "name": "Name of the view",
+      "none": "No saved view",
+      "save": "Save view",
+      "saved": "View {name} saved.",
+      "label": "Saved view"
     }
   }
 }
