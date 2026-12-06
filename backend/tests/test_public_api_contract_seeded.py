@@ -28,7 +28,8 @@ from hypothesis import HealthCheck, settings
 from schemathesis import checks as st_checks
 from schemathesis.specs.openapi import checks as oa_checks
 
-pytestmark = [pytest.mark.django_db]
+# The attachments upload is fuzzed too, so object storage must be the moto stand-in.
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("s3")]
 
 CHECKS = [
     st_checks.not_a_server_error,

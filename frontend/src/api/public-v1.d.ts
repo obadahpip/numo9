@@ -3056,6 +3056,24 @@ export interface operations {
           "application/problem+json": components["schemas"]["Problem"];
         };
       };
+      /** @description File larger than 25 MB (files.too_large) */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description File type not accepted or content doesn't match the extension (files.type_not_allowed / files.type_mismatch) */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
       /** @description Idempotency-Key reused with another request (idempotency_key_reused) */
       422: {
         headers: {
@@ -3111,6 +3129,15 @@ export interface operations {
            *       "retry_after": 12
            *     }
            */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Object storage unavailable — retry later (files.storage_unavailable) */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
           "application/problem+json": components["schemas"]["Problem"];
         };
       };

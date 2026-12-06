@@ -616,6 +616,36 @@
                 }
               }
             }
+          },
+          "413": {
+            "description": "File larger than 25 MB (files.too_large)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "File type not accepted or content doesn't match the extension (files.type_not_allowed / files.type_mismatch)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Object storage unavailable — retry later (files.storage_unavailable)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         },
         "description": "Upload a file (≤ 25 MB), optionally attached to a record. Send an `Idempotency-Key` header to retry safely. Errors are RFC 9457 problem+json."

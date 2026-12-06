@@ -145,6 +145,17 @@ def _problem_response(description: str, status_code: str = "") -> dict[str, Any]
     return {"description": description, "content": {"application/problem+json": media}}
 
 
+#: Errors only some operations can return, keyed by operation id.
+OPERATION_ERRORS: dict[str, dict[str, str]] = {
+    "attachments_upload": {
+        "413": "File larger than 25 MB (files.too_large)",
+        "415": "File type not accepted or content doesn't match the extension "
+        "(files.type_not_allowed / files.type_mismatch)",
+        "503": "Object storage unavailable — retry later (files.storage_unavailable)",
+    },
+}
+
+
 def add_problem_responses(result: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
     """Postprocessing hook: the Problem component and the documented error responses of every
     operation (plus the write errors on POST / PUT / PATCH / DELETE)."""
@@ -156,6 +167,7 @@ def add_problem_responses(result: dict[str, Any], **kwargs: Any) -> dict[str, An
             errors = dict(COMMON_ERRORS)
             if method in ("post", "put", "patch", "delete"):
                 errors.update(WRITE_ERRORS)
+            errors.update(OPERATION_ERRORS.get(operation.get("operationId", ""), {}))
             for status_code, description in errors.items():
                 operation["responses"].setdefault(
                     status_code, _problem_response(description, status_code)
