@@ -28929,6 +28929,48 @@ msgstr "Aucune paie de vacances, paie de jour férié, autre somme ni paiement s
 msgid "Prepared in Numo9 for upload to ROE Web. This summary is not the Record of Employment: Service Canada issues the ROE in ROE Web with its serial number."
 msgstr "Préparé dans Numo9 pour être téléversé dans RE Web. Ce sommaire n’est pas le relevé d’emploi : Service Canada délivre le RE dans RE Web avec son numéro de série."
 
+msgid "ROE due"
+msgstr "RE dû"
+
+msgid "ROE overdue"
+msgstr "RE en retard"
+
+msgid "interruption of earnings"
+msgstr "interruption de la rémunération"
+
+msgid "milestone"
+msgstr "étape"
+
+msgid "ROE reminder"
+msgstr "rappel de RE"
+
+msgid "ROE reminders"
+msgstr "rappels de RE"
+
+msgid "Record of Employment for %(worker)s due by %(due_date)s"
+msgstr "Relevé d’emploi de %(worker)s à produire au plus tard le %(due_date)s"
+
+msgid "%(worker)s's insurable earnings stopped on %(interruption)s. The Record of Employment is due in ROE Web within 5 calendar days after the end of the final pay period (%(due_date)s). Review the ROE data in Numo9, export it and record the serial number once it is submitted."
+msgstr "La rémunération assurable de %(worker)s a cessé le %(interruption)s. Le relevé d’emploi doit être produit dans RE Web dans les 5 jours civils suivant la fin de la dernière période de paie (%(due_date)s). Révisez les données du RE dans Numo9, exportez-les et inscrivez le numéro de série une fois le RE soumis."
+
+msgid "Record of Employment for %(worker)s is overdue"
+msgstr "Le relevé d’emploi de %(worker)s est en retard"
+
+msgid "The Record of Employment for %(worker)s was due on %(due_date)s and isn't recorded as submitted. Submit it in ROE Web as soon as possible, then record its serial number in Numo9."
+msgstr "Le relevé d’emploi de %(worker)s devait être produit le %(due_date)s et n’est pas inscrit comme soumis. Soumettez-le dans RE Web dès que possible, puis inscrivez son numéro de série dans Numo9."
+
+msgid "Only an ROE marked ready can be recorded as submitted. Mark it ready first."
+msgstr "Seul un RE marqué prêt peut être inscrit comme soumis. Marquez-le d’abord comme prêt."
+
+msgid "Serial number %(serial)s is already recorded on another ROE."
+msgstr "Le numéro de série %(serial)s est déjà inscrit sur un autre RE."
+
+msgid "Only a submitted ROE can be amended."
+msgstr "Seul un RE soumis peut être modifié."
+
+msgid "An amended ROE is already being prepared for %(serial)s. Continue that one."
+msgstr "Un RE modifié est déjà en préparation pour %(serial)s. Poursuivez celui-là."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

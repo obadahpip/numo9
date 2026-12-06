@@ -769,6 +769,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.remittances.daily",
         "schedule": crontab(minute=43),
     },
+    # Records of Employment (N-09-T07): due / overdue ROE reminders on each organisation's local
+    # date, once each — hourly.
+    "numo9.roe.daily": {
+        "task": "numo9.roe.daily",
+        "schedule": crontab(minute=47),
+    },
 }
 
 # ---- File storage and documents inbox (A-06, docs/architecture/files.md) ------------------------

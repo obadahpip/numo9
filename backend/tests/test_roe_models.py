@@ -292,4 +292,5 @@ def test_roes_are_organisation_scoped(org: Organisation) -> None:
             "roe_roe",
             "roe_roepayment",
             "roe_roepayperiodearning",
+            "roe_roereminder",  # N-09-T07
         ]

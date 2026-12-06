@@ -27197,3 +27197,45 @@ msgstr ""
 
 msgid "Prepared in Numo9 for upload to ROE Web. This summary is not the Record of Employment: Service Canada issues the ROE in ROE Web with its serial number."
 msgstr ""
+
+msgid "ROE due"
+msgstr ""
+
+msgid "ROE overdue"
+msgstr ""
+
+msgid "interruption of earnings"
+msgstr ""
+
+msgid "milestone"
+msgstr ""
+
+msgid "ROE reminder"
+msgstr ""
+
+msgid "ROE reminders"
+msgstr ""
+
+msgid "Record of Employment for %(worker)s due by %(due_date)s"
+msgstr ""
+
+msgid "%(worker)s's insurable earnings stopped on %(interruption)s. The Record of Employment is due in ROE Web within 5 calendar days after the end of the final pay period (%(due_date)s). Review the ROE data in Numo9, export it and record the serial number once it is submitted."
+msgstr ""
+
+msgid "Record of Employment for %(worker)s is overdue"
+msgstr ""
+
+msgid "The Record of Employment for %(worker)s was due on %(due_date)s and isn't recorded as submitted. Submit it in ROE Web as soon as possible, then record its serial number in Numo9."
+msgstr ""
+
+msgid "Only an ROE marked ready can be recorded as submitted. Mark it ready first."
+msgstr ""
+
+msgid "Serial number %(serial)s is already recorded on another ROE."
+msgstr ""
+
+msgid "Only a submitted ROE can be amended."
+msgstr ""
+
+msgid "An amended ROE is already being prepared for %(serial)s. Continue that one."
+msgstr ""
