@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1791   Remaining: 996   Progress: 64.26%
+TOTAL ATOMIC TASKS: 2787   Completed: 1792   Remaining: 995   Progress: 64.30%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2266,7 +2266,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 [N-12]
 ❌ N-12-T10 — Draft-run recompute job on activation (posted runs untouched; difference report available)
 ✅ N-12-T13 — APIs: platform /api/v1/platform/payroll-editions/ (upload, validate, diff, activate); org read-only /payroll/editions/
-❌ N-12-T14 — Console UI: upload, validation report, diff viewer, activate dialog
+✅ N-12-T14 — Console UI: upload, validation report, diff viewer, activate dialog
 ❌ N-12-T15 — Org payroll settings: "Tables in use" panel (edition per jurisdiction, effective dates)
 
 [N-01]
