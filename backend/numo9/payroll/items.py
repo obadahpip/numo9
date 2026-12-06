@@ -16,9 +16,10 @@ populated and every (re)calculation refreshes them:
    the item's rate (else the worker's hourly rate on the line) × the type's multiplier
    (overtime 10 h × 25.00 × 1.5 = 375.00); **percentage**: rate % × the base — gross earnings,
    regular pay, vacationable earnings or another type's items on the line (an RRSP match) —
-   worked out after the other items, in the types' order; **formula**: the handler registered
-   for it (``FORMULAS``: automobile, group term life, housing, allowances, employer contributions —
-   N-03-T09 … T11), else the amount the calculator stored on the pay item.
+   worked out after the other items, in the types' order (employer contributions last);
+   **formula**: the handler registered for it (``FORMULAS``: automobile, group term life,
+   housing, allowances, RRSP match — N-03-T09 … T11), else the amount the calculator stored on
+   the pay item.
 
 Amounts are rounded once, to the cent, half up. Each run item carries ``item_type`` (its
 treatment and slip boxes), ``source`` (the pay item), the type's code, display name and GL
@@ -41,6 +42,7 @@ from django.utils.translation import gettext as _
 
 from .models import (
     CalcMethod,
+    PayItemCategory,
     PayItemFrequency,
     PayItemKind,
     PayItemType,
@@ -287,6 +289,14 @@ def _create(
     return item
 
 
+def _tier(row: WorkerPayItem) -> int:
+    """Calculation order: amounts first, then percentages, then employer contributions (an RRSP
+    match needs the employee's RRSP deduction)."""
+    if row.item_type.category == PayItemCategory.EMPLOYER_CONTRIBUTION:
+        return 2
+    return 1 if row.item_type.calc_method == CalcMethod.PERCENT else 0
+
+
 def apply_pay_items(run: PayRun, line: PayRunLine) -> None:
     """The calculator (module docstring)."""
     from .item_seed import ensure_system_item_types
@@ -295,10 +305,8 @@ def apply_pay_items(run: PayRun, line: PayRunLine) -> None:
     link_regular_items(line)
     line.items.filter(source__isnull=False, manual=False).delete()
     rows = assignments_for(run, line)
-    later = [r for r in rows if r.item_type.calc_method == CalcMethod.PERCENT]
-    first = [r for r in rows if r.item_type.calc_method != CalcMethod.PERCENT]
     sort = 10
-    for row in [*first, *later]:
+    for row in sorted(rows, key=_tier):  # stable: the types' order within a tier
         values = values_for(run, line, row)
         if values is None:
             continue

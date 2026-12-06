@@ -157,8 +157,8 @@ def test_items_without_type_take_the_kind_default(org: Organisation) -> None:
 
 
 def test_bases_stored_on_the_line_at_calculation(org: Organisation) -> None:
-    index = CALCULATORS.index(apply_pay_items)
-    assert CALCULATORS[index + 1] is record_bases
+    # After the pay items (and the automatic employer contributions, N-03-T11), before N-04.
+    assert CALCULATORS.index(apply_pay_items) < CALCULATORS.index(record_bases)
     line = make_line(org, "ON", [("salary", "2000.00"), ("group_term_life", "18.40")])
     calculate(line.run)
     line.refresh_from_db()

@@ -599,3 +599,163 @@ class WorkerPayItem(AuditedModel, OrgOwnedModel):
         return others.filter(
             models.Q(effective_to__isnull=True) | models.Q(effective_to__gte=self.effective_from)
         ).exists()
+
+
+# ---- employer contribution rates (N-03-T11) ------------------------------------------------------
+
+
+class EmployerContributionRateError(ValidationError):
+    """A refused rate row: ``{field: [error]}`` with ``payroll.employer_rate.…`` codes."""
+
+
+class EmployerContributionRate(AuditedModel, OrgOwnedModel):
+    """The rate and thresholds of an employer contribution type in a province, effective-dated
+    (N-03-T11) — data the organisation enters (its WSIB / WCB rate) or confirms (a seeded
+    employer health tax):
+
+    - ``item_type`` — an employer contribution type with the ``eht``, ``workers_comp`` or
+      ``rrsp_match`` formula; ``jurisdiction`` — the province or territory of employment (empty:
+      every province);
+    - ``rate`` — a fraction: EHT 0.0195 of remuneration; WCB 0.013 = 1.30 per 100.00 of
+      assessable earnings; RRSP match 0.5 of the employee's RRSP deduction;
+    - ``annual_exemption`` — EHT: the employer's yearly remuneration that is exempt;
+      ``max_assessable`` — WCB: the yearly maximum assessable earnings per worker;
+      ``annual_cap`` — RRSP match: the most matched per worker in a year; ``cap_percent_of_gross``
+      — RRSP match: the most matched in a pay, as a fraction of gross pay;
+    - ``effective_from`` / ``effective_to``; ``source``, ``confirmed`` (seeded rows stay
+      unconfirmed until someone confirms them).
+
+    Rows of the same type and jurisdiction never overlap.
+    """
+
+    item_type = models.ForeignKey(
+        PayItemType,
+        on_delete=models.PROTECT,
+        related_name="employer_rates",
+        verbose_name=_("employer contribution"),
+    )
+    jurisdiction = models.CharField(_("province or territory"), max_length=2, blank=True)
+    rate = models.DecimalField(_("rate"), max_digits=10, decimal_places=6)
+    annual_exemption = models.DecimalField(
+        _("annual exemption"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
+    max_assessable = models.DecimalField(
+        _("maximum assessable earnings per worker"),
+        max_digits=18,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
+    annual_cap = models.DecimalField(
+        _("annual cap per worker"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
+    cap_percent_of_gross = models.DecimalField(
+        _("cap per pay (share of gross)"), max_digits=10, decimal_places=6, null=True, blank=True
+    )
+    effective_from = models.DateField(_("from"))
+    effective_to = models.DateField(_("to"), null=True, blank=True)
+    source = models.CharField(_("source"), max_length=300, blank=True)
+    confirmed = models.BooleanField(_("confirmed"), default=False)
+
+    class Meta:
+        ordering = ("item_type", "jurisdiction", "effective_from", "id")
+        verbose_name = _("employer contribution rate")
+        verbose_name_plural = _("employer contribution rates")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(rate__gte=0, rate__lte=1), name="payroll_emprate_rate_fraction"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_to__gte=models.F("effective_from")),
+                name="payroll_emprate_dates",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(cap_percent_of_gross__isnull=True)
+                | models.Q(cap_percent_of_gross__gte=0, cap_percent_of_gross__lte=1),
+                name="payroll_emprate_cap_fraction",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(annual_exemption__isnull=True) | models.Q(annual_exemption__gte=0)
+                )
+                & (models.Q(max_assessable__isnull=True) | models.Q(max_assessable__gte=0))
+                & (models.Q(annual_cap__isnull=True) | models.Q(annual_cap__gte=0)),
+                name="payroll_emprate_amounts_positive",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.item_type} {self.jurisdiction or '*'} {self.rate}"
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+
+        def refuse(field: str, message: Any, rule: str, **params: Any) -> None:
+            errors.setdefault(field, []).append(
+                ValidationError(message, code=rule, params=params or None)
+            )
+
+        kind = self.item_type if self.item_type_id else None
+        if kind is not None and (
+            kind.category != PayItemCategory.EMPLOYER_CONTRIBUTION
+            or kind.formula not in (Formula.EHT, Formula.WORKERS_COMP, Formula.RRSP_MATCH)
+            or kind.organisation_id != self.organisation_id
+        ):
+            refuse(
+                "item_type",
+                _(
+                    "Rates are for the organisation's employer health tax, workers' compensation "
+                    "and RRSP match types."
+                ),
+                "payroll.employer_rate.item_type",
+            )
+        if self.rate is not None and not Decimal("0") <= self.rate <= Decimal("1"):
+            refuse(
+                "rate",
+                _("Enter the rate as a fraction from 0 to 1 (0.0195 for 1.95 %)."),
+                "payroll.employer_rate.rate",
+            )
+        if self.effective_from and self.effective_to and self.effective_to < self.effective_from:
+            refuse(
+                "effective_to",
+                _("The rate can't end before it starts."),
+                "payroll.employer_rate.dates",
+            )
+        if self.jurisdiction:
+            from .jurisdictions import PROVINCES
+
+            self.jurisdiction = self.jurisdiction.upper()
+            if self.jurisdiction not in PROVINCES:
+                refuse(
+                    "jurisdiction",
+                    _("Choose a province or territory (AB … YT), or leave it empty for all."),
+                    "payroll.employer_rate.jurisdiction",
+                )
+        if not errors and kind is not None and self._overlaps():
+            refuse(
+                "effective_from",
+                _(
+                    "%(name)s already has a rate in force for %(where)s on some of these days. "
+                    "End it first."
+                ),
+                "payroll.employer_rate.overlap",
+                name=kind.name,
+                where=self.jurisdiction or _("every province"),
+            )
+        if errors:
+            raise EmployerContributionRateError(errors)
+
+    def _overlaps(self) -> bool:
+        others = EmployerContributionRate._base_manager.filter(
+            item_type_id=self.item_type_id,
+            jurisdiction=self.jurisdiction,
+            deleted_at__isnull=True,
+        )
+        if self.pk:
+            others = others.exclude(pk=self.pk)
+        if self.effective_to is not None:
+            others = others.filter(effective_from__lte=self.effective_to)
+        return others.filter(
+            models.Q(effective_to__isnull=True) | models.Q(effective_to__gte=self.effective_from)
+        ).exists()

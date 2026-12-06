@@ -25729,3 +25729,46 @@ msgstr ""
 
 msgid "all personal costs reimbursed"
 msgstr ""
+
+#, python-format
+msgid "%(name)s already has a rate in force for %(where)s on some of these days. End it first."
+msgstr ""
+
+msgid "Choose a province or territory (AB … YT), or leave it empty for all."
+msgstr ""
+
+msgid "Enter the rate as a fraction from 0 to 1 (0.0195 for 1.95 %)."
+msgstr ""
+
+msgid "Rates are for the organisation's employer health tax, workers' compensation and RRSP match types."
+msgstr ""
+
+msgid "The rate can't end before it starts."
+msgstr ""
+
+msgid "annual cap per worker"
+msgstr ""
+
+msgid "annual exemption"
+msgstr ""
+
+msgid "cap per pay (share of gross)"
+msgstr ""
+
+msgid "confirmed"
+msgstr ""
+
+msgid "employer contribution"
+msgstr ""
+
+msgid "employer contribution rate"
+msgstr ""
+
+msgid "employer contribution rates"
+msgstr ""
+
+msgid "every province"
+msgstr ""
+
+msgid "maximum assessable earnings per worker"
+msgstr ""

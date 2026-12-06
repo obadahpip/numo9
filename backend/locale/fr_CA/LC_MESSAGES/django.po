@@ -27467,6 +27467,49 @@ msgstr "L'édition de paie %(edition)s n'a pas de %(code)s : l'avantage relatif 
 msgid "all personal costs reimbursed"
 msgstr "tous les frais personnels remboursés"
 
+#, python-format
+msgid "%(name)s already has a rate in force for %(where)s on some of these days. End it first."
+msgstr "%(name)s a déjà un taux en vigueur pour %(where)s certains de ces jours. Mettez-y d'abord fin."
+
+msgid "Choose a province or territory (AB … YT), or leave it empty for all."
+msgstr "Choisissez une province ou un territoire (AB … YT), ou laissez vide pour tous."
+
+msgid "Enter the rate as a fraction from 0 to 1 (0.0195 for 1.95 %)."
+msgstr "Entrez le taux sous forme de fraction de 0 à 1 (0,0195 pour 1,95 %)."
+
+msgid "Rates are for the organisation's employer health tax, workers' compensation and RRSP match types."
+msgstr "Les taux s'appliquent aux types d'impôt-santé des employeurs, d'indemnisation des accidents du travail et de contrepartie REER de l'organisation."
+
+msgid "The rate can't end before it starts."
+msgstr "Le taux ne peut pas se terminer avant de commencer."
+
+msgid "annual cap per worker"
+msgstr "plafond annuel par travailleur"
+
+msgid "annual exemption"
+msgstr "exemption annuelle"
+
+msgid "cap per pay (share of gross)"
+msgstr "plafond par paie (part du brut)"
+
+msgid "confirmed"
+msgstr "confirmé"
+
+msgid "employer contribution"
+msgstr "cotisation de l'employeur"
+
+msgid "employer contribution rate"
+msgstr "taux de cotisation de l'employeur"
+
+msgid "employer contribution rates"
+msgstr "taux de cotisation de l'employeur"
+
+msgid "every province"
+msgstr "toutes les provinces"
+
+msgid "maximum assessable earnings per worker"
+msgstr "maximum des gains cotisables par travailleur"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

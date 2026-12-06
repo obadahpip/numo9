@@ -427,4 +427,8 @@ def ensure_system_item_types(organisation: Any) -> list[Any]:
             row.full_clean()
             row.save()
             created.append(row)
+            if row.code == "eht":  # its default rate (Ontario, unconfirmed — N-03-T11)
+                from .employer import ensure_default_rates
+
+                ensure_default_rates(organisation, row)
     return created

@@ -80,6 +80,9 @@ class PayrollConfig(AppConfig):
 
         for formula, handler in HANDLERS.items():  # N-03-T10
             register_formula(formula, handler)
+        from .employer import apply_employer_contributions, rrsp_match
+
+        register_formula("rrsp_match", rrsp_match)  # N-03-T11
         from .items import apply_pay_items
         from .population import POPULATION_HOOKS
         from .runs import CALCULATORS
@@ -89,6 +92,9 @@ class PayrollConfig(AppConfig):
         # … then the line's taxable / pensionable / insurable bases (N-03-T08).
         if record_bases not in CALCULATORS:
             CALCULATORS.insert(CALCULATORS.index(apply_pay_items) + 1, record_bases)
+        # … with the automatic employer contributions (EHT, WCB) in between (N-03-T11).
+        if apply_employer_contributions not in CALCULATORS:
+            CALCULATORS.insert(CALCULATORS.index(record_bases), apply_employer_contributions)
         if apply_pay_items not in POPULATION_HOOKS:
             POPULATION_HOOKS.append(apply_pay_items)
 
