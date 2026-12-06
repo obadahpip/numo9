@@ -1,0 +1,13 @@
+{% autoescape off %}Bonjour {{ first_name }},
+
+{% if reissued %}{{ organisation }} a corrigé votre talon de paie pour la paie du {{ pay_date }} (période du {{ period_start }} au {{ period_end }}). Cette version {{ version }} remplace la version {{ replaces }}.
+Motif : {{ reason }}{% else %}Votre talon de paie pour la paie du {{ pay_date }} (période du {{ period_start }} au {{ period_end }}) est prêt.{% endif %}
+
+Il est joint en PDF.{% if link %} Vous pouvez aussi le consulter, ainsi que vos talons précédents, dans le libre-service :
+{{ link }}{% endif %}
+
+Des questions sur votre paie? Répondez à ce courriel.
+
+--
+{{ organisation }}
+{% endautoescape %}

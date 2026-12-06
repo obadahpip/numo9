@@ -16,8 +16,12 @@ and the router sweep need it; an employee of two organisations switches organisa
   date first (``year`` filter); ``me/pay-stubs/<id>`` — ``GET`` one stub: earnings, taxable
   benefits, deductions (statutory included), reimbursements, totals = the register's line figures,
   year to date (posted lines of the calendar year up to the pay date), masked bank;
-  ``me/pay-stubs/<id>/pdf`` — the PDF from the renderer N-05 registers (``register_stub_pdf``),
-  404 ``self_service.stub_pdf_unavailable`` until then;
+  each row carries the issued N-05 stub of the line (``numo9.payroll.stubs.current_stubs``:
+  current, ready version — ``stub`` with its version, re-issue reason, when it was made);
+  ``me/pay-stubs/<id>/pdf`` — a 5-minute signed URL of that stub's PDF (``{url, expires_at,
+  name, version}``, ``?download=1`` as an attachment) from the source N-05 registers
+  (``register_stub_pdf`` → ``stubs.stub_file_url``), 404 ``self_service.stub_pdf_unavailable``
+  while the line has no ready stub;
 - ``me/slips`` — ``GET`` your current slips (T4, T4A; RL-1 when built) of years whose slips were
   generated (N-08-T18 replaces the rule with ``register_slip_source``); ``me/slips/<id>`` — the
   boxes. No SIN, ever;
@@ -56,7 +60,6 @@ from typing import Any
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Count, Q, QuerySet, Sum
-from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.types import OpenApiTypes
@@ -94,14 +97,16 @@ STUB_PDF_UNAVAILABLE = define(
 
 # ---- seams for N-05 (stub PDF) and N-08-T18 (slip issue) -----------------------------------------
 
-#: ``render(line) -> (pdf bytes, file name)`` — registered by N-05 (pay stubs).
-StubPdf = Callable[[Any], tuple[bytes, str]]
+#: ``link(line, download) -> {"url", "expires_at", "name", "version"} | None`` — the signed URL
+#: of the line's current, ready stub PDF; registered by N-05 (``numo9.payroll.stubs.stub_link``,
+#: in ``PayrollConfig.ready``). ``None``: the line has no ready stub (yet).
+StubPdf = Callable[[Any, bool], dict[str, Any] | None]
 STUB_PDF: list[StubPdf] = []
 
 
-def register_stub_pdf(render: StubPdf) -> None:
-    """N-05 registers the pay-stub PDF renderer here; ``me/pay-stubs/<id>/pdf`` serves it."""
-    STUB_PDF[:] = [render]
+def register_stub_pdf(link: StubPdf) -> None:
+    """N-05 registers the pay-stub PDF source here; ``me/pay-stubs/<id>/pdf`` serves it."""
+    STUB_PDF[:] = [link]
 
 
 def _generated_slips(worker: Worker) -> QuerySet[Any]:
@@ -179,7 +184,27 @@ def _stub_lines(worker: Worker) -> QuerySet[Any]:
     )
 
 
-def stub_row(line: Any) -> dict[str, Any]:
+def _issued_stubs(worker: Worker) -> dict[int, Any]:
+    """The worker's issued N-05 stubs (current, ready) by pay-run line."""
+    from numo9.payroll.stubs import current_stubs
+
+    return {stub.line_id: stub for stub in current_stubs(worker)}
+
+
+def stub_ref(stub: Any) -> dict[str, Any] | None:
+    if stub is None:
+        return None
+    return {
+        "id": str(stub.public_id),
+        "version": stub.version,
+        "reissued": stub.version > 1,
+        "reason": stub.reason,
+        "generated_at": stub.generated_at,
+        "language": stub.language,
+    }
+
+
+def stub_row(line: Any, stub: Any = None) -> dict[str, Any]:
     run = line.run
     return {
         "id": str(line.public_id),
@@ -194,7 +219,8 @@ def stub_row(line: Any) -> dict[str, Any]:
         "deductions": _money(line.employee_deductions),
         "net": _money(line.net),
         "hours": _money(line.hours),
-        "pdf_available": bool(STUB_PDF),
+        "stub": stub_ref(stub),
+        "pdf_available": bool(STUB_PDF) and stub is not None,
     }
 
 
@@ -210,7 +236,7 @@ def _item_body(item: Any) -> dict[str, Any]:
     }
 
 
-def stub_detail(line: Any) -> dict[str, Any]:
+def stub_detail(line: Any, stub: Any = None) -> dict[str, Any]:
     from numo9.payroll.run_models import PayItemKind, PayRunItem
 
     items = list(
@@ -249,7 +275,7 @@ def stub_detail(line: Any) -> dict[str, Any]:
     )
     worker = line.worker
     return {
-        **stub_row(line),
+        **stub_row(line, stub),
         **groups,
         "year_to_date": {
             "year": run.pay_date.year,
@@ -274,12 +300,16 @@ class PayStubListView(SelfServiceScope, APIView):
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any) -> Response:
-        rows = _stub_lines(self.self_worker(request))
+        worker = self.self_worker(request)
+        rows = _stub_lines(worker)
         years = sorted({d.year for d in rows.values_list("run__pay_date", flat=True)}, reverse=True)
         year = str(request.query_params.get("year") or "")
         if year.isdigit():
             rows = rows.filter(run__pay_date__year=int(year))
-        return Response({"years": years, "results": [stub_row(line) for line in rows]})
+        issued = _issued_stubs(worker)
+        return Response(
+            {"years": years, "results": [stub_row(line, issued.get(line.pk)) for line in rows]}
+        )
 
 
 class PayStubDetailView(SelfServiceScope, APIView):
@@ -291,7 +321,7 @@ class PayStubDetailView(SelfServiceScope, APIView):
     def get(self, request: Request, org: Any, public_id: Any) -> Response:
         worker = self.self_worker(request)
         line = self.own(request, _stub_lines(worker), public_id)
-        return Response(stub_detail(line))
+        return Response(stub_detail(line, _issued_stubs(worker).get(line.pk)))
 
 
 class PayStubPdfView(SelfServiceScope, APIView):
@@ -299,15 +329,19 @@ class PayStubPdfView(SelfServiceScope, APIView):
 
     @requires_permission(MEMBER)
     @requires_feature(PAY_READ)
-    @extend_schema(operation_id="me_pay_stub_pdf", responses={200: OpenApiTypes.BINARY})
-    def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse:
+    @extend_schema(
+        operation_id="me_pay_stub_pdf",
+        summary="A 5-minute signed URL of your pay stub's PDF",
+        parameters=[OpenApiParameter("download", OpenApiTypes.BOOL)],
+        responses={200: OpenApiTypes.OBJECT, 404: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
         line = self.own(request, _stub_lines(self.self_worker(request)), public_id)
-        if not STUB_PDF:
+        download = request.query_params.get("download") in ("1", "true")
+        link = STUB_PDF[0](line, download) if STUB_PDF else None
+        if link is None:
             raise api_error(STUB_PDF_UNAVAILABLE)
-        content, name = STUB_PDF[0](line)
-        answer = HttpResponse(content, content_type="application/pdf")
-        answer["Content-Disposition"] = f'attachment; filename="{name}"'
-        return answer
+        return Response(link)
 
 
 # ---- slips ---------------------------------------------------------------------------------------
@@ -1071,7 +1105,9 @@ def _cards(
     cards: dict[str, Any] = {}
     if sections["pay"]:
         latest = _stub_lines(worker).first()
-        cards["latest_pay"] = stub_row(latest) if latest is not None else None
+        cards["latest_pay"] = (
+            stub_row(latest, _issued_stubs(worker).get(latest.pk)) if latest is not None else None
+        )
     if sections["leave"] and access(worker) == "full":
         from numo9.leave import accrual, ledger, requests
         from numo9.leave.api import _num

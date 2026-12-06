@@ -1,0 +1,9 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Bonjour {{ first_name }},</mj-text>
+{% if reissued %}        <mj-text padding="0 24px 12px">{{ organisation }} a corrigé votre talon de paie pour la paie du <strong>{{ pay_date }}</strong> (période du {{ period_start }} au {{ period_end }}). Cette version {{ version }} remplace la version {{ replaces }}.</mj-text>
+        <mj-text padding="0 24px 12px">Motif : {{ reason }}</mj-text>
+{% else %}        <mj-text padding="0 24px 12px">Votre talon de paie pour la paie du <strong>{{ pay_date }}</strong> (période du {{ period_start }} au {{ period_end }}) est prêt.</mj-text>
+{% endif %}        <mj-text padding="0 24px 12px">Il est joint en PDF.</mj-text>
+{% if link %}        <mj-button href="{{ link }}" align="left" padding="8px 24px 16px">Le consulter dans le libre-service</mj-button>
+{% endif %}        <mj-text font-size="13px" color="#5C6370" padding="0 24px">Des questions sur votre paie? Répondez à ce courriel.</mj-text>{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

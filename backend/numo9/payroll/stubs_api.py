@@ -130,6 +130,7 @@ def stub_row(stub: PayStub, versions: int = 1) -> dict[str, Any]:
         "file_name": stub.file_name,
         "generated_at": stub.generated_at.isoformat() if stub.generated_at else None,
         "reason": stub.reason,
+        "emailed_at": stub.emailed_at.isoformat() if stub.emailed_at else None,  # N-05-T05
     }
 
 

@@ -3161,6 +3161,7 @@ All three tables are organisation-owned with forced row-level security (migratio
 | `file_key`, `file_name`, `size`, `sha256` | varchar, varchar, integer, varchar(64) | no | The PDF in A-06 object storage (`org/<organisation>/…`) |
 | `generated_at` | timestamptz | yes | |
 | `reason`, `replaces_id`, `source_run_id`, `created_by_id` | | yes | Re-issue: why (required), the version it replaces (one-to-one), the correction run, who |
+| `emailed_at`, `email_id` | timestamptz, bigint → `notifications_emailmessage` | yes | When the stub was emailed to the employee and the A-07 message (N-05-T05, `payroll.0018_pay_stub_email`): set once — a stub is emailed at most once |
 
 Index `payroll_stub_worker` (organisation, worker, is_current) serves self-service (M-06).
 Audit: the run's events `payroll.payrun.stubs_generated` / `stubs_reissued` with the counts.

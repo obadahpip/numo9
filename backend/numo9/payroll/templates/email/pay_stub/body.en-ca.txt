@@ -1,0 +1,13 @@
+{% autoescape off %}Hello {{ first_name }},
+
+{% if reissued %}{{ organisation }} corrected your pay stub for the pay of {{ pay_date }} (period {{ period_start }} to {{ period_end }}). This version {{ version }} replaces version {{ replaces }}.
+Reason: {{ reason }}{% else %}Your pay stub for the pay of {{ pay_date }} (period {{ period_start }} to {{ period_end }}) is ready.{% endif %}
+
+It is attached as a PDF.{% if link %} You can also see it, and all your earlier stubs, in self-service:
+{{ link }}{% endif %}
+
+Questions about your pay? Reply to this email.
+
+--
+{{ organisation }}
+{% endautoescape %}

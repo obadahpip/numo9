@@ -1,0 +1,1 @@
+{% autoescape off %}{% if reissued %}Talon de paie corrigé — paie du {{ pay_date }}{% else %}Votre talon de paie — paie du {{ pay_date }}{% endif %}{% endautoescape %}

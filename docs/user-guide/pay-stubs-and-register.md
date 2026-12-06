@@ -54,6 +54,17 @@ section to see its items), the vacation balance, **Download PDF**, links to the 
 payroll journal, and the stub's versions. Employees see their own current stubs in self-service
 (My pay).
 
+### Emailing stubs to employees
+
+As soon as a stub is ready, Numo9 emails it to the employee — **once per stub** — with the PDF
+attached, in the **employee's language** (English or French, like the stub) and with a link to the
+stub in self-service when the employee has a sign-in. The email goes from your organisation's
+**verified sending domain** (Settings › Email) — until a domain is verified it goes from Numo9's
+address on your behalf, and replies reach your organisation's email address. An employee without
+an email address gets no email; the stub is still in self-service. A re-issued stub is a new
+stub, so it is emailed again, saying which version it replaces and why. The **Pay stubs** list
+shows when each stub was emailed.
+
 ### Re-issuing a stub
 
 When something was corrected after posting (an overtime correction run, a wrong address),
@@ -112,7 +123,10 @@ The Employee role never uses these screens: employees read their own stubs in se
   `finish`, `retry_failed`, `reissue`), Celery tasks in `numo9.payroll.tasks`
   (`numo9.payroll.generate_stubs` job, `render_stub_chunk` chord header, `finish_stub_batch`
   callback); PDFs in A-06 object storage under the organisation's prefix.
-- Self-service seam (M-06): `stubs.current_stubs(worker)` and `stubs.stub_file_url(stub)`.
+- Email (N-05-T05): `numo9.payroll.stub_email` (`email_stub`, `email_batch` — called by
+  `stubs.finish`), template `email/pay_stub` (en-CA / fr-CA), message kind `payroll.pay_stub`.
+- Self-service (M-06): `/me/pay-stubs` reads `stubs.current_stubs(worker)`; `stubs.stub_link`
+  (a signed `stubs.stub_file_url`) is registered as `numo9.people.me_api.register_stub_pdf`.
 - Register: K-01 report `payroll_register` (`numo9.payroll.register`); tie-out:
   `numo9.payroll.tieout` (`check`, `run_check`), model `PayrollTieOut`.
 - API: `/api/v1/o/<org>/payroll/runs/<id>/stubs`, `/stubs/<id>` (`/pdf`, `/reissue`),

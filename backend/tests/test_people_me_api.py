@@ -108,18 +108,22 @@ def test_stub_pdf_seam(t: dict[str, Any]) -> None:
     with org_context(t["org"]):
         line = t["run"].lines.get(worker=t["maya"])
     url = f"{t['base']}/pay-stubs/{line.public_id}/pdf"
+    # N-05 registers its source (no stub generated for this line yet → unavailable)
     missing = send(t["c_maya"], "get", url)
     assert (missing.status_code, missing.json()["code"]) == (
         404,
         "self_service.stub_pdf_unavailable",
     )
+    before = list(me_api.STUB_PDF)
     try:
-        me_api.register_stub_pdf(lambda row: (b"%PDF-1.7 stub", f"stub-{row.run.pay_date}.pdf"))
+        me_api.register_stub_pdf(
+            lambda row, download: {"url": f"https://files.test/{row.run.pay_date}", "version": 1}
+        )
         answer = send(t["c_maya"], "get", url)
-        assert answer.status_code == 200 and answer.content == b"%PDF-1.7 stub"
-        assert answer["Content-Disposition"] == 'attachment; filename="stub-2026-12-11.pdf"'
+        assert answer.status_code == 200
+        assert answer.json() == {"url": "https://files.test/2026-12-11", "version": 1}
     finally:
-        me_api.STUB_PDF.clear()
+        me_api.STUB_PDF[:] = before
 
 
 def test_slips_of_generated_years_only_and_never_the_sin(t: dict[str, Any]) -> None:

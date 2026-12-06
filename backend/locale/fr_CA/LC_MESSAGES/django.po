@@ -30121,6 +30121,9 @@ msgstr "La version %(version)s n’est pas le talon en vigueur : réémettez le 
 msgid "A new version of this stub is already being made."
 msgstr "Une nouvelle version de ce talon est déjà en préparation."
 
+msgid "emailed at"
+msgstr "envoyé par courriel le"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
