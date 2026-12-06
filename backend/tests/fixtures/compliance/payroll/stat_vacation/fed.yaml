@@ -1,0 +1,40 @@
+# Federal — Canada Labour Code, Part III, ss. 196–198 (general holidays) and ss. 184–184.01
+# (vacation: 4 %, 6 % after 5 consecutive years, 8 % after 10). Seeded rule FED/standard: no
+# qualifying period (since 1 Sep 2019); 1/20 of wages (regular + holiday pay, overtime excluded) in
+# the 4 weeks before the week of the holiday; worked: 1.5× + holiday pay. Federally regulated
+# employer, employee working in Ontario.
+jurisdiction: 'FED'
+province: 'ON'
+stat_pay:
+- name: new employee (hired 22 Jun), worked Canada Day 8 h
+  # window Sun 31 May – Sat 27 Jun; worked Mon 22 – Fri 26 Jun: 1,000.00 ÷ 20 = 50.00
+  # premium 8 h × 25.00 × 1.5 = 300.00; total 350.00
+  holiday: '2026-07-01'
+  hire_date: '2026-06-22'
+  hours_worked: '8'
+  regular_rate: '25.00'
+  earnings:
+  - {kind: regular, amount: '1000.00'}
+  expect: {status: eligible, reasons: [], window: ['2026-05-31', '2026-06-27'], days_worked: null, stat_pay: '50.00', holiday_pay: '50.00', premium: '300.00', total: '350.00'}
+- name: Labour Day not worked — vacation pay and overtime left out
+  # Mon 7 Sep: week starts Sun 6 Sep → window Sun 9 Aug – Sat 5 Sep; 4,400.00 ÷ 20 = 220.00
+  holiday: '2026-09-07'
+  hire_date: '2024-03-04'
+  earnings:
+  - {kind: regular, amount: '4400.00'}
+  - {kind: vacation_pay, amount: '176.00'}
+  - {kind: overtime, amount: '300.00', day: '2026-08-19'}
+  expect: {status: eligible, reasons: [], window: ['2026-08-09', '2026-09-05'], days_worked: null, stat_pay: '220.00', holiday_pay: '220.00', premium: '0.00', total: '220.00'}
+vacation:
+  # hired 4 Apr 2016: 10 years → 8 %
+  # period: salary 3,000.00 + overtime 225.00 = 3,225.00 × 8 % = 258.00; bank 1,000.00 → 1,258.00
+  # final run: salary 1,500.00 × 8 % = 120.00 → payout 1,258.00 + 120.00 = 1,378.00
+  hire_date: '2016-04-04'
+  bank: '1000.00'
+  period: {day: '2026-11-20', items: [[salary, '3000.00'], [overtime, '225.00']]}
+  rate: '8'
+  vacationable: '3225.00'
+  accrual: '258.00'
+  balance_after: '1258.00'
+  terminated: '2026-12-04'
+  final: {day: '2026-12-11', items: [[salary, '1500.00']], accrual: '120.00', payout: '1378.00'}

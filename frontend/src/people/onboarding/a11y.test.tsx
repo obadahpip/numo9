@@ -102,7 +102,12 @@ it("translates every onboarding message to Canadian French", () => {
   const fr = flat(frCA as Tree);
   const keys = Object.keys(en).filter((k) => k.startsWith("people.onboarding."));
   expect(keys.length).toBeGreaterThan(60);
-  const same = new Set(["people.onboarding.checklist.doneBy", "people.onboarding.td1.form"]);
+  const same = new Set([
+    "people.onboarding.checklist.doneBy",
+    "people.onboarding.td1.form",
+    "people.onboarding.offboarding.reasonOption",
+    "people.onboarding.offboarding.stepItem",
+  ]);
   expect(keys.filter((k) => fr[k] === undefined || (fr[k] === en[k] && !same.has(k)))).toEqual([]);
 });
 

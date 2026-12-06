@@ -53,6 +53,7 @@ ROUTES = (
     "direct-deposit/{public_id}/verify",
     "direct-deposit/{public_id}/reject",
     "offboarding",
+    "offboarding/preview",
 )
 
 
@@ -279,7 +280,7 @@ def test_offboarding_state(ctx: dict[str, Any]) -> None:
         checklists.instantiate(maya, "offboarding", dt.date(2026, 12, 18))
     state = call(c, "get", f"{base}/offboarding", worker=str(maya.public_id)).json()
     assert state["last_day"] == "2026-12-18" and state["reason"] == "Resigned"
-    assert state["wizard_available"] is False
+    assert state["wizard_available"] is True  # M-04-T09
     (only,) = state["checklists"]
     assert [t["code"] for t in only["final_pay_tasks"]] == ["final_pay", "vacation_payout", "roe"]
     assert only["final_pay_tasks"][0]["due_date"] == "2026-12-25"

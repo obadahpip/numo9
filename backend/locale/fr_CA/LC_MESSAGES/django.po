@@ -29699,6 +29699,42 @@ msgstr "demande de modification du profil"
 msgid "profile change requests"
 msgstr "demandes de modification du profil"
 
+msgid "Choose the reason for the Record of Employment (Service Canada code)."
+msgstr "Choisissez la raison du relevé d'emploi (code de Service Canada)."
+
+msgid "%(worker)s is already terminated on %(day)s. Keep that last day, or rehire and terminate again to change it."
+msgstr "L'emploi de %(worker)s a déjà pris fin le %(day)s. Gardez ce dernier jour, ou réembauchez puis mettez fin à l'emploi de nouveau pour le changer."
+
+msgid "A draft worker was never hired: archive the record instead of offboarding it."
+msgstr "Un travailleur en brouillon n'a jamais été embauché : archivez la fiche au lieu de faire son départ."
+
+msgid "Final pay — %(worker)s, last day %(day)s"
+msgstr "Paie finale — %(worker)s, dernier jour %(day)s"
+
+msgid "Severance pay"
+msgstr "Indemnité de départ"
+
+msgid "Pay in lieu of notice"
+msgstr "Indemnité tenant lieu de préavis"
+
+msgid "Confirmed in the offboarding wizard."
+msgstr "Confirmé dans l'assistant de départ."
+
+msgid "Reason %(reason)s needs an explanation: add a note."
+msgstr "La raison %(reason)s doit être expliquée : ajoutez une note."
+
+msgid "Enter amounts of 0.00 or more."
+msgstr "Entrez des montants de 0,00 ou plus."
+
+msgid "The final pay date can't be before the last day."
+msgstr "La date de la paie finale ne peut pas précéder le dernier jour."
+
+msgid "Choose the last day."
+msgstr "Choisissez le dernier jour."
+
+msgid "The last day can't be before the hire date."
+msgstr "Le dernier jour ne peut pas précéder la date d'embauche."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

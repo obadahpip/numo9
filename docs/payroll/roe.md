@@ -189,6 +189,76 @@ Insurance Plan (QPIP) benefits are claimed from Quebec, but the ROE still record
   (17A / 17B / 17C / 19). Blocks 4, 5, 7, 8, 9 are read from the organisation and worker records at
   export time (not copied), so a corrected address is used on the next export.
 
+## Auto-fill from payroll history (N-09-T03)
+
+`numo9.roe.autofill` (a `prefill.PREFILL_PROVIDERS` provider) fills blocks 6, 11, 12, 15A, 15B and
+15C of a new ROE from the worker's pay runs — posted or paid, or calculated / submitted / approved;
+never drafts, voided runs, their reversal runs or runs ending before the first day worked (a
+rehired worker's earlier employment stays out):
+
+- **block 6** — the frequency of the pay schedule in force on the last day paid;
+- **block 11** — the last day employed in the latest regular run with insurable earnings (the
+  run's proration, never after the termination date); **block 12** — the end of the schedule's pay
+  period containing it;
+- **pay periods** — the schedule's periods from block 12 back (pay period 1 = the final pay period)
+  to the one containing the first day worked, at most the larger of the type's counts above. A
+  regular run's line belongs to the period containing its period end, an off-cycle run's (bonus,
+  termination, correction) to the period containing its pay date — earnings are reported in the
+  pay period they are paid in; a run paid after the final pay period counts in pay period 1
+  (**confirm with Service Canada ROE Web guide**);
+- **15C** — each period's EI-insurable earnings (`PayRunLine.bases["insurable"]`: non-cash
+  benefits never count), every period of the 15C count, 0.00 for a period without earnings (a
+  negative correction is reported as 0.00); **15B** — the sum of the first 15B-count periods;
+- **15A** — insurable hours of the first 15A-count periods: the hours of the hourly items
+  (regular, overtime, double time, hours worked on a holiday), else the line's hours, else for a
+  salaried regular line its normal hours (hours per period of its pay, else 1,950 h a year ÷ the
+  pay periods a year), prorated by the days paid;
+- monies paid because of the separation are reported in block 17, not 15B / 15C
+  (`autofill.SEPARATION_PROVIDERS`, next section);
+- a worker paid on more than one schedule in the lookback: every run is placed in the periods of
+  the schedule in force on the last day paid (one pay-period type per ROE; a change of payroll
+  frequency is itself reason K12).
+
+The form shows "prefilled from payroll" for these blocks; every value stays editable.
+
+## Block 17 from the final pay (N-09-T04)
+
+`numo9.roe.final_pay` (a `PREFILL_PROVIDERS` provider after the auto-fill, which gives block 11)
+reads the **final pay**: the termination run (N-02 off-cycle), the regular run whose period ends on
+or after the last day for which paid, and any other off-cycle run paid on or after it — posted or
+calculated / submitted / approved, never drafts. Pay item codes map to ROE codes in the
+`final_pay` section of `roe_reference.json` (data; each mapping to **confirm with Service Canada
+ROE Web guide**):
+
+| Block | From | ROE line |
+|---|---|---|
+| 17A | `vacation_pay` items — N-13 "Vacation pay on termination" or typed | one line, code 2 "Paid because no longer working", amounts summed |
+| 17B | `stat_holiday_pay` items of an off-cycle run or typed by a person | dated with the province's statutory holidays observed after block 11 (within 60 days): the item's quantity takes that many holidays, the amount split evenly |
+| 17C | items whose code maps: `severance` / `severance_pay` E00, `gratuities` G00, `honorarium` H00, `sick_leave_payout` I00, `retro_pay` J00, `profit_sharing` Q00, `retiring_allowance` R00, `settlement_pay` S00, `banked_overtime` T00, `pay_in_lieu` / `pay_in_lieu_of_notice` Y00 | one line per code, amounts summed |
+
+Not in block 17: vacation pay generated each pay by a recurring pay item (included with each pay —
+it stays in 15B / 15C), N-13's generated holiday pay of a regular run (it pays holidays before the
+last day paid), and a holiday pay with no statutory holiday after block 11 (ordinary earnings).
+The **insurable** part of every block 17 amount (its pay item's EI flag, N-03) is taken off its
+pay period's 15C amount, so separation monies are never counted twice. A bonus is not mapped: it
+is insurable earnings of the pay period it is paid in.
+
+## Fixture terminations (N-09-T10)
+
+`backend/tests/fixtures/compliance/payroll/roe_terminations.yaml` — five terminations whose ROE
+blocks are worked by hand from the pay runs they describe and the rules above (the arithmetic is
+written next to each), run by `tests/test_roe_fixtures.py` with real records (lifecycle, posted pay
+runs and journals, termination run), the prefill, validation (no error), "ready" and the ROE Web
+XML export:
+
+| Termination | Block 6 | 10 → 11 / 12 | 15C periods | 15B | 15A | Block 17 |
+|---|---|---|---|---|---|---|
+| Laid off (A00), unpaid period, pay in lieu | B | 5 Jan → 13 / 21 Nov | 23 | 32,505.44 | 1,601.78 | 17A 2 1,046.15; 17C Y00 2,615.38 |
+| Quit (E00), hourly, Labour Day week with overtime | W | 3 Aug → 30 / 31 Oct | 13 | 11,835.00 | 516.00 | 17A 2 473.40 |
+| Dismissal (M00), bonus, non-insurable severance | S | 2 Mar → 22 / 30 Sep | 14 | 32,666.67 | 1,088.75 | 17A 2 1,234.00; 17C E00 5,000.00 |
+| Québec, hourly, recall expected, French | B | 6 Apr → 14 / 15 Aug | 10 | 19,225.00 | 750.00 | 17A 2 769.00 |
+| Rehire: first ROE submitted, second from the rehire | B | 4 May → 10 / 18 Jul | 6 | 12,703.28 | 364.28 | 17A 2 508.13 |
+
 ## Validation, export and workflow (N-09-T05 … T09)
 
 - **Validation per block** (`numo9.roe.validation`): every problem is tied to its block with a

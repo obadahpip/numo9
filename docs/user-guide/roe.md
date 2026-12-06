@@ -37,17 +37,19 @@ The form arrives **prefilled**, and says where each block came from:
 | 3 Payroll reference | the employee number |
 | 6 Pay period type | the employee's pay schedule (weekly, bi-weekly, semi-monthly, monthly) |
 | 10 First day worked | the hire date — or the day after the last day paid of the employee's previous submitted ROE (rehire) |
-| 11, 12 Last day paid, final pay period end | the termination date (correct block 12 to the end of that pay period) |
+| 6, 11, 12 Pay period type, last day paid, final pay period end | the pay runs: the last day paid in the latest regular run and the end of its pay period (without pay runs: the pay schedule and the termination date) |
+| 15A, 15B, 15C Insurable hours and earnings | the pay runs — each pay period's insurable earnings back from the final pay period, as many periods as the pay-period type requires (bi-weekly 27, weekly 53…), 0.00 for a period without earnings; total earnings of the last 14 / 27 / 13 / 7 periods; insurable hours |
 | 13 Occupation | the employee's primary position |
 | 16 Contact | your name and the organisation's telephone |
+| 17A, 17B, 17C Vacation pay, statutory holiday pay, other monies | the final pay: vacation pay on termination (code 2), holiday pay for holidays after the last day paid (with their dates), severance (E00), pay in lieu of notice (Y00), retiring allowance (R00)… — these amounts are not counted again in 15B / 15C |
 | 20 Language | the employee's language |
 
 Choose the **reason for issuing** (block 16 — for example A00 Shortage of work, E00 Quit, M00
 Dismissal; K00 Other needs a comment) and select **Create ROE**.
 
-Insurable hours and earnings by pay period (blocks 15A–15C) and the final-pay blocks (17, 19) are
-entered on the ROE form for now: filling them from the pay runs comes with the payroll year-to-date
-data.
+Blocks 15A–15C come from posted (or approved) pay runs: a pay run still in draft isn't read, so
+calculate and approve the final pay first. Every value stays editable on the form. How each block
+is worked out: [ROE blocks and lookback](../payroll/roe.md#auto-fill-from-payroll-history-n-09-t03).
 
 ## Complete the blocks
 
@@ -114,6 +116,7 @@ part of the Payroll product (feature keys `payroll.core.read` / `payroll.core.wr
   layout change is a data change. Summary PDF: `numo9.roe.pdf` (A-10 pipeline).
 - Workflow and reminders: `numo9.roe.workflow`, `numo9.roe.reminders` (job `numo9.roe.daily`,
   hourly), seam `INTERRUPTION_SOURCES` for unpaid leave.
-- Prefill: `numo9.roe.prefill`, seam `PREFILL_PROVIDERS` for the auto-fill from pay runs
-  (N-09-T03 / T04).
+- Prefill: `numo9.roe.prefill`; auto-fill from pay runs `numo9.roe.autofill` (N-09-T03, a
+  `PREFILL_PROVIDERS` provider; seam `SEPARATION_PROVIDERS`); block 17 from the final pay
+  `numo9.roe.final_pay` (N-09-T04; item codes → ROE codes in the `final_pay` data section).
 - API: `/api/v1/o/<org>/payroll/roe/` (`numo9.roe.api`).

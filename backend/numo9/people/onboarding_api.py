@@ -36,11 +36,17 @@ Direct deposit (M-04-T07):
   ``POST`` (someone other than the submitter, with a document); ``direct-deposit/<id>/reject`` —
   ``POST {reason}``.
 
-Offboarding — what exists before the wizard (M-04-T09):
+Offboarding (M-04-T09 wizard, ``numo9.people.offboarding``):
 
 - ``offboarding?worker=`` — the termination (last day, reason), the offboarding checklists with
   their progress and the final-pay tasks (``final_pay``, ``vacation_payout``, ``roe``) and their
-  state; ``complete`` when every required task is done.
+  state (``complete`` when every required task is done), the ROE reason codes for step 1, the
+  final run and the open ROE when they exist, the end of self-service; ``wizard_available``;
+- ``offboarding/preview?worker=&last_day=`` — the final-pay step: schedule, pay date, the regular
+  run covering the last day, the vacation bank, timesheet hours after the last day;
+- ``offboarding`` — ``POST {worker, last_day, reason_code, note, pay_date, severance,
+  pay_in_lieu, access_revoked, equipment_returned, create_roe}`` completes the wizard (201 with
+  the state and ``result``: the run, the ROE, what was skipped and why, the tasks ticked).
 
 Feature keys ``payroll.hr_core.read`` / ``.write`` (the plan's "hr.core"); permissions
 ``hr.worker.view`` / ``.edit``. Another organisation's worker, checklist, form or submission is a
@@ -69,7 +75,7 @@ from numo9.contacts.api import drf_errors
 from numo9.payroll.jurisdictions import FEDERAL, Jurisdiction
 from numo9.rbac.drf import requires_permission
 
-from . import checklists, direct_deposit, pii, td1
+from . import checklists, direct_deposit, offboarding, pii, td1
 from .checklist_copy import item_label, localise, progress_text
 from .checklist_models import ChecklistKind, ItemStatus, WorkerChecklist, WorkerChecklistItem
 from .models import DirectDepositSubmission, Worker
@@ -645,6 +651,71 @@ class DirectDepositRejectView(APIView):
 # ---- offboarding ---------------------------------------------------------------------------------
 
 
+class OffboardingInput(serializers.Serializer[Any]):
+    worker = serializers.UUIDField()
+    last_day = serializers.DateField()
+    reason_code = serializers.CharField(max_length=3)
+    note = serializers.CharField(max_length=200, required=False, allow_blank=True, default="")
+    pay_date = serializers.DateField(required=False, allow_null=True, default=None)
+    severance = serializers.DecimalField(
+        max_digits=12, decimal_places=2, required=False, default=Decimal("0")
+    )
+    pay_in_lieu = serializers.DecimalField(
+        max_digits=12, decimal_places=2, required=False, default=Decimal("0")
+    )
+    access_revoked = serializers.BooleanField(required=False, default=False)
+    equipment_returned = serializers.BooleanField(required=False, default=False)
+    create_roe = serializers.BooleanField(required=False, default=True)
+
+
+def _offboarding_checklists(worker: Worker, today: dt.date) -> list[dict[str, Any]]:
+    rows = WorkerChecklist.objects.filter(
+        worker=worker, kind=ChecklistKind.OFFBOARDING, deleted_at__isnull=True
+    ).order_by("-anchor_date", "-id")
+    found = []
+    for row in rows:
+        items = {i.code: i for i in checklists.items(row)}
+        found.append(
+            {
+                **checklist_summary(row),
+                "final_pay_tasks": [
+                    item_body(items[code], today) for code in FINAL_PAY_TASKS if code in items
+                ],
+                "complete": checklists.progress(row).required_open == 0,
+            }
+        )
+    return found
+
+
+def offboarding_body(worker: Worker) -> dict[str, Any]:
+    from .models import EmploymentPeriod
+
+    period = (
+        EmploymentPeriod.objects.filter(worker=worker, end_date__isnull=False)
+        .order_by("-end_date")
+        .first()
+    )
+    return {
+        "worker": {
+            "id": str(worker.public_id),
+            "name": worker.display_name,
+            "status": worker.status,
+            "type": worker.type,
+            "hire_date": worker.hire_date,
+        },
+        "last_day": worker.termination_date,
+        "reason": getattr(period, "termination_reason", "") or "",
+        "checklists": _offboarding_checklists(worker, _today()),
+        # M-04-T09: the wizard (draft workers were never hired: nothing to offboard).
+        "wizard_available": worker.status != "draft",
+        "reasons": offboarding.reasons(),
+        "final_run": offboarding.run_ref(offboarding.final_runs(worker).first()),
+        "roe": offboarding.roe_ref(offboarding.open_roe(worker)),
+        "self_service_ends_on": offboarding.self_service_ends_on(worker),
+        "self_service_days": offboarding.SELF_SERVICE_DAYS,
+    }
+
+
 class OffboardingView(APIView):
     queryset = WorkerChecklist._base_manager.none()
 
@@ -656,40 +727,81 @@ class OffboardingView(APIView):
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any) -> Response:
-        from .models import EmploymentPeriod
+        return Response(offboarding_body(_worker_param(request)))
 
+    @requires_permission(WORKER_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="people_offboarding_complete",
+        summary="Complete the offboarding wizard: termination, final pay draft, ROE draft",
+        request=OffboardingInput,
+        responses={201: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        data = _valid(OffboardingInput, request.data)
+        worker = live_worker(data.pop("worker"))
+        plan = offboarding.Plan(**data)
+        result = _service(offboarding.complete, worker, plan, request.user)
+        body = offboarding_body(result.worker)
+        body["result"] = {
+            "checklist": str(result.checklist.public_id) if result.checklist else None,
+            "final_run": offboarding.run_ref(result.run),
+            "final_run_created": result.run_created,
+            "roe": offboarding.roe_ref(result.roe),
+            "roe_created": result.roe_created,
+            "roe_missing": result.roe_missing,
+            "skipped": result.skipped,
+            "ticked": result.ticked,
+        }
+        return Response(body, status=status.HTTP_201_CREATED)
+
+
+class OffboardingPreviewView(APIView):
+    queryset = WorkerChecklist._base_manager.none()
+
+    @requires_permission(WORKER_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="people_offboarding_preview",
+        summary="The final-pay step for ?worker= and ?last_day=",
+        parameters=[
+            OpenApiParameter("worker", OpenApiTypes.UUID, required=True),
+            OpenApiParameter("last_day", OpenApiTypes.DATE, required=True),
+        ],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
         worker = _worker_param(request)
-        today = _today()
-        period = (
-            EmploymentPeriod.objects.filter(worker=worker, end_date__isnull=False)
-            .order_by("-end_date")
-            .first()
-        )
-        rows = WorkerChecklist.objects.filter(
-            worker=worker, kind=ChecklistKind.OFFBOARDING, deleted_at__isnull=True
-        ).order_by("-anchor_date", "-id")
-        found = []
-        for row in rows:
-            items = {i.code: i for i in checklists.items(row)}
-            found.append(
-                {
-                    **checklist_summary(row),
-                    "final_pay_tasks": [
-                        item_body(items[code], today) for code in FINAL_PAY_TASKS if code in items
-                    ],
-                    "complete": checklists.progress(row).required_open == 0,
-                }
+        try:
+            last_day = dt.date.fromisoformat(request.query_params.get("last_day", ""))
+        except ValueError:
+            raise drf_errors(
+                DjangoValidationError(
+                    {"last_day": DjangoValidationError(_("Choose the last day."), code="invalid")}
+                )
+            ) from None
+        if last_day < worker.hire_date:
+            raise drf_errors(
+                DjangoValidationError(
+                    {
+                        "last_day": DjangoValidationError(
+                            _("The last day can't be before the hire date."), code="invalid"
+                        )
+                    }
+                )
             )
+        found = offboarding.preview(worker, last_day)
+        vacation = found["vacation"]
         return Response(
             {
-                "worker": {
-                    "id": str(worker.public_id),
-                    "name": worker.display_name,
-                    "status": worker.status,
-                },
-                "last_day": worker.termination_date,
-                "reason": getattr(period, "termination_reason", "") or "",
-                "checklists": found,
-                "wizard_available": False,  # M-04-T09 (offboarding wizard) comes later
+                **found,
+                "vacation": {
+                    **vacation,
+                    "amount": _money(vacation["amount"]),
+                    "days": f"{vacation['days']:f}",
+                }
+                if vacation
+                else None,
+                "hours_after_last_day": str(found["hours_after_last_day"]),
             }
         )

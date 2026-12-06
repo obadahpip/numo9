@@ -75,12 +75,36 @@ personal amount is used until one is entered." The warning appears in the pay-ru
 on the profile with the TD1 screen); it never blocks the run. A worker who moves to another province needs that
 province's form from the move. Contractors paid without withholding need no TD1.
 
-## Coming next
+## Offboarding wizard
 
-The offboarding wizard (last day, ROE reason, final-pay run draft, vacation payout, end of
-self-service access) arrives with M-04-T09; pay runs (N-02) complete the final-pay tasks. Until
-then the offboarding endpoint shows the last day, the reason and the offboarding checklist's
-final-pay tasks.
+On the employee's profile, the **Onboarding** tab links to **Offboard…**
+(`/o/<org>/people/employees/<id>/offboarding`). Five steps:
+
+1. **Last day and reason** — the last day of work (it becomes the termination date) and the
+   reason for the Record of Employment (Service Canada code: A00 shortage of work, E00 quit, M00
+   dismissal…; K00 "Other" needs a note).
+2. **Final pay** — the off-cycle termination run that will be created as a draft, with the pay date
+   of the employee's pay schedule (change it if needed), the vacation pay balance it pays out
+   (required by employment standards — "Vacation pay on termination", the balance plus the run's own
+   accrual), and optional severance pay or pay in lieu of notice. Regular earnings up to the last day
+   stay in the regular run of that pay period (prorated), so nothing is paid twice. A **Review** note
+   appears when a timesheet has hours after the last day.
+3. **Access and equipment** — tick "System access revoked" and "Equipment returned" when done now
+   (the checklist tasks are completed with the note "Confirmed in the offboarding wizard"). Self-service
+   ends **90 days after the last day**; tax slips stay in the employee's documents.
+4. **ROE and documents** — start the Record of Employment draft (on by default) with the reason of
+   step 1; its blocks are prefilled from HR and the pay history ([ROE guide](roe.md)). An ROE already
+   in progress is kept.
+5. **Review** — what completing creates; **Complete offboarding**.
+
+Completing terminates the employee (status, closed employment period, audit event
+`people.worker.offboarded` with the last day and the reason code), creates the offboarding checklist
+at once, the final-pay run draft and the ROE draft, and links to them. Payroll then calculates,
+approves and posts the run as usual. Doing it again keeps the same run (severance and pay in lieu
+replaced) and the same ROE; another last day is refused (rehire first). People without the payroll
+permissions (HR role) still terminate and get the checklist — the final pay and ROE are left to
+Payroll and the answer says so. Contractors get neither a pay run nor an ROE. Offboarding is complete
+when the final pay is posted and the ROE data prepared (the checklist's required tasks).
 
 ## For developers
 
@@ -111,6 +135,10 @@ final-pay tasks.
   - `resolve(total, jurisdiction, day, exempt=False)` / `resolve_code(total, table)` — the
     claim-code rule (M-04-T05); `capture`, `attach_signed_form`, `signed_forms`, `claims_of` —
     recording forms (M-04-T04).
+- **Offboarding wizard** (M-04-T09): `numo9.people.offboarding` — `complete(worker, Plan, user)`,
+  `preview(worker, last_day)`, `self_service_ends_on(worker)` / `self_service_allowed(worker, day)`
+  (seam for self-service, M-06: last day + `SELF_SERVICE_DAYS` = 90); API `offboarding` (GET state,
+  POST complete) and `offboarding/preview?worker=&last_day=`.
 - **API** (M-04-T10, `numo9.people.onboarding_api`, under `/api/v1/o/<org>/people/`):
   `checklists` (`worker`, `kind`, `status`), `checklists/<id>` (items in words, progress and its
   sentence, `my_roles` for "Mine"), `checklists/<id>/items/<code>` (`complete` / `skip` /

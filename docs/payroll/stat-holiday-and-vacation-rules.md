@@ -86,6 +86,24 @@ minimum for the years of service on the period's last day, or the policy's own (
 | Pay with every pay (`each_period`) | The run's accrual, "Vacation pay 4 % of 2,615.38" (unless the employee has an N-03 vacation pay item, which is paid instead) | Accrual and payout cancel: the dollar balance stays at zero; time still accrues |
 | On termination (any mode) | A termination run, or a regular run in which the termination date falls: everything left in the balance + this run's accrual, "Vacation pay on termination" | The whole dollar balance and the remaining days are paid out |
 
+## Provincial fixtures (N-13-T12)
+
+`backend/tests/fixtures/compliance/payroll/stat_vacation/` holds one YAML file per jurisdiction
+(ON, BC, AB, QC, NS, federal) with scenarios whose expected amounts are worked **by hand** from the
+seeded rules above and the statute cited in each file — the arithmetic is written next to each
+scenario. `tests/test_holidays_provincial_fixtures.py` runs them through the real services:
+
+| Jurisdiction | Statutory holiday pay scenarios | Vacation pay scenario |
+|---|---|---|
+| ON | Canada Day worked 7.5 h: (3,300.00 + 132.00) ÷ 20 = 171.60 + 247.50 premium; absent the day after → nothing; not eligible and worked → 1.5× only | 6 % (5 years) of 2,550.00 = 153.00; termination pays bank + accrual 525.00 |
+| BC | average day's pay 3,240.00 ÷ 18 = 180.00, 13 h worked: 1.5× to 12 h then 2× = 480.00; hired 15 days before → regular pay only | 6 % of 2,816.00 (hours + holiday pay) = 168.96; payout 245.76 |
+| AB | average daily wage (3,000.00 + 120.00) ÷ 20 = 156.00; under 30 days worked and not a regular work day → 1.5× only | 6 % of 5,000.00 = 300.00; payout 650.00 |
+| QC | (3,800.00 + 200.00 Fête nationale indemnity) ÷ 20 = 200.00, worked 8 h at 1.0× → 400.00; absent the day before → nothing | 6 % (3 years) of 1,075.00 = 64.50; payout 124.50 |
+| NS | (2,400.00 + 300.00 commission) ÷ 20 days = 135.00 + 6 h × 1.5; paid on 12 of 30 days → not eligible | 6 % (8 years) of 2,400.00 = 144.00; payout 204.00 |
+| Federal | new employee, 1,000.00 ÷ 20 = 50.00 + 300.00 premium; Labour Day 4,400.00 ÷ 20 = 220.00 (vacation pay and overtime out) | 8 % (10 years) of 3,225.00 = 258.00; payout 1,378.00 |
+
+A changed rule (client confirmation below) means re-working the affected fixture by hand first.
+
 ## Client confirmation
 
 Every seeded calendar and rule carries `client_confirmed = false` and its statute as `source`.

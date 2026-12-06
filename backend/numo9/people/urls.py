@@ -138,4 +138,9 @@ urlpatterns = [
         name="people-direct-deposit-reject",
     ),
     path(f"{ORG}people/offboarding", B.OffboardingView.as_view(), name="people-offboarding"),
+    path(
+        f"{ORG}people/offboarding/preview",
+        B.OffboardingPreviewView.as_view(),
+        name="people-offboarding-preview",
+    ),
 ]

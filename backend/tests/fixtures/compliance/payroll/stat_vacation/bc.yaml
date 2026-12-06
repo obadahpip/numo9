@@ -1,0 +1,44 @@
+# British Columbia — Employment Standards Act, ss. 44–46 (statutory holidays) and ss. 57–58
+# (vacation: 4 % under 5 years, 6 % after 5 consecutive years). Seeded rule BC/standard: employed
+# 30 days and 15 of the 30 days before worked or paid; average day's pay = wages in the 30 days
+# before ÷ days worked (paid days off count); worked: 1.5× for 12 h then 2×, + average day's pay;
+# not qualified and worked: regular pay (1.0×).
+jurisdiction: 'BC'
+province: 'BC'
+stat_pay:
+- name: average day's pay, worked Canada Day 13 h
+  # window 1 – 30 Jun (30 days before); 22 weekdays, absent Mon 1 – Thu 4 Jun → 18 days worked
+  # 3,240.00 ÷ 18 = 180.00 (overtime excluded); premium 12 h × 24.00 × 1.5 = 432.00 + 1 h × 24.00 × 2 = 48.00 → 480.00
+  # total 480.00 + 180.00 = 660.00
+  holiday: '2026-07-01'
+  hire_date: '2024-03-04'
+  absent: ['2026-06-01', '2026-06-02', '2026-06-03', '2026-06-04']
+  hours_worked: '13'
+  regular_rate: '24.00'
+  earnings:
+  - {kind: regular, amount: '3240.00'}
+  - {kind: overtime, amount: '120.00', day: '2026-06-15'}
+  expect: {status: eligible, reasons: [], window: ['2026-06-01', '2026-06-30'], days_worked: 18, stat_pay: '180.00', holiday_pay: '180.00', premium: '480.00', total: '660.00'}
+- name: hired 15 Jun — not qualified, worked 8 h at regular pay
+  # employed 16 days (< 30) and 12 days worked (< 15) → not eligible; 8 h × 20.00 × 1.0 = 160.00
+  # stat pay amount: 12 days worked, 2,160.00 ÷ 12 = 180.00 (computed, not paid)
+  holiday: '2026-07-01'
+  hire_date: '2026-06-15'
+  hours_worked: '8'
+  regular_rate: '20.00'
+  earnings:
+  - {kind: regular, amount: '2160.00'}
+  expect: {status: not_eligible, reasons: ['holidays.statpay.service', 'holidays.statpay.qualifying'], window: ['2026-06-01', '2026-06-30'], days_worked: 12, stat_pay: '180.00', holiday_pay: '0.00', premium: '160.00', total: '160.00'}
+vacation:
+  # hired 1 Sep 2021: 5 years → 6 %
+  # period: hourly 2,560.00 (80 h × 32.00) + statutory holiday pay 256.00 = 2,816.00 × 6 % = 168.96
+  # bank 0.00 + 168.96; final run: hourly 1,280.00 × 6 % = 76.80 → payout 168.96 + 76.80 = 245.76
+  hire_date: '2021-09-01'
+  bank: '0.00'
+  period: {day: '2026-11-20', items: [[hourly, '2560.00'], [stat_holiday_pay, '256.00']]}
+  rate: '6'
+  vacationable: '2816.00'
+  accrual: '168.96'
+  balance_after: '168.96'
+  terminated: '2026-12-04'
+  final: {day: '2026-12-11', items: [[hourly, '1280.00']], accrual: '76.80', payout: '245.76'}
