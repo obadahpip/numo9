@@ -23,6 +23,13 @@ webhook), the G-09 ``idempotency_key`` and the provider ``ref`` when known, ``re
 ``EncryptedField``), ``outcome`` (ok / error / timeout), the normalised ``status``, ``error_code``,
 ``http_status``, ``latency_ms`` and ``attempt``. Rows are never changed or deleted by the
 application.
+
+``StubSettings`` / ``StubPayment`` (P-06-T07) — the sandbox provider's own side, per
+organisation: the controls (``delay_seconds``, ``forced_outcome``, ``fail_on_nth``, ``fee_cents``,
+``refuse_cancel``, and the count of new initiates ``fail_on_nth`` counts) and the payments it holds
+(reference, idempotency key, request hash, amount in cents, raw stub status, outcome, delay,
+confirmation number, failure reason, polls). Only the stub adapter
+(``numo9.taxproviders.adapters.stub``) and its control panel (P-06-T08) touch them.
 """
 
 from __future__ import annotations
@@ -221,3 +228,82 @@ class ProviderCall(OrgOwnedModel):
 
     def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
         raise self.refuse_change()
+
+
+class StubOutcome(models.TextChoices):
+    CONFIRM = "confirm", _("Confirm")
+    FAIL = "fail", _("Fail")
+    PENDING = "pending", _("Stay pending")
+    UNKNOWN = "unknown", _("Unknown status (needs review)")
+
+
+class StubSettings(OrgOwnedModel):
+    """The sandbox provider's controls for one organisation (module docstring)."""
+
+    delay_seconds = models.PositiveIntegerField(_("delay before the outcome (seconds)"), default=0)
+    forced_outcome = models.CharField(
+        _("outcome of new payments"),
+        max_length=8,
+        choices=StubOutcome.choices,
+        default=StubOutcome.CONFIRM,
+    )
+    fail_on_nth = models.PositiveIntegerField(
+        _("fail the n-th new payment"),
+        null=True,
+        blank=True,
+        help_text=_(
+            "The n-th new initiate (counting from 1) answers as if the provider were down."
+        ),
+    )
+    fee_cents = models.PositiveIntegerField(_("fee (cents)"), default=0)
+    refuse_cancel = models.BooleanField(_("refuse cancellations"), default=False)
+    initiate_count = models.PositiveIntegerField(_("new initiates so far"), default=0)
+
+    class Meta:
+        verbose_name = _("sandbox provider settings")
+        verbose_name_plural = _("sandbox provider settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation",), name="taxproviders_stub_settings_org"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(forced_outcome__in=StubOutcome.values),
+                name="taxproviders_stub_settings_outcome_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return str(_("Sandbox provider settings"))
+
+
+class StubPayment(OrgOwnedModel):
+    """A payment the sandbox provider holds (module docstring)."""
+
+    ref = models.CharField(_("reference"), max_length=40, unique=True)
+    idempotency_key = models.CharField(_("idempotency key"), max_length=120)
+    request_hash = models.CharField(_("request hash"), max_length=64)
+    obligation_ref = models.CharField(_("obligation"), max_length=120, blank=True)
+    amount_cents = models.BigIntegerField(_("amount (cents)"))
+    raw_status = models.CharField(_("stub status"), max_length=24, default="pending")
+    outcome = models.CharField(_("outcome"), max_length=8, choices=StubOutcome.choices)
+    delay_seconds = models.PositiveIntegerField(_("delay (seconds)"), default=0)
+    confirmation_no = models.CharField(_("confirmation number"), max_length=40, blank=True)
+    failure_reason = models.CharField(_("failure reason"), max_length=200, blank=True)
+    polls = models.PositiveIntegerField(_("status checks"), default=0)
+    final_at = models.DateTimeField(_("final at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("sandbox payment")
+        verbose_name_plural = _("sandbox payments")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "idempotency_key"), name="taxproviders_stub_key_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount_cents__gt=0), name="taxproviders_stub_amount_positive"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.ref} · {self.raw_status}"

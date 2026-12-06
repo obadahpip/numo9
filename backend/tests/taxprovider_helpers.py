@@ -39,12 +39,13 @@ class FakeProvider(TaxPaymentProvider):
         return CancelResult(ref, True, "cancelled")
 
 
-def org(name: str = "Maple & Pine Supply Co.") -> Organisation:
-    """An organisation with the Ontario chart."""
+def org(name: str = "Maple & Pine Supply Co.", *, chart: bool = False) -> Organisation:
+    """An organisation (with the Ontario chart when ``chart`` — slower)."""
     from numo9.ledger.template import load_template
 
     organisation = Organisation.objects.create(name=name)
-    load_template(organisation, "ON")
+    if chart:
+        load_template(organisation, "ON")
     return organisation
 
 

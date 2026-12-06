@@ -46,7 +46,7 @@ def test_no_config_is_assisted_only() -> None:
 
 
 def test_org_config_resolves_its_provider() -> None:
-    a, b = org("A Co."), org("B Co.")
+    a, b = org("A Co.", chart=True), org("B Co.")
     bank = chequing(a)
     route(a, "provider", "fake", source_account=bank)
     resolution = resolve_route(a)
@@ -83,12 +83,12 @@ def test_flagged_provider_needs_the_flag_for_the_organisation() -> None:
     assert isinstance(resolve_route(a).provider, FakeProvider)
     with pytest.raises(ProviderUnavailable):
         resolve_route(b)
-    assert [e.key for e in registry.available_for(a)] == ["fake"]
+    assert [e.key for e in registry.available_for(a)] == ["fake", "stub"]
     assert "fake" not in [e.key for e in registry.available_for(b)]
 
 
 def test_validation_codes() -> None:
-    a, other = org("A Co."), org("B Co.")
+    a, other = org("A Co."), org("B Co.", chart=True)
     with pytest.raises(TaxProviderError) as error:
         route(a, "provider")
     assert codes(error.value) == {"taxproviders.route.provider_required"}

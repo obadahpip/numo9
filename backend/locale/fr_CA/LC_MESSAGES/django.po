@@ -31120,3 +31120,66 @@ msgstr "%(bn)s n’est pas un numéro d’entreprise valide : vérifiez les 9 ch
 #, python-format
 msgid "This is a %(program)s account: this payment needs a %(expected)s account."
 msgstr "Il s’agit d’un compte %(program)s : ce paiement exige un compte %(expected)s."
+
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "Fail"
+msgstr "Faire échouer"
+
+msgid "Stay pending"
+msgstr "Rester en attente"
+
+msgid "Unknown status (needs review)"
+msgstr "Statut inconnu (à vérifier)"
+
+msgid "delay before the outcome (seconds)"
+msgstr "délai avant le résultat (secondes)"
+
+msgid "outcome of new payments"
+msgstr "résultat des nouveaux paiements"
+
+msgid "fail the n-th new payment"
+msgstr "faire échouer le n-ième nouveau paiement"
+
+msgid "The n-th new initiate (counting from 1) answers as if the provider were down."
+msgstr "Le n-ième nouveau lancement (à partir de 1) répond comme si le fournisseur était hors service."
+
+msgid "fee (cents)"
+msgstr "frais (cents)"
+
+msgid "refuse cancellations"
+msgstr "refuser les annulations"
+
+msgid "new initiates so far"
+msgstr "nouveaux lancements à ce jour"
+
+msgid "sandbox provider settings"
+msgstr "paramètres du fournisseur bac à sable"
+
+msgid "Sandbox provider settings"
+msgstr "Paramètres du fournisseur bac à sable"
+
+msgid "obligation"
+msgstr "obligation"
+
+msgid "stub status"
+msgstr "statut du bac à sable"
+
+msgid "delay (seconds)"
+msgstr "délai (secondes)"
+
+msgid "failure reason"
+msgstr "motif de l’échec"
+
+msgid "status checks"
+msgstr "vérifications du statut"
+
+msgid "final at"
+msgstr "définitif le"
+
+msgid "sandbox payment"
+msgstr "paiement bac à sable"
+
+msgid "sandbox payments"
+msgstr "paiements bac à sable"

@@ -29263,3 +29263,66 @@ msgstr ""
 #, python-format
 msgid "This is a %(program)s account: this payment needs a %(expected)s account."
 msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "Fail"
+msgstr ""
+
+msgid "Stay pending"
+msgstr ""
+
+msgid "Unknown status (needs review)"
+msgstr ""
+
+msgid "delay before the outcome (seconds)"
+msgstr ""
+
+msgid "outcome of new payments"
+msgstr ""
+
+msgid "fail the n-th new payment"
+msgstr ""
+
+msgid "The n-th new initiate (counting from 1) answers as if the provider were down."
+msgstr ""
+
+msgid "fee (cents)"
+msgstr ""
+
+msgid "refuse cancellations"
+msgstr ""
+
+msgid "new initiates so far"
+msgstr ""
+
+msgid "sandbox provider settings"
+msgstr ""
+
+msgid "Sandbox provider settings"
+msgstr ""
+
+msgid "obligation"
+msgstr ""
+
+msgid "stub status"
+msgstr ""
+
+msgid "delay (seconds)"
+msgstr ""
+
+msgid "failure reason"
+msgstr ""
+
+msgid "status checks"
+msgstr ""
+
+msgid "final at"
+msgstr ""
+
+msgid "sandbox payment"
+msgstr ""
+
+msgid "sandbox payments"
+msgstr ""
