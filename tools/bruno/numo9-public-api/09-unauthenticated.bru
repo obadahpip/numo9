@@ -1,0 +1,18 @@
+meta {
+  name: No credential answers 401
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/public/v1/organisation
+  body: none
+  auth: none
+}
+
+tests {
+  test("401 problem", function () {
+    expect(res.getStatus()).to.equal(401);
+    expect(res.getBody().code).to.equal("unauthenticated");
+  });
+}

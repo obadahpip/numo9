@@ -97,3 +97,16 @@ def test_served_document_and_command_match(tmp_path: Any) -> None:
     written = json.loads(out.read_text())
     assert set(written["webhooks"]) == set(served.json()["webhooks"])
     assert written["paths"].keys() == served.json()["paths"].keys()
+
+
+def test_committed_document_is_up_to_date(schema: dict[str, Any]) -> None:
+    """T33: docs/api/openapi-public-v1.json feeds the typed client (openapi-typescript) and the
+    collection; regenerate both when the API changes:
+    ``python manage.py public_api_schema --out ../docs/api/openapi-public-v1.json`` then
+    ``pnpm --filter @numo9/frontend run api:types``."""
+    from pathlib import Path
+
+    from django.conf import settings
+
+    committed = Path(settings.BASE_DIR).parent / "docs" / "api" / "openapi-public-v1.json"
+    assert json.loads(committed.read_text()) == json.loads(json.dumps(schema, default=str))

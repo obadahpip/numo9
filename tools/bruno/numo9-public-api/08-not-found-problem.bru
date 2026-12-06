@@ -1,0 +1,19 @@
+meta {
+  name: Unknown id answers problem+json 404
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/public/v1/contacts/00000000-0000-4000-8000-000000000000
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("RFC 9457 problem", function () {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getHeader("content-type")).to.contain("application/problem+json");
+    expect(res.getBody().code).to.equal("not_found");
+  });
+}

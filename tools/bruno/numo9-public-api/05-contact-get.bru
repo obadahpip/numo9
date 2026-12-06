@@ -1,0 +1,18 @@
+meta {
+  name: One contact
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/public/v1/contacts/{{contactId}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("the upserted contact", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().display_name).to.equal("Bruno Smoke Café");
+  });
+}

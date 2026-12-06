@@ -1,0 +1,20 @@
+meta {
+  name: Numo9 public API v1
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{apiKey}}
+}
+
+docs {
+  W-01-T33 — smoke collection of the public API (ADR-0019). Set apiKey (a key with
+  accounting:read and accounting:write; an n9_test_ key of a sandbox works) and baseUrl, then:
+
+      bru run --env local --env-var apiKey=n9_live_…
+
+  Requests run in sequence (seq); later requests reuse ids captured by earlier ones.
+}

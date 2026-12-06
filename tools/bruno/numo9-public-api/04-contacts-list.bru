@@ -1,0 +1,25 @@
+meta {
+  name: Contacts (keyset page)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/public/v1/contacts?limit=2
+  body: none
+  auth: inherit
+}
+
+params:query {
+  limit: 2
+}
+
+tests {
+  test("page envelope", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.data).to.be.an("array");
+    expect(body).to.have.property("has_more");
+    expect(body).to.have.property("next_cursor");
+  });
+}
