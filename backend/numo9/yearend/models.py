@@ -624,3 +624,53 @@ class TransmitterSettings(AuditedModel, OrgOwnedModel):
         self.contact_email_2 = (self.contact_email_2 or "").strip().lower()
         if errors:
             raise YearendError(errors)
+
+
+# ---- T4A box mapping (N-08-T09) ----------------------------------------------------------------
+
+#: T4A boxes a bill line can be mapped to (not 022: income tax deducted comes from withholding).
+T4A_MAPPABLE_EXCLUDED: frozenset[str] = frozenset({"022"})
+T4A_DEFAULT_BOX = "048"
+
+
+class T4ABoxMapping(AuditedModel, OrgOwnedModel):
+    """Bill lines on ``account`` paid to a T4A recipient go to ``box`` instead of box 048 (fees
+    for services) — e.g. a commissions account → box 020, other income → box 028."""
+
+    account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        related_name="t4a_box_mappings",
+        verbose_name=_("account"),
+    )
+    box = models.CharField(_("T4A box"), max_length=3)
+
+    class Meta:
+        ordering = ("box", "account")
+        verbose_name = _("T4A box mapping")
+        verbose_name_plural = _("T4A box mappings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "account"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="yearend_t4abox_one_per_account",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.account_id} → T4A {self.box}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        super().clean()
+        self.box = (self.box or "").strip()
+        if self.box in T4A_MAPPABLE_EXCLUDED or not box_catalogue.known_box(SlipType.T4A, self.box):
+            raise YearendError.on(
+                "box",
+                _("Choose a T4A box for these payments (for example 048, 020 or 028)."),
+                "yearend.t4a_mapping.box",
+            )

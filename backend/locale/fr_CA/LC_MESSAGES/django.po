@@ -28013,6 +28013,18 @@ msgstr "Voir les feuillets de fin d’année (T4, T4A, T5), leurs sommaires, la 
 msgid "Prepare year-end slips: transmitter settings, T4A box mapping and the T5 worksheet"
 msgstr "Préparer les feuillets de fin d’année : paramètres du transmetteur, correspondance des cases T4A et feuille de travail T5"
 
+msgid "T4A box mapping"
+msgstr "correspondance de case du T4A"
+
+msgid "T4A box mappings"
+msgstr "correspondances de cases du T4A"
+
+msgid "Choose a T4A box for these payments (for example 048, 020 or 028)."
+msgstr "Choisissez une case du T4A pour ces paiements (par exemple 048, 020 ou 028)."
+
+msgid "Slips can be rebuilt only while the year is open. Use an amendment instead."
+msgstr "Les feuillets ne peuvent être recalculés que pendant que l’année est ouverte. Utilisez plutôt une modification."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

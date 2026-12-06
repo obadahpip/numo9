@@ -26275,3 +26275,15 @@ msgstr ""
 
 msgid "Prepare year-end slips: transmitter settings, T4A box mapping and the T5 worksheet"
 msgstr ""
+
+msgid "T4A box mapping"
+msgstr ""
+
+msgid "T4A box mappings"
+msgstr ""
+
+msgid "Choose a T4A box for these payments (for example 048, 020 or 028)."
+msgstr ""
+
+msgid "Slips can be rebuilt only while the year is open. Use an amendment instead."
+msgstr ""
