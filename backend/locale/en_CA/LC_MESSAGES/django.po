@@ -29756,3 +29756,51 @@ msgstr ""
 #, python-format
 msgid "Did you already record this payment? %(amount)s was paid on %(date)s (confirmation %(confirmation)s). Confirm if this is another payment."
 msgstr ""
+
+msgid "tax payment reminder"
+msgstr ""
+
+msgid "tax payment reminders"
+msgstr ""
+
+#, python-format
+msgid "%(obligation)s — %(amount)s due %(due_date)s"
+msgstr ""
+
+#, python-format
+msgid "%(obligation)s (%(account)s) has %(amount)s owing, due on %(due_date)s. Pay it from Tax payments, or on the CRA or Revenu Québec site and record it."
+msgstr ""
+
+#, python-format
+msgid "Pay %(obligation)s today: %(amount)s"
+msgstr ""
+
+#, python-format
+msgid "You scheduled %(amount)s for %(obligation)s today. Pay it on the agency's site and record the payment in Tax payments."
+msgstr ""
+
+#, python-format
+msgid "Review the scheduled payment of %(obligation)s"
+msgstr ""
+
+#, python-format
+msgid "The amount owing changed from %(old)s to %(new)s after the payment was scheduled. It won't be sent until someone checks it."
+msgstr ""
+
+#, python-format
+msgid "The payment of %(obligation)s didn't go through"
+msgstr ""
+
+#, python-format
+msgid "%(reason)s %(amount)s is still owing, due %(due_date)s. Try again, or pay on the CRA or Revenu Québec site and record the payment in Tax payments."
+msgstr ""
+
+#, python-format
+msgid "Schedule the payment between today and the due date (%(due)s)."
+msgstr ""
+
+msgid "This amount is over your approval limit: pay it now so an approver can approve it."
+msgstr ""
+
+msgid "Scheduled date reached"
+msgstr ""

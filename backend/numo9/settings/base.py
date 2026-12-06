@@ -859,6 +859,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.taxpayments.refresh_obligations",
         "schedule": crontab(minute=7, hour=8),  # 08:07 UTC = 03:07 / 04:07 Toronto
     },
+    # Scheduled tax payments and due reminders (G-09-T20): hourly — organisations' days start at
+    # different UTC hours; each payment sent once, each reminder once.
+    "numo9.taxpayments.scheduled": {
+        "task": "numo9.taxpayments.scheduled",
+        "schedule": crontab(minute=19),
+    },
     # Records of Employment (N-09-T07): due / overdue ROE reminders on each organisation's local
     # date, once each — hourly.
     "numo9.roe.daily": {

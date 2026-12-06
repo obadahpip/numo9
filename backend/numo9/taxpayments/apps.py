@@ -17,6 +17,7 @@ class TaxPaymentsConfig(AppConfig):
     def ready(self) -> None:
         # Obligations follow their sources (G-09-T07): returns, late adjustments, remittances,
         # corporate computations, instalments, provincial payroll taxes.
+        from . import notices  # noqa: F401 - registers the notification events
         from .refresh import connect
 
         connect()

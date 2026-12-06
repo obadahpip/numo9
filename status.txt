@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1968   Remaining: 819   Progress: 70.61%
+TOTAL ATOMIC TASKS: 2787   Completed: 1969   Remaining: 818   Progress: 70.65%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2634,7 +2634,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ G-09-T17 — Posting on confirmation: JE Dr liability (per type) / Cr source bank or clearing, dated payment date, book both, linked to payment; obligation paid amount updated
 ✅ G-09-T18 — Bank-file route: generate file (P-06-T11), status submitted, "confirm when bank processed" action → confirmed + posting
 ✅ G-09-T19 — Assisted route: build deep link + copy payload (BN, program account, period end, amount), record payment endpoint (date, confirmation no., source account) → confirmed + same posting; duplicate-record detection (same obligation/amount within 7 days)
-❌ G-09-T20 — Scheduling: scheduled_for date, beat job initiates on date (provider route) or reminds (assisted), reminders 3 business days before and on due date [EXTRA E1]
+✅ G-09-T20 — Scheduling: scheduled_for date, beat job initiates on date (provider route) or reminds (assisted), reminders 3 business days before and on due date [EXTRA E1]
 ❌ G-09-T21 — Change-after-schedule handling: obligation amount changed → scheduled payment needs_review + notify
 ❌ G-09-T22 — Cancel: allowed in scheduled/initiated (and submitted if provider allows); reverses nothing (not posted)
 ❌ G-09-T23 — Failure handling: failed → obligation owing again, notify, suggest assisted route

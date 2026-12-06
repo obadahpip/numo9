@@ -31613,3 +31613,51 @@ msgstr "Un paiement de cette obligation est déjà en cours : annulez-le avant d
 #, python-format
 msgid "Did you already record this payment? %(amount)s was paid on %(date)s (confirmation %(confirmation)s). Confirm if this is another payment."
 msgstr "Avez-vous déjà inscrit ce paiement? %(amount)s a été payé le %(date)s (confirmation %(confirmation)s). Confirmez s’il s’agit d’un autre paiement."
+
+msgid "tax payment reminder"
+msgstr "rappel de paiement des taxes et impôts"
+
+msgid "tax payment reminders"
+msgstr "rappels de paiement des taxes et impôts"
+
+#, python-format
+msgid "%(obligation)s — %(amount)s due %(due_date)s"
+msgstr "%(obligation)s — %(amount)s à payer le %(due_date)s"
+
+#, python-format
+msgid "%(obligation)s (%(account)s) has %(amount)s owing, due on %(due_date)s. Pay it from Tax payments, or on the CRA or Revenu Québec site and record it."
+msgstr "%(obligation)s (%(account)s) : %(amount)s à payer au plus tard le %(due_date)s. Payez à partir des paiements des taxes et impôts, ou sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement."
+
+#, python-format
+msgid "Pay %(obligation)s today: %(amount)s"
+msgstr "Payez %(obligation)s aujourd’hui : %(amount)s"
+
+#, python-format
+msgid "You scheduled %(amount)s for %(obligation)s today. Pay it on the agency's site and record the payment in Tax payments."
+msgstr "Vous avez prévu %(amount)s pour %(obligation)s aujourd’hui. Payez sur le site de l’agence et inscrivez le paiement dans les paiements des taxes et impôts."
+
+#, python-format
+msgid "Review the scheduled payment of %(obligation)s"
+msgstr "Vérifiez le paiement prévu de %(obligation)s"
+
+#, python-format
+msgid "The amount owing changed from %(old)s to %(new)s after the payment was scheduled. It won't be sent until someone checks it."
+msgstr "Le montant dû est passé de %(old)s à %(new)s après la planification du paiement. Il ne sera pas envoyé tant qu’une personne ne l’aura pas vérifié."
+
+#, python-format
+msgid "The payment of %(obligation)s didn't go through"
+msgstr "Le paiement de %(obligation)s n’a pas abouti"
+
+#, python-format
+msgid "%(reason)s %(amount)s is still owing, due %(due_date)s. Try again, or pay on the CRA or Revenu Québec site and record the payment in Tax payments."
+msgstr "%(reason)s %(amount)s reste à payer au plus tard le %(due_date)s. Réessayez, ou payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement dans les paiements des taxes et impôts."
+
+#, python-format
+msgid "Schedule the payment between today and the due date (%(due)s)."
+msgstr "Prévoyez le paiement entre aujourd’hui et la date d’échéance (%(due)s)."
+
+msgid "This amount is over your approval limit: pay it now so an approver can approve it."
+msgstr "Ce montant dépasse votre plafond d’approbation : payez-le maintenant pour qu’une personne puisse l’approuver."
+
+msgid "Scheduled date reached"
+msgstr "Date prévue atteinte"

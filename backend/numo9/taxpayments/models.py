@@ -40,6 +40,10 @@ trigger refuses UPDATE and DELETE, like the H-04 stock movements): ``from_status
 confirmation number, failure reason, journal…). Every transition writes one
 (``numo9.taxpayments.states``).
 
+``TaxPaymentReminder`` (G-09-T20) — a reminder sent for an obligation, once per milestone:
+``milestone`` 3 (three business days before the due date) or 0 (on the due date), or ``-1`` (a
+scheduled assisted payment's day), with the number of people notified.
+
 ``ProvincialPayrollTax`` (G-09-T06) — a provincial payroll tax the organisation pays (only when
 it turns one on; e.g. Ontario's Employer Health Tax): ``jurisdiction``, ``name``,
 ``account_number`` (the provincial account the payment carries), ``item_codes`` (the N-03
@@ -427,3 +431,29 @@ class TaxPaymentEvent(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.from_status or '∅'} → {self.to_status}"
+
+
+class TaxPaymentReminder(OrgOwnedModel):
+    """A reminder sent for an obligation, once per milestone (module docstring)."""
+
+    obligation = models.ForeignKey(
+        TaxObligation,
+        on_delete=models.CASCADE,
+        related_name="reminders",
+        verbose_name=_("obligation"),
+    )
+    milestone = models.SmallIntegerField(_("milestone"))
+    recipients = models.PositiveSmallIntegerField(_("people notified"), default=0)
+
+    class Meta:
+        ordering = ("created_at", "id")
+        verbose_name = _("tax payment reminder")
+        verbose_name_plural = _("tax payment reminders")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("obligation", "milestone"), name="taxpay_reminder_once"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.obligation} · {self.milestone}"
