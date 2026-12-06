@@ -13383,7 +13383,11 @@
       "complete": "Offre fondatrice terminée",
       "completeBody": "Les {total} places fondatrices sont toutes prises. Merci à nos premières organisations.",
       "eyebrow": "Offre fondatrice",
-      "remaining": "Il reste {remaining} places fondatrices sur {total}"
+      "remaining": "Il reste {remaining} places fondatrices sur {total}",
+      "closedHook": "Voir les forfaits actuels",
+      "meterLabel": "Places fondatrices prises",
+      "meterText": "{taken} sur {total} prises · mis à jour chaque minute",
+      "pillBody": "— tous les produits pour les {total} premières"
     }
   }
 }

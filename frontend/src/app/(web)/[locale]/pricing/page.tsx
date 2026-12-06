@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getFormatMessage } from "@/i18n/server";
 import { loadCatalogue } from "@/web/catalogue/load";
 import { PricesAsOf } from "@/web/catalogue/PricesAsOf";
+import { FoundingCounter } from "@/web/founding/FoundingCounter";
 import { isWebSegment, webPath, WEB_LOCALES } from "@/web/locale";
 import { Faq } from "@/web/pricing/Faq";
 import { FeatureMatrix } from "@/web/pricing/FeatureMatrix";
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Packages & Pricing (Q-01-T11): live packages and prices (U-02) with the monthly / yearly
- * toggle, package cards (stacked with a sticky selector on
+ * toggle, the founding counter (U-08, Q-01-T12), package cards (stacked with a sticky selector on
  * phones), the full feature matrix = the in-app matrix (gap-61), the GST/HST note and the FAQ.
  * When the catalogue API is unreachable: the build-time snapshot with "Prices as of" (Q-01-T07).
  */
@@ -48,6 +49,14 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           {fm(m.title)}
         </h1>
         <p className="mt-4 max-w-2xl text-web-lead text-web-text-muted">{fm(m.lead)}</p>
+        <div className="mt-6">
+          <FoundingCounter
+            variant="pill"
+            initial={catalogue.founding}
+            locale={locale}
+            pricingHref={webPath(segment, "/pricing")}
+          />
+        </div>
       </Section>
       <Section labelledBy="pricing-packages" className="lg:pt-12">
         <h2 id="pricing-packages" className="sr-only">

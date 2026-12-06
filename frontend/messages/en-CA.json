@@ -13383,7 +13383,11 @@
       "complete": "Founding offer complete",
       "completeBody": "All {total} founding places are taken. Thank you to our first organisations.",
       "eyebrow": "Founding offer",
-      "remaining": "{remaining} of {total} founding places left"
+      "remaining": "{remaining} of {total} founding places left",
+      "closedHook": "See today's packages",
+      "meterLabel": "Founding places taken",
+      "meterText": "{taken} of {total} taken · updated every minute",
+      "pillBody": "— every product for the first {total}"
     }
   }
 }

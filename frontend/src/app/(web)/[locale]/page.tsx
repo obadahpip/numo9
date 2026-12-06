@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function WebHomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const segment = isWebSegment(locale) ? locale : "en";
-  const [fm, { catalogue, source }, testimonials] = await Promise.all([
+  const [fm, { catalogue }, testimonials] = await Promise.all([
     getFormatMessage(),
     loadCatalogue(segment),
     contentSource().testimonials(segment),
@@ -143,9 +143,8 @@ export default async function WebHomePage({ params }: { params: Promise<{ locale
 
       <FoundingBand
         founding={catalogue.founding}
-        source={source}
         locale={WEB_LOCALES[segment]}
-        fm={fm}
+        pricingHref={webPath(segment, "/pricing")}
       />
 
       {testimonials.length > 0 ? (
