@@ -5,7 +5,8 @@ rule that found none. Every check has a stable ``code`` (``payroll.preflight.<ru
 ``severity``, a person-readable ``message`` and a ``fix_url`` — the screen that fixes it, with
 ``?return=`` back to the run (the frontend paths; never an API path):
 
-- ``td1_missing`` (fix) — an employee without TD1 claim amounts (seam below) → Tax tab;
+- ``td1_missing`` (check) — an employee without a TD1 on file: the default claim (basic personal
+  amount, M-04-T06) is used until it is entered → Tax tab;
 - ``sin_missing`` (fix) — an employee without a SIN (slips, ROE, remittances) → Overview;
 - ``sin_invalid`` (fix) — a SIN failing the CRA check digit, or a temporary SIN expired on the
   pay date → Overview;
@@ -19,9 +20,8 @@ rule that found none. Every check has a stable ``code`` (``payroll.preflight.<ru
 
 **fix** blocks the wizard's Next with the reason (``Preflight.blocking``); **check** informs.
 
-**TD1 seam** — TD1 records are M-04-T04 (not built yet). ``td1_on_file(worker, pay_date)`` asks
-the registered ``TD1_LOOKUP``; until M-04-T04 registers its lookup with ``register_td1_lookup``,
-no employee has a TD1, so every employee is reported "TD1 missing" — which is the truth today.
+**TD1 seam** — ``td1_on_file(worker, pay_date)`` asks the registered ``TD1_LOOKUP``; the payroll
+app registers ``numo9.people.td1.has_td1`` (M-04-T04) at start-up (``PayrollConfig.ready``).
 """
 
 from __future__ import annotations
@@ -171,10 +171,10 @@ def _td1(run: PayRun, lines: list[PayRunLine]) -> list[Check]:
             found.append(
                 Check(
                     "payroll.preflight.td1_missing",
-                    FIX,
+                    CHECK,
                     _(
-                        "%(worker)s has no TD1 claim amounts. Enter their federal and provincial "
-                        "TD1 before calculating income tax."
+                        "%(worker)s has no TD1 on file. The basic personal amounts are used until "
+                        "their federal and provincial TD1 are entered."
                     )
                     % {"worker": line.worker.display_name},
                     worker_fix(run, line.worker, "tax"),

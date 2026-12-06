@@ -148,7 +148,7 @@ export function preflight(overrides: Partial<Preflight> = {}): Preflight {
         code: "payroll.preflight.td1_missing",
         severity: "fix",
         message:
-          "Ryan O'Connor has no TD1 claim amounts. Enter their federal and provincial TD1 before calculating income tax.",
+          "Ryan O'Connor has no TD1 on file. The basic personal amounts are used until their federal and provincial TD1 are entered.",
         fix_url: `/o/org-1/people/employees/w-ryan?tab=tax&return=${run}`,
         worker: { id: "w-ryan", name: "Ryan O'Connor" },
         params: {},

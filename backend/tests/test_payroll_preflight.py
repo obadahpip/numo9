@@ -76,15 +76,15 @@ def test_a_clean_run_passes_every_rule(td1_for_all: None) -> None:
     assert body["ok"] is True and body["blocking"] == 0 and len(body["checks"]) == 8
 
 
-def test_td1_missing_by_default_until_m04_registers_its_lookup() -> None:
+def test_td1_missing_without_td1_records_is_a_warning() -> None:
     org = chart_org()
     pay_run = _clean_run(org)
     result = preflight.run_preflight(pay_run)
     td1 = _by_code(result, "payroll.preflight.td1_missing")
     assert [c.worker["name"] for c in td1 if c.worker] == ["Maya Chen", "Omar Haddad"]
     first = td1[0]
-    assert first.severity == "fix" and not result.ok
-    assert first.message.startswith("Maya Chen has no TD1 claim amounts.")
+    assert first.severity == "check"  # the default claim applies (M-04-T06): never a block
+    assert first.message.startswith("Maya Chen has no TD1 on file.")
     assert first.fix_url is not None and first.fix_url.startswith(
         f"/o/{org.public_id}/people/employees/{first.worker['id']}?tab=tax&return="  # type: ignore[index]
     )

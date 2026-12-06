@@ -26868,8 +26868,8 @@ msgid "Sign in to send reminders."
 msgstr "Connectez-vous pour envoyer des rappels."
 
 #, python-format
-msgid "%(worker)s has no TD1 claim amounts. Enter their federal and provincial TD1 before calculating income tax."
-msgstr "%(worker)s n’a aucun montant de demande TD1. Saisissez ses formulaires TD1 fédéral et provincial avant de calculer l’impôt sur le revenu."
+msgid "%(worker)s has no TD1 on file. The basic personal amounts are used until their federal and provincial TD1 are entered."
+msgstr "%(worker)s n’a pas de TD1 au dossier. Les montants personnels de base sont utilisés jusqu’à ce que ses TD1 fédéral et provincial soient saisis."
 
 #, python-format
 msgid "%(worker)s has no SIN. Slips, the ROE and remittances need it."

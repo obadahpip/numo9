@@ -22,6 +22,12 @@ class PayrollConfig(AppConfig):
         from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
 
         SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
+        # Pre-flight "TD1 missing" reads the TD1 records of M-04-T04 (seam of N-02-T06).
+        from numo9.people.td1 import has_td1
+
+        from .preflight import register_td1_lookup
+
+        register_td1_lookup(has_td1)
         # Saved views of the pay-runs list (N-02-T19).
         from numo9.workspace.saved_views import register_list
 

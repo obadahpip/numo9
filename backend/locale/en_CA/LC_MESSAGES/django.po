@@ -25131,7 +25131,7 @@ msgid "Sign in to send reminders."
 msgstr ""
 
 #, python-format
-msgid "%(worker)s has no TD1 claim amounts. Enter their federal and provincial TD1 before calculating income tax."
+msgid "%(worker)s has no TD1 on file. The basic personal amounts are used until their federal and provincial TD1 are entered."
 msgstr ""
 
 #, python-format
