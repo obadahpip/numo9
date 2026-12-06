@@ -383,6 +383,9 @@ NUMO9_PUBLIC_API_ORG_RATE_PER_MINUTE = env_int("NUMO9_PUBLIC_API_ORG_RATE_PER_MI
 NUMO9_PUBLIC_API_ORG_BURST = env_int("NUMO9_PUBLIC_API_ORG_BURST", 300)
 # Pepper of the API-key hashes (secrets file); empty = derived from SECRET_KEY.
 NUMO9_API_KEY_PEPPER = env_str("NUMO9_API_KEY_PEPPER", "")
+# Webhooks (W-01-T22 …): endpoints must be public HTTPS addresses; development may allow private
+# and loopback hosts (a local webhook sink). Never on in staging or production.
+NUMO9_WEBHOOKS_ALLOW_PRIVATE = env_bool("NUMO9_WEBHOOKS_ALLOW_PRIVATE", False)
 # OAuth 2.0 (django-oauth-toolkit, W-01-T06): scopes = the public scope catalogue; PKCE (S256)
 # required; 1 h access tokens; refresh tokens rotate and a reused one revokes the chain.
 # DOT's swappable models, named explicitly (migrations resolve swappable dependencies by them).

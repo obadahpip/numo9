@@ -32645,6 +32645,100 @@ msgstr "Paiement d'impôt confirmé"
 msgid "Test event"
 msgstr "Événement test"
 
+msgid "Choose at least one event."
+msgstr "Choisissez au moins un événement."
+
+msgid "Delivered"
+msgstr "Livré"
+
+msgid "Disabled"
+msgstr "Désactivé"
+
+msgid "Don't put a user name or password in the address: verify the signature instead."
+msgstr "N'inscrivez pas de nom d'utilisateur ni de mot de passe dans l'adresse : vérifiez plutôt la signature."
+
+msgid "Enter the full address, with its host name."
+msgstr "Entrez l'adresse complète, avec son nom d'hôte."
+
+msgid "Given up"
+msgstr "Abandonné"
+
+msgid "This address is inside a private network. Use a public HTTPS address."
+msgstr "Cette adresse est dans un réseau privé. Utilisez une adresse HTTPS publique."
+
+msgid "URL"
+msgstr "URL"
+
+#, python-format
+msgid "Unknown event: %(events)s."
+msgstr "Événement inconnu : %(events)s."
+
+msgid "Use an HTTPS address (https://…): webhooks are never sent over plain HTTP."
+msgstr "Utilisez une adresse HTTPS (https://…) : les webhooks ne sont jamais envoyés en HTTP non chiffré."
+
+msgid "attempt"
+msgstr "tentative"
+
+msgid "attempted"
+msgstr "tentée le"
+
+msgid "consecutive failures"
+msgstr "échecs consécutifs"
+
+msgid "endpoint"
+msgstr "point de terminaison"
+
+msgid "event ID"
+msgstr "ID de l'événement"
+
+msgid "events"
+msgstr "événements"
+
+msgid "failing since"
+msgstr "en échec depuis"
+
+msgid "last delivered"
+msgstr "dernière livraison"
+
+msgid "latency (ms)"
+msgstr "latence (ms)"
+
+msgid "previous secret valid until"
+msgstr "ancien secret valide jusqu'au"
+
+msgid "previous signing secret"
+msgstr "ancien secret de signature"
+
+msgid "response (first 2 kB)"
+msgstr "réponse (2 premiers ko)"
+
+msgid "response status"
+msgstr "statut de la réponse"
+
+msgid "scheduled for"
+msgstr "prévue le"
+
+msgid "sent by a person"
+msgstr "envoyée par une personne"
+
+msgid "signing secret"
+msgstr "secret de signature"
+
+msgid "webhook deliveries"
+msgstr "livraisons de webhook"
+
+msgid "webhook delivery"
+msgstr "livraison de webhook"
+
+msgid "webhook endpoint"
+msgstr "point de terminaison de webhook"
+
+msgid "webhook endpoints"
+msgstr "points de terminaison de webhook"
+
+msgid "why disabled"
+msgstr "motif de la désactivation"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

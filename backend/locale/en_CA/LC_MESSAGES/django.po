@@ -30915,3 +30915,97 @@ msgstr ""
 
 msgid "Test event"
 msgstr ""
+
+msgid "Choose at least one event."
+msgstr ""
+
+msgid "Delivered"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Don't put a user name or password in the address: verify the signature instead."
+msgstr ""
+
+msgid "Enter the full address, with its host name."
+msgstr ""
+
+msgid "Given up"
+msgstr ""
+
+msgid "This address is inside a private network. Use a public HTTPS address."
+msgstr ""
+
+msgid "URL"
+msgstr ""
+
+#, python-format
+msgid "Unknown event: %(events)s."
+msgstr ""
+
+msgid "Use an HTTPS address (https://…): webhooks are never sent over plain HTTP."
+msgstr ""
+
+msgid "attempt"
+msgstr ""
+
+msgid "attempted"
+msgstr ""
+
+msgid "consecutive failures"
+msgstr ""
+
+msgid "endpoint"
+msgstr ""
+
+msgid "event ID"
+msgstr ""
+
+msgid "events"
+msgstr ""
+
+msgid "failing since"
+msgstr ""
+
+msgid "last delivered"
+msgstr ""
+
+msgid "latency (ms)"
+msgstr ""
+
+msgid "previous secret valid until"
+msgstr ""
+
+msgid "previous signing secret"
+msgstr ""
+
+msgid "response (first 2 kB)"
+msgstr ""
+
+msgid "response status"
+msgstr ""
+
+msgid "scheduled for"
+msgstr ""
+
+msgid "sent by a person"
+msgstr ""
+
+msgid "signing secret"
+msgstr ""
+
+msgid "webhook deliveries"
+msgstr ""
+
+msgid "webhook delivery"
+msgstr ""
+
+msgid "webhook endpoint"
+msgstr ""
+
+msgid "webhook endpoints"
+msgstr ""
+
+msgid "why disabled"
+msgstr ""

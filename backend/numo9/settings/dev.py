@@ -36,3 +36,6 @@ if not FIELD_ENCRYPTION_KEYS:
 
 # allauth headless OpenAPI description at /_allauth/openapi.html (A-02), dev only.
 HEADLESS_SERVE_SPECIFICATION = True
+
+# Webhook endpoints on localhost / the LAN (a local webhook sink), W-01-T22 — dev only.
+NUMO9_WEBHOOKS_ALLOW_PRIVATE = True
