@@ -13553,6 +13553,20 @@
       "what2": "Créez des factures et des factures fournisseurs, saisissez des opérations bancaires et produisez des rapports — rien n'est envoyé ni facturé.",
       "what3": "Remettez-la aux données d'exemple en tout temps; elle se ferme après une journée de travail.",
       "whatTitle": "Ce que contient la démo"
+    },
+    "errors": {
+      "home": "Accueil",
+      "keyLinks": "Pages populaires",
+      "notFoundBody": "Le lien est peut-être ancien ou mal tapé. Cherchez dans le site ou choisissez une page ci-dessous.",
+      "notFoundCode": "Erreur 404",
+      "notFoundTitle": "Nous n'avons pas trouvé cette page",
+      "reference": "Référence pour le soutien : {id}",
+      "results": "{count, plural, =0 {Aucune page ne correspond — essayez un autre mot.} one {# page correspond} other {# pages correspondent}}",
+      "retry": "Réessayer",
+      "search": "Chercher dans le site Numo9",
+      "searchHint": "Tapez un mot comme paie, prix ou démo.",
+      "serverBody": "Ce n'est pas de votre faute. Réessayez dans un moment ou retournez à la page d'accueil.",
+      "serverTitle": "Un problème est survenu de notre côté"
     }
   },
   "subscribe": {

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2022   Remaining: 765   Progress: 72.55%
+TOTAL ATOMIC TASKS: 2787   Completed: 2023   Remaining: 764   Progress: 72.59%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2504,7 +2504,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-01-T16 — Organisation trial funnel (≤ 3 steps: account, organisation + province + BN optional, package) via U-05; duplicate BN/email messages
 ❌ Q-01-T17 — "Subscribe now" path from pricing → U-04 Stripe Checkout
 ✅ Q-01-T18 — Demo page → instant demo org (U-07) with progress state
-❌ Q-01-T20 — Error pages (404 with search + key links, 500), redirects for root/legacy paths (gap #2 pattern)
+✅ Q-01-T20 — Error pages (404 with search + key links, 500), redirects for root/legacy paths (gap #2 pattern)
 ❌ Q-01-T21 — Original OG images per page (satori) and favicon set from logo
 ❌ Q-01-T24 — i18n: all copy via CMS locale fields or message keys; pseudo-locale +30 % layout check
 ❌ Q-01-T27 — Usability test with 3 visitors (find Payroll package, start trial)

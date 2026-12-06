@@ -33,3 +33,27 @@ describe("middleware: website locale header (Q-01-T05)", () => {
     expect(response.headers.get("x-middleware-request-x-nonce")).toBeTruthy();
   });
 });
+
+describe("middleware: website redirects (Q-01-T20)", () => {
+  const original = process.env.NUMO9_WEB_HOSTS;
+  afterEach(() => {
+    process.env.NUMO9_WEB_HOSTS = original;
+  });
+
+  it("sends the website host's root to the browser's language and keeps the app's root", () => {
+    process.env.NUMO9_WEB_HOSTS = "www.numo9.example";
+    const web = middleware(
+      new NextRequest("http://www.numo9.example/", { headers: { "accept-language": "fr-CA" } }),
+    );
+    expect(web.status).toBe(307);
+    expect(web.headers.get("location")).toBe("http://www.numo9.example/fr");
+    const app = middleware(new NextRequest("http://app.numo9.example/"));
+    expect(app.headers.get("location")).toBeNull();
+  });
+
+  it("normalises locale aliases on any host", () => {
+    const response = middleware(new NextRequest("http://localhost/EN-CA/pricing?x=1"));
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("http://localhost/en/pricing?x=1");
+  });
+});
