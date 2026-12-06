@@ -30504,3 +30504,117 @@ msgstr ""
 
 msgid "Connect events"
 msgstr ""
+
+msgid "Stripe needs information before you can keep accepting online payments"
+msgstr ""
+
+msgid "Stripe has limited your account (%(account)s). Still needed: %(items)s. Finish setup in Settings ▸ Payments — customers can't pay online until it's done."
+msgstr ""
+
+msgid "see Settings ▸ Payments"
+msgstr ""
+
+msgid "last account event at"
+msgstr ""
+
+msgid "A bank account for payouts"
+msgstr ""
+
+msgid "Business representative's date of birth"
+msgstr ""
+
+msgid "Business representative's legal name"
+msgstr ""
+
+msgid "Business representative's home address"
+msgstr ""
+
+msgid "Business representative's social insurance number (SIN)"
+msgstr ""
+
+msgid "A photo ID of the business representative"
+msgstr ""
+
+msgid "Business representative's email address"
+msgstr ""
+
+msgid "Business representative's phone number"
+msgstr ""
+
+msgid "Business representative's job title and role"
+msgstr ""
+
+msgid "Your business website, or a description of what you sell"
+msgstr ""
+
+msgid "A description of what you sell"
+msgstr ""
+
+msgid "Your industry"
+msgstr ""
+
+msgid "Your business profile"
+msgstr ""
+
+msgid "Your type of business (corporation, sole proprietorship…)"
+msgstr ""
+
+msgid "Your business's legal name"
+msgstr ""
+
+msgid "Your business number (BN)"
+msgstr ""
+
+msgid "Your business address"
+msgstr ""
+
+msgid "Your business phone number"
+msgstr ""
+
+msgid "A document showing your business is registered"
+msgstr ""
+
+msgid "The directors of the business"
+msgstr ""
+
+msgid "The owners of the business"
+msgstr ""
+
+msgid "The executives of the business"
+msgstr ""
+
+msgid "Details of your business"
+msgstr ""
+
+msgid "Accept Stripe's services agreement"
+msgstr ""
+
+msgid "The name customers see on their card statements"
+msgstr ""
+
+msgid "Other information Stripe asked for (%(code)s)"
+msgstr ""
+
+msgid "Stripe declined this account, so it can't accept payments. Contact Stripe support, or disconnect and record payments manually."
+msgstr ""
+
+msgid "Stripe has paused payments and payouts until it gets more information."
+msgstr ""
+
+msgid "Stripe has paused payments until it gets more information."
+msgstr ""
+
+msgid "Stripe has paused payouts until it gets more information."
+msgstr ""
+
+msgid "Stripe needs more information, or it will pause payments and payouts."
+msgstr ""
+
+msgid "Stripe is checking your details. This usually takes a few minutes."
+msgstr ""
+
+msgid "Stripe needs one more detail before you can accept payments."
+msgstr ""
+
+msgid "Stripe needs a few more details before you can accept payments."
+msgstr ""

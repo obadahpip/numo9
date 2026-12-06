@@ -12,4 +12,7 @@ class PaymentsConfig(AppConfig):
     verbose_name = _("Online payments")
 
     def ready(self) -> None:
-        from . import config  # noqa: F401  (system checks payments.E001 / E002, P-01-T05)
+        from . import (
+            config,  # noqa: F401  (system checks payments.E001 / E002, P-01-T05)
+            handlers,  # noqa: F401  (account / capability events, P-01-T07)
+        )

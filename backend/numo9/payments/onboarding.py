@@ -179,8 +179,11 @@ def dashboard_link(row: PaymentGatewayAccount) -> str:
 
 
 def refresh(row: PaymentGatewayAccount) -> PaymentGatewayAccount:
+    from .handlers import after_status_change
+
     data = gateway_for(row).retrieve_account(_require_account(row))
     with transaction.atomic():
         row = PaymentGatewayAccount.objects.select_for_update().get(pk=row.pk)
-        apply_account(row, data)
+        before = apply_account(row, data)
+        after_status_change(row, before)
     return row

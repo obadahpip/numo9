@@ -157,6 +157,9 @@ class PaymentGatewayAccount(models.Model):
     #: answered; empty for Express accounts (Numo9 acts with the platform key).
     secret_key = EncryptedField(_("account secret key"), max_length=255, blank=True)
     status_synced_at = models.DateTimeField(_("status refreshed at"), null=True, blank=True)
+    #: Stripe ``created`` time of the last account event applied: an older event delivered late
+    #: never overwrites a newer state (P-01-T07).
+    account_event_at = models.DateTimeField(_("last account event at"), null=True, blank=True)
     restricted_notified_at = models.DateTimeField(
         _("restriction notified at"), null=True, blank=True
     )

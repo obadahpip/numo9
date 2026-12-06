@@ -32234,6 +32234,120 @@ msgstr "événement Connect"
 msgid "Connect events"
 msgstr "événements Connect"
 
+msgid "Stripe needs information before you can keep accepting online payments"
+msgstr "Stripe a besoin de renseignements pour que vous puissiez continuer à accepter les paiements en ligne"
+
+msgid "Stripe has limited your account (%(account)s). Still needed: %(items)s. Finish setup in Settings ▸ Payments — customers can't pay online until it's done."
+msgstr "Stripe a limité votre compte (%(account)s). Encore requis : %(items)s. Terminez la configuration dans Paramètres ▸ Paiements — vos clients ne peuvent pas payer en ligne d’ici là."
+
+msgid "see Settings ▸ Payments"
+msgstr "voir Paramètres ▸ Paiements"
+
+msgid "last account event at"
+msgstr "dernier événement du compte le"
+
+msgid "A bank account for payouts"
+msgstr "Un compte bancaire pour les versements"
+
+msgid "Business representative's date of birth"
+msgstr "Date de naissance du représentant de l’entreprise"
+
+msgid "Business representative's legal name"
+msgstr "Nom légal du représentant de l’entreprise"
+
+msgid "Business representative's home address"
+msgstr "Adresse domiciliaire du représentant de l’entreprise"
+
+msgid "Business representative's social insurance number (SIN)"
+msgstr "Numéro d’assurance sociale (NAS) du représentant de l’entreprise"
+
+msgid "A photo ID of the business representative"
+msgstr "Une pièce d’identité avec photo du représentant de l’entreprise"
+
+msgid "Business representative's email address"
+msgstr "Adresse courriel du représentant de l’entreprise"
+
+msgid "Business representative's phone number"
+msgstr "Numéro de téléphone du représentant de l’entreprise"
+
+msgid "Business representative's job title and role"
+msgstr "Titre et rôle du représentant de l’entreprise"
+
+msgid "Your business website, or a description of what you sell"
+msgstr "Le site Web de votre entreprise, ou une description de ce que vous vendez"
+
+msgid "A description of what you sell"
+msgstr "Une description de ce que vous vendez"
+
+msgid "Your industry"
+msgstr "Votre secteur d’activité"
+
+msgid "Your business profile"
+msgstr "Le profil de votre entreprise"
+
+msgid "Your type of business (corporation, sole proprietorship…)"
+msgstr "Votre type d’entreprise (société par actions, entreprise individuelle…)"
+
+msgid "Your business's legal name"
+msgstr "La dénomination légale de votre entreprise"
+
+msgid "Your business number (BN)"
+msgstr "Votre numéro d’entreprise (NE)"
+
+msgid "Your business address"
+msgstr "L’adresse de votre entreprise"
+
+msgid "Your business phone number"
+msgstr "Le numéro de téléphone de votre entreprise"
+
+msgid "A document showing your business is registered"
+msgstr "Un document prouvant l’immatriculation de votre entreprise"
+
+msgid "The directors of the business"
+msgstr "Les administrateurs de l’entreprise"
+
+msgid "The owners of the business"
+msgstr "Les propriétaires de l’entreprise"
+
+msgid "The executives of the business"
+msgstr "Les dirigeants de l’entreprise"
+
+msgid "Details of your business"
+msgstr "Les renseignements sur votre entreprise"
+
+msgid "Accept Stripe's services agreement"
+msgstr "Accepter l’entente de services de Stripe"
+
+msgid "The name customers see on their card statements"
+msgstr "Le nom que vos clients voient sur leur relevé de carte"
+
+msgid "Other information Stripe asked for (%(code)s)"
+msgstr "Autre renseignement demandé par Stripe (%(code)s)"
+
+msgid "Stripe declined this account, so it can't accept payments. Contact Stripe support, or disconnect and record payments manually."
+msgstr "Stripe a refusé ce compte : il ne peut pas accepter de paiements. Communiquez avec le soutien Stripe, ou déconnectez-le et inscrivez les paiements manuellement."
+
+msgid "Stripe has paused payments and payouts until it gets more information."
+msgstr "Stripe a suspendu les paiements et les versements jusqu’à ce qu’il obtienne plus de renseignements."
+
+msgid "Stripe has paused payments until it gets more information."
+msgstr "Stripe a suspendu les paiements jusqu’à ce qu’il obtienne plus de renseignements."
+
+msgid "Stripe has paused payouts until it gets more information."
+msgstr "Stripe a suspendu les versements jusqu’à ce qu’il obtienne plus de renseignements."
+
+msgid "Stripe needs more information, or it will pause payments and payouts."
+msgstr "Stripe a besoin de plus de renseignements, sinon il suspendra les paiements et les versements."
+
+msgid "Stripe is checking your details. This usually takes a few minutes."
+msgstr "Stripe vérifie vos renseignements. Cela prend habituellement quelques minutes."
+
+msgid "Stripe needs one more detail before you can accept payments."
+msgstr "Stripe a besoin d’un dernier renseignement avant que vous puissiez accepter des paiements."
+
+msgid "Stripe needs a few more details before you can accept payments."
+msgstr "Stripe a besoin de quelques renseignements de plus avant que vous puissiez accepter des paiements."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
