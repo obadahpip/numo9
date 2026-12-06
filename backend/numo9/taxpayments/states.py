@@ -48,6 +48,10 @@ TRANSITIONS: dict[str, frozenset[str]] = {
 }
 
 
+#: Called with the payment after it moves to failed (G-09-T23 registers the failure handling).
+AFTER_FAILED: list[Any] = []
+
+
 def can_move(current: str, to: str) -> bool:
     return to in TRANSITIONS.get(current, frozenset())
 
@@ -111,4 +115,7 @@ def transition(
                 if key in ("provider_ref", "confirmation_no", "failure_reason")
             },
         )
-        return current
+    if to == S.FAILED:
+        for hook in list(AFTER_FAILED):
+            hook(current)
+    return current

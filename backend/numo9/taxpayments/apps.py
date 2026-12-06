@@ -35,3 +35,10 @@ class TaxPaymentsConfig(AppConfig):
 
         if post_payment not in AFTER_CONFIRMED:
             AFTER_CONFIRMED.append(post_payment)
+
+        # Failure handling (G-09-T23): still owing, notified, the assisted route suggested.
+        from .failures import on_failed
+        from .states import AFTER_FAILED
+
+        if on_failed not in AFTER_FAILED:
+            AFTER_FAILED.append(on_failed)
