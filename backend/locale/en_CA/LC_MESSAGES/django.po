@@ -31154,3 +31154,7 @@ msgstr ""
 #, python-format
 msgid "%(amount)s for %(obligation)s (%(account)s) is confirmed, confirmation %(confirmation)s. It is posted to your books and the receipt is in Documents."
 msgstr ""
+
+#, python-format
+msgid "GST/HST instalment %(n)s of 4 — %(start)s to %(end)s"
+msgstr ""

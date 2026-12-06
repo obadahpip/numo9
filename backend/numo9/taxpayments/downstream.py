@@ -123,7 +123,12 @@ def on_confirmed(payment: TaxPayment) -> None:
             pk=current.obligation_id
         )
         paid = obligation.status == ObligationStatus.PAID
-        if paid and obligation.kind in (ObligationKind.GST_HST, ObligationKind.QST):
+        instalment = bool((obligation.details or {}).get("instalment"))
+        if (
+            paid
+            and not instalment  # an annual filer's instalment doesn't pay the period's return
+            and obligation.kind in (ObligationKind.GST_HST, ObligationKind.QST)
+        ):
             _mark_period_paid(obligation)
         body = payload(current, obligation)
         emit(

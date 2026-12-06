@@ -32884,6 +32884,10 @@ msgstr "Paiement confirmé : %(obligation)s"
 msgid "%(amount)s for %(obligation)s (%(account)s) is confirmed, confirmation %(confirmation)s. It is posted to your books and the receipt is in Documents."
 msgstr "%(amount)s pour %(obligation)s (%(account)s) est confirmé, confirmation %(confirmation)s. Il est comptabilisé dans vos livres et le reçu est dans Documents."
 
+#, python-format
+msgid "GST/HST instalment %(n)s of 4 — %(start)s to %(end)s"
+msgstr "Acompte provisionnel de TPS/TVH %(n)s sur 4 — du %(start)s au %(end)s"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

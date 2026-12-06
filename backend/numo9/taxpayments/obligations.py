@@ -12,6 +12,14 @@ period, due date, ``amount_due``, ``paid_elsewhere``, ``return_filed``, details 
   refund expected (never payable); ``return_filed`` tells the pre-flight; due date = the period's
   payment due date (G-03a). An obligation appears once the period's return is prepared (the
   return computes the lines); a stopped registration keeps its last period.
+- **GST/HST instalments of annual filers** (G-09-T35, ``build_sales_tax``) — for an annual period
+  of an RT registration, the quarterly instalments of G-03a (``tax.filing.instalments``: dates
+  one month after each fiscal quarter, business-day rolled) with the amount G-03a left to G-09:
+  the **prior-year method** — a quarter of the previous annual period's net tax (line **109** of
+  its filed return), only when that net tax is **3,000.00 or more** (CRA instalment threshold);
+  the cents left over by the division go on the last instalment. Natural key
+  ``gst_hst_instalment:<period id>:<n>`` (``details.instalment`` = n); the annual return's 113 C
+  already subtracts the instalments paid (line 110), so nothing is counted twice.
 - **Payroll source deductions** (T05, ``build_payroll``) — every N-07 ``Remittance`` (CRA rows:
   CPP + CPP2 + EI, employee and employer, + income tax; Revenu Québec rows: QPP, QPIP, Québec
   tax, HSF) with something to remit: amount due = the remittance amount, due date = its
@@ -45,6 +53,9 @@ from django.utils.translation import gettext as _
 from numo9.tenancy.context import org_context
 
 from .models import ZERO, Agency, ObligationKind, TaxObligation
+
+#: CRA: annual GST/HST filers pay quarterly instalments when the prior year's net tax is at least.
+INSTALMENT_THRESHOLD = Decimal("3000.00")
 
 #: The return line that holds the balance owing (positive) or the refund (negative).
 BALANCE_LINES = {"rt": "113C", "qst": "213"}
@@ -103,6 +114,8 @@ def build_sales_tax(organisation: Any) -> list[TaxObligation]:
             .order_by("start")
         )
         for period in periods:
+            if period.registration.type == "rt" and period.frequency == "annual":
+                touched.extend(_gst_instalments(organisation, period))
             current = (
                 TaxReturn.objects.filter(period=period, deleted_at__isnull=True)
                 .order_by("-version")
@@ -138,6 +151,73 @@ def build_sales_tax(organisation: Any) -> list[TaxObligation]:
                     },
                 )
             )
+    return touched
+
+
+def _gst_instalments(organisation: Any, period: Any) -> list[TaxObligation]:
+    """The quarterly GST/HST instalments of an annual period (module docstring)."""
+    from numo9.tax.filing import Period, instalments
+    from numo9.tax.models import FilingPeriod, ReturnStatus, TaxReturn
+
+    previous = (
+        FilingPeriod.objects.filter(registration=period.registration, end__lt=period.start)
+        .order_by("-end")
+        .first()
+    )
+    if previous is None:
+        return []
+    filed = (
+        TaxReturn.objects.filter(
+            period=previous,
+            status__in=(ReturnStatus.FILED, ReturnStatus.AMENDED),
+            deleted_at__isnull=True,
+        )
+        .order_by("-version")
+        .first()
+    )
+    prior = money(filed.lines.get("109")) if filed is not None else ZERO
+    if prior < INSTALMENT_THRESHOLD:
+        return []
+    dates = instalments(
+        Period(start=period.start, end=period.end, frequency="annual", kind="regular")
+    )
+    if not dates:
+        return []
+    share = (prior / len(dates)).quantize(Decimal("0.01"), rounding="ROUND_DOWN")
+    touched = []
+    registration = period.registration
+    for n, item in enumerate(dates, start=1):
+        amount = share if n < len(dates) else prior - share * (len(dates) - 1)
+        touched.append(
+            upsert(
+                organisation,
+                f"gst_hst_instalment:{period.public_id}:{n}",
+                kind=ObligationKind.GST_HST,
+                agency=Agency.CRA,
+                registration=registration,
+                program_account=registration.number,
+                label=_("GST/HST instalment %(n)s of 4 — %(start)s to %(end)s")
+                % {
+                    "n": n,
+                    "start": item.quarter_start.isoformat(),
+                    "end": item.quarter_end.isoformat(),
+                },
+                period_start=item.quarter_start,
+                period_end=item.quarter_end,
+                due_date=item.due_date,
+                amount_due=amount,
+                paid_elsewhere=ZERO,
+                return_filed=True,  # instalments come before the return: nothing to warn about
+                source_type="tax.filingperiod",
+                source_ref=str(period.public_id),
+                details={
+                    "instalment": n,
+                    "method": "prior_year",
+                    "prior_period": str(previous.public_id),
+                    "prior_net_tax": f"{prior:.2f}",
+                },
+            )
+        )
     return touched
 
 
