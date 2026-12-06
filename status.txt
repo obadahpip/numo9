@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1815   Remaining: 972   Progress: 65.12%
+TOTAL ATOMIC TASKS: 2787   Completed: 1816   Remaining: 971   Progress: 65.16%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2356,7 +2356,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-09-T06 — Export (ROE Web bulk XML layout as data) + printable summary PDF
 ✅ N-09-T07 — Reminder 5 days after interruption; amended ROE
 ✅ N-09-T08 — APIs + feature payroll.yearend; sweep
-❌ N-09-T09 — ROE form UI (prefilled blocks, validation chips)
+✅ N-09-T09 — ROE form UI (prefilled blocks, validation chips)
 ❌ N-09-T10 — Fixtures: 5 terminations (bi-weekly, weekly, semi-monthly, QC, rehire)
 ❌ N-09-T11 — i18n + docs
 
