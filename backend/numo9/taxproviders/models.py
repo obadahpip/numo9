@@ -47,6 +47,13 @@ signature, once: provider + event id unique (a replay is answered "duplicate" an
 nothing), the payment reference, the event's raw status, the SHA-256 of the body, the outcome
 (``applied`` / ``unchanged``) and when it arrived.
 
+``ProviderAccount`` (P-06-T18, **platform data**: one per provider key, the Platform Owner's —
+ADR-0017 "credentials platform-level") — the provider's base URL, environment (sandbox /
+production), ``credentials`` (API key / client secret… as JSON) and ``webhook_secret``, both
+**encrypted** (S-03 ``EncryptedField``: the database holds ``n9e1:…`` only; audit diffs show
+``{"masked": true}``), and ``active``. ``numo9.taxproviders.secrets`` reads them (falling back to
+the environment settings) — the one place credentials are read in clear.
+
 ``StubSettings`` / ``StubPayment`` (P-06-T07) — the sandbox provider's own side, per
 organisation: the controls (``delay_seconds``, ``forced_outcome``, ``fail_on_nth``, ``fee_cents``,
 ``refuse_cancel``, and the count of new initiates ``fail_on_nth`` counts) and the payments it holds
@@ -57,6 +64,7 @@ confirmation number, failure reason, polls). Only the stub adapter
 
 from __future__ import annotations
 
+import uuid
 from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
@@ -64,6 +72,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
+from numo9.catalogue.models import PlatformAudited
 from numo9.security.fields import EncryptedField
 from numo9.tenancy.models import OrgOwnedModel
 
@@ -511,3 +520,44 @@ class ProviderWebhookEvent(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.provider_key} {self.event_id}"
+
+
+class ProviderEnvironment(models.TextChoices):
+    SANDBOX = "sandbox", _("Sandbox")
+    PRODUCTION = "production", _("Production")
+
+
+class ProviderAccount(PlatformAudited):
+    """A provider's platform-level account and encrypted credentials (module docstring)."""
+
+    public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
+    provider_key = models.CharField(_("provider"), max_length=40, unique=True)
+    environment = models.CharField(
+        _("environment"),
+        max_length=10,
+        choices=ProviderEnvironment.choices,
+        default=ProviderEnvironment.SANDBOX,
+    )
+    base_url = models.URLField(_("base URL"), blank=True)
+    credentials = EncryptedField(_("credentials (encrypted)"), blank=True)
+    webhook_secret = EncryptedField(_("webhook signing secret (encrypted)"), blank=True)
+    active = models.BooleanField(_("active"), default=True)
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("updated at"), auto_now=True)
+
+    class Meta:
+        ordering = ("provider_key",)
+        verbose_name = _("provider account")
+        verbose_name_plural = _("provider accounts")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(environment__in=ProviderEnvironment.values),
+                name="taxproviders_account_environment_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.provider_key} ({self.environment})"
+
+    def audit_label(self) -> str:
+        return str(self)

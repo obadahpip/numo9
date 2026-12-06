@@ -4,10 +4,11 @@
 the URL; only adapters with ``supports_webhooks`` accept events (404 otherwise).
 
 1. **Signature** — header ``X-Numo9-Provider-Signature: t=<unix seconds>,v1=<hex>``: HMAC-SHA256
-   with the provider's webhook secret (``NUMO9_TAXPAY_WEBHOOK_SECRET_<KEY>``, platform-level,
-   from the environment) over ``"<t>.<raw body>"``, compared in constant time; the timestamp must
-   be within 5 minutes (``TOLERANCE``) so an old captured request can't be replayed later. A
-   missing secret, a bad or stale signature → 403, nothing read.
+   with the provider's webhook secret (its encrypted ``ProviderAccount``, P-06-T18, else
+   ``NUMO9_TAXPAY_WEBHOOK_SECRET_<KEY>`` from the environment; platform-level) over
+   ``"<t>.<raw body>"``, compared in constant time; the timestamp must be within 5 minutes
+   (``TOLERANCE``) so an old captured request can't be replayed later. A missing secret, a bad
+   or stale signature → 403, nothing read.
 2. **Event** — JSON ``{"id", "ref", "status", "confirmation_no"?, "failure_reason"?}`` (an
    adapter may override ``parse``); the payment is found by provider + reference
    (``TrackedPayment``; unknown → 404 so the provider sees it).
@@ -27,7 +28,6 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from django.conf import settings
 from django.db import IntegrityError, transaction
 
 from .interface import ProviderStatus, normalise
@@ -54,7 +54,10 @@ class WebhookEvent:
 
 
 def secret_for(provider_key: str) -> str:
-    return str(getattr(settings, f"NUMO9_TAXPAY_WEBHOOK_SECRET_{provider_key.upper()}", "") or "")
+    """The provider's signing secret: its encrypted ProviderAccount, else the environment."""
+    from .secrets import webhook_secret
+
+    return webhook_secret(provider_key)
 
 
 def sign(body: bytes, secret: str, timestamp: int | None = None) -> str:

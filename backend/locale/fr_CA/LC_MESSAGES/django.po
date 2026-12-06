@@ -31287,3 +31287,27 @@ msgstr "Rien à connecter : vous payez en ligne."
 
 msgid "Choose a payment provider this organisation may use."
 msgstr "Choisissez un fournisseur de paiement que cette organisation peut utiliser."
+
+msgid "Sandbox"
+msgstr "Bac à sable"
+
+msgid "Production"
+msgstr "Production"
+
+msgid "environment"
+msgstr "environnement"
+
+msgid "base URL"
+msgstr "URL de base"
+
+msgid "credentials (encrypted)"
+msgstr "identifiants (chiffrés)"
+
+msgid "webhook signing secret (encrypted)"
+msgstr "secret de signature des webhooks (chiffré)"
+
+msgid "provider account"
+msgstr "compte fournisseur"
+
+msgid "provider accounts"
+msgstr "comptes fournisseurs"

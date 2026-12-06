@@ -184,6 +184,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "website_cms.BlogPost",
                 "website_cms.FAQItem",
                 "website_cms.MediaAsset",
+                # Tax-payment provider accounts (P-06-T18): reviewed — the Platform Owner's
+                # encrypted provider credentials, no organisation data.
+                "taxproviders.ProviderAccount",
             }
         )
         == PLATFORM_MODELS

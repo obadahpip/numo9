@@ -48,9 +48,14 @@ NOT_CONFIGURED = "taxproviders.not_configured"
 
 
 def provider_settings() -> dict[str, str]:
+    """URL and credentials: the encrypted ProviderAccount (P-06-T18) when there is one, else the
+    environment settings."""
+    from ..secrets import base_url, credentials
+
+    stored = credentials("production")
     return {
-        "url": getattr(settings, "NUMO9_TAXPAY_PROVIDER_URL", ""),
-        "token": getattr(settings, "NUMO9_TAXPAY_PROVIDER_TOKEN", ""),
+        "url": base_url("production", "NUMO9_TAXPAY_PROVIDER_URL"),
+        "token": str(stored.get("token") or getattr(settings, "NUMO9_TAXPAY_PROVIDER_TOKEN", "")),
         "client_cert": getattr(settings, "NUMO9_TAXPAY_PROVIDER_CLIENT_CERT", ""),
         "client_key": getattr(settings, "NUMO9_TAXPAY_PROVIDER_CLIENT_KEY", ""),
     }

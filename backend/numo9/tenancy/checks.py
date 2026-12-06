@@ -197,6 +197,9 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "website_cms.BlogPost",
         "website_cms.FAQItem",
         "website_cms.MediaAsset",
+        # Tax-payment provider accounts (P-06-T18): the Platform Owner's provider credentials,
+        # encrypted, one per provider (ADR-0017 "credentials platform-level").
+        "taxproviders.ProviderAccount",
     }
 )
 

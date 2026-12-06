@@ -175,6 +175,7 @@ forbidden_modules = [
   "numo9.taxproviders.program_accounts",
   "numo9.taxproviders.registry",
   "numo9.taxproviders.routes",
+  "numo9.taxproviders.secrets",
   "numo9.taxproviders.service",
   "numo9.taxproviders.status",
   "numo9.taxproviders.stub_engine",

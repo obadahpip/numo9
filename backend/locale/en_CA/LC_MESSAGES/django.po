@@ -29430,3 +29430,27 @@ msgstr ""
 
 msgid "Choose a payment provider this organisation may use."
 msgstr ""
+
+msgid "Sandbox"
+msgstr ""
+
+msgid "Production"
+msgstr ""
+
+msgid "environment"
+msgstr ""
+
+msgid "base URL"
+msgstr ""
+
+msgid "credentials (encrypted)"
+msgstr ""
+
+msgid "webhook signing secret (encrypted)"
+msgstr ""
+
+msgid "provider account"
+msgstr ""
+
+msgid "provider accounts"
+msgstr ""

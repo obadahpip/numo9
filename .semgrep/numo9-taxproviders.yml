@@ -1,0 +1,57 @@
+# Numo9 custom semgrep rules for tax-payment providers (P-06-T18, ADR-0017): provider credentials
+# and secrets never reach a log, a print or an exception; provider call logs store redacted
+# requests; secret-looking model fields are encrypted. Run in CI by the "semgrep" job of
+# .github/workflows/security.yml (--config .semgrep/, ERROR severity fails the build).
+# tests/test_taxproviders_security.py applies the same rules with Python's ast, so they also run
+# where semgrep isn't installed.
+rules:
+  - id: numo9-taxprovider-no-secret-in-logs
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A provider credential, token or secret is passed to a logger, print or an exception. Log the
+      provider key or the call's public id instead — never the value (P-06-T18).
+    paths:
+      include:
+        - "backend/numo9/taxproviders/"
+        - "backend/numo9/taxpayments/"
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.debug(..., <... $SECRET ...>, ...)
+          - pattern: $LOG.info(..., <... $SECRET ...>, ...)
+          - pattern: $LOG.warning(..., <... $SECRET ...>, ...)
+          - pattern: $LOG.error(..., <... $SECRET ...>, ...)
+          - pattern: $LOG.exception(..., <... $SECRET ...>, ...)
+          - pattern: $LOG.critical(..., <... $SECRET ...>, ...)
+          - pattern: print(..., <... $SECRET ...>, ...)
+          - pattern: raise $EXC(..., <... $SECRET ...>, ...)
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: ^(.*\.)?(credentials|webhook_secret|client_secret|api_key|token|secret|private_key|password)(\(.*\))?$
+  - id: numo9-taxprovider-call-log-redacted
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A ProviderCall is written with a request that isn't redacted. Pass redact(request) (numo9.
+      taxproviders.calls) so secrets and bank numbers never reach the call log (P-06-T05 / T18).
+    paths:
+      include:
+        - "backend/numo9/"
+    patterns:
+      - pattern: ProviderCall(..., request=$REQUEST, ...)
+      - pattern-not: ProviderCall(..., request=redact(...) if $C else $D, ...)
+      - pattern-not: ProviderCall(..., request=redact(...), ...)
+  - id: numo9-taxprovider-secret-field-encrypted
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A provider model field named like a secret is stored in clear. Use EncryptedField
+      (numo9.security.fields, S-03) for credentials, tokens and secrets (P-06-T18).
+    paths:
+      include:
+        - "backend/numo9/taxproviders/models.py"
+    patterns:
+      - pattern: $NAME = models.$FIELD(...)
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: ^.*(credential|secret|token|password|api_key|private_key).*$

@@ -16,9 +16,9 @@ from numo9.taxproviders.registry import PRODUCTION_FLAG, registry
 from tests.taxprovider_helpers import obligation, org, request, route
 
 SANDBOX = os.environ.get("NUMO9_TAXPAY_PROVIDER_SANDBOX_URL", "")
+pytestmark = pytest.mark.django_db
 
 
-@pytest.mark.django_db
 def test_behind_the_feature_flag() -> None:
     a, b = org("A Co."), org("B Co.")
     route(a, "provider", "production")
