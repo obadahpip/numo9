@@ -13232,5 +13232,15 @@
       "reason": "Pourquoi est-il annulé?",
       "title": "Annuler {number}?"
     }
+  },
+  "web": {
+    "home": {
+      "heroTitle": "Vos livres, vos taxes et votre paie canadiens, au même endroit."
+    },
+    "meta": {
+      "description": "Comptabilité, TPS/TVH et TVQ, paie, stocks et financement pour les entreprises canadiennes. Gratuit pour les comptables.",
+      "title": "Numo9 — Comptabilité, taxes et paie au Canada",
+      "titleTemplate": "{page} · Numo9"
+    }
   }
 }

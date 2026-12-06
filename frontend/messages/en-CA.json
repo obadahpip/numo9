@@ -13232,5 +13232,15 @@
       "reason": "Why is it cancelled?",
       "title": "Cancel {number}?"
     }
+  },
+  "web": {
+    "home": {
+      "heroTitle": "Canadian books, taxes and payroll in one place."
+    },
+    "meta": {
+      "description": "Accounting, GST/HST and QST, payroll, inventory and finance for Canadian businesses. Free for accountants.",
+      "title": "Numo9 — Canadian books, taxes and payroll",
+      "titleTemplate": "{page} · Numo9"
+    }
   }
 }
