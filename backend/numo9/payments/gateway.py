@@ -124,6 +124,10 @@ class OrgPaymentGateway(Protocol):
 
     def retrieve_payment_intent(self, account: str, intent: str) -> dict[str, Any]: ...
 
+    def retrieve_balance_transaction(self, account: str, transaction: str) -> dict[str, Any]:
+        """One balance transaction (amount and fee in the settlement currency, exchange rate)."""
+        ...
+
     def cancel_payment_intent(self, account: str, intent: str) -> dict[str, Any]: ...
 
 
@@ -303,6 +307,15 @@ class StripeConnectGateway:
             self._call(
                 lambda: self.client.v1.payment_intents.retrieve(
                     intent, options={"stripe_account": account}
+                )
+            )
+        )
+
+    def retrieve_balance_transaction(self, account: str, transaction: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.balance_transactions.retrieve(
+                    transaction, options={"stripe_account": account}
                 )
             )
         )

@@ -32534,6 +32534,12 @@ msgstr "La banque a refusé le paiement de %(amount)s de %(customer)s pour la fa
 msgid "Pre-authorized debit returned by the bank"
 msgstr "Débit préautorisé refusé par la banque"
 
+msgid "Stripe charge"
+msgstr "paiement Stripe"
+
+msgid "Stripe balance transaction"
+msgstr "opération de solde Stripe"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -69,6 +69,7 @@ class FakeConnectGateway:
         cls.unreachable = False
         cls.balance_transactions, cls.balances, cls.recent_transactions = {}, {}, []
         cls.intents = {}
+        cls.transactions = {}
 
     @classmethod
     def set_account(cls, name: str, account: str = "acct_1QmapleTEST0001") -> dict[str, Any]:
@@ -162,6 +163,12 @@ class FakeConnectGateway:
     def retrieve_payment_intent(self, account: str, intent: str) -> dict[str, Any]:
         self._call("retrieve_payment_intent", account=account, intent=intent)
         return copy.deepcopy(type(self).intents[intent])
+
+    transactions: dict[str, dict[str, Any]] = {}
+
+    def retrieve_balance_transaction(self, account: str, transaction: str) -> dict[str, Any]:
+        self._call("retrieve_balance_transaction", account=account, transaction=transaction)
+        return copy.deepcopy(type(self).transactions[transaction])
 
     def cancel_payment_intent(self, account: str, intent: str) -> dict[str, Any]:
         self._call("cancel_payment_intent", account=account, intent=intent)

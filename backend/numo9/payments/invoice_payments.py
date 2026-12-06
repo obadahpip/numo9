@@ -84,6 +84,15 @@ def record_success(payment: OnlinePayment, intent: dict[str, Any]) -> OnlinePaym
     owed = open_balance(invoice)
     allocate = min(payment.amount, owed) if owed > 0 else Decimal("0.00")
     plan = [(invoice, allocate)] if allocate > 0 else []
+    charge = intent.get("latest_charge")
+    if isinstance(charge, dict):
+        payment.charge_id = str(charge.get("id") or "")[:64]
+        txn = charge.get("balance_transaction")
+        payment.balance_transaction_id = str(
+            (txn.get("id") if isinstance(txn, dict) else txn) or ""
+        )[:64]
+    elif isinstance(charge, str):
+        payment.charge_id = charge[:64]
     extra: dict[str, Any] = {}
     for hook in CURRENCY_HOOKS:
         extra = hook(payment, intent) or extra

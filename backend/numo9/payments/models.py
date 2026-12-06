@@ -588,6 +588,12 @@ class OnlinePayment(OrgOwnedModel):
         null=True,
         blank=True,
     )
+    #: The charge and its balance transaction at Stripe (P-02-T09): the payout's transactions are
+    #: matched to the payment by it (what the payment put in Stripe Clearing, in CAD).
+    charge_id = models.CharField(_("Stripe charge"), max_length=64, blank=True)
+    balance_transaction_id = models.CharField(
+        _("Stripe balance transaction"), max_length=64, blank=True, db_index=True
+    )
     succeeded_at = models.DateTimeField(_("succeeded at"), null=True, blank=True)
     stripe_event_created = models.DateTimeField(_("last event at"), null=True, blank=True)
 

@@ -30804,3 +30804,9 @@ msgstr ""
 
 msgid "Pre-authorized debit returned by the bank"
 msgstr ""
+
+msgid "Stripe charge"
+msgstr ""
+
+msgid "Stripe balance transaction"
+msgstr ""
