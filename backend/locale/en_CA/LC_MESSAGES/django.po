@@ -28674,3 +28674,24 @@ msgstr ""
 
 msgid "Send record_type and record_id together, or neither."
 msgstr ""
+
+msgid "JSON Lines"
+msgstr ""
+
+msgid "CSV"
+msgstr ""
+
+msgid "total debit"
+msgstr ""
+
+msgid "total credit"
+msgstr ""
+
+msgid "ledger export"
+msgstr ""
+
+msgid "ledger exports"
+msgstr ""
+
+msgid "This download link has expired or isn't valid. Start a new export."
+msgstr ""

@@ -30404,6 +30404,27 @@ msgstr "Type inconnu. Utilisez l'un des suivants : %(allowed)s."
 msgid "Send record_type and record_id together, or neither."
 msgstr "Envoyez record_type et record_id ensemble, ou ni l'un ni l'autre."
 
+msgid "JSON Lines"
+msgstr "JSON Lines"
+
+msgid "CSV"
+msgstr "CSV"
+
+msgid "total debit"
+msgstr "total des débits"
+
+msgid "total credit"
+msgstr "total des crédits"
+
+msgid "ledger export"
+msgstr "exportation du grand livre"
+
+msgid "ledger exports"
+msgstr "exportations du grand livre"
+
+msgid "This download link has expired or isn't valid. Start a new export."
+msgstr "Ce lien de téléchargement est expiré ou n'est pas valide. Lancez une nouvelle exportation."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

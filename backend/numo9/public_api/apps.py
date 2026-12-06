@@ -23,6 +23,7 @@ class PublicApiConfig(AppConfig):
 
         # Public sweep (T08) of models no internal sweep needed a factory for.
         SWEEP_FACTORIES.setdefault("purchases.Bill", _sweep_bill)
+        SWEEP_FACTORIES.setdefault("public_api.LedgerExport", _sweep_export)
 
 
 def _sweep_bill(organisation: Any) -> Any:
@@ -41,3 +42,13 @@ def _sweep_bill(organisation: Any) -> Any:
         bill = Bill(organisation=organisation, contact=supplier, date=dt.date(2026, 6, 15))
         bill.save()
         return bill
+
+
+def _sweep_export(organisation: Any) -> Any:
+    import datetime as dt
+
+    from .models import LedgerExport
+
+    return LedgerExport._base_manager.create(
+        organisation=organisation, book="accounting", date_to=dt.date(2026, 6, 30), format="csv"
+    )

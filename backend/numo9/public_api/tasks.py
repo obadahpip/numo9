@@ -17,11 +17,14 @@ def _organisations() -> Any:
 
 @platform_job(name="numo9.public_api.purge", queue=DEFAULT, atomic=False)
 def purge() -> dict[str, int]:
-    """Daily: idempotency records older than 24 h. Rows are organisation-owned with row-level
-    security, so each organisation's rows are deleted in its own tenant context."""
+    """Daily: idempotency records older than 24 h; ledger-export files past their 24 hours
+    (T20). Rows are organisation-owned with row-level security, so each organisation's rows are
+    handled in its own tenant context."""
+    from . import exports
     from .idempotency import purge_expired
 
-    deleted = 0
+    deleted = expired = 0
     for organisation in _organisations():
         deleted += purge_expired(organisation)
-    return {"idempotency_records": deleted}
+        expired += exports.purge_expired(organisation)
+    return {"idempotency_records": deleted, "ledger_exports": expired}

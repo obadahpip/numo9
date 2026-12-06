@@ -265,3 +265,59 @@ class IdempotencyRecord(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.method} {self.path} [{self.key}]"
+
+
+class ExportStatus(models.TextChoices):
+    QUEUED = "queued", _("Queued")
+    RUNNING = "running", _("Running")
+    READY = "ready", _("Ready")
+    FAILED = "failed", _("Failed")
+    EXPIRED = "expired", _("Expired")
+
+
+class ExportFormat(models.TextChoices):
+    JSONL = "jsonl", _("JSON Lines")
+    CSV = "csv", _("CSV")
+
+
+class LedgerExport(OrgOwnedModel):
+    """A full-ledger export (W-01-T20, gap-48): every posted journal line of one book in a date
+    range, written by a background job as JSON Lines or CSV, downloadable for 24 hours through a
+    signed URL (``exports``). Row-level security: the file is the organisation's ledger."""
+
+    book = models.CharField(_("book"), max_length=16)
+    date_from = models.DateField(_("from"), null=True, blank=True)
+    date_to = models.DateField(_("to"))
+    format = models.CharField(_("format"), max_length=8, choices=ExportFormat.choices)
+    status = models.CharField(
+        _("status"), max_length=10, choices=ExportStatus.choices, default=ExportStatus.QUEUED
+    )
+    credential_id = models.CharField(_("credential"), max_length=64, blank=True)
+    file_key = models.CharField(_("file"), max_length=500, blank=True)
+    rows = models.PositiveIntegerField(_("rows"), default=0)
+    total_debit = models.DecimalField(_("total debit"), max_digits=20, decimal_places=2, default=0)
+    total_credit = models.DecimalField(
+        _("total credit"), max_digits=20, decimal_places=2, default=0
+    )
+    sha256 = models.CharField(_("SHA-256"), max_length=64, blank=True)
+    error = models.TextField(_("error"), blank=True)
+    completed_at = models.DateTimeField(_("completed"), null=True, blank=True)
+    expires_at = models.DateTimeField(_("expires"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "pk")
+        verbose_name = _("ledger export")
+        verbose_name_plural = _("ledger exports")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(book__in=("accounting", "tax")),
+                name="public_api_export_book_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(format__in=ExportFormat.values),
+                name="public_api_export_format_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"Ledger export {self.book} {self.date_from or '…'}–{self.date_to}"
