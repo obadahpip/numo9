@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 
 import { gatewayState } from "../src/payments/fixtures";
 
-import { expectAccessible, mockCsrf } from "./auth-helpers";
-import { entitlements, mockEntitlements } from "./entitlements-fixtures";
+import { expectAccessible } from "./auth-helpers";
+import { harness, HARNESS_ORG } from "./payments-harness";
 
 /**
  * P-01-T14 — Settings ▸ Payments on a mocked API (Stripe isn't reachable from CI): connect →
@@ -13,23 +13,13 @@ import { entitlements, mockEntitlements } from "./entitlements-fixtures";
  * proves Numo9's side of the flow; onboarding against Stripe's test mode itself needs live test
  * keys (phase plan §1.5) and is not claimed here.
  */
-const ORG = "acme";
+const ORG = HARNESS_ORG;
 const BASE = `**/api/v1/o/${ORG}/payments`;
-const WITH_PAYMENTS = entitlements({
-  features: [
-    ...(entitlements().features as string[]),
-    "accounting.online_payments.read",
-    "accounting.online_payments.write",
-  ],
-});
 
 test("connect, hosted onboarding fallback, return active, choose PAD", async ({ page }) => {
   let state = gatewayState("none");
   let methods: string[] = [];
-  await mockCsrf(page);
-  await mockEntitlements(page, ORG, WITH_PAYMENTS);
-  await page.route("https://connect-js.stripe.com/**", (route) => route.abort());
-  await page.route("https://js.stripe.com/**", (route) => route.abort());
+  await harness(page);
   await page.route(`${BASE}/gateway`, (route) => route.fulfill({ json: state }));
   await page.route(`${BASE}/gateway/connect`, (route) => {
     state = gatewayState("onboarding");
@@ -59,7 +49,7 @@ test("connect, hosted onboarding fallback, return active, choose PAD", async ({ 
   await page.getByRole("button", { name: "Connect with Stripe" }).click();
   await expect(page.getByText("Business representative's date of birth")).toBeVisible();
   await expect(page.locator("[data-step='verify']")).toHaveAttribute("aria-current", "step");
-  await expect(page.getByText(/Stripe's form couldn't load here/)).toBeVisible();
+  await expect(page.getByText(/Stripe's form couldn't load here/)).toBeVisible({ timeout: 15_000 });
   await page.getByRole("button", { name: /Open Stripe's secure page instead/ }).click();
   await expect(page).toHaveURL(/onboarding=done/);
   await expect(page.locator("[data-payments-status='active']")).toBeVisible();

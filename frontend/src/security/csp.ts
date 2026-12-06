@@ -3,14 +3,21 @@
  *
  * The middleware creates a fresh nonce for every page request and sends this policy; Next.js
  * reads the nonce from the request's CSP header and puts it on its own inline scripts. The only
- * third party allowed is Stripe (Elements / Checkout, U-04); everything else is same-origin.
+ * third party allowed is Stripe (Elements / Checkout, U-04; Connect embedded onboarding, P-01);
+ * everything else is same-origin.
  * Violations are reported to `/api/csp-report` (`report-uri`).
  *
  * Stripe's required sources: https://docs.stripe.com/security/guide#content-security-policy
  */
 export const STRIPE_SOURCES = {
-  script: ["https://js.stripe.com", "https://*.js.stripe.com"],
-  frame: ["https://js.stripe.com", "https://*.js.stripe.com", "https://hooks.stripe.com"],
+  // connect-js.stripe.com: Connect embedded components (online-payments onboarding, P-01-T14).
+  script: ["https://js.stripe.com", "https://*.js.stripe.com", "https://connect-js.stripe.com"],
+  frame: [
+    "https://js.stripe.com",
+    "https://*.js.stripe.com",
+    "https://hooks.stripe.com",
+    "https://connect-js.stripe.com",
+  ],
   connect: ["https://api.stripe.com"],
   img: ["https://*.stripe.com"],
 } as const;

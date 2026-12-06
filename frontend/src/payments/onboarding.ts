@@ -9,6 +9,30 @@ export interface EmbeddedOnboarding {
   destroy: () => void;
 }
 
+/** How long Stripe's script may take before the screen offers the hosted page instead. */
+export const LOAD_TIMEOUT_MS = 8_000;
+
+/**
+ * Resolves when Stripe's Connect script is loaded (``window.StripeConnect``), rejects when the
+ * script fails (blocked, offline) or doesn't arrive in time: connect-js itself doesn't report it.
+ */
+export function connectScriptLoaded(timeoutMs = LOAD_TIMEOUT_MS): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const started = Date.now();
+    const loaded = () => "StripeConnect" in window;
+    const script = document.querySelector<HTMLScriptElement>(
+      'script[src^="https://connect-js.stripe.com"]',
+    );
+    script?.addEventListener("error", () => reject(new Error("Stripe Connect script failed")));
+    const check = () => {
+      if (loaded()) resolve();
+      else if (Date.now() - started > timeoutMs) reject(new Error("Stripe Connect timed out"));
+      else window.setTimeout(check, 250);
+    };
+    check();
+  });
+}
+
 export async function mountOnboarding(
   container: HTMLElement,
   publishableKey: string,
@@ -26,5 +50,11 @@ export async function mountOnboarding(
   };
   element.setOnExit?.(onExit);
   container.replaceChildren(element);
+  try {
+    await connectScriptLoaded();
+  } catch (error) {
+    container.replaceChildren();
+    throw error;
+  }
   return { destroy: () => container.replaceChildren() };
 }
