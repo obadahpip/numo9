@@ -34,6 +34,14 @@ store for CPA 005 (``eft_file``: encrypted, numbered, validated) or A-06 Documen
 (``document``) —, the file name and SHA-256, and when it was downloaded / confirmed with the
 person's confirmation (bank reference) or the rejection reason.
 
+``TrackedPayment`` (P-06-T13) — every payment initiated through ``numo9.taxproviders.service``,
+as the provider last reported it: provider key + reference (unique together), idempotency key,
+obligation, amount in cents, the normalised and raw status, confirmation number, failure reason,
+when it was submitted, polled (``polls``, ``last_polled_at``) and when to poll next
+(``next_poll_at`` — every 5 minutes for the first 24 hours, then hourly; empty once final), and
+``final_at``. The poller (``numo9.taxproviders.poller``) and the webhook endpoint (P-06-T14)
+update it and tell the listeners (G-09) about each change.
+
 ``StubSettings`` / ``StubPayment`` (P-06-T07) — the sandbox provider's own side, per
 organisation: the controls (``delay_seconds``, ``forced_outcome``, ``fail_on_nth``, ``fee_cents``,
 ``refuse_cancel``, and the count of new initiates ``fail_on_nth`` counts) and the payments it holds
@@ -430,3 +438,42 @@ class BankBillPaymentFile(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.ref} · {self.raw_status}"
+
+
+class TrackedPayment(OrgOwnedModel):
+    """A payment initiated through a provider, as last reported (module docstring)."""
+
+    provider_key = models.CharField(_("provider"), max_length=40)
+    ref = models.CharField(_("provider reference"), max_length=120)
+    idempotency_key = models.CharField(_("idempotency key"), max_length=120)
+    obligation_ref = models.CharField(_("obligation"), max_length=120, blank=True)
+    amount_cents = models.BigIntegerField(_("amount (cents)"))
+    status = models.CharField(_("normalised status"), max_length=16)
+    raw_status = models.CharField(_("provider status"), max_length=40, blank=True)
+    confirmation_no = models.CharField(_("confirmation number"), max_length=40, blank=True)
+    failure_reason = models.CharField(_("failure reason"), max_length=200, blank=True)
+    submitted_at = models.DateTimeField(_("submitted at"))
+    last_polled_at = models.DateTimeField(_("last status check"), null=True, blank=True)
+    next_poll_at = models.DateTimeField(_("next status check"), null=True, blank=True)
+    polls = models.PositiveIntegerField(_("status checks"), default=0)
+    final_at = models.DateTimeField(_("final at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-submitted_at", "-id")
+        verbose_name = _("tracked provider payment")
+        verbose_name_plural = _("tracked provider payments")
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("next_poll_at",), name="taxproviders_tracked_poll_idx"),
+        ]
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("provider_key", "ref"), name="taxproviders_tracked_ref_unique"
+            ),
+            models.UniqueConstraint(
+                fields=("organisation", "provider_key", "idempotency_key"),
+                name="taxproviders_tracked_key_unique",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.provider_key} {self.ref} · {self.status}"

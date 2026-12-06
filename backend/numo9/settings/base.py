@@ -843,6 +843,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.remittances.daily",
         "schedule": crontab(minute=43),
     },
+    # Tax-payment provider status poller (P-06-T13): every 5 minutes; each payment carries its own
+    # next check (5 min for 24 h, then hourly; none once final).
+    "numo9.taxproviders.poll": {
+        "task": "numo9.taxproviders.poll",
+        "schedule": crontab(minute="*/5"),
+    },
     # Records of Employment (N-09-T07): due / overdue ROE reminders on each organisation's local
     # date, once each — hourly.
     "numo9.roe.daily": {

@@ -29368,3 +29368,18 @@ msgstr ""
 
 msgid "bank bill-payment files"
 msgstr ""
+
+msgid "provider status"
+msgstr ""
+
+msgid "last status check"
+msgstr ""
+
+msgid "next status check"
+msgstr ""
+
+msgid "tracked provider payment"
+msgstr ""
+
+msgid "tracked provider payments"
+msgstr ""

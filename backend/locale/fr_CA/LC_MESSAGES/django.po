@@ -31225,3 +31225,18 @@ msgstr "fichier de paiement de factures bancaire"
 
 msgid "bank bill-payment files"
 msgstr "fichiers de paiement de factures bancaires"
+
+msgid "provider status"
+msgstr "statut chez le fournisseur"
+
+msgid "last status check"
+msgstr "dernière vérification du statut"
+
+msgid "next status check"
+msgstr "prochaine vérification du statut"
+
+msgid "tracked provider payment"
+msgstr "paiement suivi chez le fournisseur"
+
+msgid "tracked provider payments"
+msgstr "paiements suivis chez le fournisseur"
