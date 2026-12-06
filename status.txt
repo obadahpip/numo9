@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1803   Remaining: 984   Progress: 64.69%
+TOTAL ATOMIC TASKS: 2787   Completed: 1804   Remaining: 983   Progress: 64.73%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2237,7 +2237,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-04-T06 — CPP2 contribution: 4 % on YTD earnings between YMPE and YAMPE, cap 416.00
 ✅ N-04-T07 — EI premium: 1.63 %, MIE 68,900 cap 1,123.07; EI-exempt flag; employer 1.4× or reduced-rate multiplier
 ✅ N-04-T08 — Quebec QPP + QPP2 (6.3 % / 4 %), QC EI 1.30 %, QPIP 0.430 % / 0.602 % to 103,000
-❌ N-04-T09 — Federal annual taxable income A (incl. F, F2, F5A, U1, HD, F1)
+✅ N-04-T09 — Federal annual taxable income A (incl. F, F2, F5A, U1, HD, F1)
 ❌ N-04-T10 — Federal basic tax T3: R/K from brackets, K1 (TC × lowest rate), K2 (CPP/EI credits incl. enhancement split), K3, K4 (Canada employment amount)
 ❌ N-04-T11 — Federal T1 (incl. LCF, Quebec abatement for QC) and per-period federal tax
 ❌ N-04-T12 — Provincial engine generic part: T4 = V×A − KP − K1P − K2P − K3P − K4P per province (data)
