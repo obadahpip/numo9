@@ -232,6 +232,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.payroll.hr_leave.write": _(
         "Set up leave policies, file, approve and reject leave and adjust leave balances"
     ),
+    "catalogue.feature.payroll.yearend.read": _(
+        "See year-end slips (T4, T4A, T5), Summaries, XML filings and their validation, the RL-1 "
+        "export and slip PDFs"
+    ),
+    "catalogue.feature.payroll.yearend.write": _(
+        "Prepare, amend and cancel year-end slips, generate and validate the XML returns"
+    ),
     "catalogue.feature.tax.codes.read": _("See GST/HST, QST and PST tax codes and rates"),
     "catalogue.feature.tax.codes.write": _("Add and edit tax codes and rates"),
     "catalogue.feature.tax.returns.read": _("See GST/HST and QST returns and filing periods"),

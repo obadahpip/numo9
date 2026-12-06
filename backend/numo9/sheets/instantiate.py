@@ -38,6 +38,9 @@ from .models import CellData, SheetsError, Workbook, Worksheet
 from .template_models import TemplateVersion
 
 PARAMETER = re.compile(r"\{\{\s*([a-z_]+(?::[a-z_]+)?)\s*\}\}")
+#: Placeholder kinds other apps resolve: ``kind → callable(parameters, argument) → str | None``
+#: (``{{t4:employment_income}}``, ``{{payroll_account:gross_wages}}`` — N-08-T24 year-end).
+PARAMETER_PROVIDERS: dict[str, Any] = {}
 DATE_PARAMETERS = ("period_start", "period_end", "prior_period_end")
 EXCEL_EPOCH = dt.date(1899, 12, 30)
 
@@ -86,6 +89,8 @@ class Parameters:
         elif kind == "range" and arg:
             codes = sorted((a.code for a in self._accounts() if a.type == arg), key=_key)
             found = f"{codes[0]}:{codes[-1]}" if codes else None
+        elif kind in PARAMETER_PROVIDERS and arg:
+            found = PARAMETER_PROVIDERS[kind](self, arg)
         if found is not None:
             self.values[name] = found
         return found

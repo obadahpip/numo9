@@ -154,9 +154,9 @@ def test_permissions_per_role(ctx: dict[str, Any]) -> None:
 def test_402_without_payroll(ctx: dict[str, Any]) -> None:
     subscribe(ctx["org"], package("accounting_only", ["accounting"]))
     read = ctx["client"].get(ctx["url"])
-    assert read.status_code == 402 and read.json()["feature"] == "payroll.core.read"
+    assert read.status_code == 402 and read.json()["feature"] == "payroll.yearend.read"
     write = put(ctx["client"], ctx["url"], {})
-    assert write.status_code == 402 and write.json()["feature"] == "payroll.core.write"
+    assert write.status_code == 402 and write.json()["feature"] == "payroll.yearend.write"
 
 
 def test_openapi_and_tenant_sweep(ctx: dict[str, Any]) -> None:

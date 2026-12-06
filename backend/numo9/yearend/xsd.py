@@ -28,6 +28,7 @@ import datetime as dt
 import hashlib
 import io
 import json
+import posixpath
 import re
 import zipfile
 from dataclasses import dataclass, field
@@ -46,6 +47,7 @@ STATUS_MISSING = "missing"
 STATUS_INSTALLED = "installed"
 MAX_FILE_BYTES = 5 * 1024 * 1024
 SAFE_NAME = re.compile(r"^[A-Za-z0-9_.\-]+\.xsd$")
+SAFE_PART = re.compile(r"^[A-Za-z0-9_\-][A-Za-z0-9_.\-]*$")
 
 
 class SchemaBundleMissing(RuntimeError):
@@ -176,24 +178,33 @@ def load_schema(tax_year: int, base: Path | None = None) -> Any:
 # ---- installing the official package ---------------------------------------------------------
 
 
-def _references(content: bytes) -> set[str]:
-    """File names a schema includes / imports / redefines (``schemaLocation``, base name)."""
+def _references(content: bytes, name: str = "") -> set[str]:
+    """Bundle paths a schema includes / imports / redefines (``schemaLocation`` resolved against
+    the folder of the schema ``name``)."""
     tree = ElementTree.fromstring(content)
+    folder = posixpath.dirname(name)
     found: set[str] = set()
     for tag in ("include", "import", "redefine", "override"):
         for node in tree.iter(f"{XS}{tag}"):
             location = node.get("schemaLocation")
             if location:
-                found.add(PurePosixPath(location.replace("\\", "/")).name)
+                found.add(posixpath.normpath(posixpath.join(folder, location.replace("\\", "/"))))
     return found
 
 
 def roots_of(schemas: dict[str, bytes]) -> list[str]:
     """The schemas no other schema of the set includes or imports (sorted)."""
     referenced: set[str] = set()
-    for content in schemas.values():
-        referenced |= _references(content)
+    for name, content in schemas.items():
+        referenced |= _references(content, name)
     return sorted(name for name in schemas if name not in referenced)
+
+
+def _strip_common_folder(paths: list[PurePosixPath]) -> list[PurePosixPath]:
+    """Drop the top folder every file of the archive sits in (``xmlschm1-27-1/…``)."""
+    while paths and all(len(p.parts) > 1 for p in paths) and len({p.parts[0] for p in paths}) == 1:
+        paths = [PurePosixPath(*p.parts[1:]) for p in paths]
+    return paths
 
 
 def install_bundle(
@@ -213,7 +224,7 @@ def install_bundle(
         zipped = zipfile.ZipFile(io.BytesIO(archive))
     except zipfile.BadZipFile as error:
         raise SchemaBundleRefused("The file is not a zip archive.") from error
-    schemas: dict[str, bytes] = {}
+    found: list[tuple[PurePosixPath, Any]] = []
     for info in zipped.infolist():
         if info.is_dir():
             continue
@@ -222,13 +233,20 @@ def install_bundle(
             raise SchemaBundleRefused(f"Unsafe path in the archive: {info.filename}.")
         if path.suffix.lower() != ".xsd":
             continue
-        if not SAFE_NAME.match(path.name):
+        if not SAFE_NAME.match(path.name) or not all(SAFE_PART.match(p) for p in path.parts[:-1]):
             raise SchemaBundleRefused(f"Unexpected schema file name: {info.filename}.")
-        if path.name in schemas:
-            raise SchemaBundleRefused(f"Two schemas are called {path.name} in the archive.")
         if info.file_size > MAX_FILE_BYTES:
             raise SchemaBundleRefused(f"{path.name} is larger than 5 MB.")
-        schemas[path.name] = zipped.read(info)
+        found.append((path, info))
+    schemas: dict[str, bytes] = {}
+    # folders inside the package are kept: a schema includes another by its relative path
+    for path, (_original, info) in zip(
+        _strip_common_folder([p for p, _ in found]), found, strict=True
+    ):
+        name = path.as_posix()
+        if name in schemas:
+            raise SchemaBundleRefused(f"Two schemas are called {name} in the archive.")
+        schemas[name] = zipped.read(info)
     if not schemas:
         raise SchemaBundleRefused("The archive holds no .xsd schema.")
     roots = roots_of(schemas)
@@ -240,6 +258,7 @@ def install_bundle(
     folder = bundle_dir(tax_year, base)
     folder.mkdir(parents=True, exist_ok=True)
     for name, content in schemas.items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
         (folder / name).write_bytes(content)
     raw = dict(manifest.raw)
     raw.update(

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TEST-ONLY schema for the N-08-T15 error-mapping tests. It is NOT a CRA schema: it mirrors a small
+  part of the T4 return as Numo9 writes it (numo9/yearend/data/cra_xml_layout.json) so that errors
+  on a slip, a box, a field, the Summary and the T619 can be produced and mapped. Real filings are
+  validated against the official CRA package only (numo9/yearend/xsd/<tax year>/).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:simpleType name="Amount">
+    <xs:restriction base="xs:decimal">
+      <xs:fractionDigits value="2"/>
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="99999999.99"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Text20"><xs:restriction base="xs:string"><xs:maxLength value="20"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="Text30"><xs:restriction base="xs:string"><xs:maxLength value="30"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="Code"><xs:restriction base="xs:string"><xs:pattern value="[0-9A-Z]{1,2}"/></xs:restriction></xs:simpleType>
+
+  <xs:complexType name="Address">
+    <xs:sequence>
+      <xs:element name="addr_l1_txt" type="Text30" minOccurs="0"/>
+      <xs:element name="addr_l2_txt" type="Text30" minOccurs="0"/>
+      <xs:element name="cty_nm" type="Text30" minOccurs="0"/>
+      <xs:element name="prov_cd" type="Code" minOccurs="0"/>
+      <xs:element name="cntry_cd" minOccurs="0"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[A-Z]{3}"/></xs:restriction></xs:simpleType></xs:element>
+      <xs:element name="pstl_cd" minOccurs="0"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[A-Z][0-9][A-Z][0-9][A-Z][0-9]"/></xs:restriction></xs:simpleType></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="Submission">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="T619">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="sbmt_ref_id"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[0-9A-Z]{8}"/></xs:restriction></xs:simpleType></xs:element>
+              <xs:any processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Return">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="T4">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="T4Slip" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="EMPE_NM">
+                            <xs:complexType><xs:sequence>
+                              <xs:element name="snm" type="Text20"/>
+                              <xs:element name="gvn_nm" type="Text20" minOccurs="0"/>
+                              <xs:element name="init" type="Text20" minOccurs="0"/>
+                            </xs:sequence></xs:complexType>
+                          </xs:element>
+                          <xs:element name="EMPE_ADDR" type="Address"/>
+                          <xs:element name="sin"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[0-9]{9}"/></xs:restriction></xs:simpleType></xs:element>
+                          <xs:element name="empe_nbr" type="Text20" minOccurs="0"/>
+                          <xs:element name="bn"><xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="[0-9]{9}RP[0-9]{4}"/></xs:restriction></xs:simpleType></xs:element>
+                          <xs:element name="rpp_dpsp_rgst_nbr" type="Text20" minOccurs="0"/>
+                          <xs:element name="cpp_qpp_xmpt_cd" type="Code" minOccurs="0"/>
+                          <xs:element name="ei_xmpt_cd" type="Code" minOccurs="0"/>
+                          <xs:element name="prov_pip_xmpt_cd" type="Code" minOccurs="0"/>
+                          <xs:element name="empt_cd" type="Code" minOccurs="0"/>
+                          <xs:element name="rpt_tcd"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="O"/><xs:enumeration value="A"/><xs:enumeration value="C"/></xs:restriction></xs:simpleType></xs:element>
+                          <xs:element name="empt_prov_cd" type="Code"/>
+                          <xs:element name="empr_dntl_ben_rpt_cd" type="Code"/>
+                          <xs:element name="T4_AMT">
+                            <xs:complexType><xs:sequence>
+                              <xs:element name="empt_incamt" type="Amount" minOccurs="0"/>
+                              <xs:element name="cpp_cntrb_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="cppe_cntrb_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="qpp_cntrb_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="qppe_cntrb_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="empe_eip_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="rpp_cntrb_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="itx_ddct_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="ei_insu_ern_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="cpp_qpp_ern_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="unn_dues_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="chrty_dons_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="padj_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="prov_pip_amt" type="Amount" minOccurs="0"/>
+                              <xs:element name="prov_insu_ern_amt" type="Amount" minOccurs="0"/>
+                            </xs:sequence></xs:complexType>
+                          </xs:element>
+                          <xs:element name="OTH_INFO" minOccurs="0">
+                            <xs:complexType><xs:sequence>
+                              <xs:any processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+                            </xs:sequence></xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="T4Summary">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="bn" type="Text20"/>
+                          <xs:element name="EMPR_NM"><xs:complexType><xs:sequence><xs:element name="l1_nm" type="Text30"/></xs:sequence></xs:complexType></xs:element>
+                          <xs:element name="EMPR_ADDR" type="Address"/>
+                          <xs:element name="CNTC"><xs:complexType><xs:sequence><xs:any processContents="skip" minOccurs="0" maxOccurs="unbounded"/></xs:sequence></xs:complexType></xs:element>
+                          <xs:element name="tx_yr" type="xs:gYear"/>
+                          <xs:element name="slp_cnt" type="xs:positiveInteger"/>
+                          <xs:element name="rpt_tcd" type="Code"/>
+                          <xs:element name="fileamendmentnote" type="xs:string" minOccurs="0"/>
+                          <xs:element name="T4_TAMT">
+                            <xs:complexType><xs:sequence>
+                              <xs:element name="tot_empt_incamt" type="Amount"/>
+                              <xs:any processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+                            </xs:sequence></xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

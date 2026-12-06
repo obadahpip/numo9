@@ -775,6 +775,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.roe.daily",
         "schedule": crontab(minute=47),
     },
+    # Year-end slips (N-08-T22): the 30 / 14 / 7 / 1-day and overdue reminders of the slips' due
+    # date (last day of February), once each — hourly, on each organisation's local date.
+    "numo9.yearend.daily": {
+        "task": "numo9.yearend.daily",
+        "schedule": crontab(minute=17),
+    },
 }
 
 # ---- File storage and documents inbox (A-06, docs/architecture/files.md) ------------------------

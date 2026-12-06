@@ -1,0 +1,98 @@
+{% load i18n documents %}<!doctype html>
+{% comment %}
+  N-08-T17 — employee / recipient copy of a T4, T4A or T5 slip on the A-10 document pipeline
+  (numo9.documents.pdf.render_pdf: locale, watermark hook, data:-only fetcher). Letter 8.5 × 11 in
+  with 0.75 in margins (the M-05 letter geometry), one slip per page. Original layout — not a copy
+  of the CRA form: the boxes are listed with their numbers and names. Every text is translated.
+{% endcomment %}
+<html lang="{{ document_locale }}">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.75in;
+    @bottom-left { content: {{ footer_css }}; font: 8pt "Inter", "DejaVu Sans", sans-serif; color: #5B6472; }
+    @bottom-right { content: {% page_counter_css %}; font: 8pt "Inter", "DejaVu Sans", sans-serif; color: #5B6472; }
+  }
+  html { font: 9.5pt/1.4 "Inter", "DejaVu Sans", sans-serif; color: #111111; }
+  body { margin: 0; }
+  .slip { page-break-after: always; }
+  .slip:last-child { page-break-after: auto; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end;
+          border-block-end: 2pt solid {{ accent }}; padding-block-end: 6pt; margin-block-end: 12pt; }
+  .type { font-size: 20pt; font-weight: 700; color: {{ accent }}; }
+  .slip-title { font-size: 10.5pt; font-weight: 600; }
+  .year { text-align: end; font-size: 9pt; color: #374151; }
+  .year strong { font-size: 14pt; color: #111111; display: block; }
+  .parties { display: flex; gap: 14pt; margin-block-end: 12pt; }
+  .party { flex: 1; border: 0.75pt solid #C9CED6; border-radius: 3pt; padding: 6pt 8pt; }
+  .party h2 { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.6pt; color: #5B6472; margin: 0 0 3pt; }
+  .party .name { font-weight: 700; }
+  .meta { font-size: 8.5pt; color: #374151; }
+  table { inline-size: 100%; border-collapse: collapse; margin-block-end: 10pt; }
+  th { text-align: start; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.5pt; color: #5B6472;
+       border-block-end: 0.75pt solid #C9CED6; padding: 3pt 4pt; }
+  td { padding: 3pt 4pt; border-block-end: 0.5pt solid #E5E7EB; }
+  td.box { inline-size: 0.6in; font-weight: 700; }
+  td.amount, th.amount { text-align: end; font-variant-numeric: tabular-nums; }
+  .notice { border-inline-start: 3pt solid {{ accent }}; padding: 4pt 8pt; background: #F5F6F8; margin-block-end: 10pt; }
+  .small { font-size: 7.5pt; color: #5B6472; }
+  .document-watermark { position: fixed; top: 45%; left: -0.5in; width: 8.5in; text-align: center;
+    transform: rotate(-35deg); font-size: 34pt; font-weight: 700; letter-spacing: 2pt;
+    color: rgba(17, 17, 17, 0.12); z-index: 10; }
+</style>
+</head>
+<body>
+{% if document_watermark %}<div class="document-watermark" aria-hidden="true">{{ document_watermark }}</div>{% endif %}
+{% for s in slips %}
+<section class="slip">
+  <header class="head">
+    <div>
+      <div class="type">{{ s.slip_type }}</div>
+      <div class="slip-title">{{ s.slip_title }}</div>
+    </div>
+    <div class="year">{% translate "Tax year" %}<strong>{{ s.tax_year }}</strong>{{ s.report_type }} · {{ s.copy_label }}</div>
+  </header>
+  {% if s.amended %}
+  <p class="notice">{% if s.replaces_date %}{% blocktranslate with day=s.replaces_date|docdate:document_locale %}This slip replaces the slip issued on {{ day }}.{% endblocktranslate %}{% endif %}{% if s.reason %} {% translate "Reason:" %} {{ s.reason }}{% endif %}</p>
+  {% endif %}
+  <div class="parties">
+    <div class="party">
+      <h2>{% translate "Payer" %}</h2>
+      <div class="name">{{ s.payer.name }}</div>
+      {% if s.payer.line1 %}<div>{{ s.payer.line1 }}</div>{% endif %}
+      {% if s.payer.line2 %}<div>{{ s.payer.line2 }}</div>{% endif %}
+      {% if s.payer_city %}<div>{{ s.payer_city }}</div>{% endif %}
+      {% if s.payer.account %}<div class="meta">{% translate "Account number" %} {{ s.payer.account }}</div>{% endif %}
+    </div>
+    <div class="party">
+      <h2>{% translate "Recipient" %}</h2>
+      <div class="name">{{ s.holder.name }}</div>
+      {% for line in s.holder.address %}<div>{{ line }}</div>{% endfor %}
+      {% if s.holder.sin %}<div class="meta">{% translate "SIN" %} {{ s.holder.sin }}</div>{% endif %}
+      {% if s.holder.employee_number %}<div class="meta">{% translate "Employee number" %} {{ s.holder.employee_number }}</div>{% endif %}
+    </div>
+  </div>
+  {% if s.details %}
+  <table>
+    <thead><tr><th>{% translate "Box" %}</th><th>{% translate "Information" %}</th><th>{% translate "Value" %}</th></tr></thead>
+    <tbody>{% for d in s.details %}<tr><td class="box">{{ d.code }}</td><td>{{ d.label }}</td><td>{{ d.value }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  <table>
+    <thead><tr><th>{% translate "Box" %}</th><th>{% translate "Description" %}</th><th class="amount">{% translate "Amount" %}</th></tr></thead>
+    <tbody>{% for b in s.boxes %}<tr><td class="box">{{ b.code }}</td><td>{{ b.label }}</td><td class="amount">{{ b.amount|money:document_locale }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% if s.other %}
+  <table>
+    <thead><tr><th>{% translate "Code" %}</th><th>{% translate "Other information" %}</th><th class="amount">{% translate "Amount" %}</th></tr></thead>
+    <tbody>{% for b in s.other %}<tr><td class="box">{{ b.code }}</td><td>{{ b.label }}</td><td class="amount">{{ b.amount|money:document_locale }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  <p class="small">{% translate "Keep this copy with your tax records. The payer filed the same information with the Canada Revenue Agency. The SIN is truncated on this copy." %}</p>
+</section>
+{% endfor %}
+</body>
+</html>

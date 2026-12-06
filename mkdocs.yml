@@ -193,6 +193,7 @@ nav:
       - "Source-deduction remittances": user-guide/remittances.md
       - "Records of Employment (ROE)": user-guide/roe.md
       - "Statutory holidays and vacation pay": user-guide/statutory-holidays-and-vacation-pay.md
+      - "Year-end slips (T4, T4A, T5, RL-1)": user-guide/year-end-slips.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
   - Reference:

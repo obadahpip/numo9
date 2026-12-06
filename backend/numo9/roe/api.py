@@ -76,9 +76,9 @@ from .permissions import ROE_EXPORT, ROE_MANAGE, ROE_VIEW
 from .prefill import create_roe, prefill
 from .validation import SECTIONS, validate
 
-#: Seam: the ``payroll.yearend`` keys once they are in the catalogue (N-08-T20).
-READ = "payroll.core.read"
-WRITE = "payroll.core.write"
+#: The year-end feature keys (catalogue 0024, N-08-T20).
+READ = "payroll.yearend.read"
+WRITE = "payroll.yearend.write"
 EDITABLE = frozenset({ROEStatus.DRAFT})
 #: Blocks a new ROE can't be created without (entered, or prefilled).
 REQUIRED_DATES = ("pay_period_type", "first_day_worked", "last_day_paid", "final_pay_period_end")

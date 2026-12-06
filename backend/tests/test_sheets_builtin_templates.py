@@ -22,7 +22,7 @@ from numo9.ledger.models import Account, Book
 from numo9.ledger.trial_balance import trial_balance
 from numo9.ledger.validation import JournalSpec, LineSpec
 from numo9.reports.book_reconciliation import book_reconciliation
-from numo9.sheets.builtin_templates import BUILTINS, ensure_builtin_templates
+from numo9.sheets.builtin_templates import BUILTINS, all_builtins, ensure_builtin_templates
 from numo9.sheets.instantiate import instantiate
 from numo9.sheets.models import CellData, SheetTemplate
 from numo9.tenancy.context import org_context
@@ -168,9 +168,11 @@ def test_book_reconciliation_ties_to_the_report(ctx: dict[str, Any]) -> None:
 def test_built_ins_are_created_once_and_listed(ctx: dict[str, Any]) -> None:
     ensure_builtin_templates()
     templates = SheetTemplate.objects.filter(scope="builtin")
-    assert templates.count() == len(BUILTINS) == 7
+    # the seven L-03 templates plus those other apps register (year-end T4 vs GL, N-08-T24)
+    assert len(BUILTINS) == 7
+    assert templates.count() == len(all_builtins())
     assert all(t.versions.count() == 1 for t in templates)
     client = Client()
     client.force_login(ctx["owner"])
     listed = client.get(f"/api/v1/o/{ctx['org'].public_id}/sheets/templates").json()
-    assert sorted(t["name"] for t in listed["results"]) == sorted(b["name"] for b in BUILTINS)
+    assert sorted(t["name"] for t in listed["results"]) == sorted(b["name"] for b in all_builtins())

@@ -85,8 +85,8 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 # defusedxml ships no type information; xmlschema is typed but optional at import time
-# (N-08-T02 CRA schema bundles).
-module = ["defusedxml", "defusedxml.*", "xmlschema", "xmlschema.*"]
+# (N-08-T02 CRA schema bundles); lxml ships no type information either (N-08-T14 XML writer).
+module = ["defusedxml", "defusedxml.*", "xmlschema", "xmlschema.*", "lxml", "lxml.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

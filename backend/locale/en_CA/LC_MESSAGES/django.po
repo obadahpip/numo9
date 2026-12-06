@@ -27513,3 +27513,309 @@ msgstr ""
 #, python-format
 msgid "%(day)s isn't a statutory holiday day off in this pay period."
 msgstr ""
+
+msgid "T5 filer account (RZ)"
+msgstr ""
+
+msgid "submission reference"
+msgstr ""
+
+msgid "XML"
+msgstr ""
+
+msgid "slips in the file"
+msgstr ""
+
+msgid "XML layout version"
+msgstr ""
+
+msgid "XML filing"
+msgstr ""
+
+msgid "XML filings"
+msgstr ""
+
+msgid "%(field)s was shortened to %(max)s characters (CRA limit)."
+msgstr ""
+
+msgid "Box %(box)s has no CRA XML element in Numo9's layout yet."
+msgstr ""
+
+msgid "%(name)s has no SIN: the slip is written with 000000000 (CRA rule)."
+msgstr ""
+
+msgid "Box 45 (employer-offered dental benefits) is empty for %(name)s."
+msgstr ""
+
+msgid "%(name)s has no 15-character business number on its contact."
+msgstr ""
+
+msgid "%(name)s has no 15-character business number (RZ / RC account)."
+msgstr ""
+
+msgid "The transmitter settings are incomplete: %(fields)s."
+msgstr ""
+
+msgid "Enter the T5 filer account (RZ) of the year."
+msgstr ""
+
+msgid "Add the payroll program account (RP) on Tax registrations."
+msgstr ""
+
+msgid "There are no %(type)s slips to file."
+msgstr ""
+
+msgid "valid"
+msgstr ""
+
+msgid "validation issues"
+msgstr ""
+
+msgid "schema version"
+msgstr ""
+
+msgid "initial"
+msgstr ""
+
+msgid "business number"
+msgstr ""
+
+msgid "box 29 employment code"
+msgstr ""
+
+msgid "box 45 dental benefits code"
+msgstr ""
+
+msgid "box 50 RPP or DPSP registration number"
+msgstr ""
+
+msgid "contact area code"
+msgstr ""
+
+msgid "'%(value)s' is not a valid amount."
+msgstr ""
+
+msgid "'%(value)s' is not in the format the CRA expects."
+msgstr ""
+
+msgid "is longer than %(max)s characters."
+msgstr ""
+
+msgid "is shorter than %(min)s characters."
+msgstr ""
+
+msgid "%(field)s is missing."
+msgstr ""
+
+msgid "%(field)s is not allowed here."
+msgstr ""
+
+msgid "'%(value)s' is out of the range the CRA accepts."
+msgstr ""
+
+msgid "%(type)s slip of %(name)s"
+msgstr ""
+
+msgid "%(type)s slip %(number)s"
+msgstr ""
+
+msgid "box %(box)s (%(label)s)"
+msgstr ""
+
+msgid "line %(box)s"
+msgstr ""
+
+msgid "%(type)s Summary — %(where)s: %(reason)s"
+msgstr ""
+
+msgid "Transmittal (T619)"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "%(name)s — pay run %(run)s: no calculated bases (boxes G and I left out for this pay)."
+msgstr ""
+
+msgid "Statement of Remuneration Paid"
+msgstr ""
+
+msgid "Statement of Pension, Retirement, Annuity, and Other Income"
+msgstr ""
+
+msgid "Statement of Investment Income"
+msgstr ""
+
+msgctxt "slip report type"
+msgid "Original"
+msgstr ""
+
+msgctxt "slip report type"
+msgid "Amended"
+msgstr ""
+
+msgctxt "slip report type"
+msgid "Cancelled"
+msgstr ""
+
+msgid "CPP/QPP"
+msgstr ""
+
+msgid "PPIP"
+msgstr ""
+
+msgid "Employment code"
+msgstr ""
+
+msgid "Employer-offered dental benefits"
+msgstr ""
+
+msgid "RPP or DPSP registration number"
+msgstr ""
+
+msgid "Recipient type"
+msgstr ""
+
+msgid "Copy for the employee"
+msgstr ""
+
+msgid "Copy for the recipient"
+msgstr ""
+
+msgid "Tax year"
+msgstr ""
+
+msgid "This slip replaces the slip issued on %(day)s."
+msgstr ""
+
+msgid "Reason:"
+msgstr ""
+
+msgid "Payer"
+msgstr ""
+
+msgid "Account number"
+msgstr ""
+
+msgid "Recipient"
+msgstr ""
+
+msgid "Information"
+msgstr ""
+
+msgid "Other information"
+msgstr ""
+
+msgid "Keep this copy with your tax records. The payer filed the same information with the Canada Revenue Agency. The SIN is truncated on this copy."
+msgstr ""
+
+msgid "This slip has been replaced: change the current one."
+msgstr ""
+
+msgid "The year is reviewed: reopen it to correct a slip."
+msgstr ""
+
+msgid "Nothing changed on the slip."
+msgstr ""
+
+msgid "See year-end slips (T4, T4A, T5), Summaries, XML filings and their validation, the RL-1 export and slip PDFs"
+msgstr ""
+
+msgid "Prepare, amend and cancel year-end slips, generate and validate the XML returns"
+msgstr ""
+
+msgid "There are no slips for this tax year yet."
+msgstr ""
+
+msgid "You don't have permission to do this."
+msgstr ""
+
+msgid "Enter the 15-character RZ account, e.g. 123456789RZ0001."
+msgstr ""
+
+msgid "There are no slips of this type to print."
+msgstr ""
+
+msgid "No SIN: the slip is filed with zeros."
+msgstr ""
+
+msgid "No SIN or business number."
+msgstr ""
+
+msgid "Box 45 dental benefits code missing."
+msgstr ""
+
+msgid "Transmitter details are complete."
+msgstr ""
+
+msgid "Transmitter details are missing: %(fields)s."
+msgstr ""
+
+msgid "%(type)s slips are prepared from the posted payroll."
+msgstr ""
+
+msgid "No %(type)s slips yet: build them from the year's records."
+msgstr ""
+
+msgid "%(count)s %(type)s slips need attention."
+msgstr ""
+
+msgid "%(count)s %(type)s slips ready."
+msgstr ""
+
+msgid "The T5 worksheet has %(count)s problems to fix."
+msgstr ""
+
+msgid "The CRA schema of %(year)s is installed: the XML is validated."
+msgstr ""
+
+msgid "The CRA schema of %(year)s is not installed yet: the XML can be generated but not validated."
+msgstr ""
+
+msgid "Review the slips before generating the XML."
+msgstr ""
+
+msgid "There are no slips to file for this year."
+msgstr ""
+
+msgid "year-end reminder"
+msgstr ""
+
+msgid "year-end reminders"
+msgstr ""
+
+msgid "Year-end slips for %(year)s are due in %(days)s days"
+msgstr ""
+
+msgid "The T4, T4A and T5 slips and Summaries for %(year)s are due on %(due_date)s (%(slips)s slips prepared so far). Review the slips in Numo9, generate the XML returns, then upload them to the CRA — more than 5 slips of a type must be filed over the Internet."
+msgstr ""
+
+msgid "Year-end slips for %(year)s are overdue"
+msgstr ""
+
+msgid "The slips and Summaries for %(year)s were due on %(due_date)s. The CRA charges a penalty for late slips: generate the XML returns in Numo9 and upload them as soon as possible (%(slips)s slips prepared so far)."
+msgstr ""
+
+msgid "Year-end slips %(year)s (T4, T4A, T5)"
+msgstr ""
+
+msgid "Year-end slips reviewed"
+msgstr ""
+
+msgid "Year-end slips reopened"
+msgstr ""
+
+msgid "Year-end XML returns generated"
+msgstr ""
+
+msgid "Year-end XML return written"
+msgstr ""
+
+msgid "Year-end XML return validated"
+msgstr ""
+
+msgid "Slip amended after filing"
+msgstr ""
+
+msgid "Slip cancelled after filing"
+msgstr ""
