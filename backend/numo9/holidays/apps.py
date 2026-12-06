@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
@@ -28,6 +30,12 @@ class HolidaysConfig(AppConfig):
         post_save.connect(on_run_saved, sender=PayRun, dispatch_uid="holidays_vacation_accrual")
         register_calculators()
 
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        from . import permissions  # noqa: F401  (payroll.holidays.* — N-13-T10)
+
+        SWEEP_FACTORIES["holidays.OrgStatHoliday"] = _sweep_change
+
 
 def register_calculators() -> None:
     """The pay-run seams (``numo9.payroll.runs.CALCULATORS`` and
@@ -49,3 +57,24 @@ def register_calculators() -> None:
             if step not in chain:
                 chain.insert(anchor, step)
             anchor = chain.index(step) + 1
+
+
+def _sweep_change(organisation: Any) -> Any:
+    """An organisation holiday for the tenant sweep (N-13-T10)."""
+    import datetime as dt
+    import uuid
+
+    from numo9.tenancy.context import org_context
+
+    from .models import OrgHolidayAction, OrgStatHoliday
+
+    day = dt.date(2026, 1, 5) + dt.timedelta(days=7 * (uuid.uuid4().int % 4000))  # a Monday
+    with org_context(organisation):
+        return OrgStatHoliday.objects.create(
+            organisation=organisation,
+            jurisdiction="ON",
+            action=OrgHolidayAction.ADD,
+            name=f"Sweep {uuid.uuid4().hex[:8]}",
+            date=day,
+            reason="Sweep",
+        )

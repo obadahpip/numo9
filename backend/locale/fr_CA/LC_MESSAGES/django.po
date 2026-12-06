@@ -29223,6 +29223,28 @@ msgstr "Les heures travaillées un jour férié sont comprises entre 0 et 24."
 msgid "There is no statutory holiday pay rule for %(province)s yet: enter the pay by hand if it is owed."
 msgstr "Il n’y a pas encore de règle d’indemnité de jour férié pour %(province)s : saisissez l’indemnité manuellement si elle est due."
 
+msgid "See the statutory holiday calendars, the organisation's own holidays and the stat-pay rules"
+msgstr "Voir les calendriers des jours fériés, les jours fériés propres à l’organisation et les règles d’indemnité de jour férié"
+
+msgid "Add, change and remove the organisation's own holidays and hide a statutory holiday for the organisation (with a reason)"
+msgstr "Ajouter, modifier et retirer les jours fériés propres à l’organisation et masquer un jour férié pour l’organisation (avec un motif)"
+
+msgid "Use a date like 2026-09-07."
+msgstr "Utilisez une date comme 2026-09-07."
+
+msgid "Give a year between 2000 and 2100."
+msgstr "Indiquez une année entre 2000 et 2100."
+
+msgid "A hidden holiday can't be changed: remove it to show the holiday again."
+msgstr "Un jour férié masqué ne peut pas être modifié : retirez-le pour afficher de nouveau le jour férié."
+
+msgid "This employee isn't in the pay run."
+msgstr "Cet employé ne fait pas partie de la paie."
+
+#, python-format
+msgid "%(day)s isn't a statutory holiday day off in this pay period."
+msgstr "Le %(day)s n’est pas un jour de congé férié dans cette période de paie."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -215,6 +215,9 @@ def test_functional_roles_start_small() -> None:
         "payroll.classification.view",
         "payroll.classification.edit",
         "payroll.classification.determine",
+        # N-13-T10: statutory holiday calendars, organisation holidays, stat-pay rules.
+        "payroll.holidays.view",
+        "payroll.holidays.manage",
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",

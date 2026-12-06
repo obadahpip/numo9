@@ -54,7 +54,7 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 
 from .eligibility import Attendance, EligibilityStatus, scheduled_work_days
-from .models import EarningKind, HolidayAttendance, StatPayRule, stat_pay_rule_for
+from .models import EarningKind, HolidayAttendance, HolidayError, StatPayRule, stat_pay_rule_for
 from .premium import HolidayPay, holiday_pay_for
 from .services import Holiday, HolidayCalendarMissing, holidays_between
 from .statpay import Earning, lookback_window, money
@@ -311,15 +311,19 @@ def line_holidays(
         window = lookback_window(rule, off)
         hours = Decimal(record.hours_worked) if record is not None else ZERO
         substitute = bool(record.substitute_day) if record is not None else False
-        pay = holiday_pay_for(
+        inputs = (
             rule,
             off,
             attendance_for(run, line, off, rule, record, day),
             earnings_for(run, line, window.start, window.end),
-            hours_worked=hours,
-            regular_rate=rate,
-            substitute_day=substitute and rule.substitute_day_allowed and hours > 0,
         )
+        wants_substitute = substitute and rule.substitute_day_allowed and hours > 0
+        try:
+            pay = holiday_pay_for(
+                *inputs, hours_worked=hours, regular_rate=rate, substitute_day=wants_substitute
+            )
+        except HolidayError:  # a substitute day for someone not (yet) entitled: premium instead
+            pay = holiday_pay_for(*inputs, hours_worked=hours, regular_rate=rate)
         paid_now = pay.premium.holiday_pay if pay.eligibility.eligible else ZERO
         rows.append(
             HolidayRow(

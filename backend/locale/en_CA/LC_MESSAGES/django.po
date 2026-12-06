@@ -27491,3 +27491,25 @@ msgstr ""
 #, python-format
 msgid "There is no statutory holiday pay rule for %(province)s yet: enter the pay by hand if it is owed."
 msgstr ""
+
+msgid "See the statutory holiday calendars, the organisation's own holidays and the stat-pay rules"
+msgstr ""
+
+msgid "Add, change and remove the organisation's own holidays and hide a statutory holiday for the organisation (with a reason)"
+msgstr ""
+
+msgid "Use a date like 2026-09-07."
+msgstr ""
+
+msgid "Give a year between 2000 and 2100."
+msgstr ""
+
+msgid "A hidden holiday can't be changed: remove it to show the holiday again."
+msgstr ""
+
+msgid "This employee isn't in the pay run."
+msgstr ""
+
+#, python-format
+msgid "%(day)s isn't a statutory holiday day off in this pay period."
+msgstr ""
