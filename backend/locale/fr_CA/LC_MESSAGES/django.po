@@ -28534,3 +28534,6 @@ msgstr "Enregistrez un paiement une fois qu’il est fait : le %(date)s est dans
 
 msgid "The payment date is before the remitting period starts (%(start)s)."
 msgstr "La date de paiement précède le début de la période de versement (%(start)s)."
+
+msgid "Payroll remittance %(account)s"
+msgstr "Versement de retenues sur la paie %(account)s"

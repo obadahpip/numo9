@@ -26674,3 +26674,7 @@ msgstr ""
 #, python-format
 msgid "The payment date is before the remitting period starts (%(start)s)."
 msgstr ""
+
+#, python-format
+msgid "Payroll remittance %(account)s"
+msgstr ""

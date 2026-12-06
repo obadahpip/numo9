@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1786   Remaining: 1001   Progress: 64.08%
+TOTAL ATOMIC TASKS: 2787   Completed: 1787   Remaining: 1000   Progress: 64.12%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2317,7 +2317,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-07-T08 — Status machine + overdue job + reminders (7/3/1 days)
 ✅ N-07-T09 — Payment hook mark_paid(remittance, confirmation, bank_account) posting Dr liabilities / Cr bank; idempotent (for G-09)
 ✅ N-07-T10 — Manual record-payment flow (reference, date, bank) until G-09
-❌ N-07-T11 — Calendar feed to O-04/V-04 deadlines (event emitted)
+✅ N-07-T11 — Calendar feed to O-04/V-04 deadlines (event emitted)
 ❌ N-07-T12 — APIs /payroll/remittances/ feature payroll.core
 ❌ N-07-T13 — Calendar + list + PD7A card UI; explicit "Pay from Numo9 — available in Tax payments" state
 ❌ N-07-T14 — i18n + docs
