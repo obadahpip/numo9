@@ -71,3 +71,60 @@ def tax_return(period: Any, lines: dict[str, str], status: str = "draft", **fiel
         )
         row.save()
         return row
+
+
+def confirmed_computation(
+    org: Organisation,
+    tax_year: int = 2026,
+    *,
+    total_tax: str = "12000.00",
+    schedule: list[tuple[str, str]] | None = None,
+    due_date: str = "2027-03-31",
+) -> Any:
+    """A G-08 computation of ``tax_year`` with a confirmed version whose steps hold the balance
+    and the next year's instalment schedule (quarterly 3,000.00 by default)."""
+    from django.utils import timezone
+
+    from numo9.corptax.models import TaxComputation, TaxComputationVersion
+
+    plan = schedule or [
+        (f"{tax_year + 1}-03-31", "3000.00"),
+        (f"{tax_year + 1}-06-30", "3000.00"),
+        (f"{tax_year + 1}-09-30", "3000.00"),
+        (f"{tax_year + 1}-12-31", "3000.00"),
+    ]
+    steps = {
+        "balance": {
+            "federal": "9000.00",
+            "provincial": "3000.00",
+            "total_tax": total_tax,
+            "due_date": due_date,
+        },
+        "instalments": {
+            "required": True,
+            "frequency": "quarterly",
+            "schedule": [{"due_date": d, "amount": a} for d, a in plan],
+        },
+    }
+    with org_context(org):
+        computation = TaxComputation(
+            organisation=org,
+            tax_year=tax_year,
+            year_start=D(tax_year, 1, 1),
+            year_end=D(tax_year, 12, 31),
+        )
+        computation.save()
+        version = TaxComputationVersion(
+            organisation=org,
+            computation=computation,
+            number=1,
+            status="confirmed",
+            steps=steps,
+            total_tax=Decimal(total_tax),
+            ledger_version="test",
+            confirmed_at=timezone.now(),
+        )
+        version.save()
+        computation.confirmed_version = version
+        computation.save()
+        return computation

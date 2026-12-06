@@ -29514,3 +29514,30 @@ msgstr ""
 #, python-format
 msgid "Payroll source deductions — %(start)s to %(end)s"
 msgstr ""
+
+msgid "pay item codes"
+msgstr ""
+
+msgid "due month (next year)"
+msgstr ""
+
+msgid "due day"
+msgstr ""
+
+msgid "provincial payroll tax"
+msgstr ""
+
+msgid "provincial payroll taxes"
+msgstr ""
+
+#, python-format
+msgid "Corporate tax balance — tax year %(year)s"
+msgstr ""
+
+#, python-format
+msgid "Corporate tax instalment — %(date)s (tax year %(year)s)"
+msgstr ""
+
+#, python-format
+msgid "%(name)s — %(year)s"
+msgstr ""

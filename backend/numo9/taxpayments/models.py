@@ -19,6 +19,13 @@ period, rebuilt from its source by the obligation builders (``numo9.taxpayments.
   ``natural_key`` — unique per organisation (``gst_hst:<period id>``, ``corp_instalment:<year>:
   <due date>``…), so a rebuild updates the same row; ``details`` (the components: CPP, EI,
   income tax…; flags such as ``stale``), ``refreshed_at``.
+
+``ProvincialPayrollTax`` (G-09-T06) — a provincial payroll tax the organisation pays (only when
+it turns one on; e.g. Ontario's Employer Health Tax): ``jurisdiction``, ``name``,
+``account_number`` (the provincial account the payment carries), ``item_codes`` (the N-03
+employer-contribution item codes the tax is calculated in, ``["eht"]`` by default), the annual
+due date (``due_month`` / ``due_day`` of the next year — 15 March for the Ontario EHT annual
+return) and ``active``. Audited (A-04).
 """
 
 from __future__ import annotations
@@ -30,6 +37,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from numo9.audit.mixins import AuditedModel
 from numo9.tenancy.models import OrgOwnedModel
 
 ZERO = Decimal("0.00")
@@ -173,3 +181,39 @@ class TaxObligation(OrgOwnedModel):
         if update_fields is not None:
             kwargs["update_fields"] = list({*update_fields, "balance", "status"})
         super().save(*args, **kwargs)
+
+
+def default_item_codes() -> list[str]:
+    return ["eht"]
+
+
+class ProvincialPayrollTax(AuditedModel, OrgOwnedModel):
+    """A provincial payroll tax the organisation pays (module docstring)."""
+
+    jurisdiction = models.CharField(_("province"), max_length=2)
+    name = models.CharField(_("name"), max_length=100)
+    account_number = models.CharField(_("account number"), max_length=30, blank=True)
+    item_codes = models.JSONField(_("pay item codes"), default=default_item_codes)
+    due_month = models.PositiveSmallIntegerField(_("due month (next year)"), default=3)
+    due_day = models.PositiveSmallIntegerField(_("due day"), default=15)
+    active = models.BooleanField(_("active"), default=True)
+
+    class Meta:
+        ordering = ("jurisdiction", "name")
+        verbose_name = _("provincial payroll tax")
+        verbose_name_plural = _("provincial payroll taxes")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "jurisdiction", "name"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="taxpay_provpayroll_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(due_month__gte=1, due_month__lte=12)
+                & models.Q(due_day__gte=1, due_day__lte=31),
+                name="taxpay_provpayroll_due_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.jurisdiction})"

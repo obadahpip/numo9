@@ -31371,3 +31371,30 @@ msgstr "Retenues à la source du Québec — du %(start)s au %(end)s"
 #, python-format
 msgid "Payroll source deductions — %(start)s to %(end)s"
 msgstr "Retenues à la source sur la paie — du %(start)s au %(end)s"
+
+msgid "pay item codes"
+msgstr "codes des éléments de paie"
+
+msgid "due month (next year)"
+msgstr "mois d’échéance (année suivante)"
+
+msgid "due day"
+msgstr "jour d’échéance"
+
+msgid "provincial payroll tax"
+msgstr "impôt provincial sur la masse salariale"
+
+msgid "provincial payroll taxes"
+msgstr "impôts provinciaux sur la masse salariale"
+
+#, python-format
+msgid "Corporate tax balance — tax year %(year)s"
+msgstr "Solde d’impôt des sociétés — année d’imposition %(year)s"
+
+#, python-format
+msgid "Corporate tax instalment — %(date)s (tax year %(year)s)"
+msgstr "Acompte provisionnel d’impôt des sociétés — %(date)s (année d’imposition %(year)s)"
+
+#, python-format
+msgid "%(name)s — %(year)s"
+msgstr "%(name)s — %(year)s"

@@ -19,6 +19,16 @@ period, due date, ``amount_due``, ``paid_elsewhere``, ``return_filed``, details 
   month —, the components in ``details`` (PD7A order) with the remitter type, gross payroll,
   employees and runs; ``paid_elsewhere`` = what the remittance shows paid beyond this
   obligation's tax payments (N-07's manual record).
+- **Corporate tax** (T06, ``build_corporate``) — every G-08 computation with a **confirmed**
+  version (year *N*): the **balance due** of year *N* (``corp_balance``: amount due = the total
+  tax; paid elsewhere = every instalment / credit recorded for year *N* (G-08 step 7) except this
+  obligation's own payments; due = G-08's balance due date) and the **instalments of year N+1**
+  from the confirmed schedule (``corp_instalment``, one per due date; the year *N+1* payments
+  recorded outside tax payments are allocated to them in due-date order). Program account: the
+  organisation's RC registration.
+- **Provincial payroll taxes** (T06, ``build_provincial_payroll``) — for each active
+  ``ProvincialPayrollTax``: per calendar year with posted pay runs, the sum of its employer
+  contribution items (N-03 codes, e.g. ``eht``), due on the configured day of the next year.
 """
 
 from __future__ import annotations
@@ -193,10 +203,181 @@ def build_payroll(organisation: Any) -> list[TaxObligation]:
     return touched
 
 
+def _rc_registration(organisation: Any) -> Any:
+    from numo9.orgsettings.models import TaxRegistration
+
+    return (
+        TaxRegistration.objects.filter(type="rc", deleted_at__isnull=True)
+        .order_by("-effective_from")
+        .first()
+    )
+
+
+def _own_paid(keys: Iterable[str]) -> Decimal:
+    total = ZERO
+    for value in TaxObligation.objects.filter(
+        natural_key__in=list(keys), deleted_at__isnull=True
+    ).values_list("amount_paid", flat=True):
+        total += money(value)
+    return total
+
+
+def _recorded(tax_year: int) -> Decimal:
+    from numo9.corptax.models import InstalmentPayment
+
+    total = ZERO
+    for value in InstalmentPayment.objects.filter(
+        tax_year=tax_year, deleted_at__isnull=True
+    ).values_list("amount", flat=True):
+        total += money(value)
+    return total
+
+
+def build_corporate(organisation: Any) -> list[TaxObligation]:
+    """Corporate balance due and next year's instalments (module docstring)."""
+    from numo9.corptax.models import TaxComputation
+
+    touched: list[TaxObligation] = []
+    with org_context(organisation):
+        rc = _rc_registration(organisation)
+        account = rc.number if rc is not None else ""
+        computations = (
+            TaxComputation.objects.filter(deleted_at__isnull=True, confirmed_version__isnull=False)
+            .select_related("confirmed_version")
+            .order_by("tax_year")
+        )
+        for computation in computations:
+            steps = computation.confirmed_version.steps or {}
+            year = int(computation.tax_year)
+            balance = steps.get("balance", {})
+            balance_key = f"{ObligationKind.CORP_BALANCE}:{year}"
+            due = balance.get("due_date")
+            if due:
+                touched.append(
+                    upsert(
+                        organisation,
+                        balance_key,
+                        kind=ObligationKind.CORP_BALANCE,
+                        agency=Agency.CRA,
+                        registration=rc,
+                        program_account=account,
+                        label=_("Corporate tax balance — tax year %(year)s") % {"year": year},
+                        period_start=computation.year_start,
+                        period_end=computation.year_end,
+                        due_date=dt.date.fromisoformat(due),
+                        amount_due=money(balance.get("total_tax")),
+                        paid_elsewhere=max(_recorded(year) - _own_paid([balance_key]), ZERO),
+                        return_filed=True,
+                        source_type="corptax.computation",
+                        source_ref=str(computation.public_id),
+                        details={
+                            "tax_year": year,
+                            "version": computation.confirmed_version.number,
+                            "federal": balance.get("federal"),
+                            "provincial": balance.get("provincial"),
+                        },
+                    )
+                )
+            schedule = steps.get("instalments", {}).get("schedule", []) or []
+            next_year = year + 1
+            keys = [
+                f"{ObligationKind.CORP_INSTALMENT}:{next_year}:{item['due_date']}"
+                for item in schedule
+            ]
+            pool = max(
+                _recorded(next_year)
+                - _own_paid([*keys, f"{ObligationKind.CORP_BALANCE}:{next_year}"]),
+                ZERO,
+            )
+            frequency = steps.get("instalments", {}).get("frequency", "")
+            for key, item in zip(keys, schedule, strict=True):
+                amount = money(item.get("amount"))
+                elsewhere = min(pool, amount)
+                pool -= elsewhere
+                day = dt.date.fromisoformat(item["due_date"])
+                touched.append(
+                    upsert(
+                        organisation,
+                        key,
+                        kind=ObligationKind.CORP_INSTALMENT,
+                        agency=Agency.CRA,
+                        registration=rc,
+                        program_account=account,
+                        label=_("Corporate tax instalment — %(date)s (tax year %(year)s)")
+                        % {"date": day.isoformat(), "year": next_year},
+                        period_start=day,
+                        period_end=day,
+                        due_date=day,
+                        amount_due=amount,
+                        paid_elsewhere=elsewhere,
+                        return_filed=True,
+                        source_type="corptax.computation",
+                        source_ref=str(computation.public_id),
+                        details={
+                            "tax_year": next_year,
+                            "based_on_year": year,
+                            "frequency": frequency,
+                        },
+                    )
+                )
+    return touched
+
+
+def build_provincial_payroll(organisation: Any) -> list[TaxObligation]:
+    """Provincial payroll tax obligations (module docstring)."""
+    from django.db.models import Sum
+
+    from numo9.payroll.models import PayItemKind, PayRun, PayRunItem
+
+    from .models import ProvincialPayrollTax
+
+    touched: list[TaxObligation] = []
+    with org_context(organisation):
+        for tax in ProvincialPayrollTax.objects.filter(active=True, deleted_at__isnull=True):
+            codes = [str(code) for code in (tax.item_codes or [])]
+            runs = PayRun.objects.filter(deleted_at__isnull=True, journal__isnull=False)
+            years = sorted({day.year for day in runs.values_list("pay_date", flat=True)})
+            for year in years:
+                total = PayRunItem.objects.filter(
+                    line__run__in=runs.filter(pay_date__year=year),
+                    kind=PayItemKind.EMPLOYER,
+                    code__in=codes,
+                ).aggregate(total=Sum("amount"))["total"]
+                amount = money(total)
+                if amount <= ZERO:
+                    continue
+                touched.append(
+                    upsert(
+                        organisation,
+                        f"{ObligationKind.PROV_PAYROLL}:{tax.jurisdiction}:{tax.pk}:{year}",
+                        kind=ObligationKind.PROV_PAYROLL,
+                        agency=Agency.RQ if tax.jurisdiction == "QC" else Agency.CRA,
+                        registration=None,
+                        program_account=tax.account_number,
+                        label=_("%(name)s — %(year)s") % {"name": tax.name, "year": year},
+                        period_start=dt.date(year, 1, 1),
+                        period_end=dt.date(year, 12, 31),
+                        due_date=dt.date(year + 1, tax.due_month, tax.due_day),
+                        amount_due=amount,
+                        paid_elsewhere=ZERO,
+                        return_filed=True,
+                        source_type="taxpayments.provincialpayrolltax",
+                        source_ref=str(tax.public_id),
+                        details={"jurisdiction": tax.jurisdiction, "item_codes": codes},
+                    )
+                )
+    return touched
+
+
 Builder = Callable[[Any], list[TaxObligation]]
 
-#: Every builder, in order (T06 corporate / provincial registers itself).
-BUILDERS: dict[str, Builder] = {"sales_tax": build_sales_tax, "payroll": build_payroll}
+#: Every builder, in order.
+BUILDERS: dict[str, Builder] = {
+    "sales_tax": build_sales_tax,
+    "payroll": build_payroll,
+    "corporate": build_corporate,
+    "provincial_payroll": build_provincial_payroll,
+}
 
 
 def refresh(organisation: Any, kinds: Iterable[str] | None = None) -> list[TaxObligation]:
