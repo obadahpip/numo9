@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2039   Remaining: 748   Progress: 73.16%
+TOTAL ATOMIC TASKS: 2787   Completed: 2040   Remaining: 747   Progress: 73.20%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2460,7 +2460,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ P-01-T14 — Settings ▸ Payments UI with embedded Connect onboarding, step indicator, plain-language requirements, methods toggles, account mapping
 ❌ P-01-T15 — Online-payments status card on Sales overview / dashboard (states: not connected, onboarding, active, restricted, unreachable)
 ✅ P-01-T16 — Disconnect flow (refused while payments pending; confirm dialog)
-❌ P-01-T17 — Practice Connect account (same service, owner practice) for P-03
+✅ P-01-T17 — Practice Connect account (same service, owner practice) for P-03
 ❌ P-01-T18 — Metrics payments_webhook_lag_seconds, stripe_events_failed_total; Sentry tags
 ❌ P-01-T19 — Test-mode end-to-end checkout harness (fixture org, test card 4242…, test PAD account)
 ❌ P-01-T20 — Docs: admin guide "Accept online payments", runbook "Stripe webhook failures"

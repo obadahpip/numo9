@@ -13679,6 +13679,19 @@
       "title": "Disconnect Stripe",
       "typeIt": "Type DISCONNECT to confirm",
       "part": "{label}: {count} ({amount})"
+    },
+    "practice": {
+      "connect": "Connect with Stripe",
+      "embeddedFailed": "Stripe's form couldn't load here. Use Stripe's secure page instead.",
+      "finishSetup": "Finish setup",
+      "hosted": "Can't load the form? Open Stripe's secure page instead",
+      "intro": "Connect your practice's own Stripe account so client organisations can buy your services in their portal. Practices are free on Numo9 and keep their whole service price; Stripe charges its own fees.",
+      "loadFailed": "Payouts couldn't be loaded",
+      "loading": "Loading payouts…",
+      "ready": "Ready: client organisations can pay for your services online.",
+      "refresh": "Refresh status",
+      "retry": "Try again",
+      "title": "Payouts for your services"
     }
   }
 }

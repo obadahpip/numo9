@@ -30723,3 +30723,6 @@ msgstr ""
 
 msgid "payouts to book"
 msgstr ""
+
+msgid "Connect the practice's own Stripe account to sell services to client organisations (P-03), finish onboarding and see its status"
+msgstr ""

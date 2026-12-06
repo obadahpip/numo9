@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from django.utils.translation import gettext_lazy as _
 
-from numo9.rbac.catalogue import Permission, Risk, register
+from numo9.rbac.catalogue import Permission, Risk, Scope, register
 
 GATEWAY_VIEW = register(
     Permission(
@@ -30,5 +30,18 @@ GATEWAY_MANAGE = register(
         ),
         "settings",
         Risk.CRITICAL,
+    )
+)
+
+PRACTICE_PAYMENTS_MANAGE = register(
+    Permission(
+        "practice.payments.manage",
+        _(
+            "Connect the practice's own Stripe account to sell services to client organisations "
+            "(P-03), finish onboarding and see its status"
+        ),
+        "practice",
+        Risk.CRITICAL,
+        Scope.PRACTICE,
     )
 )

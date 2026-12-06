@@ -140,3 +140,41 @@ export const disconnectStripe = (
     method: "POST",
     body: { confirm: "DISCONNECT" },
   });
+
+/** A practice's own Stripe account (P-01-T17): `/api/v1/practice/payments/…?practice=<id>`. */
+export interface PracticeGatewayState {
+  practice: { id: string; name: string };
+  connected: boolean;
+  steps: { current: StepKey; done: StepKey[] };
+  card: HealthCard;
+  publishable_key: string;
+  client_secret?: string;
+  gateway: {
+    status: GatewayStatus;
+    status_label: string;
+    mode: "test" | "live";
+    account: string;
+    charges_enabled: boolean;
+    payouts_enabled: boolean;
+    banner: Banner | null;
+  } | null;
+}
+
+const practiceUrl = (practice: string, suffix: string) =>
+  `/api/v1/practice/payments/${suffix}?practice=${encodeURIComponent(practice)}`;
+
+export const getPracticeGateway = (practice: string): Promise<ApiResult<PracticeGatewayState>> =>
+  apiRequest<PracticeGatewayState>(practiceUrl(practice, "gateway"));
+
+export const connectPracticeStripe = (practice: string): Promise<ApiResult<PracticeGatewayState>> =>
+  apiRequest<PracticeGatewayState>(practiceUrl(practice, "gateway/connect"), { method: "POST" });
+
+export const practiceOnboardingLink = (practice: string): Promise<ApiResult<{ url: string }>> =>
+  apiRequest<{ url: string }>(practiceUrl(practice, "gateway/onboarding-link"), {
+    method: "POST",
+  });
+
+export const refreshPracticeGateway = (
+  practice: string,
+): Promise<ApiResult<PracticeGatewayState>> =>
+  apiRequest<PracticeGatewayState>(practiceUrl(practice, "gateway/refresh"), { method: "POST" });

@@ -32453,6 +32453,9 @@ msgstr "%(count)s paiement(s) encore en attente (%(amount)s) : attendez qu’ils
 msgid "payouts to book"
 msgstr "versements à comptabiliser"
 
+msgid "Connect the practice's own Stripe account to sell services to client organisations (P-03), finish onboarding and see its status"
+msgstr "Connecter le compte Stripe du cabinet pour vendre des services aux organisations clientes (P-03), terminer l’inscription et voir son statut"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

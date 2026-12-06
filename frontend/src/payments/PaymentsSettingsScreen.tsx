@@ -282,7 +282,7 @@ function detail(body: unknown): string {
   return "";
 }
 
-function BannerPanel({ banner }: Readonly<{ banner: Banner }>) {
+export function BannerPanel({ banner }: Readonly<{ banner: Banner }>) {
   const fm = useFormatMessage();
   const tone =
     banner.level === "warning"

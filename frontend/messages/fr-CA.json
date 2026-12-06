@@ -13679,6 +13679,19 @@
       "title": "Déconnecter Stripe",
       "typeIt": "Tapez DISCONNECT pour confirmer",
       "part": "{label} : {count} ({amount})"
+    },
+    "practice": {
+      "connect": "Se connecter à Stripe",
+      "embeddedFailed": "Le formulaire de Stripe n’a pas pu s’afficher ici. Utilisez plutôt la page sécurisée de Stripe.",
+      "finishSetup": "Terminer la configuration",
+      "hosted": "Le formulaire ne s’affiche pas? Ouvrez plutôt la page sécurisée de Stripe",
+      "intro": "Connectez le compte Stripe de votre cabinet pour que les organisations clientes puissent acheter vos services dans leur portail. Les cabinets utilisent Numo9 gratuitement et conservent tout le prix de leurs services; Stripe facture ses propres frais.",
+      "loadFailed": "Les versements n’ont pas pu être chargés",
+      "loading": "Chargement des versements…",
+      "ready": "Prêt : les organisations clientes peuvent payer vos services en ligne.",
+      "refresh": "Actualiser le statut",
+      "retry": "Réessayer",
+      "title": "Versements pour vos services"
     }
   }
 }
