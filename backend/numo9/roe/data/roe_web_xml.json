@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "read_on": "2026-12-06",
+  "note": "ROE Web bulk-upload XML layout as data (N-09-T06). Element names, order, attribute values, formats and lengths are GMA's reading of the ROE Web XML specification: confirm with Service Canada ROE Web guide before production. A change of layout is a change of this file, not of code (numo9/roe/export.py interprets it).",
+  "encoding": "UTF-8",
+  "root": {
+    "tag": "ROEHEADER",
+    "attributes": {"FileVersion": "W-2.0", "ProductName": "Numo9"}
+  },
+  "record": {
+    "tag": "ROE",
+    "attributes": {
+      "Issue": {"const": "D", "note": "D = saved as a draft in ROE Web for review before it is issued; S = submit — confirm with Service Canada ROE Web guide"},
+      "PrintingLanguage": {"source": "roe.language"}
+    }
+  },
+  "elements": [
+    {"tag": "B2", "block": "2", "source": "roe.amends_serial", "optional": true, "max": 9},
+    {"tag": "B3", "block": "3", "source": "roe.payroll_reference", "optional": true, "max": 15},
+    {"tag": "B5", "block": "5", "source": "employer.rp_number", "max": 15},
+    {"tag": "B6", "block": "6", "source": "roe.pay_period_type", "max": 1},
+    {"tag": "B8", "block": "8", "source": "employee.sin", "max": 9},
+    {
+      "tag": "B9",
+      "block": "9",
+      "children": [
+        {"tag": "FN", "source": "employee.first_name", "max": 20},
+        {"tag": "MN", "source": "employee.initial", "optional": true, "max": 4},
+        {"tag": "LN", "source": "employee.last_name", "max": 28},
+        {"tag": "A1", "source": "employee.line1", "max": 35},
+        {"tag": "A2", "source": "employee.line2", "optional": true, "max": 35},
+        {"tag": "A3", "source": "employee.line3", "optional": true, "max": 35},
+        {"tag": "PC", "source": "employee.postal_code", "optional": true, "max": 10}
+      ]
+    },
+    {"tag": "B10", "block": "10", "source": "roe.first_day_worked", "format": "date"},
+    {"tag": "B11", "block": "11", "source": "roe.last_day_paid", "format": "date"},
+    {"tag": "B12", "block": "12", "source": "roe.final_pay_period_end", "format": "date"},
+    {"tag": "B13", "block": "13", "source": "roe.occupation", "optional": true, "max": 40},
+    {
+      "tag": "B14",
+      "block": "14",
+      "children": [
+        {"tag": "CD", "source": "roe.recall_code", "max": 1},
+        {"tag": "DT", "source": "roe.recall_date", "format": "date", "optional": true}
+      ]
+    },
+    {"tag": "B15A", "block": "15A", "source": "roe.insurable_hours", "format": "hours", "note": "whole hours, rounded half up — confirm with Service Canada ROE Web guide"},
+    {"tag": "B15B", "block": "15B", "source": "roe.insurable_earnings", "format": "money", "enabled": false, "note": "ROE Web works out the total from block 15C in the XML layout read — kept here, disabled; confirm with Service Canada ROE Web guide"},
+    {
+      "tag": "B15C",
+      "block": "15C",
+      "repeat": {
+        "source": "pay_periods",
+        "tag": "PP",
+        "attributes": {"nbr": "item.number"},
+        "children": [{"tag": "AMT", "source": "item.amount", "format": "money"}]
+      }
+    },
+    {
+      "tag": "B16",
+      "block": "16",
+      "children": [
+        {"tag": "CD", "source": "roe.reason_code", "max": 3},
+        {"tag": "FN", "source": "roe.contact_first_name", "max": 20},
+        {"tag": "LN", "source": "roe.contact_last_name", "max": 28},
+        {"tag": "AC", "source": "roe.contact_area_code", "max": 3},
+        {"tag": "TEL", "source": "roe.contact_number", "max": 7},
+        {"tag": "EXT", "source": "roe.contact_extension", "optional": true, "max": 8}
+      ]
+    },
+    {
+      "tag": "B17A",
+      "block": "17A",
+      "optional": true,
+      "repeat": {
+        "source": "vacation_pay",
+        "tag": "VP",
+        "attributes": {"nbr": "item.number"},
+        "children": [
+          {"tag": "CD", "source": "item.code", "max": 1},
+          {"tag": "SDT", "source": "item.start_date", "format": "date", "optional": true},
+          {"tag": "EDT", "source": "item.end_date", "format": "date", "optional": true},
+          {"tag": "AMT", "source": "item.amount", "format": "money"}
+        ]
+      }
+    },
+    {
+      "tag": "B17B",
+      "block": "17B",
+      "optional": true,
+      "repeat": {
+        "source": "statutory_holidays",
+        "tag": "SH",
+        "attributes": {"nbr": "item.number"},
+        "children": [
+          {"tag": "DT", "source": "item.start_date", "format": "date"},
+          {"tag": "AMT", "source": "item.amount", "format": "money"}
+        ]
+      }
+    },
+    {
+      "tag": "B17C",
+      "block": "17C",
+      "optional": true,
+      "repeat": {
+        "source": "other_monies",
+        "tag": "OM",
+        "attributes": {"nbr": "item.number"},
+        "children": [
+          {"tag": "CD", "source": "item.code", "max": 3},
+          {"tag": "AMT", "source": "item.amount", "format": "money"}
+        ]
+      }
+    },
+    {"tag": "B18", "block": "18", "source": "roe.comments", "optional": true, "max": 160},
+    {
+      "tag": "B19",
+      "block": "19",
+      "optional": true,
+      "repeat": {
+        "source": "special_payments",
+        "tag": "SP",
+        "children": [
+          {"tag": "CD", "source": "item.code", "max": 5},
+          {"tag": "SDT", "source": "item.start_date", "format": "date"},
+          {"tag": "AMT", "source": "item.amount", "format": "money"},
+          {"tag": "PRD", "source": "item.period", "max": 1}
+        ]
+      }
+    },
+    {"tag": "B20", "block": "20", "source": "roe.language", "max": 1}
+  ],
+  "codes": {
+    "special_payment_period": {"day": "D", "week": "W"}
+  }
+}

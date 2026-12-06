@@ -2960,3 +2960,21 @@ are read from the organisation and the worker at export.
 |---|---|---|
 | `roe_roepayperiodearning` | `roe_id` (`CASCADE`), `period_number` (1 = final pay period), `amount` ≥ 0 | `roe`, `period_number`; 1–53 |
 | `roe_roepayment` | `roe_id` (`CASCADE`), `block` (17A, 17B, 17C, 19), `code` (from `roe_roemoneycode` for 17A/17C/19; empty for 17B), `start_date`, `end_date`, `amount` ≥ 0, `period` (day / week, block 19) | 17B needs its holiday date; dates in order |
+
+### `roe_roereminder` — ROE reminder sent {#roe-roereminder}
+
+N-09-T07. One row per reminder the hourly job `numo9.roe.daily` sent; forced RLS.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT` |
+| `roe_id` | bigint → `roe_roe` | yes | The ROE reminded about; empty for a termination without an ROE yet |
+| `interruption_on` | date | no | Last day paid (block 11) or termination date |
+| `due_on` | date | no | Due date shown in the reminder |
+| `milestone` | varchar(8) | no | `due` / `overdue` (`roe_reminder_milestone_valid`) |
+| `sent_at`, `recipients` | timestamptz, smallint | no | When, and to how many people |
+
+Unique `worker`, `interruption_on`, `milestone` (`roe_reminder_once`): a reminder is never sent
+twice. Audit: `roe.roe.created` / `.updated` / `.deleted` (field diffs, incl. status and serial
+number) and `roe.roe.exported` (format, file name, count only) — labelled in the audit viewer,
+`?scope=roe`.

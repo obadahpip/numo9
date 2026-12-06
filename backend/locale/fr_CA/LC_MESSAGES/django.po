@@ -28699,6 +28699,326 @@ msgstr "trace du calcul"
 msgid "The statutory calculation of the line: results and every formula variable (N-04)."
 msgstr "Le calcul des retenues obligatoires de la ligne : résultats et chaque variable des formules (N-04)."
 
+msgid "Only a submitted ROE can be amended. Submit the original ROE and record its serial number first."
+msgstr "Seul un RE soumis peut être modifié. Soumettez d’abord le RE original et inscrivez son numéro de série."
+
+msgid "The payroll reference is longer than %(max)s characters. Shorten it."
+msgstr "Le numéro de référence de paie dépasse %(max)s caractères. Raccourcissez-le."
+
+msgid "Add it in Settings → Organisation."
+msgstr "Ajoutez-le dans Paramètres → Organisation."
+
+msgid "The employer's legal name is missing. %(fix)s"
+msgstr "La dénomination légale de l’employeur est manquante. %(fix)s"
+
+msgid "The employer's %(part)s is missing. %(fix)s"
+msgstr "Élément manquant pour l’employeur : %(part)s. %(fix)s"
+
+msgid "The employer's postal code is missing. %(fix)s"
+msgstr "Le code postal de l’employeur est manquant. %(fix)s"
+
+msgid "The employer's postal code %(code)s isn't a Canadian postal code. %(fix)s"
+msgstr "Le code postal de l’employeur %(code)s n’est pas un code postal canadien. %(fix)s"
+
+msgid "No payroll program account (RP) is in force on %(day)s. Add the RP account in Settings → Tax registrations."
+msgstr "Aucun compte de programme de retenues sur la paie (RP) n’est en vigueur le %(day)s. Ajoutez le compte RP dans Paramètres → Inscriptions fiscales."
+
+msgid "The employee's social insurance number is missing. %(fix)s"
+msgstr "Le numéro d’assurance sociale de l’employé est manquant. %(fix)s"
+
+msgid "The employee's %(part)s is missing. %(fix)s"
+msgstr "Élément manquant pour l’employé : %(part)s. %(fix)s"
+
+msgid "Choose the pay period type (weekly, bi-weekly, semi-monthly…)."
+msgstr "Choisissez le type de période de paie (hebdomadaire, aux deux semaines, bimensuelle…)."
+
+msgid "The last day for which paid is before the first day worked. Correct one of them."
+msgstr "Le dernier jour pour lequel la personne a été payée précède le premier jour de travail. Corrigez l’une des deux dates."
+
+msgid "The final pay period ending date is before the last day for which paid. Use the end of the pay period that includes the last day paid."
+msgstr "La date de fin de la dernière période de paie précède le dernier jour pour lequel la personne a été payée. Inscrivez la fin de la période de paie qui comprend ce dernier jour payé."
+
+msgid "The final pay period ending date is more than one pay period after the last day for which paid. Use the end of the pay period that includes %(day)s."
+msgstr "La date de fin de la dernière période de paie est plus d’une période de paie après le dernier jour pour lequel la personne a été payée. Inscrivez la fin de la période de paie qui comprend le %(day)s."
+
+msgid "The first day worked is before the hire date (%(hire)s). Verify both dates."
+msgstr "Le premier jour de travail précède la date d’embauche (%(hire)s). Vérifiez les deux dates."
+
+msgid "The first day worked must be after the last day paid of the previous ROE %(serial)s (%(day)s): report only the days since that ROE."
+msgstr "Le premier jour de travail doit suivre le dernier jour payé du RE précédent %(serial)s (%(day)s) : déclarez seulement les jours depuis ce RE."
+
+msgid "Add the employee's occupation (job title)."
+msgstr "Ajoutez la profession de l’employé (titre du poste)."
+
+msgid "The occupation is longer than %(max)s characters. Shorten it."
+msgstr "La profession dépasse %(max)s caractères. Raccourcissez-la."
+
+msgid "An expected date of recall can't be given with reason %(code)s. Choose Unknown or Not returning."
+msgstr "Une date de rappel prévue ne peut pas être indiquée avec la raison %(code)s. Choisissez Inconnue ou Pas de retour prévu."
+
+msgid "The expected date of recall must be after the last day for which paid (%(day)s)."
+msgstr "La date de rappel prévue doit suivre le dernier jour pour lequel la personne a été payée (%(day)s)."
+
+msgid "Enter the total insurable hours of the pay periods reported."
+msgstr "Inscrivez le nombre total d’heures assurables des périodes de paie déclarées."
+
+msgid "Insurable earnings are reported but no insurable hours. Enter the hours worked or paid in those pay periods."
+msgstr "Des rémunérations assurables sont déclarées, mais aucune heure assurable. Inscrivez les heures travaillées ou payées pendant ces périodes de paie."
+
+msgid "Enter the insurable earnings of pay period 1 (the final pay period), even 0.00."
+msgstr "Inscrivez la rémunération assurable de la période de paie 1 (la dernière période de paie), même 0,00."
+
+msgid "Pay periods %(missing)s are missing. Report every pay period in order — a period without earnings as 0.00."
+msgstr "Les périodes de paie %(missing)s sont manquantes. Déclarez chaque période de paie dans l’ordre — une période sans rémunération à 0,00."
+
+msgid "Enter the total insurable earnings."
+msgstr "Inscrivez la rémunération assurable totale."
+
+msgid "Total insurable earnings (%(total)s) must equal the sum of the last %(count)s pay periods in block 15C (%(expected)s)."
+msgstr "La rémunération assurable totale (%(total)s) doit être égale à la somme des %(count)s dernières périodes de paie de la case 15C (%(expected)s)."
+
+msgid "A %(type)s ROE reports at most %(count)s pay periods. Remove the pay periods after %(count)s."
+msgstr "Un RE de type « %(type)s » déclare au plus %(count)s périodes de paie. Retirez les périodes de paie après la %(count)se."
+
+msgid "Block 15C has %(found)s pay periods but only about %(possible)s fall between %(first)s and %(end)s. Review the first day worked and the pay periods."
+msgstr "La case 15C compte %(found)s périodes de paie, mais environ %(possible)s seulement se situent entre le %(first)s et le %(end)s. Vérifiez le premier jour de travail et les périodes de paie."
+
+msgid "Block 15C has %(found)s pay periods but at least %(expected)s are needed from %(first)s to %(end)s. Add the missing pay periods — 0.00 for a period without earnings."
+msgstr "La case 15C compte %(found)s périodes de paie, mais il en faut au moins %(expected)s du %(first)s au %(end)s. Ajoutez les périodes manquantes — 0,00 pour une période sans rémunération."
+
+msgid "Choose a current reason for issuing this ROE."
+msgstr "Choisissez une raison en vigueur pour la délivrance de ce RE."
+
+msgid "Add the name of the person Service Canada can contact about this ROE."
+msgstr "Ajoutez le nom de la personne que Service Canada peut joindre au sujet de ce RE."
+
+msgid "Add the contact's telephone number with its area code, e.g. 416 555 0123."
+msgstr "Ajoutez le numéro de téléphone de la personne-ressource avec l’indicatif régional, p. ex. 416 555 0123."
+
+msgid "Reason %(code)s needs a comment: explain why the ROE is issued."
+msgstr "La raison %(code)s exige un commentaire : expliquez pourquoi le RE est délivré."
+
+msgid "Comments are limited to %(max)s characters. Shorten them."
+msgstr "Les commentaires sont limités à %(max)s caractères. Raccourcissez-les."
+
+msgid "Block %(block)s takes at most %(max)s lines. Combine or remove some."
+msgstr "La case %(block)s accepte au plus %(max)s lignes. Regroupez-en ou retirez-en."
+
+msgid "Enter an amount above 0.00 for each line of block %(block)s, or remove it."
+msgstr "Inscrivez un montant supérieur à 0,00 pour chaque ligne de la case %(block)s, ou retirez-la."
+
+msgid "Vacation pay code %(code)s needs the vacation's start and end dates."
+msgstr "Le code de paie de vacances %(code)s exige les dates de début et de fin des vacances."
+
+msgid "Vacation pay code %(code)s takes no dates. Remove them."
+msgstr "Le code de paie de vacances %(code)s ne prend pas de dates. Retirez-les."
+
+msgid "Report only statutory holidays after the last day for which paid (%(day)s)."
+msgstr "Déclarez seulement les jours fériés postérieurs au dernier jour pour lequel la personne a été payée (%(day)s)."
+
+msgid "A block 19 payment starts after the last day for which paid (%(day)s). Enter its start date."
+msgstr "Un paiement de la case 19 commence après le dernier jour pour lequel la personne a été payée (%(day)s). Inscrivez sa date de début."
+
+msgid "Choose English or French for block 20."
+msgstr "Choisissez l’anglais ou le français pour la case 20."
+
+msgid "This ROE isn't complete — fix %(count)s problem(s) first. %(lines)s"
+msgstr "Ce RE n’est pas complet — corrigez d’abord %(count)s problème(s). %(lines)s"
+
+msgid "Record of Employment — summary"
+msgstr "Relevé d’emploi — sommaire"
+
+msgid "Serial number %(serial)s"
+msgstr "Numéro de série %(serial)s"
+
+msgid "Amends (block 2)"
+msgstr "Modifie (case 2)"
+
+msgid "Due (5 days after the final pay period)"
+msgstr "Échéance (5 jours après la dernière période de paie)"
+
+msgid "Fix before exporting: %(counter)s problem"
+msgid_plural "Fix before exporting: %(counter)s problems"
+msgstr[0] "À corriger avant l’exportation : %(counter)s problème"
+msgstr[1] "À corriger avant l’exportation : %(counter)s problèmes"
+
+msgid "Block %(block)s"
+msgstr "Case %(block)s"
+
+msgid "Ready for ROE Web: every block passes validation."
+msgstr "Prêt pour RE Web : toutes les cases passent la validation."
+
+msgid "Employer (blocks 4, 5, 7)"
+msgstr "Employeur (cases 4, 5, 7)"
+
+msgid "Name and address"
+msgstr "Nom et adresse"
+
+msgid "Payroll reference (block 3)"
+msgstr "Numéro de référence de paie (case 3)"
+
+msgid "Employee (blocks 8, 9, 13, 20)"
+msgstr "Employé (cases 8, 9, 13, 20)"
+
+msgid "Social insurance number"
+msgstr "Numéro d’assurance sociale"
+
+msgid "Occupation"
+msgstr "Profession"
+
+msgid "Communication language"
+msgstr "Langue de communication"
+
+msgid "Pay period and dates (blocks 6, 10–12, 14)"
+msgstr "Période de paie et dates (cases 6, 10 à 12, 14)"
+
+msgid "Pay period type"
+msgstr "Type de période de paie"
+
+msgid "First day worked"
+msgstr "Premier jour de travail"
+
+msgid "Last day for which paid"
+msgstr "Dernier jour pour lequel la personne a été payée"
+
+msgid "Final pay period ending date"
+msgstr "Date de fin de la dernière période de paie"
+
+msgid "Expected recall"
+msgstr "Rappel prévu"
+
+msgid "Insurable hours and earnings (blocks 15A, 15B, 15C)"
+msgstr "Heures et rémunération assurables (cases 15A, 15B, 15C)"
+
+msgid "Total insurable hours"
+msgstr "Nombre total d’heures assurables"
+
+msgid "Total insurable earnings"
+msgstr "Rémunération assurable totale"
+
+msgid "Pay period"
+msgstr "Période de paie"
+
+msgid "Insurable earnings"
+msgstr "Rémunération assurable"
+
+msgid "final"
+msgstr "dernière"
+
+msgid "No pay periods entered yet."
+msgstr "Aucune période de paie inscrite pour l’instant."
+
+msgid "Reason and contact (blocks 16, 18)"
+msgstr "Raison et personne-ressource (cases 16, 18)"
+
+msgid "Reason for issuing"
+msgstr "Raison de la délivrance"
+
+msgid "Comments"
+msgstr "Commentaires"
+
+msgid "Final pay (blocks 17A, 17B, 17C, 19)"
+msgstr "Paie finale (cases 17A, 17B, 17C, 19)"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "No vacation pay, statutory holiday pay, other monies or special payments."
+msgstr "Aucune paie de vacances, paie de jour férié, autre somme ni paiement spécial."
+
+msgid "Prepared in Numo9 for upload to ROE Web. This summary is not the Record of Employment: Service Canada issues the ROE in ROE Web with its serial number."
+msgstr "Préparé dans Numo9 pour être téléversé dans RE Web. Ce sommaire n’est pas le relevé d’emploi : Service Canada délivre le RE dans RE Web avec son numéro de série."
+
+msgid "ROE due"
+msgstr "RE dû"
+
+msgid "ROE overdue"
+msgstr "RE en retard"
+
+msgid "interruption of earnings"
+msgstr "interruption de la rémunération"
+
+msgid "milestone"
+msgstr "étape"
+
+msgid "ROE reminder"
+msgstr "rappel de RE"
+
+msgid "ROE reminders"
+msgstr "rappels de RE"
+
+msgid "Record of Employment for %(worker)s due by %(due_date)s"
+msgstr "Relevé d’emploi de %(worker)s à produire au plus tard le %(due_date)s"
+
+msgid "%(worker)s's insurable earnings stopped on %(interruption)s. The Record of Employment is due in ROE Web within 5 calendar days after the end of the final pay period (%(due_date)s). Review the ROE data in Numo9, export it and record the serial number once it is submitted."
+msgstr "La rémunération assurable de %(worker)s a cessé le %(interruption)s. Le relevé d’emploi doit être produit dans RE Web dans les 5 jours civils suivant la fin de la dernière période de paie (%(due_date)s). Révisez les données du RE dans Numo9, exportez-les et inscrivez le numéro de série une fois le RE soumis."
+
+msgid "Record of Employment for %(worker)s is overdue"
+msgstr "Le relevé d’emploi de %(worker)s est en retard"
+
+msgid "The Record of Employment for %(worker)s was due on %(due_date)s and isn't recorded as submitted. Submit it in ROE Web as soon as possible, then record its serial number in Numo9."
+msgstr "Le relevé d’emploi de %(worker)s devait être produit le %(due_date)s et n’est pas inscrit comme soumis. Soumettez-le dans RE Web dès que possible, puis inscrivez son numéro de série dans Numo9."
+
+msgid "Only an ROE marked ready can be recorded as submitted. Mark it ready first."
+msgstr "Seul un RE marqué prêt peut être inscrit comme soumis. Marquez-le d’abord comme prêt."
+
+msgid "Serial number %(serial)s is already recorded on another ROE."
+msgstr "Le numéro de série %(serial)s est déjà inscrit sur un autre RE."
+
+msgid "Only a submitted ROE can be amended."
+msgstr "Seul un RE soumis peut être modifié."
+
+msgid "An amended ROE is already being prepared for %(serial)s. Continue that one."
+msgstr "Un RE modifié est déjà en préparation pour %(serial)s. Poursuivez celui-là."
+
+msgid "There's no Record of Employment with this id in this organisation."
+msgstr "Il n’y a aucun relevé d’emploi avec cet identifiant dans cette organisation."
+
+msgid "There's no worker with this id in this organisation."
+msgstr "Il n’y a aucun travailleur avec cet identifiant dans cette organisation."
+
+msgid "Fix the problems listed before continuing."
+msgstr "Corrigez les problèmes indiqués avant de continuer."
+
+msgid "Only a draft ROE can be changed. Move it back to draft, or amend a submitted ROE."
+msgstr "Seul un RE à l’état de brouillon peut être modifié. Ramenez-le au brouillon, ou modifiez un RE soumis au moyen d’un RE modifié."
+
+msgid "Use draft, ready, submitted or amended."
+msgstr "Utilisez draft, ready, submitted ou amended."
+
+msgid "This block can't be prefilled: enter it."
+msgstr "Cette case ne peut pas être préremplie : inscrivez-la."
+
+msgid "Choose the worker."
+msgstr "Choisissez le travailleur."
+
+msgid "Each pay period can be entered once."
+msgstr "Chaque période de paie ne peut être inscrite qu’une fois."
+
+msgid "Choose at least one ROE."
+msgstr "Choisissez au moins un RE."
+
+msgid "See Records of Employment: blocks, validation and the printable summary"
+msgstr "Voir les relevés d’emploi : cases, validation et sommaire imprimable"
+
+msgid "Prepare Records of Employment: edit the blocks, mark ready, record the ROE Web serial number, amend"
+msgstr "Préparer les relevés d’emploi : modifier les cases, marquer comme prêt, inscrire le numéro de série de RE Web, modifier"
+
+msgid "Download the ROE Web file of Records of Employment (holds full SINs)"
+msgstr "Télécharger le fichier RE Web des relevés d’emploi (contient les NAS complets)"
+
+msgid "Record of Employment started"
+msgstr "Relevé d’emploi commencé"
+
+msgid "Record of Employment changed"
+msgstr "Relevé d’emploi modifié"
+
+msgid "Record of Employment removed"
+msgstr "Relevé d’emploi retiré"
+
+msgid "Record of Employment exported for ROE Web"
+msgstr "Relevé d’emploi exporté pour RE Web"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

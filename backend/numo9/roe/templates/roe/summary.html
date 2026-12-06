@@ -1,0 +1,89 @@
+{% extends "documents/base.html" %}
+{% load i18n documents %}
+{% comment %}N-09-T06 — printable ROE summary: the employer's record of the data exported to ROE Web, block by block. Not the Service Canada form.{% endcomment %}
+{% block title %}{% translate "Record of Employment — summary" %}{% endblock %}
+{% block style %}
+  h2 { font-size: 11pt; margin: 14pt 0 4pt; border-block-end: 1pt solid #D9DCE1; padding-block-end: 2pt; }
+  .grid td { border: 0; padding: 2pt 8pt 2pt 0; }
+  .grid td.label { color: #5B6472; width: 45%; }
+  .state { border: 1pt solid #D9DCE1; padding: 6pt 8pt; margin-block-end: 10pt; }
+  .state.fix { border-color: #B42318; }
+  .state ul { margin: 4pt 0 0; padding-inline-start: 14pt; }
+  .note { font-size: 8pt; color: #5B6472; margin-block-start: 14pt; }
+{% endblock %}
+{% block content %}
+  <h1>{% translate "Record of Employment — summary" %}</h1>
+  <table class="grid">
+    <tr><td class="label">{% translate "Status" %}</td><td>{{ status_label }}{% if roe.serial_number %} · {% blocktranslate with serial=roe.serial_number %}Serial number {{ serial }}{% endblocktranslate %}{% endif %}</td></tr>
+    {% if roe.amends %}<tr><td class="label">{% translate "Amends (block 2)" %}</td><td>{{ roe.amends.serial_number }}</td></tr>{% endif %}
+    <tr><td class="label">{% translate "Due (5 days after the final pay period)" %}</td><td>{{ roe.due_on|docdate:document_locale }}</td></tr>
+  </table>
+
+  {% if errors %}
+  <div class="state fix">
+    <strong>{% blocktranslate count counter=errors|length %}Fix before exporting: {{ counter }} problem{% plural %}Fix before exporting: {{ counter }} problems{% endblocktranslate %}</strong>
+    <ul>{% for issue in errors %}<li>{% blocktranslate with block=issue.block %}Block {{ block }}{% endblocktranslate %} — {{ issue.message }}</li>{% endfor %}</ul>
+  </div>
+  {% else %}
+  <div class="state"><strong>{% translate "Ready for ROE Web: every block passes validation." %}</strong>
+    {% if warnings %}<ul>{% for issue in warnings %}<li>{% blocktranslate with block=issue.block %}Block {{ block }}{% endblocktranslate %} — {{ issue.message }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  {% endif %}
+
+  <h2>{% translate "Employer (blocks 4, 5, 7)" %}</h2>
+  <table class="grid">
+    <tr><td class="label">{% translate "Name and address" %}</td><td>{{ employer.name }}<br>{{ employer.line1 }}{% if employer.line2 %}, {{ employer.line2 }}{% endif %}<br>{{ employer.city }} {{ employer.province }}&nbsp;&nbsp;{{ employer.postal_code }}</td></tr>
+    <tr><td class="label">{% translate "Payroll program account (RP)" %}</td><td>{{ employer.rp_display|default:"—" }}</td></tr>
+    <tr><td class="label">{% translate "Payroll reference (block 3)" %}</td><td>{{ roe.payroll_reference|default:"—" }}</td></tr>
+  </table>
+
+  <h2>{% translate "Employee (blocks 8, 9, 13, 20)" %}</h2>
+  <table class="grid">
+    <tr><td class="label">{% translate "Name and address" %}</td><td>{{ employee.first_name }} {{ employee.last_name }}<br>{{ employee.line1 }}{% if employee.line2 %}, {{ employee.line2 }}{% endif %}<br>{{ employee.city }} {{ employee.province }}&nbsp;&nbsp;{{ employee.postal_code }}</td></tr>
+    <tr><td class="label">{% translate "Social insurance number" %}</td><td>{{ employee.sin_masked|default:"—" }}</td></tr>
+    <tr><td class="label">{% translate "Occupation" %}</td><td>{{ roe.occupation|default:"—" }}</td></tr>
+    <tr><td class="label">{% translate "Communication language" %}</td><td>{{ roe.get_language_display }}</td></tr>
+  </table>
+
+  <h2>{% translate "Pay period and dates (blocks 6, 10–12, 14)" %}</h2>
+  <table class="grid">
+    <tr><td class="label">{% translate "Pay period type" %}</td><td>{{ roe.get_pay_period_type_display }} ({{ roe.pay_period_type }})</td></tr>
+    <tr><td class="label">{% translate "First day worked" %}</td><td>{{ roe.first_day_worked|docdate:document_locale }}</td></tr>
+    <tr><td class="label">{% translate "Last day for which paid" %}</td><td>{{ roe.last_day_paid|docdate:document_locale }}</td></tr>
+    <tr><td class="label">{% translate "Final pay period ending date" %}</td><td>{{ roe.final_pay_period_end|docdate:document_locale }}</td></tr>
+    <tr><td class="label">{% translate "Expected recall" %}</td><td>{{ recall_label }}{% if roe.recall_date %} — {{ roe.recall_date|docdate:document_locale }}{% endif %}</td></tr>
+  </table>
+
+  <h2>{% translate "Insurable hours and earnings (blocks 15A, 15B, 15C)" %}</h2>
+  <table class="grid">
+    <tr><td class="label">{% translate "Total insurable hours" %}</td><td class="num">{{ roe.insurable_hours|default:"—" }}</td></tr>
+    <tr><td class="label">{% translate "Total insurable earnings" %}</td><td class="num">{% if roe.insurable_earnings is not None %}{{ roe.insurable_earnings|money:document_locale }}{% else %}—{% endif %}</td></tr>
+  </table>
+  <table>
+    <thead><tr><th>{% translate "Pay period" %}</th><th class="num">{% translate "Insurable earnings" %}</th></tr></thead>
+    <tbody>
+      {% for period in periods %}<tr><td>{{ period.period_number }}{% if period.period_number == 1 %} ({% translate "final" %}){% endif %}</td><td class="num">{{ period.amount|money:document_locale }}</td></tr>
+      {% empty %}<tr><td colspan="2" class="muted">{% translate "No pay periods entered yet." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+
+  <h2>{% translate "Reason and contact (blocks 16, 18)" %}</h2>
+  <table class="grid">
+    <tr><td class="label">{% translate "Reason for issuing" %}</td><td>{{ reason.code }} — {{ reason.name }}</td></tr>
+    <tr><td class="label">{% translate "Contact" %}</td><td>{{ roe.contact_name|default:"—" }}{% if roe.contact_phone %} · {{ roe.contact_phone }}{% endif %}</td></tr>
+    <tr><td class="label">{% translate "Comments" %}</td><td>{{ roe.comments|default:"—" }}</td></tr>
+  </table>
+
+  <h2>{% translate "Final pay (blocks 17A, 17B, 17C, 19)" %}</h2>
+  <table>
+    <thead><tr><th>{% translate "Block" %}</th><th>{% translate "Code" %}</th><th>{% translate "Dates" %}</th><th class="num">{% translate "Amount" %}</th></tr></thead>
+    <tbody>
+      {% for group in payments %}{% for row in group.rows %}
+      <tr><td>{{ group.block }}</td><td>{{ row.code|default:"—" }}{% if row.label %} {{ row.label }}{% endif %}</td><td>{% if row.start_date %}{{ row.start_date|docdate:document_locale }}{% endif %}{% if row.end_date %} – {{ row.end_date|docdate:document_locale }}{% endif %}</td><td class="num">{{ row.amount|money:document_locale }}{% if row.period %} {{ row.period|lower }}{% endif %}</td></tr>
+      {% endfor %}{% endfor %}
+      {% if not has_payments %}<tr><td colspan="4" class="muted">{% translate "No vacation pay, statutory holiday pay, other monies or special payments." %}</td></tr>{% endif %}
+    </tbody>
+  </table>
+
+  <p class="note">{% translate "Prepared in Numo9 for upload to ROE Web. This summary is not the Record of Employment: Service Canada issues the ROE in ROE Web with its serial number." %}</p>
+{% endblock %}

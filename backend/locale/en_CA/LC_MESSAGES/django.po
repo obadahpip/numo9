@@ -26967,3 +26967,323 @@ msgstr ""
 
 msgid "The statutory calculation of the line: results and every formula variable (N-04)."
 msgstr ""
+
+msgid "Only a submitted ROE can be amended. Submit the original ROE and record its serial number first."
+msgstr ""
+
+msgid "The payroll reference is longer than %(max)s characters. Shorten it."
+msgstr ""
+
+msgid "Add it in Settings → Organisation."
+msgstr ""
+
+msgid "The employer's legal name is missing. %(fix)s"
+msgstr ""
+
+msgid "The employer's %(part)s is missing. %(fix)s"
+msgstr ""
+
+msgid "The employer's postal code is missing. %(fix)s"
+msgstr ""
+
+msgid "The employer's postal code %(code)s isn't a Canadian postal code. %(fix)s"
+msgstr ""
+
+msgid "No payroll program account (RP) is in force on %(day)s. Add the RP account in Settings → Tax registrations."
+msgstr ""
+
+msgid "The employee's social insurance number is missing. %(fix)s"
+msgstr ""
+
+msgid "The employee's %(part)s is missing. %(fix)s"
+msgstr ""
+
+msgid "Choose the pay period type (weekly, bi-weekly, semi-monthly…)."
+msgstr ""
+
+msgid "The last day for which paid is before the first day worked. Correct one of them."
+msgstr ""
+
+msgid "The final pay period ending date is before the last day for which paid. Use the end of the pay period that includes the last day paid."
+msgstr ""
+
+msgid "The final pay period ending date is more than one pay period after the last day for which paid. Use the end of the pay period that includes %(day)s."
+msgstr ""
+
+msgid "The first day worked is before the hire date (%(hire)s). Verify both dates."
+msgstr ""
+
+msgid "The first day worked must be after the last day paid of the previous ROE %(serial)s (%(day)s): report only the days since that ROE."
+msgstr ""
+
+msgid "Add the employee's occupation (job title)."
+msgstr ""
+
+msgid "The occupation is longer than %(max)s characters. Shorten it."
+msgstr ""
+
+msgid "An expected date of recall can't be given with reason %(code)s. Choose Unknown or Not returning."
+msgstr ""
+
+msgid "The expected date of recall must be after the last day for which paid (%(day)s)."
+msgstr ""
+
+msgid "Enter the total insurable hours of the pay periods reported."
+msgstr ""
+
+msgid "Insurable earnings are reported but no insurable hours. Enter the hours worked or paid in those pay periods."
+msgstr ""
+
+msgid "Enter the insurable earnings of pay period 1 (the final pay period), even 0.00."
+msgstr ""
+
+msgid "Pay periods %(missing)s are missing. Report every pay period in order — a period without earnings as 0.00."
+msgstr ""
+
+msgid "Enter the total insurable earnings."
+msgstr ""
+
+msgid "Total insurable earnings (%(total)s) must equal the sum of the last %(count)s pay periods in block 15C (%(expected)s)."
+msgstr ""
+
+msgid "A %(type)s ROE reports at most %(count)s pay periods. Remove the pay periods after %(count)s."
+msgstr ""
+
+msgid "Block 15C has %(found)s pay periods but only about %(possible)s fall between %(first)s and %(end)s. Review the first day worked and the pay periods."
+msgstr ""
+
+msgid "Block 15C has %(found)s pay periods but at least %(expected)s are needed from %(first)s to %(end)s. Add the missing pay periods — 0.00 for a period without earnings."
+msgstr ""
+
+msgid "Choose a current reason for issuing this ROE."
+msgstr ""
+
+msgid "Add the name of the person Service Canada can contact about this ROE."
+msgstr ""
+
+msgid "Add the contact's telephone number with its area code, e.g. 416 555 0123."
+msgstr ""
+
+msgid "Reason %(code)s needs a comment: explain why the ROE is issued."
+msgstr ""
+
+msgid "Comments are limited to %(max)s characters. Shorten them."
+msgstr ""
+
+msgid "Block %(block)s takes at most %(max)s lines. Combine or remove some."
+msgstr ""
+
+msgid "Enter an amount above 0.00 for each line of block %(block)s, or remove it."
+msgstr ""
+
+msgid "Vacation pay code %(code)s needs the vacation's start and end dates."
+msgstr ""
+
+msgid "Vacation pay code %(code)s takes no dates. Remove them."
+msgstr ""
+
+msgid "Report only statutory holidays after the last day for which paid (%(day)s)."
+msgstr ""
+
+msgid "A block 19 payment starts after the last day for which paid (%(day)s). Enter its start date."
+msgstr ""
+
+msgid "Choose English or French for block 20."
+msgstr ""
+
+msgid "This ROE isn't complete — fix %(count)s problem(s) first. %(lines)s"
+msgstr ""
+
+msgid "Record of Employment — summary"
+msgstr ""
+
+msgid "Serial number %(serial)s"
+msgstr ""
+
+msgid "Amends (block 2)"
+msgstr ""
+
+msgid "Due (5 days after the final pay period)"
+msgstr ""
+
+msgid "Fix before exporting: %(counter)s problem"
+msgid_plural "Fix before exporting: %(counter)s problems"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Block %(block)s"
+msgstr ""
+
+msgid "Ready for ROE Web: every block passes validation."
+msgstr ""
+
+msgid "Employer (blocks 4, 5, 7)"
+msgstr ""
+
+msgid "Name and address"
+msgstr ""
+
+msgid "Payroll reference (block 3)"
+msgstr ""
+
+msgid "Employee (blocks 8, 9, 13, 20)"
+msgstr ""
+
+msgid "Social insurance number"
+msgstr ""
+
+msgid "Occupation"
+msgstr ""
+
+msgid "Communication language"
+msgstr ""
+
+msgid "Pay period and dates (blocks 6, 10–12, 14)"
+msgstr ""
+
+msgid "Pay period type"
+msgstr ""
+
+msgid "First day worked"
+msgstr ""
+
+msgid "Last day for which paid"
+msgstr ""
+
+msgid "Final pay period ending date"
+msgstr ""
+
+msgid "Expected recall"
+msgstr ""
+
+msgid "Insurable hours and earnings (blocks 15A, 15B, 15C)"
+msgstr ""
+
+msgid "Total insurable hours"
+msgstr ""
+
+msgid "Total insurable earnings"
+msgstr ""
+
+msgid "Pay period"
+msgstr ""
+
+msgid "Insurable earnings"
+msgstr ""
+
+msgid "final"
+msgstr ""
+
+msgid "No pay periods entered yet."
+msgstr ""
+
+msgid "Reason and contact (blocks 16, 18)"
+msgstr ""
+
+msgid "Reason for issuing"
+msgstr ""
+
+msgid "Comments"
+msgstr ""
+
+msgid "Final pay (blocks 17A, 17B, 17C, 19)"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "No vacation pay, statutory holiday pay, other monies or special payments."
+msgstr ""
+
+msgid "Prepared in Numo9 for upload to ROE Web. This summary is not the Record of Employment: Service Canada issues the ROE in ROE Web with its serial number."
+msgstr ""
+
+msgid "ROE due"
+msgstr ""
+
+msgid "ROE overdue"
+msgstr ""
+
+msgid "interruption of earnings"
+msgstr ""
+
+msgid "milestone"
+msgstr ""
+
+msgid "ROE reminder"
+msgstr ""
+
+msgid "ROE reminders"
+msgstr ""
+
+msgid "Record of Employment for %(worker)s due by %(due_date)s"
+msgstr ""
+
+msgid "%(worker)s's insurable earnings stopped on %(interruption)s. The Record of Employment is due in ROE Web within 5 calendar days after the end of the final pay period (%(due_date)s). Review the ROE data in Numo9, export it and record the serial number once it is submitted."
+msgstr ""
+
+msgid "Record of Employment for %(worker)s is overdue"
+msgstr ""
+
+msgid "The Record of Employment for %(worker)s was due on %(due_date)s and isn't recorded as submitted. Submit it in ROE Web as soon as possible, then record its serial number in Numo9."
+msgstr ""
+
+msgid "Only an ROE marked ready can be recorded as submitted. Mark it ready first."
+msgstr ""
+
+msgid "Serial number %(serial)s is already recorded on another ROE."
+msgstr ""
+
+msgid "Only a submitted ROE can be amended."
+msgstr ""
+
+msgid "An amended ROE is already being prepared for %(serial)s. Continue that one."
+msgstr ""
+
+msgid "There's no Record of Employment with this id in this organisation."
+msgstr ""
+
+msgid "There's no worker with this id in this organisation."
+msgstr ""
+
+msgid "Fix the problems listed before continuing."
+msgstr ""
+
+msgid "Only a draft ROE can be changed. Move it back to draft, or amend a submitted ROE."
+msgstr ""
+
+msgid "Use draft, ready, submitted or amended."
+msgstr ""
+
+msgid "This block can't be prefilled: enter it."
+msgstr ""
+
+msgid "Choose the worker."
+msgstr ""
+
+msgid "Each pay period can be entered once."
+msgstr ""
+
+msgid "Choose at least one ROE."
+msgstr ""
+
+msgid "See Records of Employment: blocks, validation and the printable summary"
+msgstr ""
+
+msgid "Prepare Records of Employment: edit the blocks, mark ready, record the ROE Web serial number, amend"
+msgstr ""
+
+msgid "Download the ROE Web file of Records of Employment (holds full SINs)"
+msgstr ""
+
+msgid "Record of Employment started"
+msgstr ""
+
+msgid "Record of Employment changed"
+msgstr ""
+
+msgid "Record of Employment removed"
+msgstr ""
+
+msgid "Record of Employment exported for ROE Web"
+msgstr ""

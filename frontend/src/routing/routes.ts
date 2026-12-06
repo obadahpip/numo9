@@ -292,6 +292,11 @@ const labels = defineMessages({
     defaultMessage: "Remittances",
     description: "Route label (N-07): source-deduction remittances to the CRA",
   },
+  payrollRoe: {
+    id: "routes.payrollRoe",
+    defaultMessage: "Records of Employment",
+    description: "Route label (N-09): Record of Employment data for ROE Web",
+  },
   settingsGeneral: {
     id: "routes.settingsGeneral",
     defaultMessage: "Settings: General",
@@ -950,6 +955,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "payroll.core.read",
     label: labels.payrollRemittances,
     aliases: ["remittances", "source-deductions", "pd7a", "payroll-remittances"],
+  },
+  {
+    // N-09-T09: Records of Employment — prefilled ROE form, validation, ROE Web export.
+    path: "payroll/roe",
+    feature: "payroll.core.read",
+    label: labels.payrollRoe,
+    aliases: ["roe", "record-of-employment", "records-of-employment", "roe-web"],
   },
   {
     // I-03-T20: the CCA schedule (Schedule 8) per tax year, in the tax book (Tax product).

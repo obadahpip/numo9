@@ -585,5 +585,15 @@
     }
   ],
   "due_days_after_period_end": 5,
-  "interruption_days": 7
+  "interruption_days": 7,
+  "validation": {
+    "note": "Per-block validation limits (N-09-T05). Each value: confirm with Service Canada ROE Web guide.",
+    "max_lines": {"17A": 1, "17B": 10, "17C": 3, "19": 4},
+    "comment_max_length": 160,
+    "payroll_reference_max_length": 15,
+    "occupation_max_length": 40,
+    "phone_digits": 10,
+    "period_days": {"W": 7, "B": 14, "S": 16, "E": 16, "M": 31, "O": 31, "H": 28},
+    "dated_vacation_codes": ["3"]
+  }
 }

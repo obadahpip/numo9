@@ -545,3 +545,53 @@ class ROEPayment(OrgOwnedModel):
     def save(self, *args: Any, **kwargs: Any) -> None:
         self.clean()
         super().save(*args, **kwargs)
+
+
+class ReminderMilestone(models.TextChoices):
+    """N-09-T07: the ROE reminder milestones."""
+
+    DUE = "due", _("ROE due")
+    OVERDUE = "overdue", _("ROE overdue")
+
+
+class ROEReminder(OrgOwnedModel):
+    """One ROE reminder sent (N-09-T07): when a worker's earnings are interrupted (an ROE in
+    draft or ready, or a termination without an ROE) and once the ROE is overdue. Unique per
+    worker, interruption date and milestone, so the hourly job never sends one twice."""
+
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=pgettext_lazy("people", "worker"),
+    )
+    roe = models.ForeignKey(
+        ROE,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="reminders",
+        verbose_name=_("ROE"),
+    )
+    interruption_on = models.DateField(_("interruption of earnings"))
+    due_on = models.DateField(_("due date"))
+    milestone = models.CharField(_("milestone"), max_length=8, choices=ReminderMilestone.choices)
+    sent_at = models.DateTimeField(_("sent at"), auto_now_add=True)
+    recipients = models.PositiveSmallIntegerField(_("recipients"), default=0)
+
+    class Meta:
+        ordering = ("worker", "interruption_on", "milestone")
+        verbose_name = _("ROE reminder")
+        verbose_name_plural = _("ROE reminders")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("worker", "interruption_on", "milestone"), name="roe_reminder_once"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(milestone__in=ReminderMilestone.values),
+                name="roe_reminder_milestone_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.worker_id} · {self.interruption_on} · {self.milestone}"
