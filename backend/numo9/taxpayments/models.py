@@ -20,6 +20,19 @@ period, rebuilt from its source by the obligation builders (``numo9.taxpayments.
   <due date>``…), so a rebuild updates the same row; ``details`` (the components: CPP, EI,
   income tax…; flags such as ``stale``), ``refreshed_at``.
 
+``TaxPayment`` (G-09-T08) — one payment (or part payment) of an obligation: ``amount`` (CAD),
+``route`` (provider / bank_file / assisted), ``provider_key`` and ``provider_ref`` (P-06),
+``status`` (scheduled, awaiting_approval, initiated, submitted, confirmed, failed, cancelled,
+needs_review), ``scheduled_for``, ``idempotency_key`` (unique — G-09-T12) and ``attempt_no``,
+``confirmation_no``, ``failure_reason``, ``source_account`` (the F-01 bank account it leaves
+from), ``payment_date``, the posted ``journal`` (one per payment) and the ``receipt`` document,
+``initiated_by`` / ``approved_by`` (+ when), ``submitted_at`` / ``confirmed_at``, ``details``.
+**One in-flight payment per obligation** — a database partial unique index on the obligation
+while the status is scheduled, awaiting approval, initiated, submitted or needs review (a second
+one raises ``IntegrityError``). Confirmed payments don't block a later part payment of what is
+still owing (partial payments, G-09 business rules); the pay service refuses an obligation with
+nothing left.
+
 ``ProvincialPayrollTax`` (G-09-T06) — a provincial payroll tax the organisation pays (only when
 it turns one on; e.g. Ontario's Employer Health Tax): ``jurisdiction``, ``name``,
 ``account_number`` (the provincial account the payment carries), ``item_codes`` (the N-03
@@ -33,6 +46,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -217,3 +231,140 @@ class ProvincialPayrollTax(AuditedModel, OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.name} ({self.jurisdiction})"
+
+
+class PaymentRoute(models.TextChoices):
+    PROVIDER = "provider", _("Payment provider")
+    BANK_FILE = "bank_file", _("Bank bill-payment file")
+    ASSISTED = "assisted", _("Paid on the CRA or Revenu Québec site")
+
+
+class PaymentStatus(models.TextChoices):
+    SCHEDULED = "scheduled", _("Scheduled")
+    AWAITING_APPROVAL = "awaiting_approval", _("Awaiting approval")
+    INITIATED = "initiated", _("Initiated")
+    SUBMITTED = "submitted", _("Submitted")
+    CONFIRMED = "confirmed", _("Confirmed")
+    FAILED = "failed", _("Failed")
+    CANCELLED = "cancelled", _("Cancelled")
+    NEEDS_REVIEW = "needs_review", _("Needs review")
+
+
+#: In flight: at most one per obligation (partial unique index).
+IN_FLIGHT: tuple[str, ...] = (
+    PaymentStatus.SCHEDULED,
+    PaymentStatus.AWAITING_APPROVAL,
+    PaymentStatus.INITIATED,
+    PaymentStatus.SUBMITTED,
+    PaymentStatus.NEEDS_REVIEW,
+)
+FINAL_STATUSES: frozenset[str] = frozenset(
+    {PaymentStatus.CONFIRMED, PaymentStatus.FAILED, PaymentStatus.CANCELLED}
+)
+
+
+class TaxPayment(OrgOwnedModel):
+    """One payment of a tax obligation (module docstring)."""
+
+    obligation = models.ForeignKey(
+        TaxObligation,
+        on_delete=models.PROTECT,
+        related_name="payments",
+        verbose_name=_("obligation"),
+    )
+    amount = models.DecimalField(_("amount"), max_digits=MONEY_DIGITS, decimal_places=MONEY_PLACES)
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    route = models.CharField(_("route"), max_length=10, choices=PaymentRoute.choices)
+    provider_key = models.CharField(_("provider"), max_length=40, blank=True)
+    provider_ref = models.CharField(_("provider reference"), max_length=120, blank=True)
+    status = models.CharField(
+        _("status"), max_length=20, choices=PaymentStatus.choices, default=PaymentStatus.INITIATED
+    )
+    scheduled_for = models.DateField(_("scheduled for"), null=True, blank=True)
+    idempotency_key = models.CharField(_("idempotency key"), max_length=200, unique=True)
+    attempt_no = models.PositiveSmallIntegerField(_("attempt"), default=1)
+    confirmation_no = models.CharField(_("confirmation number"), max_length=60, blank=True)
+    failure_reason = models.CharField(_("failure reason"), max_length=300, blank=True)
+    source_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("paid from"),
+    )
+    payment_date = models.DateField(_("payment date"), null=True, blank=True)
+    journal = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+    receipt = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("receipt"),
+    )
+    initiated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("initiated by"),
+    )
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("approved by"),
+    )
+    approved_at = models.DateTimeField(_("approved at"), null=True, blank=True)
+    submitted_at = models.DateTimeField(_("submitted at"), null=True, blank=True)
+    confirmed_at = models.DateTimeField(_("confirmed at"), null=True, blank=True)
+    details = models.JSONField(_("details"), default=dict, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("tax payment")
+        verbose_name_plural = _("tax payments")
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("provider_key", "provider_ref"), name="taxpay_payment_ref_idx"),
+        ]
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("obligation",),
+                condition=models.Q(status__in=IN_FLIGHT, deleted_at__isnull=True),
+                name="taxpay_one_in_flight_per_obligation",
+                violation_error_code="taxpayments.payment.in_flight",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="taxpay_payment_amount_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(route__in=PaymentRoute.values),
+                name="taxpay_payment_route_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=PaymentStatus.values),
+                name="taxpay_payment_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status="confirmed") | ~models.Q(confirmation_no=""),
+                name="taxpay_payment_confirmed_has_number",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.obligation} · {self.amount:.2f} · {self.status}"
+
+    @property
+    def is_final(self) -> bool:
+        return self.status in FINAL_STATUSES

@@ -128,3 +128,24 @@ def confirmed_computation(
         computation.confirmed_version = version
         computation.save()
         return computation
+
+
+def payment(obl: Any, **fields: Any) -> Any:
+    """A tax payment of the obligation's balance, initiated through the stub provider."""
+    from numo9.taxpayments.models import TaxPayment
+
+    values: dict[str, Any] = {
+        "organisation": obl.organisation,
+        "obligation": obl,
+        "amount": obl.balance,
+        "route": "provider",
+        "provider_key": "stub",
+        "status": "initiated",
+        "idempotency_key": f"{obl.organisation.public_id}:{obl.public_id}:"
+        f"{int(obl.balance * 100)}:{fields.pop('attempt_no', 1)}",
+    }
+    values.update(fields)
+    with org_context(obl.organisation):
+        row = TaxPayment(**values)
+        row.save()
+        return row

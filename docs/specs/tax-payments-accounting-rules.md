@@ -63,9 +63,11 @@ respected: the date must be in an open period of the module).
 
 ## 4. Payment rules
 
-- **One active payment per obligation** (database partial unique index on the obligation where
-  the status is scheduled / initiated / submitted / confirmed / needs review / awaiting
-  approval); "pay" is refused while one exists — the second click shows the existing payment.
+- **One in-flight payment per obligation** (database partial unique index on the obligation
+  where the status is scheduled / awaiting approval / initiated / submitted / needs review);
+  "pay" is refused while one exists — the second click shows the existing payment. A confirmed
+  payment is not in the index, so a part payment can be followed by another for what is still
+  owing; an obligation with nothing left is refused by the pay service ("second pay refused").
 - **Idempotency key** = `<organisation>:<obligation>:<amount in cents>:<attempt>` — the attempt
   counts the payments of the obligation that ended failed or cancelled; a double submit returns
   the existing payment; the provider receives the same key on every retry.

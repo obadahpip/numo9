@@ -29541,3 +29541,24 @@ msgstr ""
 #, python-format
 msgid "%(name)s — %(year)s"
 msgstr ""
+
+msgid "Paid on the CRA or Revenu Québec site"
+msgstr ""
+
+msgid "Initiated"
+msgstr ""
+
+msgid "Needs review"
+msgstr ""
+
+msgid "scheduled for"
+msgstr ""
+
+msgid "initiated by"
+msgstr ""
+
+msgid "tax payment"
+msgstr ""
+
+msgid "tax payments"
+msgstr ""

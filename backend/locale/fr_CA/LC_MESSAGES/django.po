@@ -31398,3 +31398,24 @@ msgstr "Acompte provisionnel d’impôt des sociétés — %(date)s (année d’
 #, python-format
 msgid "%(name)s — %(year)s"
 msgstr "%(name)s — %(year)s"
+
+msgid "Paid on the CRA or Revenu Québec site"
+msgstr "Payé sur le site de l’ARC ou de Revenu Québec"
+
+msgid "Initiated"
+msgstr "Lancé"
+
+msgid "Needs review"
+msgstr "À vérifier"
+
+msgid "scheduled for"
+msgstr "prévu le"
+
+msgid "initiated by"
+msgstr "lancé par"
+
+msgid "tax payment"
+msgstr "paiement des taxes et impôts"
+
+msgid "tax payments"
+msgstr "paiements des taxes et impôts"
