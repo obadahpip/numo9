@@ -29692,3 +29692,9 @@ msgstr ""
 
 msgid "Approve tax payments over the initiator's approval limit"
 msgstr ""
+
+msgid "Enter the 6-digit code from your authenticator app to send a payment of this size."
+msgstr ""
+
+msgid "Payments of this size need two-step verification: set up an authenticator app in your account first."
+msgstr ""

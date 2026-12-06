@@ -5,6 +5,9 @@
 (``rbac.approvals.can_approve(user, "tax_payment", amount)``), otherwise **awaiting approval**:
 no money moves until someone approves it. The person needs ``tax.payments.initiate``.
 
+A payment at or above ``NUMO9_TAXPAY_STEP_UP_THRESHOLD`` also needs a fresh TOTP code
+(``totp_code``; ``403 step_up_required`` otherwise — ``numo9.taxpayments.stepup``, G-09-T14).
+
 ``approve(payment, approver)`` — awaiting approval → initiated, with ``approved_by`` /
 ``approved_at`` and the event (by the approver). Refused:
 
@@ -35,6 +38,7 @@ from .models import EventSource, PaymentStatus, TaxObligation, TaxPayment, TaxPa
 from .payments import Started, start_payment
 from .permissions import PAYMENTS_APPROVE, PAYMENTS_INITIATE
 from .states import transition
+from .stepup import require_step_up
 
 DOC_TYPE = "tax_payment"
 
@@ -44,8 +48,11 @@ def _require(user: Any, organisation: Any, key: str, code: str, message: str) ->
         raise TaxPaymentError.on("user", message, code)
 
 
-def request_payment(obligation: TaxObligation, user: Any, **options: Any) -> Started:
-    """Start a payment, waiting for approval above the person's limit (module docstring)."""
+def request_payment(
+    obligation: TaxObligation, user: Any, *, totp_code: str | None = None, **options: Any
+) -> Started:
+    """Start a payment, waiting for approval above the person's limit (module docstring); a
+    payment at or above the step-up threshold needs a fresh TOTP code (G-09-T14)."""
     _require(
         user,
         obligation.organisation,
@@ -55,6 +62,7 @@ def request_payment(obligation: TaxObligation, user: Any, **options: Any) -> Sta
     )
     amount = options.get("amount")
     value = obligation.balance if amount is None else amount
+    require_step_up(user, value, totp_code)
     within = can_approve(user, DOC_TYPE, value, organisation=obligation.organisation)
     status = PaymentStatus.INITIATED if within else PaymentStatus.AWAITING_APPROVAL
     return start_payment(obligation, user=user, status=status, **options)

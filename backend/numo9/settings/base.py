@@ -915,6 +915,8 @@ NUMO9_TAXPAY_PROVIDER_CLIENT_KEY = env_str("NUMO9_TAXPAY_PROVIDER_CLIENT_KEY", "
 # NUMO9_TAXPAY_WEBHOOK_SECRET_<KEY>. Empty = that provider's webhooks are refused (403).
 NUMO9_TAXPAY_WEBHOOK_SECRET_STUB = env_str("NUMO9_TAXPAY_WEBHOOK_SECRET_STUB", "")
 NUMO9_TAXPAY_WEBHOOK_SECRET_PRODUCTION = env_str("NUMO9_TAXPAY_WEBHOOK_SECRET_PRODUCTION", "")
+# Tax payments (G-09-T14): a payment of this amount (CAD) or more needs a fresh TOTP code.
+NUMO9_TAXPAY_STEP_UP_THRESHOLD = env_str("NUMO9_TAXPAY_STEP_UP_THRESHOLD", "10000.00")
 # Receipt and bill capture (E-05, ADR-0012): the extraction provider that reads documents —
 # "onserver" (pdfplumber + Tesseract on Numo9's own servers) unless configured otherwise.
 NUMO9_CAPTURE_PROVIDER = env_str("NUMO9_CAPTURE_PROVIDER", "onserver")

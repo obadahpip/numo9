@@ -31549,3 +31549,9 @@ msgstr "Payer ou inscrire des paiements des taxes et impôts (ARC, Revenu Québe
 
 msgid "Approve tax payments over the initiator's approval limit"
 msgstr "Approuver les paiements des taxes et impôts qui dépassent le plafond d’approbation de la personne qui les lance"
+
+msgid "Enter the 6-digit code from your authenticator app to send a payment of this size."
+msgstr "Saisissez le code à 6 chiffres de votre application d’authentification pour envoyer un paiement de ce montant."
+
+msgid "Payments of this size need two-step verification: set up an authenticator app in your account first."
+msgstr "Les paiements de ce montant exigent la vérification en deux étapes : configurez d’abord une application d’authentification dans votre compte."

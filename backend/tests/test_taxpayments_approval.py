@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import Any
 
 import pytest
+from django.test import override_settings
 
 from numo9.accounts.models import User
 from numo9.i18n.errors import CatalogueError
@@ -67,6 +68,7 @@ def test_over_limit_waits_and_another_person_approves(ctx: dict[str, Any]) -> No
     ]
 
 
+@override_settings(NUMO9_TAXPAY_STEP_UP_THRESHOLD="1000000.00")  # step-up has its own tests
 def test_self_approval_is_impossible(ctx: dict[str, Any]) -> None:
     pay = request_payment(ctx["obl"], ctx["omar"], amount=Decimal("1234.56")).payment
     assert pay.status == "initiated"  # within Omar's limit: nothing to approve

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1962   Remaining: 825   Progress: 70.40%
+TOTAL ATOMIC TASKS: 2787   Completed: 1963   Remaining: 824   Progress: 70.43%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2628,7 +2628,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ G-09-T11 — Pre-flight service: return filed?, period locked?, ledger balance of source account ≥ amount?, approval required?, provider healthy?, program account valid? → list of checks with severity
 ✅ G-09-T12 — Idempotency: key = org:obligation:amount_cents:attempt_no; double submit returns existing payment
 ✅ G-09-T13 — Approval integration: amount over user's A-03 limit → awaiting_approval; approver ≠ initiator
-❌ G-09-T14 — Step-up 2FA for payments ≥ configurable threshold (default $10,000)
+✅ G-09-T14 — Step-up 2FA for payments ≥ configurable threshold (default $10,000)
 ❌ G-09-T15 — Provider route: initiate via registry (P-06) with obligation data, persist provider_ref, status submitted; error mapping to user messages
 ❌ G-09-T16 — Status updates from P-06 poller/webhook → confirmed with confirmation_no or failed with reason
 ❌ G-09-T17 — Posting on confirmation: JE Dr liability (per type) / Cr source bank or clearing, dated payment date, book both, linked to payment; obligation paid amount updated
