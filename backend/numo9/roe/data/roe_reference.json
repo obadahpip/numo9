@@ -1,0 +1,589 @@
+{
+  "version": 1,
+  "read_on": "2026-12-06",
+  "sources": [
+    "Service Canada, ROE Web user requirements — Appendix A (canada.ca)",
+    "Service Canada, ROE Secure Automated Transfer (ROE SAT) user guide (canada.ca)"
+  ],
+  "note": "Documented in docs/payroll/roe.md (N-09-T01). Rows with a note must be confirmed with the Service Canada ROE Web guide before the ROE export goes to production.",
+  "reason_codes": [
+    {
+      "code": "A00",
+      "group": "A",
+      "name_en": "Shortage of work / end of contract or season",
+      "name_fr": "Manque de travail / fin de contrat ou de saison",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "A01",
+      "group": "A",
+      "name_en": "Employer bankruptcy or receivership",
+      "name_fr": "Faillite ou mise sous séquestre de l’employeur",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "B00",
+      "group": "B",
+      "name_en": "Strike or lockout",
+      "name_fr": "Grève ou lock-out",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "D00",
+      "group": "D",
+      "name_en": "Illness or injury",
+      "name_fr": "Maladie ou blessure",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "E00",
+      "group": "E",
+      "name_en": "Quit",
+      "name_fr": "Départ volontaire",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "E02",
+      "group": "E",
+      "name_en": "Quit / follow spouse",
+      "name_fr": "Départ volontaire / suivre son conjoint",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "E03",
+      "group": "E",
+      "name_en": "Quit / return to school",
+      "name_fr": "Départ volontaire / retour aux études",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "E04",
+      "group": "E",
+      "name_en": "Quit / health reasons",
+      "name_fr": "Départ volontaire / raisons de santé",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "E05",
+      "group": "E",
+      "name_en": "Quit / voluntary retirement",
+      "name_fr": "Départ volontaire / retraite volontaire",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "E06",
+      "group": "E",
+      "name_en": "Quit / take another job",
+      "name_fr": "Départ volontaire / accepter un autre emploi",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "E09",
+      "group": "E",
+      "name_en": "Quit / employer relocation",
+      "name_fr": "Départ volontaire / déménagement de l’employeur",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "E10",
+      "group": "E",
+      "name_en": "Quit / care for a dependant",
+      "name_fr": "Départ volontaire / prendre soin d’une personne à charge",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "E11",
+      "group": "E",
+      "name_en": "Quit / to become self-employed",
+      "name_fr": "Départ volontaire / devenir travailleur autonome",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "code": "F00",
+      "group": "F",
+      "name_en": "Maternity",
+      "name_fr": "Maternité",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "G00",
+      "group": "G",
+      "name_en": "Mandatory retirement",
+      "name_fr": "Retraite obligatoire",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "G07",
+      "group": "G",
+      "name_en": "Retirement / approved workforce reduction",
+      "name_fr": "Retraite / réduction approuvée des effectifs",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "code": "H00",
+      "group": "H",
+      "name_en": "Work-Sharing",
+      "name_fr": "Travail partagé",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "J00",
+      "group": "J",
+      "name_en": "Apprentice training",
+      "name_fr": "Formation d’apprenti",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "K00",
+      "group": "K",
+      "name_en": "Other",
+      "name_fr": "Autre",
+      "recall_allowed": true,
+      "needs_comment": true,
+      "note": ""
+    },
+    {
+      "code": "K12",
+      "group": "K",
+      "name_en": "Other / change of payroll frequency",
+      "name_fr": "Autre / changement de la fréquence de paie",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "K13",
+      "group": "K",
+      "name_en": "Other / change of ownership",
+      "name_fr": "Autre / changement de propriétaire",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "K14",
+      "group": "K",
+      "name_en": "Other / requested by Employment Insurance",
+      "name_fr": "Autre / à la demande de l’assurance-emploi",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "K15",
+      "group": "K",
+      "name_en": "Other / Canadian Forces — Queen’s (King’s) Regulations / Orders",
+      "name_fr": "Autre / Ordonnances et règlements royaux applicables aux Forces canadiennes",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "code": "K16",
+      "group": "K",
+      "name_en": "Other / at the employee’s request",
+      "name_fr": "Autre / à la demande de l’employé",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "code": "K17",
+      "group": "K",
+      "name_en": "Other / change of payroll service provider",
+      "name_fr": "Autre / changement de fournisseur de services de paie",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "code": "M00",
+      "group": "M",
+      "name_en": "Dismissal or suspension",
+      "name_fr": "Congédiement ou suspension",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "M08",
+      "group": "M",
+      "name_en": "Dismissal / terminated within the probationary period",
+      "name_fr": "Congédiement / fin d’emploi pendant la période de probation",
+      "recall_allowed": false,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "N00",
+      "group": "N",
+      "name_en": "Leave of absence",
+      "name_fr": "Congé",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "P00",
+      "group": "P",
+      "name_en": "Parental",
+      "name_fr": "Parental",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    },
+    {
+      "code": "Z00",
+      "group": "Z",
+      "name_en": "Compassionate care / family caregiver",
+      "name_fr": "Prestations de compassion / proches aidants",
+      "recall_allowed": true,
+      "needs_comment": false,
+      "note": ""
+    }
+  ],
+  "pay_period_rules": [
+    {
+      "code": "W",
+      "name_en": "Weekly",
+      "name_fr": "Hebdomadaire",
+      "periods_per_year": 52,
+      "hours_periods": 53,
+      "earnings_periods": 53,
+      "total_earnings_periods": 27
+    },
+    {
+      "code": "B",
+      "name_en": "Bi-weekly",
+      "name_fr": "Aux deux semaines",
+      "periods_per_year": 26,
+      "hours_periods": 27,
+      "earnings_periods": 27,
+      "total_earnings_periods": 14
+    },
+    {
+      "code": "S",
+      "name_en": "Semi-monthly",
+      "name_fr": "Bimensuelle",
+      "periods_per_year": 24,
+      "hours_periods": 25,
+      "earnings_periods": 25,
+      "total_earnings_periods": 13
+    },
+    {
+      "code": "E",
+      "name_en": "Semi-monthly, non-standard",
+      "name_fr": "Bimensuelle, non standard",
+      "periods_per_year": 24,
+      "hours_periods": 25,
+      "earnings_periods": 25,
+      "total_earnings_periods": 13
+    },
+    {
+      "code": "M",
+      "name_en": "Monthly",
+      "name_fr": "Mensuelle",
+      "periods_per_year": 12,
+      "hours_periods": 13,
+      "earnings_periods": 13,
+      "total_earnings_periods": 7
+    },
+    {
+      "code": "O",
+      "name_en": "Monthly, non-standard",
+      "name_fr": "Mensuelle, non standard",
+      "periods_per_year": 12,
+      "hours_periods": 13,
+      "earnings_periods": 13,
+      "total_earnings_periods": 7
+    },
+    {
+      "code": "H",
+      "name_en": "13 pay periods a year",
+      "name_fr": "13 périodes de paie par année",
+      "periods_per_year": 13,
+      "hours_periods": 14,
+      "earnings_periods": 14,
+      "total_earnings_periods": 7
+    }
+  ],
+  "money_codes": [
+    {
+      "block": "17A",
+      "code": "1",
+      "name_en": "Included with each pay",
+      "name_fr": "Incluse dans chaque paie",
+      "note": ""
+    },
+    {
+      "block": "17A",
+      "code": "2",
+      "name_en": "Paid because no longer working",
+      "name_fr": "Payée parce que la personne ne travaille plus",
+      "note": ""
+    },
+    {
+      "block": "17A",
+      "code": "3",
+      "name_en": "Paid for a vacation leave period",
+      "name_fr": "Payée pour une période de vacances",
+      "note": ""
+    },
+    {
+      "block": "17A",
+      "code": "4",
+      "name_en": "Paid on the anniversary date",
+      "name_fr": "Payée à la date anniversaire",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "B05",
+      "name_en": "Bonus (B05)",
+      "name_fr": "Prime (B05)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "B06",
+      "name_en": "Bonus (B06)",
+      "name_fr": "Prime (B06)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "B07",
+      "name_en": "Bonus (B07)",
+      "name_fr": "Prime (B07)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "B08",
+      "name_en": "Bonus (B08)",
+      "name_fr": "Prime (B08)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "B09",
+      "name_en": "Bonus (B09)",
+      "name_fr": "Prime (B09)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "B10",
+      "name_en": "Bonus (B10)",
+      "name_fr": "Prime (B10)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "B11",
+      "name_en": "Bonus (B11)",
+      "name_fr": "Prime (B11)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "E00",
+      "name_en": "Severance pay",
+      "name_fr": "Indemnité de départ",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "G00",
+      "name_en": "Gratuities",
+      "name_fr": "Pourboires",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "H00",
+      "name_en": "Honorariums",
+      "name_fr": "Honoraires",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "I00",
+      "name_en": "Sick leave credits",
+      "name_fr": "Crédits de congé de maladie",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "J00",
+      "name_en": "Retroactive pay adjustment",
+      "name_fr": "Rajustement de salaire rétroactif",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "O00",
+      "name_en": "Other",
+      "name_fr": "Autre",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "Q00",
+      "name_en": "Profit sharing",
+      "name_fr": "Participation aux bénéfices",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "R00",
+      "name_en": "Retiring allowance / retirement leave credits",
+      "name_fr": "Allocation de retraite / crédits de congé de retraite",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "S00",
+      "name_en": "Settlement pay",
+      "name_fr": "Paiement de règlement",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "T00",
+      "name_en": "Payout of banked overtime",
+      "name_fr": "Paiement des heures supplémentaires accumulées",
+      "note": ""
+    },
+    {
+      "block": "17C",
+      "code": "U12",
+      "name_en": "Supplementary unemployment benefit plan payment (U12)",
+      "name_fr": "Paiement d’un régime de prestations supplémentaires de chômage (U12)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "U13",
+      "name_en": "Supplementary unemployment benefit plan payment (U13)",
+      "name_fr": "Paiement d’un régime de prestations supplémentaires de chômage (U13)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "U14",
+      "name_en": "Supplementary unemployment benefit plan payment (U14)",
+      "name_fr": "Paiement d’un régime de prestations supplémentaires de chômage (U14)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "U15",
+      "name_en": "Supplementary unemployment benefit plan payment (U15)",
+      "name_fr": "Paiement d’un régime de prestations supplémentaires de chômage (U15)",
+      "note": "confirm with Service Canada ROE Web guide"
+    },
+    {
+      "block": "17C",
+      "code": "Y00",
+      "name_en": "Pay in lieu of notice",
+      "name_fr": "Indemnité tenant lieu de préavis",
+      "note": ""
+    },
+    {
+      "block": "19",
+      "code": "PSL01",
+      "name_en": "Paid sick leave",
+      "name_fr": "Congé de maladie payé",
+      "note": ""
+    },
+    {
+      "block": "19",
+      "code": "WLI01",
+      "name_en": "Wage-loss indemnity (not insurable for EI)",
+      "name_fr": "Indemnité pour perte de salaire (non assurable pour l’AE)",
+      "note": ""
+    },
+    {
+      "block": "19",
+      "code": "WLI02",
+      "name_en": "Wage-loss indemnity (insurable for EI)",
+      "name_fr": "Indemnité pour perte de salaire (assurable pour l’AE)",
+      "note": ""
+    },
+    {
+      "block": "19",
+      "code": "MAT01",
+      "name_en": "Paid maternity, parental, compassionate care or family caregiver leave",
+      "name_fr": "Congé de maternité, parental, de compassion ou de proche aidant payé",
+      "note": ""
+    }
+  ],
+  "recall_codes": [
+    {
+      "code": "U",
+      "name_en": "Unknown",
+      "name_fr": "Inconnue"
+    },
+    {
+      "code": "N",
+      "name_en": "Not returning",
+      "name_fr": "Pas de retour prévu"
+    },
+    {
+      "code": "Y",
+      "name_en": "Expected date of recall",
+      "name_fr": "Date de rappel prévue"
+    }
+  ],
+  "languages": [
+    {
+      "code": "E",
+      "name_en": "English",
+      "name_fr": "Anglais"
+    },
+    {
+      "code": "F",
+      "name_en": "French",
+      "name_fr": "Français"
+    }
+  ],
+  "due_days_after_period_end": 5,
+  "interruption_days": 7
+}

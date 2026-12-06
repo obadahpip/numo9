@@ -201,6 +201,7 @@ nav:
       - "Payroll edition template": payroll/edition-template.md
       - "Pay item treatment table": payroll/pay-item-treatment.md
       - "CPA 005 EFT file layout": payments/cpa005.md
+      - "Record of Employment (ROE) data": payroll/roe.md
   - Analytics:
       - "Metric definitions": analytics/metrics.md
       - "KPI glossary (H-13)": analytics/kpis.md
