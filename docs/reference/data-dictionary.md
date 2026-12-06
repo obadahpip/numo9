@@ -2938,6 +2938,79 @@ Figures and status are left out of the generic diff: events `remittances.remitta
 | `journal_id` | FK `ledger_journalentry` (one-to-one) | no | Dr liabilities / Cr bank, type payment, category Payroll |
 | `allocation` | jsonb | no | Split over the liabilities (`cpp_payable`, `ei_payable`, `income_tax_payable`) |
 | `idempotency_key` | varchar(120) | no | Unique per organisation when set |
+## Year-end slips (`yearend`) {#yearend}
+
+User guide: [Year-end slips](../user-guide/year-end-slips.md) (N-08). Every table is
+organisation-owned with forced row-level security; models are audited (created / updated /
+deleted) and archived by soft delete unless noted. Amounts are strings with two decimals in JSON
+(`boxes`, `totals`) or numeric(18,2).
+
+### `yearend_slipyear` — Slip year {#yearend-slipyear}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `tax_year` | smallint | no | 2020–2100; unique per organisation among live rows |
+| `status` | varchar(10) | no | `open` → `reviewed` → `generated` → `amended` (reviewed → open to reopen) |
+| `reviewed_at` / `_by`, `generated_at` / `_by` | timestamptz, FK user | yes | Who and when |
+| `rz_account` | varchar(15) | no | T5 filer account (`123456789RZ0001`), empty until entered |
+
+### `yearend_slip` — Slip {#yearend-slip}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `slip_year_id`, `slip_type` | FK, varchar(4) | no | `t4`, `t4a`, `t5` |
+| `report_type` | varchar(10) | no | `original` (O), `amended` (A), `cancelled` (C); an A / C slip `replaces` one (one-to-one) and has a `reason` |
+| `worker_id` / `contact_id` / `recipient_id`, `holder_key` | FK, varchar(40) | yes / no | Exactly one holder (`worker:12`, `contact:7`, `t5recipient:3`) |
+| `province` | varchar(2) | no | Province of employment (T4: required — one slip per worker and province) |
+| `boxes` | jsonb | no | Amounts by CRA box code (`{"14": "68000.00"}`), slip order; zero-amount slips refused (a cancelled one may be empty) |
+| `details` | jsonb | no | Non-amount fields: `employment_code` (29), `exempt_cpp_qpp` / `exempt_ei` / `exempt_ppip` (28), `dental_benefit_code` (45), `rpp_number` (50), T5 `recipient_type`, `currency` |
+| `sources` | jsonb | no | Provenance (pay runs, bill payments, worksheet payments) |
+| `is_current` | boolean | no | One current slip per (slip year, type, holder, province) |
+
+### `yearend_slipsummary` — Summary {#yearend-slipsummary}
+
+`slip_year_id`, `slip_type`, `report_type` (`original` / `amended`), `slip_count`, `totals` (box
+totals = Σ current slips; T4 may add `employer_cpp`, `employer_cpp2`, `employer_ei`),
+`remittances`, `difference`, `computed_at`, `is_current` (one current per year and type).
+
+### `yearend_slipfiling` — XML filing {#yearend-slipfiling}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `slip_year_id`, `slip_type`, `report_type` | FK, varchar | no | One return; report type `original` / `amended` |
+| `reference` | varchar(8) | no | T619 `sbmt_ref_id` (`N9000001`), unique per organisation |
+| `xml`, `sha256` | text, varchar(64) | no | The document byte for byte (contains full SINs) |
+| `slip_count`, `slips` | int, jsonb | no | The slips in document order `{id, holder, report_type}` (validation maps errors back) |
+| `summary_id` | FK `yearend_slipsummary` | yes | The Summary written with it |
+| `problems`, `layout_version` | jsonb, smallint | no | Writer warnings; version of `data/cra_xml_layout.json` |
+| `validated_at`, `valid`, `validation`, `schema_version` | timestamptz, boolean, jsonb, varchar(20) | yes / yes / no / no | XSD validation (empty = not validated); issues mapped to slip / box |
+
+Filings are history: an amendment adds a filing. Events `yearend.filing.generated`, `.validated`.
+
+### `yearend_transmittersettings` — Transmitter {#yearend-transmittersettings}
+
+One live row per organisation: `transmitter_number` (`MM` + 6 digits, BN15, BN9, trust, NR4),
+`transmitter_type` (`own` / `service_provider`), `transmitter_name` (≤ 35), `language` (`E` / `F`),
+`contact_name`, `contact_phone` (E.164), `contact_extension`, `contact_email`, `contact_email_2`.
+
+### T4A and T5 sources {#yearend-sources}
+
+- `yearend_t4aboxmapping` — `account_id` → T4A `box` (not 022), one per account.
+- `yearend_t5accountflag` — `account_id` → `kind` (`eligible_dividend`, `other_dividend`,
+  `interest`), one per account.
+- `yearend_t5recipient` — `recipient_type` (CRA 1–5), names, `sin` / `bn` (encrypted, write-only),
+  `identifier_last`, `contact_id`, address.
+- `yearend_t5payment` — `tax_year`, `date`, `kind`, `amount` (> 0), `recipient_id`, `source`
+  (`ledger`: `entry_id` + `journal_line_id`, unique; `manual`), `description`.
+
+### `yearend_yearendreminder` — Reminder sent {#yearend-yearendreminder}
+
+`tax_year`, `milestone` (30, 14, 7, 1, 0 = overdue notice; unique per organisation and tax year),
+`sent_at`, `recipients`. Not audited (the notifications are the record).
+
+Business events (audit viewer, `?scope=yearend`): `yearend.slip_year.reviewed` / `.reopened` /
+`.generated`, `yearend.filing.generated` / `.validated`, `yearend.slip.amended` / `.cancelled`.
+
 ## Records of Employment (`roe`) {#roe}
 
 N-09 (Phase 3; [ROE blocks and codes](../payroll/roe.md)). Reference tables are platform data

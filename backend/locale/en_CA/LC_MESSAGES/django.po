@@ -27798,3 +27798,24 @@ msgstr ""
 
 msgid "Year-end slips %(year)s (T4, T4A, T5)"
 msgstr ""
+
+msgid "Year-end slips reviewed"
+msgstr ""
+
+msgid "Year-end slips reopened"
+msgstr ""
+
+msgid "Year-end XML returns generated"
+msgstr ""
+
+msgid "Year-end XML return written"
+msgstr ""
+
+msgid "Year-end XML return validated"
+msgstr ""
+
+msgid "Slip amended after filing"
+msgstr ""
+
+msgid "Slip cancelled after filing"
+msgstr ""

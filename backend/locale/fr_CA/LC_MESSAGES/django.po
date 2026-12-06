@@ -29528,6 +29528,27 @@ msgstr "Les feuillets et sommaires de %(year)s devaient être produits au plus t
 msgid "Year-end slips %(year)s (T4, T4A, T5)"
 msgstr "Feuillets de fin d’année %(year)s (T4, T4A, T5)"
 
+msgid "Year-end slips reviewed"
+msgstr "Feuillets de fin d’année révisés"
+
+msgid "Year-end slips reopened"
+msgstr "Feuillets de fin d’année rouverts"
+
+msgid "Year-end XML returns generated"
+msgstr "Déclarations XML de fin d’année produites"
+
+msgid "Year-end XML return written"
+msgstr "Déclaration XML de fin d’année créée"
+
+msgid "Year-end XML return validated"
+msgstr "Déclaration XML de fin d’année validée"
+
+msgid "Slip amended after filing"
+msgstr "Feuillet modifié après la production"
+
+msgid "Slip cancelled after filing"
+msgstr "Feuillet annulé après la production"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -33,6 +33,7 @@ from django.utils.translation import gettext_lazy as _
 
 from numo9.tenancy.context import org_context
 
+from .audit import event
 from .filings import generate_filing
 from .models import (
     ReportType,
@@ -144,6 +145,17 @@ def change_slip(
         _mark_replaced(current)
         amended.save()
         _after_change(year, current.slip_type, user)
+        changed = sorted(
+            code
+            for code in set(current.boxes) | set(amended.boxes)
+            if current.boxes.get(code) != amended.boxes.get(code)
+        )
+        event(
+            "yearend.slip.amended",
+            amended,
+            meta={"replaces": str(current.public_id), "boxes": changed, "reason": why[:500]},
+            user=user,
+        )
         return amended
 
 
@@ -177,6 +189,12 @@ def cancel_slip(slip: Slip, *, reason: str = "", user: Any = None) -> Slip | Non
         _mark_replaced(current)
         cancelled.save()
         _after_change(year, current.slip_type, user)
+        event(
+            "yearend.slip.cancelled",
+            cancelled,
+            meta={"replaces": str(current.public_id), "reason": why[:500]},
+            user=user,
+        )
         return cancelled
 
 

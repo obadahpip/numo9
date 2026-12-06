@@ -34,6 +34,7 @@ from numo9.tenancy.context import org_context
 
 from . import boxes as box_catalogue
 from . import xsd
+from .audit import event
 from .models import SlipFiling, SlipType
 from .xmlwriter import layout
 
@@ -293,5 +294,15 @@ def validate_filing(
                     "schema_version",
                     "updated_at",
                 ]
+            )
+            event(
+                "yearend.filing.validated",
+                filing,
+                meta={
+                    "reference": filing.reference,
+                    "valid": report.valid,
+                    "issues": len(report.issues),
+                    "schema_version": filing.schema_version,
+                },
             )
     return report

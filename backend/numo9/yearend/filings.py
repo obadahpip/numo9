@@ -23,6 +23,7 @@ from django.utils.translation import gettext_lazy as _
 
 from numo9.tenancy.context import org_context
 
+from .audit import event
 from .models import ReportType, SlipFiling, SlipType, SlipYear, YearendError
 from .summaries import save_summary
 from .xmlwriter import ReturnXml, build_return, layout_version
@@ -97,4 +98,17 @@ def generate_filing(
             created_by=_user(user),
         )
         filing.save()
+        event(
+            "yearend.filing.generated",
+            filing,
+            meta={
+                "tax_year": slip_year.tax_year,
+                "slip_type": slip_type,
+                "report_type": report_type,
+                "reference": reference,
+                "slips": filing.slip_count,
+                "sha256": filing.sha256,
+            },
+            user=user,
+        )
         return filing

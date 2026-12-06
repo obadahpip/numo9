@@ -18,6 +18,7 @@ from django.utils.translation import gettext_lazy as _
 from numo9.tenancy.context import org_context
 
 from . import xsd
+from .audit import event
 from .filings import generate_filing
 from .models import ReportType, Slip, SlipFiling, SlipType, SlipYear, SlipYearStatus, YearendError
 from .validation import validate_filing
@@ -29,12 +30,26 @@ def _user(user: Any) -> Any:
 
 def review(slip_year: SlipYear, user: Any = None) -> SlipYear:
     with org_context(slip_year.organisation):
-        return slip_year.transition(SlipYearStatus.REVIEWED, _user(user))
+        slip_year.transition(SlipYearStatus.REVIEWED, _user(user))
+        event(
+            "yearend.slip_year.reviewed",
+            slip_year,
+            meta={"tax_year": slip_year.tax_year},
+            user=user,
+        )
+        return slip_year
 
 
 def reopen(slip_year: SlipYear, user: Any = None) -> SlipYear:
     with org_context(slip_year.organisation):
-        return slip_year.transition(SlipYearStatus.OPEN, _user(user))
+        slip_year.transition(SlipYearStatus.OPEN, _user(user))
+        event(
+            "yearend.slip_year.reopened",
+            slip_year,
+            meta={"tax_year": slip_year.tax_year},
+            user=user,
+        )
+        return slip_year
 
 
 @transaction.atomic
@@ -61,6 +76,12 @@ def generate(slip_year: SlipYear, user: Any = None) -> list[SlipFiling]:
             )
         filings = [generate_filing(slip_year, t, user=user) for t in types]
         slip_year.transition(SlipYearStatus.GENERATED, _user(user))
+        event(
+            "yearend.slip_year.generated",
+            slip_year,
+            meta={"tax_year": slip_year.tax_year, "references": [f.reference for f in filings]},
+            user=user,
+        )
     for filing in filings:
         with contextlib.suppress(xsd.SchemaBundleMissing):
             validate_filing(filing)

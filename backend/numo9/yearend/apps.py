@@ -158,3 +158,12 @@ class YearendConfig(AppConfig):
         from . import reconciliation
 
         reconciliation.register()
+
+        # Audit viewer labels and ?scope=yearend (N-08-T25).
+        from numo9.audit.presenter import ACTION_LABELS
+        from numo9.audit.query import register_scope
+
+        from .audit import ACTIONS, SCOPE_TYPES
+
+        ACTION_LABELS.update(ACTIONS)
+        register_scope("yearend", SCOPE_TYPES)
