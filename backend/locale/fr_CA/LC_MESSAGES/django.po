@@ -31576,3 +31576,21 @@ msgstr "Le fournisseur de paiement ne répond pas. Rien n’a été prélevé. R
 
 msgid "The provider reported the payment as failed."
 msgstr "Le fournisseur a signalé l’échec du paiement."
+
+msgid "Choose the bank account the payment left from: nothing was posted yet."
+msgstr "Choisissez le compte bancaire d’où le paiement est parti : rien n’a encore été comptabilisé."
+
+#, python-format
+msgid "No liability account for %(kind)s in the chart: nothing was posted yet."
+msgstr "Aucun compte de passif pour %(kind)s dans le plan comptable : rien n’a encore été comptabilisé."
+
+#, python-format
+msgid "Tax payment · %(obligation)s · %(account)s · confirmation %(confirmation)s"
+msgstr "Paiement des taxes et impôts · %(obligation)s · %(account)s · confirmation %(confirmation)s"
+
+#, python-format
+msgid "Paid to %(agency)s"
+msgstr "Payé à %(agency)s"
+
+msgid "The payment has no payment date: nothing was posted yet."
+msgstr "Le paiement n’a pas de date de paiement : rien n’a encore été comptabilisé."

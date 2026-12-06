@@ -27,3 +27,10 @@ class TaxPaymentsConfig(AppConfig):
         from .status_updates import on_provider_status
 
         add_status_listener(on_provider_status)
+
+        # Posting on confirmation (G-09-T17).
+        from .posting import post_payment
+        from .status_updates import AFTER_CONFIRMED
+
+        if post_payment not in AFTER_CONFIRMED:
+            AFTER_CONFIRMED.append(post_payment)

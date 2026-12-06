@@ -29719,3 +29719,21 @@ msgstr ""
 
 msgid "The provider reported the payment as failed."
 msgstr ""
+
+msgid "Choose the bank account the payment left from: nothing was posted yet."
+msgstr ""
+
+#, python-format
+msgid "No liability account for %(kind)s in the chart: nothing was posted yet."
+msgstr ""
+
+#, python-format
+msgid "Tax payment · %(obligation)s · %(account)s · confirmation %(confirmation)s"
+msgstr ""
+
+#, python-format
+msgid "Paid to %(agency)s"
+msgstr ""
+
+msgid "The payment has no payment date: nothing was posted yet."
+msgstr ""
