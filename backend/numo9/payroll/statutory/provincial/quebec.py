@@ -103,13 +103,17 @@ def calculate(work: Work) -> ProvincialTax:
         work.add("J", j, _f("J", "annual deductions (TP-1015.3)"))
     if j1:
         work.add("J1", j1, _f("J1", "annual deductions authorised by Revenu Québec"))
+    npa = inputs.non_periodic_annual_provincial
+    if npa:
+        work.add("B_annual", npa, _f("B", "non-periodic payments added to I (bonus method)"))
     i = work.add(
         "I",
-        floor0(p * (g - f - h - csa) - j - j1),
+        floor0(p * (g - f - h - csa) + npa - j - j1),
         _f("I", "annual taxable income"),
         working=(
-            f"{number(p)} × ({money(g)} − {money(f)} − {money(h)} − {money(csa)}) − "
-            f"{money(j)} − {money(j1)}"
+            f"{number(p)} × ({money(g)} − {money(f)} − {money(h)} − {money(csa)})"
+            + (f" + {money(npa)}" if npa else "")
+            + f" − {money(j)} − {money(j1)}"
         ),
     )
     bracket = bracket_for(constants.provincial_brackets, i)

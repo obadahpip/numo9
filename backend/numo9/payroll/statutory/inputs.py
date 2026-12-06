@@ -19,6 +19,9 @@ reads the database (ADR-0016).
   ``cpp_max_age`` (``qpp_…`` for Quebec) — pensionable from the month after the minimum birthday
   to the month of the maximum one, *PM* = those months in the tax year — and the worker's
   recorded statutory status (``record_for``);
+- **bonus method** (N-04-T17, a run flagged ``bonus_method``) — the line's whole taxable
+  remuneration is the non-periodic payment *B*; the worker's regular pay per period it is added
+  to comes from ``regular_pay``;
 - **YTD** — given by the caller, else the accumulator of N-04-T03 (``ytd.ytd_for`` before this
   run: posted lines plus runs in progress paid earlier).
 
@@ -31,6 +34,7 @@ the defaults apply (contributes, insurable, nothing authorised, the edition's mu
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -60,6 +64,7 @@ from .dto import (
     GrossBases,
     RunFlags,
     TD1Input,
+    cents,
 )
 
 UNION_DUES = "union_dues"
@@ -189,6 +194,50 @@ def deductions_from(
         authorised=record.authorised_deductions,
         other_credits=record.other_credits,
         lsvcc=record.lsvcc,
+    )
+
+
+def regular_pay(run: PayRun, line: PayRunLine, periods: int) -> tuple[dict[str, Decimal], str]:
+    """Bonus method (N-04-T17): the worker's regular remuneration per pay, which the
+    non-periodic payment is added to — ``(fields of GrossBases, warning)``:
+
+    - the latest **regular** run line of the worker in the tax year (posted or in progress,
+      before this run): its taxable bases and pre-tax deductions;
+    - else the worker's pay record on the pay date: annual salary ÷ *P*, or hours per period ×
+      hourly rate (``payroll.calc.bonus_regular_estimate``);
+    - else nothing (``payroll.calc.bonus_no_regular_pay``: the payment is taxed as the year's
+      only income).
+    """
+    from numo9.payroll.models import PayBasis, PayRunType
+    from numo9.payroll.population import pay_on
+
+    from .ytd import earlier_lines
+
+    found = (
+        earlier_lines(line.worker, run.organisation, run.pay_date, before=run)
+        .filter(run__run_type=PayRunType.REGULAR)
+        .order_by("-run__pay_date", "-run_id")
+        .first()
+    )
+    if found is not None:
+        bases = stored_bases(found)
+        return {
+            "regular_taxable": _d(bases.get("taxable_federal")) + _d(bases.get("pre_tax_federal")),
+            "regular_taxable_provincial": _d(bases.get("taxable_provincial"))
+            + _d(bases.get("pre_tax_provincial")),
+            "regular_pre_tax": _d(bases.get("pre_tax_federal")),
+            "regular_pre_tax_provincial": _d(bases.get("pre_tax_provincial")),
+        }, ""
+    pay = pay_on(line.worker, None, run.pay_date)
+    if pay is None:
+        return {}, "payroll.calc.bonus_no_regular_pay"
+    if pay.pay_basis == PayBasis.SALARY:
+        amount = _d(pay.annual_salary) / Decimal(periods)
+    else:
+        amount = _d(pay.hours_per_period) * _d(pay.hourly_rate)
+    amount = cents(amount)
+    return {"regular_taxable": amount, "regular_taxable_provincial": amount}, (
+        "payroll.calc.bonus_regular_estimate"
     )
 
 
@@ -361,10 +410,18 @@ def assemble(
         warnings.append("people.td1.missing")
     if td1.prescribed_zone and not record.prescribed_zone_deduction:
         warnings.append("payroll.calc.prescribed_zone_amount")
+    periods = periods_for(run, line)
+    gross = gross_from(bases)
+    if flags["bonus_method"]:
+        # The bonus method (N-04-T17): everything the off-cycle line pays is non-periodic.
+        regular, warning = regular_pay(run, line, periods)
+        gross = dataclasses.replace(gross, bonus=gross.taxable_federal, **regular)
+        if warning:
+            warnings.append(warning)
     return CalcInput(
         pay_date=pay_date,
         province=province,
-        periods=periods_for(run, line),
+        periods=periods,
         worker_id=int(worker.pk),
         line_id=int(line.pk),
         quebec=quebec,
@@ -373,7 +430,7 @@ def assemble(
             off_cycle=bool(flags["off_cycle"]),
             bonus_method=bool(flags["bonus_method"]),
         ),
-        gross=gross_from(bases),
+        gross=gross,
         deductions=deductions_from(bases, union_dues(line, quebec), record),
         td1=td1_from(td1),
         exemptions=exemptions_for(worker, pay_date, constants, record),

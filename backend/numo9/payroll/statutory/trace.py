@@ -33,7 +33,8 @@ EI = "ei"
 QPIP = "qpip"
 FEDERAL = "federal"
 PROVINCIAL = "provincial"
-STEPS: tuple[str, ...] = (INPUTS, CPP, CPP2, QPP, QPP2, EI, QPIP, FEDERAL, PROVINCIAL)
+BONUS = "bonus"  # the bonus method (N-04-T17)
+STEPS: tuple[str, ...] = (INPUTS, CPP, CPP2, QPP, QPP2, EI, QPIP, FEDERAL, PROVINCIAL, BONUS)
 
 
 def _type_of(value: Value) -> str:

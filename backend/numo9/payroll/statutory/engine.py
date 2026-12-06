@@ -85,8 +85,10 @@ def contributions(inputs: CalcInput, constants: PayrollConstants, trace: Trace) 
 
 def calculate_line(inputs: CalcInput, constants: PayrollConstants) -> CalcResult:
     """The statutory deductions of one line (module docstring)."""
-    from . import provincial
+    from . import bonus, provincial
 
+    if bonus.applies(inputs):  # a non-periodic payment in a bonus-method run (N-04-T17)
+        return bonus.calculate(inputs, constants)
     trace = Trace(constants.edition_id, constants.edition_name)
     paid = contributions(inputs, constants, trace)
     federal = federal_tax(inputs, constants, paid, trace)

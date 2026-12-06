@@ -17,6 +17,8 @@ Base contribution (T4127 *C*; *QC* for Quebec)::
 - no contribution when the worker doesn't contribute on the pay date (under or over age,
   election, disability, contractor) — the reason is in the trace;
 - the employer contributes the same amount;
+- a non-periodic payment paid on its own (bonus method, T17: ``paid_separately``) gets no basic
+  exemption — the regular pays of the year used it;
 - the contribution is rounded half up to the cent (ADR-0016). When the room left under the
   maximum is the smaller amount, the maximum is **reached** this period (``maxima_reached``).
 
@@ -65,6 +67,13 @@ def pro_rated(maximum: Decimal, months: int) -> Decimal:
     return cents(maximum * Decimal(months) / Decimal(MONTHS_IN_YEAR))
 
 
+def paid_separately(inputs: CalcInput) -> bool:
+    """A bonus-method line holding only the non-periodic payment (no regular pay with it): T4127
+    applies no basic exemption to it — the exemption was used by the regular pays."""
+    g = inputs.gross
+    return inputs.flags.bonus_method and g.bonus > 0 and g.periodic_taxable <= 0
+
+
 def base_contribution(inputs: CalcInput, constants: PayrollConstants, trace: Trace) -> Amount:
     """T4127 *C* (or *QC*) — module docstring."""
     plan = constants.pension
@@ -94,13 +103,22 @@ def base_contribution(inputs: CalcInput, constants: PayrollConstants, trace: Tra
         f"{label} maximum contribution × PM ÷ 12",
         working=f"{money(plan.max_contribution)} × {months} ÷ {MONTHS_IN_YEAR}",
     )
-    exemption = trace.add(
-        step,
-        "exemption",
-        cents_down(plan.basic_exemption / p),
-        f"{REF}basic exemption ÷ P (third decimal dropped)",
-        working=f"{money(plan.basic_exemption)} ÷ {inputs.periods}",
-    )
+    if paid_separately(inputs):
+        exemption = trace.add(
+            step,
+            "exemption",
+            ZERO,
+            f"{REF}no basic exemption on a non-periodic payment paid separately",
+            note="payroll.calc.bonus_no_exemption",
+        )
+    else:
+        exemption = trace.add(
+            step,
+            "exemption",
+            cents_down(plan.basic_exemption / p),
+            f"{REF}basic exemption ÷ P (third decimal dropped)",
+            working=f"{money(plan.basic_exemption)} ÷ {inputs.periods}",
+        )
     room = trace.add(step, "room", floor0(maximum - d), f"{label} maximum − D")
     on_earnings = trace.add(
         step,

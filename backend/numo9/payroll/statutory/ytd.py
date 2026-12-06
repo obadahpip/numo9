@@ -23,6 +23,9 @@ and the statutory items by code (``cpp``, ``cpp2``, ``qpp``, ``qpp2``, ``ei``, `
 ``federal_tax`` / ``income_tax``, ``provincial_tax`` / ``quebec_tax`` and the ``…_employer``
 contributions).
 
+Bonus method (N-04-T17): ``non_periodic`` (*B1*) and ``f5b`` sum the non-periodic payment and its
+enhancement deduction stored in each line's trace.
+
 ``line_amounts(line)`` gives one line's contribution (the property tests sum them);
 ``plus(ytd, line)`` the YTD after a line (stubs, maxima badges).
 """
@@ -79,8 +82,15 @@ ITEM_FIELDS: dict[str, tuple[str, ...]] = {
     "federal_tax": ("federal_tax", "income_tax"),
     "provincial_tax": ("provincial_tax", "quebec_tax"),
 }
+#: YTD field ← ``PayRunLine.trace`` path (bonus method, N-04-T17): non-periodic payments (B1)
+#: and the enhancement deductions on them (F5B).
+TRACE_FIELDS: dict[str, str] = {
+    "non_periodic": "trace__inputs__gross__bonus",
+    "f5b": "trace__federal__f5b",
+}
 _CODE_FIELD: dict[str, str] = {code: name for name, codes in ITEM_FIELDS.items() for code in codes}
 MONEY = models.DecimalField(max_digits=18, decimal_places=2)
+PRECISE = models.DecimalField(max_digits=30, decimal_places=12)
 
 
 def payroll_account(organisation: Any, day: dt.date) -> str:
@@ -143,9 +153,10 @@ def _bases_of(line: PayRunLine) -> Mapping[str, Any]:
 
 def sums(rows: models.QuerySet[PayRunLine]) -> dict[str, Decimal]:
     """The YTD amount fields summed over ``rows`` (two aggregate queries + lines without bases)."""
-    totals: dict[str, Decimal] = dict.fromkeys([*BASE_FIELDS, *ITEM_FIELDS], ZERO)
+    totals: dict[str, Decimal] = dict.fromkeys([*BASE_FIELDS, *ITEM_FIELDS, *TRACE_FIELDS], ZERO)
     aggregates = rows.aggregate(
-        **{name: models.Sum(Cast(KT(f"bases__{key}"), MONEY)) for name, key in BASE_FIELDS.items()}
+        **{name: models.Sum(Cast(KT(f"bases__{key}"), MONEY)) for name, key in BASE_FIELDS.items()},
+        **{name: models.Sum(Cast(KT(path), PRECISE)) for name, path in TRACE_FIELDS.items()},
     )
     for name, value in aggregates.items():
         totals[name] += Decimal(value or 0)
@@ -194,7 +205,7 @@ def line_amounts(line: PayRunLine) -> dict[str, Decimal]:
 
 def plus(ytd: YTD, lines: Iterable[PayRunLine]) -> YTD:
     """``ytd`` with ``lines`` added (the YTD after this period)."""
-    values = {name: getattr(ytd, name) for name in (*BASE_FIELDS, *ITEM_FIELDS)}
+    values = {name: getattr(ytd, name) for name in (*BASE_FIELDS, *ITEM_FIELDS, *TRACE_FIELDS)}
     count = ytd.lines
     for line in lines:
         for name, amount in line_amounts(line).items():

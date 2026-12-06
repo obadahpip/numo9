@@ -67,7 +67,18 @@ class GrossBases:
     qpip_insurable: Decimal = ZERO  # QPIP-insurable earnings (Quebec only)
     gross_cash: Decimal = ZERO
     taxable_benefits: Decimal = ZERO
-    bonus: Decimal = ZERO  # B1 — non-periodic payments in the period (bonus method, T17)
+    bonus: Decimal = ZERO  # B — non-periodic payments in the period (bonus method, T17)
+    # Bonus method (T17): the worker's regular remuneration per pay, used to annualise when the
+    # line holds only the non-periodic payment (an off-cycle bonus run) — I and F of a regular pay.
+    regular_taxable: Decimal = ZERO
+    regular_taxable_provincial: Decimal = ZERO
+    regular_pre_tax: Decimal = ZERO
+    regular_pre_tax_provincial: Decimal = ZERO
+
+    @property
+    def periodic_taxable(self) -> Decimal:
+        """The periodic part of *I*: the taxable remuneration less the non-periodic payment."""
+        return self.taxable_federal - self.bonus
 
 
 @dataclass(frozen=True)
@@ -161,6 +172,8 @@ class YTD:
     qpip_employer: Decimal = ZERO
     federal_tax: Decimal = ZERO
     provincial_tax: Decimal = ZERO
+    non_periodic: Decimal = ZERO  # B1 — non-periodic payments earlier in the year (bonus method)
+    f5b: Decimal = ZERO  # F5B YTD — CPP / QPP enhancement deductions on those payments
     lines: int = 0  # how many earlier lines were summed
     pending_lines: int = 0  # … of which on runs not yet posted
 
@@ -183,6 +196,10 @@ class CalcInput:
     ytd: YTD = field(default_factory=YTD)
     ei_employer_multiplier: Decimal | None = None  # None = the edition's; else a reduced rate
     warnings: tuple[str, ...] = ()
+    # Bonus method (T17): annual non-periodic amount added to the annual taxable income — federal
+    # A (and so the provincial A) and the Quebec I. Set by ``bonus`` only; 0 for a periodic pay.
+    non_periodic_annual: Decimal = ZERO
+    non_periodic_annual_provincial: Decimal = ZERO
 
     @property
     def tax_year(self) -> int:
@@ -246,12 +263,14 @@ class FederalTax:
     k3: Decimal = ZERO  # K3 — other authorised credits
     k4: Decimal = ZERO  # K4 — Canada employment credit
     f5a: Decimal = ZERO  # F5A — CPP / QPP enhancement deduction of the period
+    f5b: Decimal = ZERO  # F5B — CPP / QPP enhancement deduction on the non-periodic payment
     t3: Decimal = ZERO  # T3 — annual basic federal tax
     lcf: Decimal = ZERO  # LCF — labour-sponsored funds credit
     abatement: Decimal = ZERO  # Quebec abatement (16.5 % of T3)
     t1: Decimal = ZERO  # T1 — annual federal tax payable
     per_period: Decimal = ZERO  # T1 ÷ P, rounded
     additional: Decimal = ZERO  # L — additional tax per pay (TD1)
+    bonus_tax: Decimal = ZERO  # bonus method: the part of per_period that is tax on the payment
 
     @property
     def total(self) -> Decimal:
@@ -268,6 +287,7 @@ class ProvincialTax:
     t2: Decimal = ZERO  # T2 — annual provincial tax payable (Quebec: annual QC tax)
     per_period: Decimal = ZERO  # T2 ÷ P, rounded
     additional: Decimal = ZERO  # additional provincial tax per pay (TP-1015.3)
+    bonus_tax: Decimal = ZERO  # bonus method: the part of per_period that is tax on the payment
     details: Mapping[str, Decimal] = field(default_factory=_frozen)  # T4, V1, V2, S, KP …
     warnings: tuple[str, ...] = ()
 
