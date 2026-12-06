@@ -78,6 +78,7 @@ nav:
       - "ADR-0013 — Sheets grid and formula engine": adr/0013-sheets-grid-and-formula-engine.md
       - "ADR-0014 — Formula Registry": adr/0014-formula-registry.md
       - "ADR-0015 — Payroll constants as versioned data": adr/0015-payroll-constants-as-versioned-data.md
+      - "ADR-0016 — Statutory calculation architecture": adr/0016-statutory-calculation-architecture.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md

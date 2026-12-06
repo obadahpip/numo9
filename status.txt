@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1795   Remaining: 992   Progress: 64.41%
+TOTAL ATOMIC TASKS: 2787   Completed: 1796   Remaining: 991   Progress: 64.44%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2229,7 +2229,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ N-13-T13 — i18n + docs (rules table with sources, client confirmation)
 
 [N-04]
-❌ N-04-T01 — Calculation architecture note: pure functions, input/output DTOs, trace object, rounding policy (ADR-006)
+✅ N-04-T01 — Calculation architecture note: pure functions, input/output DTOs, trace object, rounding policy (ADR-006)
 ❌ N-04-T02 — Input DTO assembly: gross by base (taxable, pensionable, insurable, QPIP-insurable), period count P, TD1 claims, YTD per worker per tax year
 ❌ N-04-T03 — YTD accumulator service (per worker, employer BN/RP, tax year; incl. posted & current-run lines)
 ❌ N-04-T04 — Calculation trace object (variable, value, formula ref, edition)
