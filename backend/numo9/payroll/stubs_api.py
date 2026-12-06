@@ -9,6 +9,10 @@
   run, its versions (who, when, why), the line and journal for the drill-down; ``GET
   stubs/<id>/pdf`` — a 5-minute signed URL of its PDF (``?download=1`` as an attachment; 409
   while it isn't ready);
+- ``POST stubs/<id>/reissue`` ``{"reason", "source_run"?}`` — re-issue after a correction
+  (N-05-T10): 202 with the new pending version (made by the generation job, current once
+  ready; the old version kept); 409 ``payroll.stubs.reason_required`` / ``not_current`` /
+  ``reissue_pending``;
 - ``POST runs/<id>/tieout`` — check the register against the payroll journal again (the stored
   result; a failure alerts like the check after posting);
 - ``GET reports/register`` — the payroll register (K-01 ``payroll_register``: ``run`` or
@@ -289,6 +293,35 @@ class StubPdfView(APIView):
         )
 
 
+class StubReissueView(APIView):
+    queryset = PayStub._base_manager.none()
+
+    @requires_permission(RUNS_POST.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payroll_stub_reissue",
+        summary="Re-issue a pay stub after a correction: a new version, the old one kept",
+        request=OpenApiTypes.OBJECT,
+        responses={202: OpenApiTypes.OBJECT, 409: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        data = request.data if isinstance(request.data, dict) else {}
+        stub = _stub(public_id)
+        source = None
+        if data.get("source_run"):
+            source = _run(data["source_run"])
+        try:
+            created = service.reissue(
+                stub, acting_user(), str(data.get("reason") or ""), source_run=source
+            )
+        except PayRunRefused as error:
+            return refused(error)
+        return Response(
+            {**stub_row(created, created.version), "replaces": str(stub.public_id)},
+            status=status.HTTP_202_ACCEPTED,
+        )
+
+
 class RunTieOutView(APIView):
     queryset = PayRun._base_manager.none()
 
@@ -388,6 +421,7 @@ __all__ = [
     "RegisterView",
     "RunStubsView",
     "RunTieOutView",
+    "StubReissueView",
     "StubDetailView",
     "StubPdfView",
     "run_stubs",

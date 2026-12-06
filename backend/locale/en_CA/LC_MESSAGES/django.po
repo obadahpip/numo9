@@ -28382,3 +28382,12 @@ msgstr ""
 
 msgid "%(run)s isn't posted: there is no payroll journal to tie out to."
 msgstr ""
+
+msgid "Say why the stub is re-issued (at least %(min)d characters)."
+msgstr ""
+
+msgid "Version %(version)s isn't the current stub: re-issue the current one."
+msgstr ""
+
+msgid "A new version of this stub is already being made."
+msgstr ""

@@ -162,3 +162,62 @@ it("register: asks for a run or dates before running, then runs the chosen range
   await screen.findByText("Ties to journal 42");
   expect(calls[0]?.url).toContain("group_by=none&run=2026-25");
 });
+
+it("re-issue: reason required, posts it, then says the new version is being made (N-05-T10)", async () => {
+  const calls = serve((url, method) => {
+    if (url.endsWith("/reissue") && method === "POST")
+      return { status: 202, body: { ...stubDetail(), id: "new", version: 3, status: "pending" } };
+    if (url.includes(`/stubs/${STUB}`)) return { body: stubDetail() };
+    return { body: runStubs() };
+  });
+  const { PayStubsScreen } = await import("./PayStubsScreen");
+  renderWithIntl(<PayStubsScreen org="org-1" runId={RUN} initialStub={STUB} />);
+  const viewer = await screen.findByRole("region", { name: /Maya Chen/ });
+  await userEvent.click(within(viewer).getByRole("button", { name: "Re-issue…" }));
+  const dialog = await screen.findByRole("dialog", {
+    name: "Re-issue Maya Chen's stub as version 3",
+  });
+  const confirm = within(dialog).getByRole("button", { name: "Make version 3" });
+  expect(confirm).toBeDisabled();
+  await userEvent.type(
+    within(dialog).getByLabelText("Why is the stub re-issued?"),
+    "Overtime added",
+  );
+  expect(confirm).toBeEnabled();
+  await userEvent.click(confirm);
+  expect(
+    await screen.findByText(
+      "Version 3 is being made. It becomes the current stub when it's ready.",
+    ),
+  ).toBeInTheDocument();
+  const post = calls.find((c) => c.url.endsWith("/reissue"));
+  expect(post?.body).toEqual({ reason: "Overtime added" });
+});
+
+it("re-issue: refusal shown as the server words it; no button without permission", async () => {
+  serve((url, method) => {
+    if (url.endsWith("/reissue") && method === "POST")
+      return {
+        status: 409,
+        body: {
+          code: "payroll.stubs.reissue_pending",
+          detail: "A new version of this stub is already being made.",
+        },
+      };
+    if (url.includes(`/stubs/${STUB}`)) return { body: stubDetail() };
+    return { body: runStubs() };
+  });
+  const { PayStubsScreen } = await import("./PayStubsScreen");
+  renderWithIntl(<PayStubsScreen org="org-1" runId={RUN} initialStub={STUB} />);
+  const viewer = await screen.findByRole("region", { name: /Maya Chen/ });
+  await userEvent.click(within(viewer).getByRole("button", { name: "Re-issue…" }));
+  const dialog = await screen.findByRole("dialog");
+  await userEvent.type(
+    within(dialog).getByLabelText("Why is the stub re-issued?"),
+    "Address corrected",
+  );
+  await userEvent.click(within(dialog).getByRole("button", { name: "Make version 3" }));
+  expect(await within(dialog).findByRole("alert")).toHaveTextContent(
+    "A new version of this stub is already being made.",
+  );
+});

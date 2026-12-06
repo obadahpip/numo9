@@ -30112,6 +30112,15 @@ msgstr "Ce talon de paie n’est pas encore prêt."
 msgid "%(run)s isn't posted: there is no payroll journal to tie out to."
 msgstr "%(run)s n’est pas comptabilisée : il n’y a aucune écriture de paie avec laquelle établir la concordance."
 
+msgid "Say why the stub is re-issued (at least %(min)d characters)."
+msgstr "Indiquez pourquoi le talon est réémis (au moins %(min)d caractères)."
+
+msgid "Version %(version)s isn't the current stub: re-issue the current one."
+msgstr "La version %(version)s n’est pas le talon en vigueur : réémettez le talon en vigueur."
+
+msgid "A new version of this stub is already being made."
+msgstr "Une nouvelle version de ce talon est déjà en préparation."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

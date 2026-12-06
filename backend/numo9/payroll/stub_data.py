@@ -277,17 +277,21 @@ class StubData:
 # ---- year to date ------------------------------------------------------------------------------
 
 
-def ytd_lines(run: PayRun, workers: Iterable[Any]) -> models.QuerySet[PayRunLine]:
+def ytd_lines(
+    run: PayRun, workers: Iterable[Any], *, same_day_all: bool = False
+) -> models.QuerySet[PayRunLine]:
     """The lines whose amounts make up the YTD of ``workers`` on ``run``'s stubs (module
-    docstring): posted / paid runs of the tax year up to the pay date, plus ``run`` itself."""
+    docstring): posted / paid runs of the tax year up to the pay date, plus ``run`` itself.
+    ``same_day_all`` (a re-issue, N-05-T10): every posted run of the pay date counts, also one
+    created after ``run`` (the correction behind the re-issue)."""
     start = dt.date(run.pay_date.year, 1, 1)
+    same_day = models.Q(run__pay_date=run.pay_date)
+    if not same_day_all:
+        same_day &= models.Q(run_id__lt=run.pk)
     earlier = (
         models.Q(run__status__in=sorted(POSTED_STATUSES))
         & models.Q(run__pay_date__gte=start)
-        & (
-            models.Q(run__pay_date__lt=run.pay_date)
-            | models.Q(run__pay_date=run.pay_date, run_id__lt=run.pk)
-        )
+        & (models.Q(run__pay_date__lt=run.pay_date) | same_day)
         & ~models.Q(run__run_type=PayRunType.REVERSAL)
     )
     return PayRunLine.objects.filter(
@@ -301,9 +305,11 @@ def _row_key(kind: str, code: str, item_type_id: int | None) -> str:
     return f"{kind}:{code}:{item_type_id or ''}"
 
 
-def _ytd_by_worker(run: PayRun, workers: list[Any]) -> tuple[dict[Any, dict[str, Any]], ...]:
+def _ytd_by_worker(
+    run: PayRun, workers: list[Any], *, same_day_all: bool = False
+) -> tuple[dict[Any, dict[str, Any]], ...]:
     """Per worker id: ``{row key: (amount, kind, code, item type id)}`` and the net / gross sums."""
-    lines = ytd_lines(run, workers)
+    lines = ytd_lines(run, workers, same_day_all=same_day_all)
     items: dict[Any, dict[str, Any]] = defaultdict(dict)
     for row in (
         PayRunItem.objects.filter(line__in=lines)
@@ -532,16 +538,23 @@ def _lines(run: PayRun, only: Iterable[int] | None = None) -> list[PayRunLine]:
 
 
 def assemble_run(
-    run: PayRun, *, include_employer: bool = True, lines: Iterable[int] | None = None
+    run: PayRun,
+    *,
+    include_employer: bool = True,
+    lines: Iterable[int] | None = None,
+    reissue: bool = False,
 ) -> list[StubData]:
-    """One ``StubData`` per line of ``run`` (or of the line ids ``lines``), YTD in two queries."""
+    """One ``StubData`` per line of ``run`` (or of the line ids ``lines``), YTD in two queries;
+    ``reissue``: the YTD counts every posted run of the pay date (``ytd_lines``)."""
     from numo9.tenancy.context import org_context
 
     with org_context(run.organisation):
         found = _lines(run, lines)
         if not found:
             return []
-        items_ytd, sums = _ytd_by_worker(run, [line.worker_id for line in found])
+        items_ytd, sums = _ytd_by_worker(
+            run, [line.worker_id for line in found], same_day_all=reissue
+        )
         employer = employer_party(run.organisation)
         return [
             _build(

@@ -12075,7 +12075,17 @@
       "versionLine": "{date} · {name}",
       "versions": "Versions",
       "viewerTitle": "{name} — talon {number}",
-      "ytd": "Cumul {amount}"
+      "ytd": "Cumul {amount}",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "reissue": "Réémettre…",
+      "reissueConfirm": "Produire la version {version}",
+      "reissueFailed": "Le talon n’a pas pu être réémis. Réessayez dans un instant.",
+      "reissueHelp": "Une nouvelle version est produite à partir des montants actuels de la paie et porte la mention « Talon réémis — remplace la version {version} ». La version {version} est conservée et reste téléchargeable.",
+      "reissueHint": "Au moins {min} caractères. L’employé voit le motif sur le nouveau talon.",
+      "reissueReason": "Pourquoi le talon est-il réémis?",
+      "reissueStarted": "La version {version} est en préparation. Elle deviendra le talon en vigueur une fois prête.",
+      "reissueTitle": "Réémettre le talon de {name} en version {version}"
     }
   },
   "formulas": {

@@ -58,6 +58,11 @@ urlpatterns = [
         stubs_api.StubPdfView.as_view(),
         name="payroll-stub-pdf",
     ),
+    path(
+        f"{ORG}stubs/<uuid:public_id>/reissue",
+        stubs_api.StubReissueView.as_view(),
+        name="payroll-stub-reissue",
+    ),
     path(f"{ORG}reports/register", stubs_api.RegisterView.as_view(), name="payroll-register"),
     # Earnings, deductions and benefits (N-03-T12).
     path(f"{ORG}item-types", IT.ItemTypeListView.as_view(), name="payroll-item-types"),

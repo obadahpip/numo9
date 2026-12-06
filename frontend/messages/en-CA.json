@@ -12075,7 +12075,17 @@
       "versionLine": "{date} · {name}",
       "versions": "Versions",
       "viewerTitle": "{name} — stub {number}",
-      "ytd": "YTD {amount}"
+      "ytd": "YTD {amount}",
+      "cancel": "Cancel",
+      "close": "Close",
+      "reissue": "Re-issue…",
+      "reissueConfirm": "Make version {version}",
+      "reissueFailed": "The stub couldn't be re-issued. Try again in a moment.",
+      "reissueHelp": "A new version is made from the pay run's figures as they stand now and stamped “Re-issued — replaces version {version}”. Version {version} is kept and stays downloadable.",
+      "reissueHint": "At least {min} characters. The employee sees the reason on the new stub.",
+      "reissueReason": "Why is the stub re-issued?",
+      "reissueStarted": "Version {version} is being made. It becomes the current stub when it's ready.",
+      "reissueTitle": "Re-issue {name}'s stub as version {version}"
     }
   },
   "formulas": {

@@ -205,6 +205,50 @@ export const sm = defineMessages({
     defaultMessage: "Kept",
     description: "Marks an older version that is kept",
   },
+  // ---- re-issue (N-05-T10) -------------------------------------------------------------------
+  reissue: {
+    id: "payroll.stubs.reissue",
+    defaultMessage: "Re-issue…",
+    description: "Button: re-issue the stub after a correction",
+  },
+  reissueTitle: {
+    id: "payroll.stubs.reissueTitle",
+    defaultMessage: "Re-issue {name}'s stub as version {version}",
+    description: "Title of the re-issue dialog",
+  },
+  reissueHelp: {
+    id: "payroll.stubs.reissueHelp",
+    defaultMessage:
+      "A new version is made from the pay run's figures as they stand now and stamped “Re-issued — replaces version {version}”. Version {version} is kept and stays downloadable.",
+    description: "What a re-issue does",
+  },
+  reissueReason: {
+    id: "payroll.stubs.reissueReason",
+    defaultMessage: "Why is the stub re-issued?",
+    description: "Label of the reason field",
+  },
+  reissueHint: {
+    id: "payroll.stubs.reissueHint",
+    defaultMessage: "At least {min} characters. The employee sees the reason on the new stub.",
+    description: "Hint under the reason field",
+  },
+  reissueConfirm: {
+    id: "payroll.stubs.reissueConfirm",
+    defaultMessage: "Make version {version}",
+    description: "Button: confirm the re-issue",
+  },
+  reissueStarted: {
+    id: "payroll.stubs.reissueStarted",
+    defaultMessage: "Version {version} is being made. It becomes the current stub when it's ready.",
+    description: "Shown after a re-issue was started",
+  },
+  reissueFailed: {
+    id: "payroll.stubs.reissueFailed",
+    defaultMessage: "The stub couldn't be re-issued. Try again in a moment.",
+    description: "Error without a server reason",
+  },
+  cancel: { id: "payroll.stubs.cancel", defaultMessage: "Cancel", description: "Button" },
+  close: { id: "payroll.stubs.close", defaultMessage: "Close", description: "Dialog close label" },
   pickOne: {
     id: "payroll.stubs.pickOne",
     defaultMessage: "Choose an employee to see the stub.",
