@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
-import jsonschema  # type: ignore[import-untyped]  # installed with drf-spectacular
+import jsonschema  # type: ignore[import-untyped, unused-ignore]  # installed with drf-spectacular
 import pytest
 import yaml
 from django.core.management import call_command

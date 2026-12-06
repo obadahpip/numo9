@@ -33,6 +33,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.accounts.models import Locale
+from numo9.catalogue.drf import CORE, requires_feature
 from numo9.i18n.errors import api_error
 from numo9.rbac.drf import PUBLIC, requires_permission
 
@@ -222,6 +223,7 @@ class _PublicView(APIView):
 
 class PublicPageListView(_PublicView):
     @requires_permission(PUBLIC)
+    @requires_feature(CORE)  # the public website content: no organisation, no product
     @extend_schema(
         operation_id="public_cms_pages",
         summary="Website: published pages of a language (cached 60 s)",
@@ -254,6 +256,7 @@ class PublicPageListView(_PublicView):
 
 class PublicPageView(_PublicView):
     @requires_permission(PUBLIC)
+    @requires_feature(CORE)  # the public website content: no organisation, no product
     @extend_schema(
         operation_id="public_cms_page",
         summary="Website: one published page with its blocks (cached 60 s)",
@@ -288,6 +291,7 @@ def _post_summary(post: BlogPost) -> dict[str, Any]:
 
 class PublicBlogListView(_PublicView):
     @requires_permission(PUBLIC)
+    @requires_feature(CORE)  # the public website content: no organisation, no product
     @extend_schema(
         operation_id="public_cms_blog",
         summary="Website: published blog articles, newest first (cached 60 s)",
@@ -325,6 +329,7 @@ class PublicBlogListView(_PublicView):
 
 class PublicBlogPostView(_PublicView):
     @requires_permission(PUBLIC)
+    @requires_feature(CORE)  # the public website content: no organisation, no product
     @extend_schema(
         operation_id="public_cms_blog_post",
         summary="Website: one published blog article (cached 60 s)",
@@ -361,6 +366,7 @@ class PublicBlogPostView(_PublicView):
 
 class PublicFaqView(_PublicView):
     @requires_permission(PUBLIC)
+    @requires_feature(CORE)  # the public website content: no organisation, no product
     @extend_schema(
         operation_id="public_cms_faq",
         summary="Website: published FAQ items in order (cached 60 s)",

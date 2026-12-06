@@ -33,6 +33,7 @@ from PIL import Image, UnidentifiedImageError
 from rest_framework.request import Request
 from rest_framework.views import APIView
 
+from numo9.catalogue.drf import CORE, requires_feature
 from numo9.files.storage import put_bytes, safe_filename, signed_key_url
 from numo9.i18n.errors import api_error
 from numo9.rbac.drf import PUBLIC, requires_permission
@@ -152,6 +153,7 @@ class PublicMediaView(APIView):
     authentication_classes: list[type] = []  # website images: the same for everyone
 
     @requires_permission(PUBLIC)
+    @requires_feature(CORE)  # the public website content: no organisation, no product
     @extend_schema(
         operation_id="public_cms_media",
         summary="Website image: redirect to a short-lived signed address (original or rendition)",

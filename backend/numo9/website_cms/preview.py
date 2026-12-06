@@ -24,6 +24,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from numo9.catalogue.drf import CORE, requires_feature
 from numo9.i18n.errors import api_error
 from numo9.rbac.drf import PUBLIC, requires_permission
 
@@ -63,6 +64,7 @@ class PreviewPageView(APIView):
     authentication_classes: list[type] = []  # the signed token is the credential
 
     @requires_permission(PUBLIC)
+    @requires_feature(CORE)  # the public website content: no organisation, no product
     @extend_schema(
         operation_id="public_cms_preview",
         summary="Website preview: a page's latest (unpublished) revision for a signed token",
