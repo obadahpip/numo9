@@ -3,13 +3,14 @@
 ``active_gateway(organisation=…)`` / ``active_gateway(practice=…)`` — the owner's active
 ``PaymentGatewayAccount`` (``None`` when not connected).
 
-``connect(owner, user)`` — the owner's active account, created if there is none: a local row is
-made first (the owner row locked; the database allows one active account per owner, P-01-T03),
-then the Express account is created at Stripe with the idempotency key ``numo9-connect-<row>``
-and its id and status stored. Calling it again — a double click, a retry after a timeout, two
-tabs — returns the same row and never creates a second Stripe account: an account id already
-stored is reused, and a retried creation sends the same idempotency key (Stripe answers with the
-account it already made).
+``connect(owner, user)`` — the owner's active account, created if there is none (an organisation's
+also gets its accounting mapping, ``accounts.ensure_accounts``, P-01-T08): a local row is made
+first (the owner row locked; the database allows one active account per owner, P-01-T03), then the
+Express account is created at Stripe with the idempotency key ``numo9-connect-<row>`` and its id
+and status stored. Calling it again — a double click, a retry after a timeout, two tabs — returns
+the same row and never creates a second Stripe account: an account id already stored is reused, and
+a retried creation sends the same idempotency key (Stripe answers with the account it already
+made).
 
 ``connect_standard(owner, code, user)`` — ADR-0017's alternative: an existing Standard account
 connected by OAuth (the authorisation code is exchanged for the account id).
@@ -119,7 +120,7 @@ def connect(
     """The owner's active Express account, created once (module docstring)."""
     row = _locked_row(owner, user, GatewayTopology.EXPRESS)
     if row.stripe_account_id:
-        return row
+        return _with_accounts(row, user)
     created = get_gateway().create_account(
         email=email or str(getattr(user, "email", "") or ""),
         business_name=str(owner.name),
@@ -135,7 +136,14 @@ def connect(
         if not row.stripe_account_id:
             row.stripe_account_id = account_id
             apply_account(row, created)
-    return row
+    return _with_accounts(row, user)
+
+
+def _with_accounts(row: PaymentGatewayAccount, user: Any) -> PaymentGatewayAccount:
+    """An organisation's gateway gets its clearing / fee / payout mapping (P-01-T08)."""
+    from .accounts import ensure_accounts
+
+    return ensure_accounts(row, user) if row.organisation_id else row
 
 
 def connect_standard(owner: Organisation | Practice, code: str, user: Any = None) -> Any:
@@ -150,7 +158,7 @@ def connect_standard(owner: Organisation | Practice, code: str, user: Any = None
         row.stripe_account_id = account_id
         row.topology = GatewayTopology.STANDARD
         apply_account(row, gateway.retrieve_account(account_id))
-    return row
+    return _with_accounts(row, user)
 
 
 def _require_account(row: PaymentGatewayAccount) -> str:

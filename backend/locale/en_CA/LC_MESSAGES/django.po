@@ -30618,3 +30618,18 @@ msgstr ""
 
 msgid "Stripe needs a few more details before you can accept payments."
 msgstr ""
+
+msgid "Choose a bank account of type Clearing for Stripe payments."
+msgstr ""
+
+msgid "Choose an active expense account for Stripe's processing fees."
+msgstr ""
+
+msgid "Choose the bank account Stripe pays out to (not a clearing account)."
+msgstr ""
+
+msgid "Only an organisation's Stripe account posts to a chart of accounts."
+msgstr ""
+
+msgid "Payments land in the clearing account until Stripe pays them out; payouts post to the payouts bank account with Stripe's fees as an expense."
+msgstr ""
