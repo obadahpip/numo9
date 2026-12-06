@@ -5,6 +5,7 @@ from django.urls import path, re_path
 from . import views
 from .resources import (
     accounts,
+    attachments,
     banking,
     bills,
     contacts,
@@ -81,6 +82,7 @@ urlpatterns = [
     path("pay-runs", payroll.PayRunList.as_view(), name="pay-runs"),
     path("pay-runs/<uuid:public_id>", payroll.PayRunDetail.as_view(), name="pay-run"),
     path("stock-levels", stock.StockLevelList.as_view(), name="stock-levels"),
+    path("attachments", attachments.AttachmentUpload.as_view(), name="attachments"),
     path("reports/<str:report>", reports.ReportView.as_view(), name="report"),
     path("items", items.ItemList.as_view(), name="items"),
     path("items/<uuid:public_id>", items.ItemDetail.as_view(), name="item"),

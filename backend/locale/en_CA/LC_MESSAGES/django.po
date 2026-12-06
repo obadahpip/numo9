@@ -28671,3 +28671,6 @@ msgstr ""
 
 msgid "Unknown kind. Use one of: %(allowed)s."
 msgstr ""
+
+msgid "Send record_type and record_id together, or neither."
+msgstr ""
