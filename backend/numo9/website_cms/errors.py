@@ -69,6 +69,9 @@ SCHEDULE_IN_PAST = define(
 )
 NOT_SCHEDULED = define("cms.page.not_scheduled", _("This page isn't scheduled."))
 NOT_PUBLISHED = define("cms.page.not_published", _("This page isn't on the site."))
+REVISION_NOT_FOUND = define(
+    "cms.page.revision_not_found", _("There's no version %(number)s of this page.")
+)
 
 
 class CmsError(Exception):

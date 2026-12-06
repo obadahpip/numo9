@@ -137,3 +137,19 @@ The Django admin (`/admin/website_cms/`) is the editor:
   is stored.
 - **Blog posts** and **FAQ items** — standard admin forms; rich text sanitised on save; a scheduled
   post needs its time.
+
+## Revisions: history, comparison, rollback (Q-03-T05)
+
+`numo9.website_cms.revisions`:
+
+- `history(page_locale)` — every revision newest first (who, when, note, restored from);
+- `compare(older, newer)` — page fields changed, blocks **added / removed / changed / moved by
+  block id** (a moved block is not reported as removed and added), and a line diff of a readable
+  text form (page fields, then each block's data as sorted JSON);
+- `rollback(page_locale, number)` — writes a **new** revision with the chosen revision's content,
+  `restored_from` set and the note "Restored from version *n*". The content is validated again (an
+  image archived since is reported) and the published version doesn't change until *Publish*.
+
+Admin screens: *History and earlier versions* (from the editor) lists the versions with "on the
+site" / "latest" markers, *Compare with previous* and *Restore version n* (POST only); the
+comparison screen shows the summary and the coloured line diff.

@@ -34,6 +34,7 @@
     </ul>
   </nav>
 
+  {% if page_locale.latest_revision %}<p><a href="{% url 'admin:website_cms_page_history' page.pk locale %}">{% translate "History and earlier versions" %}</a></p>{% endif %}
   <section class="module" aria-labelledby="cms-status-heading">
     <h2 id="cms-status-heading">{% translate "Status" %}</h2>
     <dl class="cms-status">

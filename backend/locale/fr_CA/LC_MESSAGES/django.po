@@ -30767,6 +30767,81 @@ msgstr "Les modifications de cet écran ne sont pas encore enregistrées."
 msgid "Save and publish"
 msgstr "Enregistrer et publier"
 
+msgid "History of “%(page)s” — %(language)s"
+msgstr "Historique de « %(page)s » — %(language)s"
+
+msgid "Version %(older)s → version %(newer)s"
+msgstr "Version %(older)s → version %(newer)s"
+
+msgid "This version can't be restored as it is:"
+msgstr "Cette version ne peut pas être restaurée telle quelle :"
+
+msgid "Version %(old)s restored as version %(new)s. Publish it to put it on the site."
+msgstr "Version %(old)s restaurée comme version %(new)s. Publiez-la pour la mettre sur le site."
+
+msgid "There's no version %(number)s of this page."
+msgstr "Il n’y a pas de version %(number)s de cette page."
+
+msgid "Restored from version %(number)s"
+msgstr "Restaurée à partir de la version %(number)s"
+
+msgid "Back to the history"
+msgstr "Retour à l’historique"
+
+msgid "These two versions have the same content."
+msgstr "Ces deux versions ont le même contenu."
+
+msgid "Page fields changed:"
+msgstr "Champs de la page modifiés :"
+
+msgid "Blocks added:"
+msgstr "Blocs ajoutés :"
+
+msgid "Blocks removed:"
+msgstr "Blocs retirés :"
+
+msgid "Blocks changed:"
+msgstr "Blocs modifiés :"
+
+msgid "Blocks moved:"
+msgstr "Blocs déplacés :"
+
+msgid "Line by line"
+msgstr "Ligne par ligne"
+
+msgid "Back to the editor"
+msgstr "Retour à l’éditeur"
+
+msgid "Every saved version, newest first. Restoring a version saves it again as a new version."
+msgstr "Chaque version enregistrée, de la plus récente à la plus ancienne. Restaurer une version l’enregistre de nouveau comme nouvelle version."
+
+msgid "Saved"
+msgstr "Enregistrée"
+
+msgid "By"
+msgstr "Par"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "on the site"
+msgstr "sur le site"
+
+msgid "latest"
+msgstr "la plus récente"
+
+msgid "copy of version %(n)s"
+msgstr "copie de la version %(n)s"
+
+msgid "Compare with previous"
+msgstr "Comparer avec la précédente"
+
+msgid "Restore version %(n)s"
+msgstr "Restaurer la version %(n)s"
+
+msgid "History and earlier versions"
+msgstr "Historique et versions antérieures"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

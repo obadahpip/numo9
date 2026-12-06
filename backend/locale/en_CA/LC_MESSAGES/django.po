@@ -29037,3 +29037,78 @@ msgstr ""
 
 msgid "Save and publish"
 msgstr ""
+
+msgid "History of “%(page)s” — %(language)s"
+msgstr ""
+
+msgid "Version %(older)s → version %(newer)s"
+msgstr ""
+
+msgid "This version can't be restored as it is:"
+msgstr ""
+
+msgid "Version %(old)s restored as version %(new)s. Publish it to put it on the site."
+msgstr ""
+
+msgid "There's no version %(number)s of this page."
+msgstr ""
+
+msgid "Restored from version %(number)s"
+msgstr ""
+
+msgid "Back to the history"
+msgstr ""
+
+msgid "These two versions have the same content."
+msgstr ""
+
+msgid "Page fields changed:"
+msgstr ""
+
+msgid "Blocks added:"
+msgstr ""
+
+msgid "Blocks removed:"
+msgstr ""
+
+msgid "Blocks changed:"
+msgstr ""
+
+msgid "Blocks moved:"
+msgstr ""
+
+msgid "Line by line"
+msgstr ""
+
+msgid "Back to the editor"
+msgstr ""
+
+msgid "Every saved version, newest first. Restoring a version saves it again as a new version."
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "By"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "on the site"
+msgstr ""
+
+msgid "latest"
+msgstr ""
+
+msgid "copy of version %(n)s"
+msgstr ""
+
+msgid "Compare with previous"
+msgstr ""
+
+msgid "Restore version %(n)s"
+msgstr ""
+
+msgid "History and earlier versions"
+msgstr ""

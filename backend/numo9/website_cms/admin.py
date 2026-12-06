@@ -34,7 +34,7 @@ from django.utils.translation import gettext_lazy as _
 
 from numo9.accounts.models import Locale
 
-from . import blocks, editor, services
+from . import blocks, editor, revisions, services
 from .access import can_edit
 from .errors import CmsError
 from .models import BlogPost, ContentStatus, FAQItem, Page, PageLocale
@@ -172,12 +172,105 @@ class PageAdmin(CmsAdminMixin, _PageAdminBase):
                 self.admin_site.admin_view(self.locale_view),
                 name="website_cms_page_locale",
             ),
+            path(
+                "<int:page_id>/locale/<str:locale>/history/",
+                self.admin_site.admin_view(self.revision_history_view),
+                name="website_cms_page_history",
+            ),
+            path(
+                "<int:page_id>/locale/<str:locale>/compare/",
+                self.admin_site.admin_view(self.compare_view),
+                name="website_cms_page_compare",
+            ),
+            path(
+                "<int:page_id>/locale/<str:locale>/rollback/<int:number>/",
+                self.admin_site.admin_view(self.rollback_view),
+                name="website_cms_page_rollback",
+            ),
         ]
         return own + super().get_urls()
 
     @staticmethod
     def locale_url(page: Page, locale: str) -> str:
         return reverse("admin:website_cms_page_locale", args=[page.pk, locale])
+
+    def _page_locale_or_404(
+        self, request: HttpRequest, page_id: int, locale: str
+    ) -> tuple[Page, PageLocale]:
+        if not can_edit(request.user):
+            raise PermissionDenied
+        if locale not in Locale.values:
+            raise Http404
+        page = get_object_or_404(Page, pk=page_id)
+        page_locale = services.locale_of(page, locale)
+        if page_locale is None:
+            raise Http404
+        return page, page_locale
+
+    def revision_history_view(
+        self, request: HttpRequest, page_id: int, locale: str
+    ) -> HttpResponse:
+        page, page_locale = self._page_locale_or_404(request, page_id, locale)
+        context = self._context(
+            request,
+            page,
+            locale,
+            title=gettext("History of “%(page)s” — %(language)s")
+            % {"page": page.key, "language": dict(Locale.choices)[locale]},
+            revisions=revisions.history(page_locale),
+            editor_url=self.locale_url(page, locale),
+        )
+        return TemplateResponse(request, "admin/website_cms/page/history.html", context)
+
+    def compare_view(self, request: HttpRequest, page_id: int, locale: str) -> HttpResponse:
+        page, page_locale = self._page_locale_or_404(request, page_id, locale)
+        try:
+            newer = revisions.get_revision(page_locale, int(request.GET.get("to", "0")))
+            older = revisions.get_revision(
+                page_locale, int(request.GET.get("from", str(newer.number - 1)))
+            )
+        except (CmsError, ValueError) as missing:
+            raise Http404 from missing
+        context = self._context(
+            request,
+            page,
+            locale,
+            title=gettext("Version %(older)s → version %(newer)s")
+            % {"older": older.number, "newer": newer.number},
+            comparison=revisions.compare(older, newer),
+            history_url=reverse("admin:website_cms_page_history", args=[page.pk, locale]),
+        )
+        return TemplateResponse(request, "admin/website_cms/page/compare.html", context)
+
+    def rollback_view(
+        self, request: HttpRequest, page_id: int, locale: str, number: int
+    ) -> HttpResponse:
+        page, page_locale = self._page_locale_or_404(request, page_id, locale)
+        history_url = reverse("admin:website_cms_page_history", args=[page.pk, locale])
+        if request.method != "POST":
+            return HttpResponseRedirect(history_url)
+        try:
+            restored = revisions.rollback(page_locale, number, user=request.user)
+        except ContentInvalid as invalid:
+            messages.error(
+                request,
+                " ".join(
+                    [gettext("This version can't be restored as it is:")]
+                    + [p["message"] for p in invalid.as_list()]
+                ),
+            )
+            return HttpResponseRedirect(history_url)
+        except CmsError as refused:
+            messages.error(request, refused.message)
+            return HttpResponseRedirect(history_url)
+        messages.success(
+            request,
+            gettext(
+                "Version %(old)s restored as version %(new)s. Publish it to put it on the site."
+            )
+            % {"old": number, "new": restored.number},
+        )
+        return HttpResponseRedirect(self.locale_url(page, locale))
 
     def languages(self, page: Page) -> list[dict[str, Any]]:
         found = {loc.locale: loc for loc in page.locales.all()}
