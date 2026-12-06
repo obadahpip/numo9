@@ -32117,6 +32117,93 @@ msgstr "période de facturation choisie"
 msgid "chosen package"
 msgstr "forfait choisi"
 
+msgid "Online payments"
+msgstr "Paiements en ligne"
+
+msgid "Stripe"
+msgstr "Stripe"
+
+msgid "Express (onboarded in Numo9)"
+msgstr "Express (inscription dans Numo9)"
+
+msgid "Standard (existing Stripe account)"
+msgstr "Standard (compte Stripe existant)"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "Restricted"
+msgstr "Restreint"
+
+msgid "Disconnected"
+msgstr "Déconnecté"
+
+msgid "Cards"
+msgstr "Cartes"
+
+msgid "Apple Pay / Google Pay"
+msgstr "Apple Pay / Google Pay"
+
+msgid "Pre-authorized debit (PAD)"
+msgstr "Débit préautorisé (DPA)"
+
+msgid "Stripe account"
+msgstr "Compte Stripe"
+
+msgid "charges enabled"
+msgstr "paiements activés"
+
+msgid "payouts enabled"
+msgstr "versements activés"
+
+msgid "details submitted"
+msgstr "renseignements transmis"
+
+msgid "requirements"
+msgstr "exigences"
+
+msgid "capabilities"
+msgstr "capacités"
+
+msgid "payment methods"
+msgstr "modes de paiement"
+
+msgid "settlement currency"
+msgstr "devise de règlement"
+
+msgid "Stripe clearing account"
+msgstr "compte d’attente Stripe"
+
+msgid "processing fees account"
+msgstr "compte des frais de traitement"
+
+msgid "payouts bank account"
+msgstr "compte bancaire des versements"
+
+msgid "status refreshed at"
+msgstr "statut actualisé le"
+
+msgid "restriction notified at"
+msgstr "restriction signalée le"
+
+msgid "connected by"
+msgstr "connecté par"
+
+msgid "connected at"
+msgstr "connecté le"
+
+msgid "disconnected at"
+msgstr "déconnecté le"
+
+msgid "disconnected by"
+msgstr "déconnecté par"
+
+msgid "payment gateway account"
+msgstr "compte de passerelle de paiement"
+
+msgid "payment gateway accounts"
+msgstr "comptes de passerelle de paiement"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

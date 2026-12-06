@@ -30387,3 +30387,90 @@ msgstr ""
 
 msgid "chosen package"
 msgstr ""
+
+msgid "Online payments"
+msgstr ""
+
+msgid "Stripe"
+msgstr ""
+
+msgid "Express (onboarded in Numo9)"
+msgstr ""
+
+msgid "Standard (existing Stripe account)"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "Restricted"
+msgstr ""
+
+msgid "Disconnected"
+msgstr ""
+
+msgid "Cards"
+msgstr ""
+
+msgid "Apple Pay / Google Pay"
+msgstr ""
+
+msgid "Pre-authorized debit (PAD)"
+msgstr ""
+
+msgid "Stripe account"
+msgstr ""
+
+msgid "charges enabled"
+msgstr ""
+
+msgid "payouts enabled"
+msgstr ""
+
+msgid "details submitted"
+msgstr ""
+
+msgid "requirements"
+msgstr ""
+
+msgid "capabilities"
+msgstr ""
+
+msgid "payment methods"
+msgstr ""
+
+msgid "settlement currency"
+msgstr ""
+
+msgid "Stripe clearing account"
+msgstr ""
+
+msgid "processing fees account"
+msgstr ""
+
+msgid "payouts bank account"
+msgstr ""
+
+msgid "status refreshed at"
+msgstr ""
+
+msgid "restriction notified at"
+msgstr ""
+
+msgid "connected by"
+msgstr ""
+
+msgid "connected at"
+msgstr ""
+
+msgid "disconnected at"
+msgstr ""
+
+msgid "disconnected by"
+msgstr ""
+
+msgid "payment gateway account"
+msgstr ""
+
+msgid "payment gateway accounts"
+msgstr ""
