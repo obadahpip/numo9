@@ -12,18 +12,20 @@
  *
  * A card whose section isn't in the organisation's package (or that a terminated employee no
  * longer has) isn't shown — never a 402 panel on the home. Cards are links with 48 px+ targets;
- * amounts use the locale's money format; nothing is coloured without words.
+ * amounts use the locale's money format; nothing is coloured without words. The first time, the
+ * onboarding tour opens over the cards (M-06-T11).
  */
 import { formatDate, formatMoney, type AppLocale } from "@numo9/ui";
 import { useLocale } from "next-intl";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { useFormatMessage } from "@/i18n";
 import { formatMinutes } from "@/timesheets/duration";
 
 import type { Me } from "./api";
 import { shm } from "./messages";
+import { OnboardingTour } from "./OnboardingTour";
 import { SelfServiceFrame } from "./SelfServiceFrame";
 
 const PLUS_GLYPH = "+";
@@ -152,10 +154,27 @@ export function HomeCards({ org, me }: Readonly<{ org: string; me: Me }>) {
   );
 }
 
+/** The cards, and the first-login tour until it's finished or skipped (M-06-T11). */
+function Home({ org, me }: Readonly<{ org: string; me: Me }>) {
+  const [touring, setTouring] = useState(!me.tour_completed);
+  return (
+    <>
+      <HomeCards org={org} me={me} />
+      {touring ? (
+        <OnboardingTour
+          org={org}
+          organisation={me.organisation.name}
+          onDone={() => setTouring(false)}
+        />
+      ) : null}
+    </>
+  );
+}
+
 export function SelfServiceHome({ org }: Readonly<{ org: string }>) {
   return (
     <SelfServiceFrame org={org} tab="home">
-      {(me) => <HomeCards org={org} me={me} />}
+      {(me) => <Home org={org} me={me} />}
     </SelfServiceFrame>
   );
 }

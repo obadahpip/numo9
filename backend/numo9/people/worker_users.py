@@ -21,6 +21,10 @@ Changes (audited — ``WorkerUser`` is an ``AuditedModel`` and each change also 
   already linked to someone else (``people.self_service.worker_linked``) or the user to another
   worker of the organisation (``people.self_service.user_linked``); an invited row of the worker
   becomes the link;
+- ``invite(worker, *, by, email=None)`` — "Invite to self-service" (M-06-T11): an A-02
+  organisation-user invitation with the Employee role to the worker's email (or ``email``),
+  recorded as the worker's invited row (a pending one is replaced); accepting it links the user
+  (``on_invitation_accepted``, receiver of ``numo9.tenancy.signals.invitation_accepted``);
 - ``unlink(worker, *, by=None)`` — soft-deletes the live row (the user keeps their membership;
   self-service shows "not linked").
 """
@@ -173,6 +177,73 @@ def link(worker: Worker, user: Any, *, by: Any = None, invitation: Any = None) -
         return row
 
 
+def _replace_pending(invitation: Any, by: Any) -> None:
+    """A pending invitation of the worker is withdrawn before a new one is sent (whoever of HR
+    sent it — the A-02 revoke would accept only its sender or an owner / admin)."""
+    from numo9.audit.auth_events import invitation_event
+    from numo9.tenancy.models import InvitationStatus
+
+    if invitation is None or invitation.status != InvitationStatus.PENDING:
+        return
+    invitation.revoked_at = timezone.now()
+    invitation.save(update_fields=["revoked_at", "updated_at"])
+    invitation_event(
+        "revoked",
+        invitation,
+        by=by,
+        changes={"status": [InvitationStatus.PENDING, InvitationStatus.REVOKED]},
+        reason="replaced",
+    )
+
+
+@transaction.atomic
+def invite(worker: Worker, *, by: Any, email: str | None = None) -> tuple[WorkerUser, Any]:
+    """Invite the worker to self-service (module docstring). Returns (row, issued invitation)."""
+    from numo9.accounts.models import normalise_email
+    from numo9.tenancy import invitations
+    from numo9.tenancy.models import InvitationKind, OrganisationRole
+
+    address = normalise_email(email or worker.email or "")
+    if not address:
+        raise _refuse(
+            "email",
+            _("Add the worker's email first: the invitation is sent there."),
+            "people.self_service.email_required",
+        )
+    organisation = worker.organisation
+    with org_context(organisation):
+        row = _live().select_for_update().filter(worker=worker).first()
+        if row is not None and row.user_id is not None:
+            raise _refuse(
+                "worker",
+                _("%(worker)s already signs in to self-service."),
+                "people.self_service.already_linked",
+                worker=worker.display_name,
+            )
+        if row is not None and row.invitation_id is not None:
+            _replace_pending(row.invitation, by)
+        issued = invitations.create(
+            inviter=by,
+            kind=InvitationKind.ORGANISATION_USER,
+            email=address,
+            role=OrganisationRole.EMPLOYEE,
+            target=organisation,
+            authorised=True,  # the people API checked hr.worker.edit
+        )
+        if row is None:
+            row = WorkerUser(organisation=organisation, worker=worker, created_by=by)
+        row.email = address
+        row.invitation = issued.invitation
+        row.save()
+        record(
+            "people.self_service.invited",
+            obj=worker,
+            meta={"invitation": str(issued.invitation.public_id)},
+            actor=by,
+        )
+        return row, issued
+
+
 @transaction.atomic
 def unlink(worker: Worker, *, by: Any = None) -> bool:
     with org_context(worker.organisation):
@@ -196,12 +267,29 @@ def complete_tour(row: WorkerUser) -> WorkerUser:
     return row
 
 
+def on_invitation_accepted(sender: Any, invitation: Any, user: Any, **kwargs: Any) -> None:
+    """A-02 acceptance (``numo9.tenancy.signals.invitation_accepted``) → link the worker the
+    invitation was sent for."""
+    if getattr(invitation, "organisation_id", None) is None:
+        return
+    with org_context(invitation.organisation):
+        rows = list(
+            WorkerUser.objects.filter(
+                invitation_id=invitation.pk, deleted_at__isnull=True, user__isnull=True
+            ).select_related("worker", "worker__organisation")
+        )
+        for row in rows:
+            link(row.worker, user, by=user, invitation=invitation)
+
+
 __all__ = [
     "complete_tour",
+    "invite",
     "assert_own",
     "link",
     "link_of",
     "live_link",
+    "on_invitation_accepted",
     "settings_for",
     "unlink",
     "user_of",

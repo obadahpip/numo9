@@ -3,6 +3,7 @@
 from django.urls import path
 
 from . import me_api as api
+from . import self_service_api
 
 ME = "o/<uuid:org>/me"
 STUB = f"{ME}/pay-stubs/<uuid:public_id>"
@@ -42,4 +43,5 @@ urlpatterns = [
         name="me-timesheet",
     ),
     path(f"{ME}/profile", api.ProfileView.as_view(), name="me-profile"),
+    path(f"{ME}/tour", self_service_api.TourView.as_view(), name="me-tour"),
 ]

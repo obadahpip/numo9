@@ -12305,6 +12305,34 @@
     },
     "time": {
       "intro": "Type hours as 7.5, 7:30 or 7h30. Approved hours go to your next pay run."
+    },
+    "access": {
+      "invite": "Invite to self-service",
+      "invited": "Invitation {status, select, pending {sent to {email} — waiting for them to accept} expired {to {email} expired} revoked {to {email} withdrawn} other {to {email}: {status}}}.",
+      "linked": "Signs in as {email}.",
+      "none": "{name} doesn't use self-service yet. Invite them to see their pay stubs, vacation, claims and time.",
+      "removed": "Self-service access removed.",
+      "resend": "Send a new invitation",
+      "sent": "Invitation sent to {email}.",
+      "title": "Self-service",
+      "tourDone": "{done, select, yes {First-login tour done.} other {Hasn't finished the first-login tour.}}",
+      "unlink": "Remove access"
+    },
+    "tour": {
+      "back": "Back",
+      "claimsBody": "Snap a receipt to claim an expense, log your hours, and keep your address and emergency contact up to date in Profile.",
+      "claimsTitle": "Claims, time and your details",
+      "close": "Close the tour",
+      "done": "Done",
+      "leaveBody": "See how many vacation days you have and ask for time off. Your manager or HR approves it, and you're told either way.",
+      "leaveTitle": "Time off",
+      "next": "Next",
+      "payBody": "Latest pay shows your take-home pay — what reaches your bank account after deductions — and the day you were paid. Your tax slips are under Documents.",
+      "payTitle": "Your pay",
+      "skip": "Skip tour",
+      "step": "Step {current} of {total}",
+      "welcomeBody": "See your pay, request time off, submit expense claims and keep your details up to date — from your phone or your computer.",
+      "welcomeTitle": "Welcome to {organisation}"
     }
   }
 }

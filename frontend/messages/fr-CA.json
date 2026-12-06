@@ -12305,6 +12305,34 @@
     },
     "time": {
       "intro": "Saisissez les heures comme 7,5, 7:30 ou 7h30. Les heures approuvées passent à votre prochaine paie."
+    },
+    "access": {
+      "invite": "Inviter au libre-service",
+      "invited": "Invitation {status, select, pending {envoyée à {email} — en attente d’acceptation} expired {à {email} expirée} revoked {à {email} retirée} other {à {email} : {status}}}.",
+      "linked": "Se connecte avec {email}.",
+      "none": "{name} n’utilise pas encore le libre-service. Invitez cette personne à consulter ses talons de paie, ses vacances, ses demandes de remboursement et son temps.",
+      "removed": "Accès au libre-service retiré.",
+      "resend": "Envoyer une nouvelle invitation",
+      "sent": "Invitation envoyée à {email}.",
+      "title": "Libre-service",
+      "tourDone": "{done, select, yes {Visite guidée de la première connexion terminée.} other {N’a pas terminé la visite guidée de la première connexion.}}",
+      "unlink": "Retirer l’accès"
+    },
+    "tour": {
+      "back": "Retour",
+      "claimsBody": "Photographiez un reçu pour réclamer une dépense, saisissez vos heures et tenez votre adresse et votre personne à joindre en cas d’urgence à jour dans Profil.",
+      "claimsTitle": "Demandes, temps et renseignements",
+      "close": "Fermer la visite",
+      "done": "Terminé",
+      "leaveBody": "Voyez combien de jours de vacances il vous reste et demandez un congé. Votre gestionnaire ou les RH l’approuvent, et vous êtes avisé dans tous les cas.",
+      "leaveTitle": "Congés",
+      "next": "Suivant",
+      "payBody": "La dernière paie affiche votre paie nette — ce qui arrive dans votre compte bancaire après les retenues — et la date à laquelle vous avez été payé. Vos feuillets fiscaux se trouvent sous Documents.",
+      "payTitle": "Votre paie",
+      "skip": "Passer la visite",
+      "step": "Étape {current} sur {total}",
+      "welcomeBody": "Consultez votre paie, demandez des congés, soumettez vos demandes de remboursement et tenez vos renseignements à jour — depuis votre téléphone ou votre ordinateur.",
+      "welcomeTitle": "Bienvenue chez {organisation}"
     }
   }
 }

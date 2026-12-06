@@ -27884,3 +27884,10 @@ msgstr ""
 
 msgid "Choose at most 62 days."
 msgstr ""
+
+msgid "Add the worker's email first: the invitation is sent there."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s already signs in to self-service."
+msgstr ""

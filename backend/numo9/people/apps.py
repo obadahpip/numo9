@@ -52,6 +52,13 @@ class PeopleConfig(AppConfig):
         # Hire / termination → onboarding / offboarding checklist job (M-04-T03).
         connect_checklists()
 
+        from numo9.tenancy.signals import invitation_accepted
+
+        from .worker_users import on_invitation_accepted
+
+        # Accepting a self-service invitation links the worker it was sent for (M-06-T11).
+        invitation_accepted.connect(on_invitation_accepted, dispatch_uid="people.self_service")
+
         # The workers' history in the audit viewer: ``?scope=people``.
         register_scope("people", PEOPLE_AUDIT_TYPES)
         SWEEP_FACTORIES["people.Worker"] = _sweep_worker

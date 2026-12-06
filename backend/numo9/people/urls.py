@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api, classification_api, onboarding_api, reveal_api, structure_api
+from . import api, classification_api, onboarding_api, reveal_api, self_service_api, structure_api
 
 ORG = "o/<uuid:org>/"
 WORKER = f"{ORG}people/workers/<uuid:public_id>"
@@ -41,6 +41,11 @@ urlpatterns = [
     path(f"{WORKER}/status", api.WorkerStatusView.as_view(), name="people-worker-status"),
     path(
         f"{WORKER}/reveal-sin", reveal_api.RevealSinView.as_view(), name="people-worker-reveal-sin"
+    ),
+    path(
+        f"{WORKER}/self-service",
+        self_service_api.WorkerSelfServiceView.as_view(),
+        name="people-worker-self-service",
     ),
     path(
         f"{WORKER}/reveal-bank",

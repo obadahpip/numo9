@@ -218,9 +218,12 @@ function body(fm: FormatMessage, invitation: Invitation): string {
   }
 }
 
-/** Where the accepted invitation leads: the organisation's Home, or Home for a practice. */
-function destination(invitation: Invitation): string {
-  return invitation.kind === "practice_staff" ? "/" : orgModuleUrl(invitation.target_id, "home");
+/** Where the accepted invitation leads: the organisation's Home, or Home for a practice; an
+ * employee invited to self-service (M-06-T11) opens their self-service home (first-login tour). */
+export function destination(invitation: Pick<Invitation, "kind" | "role" | "target_id">): string {
+  if (invitation.kind === "practice_staff") return "/";
+  const employee = invitation.kind === "organisation_user" && invitation.role === "employee";
+  return orgModuleUrl(invitation.target_id, employee ? "me" : "home");
 }
 
 const PRIMARY_LINK = `${BUTTON_BASE} min-h-touch-target w-full bg-surface-accent px-4 text-sm text-fg-on-accent hover:bg-surface-accent-hover`;

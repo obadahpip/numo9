@@ -66,7 +66,7 @@ def test_every_me_endpoint_is_isolated_between_two_employees(t: dict[str, Any]) 
     people = {"a": (t["maya"], t["u_maya"]), "b": (t["omar"], t["u_omar"])}
     objects = sweep_objects(t)
     results = run_me_sweep(ME_URLS, people, objects)
-    assert len(results) == len(me_endpoints(ME_URLS)) == 18
+    assert len(results) == len(me_endpoints(ME_URLS)) == 19
     assert [(r.route, r.problems) for r in results if not r.ok] == []
     stub = next(r for r in results if r.name == "me-pay-stub")
     assert stub.statuses["a:GET"] == 404 and stub.statuses["own:GET"] == 200
