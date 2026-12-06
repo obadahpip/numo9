@@ -386,6 +386,9 @@ NUMO9_API_KEY_PEPPER = env_str("NUMO9_API_KEY_PEPPER", "")
 # Webhooks (W-01-T22 …): endpoints must be public HTTPS addresses; development may allow private
 # and loopback hosts (a local webhook sink). Never on in staging or production.
 NUMO9_WEBHOOKS_ALLOW_PRIVATE = env_bool("NUMO9_WEBHOOKS_ALLOW_PRIVATE", False)
+# Deprecation of a public API major version (W-01-T34, numo9/public_api/versioning.py):
+# {"1": {"deprecated_at": ISO, "sunset": ISO ≥ 12 months later}} — empty while v1 is current.
+NUMO9_PUBLIC_API_DEPRECATION: dict[str, dict[str, str]] = {}
 # OAuth 2.0 (django-oauth-toolkit, W-01-T06): scopes = the public scope catalogue; PKCE (S256)
 # required; 1 h access tokens; refresh tokens rotate and a reused one revokes the chain.
 # DOT's swappable models, named explicitly (migrations resolve swappable dependencies by them).

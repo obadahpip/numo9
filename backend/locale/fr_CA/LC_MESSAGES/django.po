@@ -32784,6 +32784,10 @@ msgstr "développeur"
 msgid "sandbox organisation"
 msgstr "organisation bac à sable"
 
+#, python-format
+msgid "Version %(version)s of the API was retired on %(sunset)s. Move to the current version: see the changelog at /developers/changelog."
+msgstr "La version %(version)s de l'API a été retirée le %(sunset)s. Passez à la version actuelle : consultez le journal des changements à /developers/changelog."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

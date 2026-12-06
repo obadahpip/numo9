@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2070   Remaining: 717   Progress: 74.27%
+TOTAL ATOMIC TASKS: 2787   Completed: 2071   Remaining: 716   Progress: 74.31%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2567,7 +2567,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ W-01-T31 — Contract tests from spec (Schemathesis) in CI against seeded org
 ❌ W-01-T32 — Developer portal /developers: rendered reference (Scalar/Redoc), quick starts (curl, Python, JS), auth guide, webhooks guide with signature verification snippets, changelog, deprecation policy
 ✅ W-01-T33 — Generated typed clients (openapi-typescript for internal use; publish later) and Postman/Bruno collection
-❌ W-01-T34 — Versioning headers (Numo9-Api-Version, Deprecation, Sunset support)
+✅ W-01-T34 — Versioning headers (Numo9-Api-Version, Deprecation, Sunset support)
 ❌ W-01-T35 — Security: ZAP API scan, key leakage semgrep rule, gitleaks pattern for n9_live_ keys, audit entries carry api_client_id
 ❌ W-01-T36 — Load test: 50 rps per org mixed reads, p95 < 300 ms; webhook throughput 100 events/s
 ❌ W-01-T37 — Docs: API docs in docs/ + runbook "Webhook backlog"
