@@ -24,6 +24,7 @@ from typing import Any
 from numo9.payroll.constants import PayrollConstants
 
 from .dto import CalcInput, CalcResult, Contributions, FederalTax
+from .ei import ei_premium
 from .pension import base_contribution, plan_step, second_contribution, second_step
 from .trace import Trace
 
@@ -55,15 +56,22 @@ NO_EDITION = "payroll.calc.no_edition"
 def contributions(inputs: CalcInput, constants: PayrollConstants, trace: Trace) -> Contributions:
     base = base_contribution(inputs, constants, trace)
     second = second_contribution(inputs, constants, trace)
+    ei = ei_premium(inputs, constants, trace)
     reached = [
         step
-        for step, amount in ((plan_step(constants), base), (second_step(constants), second))
+        for step, amount in (
+            (plan_step(constants), base),
+            (second_step(constants), second),
+            ("ei", ei),
+        )
         if amount.max_reached
     ]
     return Contributions(
         plan=constants.pension.plan,
         pension=base.employee,
         pension2=second.employee,
+        ei=ei.employee,
+        ei_employer=ei.employer,
         pension_employer=base.employer,
         pension2_employer=second.employer,
         maxima_reached=tuple(reached),
