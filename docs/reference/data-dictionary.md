@@ -2653,3 +2653,44 @@ Append-only: a `django-pgtrigger` trigger refuses UPDATE and DELETE. Balance = �
 |---|---|---|---|
 | `year` | smallint | no | Unique per organisation (`leave_year_end_once`): the year-end job ran |
 | `result` | jsonb | no | Counts (capped, carried, granted) |
+## HR documents (`hrdocs`) {#hrdocs}
+
+Design: [HR documents & letters](../architecture/hr-documents.md).
+
+### `hrdocs_lettertemplate` — Letter template {#hrdocs-lettertemplate}
+
+One HR letter template of an organisation in one language (M-05-T02). Business record:
+`OrgOwnedModel` + `AuditedModel`, row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id` | bigint, uuid | no | Primary key; id used by the API |
+| `organisation_id` | bigint | no | → `tenancy_organisation` |
+| `key` | varchar(60) | no | Names the template across its languages (built-ins: the letter type; custom: from the name); unique per organisation and language among live rows (`hrdocs_template_unique_key`) |
+| `letter_type` | varchar(32) | no | `employment_offer`, `employment_confirmation`, `salary_change`, `termination`, `reference`, `other` (`hrdocs_template_type_valid`) |
+| `language` | varchar(5) | no | `en-ca` or `fr-ca` (`hrdocs_template_language_valid`) |
+| `name` | varchar(120) | no | Required |
+| `subject`, `body` | varchar(200), text | no | Email subject and letter body with merge tags of the registry only (`numo9.hrdocs.merge`); body ≤ 20,000 characters; empty body = an unwritten language slot |
+| `version` | integer | no | ≥ 1 (`hrdocs_version_min`); +1 when subject or body change |
+| `is_builtin`, `i18n_key` | boolean, varchar(80) | no | Seeded built-in and its translation key (`hrdocs.template.<key>`) shared by its languages |
+| `active` | boolean | no | Offered when generating |
+| `created_by_id`, `created_at`, `updated_at`, `deleted_at` | | | `OrgOwnedModel` (soft delete = archive) |
+
+### `hrdocs_generatedletter` — Generated letter {#hrdocs-generatedletter}
+
+A letter generated for a worker (M-05-T05). Business record: `OrgOwnedModel` + `AuditedModel`,
+row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id` | bigint, uuid | no | Primary key; id used by the API |
+| `organisation_id` | bigint | no | → `tenancy_organisation` |
+| `worker_id` | bigint | no | → `people_worker` (protected) |
+| `template_id`, `template_version` | bigint, integer | no | → `hrdocs_lettertemplate` (protected) and the version used |
+| `letter_type`, `language` | varchar | no | Copied from the variant used (`hrdocs_letter_type_valid`, `hrdocs_letter_language_valid`) |
+| `subject` | varchar(300) | no | Rendered subject |
+| `document_id` | bigint | yes | → `files_document`: the PDF, attached to the worker (`files_attachment`) |
+| `file_name` | varchar(200) | no | `<template>-<employee number>-<date>.pdf` |
+| `inputs` | jsonb | no | Values typed in (registry input keys only) |
+| `emailed_to`, `email_message` | varchar, uuid | no / yes | Address and `notifications_emailmessage.public_id` when emailed |
+| `created_by_id`, `created_at`, `updated_at`, `deleted_at` | | | `OrgOwnedModel` |

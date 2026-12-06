@@ -79,6 +79,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | N-02 | Pay schedules & runs — 5-step pay-run wizard (Period with pre-flight checks, Hours & earnings grid with stale banner, Review with variance panel, Approve with limit indicator / routing / self-approval block, Post & pay with typed confirmation and result card) and the persistent summary rail | N-02-T01 | Stepper with words + numbers (never colour alone); summary rail on every step (gross, deductions, net, employer cost, cash needed, approval amount = gross + employer cost, tables in use); red "Fix before continuing" blocks Next with the reason, amber "Check" doesn't; stale banner inline, Recalculate on `Ctrl+Enter`; joiners / leavers pro-rated by calendar days with the arithmetic shown; approval limit bar in words, over-limit sends the run to the named approver, preparer ≠ approver; posting needs the period typed exactly, a run posts once, links to features not built yet are disabled "Available after …" — [N-02 section](#n-02-pay-schedules-runs-n-02-t01) — **sign-off pending: review with project lead; usability test with 2 users pending (needs people)** |
 | N-11 | Worker classification — questionnaire with factor cards, determination card with suggestion, reasons and history, classification badge on the worker list and profile | N-11-T01 | Six CRA factors (version 1, client to confirm), one card per factor with Yes / No / Not sure, guidance, Québec note, optional evidence and progress; the suggestion (employee-leaning / contractor-leaning / inconclusive) shows its "why" list and is never a decision — the user confirms the outcome with an effective date and a required reason, audited; disclaimer "not legal or tax advice"; badges with icon + word (Undecided, In progress, Employee, Contractor, Needs review) — **sign-off pending: review with project lead** |
 | M-04 | Onboarding / offboarding — onboarding checklist on the profile with task drawer, TD1 helper (federal + provincial), offboarding wizard (last day, final pay, access, ROE, review) | M-04-T01 | Checklist created on hire / termination from the organisation's template (owner role, due = anchor date + offset, required flag), progress with icons and words, complete or skip with a note (audited); TD1 lines with guidance, totals and claim code from the payroll edition, flags (more than one employer, non-resident, exempt), signed copy upload, "TD1 missing" falls back to the basic personal amount; direct deposit verified by someone other than the submitter; offboarding creates the final-pay off-cycle run draft, ROE draft, offboarding checklist and ends self-service 90 days after the last day — **sign-off pending: review with project lead** |
+| M-05 | HR documents & letters — template editor (merge-field picker, live Letter preview, EN / FR slots, versions), generate dialog with the missing-field check and delivery, policy library with acknowledgement % | M-05-T01 | Merge tags only from the registry (unknown tag or SIN / bank refused with the tag named, never executed); preview on Letter with 0.75 in margins and the organisation's logo / accent; saving a changed body makes a new version, letters keep theirs; letter language = the employee's, French slot falls back to English with an amber "Check"; missing fields listed by name with fix links before anything is generated; PDF always saved to the employee's Documents, email optional; policy acknowledgement % = current version ÷ active employees, new version resets — [M-05 section](#m-05-hr-documents-letters-m-05-t01) — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -4215,6 +4216,15 @@ M-01: Maple & Pine Supply Co.). TD1 amounts are the 2026 figures of the payroll 
 N-12 (federal basic personal amount 16,452, reduced above 181,440; Ontario 12,989). Xero has no
 Canadian HR or payroll, so the design is original.
 
+## M-05 · HR documents & letters (M-05-T01)
+
+Phase 3, deliverable M-05 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, M-05 card; gaps 42
+— the employee's language, 43 — Letter with inch margins). Low-fidelity frames 480–482 for the
+letter template editor, the generate dialog and the policy library. Same conventions as above
+(yellow numbered markers, legend under each frame, Canadian sample data: Maple & Pine Supply Co.,
+Maya Chen, Ontario). The design is original: Xero has no HR letters or policy library (teardown
+§5.6), so nothing could be copied.
+
 **Sign-off: pending — review with project lead.** No Figma access was available for this task; the
 SVG frames import into Figma as editable layers.
 
@@ -4284,3 +4294,69 @@ Rules fixed here (binding for M-04-T02 … T15):
 | 4 | Options | Pay out vacation; severance or pay in lieu of notice |
 | 5 | Check | Hours after the last day; terminated workers stay out of regular runs |
 | 6 | Creates | Run draft, ROE draft, offboarding checklist, termination, end of self-service |
+Rules fixed here (binding for M-05-T02 … T13):
+
+- **Templates** (`LetterTemplate`, M-05-T02): type (employment offer, confirmation of employment,
+  salary change, termination, reference, other), language (English / French (Canada)), email
+  subject and body with merge tags, version. Five built-in English templates are seeded for every
+  organisation, each with its French slot; built-ins can be edited and restored. Saving a changed
+  subject or body makes the next version; generated letters keep the version they used.
+- **Merge tags** `{{ group.field }}` come only from the registry (M-05-T03): worker, position,
+  manager, salary, dates, organisation, letter. An unknown tag is refused with the tag named; SIN,
+  bank numbers and date of birth are never merge fields; values are escaped; nothing in a template
+  is executed (no template language beyond the tags).
+- **Preview** updates as you type on a Letter page (8.5 × 11 in) with 0.75 in margins and the
+  organisation's logo and accent colour (M-05-T04) — sample Canadian employee, or a real one.
+- **Language**: the employee's (gap 42); when the French version of a template is not written yet
+  the letter falls back to English with an amber "Check" naming it.
+- **Missing fields** are checked before generation (M-05-T06) and listed by name with a link to fix
+  each; Generate stays disabled until none is missing. Salary and letter details (new salary,
+  effective date, last day, signatory) can be typed in the dialog.
+- **Delivery** (M-05-T05): the PDF is always saved to the employee's Documents (A-06); emailing it
+  (A-07, from the organisation's verified domain) is optional.
+- **Policies** (M-05-T07 / T09, after M-04-T08): versions, publish, acknowledgement % of the current
+  version over active employees, reminders; a new version resets acknowledgements, history kept.
+
+### M-05.1 Letter template editor
+
+![Letter template editor](wireframes/m05-480-template-editor.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Version chip | Current version and save state in words |
+| 2 | Template list | Built-in and custom templates, with the English / French state of each |
+| 3 | Language | English or French (Canada) variant of the same template; an unwritten French one is a "slot" |
+| 4 | Body | Plain text with merge tags (shown as tags); paragraphs by blank lines |
+| 5 | Refusal | Unknown or forbidden tag named; saving blocked until removed |
+| 6 | Merge fields | Searchable registry by group; Enter inserts at the cursor |
+| 7 | Live preview | Letter page with 0.75 in margins, logo and accent; updates as you type |
+| 8 | Sample | Sample employee or a real one; Open PDF renders the real PDF |
+
+### M-05.2 Generate a letter
+
+![Generate letter dialog](wireframes/m05-481-generate-dialog.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Template | The organisation's active templates |
+| 2 | Language | Defaults to the employee's language; amber "Check" when it falls back to English |
+| 3 | Letter details | Fields the records don't hold (new salary, effective date, last day, signatory) |
+| 4 | Missing fields | Listed by name with a fix link each; red "Fix before continuing" |
+| 5 | Delivery | Saved to Documents always; email optional, in the letter's language |
+| 6 | What happens | Letter PDF, version stored, email after saving |
+| 7 | Generate | Disabled while a field is missing |
+
+### M-05.3 Policy library
+
+![Policy library](wireframes/m05-482-policy-library.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | New policy | Title, document, applies to (all employees / departments) |
+| 2 | Acknowledged | Count, percent and bar (never colour alone); ✓ at 100 % |
+| 3 | Remind | Reminds the employees who haven't acknowledged the current version |
+| 4 | Draft | A new version stays a draft until published |
+| 5 | Versions | History with what was acknowledged before each new version |
+| 6 | Reminder | One notification (A-07) per employee, in their language |
+| 7 | Reset warning | Publishing a version asks everyone again; history kept |
+| 8 | Self-service | Employees acknowledge in M-06; stored by M-04-T08 |

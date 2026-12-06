@@ -188,6 +188,7 @@ def test_functional_roles_start_small() -> None:
         "payroll.runs.view",
         "payroll.runs.approve",
         "payroll.runs.post",
+        "hr.documents.view",  # M-05-T05: HR letters read-only
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",
@@ -198,6 +199,9 @@ def test_functional_roles_start_small() -> None:
         "hr.worker.view",  # M-01-T09: the worker master, never the SIN / bank reveal
         "hr.worker.edit",
         "hr.leave.approve",  # M-03-T09: the HR fallback of leave approval
+        "hr.documents.view",  # M-05-T05: letter templates and letters
+        "hr.documents.edit",
+        "hr.documents.generate",
     }
     # Employees: their own expense claims (self-service, E-04-T08) and time (J-02).
     assert grants("organisation", "employee") == {
@@ -290,4 +294,7 @@ def test_sync_is_idempotent_and_restores_a_deleted_role() -> None:
         "hr.worker.view",
         "hr.worker.edit",
         "hr.leave.approve",
+        "hr.documents.view",
+        "hr.documents.edit",
+        "hr.documents.generate",
     }

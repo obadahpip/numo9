@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — HR policy library with acknowledgement tracking">
+<title>Numo9 wireframe — HR policy library with acknowledgement tracking</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › HR documents › Policies</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Policy library</text>
+<text x="24" y="148" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Publish policies employees must read. A new version asks everyone to acknowledge it again.</text>
+<rect x="1236" y="100" width="180" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1326.0" y="121.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">+ New policy</text>
+<circle cx="1226" cy="116" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1226" y="120" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="176" width="900" height="420" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="176" width="900" height="40" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="201" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Policy</text>
+<text x="330" y="201" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Version</text>
+<text x="420" y="201" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Published</text>
+<text x="540" y="201" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Acknowledged</text>
+<text x="846" y="201" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start"></text>
+<line x1="24" y1="216" x2="924" y2="216" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="246" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Workplace harassment and violence</text>
+<text x="330" y="246" font-size="13" fill="#111111" font-weight="400" text-anchor="start">v3</text>
+<text x="420" y="246" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">1 Nov 2026</text>
+<rect x="540" y="234" width="160" height="14" rx="7" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="540" y="234" width="140" height="14" rx="7" fill="#475467" stroke="#111111" stroke-width="1"/>
+<text x="710" y="246" font-size="12" fill="#111111" font-weight="600" text-anchor="start">37 of 42 (88 %)</text>
+<text x="846" y="246" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Remind 5</text>
+<line x1="24" y1="292" x2="924" y2="292" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="322" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Health and safety</text>
+<text x="330" y="322" font-size="13" fill="#111111" font-weight="400" text-anchor="start">v2</text>
+<text x="420" y="322" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">15 Sep 2026</text>
+<rect x="540" y="310" width="160" height="14" rx="7" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="540" y="310" width="160" height="14" rx="7" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="710" y="322" font-size="12" fill="#111111" font-weight="600" text-anchor="start">42 of 42 (100 %) ✓</text>
+<line x1="24" y1="368" x2="924" y2="368" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="398" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Remote work</text>
+<text x="330" y="398" font-size="13" fill="#111111" font-weight="400" text-anchor="start">v1</text>
+<text x="420" y="398" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">2 Dec 2026</text>
+<rect x="540" y="386" width="160" height="14" rx="7" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="540" y="386" width="45" height="14" rx="7" fill="#475467" stroke="#111111" stroke-width="1"/>
+<text x="710" y="398" font-size="12" fill="#111111" font-weight="600" text-anchor="start">12 of 42 (29 %)</text>
+<text x="846" y="398" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Remind 30</text>
+<line x1="24" y1="444" x2="924" y2="444" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="474" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Vacation and statutory holidays</text>
+<text x="330" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">v1</text>
+<text x="420" y="474" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">1 Jun 2026</text>
+<rect x="540" y="462" width="160" height="14" rx="7" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="540" y="462" width="156" height="14" rx="7" fill="#475467" stroke="#111111" stroke-width="1"/>
+<text x="710" y="474" font-size="12" fill="#111111" font-weight="600" text-anchor="start">41 of 42 (98 %)</text>
+<text x="846" y="474" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Remind 1</text>
+<line x1="24" y1="520" x2="924" y2="520" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="550" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Code of conduct</text>
+<text x="330" y="550" font-size="13" fill="#111111" font-weight="400" text-anchor="start">v4 · draft</text>
+<text x="420" y="550" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">—</text>
+<rect x="540" y="534" width="110" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="595.0" y="550.0" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">✎ Draft</text>
+<text x="846" y="550" font-size="12" fill="#175CD3" font-weight="600" text-anchor="start">Publish…</text>
+<circle cx="520" cy="262" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="520" y="266" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="905" cy="262" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="905" y="266" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="682" cy="547" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="682" y="551" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="944" y="176" width="472" height="690" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="964" y="206" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Workplace harassment and violence</text>
+<text x="964" y="228" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Version 3 · published 1 Nov 2026 by Dana Lee</text>
+<text x="964" y="262" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Versions</text>
+<text x="976" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="start">v3 · 1 Nov 2026  current</text>
+<text x="976" y="308" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">v2 · 4 Jan 2026  37 acknowledged before v3</text>
+<text x="976" y="330" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">v1 · 2 Feb 2025  </text>
+<circle cx="1400" cy="262" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="266" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="964" y="372" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Not acknowledged yet (5)</text>
+<text x="976" y="398" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Arjun Mehta</text>
+<text x="1140" y="398" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reminded 28 Nov</text>
+<text x="976" y="422" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Liam Tremblay</text>
+<text x="1140" y="422" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Opened, not acknowledged</text>
+<text x="976" y="446" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Priya Nair</text>
+<text x="1140" y="446" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">On leave until 15 Jan</text>
+<text x="976" y="470" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Sofia Rossi</text>
+<text x="1140" y="470" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Hired 1 Dec</text>
+<text x="976" y="494" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Ethan Wong</text>
+<text x="1140" y="494" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reminded 28 Nov</text>
+<rect x="964" y="530" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1064.0" y="551.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Send reminder to 5</text>
+<circle cx="1180" cy="546" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1180" y="550" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="964" y="584" width="432" height="120" rx="8" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="980" y="608" font-size="13" fill="#B54708" font-weight="700" text-anchor="start">⚠ Publishing version 4 resets acknowledgements</text>
+<text x="980" y="630" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">All 42 employees will be asked to acknowledge again;</text>
+<text x="980" y="650" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">earlier acknowledgements stay in the history (who,</text>
+<text x="980" y="670" font-size="12" fill="#B54708" font-weight="400" text-anchor="start">which version, when, from which IP).</text>
+<circle cx="1400" cy="608" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="612" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="964" y="740" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Employees see policies in self-service (M-06) and</text>
+<text x="964" y="760" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">acknowledge with one button; acknowledgements are</text>
+<text x="964" y="780" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">stored by M-04-T08 (worker, version, time, IP).</text>
+<circle cx="1400" cy="740" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="744" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<text x="24" y="630" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Percent = employees who acknowledged the current version ÷ active employees the policy applies to.</text>
+<text x="24" y="650" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Bars carry the number and the word (never colour alone); 100 % shows ✓.</text>
+</svg>

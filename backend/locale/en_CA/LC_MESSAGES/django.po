@@ -24462,3 +24462,207 @@ msgstr ""
 
 msgid "Forwarding address for tax slips confirmed"
 msgstr ""
+
+msgid "HR documents"
+msgstr ""
+
+msgid "Employment offer"
+msgstr ""
+
+msgid "Confirmation of employment"
+msgstr ""
+
+msgid "Salary change"
+msgstr ""
+
+msgid "Termination of employment"
+msgstr ""
+
+msgid "Reference letter"
+msgstr ""
+
+msgid "Other letter"
+msgstr ""
+
+msgid "letter type"
+msgstr ""
+
+msgid "email subject"
+msgstr ""
+
+msgid "body"
+msgstr ""
+
+msgid "built-in"
+msgstr ""
+
+msgid "translation key"
+msgstr ""
+
+msgid "letter template"
+msgstr ""
+
+msgid "letter templates"
+msgstr ""
+
+msgid "Choose the kind of letter."
+msgstr ""
+
+msgid "Choose English (Canada) or French (Canada)."
+msgstr ""
+
+#, python-format
+msgid "The letter is too long (at most %(max)s characters)."
+msgstr ""
+
+#, python-format
+msgid "There is already a template called %(name)s in this language."
+msgstr ""
+
+msgid "every week"
+msgstr ""
+
+msgid "every two weeks"
+msgstr ""
+
+msgid "twice a month"
+msgstr ""
+
+msgid "every month"
+msgstr ""
+
+msgid "Full legal name"
+msgstr ""
+
+msgid "Street address"
+msgstr ""
+
+msgid "City, province and postal code"
+msgstr ""
+
+msgid "Position title"
+msgstr ""
+
+msgid "Department"
+msgstr ""
+
+msgid "Manager's name"
+msgstr ""
+
+msgid "Manager's position"
+msgstr ""
+
+msgid "Annual salary"
+msgstr ""
+
+msgid "Hourly rate"
+msgstr ""
+
+msgid "Pay frequency"
+msgstr ""
+
+msgid "Today's date"
+msgstr ""
+
+msgid "Effective date"
+msgstr ""
+
+msgid "Last day of work"
+msgstr ""
+
+msgid "Trading name"
+msgstr ""
+
+msgid "Telephone"
+msgstr ""
+
+msgid "Signatory's name"
+msgstr ""
+
+msgid "Signatory's title"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Dates"
+msgstr ""
+
+msgid "Letter"
+msgstr ""
+
+msgid "Only merge tags like {{ worker.first_name }} can be used in a letter."
+msgstr ""
+
+#, python-format
+msgid "{{ %(tag)s }} can't be used: SIN, bank numbers and date of birth are never merged into a letter."
+msgstr ""
+
+#, python-format
+msgid "{{ %(tag)s }} isn't a merge field. Pick one from the list."
+msgstr ""
+
+msgid "A merge tag isn't closed: write it as {{ group.field }}."
+msgstr ""
+
+msgid "See HR letter templates, merge fields and the letters generated for employees"
+msgstr ""
+
+msgid "Edit HR letter templates and generate letters (saved to the employee's documents, optionally emailed)"
+msgstr ""
+
+#, python-format
+msgid "%(key)s can't be typed in for a letter."
+msgstr ""
+
+#, python-format
+msgid "%(name)s has no email address: add one on the profile or don't email the letter."
+msgstr ""
+
+msgid "values typed in"
+msgstr ""
+
+msgid "emailed to"
+msgstr ""
+
+msgid "generated letter"
+msgstr ""
+
+msgid "generated letters"
+msgstr ""
+
+msgid "See HR letter templates and the letters generated for employees"
+msgstr ""
+
+msgid "Create and change HR letter templates"
+msgstr ""
+
+msgid "Generate HR letters for employees and email them"
+msgstr ""
+
+#, python-format
+msgid "Fill in the missing fields before generating: %(fields)s."
+msgstr ""
+
+#, python-format
+msgid "%(name)s has no primary position on %(date)s."
+msgstr ""
+
+msgid "Their position has no manager: set one on the Job & pay tab."
+msgstr ""
+
+msgid "Type it in for this letter."
+msgstr ""
+
+msgid "Add it on the employee's profile."
+msgstr ""
+
+msgid "Add it in the organisation settings."
+msgstr ""
+
+msgid "Only an archived template or a built-in can be restored."
+msgstr ""
+
+#, python-format
+msgid "%(name)s has no text yet: write it before generating a letter."
+msgstr ""

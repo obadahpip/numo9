@@ -51,6 +51,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.payroll.urls")),  # payroll constants (N-01)
     path("api/v1/", include("numo9.timesheets.urls")),  # timesheets (J-02)
     path("api/v1/", include("numo9.people.urls")),  # people — HR worker master (M-01)
+    path("api/v1/", include("numo9.hrdocs.urls")),  # HR documents & letters (M-05)
     path("api/v1/", include("numo9.assets.urls")),  # fixed-asset register (I-01)
     path("api/v1/", include("numo9.timesheets.billing_urls")),  # billable items (J-03)
     path("api/v1/", include("numo9.assets.runs_urls")),  # depreciation runs (I-02)

@@ -1,0 +1,61 @@
+{% load i18n documents %}<!doctype html>
+{% comment %}
+  M-05-T04 — HR letter on the A-10 document pipeline (numo9.documents.pdf.render_pdf: locale,
+  watermark hook, data:-only fetcher). Letter 8.5 × 11 in with 0.75 in margins (the M-05 card,
+  gap-43) and the organisation's letterhead: logo (data: URI only), accent colour, legal name and
+  address. The body is built by numo9.hrdocs.merge.render_html (template text and values
+  escaped) and only marked safe here.
+{% endcomment %}
+<html lang="{{ document_locale }}">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.75in;
+    @bottom-left {
+      content: {{ footer_css }};
+      font: 8pt "Inter", "DejaVu Sans", sans-serif;
+      color: #5B6472;
+    }
+    @bottom-right {
+      content: {% page_counter_css %};
+      font: 8pt "Inter", "DejaVu Sans", sans-serif;
+      color: #5B6472;
+    }
+  }
+  html { font: 10.5pt/1.5 "Inter", "DejaVu Sans", sans-serif; color: #111111; }
+  body { margin: 0; }
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-block-end: 10pt;
+    border-block-end: 2pt solid {{ accent }};
+    margin-block-end: 24pt;
+  }
+  .letterhead img { max-height: 0.6in; max-width: 2.5in; }
+  .org-name { font-size: 15pt; font-weight: 700; color: {{ accent }}; }
+  .org-address { text-align: end; font-size: 8.5pt; color: #5B6472; white-space: pre-line; }
+  .letter p { margin: 0 0 10pt; }
+  .document-watermark {
+    position: fixed; top: 45%; left: -0.5in; width: 8.5in; text-align: center;
+    transform: rotate(-35deg); font-size: 34pt; font-weight: 700; letter-spacing: 2pt;
+    color: rgba(17, 17, 17, 0.12); z-index: 10;
+  }
+</style>
+</head>
+<body>
+  {% if document_watermark %}<div class="document-watermark" aria-hidden="true">{{ document_watermark }}</div>{% endif %}
+  <header class="letterhead">
+    <div>{% if logo %}<img src="{{ logo }}" alt="{{ org.name }}">{% else %}<div class="org-name">{{ org.name }}</div>{% endif %}</div>
+    <div class="org-address"><strong>{{ org.legal_name }}</strong>
+{{ org.address }}
+{{ org.city_line }}{% if org.phone %}
+{{ org.phone }}{% endif %}{% if org.email %}
+{{ org.email }}{% endif %}</div>
+  </header>
+  <main class="letter">{{ body|safe }}</main>
+</body>
+</html>

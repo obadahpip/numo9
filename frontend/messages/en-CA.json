@@ -7987,7 +7987,8 @@
     "payrollSettings": "Payroll settings",
     "gifiMapping": "GIFI mapping and T2 export",
     "settingsFormulas": "Settings: Formula Registry",
-    "eoqParameters": "EOQ parameters"
+    "eoqParameters": "EOQ parameters",
+    "hrDocuments": "HR documents"
   },
   "sales": {
     "credit": {
@@ -10885,5 +10886,34 @@
     "meta": "Result unit: {unit} · Effective from {date}",
     "minValue": "{exclusive, select, true {above {min}} other {at least {min}}}",
     "none": "—"
+  },
+  "hrdocs": {
+    "editor": {
+      "body": "Letter body",
+      "bodyHint": "Plain text with merge tags such as {example}. A blank line starts a new paragraph.",
+      "discard": "Discard",
+      "error": "The templates couldn't be loaded.",
+      "fieldButton": "+ {field}{typed, select, yes { (typed in when generating)} other {}}",
+      "fields": "Merge fields",
+      "fix": "✕ Fix before saving:",
+      "insert": "Insert {field}",
+      "loading": "Loading…",
+      "meta": "{language, select, fr {French (Canada)} other {English (Canada)}}{builtin, select, yes { · Built-in} other {}}",
+      "name": "Name",
+      "noFields": "No field matches.",
+      "preview": "Live preview — sample employee",
+      "previewFrame": "Letter preview",
+      "previewHint": "Letter 8.5 × 11 in with 0.75 in margins and your branding. Updates as you type.",
+      "refused": "Not saved: {reason}",
+      "retry": "Try again",
+      "save": "Save (Ctrl+S)",
+      "saved": "Saved as version {version, number}.",
+      "search": "Search fields",
+      "status": "Version {version, number} · {state, select, saved {Saved} dirty {Unsaved changes} saving {Saving…} other {Not saved}}",
+      "subject": "Email subject",
+      "templates": "Templates",
+      "title": "HR letter templates",
+      "slotNote": "⚠ Review: this French version isn't written yet. Letters for French-speaking employees use the English text until you write it here."
+    }
   }
 }

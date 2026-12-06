@@ -212,6 +212,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.payroll.hr_core.write": _(
         "Add, change, import and archive employees and contractors and change their status"
     ),
+    "catalogue.feature.payroll.hr_documents.read": _(
+        "See HR letter templates, merge fields and the letters generated for employees"
+    ),
+    "catalogue.feature.payroll.hr_documents.write": _(
+        "Edit HR letter templates and generate letters (saved to the employee's documents, "
+        "optionally emailed)"
+    ),
     "catalogue.feature.tax.codes.read": _("See GST/HST, QST and PST tax codes and rates"),
     "catalogue.feature.tax.codes.write": _("Add and edit tax codes and rates"),
     "catalogue.feature.tax.returns.read": _("See GST/HST and QST returns and filing periods"),
