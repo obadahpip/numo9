@@ -279,6 +279,9 @@ class ServicePrice(AuditedModel, PracticeOwnedModel):
         end = self.effective_to.isoformat() if self.effective_to else "…"
         return f"{self.service} {self.amount} {self.currency} {self.effective_from} – {end}"
 
+    def audit_label(self) -> str:
+        return f"{self.service} — {self.effective_from}"
+
     def covers(self, day: object) -> bool:
         return self.effective_from <= day and (  # type: ignore[operator]
             self.effective_to is None or day <= self.effective_to  # type: ignore[operator]

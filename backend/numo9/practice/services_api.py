@@ -12,7 +12,8 @@
 - ``POST / DELETE services/<id>/archive`` — archive / undo archive;
 - ``GET / POST services/<id>/prices`` and ``DELETE services/<id>/prices/<price id>`` — the dated
   price schedule: schedule a price from today or later, withdraw a future one;
-- ``GET services/<id>/history`` — the audit trail of the service and its prices (O-01-T08);
+- ``GET services/<id>/history`` — the audit trail of the service and its prices, each event with
+  its field diffs (old / new), newest first (O-01-T08);
 - ``GET / POST service-categories`` — the practice's categories;
 - ``GET services/tax-codes?practice=…`` — what the tax code picker offers: the sales codes in
   force today in the practice's billing organisation, or only ``sales.out_of_scope`` with
@@ -580,3 +581,45 @@ class TaxCodesView(APIView):
                 "codes": codes,
             }
         )
+
+
+class PracticeServiceHistorySerializer(serializers.Serializer[Any]):
+    events = serializers.ListField(child=serializers.DictField())
+
+
+def service_history(service: Service) -> list[dict[str, Any]]:
+    """The audit trail of a service and of every price it had (O-01-T08), newest first: who
+    changed what, with the old and new value of each field — as the A-04 viewer shows events."""
+    from numo9.audit.models import AuditEvent
+    from numo9.audit.presenter import event_data
+
+    price_ids = [
+        str(public_id)
+        for public_id in ServicePrice._base_manager.filter(service=service).values_list(
+            "public_id", flat=True
+        )
+    ]
+    events = (
+        AuditEvent.platform_events.filter(practice_id=service.practice_id)
+        .filter(
+            Q(object_type="practice.Service", object_id=str(service.public_id))
+            | Q(object_type="practice.ServicePrice", object_id__in=price_ids)
+        )
+        .select_related("actor_user", "impersonator")
+        .order_by("-created_at", "-id")[:500]
+    )
+    return [event_data(event, full=True) for event in events]
+
+
+class ServiceHistoryView(APIView):
+    required_feature = FEATURES
+
+    @requires_permission(AUTHENTICATED)  # practice.services.view (checked here)
+    @checks_practice_permission(SERVICES_VIEW.key)
+    @extend_schema(
+        operation_id="practice_services_history",
+        summary="Audit trail of a service and its prices (field old / new values)",
+        responses=PracticeServiceHistorySerializer,
+    )
+    def get(self, request: Request, service_id: uuid.UUID) -> Response:
+        return Response({"events": service_history(_service(request, service_id, SERVICES_VIEW))})

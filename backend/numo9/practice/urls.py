@@ -23,6 +23,11 @@ urlpatterns = [
         name="practice-service-archive",
     ),
     path(
+        "practice/services/<uuid:service_id>/history",
+        services_api.ServiceHistoryView.as_view(),
+        name="practice-service-history",
+    ),
+    path(
         "practice/services/<uuid:service_id>/prices",
         services_api.ServicePriceListView.as_view(),
         name="practice-service-prices",
