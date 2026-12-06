@@ -1,72 +1,82 @@
 import type { Metadata } from "next";
 
-import { defineMessages } from "@/i18n";
-import type { AppLocale } from "@/i18n/locales";
 import { getFormatMessage } from "@/i18n/server";
-import { money } from "@/packages/money";
 import { loadCatalogue } from "@/web/catalogue/load";
 import { PricesAsOf } from "@/web/catalogue/PricesAsOf";
-import { isWebSegment, WEB_LOCALES } from "@/web/locale";
-
-const messages = defineMessages({
-  title: {
-    id: "web.pricing.title",
-    defaultMessage: "Packages and prices",
-    description: "Pricing page heading and browser tab title",
-  },
-  perMonth: {
-    id: "web.pricing.perMonth",
-    defaultMessage: "{price} per month",
-    description: "Monthly price of a package; {price} is formatted money",
-  },
-  beforeTax: {
-    id: "web.pricing.beforeTax",
-    defaultMessage: "Prices in Canadian dollars, before GST/HST.",
-    description: "Note under prices: amounts exclude sales tax",
-  },
-  noPackages: {
-    id: "web.pricing.noPackages",
-    defaultMessage: "Packages are being finalised. Contact us for current prices.",
-    description: "Pricing page when the catalogue has no package for sale",
-  },
-});
+import { isWebSegment, webPath, WEB_LOCALES } from "@/web/locale";
+import { Faq } from "@/web/pricing/Faq";
+import { FeatureMatrix } from "@/web/pricing/FeatureMatrix";
+import { pricingMessages as m } from "@/web/pricing/messages";
+import { PricingView } from "@/web/pricing/PricingView";
+import { Eyebrow, Section } from "@/web/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const fm = await getFormatMessage();
-  return { title: fm(messages.title) };
+  return { title: fm(m.title), description: fm(m.lead) };
 }
 
-/** Packages & Pricing (Q-01-T07: live catalogue or dated snapshot; the full page is Q-01-T11). */
+/**
+ * Packages & Pricing (Q-01-T11): live packages and prices (U-02) with the monthly / yearly
+ * toggle, package cards (stacked with a sticky selector on
+ * phones), the full feature matrix = the in-app matrix (gap-61), the GST/HST note and the FAQ.
+ * When the catalogue API is unreachable: the build-time snapshot with "Prices as of" (Q-01-T07).
+ */
 export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale: segment } = await params;
-  const web = isWebSegment(segment) ? segment : "en";
-  const locale: AppLocale = WEB_LOCALES[web];
-  const [fm, { catalogue, source }] = await Promise.all([getFormatMessage(), loadCatalogue(web)]);
+  const { locale: raw } = await params;
+  const segment = isWebSegment(raw) ? raw : "en";
+  const locale = WEB_LOCALES[segment];
+  const [fm, { catalogue, source }] = await Promise.all([
+    getFormatMessage(),
+    loadCatalogue(segment),
+  ]);
+  const total = new Intl.NumberFormat(locale).format(catalogue.founding.total);
+  const faq = [
+    { question: fm(m.faqTaxQ), answer: fm(m.faqTaxA) },
+    { question: fm(m.faqSwitchQ), answer: fm(m.faqSwitchA) },
+    { question: fm(m.faqTrialQ), answer: fm(m.faqTrialA) },
+    { question: fm(m.faqAccountantsQ), answer: fm(m.faqAccountantsA) },
+    { question: fm(m.faqFoundingQ), answer: fm(m.faqFoundingA, { total }) },
+  ];
   return (
-    <main id="main" className="mx-auto w-full max-w-web-container px-5 py-16">
-      <h1 className="text-web-display-sm font-extrabold md:text-web-display-lg">
-        {fm(messages.title)}
-      </h1>
-      <div className="mt-6">
+    <main id="main" tabIndex={-1} className="outline-none">
+      <Section surface="mist" labelledBy="pricing-title" className="lg:pb-16">
+        <Eyebrow>{fm(m.eyebrow)}</Eyebrow>
+        <h1
+          id="pricing-title"
+          className="mt-3 text-web-display-sm font-extrabold md:text-web-display-lg"
+        >
+          {fm(m.title)}
+        </h1>
+        <p className="mt-4 max-w-2xl text-web-lead text-web-text-muted">{fm(m.lead)}</p>
+      </Section>
+      <Section labelledBy="pricing-packages" className="lg:pt-12">
+        <h2 id="pricing-packages" className="sr-only">
+          {fm(m.title)}
+        </h2>
         <PricesAsOf source={source} asOf={catalogue.as_of} locale={locale} fm={fm} />
-      </div>
-      {catalogue.packages.length === 0 ? (
-        <p className="mt-6">{fm(messages.noPackages)}</p>
-      ) : (
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
-          {catalogue.packages.map((pkg) => (
-            <li key={pkg.code} className="rounded-web-card border border-web-rule p-6">
-              <h2 className="text-xl font-bold">{pkg.name}</h2>
-              {pkg.prices.month ? (
-                <p className="mt-2">
-                  {fm(messages.perMonth, { price: money(pkg.prices.month.amount_cents, locale) })}
-                </p>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      )}
-      <p className="mt-6 text-sm text-web-text-muted">{fm(messages.beforeTax)}</p>
+        <PricingView
+          packages={catalogue.packages}
+          founding={catalogue.founding}
+          locale={locale}
+          trialBase={webPath(segment, "/start/trial")}
+        />
+      </Section>
+      <Section surface="mist" labelledBy="pricing-matrix">
+        <h2
+          id="pricing-matrix"
+          className="text-web-display-sm font-extrabold md:text-web-display-md"
+        >
+          {fm(m.matrixTitle)}
+        </h2>
+        <p className="mt-3 max-w-2xl text-lg text-web-text-muted">{fm(m.matrixLead)}</p>
+        <div className="mt-8">
+          <FeatureMatrix matrix={catalogue.feature_matrix} />
+        </div>
+        <p className="mt-4 text-sm text-web-text-muted">{fm(m.beforeTax)}</p>
+      </Section>
+      <Section labelledBy="pricing-faq">
+        <Faq id="pricing-faq" title={fm(m.faqTitle)} items={faq} />
+      </Section>
     </main>
   );
 }

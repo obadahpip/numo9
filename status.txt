@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2015   Remaining: 772   Progress: 72.30%
+TOTAL ATOMIC TASKS: 2787   Completed: 2016   Remaining: 771   Progress: 72.34%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2496,7 +2496,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-01-T07 — Static fallback snapshot generation at build + "prices as of" display when API unavailable
 ✅ Q-01-T08 — Layout components: header with locale switch, mega-nav (Products), footer (legal, status link [EXTRA E12]), cookie-less analytics hook
 ❌ Q-01-T09 — Home page (hero, product tiles, differentiators, accountant band, founding counter band, social proof placeholder for client-supplied genuine testimonials only, CTA band)
-❌ Q-01-T11 — Packages & Pricing page: monthly/annual toggle, package cards, full feature matrix (sticky header, expandable groups), GST/HST note, FAQ
+✅ Q-01-T11 — Packages & Pricing page: monthly/annual toggle, package cards, full feature matrix (sticky header, expandable groups), GST/HST note, FAQ
 ❌ Q-01-T12 — Founding counter component (live remaining "x of 1,000 left", closed state)
 ❌ Q-01-T13 — Package recommender (3 questions → suggested package from live data) [EXTRA E11]
 ❌ Q-01-T14 — For Accountants page (free account, workspace, portal, practice tools) + accountant sign-up CTA
