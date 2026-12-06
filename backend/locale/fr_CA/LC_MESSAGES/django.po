@@ -31793,6 +31793,82 @@ msgstr "Préparer et produire les feuillets"
 msgid "Out of scope (not GST/HST-registered)"
 msgstr "Hors champ (non inscrit à la TPS/TVH)"
 
+msgid "Enter an amount, e.g. 350.00."
+msgstr "Entrez un montant, p. ex. 350,00."
+
+msgid "Choose one of the practice's services."
+msgstr "Choisissez un des services du cabinet."
+
+msgid "The quantity must be more than 0."
+msgstr "La quantité doit être supérieure à 0."
+
+#, python-format
+msgid "Say why %(service)s is billed at another price than the catalogue's %(price)s."
+msgstr "Précisez pourquoi %(service)s est facturé à un autre prix que celui du catalogue (%(price)s)."
+
+msgid "Choose an organisation this practice serves and you're assigned to."
+msgstr "Choisissez une organisation que ce cabinet sert et à laquelle vous êtes affecté."
+
+msgid "Add at least one service."
+msgstr "Ajoutez au moins un service."
+
+msgid "Choose a member of the practice."
+msgstr "Choisissez un membre du cabinet."
+
+msgid "Proposed"
+msgstr "Proposé"
+
+msgid "Awaiting signature"
+msgstr "En attente de signature"
+
+msgid "Engaged"
+msgstr "Mandat accepté"
+
+msgid "In progress"
+msgstr "En cours"
+
+msgid "In review"
+msgstr "En revue"
+
+msgid "engagement date"
+msgstr "date du mandat"
+
+msgid "The day the lines' prices are taken from."
+msgstr "Le jour dont les prix des lignes sont tirés."
+
+msgid "cancellation reason"
+msgstr "motif d’annulation"
+
+msgid "recurs every period"
+msgstr "se répète chaque période"
+
+msgid "generated from"
+msgstr "généré à partir de"
+
+msgid "recurrence key"
+msgstr "clé de récurrence"
+
+msgid "engagement"
+msgstr "mandat"
+
+msgid "engagements"
+msgstr "mandats"
+
+msgid "catalogue price"
+msgstr "prix du catalogue"
+
+msgid "The service's price on the engagement date."
+msgstr "Le prix du service à la date du mandat."
+
+msgid "price override reason"
+msgstr "motif du prix modifié"
+
+msgid "engagement line"
+msgstr "ligne de mandat"
+
+msgid "engagement lines"
+msgstr "lignes de mandat"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -20,10 +20,18 @@ organisation's books, even when it names an organisation the practice serves.
   prices of a service never overlap: a btree_gist exclusion constraint refuses it in the database
   (``practice_price_no_overlap``). A price change is a new row from a date — past rows are never
   rewritten, so engagements keep the price they were made at.
+- ``Engagement`` / ``EngagementLine`` (O-02-T02) — the practice's engagement with one organisation
+  it serves for one or more services: number (``ENG-0001``, per practice), status (the O-02 state
+  machine, ``engagements.py``), period, owner (a practice member), due date, cancellation reason,
+  recurrence (``recurs`` + the idempotency key ``org:service:period`` of the engagement generated
+  for one period, O-02-T09). A line snapshots the service as it was sold: name, billing type, unit,
+  tax code key, quantity and the unit price **on the engagement date** (``price_on``), or an
+  override with its reason — later price changes never touch it.
 """
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import ClassVar
 
 from django.contrib.postgres.constraints import ExclusionConstraint
@@ -286,3 +294,157 @@ class ServicePrice(AuditedModel, PracticeOwnedModel):
         return self.effective_from <= day and (  # type: ignore[operator]
             self.effective_to is None or day <= self.effective_to  # type: ignore[operator]
         )
+
+
+# ---- engagements (O-02-T02) --------------------------------------------------------------------
+
+
+class EngagementStatus(models.TextChoices):
+    PROPOSED = "proposed", _("Proposed")
+    AWAITING_SIGNATURE = "awaiting_signature", _("Awaiting signature")
+    ENGAGED = "engaged", _("Engaged")
+    IN_PROGRESS = "in_progress", _("In progress")
+    IN_REVIEW = "in_review", _("In review")
+    COMPLETED = "completed", _("Completed")
+    BILLED = "billed", _("Billed")
+    CANCELLED = "cancelled", _("Cancelled")
+
+
+class Engagement(AuditedModel, PracticeOwnedModel):
+    number = models.CharField(_("number"), max_length=20)
+    title = models.CharField(_("title"), max_length=200)
+    organisation = models.ForeignKey(
+        Organisation,
+        on_delete=models.PROTECT,
+        related_name="practice_engagements",
+        verbose_name=_("organisation"),
+    )
+    status = models.CharField(
+        _("status"),
+        max_length=20,
+        choices=EngagementStatus.choices,
+        default=EngagementStatus.PROPOSED,
+    )
+    engagement_date = models.DateField(
+        _("engagement date"), help_text=_("The day the lines' prices are taken from.")
+    )
+    period_start = models.DateField(_("period start"), null=True, blank=True)
+    period_end = models.DateField(_("period end"), null=True, blank=True)
+    owner_staff = models.ForeignKey(
+        "tenancy.PracticeMember",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("owner"),
+    )
+    due_date = models.DateField(_("due date"), null=True, blank=True)
+    notes = models.TextField(_("notes"), max_length=2000, blank=True)
+    cancelled_reason = models.TextField(_("cancellation reason"), max_length=1000, blank=True)
+    #: A standing engagement of a recurring service: the generator (O-02-T09) makes one engagement
+    #: per period from it.
+    recurs = models.BooleanField(_("recurs every period"), default=False, db_default=False)
+    recurring_parent = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="occurrences",
+        verbose_name=_("generated from"),
+    )
+    #: ``<org>:<service>:<period start>`` of a generated engagement — one per period (O-02-T09).
+    recurrence_key = models.CharField(
+        _("recurrence key"), max_length=120, blank=True, editable=False
+    )
+
+    class Meta:
+        ordering = ("-engagement_date", "-number")
+        verbose_name = _("engagement")
+        verbose_name_plural = _("engagements")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["practice", "number"], name="practice_engagement_number_unique"
+            ),
+            models.UniqueConstraint(
+                fields=["practice", "recurrence_key"],
+                condition=~models.Q(recurrence_key=""),
+                name="practice_engagement_one_per_period",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=EngagementStatus.values),
+                name="practice_engagement_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(period_end__isnull=True)
+                | models.Q(period_start__isnull=True)
+                | models.Q(period_end__gte=models.F("period_start")),
+                name="practice_engagement_period_valid",
+            ),
+            # A cancelled engagement says why.
+            models.CheckConstraint(
+                condition=~models.Q(status=EngagementStatus.CANCELLED)
+                | ~models.Q(cancelled_reason=""),
+                name="practice_engagement_cancel_reason",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["practice", "status"], name="practice_engagement_status_idx"),
+            models.Index(fields=["organisation"], name="practice_engagement_org_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.number} {self.title}"
+
+
+class EngagementLine(AuditedModel, PracticeOwnedModel):
+    engagement = models.ForeignKey(
+        Engagement, on_delete=models.CASCADE, related_name="lines", verbose_name=_("engagement")
+    )
+    position = models.PositiveSmallIntegerField(_("position"), default=0)
+    service = models.ForeignKey(
+        Service,
+        on_delete=models.PROTECT,
+        related_name="engagement_lines",
+        verbose_name=_("service"),
+    )
+    # Snapshot of the service as sold (O-02-T02): later catalogue changes never touch the line.
+    description = models.CharField(_("description"), max_length=200)
+    billing_type = models.CharField(_("billing"), max_length=12, choices=BillingType.choices)
+    unit_label = models.CharField(_("unit"), max_length=40, blank=True)
+    tax_code = models.CharField(_("tax code"), max_length=60)
+    quantity = models.DecimalField(_("quantity"), max_digits=12, decimal_places=2, default=1)
+    unit_price = models.DecimalField(_("unit price"), max_digits=18, decimal_places=2)
+    catalogue_price = models.DecimalField(
+        _("catalogue price"),
+        max_digits=18,
+        decimal_places=2,
+        help_text=_("The service's price on the engagement date."),
+    )
+    override_reason = models.CharField(_("price override reason"), max_length=300, blank=True)
+
+    class Meta:
+        ordering = ("engagement", "position", "pk")
+        verbose_name = _("engagement line")
+        verbose_name_plural = _("engagement lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(quantity__gt=0), name="practice_line_quantity_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(unit_price__gte=0) & models.Q(catalogue_price__gte=0),
+                name="practice_line_price_not_negative",
+            ),
+            # A price different from the catalogue's says why (card business rule).
+            models.CheckConstraint(
+                condition=models.Q(unit_price=models.F("catalogue_price"))
+                | ~models.Q(override_reason=""),
+                name="practice_line_override_reason",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.engagement.number} · {self.description}"
+
+    @property
+    def amount(self) -> Decimal:
+        return (self.quantity * self.unit_price).quantize(Decimal("0.01"))

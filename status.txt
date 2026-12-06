@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1990   Remaining: 797   Progress: 71.40%
+TOTAL ATOMIC TASKS: 2787   Completed: 1991   Remaining: 796   Progress: 71.44%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2574,7 +2574,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 
 [O-02]
 ✅ O-02-T01 — UNDERSTAND note + Figma: Kanban, list, detail tabs, letter preview, signature block
-❌ O-02-T02 — Engagement model (practice, organisation, services M2M through EngagementLine with price snapshot, status, period_start/end, owner_staff, due_date, cancelled_reason) + migration
+✅ O-02-T02 — Engagement model (practice, organisation, services M2M through EngagementLine with price snapshot, status, period_start/end, owner_staff, due_date, cancelled_reason) + migration
 ❌ O-02-T03 — EngagementTransition append-only table + state machine service (allowed transitions table, guard functions)
 ❌ O-02-T04 — EngagementLetterTemplate (practice-level, ICU placeholders, EN/FR body, version) + seed default original template
 ❌ O-02-T05 — ESignatureProvider interface + InHouseClickToSign implementation (signer user, timestamp, IP, UA, document SHA-256, consent text, certificate PDF)

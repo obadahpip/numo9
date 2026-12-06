@@ -30063,3 +30063,79 @@ msgstr ""
 
 msgid "Out of scope (not GST/HST-registered)"
 msgstr ""
+
+msgid "Enter an amount, e.g. 350.00."
+msgstr ""
+
+msgid "Choose one of the practice's services."
+msgstr ""
+
+msgid "The quantity must be more than 0."
+msgstr ""
+
+#, python-format
+msgid "Say why %(service)s is billed at another price than the catalogue's %(price)s."
+msgstr ""
+
+msgid "Choose an organisation this practice serves and you're assigned to."
+msgstr ""
+
+msgid "Add at least one service."
+msgstr ""
+
+msgid "Choose a member of the practice."
+msgstr ""
+
+msgid "Proposed"
+msgstr ""
+
+msgid "Awaiting signature"
+msgstr ""
+
+msgid "Engaged"
+msgstr ""
+
+msgid "In progress"
+msgstr ""
+
+msgid "In review"
+msgstr ""
+
+msgid "engagement date"
+msgstr ""
+
+msgid "The day the lines' prices are taken from."
+msgstr ""
+
+msgid "cancellation reason"
+msgstr ""
+
+msgid "recurs every period"
+msgstr ""
+
+msgid "generated from"
+msgstr ""
+
+msgid "recurrence key"
+msgstr ""
+
+msgid "engagement"
+msgstr ""
+
+msgid "engagements"
+msgstr ""
+
+msgid "catalogue price"
+msgstr ""
+
+msgid "The service's price on the engagement date."
+msgstr ""
+
+msgid "price override reason"
+msgstr ""
+
+msgid "engagement line"
+msgstr ""
+
+msgid "engagement lines"
+msgstr ""

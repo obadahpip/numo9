@@ -176,12 +176,19 @@ def _save_price(row: ServicePrice) -> ServicePrice:
 
 @transaction.atomic
 def schedule_price(
-    service: Service, amount: Any, effective_from: dt.date | None = None, *, user: Any = None
+    service: Service,
+    amount: Any,
+    effective_from: dt.date | None = None,
+    *,
+    user: Any = None,
+    first: bool = False,
 ) -> ServicePrice:
-    """A price of ``service`` from ``effective_from`` (default today) — module docstring."""
+    """A price of ``service`` from ``effective_from`` (default today) — module docstring.
+    ``first``: the first price of a new service, which may start on a past day (nothing is
+    rewritten: the service had no price before)."""
     start = effective_from or today()
     value = _amount(amount)
-    if start < today():
+    if start < today() and not (first and not _live_prices(service).exists()):
         raise _refuse(
             "effective_from",
             _("A price change starts today or later — past prices are never rewritten."),
@@ -348,7 +355,7 @@ def create_service(
         raise _refuse("amount", message, "practice.price.amount")
     amount = _amount(price)
     _save_service(service)
-    schedule_price(service, amount, price_from or today(), user=user)
+    schedule_price(service, amount, price_from or today(), user=user, first=True)
     if duplicate_names(service):
         warnings.append("practice.service.duplicate_name")
     return Saved(service, warnings)
