@@ -385,6 +385,615 @@
         "description": "One account. Errors are RFC 9457 problem+json."
       }
     },
+    "/api/public/v1/attachments": {
+      "post": {
+        "operationId": "attachments_upload",
+        "summary": "Upload a file (≤ 25 MB), optionally attached to a record",
+        "tags": [
+          "Files"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/AttachmentUploadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Attachment"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict (idempotency_in_progress, a state that refuses the change, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/idempotency_in_progress",
+                  "status": 409,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "idempotency_in_progress",
+                  "title": "Request in progress",
+                  "detail": "A request with this Idempotency-Key is still running."
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match doesn't match the current ETag (precondition_failed)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/precondition_failed",
+                  "status": 412,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "precondition_failed",
+                  "title": "Precondition failed",
+                  "detail": "The record changed since you read it (ETag mismatch)."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Idempotency-Key reused with another request (idempotency_key_reused)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/idempotency_key_reused",
+                  "status": 422,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "idempotency_key_reused",
+                  "title": "Idempotency key reused",
+                  "detail": "This Idempotency-Key was used with a different request."
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "If-Match required (precondition_required)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/precondition_required",
+                  "status": 428,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "precondition_required",
+                  "title": "Precondition required",
+                  "detail": "Send If-Match with the ETag you read."
+                }
+              }
+            }
+          }
+        },
+        "description": "Upload a file (≤ 25 MB), optionally attached to a record. Send an `Idempotency-Key` header to retry safely. Errors are RFC 9457 problem+json."
+      }
+    },
+    "/api/public/v1/bank-transactions": {
+      "get": {
+        "operationId": "bank_transactions_list",
+        "summary": "Bank transactions (spend and receive money)",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "bank_account_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "contact_id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "description": "next_cursor of the previous page"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1–200, default 50"
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "posted",
+                "voided"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "updated_since",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Rows changed at or after"
+          }
+        ],
+        "tags": [
+          "Banking"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankTransactionPage"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        },
+        "description": "Bank transactions (spend and receive money). Keyset-paginated: pass `next_cursor` back as `cursor`. Errors are RFC 9457 problem+json."
+      }
+    },
+    "/api/public/v1/bank-transactions/{public_id}": {
+      "get": {
+        "operationId": "bank_transactions_get",
+        "summary": "One bank transaction",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "public_id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "Banking"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankTransaction"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        },
+        "description": "One bank transaction. Errors are RFC 9457 problem+json."
+      }
+    },
     "/api/public/v1/bills": {
       "get": {
         "operationId": "bills_list",
@@ -2856,6 +3465,406 @@
           }
         },
         "description": "One credit note. Errors are RFC 9457 problem+json."
+      }
+    },
+    "/api/public/v1/exports/ledger": {
+      "post": {
+        "operationId": "ledger_exports_create",
+        "summary": "Start a full-ledger export (JSON Lines or CSV, by book and dates)",
+        "tags": [
+          "Exports"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LedgerExportInRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerExport"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict (idempotency_in_progress, a state that refuses the change, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/idempotency_in_progress",
+                  "status": 409,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "idempotency_in_progress",
+                  "title": "Request in progress",
+                  "detail": "A request with this Idempotency-Key is still running."
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match doesn't match the current ETag (precondition_failed)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/precondition_failed",
+                  "status": 412,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "precondition_failed",
+                  "title": "Precondition failed",
+                  "detail": "The record changed since you read it (ETag mismatch)."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Idempotency-Key reused with another request (idempotency_key_reused)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/idempotency_key_reused",
+                  "status": 422,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "idempotency_key_reused",
+                  "title": "Idempotency key reused",
+                  "detail": "This Idempotency-Key was used with a different request."
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "If-Match required (precondition_required)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/precondition_required",
+                  "status": 428,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "precondition_required",
+                  "title": "Precondition required",
+                  "detail": "Send If-Match with the ETag you read."
+                }
+              }
+            }
+          }
+        },
+        "description": "Start a full-ledger export (JSON Lines or CSV, by book and dates). Send an `Idempotency-Key` header to retry safely. Errors are RFC 9457 problem+json."
+      }
+    },
+    "/api/public/v1/exports/ledger/{public_id}": {
+      "get": {
+        "operationId": "ledger_exports_get",
+        "summary": "An export's status and, once ready, its download URL (24 hours)",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "public_id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "Exports"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerExport"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        },
+        "description": "An export's status and, once ready, its download URL (24 hours). Errors are RFC 9457 problem+json."
       }
     },
     "/api/public/v1/invoices": {
@@ -5466,6 +6475,377 @@
         "description": "Change an item (only the fields sent). Send `If-Match` with the ETag you read; a stale tag answers 412. Errors are RFC 9457 problem+json."
       }
     },
+    "/api/public/v1/journals": {
+      "get": {
+        "operationId": "journals_list",
+        "summary": "Posted journals with their lines",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "description": "next_cursor of the previous page"
+          },
+          {
+            "in": "query",
+            "name": "date_from",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1–200, default 50"
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "posted",
+                "reversed"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "updated_since",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Rows changed at or after"
+          }
+        ],
+        "tags": [
+          "Accounting"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalPage"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        },
+        "description": "Posted journals with their lines. Keyset-paginated: pass `next_cursor` back as `cursor`. Errors are RFC 9457 problem+json."
+      }
+    },
+    "/api/public/v1/journals/{public_id}": {
+      "get": {
+        "operationId": "journals_get",
+        "summary": "One journal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "public_id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "Accounting"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Journal"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        },
+        "description": "One journal. Errors are RFC 9457 problem+json."
+      }
+    },
     "/api/public/v1/organisation": {
       "get": {
         "operationId": "organisation_get",
@@ -5618,6 +6998,368 @@
           }
         },
         "description": "The organisation the credential belongs to. Errors are RFC 9457 problem+json."
+      }
+    },
+    "/api/public/v1/pay-runs": {
+      "get": {
+        "operationId": "pay_runs_list",
+        "summary": "Pay-run summaries (totals only — no employee data)",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "description": "next_cursor of the previous page"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1–200, default 50"
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "approved",
+                "calculated",
+                "draft",
+                "paid",
+                "posted",
+                "submitted",
+                "voided"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "updated_since",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Rows changed at or after"
+          }
+        ],
+        "tags": [
+          "Payroll"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayRunSummaryPage"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        },
+        "description": "Pay-run summaries (totals only — no employee data). Keyset-paginated: pass `next_cursor` back as `cursor`. Errors are RFC 9457 problem+json."
+      }
+    },
+    "/api/public/v1/pay-runs/{public_id}": {
+      "get": {
+        "operationId": "pay_runs_get",
+        "summary": "One pay-run summary",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "public_id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "Payroll"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayRunSummary"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        },
+        "description": "One pay-run summary. Errors are RFC 9457 problem+json."
       }
     },
     "/api/public/v1/payments": {
@@ -6713,6 +8455,411 @@
         "description": "Remove one allocation (the money comes back to the payment, unallocated). Send an `Idempotency-Key` header to retry safely. Errors are RFC 9457 problem+json."
       }
     },
+    "/api/public/v1/reports/{report}": {
+      "get": {
+        "operationId": "reports_get",
+        "summary": "Trial balance, profit and loss or balance sheet — the web app's run",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "as_of",
+            "schema": {
+              "type": "string"
+            },
+            "description": "YYYY-MM-DD (trial balance, balance sheet)"
+          },
+          {
+            "in": "query",
+            "name": "book",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "accounting",
+                "side_by_side",
+                "tax"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_from",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "preset",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "report",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "balance-sheet",
+                "profit-and-loss",
+                "trial-balance"
+              ]
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "Reports"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        },
+        "description": "Trial balance, profit and loss or balance sheet — the web app's run. Errors are RFC 9457 problem+json."
+      }
+    },
+    "/api/public/v1/stock-levels": {
+      "get": {
+        "operationId": "stock_levels_list",
+        "summary": "Stock levels per item and location",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "description": "next_cursor of the previous page"
+          },
+          {
+            "in": "query",
+            "name": "item_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1–200, default 50"
+          },
+          {
+            "in": "query",
+            "name": "location_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "updated_since",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Rows changed at or after"
+          }
+        ],
+        "tags": [
+          "Inventory"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockLevelPage"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        },
+        "description": "Stock levels per item and location. Keyset-paginated: pass `next_cursor` back as `cursor`. Errors are RFC 9457 problem+json."
+      }
+    },
     "/api/public/v1/tax-codes": {
       "get": {
         "operationId": "tax_codes_list",
@@ -7079,6 +9226,194 @@
           }
         },
         "description": "One tax code version. Errors are RFC 9457 problem+json."
+      }
+    },
+    "/api/public/v1/tax-payments": {
+      "get": {
+        "operationId": "tax_payments_list",
+        "summary": "Tax payments of one kind (source-deduction remittances; G-09 adds its own)",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "description": "next_cursor of the previous page"
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1–200, default 50"
+          },
+          {
+            "in": "query",
+            "name": "updated_since",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Rows changed at or after"
+          }
+        ],
+        "tags": [
+          "Tax"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxPaymentPage"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        },
+        "description": "Tax payments of one kind (source-deduction remittances; G-09 adds its own). Keyset-paginated: pass `next_cursor` back as `cursor`. Errors are RFC 9457 problem+json."
       }
     },
     "/api/public/v1/tracking": {
@@ -7474,6 +9809,187 @@
         ],
         "type": "string",
         "description": "* `tax_exclusive` - Tax exclusive\n* `tax_inclusive` - Tax inclusive\n* `no_tax` - No tax"
+      },
+      "Attachment": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "mime": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "scanning until the virus scan has run"
+          },
+          "duplicate": {
+            "type": "boolean",
+            "description": "The same file was already stored"
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "document_id",
+          "duplicate",
+          "mime",
+          "name",
+          "record_id",
+          "record_type",
+          "sha256",
+          "size",
+          "status"
+        ]
+      },
+      "AttachmentUploadRequest": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "record_type": {
+            "$ref": "#/components/schemas/RecordTypeEnum"
+          },
+          "record_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "file"
+        ]
+      },
+      "BankTransaction": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/BankTransactionKindEnum"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BankTransactionStatusEnum"
+          },
+          "bank_account_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bank_account_name": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "contact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "subtotal": {
+            "type": "string"
+          },
+          "tax_total": {
+            "type": "string"
+          },
+          "total": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "bank_account_id",
+          "bank_account_name",
+          "contact_id",
+          "currency",
+          "date",
+          "id",
+          "kind",
+          "reference",
+          "status",
+          "subtotal",
+          "tax_total",
+          "total",
+          "updated_at"
+        ]
+      },
+      "BankTransactionKindEnum": {
+        "enum": [
+          "spend",
+          "receive"
+        ],
+        "type": "string",
+        "description": "* `spend` - Spend money\n* `receive` - Receive money"
+      },
+      "BankTransactionPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BankTransaction"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "has_more",
+          "next_cursor"
+        ]
+      },
+      "BankTransactionStatusEnum": {
+        "enum": [
+          "draft",
+          "posted",
+          "voided"
+        ],
+        "type": "string",
+        "description": "* `draft` - Draft\n* `posted` - Posted\n* `voided` - Voided"
       },
       "Bill": {
         "type": "object",
@@ -8451,6 +10967,14 @@
           "month"
         ]
       },
+      "FormatEnum": {
+        "enum": [
+          "jsonl",
+          "csv"
+        ],
+        "type": "string",
+        "description": "* `jsonl` - JSON Lines\n* `csv` - CSV"
+      },
       "HoldbackTypeEnum": {
         "enum": [
           "none",
@@ -9214,6 +11738,305 @@
           "next_cursor"
         ]
       },
+      "Journal": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "number": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JournalStatusEnum"
+          },
+          "type": {
+            "type": "string"
+          },
+          "narration": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "reversal_of_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "posted_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JournalLine"
+            }
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "date",
+          "id",
+          "lines",
+          "narration",
+          "number",
+          "posted_at",
+          "reversal_of_id",
+          "source_id",
+          "source_type",
+          "status",
+          "type",
+          "updated_at"
+        ]
+      },
+      "JournalLine": {
+        "type": "object",
+        "properties": {
+          "line_no": {
+            "type": "integer"
+          },
+          "account_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "account_code": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "debit": {
+            "type": "string"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "book": {
+            "$ref": "#/components/schemas/JournalLineBookEnum"
+          },
+          "tax_code": {
+            "type": "string"
+          },
+          "contact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "tracking": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "account_code",
+          "account_id",
+          "book",
+          "contact_id",
+          "credit",
+          "debit",
+          "description",
+          "line_no",
+          "tax_code",
+          "tracking"
+        ]
+      },
+      "JournalLineBookEnum": {
+        "enum": [
+          "both",
+          "accounting",
+          "tax"
+        ],
+        "type": "string",
+        "description": "* `both` - Both books\n* `accounting` - Accounting book\n* `tax` - Tax book"
+      },
+      "JournalPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Journal"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "has_more",
+          "next_cursor"
+        ]
+      },
+      "JournalStatusEnum": {
+        "enum": [
+          "draft",
+          "awaiting_approval",
+          "posted",
+          "reversed"
+        ],
+        "type": "string",
+        "description": "* `draft` - Draft\n* `awaiting_approval` - Awaiting approval\n* `posted` - Posted\n* `reversed` - Reversed"
+      },
+      "LedgerExport": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LedgerExportStatusEnum"
+          },
+          "book": {
+            "type": "string"
+          },
+          "date_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "date_to": {
+            "type": "string",
+            "format": "date"
+          },
+          "format": {
+            "$ref": "#/components/schemas/FormatEnum"
+          },
+          "rows": {
+            "type": "integer"
+          },
+          "total_debit": {
+            "type": "string"
+          },
+          "total_credit": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "download_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Signed, valid 24 hours"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "book",
+          "created_at",
+          "date_from",
+          "date_to",
+          "download_url",
+          "expires_at",
+          "format",
+          "id",
+          "rows",
+          "sha256",
+          "status",
+          "total_credit",
+          "total_debit"
+        ]
+      },
+      "LedgerExportInBookEnum": {
+        "enum": [
+          "accounting",
+          "tax"
+        ],
+        "type": "string",
+        "description": "* `accounting` - accounting\n* `tax` - tax"
+      },
+      "LedgerExportInRequest": {
+        "type": "object",
+        "properties": {
+          "book": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LedgerExportInBookEnum"
+              }
+            ],
+            "default": "accounting"
+          },
+          "date_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "date_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "format": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FormatEnum"
+              }
+            ],
+            "default": "jsonl"
+          }
+        }
+      },
+      "LedgerExportStatusEnum": {
+        "enum": [
+          "queued",
+          "running",
+          "ready",
+          "failed",
+          "expired"
+        ],
+        "type": "string",
+        "description": "* `queued` - Queued\n* `running` - Running\n* `ready` - Ready\n* `failed` - Failed\n* `expired` - Expired"
+      },
       "ModeEnum": {
         "enum": [
           "live",
@@ -9654,6 +12477,128 @@
           }
         }
       },
+      "PayRunSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "number": {
+            "type": "string"
+          },
+          "run_type": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PayRunSummaryStatusEnum"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date"
+          },
+          "pay_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "employees": {
+            "type": "integer"
+          },
+          "gross": {
+            "type": "string"
+          },
+          "benefits": {
+            "type": "string"
+          },
+          "employee_deductions": {
+            "type": "string"
+          },
+          "employer_contributions": {
+            "type": "string"
+          },
+          "net": {
+            "type": "string"
+          },
+          "posted_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "journal_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "benefits",
+          "employee_deductions",
+          "employees",
+          "employer_contributions",
+          "gross",
+          "id",
+          "journal_id",
+          "net",
+          "number",
+          "pay_date",
+          "period_end",
+          "period_start",
+          "posted_at",
+          "run_type",
+          "status",
+          "updated_at"
+        ]
+      },
+      "PayRunSummaryPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayRunSummary"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "has_more",
+          "next_cursor"
+        ]
+      },
+      "PayRunSummaryStatusEnum": {
+        "enum": [
+          "draft",
+          "calculated",
+          "submitted",
+          "approved",
+          "posted",
+          "paid",
+          "voided"
+        ],
+        "type": "string",
+        "description": "* `draft` - Draft\n* `calculated` - Calculated\n* `submitted` - Submitted\n* `approved` - Approved\n* `posted` - Posted\n* `paid` - Paid\n* `voided` - Voided"
+      },
       "Payment": {
         "type": "object",
         "properties": {
@@ -9859,6 +12804,18 @@
           }
         }
       },
+      "RecordTypeEnum": {
+        "enum": [
+          "bank_transaction",
+          "bill",
+          "contact",
+          "invoice",
+          "item",
+          "journal"
+        ],
+        "type": "string",
+        "description": "* `bank_transaction` - bank_transaction\n* `bill` - bill\n* `contact` - contact\n* `invoice` - invoice\n* `item` - item\n* `journal` - journal"
+      },
       "Registration": {
         "type": "object",
         "properties": {
@@ -9876,6 +12833,99 @@
           "number",
           "status",
           "type"
+        ]
+      },
+      "Report": {
+        "type": "object",
+        "properties": {
+          "report": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportColumn"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportRow"
+            }
+          },
+          "totals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportRow"
+            }
+          },
+          "alerts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "alerts",
+          "columns",
+          "params",
+          "report",
+          "rows",
+          "totals"
+        ]
+      },
+      "ReportColumn": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ]
+      },
+      "ReportRow": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "required": [
+          "key",
+          "kind",
+          "label",
+          "level",
+          "values"
         ]
       },
       "RevisionCreated": {
@@ -10078,6 +13128,77 @@
         "type": "string",
         "description": "* `active` - Active\n* `archived` - Archived"
       },
+      "StockLevel": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "item_code": {
+            "type": "string"
+          },
+          "location_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "location_code": {
+            "type": "string"
+          },
+          "qty_on_hand": {
+            "type": "string"
+          },
+          "qty_reserved": {
+            "type": "string"
+          },
+          "qty_on_order": {
+            "type": "string"
+          },
+          "qty_available": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "item_code",
+          "item_id",
+          "location_code",
+          "location_id",
+          "qty_available",
+          "qty_on_hand",
+          "qty_on_order",
+          "qty_reserved",
+          "updated_at"
+        ]
+      },
+      "StockLevelPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StockLevel"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "has_more",
+          "next_cursor"
+        ]
+      },
       "SubtypeEnum": {
         "enum": [
           "current_asset",
@@ -10222,6 +13343,98 @@
         ],
         "type": "string",
         "description": "* `exclusive` - Tax exclusive\n* `inclusive` - Tax inclusive\n* `no_tax` - No tax"
+      },
+      "TaxPayment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "agency": {
+            "type": "string",
+            "description": "cra or rq"
+          },
+          "program_account": {
+            "type": "string"
+          },
+          "period_start": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "period_end": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "amount": {
+            "type": "string"
+          },
+          "paid_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "method": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "agency",
+          "amount",
+          "confirmation",
+          "id",
+          "kind",
+          "method",
+          "paid_on",
+          "period_end",
+          "period_start",
+          "program_account",
+          "status",
+          "updated_at"
+        ]
+      },
+      "TaxPaymentPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaxPayment"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "has_more",
+          "next_cursor"
+        ]
       },
       "Tracking": {
         "type": "object",
@@ -11076,6 +14289,10 @@
       "description": "Signed event deliveries to your HTTPS endpoint"
     },
     {
+      "name": "Banking",
+      "description": "Banking resources of the public API"
+    },
+    {
       "name": "Bills",
       "description": "Bills resources of the public API"
     },
@@ -11088,6 +14305,18 @@
       "description": "Credit notes resources of the public API"
     },
     {
+      "name": "Exports",
+      "description": "Exports resources of the public API"
+    },
+    {
+      "name": "Files",
+      "description": "Files resources of the public API"
+    },
+    {
+      "name": "Inventory",
+      "description": "Inventory resources of the public API"
+    },
+    {
       "name": "Invoices",
       "description": "Invoices resources of the public API"
     },
@@ -11098,6 +14327,14 @@
     {
       "name": "Payments",
       "description": "Payments resources of the public API"
+    },
+    {
+      "name": "Payroll",
+      "description": "Payroll resources of the public API"
+    },
+    {
+      "name": "Reports",
+      "description": "Reports resources of the public API"
     }
   ],
   "webhooks": {
