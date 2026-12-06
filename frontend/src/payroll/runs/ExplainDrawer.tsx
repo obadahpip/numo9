@@ -5,7 +5,7 @@
  * employee's source deductions were worked out — every formula variable of the calculation with
  * its value, the formula it comes from and the payroll tables (edition) used, step by step in the
  * order the engine runs (CPP / QPP, CPP2 / QPP2, EI, QPIP, federal, provincial, bonus method,
- * rounding). It reads the stored trace (`GET …/lines/<line>/explain`, N-04-T24): nothing is
+ * rounding), each variable named in words (trace labels, N-04-T27). It reads the stored trace (`GET …/lines/<line>/explain`, N-04-T24): nothing is
  * recalculated, so a posted run explains what it paid.
  *
  * Opened from an ⓘ next to a computed amount (the step of that amount opens first) or with the
@@ -30,6 +30,7 @@ import {
 } from "./explainApi";
 import { xm } from "./explainMessages";
 import { formatDay, formatMoney } from "./format";
+import { variableLabel } from "./traceLabels";
 
 export interface ExplainTarget {
   lineId: string;
@@ -373,6 +374,7 @@ function ExplanationBody({
                       entry={entry}
                       locale={locale}
                       lineEdition={lineEdition}
+                      province={explanation.province}
                     />
                   ))}
                 </tbody>
@@ -389,12 +391,15 @@ function EntryRow({
   entry,
   locale,
   lineEdition,
-}: Readonly<{ entry: TraceEntry; locale: string; lineEdition: string }>) {
+  province,
+}: Readonly<{ entry: TraceEntry; locale: string; lineEdition: string; province: string }>) {
   const fm = useFormatMessage();
+  const label = variableLabel(fm, entry.step, entry.variable, province);
   return (
     <tr className="border-t border-border align-top" data-explain-variable={entry.variable}>
       <th scope="row" className="px-3 py-1 text-start font-normal">
         <span className="font-mono font-semibold">{entry.variable}</span>
+        {label ? <span className="block text-fg-muted">{label}</span> : null}
       </th>
       <td className="px-3 py-1 text-end tabular-nums">{formatTraceValue(fm, locale, entry)}</td>
       <td className="px-3 py-1">

@@ -209,6 +209,7 @@ nav:
       - "CPA 005 EFT file layout": payments/cpa005.md
       - "Record of Employment (ROE) data": payroll/roe.md
       - "PDOC capture (payroll fixtures)": payroll/pdoc-capture.md
+      - "Payroll calculation reference (formula ↔ code)": payroll/calculation-reference.md
   - Analytics:
       - "Metric definitions": analytics/metrics.md
       - "KPI glossary (H-13)": analytics/kpis.md
