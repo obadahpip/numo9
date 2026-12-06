@@ -29,6 +29,16 @@ export function cmsListTag(locale: string): string {
   return `cms:pages:${locale.toLowerCase()}`;
 }
 
+export function cmsBlogTag(locale: string): string {
+  return `cms:blog:${locale.toLowerCase()}`;
+}
+export function cmsPostTag(locale: string, slug: string): string {
+  return `cms:post:${locale.toLowerCase()}:${slug}`;
+}
+export function cmsFaqTag(locale: string): string {
+  return `cms:faq:${locale.toLowerCase()}`;
+}
+
 /** The website path of a CMS page (the generic route; Q-01 pages can map their own). */
 export function cmsPath(locale: string, slug: string): string {
   return `/cms/${locale.toLowerCase()}/${encodeURIComponent(slug)}`;

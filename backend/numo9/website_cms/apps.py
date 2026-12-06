@@ -12,6 +12,7 @@ class WebsiteCmsConfig(AppConfig):
     verbose_name = _("Website CMS")
 
     def ready(self) -> None:
-        from . import cache
+        from . import cache, revalidation
 
         cache.connect()  # public API answers go stale when content changes (Q-03-T07)
+        revalidation.connect()  # the website drops its cached copy on publish (Q-03-T09)

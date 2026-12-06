@@ -597,7 +597,10 @@ class BlogPostAdmin(CmsAdminMixin, _BlogAdminBase):
             obj.created_by = request.user  # type: ignore[assignment]
         if obj.status == ContentStatus.PUBLISHED and obj.published_at is None:
             obj.published_at = timezone.now()
+        was_live = change and "status" in form.initial and form.initial["status"] == "published"
         super().save_model(request, obj, form, change)
+        if obj.status == ContentStatus.PUBLISHED or was_live:
+            services.notify_blog(obj, "published" if obj.status == "published" else "withdrawn")
 
 
 @admin.register(FAQItem)

@@ -215,3 +215,28 @@ Setting: `NUMO9_WEBSITE_URL` (default `NUMO9_FRONTEND_URL`); the website needs
 The generic route `/cms/<locale>/<slug>` and the module `frontend/src/website/cms/` (types,
 `api.ts` readers with cache tags, `load.ts`, `CmsPageView`) are the integration points for the
 public website pages (Q-01).
+
+## On-publish revalidation webhook (Q-03-T09)
+
+The website fetches CMS content with ISR (`revalidate: 60`) and cache tags; publishing tells it
+which tags to drop, so a change shows on the next visit instead of after a minute:
+
+| Change | Tags |
+|---|---|
+| Page language published / scheduled publication / taken off the site | `cms:page:<locale>:<slug>`, `cms:pages:<locale>` |
+| Blog post published (admin or scheduler) or withdrawn | `cms:post:<locale>:<slug>`, `cms:blog:<locale>` |
+| FAQ item saved | `cms:faq:<locale>`, `cms` (FAQ items appear inside pages) |
+
+1. `numo9.website_cms.revalidation` hooks (`services.ON_PUBLISH`, `ON_BLOG_CHANGE`, FAQ
+   `post_save`) queue the Celery task `numo9.website_cms.revalidate` (queue `io`) after commit.
+2. The task POSTs `{"tags": […], "event": "page.published", "sent_at": …}` to
+   `NUMO9_CMS_REVALIDATE_URL` (default `<NUMO9_WEBSITE_URL>/api/cms/revalidate`) with
+   `Numo9-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<body>")>`; timeout 5 s;
+   retries 2, 4, 8, 16, 30, 30 s.
+3. The Next.js route `frontend/src/app/api/cms/revalidate/route.ts` checks the signature
+   (constant-time, ±5 minutes), accepts only `cms…` tags (≤ 50) and calls `revalidateTag` for each;
+   401 for a bad signature, 400 for a bad body.
+
+Secret: `NUMO9_CMS_REVALIDATE_SECRET`, the same value in the backend and the website environment
+(empty in the backend = nothing sent, for development). If every attempt fails, ISR's 60-second
+revalidation still brings the change within a minute.

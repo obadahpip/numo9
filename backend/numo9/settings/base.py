@@ -470,6 +470,10 @@ HEADLESS_CLIENTS = ("browser",)  # "app" (token) clients arrive with the mobile 
 FRONTEND_URL = env_str("NUMO9_FRONTEND_URL", "http://localhost:3000").rstrip("/")
 # Public website (Q-01 / Q-03): where CMS previews open and the revalidation webhook is sent.
 NUMO9_WEBSITE_URL = env_str("NUMO9_WEBSITE_URL", FRONTEND_URL).rstrip("/")
+# On-publish revalidation webhook (Q-03-T09): HMAC secret shared with the website (empty = not
+# sent, development) and its address (empty = <NUMO9_WEBSITE_URL>/api/cms/revalidate).
+NUMO9_CMS_REVALIDATE_SECRET = env_str("NUMO9_CMS_REVALIDATE_SECRET", "")
+NUMO9_CMS_REVALIDATE_URL = env_str("NUMO9_CMS_REVALIDATE_URL", "")
 HEADLESS_FRONTEND_URLS = {
     "account_confirm_email": f"{FRONTEND_URL}/verify/{{key}}",
     "account_reset_password": f"{FRONTEND_URL}/reset",
