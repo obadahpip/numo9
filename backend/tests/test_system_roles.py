@@ -189,6 +189,7 @@ def test_functional_roles_start_small() -> None:
         "payroll.runs.approve",
         "payroll.runs.post",
         "hr.documents.view",  # M-05-T05: HR letters read-only
+        "hr.leave.view",  # M-03-T10: leave read-only (vacation flows into pay runs)
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",
@@ -202,6 +203,8 @@ def test_functional_roles_start_small() -> None:
         "hr.documents.view",  # M-05-T05: letter templates and letters
         "hr.documents.edit",
         "hr.documents.generate",
+        "hr.leave.view",  # M-03-T10: leave policies, requests, balances, calendar
+        "hr.leave.edit",
     }
     # Employees: their own expense claims (self-service, E-04-T08) and time (J-02).
     assert grants("organisation", "employee") == {
@@ -297,4 +300,6 @@ def test_sync_is_idempotent_and_restores_a_deleted_role() -> None:
         "hr.documents.view",
         "hr.documents.edit",
         "hr.documents.generate",
+        "hr.leave.view",
+        "hr.leave.edit",
     }

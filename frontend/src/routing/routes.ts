@@ -95,6 +95,16 @@ const labels = defineMessages({
     defaultMessage: "HR documents",
     description: "Module name (M-05): HR letter templates and letters",
   },
+  leave: {
+    id: "routes.leave",
+    defaultMessage: "Leave",
+    description: "Module name (M-03): the leave calendar",
+  },
+  leaveApprovals: {
+    id: "routes.leaveApprovals",
+    defaultMessage: "Leave approvals",
+    description: "Module name (M-03): the leave approval inbox",
+  },
   employees: {
     id: "routes.employees",
     defaultMessage: "Employees",
@@ -579,6 +589,20 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "payroll.hr_documents.read",
     label: labels.hrDocuments,
     aliases: ["hr-documents", "hr-letters", "letters", "letter-templates"],
+  },
+  {
+    // M-03: People — the leave calendar (month / team views).
+    path: "people/leave",
+    feature: "payroll.hr_leave.read",
+    label: labels.leave,
+    aliases: ["leave", "leave-calendar", "absences"],
+  },
+  {
+    // M-03: People — the leave approval inbox (bulk approve / reject).
+    path: "people/leave/approvals",
+    feature: "payroll.hr_leave.read",
+    label: labels.leaveApprovals,
+    aliases: ["leave-approvals", "leave/approvals", "leave-requests"],
   },
   {
     // L-01: working papers (Sheets) — spreadsheets with formulas inside the organisation.

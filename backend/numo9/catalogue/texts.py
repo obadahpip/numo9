@@ -219,6 +219,12 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
         "Edit HR letter templates and generate letters (saved to the employee's documents, "
         "optionally emailed)"
     ),
+    "catalogue.feature.payroll.hr_leave.read": _(
+        "See leave policies, requests, balances and the leave calendar"
+    ),
+    "catalogue.feature.payroll.hr_leave.write": _(
+        "Set up leave policies, file, approve and reject leave and adjust leave balances"
+    ),
     "catalogue.feature.tax.codes.read": _("See GST/HST, QST and PST tax codes and rates"),
     "catalogue.feature.tax.codes.write": _("Add and edit tax codes and rates"),
     "catalogue.feature.tax.returns.read": _("See GST/HST and QST returns and filing periods"),

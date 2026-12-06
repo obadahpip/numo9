@@ -2,7 +2,8 @@
 cancelled).
 
 Acceptance: an approved request posts its "taken" entry exactly once. Also: working days
-(weekdays only until M-03-T08) with half days, hours and the year-end split, the balance preview
+(weekdays less the province's statutory holidays, M-03-T08) with half days, hours and the
+year-end split, the balance preview
 (ok / check / fix, pending requests), submit refusals (no working day, overlap, balance, negative
 limit), reject reason, cancel (approved leave given back), leave without a balance, validation,
 the database checks, illegal transitions and the audit trail.
@@ -52,14 +53,16 @@ def code(error: LeaveError) -> str:
 def test_working_days_weekdays_half_days_and_the_year_split(org: Organisation) -> None:
     w = employee(org)
     span = working_days.count(w, d(2026, 12, 21), d(2027, 1, 1))
-    # Mon 21 Dec – Fri 1 Jan: 10 weekdays (statutory holidays not excluded until M-03-T08)
-    assert span.days == D("10") and span.by_year == {2026: D("9"), 2027: D("1")}
+    # Mon 21 Dec – Fri 1 Jan: 10 weekdays − Christmas, Boxing Day observed Mon 28, New Year's
+    # Day (Ontario, M-03-T08) = 7 — the wireframe m03-321 arithmetic
+    assert span.days == D("7") and span.by_year == {2026: D("7")}
+    across = working_days.count(w, d(2026, 12, 29), d(2027, 1, 5))
+    assert across.by_year == {2026: D("3"), 2027: D("2")}
     assert working_days.count(w, d(2026, 12, 19), d(2026, 12, 20)).days == 0  # a weekend
     half = working_days.count(
         w, d(2026, 7, 13), d(2026, 7, 15), starts_afternoon=True, ends_morning=True
     )
     assert half.days == D("2")
-    assert working_days.statutory_holidays(w, d(2026, 1, 1), d(2026, 12, 31)) == set()
 
 
 def test_create_works_out_days_and_hours(org: Organisation, setup: dict[str, Any]) -> None:
@@ -146,13 +149,14 @@ def test_leave_across_the_year_end_is_taken_in_each_year(
     w, p = setup["worker"], setup["policy"]
     with org_context(org):
         r = requests.create(w, p, d(2026, 12, 28), d(2027, 1, 4))
-        assert r.days == D("6")
+        # Mon 28 Dec (Boxing Day observed) and Fri 1 Jan are Ontario holidays (M-03-T08)
+        assert r.days == D("4")
         requests.submit(r)
         requests.approve(r)
         assert [
             (e.effective_date, e.days, e.source_key.rsplit(":", 1)[1])
             for e in LeaveEntry.objects.filter(request=r).order_by("effective_date")
-        ] == [(d(2026, 12, 28), D("-4"), "2026"), (d(2027, 1, 1), D("-2"), "2027")]
+        ] == [(d(2026, 12, 28), D("-3"), "2026"), (d(2027, 1, 1), D("-1"), "2027")]
 
 
 def test_preview_verdicts_and_pending_requests(org: Organisation, setup: dict[str, Any]) -> None:
