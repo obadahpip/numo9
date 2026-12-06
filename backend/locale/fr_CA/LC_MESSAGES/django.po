@@ -31566,6 +31566,85 @@ msgstr "paramètres du cabinet"
 msgid "Choose an organisation this practice serves."
 msgstr "Choisissez une organisation que ce cabinet sert."
 
+msgid "The deliverables checklist must be a list of items."
+msgstr "La liste des livrables doit être une liste d’éléments."
+
+#, python-format
+msgid "A checklist has at most %(max)d items."
+msgstr "Une liste compte au plus %(max)d éléments."
+
+#, python-format
+msgid "Checklist item %(n)d isn't a valid item."
+msgstr "L’élément %(n)d de la liste n’est pas valide."
+
+#, python-format
+msgid "Checklist item %(n)d needs a key of lower-case letters, digits and _."
+msgstr "L’élément %(n)d de la liste a besoin d’une clé faite de minuscules, de chiffres et de _."
+
+#, python-format
+msgid "Two checklist items use the key %(key)s."
+msgstr "Deux éléments de la liste utilisent la clé %(key)s."
+
+#, python-format
+msgid "Checklist item %(n)d needs a label of 1 to %(max)d characters."
+msgstr "L’élément %(n)d de la liste a besoin d’un libellé de 1 à %(max)d caractères."
+
+#, python-format
+msgid "Checklist item %(n)d must be a task, a document or a review."
+msgstr "L’élément %(n)d de la liste doit être une tâche, un document ou une revue."
+
+#, python-format
+msgid "Checklist item %(n)d: the due date is 0 to 365 days after the start."
+msgstr "Élément %(n)d de la liste : l’échéance est de 0 à 365 jours après le début."
+
+msgid "One-off"
+msgstr "Ponctuel"
+
+msgid "Per unit"
+msgstr "À l’unité"
+
+msgid "service category"
+msgstr "catégorie de services"
+
+msgid "service categories"
+msgstr "catégories de services"
+
+msgid "Short reference, unique in the practice: SVC-001."
+msgstr "Référence courte, unique dans le cabinet : SVC-001."
+
+msgid "billing"
+msgstr "facturation"
+
+msgid "What one unit is when billed per unit: employee, slip, hour."
+msgstr "Ce qu’est une unité quand la facturation est à l’unité : employé, feuillet, heure."
+
+msgid "A sales tax code of the practice's billing organisation: sales.ON.standard."
+msgstr "Un code de taxe de vente de l’organisation de facturation du cabinet : sales.ON.standard."
+
+msgid "clients can buy it in the portal"
+msgstr "les clients peuvent l’acheter dans le portail"
+
+msgid "deliverables checklist"
+msgstr "liste des livrables"
+
+msgid "starter service"
+msgstr "service de départ"
+
+msgid "service"
+msgstr "service"
+
+msgid "services"
+msgstr "services"
+
+msgid "Give the service a name."
+msgstr "Donnez un nom au service."
+
+msgid "Give the service a code."
+msgstr "Donnez un code au service."
+
+msgid "Say what one unit is (employee, slip, hour…)."
+msgstr "Précisez ce qu’est une unité (employé, feuillet, heure…)."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

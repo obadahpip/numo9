@@ -29836,3 +29836,82 @@ msgstr ""
 
 msgid "Choose an organisation this practice serves."
 msgstr ""
+
+msgid "The deliverables checklist must be a list of items."
+msgstr ""
+
+#, python-format
+msgid "A checklist has at most %(max)d items."
+msgstr ""
+
+#, python-format
+msgid "Checklist item %(n)d isn't a valid item."
+msgstr ""
+
+#, python-format
+msgid "Checklist item %(n)d needs a key of lower-case letters, digits and _."
+msgstr ""
+
+#, python-format
+msgid "Two checklist items use the key %(key)s."
+msgstr ""
+
+#, python-format
+msgid "Checklist item %(n)d needs a label of 1 to %(max)d characters."
+msgstr ""
+
+#, python-format
+msgid "Checklist item %(n)d must be a task, a document or a review."
+msgstr ""
+
+#, python-format
+msgid "Checklist item %(n)d: the due date is 0 to 365 days after the start."
+msgstr ""
+
+msgid "One-off"
+msgstr ""
+
+msgid "Per unit"
+msgstr ""
+
+msgid "service category"
+msgstr ""
+
+msgid "service categories"
+msgstr ""
+
+msgid "Short reference, unique in the practice: SVC-001."
+msgstr ""
+
+msgid "billing"
+msgstr ""
+
+msgid "What one unit is when billed per unit: employee, slip, hour."
+msgstr ""
+
+msgid "A sales tax code of the practice's billing organisation: sales.ON.standard."
+msgstr ""
+
+msgid "clients can buy it in the portal"
+msgstr ""
+
+msgid "deliverables checklist"
+msgstr ""
+
+msgid "starter service"
+msgstr ""
+
+msgid "service"
+msgstr ""
+
+msgid "services"
+msgstr ""
+
+msgid "Give the service a name."
+msgstr ""
+
+msgid "Give the service a code."
+msgstr ""
+
+msgid "Say what one unit is (employee, slip, hour…)."
+msgstr ""
