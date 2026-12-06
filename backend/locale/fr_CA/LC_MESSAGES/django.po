@@ -28133,134 +28133,6 @@ msgstr "%(name)s n’a ni NAS ni numéro d’entreprise : ajoutez-le avant la pr
 msgid "There are no dividend gross-up and credit rates for %(year)s yet."
 msgstr "Il n’y a pas encore de taux de majoration et de crédit pour dividendes pour %(year)s."
 
-#~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
-#~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
-
-#~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
-#~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
-
-#, python-format
-#~ msgid "%(shortfalls)s. A journal can't take a bank or cash account below zero — record the money coming in first, or ask your adviser."
-#~ msgstr "%(shortfalls)s. Une écriture ne peut pas rendre un compte bancaire ou de caisse négatif — enregistrez d'abord l'argent reçu, ou demandez à votre conseiller."
-
-#, python-format
-#~ msgid "%(shortfalls)s. As an adviser you may post it anyway: give the reason (at least %(min)d characters)."
-#~ msgstr "%(shortfalls)s. En tant que conseiller, vous pouvez la passer quand même : indiquez la raison (au moins %(min)d caractères)."
-
-#~ msgid "Letters, digits, dots, hyphens and underscores, e.g. billing."
-#~ msgstr "Lettres, chiffres, points, traits d’union et traits de soulignement, p. ex. facturation."
-
-#~ msgid "Cash flow statement"
-#~ msgstr "État des flux de trésorerie"
-
-#~ msgid "Where cash came from and went for a period: operating (indirect method), investing and financing activities."
-#~ msgstr "D'où vient la trésorerie et où elle est allée pendant une période : activités d'exploitation (méthode indirecte), d'investissement et de financement."
-
-#~ msgid "Cash flow statement (direct method)"
-#~ msgstr "État des flux de trésorerie (méthode directe)"
-
-#~ msgid "Cash received and paid for a period by what it was for: customers, suppliers, payroll, taxes, investing and financing."
-#~ msgstr "Encaissements et décaissements d'une période selon leur objet : clients, fournisseurs, paie, taxes, investissement et financement."
-
-#~ msgid "statement of cash flows"
-#~ msgstr "tableau des flux de trésorerie"
-
-#~ msgid "indirect method"
-#~ msgstr "méthode indirecte"
-
-#~ msgid "Receipts from customers"
-#~ msgstr "Encaissements des clients"
-
-#~ msgid "Payments to suppliers"
-#~ msgstr "Paiements aux fournisseurs"
-
-#~ msgid "Sales taxes"
-#~ msgstr "Taxes de vente"
-
-#~ msgid "Income taxes"
-#~ msgstr "Impôts sur le résultat"
-
-#~ msgid "Other operating cash flows"
-#~ msgstr "Autres flux de trésorerie d'exploitation"
-
-#~ msgid "direct method"
-#~ msgstr "méthode directe"
-
-#~ msgid "General ledger detail"
-#~ msgstr "Grand livre détaillé"
-
-#~ msgid "Every posted line of each account for a period, with opening, running and closing balances."
-#~ msgstr "Chaque ligne inscrite de chaque compte pour une période, avec les soldes d'ouverture, cumulatifs et de clôture."
-
-#~ msgid "Account transactions"
-#~ msgstr "Opérations du compte"
-
-#~ msgid "One account's posted lines for a period, with a running balance."
-#~ msgstr "Les lignes inscrites d'un compte pour une période, avec un solde cumulatif."
-
-#~ msgid "Journal report"
-#~ msgstr "Rapport des écritures"
-
-#~ msgid "The posted journals of a period with their lines."
-#~ msgstr "Les écritures inscrites d'une période avec leurs lignes."
-
-#~ msgid "ledger detail"
-#~ msgstr "détail du grand livre"
-
-#~ msgid "running balance"
-#~ msgstr "solde cumulatif"
-
-#~ msgid "journals"
-#~ msgstr "écritures"
-
-#~ msgid "day book"
-#~ msgstr "journal"
-
-#~ msgid "Revenue, cost of sales, gross profit, expenses and net income for a period, with comparisons."
-#~ msgstr "Produits, coût des ventes, marge brute, charges et résultat net d'une période, avec comparaisons."
-
-#~ msgid "Assets, liabilities and equity on a date, with comparisons."
-#~ msgstr "Actifs, passifs et capitaux propres à une date, avec comparaisons."
-
-#~ msgid "Statement of retained earnings"
-#~ msgstr "État des bénéfices non répartis"
-
-#~ msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
-#~ msgstr "Bénéfices non répartis d'ouverture, résultat net, dividendes, autres variations et bénéfices non répartis de clôture d'une période, avec comparaisons."
-
-#~ msgid "income statement"
-#~ msgstr "état des résultats"
-
-#~ msgid "P&L"
-#~ msgstr "État des résultats"
-
-#~ msgid "BS"
-#~ msgstr "Bilan"
-
-#~ msgid "movements in equity"
-#~ msgstr "variation des capitaux propres"
-
-#~ msgid "retained earnings"
-#~ msgstr "bénéfices non répartis"
-
-#~ msgid "Name"
-#~ msgstr "Nom"
-
-#~ msgid "Asset type"
-#~ msgstr "Type d'immobilisation"
-
-#~ msgid "Purchase date"
-#~ msgstr "Date d'achat"
-
-#~ msgid "Book rate (%)"
-#~ msgstr "Taux comptable (%)"
-
-#~ msgid "Asset number"
-#~ msgstr "Numéro d'immobilisation"
-
-#~ msgid "Residual value"
-#~ msgstr "Valeur résiduelle"
-
 msgid "Remittances"
 msgstr "Versements"
 
@@ -28588,3 +28460,359 @@ msgstr "Versement payé"
 
 msgid "Remittance payment recorded"
 msgstr "Paiement de versement enregistré"
+
+msgid "The file couldn't be read as an edition template: fix the rows listed and upload it again. Nothing was stored."
+msgstr "Le fichier n’a pas pu être lu comme un modèle d’édition : corrigez les lignes indiquées et téléversez-le de nouveau. Rien n’a été enregistré."
+
+msgid "Upload, validate and activate the CRA payroll tables (editions) every organisation's payroll uses"
+msgstr "Téléverser, valider et activer les tables de paie de l’ARC (éditions) qu’utilise la paie de chaque organisation"
+
+msgid "Choose an edition to compare with."
+msgstr "Choisissez une édition à comparer."
+
+msgid "Choose the filled edition template (XLSX, CSV or JSON)."
+msgstr "Choisissez le modèle d’édition rempli (XLSX, CSV ou JSON)."
+
+msgid "Choose xlsx or schema."
+msgstr "Choisissez xlsx ou schema."
+
+msgid "The file is larger than 25 MB. An edition template is far smaller: check it."
+msgstr "Le fichier dépasse 25 Mo. Un modèle d’édition est beaucoup plus petit : vérifiez-le."
+
+msgid "Records of Employment"
+msgstr "Relevés d’emploi"
+
+msgid "name (English)"
+msgstr "nom (anglais)"
+
+msgid "letter group"
+msgstr "groupe (lettre)"
+
+msgid "expected recall allowed"
+msgstr "rappel prévu permis"
+
+msgid "Block 14 'recall expected' is refused for quits, retirements, dismissals."
+msgstr "Le « rappel prévu » de la case 14 est refusé pour les départs volontaires, les retraites et les congédiements."
+
+msgid "needs a comment"
+msgstr "commentaire requis"
+
+msgid "Block 18 must explain the reason."
+msgstr "La case 18 doit expliquer la raison."
+
+msgid "ROE reason code"
+msgstr "code de raison du RE"
+
+msgid "ROE reason codes"
+msgstr "codes de raison du RE"
+
+msgid "Semi-monthly, non-standard"
+msgstr "Bimensuelle, non standard"
+
+msgid "Monthly, non-standard"
+msgstr "Mensuelle, non standard"
+
+msgid "13 pay periods a year"
+msgstr "13 périodes de paie par année"
+
+msgid "pay period type"
+msgstr "type de période de paie"
+
+msgid "pay periods for insurable hours (15A)"
+msgstr "périodes de paie pour les heures assurables (15A)"
+
+msgid "pay periods of earnings by pay period (15C)"
+msgstr "périodes de paie de la rémunération par période de paie (15C)"
+
+msgid "pay periods for total insurable earnings (15B)"
+msgstr "périodes de paie pour la rémunération assurable totale (15B)"
+
+msgid "ROE pay-period rule"
+msgstr "règle de période de paie du RE"
+
+msgid "ROE pay-period rules"
+msgstr "règles de période de paie du RE"
+
+msgid "Vacation pay (17A)"
+msgstr "Paie de vacances (17A)"
+
+msgid "Statutory holiday pay (17B)"
+msgstr "Paie des jours fériés (17B)"
+
+msgid "Other monies (17C)"
+msgstr "Autres sommes (17C)"
+
+msgid "Special payments (19)"
+msgstr "Paiements spéciaux (19)"
+
+msgid "block"
+msgstr "case"
+
+msgid "ROE payment code"
+msgstr "code de paiement du RE"
+
+msgid "ROE payment codes"
+msgstr "codes de paiement du RE"
+
+msgid "Ready to submit"
+msgstr "Prêt à soumettre"
+
+msgid "Unknown"
+msgstr "Inconnue"
+
+msgid "Not returning"
+msgstr "Pas de retour prévu"
+
+msgid "Expected date of recall"
+msgstr "Date de rappel prévue"
+
+msgid "serial number (block 1)"
+msgstr "numéro de série (case 1)"
+
+msgid "Given by ROE Web when the ROE is submitted, e.g. W12345678."
+msgstr "Attribué par RE Web lorsque le RE est soumis, p. ex. W12345678."
+
+msgid "amends (block 2)"
+msgstr "modifie (case 2)"
+
+msgid "employer's payroll reference (block 3)"
+msgstr "numéro de référence de la paie de l’employeur (case 3)"
+
+msgid "pay period type (block 6)"
+msgstr "type de période de paie (case 6)"
+
+msgid "first day worked (block 10)"
+msgstr "premier jour de travail (case 10)"
+
+msgid "last day for which paid (block 11)"
+msgstr "dernier jour payé (case 11)"
+
+msgid "final pay period ending date (block 12)"
+msgstr "date de fin de la dernière période de paie (case 12)"
+
+msgid "occupation (block 13)"
+msgstr "profession (case 13)"
+
+msgid "expected recall (block 14)"
+msgstr "rappel prévu (case 14)"
+
+msgid "expected date of recall"
+msgstr "date de rappel prévue"
+
+msgid "total insurable hours (block 15A)"
+msgstr "nombre total d’heures assurables (case 15A)"
+
+msgid "total insurable earnings (block 15B)"
+msgstr "rémunération assurable totale (case 15B)"
+
+msgid "reason for issuing (block 16)"
+msgstr "raison de la production (case 16)"
+
+msgid "contact person (block 16)"
+msgstr "personne-ressource (case 16)"
+
+msgid "contact telephone (block 16)"
+msgstr "téléphone de la personne-ressource (case 16)"
+
+msgid "comments (block 18)"
+msgstr "commentaires (case 18)"
+
+msgid "communication language (block 20)"
+msgstr "langue de communication (case 20)"
+
+msgid "issuer (block 22)"
+msgstr "émetteur (case 22)"
+
+msgid "issuer telephone (block 21)"
+msgstr "téléphone de l’émetteur (case 21)"
+
+msgid "Record of Employment"
+msgstr "Relevé d’emploi"
+
+#, python-format
+msgid "A Record of Employment can't go from %(current)s to %(target)s."
+msgstr "Un relevé d’emploi ne peut pas passer de %(current)s à %(target)s."
+
+msgid "An ROE serial number is W or M followed by 8 digits, e.g. W12345678."
+msgstr "Un numéro de série de RE est W ou M suivi de 8 chiffres, p. ex. W12345678."
+
+#, python-format
+msgid "An expected date of recall can't be given with reason %(code)s (quit, retirement or dismissal). Choose Unknown or Not returning."
+msgstr "Une date de rappel prévue ne peut pas être indiquée avec la raison %(code)s (départ volontaire, retraite ou congédiement). Choisissez Inconnue ou Pas de retour prévu."
+
+msgid "An ROE can't amend itself."
+msgstr "Un RE ne peut pas se modifier lui-même."
+
+msgid "An amended ROE must be for the same worker as the ROE it amends."
+msgstr "Un RE modifié doit viser le même travailleur que le RE qu’il modifie."
+
+msgid "A new Record of Employment starts as a draft."
+msgstr "Un nouveau relevé d’emploi commence comme brouillon."
+
+msgid "A submitted Record of Employment can't be changed: issue an amended ROE instead."
+msgstr "Un relevé d’emploi soumis ne peut pas être changé : produisez plutôt un RE modifié."
+
+msgid "ROE"
+msgstr "RE"
+
+msgid "pay period"
+msgstr "période de paie"
+
+msgid "insurable earnings"
+msgstr "rémunération assurable"
+
+msgid "ROE insurable earnings by pay period"
+msgstr "rémunération assurable du RE par période de paie"
+
+msgid "Per day"
+msgstr "Par jour"
+
+msgid "Per week"
+msgstr "Par semaine"
+
+msgid "Holiday date (17B), start date (17A, 19)."
+msgstr "Date du jour férié (17B), date de début (17A, 19)."
+
+msgid "per"
+msgstr "par"
+
+msgid "ROE payment"
+msgstr "paiement du RE"
+
+msgid "ROE payments"
+msgstr "paiements du RE"
+
+#, python-format
+msgid "%(code)s isn't a block %(block)s code."
+msgstr "%(code)s n’est pas un code de la case %(block)s."
+
+msgid "Say whether the special payment is per day or per week."
+msgstr "Indiquez si le paiement spécial est par jour ou par semaine."
+
+#~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
+#~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
+
+#~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
+#~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
+
+#, python-format
+#~ msgid "%(shortfalls)s. A journal can't take a bank or cash account below zero — record the money coming in first, or ask your adviser."
+#~ msgstr "%(shortfalls)s. Une écriture ne peut pas rendre un compte bancaire ou de caisse négatif — enregistrez d'abord l'argent reçu, ou demandez à votre conseiller."
+
+#, python-format
+#~ msgid "%(shortfalls)s. As an adviser you may post it anyway: give the reason (at least %(min)d characters)."
+#~ msgstr "%(shortfalls)s. En tant que conseiller, vous pouvez la passer quand même : indiquez la raison (au moins %(min)d caractères)."
+
+#~ msgid "Letters, digits, dots, hyphens and underscores, e.g. billing."
+#~ msgstr "Lettres, chiffres, points, traits d’union et traits de soulignement, p. ex. facturation."
+
+#~ msgid "Cash flow statement"
+#~ msgstr "État des flux de trésorerie"
+
+#~ msgid "Where cash came from and went for a period: operating (indirect method), investing and financing activities."
+#~ msgstr "D'où vient la trésorerie et où elle est allée pendant une période : activités d'exploitation (méthode indirecte), d'investissement et de financement."
+
+#~ msgid "Cash flow statement (direct method)"
+#~ msgstr "État des flux de trésorerie (méthode directe)"
+
+#~ msgid "Cash received and paid for a period by what it was for: customers, suppliers, payroll, taxes, investing and financing."
+#~ msgstr "Encaissements et décaissements d'une période selon leur objet : clients, fournisseurs, paie, taxes, investissement et financement."
+
+#~ msgid "statement of cash flows"
+#~ msgstr "tableau des flux de trésorerie"
+
+#~ msgid "indirect method"
+#~ msgstr "méthode indirecte"
+
+#~ msgid "Receipts from customers"
+#~ msgstr "Encaissements des clients"
+
+#~ msgid "Payments to suppliers"
+#~ msgstr "Paiements aux fournisseurs"
+
+#~ msgid "Sales taxes"
+#~ msgstr "Taxes de vente"
+
+#~ msgid "Income taxes"
+#~ msgstr "Impôts sur le résultat"
+
+#~ msgid "Other operating cash flows"
+#~ msgstr "Autres flux de trésorerie d'exploitation"
+
+#~ msgid "direct method"
+#~ msgstr "méthode directe"
+
+#~ msgid "General ledger detail"
+#~ msgstr "Grand livre détaillé"
+
+#~ msgid "Every posted line of each account for a period, with opening, running and closing balances."
+#~ msgstr "Chaque ligne inscrite de chaque compte pour une période, avec les soldes d'ouverture, cumulatifs et de clôture."
+
+#~ msgid "Account transactions"
+#~ msgstr "Opérations du compte"
+
+#~ msgid "One account's posted lines for a period, with a running balance."
+#~ msgstr "Les lignes inscrites d'un compte pour une période, avec un solde cumulatif."
+
+#~ msgid "Journal report"
+#~ msgstr "Rapport des écritures"
+
+#~ msgid "The posted journals of a period with their lines."
+#~ msgstr "Les écritures inscrites d'une période avec leurs lignes."
+
+#~ msgid "ledger detail"
+#~ msgstr "détail du grand livre"
+
+#~ msgid "running balance"
+#~ msgstr "solde cumulatif"
+
+#~ msgid "journals"
+#~ msgstr "écritures"
+
+#~ msgid "day book"
+#~ msgstr "journal"
+
+#~ msgid "Revenue, cost of sales, gross profit, expenses and net income for a period, with comparisons."
+#~ msgstr "Produits, coût des ventes, marge brute, charges et résultat net d'une période, avec comparaisons."
+
+#~ msgid "Assets, liabilities and equity on a date, with comparisons."
+#~ msgstr "Actifs, passifs et capitaux propres à une date, avec comparaisons."
+
+#~ msgid "Statement of retained earnings"
+#~ msgstr "État des bénéfices non répartis"
+
+#~ msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
+#~ msgstr "Bénéfices non répartis d'ouverture, résultat net, dividendes, autres variations et bénéfices non répartis de clôture d'une période, avec comparaisons."
+
+#~ msgid "income statement"
+#~ msgstr "état des résultats"
+
+#~ msgid "P&L"
+#~ msgstr "État des résultats"
+
+#~ msgid "BS"
+#~ msgstr "Bilan"
+
+#~ msgid "movements in equity"
+#~ msgstr "variation des capitaux propres"
+
+#~ msgid "retained earnings"
+#~ msgstr "bénéfices non répartis"
+
+#~ msgid "Name"
+#~ msgstr "Nom"
+
+#~ msgid "Asset type"
+#~ msgstr "Type d'immobilisation"
+
+#~ msgid "Purchase date"
+#~ msgstr "Date d'achat"
+
+#~ msgid "Book rate (%)"
+#~ msgstr "Taux comptable (%)"
+
+#~ msgid "Asset number"
+#~ msgstr "Numéro d'immobilisation"
+
+#~ msgid "Residual value"
+#~ msgstr "Valeur résiduelle"

@@ -16,7 +16,7 @@ from typing import Any
 
 import openpyxl
 import pytest
-from defusedxml import ElementTree  # type: ignore[import-untyped]
+from defusedxml import ElementTree  # type: ignore[import-untyped, unused-ignore]
 from django.test import Client
 
 from numo9.sheets.ledger_functions import ledger_scope

@@ -67,7 +67,14 @@ it("shows the console navigation by permission, current area marked", async () =
   const links = within(nav)
     .getAllByRole("link")
     .map((link) => link.textContent);
-  expect(links).toEqual(["Metrics", "Practices", "Organisations", "Founding offer", "Jobs"]);
+  expect(links).toEqual([
+    "Metrics",
+    "Practices",
+    "Organisations",
+    "Founding offer",
+    "Jobs",
+    "CRA payroll tables", // N-12-T14: platform.console.view reads the editions
+  ]);
   expect(within(nav).getByRole("link", { name: "Organisations" })).toHaveAttribute(
     "aria-current",
     "page",

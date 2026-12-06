@@ -26729,3 +26729,231 @@ msgstr ""
 
 msgid "Remittance payment recorded"
 msgstr ""
+
+msgid "The file couldn't be read as an edition template: fix the rows listed and upload it again. Nothing was stored."
+msgstr ""
+
+msgid "Upload, validate and activate the CRA payroll tables (editions) every organisation's payroll uses"
+msgstr ""
+
+msgid "Choose an edition to compare with."
+msgstr ""
+
+msgid "Choose the filled edition template (XLSX, CSV or JSON)."
+msgstr ""
+
+msgid "Choose xlsx or schema."
+msgstr ""
+
+msgid "The file is larger than 25 MB. An edition template is far smaller: check it."
+msgstr ""
+
+msgid "Records of Employment"
+msgstr ""
+
+msgid "name (English)"
+msgstr ""
+
+msgid "letter group"
+msgstr ""
+
+msgid "expected recall allowed"
+msgstr ""
+
+msgid "Block 14 'recall expected' is refused for quits, retirements, dismissals."
+msgstr ""
+
+msgid "needs a comment"
+msgstr ""
+
+msgid "Block 18 must explain the reason."
+msgstr ""
+
+msgid "ROE reason code"
+msgstr ""
+
+msgid "ROE reason codes"
+msgstr ""
+
+msgid "Semi-monthly, non-standard"
+msgstr ""
+
+msgid "Monthly, non-standard"
+msgstr ""
+
+msgid "13 pay periods a year"
+msgstr ""
+
+msgid "pay period type"
+msgstr ""
+
+msgid "pay periods for insurable hours (15A)"
+msgstr ""
+
+msgid "pay periods of earnings by pay period (15C)"
+msgstr ""
+
+msgid "pay periods for total insurable earnings (15B)"
+msgstr ""
+
+msgid "ROE pay-period rule"
+msgstr ""
+
+msgid "ROE pay-period rules"
+msgstr ""
+
+msgid "Vacation pay (17A)"
+msgstr ""
+
+msgid "Statutory holiday pay (17B)"
+msgstr ""
+
+msgid "Other monies (17C)"
+msgstr ""
+
+msgid "Special payments (19)"
+msgstr ""
+
+msgid "block"
+msgstr ""
+
+msgid "ROE payment code"
+msgstr ""
+
+msgid "ROE payment codes"
+msgstr ""
+
+msgid "Ready to submit"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Not returning"
+msgstr ""
+
+msgid "Expected date of recall"
+msgstr ""
+
+msgid "serial number (block 1)"
+msgstr ""
+
+msgid "Given by ROE Web when the ROE is submitted, e.g. W12345678."
+msgstr ""
+
+msgid "amends (block 2)"
+msgstr ""
+
+msgid "employer's payroll reference (block 3)"
+msgstr ""
+
+msgid "pay period type (block 6)"
+msgstr ""
+
+msgid "first day worked (block 10)"
+msgstr ""
+
+msgid "last day for which paid (block 11)"
+msgstr ""
+
+msgid "final pay period ending date (block 12)"
+msgstr ""
+
+msgid "occupation (block 13)"
+msgstr ""
+
+msgid "expected recall (block 14)"
+msgstr ""
+
+msgid "expected date of recall"
+msgstr ""
+
+msgid "total insurable hours (block 15A)"
+msgstr ""
+
+msgid "total insurable earnings (block 15B)"
+msgstr ""
+
+msgid "reason for issuing (block 16)"
+msgstr ""
+
+msgid "contact person (block 16)"
+msgstr ""
+
+msgid "contact telephone (block 16)"
+msgstr ""
+
+msgid "comments (block 18)"
+msgstr ""
+
+msgid "communication language (block 20)"
+msgstr ""
+
+msgid "issuer (block 22)"
+msgstr ""
+
+msgid "issuer telephone (block 21)"
+msgstr ""
+
+msgid "Record of Employment"
+msgstr ""
+
+#, python-format
+msgid "A Record of Employment can't go from %(current)s to %(target)s."
+msgstr ""
+
+msgid "An ROE serial number is W or M followed by 8 digits, e.g. W12345678."
+msgstr ""
+
+#, python-format
+msgid "An expected date of recall can't be given with reason %(code)s (quit, retirement or dismissal). Choose Unknown or Not returning."
+msgstr ""
+
+msgid "An ROE can't amend itself."
+msgstr ""
+
+msgid "An amended ROE must be for the same worker as the ROE it amends."
+msgstr ""
+
+msgid "A new Record of Employment starts as a draft."
+msgstr ""
+
+msgid "A submitted Record of Employment can't be changed: issue an amended ROE instead."
+msgstr ""
+
+msgid "ROE"
+msgstr ""
+
+msgid "pay period"
+msgstr ""
+
+msgid "insurable earnings"
+msgstr ""
+
+msgid "ROE insurable earnings by pay period"
+msgstr ""
+
+msgid "Per day"
+msgstr ""
+
+msgid "Per week"
+msgstr ""
+
+msgid "Holiday date (17B), start date (17A, 19)."
+msgstr ""
+
+msgid "per"
+msgstr ""
+
+msgid "ROE payment"
+msgstr ""
+
+msgid "ROE payments"
+msgstr ""
+
+#, python-format
+msgid "%(code)s isn't a block %(block)s code."
+msgstr ""
+
+msgid "Say whether the special payment is per day or per week."
+msgstr ""

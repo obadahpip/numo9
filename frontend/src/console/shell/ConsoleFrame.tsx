@@ -50,6 +50,11 @@ const messages = defineMessages({
     description: "Console nav (G-08-T17)",
   },
   jobs: { id: "console.shell.jobs", defaultMessage: "Jobs", description: "Console nav" },
+  payrollEditions: {
+    id: "console.shell.payrollEditions",
+    defaultMessage: "CRA payroll tables",
+    description: "Console nav (N-12-T14)",
+  },
   loading: {
     id: "console.shell.loading",
     defaultMessage: "Opening the console…",
@@ -103,6 +108,11 @@ export const CONSOLE_AREAS: Area[] = [
   { href: "/console/flags", label: messages.flags, permission: "platform.flags.manage" },
   { href: "/console/tax-rates", label: messages.taxRates, permission: "platform.tax_rates.manage" },
   { href: "/console/jobs", label: messages.jobs, permission: "platform.jobs.view" },
+  {
+    href: "/console/payroll-editions",
+    label: messages.payrollEditions,
+    permission: "platform.console.view",
+  },
 ];
 
 const MeContext = createContext<PlatformMe | null>(null);

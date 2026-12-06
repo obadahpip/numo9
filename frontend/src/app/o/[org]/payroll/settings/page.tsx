@@ -5,6 +5,7 @@ import {
   ConstantsInUsePanel,
   PayrollSettingsHeading,
 } from "@/payroll/constants/ConstantsInUsePanel";
+import { TablesInUsePanel } from "@/payroll/editions/TablesInUsePanel";
 import { PayItemTypesLink } from "@/payroll/items/PayItemTypesLink";
 import { PaySchedulesPanel } from "@/payroll/schedules/PaySchedulesPanel";
 import { ORG_SLUG } from "@/routing/routes";
@@ -17,7 +18,8 @@ interface Params {
 /**
  * Payroll settings, `/o/:org/payroll/settings`: pay schedules with the period preview (N-02-T14,
  * `#pay-schedules`), the link to pay item types (N-03-T13), the "Constants in use" panel
- * (N-01-T07) and the year-end transmitter settings (N-08-T04).
+ * (N-01-T07), the "Tables in use" panel (N-12-T15) and the year-end transmitter settings
+ * (N-08-T04).
  */
 export default async function PayrollSettingsPage({ params }: { params: Promise<Params> }) {
   const { org } = await params;
@@ -29,6 +31,7 @@ export default async function PayrollSettingsPage({ params }: { params: Promise<
         <PaySchedulesPanel org={org} />
         <PayItemTypesLink org={org} />
         <ConstantsInUsePanel org={org} />
+        <TablesInUsePanel org={org} />
         <TransmitterSettingsPanel org={org} />
       </div>
     </AppShell>

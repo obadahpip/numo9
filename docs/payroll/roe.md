@@ -1,0 +1,190 @@
+# Record of Employment (ROE) — blocks, reason codes and lookback as data (N-09)
+
+The Record of Employment tells Service Canada why a worker's insurable earnings stopped, and what
+they earned and worked before. Employment Insurance (EI) uses it to decide a claim. Numo9 prepares
+the ROE data from payroll history and exports it for **ROE Web** (Service Canada's online service;
+bulk upload as XML). Numo9 does **not** file the ROE itself: the employer, or the practice acting for
+it, submits it in ROE Web and records the serial number Service Canada gives it.
+
+This page lists what an ROE holds, block by block, the reason codes and the pay-period rules, as
+the data model of `numo9.roe` (N-09-T02) and the seed file
+`backend/numo9/roe/data/roe_reference.json` read by it. Rules marked
+**confirm with Service Canada ROE Web guide** are GMA's understanding and must be confirmed before
+the ROE export (N-09-T06) goes to production — the ROE Web layout and codes change from time to
+time, which is why they are data, not code.
+
+Sources: Service Canada, *ROE Web user requirements — Appendix A* (field rules, pay-period table,
+recall codes) and *ROE Secure Automated Transfer (ROE SAT) user guide* (reason codes, block 17 and
+block 19 codes), canada.ca, read December 2026. The block names are Service Canada's; the
+microcopy shown to users is Numo9's own.
+
+## When an ROE is needed and when it is due
+
+| Rule | Value | Status |
+|---|---|---|
+| Interruption of earnings | The worker has, or will have, **7 consecutive calendar days** with no work and no insurable earnings from this employer (termination, layoff, unpaid leave…) | Phase plan rule; confirm with Service Canada ROE Web guide |
+| Interruption for illness, injury, quarantine, pregnancy, parental or caregiving leave | Also when the worker's earnings fall **below 60 %** of regular weekly earnings for one of these reasons | Confirm with Service Canada ROE Web guide |
+| Due date — electronic ROE (ROE Web) | Within **5 calendar days** after the end of the pay period in which the interruption occurred | Phase plan rule (N-09-T07 reminder); confirm with Service Canada ROE Web guide |
+| Amended ROE | Corrects a submitted ROE; block 2 carries the serial number of the ROE amended or replaced | Appendix A |
+| Records | The ROE data and its supporting payroll records are kept like other payroll records (6 years) | Confirm with Service Canada ROE Web guide |
+
+## Blocks
+
+`Source` is where Numo9 fills the block from: **org** (organisation settings), **worker** (worker
+master, M-01), **payroll** (pay runs and lines, N-02/N-04), **user** (entered on the ROE form),
+**ROE Web** (given by Service Canada).
+
+| Block | Name | Holds | Source | Notes |
+|---|---|---|---|---|
+| 1 | Serial number | The ROE's number, assigned when it is issued in ROE Web | ROE Web → user | Numo9 stores it when the user records the submission (`ROE.serial_number`). Format of a ROE Web serial: `W` + 8 digits (confirm with Service Canada ROE Web guide) |
+| 2 | Serial number of the ROE amended or replaced | 9 characters, `W` or `M` + 8 digits with leading zeros (e.g. `M00000099`) | user / the ROE amended | Optional; filled when an ROE amends another (`ROE.amends`) |
+| 3 | Employer's payroll reference number | The employer's own reference for the worker or ROE | user / worker | Optional, free text (up to 15 characters — confirm with Service Canada ROE Web guide) |
+| 4 | Employer's name and address | Legal name, address lines 1–3 | org | |
+| 5 | CRA business number | The payroll program account: 9-digit BN + `RP` + 4 digits (e.g. `123456789RP0001`) | org | |
+| 6 | Pay period type | `W` weekly, `B` bi-weekly, `S` semi-monthly, `E` semi-monthly non-standard, `M` monthly, `O` monthly non-standard, `H` 13 pay periods a year | payroll (pay schedule, N-02) | Table below |
+| 7 | Employer's postal code | | org | |
+| 8 | Social insurance number | 9 digits, valid check digit | worker | Masked in the UI; revealed with `payroll.sin.view` |
+| 9 | Employee's name and address | First name, initial, last name, address, postal code | worker | |
+| 10 | First day worked | First day worked since the last ROE (or since hire) | payroll / worker | |
+| 11 | Last day for which paid | The last day the worker was paid insurable earnings for | payroll | |
+| 12 | Final pay period ending date | End date of the pay period that includes block 11 | payroll | |
+| 13 | Occupation | Job title | worker (position, M-02) | |
+| 14 | Expected date of recall | `U` unknown (default), `N` not returning, `Y` recall expected on a date (date required) | user | `Y` is not allowed with reason codes E, G or M |
+| 15A | Total insurable hours | Insurable hours of the last pay periods (count by pay-period type below) | payroll | |
+| 15B | Total insurable earnings | Insurable earnings of the last pay periods (count below) | payroll | |
+| 15C | Insurable earnings by pay period | Each pay period's insurable earnings, pay period 1 = the final pay period, going back | payroll | Count below; zero-earning periods are reported as 0.00 (confirm with Service Canada ROE Web guide) |
+| 16 | Reason for issuing this ROE | Reason code (table below), contact person's name and telephone | user | |
+| 17A | Vacation pay | Code, start and end dates (codes 3), amount | payroll (final pay, N-13) | Codes below |
+| 17B | Statutory holiday pay | Holiday date and amount, for holidays after the last day for which paid | payroll (N-13) | Up to 10 holidays (confirm with Service Canada ROE Web guide) |
+| 17C | Other monies | Code and amount (bonus, severance, pay in lieu of notice…) | payroll (N-03 item types) | Codes below |
+| 18 | Comments | Free text for Service Canada | user | |
+| 19 | Paid sick / maternity / parental / caregiver leave or wage-loss indemnity payments after the last day for which paid | Code, start date, amount, per day or per week | payroll / user | Codes below |
+| 20 | Communication preferred in | `E` English or `F` French (default English) | worker (language) | |
+| 21 | Telephone number | The issuer's telephone number | user | Paper form; confirm with Service Canada ROE Web guide |
+| 22 | Issuer | Name of the person issuing the ROE, date of issue | user | Paper form; ROE Web records the signed-in issuer — confirm with Service Canada ROE Web guide |
+
+## Pay-period types and the lookback
+
+The number of **most recent consecutive pay periods** to report depends on the pay-period type
+(block 6). Pay period 1 is the final pay period (block 12).
+
+| Code | Pay-period type | 15A insurable hours | 15C earnings by pay period | 15B total insurable earnings |
+|---|---|---|---|---|
+| `W` | Weekly | 53 | 53 | 27 |
+| `B` | Bi-weekly | 27 | 27 | 14 |
+| `S` | Semi-monthly | 25 | 25 | 13 |
+| `E` | Semi-monthly, non-standard | 25 | 25 | 13 |
+| `M` | Monthly | 13 | 13 | 7 |
+| `O` | Monthly, non-standard | 13 | 13 | 7 |
+| `H` | 13 pay periods a year | 14 | 14 | 7 |
+
+Source: ROE Web user requirements, Appendix A (the "53-week ROE" table); fewer periods when
+employment was shorter. Numo9 stores these counts as data (`ROEPayPeriodRule`), so a change of
+rules is a data change.
+
+Notes for the auto-fill (N-09-T03), each to **confirm with Service Canada ROE Web guide**:
+
+- The phase plan's card says "last 27 periods bi-weekly" for 15B/15C: 27 is the bi-weekly count for
+  15A and 15C; 15B uses 14. The table above follows Appendix A.
+- A worker paid on more than one pay schedule in the lookback (schedule changed): ROE Web expects
+  one pay-period type per ROE; a change of payroll frequency is itself a reason to issue an ROE
+  (code K12).
+- Insurable earnings exclude non-insurable items (non-cash taxable benefits, N-03 flags) and stop at
+  the EI maximum insurable earnings of the year (N-12 edition) only for the premium calculation —
+  the ROE reports the insurable earnings paid.
+
+## Reason codes (block 16)
+
+| Code | Reason | Letter group |
+|---|---|---|
+| A00 | Shortage of work / end of contract or season | A — shortage of work |
+| A01 | Employer bankruptcy or receivership | A |
+| B00 | Strike or lockout | B — strike or lockout |
+| D00 | Illness or injury | D — illness or injury |
+| E00 | Quit | E — quit |
+| E02 | Quit / follow spouse | E |
+| E03 | Quit / return to school | E |
+| E04 | Quit / health reasons | E |
+| E05 | Quit / voluntary retirement | E |
+| E06 | Quit / take another job | E |
+| E09 | Quit / employer relocation | E |
+| E10 | Quit / care for a dependant | E |
+| E11 | Quit / to become self-employed | E |
+| F00 | Maternity | F — maternity |
+| G00 | Mandatory retirement | G — retirement |
+| G07 | Retirement / approved workforce reduction | G |
+| H00 | Work-Sharing | H — Work-Sharing |
+| J00 | Apprentice training | J — apprentice training |
+| K00 | Other | K — other |
+| K12 | Other / change of payroll frequency | K |
+| K13 | Other / change of ownership | K |
+| K14 | Other / requested by Employment Insurance | K |
+| K15 | Other / Canadian Forces — Queen's (King's) Regulations / Orders | K |
+| K16 | Other / at the employee's request | K |
+| K17 | Other / change of payroll service provider | K |
+| M00 | Dismissal or suspension | M — dismissal |
+| M08 | Dismissal / terminated within the probationary period | M |
+| N00 | Leave of absence | N — leave of absence |
+| P00 | Parental | P — parental |
+| Z00 | Compassionate care / family caregiver | Z — caregiving |
+
+There is no C, I, L, O, Q, R, S, T, U, V, W, X or Y reason. Source: ROE SAT user guide (G07 is
+printed "G7" in one table there — the code is stored as `G07`; confirm with Service Canada ROE Web
+guide). The earlier code C00 (return to school) is no longer in the list. Recall `Y` (block 14) is
+refused with reasons E, G and M. The reason that needs an explanation in block 18 (K00 "Other") is
+flagged in the data (`needs_comment`) for the validation step (N-09-T05) — confirm with Service
+Canada ROE Web guide.
+
+## Block 17A — vacation pay codes
+
+| Code | Meaning |
+|---|---|
+| 1 | Included with each pay |
+| 2 | Paid because no longer working |
+| 3 | Paid for a vacation leave period (start and end dates) |
+| 4 | Paid on the anniversary date |
+
+## Block 17C — other monies codes
+
+| Code | Meaning |
+|---|---|
+| B05–B11 | Bonus types (B05–B11 are distinct bonus codes in ROE Web: confirm each label with Service Canada ROE Web guide) |
+| E00 | Severance pay |
+| G00 | Gratuities |
+| H00 | Honorariums |
+| I00 | Sick leave credits |
+| J00 | Retroactive pay adjustment |
+| O00 | Other |
+| Q00 | Profit sharing |
+| R00 | Retiring allowance / retirement leave credits |
+| S00 | Settlement pay |
+| T00 | Payout of banked overtime |
+| U12–U15 | Supplementary unemployment benefit (SUB) plan payments (types: confirm with Service Canada ROE Web guide) |
+| Y00 | Pay in lieu of notice |
+
+## Block 19 — special payments codes
+
+| Code | Meaning |
+|---|---|
+| PSL01 | Paid sick leave |
+| WLI01 | Wage-loss indemnity (not insurable for EI) |
+| WLI02 | Wage-loss indemnity (insurable for EI) |
+| MAT01 | Paid maternity, parental, compassionate care or family caregiver leave |
+
+## Quebec
+
+The ROE is federal (Employment Insurance): the same blocks for Quebec workers. Quebec Parental
+Insurance Plan (QPIP) benefits are claimed from Quebec, but the ROE still records the interruption
+(reasons F00 and P00 included) — confirm with Service Canada ROE Web guide.
+
+## How Numo9 stores this (N-09-T02)
+
+- `numo9.roe` (new app; no payroll/people migration): platform reference data seeded from
+  `roe_reference.json` — `ROEReasonCode` (code, letter group, English name, French name,
+  `recall_allowed`, `needs_comment`, `active`), `ROEPayPeriodRule` (pay-period type code, the three
+  counts above), `ROEMoneyCode` (block 17A / 17C / 19 codes and names).
+- `ROE` (organisation-owned, audited): the worker, the blocks above that are the ROE's own data
+  (6, 10–14, 15A, 15B, 16, 18, 20–22, 2/serial), the status (draft → ready → submitted, amended by a
+  new ROE linked to it), the due date; children `ROEPayPeriodEarning` (15C) and `ROEPayment`
+  (17A / 17B / 17C / 19). Blocks 4, 5, 7, 8, 9 are read from the organisation and worker records at
+  export time (not copied), so a corrected address is used on the next export.
