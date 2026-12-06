@@ -81,3 +81,60 @@ The beat job `numo9.billing.apply_changes` moves scheduled downgrades in the per
 Check the job dashboard; a `billing.ScheduledChange` with `applied_at` empty past its
 `effective_at` → run the job again from the console (idempotent). If the renewal already went
 out at the old price, refund the difference in the dashboard and apply the change now.
+
+## Tax-payment provider incidents (P-06)
+
+Design: [Tax-payment providers](../payments/tax-payment-providers.md),
+[ADR-0017](../adr/0017-tax-payment-route.md). Tools: the Django admin (Provider accounts, Sandbox
+payments), the job dashboard (`numo9.taxproviders.poll`), the provider call log
+(`ProviderCall`: operation, outcome, error code, latency — requests are redacted, responses
+encrypted) and Settings ▸ Tax payment route → **Test connection** in the organisation.
+
+**The assisted route is always the fallback**: a person can pay on CRA My Payment or Revenu
+Québec and record the payment in Numo9; nothing in an outage blocks that.
+
+### 1. Provider down or timing out
+
+- **See:** Test connection says "isn't responding"; `ProviderCall` rows with outcome `timeout` /
+  `error` and codes `taxproviders.timeout`, `taxproviders.http.server`,
+  `taxproviders.http.unreachable`; the poller's `errors` count rises.
+- **Do:** check the provider's status page; nothing to replay — initiates are idempotent and the
+  poller asks again on its own (5 min, then hourly after 24 h). Payments whose initiate timed out
+  are resolved by status polls with the **same** key, never by a new initiate. If a due date is
+  at risk, tell the organisations to use the assisted route (pay on the agency's site, record it).
+
+### 2. Webhooks refused (403)
+
+- **See:** the provider reports failed deliveries; responses `taxproviders.webhook.signature`.
+- **Do:** the webhook secret doesn't match — update the `ProviderAccount` webhook secret (admin)
+  or `NUMO9_TAXPAY_WEBHOOK_SECRET_<KEY>`; check the server clock (5-minute window). Ask the
+  provider to resend: replays are deduplicated by event id, nothing is applied twice. Payments
+  still move on through the poller meanwhile.
+
+### 3. A payment stuck in "needs review"
+
+- **See:** a tracked payment with status `needs_review` — the provider sent a status word Numo9
+  doesn't know.
+- **Do:** read the raw status in the payment's latest `ProviderCall`; ask the provider what it
+  means; add the word to `data/status_map.json` (release) — the next poll applies it. Never edit
+  a status in the database by hand.
+
+### 4. Payment pending for days
+
+- **See:** `submitted` for more than 3 business days.
+- **Do:** compare with the provider's dashboard by reference. If the provider confirms, the next
+  poll / webhook applies it; if it lost the payment, cancel it with the provider (when allowed)
+  and let the organisation pay by the assisted route — the cancelled payment posted nothing.
+
+### 5. Bank-file route problems
+
+- **"Payee details aren't confirmed"** (`taxproviders.bank_file.payee_unconfirmed`): the CRA / RQ
+  payee details per bank are client input — get them from the bank, update
+  `data/payees.json` with `client_confirmed: true` (release).
+- **File rejected by the bank:** the person records the rejection (failed); check the EFT
+  originator (N-06 runbook) and the file with `manage.py validate_cpa005`.
+
+### 6. Rotate provider credentials
+
+Edit the `ProviderAccount` in the Django admin (values are encrypted; the audit log shows that it
+changed, never the value), then **Test connection** from an organisation using the provider.
