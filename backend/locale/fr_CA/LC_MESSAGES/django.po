@@ -28825,6 +28825,110 @@ msgstr "Choisissez l’anglais ou le français pour la case 20."
 msgid "This ROE isn't complete — fix %(count)s problem(s) first. %(lines)s"
 msgstr "Ce RE n’est pas complet — corrigez d’abord %(count)s problème(s). %(lines)s"
 
+msgid "Record of Employment — summary"
+msgstr "Relevé d’emploi — sommaire"
+
+msgid "Serial number %(serial)s"
+msgstr "Numéro de série %(serial)s"
+
+msgid "Amends (block 2)"
+msgstr "Modifie (case 2)"
+
+msgid "Due (5 days after the final pay period)"
+msgstr "Échéance (5 jours après la dernière période de paie)"
+
+msgid "Fix before exporting: %(counter)s problem"
+msgid_plural "Fix before exporting: %(counter)s problems"
+msgstr[0] "À corriger avant l’exportation : %(counter)s problème"
+msgstr[1] "À corriger avant l’exportation : %(counter)s problèmes"
+
+msgid "Block %(block)s"
+msgstr "Case %(block)s"
+
+msgid "Ready for ROE Web: every block passes validation."
+msgstr "Prêt pour RE Web : toutes les cases passent la validation."
+
+msgid "Employer (blocks 4, 5, 7)"
+msgstr "Employeur (cases 4, 5, 7)"
+
+msgid "Name and address"
+msgstr "Nom et adresse"
+
+msgid "Payroll reference (block 3)"
+msgstr "Numéro de référence de paie (case 3)"
+
+msgid "Employee (blocks 8, 9, 13, 20)"
+msgstr "Employé (cases 8, 9, 13, 20)"
+
+msgid "Social insurance number"
+msgstr "Numéro d’assurance sociale"
+
+msgid "Occupation"
+msgstr "Profession"
+
+msgid "Communication language"
+msgstr "Langue de communication"
+
+msgid "Pay period and dates (blocks 6, 10–12, 14)"
+msgstr "Période de paie et dates (cases 6, 10 à 12, 14)"
+
+msgid "Pay period type"
+msgstr "Type de période de paie"
+
+msgid "First day worked"
+msgstr "Premier jour de travail"
+
+msgid "Last day for which paid"
+msgstr "Dernier jour pour lequel la personne a été payée"
+
+msgid "Final pay period ending date"
+msgstr "Date de fin de la dernière période de paie"
+
+msgid "Expected recall"
+msgstr "Rappel prévu"
+
+msgid "Insurable hours and earnings (blocks 15A, 15B, 15C)"
+msgstr "Heures et rémunération assurables (cases 15A, 15B, 15C)"
+
+msgid "Total insurable hours"
+msgstr "Nombre total d’heures assurables"
+
+msgid "Total insurable earnings"
+msgstr "Rémunération assurable totale"
+
+msgid "Pay period"
+msgstr "Période de paie"
+
+msgid "Insurable earnings"
+msgstr "Rémunération assurable"
+
+msgid "final"
+msgstr "dernière"
+
+msgid "No pay periods entered yet."
+msgstr "Aucune période de paie inscrite pour l’instant."
+
+msgid "Reason and contact (blocks 16, 18)"
+msgstr "Raison et personne-ressource (cases 16, 18)"
+
+msgid "Reason for issuing"
+msgstr "Raison de la délivrance"
+
+msgid "Comments"
+msgstr "Commentaires"
+
+msgid "Final pay (blocks 17A, 17B, 17C, 19)"
+msgstr "Paie finale (cases 17A, 17B, 17C, 19)"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "No vacation pay, statutory holiday pay, other monies or special payments."
+msgstr "Aucune paie de vacances, paie de jour férié, autre somme ni paiement spécial."
+
+msgid "Prepared in Numo9 for upload to ROE Web. This summary is not the Record of Employment: Service Canada issues the ROE in ROE Web with its serial number."
+msgstr "Préparé dans Numo9 pour être téléversé dans RE Web. Ce sommaire n’est pas le relevé d’emploi : Service Canada délivre le RE dans RE Web avec son numéro de série."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

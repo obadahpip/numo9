@@ -27093,3 +27093,107 @@ msgstr ""
 
 msgid "This ROE isn't complete — fix %(count)s problem(s) first. %(lines)s"
 msgstr ""
+
+msgid "Record of Employment — summary"
+msgstr ""
+
+msgid "Serial number %(serial)s"
+msgstr ""
+
+msgid "Amends (block 2)"
+msgstr ""
+
+msgid "Due (5 days after the final pay period)"
+msgstr ""
+
+msgid "Fix before exporting: %(counter)s problem"
+msgid_plural "Fix before exporting: %(counter)s problems"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Block %(block)s"
+msgstr ""
+
+msgid "Ready for ROE Web: every block passes validation."
+msgstr ""
+
+msgid "Employer (blocks 4, 5, 7)"
+msgstr ""
+
+msgid "Name and address"
+msgstr ""
+
+msgid "Payroll reference (block 3)"
+msgstr ""
+
+msgid "Employee (blocks 8, 9, 13, 20)"
+msgstr ""
+
+msgid "Social insurance number"
+msgstr ""
+
+msgid "Occupation"
+msgstr ""
+
+msgid "Communication language"
+msgstr ""
+
+msgid "Pay period and dates (blocks 6, 10–12, 14)"
+msgstr ""
+
+msgid "Pay period type"
+msgstr ""
+
+msgid "First day worked"
+msgstr ""
+
+msgid "Last day for which paid"
+msgstr ""
+
+msgid "Final pay period ending date"
+msgstr ""
+
+msgid "Expected recall"
+msgstr ""
+
+msgid "Insurable hours and earnings (blocks 15A, 15B, 15C)"
+msgstr ""
+
+msgid "Total insurable hours"
+msgstr ""
+
+msgid "Total insurable earnings"
+msgstr ""
+
+msgid "Pay period"
+msgstr ""
+
+msgid "Insurable earnings"
+msgstr ""
+
+msgid "final"
+msgstr ""
+
+msgid "No pay periods entered yet."
+msgstr ""
+
+msgid "Reason and contact (blocks 16, 18)"
+msgstr ""
+
+msgid "Reason for issuing"
+msgstr ""
+
+msgid "Comments"
+msgstr ""
+
+msgid "Final pay (blocks 17A, 17B, 17C, 19)"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "No vacation pay, statutory holiday pay, other monies or special payments."
+msgstr ""
+
+msgid "Prepared in Numo9 for upload to ROE Web. This summary is not the Record of Employment: Service Canada issues the ROE in ROE Web with its serial number."
+msgstr ""
