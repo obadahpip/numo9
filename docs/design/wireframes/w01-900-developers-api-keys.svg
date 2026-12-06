@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Settings › Developers — API keys: list, create with the scope picker, reveal once, revoke">
+<title>Numo9 wireframe — Settings › Developers — API keys: list, create with the scope picker, reveal once, revoke</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">People</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<text x="1090" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">⚙ Settings</text>
+<rect x="1090" y="52" width="78" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Settings › Developers</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Developers</text>
+<text x="170" y="126" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Connect your own scripts and apps to this organisation through the public API v1</text>
+<rect x="1196" y="104" width="220" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1306.0" y="124" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Open the developer portal ↗</text>
+<text x="32" y="168" font-size="13" fill="#111111" font-weight="700" text-anchor="start">API keys</text>
+<rect x="24" y="178" width="78" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="128" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">OAuth apps</text>
+<text x="240" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Webhooks</text>
+<text x="336" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Request log</text>
+<text x="456" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Sandbox</text>
+<line x1="24" y1="181" x2="1416" y2="181" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="1404" cy="160" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="164" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="24" y="214" font-size="15" fill="#111111" font-weight="700" text-anchor="start">API keys</text>
+<text x="24" y="234" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">A key acts for this organisation with the products you pick. It is shown once — store it in a secret manager.</text>
+<rect x="1276" y="204" width="140" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1346.0" y="224" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">+ Create API key</text>
+<rect x="24" y="252" width="1392" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="272" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Name</text>
+<text x="260" y="272" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Key</text>
+<text x="470" y="272" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Scopes (products)</text>
+<text x="820" y="272" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Mode</text>
+<text x="930" y="272" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Last used</text>
+<text x="1080" y="272" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Created by</text>
+<text x="1400" y="272" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end"></text>
+<rect x="24" y="282" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="304.0" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Shopify order sync</text>
+<text x="260" y="304.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">n9_live_7Hq2kd9P…</text>
+<text x="470" y="304.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Accounting read · write  Inventory read · write</text>
+<text x="820" y="304.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Live</text>
+<text x="930" y="304.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2 min ago</text>
+<text x="1080" y="304.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dana Lee · 3 Nov 2026</text>
+<text x="1400" y="304.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Revoke…</text>
+<rect x="24" y="318" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="340.0" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Month-end export script</text>
+<text x="260" y="340.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">n9_live_c81PzA0e…</text>
+<text x="470" y="340.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Accounting read</text>
+<text x="820" y="340.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Live</text>
+<text x="930" y="340.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 Dec 2026</text>
+<text x="1080" y="340.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Sam Roy · 12 Oct 2026</text>
+<text x="1400" y="340.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Revoke…</text>
+<rect x="24" y="354" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="376.0" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Old POS bridge</text>
+<text x="260" y="376.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">n9_live_Zt5mW2rx…</text>
+<text x="470" y="376.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Accounting write</text>
+<text x="930" y="376.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1080" y="376.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dana Lee · 2 Jun 2026</text>
+<text x="1400" y="376.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Revoked 14 Nov</text>
+<rect x="812" y="361" width="80" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="852.0" y="376" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Revoked</text>
+<circle cx="446" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="446" y="304" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="24" y="412" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Last used and request counts come from the request log (30 days). Revoking stops the key at once — the next call answers 401.</text>
+<rect x="760" y="430" width="656" height="456" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="780" y="458" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Create API key</text>
+<text x="780" y="484" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Name</text>
+<rect x="780" y="492" width="300" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="790" y="512" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Shopify order sync</text>
+<text x="1100" y="484" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Mode</text>
+<rect x="1100" y="496" width="70" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1135.0" y="511" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Live</text>
+<text x="1178" y="511" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Test keys: sandbox organisation only</text>
+<text x="780" y="548" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Scopes — grouped by product (what the key may read or change)</text>
+<circle cx="1390" cy="544" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1390" y="548" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="780" y="576" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Accounting</text>
+<rect x="890" y="565" width="14" height="14" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="897" y="576" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="912" y="576" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Read  accounting:read</text>
+<rect x="1090" y="565" width="14" height="14" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1097" y="576" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="1112" y="576" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Write  accounting:write</text>
+<text x="780" y="608" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Inventory</text>
+<rect x="890" y="597" width="14" height="14" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="897" y="608" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="912" y="608" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Read  inventory:read</text>
+<rect x="1090" y="597" width="14" height="14" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1097" y="608" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="1112" y="608" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Write  inventory:write</text>
+<text x="780" y="640" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Tax</text>
+<rect x="890" y="629" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="912" y="640" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Read  tax:read</text>
+<text x="780" y="672" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Payroll</text>
+<rect x="890" y="661" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="912" y="672" font-size="12" fill="#98A2B3" font-weight="500" text-anchor="start">Read  payroll:read</text>
+<text x="912" y="688" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Not in your package (Essentials) — compare packages →</text>
+<text x="780" y="712" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Finance</text>
+<rect x="890" y="701" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="912" y="712" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Read  finance:read</text>
+<text x="780" y="744" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Files</text>
+<rect x="890" y="733" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="912" y="744" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Upload  files:write</text>
+<text x="780" y="776" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Webhooks</text>
+<rect x="890" y="765" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="912" y="776" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Manage  webhooks:manage</text>
+<rect x="1160" y="846" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1210.0" y="866" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1270" y="846" width="126" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1333.0" y="866" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Create key</text>
+<rect x="24" y="430" width="716" height="196" rx="8" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="44" y="458" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Copy your key now — you won't see it again</text>
+<rect x="44" y="472" width="560" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="56" y="494" font-size="12" fill="#111111" font-weight="600" text-anchor="start">n9_live_7Hq2kd9P_vX3wq0Lr8m…T2bYk (43 characters)</text>
+<rect x="612" y="473" width="108" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="666.0" y="493" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Copy</text>
+<text x="44" y="528" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">We store only a fingerprint of the key. Lost it? Revoke it and create another.</text>
+<text x="44" y="552" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Quick start</text>
+<rect x="44" y="562" width="676" height="48" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="56" y="582" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start">curl https://api.numo9.ca/api/public/v1/organisation \</text>
+<text x="56" y="600" font-size="11" fill="#FFD100" font-weight="500" text-anchor="start">  -H "Authorization: Bearer $NUMO9_API_KEY"</text>
+<circle cx="728" cy="438" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="728" y="442" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="646" width="716" height="240" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="44" y="674" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Revoke “Month-end export script”?</text>
+<text x="44" y="700" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Every app or script using this key stops working immediately. This can't be undone.</text>
+<text x="44" y="728" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Type the key's name to confirm</text>
+<rect x="44" y="738" width="400" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="56" y="759" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Month-end export scri|</text>
+<rect x="470" y="830" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="520.0" y="850" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="580" y="830" width="140" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="650.0" y="850" font-size="12" fill="#98A2B3" font-weight="600" text-anchor="middle">Revoke key</text>
+<text x="44" y="798" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">The button turns on when the name matches exactly. Never undoable — no “Undo” toast for keys.</text>
+<circle cx="728" cy="654" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="728" y="658" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+</svg>

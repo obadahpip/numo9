@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1900   Remaining: 887   Progress: 68.17%
+TOTAL ATOMIC TASKS: 2787   Completed: 1901   Remaining: 886   Progress: 68.21%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2535,7 +2535,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 
 [W-01]
 ✅ W-01-T01 — ADR-006 Public API versioning, auth, pagination, errors (RFC 7807 problem+json), webhooks
-❌ W-01-T02 — Figma: Developers settings (keys, OAuth clients, webhooks, logs), developer portal
+✅ W-01-T02 — Figma: Developers settings (keys, OAuth clients, webhooks, logs), developer portal
 ❌ W-01-T03 — public_api app skeleton: URL namespace /api/public/v1, separate DRF settings (throttles, renderer, versioning), problem+json error handler
 ❌ W-01-T04 — ApiKey model (org, name, prefix, key_hash argon2/sha256, scopes, mode test/live, created_by, last_used_at, revoked_at) + migration
 ❌ W-01-T05 — API-key authentication class (prefix lookup, constant-time hash compare, revoked/expired checks, sets org context)

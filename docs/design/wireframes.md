@@ -86,6 +86,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | M-06 | Employee self-service (web, mobile first) — home cards (Latest pay, Vacation balance, Documents, Submit claim, Timesheet), pay stubs list and stub view, leave, expense claims and timesheets in employee scope, profile with change requests, invitation acceptance and first-login tour | M-06-T01 | 360 px first with 48 px touch targets and a bottom tab bar; take-home pay first, "Net pay" as the secondary term; every screen shows only the signed-in person's own worker record (another worker's id is a 404 page); leave, claims and timesheets reuse the M-03, E-04 and J-02 components without the person picker; address and emergency contact apply at once (audited), direct deposit and TD1 go to HR when the organisation requires approval and apply from the next unprocessed pay run; tour of 4 steps, dismissible and remembered — [M-06 section](#m-06-employee-self-service-web-m-06-t01) — **sign-off pending: review with project lead; usability test with 5 employees is M-06-T13** |
 | N-05 | Stubs & register — pay stub print layout (Letter, 0.75 in margins), mobile stub, payroll stub list and viewer with versions / re-issue, payroll register by department with drill-down to the run line and the journal and the per-account tie-out | N-05-T01 | Stub figures = the posted run line, current + YTD per item (same employer, tax year, posted runs), net to the cent; statutory deductions first; bank as •••• 1234 only; vacation balance from the leave ledger; EN / FR by the employee's language; stubs only after posting, one job for the run, a re-issue makes v2 and keeps v1; register rows = employees grouped by department, columns = items, totals; register by GL account = posted payroll journal, a difference is a red alert — [N-05 section](#n-05-stubs-register-n-05-t01) — **sign-off pending: review with project lead** |
 | N-10 | Practice payroll — the practice "Payroll" view of assigned organisations (next pay date, run, status, remittance due, run button), the V-04 "Payroll due / remittances due" tile with its drill-down and the organisation the run button opens, "on behalf of" in approvals and the audit log, the organisation's practice payroll access setting | N-10-T01 | Only organisations assigned to the specialist (directly or through a group) where they have payroll access; sorted by urgency; Run payroll opens the organisation's own wizard with the due period pre-selected, no banner; every write by practice staff logged "on behalf of" the practice; the owner approves unless the organisation delegates approval; SIN reveal off unless granted; approval limits apply — [N-10 section](#n-10-practice-payroll-n-10-t01) — **sign-off pending: review with project lead** |
+| W-01 | Developers settings & developer portal — API keys (scope picker by product, reveal once, typed revoke), OAuth apps and consent screen, webhooks (events, secret rotation, test event, delivery log with redeliver, disabled panel), request log, sandbox, /developers portal with quick starts and the rendered reference | W-01-T02 | Scopes = products with the package gate shown, secrets shown once, typed confirmation for revoke / delete, webhook health explicit with the plan microcopy, request log 30 days without bodies, test keys only in the sandbox — [W-01 section](#w-01-developers-settings-and-developer-portal-w-01-t02) — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -4898,3 +4899,86 @@ Rules fixed here (binding for N-10-T02 … T09):
 | 4 | Save | Effective on the next request; the change is an audit event |
 | 5 | Approval limits | Delegated approval still needs a pay-run limit (role or person); preparer never approves |
 | 6 | Who can change | Organisation owners and admins; practice staff read-only |
+## W-01 · Developers settings and developer portal (W-01-T02)
+
+Phase 4, deliverable W-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+W-01 card, §3.3 "Developers settings" and "Developer portal" rows, flow F7; gaps 48, 50; [EXTRA]
+E9 sandbox and E10 delivery dashboard). Low-fidelity frames 900–903 for Settings › Developers (API
+keys, OAuth apps, webhooks, request log, sandbox) and the public developer portal `/developers`.
+Same conventions as above (yellow numbered markers, legend under each frame, sample organisation
+Maple & Pine Supply Co. on the Essentials package — no Payroll, so the Payroll scope shows its
+gate). Xero's developer portal is a separate closed partner programme (teardown §6.16); the
+design is original and follows ADR-0019.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task
+(W-01-T02); the SVG frames import into Figma as editable layers.
+
+Rules fixed here (binding for W-01-T28 and T32):
+
+- **Scopes are products.** The scope picker groups scopes by product (Accounting, Inventory, Tax,
+  Payroll, Finance, Files, Webhooks), read / write side by side; a product that is not in the
+  organisation's package is shown disabled with "Not in your package (<package>) — compare
+  packages →" (no silent hiding, gap 6/14); the API answers 402 for it anyway.
+- **Secrets are shown once.** A new API key or OAuth client secret appears once in a yellow panel
+  with Copy and a curl quick start using it; afterwards only the prefix (`n9_live_7Hq2kd9P…`) is
+  visible. Webhook signing secrets can be revealed by managers (audited) and rotated.
+- **Revocation and deletion use typed confirmation**, never an undo toast (§3.1 principle 8): the
+  destructive button turns on only when the typed name matches.
+- **Webhook health is explicit**: Active / Disabled chips, a red panel naming the disabled
+  endpoint with the plan's microcopy and "Re-enable…" (resends the last 72 h); the delivery log
+  lists every attempt (attempt number, status or timeout, latency) with the request headers and
+  body and the first 2 kB of the response; "Redeliver" keeps the event id.
+- **Request log** keeps 30 days, no bodies; filters by credential, status class, method, path,
+  request id; status codes explained in one line (402 / 412 / 429).
+- **Sandbox**: one click creates a private copy of the demo company; test keys work only there.
+- **Developer portal**: top navigation Quick start · Authentication · Webhooks · API reference
+  (rendered from the OpenAPI 3.1 document) · Changelog · Deprecation policy; quick starts in
+  curl / Python / JavaScript tabs.
+
+### W-01.1 API keys — list, create, reveal once, revoke
+
+![API keys](wireframes/w01-900-developers-api-keys.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tabs | API keys · OAuth apps · Webhooks · Request log · Sandbox (Settings › Developers, permission `settings.developers.view` / `.manage`) |
+| 2 | Key list | Name, prefix only, scopes as products, mode, last used (request log), created by and when; revoked keys stay listed, greyed |
+| 3 | Scope picker | Grouped by product; products outside the package disabled with the gate text and a link to compare packages |
+| 4 | Reveal once | The full key once, Copy, the curl quick start; "we store only a fingerprint" |
+| 5 | Revoke | Typed confirmation of the key's name; immediate (next call 401); never undoable |
+
+### W-01.2 OAuth apps and consent
+
+![OAuth apps and consent](wireframes/w01-901-oauth-apps-consent.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | App list | App, client id, grant, scopes, created; edit, delete with typed confirmation |
+| 2 | Grant type | Authorisation code + PKCE (acts for the person signing in) or client credentials (the organisation's own server) |
+| 3 | Redirect URIs and scopes | HTTPS or a custom scheme for mobile; scopes limited to the package's products; PKCE S256 required; refresh tokens rotate |
+| 4 | Consent screen | App name, organisation, what it may do in product words; "only what you yourself are allowed to do"; Allow / Cancel |
+
+### W-01.3 Webhooks
+
+![Webhooks](wireframes/w01-902-webhooks.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Disabled endpoint | After 3 days of failures: the plan's message, owners notified, Re-enable… resends the last 72 h |
+| 2 | Events | The v1 event catalogue as checkboxes |
+| 3 | Secret | Masked, reveal (audited), rotate with a 24 h window where both secrets sign |
+| 4 | Test event | Sends `webhook.test` at once and shows the outcome inline |
+| 5 | Delivery log | Every attempt with status / timeout and latency; Redeliver keeps the event id |
+| 6 | Attempt detail | Request headers (signature, event id) and body; the first 2 kB of the response; the backoff schedule |
+
+### W-01.4 Request log, sandbox and developer portal
+
+![Request log and developer portal](wireframes/w01-903-request-log-portal.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Filters | Credential, status class, method, path, request id |
+| 2 | Log rows | Time, method, path, status, latency, credential, request id (30 days, no bodies) |
+| 3 | Sandbox | Create my sandbox (demo seed, < 10 s); test keys only there |
+| 4 | Quick start | curl / Python / JavaScript tabs with a working first call |
+| 5 | Reference | Rendered from the generated OpenAPI 3.1 document incl. webhook payloads |
