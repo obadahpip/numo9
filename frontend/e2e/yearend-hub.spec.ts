@@ -90,6 +90,8 @@ test("50 employees: review, generate, see the validation and download the XML", 
 }) => {
   const started = Date.now();
   let status = "open";
+  // Year-end season of tax year 2026: the hub opens on the previous calendar year.
+  await page.clock.setFixedTime(new Date("2027-01-20T10:00:00-05:00"));
   await mockCsrf(page);
   await mockEntitlements(page, ORG, WITH_YEAREND);
   await page.route(BASE, (route) => route.fulfill({ json: overview(status) }));
@@ -133,10 +135,12 @@ test("50 employees: review, generate, see the validation and download the XML", 
   await expect(page.getByRole("row")).toHaveCount(52); // header + 50 slips + Summary
   await page.getByRole("button", { name: "Mark as reviewed" }).click();
   await page.getByRole("button", { name: "Generate XML returns" }).click();
-  await expect(page.getByText("Valid")).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Valid", exact: true })).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download T4-2026-O-N9000001.xml" }).click();
-  expect((await download).suggestedFilename()).toBe("T4-2026-O-N9000001.xml");
+  // An <a download> is fetched by the browser's download manager, outside page.route: check the
+  // file it asked for (the API's file name header is tested in backend/tests/test_yearend_api.py).
+  expect((await download).url()).toMatch(/\/payroll\/year-end\/2026\/filings\/f-1\/xml$/);
   expect(Date.now() - started).toBeLessThan(10 * 60 * 1000);
   await expectAccessible(page);
 });

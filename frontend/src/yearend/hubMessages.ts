@@ -204,8 +204,8 @@ export const hubm = defineMessages({
   cancel: { id: "yearend.hub.cancel", defaultMessage: "Cancel slip…", description: "Button" },
   cancelOf: {
     id: "yearend.hub.cancelOf",
-    defaultMessage: "Cancel the slip of {name}",
-    description: "Accessible name",
+    defaultMessage: "Cancel slip of {name}",
+    description: 'Accessible name (starts with the visible "Cancel slip…")',
   },
   changeTitle: {
     id: "yearend.hub.changeTitle",

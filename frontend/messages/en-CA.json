@@ -12588,7 +12588,7 @@
       "change": "Change…",
       "changeOf": "Change the slip of {name}",
       "cancel": "Cancel slip…",
-      "cancelOf": "Cancel the slip of {name}",
+      "cancelOf": "Cancel slip of {name}",
       "changeTitle": "Change the {type} slip of {name}",
       "changeFiled": "This slip was filed: saving makes an amended slip (A). The original stays in the history; file the amended return afterwards.",
       "cancelTitle": "Cancel the {type} slip of {name}",
