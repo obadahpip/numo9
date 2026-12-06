@@ -28193,3 +28193,57 @@ msgstr ""
 
 msgid "Provincial income tax (%(province)s)"
 msgstr ""
+
+msgid "Employee no. %(number)s"
+msgstr ""
+
+msgid "Pay stub"
+msgstr ""
+
+msgid "Pay run %(run)s · version %(version)s"
+msgstr ""
+
+msgid "Re-issued — replaces version %(version)s."
+msgstr ""
+
+msgid "Pay date"
+msgstr ""
+
+msgid "Rate"
+msgstr ""
+
+msgid "Year to date"
+msgstr ""
+
+msgid "Gross pay"
+msgstr ""
+
+msgid "Total deductions"
+msgstr ""
+
+msgid "Take-home pay (net pay)"
+msgstr ""
+
+msgid "Direct deposit to account %(account)s"
+msgstr ""
+
+msgid "Year to date %(amount)s"
+msgstr ""
+
+msgid "YTD %(amount)s"
+msgstr ""
+
+msgid "Balance after this pay"
+msgstr ""
+
+msgid "%(days)s days · %(hours)s h"
+msgstr ""
+
+msgid "Vacation pay banked"
+msgstr ""
+
+msgid "Accrued this pay"
+msgstr ""
+
+msgid "The figures are those of the posted pay run. Keep this stub: it shows your year-to-date CPP, EI and income tax."
+msgstr ""

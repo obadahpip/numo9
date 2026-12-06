@@ -29923,6 +29923,60 @@ msgstr "Payé par votre employeur (non retenu)"
 msgid "Provincial income tax (%(province)s)"
 msgstr "Impôt provincial sur le revenu (%(province)s)"
 
+msgid "Employee no. %(number)s"
+msgstr "Employé n° %(number)s"
+
+msgid "Pay stub"
+msgstr "Talon de paie"
+
+msgid "Pay run %(run)s · version %(version)s"
+msgstr "Paie %(run)s · version %(version)s"
+
+msgid "Re-issued — replaces version %(version)s."
+msgstr "Talon réémis — remplace la version %(version)s."
+
+msgid "Pay date"
+msgstr "Date de paie"
+
+msgid "Rate"
+msgstr "Taux"
+
+msgid "Year to date"
+msgstr "Cumul annuel"
+
+msgid "Gross pay"
+msgstr "Salaire brut"
+
+msgid "Total deductions"
+msgstr "Total des retenues"
+
+msgid "Take-home pay (net pay)"
+msgstr "Salaire net (paie nette)"
+
+msgid "Direct deposit to account %(account)s"
+msgstr "Dépôt direct au compte %(account)s"
+
+msgid "Year to date %(amount)s"
+msgstr "Cumul annuel %(amount)s"
+
+msgid "YTD %(amount)s"
+msgstr "Cumul %(amount)s"
+
+msgid "Balance after this pay"
+msgstr "Solde après cette paie"
+
+msgid "%(days)s days · %(hours)s h"
+msgstr "%(days)s jours · %(hours)s h"
+
+msgid "Vacation pay banked"
+msgstr "Indemnité de vacances accumulée"
+
+msgid "Accrued this pay"
+msgstr "Acquis sur cette paie"
+
+msgid "The figures are those of the posted pay run. Keep this stub: it shows your year-to-date CPP, EI and income tax."
+msgstr "Les montants sont ceux de la paie comptabilisée. Conservez ce talon : il indique vos cumuls annuels de RPC, d’AE et d’impôt sur le revenu."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

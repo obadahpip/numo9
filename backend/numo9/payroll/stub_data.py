@@ -20,7 +20,8 @@ and employee self-service (M-06) all read this one structure — a stub is **nev
   ``include_employer``); empty sections are left out;
 - **employer** — legal (else display) name and mailing address from the organisation settings;
   **employee** — display name, employee number, department of the line (snapshot), mailing
-  address, language; never the SIN;
+  address, language; never the SIN. Labels and section titles are in the **employee's language**
+  (the stub is the employee's document);
 - **deposit** — the pay method and the account masked to its last four digits (``•••• 4521``,
   ``numo9.people.pii.bank_masked``); never the numbers;
 - **vacation** — the balance after this pay (days, hours and the dollars banked when the policy
@@ -330,9 +331,10 @@ def _ytd_by_worker(run: PayRun, workers: list[Any]) -> tuple[dict[Any, dict[str,
 
 
 def _label(kind: str, code: str, item_type: Any, description: str, province: str) -> str:
-    name = None if item_type is None else item_type.name
-    if name:
-        return str(name)
+    if item_type is not None and item_type.name:
+        from .item_seed import display_name
+
+        return display_name(item_type)  # a system type's seeded name in the active language
     if code == "provincial_tax":
         return _("Provincial income tax (%(province)s)") % {"province": province or "—"}
     if code in CODE_LABELS:
@@ -474,11 +476,16 @@ def _build(
     *,
     include_employer: bool,
 ) -> StubData:
+    from django.utils import translation
+
+    from numo9.i18n.locale import normalise_locale
     from numo9.people import pii
     from numo9.people.models import PayMethod
 
     worker = line.worker
-    sections = _sections(line, items, ytd, include_employer=include_employer)
+    # The stub is the employee's document: its labels are in the employee's language.
+    with translation.override(normalise_locale(worker.language) or "en-ca"):
+        sections = _sections(line, items, ytd, include_employer=include_employer)
     reimbursements = sum(
         (Decimal(i.amount) for i in items if i.kind == PayItemKind.REIMBURSEMENT), ZERO
     )

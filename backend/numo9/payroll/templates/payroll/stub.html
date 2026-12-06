@@ -1,0 +1,132 @@
+{% load i18n documents %}<!doctype html>
+{% comment %}
+  N-05-T03 — pay stub on the A-10 document pipeline (numo9.documents.pdf.render_pdf: locale,
+  watermark hook, data:-only fetcher). Letter 8.5 × 11 in with 0.75 in margins (the M-05 letter
+  geometry), one stub per page (a long stub continues on the next page). Layout of the N-05-T01
+  frame 500. Every text is a translation key; amounts and dates in the document's locale.
+{% endcomment %}
+<html lang="{{ document_locale }}">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.75in;
+    @bottom-left { content: {{ footer_css }}; font: 7.5pt "Inter", "DejaVu Sans", sans-serif; color: #5B6472; }
+    @bottom-right { content: {% page_counter_css %}; font: 7.5pt "Inter", "DejaVu Sans", sans-serif; color: #5B6472; }
+  }
+  html { font: 9pt/1.35 "Inter", "DejaVu Sans", sans-serif; color: #111111; }
+  body { margin: 0; }
+  .stub { page-break-after: always; }
+  .stub:last-child { page-break-after: auto; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end;
+          border-block-end: 3pt solid {{ accent }}; padding-block-end: 5pt; margin-block-end: 10pt; }
+  .employer { font-size: 14pt; font-weight: 700; }
+  .doc { text-align: end; }
+  .doc strong { display: block; font-size: 14pt; }
+  .muted { color: #5B6472; font-size: 8pt; }
+  .notice { border-inline-start: 3pt solid {{ accent }}; padding: 4pt 8pt; background: #F5F6F8; margin-block-end: 8pt; }
+  .blocks { display: flex; gap: 10pt; margin-block-end: 10pt; }
+  .block { flex: 1; border: 0.75pt solid #C9CED6; border-radius: 3pt; padding: 5pt 7pt; }
+  .block h2, .side h2 { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.6pt; color: #5B6472; margin: 0 0 3pt; }
+  .block .name { font-weight: 700; font-size: 10pt; }
+  .kv { display: flex; justify-content: space-between; gap: 8pt; }
+  h3 { font-size: 9.5pt; margin: 8pt 0 3pt; }
+  table { inline-size: 100%; border-collapse: collapse; }
+  th { text-align: start; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.4pt; color: #5B6472;
+       background: #F5F6F8; border-block-end: 0.75pt solid #C9CED6; padding: 2pt 4pt; }
+  td { padding: 2pt 4pt; border-block-end: 0.5pt solid #E5E7EB; }
+  th.n, td.n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.total td { font-weight: 700; border-block-end: none; }
+  .net { display: flex; justify-content: space-between; align-items: center; margin-block: 10pt;
+         border: 1.5pt solid {{ accent }}; border-radius: 4pt; padding: 6pt 9pt; background: #FFFBE6; }
+  .net .label { font-weight: 700; font-size: 11pt; }
+  .net .amount { font-weight: 800; font-size: 15pt; font-variant-numeric: tabular-nums; }
+  .sides { display: flex; gap: 10pt; }
+  .side { flex: 1; border: 0.75pt solid #C9CED6; border-radius: 3pt; padding: 5pt 7pt; }
+  .side table td { border: none; padding: 1pt 0; }
+  .foot { margin-block-start: 10pt; }
+  .document-watermark { position: fixed; top: 45%; left: -0.5in; width: 8.5in; text-align: center;
+    transform: rotate(-35deg); font-size: 34pt; font-weight: 700; letter-spacing: 2pt;
+    color: rgba(17, 17, 17, 0.12); z-index: 10; }
+</style>
+</head>
+<body>
+{% if document_watermark %}<div class="document-watermark" aria-hidden="true">{{ document_watermark }}</div>{% endif %}
+{% for s in stubs %}
+<section class="stub" id="stub-{{ s.anchor }}">
+  <header class="head">
+    <div>
+      <div class="employer">{{ s.employer.name }}</div>
+      <div class="muted">{{ s.employer_address }}</div>
+    </div>
+    <div class="doc">
+      <strong>{% translate "Pay stub" %}</strong>
+      <span class="muted">{% blocktranslate with run=s.run_number version=s.version %}Pay run {{ run }} · version {{ version }}{% endblocktranslate %}</span>
+    </div>
+  </header>
+  {% if s.reissue %}
+  <p class="notice">{% blocktranslate with version=s.replaces %}Re-issued — replaces version {{ version }}.{% endblocktranslate %}{% if s.reason %} {% translate "Reason:" %} {{ s.reason }}{% endif %}</p>
+  {% endif %}
+  <div class="blocks">
+    <div class="block">
+      <h2>{% translate "Employee" %}</h2>
+      <div class="name">{{ s.employee.name }}</div>
+      {% if s.employee_meta %}<div class="muted">{{ s.employee_meta }}</div>{% endif %}
+      {% for part in s.employee.address %}<div class="muted">{{ part }}</div>{% endfor %}
+    </div>
+    <div class="block">
+      <h2>{% translate "Pay period" %}</h2>
+      <div class="kv"><span>{% translate "Period" %}</span><span>{{ s.period_start|docdate:document_locale }} – {{ s.period_end|docdate:document_locale }}</span></div>
+      <div class="kv"><span>{% translate "Pay date" %}</span><span>{{ s.pay_date|docdate:document_locale }}</span></div>
+      {% if s.province %}<div class="kv"><span>{% translate "Province of employment" %}</span><span>{{ s.province }}</span></div>{% endif %}
+    </div>
+  </div>
+  {% for section in s.sections %}{% if section.key != "employer" %}
+  <h3>{{ section.title }}</h3>
+  <table>
+    <thead><tr>
+      <th>{% translate "Description" %}</th>
+      {% if section.key == "earnings" %}<th class="n">{% translate "Hours" %}</th><th class="n">{% translate "Rate" %}</th>{% endif %}
+      <th class="n">{% translate "Current" %}</th><th class="n">{% translate "Year to date" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for row in section.rows %}<tr>
+      <td>{{ row.label }}</td>
+      {% if section.key == "earnings" %}<td class="n">{{ row.quantity }}</td><td class="n">{{ row.rate }}</td>{% endif %}
+      <td class="n">{{ row.current }}</td><td class="n">{{ row.ytd }}</td>
+    </tr>{% endfor %}
+    {% if section.key == "earnings" %}<tr class="total"><td>{% translate "Gross pay" %}</td><td></td><td></td><td class="n">{{ s.gross }}</td><td class="n">{{ s.gross_ytd }}</td></tr>{% endif %}
+    {% if section.key == "deductions" %}<tr class="total"><td>{% translate "Total deductions" %}</td><td class="n">{{ section.current }}</td><td class="n">{{ section.ytd }}</td></tr>{% endif %}
+    </tbody>
+  </table>
+  {% endif %}{% endfor %}
+  <div class="net">
+    <div>
+      <div class="label">{% translate "Take-home pay (net pay)" %}</div>
+      <div class="muted">{% if s.pay_method == "cheque" %}{% translate "Paid by cheque" %}{% elif s.deposit_account %}{% blocktranslate with account=s.deposit_account %}Direct deposit to account {{ account }}{% endblocktranslate %}{% else %}{% translate "Direct deposit" %}{% endif %} · {% blocktranslate with amount=s.net_ytd %}Year to date {{ amount }}{% endblocktranslate %}</div>
+    </div>
+    <div class="amount">{{ s.net }}</div>
+  </div>
+  {% if s.employer_section or s.vacation %}
+  <div class="sides">
+    {% if s.employer_section %}<div class="side">
+      <h2>{{ s.employer_section.title }}</h2>
+      <table>{% for row in s.employer_section.rows %}<tr><td>{{ row.label }}</td><td class="n">{{ row.current }}</td><td class="n muted">{% blocktranslate with amount=row.ytd %}YTD {{ amount }}{% endblocktranslate %}</td></tr>{% endfor %}</table>
+    </div>{% endif %}
+    {% if s.vacation %}<div class="side">
+      <h2>{% translate "Vacation" %}</h2>
+      <table>
+        <tr><td>{% translate "Balance after this pay" %}</td><td class="n">{% blocktranslate with days=s.vacation.days hours=s.vacation.hours %}{{ days }} days · {{ hours }} h{% endblocktranslate %}</td></tr>
+        {% if s.vacation.amount is not None %}<tr><td>{% translate "Vacation pay banked" %}</td><td class="n">{{ s.vacation.amount }}</td></tr>{% endif %}
+        {% if s.vacation.accrued_amount is not None %}<tr><td>{% translate "Accrued this pay" %}</td><td class="n">{{ s.vacation.accrued_amount }}</td></tr>{% endif %}
+      </table>
+    </div>{% endif %}
+  </div>
+  {% endif %}
+  <p class="muted foot">{% translate "The figures are those of the posted pay run. Keep this stub: it shows your year-to-date CPP, EI and income tax." %}</p>
+</section>
+{% endfor %}
+</body>
+</html>
