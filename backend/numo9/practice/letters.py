@@ -10,6 +10,13 @@
   services (one line each with quantity and price), period, fees (total, "plus applicable taxes"),
   engagement date, owner, number.
 
+Issuing (O-02-T06): ``issue_letter(engagement, user=…)`` renders the current template for the
+engagement in the organisation's language, makes the PDF (``practice/engagement_letter.html`` on
+the A-10 WeasyPrint pipeline, Letter 8.5 × 11 in, 1 in margins), stores it with the client
+organisation's documents (A-06) tagged with the engagement number and records an
+``EngagementLetter`` (next version, SHA-256 of the exact bytes stored). ``preview_text`` is the
+same text without issuing anything, so the preview equals the file.
+
 Fields: ``{organisation}``, ``{practice}``, ``{number}``, ``{services}``, ``{period}``,
 ``{fees}``, ``{date}``, ``{owner}``.
 """
@@ -162,3 +169,69 @@ def render_letter_text(
 ) -> str:
     body = template.body_fr if language.startswith("fr") else template.body_en
     return render_text(body, letter_values(engagement, language))
+
+
+def letter_language(engagement: Engagement) -> str:
+    return "fr-ca" if str(engagement.organisation.locale).lower().startswith("fr") else "en-ca"
+
+
+def preview_text(engagement: Engagement, language: str | None = None) -> str:
+    """What the next letter of ``engagement`` will say (the editor's preview)."""
+    return render_letter_text(
+        engagement, current_template(engagement.practice), language or letter_language(engagement)
+    )
+
+
+def letter_pdf(engagement: Engagement, text: str, version: int, language: str) -> bytes:
+    from numo9.documents.pdf import render_pdf
+
+    return render_pdf(
+        "practice/engagement_letter.html",
+        {
+            "title": engagement.number,
+            "practice": engagement.practice.name,
+            "number": engagement.number,
+            "version": version,
+            "text": text,
+        },
+        locale=language,
+    )
+
+
+@transaction.atomic
+def issue_letter(engagement: Engagement, *, user: Any = None, language: str | None = None) -> Any:
+    """A new letter version for ``engagement``: text, PDF stored with the client's documents,
+    SHA-256 — status ``sent``; a previous letter still waiting for its signature is withdrawn."""
+    from django.utils import timezone
+
+    from .esign import _store, sha256
+    from .models import EngagementLetter
+
+    Engagement._base_manager.select_for_update().get(pk=engagement.pk)
+    language = language or letter_language(engagement)
+    template = current_template(engagement.practice)
+    text = render_letter_text(engagement, template, language)
+    latest = (
+        EngagementLetter._base_manager.filter(engagement=engagement).order_by("-version").first()
+    )
+    version = (latest.version + 1) if latest else 1
+    # Re-issuing withdraws the letter still waiting for its signature (a signed one stays).
+    for pending in EngagementLetter._base_manager.filter(engagement=engagement, status="sent"):
+        pending.status = "withdrawn"
+        pending.withdrawn_at = timezone.now()
+        pending.save(update_fields=["status", "withdrawn_at", "updated_at"])
+    pdf = letter_pdf(engagement, text, version, language)
+    letter = EngagementLetter(
+        practice_id=engagement.practice_id,
+        engagement=engagement,
+        version=version,
+        template=template,
+        language=language,
+        text=text,
+        sha256=sha256(pdf),
+        sent_at=timezone.now(),
+        created_by=user if getattr(user, "is_authenticated", False) else None,
+    )
+    letter.document = _store(letter, f"{engagement.number}-letter-v{version}.pdf", pdf)
+    letter.save()
+    return letter
