@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2041   Remaining: 746   Progress: 73.23%
+TOTAL ATOMIC TASKS: 2787   Completed: 2042   Remaining: 745   Progress: 73.27%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2463,7 +2463,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-01-T17 — Practice Connect account (same service, owner practice) for P-03
 ❌ P-01-T18 — Metrics payments_webhook_lag_seconds, stripe_events_failed_total; Sentry tags
 ❌ P-01-T19 — Test-mode end-to-end checkout harness (fixture org, test card 4242…, test PAD account)
-❌ P-01-T20 — Docs: admin guide "Accept online payments", runbook "Stripe webhook failures"
+✅ P-01-T20 — Docs: admin guide "Accept online payments", runbook "Stripe webhook failures"
 
 [P-06]
 ✅ P-06-T01 — ADR-003 draft (options: CRA-accepted third-party provider, bank bill-payment file, assisted-only; decision recorded when client chooses)

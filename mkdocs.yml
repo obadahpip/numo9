@@ -135,6 +135,7 @@ nav:
       - "Emailing invoices": user-guide/emailing-invoices.md
       - "Recurring invoices": user-guide/recurring-invoices.md
       - "Receiving payments": user-guide/receiving-payments.md
+      - "Accept online payments": user-guide/accept-online-payments.md
       - "Credit notes": user-guide/credit-notes.md
       - "Invoice reminders and statements": user-guide/invoice-reminders-and-statements.md
       - "The sales overview and the invoices list": user-guide/sales-overview-and-invoice-list.md

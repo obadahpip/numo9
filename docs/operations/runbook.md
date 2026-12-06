@@ -138,3 +138,75 @@ Québec and record the payment in Numo9; nothing in an outage blocks that.
 
 Edit the `ProviderAccount` in the Django admin (values are encrypted; the audit log shows that it
 changed, never the value), then **Test connection** from an organisation using the provider.
+## Stripe webhook failures — online payments (P-01-T20)
+
+Design: [ADR-0017](../adr/0017-stripe-connect-topology.md). Organisations' and practices' Stripe
+accounts send their events to a **separate Connect endpoint** `https://<host>/webhooks/stripe/connect/`
+with its own signing secret `STRIPE_CONNECT_WEBHOOK_SECRET` (subscription billing keeps
+`/webhooks/stripe/`, above). Tools: Stripe dashboard (Developers → Webhooks → the *Connect*
+endpoint / Events), the Grafana dashboard *Numo9 — Online payments*
+(`infra/monitoring/grafana/payments-dashboard.json`, metrics at `/metrics/payments`), Sentry
+(tags `payments.event_type`, `payments.account`, `payments.gateway`), and on the server
+`docker compose exec backend python manage.py …`:
+
+- `connect_events` — unprocessed events with attempts and the last error; `--retry` queues them
+  again; `--event evt_…` processes one now. Always idempotent: an event id is stored once and its
+  handler runs once (`payments.ConnectEvent`).
+- `reconcile_stripe_clearing [--org <uuid>] [--check]` — Stripe Clearing vs the Stripe balance
+  per organisation.
+- `rotate_payment_keys` — a Standard account's own key (from stdin, verified with Stripe).
+
+### 1. The Connect endpoint fails at Stripe (4xx / 5xx)
+
+- **See:** Stripe → Webhooks → Connect endpoint: failed deliveries; logs
+  `payments.webhook.refused` with a reason; Grafana: `payments_webhook_lag_seconds{stage="delivery"}`
+  climbing, no new events.
+- **`not_configured` / `bad_signature`:** `STRIPE_CONNECT_WEBHOOK_SECRET` is empty or isn't this
+  endpoint's secret (rolled, or the platform endpoint's secret pasted by mistake — they differ).
+  Set it (`secrets.sh set <env> STRIPE_CONNECT_WEBHOOK_SECRET`), deploy (system check
+  `payments.E002` refuses a value that isn't `whsec_…`), then resend the failed events from the
+  dashboard — duplicates answer `duplicate` and run nothing.
+- **`bad_signature` on old requests only:** signatures older than 5 minutes are refused on purpose
+  (replay protection). Resend from the dashboard; never widen the tolerance.
+- **5xx / timeouts:** the app or the database is down — fix that first. Stripe retries for 3 days;
+  deliveries resume by themselves.
+
+### 2. Events stored but not processed
+
+- **See:** `connect_events` lists rows; Grafana `stripe_events_unprocessed` > 0 or
+  `stripe_events_failed_total` rising; Sentry errors tagged with the event type.
+- **Worker:** the `high` Celery queue isn't consuming → check the worker, restart, then
+  `connect_events --retry`.
+- **`unknown` (processed, nothing changed):** the event's account matches no gateway account — a
+  Stripe account not connected through Numo9. Nothing to do unless the organisation says it is
+  theirs (then connect it properly; events from before are not replayed).
+- **Payout errors** (`payout.paid`): typical causes — the bank lock date covers the arrival date
+  (move the lock or post after unlocking; then `connect_events --event evt_…`), the mapping lost
+  its clearing or fee account (Settings ▸ Online payments ▸ Accounts). A payout without a payouts
+  bank account isn't an error: it waits (`StripePayout.problem = payout_account_missing`) and posts
+  when the owner chooses the account.
+- Never mark an event processed by hand; fix the cause and retry.
+
+### 3. An organisation says its status is wrong
+
+1. `Refresh status` in Settings ▸ Online payments (or wait for the 5-minute background check
+   `numo9.payments.ping_gateways`) reads Stripe directly.
+2. Still wrong: Stripe → Connect → the account → its requirements. Numo9 shows them in plain
+   language; an unknown requirement code shows as "Other information Stripe asked for (code)" —
+   add a sentence for it in `numo9/payments/presentation.py`.
+3. Restricted but nobody was told: the email goes once per restriction to owners and admins
+   (`payments.gateway_restricted`, mandatory); check the email log.
+
+### 4. "Stripe unreachable" on the status card
+
+- The background check couldn't reach Stripe (status.stripe.com?). The card keeps Numo9's figures
+  with "since hh:mm" and an incident reference `INC-XXXX` (quote it in support tickets). Nothing
+  is lost: webhooks queue at Stripe and arrive when it recovers. The mark clears at the first
+  successful check.
+
+### 5. Stripe Clearing doesn't reconcile
+
+- `reconcile_stripe_clearing --org <uuid>`: difference = clearing − (Stripe balance + fees not yet
+  booked). Common causes: a payout waiting for its bank account (listed), a payment recorded by
+  hand into Stripe Clearing, a payout event not processed (section 2). Fix the cause; never post a
+  balancing journal without finding it.
