@@ -15,11 +15,21 @@ class AuditPersonSerializer(serializers.Serializer[Any]):
     email = serializers.EmailField()
 
 
+class AuditPracticeSerializer(serializers.Serializer[Any]):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+
+
 class AuditActorSerializer(serializers.Serializer[Any]):
     kind = serializers.ChoiceField(choices=ActorKind.choices)
     label = serializers.CharField(help_text="As shown in the log, e.g. 'System: Reprice invoices'")  # type: ignore[assignment]
     user = AuditPersonSerializer(allow_null=True)
     impersonator = AuditPersonSerializer(allow_null=True)
+    on_behalf_of = AuditPracticeSerializer(
+        allow_null=True,
+        required=False,
+        help_text="The practice a practice staff member acted for in the organisation (N-10)",
+    )
 
 
 class AuditRecordSerializer(serializers.Serializer[Any]):

@@ -213,6 +213,10 @@ def event_data(event: AuditEvent, *, full: bool = False) -> dict[str, Any]:
             "label": event.actor_label,
             "user": _person(event.actor_user) if event.actor_user_id else None,
             "impersonator": _person(event.impersonator) if event.impersonator_id else None,
+            # N-10-T04: practice staff acting in the organisation, on behalf of their practice.
+            "on_behalf_of": (event.meta or {}).get("on_behalf_of")
+            if event.organisation_id is not None
+            else None,
         },
         "record": {
             "type": event.object_type,

@@ -51,12 +51,17 @@ def _approvers(approvers: list[Approver]) -> list[dict[str, str]]:
 
 
 def _step(run: PayRun, action: str, actor: Any, **fields: Any) -> PayRunApproval:
+    from numo9.audit.on_behalf import acting_for
+
+    person = machine.person(actor)
     step = PayRunApproval(
         organisation_id=run.organisation_id,
         run=run,
         action=action,
-        actor=machine.person(actor),
+        actor=person,
         amount=run.approval_amount,
+        # N-10-T04: practice staff act on behalf of their practice.
+        practice=acting_for(person, run.organisation_id),
         **fields,
     )
     step.save()

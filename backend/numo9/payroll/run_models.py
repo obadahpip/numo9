@@ -890,6 +890,16 @@ class PayRunApproval(OrgOwnedModel):
     )
     approvers = models.JSONField(_("approvers named"), default=list, blank=True)
     reason = models.TextField(_("reason"), blank=True)
+    #: The practice the person acted for (N-10-T04): practice staff working in the organisation
+    #: through its practice assignment; empty for the organisation's own people.
+    practice = models.ForeignKey(
+        "tenancy.Practice",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("on behalf of practice"),
+    )
 
     class Meta:
         ordering = ("run", "created_at", "id")
