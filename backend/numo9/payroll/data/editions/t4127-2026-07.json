@@ -7,7 +7,7 @@
   "source": "CRA T4127 July 2026 (federal and provinces), Revenu Québec TP-1015.F (Quebec), Numo9 Project Plan §1.7 (CPP/EI/QPP/QPIP)",
   "confirmation": "as confirmed by client/CRA T4127",
   "confirmed": "no",
-  "notes": "UNCONFIRMED SEED (N-12-T12): every figure must be confirmed by the client against CRA T4127 July 2026 and Revenu Québec TP-1015.F before production use (Agreement 9.1(c)). CPP/CPP2/EI/QPP/QPIP: Numo9 Project Plan §1.7 (2026). Federal: T4127 January 2026 to the best of GMA's knowledge. Provincial 2025 values carried forward (2026 figures NOT entered): BC, NB, NL, NS, NT, NU, PE, QC, SK. Not loaded: claim codes 2-10 (codes 0-1 only; none for QC), Ontario health premium, Ontario/BC tax reductions, low-income reductions, provincial surtaxes other than Ontario, LCF. July edition: a copy of the January figures effective 1 July 2026 — GMA has no confirmed list of the July 2026 T4127 changes (mid-year provincial budget changes go here once the client confirms them)."
+  "notes": "UNCONFIRMED SEED (N-12-T12): every figure must be confirmed by the client against CRA T4127 July 2026 and Revenu Québec TP-1015.F before production use (Agreement 9.1(c)). CPP/CPP2/EI/QPP/QPIP: Numo9 Project Plan §1.7 (2026). Federal: T4127 January 2026 to the best of GMA's knowledge. Provincial 2025 values carried forward (2026 figures NOT entered): BC, NB, NL, NS, NT, NU, PE, QC, SK. Not loaded: claim codes 2-10 (codes 0-1 only; none for QC), Ontario health premium, Ontario/BC tax reductions, low-income reductions, provincial surtaxes other than Ontario. LCF rate / maximum added by N-04-T11 (0.15 / 750, client to confirm). July edition: a copy of the January figures effective 1 July 2026 — GMA has no confirmed list of the July 2026 T4127 changes (mid-year provincial budget changes go here once the client confirms them)."
  },
  "federal": [
   {
@@ -920,6 +920,16 @@
    "code": "qpp_max_age",
    "value": "73",
    "note": "CPP / QPP age limits (N-04-T05: CPP contributions from the month after the 18th birthday to the month of the 70th; QPP to the month of the 73rd — GMA's understanding of the 2024 Quebec rules) — client to confirm — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "lcf_rate",
+   "value": "0.15",
+   "note": "T4127 Option 1 LCF: lesser of 750 and 15 % of the LSVCC shares withheld for the pay period (N-04-T11) — client to confirm — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "lcf_max",
+   "value": "750",
+   "note": "T4127 Option 1 LCF: lesser of 750 and 15 % of the LSVCC shares withheld for the pay period (N-04-T11) — client to confirm — as confirmed by client/CRA T4127"
   }
  ],
  "claim_codes": [

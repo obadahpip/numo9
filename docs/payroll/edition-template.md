@@ -67,7 +67,8 @@ T4130 method — the calculator names a missing one): `auto_standby_rate` (0.02)
 (0.5), `auto_operating_rate` (0.34 per km in 2026), `auto_operating_rate_sales` (0.31),
 `auto_operating_election` (0.5), and the CPP / QPP age limits the statutory engine reads
 (N-04-T05 — it names a missing one when a worker's date of birth is known): `cpp_min_age` (18),
-`cpp_max_age` (70), `qpp_min_age` (18), `qpp_max_age` (73, client to confirm). The seeded 2026
+`cpp_max_age` (70), `qpp_min_age` (18), `qpp_max_age` (73, client to confirm) and the federal
+labour-sponsored funds credit `lcf_rate` (0.15) / `lcf_max` (750, N-04-T11). The seeded 2026
 editions carry them (unconfirmed, like every seeded figure).
 
 ### Provincial constant codes

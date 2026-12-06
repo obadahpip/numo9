@@ -34,8 +34,8 @@ The **lowest rate** is the rate of the first federal bracket.
     T1  = T3 − LCF                     (Quebec: T3 − LCF − abatement × T3)   (0 when negative)
     per pay = T1 ÷ P, rounded half up to the cent; + L (additional tax asked on the TD1)
 
-No federal tax when the worker isn't withheld from (contractor) or the federal TD1 says exempt
-(claim code E).
+No federal tax when the worker isn't withheld from (contractor); with a federal TD1 marked exempt
+(claim code E) no tax per pay is deducted (*L*, if asked, still is).
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ from decimal import Decimal
 
 from numo9.payroll.constants import Bracket, PayrollConstants
 
-from .dto import ZERO, CalcInput, Contributions, cents, floor0
+from .dto import ZERO, CalcInput, Contributions, FederalTax, cents, floor0
 from .trace import FEDERAL, Trace, money, number
 
 REF = "T4127 Option 1 — "
@@ -248,3 +248,98 @@ def basic_tax(
         f"{money(k3)} − {money(k4)}",
     )
     return BasicTax(ni, r, k, tc, k1, k2, k3, k4, t3)
+
+
+# ---- step 3: federal tax payable and per pay (T11) -----------------------------------------------
+
+
+def _misc(constants: PayrollConstants, code: str) -> Decimal:
+    value = constants.federal_misc.get(code)
+    if value is None:
+        from django.utils.translation import gettext as _
+
+        from numo9.payroll.models import PayrollError
+
+        raise PayrollError.on(
+            "edition",
+            _("%(edition)s has no %(figure)s.")
+            % {"edition": constants.edition_name, "figure": code},
+            "payroll.constants.missing",
+        )
+    return value
+
+
+def labour_credit(inputs: CalcInput, constants: PayrollConstants, trace: Trace) -> Decimal:
+    """*LCF* = lesser of ``lcf_max`` and ``lcf_rate`` × LSVCC shares withheld this pay."""
+    shares = inputs.deductions.lsvcc
+    if shares <= 0:
+        return trace.add(FEDERAL, "LCF", ZERO, f"{REF}LCF (labour-sponsored funds credit)")
+    rate, maximum = _misc(constants, "lcf_rate"), _misc(constants, "lcf_max")
+    return trace.add(
+        FEDERAL,
+        "LCF",
+        min(maximum, rate * shares),
+        f"{REF}LCF = lesser of the maximum and the rate × LSVCC shares withheld",
+        working=f"min({money(maximum)}, {number(rate)} × {money(shares)})",
+    )
+
+
+def federal_tax(
+    inputs: CalcInput, constants: PayrollConstants, paid: Contributions, trace: Trace
+) -> FederalTax:
+    """The federal tax of the period: steps 1–3 (module docstring)."""
+    if not inputs.exemptions.withhold_tax:
+        trace.add(FEDERAL, "T", ZERO, "Federal tax", note="payroll.calc.not_withheld")
+        return FederalTax()
+    income = annual_income(inputs, constants, paid, trace)
+    basic = basic_tax(inputs, constants, paid, income, trace)
+    lcf = labour_credit(inputs, constants, trace)
+    abatement = ZERO
+    if constants.quebec:
+        abatement = trace.add(
+            FEDERAL,
+            "abatement",
+            constants.quebec_abatement * basic.t3,
+            f"{REF}Quebec abatement = {number(constants.quebec_abatement)} × T3",
+        )
+    t1 = trace.add(
+        FEDERAL,
+        "T1",
+        floor0(basic.t3 - lcf - abatement),
+        f"{REF}T1 (annual federal tax) = T3 − LCF"
+        + (" − Quebec abatement" if constants.quebec else ""),
+        working=f"{money(basic.t3)} − {money(lcf)}"
+        + (f" − {money(abatement)}" if constants.quebec else ""),
+    )
+    claim = inputs.td1.federal
+    exempt = claim.exempt or claim.code == "E"
+    per_period = trace.add(
+        FEDERAL,
+        "T1_per_period",
+        ZERO if exempt else cents(t1 / Decimal(inputs.periods)),
+        f"{REF}federal tax per pay = T1 ÷ P (rounded to the cent)",
+        working=f"{money(t1)} ÷ {inputs.periods}",
+        note="payroll.calc.td1_exempt" if exempt else "",
+    )
+    additional = trace.add(
+        FEDERAL, "L", inputs.td1.additional_tax, f"{REF}L (additional tax per pay, TD1)"
+    )
+    trace.add(FEDERAL, "federal_tax", per_period + additional, "Federal tax of the period")
+    return FederalTax(
+        a=income.a,
+        ni=basic.ni,
+        r=basic.r,
+        k=basic.k,
+        tc=basic.tc,
+        k1=basic.k1,
+        k2=basic.k2,
+        k3=basic.k3,
+        k4=basic.k4,
+        f5a=income.f5a,
+        t3=basic.t3,
+        lcf=lcf,
+        abatement=abatement,
+        t1=t1,
+        per_period=per_period,
+        additional=additional,
+    )
