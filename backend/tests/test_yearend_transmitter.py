@@ -78,7 +78,8 @@ def test_prefilled_then_saved(ctx: dict[str, Any]) -> None:
         assert TransmitterSettings.objects.count() == 1
         actions = list(
             AuditEvent.objects.unscoped(reason="test")
-            .filter(object_type="yearend.TransmitterSettings")
+            .filter(object_type="yearend.TransmitterSettings", object_id=str(row.public_id))
+            .order_by("id")
             .values_list("action", flat=True)
         )
     assert actions == ["yearend.transmittersettings.created", "yearend.transmittersettings.updated"]
