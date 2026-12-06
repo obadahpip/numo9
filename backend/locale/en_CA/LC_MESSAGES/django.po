@@ -28470,3 +28470,90 @@ msgstr ""
 
 msgid "Something went wrong on our side and nothing was changed. Try again; if it keeps happening, contact support with the request ID."
 msgstr ""
+
+msgid "Live"
+msgstr ""
+
+msgid "Test (sandbox only)"
+msgstr ""
+
+msgid "key hash"
+msgstr ""
+
+msgid "scopes"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid "revoked by"
+msgstr ""
+
+msgid "API key"
+msgstr ""
+
+msgid "API keys"
+msgstr ""
+
+msgid "Give the key a name."
+msgstr ""
+
+msgid "Unknown scope: %(scopes)s."
+msgstr ""
+
+msgid "Choose at least one scope."
+msgstr ""
+
+msgid "Accounting — read"
+msgstr ""
+
+msgid "Read the organisation, accounts, contacts, items, invoices, bills, payments, journals, bank transactions and reports"
+msgstr ""
+
+msgid "Accounting — write"
+msgstr ""
+
+msgid "Create and change contacts, items, invoices (as revisions once posted), bills and payments"
+msgstr ""
+
+msgid "Tax — read"
+msgstr ""
+
+msgid "Read tax codes and tax payments"
+msgstr ""
+
+msgid "Payroll — read"
+msgstr ""
+
+msgid "Read pay-run summaries (no SIN or bank details)"
+msgstr ""
+
+msgid "Inventory — read"
+msgstr ""
+
+msgid "Read stock levels and stock movements"
+msgstr ""
+
+msgid "Inventory — write"
+msgstr ""
+
+msgid "Create and change inventory items"
+msgstr ""
+
+msgid "Finance — read"
+msgstr ""
+
+msgid "Read loans"
+msgstr ""
+
+msgid "Files — upload"
+msgstr ""
+
+msgid "Upload attachments to records and the documents inbox"
+msgstr ""
+
+msgid "Webhooks — manage"
+msgstr ""
+
+msgid "Add, change and remove webhook endpoints"
+msgstr ""
