@@ -28443,3 +28443,30 @@ msgstr ""
 
 msgid "Organisations with a pay date in the next 14 days or overdue, or a source-deduction remittance due."
 msgstr ""
+
+msgid "Public API"
+msgstr ""
+
+msgid "This resource doesn't exist, or the credential you used can't see it."
+msgstr ""
+
+msgid "Send a valid API key or OAuth access token in the Authorization header (Authorization: Bearer …). Revoked and expired credentials no longer work."
+msgstr ""
+
+msgid "This credential doesn't have the %(scope)s scope. An administrator can add it in Settings › Developers."
+msgstr ""
+
+msgid "This organisation's package does not include %(product)s."
+msgstr ""
+
+msgid "Some fields need attention. Each error names the field and what to change."
+msgstr ""
+
+msgid "The request body isn't valid JSON. Verify the syntax and the Content-Type header."
+msgstr ""
+
+msgid "Too many requests. Wait %(seconds)s seconds, then try again."
+msgstr ""
+
+msgid "Something went wrong on our side and nothing was changed. Try again; if it keeps happening, contact support with the request ID."
+msgstr ""

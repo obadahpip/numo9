@@ -99,6 +99,7 @@ INSTALLED_APPS = [
     "numo9.yearend",  # N-08 year-end slips T4 / T4A / T5 (Payroll — Canada)
     "numo9.remittances",  # N-07 source-deduction remittances (Payroll — Canada)
     "numo9.roe",  # N-09 Record of Employment data (Payroll — Canada)
+    "numo9.public_api",  # W-01 public API v1, OAuth clients, webhooks (ADR-0019)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -328,6 +329,10 @@ TENANT_SWEEP_EXEMPT = [
     # Open a demo (U-07-T11): creates a new demo organisation for the caller; no organisation in
     # the URL, nothing of another organisation read.
     r"^api/v1/demo$",
+    # Public API v1 (W-01, ADR-0019): no organisation in the URL — the credential (API key or
+    # OAuth token) names it; its own sweep calls every public route with Org 2's credential and
+    # Org 1's ids (numo9.public_api.sweep, tests/test_public_api_sweep.py).
+    r"^api/public/",
 ]
 
 # Overridden per environment.

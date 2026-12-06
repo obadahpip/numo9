@@ -30173,6 +30173,33 @@ msgstr "Paie à faire / versements à faire"
 msgid "Organisations with a pay date in the next 14 days or overdue, or a source-deduction remittance due."
 msgstr "Organisations dont une date de paie tombe dans les 14 prochains jours ou est passée, ou qui ont un versement de retenues à la source à faire."
 
+msgid "Public API"
+msgstr "API publique"
+
+msgid "This resource doesn't exist, or the credential you used can't see it."
+msgstr "Cette ressource n'existe pas, ou l'identifiant utilisé ne peut pas la voir."
+
+msgid "Send a valid API key or OAuth access token in the Authorization header (Authorization: Bearer …). Revoked and expired credentials no longer work."
+msgstr "Envoyez une clé d'API ou un jeton d'accès OAuth valide dans l'en-tête Authorization (Authorization: Bearer …). Les identifiants révoqués ou expirés ne fonctionnent plus."
+
+msgid "This credential doesn't have the %(scope)s scope. An administrator can add it in Settings › Developers."
+msgstr "Cet identifiant n'a pas la portée %(scope)s. Un administrateur peut l'ajouter dans Paramètres › Développeurs."
+
+msgid "This organisation's package does not include %(product)s."
+msgstr "Le forfait de cette organisation n'inclut pas %(product)s."
+
+msgid "Some fields need attention. Each error names the field and what to change."
+msgstr "Certains champs sont à corriger. Chaque erreur nomme le champ et ce qu'il faut changer."
+
+msgid "The request body isn't valid JSON. Verify the syntax and the Content-Type header."
+msgstr "Le corps de la requête n'est pas du JSON valide. Vérifiez la syntaxe et l'en-tête Content-Type."
+
+msgid "Too many requests. Wait %(seconds)s seconds, then try again."
+msgstr "Trop de requêtes. Attendez %(seconds)s secondes, puis réessayez."
+
+msgid "Something went wrong on our side and nothing was changed. Try again; if it keeps happening, contact support with the request ID."
+msgstr "Une erreur s'est produite de notre côté et rien n'a été modifié. Réessayez; si le problème persiste, communiquez avec le soutien en donnant l'identifiant de la requête."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
