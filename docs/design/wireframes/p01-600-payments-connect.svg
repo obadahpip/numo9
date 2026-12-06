@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="700" viewBox="0 0 1440 700" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Settings › Payments — connect Stripe (step 1)">
+<title>Numo9 wireframe — Settings › Payments — connect Stripe (step 1)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">People</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Settings › Payments</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Online payments</text>
+<rect x="24" y="150" width="200" height="356" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="185" font-size="13" fill="#111111" font-weight="400" text-anchor="start">General</text>
+<text x="48" y="219" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Users &amp; roles</text>
+<text x="48" y="253" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Tax</text>
+<text x="48" y="287" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Currencies</text>
+<text x="48" y="321" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Payment terms</text>
+<rect x="32" y="336" width="184" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<rect x="32" y="336" width="4" height="28" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="48" y="355" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Payments</text>
+<text x="48" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Email domain</text>
+<text x="48" y="423" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Notifications</text>
+<text x="48" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Subscription</text>
+<text x="48" y="491" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Lock dates</text>
+<rect x="256" y="150" width="200" height="34" rx="17" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="356" y="172" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">1 Connect</text>
+<line x1="456" y1="167" x2="472" y2="167" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="472" y="150" width="200" height="34" rx="17" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="572" y="172" font-size="12" fill="#5B6472" font-weight="500" text-anchor="middle">2 Verify</text>
+<line x1="672" y1="167" x2="688" y2="167" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="688" y="150" width="200" height="34" rx="17" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="788" y="172" font-size="12" fill="#5B6472" font-weight="500" text-anchor="middle">3 Choose methods</text>
+<circle cx="920" cy="167" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="920" y="171" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="256" y="204" width="860" height="236" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="280" y="240" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Get paid online</text>
+<text x="280" y="266" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Let customers pay your invoices by card, Apple Pay / Google Pay or pre-authorized</text>
+<text x="280" y="284" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">debit (PAD). Money goes to your own Stripe account — you are the merchant; Numo9</text>
+<text x="280" y="302" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">takes no fee. Stripe's processing fees are booked to “Payment processing fees”.</text>
+<rect x="280" y="326" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="380.0" y="346" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Connect with Stripe</text>
+<circle cx="494" cy="342" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="494" y="346" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="280" y="384" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Already have a Stripe account?  Connect an existing account (OAuth) →</text>
+<text x="280" y="408" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Takes about 5 minutes. You'll need your business number, a bank account and ID.</text>
+<rect x="256" y="456" width="860" height="120" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="280" y="484" font-size="13" fill="#111111" font-weight="700" text-anchor="start">What Numo9 sets up for you when you connect</text>
+<text x="280" y="508" font-size="12" fill="#111111" font-weight="400" text-anchor="start">•  A “Stripe Clearing” account (type Clearing) — payments land here until Stripe pays out</text>
+<text x="280" y="528" font-size="12" fill="#111111" font-weight="400" text-anchor="start">•  “Payment processing fees” (6040) for Stripe's fees — you can change both mappings</text>
+<text x="280" y="548" font-size="12" fill="#111111" font-weight="400" text-anchor="start">•  Payouts post Dr bank / Dr fees / Cr Stripe Clearing and are matched to your bank import</text>
+<circle cx="1094" cy="470" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1094" y="474" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="256" y="600" width="150" height="22" rx="11" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="331.0" y="615" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">Test mode</text>
+<text x="420" y="616" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Staging uses Stripe test mode: no real money moves. Live keys only in production.</text>
+<circle cx="1094" cy="611" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1094" y="615" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+</svg>
