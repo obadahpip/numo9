@@ -195,6 +195,136 @@ class CalcInput:
         return load(cls, data)
 
 
+# ---- output (N-04-T04) ----------------------------------------------------------------------
+
+#: Item kinds the engine writes (``PayItemKind`` values; kept as text so the DTOs stay pure).
+STATUTORY = "statutory"
+EMPLOYER = "employer"
+FEDERAL_TAX = "federal_tax"
+PROVINCIAL_TAX = "provincial_tax"
+QUEBEC_TAX = "quebec_tax"
+
+
+@dataclass(frozen=True)
+class Contributions:
+    """CPP / CPP2 (or QPP / QPP2), EI and QPIP of the period — employee and employer."""
+
+    plan: str = "CPP"  # "CPP" or "QPP"
+    pension: Decimal = ZERO  # C (QC for Quebec)
+    pension2: Decimal = ZERO  # C2
+    ei: Decimal = ZERO  # EI
+    qpip: Decimal = ZERO  # PPIP
+    pension_employer: Decimal = ZERO
+    pension2_employer: Decimal = ZERO
+    ei_employer: Decimal = ZERO
+    qpip_employer: Decimal = ZERO
+    maxima_reached: tuple[str, ...] = ()  # "cpp", "cpp2", "qpp", "qpp2", "ei", "qpip"
+
+    @property
+    def codes(self) -> tuple[str, str]:
+        """The item codes of the pension plan: ``("cpp", "cpp2")`` or ``("qpp", "qpp2")``."""
+        first = self.plan.lower()
+        return first, f"{first}2"
+
+
+@dataclass(frozen=True)
+class FederalTax:
+    """The federal income tax of the period (T4127 Option 1, steps 1–5)."""
+
+    a: Decimal = ZERO  # A — annual taxable income
+    ni: Decimal = ZERO  # NI — net income for the BPAF (A + HD)
+    r: Decimal = ZERO  # R — federal rate of A's bracket
+    k: Decimal = ZERO  # K — federal constant of A's bracket
+    tc: Decimal = ZERO  # TC — federal claim amount used
+    k1: Decimal = ZERO  # K1 — personal credits
+    k2: Decimal = ZERO  # K2 — CPP / QPP, EI, QPIP credits
+    k3: Decimal = ZERO  # K3 — other authorised credits
+    k4: Decimal = ZERO  # K4 — Canada employment credit
+    f5a: Decimal = ZERO  # F5A — CPP / QPP enhancement deduction of the period
+    t3: Decimal = ZERO  # T3 — annual basic federal tax
+    lcf: Decimal = ZERO  # LCF — labour-sponsored funds credit
+    abatement: Decimal = ZERO  # Quebec abatement (16.5 % of T3)
+    t1: Decimal = ZERO  # T1 — annual federal tax payable
+    per_period: Decimal = ZERO  # T1 ÷ P, rounded
+    additional: Decimal = ZERO  # L — additional tax per pay (TD1)
+
+    @property
+    def total(self) -> Decimal:
+        """The federal tax item of the period: T1 ÷ P + L."""
+        return self.per_period + self.additional
+
+
+@dataclass(frozen=True)
+class ProvincialTax:
+    """The provincial / territorial (or Quebec) income tax of the period (T12–T16)."""
+
+    jurisdiction: str = ""
+    code: str = PROVINCIAL_TAX  # "provincial_tax", or "quebec_tax" (Revenu Québec)
+    t2: Decimal = ZERO  # T2 — annual provincial tax payable (Quebec: annual QC tax)
+    per_period: Decimal = ZERO  # T2 ÷ P, rounded
+    additional: Decimal = ZERO  # additional provincial tax per pay (TP-1015.3)
+    details: Mapping[str, Decimal] = field(default_factory=_frozen)  # T4, V1, V2, S, KP …
+    warnings: tuple[str, ...] = ()
+
+    @property
+    def total(self) -> Decimal:
+        return self.per_period + self.additional
+
+
+@dataclass(frozen=True)
+class CalcResult:
+    """The result of one line (``engine.calculate_line``)."""
+
+    inputs: CalcInput
+    contributions: Contributions = field(default_factory=Contributions)
+    federal: FederalTax = field(default_factory=FederalTax)
+    provincial: ProvincialTax = field(default_factory=ProvincialTax)
+    trace: Any = None  # trace.Trace
+    edition_id: int | None = None
+    edition_name: str = ""
+    warnings: tuple[str, ...] = ()
+
+    def items(self) -> list[tuple[str, str, Decimal]]:
+        """``(kind, code, amount)`` rows the pay-run calculator writes — zero amounts left out.
+        Codes are the ones the GL mapping knows (``glmap.STATUTORY_CODES`` / ``EMPLOYER_CODES``)."""
+        c = self.contributions
+        first, second = c.codes
+        rows: list[tuple[str, str, Decimal]] = [
+            (STATUTORY, first, c.pension),
+            (STATUTORY, second, c.pension2),
+            (STATUTORY, "ei", c.ei),
+            (STATUTORY, "qpip", c.qpip),
+            (STATUTORY, FEDERAL_TAX, self.federal.total),
+            (STATUTORY, self.provincial.code, self.provincial.total),
+            (EMPLOYER, f"{first}_employer", c.pension_employer),
+            (EMPLOYER, f"{second}_employer", c.pension2_employer),
+            (EMPLOYER, "ei_employer", c.ei_employer),
+            (EMPLOYER, "qpip_employer", c.qpip_employer),
+        ]
+        return [row for row in rows if row[2] != 0]
+
+    @property
+    def employee_total(self) -> Decimal:
+        return sum((a for kind, _c, a in self.items() if kind == STATUTORY), ZERO)
+
+    @property
+    def employer_total(self) -> Decimal:
+        return sum((a for kind, _c, a in self.items() if kind == EMPLOYER), ZERO)
+
+    def as_dict(self) -> dict[str, Any]:
+        """JSON-ready: what ``PayRunLine.trace`` stores (the Explain API reads it)."""
+        return {
+            "edition": {"id": self.edition_id, "name": self.edition_name},
+            "inputs": dump(self.inputs),
+            "contributions": dump(self.contributions),
+            "federal": dump(self.federal),
+            "provincial": dump(self.provincial),
+            "items": [[kind, code, format(amount, "f")] for kind, code, amount in self.items()],
+            "warnings": list(self.warnings),
+            "trace": self.trace.to_json() if self.trace is not None else None,
+        }
+
+
 # ---- JSON helpers --------------------------------------------------------------------------------
 
 
