@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1783   Remaining: 1004   Progress: 63.98%
+TOTAL ATOMIC TASKS: 2787   Completed: 1784   Remaining: 1003   Progress: 64.01%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2314,7 +2314,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-07-T05 — Remittance model + aggregation from posted runs by pay date
 ❌ N-07-T06 — Quebec RQ remittance split (QPP, QPIP, QC tax, HSF)
 ✅ N-07-T07 — PD7A-style summary (gross, employees, amount by component)
-❌ N-07-T08 — Status machine + overdue job + reminders (7/3/1 days)
+✅ N-07-T08 — Status machine + overdue job + reminders (7/3/1 days)
 ❌ N-07-T09 — Payment hook mark_paid(remittance, confirmation, bank_account) posting Dr liabilities / Cr bank; idempotent (for G-09)
 ❌ N-07-T10 — Manual record-payment flow (reference, date, bank) until G-09
 ❌ N-07-T11 — Calendar feed to O-04/V-04 deadlines (event emitted)

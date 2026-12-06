@@ -26588,3 +26588,28 @@ msgstr ""
 #, python-format
 msgid "Québec amounts (QPP, QPIP, Québec income tax) of %(amount)s are owed to Revenu Québec on a separate remittance; they are not part of this CRA remittance."
 msgstr ""
+
+msgid "days before the due date"
+msgstr ""
+
+msgid "remittance reminder"
+msgstr ""
+
+msgid "remittance reminders"
+msgstr ""
+
+#, python-format
+msgid "Source deductions of %(amount)s are due in %(days)s days"
+msgstr ""
+
+#, python-format
+msgid "The %(period)s remittance for RP account %(account)s (%(amount)s) is due on %(due_date)s. Pay it in your bank or CRA My Business Account and record the payment in Numo9."
+msgstr ""
+
+#, python-format
+msgid "Source deductions of %(amount)s are overdue"
+msgstr ""
+
+#, python-format
+msgid "The %(period)s remittance for RP account %(account)s was due on %(due_date)s and %(amount)s is still to remit. The CRA charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
+msgstr ""

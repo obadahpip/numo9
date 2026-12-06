@@ -609,3 +609,38 @@ class Remittance(AuditedModel, OrgOwnedModel):
     def balance(self) -> Decimal:
         """Still to remit (never negative)."""
         return max(Decimal(self.amount) - Decimal(self.paid_amount), Decimal("0.00"))
+
+
+class RemittanceReminder(OrgOwnedModel):
+    """One remittance reminder sent (N-07-T08): 7, 3 and 1 days before the due date and the
+    overdue notice (0). Unique per remittance and milestone, so the job is idempotent: running it
+    twice, or late, never sends a milestone twice."""
+
+    MILESTONES = (7, 3, 1, 0)
+
+    remittance = models.ForeignKey(
+        Remittance,
+        on_delete=models.PROTECT,
+        related_name="reminders",
+        verbose_name=_("remittance"),
+    )
+    milestone = models.PositiveSmallIntegerField(_("days before the due date"))
+    sent_at = models.DateTimeField(_("sent at"), auto_now_add=True)
+    recipients = models.PositiveSmallIntegerField(_("recipients"), default=0)
+
+    class Meta:
+        ordering = ("remittance", "-milestone")
+        verbose_name = _("remittance reminder")
+        verbose_name_plural = _("remittance reminders")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("remittance", "milestone"), name="remittances_reminder_once"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(milestone__in=(7, 3, 1, 0)),
+                name="remittances_reminder_milestone",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.remittance} · {self.milestone} d"

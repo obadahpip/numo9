@@ -28451,3 +28451,28 @@ msgstr "Impôt sur le revenu (fédéral + provincial)"
 #, python-format
 msgid "Québec amounts (QPP, QPIP, Québec income tax) of %(amount)s are owed to Revenu Québec on a separate remittance; they are not part of this CRA remittance."
 msgstr "Les montants du Québec (RRQ, RQAP, impôt du Québec) de %(amount)s sont dus à Revenu Québec dans un versement distinct; ils ne font pas partie de ce versement à l’ARC."
+
+msgid "days before the due date"
+msgstr "jours avant la date d’échéance"
+
+msgid "remittance reminder"
+msgstr "rappel de versement"
+
+msgid "remittance reminders"
+msgstr "rappels de versement"
+
+#, python-format
+msgid "Source deductions of %(amount)s are due in %(days)s days"
+msgstr "Des retenues à la source de %(amount)s sont exigibles dans %(days)s jours"
+
+#, python-format
+msgid "The %(period)s remittance for RP account %(account)s (%(amount)s) is due on %(due_date)s. Pay it in your bank or CRA My Business Account and record the payment in Numo9."
+msgstr "Le versement de la période %(period)s pour le compte RP %(account)s (%(amount)s) est exigible le %(due_date)s. Payez-le à votre banque ou dans Mon dossier d’entreprise de l’ARC, puis enregistrez le paiement dans Numo9."
+
+#, python-format
+msgid "Source deductions of %(amount)s are overdue"
+msgstr "Des retenues à la source de %(amount)s sont en retard"
+
+#, python-format
+msgid "The %(period)s remittance for RP account %(account)s was due on %(due_date)s and %(amount)s is still to remit. The CRA charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
+msgstr "Le versement de la période %(period)s pour le compte RP %(account)s était exigible le %(due_date)s et il reste %(amount)s à verser. L’ARC impose des pénalités et des intérêts sur les versements en retard : payez-le dès que possible, puis enregistrez le paiement dans Numo9."

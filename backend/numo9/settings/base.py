@@ -762,6 +762,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.leave.year_end",
         "schedule": crontab(minute=31, hour=8),  # 08:31 UTC = 03:31 / 04:31 Toronto
     },
+    # Remittances (N-07-T08): statuses on each organisation's local date (open → due → overdue)
+    # and the 7 / 3 / 1-day and overdue reminders, once each — hourly, like trial reminders.
+    "numo9.remittances.daily": {
+        "task": "numo9.remittances.daily",
+        "schedule": crontab(minute=43),
+    },
 }
 
 # ---- File storage and documents inbox (A-06, docs/architecture/files.md) ------------------------
