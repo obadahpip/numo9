@@ -18,16 +18,18 @@ def _organisations() -> Any:
 @platform_job(name="numo9.public_api.purge", queue=DEFAULT, atomic=False)
 def purge() -> dict[str, int]:
     """Daily: idempotency records older than 24 h; ledger-export files past their 24 hours
-    (T20). Rows are organisation-owned with row-level security, so each organisation's rows are
-    handled in its own tenant context."""
+    (T20); request-log rows older than 30 days (T27). Rows are organisation-owned with row-level
+    security, so each organisation's rows are handled in its own tenant context."""
     from . import exports
     from .idempotency import purge_expired
+    from .requestlog import purge_expired as purge_log
 
-    deleted = expired = 0
+    deleted = expired = logged = 0
     for organisation in _organisations():
         deleted += purge_expired(organisation)
         expired += exports.purge_expired(organisation)
-    return {"idempotency_records": deleted, "ledger_exports": expired}
+        logged += purge_log(organisation)
+    return {"idempotency_records": deleted, "ledger_exports": expired, "request_log": logged}
 
 
 @platform_job(name="numo9.public_api.webhooks", queue=DEFAULT, atomic=False)

@@ -31011,3 +31011,24 @@ msgstr ""
 
 msgid "This event is no longer kept and can't be sent again."
 msgstr ""
+
+msgid "API request"
+msgstr ""
+
+msgid "API requests"
+msgstr ""
+
+msgid "Enter a date and time (ISO 8601)."
+msgstr ""
+
+msgid "Enter a number from 1 to 200."
+msgstr ""
+
+msgid "Use 2xx, 3xx, 4xx or 5xx."
+msgstr ""
+
+msgid "credential name"
+msgstr ""
+
+msgid "credential type"
+msgstr ""

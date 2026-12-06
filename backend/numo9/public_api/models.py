@@ -509,3 +509,36 @@ class WebhookDelivery(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.event_type} → {self.endpoint_id} #{self.attempt}"
+
+
+# ---- Request log (W-01-T27) --------------------------------------------------------------------
+
+
+class ApiRequestLog(OrgOwnedModel):
+    """One public API call (W-01-T27): which credential, method, path, status, latency and the
+    request id — **never** a body, a query string or a header value (they can carry personal
+    data). Kept 30 days (``tasks.purge``); listed in Settings › Developers › Request log."""
+
+    credential_kind = models.CharField(_("credential type"), max_length=10)
+    credential_id = models.CharField(_("credential"), max_length=64)
+    credential_name = models.CharField(_("credential name"), max_length=100, blank=True)
+    method = models.CharField(_("method"), max_length=8)
+    path = models.CharField(_("path"), max_length=500)
+    status_code = models.PositiveSmallIntegerField(_("status"))
+    latency_ms = models.PositiveIntegerField(_("latency (ms)"))
+    request_id = models.CharField(_("request ID"), max_length=64, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-pk")
+        verbose_name = _("API request")
+        verbose_name_plural = _("API requests")
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["organisation", "-created_at"], name="public_api_reqlog_org_idx"),
+            models.Index(
+                fields=["organisation", "credential_id", "-created_at"],
+                name="public_api_reqlog_cred_idx",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.method} {self.path} {self.status_code}"

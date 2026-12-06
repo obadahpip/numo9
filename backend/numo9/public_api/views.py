@@ -21,6 +21,7 @@ Unknown paths under the prefix answer the problem+json 404 (``NotFoundView``, la
 from __future__ import annotations
 
 import logging
+import time
 from contextlib import ExitStack
 from typing import Any
 
@@ -71,6 +72,7 @@ class PublicAPIView(APIView):
         return principal
 
     def dispatch(self, request: Any, *args: Any, **kwargs: Any) -> Any:
+        self._started = time.monotonic()
         self._tenant = ExitStack()
         try:
             return super().dispatch(request, *args, **kwargs)
@@ -123,6 +125,13 @@ class PublicAPIView(APIView):
             retry = (self._ratelimit_headers or {}).get("Retry-After")
             if retry:
                 response.data.setdefault("retry_after", int(retry))
+        principal = principal_of(request)
+        if principal is not None:  # T27: one request-log row per authenticated call
+            from . import requestlog
+
+            requestlog.record(
+                principal, request, response, getattr(self, "_started", time.monotonic())
+            )
         return response
 
     def get_exception_handler(self) -> Any:
