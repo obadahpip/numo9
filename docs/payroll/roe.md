@@ -243,6 +243,22 @@ The **insurable** part of every block 17 amount (its pay item's EI flag, N-03) i
 pay period's 15C amount, so separation monies are never counted twice. A bonus is not mapped: it
 is insurable earnings of the pay period it is paid in.
 
+## Fixture terminations (N-09-T10)
+
+`backend/tests/fixtures/compliance/payroll/roe_terminations.yaml` — five terminations whose ROE
+blocks are worked by hand from the pay runs they describe and the rules above (the arithmetic is
+written next to each), run by `tests/test_roe_fixtures.py` with real records (lifecycle, posted pay
+runs and journals, termination run), the prefill, validation (no error), "ready" and the ROE Web
+XML export:
+
+| Termination | Block 6 | 10 → 11 / 12 | 15C periods | 15B | 15A | Block 17 |
+|---|---|---|---|---|---|---|
+| Laid off (A00), unpaid period, pay in lieu | B | 5 Jan → 13 / 21 Nov | 23 | 32,505.44 | 1,601.78 | 17A 2 1,046.15; 17C Y00 2,615.38 |
+| Quit (E00), hourly, Labour Day week with overtime | W | 3 Aug → 30 / 31 Oct | 13 | 11,835.00 | 516.00 | 17A 2 473.40 |
+| Dismissal (M00), bonus, non-insurable severance | S | 2 Mar → 22 / 30 Sep | 14 | 32,666.67 | 1,088.75 | 17A 2 1,234.00; 17C E00 5,000.00 |
+| Québec, hourly, recall expected, French | B | 6 Apr → 14 / 15 Aug | 10 | 19,225.00 | 750.00 | 17A 2 769.00 |
+| Rehire: first ROE submitted, second from the rehire | B | 4 May → 10 / 18 Jul | 6 | 12,703.28 | 364.28 | 17A 2 508.13 |
+
 ## Validation, export and workflow (N-09-T05 … T09)
 
 - **Validation per block** (`numo9.roe.validation`): every problem is tied to its block with a
