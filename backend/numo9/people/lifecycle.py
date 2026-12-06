@@ -15,6 +15,7 @@
   hold it now).
 
 Anything else is refused with ``people.status.transition`` naming both states.
+Hire (activate, rehire) and termination send ``numo9.people.signals`` (M-04-T03 checklists).
 ``allowed(worker)`` lists the targets the profile's Status menu offers.
 """
 
@@ -30,6 +31,7 @@ from django.utils.translation import gettext_lazy as _
 from numo9.security.scrubbing import scrub_text
 
 from .models import EmploymentPeriod, PeopleError, Worker, WorkerStatus
+from .signals import worker_hired, worker_terminated
 
 S = WorkerStatus
 TRANSITIONS: dict[str, frozenset[str]] = {
@@ -85,6 +87,7 @@ def activate(worker: Worker) -> Worker:
         EmploymentPeriod.objects.create(
             organisation_id=worker.organisation_id, worker=worker, start_date=worker.hire_date
         )
+    worker_hired.send(sender=Worker, worker=worker, day=worker.hire_date)  # M-04-T03
     return worker
 
 
@@ -130,6 +133,7 @@ def terminate(worker: Worker, day: dt.date, reason: str = "") -> Worker:
         # Free text: a SIN or bank number typed here is never stored (M-01-T07).
         period.termination_reason = scrub_text(reason)[:200]
         period.save(update_fields=["end_date", "termination_reason", "updated_at"])
+    worker_terminated.send(sender=Worker, worker=worker, day=day, reason=reason)  # M-04-T03
     return worker
 
 
@@ -157,6 +161,7 @@ def rehire(worker: Worker, day: dt.date) -> Worker:
     EmploymentPeriod.objects.create(
         organisation_id=worker.organisation_id, worker=worker, start_date=day
     )
+    worker_hired.send(sender=Worker, worker=worker, day=day)  # M-04-T03
     return worker
 
 

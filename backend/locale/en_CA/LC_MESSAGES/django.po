@@ -24250,3 +24250,215 @@ msgstr ""
 
 msgid "The work isn't part of a business of the worker's own."
 msgstr ""
+
+msgid "Onboarding"
+msgstr ""
+
+msgid "Offboarding"
+msgstr ""
+
+msgid "IT"
+msgstr ""
+
+msgid "Set on the seeded default templates, e.g. standard_onboarding."
+msgstr ""
+
+msgid "Used automatically on hire or termination."
+msgstr ""
+
+msgid "checklist template"
+msgstr ""
+
+msgid "checklist templates"
+msgstr ""
+
+msgid "Give the template a name."
+msgstr ""
+
+#, python-format
+msgid "There is already a checklist template called %(name)s."
+msgstr ""
+
+#, python-format
+msgid "Another %(kind)s template is the default: unset it first."
+msgstr ""
+
+msgid "due (days from the anchor date)"
+msgstr ""
+
+msgid "Calendar days from the hire date or the last day; negative = before."
+msgstr ""
+
+msgid "checklist task"
+msgstr ""
+
+msgid "checklist tasks"
+msgstr ""
+
+msgid "Give the task a title."
+msgstr ""
+
+#, python-format
+msgid "Use %(min)s to %(max)s days from the anchor date."
+msgstr ""
+
+msgid "Choose a template of this organisation."
+msgstr ""
+
+#, python-format
+msgid "This template already has a task with the code %(task)s."
+msgstr ""
+
+msgid "Complete"
+msgstr ""
+
+msgid "anchor date"
+msgstr ""
+
+msgid "The hire date (onboarding) or the last day (offboarding)."
+msgstr ""
+
+msgid "completed at"
+msgstr ""
+
+msgid "worker checklist"
+msgstr ""
+
+msgid "worker checklists"
+msgstr ""
+
+msgid "completed by"
+msgstr ""
+
+msgid "checklist item"
+msgstr ""
+
+msgid "checklist items"
+msgstr ""
+
+msgid "Sign in to complete checklist tasks."
+msgstr ""
+
+#, python-format
+msgid "%(task)s is required: complete it instead of skipping it."
+msgstr ""
+
+msgid "Say why the task is skipped."
+msgstr ""
+
+msgid "Sign in to change direct-deposit details."
+msgstr ""
+
+msgid "Unknown source."
+msgstr ""
+
+#, python-format
+msgid "This submission is %(status)s: only a pending one can change."
+msgstr ""
+
+msgid "Someone other than the person who entered the details must verify them."
+msgstr ""
+
+msgid "Attach the void cheque or bank letter before verifying."
+msgstr ""
+
+msgid "Say why the details are rejected: the employee sees it."
+msgstr ""
+
+msgid "Direct-deposit details verified."
+msgstr ""
+
+msgid "Self-service"
+msgstr ""
+
+msgid "HR or payroll"
+msgstr ""
+
+msgid "Pending verification"
+msgstr ""
+
+msgid "account last four digits"
+msgstr ""
+
+msgid "direct-deposit submission"
+msgstr ""
+
+msgid "direct-deposit submissions"
+msgstr ""
+
+#, python-format
+msgid "Tasks complete: %(done)s of %(total)s."
+msgstr ""
+
+#, python-format
+msgid "%(title)s — %(owner)s, due %(due)s, %(status)s"
+msgstr ""
+
+msgid "Standard onboarding"
+msgstr ""
+
+msgid "Paperwork, payroll set-up, access and first weeks of a new employee."
+msgstr ""
+
+msgid "Signed offer letter on file"
+msgstr ""
+
+msgid "SIN and home address on file"
+msgstr ""
+
+msgid "TD1 and provincial TD1 captured"
+msgstr ""
+
+msgid "Direct deposit: verify the void cheque"
+msgstr ""
+
+msgid "Policy acknowledgements"
+msgstr ""
+
+msgid "Workstation and system access"
+msgstr ""
+
+msgid "Workplace health and safety orientation"
+msgstr ""
+
+msgid "First-week plan agreed"
+msgstr ""
+
+msgid "Self-service invitation accepted"
+msgstr ""
+
+msgid "Probation review booked"
+msgstr ""
+
+msgid "Standard offboarding"
+msgstr ""
+
+msgid "Final pay, Record of Employment, equipment and access when an employee leaves."
+msgstr ""
+
+msgid "Exit interview"
+msgstr ""
+
+msgid "Resignation or termination letter on file"
+msgstr ""
+
+msgid "Equipment returned"
+msgstr ""
+
+msgid "System access revoked"
+msgstr ""
+
+msgid "Benefits ended and continuation notice sent"
+msgstr ""
+
+msgid "Record of Employment data prepared"
+msgstr ""
+
+msgid "Final pay posted (off-cycle run)"
+msgstr ""
+
+msgid "Vacation balance paid out"
+msgstr ""
+
+msgid "Forwarding address for tax slips confirmed"
+msgstr ""

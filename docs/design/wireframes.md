@@ -78,6 +78,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | N-13 | Statutory holidays — holiday calendar editor (per province / territory and year, observed day, organisation holidays, hide for us, platform console) and the pay-run "Statutory holidays in this period" panel | N-13-T01 | Calendar is data (seeded from each employment-standards statute, client to confirm) shown with the observed day off when a holiday falls on a weekend; organisation additions / hidden days per organisation, reason required, audited; missing year named, never silent; run panel lists the holidays of the period per province, each employee eligible or not with the reason, the formula from the rule data with its arithmetic, premium for hours worked, an amber "Check" while the rule is unconfirmed — [N-13 section](#n-13-statutory-holiday-calendar-and-run-panel-n-13-t01) — **sign-off pending: review with project lead** |
 | N-02 | Pay schedules & runs — 5-step pay-run wizard (Period with pre-flight checks, Hours & earnings grid with stale banner, Review with variance panel, Approve with limit indicator / routing / self-approval block, Post & pay with typed confirmation and result card) and the persistent summary rail | N-02-T01 | Stepper with words + numbers (never colour alone); summary rail on every step (gross, deductions, net, employer cost, cash needed, approval amount = gross + employer cost, tables in use); red "Fix before continuing" blocks Next with the reason, amber "Check" doesn't; stale banner inline, Recalculate on `Ctrl+Enter`; joiners / leavers pro-rated by calendar days with the arithmetic shown; approval limit bar in words, over-limit sends the run to the named approver, preparer ≠ approver; posting needs the period typed exactly, a run posts once, links to features not built yet are disabled "Available after …" — [N-02 section](#n-02-pay-schedules-runs-n-02-t01) — **sign-off pending: review with project lead; usability test with 2 users pending (needs people)** |
 | N-11 | Worker classification — questionnaire with factor cards, determination card with suggestion, reasons and history, classification badge on the worker list and profile | N-11-T01 | Six CRA factors (version 1, client to confirm), one card per factor with Yes / No / Not sure, guidance, Québec note, optional evidence and progress; the suggestion (employee-leaning / contractor-leaning / inconclusive) shows its "why" list and is never a decision — the user confirms the outcome with an effective date and a required reason, audited; disclaimer "not legal or tax advice"; badges with icon + word (Undecided, In progress, Employee, Contractor, Needs review) — **sign-off pending: review with project lead** |
+| M-04 | Onboarding / offboarding — onboarding checklist on the profile with task drawer, TD1 helper (federal + provincial), offboarding wizard (last day, final pay, access, ROE, review) | M-04-T01 | Checklist created on hire / termination from the organisation's template (owner role, due = anchor date + offset, required flag), progress with icons and words, complete or skip with a note (audited); TD1 lines with guidance, totals and claim code from the payroll edition, flags (more than one employer, non-resident, exempt), signed copy upload, "TD1 missing" falls back to the basic personal amount; direct deposit verified by someone other than the submitter; offboarding creates the final-pay off-cycle run draft, ROE draft, offboarding checklist and ends self-service 90 days after the last day — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -4204,3 +4205,82 @@ Rules fixed here (binding for N-11-T02 … T13):
 | 4 | Badge states | Icon + word; employees without an assessment show no badge |
 | 5 | Profile header | Badge next to the status chip; View determination (`Alt+C`), Reassess |
 | 6 | Popover | Who confirmed, when, suggestion at the time, previous treatment, YTD kept |
+
+## M-04 · Onboarding / offboarding (M-04-T01)
+
+Phase 3, deliverable M-04 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, M-04 card).
+Low-fidelity frames for the onboarding checklist, the TD1 helper and the offboarding wizard. Same
+conventions as above (yellow numbered markers, legend under each frame, sample data continuing
+M-01: Maple & Pine Supply Co.). TD1 amounts are the 2026 figures of the payroll edition loaded by
+N-12 (federal basic personal amount 16,452, reduced above 181,440; Ontario 12,989). Xero has no
+Canadian HR or payroll, so the design is original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+States covered: checklist open / in progress / complete, task done / open / overdue / skipped
+with a note, required vs optional, filters All / Mine / Overdue; direct deposit pending
+verification; TD1 with and without signed copies, flags, "TD1 missing" warning; offboarding step
+done / current / to do, timesheet hours after the last day, what completing creates.
+
+Rules fixed here (binding for M-04-T02 … T15):
+
+- **Templates** (organisation's, default onboarding and offboarding seeded): tasks with a stable
+  code, title, owner role (HR, payroll, manager, employee, IT), due offset in days from the anchor
+  date (hire or last day), required flag, order. Editing a template never changes checklists
+  already created.
+- **Checklist per worker**: created automatically on hire (activation, rehire) and on termination,
+  once per event (idempotent); due date = anchor + offset; a task is completed or skipped (a skip
+  needs a note), reopened with history; progress = completed / all tasks; the checklist is
+  complete when every required task is done.
+- **TD1**: federal + provincial (TP-1015.3 in Québec) per tax year; totals and the claim code come
+  from the edition's claim-code table (data); without a TD1 the basic personal amount applies and
+  the profile and the pay-run pre-flight say "TD1 missing" (M-04-T04 … T06, N-02).
+- **Direct deposit**: entered by the employee (self-service) or HR with a void cheque (A-06
+  upload, virus-scanned); bank numbers encrypted and shown masked (`•••• 4521`); status pending
+  verification → verified (by someone other than the submitter) or rejected with a reason; the
+  audit log records the change, never the numbers.
+- **Offboarding**: last day + ROE reason code; completing creates the final-pay off-cycle run
+  draft (vacation payout from the leave ledger), the ROE draft, the offboarding checklist, closes
+  the employment period and ends self-service 90 days after the last day (slips stay). Complete
+  only when the final pay is posted and the ROE data prepared.
+
+### M-04.1 Onboarding checklist
+
+![Onboarding checklist](wireframes/m04-470-onboarding-checklist.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Template | Created on hire from the organisation's default template; link to edit the template |
+| 2 | Progress | Completed / all with a bar; filters All, Mine, Overdue |
+| 3 | Status | Done, Open, Overdue n days, Skipped (note) — icon + word |
+| 4 | Required | Required tasks gate completion (and Active for TD1) |
+| 5 | Drawer | Task detail, owner, due date, note; Verify and complete / Skip… |
+| 6 | TD1 rule | Without a TD1 the basic personal amount applies and "TD1 missing" shows |
+
+### M-04.2 TD1 helper
+
+![TD1 helper](wireframes/m04-471-td1-helper.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Edition | Tax year and the edition whose claim-code table applies |
+| 2 | Lines | One field per TD1 line with plain-language guidance |
+| 3 | Totals | Total claim amount and claim code per jurisdiction, computed as you type |
+| 4 | Flags | More than one employer (claim 0), non-resident, exempt, northern zone; additional tax per pay |
+| 5 | Signed copies | Upload the signed forms (A-06) |
+| 6 | Self-service | The employee may fill it in; HR reviews |
+| 7 | Missing | "TD1 missing" warning text on another worker |
+
+### M-04.3 Offboarding wizard
+
+![Offboarding wizard](wireframes/m04-472-offboarding-wizard.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Stepper | Last day and reason · Final pay · Access and equipment · ROE and documents · Review |
+| 2 | Summary | Last day and ROE reason code from step 1 |
+| 3 | Final pay | Off-cycle run draft with earnings to the last day and the vacation payout |
+| 4 | Options | Pay out vacation; severance or pay in lieu of notice |
+| 5 | Check | Hours after the last day; terminated workers stay out of regular runs |
+| 6 | Creates | Run draft, ROE draft, offboarding checklist, termination, end of self-service |

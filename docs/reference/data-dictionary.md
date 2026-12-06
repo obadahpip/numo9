@@ -865,6 +865,67 @@ M-02. A tree per organisation; archived = soft-deleted. Design:
 | `is_primary` | boolean | no | The primary line drives the org chart, the payroll department and approvals; **at most one live primary per worker on any day** — GiST exclusion `people_assignment_one_primary`; secondary (matrix) lines may overlap |
 | `effective_from`, `effective_to` | date | no, yes | Both days included; empty end = current (`people_assignment_window`); a new primary line closes the current one the day before |
 
+### Onboarding, offboarding and direct deposit (M-04) {#people-onboarding}
+
+User guide: [Onboarding and offboarding](../user-guide/onboarding-and-offboarding.md). All tables
+are organisation-owned with forced row-level security and soft delete, audited (notes and reasons
+scrubbed of SIN / bank shapes; bank numbers recorded as `{"masked": true}`).
+
+#### `people_checklisttemplate` — Checklist template {#people-checklisttemplate}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `kind` | varchar(12) | no | `onboarding` (anchored on the hire date), `offboarding` (the last day) |
+| `code` | varchar(40) | no | `standard_onboarding` / `standard_offboarding` on the seeded copies (never recreated once present) |
+| `name`, `description` | varchar(120), varchar(500) | no | Name unique per organisation among live templates, case ignored (`people_checklist_template_name`) |
+| `is_default` | boolean | no | Used on hire / termination; at most one live default per kind (`people_checklist_template_one_default`) |
+| `active` | boolean | no | |
+
+#### `people_checklisttask` — Checklist task {#people-checklisttask}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `template_id` | bigint → `people_checklisttemplate` | no | `PROTECT` |
+| `code` | varchar(40) | no | Unique per template among live tasks (`people_checklist_task_code`) |
+| `position`, `title`, `description` | smallint, varchar(200), text | no | |
+| `owner_role` | varchar(10) | no | `hr`, `payroll`, `manager`, `employee`, `it` (`people_checklist_task_owner_valid`) |
+| `due_offset_days` | smallint | no | Calendar days from the anchor date, −90 … 365 (`people_checklist_task_offset`) |
+| `required` | boolean | no | Required tasks gate completion |
+
+#### `people_workerchecklist` — Worker checklist {#people-workerchecklist}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id`, `template_id` | bigint → `people_worker`, `people_checklisttemplate` | no, yes | `PROTECT` |
+| `kind`, `name` | varchar(12), varchar(120) | no | Copied from the template |
+| `anchor_date` | date | no | Hire date or last day; one live checklist per worker, kind and anchor date (`people_worker_checklist_once`) |
+| `status`, `completed_at` | varchar(10), timestamptz | no, yes | `open` / `complete` (every required item done) |
+
+#### `people_workerchecklistitem` — Checklist item {#people-workerchecklistitem}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `checklist_id` | bigint → `people_workerchecklist` | no | `PROTECT` |
+| `task_id` | bigint → `people_checklisttask` | yes | `SET_NULL`; the item keeps its own copy of the task |
+| `code`, `position`, `title`, `description`, `owner_role`, `required` | — | no | Copied from the task |
+| `due_date` | date | no | Anchor date + offset; index `people_checklist_item_todo` (owner, status, due) |
+| `status` | varchar(10) | no | `open`, `done`, `skipped`; a required item is never skipped (`people_checklist_item_required_not_skipped`) |
+| `note`, `completed_by_id`, `completed_at` | varchar(1000), bigint → user, timestamptz | no, yes, yes | Skip needs a note |
+
+#### `people_directdepositsubmission` — Direct-deposit submission {#people-directdepositsubmission}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT`; one pending submission per worker (`people_direct_deposit_one_pending`) |
+| `bank_institution`, `bank_transit`, `bank_account` | text (`EncryptedField`) | no | Ciphertext only; read / written through `numo9.people.pii` |
+| `account_last4` | varchar(4) | no | Mask `•••• 4521`; excluded from the history |
+| `source` | varchar(14) | no | `self_service`, `hr` |
+| `status` | varchar(10) | no | `pending`, `verified`, `rejected` (reason required — `people_direct_deposit_rejection_reason`), `superseded` |
+| `submitted_by_id`, `reviewed_by_id`, `reviewed_at`, `rejection_reason` | — | yes / no | The reviewer is never the submitter |
+
+The void cheque or bank letter is an A-06 attachment (`files_attachment`) with record type
+`people.DirectDepositSubmission`.
+
 ### Worker classification (N-11) {#people-classification}
 
 User guide: [Worker classification](../user-guide/worker-classification.md). The factor-set tables

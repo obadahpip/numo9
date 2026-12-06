@@ -1,0 +1,40 @@
+{
+ "note": "Default onboarding and offboarding checklists (M-04-T02), created for each organisation on first use. Offsets are calendar days from the hire date (onboarding) or the last day of work (offboarding); negative = before. Organisations edit their own copies.",
+ "templates": [
+  {
+   "code": "standard_onboarding",
+   "kind": "onboarding",
+   "name": "Standard onboarding",
+   "description": "Paperwork, payroll set-up, access and first weeks of a new employee.",
+   "tasks": [
+    {"code": "offer_letter", "title": "Signed offer letter on file", "owner_role": "hr", "due_offset_days": 0, "required": true},
+    {"code": "sin_address", "title": "SIN and home address on file", "owner_role": "payroll", "due_offset_days": 0, "required": true},
+    {"code": "td1", "title": "TD1 and provincial TD1 captured", "owner_role": "payroll", "due_offset_days": 4, "required": true},
+    {"code": "direct_deposit", "title": "Direct deposit: verify the void cheque", "owner_role": "payroll", "due_offset_days": 4, "required": false},
+    {"code": "policies", "title": "Policy acknowledgements", "owner_role": "employee", "due_offset_days": 7, "required": false},
+    {"code": "access", "title": "Workstation and system access", "owner_role": "manager", "due_offset_days": 7, "required": false},
+    {"code": "safety", "title": "Workplace health and safety orientation", "owner_role": "manager", "due_offset_days": 11, "required": true},
+    {"code": "first_week", "title": "First-week plan agreed", "owner_role": "manager", "due_offset_days": 4, "required": false},
+    {"code": "self_service", "title": "Self-service invitation accepted", "owner_role": "employee", "due_offset_days": 4, "required": false},
+    {"code": "probation", "title": "Probation review booked", "owner_role": "hr", "due_offset_days": 88, "required": false}
+   ]
+  },
+  {
+   "code": "standard_offboarding",
+   "kind": "offboarding",
+   "name": "Standard offboarding",
+   "description": "Final pay, Record of Employment, equipment and access when an employee leaves.",
+   "tasks": [
+    {"code": "exit_interview", "title": "Exit interview", "owner_role": "hr", "due_offset_days": -3, "required": false},
+    {"code": "separation_letter", "title": "Resignation or termination letter on file", "owner_role": "hr", "due_offset_days": 0, "required": true},
+    {"code": "equipment", "title": "Equipment returned", "owner_role": "manager", "due_offset_days": 0, "required": false},
+    {"code": "access", "title": "System access revoked", "owner_role": "it", "due_offset_days": 0, "required": true},
+    {"code": "benefits", "title": "Benefits ended and continuation notice sent", "owner_role": "hr", "due_offset_days": 0, "required": false},
+    {"code": "roe", "title": "Record of Employment data prepared", "owner_role": "payroll", "due_offset_days": 5, "required": true},
+    {"code": "final_pay", "title": "Final pay posted (off-cycle run)", "owner_role": "payroll", "due_offset_days": 7, "required": true},
+    {"code": "vacation_payout", "title": "Vacation balance paid out", "owner_role": "payroll", "due_offset_days": 7, "required": true},
+    {"code": "slip_address", "title": "Forwarding address for tax slips confirmed", "owner_role": "hr", "due_offset_days": 0, "required": false}
+   ]
+  }
+ ]
+}

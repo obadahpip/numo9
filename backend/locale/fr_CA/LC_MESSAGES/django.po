@@ -5967,7 +5967,7 @@ msgid "For a choice list: [{\"value\": \"construction\", \"labels\": {\"en-ca\":
 msgstr ""
 
 msgid "required"
-msgstr ""
+msgstr "obligatoire"
 
 msgid "custom field"
 msgstr ""
@@ -25987,6 +25987,218 @@ msgstr "Le travail fait partie de la propre entreprise du travailleur."
 
 msgid "The work isn't part of a business of the worker's own."
 msgstr "Le travail ne fait pas partie d’une entreprise appartenant au travailleur."
+
+msgid "Onboarding"
+msgstr "Accueil"
+
+msgid "Offboarding"
+msgstr "Départ"
+
+msgid "IT"
+msgstr "TI"
+
+msgid "Set on the seeded default templates, e.g. standard_onboarding."
+msgstr "Défini sur les modèles par défaut préchargés, p. ex. standard_onboarding."
+
+msgid "Used automatically on hire or termination."
+msgstr "Utilisé automatiquement à l’embauche ou à la cessation d’emploi."
+
+msgid "checklist template"
+msgstr "modèle de liste de contrôle"
+
+msgid "checklist templates"
+msgstr "modèles de liste de contrôle"
+
+msgid "Give the template a name."
+msgstr "Donnez un nom au modèle."
+
+#, python-format
+msgid "There is already a checklist template called %(name)s."
+msgstr "Il existe déjà un modèle de liste de contrôle nommé %(name)s."
+
+#, python-format
+msgid "Another %(kind)s template is the default: unset it first."
+msgstr "Un autre modèle (%(kind)s) est celui par défaut : retirez-lui d’abord ce statut."
+
+msgid "due (days from the anchor date)"
+msgstr "échéance (jours depuis la date de référence)"
+
+msgid "Calendar days from the hire date or the last day; negative = before."
+msgstr "Jours civils depuis la date d’embauche ou le dernier jour; négatif = avant."
+
+msgid "checklist task"
+msgstr "tâche de liste de contrôle"
+
+msgid "checklist tasks"
+msgstr "tâches de liste de contrôle"
+
+msgid "Give the task a title."
+msgstr "Donnez un titre à la tâche."
+
+#, python-format
+msgid "Use %(min)s to %(max)s days from the anchor date."
+msgstr "Utilisez de %(min)s à %(max)s jours depuis la date de référence."
+
+msgid "Choose a template of this organisation."
+msgstr "Choisissez un modèle de cette organisation."
+
+#, python-format
+msgid "This template already has a task with the code %(task)s."
+msgstr "Ce modèle a déjà une tâche avec le code %(task)s."
+
+msgid "Complete"
+msgstr "Terminée"
+
+msgid "anchor date"
+msgstr "date de référence"
+
+msgid "The hire date (onboarding) or the last day (offboarding)."
+msgstr "La date d’embauche (accueil) ou le dernier jour (départ)."
+
+msgid "completed at"
+msgstr "terminé le"
+
+msgid "worker checklist"
+msgstr "liste de contrôle du travailleur"
+
+msgid "worker checklists"
+msgstr "listes de contrôle des travailleurs"
+
+msgid "completed by"
+msgstr "terminé par"
+
+msgid "checklist item"
+msgstr "élément de liste de contrôle"
+
+msgid "checklist items"
+msgstr "éléments de liste de contrôle"
+
+msgid "Sign in to complete checklist tasks."
+msgstr "Connectez-vous pour terminer les tâches de la liste de contrôle."
+
+#, python-format
+msgid "%(task)s is required: complete it instead of skipping it."
+msgstr "%(task)s est obligatoire : terminez-la au lieu de la passer."
+
+msgid "Say why the task is skipped."
+msgstr "Indiquez pourquoi la tâche est passée."
+
+msgid "Sign in to change direct-deposit details."
+msgstr "Connectez-vous pour modifier les coordonnées de dépôt direct."
+
+msgid "Unknown source."
+msgstr "Source inconnue."
+
+#, python-format
+msgid "This submission is %(status)s: only a pending one can change."
+msgstr "Cette soumission est à l’état « %(status)s » : seule une soumission en attente peut changer."
+
+msgid "Someone other than the person who entered the details must verify them."
+msgstr "Une personne autre que celle qui a saisi les coordonnées doit les vérifier."
+
+msgid "Attach the void cheque or bank letter before verifying."
+msgstr "Joignez le chèque annulé ou la lettre de la banque avant de vérifier."
+
+msgid "Say why the details are rejected: the employee sees it."
+msgstr "Indiquez pourquoi les coordonnées sont refusées : l’employé verra la raison."
+
+msgid "Direct-deposit details verified."
+msgstr "Coordonnées de dépôt direct vérifiées."
+
+msgid "Self-service"
+msgstr "Libre-service"
+
+msgid "HR or payroll"
+msgstr "RH ou paie"
+
+msgid "Pending verification"
+msgstr "En attente de vérification"
+
+msgid "account last four digits"
+msgstr "quatre derniers chiffres du compte"
+
+msgid "direct-deposit submission"
+msgstr "soumission de dépôt direct"
+
+msgid "direct-deposit submissions"
+msgstr "soumissions de dépôt direct"
+
+#, python-format
+msgid "Tasks complete: %(done)s of %(total)s."
+msgstr "Tâches terminées : %(done)s sur %(total)s."
+
+#, python-format
+msgid "%(title)s — %(owner)s, due %(due)s, %(status)s"
+msgstr "%(title)s — %(owner)s, échéance le %(due)s, %(status)s"
+
+msgid "Standard onboarding"
+msgstr "Accueil standard"
+
+msgid "Paperwork, payroll set-up, access and first weeks of a new employee."
+msgstr "Documents, configuration de la paie, accès et premières semaines d’un nouvel employé."
+
+msgid "Signed offer letter on file"
+msgstr "Lettre d’offre signée au dossier"
+
+msgid "SIN and home address on file"
+msgstr "NAS et adresse domiciliaire au dossier"
+
+msgid "TD1 and provincial TD1 captured"
+msgstr "TD1 fédéral et provincial saisis"
+
+msgid "Direct deposit: verify the void cheque"
+msgstr "Dépôt direct : vérifier le chèque annulé"
+
+msgid "Policy acknowledgements"
+msgstr "Accusés de lecture des politiques"
+
+msgid "Workstation and system access"
+msgstr "Poste de travail et accès aux systèmes"
+
+msgid "Workplace health and safety orientation"
+msgstr "Orientation en santé et sécurité au travail"
+
+msgid "First-week plan agreed"
+msgstr "Plan de la première semaine convenu"
+
+msgid "Self-service invitation accepted"
+msgstr "Invitation au libre-service acceptée"
+
+msgid "Probation review booked"
+msgstr "Évaluation de fin de probation planifiée"
+
+msgid "Standard offboarding"
+msgstr "Départ standard"
+
+msgid "Final pay, Record of Employment, equipment and access when an employee leaves."
+msgstr "Paie finale, relevé d’emploi, équipement et accès lorsqu’un employé quitte."
+
+msgid "Exit interview"
+msgstr "Entrevue de départ"
+
+msgid "Resignation or termination letter on file"
+msgstr "Lettre de démission ou de cessation d’emploi au dossier"
+
+msgid "Equipment returned"
+msgstr "Équipement rendu"
+
+msgid "System access revoked"
+msgstr "Accès aux systèmes révoqués"
+
+msgid "Benefits ended and continuation notice sent"
+msgstr "Avantages sociaux terminés et avis de maintien envoyé"
+
+msgid "Record of Employment data prepared"
+msgstr "Données du relevé d’emploi préparées"
+
+msgid "Final pay posted (off-cycle run)"
+msgstr "Paie finale comptabilisée (paie hors cycle)"
+
+msgid "Vacation balance paid out"
+msgstr "Solde de vacances payé"
+
+msgid "Forwarding address for tax slips confirmed"
+msgstr "Adresse de réexpédition des feuillets d’impôt confirmée"
 
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"

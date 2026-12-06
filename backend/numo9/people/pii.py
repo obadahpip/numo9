@@ -11,6 +11,9 @@ module never reads or writes those attributes (``tests/test_people_pii.py`` scan
 - ``has_sin`` / ``has_bank``;
 - ``plain_sin`` / ``plain_bank`` — the clear values, for the audited reveal endpoint (M-01-T08 /
   T10) and, later, slips, ROE and the EFT file. Never log or serialise their result.
+
+The bank accessors also take a ``DirectDepositSubmission`` (M-04-T07: details submitted with a
+void cheque, waiting for verification); ``submission_masked`` reads its cached last four digits.
 """
 
 from __future__ import annotations
@@ -18,7 +21,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .models import Worker
+from .models import DirectDepositSubmission, Worker
+
+#: Records holding bank details: the worker, and a direct-deposit submission (M-04-T07).
+BankHolder = Worker | DirectDepositSubmission
 
 SIN_MASK = "*** ***"
 ACCOUNT_MASK = "••••"
@@ -62,22 +68,29 @@ class Bank:
 
 
 def set_bank(
-    worker: Worker, institution: str | None, transit: str | None, account: str | None
+    worker: BankHolder, institution: str | None, transit: str | None, account: str | None
 ) -> None:
     worker.bank_institution = digits(institution)
     worker.bank_transit = digits(transit)
     worker.bank_account = digits(account)
+    if isinstance(worker, DirectDepositSubmission):
+        worker.account_last4 = worker.bank_account[-4:]
 
 
-def has_bank(worker: Worker) -> bool:
+def has_bank(worker: BankHolder) -> bool:
     return bool(worker.bank_account)
 
 
-def plain_bank(worker: Worker) -> Bank:
+def plain_bank(worker: BankHolder) -> Bank:
     return Bank(worker.bank_institution or "", worker.bank_transit or "", worker.bank_account or "")
 
 
-def bank_masked(worker: Worker) -> str:
+def submission_masked(submission: DirectDepositSubmission) -> str:
+    """``•••• 4521`` from the cached digits (nothing is decrypted)."""
+    return f"{ACCOUNT_MASK} {submission.account_last4}" if submission.account_last4 else ""
+
+
+def bank_masked(worker: BankHolder) -> str:
     """``•••• 4521`` — the account's last four digits; ``""`` without bank details. Institution
     and transit stay hidden too (they come with the account in the reveal)."""
     account = worker.bank_account or ""
