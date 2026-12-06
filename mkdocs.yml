@@ -234,6 +234,7 @@ nav:
       - "No banners in work screens": design/no-banners.md
       - "Visual regression": design/visual-regression.md
       - "Accessibility suite": design/accessibility.md
+      - "Website — content strategy & sitemap": design/website/content-strategy.md
   - Security:
       - "Data-residency register": security/data-residency-register.md
       - "Security baseline (S-03)": security/security-baseline.md
