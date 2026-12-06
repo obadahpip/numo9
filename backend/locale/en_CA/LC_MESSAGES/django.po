@@ -27432,3 +27432,84 @@ msgstr ""
 
 msgid "With an approved disability certificate."
 msgstr ""
+
+#, python-format
+msgid "%(run)s reversed"
+msgstr ""
+
+msgid "Accrue and pay when vacation is taken"
+msgstr ""
+
+msgid "Pay with every pay (on each pay stub)"
+msgstr ""
+
+msgid "vacation pay"
+msgstr ""
+
+msgid "Accrued vacation pay is kept in the balance and paid when the employee takes vacation; or it is paid with every pay. What is left is paid on termination."
+msgstr ""
+
+msgid "Vacation pay on termination"
+msgstr ""
+
+#, python-format
+msgid "Vacation pay %(rate)s %% of %(base)s"
+msgstr ""
+
+#, python-format
+msgid "Vacation pay for %(days)s days taken"
+msgstr ""
+
+msgid "holiday"
+msgstr ""
+
+msgid "hours worked on the holiday"
+msgstr ""
+
+msgid "substitute day off instead of premium"
+msgstr ""
+
+msgid "days absent without reason"
+msgstr ""
+
+msgid "ISO dates."
+msgstr ""
+
+msgid "holiday attendance"
+msgstr ""
+
+msgid "Give the days absent as a list of dates."
+msgstr ""
+
+#, python-format
+msgid "%(value)s isn't a date (YYYY-MM-DD)."
+msgstr ""
+
+msgid "Hours worked on a holiday are between 0 and 24."
+msgstr ""
+
+#, python-format
+msgid "There is no statutory holiday pay rule for %(province)s yet: enter the pay by hand if it is owed."
+msgstr ""
+
+msgid "See the statutory holiday calendars, the organisation's own holidays and the stat-pay rules"
+msgstr ""
+
+msgid "Add, change and remove the organisation's own holidays and hide a statutory holiday for the organisation (with a reason)"
+msgstr ""
+
+msgid "Use a date like 2026-09-07."
+msgstr ""
+
+msgid "Give a year between 2000 and 2100."
+msgstr ""
+
+msgid "A hidden holiday can't be changed: remove it to show the holiday again."
+msgstr ""
+
+msgid "This employee isn't in the pay run."
+msgstr ""
+
+#, python-format
+msgid "%(day)s isn't a statutory holiday day off in this pay period."
+msgstr ""

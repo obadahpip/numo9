@@ -192,6 +192,7 @@ nav:
       - "Direct-deposit file (CPA 005)": user-guide/direct-deposit-file.md
       - "Source-deduction remittances": user-guide/remittances.md
       - "Records of Employment (ROE)": user-guide/roe.md
+      - "Statutory holidays and vacation pay": user-guide/statutory-holidays-and-vacation-pay.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
   - Reference:
@@ -202,6 +203,7 @@ nav:
       - "Capture field accuracy (generated)": reference/capture-accuracy.md
       - "Payroll edition template": payroll/edition-template.md
       - "Pay item treatment table": payroll/pay-item-treatment.md
+      - "Vacation and statutory holiday pay rules": payroll/stat-holiday-and-vacation-rules.md
       - "CPA 005 EFT file layout": payments/cpa005.md
       - "Record of Employment (ROE) data": payroll/roe.md
   - Analytics:

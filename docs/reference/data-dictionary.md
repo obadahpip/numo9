@@ -2691,6 +2691,7 @@ row-level security.
 | `carry_over_cap_days`, `carry_over_expiry_months` | numeric, smallint | yes | Empty cap = everything carried; expiry 1–60 months |
 | `allow_negative`, `negative_limit_days` | boolean, numeric | no, yes | Limit only when negative is allowed |
 | `keep_service_on_rehire`, `active` | boolean | no | |
+| `vacation_pay_mode` | varchar(12) | no | `when_taken` (default: accrued vacation pay paid when vacation is taken) or `each_period` (paid with every pay); the balance left is paid on termination either way (N-13-T08, `leave_policy_vacation_pay_mode_valid`) |
 
 ### `leave_leaveentry` — Leave entry (the balance ledger) {#leave-leaveentry}
 
@@ -2724,6 +2725,28 @@ Append-only: a `django-pgtrigger` trigger refuses UPDATE and DELETE. Balance = �
 |---|---|---|---|
 | `year` | smallint | no | Unique per organisation (`leave_year_end_once`): the year-end job ran |
 | `result` | jsonb | no | Counts (capped, carried, granted) |
+## Statutory holidays (`holidays`) — pay-run attendance {#holidays}
+
+Design: [Vacation and statutory holiday pay rules](../payroll/stat-holiday-and-vacation-rules.md).
+
+### `holidays_holidayattendance` — Holiday attendance of a pay run {#holidays-holidayattendance}
+
+What the payroll officer records on the run's "Statutory holidays in this period" panel for one
+employee and one holiday (N-13-T09): the exceptions to the regular schedule the run assumes.
+`OrgOwnedModel` + `AuditedModel`, row-level security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `id`, `public_id` | bigint, uuid | no | Primary key; public id |
+| `organisation_id` | bigint | no | → `tenancy_organisation` |
+| `run_id` | bigint → `payroll_payrun` | no | `CASCADE` |
+| `worker_id` | bigint → `people_worker` | no | `CASCADE`; unique with run and holiday (`holidays_attendance_once`) |
+| `holiday` | date | no | The day off (observed day of a weekend holiday) |
+| `hours_worked` | numeric(5, 2) | no | Hours worked on the holiday, 0–24 (`holidays_attendance_hours_range`): premium pay |
+| `substitute_day` | boolean | no | Substitute day off instead of premium, where the rule allows it |
+| `absent_days` | jsonb | no | ISO dates absent without reason (last day before / first after / the holiday) |
+| `note` | varchar(300) | no | |
+
 ## HR documents (`hrdocs`) {#hrdocs}
 
 Design: [HR documents & letters](../architecture/hr-documents.md).

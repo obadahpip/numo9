@@ -255,10 +255,8 @@ msgstr "Ajustement fiscal"
 msgid "number"
 msgstr "numéro"
 
-#, fuzzy
-#| msgid "Due date"
 msgid "date"
-msgstr "Date d’échéance"
+msgstr "date"
 
 msgid "description"
 msgstr "description"
@@ -26475,7 +26473,7 @@ msgid "qualifying window (calendar days)"
 msgstr "période d’admissibilité (jours civils)"
 
 msgid "paid days off count to qualify"
-msgstr "les congés payés comptent pour l’admissibilité"
+msgstr "les jours de congé rémunérés comptent pour l’admissibilité"
 
 msgid "must work the scheduled days before and after"
 msgstr "doit travailler les jours prévus avant et après"
@@ -26508,7 +26506,7 @@ msgid "fixed divisor"
 msgstr "diviseur fixe"
 
 msgid "paid days off count as days worked"
-msgstr "les congés payés comptent comme jours travaillés"
+msgstr "les jours de congé rémunérés comptent comme jours travaillés"
 
 msgid "premium multiplier"
 msgstr "multiplicateur de la prime"
@@ -29163,6 +29161,87 @@ msgstr "Lorsque le travailleur subvient aux besoins d'un époux ayant un faible 
 
 msgid "With an approved disability certificate."
 msgstr "Avec un certificat pour personnes handicapées approuvé."
+
+#, python-format
+msgid "%(run)s reversed"
+msgstr "%(run)s contrepassée"
+
+msgid "Accrue and pay when vacation is taken"
+msgstr "Accumuler et payer lorsque les vacances sont prises"
+
+msgid "Pay with every pay (on each pay stub)"
+msgstr "Payer à chaque paie (sur chaque talon de paie)"
+
+msgid "vacation pay"
+msgstr "paie de vacances"
+
+msgid "Accrued vacation pay is kept in the balance and paid when the employee takes vacation; or it is paid with every pay. What is left is paid on termination."
+msgstr "La paie de vacances accumulée reste au solde et est versée lorsque l’employé prend ses vacances, ou elle est versée à chaque paie. Le solde restant est versé à la cessation d’emploi."
+
+msgid "Vacation pay on termination"
+msgstr "Paie de vacances à la cessation d’emploi"
+
+#, python-format
+msgid "Vacation pay %(rate)s %% of %(base)s"
+msgstr "Paie de vacances %(rate)s %% de %(base)s"
+
+#, python-format
+msgid "Vacation pay for %(days)s days taken"
+msgstr "Paie de vacances pour %(days)s jours pris"
+
+msgid "holiday"
+msgstr "jour férié"
+
+msgid "hours worked on the holiday"
+msgstr "heures travaillées le jour férié"
+
+msgid "substitute day off instead of premium"
+msgstr "jour de congé de remplacement au lieu de la majoration"
+
+msgid "days absent without reason"
+msgstr "jours d’absence sans motif"
+
+msgid "ISO dates."
+msgstr "Dates ISO."
+
+msgid "holiday attendance"
+msgstr "présence aux jours fériés"
+
+msgid "Give the days absent as a list of dates."
+msgstr "Indiquez les jours d’absence sous forme de liste de dates."
+
+#, python-format
+msgid "%(value)s isn't a date (YYYY-MM-DD)."
+msgstr "%(value)s n’est pas une date (AAAA-MM-JJ)."
+
+msgid "Hours worked on a holiday are between 0 and 24."
+msgstr "Les heures travaillées un jour férié sont comprises entre 0 et 24."
+
+#, python-format
+msgid "There is no statutory holiday pay rule for %(province)s yet: enter the pay by hand if it is owed."
+msgstr "Il n’y a pas encore de règle d’indemnité de jour férié pour %(province)s : saisissez l’indemnité manuellement si elle est due."
+
+msgid "See the statutory holiday calendars, the organisation's own holidays and the stat-pay rules"
+msgstr "Voir les calendriers des jours fériés, les jours fériés propres à l’organisation et les règles d’indemnité de jour férié"
+
+msgid "Add, change and remove the organisation's own holidays and hide a statutory holiday for the organisation (with a reason)"
+msgstr "Ajouter, modifier et retirer les jours fériés propres à l’organisation et masquer un jour férié pour l’organisation (avec un motif)"
+
+msgid "Use a date like 2026-09-07."
+msgstr "Utilisez une date comme 2026-09-07."
+
+msgid "Give a year between 2000 and 2100."
+msgstr "Indiquez une année entre 2000 et 2100."
+
+msgid "A hidden holiday can't be changed: remove it to show the holiday again."
+msgstr "Un jour férié masqué ne peut pas être modifié : retirez-le pour afficher de nouveau le jour férié."
+
+msgid "This employee isn't in the pay run."
+msgstr "Cet employé ne fait pas partie de la paie."
+
+#, python-format
+msgid "%(day)s isn't a statutory holiday day off in this pay period."
+msgstr "Le %(day)s n’est pas un jour de congé férié dans cette période de paie."
 
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"

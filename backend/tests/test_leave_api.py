@@ -161,6 +161,16 @@ def test_policies(t: dict[str, Any]) -> None:
         {"allow_negative": True, "negative_limit_days": "2"},
     )
     assert changed.json()["negative_limit_days"] == "2"
+    # N-13-T08: the vacation pay mode is chosen on the policy
+    vac = call(c, "patch", f"{base}/policies/{t['policy'].public_id}", {"vacation_pay_mode": "x"})
+    assert vac.status_code == 400
+    vac = call(
+        c,
+        "patch",
+        f"{base}/policies/{t['policy'].public_id}",
+        {"vacation_pay_mode": "each_period"},
+    )
+    assert vac.status_code == 200 and vac.json()["vacation_pay_mode"] == "each_period"
     names = [p["name"] for p in call(c, "get", f"{base}/policies").json()["results"]]
     assert "Sick days (Ontario)" in names
     assert call(c, "delete", f"{base}/policies/{body['id']}").status_code == 204

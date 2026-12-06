@@ -261,6 +261,14 @@ class AccrualMethod(models.TextChoices):
     NONE = "none", _("No accrual")
 
 
+class VacationPayMode(models.TextChoices):
+    """How a vacation policy's vacation pay is paid (N-13-T08). Whatever the mode, what is left in
+    the balance is paid on termination."""
+
+    WHEN_TAKEN = "when_taken", _("Accrue and pay when vacation is taken")
+    EACH_PERIOD = "each_period", _("Pay with every pay (on each pay stub)")
+
+
 #: Leave types that never accrue a balance.
 NO_BALANCE_TYPES: frozenset[str] = frozenset({LeaveType.UNPAID, LeaveType.STATUTORY})
 
@@ -280,7 +288,9 @@ class LeavePolicy(AuditedModel, OrgOwnedModel):
     - ``allow_negative`` with ``negative_limit_days`` — a request may take the balance below zero
       down to the limit (the request modal's amber "Check");
     - ``keep_service_on_rehire`` — whether a rehired employee's earlier service counts;
-    - ``hours_per_day`` — converts the balance between days and hours (M-03-T04, default 7.50).
+    - ``hours_per_day`` — converts the balance between days and hours (M-03-T04, default 7.50);
+    - ``vacation_pay_mode`` — vacation pay accrued and paid when vacation is taken, or paid with
+      every pay (N-13-T08); the balance left is paid on termination either way.
     """
 
     name = models.CharField(_("name"), max_length=100)
@@ -335,6 +345,17 @@ class LeavePolicy(AuditedModel, OrgOwnedModel):
         blank=True,
     )
     keep_service_on_rehire = models.BooleanField(_("rehire keeps earlier service"), default=False)
+    vacation_pay_mode = models.CharField(
+        _("vacation pay"),
+        max_length=12,
+        choices=VacationPayMode.choices,
+        default=VacationPayMode.WHEN_TAKEN,
+        db_default=VacationPayMode.WHEN_TAKEN,
+        help_text=_(
+            "Accrued vacation pay is kept in the balance and paid when the employee takes "
+            "vacation; or it is paid with every pay. What is left is paid on termination."
+        ),
+    )
     active = models.BooleanField(_("active"), default=True)
 
     class Meta:
@@ -354,6 +375,10 @@ class LeavePolicy(AuditedModel, OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(accrual_method__in=AccrualMethod.values),
                 name="leave_policy_method_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(vacation_pay_mode__in=VacationPayMode.values),
+                name="leave_policy_vacation_pay_mode_valid",
             ),
             models.CheckConstraint(
                 condition=models.Q(jurisdiction="")

@@ -81,6 +81,7 @@ from .models import (
     LeaveType,
     RequestStatus,
     RouteKind,
+    VacationPayMode,
 )
 from .permissions import LEAVE_APPROVE, LEAVE_EDIT, LEAVE_VIEW
 
@@ -245,6 +246,7 @@ POLICY_FIELDS = (
     "carry_over_expiry_months",
     "allow_negative",
     "keep_service_on_rehire",
+    "vacation_pay_mode",  # N-13-T08
     "active",
 )
 POLICY_DECIMALS = (
@@ -382,6 +384,7 @@ class PolicyInput(serializers.Serializer[Any]):
         max_digits=6, decimal_places=2, allow_null=True, required=False
     )
     keep_service_on_rehire = serializers.BooleanField(required=False)
+    vacation_pay_mode = serializers.ChoiceField(VacationPayMode.choices, required=False)
     active = serializers.BooleanField(required=False)
 
 
