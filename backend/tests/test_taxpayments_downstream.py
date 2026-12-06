@@ -66,7 +66,7 @@ def test_payroll_remittance_calendar_shows_paid(paid_hook: list[Any]) -> None:
     assert rem.status == "paid" and downstream.remittance_paid(pay)
     assert calendar[-1]["calendar_status"] == "paid"
     [event] = events  # once, despite the replay
-    assert event.aggregate_type == "taxpayments.payment"
+    assert event.aggregate_type == "taxpayments.tax_payment"
     assert event.payload["kind"] == "payroll_remittance"
     assert event.payload["amount"] == "1541.90"
     assert event.payload["obligation_status"] == "paid"

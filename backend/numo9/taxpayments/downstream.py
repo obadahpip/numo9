@@ -17,9 +17,9 @@ obligation's amount paid is current), once per confirmation:
   ``gst_hst_payment``, ``qst_payment``, ``payroll_remittance``, ``corp_instalment``,
   ``corp_balance_due``) — O-04-T09 / T11 subscribe here; ``deadline_key(obligation)`` gives the
   key for its status resolver.
-- **W-01 event**: ``tax_payment.confirmed`` written to the transactional outbox
-  (``numo9.jobs.outbox.emit``), keyed by the payment so a replayed confirmation writes it once;
-  delivery (signed webhooks) is W-01's.
+- **W-01 event**: ``tax_payment.confirmed`` published through W-01's catalogue
+  (``numo9.public_api.events.tax_payment_confirmed`` → the transactional outbox), keyed by the
+  payment so a replayed confirmation writes it once; delivery (signed webhooks) is W-01's.
 """
 
 from __future__ import annotations
@@ -29,13 +29,14 @@ from decimal import Decimal
 from typing import Any
 
 from django.db import transaction
+from django.utils import timezone
 
 from numo9.tenancy.context import org_context
 
 from .models import ObligationKind, ObligationStatus, TaxObligation, TaxPayment
 
 EVENT_TYPE = "tax_payment.confirmed"
-AGGREGATE = "taxpayments.payment"
+AGGREGATE = "taxpayments.tax_payment"  # W-01 catalogue aggregate
 
 #: O-04's deadline type for each obligation type.
 DEADLINE_TYPE: dict[str, str] = {
@@ -115,7 +116,7 @@ def remittance_paid(payment: TaxPayment) -> bool:
 
 def on_confirmed(payment: TaxPayment) -> None:
     """``AFTER_CONFIRMED`` hook (module docstring)."""
-    from numo9.jobs.outbox import emit
+    from numo9.public_api.events import tax_payment_confirmed
 
     with org_context(payment.organisation), transaction.atomic():
         current: TaxPayment = TaxPayment.objects.select_related("journal").get(pk=payment.pk)
@@ -131,12 +132,20 @@ def on_confirmed(payment: TaxPayment) -> None:
         ):
             _mark_period_paid(obligation)
         body = payload(current, obligation)
-        emit(
+        # The public webhook contract is W-01's catalogue entry (documented in the OpenAPI
+        # webhooks section); the richer ``body`` stays for the in-process O-04 hooks.
+        tax_payment_confirmed(
             current.organisation,
-            EVENT_TYPE,
-            key=f"{EVENT_TYPE}:{current.public_id}",
-            aggregate=(AGGREGATE, str(current.public_id)),
-            payload=body,
+            tax_payment_id=str(current.public_id),
+            obligation=str(obligation.public_id),
+            amount=current.amount,
+            route=current.route,
+            confirmed_at=current.confirmed_at or timezone.now(),
+            period_start=obligation.period_start,
+            period_end=obligation.period_end,
+            currency=current.currency,
+            confirmation=current.confirmation_no or "",
+            detail=body,
         )
         if paid:
             for hook in list(PAID_HOOKS):

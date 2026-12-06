@@ -14176,6 +14176,53 @@
           },
           "confirmation": {
             "type": "string"
+          },
+          "payment": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "agency": {
+            "type": "string"
+          },
+          "program_account": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "confirmation_no": {
+            "type": "string"
+          },
+          "payment_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "journal_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "obligation_status": {
+            "type": "string"
+          },
+          "obligation_balance": {
+            "type": "string",
+            "pattern": "^-?\\d+\\.\\d{2}$",
+            "examples": [
+              "1017.00"
+            ]
+          },
+          "deadline": {
+            "type": "object",
+            "additionalProperties": true
           }
         },
         "required": [
@@ -14187,7 +14234,18 @@
           "currency",
           "route",
           "confirmed_at",
-          "confirmation"
+          "confirmation",
+          "payment",
+          "kind",
+          "agency",
+          "program_account",
+          "due_date",
+          "confirmation_no",
+          "payment_date",
+          "journal_number",
+          "obligation_status",
+          "obligation_balance",
+          "deadline"
         ]
       },
       "WebhookDataContactUpdated": {
@@ -15272,7 +15330,18 @@
                   "currency": "CAD",
                   "route": "route",
                   "confirmed_at": "2026-11-02T15:00:00Z",
-                  "confirmation": "confirmation"
+                  "confirmation": "confirmation",
+                  "payment": "3f1c9a52-7d0e-4c43-9b8e-2f6a1e0d5b71",
+                  "kind": "kind",
+                  "agency": "agency",
+                  "program_account": "program_account",
+                  "due_date": "2026-11-02",
+                  "confirmation_no": "confirmation_no",
+                  "payment_date": "2026-11-02",
+                  "journal_number": "journal_number",
+                  "obligation_status": "obligation_status",
+                  "obligation_balance": "1017.00",
+                  "deadline": {}
                 }
               }
             }
