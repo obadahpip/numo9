@@ -31664,3 +31664,17 @@ msgstr "Date prévue atteinte"
 
 msgid "The amount owing changed after the payment was scheduled"
 msgstr "Le montant dû a changé après la planification du paiement"
+
+#, python-format
+msgid "This payment is %(status)s: it can't be cancelled."
+msgstr "Ce paiement est à l’état « %(status)s » : il ne peut pas être annulé."
+
+msgid "The payment provider couldn't be reached to cancel it. Try again later."
+msgstr "Le fournisseur de paiement n’a pas pu être joint pour l’annuler. Réessayez plus tard."
+
+#, python-format
+msgid "The provider can't cancel this payment: %(reason)s"
+msgstr "Le fournisseur ne peut pas annuler ce paiement : %(reason)s"
+
+msgid "it was already sent"
+msgstr "il a déjà été envoyé"

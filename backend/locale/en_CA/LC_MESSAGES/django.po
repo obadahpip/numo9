@@ -29807,3 +29807,17 @@ msgstr ""
 
 msgid "The amount owing changed after the payment was scheduled"
 msgstr ""
+
+#, python-format
+msgid "This payment is %(status)s: it can't be cancelled."
+msgstr ""
+
+msgid "The payment provider couldn't be reached to cancel it. Try again later."
+msgstr ""
+
+#, python-format
+msgid "The provider can't cancel this payment: %(reason)s"
+msgstr ""
+
+msgid "it was already sent"
+msgstr ""
