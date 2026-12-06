@@ -282,6 +282,11 @@ const labels = defineMessages({
     defaultMessage: "Payroll settings",
     description: "Route label (N-01): Payroll settings (constants in use)",
   },
+  yearEnd: {
+    id: "routes.yearEnd",
+    defaultMessage: "Year-end slips",
+    description: "Route label (N-08): T4 / T4A / T5 slips, XML returns, RL-1 (year-end hub)",
+  },
   t5Worksheet: {
     id: "routes.t5Worksheet",
     defaultMessage: "T5 worksheet",
@@ -945,9 +950,16 @@ export const ORG_MODULES: readonly OrgModule[] = [
   {
     // N-08-T11: the T5 worksheet — dividends and interest paid, recipients (Payroll product).
     path: "payroll/year-end/t5",
-    feature: "payroll.core.read",
+    feature: "payroll.yearend.read",
     label: labels.t5Worksheet,
     aliases: ["t5", "t5-worksheet", "dividends-paid", "t5-slips"],
+  },
+  {
+    // N-08-T21: the year-end hub — readiness, slip grids, XML returns, downloads (Payroll).
+    path: "payroll/year-end",
+    feature: "payroll.yearend.read",
+    label: labels.yearEnd,
+    aliases: ["year-end", "yearend", "t4", "t4a", "t4-slips", "slips", "rl1", "rl-1"],
   },
   {
     // N-07-T13: Remittances — calendar, list and PD7A-style summary (Payroll product).
