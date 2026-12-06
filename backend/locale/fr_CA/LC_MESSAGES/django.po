@@ -31661,3 +31661,6 @@ msgstr "Ce montant dépasse votre plafond d’approbation : payez-le maintenant 
 
 msgid "Scheduled date reached"
 msgstr "Date prévue atteinte"
+
+msgid "The amount owing changed after the payment was scheduled"
+msgstr "Le montant dû a changé après la planification du paiement"

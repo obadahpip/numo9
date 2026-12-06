@@ -70,10 +70,15 @@ def upsert(organisation: Any, natural_key: str, **values: Any) -> TaxObligation:
         )
         if row is None:
             row = TaxObligation(organisation=organisation, natural_key=natural_key)
+        old_amount = Decimal(row.amount_due) if row.pk is not None else None
         for field, value in values.items():
             setattr(row, field, value)
         row.refreshed_at = timezone.now()
         row.save()
+        if old_amount is not None and old_amount != Decimal(row.amount_due):
+            from .changes import amount_changed  # G-09-T21: scheduled payments → needs review
+
+            amount_changed(row, old_amount)
     return row
 
 

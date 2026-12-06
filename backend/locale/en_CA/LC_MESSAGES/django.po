@@ -29804,3 +29804,6 @@ msgstr ""
 
 msgid "Scheduled date reached"
 msgstr ""
+
+msgid "The amount owing changed after the payment was scheduled"
+msgstr ""
