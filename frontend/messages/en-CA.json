@@ -13241,6 +13241,16 @@
       "description": "Accounting, GST/HST and QST, payroll, inventory and finance for Canadian businesses. Free for accountants.",
       "title": "Numo9 — Canadian books, taxes and payroll",
       "titleTemplate": "{page} · Numo9"
+    },
+    "catalogue": {
+      "pricesAsOf": "Prices as of {date}",
+      "pricesAsOfBody": "We couldn't reach the live price list just now, so these prices are from our last update and may have changed. The price shown when you subscribe is the one that applies."
+    },
+    "pricing": {
+      "beforeTax": "Prices in Canadian dollars, before GST/HST.",
+      "noPackages": "Packages are being finalised. Contact us for current prices.",
+      "perMonth": "{price} per month",
+      "title": "Packages and prices"
     }
   }
 }

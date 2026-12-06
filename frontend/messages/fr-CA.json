@@ -13241,6 +13241,16 @@
       "description": "Comptabilité, TPS/TVH et TVQ, paie, stocks et financement pour les entreprises canadiennes. Gratuit pour les comptables.",
       "title": "Numo9 — Comptabilité, taxes et paie au Canada",
       "titleTemplate": "{page} · Numo9"
+    },
+    "catalogue": {
+      "pricesAsOf": "Prix en date du {date}",
+      "pricesAsOfBody": "Nous n'avons pas pu joindre la liste de prix à jour pour le moment. Ces prix datent de notre dernière mise à jour et pourraient avoir changé. Le prix affiché au moment de l'abonnement est celui qui s'applique."
+    },
+    "pricing": {
+      "beforeTax": "Prix en dollars canadiens, avant TPS/TVH.",
+      "noPackages": "Les forfaits sont en cours de finalisation. Écrivez-nous pour connaître les prix actuels.",
+      "perMonth": "{price} par mois",
+      "title": "Forfaits et prix"
     }
   }
 }

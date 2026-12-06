@@ -38,7 +38,10 @@ FROM deps AS builder
 COPY packages packages
 COPY frontend frontend
 ENV NEXT_OUTPUT=standalone
-RUN pnpm --filter @numo9/frontend run build
+# Website price snapshot (Q-01-T07): when the build can reach the backend, the static fallback
+# is refreshed from GET /api/public/v1/catalogue/; otherwise the committed snapshot is kept.
+ARG NUMO9_PUBLIC_API_URL=""
+RUN NUMO9_PUBLIC_API_URL="$NUMO9_PUBLIC_API_URL" pnpm --filter @numo9/frontend run build
 
 # ---- runtime: minimal production image, non-root ------------------------------
 FROM node:22.23.4-alpine AS runtime
