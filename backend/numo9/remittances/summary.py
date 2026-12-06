@@ -16,6 +16,11 @@ summary card shows (wireframe N-07.2):
   amount (reversals negative; off-cycle runs flagged).
 
 Amounts are strings with two decimals (``"1541.90"``), as everywhere in the API.
+
+``remitted_for_year(organisation, tax_year)`` (N-08-T08) — the T4 Summary's line 82 "remittances
+made": what was paid against the CRA remittances of the tax year's remitting periods (Revenu Québec
+remittances left out); None when the year has no CRA remittance (the Summary then shows "not
+available yet"). Registered as ``numo9.yearend.summaries.REMITTANCE_PROVIDERS["t4"]``.
 """
 
 from __future__ import annotations
@@ -145,3 +150,20 @@ def pd7a(remittance: Remittance) -> dict[str, Any]:
         "recalculated_after_payment": remittance.recalculated_after_payment,
         "runs": run_shares(remittance),
     }
+
+
+def remitted_for_year(organisation: Any, tax_year: int) -> Decimal | None:
+    """Paid against the CRA remittances of the tax year's periods (module docstring)."""
+    import datetime as dt
+
+    with org_context(organisation):
+        rows = Remittance.objects.filter(
+            agency=Agency.CRA,
+            deleted_at__isnull=True,
+            period_start__gte=dt.date(tax_year, 1, 1),
+            period_start__lte=dt.date(tax_year, 12, 31),
+        )
+        if not rows.exists():
+            return None
+        total = rows.aggregate(total=Sum("paid_amount"))["total"]
+    return Decimal(total or ZERO).quantize(Decimal("0.01"))

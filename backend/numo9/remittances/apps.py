@@ -62,6 +62,13 @@ class RemittancesConfig(AppConfig):
         SWEEP_FACTORIES["remittances.Remittance"] = _sweep_remittance
         SWEEP_FACTORIES["remittances.RemitterProfile"] = _sweep_profile
 
+        # T4 Summary line 82 "remittances made" (N-08-T08 seam of numo9.yearend).
+        from numo9.yearend.summaries import REMITTANCE_PROVIDERS
+
+        from .summary import remitted_for_year
+
+        REMITTANCE_PROVIDERS.setdefault("t4", remitted_for_year)
+
 
 def _sweep_profile(organisation: Any) -> Any:
     """A regular remitter profile on a new RP account (tenant sweep, N-07-T12)."""
