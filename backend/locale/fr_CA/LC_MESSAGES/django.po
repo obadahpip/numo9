@@ -31255,3 +31255,35 @@ msgstr "événement webhook du fournisseur"
 
 msgid "provider webhook events"
 msgstr "événements webhook du fournisseur"
+
+msgid "See the tax-payment route, tax amounts owing, tax payments, their statuses and receipts"
+msgstr "Voir le mode de paiement des taxes et impôts, les montants dus, les paiements, leurs statuts et leurs reçus"
+
+msgid "Choose the tax-payment route, pay, record and cancel tax payments"
+msgstr "Choisir le mode de paiement des taxes et impôts, payer, inscrire et annuler les paiements"
+
+msgid "See how tax payments are sent (provider, bank file or assisted) and test the provider"
+msgstr "Voir comment les paiements des taxes et impôts sont envoyés (fournisseur, fichier bancaire ou mode assisté) et tester le fournisseur"
+
+msgid "Choose how tax payments are sent and the bank account they leave from"
+msgstr "Choisir comment les paiements des taxes et impôts sont envoyés et le compte bancaire d’où ils partent"
+
+#, python-format
+msgid "%(key)s isn't available to this organisation."
+msgstr "%(key)s n’est pas offert à cette organisation."
+
+msgid "Ready: CSV files."
+msgstr "Prêt : fichiers CSV."
+
+msgid "Choose the EFT service the CPA 005 file is sent under."
+msgstr "Choisissez le service de TEF sous lequel le fichier CPA 005 est envoyé."
+
+#, python-format
+msgid "Ready: CPA 005 files under %(name)s."
+msgstr "Prêt : fichiers CPA 005 sous %(name)s."
+
+msgid "Nothing to connect: you pay online."
+msgstr "Rien à connecter : vous payez en ligne."
+
+msgid "Choose a payment provider this organisation may use."
+msgstr "Choisissez un fournisseur de paiement que cette organisation peut utiliser."

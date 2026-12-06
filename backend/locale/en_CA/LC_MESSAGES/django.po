@@ -29398,3 +29398,35 @@ msgstr ""
 
 msgid "provider webhook events"
 msgstr ""
+
+msgid "See the tax-payment route, tax amounts owing, tax payments, their statuses and receipts"
+msgstr ""
+
+msgid "Choose the tax-payment route, pay, record and cancel tax payments"
+msgstr ""
+
+msgid "See how tax payments are sent (provider, bank file or assisted) and test the provider"
+msgstr ""
+
+msgid "Choose how tax payments are sent and the bank account they leave from"
+msgstr ""
+
+#, python-format
+msgid "%(key)s isn't available to this organisation."
+msgstr ""
+
+msgid "Ready: CSV files."
+msgstr ""
+
+msgid "Choose the EFT service the CPA 005 file is sent under."
+msgstr ""
+
+#, python-format
+msgid "Ready: CPA 005 files under %(name)s."
+msgstr ""
+
+msgid "Nothing to connect: you pay online."
+msgstr ""
+
+msgid "Choose a payment provider this organisation may use."
+msgstr ""

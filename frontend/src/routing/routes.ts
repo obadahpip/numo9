@@ -338,6 +338,12 @@ const labels = defineMessages({
     defaultMessage: "Settings: Payment terms",
     description: "Settings section: the payment terms master and its editor (B-01, FN-04)",
   },
+  settingsTaxPaymentRoute: {
+    id: "routes.settingsTaxPaymentRoute",
+    defaultMessage: "Settings: Tax payment route",
+    description:
+      "Settings section: how tax payments are sent — provider, bank file or assisted (P-06)",
+  },
   settingsCurrencies: {
     id: "routes.settingsCurrencies",
     defaultMessage: "Settings: Currencies",
@@ -420,6 +426,11 @@ const sectionLabels = defineMessages({
     id: "settings.nav.paymentTerms",
     defaultMessage: "Payment terms",
     description: "Settings section: due dates, early-payment discounts and late interest",
+  },
+  taxPaymentRoute: {
+    id: "settings.nav.taxPaymentRoute",
+    defaultMessage: "Tax payment route",
+    description: "Settings section: how tax payments are sent (provider, bank file or assisted)",
   },
   currencies: {
     id: "settings.nav.currencies",
@@ -1101,6 +1112,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.settingsPaymentTerms,
     sectionLabel: sectionLabels.paymentTerms,
     aliases: ["payment-terms", "terms", "credit-terms", "settings/terms"],
+  },
+  {
+    // P-06-T15: how tax payments are sent (ADR-0017) — part of the Tax product (tax.payments).
+    path: "settings/tax-payment-route",
+    feature: "tax.payments.read",
+    label: labels.settingsTaxPaymentRoute,
+    sectionLabel: sectionLabels.taxPaymentRoute,
+    aliases: ["tax-payment-route", "payment-route", "settings/tax-payments"],
   },
   {
     // R-01-T09: multi-currency is part of the Accounting product (gap-11).

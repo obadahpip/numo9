@@ -103,7 +103,8 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "tax.gifi.write",
         "payroll.core.read",
     } <= seeded
-    assert len(seeded) == len(keys) == 102
+    # Tax payments (catalogue 0025, P-06-T15 / G-09): tax.payments.
+    assert len(seeded) == len(keys) == 104
 
 
 def test_seed_is_idempotent() -> None:
