@@ -141,12 +141,14 @@ diff against the edition in force and **activates** it with an effective date (A
     - **BC, NB, NL, NS, NT, NU, PE, SK** and **QC** (TP-1015.F) — **2025 figures carried
       forward**: the 2026 indexed figures are *not* entered and must be replaced from T4127 /
       TP-1015.F 2026.
-    - Not loaded: claim codes 2–10 (codes 0–1 only, none for Quebec), BC tax reduction,
-      low-income reductions, LCF.
+    - Not loaded: claim codes 2–10 (codes 0–1 only, none for Quebec), low-income reductions,
+      LCF.
     - The July edition copies the January figures: GMA has no confirmed list of the July 2026
       T4127 changes.
     - **Provincial engine figures (N-04, client to confirm)** — YT `employment_amount` 1,501
       (*K4P*, T4127 January 2026 table 8.23); ON tax reduction `tax_reduction_basic` 300 and
       `tax_reduction_dependant` 554 (2025's 544 indexed 1.9 %; a reading of T4032ON gave 575 —
       to check) and the Ontario Health Premium tiers (20,000 / 36,000 / 48,000 / 72,000 /
-      200,000 at 6 / 6 / 25 / 25 / 25 %, maxima 300 / 450 / 600 / 750 / 900).
+      200,000 at 6 / 6 / 25 / 25 / 25 %, maxima 300 / 450 / 600 / 750 / 900); BC tax reduction
+      `tax_reduction_basic` 575, `tax_reduction_threshold` 25,570, `tax_reduction_rate` 0.0356
+      (2026 figures, while the seeded BC brackets are still 2025's).

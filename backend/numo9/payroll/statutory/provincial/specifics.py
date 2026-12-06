@@ -113,11 +113,34 @@ def ontario_reduction(work: Work, t4: Decimal, v1: Decimal) -> Decimal:
     )
 
 
+def income_tested_reduction(work: Work, t4: Decimal, v1: Decimal) -> Decimal:
+    """*S* (British Columbia) — the lesser of T4 and the basic reduction, which falls by rate ×
+    (A − threshold) above the threshold, down to 0."""
+    constants = work.constants
+    basic = figure(constants, "tax_reduction_basic")
+    threshold = figure(constants, "tax_reduction_threshold")
+    rate = figure(constants, "tax_reduction_rate")
+    a = work.details["A"]
+    if a <= threshold:
+        allowed = basic
+        working = f"min({money(t4)}, {money(basic)})"
+    else:
+        allowed = floor0(basic - (a - threshold) * rate)
+        working = (
+            f"min({money(t4)}, max(0, {money(basic)} − ({money(a)} − {money(threshold)}) × "
+            f"{number(rate)}))"
+        )
+    return work.add(
+        "S", min(t4, allowed), formula("S", "provincial tax reduction"), working=working
+    )
+
+
 Reduction = Callable[[Work, Decimal, Decimal], Decimal]
 
 #: *S* formulas by province (the figures are data; the shape of the formula is the province's).
 REDUCTIONS: dict[str, Reduction] = {
     "ON": ontario_reduction,
+    "BC": income_tested_reduction,
 }
 
 
