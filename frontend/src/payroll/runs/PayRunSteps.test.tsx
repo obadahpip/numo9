@@ -6,6 +6,7 @@ import { serveJson } from "@/banking/fixtures";
 import { renderWithIntl } from "@/test/intl";
 
 import { expectNoAxeViolations } from "../../../../packages/ui/src/test/axe";
+import { eftSummary } from "../eft/fixtures";
 import { approvedRun, postedRun, RUN_ID, submittedRun } from "./fixtures";
 import { PayRunWizardScreen } from "./PayRunWizardScreen";
 import { runUrl, stepOf } from "./runApi";
@@ -163,6 +164,7 @@ it("posts after the typed confirmation, once, and shows the result card", async 
       posted = true;
       return { body: postedRun() };
     }
+    if (url.includes("/eft-file")) return { body: eftSummary() };
     return { body: posted ? postedRun() : approvedRun() };
   });
   const { container } = renderWithIntl(<PayRunWizardScreen org="org-1" id={RUN_ID} />);
@@ -188,11 +190,11 @@ it("posts after the typed confirmation, once, and shows the result card", async 
     "/o/org-1/accounting/journals/j-1482",
   );
   expect(within(card).getByText(/Payroll register/)).toHaveAttribute("aria-disabled", "true");
-  expect(within(card).getByText(/Direct-deposit file \(CPA 005\)/)).toHaveAttribute(
-    "aria-disabled",
-    "true",
-  );
-  expect(within(card).getByText("Not available yet — comes with N-06")).toBeInTheDocument();
+  // N-06-T10: the direct-deposit file panel replaces the disabled link.
+  expect(
+    await within(card).findByRole("heading", { name: "Download direct-deposit file" }),
+  ).toBeInTheDocument();
+  expect(within(card).queryByText(/comes with N-06/)).toBeNull();
   expect(within(card).getAllByText("Not available yet — comes with N-05")).toHaveLength(2);
   expect(within(card).getByRole("button", { name: "Post run…" })).toBeDisabled();
   const postCalls = calls.filter((c) => c.method === "POST");

@@ -84,7 +84,8 @@ export interface PayRunSummary {
   reverses: { id: string; number: string } | null;
   reversal: { id: string; number: string } | null;
   allowed_actions: string[];
-  can: { approve: boolean; post: boolean; prepare?: boolean };
+  /** `eft`: may create / download the direct-deposit file (N-06). */
+  can: { approve: boolean; post: boolean; prepare?: boolean; eft?: boolean };
   /** Post answers only: false when the run was already posted (a repeated request). */
   created?: boolean;
 }

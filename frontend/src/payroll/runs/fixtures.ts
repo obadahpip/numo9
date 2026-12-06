@@ -7,7 +7,7 @@ export const RUN_ID = "5d0b0c7e-2f4c-4b7f-9b1a-0c6f1d2e3a45";
 const LINKS_BEFORE: PayRunSummary["links"] = [
   { key: "journal", available: false, available_after: null, href: null },
   { key: "register", available: false, available_after: "N-05", href: null },
-  { key: "eft", available: false, available_after: "N-06", href: null },
+  { key: "eft", available: false, available_after: null, href: null },
   { key: "stubs", available: false, available_after: "N-05", href: null },
 ];
 
@@ -64,7 +64,7 @@ export function submittedRun(overrides: Partial<PayRunSummary> = {}): PayRunSumm
     reverses: null,
     reversal: null,
     allowed_actions: ["approve", "send_back"],
-    can: { approve: true, post: true },
+    can: { approve: true, post: true, eft: true },
     ...overrides,
   };
 }
@@ -100,7 +100,14 @@ export function postedRun(overrides: Partial<PayRunSummary> = {}): PayRunSummary
         available_after: null,
         href: "/o/org-1/accounting/journals/j-1482",
       },
-      ...LINKS_BEFORE.slice(1),
+      LINKS_BEFORE[1] as PayRunSummary["links"][number],
+      {
+        key: "eft",
+        available: true,
+        available_after: null,
+        href: `/o/org-1/payroll/runs/${RUN_ID}#eft-file`,
+      },
+      LINKS_BEFORE[3] as PayRunSummary["links"][number],
     ],
     allowed_actions: ["mark_paid", "reverse"],
     created: true,

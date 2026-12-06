@@ -25783,3 +25783,228 @@ msgstr ""
 
 msgid "Write the date as YYYY-MM-DD."
 msgstr ""
+
+msgid "EFT files"
+msgstr ""
+
+msgid "Payroll direct deposit"
+msgstr ""
+
+msgid "Supplier payments"
+msgstr ""
+
+msgid "CR LF after each record"
+msgstr ""
+
+msgid "LF after each record"
+msgstr ""
+
+msgid "No separator (continuous)"
+msgstr ""
+
+msgid "Blank"
+msgstr ""
+
+msgid "Zeros in numeric fields"
+msgstr ""
+
+msgid "Canadian dollar"
+msgstr ""
+
+msgid "US dollar"
+msgstr ""
+
+msgid "used for"
+msgstr ""
+
+msgid "paid from"
+msgstr ""
+
+msgid "bank (institution number)"
+msgstr ""
+
+msgid "originator ID (last 4)"
+msgstr ""
+
+msgid "short name"
+msgstr ""
+
+msgid "long name"
+msgstr ""
+
+msgid "return account (last 4)"
+msgstr ""
+
+msgid "record separator"
+msgstr ""
+
+msgid "unused segments"
+msgstr ""
+
+msgid "upper case only"
+msgstr ""
+
+msgid "EFT originator"
+msgstr ""
+
+msgid "EFT originators"
+msgstr ""
+
+msgid "Give the originator a name."
+msgstr ""
+
+msgid "The originator ID is 10 letters or digits, as your bank gave it."
+msgstr ""
+
+msgid "The institution number is 3 digits."
+msgstr ""
+
+msgid "The destination data centre is 5 digits."
+msgstr ""
+
+msgid "The transit number is 5 digits."
+msgstr ""
+
+msgid "The transaction code is 3 digits."
+msgstr ""
+
+msgid "The account number is 1 to 12 digits."
+msgstr ""
+
+msgid "Use 1 to %(size)s characters."
+msgstr ""
+
+msgid "Choose a bank account of this organisation."
+msgstr ""
+
+msgid "Use %(size)s digits."
+msgstr ""
+
+msgid "The %(field)s has no letters or digits the bank can read."
+msgstr ""
+
+msgid "%(payee)s: %(amount)s can't be paid by EFT — an EFT payment is between 0.01 and 99,999,999.99."
+msgstr ""
+
+msgid "%(payee)s: the %(field)s number is %(low)s to %(high)s digits."
+msgstr ""
+
+msgid "%(payee)s: the %(field)s number is %(low)s digits."
+msgstr ""
+
+msgid "Payment %(n)s has no payee name the bank can read."
+msgstr ""
+
+msgid "%(payee)s: the cross reference is longer than 19 characters."
+msgstr ""
+
+msgid "%(payee)s: the transaction code is 3 digits."
+msgstr ""
+
+msgid "%(payee)s: the due date %(date)s is before the file's date."
+msgstr ""
+
+msgid "last file creation number"
+msgstr ""
+
+msgid "Every file creation number of this originator is in use."
+msgstr ""
+
+msgid "Direct-deposit / EFT file created"
+msgstr ""
+
+msgid "EFT file replaced by a new one"
+msgstr ""
+
+msgid "EFT file downloaded"
+msgstr ""
+
+msgid "The file can't be created: %(count)s value(s) don't fit the bank format."
+msgstr ""
+
+msgid "The file can't be created: %(reason)s."
+msgstr ""
+
+msgid "The file didn't pass validation and wasn't saved."
+msgstr ""
+
+msgid "Generated"
+msgstr ""
+
+msgid "Replaced"
+msgstr ""
+
+msgid "source type"
+msgstr ""
+
+msgid "source ID"
+msgstr ""
+
+msgid "creation date"
+msgstr ""
+
+msgid "checksum (SHA-256)"
+msgstr ""
+
+msgid "not in the file"
+msgstr ""
+
+msgid "replaced by"
+msgstr ""
+
+msgid "reason replaced"
+msgstr ""
+
+msgid "replaced at"
+msgstr ""
+
+msgid "downloads"
+msgstr ""
+
+msgid "last downloaded"
+msgstr ""
+
+msgid "EFT file"
+msgstr ""
+
+msgid "Paid by cheque"
+msgstr ""
+
+msgid "No net pay"
+msgstr ""
+
+msgid "No bank details"
+msgstr ""
+
+msgid "Bank details waiting for verification"
+msgstr ""
+
+msgid "Bank details not verified"
+msgstr ""
+
+msgid "Post %(run)s first: the direct-deposit file pays a posted run's net pay."
+msgstr ""
+
+msgid "Choose an active payroll EFT originator (the bank that sends the deposits)."
+msgstr ""
+
+msgid "Verify the bank details of %(names)s, or pay them by cheque, before creating the direct-deposit file."
+msgstr ""
+
+msgid "Say why the direct-deposit file is created again (for example, the bank rejected it)."
+msgstr ""
+
+msgid "No one in %(run)s is paid by direct deposit: there is no file to create."
+msgstr ""
+
+msgid "There's no EFT originator with this id in this organisation."
+msgstr ""
+
+msgid "This pay run has no direct-deposit file yet: create it first."
+msgstr ""
+
+msgid "Create and download the direct-deposit (CPA 005) file of a posted pay run — the file holds employees' bank account numbers"
+msgstr ""
+
+msgid "Set up EFT originators: the bank, originator ID, data centre and return account the bank gave for its EFT service"
+msgstr ""

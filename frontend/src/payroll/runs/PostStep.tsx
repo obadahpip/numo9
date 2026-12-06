@@ -10,9 +10,10 @@
  * the first result with `created: false`). Refusals are shown as the server words them (Payroll
  * lock date, missing GL mapping, already posted).
  *
- * After posting: the result card — status chip, who and when, the journal link, and the payroll
- * register, direct-deposit file and pay stubs shown as not available yet ("comes with N-05 /
- * N-06") until those deliverables exist. Post is off from then on.
+ * After posting: the result card — status chip, who and when, the journal link, the
+ * direct-deposit file panel (N-06-T10: bank selector, summary, create and download), and the
+ * payroll register and pay stubs shown as not available yet ("comes with N-05") until that
+ * deliverable exists. Post is off from then on.
  */
 import { Button, Dialog } from "@numo9/ui";
 import Link from "next/link";
@@ -21,6 +22,7 @@ import { useId, useRef, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
 
+import { EftFilePanel } from "../eft/EftFilePanel";
 import { formatDay, formatMoney, formatPeriod } from "./format";
 import { rm } from "./messages";
 import { payRunApi, refusalMessage, type PayRunSummary, type ResultLink } from "./runApi";
@@ -118,7 +120,11 @@ export function PostStep({ org, run, onChange }: Readonly<Props>) {
           <ul className="flex flex-col gap-2">
             {run.links.map((link) => (
               <li key={link.key} className="flex flex-wrap items-center gap-3 text-sm">
-                {link.available && link.href ? (
+                {link.key === "eft" && link.available ? (
+                  <div className="w-full">
+                    <EftFilePanel org={org} runId={run.id} canGenerate={Boolean(run.can.eft)} />
+                  </div>
+                ) : link.available && link.href ? (
                   <Link href={link.href} className="font-semibold text-fg-link underline">
                     {linkLabel(link)}
                   </Link>

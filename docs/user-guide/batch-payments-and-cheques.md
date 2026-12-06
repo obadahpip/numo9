@@ -51,7 +51,10 @@ On the batch, **Generate EFT file**:
   received** by any discount — and each bill becomes *Partially paid* or *Paid*;
 - the CPA 005 file is written: one header, the payments (one per supplier, six to a record) and the
   trailer with the totals, in 1464-character records. Its **file creation number** is the bank
-  account's next one — the same number is never sent twice unless that batch is cancelled.
+  account's next one — the same number is never sent twice unless that batch is cancelled. If payroll direct deposit (see
+[Direct-deposit file](direct-deposit-file.md)) uses the same originator ID on the same bank
+account, the numbers its files used are skipped too: both kinds of file are written by the same
+shared CPA 005 builder.
 
 **Download** the file and upload it in your bank's business banking. Compare the **SHA-256
 checksum** shown with the one your bank shows, if it does. Then **Mark as sent**, and **Confirm

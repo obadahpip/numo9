@@ -14,8 +14,9 @@ full run API (N-02-T13).
   and the extra-pay-date flag), pay date, totals (gross, deductions, net, employer cost,
   **approval amount** = gross + employer cost, cash needed), the **limit indicator** for the
   signed-in user, the approval history, the journal once posted, the result links (journal;
-  register, EFT file and stubs not available yet — N-05 / N-06), allowed actions and what the user
-  may do. ``DELETE runs/<id>`` discards a draft or calculated run (``payroll.runs.prepare``).
+  the EFT file panel once posted, N-06; register and stubs not available yet — N-05), allowed
+  actions and what the user may do. ``DELETE runs/<id>`` discards a draft or calculated run
+  (``payroll.runs.prepare``).
 - ``GET runs/<id>/lines`` — the hours & earnings grid: one row per employee with pay basis,
   rate, days paid of days in the period, hours, figures and items; ``PATCH`` ``{"changes": [{"op":
   "set_hours" | "add_item" | "change_item" | "remove_item" | "add_worker" | "remove_line", …}]}``
@@ -70,7 +71,7 @@ WRITE = "payroll.core.write"
 RESULT_LINKS: tuple[tuple[str, str], ...] = (
     ("journal", ""),
     ("register", "N-05"),
-    ("eft", "N-06"),
+    ("eft", ""),  # N-06: the direct-deposit file panel of step 5, once the run is posted
     ("stubs", "N-05"),
 )
 
@@ -132,6 +133,19 @@ def _links(run: PayRun) -> list[dict[str, Any]]:
                     ),
                 }
             )
+        elif key == "eft":
+            links.append(
+                {
+                    "key": key,
+                    "available": posted,
+                    "available_after": None,
+                    "href": (
+                        f"/o/{run.organisation.public_id}/payroll/runs/{run.public_id}#eft-file"
+                        if posted
+                        else None
+                    ),
+                }
+            )
         else:
             links.append({"key": key, "available": False, "available_after": after, "href": None})
     return links
@@ -159,6 +173,8 @@ def summary(run: PayRun, user: Any) -> dict[str, Any]:
         "approve": bool(user and has_perm(user, organisation, RUNS_APPROVE.key)),
         "post": bool(user and has_perm(user, organisation, RUNS_POST.key)),
         "prepare": bool(user and has_perm(user, organisation, RUNS_PREPARE.key)),
+        # N-06: create / download the direct-deposit file (numo9.eft.permissions).
+        "eft": bool(user and has_perm(user, organisation, "payroll.eft.generate")),
     }
     journal = run.journal
     reversal = PayRun._base_manager.filter(reverses=run).first()

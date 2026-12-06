@@ -66,11 +66,11 @@ def test_summary_for_the_post_step(ctx: dict[str, Any]) -> None:
     assert [s["action"] for s in body["history"]] == ["submitted", "approved"]
     assert body["approved_by"] == "Omar Haddad" and body["journal"] is None
     assert body["allowed_actions"] == ["post", "send_back"]
-    assert body["can"] == {"approve": True, "post": True, "prepare": True}
+    assert body["can"] == {"approve": True, "post": True, "prepare": True, "eft": True}
     assert body["links"] == [
         {"key": "journal", "available": False, "available_after": None, "href": None},
         {"key": "register", "available": False, "available_after": "N-05", "href": None},
-        {"key": "eft", "available": False, "available_after": "N-06", "href": None},
+        {"key": "eft", "available": False, "available_after": None, "href": None},
         {"key": "stubs", "available": False, "available_after": "N-05", "href": None},
     ]
 
@@ -87,6 +87,12 @@ def test_post_needs_the_typed_confirmation_then_posts_once(ctx: dict[str, Any]) 
     assert journal_link["available"] and journal_link["href"] == (
         f"/o/{ctx['org'].public_id}/accounting/journals/{body['journal']['id']}"
     )
+    assert body["links"][2] == {
+        "key": "eft",
+        "available": True,
+        "available_after": None,
+        "href": f"/o/{ctx['org'].public_id}/payroll/runs/{ctx['run'].public_id}#eft-file",
+    }
     assert body["allowed_actions"] == ["mark_paid", "reverse"]
     again = client.post(f"{ctx['base']}/post", {"confirmation": "2026-01"}, "application/json")
     assert again.status_code == 200 and again.json()["created"] is False
