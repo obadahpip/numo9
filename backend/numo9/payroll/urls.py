@@ -27,6 +27,11 @@ urlpatterns = [
     path(RUN, R.PayRunSummaryView.as_view(), name="payroll-run-summary"),
     path(f"{RUN}/lines", R.PayRunLinesView.as_view(), name="payroll-run-lines"),
     path(f"{RUN}/preflight", R.PayRunPreflightView.as_view(), name="payroll-run-preflight"),
+    path(
+        f"{RUN}/import-timesheets",
+        R.PayRunImportTimesheetsView.as_view(),
+        name="payroll-run-import-timesheets",
+    ),
     path(f"{RUN}/calculate", R.PayRunCalculateView.as_view(), name="payroll-run-calculate"),
     path(f"{RUN}/submit", R.PayRunSubmitView.as_view(), name="payroll-run-submit"),
     path(f"{RUN}/approve", R.PayRunApproveView.as_view(), name="payroll-run-approve"),

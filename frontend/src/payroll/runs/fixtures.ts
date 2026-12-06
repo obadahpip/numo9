@@ -1,5 +1,5 @@
 /** Pay-run answers for the step 4–5 tests (same shapes as `GET /payroll/runs/<id>`). */
-import type { PayRunSummary, Preflight } from "./runApi";
+import type { GridLine, ImportedHours, PayRunSummary, Preflight, RunGrid } from "./runApi";
 
 export const RUN_ID = "5d0b0c7e-2f4c-4b7f-9b1a-0c6f1d2e3a45";
 
@@ -203,4 +203,127 @@ export function preflight(overrides: Partial<Preflight> = {}): Preflight {
 export function preflightClear(): Preflight {
   const all = preflight();
   return { ...all, ok: true, blocking: 0, checks: all.checks.filter((c) => c.severity !== "fix") };
+}
+
+/** Liam Roy, hourly 25.00, 80 hours generated (N-02-T16 grid). */
+export function gridLine(overrides: Partial<GridLine> = {}): GridLine {
+  return {
+    id: "line-liam",
+    worker: { id: "w-liam", name: "Liam Roy", employee_number: "E-0007" },
+    province: "ON",
+    department: "Warehouse",
+    pay_basis: "hourly",
+    rate: "25.0000",
+    hours: "80.00",
+    days_paid: 14,
+    days_in_period: 14,
+    gross: "2000.00",
+    benefits: "0.00",
+    employee_deductions: "0.00",
+    employer_contributions: "0.00",
+    net: "2000.00",
+    items: [
+      {
+        id: "item-liam-hourly",
+        kind: "earning",
+        code: "hourly",
+        description: "Regular hours",
+        quantity: "80.00",
+        rate: "25.0000",
+        amount: "2000.00",
+        manual: false,
+      },
+    ],
+    ...overrides,
+  };
+}
+
+const MAYA_LINE: GridLine = gridLine({
+  id: "line-maya",
+  worker: { id: "w-maya", name: "Maya Chen", employee_number: "E-0001" },
+  department: "Operations",
+  pay_basis: "salary",
+  rate: "68000.0000",
+  hours: "0.00",
+  gross: "2615.38",
+  net: "2615.38",
+  items: [
+    {
+      id: "item-maya-salary",
+      kind: "earning",
+      code: "salary",
+      description: "Salary",
+      quantity: "14.00",
+      rate: "2615.3800",
+      amount: "2615.38",
+      manual: false,
+    },
+  ],
+});
+
+/** Ana Silva joined on day 6: 61,000.00 ÷ 26 = 2,346.15 × 9 / 14 = 1,508.24. */
+const ANA_LINE: GridLine = gridLine({
+  id: "line-ana",
+  worker: { id: "w-ana", name: "Ana Silva", employee_number: "E-0012" },
+  pay_basis: "salary",
+  rate: "61000.0000",
+  hours: "0.00",
+  days_paid: 9,
+  gross: "1508.24",
+  net: "1508.24",
+  items: [
+    {
+      id: "item-ana-salary",
+      kind: "earning",
+      code: "salary",
+      description: "Salary",
+      quantity: "9.00",
+      rate: "2346.1500",
+      amount: "1508.24",
+      manual: false,
+    },
+  ],
+});
+
+export function grid(overrides: Partial<RunGrid> = {}): RunGrid {
+  return {
+    run: { id: RUN_ID, number: "2026-25", status: "draft", stale: false, editable: true },
+    lines: [MAYA_LINE, gridLine(), ANA_LINE],
+    totals: {
+      gross: "6123.62",
+      employee_deductions: "0.00",
+      employer_contributions: "0.00",
+      net: "6123.62",
+    },
+    ...overrides,
+  };
+}
+
+/** The grid after "Import approved timesheets": Liam's 76.50 approved hours. */
+export function importedGrid(): RunGrid & { imported: ImportedHours[] } {
+  const liam = gridLine({
+    hours: "76.50",
+    gross: "1912.50",
+    net: "1912.50",
+    items: [
+      {
+        id: "item-liam-hourly",
+        kind: "earning",
+        code: "hourly",
+        description: "Approved timesheet hours",
+        quantity: "76.50",
+        rate: "25.0000",
+        amount: "1912.50",
+        manual: true,
+      },
+    ],
+  });
+  return {
+    ...grid({ lines: [MAYA_LINE, liam, ANA_LINE] }),
+    imported: [
+      { line: "line-maya", worker: "Maya Chen", action: "salaried", hours: "4.00", entries: 1 },
+      { line: "line-liam", worker: "Liam Roy", action: "imported", hours: "76.50", entries: 9 },
+      { line: "line-ana", worker: "Ana Silva", action: "no_time", hours: "0.00", entries: 0 },
+    ],
+  };
 }

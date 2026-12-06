@@ -169,6 +169,92 @@ export const payRunsApi = {
     apiRequest(runUrl(org, id), { method: "DELETE" }),
 };
 
+export interface GridItem {
+  id: string;
+  kind: "earning" | "deduction" | "benefit" | "statutory" | "employer";
+  code: string;
+  description: string;
+  quantity: string | null;
+  rate: string | null;
+  amount: string;
+  manual: boolean;
+}
+
+export interface GridLine {
+  id: string;
+  worker: { id: string; name: string; employee_number: string };
+  province: string;
+  department: string | null;
+  pay_basis: "salary" | "hourly" | "none";
+  rate: string | null;
+  hours: string;
+  days_paid: number;
+  days_in_period: number;
+  gross: string;
+  benefits: string;
+  employee_deductions: string;
+  employer_contributions: string;
+  net: string;
+  items: GridItem[];
+}
+
+export interface RunGrid {
+  run: { id: string; number: string; status: RunStatus; stale: boolean; editable: boolean };
+  lines: GridLine[];
+  totals: {
+    gross: string;
+    employee_deductions: string;
+    employer_contributions: string;
+    net: string;
+  };
+}
+
+export type GridChange =
+  | { op: "set_hours"; line: string; hours: string }
+  | {
+      op: "add_item";
+      line: string;
+      kind: "earning" | "deduction";
+      code: string;
+      amount: string;
+      description?: string;
+    }
+  | { op: "remove_item"; item: string };
+
+export interface ImportedHours {
+  line: string;
+  worker: string;
+  action: "imported" | "salaried" | "no_time" | "no_user";
+  hours: string;
+  entries: number;
+}
+
+export const runGridApi = {
+  get: (org: string, id: string): Promise<ApiResult<RunGrid>> =>
+    apiRequest<RunGrid>(runUrl(org, id, "lines")),
+  change: (
+    org: string,
+    id: string,
+    changes: GridChange[],
+  ): Promise<ApiResult<RunGrid | RunRefusal>> =>
+    apiRequest<RunGrid | RunRefusal>(runUrl(org, id, "lines"), {
+      method: "PATCH",
+      body: { changes },
+    }),
+  importTimesheets: (
+    org: string,
+    id: string,
+  ): Promise<ApiResult<(RunGrid & { imported: ImportedHours[] }) | RunRefusal>> =>
+    apiRequest<(RunGrid & { imported: ImportedHours[] }) | RunRefusal>(
+      runUrl(org, id, "import-timesheets"),
+      { method: "POST" },
+    ),
+};
+
+export function isGrid(body: unknown): body is RunGrid {
+  return typeof body === "object" && body !== null && "lines" in body && "run" in body;
+}
+
 export function isSummary(body: unknown): body is PayRunSummary {
   return typeof body === "object" && body !== null && "totals" in body && "number" in body;
 }

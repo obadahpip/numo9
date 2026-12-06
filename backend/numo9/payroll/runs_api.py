@@ -21,6 +21,9 @@ full run API (N-02-T13).
   "set_hours" | "add_item" | "change_item" | "remove_item" | "add_worker" | "remove_line", …}]}``
   applies them all or none (the run becomes stale when calculated). ``payroll.runs.prepare``.
 - ``GET runs/<id>/preflight`` — the pre-flight checklist (N-02-T06).
+- ``POST runs/<id>/import-timesheets`` — the period's approved J-02 timesheet hours become the
+  hourly employees' regular hours (``numo9.payroll.timesheet_import``, N-02-T16, gap-51); the
+  answer is the import report and the grid. ``payroll.runs.prepare``.
 - ``POST runs/<id>/calculate`` — a regular run is (re)populated, then the registered
   ``CALCULATORS`` run on every line (N-04's statutory engine registers there; until then only
   what exists is calculated) and the totals are summed; ``submit`` (``payroll.runs.prepare``);
@@ -884,3 +887,26 @@ PayRunMarkPaidView = _action_view("mark_paid", RUNS_POST.key, "Mark a posted pay
 PayRunReverseView = _action_view(
     "reverse", RUNS_POST.key, "Reverse a posted pay run (a linked reversal run negates it)"
 )
+
+
+class PayRunImportTimesheetsView(APIView):
+    queryset = PayRun._base_manager.none()
+
+    @requires_permission(RUNS_PREPARE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payroll_run_import_timesheets",
+        summary="Bring the period's approved timesheet hours into the run (gap-51)",
+        request=None,
+        responses={200: OpenApiTypes.OBJECT, 409: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .timesheet_import import import_timesheets
+
+        run = _run(public_id)
+        try:
+            report = import_timesheets(run, acting_user())
+        except PayRunRefused as error:
+            return refused(error)
+        run.refresh_from_db()
+        return Response({"imported": [r.as_dict() for r in report], **grid(run)})

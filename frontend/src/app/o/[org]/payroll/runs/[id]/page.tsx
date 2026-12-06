@@ -21,14 +21,19 @@ export default async function PayRunPage({
   searchParams,
 }: {
   params: Promise<Params>;
-  searchParams: Promise<{ step?: string }>;
+  searchParams: Promise<{ step?: string; worker?: string }>;
 }) {
   const { org, id } = await params;
-  const { step } = await searchParams;
+  const { step, worker } = await searchParams;
   if (!ORG_SLUG.test(org) || !ID.test(id)) notFound();
   return (
     <AppShell org={org} modulePath="payroll/settings">
-      <PayRunWizardScreen org={org} id={id} initialStep={Number(step) || undefined} />
+      <PayRunWizardScreen
+        org={org}
+        id={id}
+        initialStep={Number(step) || undefined}
+        focusWorker={worker}
+      />
     </AppShell>
   );
 }

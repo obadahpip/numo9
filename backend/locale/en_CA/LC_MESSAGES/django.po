@@ -25252,3 +25252,6 @@ msgstr ""
 
 msgid "Use year=2026, or from=2026-12-01 and count=6."
 msgstr ""
+
+msgid "Approved timesheet hours"
+msgstr ""

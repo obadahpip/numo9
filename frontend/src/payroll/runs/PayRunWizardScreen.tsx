@@ -4,8 +4,8 @@
  * Pay-run wizard, `/o/:org/payroll/runs/:id`: the stepper, the step the run's status belongs to —
  * Period & pre-flight for a draft (N-02-T15), Approve for a submitted run, Post & pay for an
  * approved, posted, paid or voided one (N-02-T18) — and the persistent summary rail. A draft or
- * calculated run may go back to earlier steps (`?step=1`); step 2 (hours & earnings) is N-02-T16,
- * step 3 (review) N-02-T17.
+ * calculated run may go back to earlier steps (`?step=1`); step 2 is hours & earnings (N-02-T16,
+ * `?worker=` focuses an employee's row), step 3 (review, N-02-T17 — needs N-04) isn't built yet.
  */
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
@@ -14,6 +14,7 @@ import { useFormatMessage } from "@/i18n";
 
 import { ApproveStep } from "./ApproveStep";
 import { formatPeriod } from "./format";
+import { HoursStep } from "./HoursStep";
 import { rm } from "./messages";
 import { PeriodStep } from "./PeriodStep";
 import { PostStep } from "./PostStep";
@@ -33,7 +34,8 @@ export function PayRunWizardScreen({
   org,
   id,
   initialStep,
-}: Readonly<{ org: string; id: string; initialStep?: number }>) {
+  focusWorker,
+}: Readonly<{ org: string; id: string; initialStep?: number; focusWorker?: string }>) {
   const fm = useFormatMessage();
   const locale = useLocale();
   const [run, setRun] = useState<PayRunSummary | null>(null);
@@ -85,7 +87,17 @@ export function PayRunWizardScreen({
           {step === 1 && <PeriodStep org={org} run={run} onNext={() => goTo(2)} />}
           {step === 4 && <ApproveStep org={org} run={run} onChange={setRun} />}
           {step === 5 && <PostStep org={org} run={run} onChange={setRun} />}
-          {(step === 2 || step === 3) && (
+          {step === 2 && (
+            <HoursStep
+              org={org}
+              run={run}
+              onChange={setRun}
+              onBack={() => goTo(1)}
+              onNext={() => goTo(3)}
+              focusWorker={focusWorker}
+            />
+          )}
+          {step === 3 && (
             <p className="text-sm text-fg-muted">
               {fm(rm.earlierSteps, { status: run.status_label.toLowerCase() })}
             </p>
