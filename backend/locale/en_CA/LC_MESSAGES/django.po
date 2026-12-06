@@ -27708,3 +27708,12 @@ msgstr ""
 
 msgid "Keep this copy with your tax records. The payer filed the same information with the Canada Revenue Agency. The SIN is truncated on this copy."
 msgstr ""
+
+msgid "This slip has been replaced: change the current one."
+msgstr ""
+
+msgid "The year is reviewed: reopen it to correct a slip."
+msgstr ""
+
+msgid "Nothing changed on the slip."
+msgstr ""
