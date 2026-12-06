@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2025   Remaining: 762   Progress: 72.66%
+TOTAL ATOMIC TASKS: 2787   Completed: 2026   Remaining: 761   Progress: 72.69%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2444,7 +2444,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-01-T17 — Docs: accountant guide page "Set up your services"
 
 [P-01]
-❌ P-01-T01 — ADR-005 Stripe Connect topology (Express + direct charges; Standard OAuth alternative; application fee default 0)
+✅ P-01-T01 — ADR-005 Stripe Connect topology (Express + direct charges; Standard OAuth alternative; application fee default 0)
 ❌ P-01-T02 — Figma: Payments settings, onboarding steps, status panel, health card
 ❌ P-01-T03 — PaymentGatewayAccount model (owner org or practice, provider stripe, stripe_account_id, mode test/live, charges_enabled, payouts_enabled, requirements JSON, methods enabled, clearing_account, fee_account, status) + migration
 ❌ P-01-T04 — OrgPaymentGateway service interface + StripeConnectGateway impl (create account, account link / embedded session, refresh status)
