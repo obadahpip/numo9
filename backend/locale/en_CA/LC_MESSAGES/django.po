@@ -29506,3 +29506,11 @@ msgstr ""
 #, python-format
 msgid "%(tax)s — %(start)s to %(end)s"
 msgstr ""
+
+#, python-format
+msgid "Québec source deductions — %(start)s to %(end)s"
+msgstr ""
+
+#, python-format
+msgid "Payroll source deductions — %(start)s to %(end)s"
+msgstr ""

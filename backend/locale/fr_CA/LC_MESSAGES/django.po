@@ -31363,3 +31363,11 @@ msgstr "obligations fiscales"
 #, python-format
 msgid "%(tax)s — %(start)s to %(end)s"
 msgstr "%(tax)s — du %(start)s au %(end)s"
+
+#, python-format
+msgid "Québec source deductions — %(start)s to %(end)s"
+msgstr "Retenues à la source du Québec — du %(start)s au %(end)s"
+
+#, python-format
+msgid "Payroll source deductions — %(start)s to %(end)s"
+msgstr "Retenues à la source sur la paie — du %(start)s au %(end)s"

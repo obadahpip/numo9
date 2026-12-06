@@ -12,6 +12,13 @@ period, due date, ``amount_due``, ``paid_elsewhere``, ``return_filed``, details 
   refund expected (never payable); ``return_filed`` tells the pre-flight; due date = the period's
   payment due date (G-03a). An obligation appears once the period's return is prepared (the
   return computes the lines); a stopped registration keeps its last period.
+- **Payroll source deductions** (T05, ``build_payroll``) — every N-07 ``Remittance`` (CRA rows:
+  CPP + CPP2 + EI, employee and employer, + income tax; Revenu Québec rows: QPP, QPIP, Québec
+  tax, HSF) with something to remit: amount due = the remittance amount, due date = its
+  (business-day rolled) due date — per remitter type, so an accelerated remitter has several a
+  month —, the components in ``details`` (PD7A order) with the remitter type, gross payroll,
+  employees and runs; ``paid_elsewhere`` = what the remittance shows paid beyond this
+  obligation's tax payments (N-07's manual record).
 """
 
 from __future__ import annotations
@@ -119,10 +126,77 @@ def build_sales_tax(organisation: Any) -> list[TaxObligation]:
     return touched
 
 
+def _paid_beyond(organisation: Any, natural_key: str, source_paid: Decimal) -> Decimal:
+    """What the source shows paid beyond this obligation's own (confirmed) tax payments."""
+    current = (
+        TaxObligation.objects.filter(natural_key=natural_key, deleted_at__isnull=True)
+        .values_list("amount_paid", flat=True)
+        .first()
+    )
+    return max(money(source_paid) - money(current or ZERO), ZERO)
+
+
+def build_payroll(organisation: Any) -> list[TaxObligation]:
+    """Payroll source-deduction obligations from the N-07 remittances (module docstring)."""
+    from numo9.remittances.models import AGENCY_FIELDS, Remittance
+
+    touched: list[TaxObligation] = []
+    with org_context(organisation):
+        rows = (
+            Remittance.objects.filter(deleted_at__isnull=True)
+            .select_related("registration")
+            .order_by("due_date", "agency")
+        )
+        for remittance in rows:
+            amount = money(remittance.amount)
+            if amount <= ZERO and money(remittance.paid_amount) <= ZERO:
+                continue
+            key = f"{ObligationKind.PAYROLL_REMITTANCE}:{remittance.public_id}"
+            rq = remittance.agency == Agency.RQ
+            label = (
+                _("Québec source deductions — %(start)s to %(end)s")
+                if rq
+                else _("Payroll source deductions — %(start)s to %(end)s")
+            ) % {
+                "start": remittance.period_start.isoformat(),
+                "end": remittance.period_end.isoformat(),
+            }
+            touched.append(
+                upsert(
+                    organisation,
+                    key,
+                    kind=ObligationKind.PAYROLL_REMITTANCE,
+                    agency=Agency.RQ if rq else Agency.CRA,
+                    registration=remittance.registration,
+                    program_account=remittance.registration.number,
+                    label=label,
+                    period_start=remittance.period_start,
+                    period_end=remittance.period_end,
+                    due_date=remittance.due_date,
+                    amount_due=amount,
+                    paid_elsewhere=_paid_beyond(organisation, key, remittance.paid_amount),
+                    return_filed=True,
+                    source_type="remittances.remittance",
+                    source_ref=str(remittance.public_id),
+                    details={
+                        "remitter_type": remittance.remitter_type,
+                        "components": {
+                            field: f"{money(getattr(remittance, field)):.2f}"
+                            for field in AGENCY_FIELDS[remittance.agency]
+                        },
+                        "gross_payroll": f"{money(remittance.gross_payroll):.2f}",
+                        "employee_count": remittance.employee_count,
+                        "run_count": remittance.run_count,
+                    },
+                )
+            )
+    return touched
+
+
 Builder = Callable[[Any], list[TaxObligation]]
 
-#: Every builder, in order (T05 payroll and T06 corporate / provincial register themselves).
-BUILDERS: dict[str, Builder] = {"sales_tax": build_sales_tax}
+#: Every builder, in order (T06 corporate / provincial registers itself).
+BUILDERS: dict[str, Builder] = {"sales_tax": build_sales_tax, "payroll": build_payroll}
 
 
 def refresh(organisation: Any, kinds: Iterable[str] | None = None) -> list[TaxObligation]:
