@@ -8,6 +8,12 @@ export const pricingMessages = defineMessages({
     defaultMessage: "Packages and prices",
     description: "Pricing page heading and browser tab title",
   },
+  packagesHeading: {
+    id: "web.pricing.packagesHeading",
+    defaultMessage: "Choose a package",
+    description:
+      "Screen-reader heading of the package cards section (distinct from the page title, so the two regions have different names)",
+  },
   lead: {
     id: "web.pricing.lead",
     defaultMessage:

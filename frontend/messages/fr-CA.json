@@ -13322,7 +13322,8 @@
       "subscribeTo": "S'abonner maintenant à {package}",
       "unlimitedUsers": "Utilisateurs illimités",
       "users": "{count, plural, one {Jusqu'à # utilisateur} other {Jusqu'à # utilisateurs}}",
-      "yearly": "Annuel"
+      "yearly": "Annuel",
+      "packagesHeading": "Choisir un forfait"
     },
     "footer": {
       "about": "À propos",

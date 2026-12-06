@@ -13322,7 +13322,8 @@
       "subscribeTo": "Subscribe now to {package}",
       "unlimitedUsers": "Unlimited users",
       "users": "{count, plural, one {Up to # user} other {Up to # users}}",
-      "yearly": "Yearly"
+      "yearly": "Yearly",
+      "packagesHeading": "Choose a package"
     },
     "footer": {
       "about": "About",
