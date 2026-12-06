@@ -40,6 +40,7 @@ from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
 from numo9.orgsettings.validators import Province, normalise_phone
+from numo9.security.fields import EncryptedField
 from numo9.tenancy.models import OrgOwnedModel
 
 from . import boxes as box_catalogue
@@ -673,4 +674,293 @@ class T4ABoxMapping(AuditedModel, OrgOwnedModel):
                 "box",
                 _("Choose a T4A box for these payments (for example 048, 020 or 028)."),
                 "yearend.t4a_mapping.box",
+            )
+
+
+# ---- T5 worksheet (N-08-T11) -------------------------------------------------------------------
+
+
+class T5IncomeKind(models.TextChoices):
+    ELIGIBLE_DIVIDEND = "eligible_dividend", _("Eligible dividends")
+    OTHER_DIVIDEND = "other_dividend", _("Dividends other than eligible dividends")
+    INTEREST = "interest", _("Interest from Canadian sources")
+
+
+class T5RecipientType(models.TextChoices):
+    """CRA T5 recipient type codes."""
+
+    INDIVIDUAL = "1", _("Individual")
+    JOINT = "2", _("Joint account")
+    CORPORATION = "3", _("Corporation")
+    ASSOCIATION = "4", _("Association, trust, club or partnership")
+    GOVERNMENT = "5", _("Government or international organisation")
+
+
+#: Recipient types identified by a SIN (the others by a Business Number).
+SIN_RECIPIENT_TYPES: frozenset[str] = frozenset({T5RecipientType.INDIVIDUAL, T5RecipientType.JOINT})
+
+
+class T5AccountFlag(AuditedModel, OrgOwnedModel):
+    """A ledger account whose debits are T5 income paid (dividends declared / paid, interest
+    expense): the worksheet lists its journal lines of the year."""
+
+    account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        related_name="t5_flags",
+        verbose_name=_("account"),
+    )
+    kind = models.CharField(_("income"), max_length=20, choices=T5IncomeKind.choices)
+
+    class Meta:
+        ordering = ("kind", "account")
+        verbose_name = _("T5 account")
+        verbose_name_plural = _("T5 accounts")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "account"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="yearend_t5flag_one_per_account",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=T5IncomeKind.values), name="yearend_t5flag_kind_valid"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.account_id} → {self.kind}"
+
+
+class T5Recipient(AuditedModel, OrgOwnedModel):
+    """Someone the organisation paid dividends or interest to: recipient type (CRA code 1–5),
+    name (last / first name for people, the business name otherwise, second holder for a joint
+    account), the SIN (individual, joint) or the Business Number (others) stored with the S-03
+    ``EncryptedField`` — the last digits kept in clear for masked lists, never logged or
+    audited in clear — the B-01 contact journal lines are matched on, and the mailing address."""
+
+    recipient_type = models.CharField(
+        _("recipient type"), max_length=1, choices=T5RecipientType.choices
+    )
+    last_name = models.CharField(_("last name"), max_length=60, blank=True)
+    first_name = models.CharField(_("first name"), max_length=60, blank=True)
+    second_holder = models.CharField(_("second holder (joint account)"), max_length=120, blank=True)
+    business_name = models.CharField(_("business name"), max_length=120, blank=True)
+    sin = EncryptedField(_("SIN"), max_length=9, blank=True, default="", db_default="")
+    bn = EncryptedField(_("Business Number"), max_length=15, blank=True, default="", db_default="")
+    identifier_last = models.CharField(
+        _("last digits of the SIN or BN"), max_length=4, blank=True, editable=False
+    )
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="t5_recipients",
+        verbose_name=_("contact"),
+    )
+    address_line1 = models.CharField(_("address line 1"), max_length=100, blank=True)
+    address_line2 = models.CharField(_("address line 2"), max_length=100, blank=True)
+    city = models.CharField(_("city"), max_length=60, blank=True)
+    province = models.CharField(_("province or territory"), max_length=2, blank=True)
+    postal_code = models.CharField(_("postal code"), max_length=10, blank=True)
+    country = models.CharField(_("country"), max_length=3, default="CAN")
+
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"identifier_last"})
+    audit_scrub_text = True
+
+    class Meta:
+        ordering = ("last_name", "business_name", "first_name")
+        verbose_name = _("T5 recipient")
+        verbose_name_plural = _("T5 recipients")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(recipient_type__in=T5RecipientType.values),
+                name="yearend_t5recipient_type_valid",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation", "contact"),
+                condition=models.Q(deleted_at__isnull=True, contact__isnull=False),
+                name="yearend_t5recipient_one_per_contact",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.display_name
+
+    @property
+    def is_person(self) -> bool:
+        return self.recipient_type in SIN_RECIPIENT_TYPES
+
+    @property
+    def display_name(self) -> str:
+        if self.is_person:
+            name = ", ".join(p for p in (self.last_name, self.first_name) if p)
+            return f"{name} & {self.second_holder}" if self.second_holder else name
+        return self.business_name
+
+    @property
+    def identifier_masked(self) -> str:
+        """``*** *** 286`` (SIN) / ``****** 782`` (BN) / empty when missing."""
+        if not self.identifier_last:
+            return ""
+        return (
+            f"*** *** {self.identifier_last[-3:]}"
+            if self.is_person
+            else f"****** {self.identifier_last[-3:]}"
+        )
+
+    @property
+    def has_identifier(self) -> bool:
+        return bool(self.identifier_last)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        from numo9.orgsettings.validators import validate_business_number
+        from numo9.people.sin import check_number
+
+        super().clean()
+        errors: dict[str, ValidationError] = {}
+        for name in ("last_name", "first_name", "second_holder", "business_name"):
+            setattr(self, name, " ".join((getattr(self, name) or "").split()))
+        if self.recipient_type not in T5RecipientType.values:
+            errors["recipient_type"] = ValidationError(
+                _("Choose the recipient type."), code="yearend.t5_recipient.type"
+            )
+        elif self.is_person and not self.last_name:
+            errors["last_name"] = ValidationError(
+                _("Enter the recipient's last name."), code="yearend.t5_recipient.name"
+            )
+        elif not self.is_person and not self.business_name:
+            errors["business_name"] = ValidationError(
+                _("Enter the business name."), code="yearend.t5_recipient.name"
+            )
+        sin = re.sub(r"[\s-]", "", self.sin or "")
+        bn = re.sub(r"[\s-]", "", self.bn or "").upper()
+        if self.is_person:
+            bn = ""
+            if sin:
+                try:
+                    sin = check_number(sin)
+                except ValidationError as error:
+                    errors["sin"] = ValidationError(
+                        error.messages[0], code="yearend.t5_recipient.sin"
+                    )
+        else:
+            sin = ""
+            if bn and not (
+                re.fullmatch(r"\d{9}([A-Z]{2}\d{4})?", bn)
+                and _valid_bn(bn[:9], validate_business_number)
+            ):
+                errors["bn"] = ValidationError(
+                    _(
+                        "Enter the 9-digit Business Number (or its 15-character account), e.g. "
+                        "123456782."
+                    ),
+                    code="yearend.t5_recipient.bn",
+                )
+        if errors:
+            raise YearendError(errors)
+        self.sin, self.bn = sin, bn
+        identifier = sin or bn[:9]
+        self.identifier_last = identifier[-4:] if identifier else ""
+
+
+def _valid_bn(bn: str, validate: Any) -> bool:
+    try:
+        validate(bn)
+    except ValidationError:
+        return False
+    return True
+
+
+class T5PaymentSource(models.TextChoices):
+    LEDGER = "ledger", _("Ledger")
+    MANUAL = "manual", _("Entered on the worksheet")
+
+
+class T5Payment(AuditedModel, OrgOwnedModel):
+    """A dividend or interest payment on the T5 worksheet of a tax year: from a journal line on a
+    flagged account (``source`` ledger: the entry and the line id — journal lines have a composite
+    key, so the id is kept, not a foreign key) or entered by hand. ``recipient`` is matched from
+    the line's contact or chosen on the worksheet; a payment without a recipient blocks the T5."""
+
+    tax_year = models.PositiveSmallIntegerField(_("tax year"))
+    date = models.DateField(_("payment date"))
+    kind = models.CharField(_("income"), max_length=20, choices=T5IncomeKind.choices)
+    amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
+    recipient = models.ForeignKey(
+        T5Recipient,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="payments",
+        verbose_name=_("recipient"),
+    )
+    source = models.CharField(
+        _("source"), max_length=10, choices=T5PaymentSource.choices, default=T5PaymentSource.MANUAL
+    )
+    entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal entry"),
+    )
+    journal_line_id = models.BigIntegerField(_("journal line"), null=True, blank=True)
+    description = models.CharField(_("description"), max_length=200, blank=True)
+
+    class Meta:
+        ordering = ("tax_year", "date", "pk")
+        verbose_name = _("T5 payment")
+        verbose_name_plural = _("T5 payments")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(kind__in=T5IncomeKind.values),
+                name="yearend_t5payment_kind_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source__in=T5PaymentSource.values),
+                name="yearend_t5payment_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source=T5PaymentSource.MANUAL, journal_line_id__isnull=True)
+                | models.Q(source=T5PaymentSource.LEDGER, journal_line_id__isnull=False),
+                name="yearend_t5payment_line_by_source",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation", "journal_line_id"),
+                condition=models.Q(journal_line_id__isnull=False, deleted_at__isnull=True),
+                name="yearend_t5payment_one_per_line",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"T5 {self.tax_year} {self.kind} {self.amount}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        super().clean()
+        if self.amount is None or Decimal(self.amount) <= 0:
+            raise YearendError.on(
+                "amount", _("Enter an amount greater than zero."), "yearend.t5_payment.amount"
+            )
+        if self.date is None or self.date.year != int(self.tax_year or 0):
+            raise YearendError.on(
+                "date",
+                _("The payment date must be in the tax year %(year)s."),
+                "yearend.t5_payment.date",
+                year=self.tax_year,
+            )
+        if self.kind not in T5IncomeKind.values:
+            raise YearendError.on(
+                "kind", _("Choose dividends or interest."), "yearend.t5_payment.kind"
             )

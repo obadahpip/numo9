@@ -26287,3 +26287,108 @@ msgstr ""
 
 msgid "Slips can be rebuilt only while the year is open. Use an amendment instead."
 msgstr ""
+
+msgid "There's nothing with this id in this organisation."
+msgstr ""
+
+msgid "There's no such tax year."
+msgstr ""
+
+msgid "Choose dividends or interest."
+msgstr ""
+
+msgid "This account is already on the T5 worksheet."
+msgstr ""
+
+msgid "Payments on the worksheet name this recipient: move them first."
+msgstr ""
+
+msgid "Enter a valid value."
+msgstr ""
+
+msgid "A payment from the ledger changes in its journal, not here."
+msgstr ""
+
+msgid "A payment from the ledger goes away when its journal is reversed."
+msgstr ""
+
+msgid "Eligible dividends"
+msgstr ""
+
+msgid "Dividends other than eligible dividends"
+msgstr ""
+
+msgid "Individual"
+msgstr ""
+
+msgid "Joint account"
+msgstr ""
+
+msgid "Association, trust, club or partnership"
+msgstr ""
+
+msgid "Government or international organisation"
+msgstr ""
+
+msgid "income"
+msgstr ""
+
+msgid "T5 account"
+msgstr ""
+
+msgid "T5 accounts"
+msgstr ""
+
+msgid "recipient type"
+msgstr ""
+
+msgid "second holder (joint account)"
+msgstr ""
+
+msgid "business name"
+msgstr ""
+
+msgid "last digits of the SIN or BN"
+msgstr ""
+
+msgid "T5 recipient"
+msgstr ""
+
+msgid "T5 recipients"
+msgstr ""
+
+msgid "Choose the recipient type."
+msgstr ""
+
+msgid "Enter the recipient's last name."
+msgstr ""
+
+msgid "Enter the business name."
+msgstr ""
+
+msgid "Enter the 9-digit Business Number (or its 15-character account), e.g. 123456782."
+msgstr ""
+
+msgid "Ledger"
+msgstr ""
+
+msgid "Entered on the worksheet"
+msgstr ""
+
+msgid "T5 payment"
+msgstr ""
+
+msgid "T5 payments"
+msgstr ""
+
+msgid "Enter an amount greater than zero."
+msgstr ""
+
+msgid "The payment date must be in the tax year %(year)s."
+msgstr ""
+
+msgid "Choose who received the %(amount)s paid on %(date)s: a T5 needs a recipient."
+msgstr ""
+
+msgid "%(name)s has no SIN or Business Number: add it before the T5 is issued."
+msgstr ""

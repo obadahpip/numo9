@@ -28025,6 +28025,111 @@ msgstr "Choisissez une case du T4A pour ces paiements (par exemple 048, 020 ou 0
 msgid "Slips can be rebuilt only while the year is open. Use an amendment instead."
 msgstr "Les feuillets ne peuvent être recalculés que pendant que l’année est ouverte. Utilisez plutôt une modification."
 
+msgid "There's nothing with this id in this organisation."
+msgstr "Il n’y a rien avec cet identifiant dans cette organisation."
+
+msgid "There's no such tax year."
+msgstr "Cette année d’imposition n’existe pas."
+
+msgid "Choose dividends or interest."
+msgstr "Choisissez des dividendes ou des intérêts."
+
+msgid "This account is already on the T5 worksheet."
+msgstr "Ce compte figure déjà sur la feuille de travail T5."
+
+msgid "Payments on the worksheet name this recipient: move them first."
+msgstr "Des paiements de la feuille de travail indiquent ce bénéficiaire : déplacez-les d’abord."
+
+msgid "Enter a valid value."
+msgstr "Entrez une valeur valide."
+
+msgid "A payment from the ledger changes in its journal, not here."
+msgstr "Un paiement provenant du grand livre se modifie dans son écriture, pas ici."
+
+msgid "A payment from the ledger goes away when its journal is reversed."
+msgstr "Un paiement provenant du grand livre disparaît lorsque son écriture est contrepassée."
+
+msgid "Eligible dividends"
+msgstr "Dividendes déterminés"
+
+msgid "Dividends other than eligible dividends"
+msgstr "Dividendes autres que des dividendes déterminés"
+
+msgid "Individual"
+msgstr "Particulier"
+
+msgid "Joint account"
+msgstr "Compte conjoint"
+
+msgid "Association, trust, club or partnership"
+msgstr "Association, fiducie, club ou société de personnes"
+
+msgid "Government or international organisation"
+msgstr "Gouvernement ou organisation internationale"
+
+msgid "income"
+msgstr "revenu"
+
+msgid "T5 account"
+msgstr "compte T5"
+
+msgid "T5 accounts"
+msgstr "comptes T5"
+
+msgid "recipient type"
+msgstr "type de bénéficiaire"
+
+msgid "second holder (joint account)"
+msgstr "deuxième titulaire (compte conjoint)"
+
+msgid "business name"
+msgstr "nom de l’entreprise"
+
+msgid "last digits of the SIN or BN"
+msgstr "derniers chiffres du NAS ou du NE"
+
+msgid "T5 recipient"
+msgstr "bénéficiaire T5"
+
+msgid "T5 recipients"
+msgstr "bénéficiaires T5"
+
+msgid "Choose the recipient type."
+msgstr "Choisissez le type de bénéficiaire."
+
+msgid "Enter the recipient's last name."
+msgstr "Entrez le nom de famille du bénéficiaire."
+
+msgid "Enter the business name."
+msgstr "Entrez le nom de l’entreprise."
+
+msgid "Enter the 9-digit Business Number (or its 15-character account), e.g. 123456782."
+msgstr "Entrez le numéro d’entreprise à 9 chiffres (ou son compte de 15 caractères), p. ex. 123456782."
+
+msgid "Ledger"
+msgstr "Grand livre"
+
+msgid "Entered on the worksheet"
+msgstr "Saisi sur la feuille de travail"
+
+msgid "T5 payment"
+msgstr "paiement T5"
+
+msgid "T5 payments"
+msgstr "paiements T5"
+
+msgid "Enter an amount greater than zero."
+msgstr "Entrez un montant supérieur à zéro."
+
+msgid "The payment date must be in the tax year %(year)s."
+msgstr "La date du paiement doit tomber dans l’année d’imposition %(year)s."
+
+msgid "Choose who received the %(amount)s paid on %(date)s: a T5 needs a recipient."
+msgstr "Choisissez qui a reçu les %(amount)s versés le %(date)s : un T5 exige un bénéficiaire."
+
+msgid "%(name)s has no SIN or Business Number: add it before the T5 is issued."
+msgstr "%(name)s n’a ni NAS ni numéro d’entreprise : ajoutez-le avant la production du T5."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

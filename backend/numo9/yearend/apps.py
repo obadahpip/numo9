@@ -17,13 +17,61 @@ def _sweep_transmitter(organisation: Any) -> Any:
         return row
 
 
+def _sweep_t5_flag(organisation: Any) -> Any:
+    from numo9.ledger.apps import _sweep_account
+    from numo9.tenancy.context import org_context
+
+    from .models import T5AccountFlag
+
+    with org_context(organisation):
+        account = _sweep_account(organisation)
+        found = T5AccountFlag._base_manager.filter(account=account, deleted_at__isnull=True).first()
+        if found is not None:
+            return found
+        row = T5AccountFlag(organisation=organisation, account=account, kind="interest")
+        row.save()
+        return row
+
+
+def _sweep_t5_recipient(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .models import T5Recipient
+
+    with org_context(organisation):
+        row = T5Recipient(organisation=organisation, recipient_type="1", last_name="Sweep")
+        row.save()
+        return row
+
+
+def _sweep_t5_payment(organisation: Any) -> Any:
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+
+    from .models import T5Payment
+
+    with org_context(organisation):
+        row = T5Payment(
+            organisation=organisation,
+            tax_year=2026,
+            date=dt.date(2026, 6, 30),
+            kind="interest",
+            amount=Decimal("10.00"),
+        )
+        row.save()
+        return row
+
+
 class YearendConfig(AppConfig):
     """Year-end slips (N-08, Payroll — Canada): T4 / T4A / T5 slips and Summaries as CRA e-file
     XML, RL-1 export, employee slip PDFs.
 
     - ``numo9.yearend.xsd`` — the CRA XML schema bundle per tax year, under ``xsd/<tax year>/``
       with its version manifest (N-08-T02);
-    - ``SlipYear``, ``Slip``, ``SlipSummary`` (N-08-T03); ``TransmitterSettings`` (N-08-T04).
+    - ``SlipYear``, ``Slip``, ``SlipSummary`` (N-08-T03); ``TransmitterSettings`` (N-08-T04);
+      ``T4ABoxMapping`` (N-08-T09); the T5 worksheet (N-08-T11).
 
     Kept apart from ``numo9.payroll`` and ``numo9.people`` (edited in parallel): year-end reads
     them, they never import year-end."""
@@ -36,3 +84,6 @@ class YearendConfig(AppConfig):
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         SWEEP_FACTORIES["yearend.TransmitterSettings"] = _sweep_transmitter
+        SWEEP_FACTORIES["yearend.T5AccountFlag"] = _sweep_t5_flag
+        SWEEP_FACTORIES["yearend.T5Recipient"] = _sweep_t5_recipient
+        SWEEP_FACTORIES["yearend.T5Payment"] = _sweep_t5_payment
