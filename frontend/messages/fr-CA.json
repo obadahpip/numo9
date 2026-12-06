@@ -13168,6 +13168,56 @@
       "save": "Enregistrer l’affichage",
       "saved": "Affichage {name} enregistré.",
       "label": "Affichage enregistré"
+    },
+    "activity": {
+      "created": "Créé",
+      "row": "{from} → {to}",
+      "meta": "{at} · {by}"
+    },
+    "bill": "Facturer",
+    "billing": {
+      "draft": "brouillon",
+      "invoice": "Facture {number} dans les livres du cabinet",
+      "notBilled": "Facturé une fois le mandat terminé."
+    },
+    "detail": {
+      "client": "Client",
+      "due": "Échéance",
+      "line": "{quantity} × {price}",
+      "override": "Prix du catalogue {price} — {reason}",
+      "owner": "Responsable",
+      "period": "Période",
+      "total": "Total {amount}",
+      "heading": "{number} · {title}",
+      "periodRange": "{start} – {end}"
+    },
+    "items": {
+      "due": "échéance {date}",
+      "none": "Rien ici."
+    },
+    "letter": {
+      "fingerprint": "SHA-256 {hash}",
+      "none": "Aucune lettre envoyée pour l’instant.",
+      "signedBy": "Signée par {name} <{email}> le {date} · IP {ip} · {browser}",
+      "version": "Version {version} · {status}"
+    },
+    "next": "Passer à {status}",
+    "reissue": "Émettre une nouvelle version",
+    "requests": {
+      "intro": "Documents fournis par le client; envoyés sous forme de demande de documents."
+    },
+    "send": "Envoyer pour signature",
+    "tab": {
+      "activity": "Activité",
+      "billing": "Facturation",
+      "letter": "Lettre et signature",
+      "overview": "Aperçu",
+      "requests": "Demandes",
+      "tasks": "Tâches"
+    },
+    "tabs": "Mandat",
+    "tasks": {
+      "intro": "En attente pour le tableau des tâches lorsque le mandat est accepté."
     }
   }
 }

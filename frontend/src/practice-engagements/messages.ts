@@ -231,4 +231,158 @@ export const m = defineMessages({
     defaultMessage: "No engagement matches these filters.",
     description: "Filtered list is empty",
   },
+  tabsLabel: {
+    id: "practiceEngagements.tabs",
+    defaultMessage: "Engagement",
+    description: "Accessible name of the tabs",
+  },
+  tabOverview: {
+    id: "practiceEngagements.tab.overview",
+    defaultMessage: "Overview",
+    description: "Tab",
+  },
+  tabLetter: {
+    id: "practiceEngagements.tab.letter",
+    defaultMessage: "Letter & signature",
+    description: "Tab",
+  },
+  tabTasks: { id: "practiceEngagements.tab.tasks", defaultMessage: "Tasks", description: "Tab" },
+  tabRequests: {
+    id: "practiceEngagements.tab.requests",
+    defaultMessage: "Requests",
+    description: "Tab",
+  },
+  tabBilling: {
+    id: "practiceEngagements.tab.billing",
+    defaultMessage: "Billing",
+    description: "Tab",
+  },
+  tabActivity: {
+    id: "practiceEngagements.tab.activity",
+    defaultMessage: "Activity",
+    description: "Tab",
+  },
+  client: {
+    id: "practiceEngagements.detail.client",
+    defaultMessage: "Client",
+    description: "Label",
+  },
+  owner: { id: "practiceEngagements.detail.owner", defaultMessage: "Owner", description: "Label" },
+  period: {
+    id: "practiceEngagements.detail.period",
+    defaultMessage: "Period",
+    description: "Label",
+  },
+  dueLabel: { id: "practiceEngagements.detail.due", defaultMessage: "Due", description: "Label" },
+  lineRow: {
+    id: "practiceEngagements.detail.line",
+    defaultMessage: "{quantity} × {price}",
+    description: "An engagement line: quantity × unit price",
+  },
+  override: {
+    id: "practiceEngagements.detail.override",
+    defaultMessage: "Catalogue price {price} — {reason}",
+    description: "A line billed at another price than the catalogue's, with the reason",
+  },
+  total: {
+    id: "practiceEngagements.detail.total",
+    defaultMessage: "Total {amount}",
+    description: "Lines total",
+  },
+  sendForSignature: {
+    id: "practiceEngagements.send",
+    defaultMessage: "Send for signature",
+    description: "Button",
+  },
+  reissue: {
+    id: "practiceEngagements.reissue",
+    defaultMessage: "Re-issue a new version",
+    description: "Button",
+  },
+  noLetter: {
+    id: "practiceEngagements.letter.none",
+    defaultMessage: "No letter sent yet.",
+    description: "Letter tab",
+  },
+  letterVersion: {
+    id: "practiceEngagements.letter.version",
+    defaultMessage: "Version {version} · {status}",
+    description: "A letter version and its status",
+  },
+  fingerprint: {
+    id: "practiceEngagements.letter.fingerprint",
+    defaultMessage: "SHA-256 {hash}",
+    description: "The letter's fingerprint",
+  },
+  signedBy: {
+    id: "practiceEngagements.letter.signedBy",
+    defaultMessage: "Signed by {name} <{email}> on {date} · IP {ip} · {browser}",
+    description: "Signature evidence",
+  },
+  tasksIntro: {
+    id: "practiceEngagements.tasks.intro",
+    defaultMessage: "Queued for the task board when the engagement is engaged.",
+    description: "Tasks tab explanation (the task board arrives later)",
+  },
+  requestsIntro: {
+    id: "practiceEngagements.requests.intro",
+    defaultMessage: "Documents the client provides; sent as a document request.",
+    description: "Requests tab explanation",
+  },
+  noItems: {
+    id: "practiceEngagements.items.none",
+    defaultMessage: "Nothing here.",
+    description: "Empty tab",
+  },
+  dueOn: {
+    id: "practiceEngagements.items.due",
+    defaultMessage: "due {date}",
+    description: "Item due date",
+  },
+  bill: { id: "practiceEngagements.bill", defaultMessage: "Bill", description: "Button" },
+  invoiceLink: {
+    id: "practiceEngagements.billing.invoice",
+    defaultMessage: "Invoice {number} in the practice's books",
+    description: "Billing tab",
+  },
+  invoiceDraft: {
+    id: "practiceEngagements.billing.draft",
+    defaultMessage: "draft",
+    description: "An invoice without a number yet",
+  },
+  notBilled: {
+    id: "practiceEngagements.billing.notBilled",
+    defaultMessage: "Billed once the engagement is completed.",
+    description: "Billing tab",
+  },
+  activityRow: {
+    id: "practiceEngagements.activity.row",
+    defaultMessage: "{from} → {to}",
+    description: "A status change",
+  },
+  created: {
+    id: "practiceEngagements.activity.created",
+    defaultMessage: "Created",
+    description: "First activity row",
+  },
+  nextMove: {
+    id: "practiceEngagements.next",
+    defaultMessage: "Move to {status}",
+    description: "Header button with the next allowed status",
+  },
+  heading: {
+    id: "practiceEngagements.detail.heading",
+    defaultMessage: "{number} · {title}",
+    description: "Engagement page heading",
+  },
+  periodRange: {
+    id: "practiceEngagements.detail.periodRange",
+    defaultMessage: "{start} – {end}",
+    description: "A period",
+  },
+  activityMeta: {
+    id: "practiceEngagements.activity.meta",
+    defaultMessage: "{at} · {by}",
+    description: "When and who of an activity row",
+  },
 });

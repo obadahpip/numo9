@@ -66,6 +66,7 @@ export function detail(overrides: Partial<EngagementDetail> = {}): EngagementDet
     ],
     letters: [],
     activity: [],
+    deliverables: [],
     ...overrides,
   };
 }

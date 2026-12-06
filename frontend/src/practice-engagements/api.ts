@@ -93,8 +93,18 @@ export interface Activity {
   via: string;
 }
 
+export interface Deliverable {
+  source: string;
+  service: string;
+  key: string;
+  label: string;
+  kind: "task" | "document" | "review";
+  due_date: string | null;
+}
+
 export interface EngagementDetail extends Engagement {
   notes: string;
+  deliverables: Deliverable[];
   lines: EngagementLineRow[];
   letters: Letter[];
   activity: Activity[];

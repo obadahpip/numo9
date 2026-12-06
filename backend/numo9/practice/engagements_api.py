@@ -48,6 +48,7 @@ from numo9.tenancy.models import Organisation, Practice, PracticeMember
 
 from . import billing, engagements, signature_flow, states
 from .api_common import Conflict, Refused, data, is_member, parse_uuid, practice_for, require
+from .events import deliverables_payload
 from .models import (
     Engagement,
     EngagementLetter,
@@ -232,6 +233,8 @@ def detail(engagement: Engagement) -> dict[str, Any]:
             for line in lines.select_related("service")
         ],
         "letters": [present_letter(letter) for letter in letters],
+        # The checklist items O-06 / O-03 turn into tasks and requests (O-02-T08 payload).
+        "deliverables": deliverables_payload(engagement),
         "activity": [
             {
                 "id": str(row.public_id),

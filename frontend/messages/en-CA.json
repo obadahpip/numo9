@@ -13168,6 +13168,56 @@
       "save": "Save view",
       "saved": "View {name} saved.",
       "label": "Saved view"
+    },
+    "activity": {
+      "created": "Created",
+      "row": "{from} → {to}",
+      "meta": "{at} · {by}"
+    },
+    "bill": "Bill",
+    "billing": {
+      "draft": "draft",
+      "invoice": "Invoice {number} in the practice's books",
+      "notBilled": "Billed once the engagement is completed."
+    },
+    "detail": {
+      "client": "Client",
+      "due": "Due",
+      "line": "{quantity} × {price}",
+      "override": "Catalogue price {price} — {reason}",
+      "owner": "Owner",
+      "period": "Period",
+      "total": "Total {amount}",
+      "heading": "{number} · {title}",
+      "periodRange": "{start} – {end}"
+    },
+    "items": {
+      "due": "due {date}",
+      "none": "Nothing here."
+    },
+    "letter": {
+      "fingerprint": "SHA-256 {hash}",
+      "none": "No letter sent yet.",
+      "signedBy": "Signed by {name} <{email}> on {date} · IP {ip} · {browser}",
+      "version": "Version {version} · {status}"
+    },
+    "next": "Move to {status}",
+    "reissue": "Re-issue a new version",
+    "requests": {
+      "intro": "Documents the client provides; sent as a document request."
+    },
+    "send": "Send for signature",
+    "tab": {
+      "activity": "Activity",
+      "billing": "Billing",
+      "letter": "Letter & signature",
+      "overview": "Overview",
+      "requests": "Requests",
+      "tasks": "Tasks"
+    },
+    "tabs": "Engagement",
+    "tasks": {
+      "intro": "Queued for the task board when the engagement is engaged."
     }
   }
 }
