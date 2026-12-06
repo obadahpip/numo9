@@ -25,6 +25,7 @@ from contextlib import ExitStack
 from typing import Any
 
 from drf_spectacular.utils import extend_schema
+from rest_framework import serializers
 from rest_framework.exceptions import NotAuthenticated
 from rest_framework.parsers import JSONParser
 from rest_framework.renderers import JSONRenderer
@@ -143,7 +144,7 @@ class ApiRootView(PublicAPIView):
     required_permission = PUBLIC
     required_feature = CORE
 
-    @extend_schema(operation_id="public_root", summary="API version and links", auth=[])
+    @extend_schema(exclude=True)
     def get(self, request: Request) -> Response:
         return Response(
             {
@@ -154,6 +155,36 @@ class ApiRootView(PublicAPIView):
         )
 
 
+class OpenApiView(PublicAPIView):
+    """``GET /api/public/v1/openapi.json`` — the OpenAPI 3.1 document of this API."""
+
+    required_permission = PUBLIC
+    required_feature = CORE
+    _cached: dict[str, Any] | None = None
+
+    @extend_schema(exclude=True)
+    def get(self, request: Request) -> Response:
+        from .openapi import public_schema
+
+        if OpenApiView._cached is None:
+            OpenApiView._cached = public_schema()
+        return Response(OpenApiView._cached)
+
+
+class _OrgRef(serializers.Serializer[Any]):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+
+
+class CredentialSerializer(serializers.Serializer[Any]):
+    kind = serializers.ChoiceField(choices=[("api_key", "api_key"), ("oauth", "oauth")])
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+    scopes = serializers.ListField(child=serializers.CharField())
+    mode = serializers.ChoiceField(choices=[("live", "live"), ("test", "test")])
+    organisation = _OrgRef()
+
+
 class CredentialView(PublicAPIView):
     """``GET /api/public/v1/credential`` — the credential making the call: kind, name, scopes,
     mode and organisation (a first call to check a key works)."""
@@ -161,7 +192,12 @@ class CredentialView(PublicAPIView):
     required_permission = AUTHENTICATED
     required_feature = CORE
 
-    @extend_schema(operation_id="credential_get", summary="The credential making this call")
+    @extend_schema(
+        operation_id="credential_get",
+        summary="The credential making this call",
+        responses={200: CredentialSerializer},
+        tags=["Credential"],
+    )
     def get(self, request: Request) -> Response:
         principal = self.require_principal()
         organisation = principal.organisation
@@ -183,6 +219,7 @@ class NotFoundView(PublicAPIView):
     required_permission = PUBLIC
     required_feature = CORE
 
+    @extend_schema(exclude=True)
     def _missing(self, request: Request, *args: Any, **kwargs: Any) -> Response:
         return errors.problem_response(404, errors.NOT_FOUND.code, errors.NOT_FOUND.text(), request)
 

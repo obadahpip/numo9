@@ -87,8 +87,9 @@ def test_updated_since_pages_by_change_time(ctx: dict[str, Any]) -> None:
     second = get(ctx, limit=2, updated_since=since, cursor=first["next_cursor"]).json()
     assert [w["label"] for w in second["data"]] == ["blue 4", "blue 0"]
     assert second["has_more"] is False
-    bad = get(ctx, updated_since="yesterday")
-    assert bad.status_code == 400 and list(bad.json()["errors"]) == ["updated_since"]
+    for value in ("yesterday", "0435-11-29T10:45:18-19:45", "2026-13-45"):
+        bad = get(ctx, updated_since=value)  # found by the contract tests: no 500 on odd input
+        assert bad.status_code == 400 and list(bad.json()["errors"]) == ["updated_since"]
 
 
 def test_status_and_contact_filters(ctx: dict[str, Any]) -> None:

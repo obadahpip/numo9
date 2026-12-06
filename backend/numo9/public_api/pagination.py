@@ -75,15 +75,33 @@ def parse_moment(params: Any, name: str) -> dt.datetime | None:
     raw = (params.get(name) or "").strip()
     if not raw:
         return None
-    moment = parse_datetime(raw.replace(" ", "+"))
+    try:
+        moment = parse_datetime(raw.replace(" ", "+"))
+    except ValueError:
+        moment = None
     if moment is None:
-        day = parse_date(raw)
+        try:
+            day = parse_date(raw)
+        except ValueError:
+            day = None
         if day is not None:
             moment = dt.datetime.combine(day, dt.time.min)
     if moment is None:
         raise _field_error(name, _("Use an ISO 8601 date or date-time, e.g. 2026-12-01T00:00:00Z."))
     if timezone.is_naive(moment):
         moment = timezone.make_aware(moment, dt.UTC)
+    try:  # to UTC here: PostgreSQL refuses offsets beyond ±15:59 and odd far dates
+        moment = moment.astimezone(dt.UTC)
+    except (OverflowError, ValueError):
+        raise _field_error(
+            name, _("Use an ISO 8601 date or date-time, e.g. 2026-12-01T00:00:00Z.")
+        ) from None
+    if (
+        not dt.datetime(1900, 1, 1, tzinfo=dt.UTC)
+        <= moment
+        <= dt.datetime(9000, 1, 1, tzinfo=dt.UTC)
+    ):
+        raise _field_error(name, _("Use an ISO 8601 date or date-time, e.g. 2026-12-01T00:00:00Z."))
     return moment
 
 

@@ -212,6 +212,8 @@ REST_FRAMEWORK = {
 # client is generated from `manage.py spectacular`.
 SPECTACULAR_SETTINGS = {
     "TITLE": "Numo9 API",
+    # The public API v1 has its own document (/api/public/v1/openapi.json, W-01).
+    "PREPROCESSING_HOOKS": ["numo9.public_api.openapi.exclude_public_paths"],
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAuthenticated"],

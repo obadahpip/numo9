@@ -13,3 +13,6 @@ class PublicApiConfig(AppConfig):
     name = "numo9.public_api"
     label = "public_api"
     verbose_name = _("Public API")
+
+    def ready(self) -> None:
+        from . import schema_ext  # noqa: F401  (OpenAPI security scheme of both credentials)

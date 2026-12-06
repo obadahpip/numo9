@@ -3,12 +3,21 @@
 from django.urls import path, re_path
 
 from . import views
+from .resources import accounts, organisation, tax_codes, tracking
 
 app_name = "public_api"
 
 urlpatterns = [
     path("", views.ApiRootView.as_view(), name="root"),
+    path("openapi.json", views.OpenApiView.as_view(), name="openapi"),
     path("credential", views.CredentialView.as_view(), name="credential"),
+    # Resources (T12 …)
+    path("organisation", organisation.OrganisationView.as_view(), name="organisation"),
+    path("accounts", accounts.AccountList.as_view(), name="accounts"),
+    path("accounts/<uuid:public_id>", accounts.AccountDetail.as_view(), name="account"),
+    path("tax-codes", tax_codes.TaxCodeList.as_view(), name="tax-codes"),
+    path("tax-codes/<uuid:public_id>", tax_codes.TaxCodeDetail.as_view(), name="tax-code"),
+    path("tracking", tracking.TrackingView.as_view(), name="tracking"),
     # Last: every other path under the prefix answers the problem+json 404.
     re_path(r"^(?P<rest>.*)$", views.NotFoundView.as_view(), name="not-found"),
 ]
