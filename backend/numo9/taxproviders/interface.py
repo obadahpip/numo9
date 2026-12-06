@@ -1,0 +1,279 @@
+"""The tax-payment provider interface (P-06-T02, ADR-0017) — what G-09 pays through.
+
+``numo9.taxpayments`` (G-09) imports **only this module** of ``numo9.taxproviders``
+(import-linter contract, P-06-T17): the adapters (``numo9.taxproviders.adapters``) stay
+swappable without any G-09 change.
+
+``TaxPaymentProvider`` (abstract):
+
+- ``quote(obligation) → Quote`` — the provider's fee and earliest payment date for paying an
+  obligation (nothing is reserved);
+- ``initiate(request, idempotency_key) → ProviderPayment`` — start the payment. The key is the
+  G-09 idempotency key: the same key twice returns the **same** payment (same ``ref``), never a
+  second one; a timeout after initiate is followed by ``status``, never by a new key;
+- ``status(ref) → ProviderStatus`` — where the payment is now;
+- ``cancel(ref) → CancelResult`` — ask the provider to cancel; a provider may refuse (after
+  submission most do) and says why;
+- ``health() → Health`` — reachable / configured, for "Test connection" (P-06-T15) and the G-09
+  pre-flight.
+
+Money crosses the boundary as **int cents** (``to_cents`` refuses a fraction of a cent rather than
+round it away; ``from_cents`` gives the ``Decimal`` back). Statuses are the normalised values of
+``numo9.taxproviders.status`` (P-06-T03). Errors are ``ProviderError`` subclasses carrying a
+stable ``code`` and whether retrying may help (``retryable``).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
+from typing import Any, ClassVar
+
+#: Agencies a payment goes to.
+CRA = "cra"
+RQ = "rq"
+AGENCIES: frozenset[str] = frozenset({CRA, RQ})
+
+CENT = Decimal("0.01")
+
+
+# ---- money ---------------------------------------------------------------------------------
+
+
+def to_cents(amount: Decimal | int | str) -> int:
+    """``Decimal("1234.56")`` → ``123456``. A fraction of a cent is refused (``ValueError``):
+    amounts are never rounded at the boundary — the caller rounds by its own rule first."""
+    try:
+        value = Decimal(str(amount))
+    except (InvalidOperation, ValueError) as error:
+        raise ValueError(f"not an amount: {amount!r}") from error
+    if not value.is_finite():
+        raise ValueError(f"not an amount: {amount!r}")
+    cents = value * 100
+    if cents != cents.to_integral_value():
+        raise ValueError(f"{amount} has a fraction of a cent")
+    return int(cents)
+
+
+def from_cents(cents: int) -> Decimal:
+    """``123456`` → ``Decimal("1234.56")``."""
+    if isinstance(cents, bool) or not isinstance(cents, int):
+        raise TypeError("cents must be an int")
+    return (Decimal(cents) / 100).quantize(CENT)
+
+
+# ---- values --------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class ObligationRef:
+    """What is owed, as a provider needs to know it (built by G-09 from its ``TaxObligation``).
+
+    ``kind`` — ``gst_hst``, ``qst``, ``payroll_remittance``, ``corp_instalment``,
+    ``corp_balance``, ``prov_payroll``; ``agency`` — ``cra`` or ``rq``; ``program_account`` — the
+    15-character program account (``123456782RT0001``) or the QST number; ``period_start`` /
+    ``period_end`` — the period paid (an instalment has its due date as both); ``amount_cents`` —
+    the balance owing."""
+
+    organisation_id: str
+    obligation_id: str
+    kind: str
+    agency: str
+    program_account: str
+    period_start: dt.date | None
+    period_end: dt.date | None
+    due_date: dt.date | None
+    amount_cents: int
+    currency: str = "CAD"
+
+    def __post_init__(self) -> None:
+        if self.agency not in AGENCIES:
+            raise ValueError(f"unknown agency {self.agency!r}")
+        _check_cents(self.amount_cents, allow_zero=True)
+
+
+@dataclass(frozen=True)
+class PaymentRequest:
+    """One payment of (part of) an obligation. ``source_account`` is an opaque reference to the
+    bank account it leaves from (the bank account's public id) — never an account number."""
+
+    obligation: ObligationRef
+    amount_cents: int
+    payment_date: dt.date
+    source_account: str = ""
+    payer_name: str = ""
+    currency: str = "CAD"
+    memo: str = ""
+    metadata: dict[str, str] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        _check_cents(self.amount_cents)
+
+
+@dataclass(frozen=True)
+class Quote:
+    provider_key: str
+    amount_cents: int
+    fee_cents: int
+    currency: str
+    earliest_payment_date: dt.date
+    expires_at: dt.datetime | None = None
+    note: str = ""
+
+    @property
+    def total_cents(self) -> int:
+        return self.amount_cents + self.fee_cents
+
+
+@dataclass(frozen=True)
+class ProviderPayment:
+    """The provider's answer to ``initiate``: its reference and the normalised status."""
+
+    provider_key: str
+    ref: str
+    status: str
+    raw_status: str
+    amount_cents: int
+    currency: str = "CAD"
+    confirmation_no: str = ""
+    message: str = ""
+    #: An artefact the person needs (the bank-file route: the stored file's document id).
+    artifact: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class ProviderStatus:
+    ref: str
+    status: str
+    raw_status: str
+    confirmation_no: str = ""
+    failure_reason: str = ""
+    checked_at: dt.datetime | None = None
+
+
+@dataclass(frozen=True)
+class CancelResult:
+    ref: str
+    cancelled: bool
+    status: str
+    reason: str = ""
+
+
+@dataclass(frozen=True)
+class Health:
+    provider_key: str
+    ok: bool
+    configured: bool
+    message: str = ""
+    latency_ms: int | None = None
+    details: dict[str, Any] = field(default_factory=dict)
+
+
+def _check_cents(value: int, *, allow_zero: bool = False) -> None:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError("amounts are int cents at the provider boundary")
+    if value < 0 or (value == 0 and not allow_zero):
+        raise ValueError("amount must be more than 0 cents")
+
+
+# ---- errors --------------------------------------------------------------------------------
+
+
+class ProviderError(Exception):
+    """A provider call that didn't succeed: ``code`` (``taxproviders.…``), a message for the log
+    and ``retryable`` — whether the same call may succeed later (never a reason to re-initiate
+    with a new key)."""
+
+    retryable: ClassVar[bool] = False
+    default_code: ClassVar[str] = "taxproviders.error"
+
+    def __init__(self, message: str = "", *, code: str = "", **params: Any) -> None:
+        self.code = code or self.default_code
+        self.params = params
+        super().__init__(message or self.code)
+
+
+class ProviderTimeout(ProviderError):
+    """No answer within the timeout: the outcome is **unknown** — poll ``status``."""
+
+    retryable = True
+    default_code = "taxproviders.timeout"
+
+
+class ProviderUnavailable(ProviderError):
+    """Not reachable, or not configured (no credentials, flag off)."""
+
+    retryable = True
+    default_code = "taxproviders.unavailable"
+
+
+class ProviderRefused(ProviderError):
+    """The provider refused the request (bad program account, amount, date…)."""
+
+    default_code = "taxproviders.refused"
+
+
+class UnknownReference(ProviderError):
+    default_code = "taxproviders.unknown_reference"
+
+
+class IdempotencyConflict(ProviderError):
+    """The same key was used for a different request (amount or obligation)."""
+
+    default_code = "taxproviders.idempotency_conflict"
+
+
+# ---- the interface -------------------------------------------------------------------------
+
+
+class TaxPaymentProvider(ABC):
+    """One way to pay the CRA / Revenu Québec (module docstring)."""
+
+    key: ClassVar[str]
+    label: ClassVar[str] = ""
+    #: The provider may cancel a payment it already submitted (most may not).
+    supports_cancel_after_submit: ClassVar[bool] = False
+    #: The provider pushes status changes to the webhook endpoint (P-06-T14).
+    supports_webhooks: ClassVar[bool] = False
+    #: Operations safe to retry (an initiate is retried only with the same idempotency key).
+    idempotent_operations: ClassVar[frozenset[str]] = frozenset({"quote", "status", "health"})
+
+    @abstractmethod
+    def quote(self, obligation: ObligationRef) -> Quote: ...
+
+    @abstractmethod
+    def initiate(self, request: PaymentRequest, idempotency_key: str) -> ProviderPayment: ...
+
+    @abstractmethod
+    def status(self, ref: str) -> ProviderStatus: ...
+
+    @abstractmethod
+    def cancel(self, ref: str) -> CancelResult: ...
+
+    def health(self) -> Health:
+        return Health(self.key, ok=True, configured=True)
+
+
+__all__ = [
+    "AGENCIES",
+    "CRA",
+    "RQ",
+    "CancelResult",
+    "Health",
+    "IdempotencyConflict",
+    "ObligationRef",
+    "PaymentRequest",
+    "ProviderError",
+    "ProviderPayment",
+    "ProviderRefused",
+    "ProviderStatus",
+    "ProviderTimeout",
+    "ProviderUnavailable",
+    "Quote",
+    "TaxPaymentProvider",
+    "UnknownReference",
+    "from_cents",
+    "to_cents",
+]
