@@ -120,3 +120,7 @@ final-pay tasks.
   `direct-deposit?worker=` (status, masked submissions — never a number), `direct-deposit`
   (entered by HR), `direct-deposit/<id>/documents` / `verify` / `reject`; `offboarding?worker=`.
   Feature `payroll.hr_core.read` / `.write`; permissions `hr.worker.view` / `.edit`.
+- **Screens** (`frontend/src/people/onboarding`): the profile's **Onboarding** tab (checklist with
+  progress, filters All / Mine / Overdue, Complete… / Skip… with a note, Reopen — M-04-T11) and the
+  **Tax** tab's TD1 helper (each line with guidance, total and claim code as you type, flags,
+  additional tax, signed-copy upload — M-04-T12).

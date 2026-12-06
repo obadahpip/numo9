@@ -214,6 +214,8 @@ export interface WorkerProfileProps {
   initialTab?: ProfileTab;
   /** Renders the Benefits tab (N-03-T14: pay items and the automobile calculator). */
   renderBenefits?: SinSlot;
+  /** Renders the Tax tab (M-04-T12: the TD1 helper). */
+  renderTax?: SinSlot;
   /** Renders the Onboarding tab (M-04-T11: the onboarding / offboarding checklist). */
   renderOnboarding?: SinSlot;
   /** Renders next to the status chip (N-11-T10: the classification badge). */
@@ -233,6 +235,7 @@ export function WorkerProfile({
   renderBenefits,
   renderBadge,
   renderOnboarding,
+  renderTax,
 }: Readonly<WorkerProfileProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -678,6 +681,7 @@ export function WorkerProfile({
       );
     if (current === "leave" && renderLeave) return renderLeave(worker);
     if (current === "onboarding" && renderOnboarding) return renderOnboarding(worker);
+    if (current === "tax" && renderTax) return renderTax(worker);
     if (current === "audit")
       return (
         <div className="flex flex-col gap-3">

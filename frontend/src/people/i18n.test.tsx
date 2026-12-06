@@ -47,6 +47,8 @@ const SAME_IN_BOTH = new Set([
   "people.classification.badge.column",
   // M-04-T11: "{name} · {date}"
   "people.onboarding.checklist.doneBy",
+  // M-04-T12: "{form} {year}"
+  "people.onboarding.td1.form",
 ]);
 
 it("translates every M-01 message to Canadian French", () => {
