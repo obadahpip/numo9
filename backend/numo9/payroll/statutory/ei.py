@@ -55,7 +55,7 @@ def ei_premium(inputs: CalcInput, constants: PayrollConstants, trace: Trace) -> 
     on_earnings = trace.add(
         EI,
         "rate_x_earnings",
-        cents(plan.rate * ie),
+        cents(floor0(plan.rate * ie)),
         f"{REF}EI rate × IE",
         working=f"{number(plan.rate)} × {money(ie)}",
     )
@@ -95,7 +95,7 @@ def qpip_premium(inputs: CalcInput, constants: PayrollConstants, trace: Trace) -
     on_earnings = trace.add(
         QPIP,
         "rate_x_earnings",
-        cents(plan.employee_rate * earnings),
+        cents(floor0(plan.employee_rate * earnings)),
         "QPIP employee rate × QPIP-insurable earnings",
         working=f"{number(plan.employee_rate)} × {money(earnings)}",
     )
@@ -111,7 +111,7 @@ def qpip_premium(inputs: CalcInput, constants: PayrollConstants, trace: Trace) -
     employer = trace.add(
         QPIP,
         "PPIP_employer",
-        min(employer_room, cents(plan.employer_rate * earnings)),
+        min(employer_room, cents(floor0(plan.employer_rate * earnings))),
         "QPIP employer premium = lesser of room and employer rate × earnings",
         working=f"{number(plan.employer_rate)} × {money(earnings)}",
     )

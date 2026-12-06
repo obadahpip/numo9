@@ -139,6 +139,10 @@ the substituted expression (`0.0595 × (2,615.38 − 134.62)`). `Trace.to_json()
   for *K2*) are rounded to the cent when derived.
 - A negative contribution, *A*, *T3*, *T1* or tax per pay becomes 0 (T4127); a YTD maximum caps
   the contribution at `max − YTD`, never below 0.
+- `rounding.finalize` (N-04-T18) is the last step of every calculation: each per-pay amount a
+  line receives (contributions, tax per pay, *L*, Quebec additional tax, tax on a bonus) is
+  rounded half up to the cent and floored at 0; an amount it had to change is noted in the trace
+  (`payroll.calc.rounded` / `payroll.calc.negative_floored`) — property tests check it never does.
 
 ### Non-periodic payments (bonus method, N-04-T17)
 

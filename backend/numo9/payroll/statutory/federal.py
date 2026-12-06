@@ -46,6 +46,7 @@ from decimal import Decimal
 from numo9.payroll.constants import Bracket, PayrollConstants
 
 from .dto import ZERO, CalcInput, Contributions, FederalTax, cents, floor0
+from .rounding import money_out
 from .trace import FEDERAL, Trace, money, number
 
 REF = "T4127 Option 1 — "
@@ -332,7 +333,10 @@ def federal_tax(
         note="payroll.calc.td1_exempt" if exempt else "",
     )
     additional = trace.add(
-        FEDERAL, "L", inputs.td1.additional_tax, f"{REF}L (additional tax per pay, TD1)"
+        FEDERAL,
+        "L",
+        money_out(inputs.td1.additional_tax),
+        f"{REF}L (additional tax per pay, TD1)",
     )
     trace.add(FEDERAL, "federal_tax", per_period + additional, "Federal tax of the period")
     return FederalTax(

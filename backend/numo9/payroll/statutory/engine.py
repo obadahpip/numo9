@@ -2,7 +2,9 @@
 
 ``calculate_line(inputs, constants)`` → ``CalcResult`` — pure: the contributions (CPP / QPP and
 the second additional contribution, EI, QPIP), the federal tax and the provincial tax (the seam
-``provincial.provincial_tax``), each step writing its variables to one ``Trace``.
+``provincial.provincial_tax``), each step writing its variables to one ``Trace`` — or, for a
+non-periodic payment in a bonus-method run, ``bonus.calculate`` (N-04-T17); either result goes
+through ``rounding.finalize`` (N-04-T18: every per-pay amount to the cent, none negative).
 
 ``apply_statutory(run, line)`` — the pay-run calculator, registered in
 ``numo9.payroll.runs.CALCULATORS`` **after** the N-03 calculators (pay items → employer
@@ -27,6 +29,7 @@ from .dto import CalcInput, CalcResult, Contributions
 from .ei import ei_premium, qpip_premium
 from .federal import federal_tax
 from .pension import base_contribution, plan_step, second_contribution, second_step
+from .rounding import finalize
 from .trace import Trace
 
 #: Item codes the engine generates (and replaces at every calculation). ``income_tax`` is the
@@ -88,21 +91,23 @@ def calculate_line(inputs: CalcInput, constants: PayrollConstants) -> CalcResult
     from . import bonus, provincial
 
     if bonus.applies(inputs):  # a non-periodic payment in a bonus-method run (N-04-T17)
-        return bonus.calculate(inputs, constants)
+        return finalize(bonus.calculate(inputs, constants))
     trace = Trace(constants.edition_id, constants.edition_name)
     paid = contributions(inputs, constants, trace)
     federal = federal_tax(inputs, constants, paid, trace)
     province = provincial.provincial_tax(inputs, constants, paid, federal, trace)
     warnings = tuple(dict.fromkeys([*inputs.warnings, *province.warnings]))
-    return CalcResult(
-        inputs=inputs,
-        contributions=paid,
-        federal=federal,
-        provincial=province,
-        trace=trace,
-        edition_id=constants.edition_id,
-        edition_name=constants.edition_name,
-        warnings=warnings,
+    return finalize(
+        CalcResult(
+            inputs=inputs,
+            contributions=paid,
+            federal=federal,
+            provincial=province,
+            trace=trace,
+            edition_id=constants.edition_id,
+            edition_name=constants.edition_name,
+            warnings=warnings,
+        )
     )
 
 

@@ -33,6 +33,7 @@ from __future__ import annotations
 from types import MappingProxyType
 
 from ..dto import QUEBEC_TAX, ZERO, ProvincialTax, cents, floor0
+from ..rounding import money_out
 from ..trace import money, number
 from .common import TP1015, Work, bracket_for, figure, formula, lowest_rate, missing
 
@@ -144,7 +145,7 @@ def calculate(work: Work) -> ProvincialTax:
         _f("Y/P", "Quebec tax of the period, rounded to the cent"),
         working=f"{money(y)} ÷ {inputs.periods}",
     )
-    additional = work.input_amount(EXTRA_ADDITIONAL)
+    additional = money_out(work.input_amount(EXTRA_ADDITIONAL))
     if additional:
         work.add("L", additional, _f("L", "additional tax per pay (TP-1015.3)"))
     return ProvincialTax(
