@@ -114,7 +114,8 @@ def test_trace_lists_every_variable_and_round_trips(seeded: Constants) -> None:
     constants = seeded[("AB", JANUARY)]
     result, trace = run(constants, calc_input("AB", tcp=D("22769")))
     names = [e.variable for e in trace.step("provincial")]
-    assert names == ["A", "V", "KP", "TCP", "K1P", "K2P", "T4", "T2", "T2/P"]
+    # K5P: Alberta's supplemental credit (N-04-T15) — 0 here
+    assert names == ["A", "V", "KP", "TCP", "K1P", "K2P", "K5P", "T4", "T2", "T2/P"]
     k2p = trace.get("K2P", "provincial")
     assert k2p is not None and k2p.edition == "T4127 January 2026"
     assert k2p.working == (

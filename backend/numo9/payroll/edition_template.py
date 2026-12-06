@@ -288,6 +288,14 @@ PROVINCIAL_CONSTANT_CODES: dict[str, tuple[bool, str]] = {
     "low_income_threshold": (False, "Income where the low-income reduction starts to fall."),
     "low_income_rate": (False, "Rate the low-income reduction falls by."),
     "employment_amount": (False, "Provincial employment amount (YT CEA equivalent)."),
+    # Alberta supplemental credit K5P and provincial LSVCC credit LCP (N-04-T15).
+    "supplemental_credit_threshold": (
+        False,
+        "Supplemental credit (AB K5P): K1P + K2P above this amount …",
+    ),
+    "supplemental_credit_rate": (False, "… are credited at this rate."),
+    "lcp_rate": (False, "Labour-sponsored funds credit rate (LCP)."),
+    "lcp_max": (False, "Labour-sponsored funds credit maximum (LCP)."),
     # Ontario Health Premium (N-04-T13, T4127 factor V2): tier N applies above its threshold —
     # premium = min(max_N, max_(N-1) + rate_N × (A − threshold_N)).
     **{

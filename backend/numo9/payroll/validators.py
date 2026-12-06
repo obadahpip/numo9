@@ -61,6 +61,7 @@ RATE_MISC = frozenset(
 RATE_PROVINCIAL = frozenset(
     {"surtax_rate_1", "surtax_rate_2", "tax_reduction_rate", "low_income_rate"}
     | {f"health_premium_rate_{tier}" for tier in range(1, 6)}  # N-04-T13
+    | {"supplemental_credit_rate", "lcp_rate"}  # N-04-T15
 )
 
 

@@ -77,7 +77,9 @@ Required for every province and territory: `bpa`. Optional: `bpa_min`, `bpa_phas
 `bpa_phaseout_end`, `surtax_threshold_1`, `surtax_rate_1`, `surtax_threshold_2`, `surtax_rate_2`,
 `tax_reduction_basic`, `tax_reduction_dependant`, `tax_reduction_threshold`,
 `tax_reduction_rate`, `low_income_reduction`, `low_income_threshold`, `low_income_rate`,
-`employment_amount`, and the health premium tiers (Ontario, N-04-T13) `health_premium_threshold_N`,
+`employment_amount`, `supplemental_credit_threshold` / `supplemental_credit_rate` (Alberta
+*K5P*, N-04-T15), `lcp_rate` / `lcp_max` (provincial labour-sponsored funds credit *LCP*), and
+the health premium tiers (Ontario, N-04-T13) `health_premium_threshold_N`,
 `health_premium_rate_N`, `health_premium_max_N` for N = 1 … 5 — tier N applies above its threshold:
 premium = min(max_N, max_(N−1) + rate_N × (A − threshold_N)). An unknown code is an error (it is
 usually a typo).
@@ -141,8 +143,7 @@ diff against the edition in force and **activates** it with an effective date (A
     - **BC, NB, NL, NS, NT, NU, PE, SK** and **QC** (TP-1015.F) — **2025 figures carried
       forward**: the 2026 indexed figures are *not* entered and must be replaced from T4127 /
       TP-1015.F 2026.
-    - Not loaded: claim codes 2–10 (codes 0–1 only, none for Quebec), low-income reductions,
-      LCF.
+    - Not loaded: claim codes 2–10 (codes 0–1 only, none for Quebec), federal LCF.
     - The July edition copies the January figures: GMA has no confirmed list of the July 2026
       T4127 changes.
     - **Provincial engine figures (N-04, client to confirm)** — YT `employment_amount` 1,501
@@ -151,4 +152,9 @@ diff against the edition in force and **activates** it with an effective date (A
       to check) and the Ontario Health Premium tiers (20,000 / 36,000 / 48,000 / 72,000 /
       200,000 at 6 / 6 / 25 / 25 / 25 %, maxima 300 / 450 / 600 / 750 / 900); BC tax reduction
       `tax_reduction_basic` 575, `tax_reduction_threshold` 25,570, `tax_reduction_rate` 0.0356
-      (2026 figures, while the seeded BC brackets are still 2025's).
+      (2026 figures, while the seeded BC brackets are still 2025's); MB basic amount phase-out
+      (`bpa_min` 0, `bpa_phaseout_start` 200,000, `bpa_phaseout_end` 400,000 — *BPAMB*); YT
+      phase-out like the federal BPAF (14,829 / 181,440 / 258,482 — *BPAYT*); AB supplemental
+      credit threshold 4,896 (8 % × 61,200) and rate 0.25 (*K5P*); LCP rate / maximum MB 0.15 /
+      1,800, NB 0.20 / 2,000, NS 0.20 / 2,000, SK 0.175 / 875. T4127 January 2026 has no
+      low-income reduction or surtax other than Ontario's (none for NS, NL, PE).
