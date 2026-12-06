@@ -15,21 +15,31 @@ organisation's books, even when it names an organisation the practice serves.
   document date, G-01), portal-visible flag, deliverables checklist (``deliverables.py``) and
   ``archived_at`` (archived services can't be bought but stay on historical engagements). Prices
   are separate, effective-dated rows (``ServicePrice``, O-01-T04).
+- ``ServicePrice`` (O-01-T04) — one dated price of a service: amount (``numeric(18,2)``,
+  ≥ 0.00), currency (CAD), ``effective_from`` … ``effective_to`` (inclusive, null = open). The
+  prices of a service never overlap: a btree_gist exclusion constraint refuses it in the database
+  (``practice_price_no_overlap``). A price change is a new row from a date — past rows are never
+  rewritten, so engagements keep the price they were made at.
 """
 
 from __future__ import annotations
 
 from typing import ClassVar
 
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import RangeOperators
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
+from numo9.tax.models import DateRange
 from numo9.tenancy.models import Organisation, PracticeAssignment, PracticeOwnedModel
 
 from .deliverables import validate_deliverables
+
+CAD = "CAD"
 
 
 class PracticeSettings(AuditedModel, PracticeOwnedModel):
@@ -221,3 +231,55 @@ class Service(AuditedModel, PracticeOwnedModel):
             errors["deliverables"] = error
         if errors:
             raise ValidationError(errors)
+
+
+class ServicePrice(AuditedModel, PracticeOwnedModel):
+    service = models.ForeignKey(
+        Service, on_delete=models.PROTECT, related_name="prices", verbose_name=_("service")
+    )
+    amount = models.DecimalField(_("price"), max_digits=18, decimal_places=2)
+    currency = models.CharField(_("currency"), max_length=3, default=CAD, db_default=CAD)
+    effective_from = models.DateField(_("effective from"))
+    effective_to = models.DateField(_("effective to"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("service", "effective_from")
+        verbose_name = _("service price")
+        verbose_name_plural = _("service prices")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(amount__gte=0), name="practice_price_not_negative"
+            ),
+            models.CheckConstraint(condition=models.Q(currency=CAD), name="practice_price_cad"),
+            models.CheckConstraint(
+                condition=models.Q(effective_to__isnull=True)
+                | models.Q(effective_to__gte=models.F("effective_from")),
+                name="practice_price_range_valid",
+            ),
+            # PostgreSQL only (btree_gist): PostgresOnlyAddConstraint in the migration.
+            ExclusionConstraint(
+                name="practice_price_no_overlap",
+                index_type="GIST",
+                expressions=[
+                    ("service", RangeOperators.EQUAL),
+                    (
+                        DateRange("effective_from", "effective_to", models.Value("[]")),
+                        RangeOperators.OVERLAPS,
+                    ),
+                ],
+                condition=models.Q(deleted_at__isnull=True),
+                violation_error_code="practice.price.overlap",
+                violation_error_message=_(
+                    "Another price of this service is already in force on some of these days."
+                ),
+            ),
+        ]
+
+    def __str__(self) -> str:
+        end = self.effective_to.isoformat() if self.effective_to else "…"
+        return f"{self.service} {self.amount} {self.currency} {self.effective_from} – {end}"
+
+    def covers(self, day: object) -> bool:
+        return self.effective_from <= day and (  # type: ignore[operator]
+            self.effective_to is None or day <= self.effective_to  # type: ignore[operator]
+        )

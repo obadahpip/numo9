@@ -29915,3 +29915,12 @@ msgstr ""
 
 msgid "Say what one unit is (employee, slip, hour…)."
 msgstr ""
+
+msgid "service price"
+msgstr ""
+
+msgid "service prices"
+msgstr ""
+
+msgid "Another price of this service is already in force on some of these days."
+msgstr ""
