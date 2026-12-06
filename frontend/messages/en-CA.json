@@ -6649,7 +6649,9 @@
     "title": "Search",
     "practicePages": {
       "services": "Services",
-      "servicesHint": "Practice page — service catalogue and prices"
+      "servicesHint": "Practice page — service catalogue and prices",
+      "engagements": "Engagements",
+      "engagementsHint": "Practice page — engagements board and list · g e"
     }
   },
   "periodClose": {

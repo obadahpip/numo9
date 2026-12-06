@@ -6649,7 +6649,9 @@
     "title": "Search",
     "practicePages": {
       "services": "Services",
-      "servicesHint": "Page du cabinet — catalogue des services et prix"
+      "servicesHint": "Page du cabinet — catalogue des services et prix",
+      "engagements": "Mandats",
+      "engagementsHint": "Page du cabinet — tableau et liste des mandats · g e"
     }
   },
   "periodClose": {

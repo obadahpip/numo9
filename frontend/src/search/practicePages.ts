@@ -8,13 +8,23 @@
 import { normaliseForSearch } from "@numo9/ui";
 
 import { defineMessages, type FormatMessage, type MessageDescriptor } from "@/i18n";
-import { practiceServicesUrl } from "@/routing/routes";
+import { practiceEngagementsUrl, practiceServicesUrl } from "@/routing/routes";
 
 const labels = defineMessages({
   services: {
     id: "palette.practicePages.services",
     defaultMessage: "Services",
     description: "Global search result: the practice's service catalogue (O-01)",
+  },
+  engagements: {
+    id: "palette.practicePages.engagements",
+    defaultMessage: "Engagements",
+    description: "Global search result: the practice's engagements board (O-02)",
+  },
+  engagementsHint: {
+    id: "palette.practicePages.engagementsHint",
+    defaultMessage: "Practice page — engagements board and list · g e",
+    description: "Under the Engagements result in global search",
   },
   servicesHint: {
     id: "palette.practicePages.servicesHint",
@@ -40,7 +50,22 @@ export const PRACTICE_PAGES: PracticePage[] = [
     keywords: ["service", "services", "catalogue", "catalog", "prices", "price", "prix", "tarifs"],
     href: practiceServicesUrl,
   },
+  {
+    id: "practice-engagements",
+    label: labels.engagements,
+    hint: labels.engagementsHint,
+    keywords: ["engagement", "engagements", "pipeline", "board", "letters", "mandat", "mandats"],
+    href: practiceEngagementsUrl,
+  },
 ];
+
+/** Two-key "go to" shortcuts of the practice pages (O-02-T17): `g` then the letter. */
+export const PRACTICE_GO_KEYS: Record<string, (practice: string) => string> = {
+  e: practiceEngagementsUrl,
+};
+
+/** How long after `g` the second key counts. */
+export const GO_SEQUENCE_MS = 1500;
 
 export interface PracticePageResult {
   id: string;
