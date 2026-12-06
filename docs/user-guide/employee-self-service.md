@@ -1,0 +1,95 @@
+# Employee self-service — guide for employees
+
+Self-service is your own corner of your employer's Numo9: your pay, your tax slips, your time off,
+your expense claims, your hours and your details. It works on a phone (open it in the browser and
+add it to your home screen) and on a computer. You only ever see **your own** records — nobody
+else's, even by guessing a link.
+
+## Getting in
+
+1. HR invites you from your employee record. You receive an email "… invited you to … on Numo9".
+2. Open the link. Sign in, or create your account **with the email the invitation was sent to**.
+3. Accept. You land on your self-service home: `/o/<your organisation>/me`.
+
+A short tour (four steps) opens the first time. **Skip tour** or **Done** — it won't come back on
+any of your devices. If you work for two organisations on Numo9, each one invites you; switch
+between them with the organisation switcher at the top.
+
+Self-service opens in **your language** — the language on your employee record (English or
+French), the one your pay stubs and tax slips use — unless you already chose another one. You
+can change it any time; your choice wins.
+
+If you see "Self-service isn't set up for you here yet", your sign-in isn't linked to an
+employee record in this organisation: ask HR to (re)send the invitation.
+
+## Your home
+
+| Card | What it shows |
+|---|---|
+| **Latest pay** | Your **take-home pay** (net pay: what reaches your bank account after deductions), the pay date and your gross pay |
+| **Vacation balance** | Vacation days you can still take, and days waiting for approval |
+| **Documents** | Your tax slips (T4, T4A) and HR policies waiting for you to read and acknowledge |
+| **Submit claim** | Start an expense claim with your camera; how many claims are submitted or in draft |
+| **Timesheet** | Hours logged this week and entries still to submit |
+
+A card only appears when your organisation uses that part of Numo9.
+
+## Time off
+
+**Time off** shows a card per kind of leave (vacation, sick days, personal days…) with the days
+**available**, your balance and what's pending.
+
+To ask for time off: **Request time off** → choose the type, the first and last day (or a part day
+or a number of hours on one day). Before you send it you see:
+
+- the working days counted — weekends and your province's statutory holidays are left out, by
+  name;
+- your balance now, this request, and what's left after;
+- **Review** (amber): you'd go below zero, which your organisation allows up to a limit — you can
+  still send it; **Fix before continuing** (red): not allowed — shorten the request or choose
+  another type.
+
+The request goes to your manager (or HR). You're told when it's approved or rejected, with the
+reason. You can cancel a request that's still pending, or an approved one that hasn't happened
+yet.
+
+## Expense claims
+
+**Claims → Snap a receipt** opens the claim form; on a phone the camera opens. For each receipt
+enter the date, merchant and amount (tax included) and pick the category — the ones you use most
+are first; Numo9 works out the tax. Add a **trip** for mileage: from, to and kilometres — the
+amount at the CRA rate appears as you type. **Save draft** or **Submit for approval**. A rejected
+claim shows why; edit it and submit it again. Approved claims are reimbursed by your employer.
+
+## Your timesheet
+
+**Time** shows your week, one row per project and task. Type hours as `7.5`, `7:30` or `7h30` in
+the day's cell — it saves when you leave the cell. **Submit week** sends your draft time for
+approval; approved hours go to your next pay run.
+
+## Pay stubs and tax slips
+
+Your pay stubs are the pay runs your employer has **posted**: take-home pay, gross pay, each
+deduction (CPP or QPP, EI, income tax…), and year-to-date totals. Your T4 / T4A slips appear once
+your employer has generated them for the year. (The full stub viewer with the PDF download comes
+with the pay-stub release; until then the latest pay is on your home.)
+
+## Your details
+
+**Profile** shows your legal name, contact details, home address, language, direct deposit
+(masked: `•••• 4521`) and TD1 tax credits. Some changes apply at once, others go to HR first —
+see [Changing your details](#changing-your-details).
+
+## When your job ends
+
+Your access stays open to read your **pay stubs and tax slips** for a period after your last day
+(90 days unless your organisation set another period); the home tells you until when. Time off,
+claims, timesheets and profile changes close on your last day. Your employer keeps your records
+(CRA six-year retention): ask HR for copies later.
+
+## Privacy
+
+- Your SIN and bank numbers are never shown in full, not even to you.
+- Every change to your details is recorded (who, when, what changed) in your employer's audit
+  log — never the bank numbers themselves.
+- People in HR or payroll see employee records in the HR screens, not through your self-service.

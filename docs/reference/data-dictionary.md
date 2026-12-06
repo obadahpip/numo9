@@ -945,6 +945,39 @@ provincial / territorial one (TD1ON …, TP-1015.3 in Quebec).
 
 The signed form is an A-06 attachment with record type `people.TD1Claim`.
 
+### Employee self-service (M-06) {#people-self-service}
+
+User guide: [Employee self-service](../user-guide/employee-self-service.md). Organisation-owned,
+forced row-level security, soft delete, audited. Every `/api/v1/o/<org>/me/` endpoint reads rows
+through the link below (`numo9.people.self_service.SelfServiceScope`).
+
+#### `people_workeruser` — Self-service link {#people-workeruser}
+
+The one link between a worker and the Numo9 user who signs in as them (M-06-T02); leave routing,
+the timesheet import, policy notifications and the direct-deposit self-submission read it
+(`numo9.people.worker_users.user_of`) — nothing matches by email.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT`; one live row per worker (`people_workeruser_one_per_worker`) |
+| `user_id` | bigint → `accounts_user` | yes | Empty while only invited; one live link per user in an organisation (`people_workeruser_one_per_user`) |
+| `email` | varchar(254) | no | The invited address; a row has a user or an email (`people_workeruser_user_or_email`) |
+| `invitation_id` | bigint → `tenancy_invitation` | yes | The A-02 invitation (Employee role) whose acceptance sets `user_id` |
+| `linked_at` | timestamptz | yes | When the user was linked |
+| `tour_completed_at` | timestamptz | yes | First-login tour finished or skipped (M-06-T11); excluded from the history |
+
+Backfill (migration `people 0018`): a live worker whose email is the sign-in email of exactly one
+active member — and the only live worker with that email — was linked to that member.
+
+#### `people_selfservicesettings` — Self-service settings {#people-selfservicesettings}
+
+One live row per organisation (`people_selfservicesettings_one_per_org`), created with the
+defaults on first read.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `terminated_access_days` | smallint | no | Days after the last day a terminated employee still reads pay stubs and slips (default 90) |
+
 ### Worker classification (N-11) {#people-classification}
 
 User guide: [Worker classification](../user-guide/worker-classification.md). The factor-set tables
