@@ -128,6 +128,10 @@ class PayrollConstants:
     federal_misc: Mapping[str, Decimal] = field(default_factory=lambda: _frozen({}))
     federal_claim_codes: tuple[ClaimCodeRange, ...] = ()
     provincial_claim_codes: tuple[ClaimCodeRange, ...] = ()
+    #: The other pension plan of the edition (CPP for Quebec employment, QPP elsewhere): its
+    #: rates convert the contributions of a worker who moved into or out of Quebec in the year
+    #: (N-04-T20). None when the edition lacks its figures.
+    other_pension: PensionPlan | None = None
 
     @classmethod
     def from_edition(
@@ -176,6 +180,21 @@ class PayrollConstants:
             yampe=s(second_plan, "yampe"),
             second_max_contribution=s(second_plan, "max_contribution"),
         )
+        other_plan, other_second = ("CPP", "CPP2") if in_quebec else ("QPP", "QPP2")
+        try:
+            other_pension: PensionPlan | None = PensionPlan(
+                plan=other_plan,
+                rate=s(other_plan, "rate"),
+                base_rate=stat.get((other_plan, "base_rate")),
+                ympe=s(other_plan, "ympe"),
+                basic_exemption=s(other_plan, "basic_exemption"),
+                max_contribution=s(other_plan, "max_contribution"),
+                second_rate=s(other_second, "rate"),
+                yampe=s(other_second, "yampe"),
+                second_max_contribution=s(other_second, "max_contribution"),
+            )
+        except PayrollError:
+            other_pension = None
         ei_plan = "EI_QC" if in_quebec else "EI"
         ei = EmploymentInsurance(
             rate=s(ei_plan, "rate"),
@@ -239,6 +258,7 @@ class PayrollConstants:
                 for c in claims
                 if c.jurisdiction == jurisdiction
             ),
+            other_pension=other_pension,
         )
 
     def as_dict(self) -> dict[str, Any]:
@@ -291,6 +311,13 @@ class PayrollConstants:
                 "second_rate": _s(pension.second_rate),
                 "yampe": _s(pension.yampe),
                 "second_max_contribution": _s(pension.second_max_contribution),
+            },
+            "other_pension": None
+            if self.other_pension is None
+            else {
+                "plan": self.other_pension.plan,
+                "rate": _s(self.other_pension.rate),
+                "second_rate": _s(self.other_pension.second_rate),
             },
             "ei": {
                 "rate": _s(self.ei.rate),

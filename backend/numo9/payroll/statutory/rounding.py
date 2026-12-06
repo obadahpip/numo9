@@ -57,7 +57,7 @@ def _fixed(dto: Any, fields: tuple[str, ...], group: str, result: CalcResult) ->
     for name in fields:
         value: Decimal = getattr(dto, name)
         fixed = money_out(value)
-        if fixed != value or (fixed and fixed.as_tuple().exponent != -2):
+        if fixed != value or format(fixed, "f") != format(value, "f"):
             changes[name] = fixed
             if result.trace is not None and fixed != value:
                 result.trace.add(

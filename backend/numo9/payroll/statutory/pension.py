@@ -67,6 +67,48 @@ def pro_rated(maximum: Decimal, months: int) -> Decimal:
     return cents(maximum * Decimal(months) / Decimal(MONTHS_IN_YEAR))
 
 
+def other_plan_ytd(
+    inputs: CalcInput,
+    constants: PayrollConstants,
+    trace: Trace,
+    step: str,
+    own: Decimal,
+    *,
+    second: bool,
+) -> Decimal:
+    """N-04-T20 — a worker who moved into or out of Quebec this year with this employer: the
+    other plan's contributions year to date count toward this plan's maximum, converted by the
+    rates (T4127 "moves from Quebec": C = max − [DQ × CPP rate ÷ QPP rate + D]; the move into
+    Quebec mirrors it, D × QPP rate ÷ CPP rate — Revenu Québec, client to confirm). Returns *D*
+    (or *D2*) including the converted amount, to the cent."""
+    other = constants.pension.plan != "QPP"
+    ytd = inputs.ytd
+    paid_by_plan = {(True, True): ytd.qpp2, (True, False): ytd.qpp}
+    paid_by_plan.update({(False, True): ytd.cpp2, (False, False): ytd.cpp})
+    paid = paid_by_plan[(other, second)]
+    plan, other_plan = constants.pension, constants.other_pension
+    if paid <= 0 or other_plan is None:
+        return own
+    rate, other_rate = (
+        (plan.second_rate, other_plan.second_rate) if second else (plan.rate, other_plan.rate)
+    )
+    converted = trace.add(
+        step,
+        "D2_other" if second else "D_other",
+        cents(paid * rate / other_rate),
+        f"{REF}{other_plan.plan}{'2' if second else ''} contributions YTD (province change) × "
+        f"{plan.plan} rate ÷ {other_plan.plan} rate",
+        working=f"{money(paid)} × {number(rate)} ÷ {number(other_rate)}",
+        note="payroll.calc.pension_plan_change",
+    )
+    return trace.add(
+        step,
+        "D2_total" if second else "D_total",
+        own + converted,
+        f"{plan.plan} contributions YTD counted toward the maximum",
+    )
+
+
 def paid_separately(inputs: CalcInput) -> bool:
     """A bonus-method line holding only the non-periodic payment (no regular pay with it): T4127
     applies no basic exemption to it — the exemption was used by the regular pays."""
@@ -96,6 +138,7 @@ def base_contribution(inputs: CalcInput, constants: PayrollConstants, trace: Tra
     months = trace.add(step, "PM", exemptions.pensionable_months, f"{REF}PM (pensionable months)")
     ytd = inputs.ytd.qpp if step == QPP else inputs.ytd.cpp
     d = trace.add(step, "D", ytd, f"{REF}D ({label} contributions year to date)")
+    d = other_plan_ytd(inputs, constants, trace, step, d, second=False)
     maximum = trace.add(
         step,
         "max",
@@ -119,7 +162,7 @@ def base_contribution(inputs: CalcInput, constants: PayrollConstants, trace: Tra
             f"{REF}basic exemption ÷ P (third decimal dropped)",
             working=f"{money(plan.basic_exemption)} ÷ {inputs.periods}",
         )
-    room = trace.add(step, "room", floor0(maximum - d), f"{label} maximum − D")
+    room = trace.add(step, "room", cents(floor0(maximum - d)), f"{label} maximum − D")
     on_earnings = trace.add(
         step,
         "rate_x_earnings",
@@ -177,13 +220,14 @@ def second_contribution(inputs: CalcInput, constants: PayrollConstants, trace: T
         inputs.ytd.qpp2 if step == QPP2 else inputs.ytd.cpp2,
         f"{REF}D2 ({label} contributions year to date)",
     )
+    d2 = other_plan_ytd(inputs, constants, trace, step, d2, second=True)
     maximum = trace.add(
         step,
         "max",
         pro_rated(plan.second_max_contribution, months),
         f"{label} maximum contribution × PM ÷ 12",
     )
-    room = trace.add(step, "room", floor0(maximum - d2), f"{label} maximum − D2")
+    room = trace.add(step, "room", cents(floor0(maximum - d2)), f"{label} maximum − D2")
     on_earnings = trace.add(
         step,
         "rate_x_earnings",

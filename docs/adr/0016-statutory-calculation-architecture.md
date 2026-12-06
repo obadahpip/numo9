@@ -162,7 +162,10 @@ lines on **posted or paid** runs with an earlier pay date (same pay date: an ear
 so a maximum is never exceeded by two runs prepared at once — the worker's lines on runs already
 **calculated, submitted or approved** before this one; voided runs and their reversal runs stay
 out (they net to zero). Amounts come from the stored bases (`PayRunLine.bases`) and the items by
-code. Provincial moves within the year keep one YTD per employer (T20 refines CPP ↔ QPP).
+code. Provincial moves within the year keep one YTD per employer; each line is calculated with the
+province on its pay date (`jurisdiction.refresh_provinces`), and after a move into or out of
+Quebec the other plan's contributions count toward the new plan's maximum, converted by the rates
+(`pension.other_plan_ytd`: DQ × CPP rate ÷ QPP rate, T4127; the reverse mirrors it) — N-04-T20.
 
 ### Consequences
 

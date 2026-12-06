@@ -48,7 +48,7 @@ def ei_premium(inputs: CalcInput, constants: PayrollConstants, trace: Trace) -> 
     room = trace.add(
         EI,
         "room",
-        floor0(plan.max_premium - d1),
+        cents(floor0(plan.max_premium - d1)),
         "EI maximum premium − D1",
         working=f"{money(plan.max_premium)} − {money(d1)}",
     )
@@ -91,7 +91,9 @@ def qpip_premium(inputs: CalcInput, constants: PayrollConstants, trace: Trace) -
         QPIP, "QIE", inputs.gross.qpip_insurable, "QPIP-insurable earnings of the period"
     )
     ytd = inputs.ytd
-    room = trace.add(QPIP, "room", floor0(plan.max_employee - ytd.qpip), "QPIP maximum − YTD")
+    room = trace.add(
+        QPIP, "room", cents(floor0(plan.max_employee - ytd.qpip)), "QPIP maximum − YTD"
+    )
     on_earnings = trace.add(
         QPIP,
         "rate_x_earnings",
@@ -107,7 +109,7 @@ def qpip_premium(inputs: CalcInput, constants: PayrollConstants, trace: Trace) -
         "QPIP premium = lesser of room and rate × earnings",
         note="payroll.calc.qpip_max_reached" if reached else "",
     )
-    employer_room = floor0(plan.max_employer - ytd.qpip_employer)
+    employer_room = cents(floor0(plan.max_employer - ytd.qpip_employer))
     employer = trace.add(
         QPIP,
         "PPIP_employer",

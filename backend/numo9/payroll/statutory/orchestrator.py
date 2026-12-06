@@ -4,7 +4,8 @@ run — with its constants snapshot (N-01-T04).
 ``calculate_run(run, user=None, progress=None)`` — what "Calculate" does:
 
 1. a regular draft or calculated run is (re)populated first (``population.populate``: newly
-   eligible workers, generated regular pay — N-02-T07);
+   eligible workers, generated regular pay — N-02-T07), and every line's province is taken again
+   on the pay date (``jurisdiction.refresh_provinces``, N-04-T20);
 2. ``runs.calculate`` runs the calculators on every line (pay items → employer contributions →
    bases → the statutory engine ``engine.apply_statutory``), sums each line and the run, clears
    ``stale``, stamps who and when, and calls ``progress(done, total)`` every
@@ -116,8 +117,11 @@ def calculate_run(run: PayRun, user: Any = None, *, progress: Any = None) -> Pay
     from numo9.payroll import runs
     from numo9.payroll.population import populate
 
+    from .jurisdiction import refresh_provinces
+
     if run.run_type == PayRunType.REGULAR and run.status in runs.EDITABLE:
         populate(run)
+    refresh_provinces(run)  # the province on the pay date (N-04-T20)
     return runs.calculate(run, user, progress=progress)
 
 
