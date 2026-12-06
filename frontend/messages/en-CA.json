@@ -11170,7 +11170,7 @@
       "creating": "Creating…",
       "discard": "Discard draft",
       "extraPeriod": "This is pay date {number} of {total} in {year}: one more than usual. Income tax is still annualised over {periods} pay periods (CRA T4127).",
-      "fixLink": "{code, select, td1_missing {Open Tax (TD1) tab} sin_missing {Open the employee} sin_invalid {Open the employee} tables_missing {Open Tables in use} terminated_with_hours {Open in hours & earnings} negative_net {Open in hours & earnings} gl_mapping {Open GL mapping} bank_missing {Open Bank tab} province_change {View province history} other {Fix it}}",
+      "fixLink": "{code, select, td1_missing {Open Tax (TD1) tab} sin_missing {Open the employee} sin_invalid {Open the employee} tables_missing {Open Tables in use} contractor {Open in hours & earnings} terminated_with_hours {Open in hours & earnings} negative_net {Open in hours & earnings} gl_mapping {Open GL mapping} bank_missing {Open Bank tab} province_change {View province history} other {Fix it}}",
       "fixLinkFor": "{link}: {worker}",
       "movedPayDate": "The schedule's pay date for this period is {date}.",
       "newTitle": "New pay run",

@@ -87,7 +87,7 @@ def test_a_clean_run_passes_every_rule(td1_for_all: None) -> None:
         "SINs pass the CRA check digit (2 employees)."
     )
     body = result.as_dict()
-    assert body["ok"] is True and body["blocking"] == 0 and len(body["checks"]) == 9
+    assert body["ok"] is True and body["blocking"] == 0 and len(body["checks"]) == 10
 
 
 def test_td1_missing_without_td1_records_is_a_warning() -> None:

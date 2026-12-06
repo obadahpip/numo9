@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1863   Remaining: 924   Progress: 66.85%
+TOTAL ATOMIC TASKS: 2787   Completed: 1864   Remaining: 923   Progress: 66.88%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2273,7 +2273,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-01-T04 — Run-level constants snapshot (JSON with edition ids) stored at calculation
 
 [N-11]
-❌ N-11-T06 — Treatment enforcement: contractor excluded from statutory calc; regular run add blocked with message; T4A flag set on linked contact
+✅ N-11-T06 — Treatment enforcement: contractor excluded from statutory calc; regular run add blocked with message; T4A flag set on linked contact
 
 [M-04]
 ✅ M-04-T04 — TD1Claim model (jurisdiction, tax year, total claim amount, claim code, additional tax, exempt flags, signed file)

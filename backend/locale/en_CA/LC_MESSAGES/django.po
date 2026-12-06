@@ -28026,3 +28026,14 @@ msgstr ""
 
 msgid "There's no line with this id in this pay run."
 msgstr ""
+
+#, python-format
+msgid "%(worker)s is a contractor on %(date)s: contractors are paid without CPP, EI or income tax withheld, outside pay runs — their fees go on a T4A (box 048). Pay them through a bill instead."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s is a contractor on %(date)s: no CPP, EI or income tax is withheld and contractors aren't paid in pay runs. Remove them from this run and pay their fees through a bill (T4A box 048)."
+msgstr ""
+
+msgid "Everyone in the run is an employee on the pay date."
+msgstr ""

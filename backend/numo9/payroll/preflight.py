@@ -14,6 +14,9 @@ rule that found none. Every check has a stable ``code`` (``payroll.preflight.<ru
   year) are in force on the pay date for a province of the run's lines: the statutory engine
   would leave those lines without deductions (``payroll.calc.no_edition``, N-04-T19) → Payroll
   settings › Tables in use;
+- ``contractor`` (fix) — a worker determined a contractor on the pay date (N-11
+  ``payroll_treatment``: a reclassification after they were added to the run): the engine
+  withholds nothing for them and contractors aren't paid in pay runs (N-11-T06) → the run's grid;
 - ``terminated_with_hours`` (fix) — a regular run paying someone terminated before the period
   starts (hours or earnings on the line) → the run's grid;
 - ``negative_net`` (fix) — a line with a negative net pay (correction runs may) → the grid;
@@ -57,6 +60,7 @@ RULES: tuple[str, ...] = (
     "sin_missing",
     "sin_invalid",
     "tables_missing",
+    "contractor",
     "terminated_with_hours",
     "negative_net",
     "gl_mapping",
@@ -284,6 +288,30 @@ def _tables(run: PayRun, lines: list[PayRunLine]) -> list[Check]:
     return found
 
 
+def _contractor(run: PayRun, lines: list[PayRunLine]) -> list[Check]:
+    from numo9.people.classification import payroll_treatment
+
+    if run.run_type == PayRunType.REVERSAL:
+        return []
+    return [
+        Check(
+            "payroll.preflight.contractor",
+            FIX,
+            _(
+                "%(worker)s is a contractor on %(date)s: no CPP, EI or income tax is withheld "
+                "and contractors aren't paid in pay runs. Remove them from this run and pay their "
+                "fees through a bill (T4A box 048)."
+            )
+            % {"worker": line.worker.display_name, "date": run.pay_date.isoformat()},
+            grid_fix(run, line.worker),
+            _who(line.worker),
+            {"date": run.pay_date.isoformat()},
+        )
+        for line in lines
+        if not payroll_treatment(line.worker, run.pay_date).regular_run_allowed
+    ]
+
+
 def _terminated(run: PayRun, lines: list[PayRunLine]) -> list[Check]:
     if run.run_type != PayRunType.REGULAR:
         return []  # a termination or correction run pays people after they leave
@@ -416,6 +444,7 @@ def _passed(rule: str, employees: int) -> Check:
             employees,
         ),
         "tables_missing": _("Payroll tables are in force on the pay date for every province."),
+        "contractor": _("Everyone in the run is an employee on the pay date."),
         "terminated_with_hours": _("No terminated employee has hours in this period."),
         "negative_net": _("No employee has a negative net pay."),
         "gl_mapping": _("Every account the payroll journal needs is mapped."),
@@ -435,6 +464,7 @@ def run_preflight(run: PayRun) -> Preflight:
             "sin_missing": missing,
             "sin_invalid": invalid,
             "tables_missing": _tables(run, lines),
+            "contractor": _contractor(run, lines),
             "terminated_with_hours": _terminated(run, lines),
             "negative_net": _negative(run, lines),
             "gl_mapping": _gl(run) if lines else [],

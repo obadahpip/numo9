@@ -29756,6 +29756,17 @@ msgstr "Des tables de paie sont en vigueur à la date de paie pour chaque provin
 msgid "There's no line with this id in this pay run."
 msgstr "Aucune ligne ne correspond à cet identifiant dans cette paie."
 
+#, python-format
+msgid "%(worker)s is a contractor on %(date)s: contractors are paid without CPP, EI or income tax withheld, outside pay runs — their fees go on a T4A (box 048). Pay them through a bill instead."
+msgstr "%(worker)s est un entrepreneur le %(date)s : les entrepreneurs sont payés sans retenue de RPC, d’AE ni d’impôt sur le revenu, en dehors des paies — leurs honoraires figurent sur un T4A (case 048). Payez-les plutôt au moyen d’une facture fournisseur."
+
+#, python-format
+msgid "%(worker)s is a contractor on %(date)s: no CPP, EI or income tax is withheld and contractors aren't paid in pay runs. Remove them from this run and pay their fees through a bill (T4A box 048)."
+msgstr "%(worker)s est un entrepreneur le %(date)s : aucune retenue de RPC, d’AE ni d’impôt sur le revenu n’est faite et les entrepreneurs ne sont pas payés dans les paies. Retirez cette personne de la paie et payez ses honoraires au moyen d’une facture fournisseur (T4A, case 048)."
+
+msgid "Everyone in the run is an employee on the pay date."
+msgstr "Toutes les personnes de la paie sont des employés à la date de paie."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

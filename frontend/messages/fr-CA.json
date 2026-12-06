@@ -11170,7 +11170,7 @@
       "creating": "Création…",
       "discard": "Supprimer le brouillon",
       "extraPeriod": "Ceci est la date de paie {number} sur {total} en {year} : une de plus que d’habitude. L’impôt sur le revenu est toujours annualisé sur {periods} périodes de paie (ARC T4127).",
-      "fixLink": "{code, select, td1_missing {Ouvrir l’onglet Impôt (TD1)} sin_missing {Ouvrir la fiche de l’employé} sin_invalid {Ouvrir la fiche de l’employé} tables_missing {Ouvrir Tables en usage} terminated_with_hours {Ouvrir dans Heures et gains} negative_net {Ouvrir dans Heures et gains} gl_mapping {Ouvrir l’association des comptes} bank_missing {Ouvrir l’onglet Banque} province_change {Voir l’historique des provinces} other {Corriger}}",
+      "fixLink": "{code, select, td1_missing {Ouvrir l’onglet Impôt (TD1)} sin_missing {Ouvrir la fiche de l’employé} sin_invalid {Ouvrir la fiche de l’employé} tables_missing {Ouvrir Tables en usage} contractor {Ouvrir dans Heures et gains} terminated_with_hours {Ouvrir dans Heures et gains} negative_net {Ouvrir dans Heures et gains} gl_mapping {Ouvrir l’association des comptes} bank_missing {Ouvrir l’onglet Banque} province_change {Voir l’historique des provinces} other {Corriger}}",
       "fixLinkFor": "{link} : {worker}",
       "movedPayDate": "La date de paie prévue au calendrier pour cette période est le {date}.",
       "newTitle": "Nouvelle paie",
