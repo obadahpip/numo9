@@ -654,6 +654,12 @@
    "code": "bpa",
    "value": "16452",
    "note": "2026 value as published in T4127 January 2026 to the best of GMA's knowledge (medium confidence) — as confirmed by client/CRA T4127"
+  },
+  {
+   "jurisdiction": "YT",
+   "code": "employment_amount",
+   "value": "1501",
+   "note": "CRA T4127 January 2026, Table 8.23 — Yukon Canada employment amount for K4P (= federal CEA 1,501) (N-04-T12) — client to confirm — as confirmed by client/CRA T4127"
   }
  ],
  "statutory": [

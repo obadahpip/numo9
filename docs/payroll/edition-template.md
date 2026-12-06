@@ -142,3 +142,5 @@ diff against the edition in force and **activates** it with an effective date (A
       Ontario and BC tax reductions, low-income reductions, LCF.
     - The July edition copies the January figures: GMA has no confirmed list of the July 2026
       T4127 changes.
+    - **Provincial engine figures (N-04, client to confirm)** — YT `employment_amount` 1,501
+      (*K4P*, T4127 January 2026 table 8.23).

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1806   Remaining: 981   Progress: 64.80%
+TOTAL ATOMIC TASKS: 2787   Completed: 1807   Remaining: 980   Progress: 64.84%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2240,7 +2240,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-04-T09 — Federal annual taxable income A (incl. F, F2, F5A, U1, HD, F1)
 ✅ N-04-T10 — Federal basic tax T3: R/K from brackets, K1 (TC × lowest rate), K2 (CPP/EI credits incl. enhancement split), K3, K4 (Canada employment amount)
 ✅ N-04-T11 — Federal T1 (incl. LCF, Quebec abatement for QC) and per-period federal tax
-❌ N-04-T12 — Provincial engine generic part: T4 = V×A − KP − K1P − K2P − K3P − K4P per province (data)
+✅ N-04-T12 — Provincial engine generic part: T4 = V×A − KP − K1P − K2P − K3P − K4P per province (data)
 ❌ N-04-T13 — Ontario specifics: surtax (V1), tax reduction (S), Ontario Health Premium (V2)
 ❌ N-04-T14 — British Columbia specifics: tax reduction (S)
 ❌ N-04-T15 — Other province specifics as data (MB, NS, NL, YT, PE low-income/surtax items per edition)
