@@ -26613,3 +26613,50 @@ msgstr ""
 #, python-format
 msgid "The %(period)s remittance for RP account %(account)s was due on %(due_date)s and %(amount)s is still to remit. The CRA charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
 msgstr ""
+
+msgid "Paid from Numo9 (tax payments)"
+msgstr ""
+
+msgid "Recorded manually"
+msgstr ""
+
+msgid "confirmation or reference"
+msgstr ""
+
+msgid "payment journal"
+msgstr ""
+
+msgid "split over the liabilities"
+msgstr ""
+
+msgid "remittance payment"
+msgstr ""
+
+msgid "remittance payments"
+msgstr ""
+
+msgid "Choose one of this organisation's bank accounts."
+msgstr ""
+
+#, python-format
+msgid "%(liability)s · remittance %(period)s"
+msgstr ""
+
+#, python-format
+msgid "Source deductions paid to the CRA · %(account)s"
+msgstr ""
+
+#, python-format
+msgid "Remittance %(period)s · RP %(account)s · confirmation %(confirmation)s"
+msgstr ""
+
+msgid "Enter the CRA confirmation number or your payment reference."
+msgstr ""
+
+#, python-format
+msgid "%(remittance)s has nothing left to pay."
+msgstr ""
+
+#, python-format
+msgid "Pay more than 0.00 and at most the balance of %(balance)s."
+msgstr ""

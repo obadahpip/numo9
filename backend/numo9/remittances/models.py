@@ -56,6 +56,12 @@ remitter profile (aggregation: ``numo9.remittances.aggregation``):
 
 One remittance per agency, RP account and period start (unique among live rows).
 
+``RemittancePayment`` (N-07-T09 / T10) — money paid against a remittance: by Numo9's tax payments
+(G-09, Phase 4: ``method = g09``, the CRA confirmation number) or recorded by a person until then
+(``manual``, their reference): bank account, amount, payment date, the payment journal (Dr each
+liability / Cr the bank) and how it was split over the liabilities (``allocation``). One payment
+per confirmation per remittance — the hook is idempotent (``numo9.remittances.payments``).
+
 ``rule_set(remitter_type, day)`` returns the segments in force on ``day``, checked to cover the
 month without gaps or overlaps (``RemittanceRuleError``, code ``remittances.rule.set``).
 """
@@ -644,3 +650,67 @@ class RemittanceReminder(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.remittance} · {self.milestone} d"
+
+
+class PaymentMethod(models.TextChoices):
+    G09 = "g09", _("Paid from Numo9 (tax payments)")
+    MANUAL = "manual", _("Recorded manually")
+
+
+class RemittancePayment(AuditedModel, OrgOwnedModel):
+    """A payment of a remittance (module docstring)."""
+
+    remittance = models.ForeignKey(
+        Remittance, on_delete=models.PROTECT, related_name="payments", verbose_name=_("remittance")
+    )
+    method = models.CharField(_("method"), max_length=8, choices=PaymentMethod.choices)
+    confirmation = models.CharField(_("confirmation or reference"), max_length=100)
+    bank_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.PROTECT,
+        related_name="remittance_payments",
+        verbose_name=_("paid from"),
+    )
+    amount = money(_("amount"))
+    paid_on = models.DateField(_("payment date"))
+    journal = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        related_name="remittance_payment",
+        verbose_name=_("payment journal"),
+    )
+    allocation = models.JSONField(_("split over the liabilities"), default=dict, blank=True)
+    idempotency_key = models.CharField(_("idempotency key"), max_length=120, blank=True)
+
+    class Meta:
+        ordering = ("remittance", "paid_on", "id")
+        verbose_name = _("remittance payment")
+        verbose_name_plural = _("remittance payments")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("remittance", "confirmation"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="remittances_payment_once_per_confirmation",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation", "idempotency_key"),
+                condition=~models.Q(idempotency_key=""),
+                name="remittances_payment_key_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(method__in=PaymentMethod.values),
+                name="remittances_payment_method_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="remittances_payment_amount_positive"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(confirmation=""), name="remittances_payment_confirmation"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.confirmation} · {self.amount}"
+
+    def audit_label(self) -> str:
+        return str(self)

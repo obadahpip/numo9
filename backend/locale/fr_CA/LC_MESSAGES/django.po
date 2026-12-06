@@ -28476,3 +28476,48 @@ msgstr "Des retenues à la source de %(amount)s sont en retard"
 #, python-format
 msgid "The %(period)s remittance for RP account %(account)s was due on %(due_date)s and %(amount)s is still to remit. The CRA charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
 msgstr "Le versement de la période %(period)s pour le compte RP %(account)s était exigible le %(due_date)s et il reste %(amount)s à verser. L’ARC impose des pénalités et des intérêts sur les versements en retard : payez-le dès que possible, puis enregistrez le paiement dans Numo9."
+
+msgid "Paid from Numo9 (tax payments)"
+msgstr "Payé depuis Numo9 (paiements d’impôts)"
+
+msgid "Recorded manually"
+msgstr "Enregistré manuellement"
+
+msgid "confirmation or reference"
+msgstr "confirmation ou référence"
+
+msgid "payment journal"
+msgstr "écriture de paiement"
+
+msgid "split over the liabilities"
+msgstr "répartition entre les passifs"
+
+msgid "remittance payment"
+msgstr "paiement de versement"
+
+msgid "remittance payments"
+msgstr "paiements de versement"
+
+msgid "Choose one of this organisation's bank accounts."
+msgstr "Choisissez un des comptes bancaires de cette organisation."
+
+msgid "%(liability)s · remittance %(period)s"
+msgstr "%(liability)s · versement %(period)s"
+
+msgid "Source deductions paid to the CRA · %(account)s"
+msgstr "Retenues à la source payées à l’ARC · %(account)s"
+
+#, python-format
+msgid "Remittance %(period)s · RP %(account)s · confirmation %(confirmation)s"
+msgstr "Versement %(period)s · RP %(account)s · confirmation %(confirmation)s"
+
+msgid "Enter the CRA confirmation number or your payment reference."
+msgstr "Entrez le numéro de confirmation de l’ARC ou la référence de votre paiement."
+
+#, python-format
+msgid "%(remittance)s has nothing left to pay."
+msgstr "Il ne reste rien à payer pour %(remittance)s."
+
+#, python-format
+msgid "Pay more than 0.00 and at most the balance of %(balance)s."
+msgstr "Payez plus de 0,00 et au plus le solde de %(balance)s."
