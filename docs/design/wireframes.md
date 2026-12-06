@@ -5143,3 +5143,93 @@ Rules fixed here (binding for O-01-T02 … T17):
 | 4 | Card states | Buyable card; archived card can't be bought |
 | 5 | Loading / error | Skeleton rows; error with Retry |
 | 6 | Keyboard | `N`, `/`, `Esc`; global search "services" opens the list |
+
+## O-02 · Engagements (O-02-T01)
+
+Phase 4, deliverable O-02 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+O-02 card, §3.1 principles 2–9, §3.3 "Engagements board/list" and "Engagement detail" rows, flow
+F5; gap 51). Low-fidelity frames 610–613 for the board, the list with saved views, the detail page
+with its activity timeline and the letter with click-to-sign. Same conventions as above. Sample
+data continues O-01 (Lakeview CPA, Ontario; client Maple & Pine Supply Co.). Xero's practice tools
+live outside the ledger (teardown §7), so the design is original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task.
+
+UNDERSTAND note (O-02):
+
+- **Who:** practice staff assigned to an organisation create and move its engagements
+  (`practice.engagements.manage`), every practice member sees the ones of organisations they may
+  access (`practice.engagements.view`); billing needs `practice.engagements.bill`; the
+  organisation's **Owner** signs the letter.
+- **What exists:** O-01 services with dated prices and deliverables; assignments and group access
+  (A-01 / V-02); A-06 documents; A-07 email templates; A-08 jobs and the outbox; A-10 PDF pipeline;
+  D-03a draft invoices in an organisation's books; the practice's billing organisation (O-01-T02).
+- **Rules:** statuses `proposed → awaiting_signature → engaged → in_progress → in_review →
+  completed → billed` (+ `cancelled`), only along the allowed transitions, each written once to an
+  append-only table with actor, time and reason; a signed letter never changes (a new version needs
+  a new signature, and re-issuing withdraws the pending one); lines snapshot the service's price
+  on the engagement date (an override needs a reason); recurring services make one engagement per
+  period (idempotent key `org:service:period`); billing creates one invoice in the practice's
+  billing organisation and never a second.
+
+Rules fixed here (binding for O-02-T02 … T19):
+
+- **Board** columns are the seven statuses with WIP counts; a card shows organisation, services,
+  due date and owner initials. Dragging or `→` moves a card only to an allowed next status;
+  disallowed columns dim with the reason; `j/k` move between cards, Enter opens, `g e` opens the
+  board from anywhere in the practice.
+- **List** with filters organisation, group, service, status, staff, due; saved views are personal
+  and stored on the server.
+- **Detail** tabs: Overview (lines with snapshot prices, period, billing), Letter & signature
+  (PDF preview, signature state, re-issue), Tasks (queued from the checklist until O-06), Requests
+  (O-03), Billing (invoice link), Activity (the transitions and audit events, newest first).
+- **Signature** is click-to-sign with evidence: signer, time, IP, browser, the letter's SHA-256
+  and the consent text, on a certificate PDF; an altered letter fails verification.
+- **Cancel** needs a reason; cancelling a billed engagement first asks for the credit-note
+  decision (D-06).
+
+### O-02.1 Board
+
+![Engagements board](wireframes/o02-610-engagements-board.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | View switch | Board or list; New engagement |
+| 2 | Filters | Organisation, group, service, staff (default: me), due |
+| 3 | Card | Organisation, service(s), due date, owner; focus ring for keyboard moves |
+| 4 | Disallowed column | Dimmed while dragging with the reason ("Not allowed from In progress") |
+| 5 | Keyboard | `j/k`, `→`, Enter, `g e` |
+
+### O-02.2 List and saved views
+
+![Engagements list](wireframes/o02-611-engagements-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Saved view | The person's views; Save view stores filters, columns and sort |
+| 2 | Filters | Organisation, group, service, status (several), staff, due before |
+| 3 | Rows | Number, organisation, services, status chip, owner, due, amount, billed |
+| 4 | Personal | Views are server-side per person; empty filtered state |
+
+### O-02.3 Detail and activity
+
+![Engagement detail](wireframes/o02-612-engagement-detail.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header actions | Next allowed status; Cancel… with a reason |
+| 2 | Tabs | Overview, Letter & signature, Tasks, Requests, Billing, Activity |
+| 3 | Activity | Every transition with who, when and why, newest first |
+| 4 | Overview | Lines at their snapshot price, period, billing link, queued tasks |
+
+### O-02.4 Letter and click-to-sign
+
+![Engagement letter and signature](wireframes/o02-613-letter-signature.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Letter | PDF from the practice's template, version and SHA-256; stored in the client's Documents |
+| 2 | Signature state | Awaiting signature / signed; only an Owner signs |
+| 3 | Consent | Checkbox with the consent text; signing records the evidence |
+| 4 | Re-issue | A new version withdraws the pending signature; a signed letter is locked |
+| 5 | Certificate | Signer, time, IP, browser, fingerprint; verification detects an altered PDF |
