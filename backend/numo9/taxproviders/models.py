@@ -13,6 +13,16 @@
 
 One live configuration per organisation; none means ``assisted_only``. Changes are audited
 (A-04).
+
+``ProviderCall`` (P-06-T05) — one row per call to a provider adapter (``numo9.taxproviders.calls``),
+append-only: ``provider_key``, ``operation`` (quote / initiate / status / cancel / health /
+webhook), the G-09 ``idempotency_key`` and the provider ``ref`` when known, ``request_hash``
+(SHA-256 of the canonical request — the same key with another request is detectable),
+``request`` (the request **redacted**: secrets by name, bank / card / SIN-shaped numbers by shape,
+``numo9.security.scrubbing``), ``response`` (the raw response, **encrypted**, S-03
+``EncryptedField``), ``outcome`` (ok / error / timeout), the normalised ``status``, ``error_code``,
+``http_status``, ``latency_ms`` and ``attempt``. Rows are never changed or deleted by the
+application.
 """
 
 from __future__ import annotations
@@ -24,6 +34,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
+from numo9.security.fields import EncryptedField
 from numo9.tenancy.models import OrgOwnedModel
 
 
@@ -137,3 +148,76 @@ class TaxPaymentRouteConfig(AuditedModel, OrgOwnedModel):
         if not kwargs.get("update_fields"):
             self.clean()
         super().save(*args, **kwargs)
+
+
+class Operation(models.TextChoices):
+    QUOTE = "quote", _("Quote")
+    INITIATE = "initiate", _("Initiate")
+    STATUS = "status", _("Status")
+    CANCEL = "cancel", _("Cancel")
+    HEALTH = "health", _("Health check")
+    WEBHOOK = "webhook", _("Webhook")
+
+
+class Outcome(models.TextChoices):
+    OK = "ok", _("Succeeded")
+    ERROR = "error", _("Error")
+    TIMEOUT = "timeout", _("Timed out")
+
+
+class ProviderCall(OrgOwnedModel):
+    """One call to a provider adapter, append-only (module docstring)."""
+
+    provider_key = models.CharField(_("provider"), max_length=40)
+    operation = models.CharField(_("operation"), max_length=10, choices=Operation.choices)
+    idempotency_key = models.CharField(_("idempotency key"), max_length=120, blank=True)
+    provider_ref = models.CharField(_("provider reference"), max_length=120, blank=True)
+    request_hash = models.CharField(_("request hash"), max_length=64, blank=True)
+    request = models.JSONField(_("request (redacted)"), default=dict, blank=True)
+    response = EncryptedField(_("response (encrypted)"), blank=True)
+    outcome = models.CharField(_("outcome"), max_length=8, choices=Outcome.choices)
+    status = models.CharField(_("normalised status"), max_length=16, blank=True)
+    error_code = models.CharField(_("error code"), max_length=80, blank=True)
+    http_status = models.PositiveSmallIntegerField(_("HTTP status"), null=True, blank=True)
+    latency_ms = models.PositiveIntegerField(_("latency (ms)"), default=0)
+    attempt = models.PositiveSmallIntegerField(_("attempt"), default=1)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("provider call")
+        verbose_name_plural = _("provider calls")
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "idempotency_key"), name="taxproviders_call_key_idx"
+            ),
+            models.Index(fields=("provider_key", "provider_ref"), name="taxproviders_call_ref_idx"),
+        ]
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(operation__in=Operation.values),
+                name="taxproviders_call_operation_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(outcome__in=Outcome.values),
+                name="taxproviders_call_outcome_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.provider_key} {self.operation} {self.outcome}"
+
+    @staticmethod
+    def refuse_change() -> TaxProviderError:
+        return TaxProviderError.on(
+            "id",
+            _("Provider calls are a log: they are never changed."),
+            "taxproviders.call.log",
+        )
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.pk is not None:
+            raise self.refuse_change()
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise self.refuse_change()

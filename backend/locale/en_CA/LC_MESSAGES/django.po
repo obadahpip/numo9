@@ -29197,3 +29197,54 @@ msgstr ""
 #, python-format
 msgid "%(key)s is not a payment provider Numo9 knows."
 msgstr ""
+
+msgid "Initiate"
+msgstr ""
+
+msgid "Health check"
+msgstr ""
+
+msgid "Webhook"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Timed out"
+msgstr ""
+
+msgid "operation"
+msgstr ""
+
+msgid "provider reference"
+msgstr ""
+
+msgid "request hash"
+msgstr ""
+
+msgid "request (redacted)"
+msgstr ""
+
+msgid "response (encrypted)"
+msgstr ""
+
+msgid "normalised status"
+msgstr ""
+
+msgid "HTTP status"
+msgstr ""
+
+msgid "latency (ms)"
+msgstr ""
+
+msgid "attempt"
+msgstr ""
+
+msgid "provider call"
+msgstr ""
+
+msgid "provider calls"
+msgstr ""
+
+msgid "Provider calls are a log: they are never changed."
+msgstr ""

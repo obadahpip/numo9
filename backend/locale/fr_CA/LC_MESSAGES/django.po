@@ -31054,3 +31054,54 @@ msgstr "Choisissez le fournisseur de paiement."
 #, python-format
 msgid "%(key)s is not a payment provider Numo9 knows."
 msgstr "%(key)s n’est pas un fournisseur de paiement connu de Numo9."
+
+msgid "Initiate"
+msgstr "Lancer"
+
+msgid "Health check"
+msgstr "Vérification de l’état"
+
+msgid "Webhook"
+msgstr "Webhook"
+
+msgid "Error"
+msgstr "Erreur"
+
+msgid "Timed out"
+msgstr "Délai dépassé"
+
+msgid "operation"
+msgstr "opération"
+
+msgid "provider reference"
+msgstr "référence du fournisseur"
+
+msgid "request hash"
+msgstr "empreinte de la demande"
+
+msgid "request (redacted)"
+msgstr "demande (caviardée)"
+
+msgid "response (encrypted)"
+msgstr "réponse (chiffrée)"
+
+msgid "normalised status"
+msgstr "statut normalisé"
+
+msgid "HTTP status"
+msgstr "statut HTTP"
+
+msgid "latency (ms)"
+msgstr "latence (ms)"
+
+msgid "attempt"
+msgstr "tentative"
+
+msgid "provider call"
+msgstr "appel au fournisseur"
+
+msgid "provider calls"
+msgstr "appels au fournisseur"
+
+msgid "Provider calls are a log: they are never changed."
+msgstr "Les appels au fournisseur forment un journal : ils ne sont jamais modifiés."
