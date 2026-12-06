@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2057   Remaining: 730   Progress: 73.81%
+TOTAL ATOMIC TASKS: 2787   Completed: 2058   Remaining: 729   Progress: 73.84%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2612,7 +2612,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ P-02-T16 — Security: CSP for Stripe domains only, no card data in logs, ZAP scan on pay page
 ✅ P-02-T17 — Accessibility & mobile pass (axe, 360 px, screen-reader announcement of status)
 ❌ P-02-T18 — Tests: AR decreases by exactly payment; property test random revisions + payments keeps AR = sum open current revisions
-❌ P-02-T19 — Docs: "Get paid online" guide
+✅ P-02-T19 — Docs: "Get paid online" guide
 
 [G-09]
 ❌ G-09-T01 — UNDERSTAND note: obligation sources, posting rules per type, confirmed with project lead (accounting rules table)
