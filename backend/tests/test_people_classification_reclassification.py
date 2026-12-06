@@ -14,9 +14,11 @@ bi-weekly pay dates in 2026):
   withholding, T4A box 048 and no regular run from the first pay date on or after it, also in 2027;
 - reclassifying back (contractor → employee) later in the year.
 
-Not executable yet: "next run excludes deductions" with a real pay run — pay runs (N-02) and the
-statutory calculation (N-04) are built by other deliverables; they must call
-``numo9.people.classification.payroll_treatment(worker, pay_date)`` (N-11-T06 enforces it).
+- with pay runs (N-02) and the statutory engine (N-04) on the branch: the 12 regular runs paid
+  before 1 Jul withhold CPP / EI / income tax; the next run (paid 10 Jul) leaves him out, and a
+  line of his already in it (added before the determination) is calculated with no statutory
+  deduction; the year to date with the employer is retained — the sum of the earlier lines,
+  unchanged by the reclassification and by the next run (``numo9.payroll.statutory.ytd``).
 """
 
 from __future__ import annotations
@@ -169,3 +171,78 @@ def test_decided_ahead_then_reclassified_back(org: Organisation, ravi: Any, dana
             "employee",
             "contractor",
         ]
+
+
+def test_next_run_excludes_deductions_and_ytd_is_retained(
+    org: Organisation, ravi: Any, dana: User
+) -> None:
+    """N-11-T12 completed: real pay runs and the statutory engine (N-02 / N-04, N-11-T06)."""
+    import io
+    from decimal import Decimal
+
+    from django.core.management import call_command
+
+    from numo9.payroll import constants as constants_module
+    from numo9.payroll.models import PayRunItem, PayRunLine
+    from numo9.payroll.population import create_regular_run
+    from numo9.payroll.runs import calculate
+    from numo9.payroll.statutory.ytd import ytd_for
+    from tests.payroll_run_helpers import schedule, worker_pay
+
+    constants_module.clear_cache()
+    call_command("load_payroll_edition", "--seed", "--activate", stdout=io.StringIO())
+    sched = schedule(org)
+    worker_pay(org, ravi, sched)
+    with org_context(org):
+        reclassify(ravi, dana, "contractor", EFFECTIVE, today=D(2026, 11, 23))
+    # Bi-weekly periods from Sun 4 Jan, paid the Friday after: 12 pay dates before 1 Jul.
+    starts = [D(2026, 1, 4) + dt.timedelta(days=14 * k) for k in range(13)]
+    runs = [
+        calculate(create_regular_run(sched, start, start + dt.timedelta(days=13)))
+        for start in starts[:12]
+    ]
+    assert runs[-1].pay_date == D(2026, 6, 26)
+    codes = {"cpp", "ei", "federal_tax", "provincial_tax"}
+    with org_context(org):
+        for run in runs:  # an employee on every one of them
+            line = PayRunLine.objects.get(run=run, worker=ravi)
+            assert codes <= set(line.items.values_list("code", flat=True)), run.pay_date
+        earlier = PayRunItem.objects.filter(line__worker=ravi, code__in=["cpp", "ei"])
+        paid = {
+            code: sum((i.amount for i in earlier if i.code == code), Decimal("0"))
+            for code in ("cpp", "ei")
+        }
+        gross = sum(
+            (row.gross for row in PayRunLine.objects.filter(worker=ravi)), Decimal("0")
+        )  # the first period is pro-rated (hired Mon 5 Jan)
+    with org_context(org):
+        before = ytd_for(ravi, org, D(2026, 7, 10))
+    assert (before.cpp, before.ei, before.lines) == (paid["cpp"], paid["ei"], 12)
+    assert before.pensionable == gross and paid["cpp"] > 0
+    # The next run, paid 10 July: he is a contractor — left out of the regular run …
+    following = create_regular_run(sched, starts[12], starts[12] + dt.timedelta(days=13))
+    assert following.pay_date == D(2026, 7, 10)
+    with org_context(org):
+        assert not following.lines.filter(worker=ravi).exists()
+        # … and a line of his already in a run (added before the determination) gets no
+        # CPP, EI or income tax at all.
+        line = PayRunLine.objects.create(
+            organisation=org, run=following, worker=ravi, province="BC"
+        )
+        PayRunItem.objects.create(
+            organisation=org, line=line, kind="earning", code="fees", amount=Decimal("2615.38")
+        )
+    calculate(following)
+    with org_context(org):
+        line.refresh_from_db()
+        assert set(line.items.values_list("code", flat=True)) == {"fees"}
+        assert line.net == line.gross == Decimal("2615.38")
+    # YTD retained: the earlier lines still make up his year with the employer, unchanged.
+    with org_context(org):
+        after = ytd_for(ravi, org, D(2026, 7, 24))
+    assert (after.cpp, after.ei, after.cpp_employer) == (
+        before.cpp,
+        before.ei,
+        before.cpp_employer,
+    )
+    assert after.federal_tax == before.federal_tax and after.lines == 13
