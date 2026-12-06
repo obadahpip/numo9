@@ -32819,6 +32819,36 @@ msgstr "Le reçu est produit une fois le paiement confirmé."
 msgid "Numo9 reference: %(reference)s"
 msgstr "Référence Numo9 : %(reference)s"
 
+msgid "Tax payment started"
+msgstr "Paiement fiscal amorcé"
+
+msgid "Tax payment scheduled"
+msgstr "Paiement fiscal planifié"
+
+msgid "Tax payment recorded (paid on the agency's site)"
+msgstr "Paiement fiscal inscrit (payé sur le site de l’organisme)"
+
+msgid "Tax payment approved"
+msgstr "Paiement fiscal approuvé"
+
+msgid "Scheduled tax payment sent"
+msgstr "Paiement fiscal planifié envoyé"
+
+msgid "Tax payment submitted"
+msgstr "Paiement fiscal soumis"
+
+msgid "Tax payment failed"
+msgstr "Paiement fiscal refusé"
+
+msgid "Tax payment cancelled"
+msgstr "Paiement fiscal annulé"
+
+msgid "Tax payment needs review"
+msgstr "Paiement fiscal à revoir"
+
+msgid "Tax payment started again"
+msgstr "Paiement fiscal amorcé de nouveau"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

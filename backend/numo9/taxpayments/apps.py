@@ -22,6 +22,15 @@ class TaxPaymentsConfig(AppConfig):
 
         connect()
 
+        # Audit viewer labels and ?scope=tax_payments (G-09-T26).
+        from numo9.audit.presenter import ACTION_LABELS
+        from numo9.audit.query import register_scope
+
+        from .audit import ACTIONS, SCOPE_TYPES
+
+        ACTION_LABELS.update(ACTIONS)
+        register_scope("tax_payments", SCOPE_TYPES)
+
         # Provider status changes (poller, webhook) move the payments (G-09-T16).
         from numo9.taxproviders.interface import add_status_listener
 

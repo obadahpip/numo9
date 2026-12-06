@@ -31089,3 +31089,33 @@ msgstr ""
 #, python-format
 msgid "Numo9 reference: %(reference)s"
 msgstr ""
+
+msgid "Tax payment started"
+msgstr ""
+
+msgid "Tax payment scheduled"
+msgstr ""
+
+msgid "Tax payment recorded (paid on the agency's site)"
+msgstr ""
+
+msgid "Tax payment approved"
+msgstr ""
+
+msgid "Scheduled tax payment sent"
+msgstr ""
+
+msgid "Tax payment submitted"
+msgstr ""
+
+msgid "Tax payment failed"
+msgstr ""
+
+msgid "Tax payment cancelled"
+msgstr ""
+
+msgid "Tax payment needs review"
+msgstr ""
+
+msgid "Tax payment started again"
+msgstr ""

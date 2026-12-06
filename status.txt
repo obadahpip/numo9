@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2083   Remaining: 704   Progress: 74.74%
+TOTAL ATOMIC TASKS: 2787   Completed: 2084   Remaining: 703   Progress: 74.78%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2640,7 +2640,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ G-09-T23 — Failure handling: failed → obligation owing again, notify, suggest assisted route
 ✅ G-09-T24 — Receipt PDF (Letter/inch, EN/FR keys: obligation, period, program account, amount, route, confirmation no., JE ref) stored in Documents tagged with tax period
 ✅ G-09-T25 — Downstream sync: N-07 remittance marked paid; O-04 deadline status paid; G-03/G-04 period shows paid; events tax_payment.confirmed for W-01
-❌ G-09-T26 — Audit entries for every action (initiate, approve, cancel, record, confirm) with actor/IP
+✅ G-09-T26 — Audit entries for every action (initiate, approve, cancel, record, confirm) with actor/IP
 ❌ G-09-T27 — API /api/v1/tax-payments/obligations/, /payments/ (create, approve, cancel, record, status), permissions tax.payments.view/initiate/approve, feature key tax.payments (payroll obligations also require payroll)
 ❌ G-09-T28 — Tax Payments screen: tabs, obligation cards grouped by due date, filters (type, registration, status), bulk select for schedule
 ❌ G-09-T29 — Pre-flight checklist component + review screen with amount-labelled pay button, disabled-on-click, live status region
