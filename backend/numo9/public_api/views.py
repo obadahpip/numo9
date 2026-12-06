@@ -6,7 +6,10 @@ defaults with the public ones, per view (DRF settings are global, these are not)
 - JSON only (``renderer_classes`` / ``parser_classes``; multipart where a view adds it);
 - **problem+json** errors for everything that goes wrong (``errors.exception_handler``), an
   unexpected exception included (logged, answered 500 with the request id);
-- no session authentication and no CSRF: credentials are API keys and OAuth tokens (T05, T06);
+- no session authentication and no CSRF: credentials are API keys (T05) and OAuth tokens (T06),
+  resolved to a ``Principal`` whose organisation becomes the tenant context of the **whole**
+  request (managers, row-level security, audit) — the organisation is never taken from the URL;
+- every audit event written during the call carries ``meta.api_client`` (kind, id, name);
 - no URL versioning class: the major version is the URL prefix, the response headers say which
   (T34);
 - the hooks the later tasks fill: authentication + tenant context (T05/T06), scopes (T07), rate
@@ -18,9 +21,11 @@ Unknown paths under the prefix answer the problem+json 404 (``NotFoundView``, la
 from __future__ import annotations
 
 import logging
+from contextlib import ExitStack
 from typing import Any
 
 from drf_spectacular.utils import extend_schema
+from rest_framework.exceptions import NotAuthenticated
 from rest_framework.parsers import JSONParser
 from rest_framework.renderers import JSONRenderer
 from rest_framework.request import Request
@@ -28,9 +33,12 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.catalogue.drf import CORE
-from numo9.rbac.drf import PUBLIC, RequiresPermission
+from numo9.rbac.drf import AUTHENTICATED, PUBLIC
+from numo9.tenancy.context import org_context
 
 from . import errors
+from .auth import ApiKeyAuthentication, Principal
+from .permissions_drf import PublicApiPermission, principal_of
 
 logger = logging.getLogger("numo9.public_api")
 
@@ -40,10 +48,42 @@ API_VERSION = "1"
 class PublicAPIView(APIView):
     renderer_classes = [JSONRenderer]
     parser_classes = [JSONParser]
-    authentication_classes: list[type] = []
-    permission_classes: list[type] = [RequiresPermission]
+    authentication_classes: list[type] = [ApiKeyAuthentication]
+    permission_classes: list[type] = [PublicApiPermission]
     throttle_classes: list[type] = []
     versioning_class = None
+
+    @property
+    def principal(self) -> Principal | None:
+        return principal_of(self.request)
+
+    def require_principal(self) -> Principal:
+        """The caller's credential (every non-PUBLIC view has one: the permission class)."""
+        principal = principal_of(self.request)
+        if principal is None:
+            raise NotAuthenticated
+        return principal
+
+    def dispatch(self, request: Any, *args: Any, **kwargs: Any) -> Any:
+        self._tenant = ExitStack()
+        try:
+            return super().dispatch(request, *args, **kwargs)
+        finally:
+            self._tenant.close()
+
+    def initial(self, request: Request, *args: Any, **kwargs: Any) -> None:
+        self.format_kwarg = self.get_format_suffix(**kwargs)
+        neg = self.perform_content_negotiation(request)
+        request.accepted_renderer, request.accepted_media_type = neg
+        request.version, request.versioning_scheme = None, None
+        self.perform_authentication(request)
+        principal = principal_of(request)
+        if principal is not None:
+            self._tenant.enter_context(org_context(principal.organisation))
+            # Audit (A-04-T04): events written in this request name the credential.
+            request._request.api_client = principal.audit_meta()  # type: ignore[attr-defined]
+        self.check_permissions(request)
+        self.check_throttles(request)
 
     def get_exception_handler(self) -> Any:
         return errors.exception_handler
@@ -69,6 +109,29 @@ class ApiRootView(PublicAPIView):
                 "api_version": API_VERSION,
                 "documentation": "/developers",
                 "openapi": "/api/public/v1/openapi.json",
+            }
+        )
+
+
+class CredentialView(PublicAPIView):
+    """``GET /api/public/v1/credential`` — the credential making the call: kind, name, scopes,
+    mode and organisation (a first call to check a key works)."""
+
+    required_permission = AUTHENTICATED
+    required_feature = CORE
+
+    @extend_schema(operation_id="credential_get", summary="The credential making this call")
+    def get(self, request: Request) -> Response:
+        principal = self.require_principal()
+        organisation = principal.organisation
+        return Response(
+            {
+                "kind": principal.kind,
+                "id": principal.id,
+                "name": principal.name,
+                "scopes": sorted(principal.scopes),
+                "mode": principal.mode,
+                "organisation": {"id": str(organisation.public_id), "name": organisation.name},
             }
         )
 
