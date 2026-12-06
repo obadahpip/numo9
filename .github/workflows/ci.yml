@@ -148,6 +148,11 @@ jobs:
             exit 1
           fi
 
+      - name: Payroll CRA fixtures — statutory engine vs PDOC to the cent (N-04-T22)
+        run: |
+          python manage.py load_payroll_edition --seed --activate
+          python manage.py payroll_fixture_runner
+
       - name: Security settings — check --deploy, 0 warnings (staging, prod; S-03-T01, T04 keys)
         run: |
           for module in staging prod; do

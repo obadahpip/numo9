@@ -1,0 +1,121 @@
+{
+  "id": "pdoc_2026_06_on_biweekly_bonus",
+  "title": "Ontario, bi-weekly — 5,000 bonus in the pay",
+  "jurisdiction": "ON",
+  "frequency": "bi-weekly",
+  "edition": "T4127 July 2026",
+  "covers": [
+    "ON",
+    "bi-weekly",
+    "bonus",
+    "july edition"
+  ],
+  "source": "pending_pdoc_capture",
+  "source_note": "Expected values not captured yet: they must be read from PDOC (and Revenu Québec WebRAS for Quebec lines PDOC does not show) by QA per docs/payroll/pdoc-capture.md. Never fill them with Numo9 engine output or hand arithmetic.",
+  "pdoc_entry": {
+    "step_1_employee_information": {
+      "employee_name": "PDOC-2026-06",
+      "province_of_employment": "Ontario",
+      "pay_period_frequency": "Biweekly (26 pay periods a year)",
+      "date_employee_is_paid": "2026-09-04"
+    },
+    "step_2_gross_income": {
+      "salary_or_wages_per_pay_period": "2000.00",
+      "vacation_pay": "0.00",
+      "additional_option": "Bonus payment",
+      "bonus": {
+        "current_bonus": "5000.00",
+        "deductions_from_current_bonus": "0.00",
+        "previous_bonuses_this_year": "0.00",
+        "deductions_from_previous_bonuses": "0.00",
+        "cpp_qpp_additional_contributions_from_previous_bonuses": "0.00"
+      },
+      "other_items": []
+    },
+    "step_3_additional_information": {
+      "td1_federal": "Basic personal amount (claim code 1)",
+      "td1_federal_additional_deductions_per_pay": "0.00",
+      "td1_provincial": "Basic personal amount (claim code 1)",
+      "cpp_qpp": {
+        "choice": "Year-to-date amount",
+        "pensionable_earnings": "0.00",
+        "contributions": "0.00",
+        "second_contributions": "0.00"
+      },
+      "ei": {
+        "choice": "Year-to-date amount",
+        "insurable_earnings": "0.00",
+        "premiums": "0.00"
+      },
+      "employer_ei_rate": "1.4 (no reduced rate)"
+    }
+  },
+  "input": {
+    "pay_date": "2026-09-04",
+    "province": "ON",
+    "quebec": false,
+    "periods": 26,
+    "flags": {
+      "run_type": "regular",
+      "off_cycle": false,
+      "bonus_method": true
+    },
+    "gross": {
+      "taxable_federal": "7000.00",
+      "taxable_provincial": "7000.00",
+      "pensionable": "7000.00",
+      "insurable": "7000.00",
+      "qpip_insurable": "0.00",
+      "gross_cash": "7000.00",
+      "taxable_benefits": "0.00",
+      "bonus": "5000.00"
+    },
+    "deductions": {
+      "rpp_rrsp": "0.00",
+      "rpp_rrsp_provincial": "0.00",
+      "union_dues": "0.00",
+      "union_dues_provincial": "0.00",
+      "alimony": "0.00",
+      "prescribed_zone": "0.00"
+    },
+    "td1": {
+      "federal": {
+        "jurisdiction": "FED",
+        "code": "1"
+      },
+      "provincial": {
+        "jurisdiction": "ON",
+        "code": "1"
+      },
+      "additional_tax": "0.00",
+      "prescribed_zone": false
+    },
+    "ytd": {
+      "tax_year": 2026
+    }
+  },
+  "expected": {},
+  "expected_lines": [
+    "cpp",
+    "cpp2",
+    "ei",
+    "federal_tax",
+    "provincial_tax",
+    "cpp_employer",
+    "cpp2_employer",
+    "ei_employer"
+  ],
+  "expected_sources": {},
+  "capture": {
+    "captured_by": "",
+    "captured_on": "",
+    "pdoc_version": "",
+    "tools": [
+      "CRA Payroll Deductions Online Calculator (PDOC)"
+    ],
+    "screenshots": [
+      "screenshots/pdoc_2026_06_on_biweekly_bonus_employee.png",
+      "screenshots/pdoc_2026_06_on_biweekly_bonus_employer.png"
+    ]
+  }
+}
