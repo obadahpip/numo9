@@ -13,8 +13,19 @@
   and ``PATCH / DELETE <year>/t5/payments/<id>`` (recipient; manual ones also kind, amount, date;
   a ledger payment can't be deleted or re-valued here: 409 / 400).
 
-Feature keys: ``payroll.core.read`` / ``payroll.core.write`` until ``payroll.yearend`` is added
-with the full year-end API (N-08-T20) — a one-line change of ``READ`` / ``WRITE`` here.
+- The hub (N-08-T20), under ``<year>/``: ``GET <year>`` overview (status, due date, readiness
+  cards, per type slips / totals / latest filing, schema installed) and ``PATCH <year>`` (T5 RZ
+  account; creates the slip year); ``POST <year>/build`` (rebuild T4A / T5 — and T4 once its
+  builder is registered — of an open year); ``GET <year>/slips?type=`` grid, ``GET / PATCH
+  <year>/slips/<id>`` (detail + history; change → in place while open, amended slip after
+  generation), ``POST <year>/slips/<id>/cancel``, ``GET <year>/slips/<id>/pdf?language=`` and
+  ``GET <year>/slips.pdf?type=`` (employee copies); ``POST <year>/review | reopen | generate``;
+  ``GET <year>/filings``, ``GET <year>/filings/<id>``, ``GET <year>/filings/<id>/xml``, ``POST
+  <year>/filings/<id>/validate`` (409 ``yearend.schema.missing`` without the CRA bundle);
+  ``POST <year>/amendments`` (amended return of a type); ``GET <year>/rl1`` (JSON, SIN masked
+  unless ``payroll.sin.view``) and ``GET <year>/rl1.csv`` (needs ``payroll.sin.view``).
+
+Feature keys ``payroll.yearend.read`` / ``payroll.yearend.write`` (catalogue 0023, N-08-T20).
 """
 
 from __future__ import annotations
@@ -42,6 +53,9 @@ from numo9.tenancy.context import current_org
 from .models import (
     MAX_TAX_YEAR,
     MIN_TAX_YEAR,
+    Slip,
+    SlipFiling,
+    SlipYear,
     T5AccountFlag,
     T5IncomeKind,
     T5Payment,
@@ -55,9 +69,11 @@ from .permissions import YEAREND_MANAGE, YEAREND_VIEW
 from .t5 import accounts_json, recipient_json, refresh_worksheet, worksheet
 from .transmitter import FIELDS, save_transmitter, transmitter_for
 
-#: Seam: N-08-T20 replaces these with the ``payroll.yearend`` keys.
-READ = "payroll.core.read"
-WRITE = "payroll.core.write"
+#: Reveal full SINs (numo9.people.permissions.SIN_VIEW): the XML file and the RL-1 CSV.
+SIN_VIEW_KEY = "payroll.sin.view"
+
+READ = "payroll.yearend.read"
+WRITE = "payroll.yearend.write"
 
 
 def refusal(error: DjangoValidationError, code: str) -> Response:
@@ -460,3 +476,523 @@ class T5PaymentView(APIView):
             )
         payment.soft_delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# ---- the year-end hub (N-08-T20) ---------------------------------------------------------------
+
+
+def _slip_year(year: Any, *, create: bool = False) -> Any:
+    from .hub import slip_year_for
+
+    found = slip_year_for(current_org(), _year(year), create=create)
+    if found is None:
+        raise NotFound(_("There are no slips for this tax year yet."))
+    return found
+
+
+def _slip_of(slip_year: Any, public_id: Any) -> Any:
+    from .models import Slip
+
+    found = (
+        Slip.objects.filter(
+            slip_year=slip_year, public_id=_uuid(public_id), deleted_at__isnull=True
+        )
+        .select_related("worker", "contact", "recipient", "replaces")
+        .first()
+    )
+    if found is None:
+        raise NotFound(_("There's nothing with this id in this organisation."))
+    return found
+
+
+def _filing_of(slip_year: Any, public_id: Any) -> Any:
+    from .models import SlipFiling
+
+    found = SlipFiling.objects.filter(
+        slip_year=slip_year, public_id=_uuid(public_id), deleted_at__isnull=True
+    ).first()
+    if found is None:
+        raise NotFound(_("There's nothing with this id in this organisation."))
+    return found
+
+
+def _slip_type(value: Any) -> str:
+    from .models import SlipType
+
+    text = str(value or "").lower()
+    if text not in SlipType.values:
+        raise DjangoValidationError({"type": [_("Choose T4, T4A or T5.")]})
+    return text
+
+
+def _can(request: Request, key: str) -> bool:
+    from numo9.rbac.resolver import has_perm
+
+    organisation = current_org()
+    return organisation is not None and bool(has_perm(request.user, organisation, key))
+
+
+def _also_needs(request: Request, key: str) -> None:
+    """A second permission the handler checks itself (the declared one is payroll.sin.view)."""
+    from rest_framework.exceptions import PermissionDenied
+
+    if not _can(request, key):
+        raise PermissionDenied(_("You don't have permission to do this."))
+
+
+class YearOverviewView(APIView):
+    queryset = SlipYear._base_manager.none()
+
+    @requires_permission(YEAREND_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="payroll_yearend_overview",
+        summary="The year-end hub of a tax year: status, due date, readiness, slips, filings",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, year: int) -> Response:
+        from .hub import overview
+
+        return Response(overview(current_org(), _year(year)))
+
+    @requires_permission(YEAREND_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payroll_yearend_update",
+        summary="Start the year-end of a tax year / set the T5 filer account (RZ)",
+        request=OpenApiTypes.OBJECT,
+        responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT},
+    )
+    def patch(self, request: Request, org: Any, year: int) -> Response:
+        import re
+
+        from .hub import overview
+
+        slip_year = _slip_year(year, create=True)
+        data = _body(request)
+        if "rz_account" in data:
+            value = re.sub(r"[\s-]", "", str(data["rz_account"] or "")).upper()
+            if value and not re.fullmatch(r"\d{9}RZ\d{4}", value):
+                return Response(
+                    {
+                        "code": "yearend.slip_year.invalid",
+                        "errors": {
+                            "rz_account": [
+                                _("Enter the 15-character RZ account, e.g. 123456789RZ0001.")
+                            ]
+                        },
+                    },
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            slip_year.rz_account = value
+            slip_year.save()
+        return Response(overview(current_org(), slip_year.tax_year))
+
+
+class YearBuildView(APIView):
+    queryset = Slip._base_manager.none()
+
+    @requires_permission(YEAREND_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payroll_yearend_build",
+        summary="Rebuild the slips of an open year (T4A, T5; T4 once its builder is installed)",
+        request=OpenApiTypes.OBJECT,
+        responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, year: int) -> Response:
+        from .hub import BUILDERS
+
+        slip_year = _slip_year(year, create=True)
+        wanted = _body(request).get("types") or list(BUILDERS)
+        results: dict[str, Any] = {}
+        try:
+            for slip_type in wanted:
+                key = _slip_type(slip_type)
+                builder = BUILDERS.get(key)
+                if builder is None:
+                    results[key] = {"available": False}
+                    continue
+                built = builder(slip_year, acting_user())
+                results[key] = {
+                    "available": True,
+                    "created": built.created,
+                    "updated": built.updated,
+                    "removed": built.removed,
+                }
+        except DjangoValidationError as error:
+            return refusal(error, "yearend.build.refused")
+        return Response({"results": results})
+
+
+class YearSlipsView(APIView):
+    queryset = Slip._base_manager.none()
+
+    @requires_permission(YEAREND_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="payroll_yearend_slips",
+        summary="The current slips of a type (review grid) with the Summary totals",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, year: int) -> Response:
+        from .hub import current_slips, slip_json
+        from .summaries import compute_summary
+
+        slip_year = _slip_year(year)
+        try:
+            slip_type = _slip_type(request.query_params.get("type", "t4"))
+        except DjangoValidationError as error:
+            return refusal(error, "yearend.slips.invalid")
+        summary = compute_summary(slip_year, slip_type)
+        return Response(
+            {
+                "slip_type": slip_type,
+                "results": [slip_json(s) for s in current_slips(slip_year, slip_type)],
+                "summary": {
+                    "slip_count": summary.slip_count,
+                    "totals": {k: f"{v:.2f}" for k, v in summary.totals.items()},
+                    "lines": {k: str(v) for k, v in summary.lines.items()},
+                    "remittances": (
+                        None if summary.remittances is None else f"{summary.remittances:.2f}"
+                    ),
+                    "difference": (
+                        None if summary.difference is None else f"{summary.difference:.2f}"
+                    ),
+                },
+            }
+        )
+
+
+class YearSlipView(APIView):
+    queryset = Slip._base_manager.none()
+
+    @requires_permission(YEAREND_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="payroll_yearend_slip",
+        summary="One slip with its history (original, amended, cancelled; the filings)",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, year: int, public_id: Any) -> Response:
+        from .amendments import history
+        from .hub import filing_json, slip_json
+
+        slip = _slip_of(_slip_year(year), public_id)
+        return Response(
+            {
+                **slip_json(slip),
+                "history": [
+                    {**slip_json(e.slip), "filings": [filing_json(f) for f in e.filings]}
+                    for e in history(slip)
+                ],
+            }
+        )
+
+    @requires_permission(YEAREND_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payroll_yearend_slip_change",
+        summary="Correct a slip (in place while open; an amended slip after generation)",
+        request=OpenApiTypes.OBJECT,
+        responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT},
+    )
+    def patch(self, request: Request, org: Any, year: int, public_id: Any) -> Response:
+        from .amendments import change_slip
+        from .hub import slip_json
+
+        slip = _slip_of(_slip_year(year), public_id)
+        data = _body(request)
+        boxes = data.get("boxes")
+        details = data.get("details")
+        try:
+            if boxes is not None and not isinstance(boxes, dict):
+                raise DjangoValidationError({"boxes": [_("Box amounts must be a mapping.")]})
+            if details is not None and not isinstance(details, dict):
+                raise DjangoValidationError({"details": [_("Slip fields must be a mapping.")]})
+            changed = change_slip(
+                slip,
+                boxes=boxes,
+                details=details,
+                reason=str(data.get("reason") or ""),
+                user=acting_user(),
+            )
+        except DjangoValidationError as error:
+            return refusal(error, "yearend.slip.invalid")
+        return Response(slip_json(changed))
+
+
+class YearSlipCancelView(APIView):
+    queryset = Slip._base_manager.none()
+
+    @requires_permission(YEAREND_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payroll_yearend_slip_cancel",
+        summary="Cancel a filed slip (a cancelled slip replaces it) or remove an unfiled one",
+        request=OpenApiTypes.OBJECT,
+        responses={200: OpenApiTypes.OBJECT, 204: None, 400: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, year: int, public_id: Any) -> Response:
+        from .amendments import cancel_slip
+        from .hub import slip_json
+
+        slip = _slip_of(_slip_year(year), public_id)
+        try:
+            cancelled = cancel_slip(
+                slip, reason=str(_body(request).get("reason") or ""), user=acting_user()
+            )
+        except DjangoValidationError as error:
+            return refusal(error, "yearend.slip.invalid")
+        if cancelled is None:
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        return Response(slip_json(cancelled))
+
+
+def _pdf_response(content: bytes, name: str) -> Any:
+    from django.http import HttpResponse
+
+    response = HttpResponse(content, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="{name}"'
+    return response
+
+
+class YearSlipPdfView(APIView):
+    queryset = Slip._base_manager.none()
+
+    @requires_permission(YEAREND_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="payroll_yearend_slip_pdf",
+        summary="The employee / recipient copy of a slip (PDF, English or French)",
+        responses={(200, "application/pdf"): OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any, year: int, public_id: Any) -> Any:
+        from .pdf import render_slip_pdf
+
+        slip = _slip_of(_slip_year(year), public_id)
+        language = request.query_params.get("language") or None
+        if language not in (None, "en-ca", "fr-ca"):
+            language = None
+        rendered = render_slip_pdf(slip, language)
+        return _pdf_response(rendered.pdf, rendered.file_name)
+
+
+class YearSlipsPdfView(APIView):
+    queryset = Slip._base_manager.none()
+
+    @requires_permission(YEAREND_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="payroll_yearend_slips_pdf",
+        summary="Every current slip of a type in one PDF (one copy per page)",
+        responses={(200, "application/pdf"): OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any, year: int) -> Any:
+        from .hub import current_slips
+        from .models import ReportType
+        from .pdf import render_slips_pdf
+
+        slip_year = _slip_year(year)
+        try:
+            slip_type = _slip_type(request.query_params.get("type", "t4"))
+        except DjangoValidationError as error:
+            return refusal(error, "yearend.slips.invalid")
+        slips = [
+            s for s in current_slips(slip_year, slip_type) if s.report_type != ReportType.CANCELLED
+        ]
+        if not slips:
+            raise NotFound(_("There are no slips of this type to print."))
+        language = request.query_params.get("language") or "en-ca"
+        language = language if language in ("en-ca", "fr-ca") else "en-ca"
+        content = render_slips_pdf(slips, language)
+        return _pdf_response(content, f"{slip_type.upper()}-{slip_year.tax_year}-copies.pdf")
+
+
+class YearTransitionView(APIView):
+    queryset = SlipYear._base_manager.none()
+    action = ""
+
+    @requires_permission(YEAREND_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payroll_yearend_transition",
+        summary="Review, reopen or generate the year (generate writes the XML returns)",
+        request=None,
+        responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, year: int) -> Response:
+        from . import workflow
+        from .hub import filing_json, overview
+
+        slip_year = _slip_year(year, create=self.action == "review")
+        filings: list[Any] = []
+        try:
+            if self.action == "review":
+                workflow.review(slip_year, acting_user())
+            elif self.action == "reopen":
+                workflow.reopen(slip_year, acting_user())
+            else:
+                filings = workflow.generate(slip_year, acting_user())
+        except DjangoValidationError as error:
+            return refusal(error, f"yearend.{self.action}.refused")
+        return Response(
+            {
+                **overview(current_org(), slip_year.tax_year),
+                "filings": [filing_json(f) for f in filings],
+            }
+        )
+
+
+class YearFilingsView(APIView):
+    queryset = SlipFiling._base_manager.none()
+
+    @requires_permission(YEAREND_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="payroll_yearend_filings",
+        summary="The XML filings of the year, newest first, with their validation",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, year: int) -> Response:
+        from .hub import filing_json
+        from .models import SlipFiling
+
+        slip_year = _slip_year(year)
+        rows = SlipFiling.objects.filter(slip_year=slip_year, deleted_at__isnull=True).order_by(
+            "-created_at"
+        )
+        return Response({"results": [filing_json(f) for f in rows]})
+
+
+class YearFilingView(APIView):
+    queryset = SlipFiling._base_manager.none()
+
+    @requires_permission(YEAREND_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="payroll_yearend_filing", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, year: int, public_id: Any) -> Response:
+        from .hub import filing_json
+
+        return Response(filing_json(_filing_of(_slip_year(year), public_id)))
+
+
+class YearFilingXmlView(APIView):
+    queryset = SlipFiling._base_manager.none()
+
+    @requires_permission(SIN_VIEW_KEY)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="payroll_yearend_filing_xml",
+        summary="Download the XML file of a filing (full SINs: payroll.sin.view)",
+        responses={(200, "application/xml"): OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any, year: int, public_id: Any) -> Any:
+        from django.http import HttpResponse
+
+        _also_needs(request, YEAREND_VIEW.key)
+        filing = _filing_of(_slip_year(year), public_id)
+        response = HttpResponse(filing.xml.encode("utf-8"), content_type="application/xml")
+        response["Content-Disposition"] = f'attachment; filename="{filing.file_name}"'
+        return response
+
+
+class YearFilingValidateView(APIView):
+    queryset = SlipFiling._base_manager.none()
+
+    @requires_permission(YEAREND_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payroll_yearend_filing_validate",
+        summary="Validate a filing against the CRA schema of the year",
+        request=None,
+        responses={200: OpenApiTypes.OBJECT, 409: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, year: int, public_id: Any) -> Response:
+        from . import xsd
+        from .hub import filing_json
+        from .validation import validate_filing
+
+        filing = _filing_of(_slip_year(year), public_id)
+        try:
+            validate_filing(filing)
+        except xsd.SchemaBundleMissing as error:
+            return Response(
+                {"code": "yearend.schema.missing", "detail": str(error)},
+                status=status.HTTP_409_CONFLICT,
+            )
+        return Response(filing_json(filing))
+
+
+class YearAmendmentsView(APIView):
+    queryset = SlipFiling._base_manager.none()
+
+    @requires_permission(YEAREND_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payroll_yearend_amendments",
+        summary="Write the amended return of a slip type (amended and cancelled slips)",
+        request=OpenApiTypes.OBJECT,
+        responses={201: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, year: int) -> Response:
+        from .amendments import file_amendments
+        from .hub import filing_json
+
+        slip_year = _slip_year(year)
+        data = _body(request)
+        try:
+            slip_type = _slip_type(data.get("type"))
+            filing = file_amendments(
+                slip_year, slip_type, user=acting_user(), note=str(data.get("note") or "")[:1309]
+            )
+        except DjangoValidationError as error:
+            return refusal(error, "yearend.amendments.refused")
+        return Response(filing_json(filing), status=status.HTTP_201_CREATED)
+
+
+class YearRL1View(APIView):
+    queryset = SlipYear._base_manager.none()
+
+    @requires_permission(YEAREND_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="payroll_yearend_rl1",
+        summary="The RL-1 data of the year (Québec employees and their boxes)",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, year: int) -> Response:
+        from .rl1 import box_title, rl1_export
+
+        data = rl1_export(current_org(), _year(year)).as_json()
+        if not _can(request, SIN_VIEW_KEY):
+            for row in data["rows"]:
+                row["sin"] = f"*** *** {row['sin'][-3:]}" if row["sin"] else ""
+        language = getattr(request, "LANGUAGE_CODE", "en") or "en"
+        data["box_titles"] = {
+            box: box_title(box, language) for row in data["rows"] for box in row["boxes"]
+        }
+        return Response(data)
+
+
+class YearRL1CsvView(APIView):
+    queryset = SlipYear._base_manager.none()
+
+    @requires_permission(SIN_VIEW_KEY)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="payroll_yearend_rl1_csv",
+        summary="Download the RL-1 data (CSV in the RQ layout; full SINs: payroll.sin.view)",
+        responses={(200, "text/csv"): OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any, year: int) -> Any:
+        from django.http import HttpResponse
+
+        from .rl1 import rl1_export
+
+        _also_needs(request, YEAREND_VIEW.key)
+        tax_year = _year(year)
+        content = rl1_export(current_org(), tax_year).csv()
+        response = HttpResponse(content.encode("utf-8"), content_type="text/csv; charset=utf-8")
+        response["Content-Disposition"] = f'attachment; filename="RL1-{tax_year}.csv"'
+        return response

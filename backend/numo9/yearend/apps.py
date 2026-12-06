@@ -64,6 +64,64 @@ def _sweep_t5_payment(organisation: Any) -> Any:
         return row
 
 
+def _sweep_slip_year(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .models import SlipYear
+
+    with org_context(organisation):
+        found = SlipYear._base_manager.filter(
+            organisation=organisation, tax_year=2026, deleted_at__isnull=True
+        ).first()
+        if found is not None:
+            return found
+        row = SlipYear(organisation=organisation, tax_year=2026)
+        row.save()
+        return row
+
+
+def _sweep_slip(organisation: Any) -> Any:
+    from numo9.contacts.models import Contact
+    from numo9.tenancy.context import org_context
+
+    from .models import Slip
+
+    year = _sweep_slip_year(organisation)
+    with org_context(organisation):
+        contact = Contact.objects.create(
+            organisation=organisation, display_name="Sweep supplier", roles=["supplier"]
+        )
+        row = Slip(
+            organisation=organisation,
+            slip_year=year,
+            slip_type="t4a",
+            contact=contact,
+            boxes={"048": "100.00"},
+        )
+        row.save()
+        return row
+
+
+def _sweep_filing(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .models import SlipFiling
+
+    year = _sweep_slip_year(organisation)
+    with org_context(organisation):
+        count = SlipFiling._base_manager.filter(organisation=organisation).count()
+        row = SlipFiling(
+            organisation=organisation,
+            slip_year=year,
+            slip_type="t4a",
+            reference=f"N9{count + 1:06d}",
+            xml="<Submission/>",
+            sha256="0" * 64,
+        )
+        row.save()
+        return row
+
+
 class YearendConfig(AppConfig):
     """Year-end slips (N-08, Payroll — Canada): T4 / T4A / T5 slips and Summaries as CRA e-file
     XML, RL-1 export, employee slip PDFs.
@@ -87,3 +145,6 @@ class YearendConfig(AppConfig):
         SWEEP_FACTORIES["yearend.T5AccountFlag"] = _sweep_t5_flag
         SWEEP_FACTORIES["yearend.T5Recipient"] = _sweep_t5_recipient
         SWEEP_FACTORIES["yearend.T5Payment"] = _sweep_t5_payment
+        SWEEP_FACTORIES["yearend.SlipYear"] = _sweep_slip_year
+        SWEEP_FACTORIES["yearend.Slip"] = _sweep_slip
+        SWEEP_FACTORIES["yearend.SlipFiling"] = _sweep_filing

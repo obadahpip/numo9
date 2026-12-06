@@ -29447,6 +29447,66 @@ msgstr "L’année est révisée : rouvrez-la pour corriger un feuillet."
 msgid "Nothing changed on the slip."
 msgstr "Rien n’a changé sur le feuillet."
 
+msgid "See year-end slips (T4, T4A, T5), Summaries, XML filings and their validation, the RL-1 export and slip PDFs"
+msgstr "Voir les feuillets de fin d’année (T4, T4A, T5), les sommaires, les déclarations XML et leur validation, l’exportation RL-1 et les feuillets PDF"
+
+msgid "Prepare, amend and cancel year-end slips, generate and validate the XML returns"
+msgstr "Préparer, modifier et annuler les feuillets de fin d’année, produire et valider les déclarations XML"
+
+msgid "There are no slips for this tax year yet."
+msgstr "Il n’y a pas encore de feuillets pour cette année d’imposition."
+
+msgid "You don't have permission to do this."
+msgstr "Vous n’avez pas l’autorisation de faire ceci."
+
+msgid "Enter the 15-character RZ account, e.g. 123456789RZ0001."
+msgstr "Saisissez le compte RZ de 15 caractères, p. ex. 123456789RZ0001."
+
+msgid "There are no slips of this type to print."
+msgstr "Il n’y a aucun feuillet de ce type à imprimer."
+
+msgid "No SIN: the slip is filed with zeros."
+msgstr "Aucun NAS : le feuillet est produit avec des zéros."
+
+msgid "No SIN or business number."
+msgstr "Aucun NAS ni numéro d’entreprise."
+
+msgid "Box 45 dental benefits code missing."
+msgstr "Le code de la case 45 (prestations dentaires) est manquant."
+
+msgid "Transmitter details are complete."
+msgstr "Les renseignements du transmetteur sont complets."
+
+msgid "Transmitter details are missing: %(fields)s."
+msgstr "Il manque des renseignements du transmetteur : %(fields)s."
+
+msgid "%(type)s slips are prepared from the posted payroll."
+msgstr "Les feuillets %(type)s sont préparés à partir de la paie comptabilisée."
+
+msgid "No %(type)s slips yet: build them from the year's records."
+msgstr "Aucun feuillet %(type)s pour l’instant : préparez-les à partir des données de l’année."
+
+msgid "%(count)s %(type)s slips need attention."
+msgstr "%(count)s feuillets %(type)s demandent votre attention."
+
+msgid "%(count)s %(type)s slips ready."
+msgstr "%(count)s feuillets %(type)s prêts."
+
+msgid "The T5 worksheet has %(count)s problems to fix."
+msgstr "La feuille de travail T5 comporte %(count)s problèmes à corriger."
+
+msgid "The CRA schema of %(year)s is installed: the XML is validated."
+msgstr "Le schéma de l’ARC de %(year)s est installé : le XML est validé."
+
+msgid "The CRA schema of %(year)s is not installed yet: the XML can be generated but not validated."
+msgstr "Le schéma de l’ARC de %(year)s n’est pas encore installé : le XML peut être produit, mais pas validé."
+
+msgid "Review the slips before generating the XML."
+msgstr "Révisez les feuillets avant de produire le XML."
+
+msgid "There are no slips to file for this year."
+msgstr "Il n’y a aucun feuillet à produire pour cette année."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

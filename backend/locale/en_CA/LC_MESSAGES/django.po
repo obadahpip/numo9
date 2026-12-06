@@ -27717,3 +27717,63 @@ msgstr ""
 
 msgid "Nothing changed on the slip."
 msgstr ""
+
+msgid "See year-end slips (T4, T4A, T5), Summaries, XML filings and their validation, the RL-1 export and slip PDFs"
+msgstr ""
+
+msgid "Prepare, amend and cancel year-end slips, generate and validate the XML returns"
+msgstr ""
+
+msgid "There are no slips for this tax year yet."
+msgstr ""
+
+msgid "You don't have permission to do this."
+msgstr ""
+
+msgid "Enter the 15-character RZ account, e.g. 123456789RZ0001."
+msgstr ""
+
+msgid "There are no slips of this type to print."
+msgstr ""
+
+msgid "No SIN: the slip is filed with zeros."
+msgstr ""
+
+msgid "No SIN or business number."
+msgstr ""
+
+msgid "Box 45 dental benefits code missing."
+msgstr ""
+
+msgid "Transmitter details are complete."
+msgstr ""
+
+msgid "Transmitter details are missing: %(fields)s."
+msgstr ""
+
+msgid "%(type)s slips are prepared from the posted payroll."
+msgstr ""
+
+msgid "No %(type)s slips yet: build them from the year's records."
+msgstr ""
+
+msgid "%(count)s %(type)s slips need attention."
+msgstr ""
+
+msgid "%(count)s %(type)s slips ready."
+msgstr ""
+
+msgid "The T5 worksheet has %(count)s problems to fix."
+msgstr ""
+
+msgid "The CRA schema of %(year)s is installed: the XML is validated."
+msgstr ""
+
+msgid "The CRA schema of %(year)s is not installed yet: the XML can be generated but not validated."
+msgstr ""
+
+msgid "Review the slips before generating the XML."
+msgstr ""
+
+msgid "There are no slips to file for this year."
+msgstr ""

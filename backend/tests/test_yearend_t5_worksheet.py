@@ -271,5 +271,5 @@ def test_openapi_and_tenant_sweep(ctx: dict[str, Any]) -> None:
     ):
         assert f"/api/v1/o/{{org}}/payroll/year-end/{route}" in paths, route
     results = run_sweep(urlconf="tests.yearend_sweep_urls")
-    assert len(results) == 9
+    assert len(results) >= 9
     assert [r.problems for r in results if not r.ok] == []

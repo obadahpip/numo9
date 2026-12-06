@@ -72,6 +72,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     # HR documents & letters (catalogue 0021, M-05-T05): payroll.hr_documents.
     # Leave (catalogue 0022, M-03-T10): payroll.hr_leave.
     # Worker classification (catalogue 0023, N-11-T08): payroll.classification.
+    # Year-end slips (catalogue 0024, N-08-T20): payroll.yearend.
     assert prefixes == {
         "accounting",
         "tax",
@@ -102,7 +103,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "tax.gifi.write",
         "payroll.core.read",
     } <= seeded
-    assert len(seeded) == len(keys) == 100
+    assert len(seeded) == len(keys) == 102
 
 
 def test_seed_is_idempotent() -> None:
