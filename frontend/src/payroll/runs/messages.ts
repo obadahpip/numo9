@@ -31,12 +31,6 @@ export const rm = defineMessages({
     defaultMessage: "{name} (done)",
     description: "Accessible label of a completed step",
   },
-  earlierSteps: {
-    id: "payroll.run.earlierSteps",
-    defaultMessage:
-      "This run is {status}. The review step (variances and the per-employee breakdown) opens here once the statutory calculation is built; the run waits for it before it can be submitted for approval.",
-    description: "Shown on step 3 (review, N-02-T17, comes with the statutory engine N-04)",
-  },
   loading: {
     id: "payroll.run.loading",
     defaultMessage: "Loading the pay run…",

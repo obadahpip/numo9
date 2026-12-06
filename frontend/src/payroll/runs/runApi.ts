@@ -88,6 +88,20 @@ export interface PayRunSummary {
   can: { approve: boolean; post: boolean; prepare?: boolean; eft?: boolean };
   /** Post answers only: false when the run was already posted (a repeated request). */
   created?: boolean;
+  /** The editions the last calculation used, per province (N-01-T04); null before one. */
+  computed_with?: ComputedWith | null;
+}
+
+export interface ComputedWith {
+  calculated_at: string | null;
+  editions: {
+    province: string;
+    id: string;
+    name: string;
+    effective_from: string;
+    employees: number;
+  }[];
+  missing: string[];
 }
 
 /** A refusal: `code` + `detail`, or field messages (`confirmation`), or the routing answer. */
@@ -197,6 +211,20 @@ export interface GridLine {
   employer_contributions: string;
   net: string;
   items: GridItem[];
+  /** The statutory calculation of the line (N-04-T26): status, maxima reached, warnings. */
+  statutory?: LineStatutory;
+}
+
+export interface LineStatutory {
+  status: "calculated" | "not_calculated" | "never_calculated";
+  maxima: {
+    code: "cpp" | "cpp2" | "qpp" | "qpp2" | "ei" | "qpip";
+    label: string;
+    year: number | null;
+    maximum: string | null;
+    deducted: string;
+  }[];
+  warnings: string[];
 }
 
 export interface RunGrid {
@@ -208,6 +236,43 @@ export interface RunGrid {
     employer_contributions: string;
     net: string;
   };
+  /** `?review=1` only: the variance panel vs the last run (N-02-T17). */
+  review?: RunReview;
+}
+
+export type VarianceFlag = "variance" | "new" | "leaving";
+
+/** The variance panel (N-02-T17): net pay vs the last run, ±threshold %, new / leaving. */
+export interface RunReview {
+  /** Per cent, as text ("15"). */
+  threshold: string;
+  previous: {
+    id: string;
+    number: string;
+    pay_date: string;
+    status: RunStatus;
+    totals: RunGrid["totals"];
+    /** Per cent with one decimal, signed ("-21.0"); null when the last run's amount was 0. */
+    net_change: string | null;
+    gross_change: string | null;
+  } | null;
+  /** By line id. */
+  lines: Record<
+    string,
+    {
+      previous: { gross: string; net: string } | null;
+      net_change: string | null;
+      gross_change: string | null;
+      flags: VarianceFlag[];
+    }
+  >;
+  /** Employees of the last run who aren't on this one. */
+  departed: {
+    worker: { id: string; name: string };
+    previous_net: string;
+    terminated: string | null;
+  }[];
+  flagged: number;
 }
 
 export type GridChange =
@@ -233,6 +298,9 @@ export interface ImportedHours {
 export const runGridApi = {
   get: (org: string, id: string): Promise<ApiResult<RunGrid>> =>
     apiRequest<RunGrid>(runUrl(org, id, "lines")),
+  /** The grid with the variance panel (wizard step 3, N-02-T17). */
+  review: (org: string, id: string): Promise<ApiResult<RunGrid>> =>
+    apiRequest<RunGrid>(`${runUrl(org, id, "lines")}?review=1`),
   change: (
     org: string,
     id: string,

@@ -10,6 +10,7 @@ explains the figures it was paid with:
   ``stale`` — the run changed after the calculation (the explanation may be outdated);
 - ``edition`` — the edition the line used (public id and name);
 - ``items`` — the rows the engine wrote (``kind``, ``code``, ``amount``); ``maxima_reached``;
+  ``maxima`` — each maximum reached with its amount and year (``review.maxima``, N-04-T25);
   ``warnings`` (codes, e.g. ``people.td1.missing``);
 - ``results`` — the contributions, the federal tax (*A*, *K1* … *T1*, per pay) and the provincial
   tax (*T2* and the province's details);
@@ -39,6 +40,7 @@ from numo9.rbac.drf import requires_permission
 
 from .models import PayrollEdition, PayRunLine
 from .permissions import RUNS_VIEW
+from .review import maxima
 from .runs_api import READ, _run
 from .statutory.trace import STEPS
 
@@ -96,6 +98,7 @@ def explanation(line: PayRunLine) -> dict[str, Any]:
             for kind, code, amount in trace.get("items") or []
         ],
         "maxima_reached": list(contributions.get("maxima_reached") or []),
+        "maxima": maxima(trace),
         "warnings": list(trace.get("warnings") or []),
         "results": {
             "contributions": contributions or None,

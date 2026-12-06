@@ -159,3 +159,54 @@ def test_openapi_documents_the_route() -> None:
     ctx = setup(calculate=False)
     paths = browser(ctx["omar"]).get("/api/schema/", {"format": "json"}).json()["paths"]
     assert "/api/v1/o/{org}/payroll/runs/{run_public_id}/lines/{public_id}/explain" in paths
+
+
+def test_maxima_reached_with_their_amounts() -> None:
+    """N-04-T25 — a high earner reaches the CPP, CPP2 and EI maxima on one run: the explanation
+    names each maximum with the amount the formula applied and the pay date's year."""
+    load_editions()
+    org = Organisation.objects.create(name="Maple & Pine Supply Co.")
+    team = team_of(org)
+    sched = schedule(org)
+    employee(
+        org,
+        sched,
+        "Maya",
+        "Chen",
+        date_of_birth=dt.date(1990, 3, 15),
+        annual_salary=D("5000000.00"),
+    )
+    run = calculate_run(create_regular_run(sched, *PERIOD, user=team["dana"]))
+    with org_context(org):
+        line = PayRunLine.objects.get(run=run)
+    url = f"/api/v1/o/{org.public_id}/payroll/runs/{run.public_id}/lines/{line.public_id}/explain"
+    body = browser(team["dana"]).get(url).json()
+    assert body["maxima_reached"] == ["cpp", "cpp2", "ei"]
+    found = {row["code"]: row for row in body["maxima"]}
+    assert list(found) == ["cpp", "cpp2", "ei"]
+    assert found["cpp"] == {
+        "code": "cpp",
+        "label": "CPP",
+        "year": 2026,
+        "maximum": "4230.45",
+        "deducted": "4230.45",
+    }
+    assert found["cpp2"]["maximum"] == "416.00" and found["cpp2"]["deducted"] == "416.00"
+    assert found["ei"]["maximum"] == "1123.07" and found["ei"]["deducted"] == "1123.07"
+
+
+def test_maxima_helper_reads_the_stored_trace() -> None:
+    """``review.maxima`` — EI / QPIP maxima are YTD + room when no ``max`` entry; nothing reached
+    or no calculation → []."""
+    from numo9.payroll.review import maxima
+
+    assert maxima(None) == [] and maxima({"contributions": {"maxima_reached": []}}) == []
+    trace = {
+        "inputs": {"pay_date": "2026-12-11", "ytd": {"qpip": "400.00"}},
+        "contributions": {"maxima_reached": ["qpip"]},
+        "items": [["statutory", "qpip", "42.90"]],
+        "trace": {"entries": [{"step": "qpip", "variable": "room", "value": "42.90"}]},
+    }
+    assert maxima(trace) == [
+        {"code": "qpip", "label": "QPIP", "year": 2026, "maximum": "442.90", "deducted": "42.90"}
+    ]

@@ -19,8 +19,12 @@ full run API (N-02-T13).
   per province (from ``PayRun.constants_snapshot``, N-01-T04; null before one).
   ``DELETE runs/<id>`` discards a draft or calculated run (``payroll.runs.prepare``).
 - ``GET runs/<id>/lines`` — the hours & earnings grid: one row per employee with pay basis,
-  rate, days paid of days in the period, hours, figures and items; ``PATCH`` ``{"changes": [{"op":
-  "set_hours" | "add_item" | "change_item" | "remove_item" | "add_worker" | "remove_line", …}]}``
+  rate, days paid of days in the period, hours, figures and items, and ``statutory`` — the
+  calculation status, the maxima reached and warnings (``review.line_statutory``, N-04-T26);
+  with ``?review=1`` also ``review`` — the variance panel vs the last run (±15 %, new and leaving
+  employees, those of the last run not on this one; ``review.variance``, N-02-T17);
+  ``PATCH`` ``{"changes": [{"op": "set_hours" | "add_item" | "change_item" | "remove_item" |
+  "add_worker" | "remove_line", …}]}``
   applies them all or none (the run becomes stale when calculated). ``payroll.runs.prepare``.
 - ``GET runs/<id>/preflight`` — the pre-flight checklist (N-02-T06).
 - ``POST runs/<id>/import-timesheets`` — the period's approved J-02 timesheet hours become the
@@ -48,7 +52,7 @@ from typing import Any
 
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound
 from rest_framework.request import Request
@@ -625,8 +629,9 @@ def _item_json(item: Any) -> dict[str, Any]:
     }
 
 
-def grid(run: PayRun) -> dict[str, Any]:
+def grid(run: PayRun, *, review: bool = False) -> dict[str, Any]:
     from .models import PayRunLine
+    from .review import line_statutory, variance
 
     lines = (
         PayRunLine.objects.filter(run=run)
@@ -634,7 +639,7 @@ def grid(run: PayRun) -> dict[str, Any]:
         .prefetch_related("items")
         .order_by("worker__legal_last_name", "worker__legal_first_name", "id")
     )
-    return {
+    answer: dict[str, Any] = {
         "run": {
             "id": str(run.public_id),
             "number": run.number,
@@ -663,6 +668,7 @@ def grid(run: PayRun) -> dict[str, Any]:
                 "employer_contributions": _money(line.employer_contributions),
                 "net": _money(line.net),
                 "items": [_item_json(i) for i in line.items.all()],
+                "statutory": line_statutory(line.trace),
             }
             for line in lines
         ],
@@ -673,6 +679,9 @@ def grid(run: PayRun) -> dict[str, Any]:
             "net": _money(run.net),
         },
     }
+    if review:
+        answer["review"] = variance(run)
+    return answer
 
 
 class ChangeInput(serializers.Serializer[Any]):
@@ -810,11 +819,19 @@ class PayRunLinesView(APIView):
     @requires_feature(READ)
     @extend_schema(
         operation_id="payroll_run_lines",
-        summary="The run's hours and earnings grid",
+        summary="The run's hours and earnings grid (?review=1: with the variance panel)",
+        parameters=[
+            OpenApiParameter(
+                "review",
+                OpenApiTypes.BOOL,
+                description="Add the variance panel vs the last run (wizard step 3)",
+            )
+        ],
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any, public_id: Any) -> Response:
-        return Response(grid(_run(public_id)))
+        review = request.query_params.get("review", "") in ("1", "true")
+        return Response(grid(_run(public_id), review=review))
 
     @requires_permission(RUNS_PREPARE.key)
     @requires_feature(WRITE)
